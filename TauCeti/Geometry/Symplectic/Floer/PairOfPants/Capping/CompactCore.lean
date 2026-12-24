@@ -18,9 +18,10 @@ set_option doc.verso true
 The unit of the pair-of-pants product is proved with the _capping families_: the negative plane with
 Hamiltonian $`H_q` is plumbed into the input end $`q \ne \infty` of the pair of pants
 $`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H`, along a neck of length $`L`, giving the
-datum `K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L`. Making the moduli spaces of
-these families regular calls for perturbing $`K_L` by Hamiltonian one-forms
-$`\delta = \delta_s ds + \delta_t dt` supported in the core of $`S`, where $`K_L` vanishes for
+datum $`K_L = \operatorname{plumbedPerturbation}(\operatorname{Pi.single}(\infty, H_q), H, q, L)`
+({name}`TauCeti.Floer.plumbedPerturbation`). Making the moduli spaces of these families regular
+calls for perturbing $`K_L` by Hamiltonian one-forms $`\delta = \delta_s ds + \delta_t dt`
+supported in the core of $`S`, where $`K_L` vanishes for
 $`L \ge 2` ({name}`TauCeti.Floer.plumbedPerturbation_eq_zero_of_forall_le`), as for the pair of
 pants itself ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore`). This
 file shows that such perturbations keep the properties of $`K_L` on which the energy estimates of
@@ -37,12 +38,14 @@ the family rest.
   ({name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add)}`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add`,
   for every plumbed datum). So it is integrable over $`S` along every map continuous on $`S`, for a
   $`C^1` perturbation of compact support
-  (`SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_plumbedPerturbation_` ), and its
-  integrated absolute value is at most that of $`K_L`, bounded by $`B_q + B_0 + B_1 + B_{\infty}`
-  when $`|H_r| \le B_r` whatever the neck length $`L > 4`, plus that of $`\delta`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf_add)}`SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf_add`),
+  and its integrated absolute value is at most that of $`K_L`, bounded by
+  $`B_q + B_0 + B_1 + B_{\infty}` when $`|H_r| \le B_r` whatever the neck length $`L > 4`,
+  plus that of $`\delta`
   ({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le`).
   So when that of $`\delta` is at most $`C`, the integral of the curvature over every region is at
-  least $`-(B_q + B_0 + B_1 + B_{\infty} + C)` (`SmoothTwoForm.neg_add_sum_add_le_setIntegral_` ).
+  least $`-(B_q + B_0 + B_1 + B_{\infty} + C)`
+  ({forward (full := TauCeti.SmoothTwoForm.neg_add_sum_add_le_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_add)}`SmoothTwoForm.neg_add_sum_add_le_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_add`).
   For a jointly $`C^1` family $`\delta_p` with a common compact support, over a compact parameter
   set,
   {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`

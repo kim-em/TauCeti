@@ -9,63 +9,72 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapp
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the recentred output end of the left capping family
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input end at `0` of the pair of pants gives a cylinder whose counts compare with
-continuation maps. The comparison runs along the input-exchange family capped at `0`, the data
-`K_{L,c} = TauCeti.Floer.cappedExchangePerturbation H L c`, `0 ≤ c ≤ 1`, on the capped domain
-`S₁ = ℂ ∖ {1}`, whose output end is recentred at `c`. Let `uₖ` be solutions of this family in a
-closed manifold `M`, for neck lengths `Lₖ ≥ 2` and parameters `0 ≤ cₖ ≤ 1`, with structures that
-are the end structures `J_∞(t)` beyond a common height `T₀` of the output end. Read the output end
-in the positive end chart `ζ ↦ φ_∞(-ζ)` of `∞` moved by `cₖ`, through the readings
-`wₖ(z) = uₖ(φ_∞(-z) + (cₖ, 0))`. For energies bounded by a common `E₀`, along a subsequence,
-Gromov–Floer compactness gives a limit of the `wₖ` far out on the end and, at heights `Rₖ → ∞`, a
-level `g`, the limit of the translated readings `wₖ(z + (Rₖ, 0))`
-(`exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). For the limit configuration to be a broken
-solution, these levels must be joined at orbits. This file proves the matching conditions along the
-recentred output end, in the same namespace, assuming that every one-periodic orbit of `-H_∞(-t)`
-is nondegenerate. The limit along the end is any map `v` of the half-strip to which the readings
-converge, such as `z ↦ u(φ_∞(-z) + (c, 0))` for a limit `u` of the solutions on `S₁` and the limit
-`c` of the parameters.
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input end at $`0` of the pair of pants gives a cylinder whose counts compare with continuation
+maps. The comparison runs along the input-exchange family capped at $`0`, the data $`K_{L,c}` =
+{name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c`, $`0 \le c \le 1`,
+on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}`, whose output end is recentred at $`c`. Let
+$`u_k` be solutions of this family in a closed manifold $`M`, for neck lengths $`L_k \ge 2` and
+parameters $`0 \le c_k \le 1`, with structures that are the end structures $`J_{\infty}(t)` beyond a
+common height $`T_0` of the output end. Read the output end in the positive end chart
+$`\zeta \mapsto \varphi_{\infty}(-\zeta)` of $`\infty` moved by $`c_k`, through the readings
+$`w_k(z) = u_k(\varphi_{\infty}(-z) + (c_k, 0))`. For energies bounded by a common $`E_0`, along a
+subsequence, Gromov–Floer compactness gives a limit of the $`w_k` far out on the end and, at heights
+$`R_k \to \infty`, a level $`g`, the limit of the translated readings $`w_k(z + (R_k, 0))`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). For the limit configuration to be a
+broken solution, these levels must be joined at orbits. This file proves the matching conditions
+along the recentred output end, in the same namespace, assuming that every one-periodic orbit of
+$`-H_{\infty}(-t)` is nondegenerate. The limit along the end is any map $`v` of the half-strip to
+which the readings converge, such as $`z \mapsto u(\varphi_{\infty}(-z) + (c, 0))` for a limit $`u`
+of the solutions on $`S_1` and the limit $`c` of the parameters.
 
-* **The first level starts at the end orbit of the limit.** If no energy is lost along the neck
-  between the limit and the level, that is, over `(ρ, Rₖ - ρ) × [0, 1]` for large `ρ`, and the loops
-  of `v` converge to an orbit `x` as `s → ∞`, then the loops of `g` converge to `x` as `s → -∞`
-  (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`); conversely, if
-  the loops of `g` converge to `x` as `s → -∞`, then so do the loops of `v` as `s → ∞`
-  (`tendstoUniformlyOn_endChart_inf_cappedExchange_of_tendstoUniformlyOn_atBot`).
-* **The last level ends at the end orbit of the solutions.** If every `wₖ` converges to the same
-  orbit `x` as `s → ∞`, and no energy is lost beyond the level, over `(Rₖ + ρ, ∞) × [0, 1]` for
-  large `ρ`, then the loops of `g` converge to `x` as `s → ∞`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_endChart_inf_cappedExchange`).
-* **Without breaking the limit keeps the end orbit.** If every `wₖ` converges to the same orbit `x`
-  as `s → ∞`, and no energy is lost along the whole end, over `(ρ, ∞) × [0, 1]` for large `ρ`, then
-  the loops of `v` converge to `x` as `s → ∞`
-  (`tendstoUniformlyOn_endChart_inf_cappedExchange_of_forall_tendstoUniformlyOn`).
+* *The first level starts at the end orbit of the limit.* If no energy is lost along the neck
+  between the limit and the level, that is, over $`(\rho, R_k - \rho) \times [0, 1]` for large
+  $`\rho`, and the loops of $`v` converge to an orbit $`x` as $`s \to \infty`, then the loops of
+  $`g` converge to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`);
+  conversely, if the loops of $`g` converge to $`x` as $`s \to -\infty`, then so do the loops of
+  $`v` as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_endChart_inf_cappedExchange_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_endChart_inf_cappedExchange_of_tendstoUniformlyOn_atBot`).
+* *The last level ends at the end orbit of the solutions.* If every $`w_k` converges to the same
+  orbit $`x` as $`s \to \infty`, and no energy is lost beyond the level, over
+  $`(R_k + \rho, \infty) \times [0, 1]` for large $`\rho`, then the loops of $`g` converge to $`x`
+  as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_endChart_inf_cappedExchange)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_endChart_inf_cappedExchange`).
+* *Without breaking the limit keeps the end orbit.* If every $`w_k` converges to the same orbit $`x`
+  as $`s \to \infty`, and no energy is lost along the whole end, over
+  $`(\rho, \infty) \times [0, 1]` for large $`\rho`, then the loops of $`v` converge to $`x` as
+  $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_endChart_inf_cappedExchange_of_forall_tendstoUniformlyOn)}`tendstoUniformlyOn_endChart_inf_cappedExchange_of_forall_tendstoUniformlyOn`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the readings
-to `v` and to `g` is only assumed pointwise at heights far enough out, as for the limits of
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the readings
+to $`v` and to $`g` is only assumed pointwise at heights far enough out, as for the limits of
 Gromov–Floer compactness off their finitely many bubbling points. No bound on the energy of the
 solutions is assumed. These are the matching conditions along an end read through affine maps
-(`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart` and its
-companions in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`), applied
-to the translations `w ↦ cₖ + 1 w` of the positive end chart of `∞`: beyond the height `max T₀ 2`
-these carry the end data `H_∞(t) dt` and `J_∞(-t)`, the time reversed by the positive end chart.
-They are stated in the reversed frame of the positive end chart; run backwards, the orbits of
-`-H_∞(-t)` are those of `H_∞`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`
+and its companions in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`), applied to the
+translations $`w \mapsto c_k + 1 w` of the positive end chart of $`\infty`: beyond the height
+$`\max T_0 2` these carry the end data $`H_{\infty}(t) dt` and $`J_{\infty}(-t)`, the time reversed
+by the positive end chart. They are stated in the reversed frame of the positive end chart; run
+backwards, the orbits of $`-H_{\infty}(-t)` are those of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -87,23 +96,26 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### The first level of the output end -/
 
-/-- **The first level along the recentred output end of the left capping family starts at the end
-orbit of the limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_∞` be
-`C³` and of period one, with every one-periodic orbit of the reversed Hamiltonian `-H_∞(-t)`
-nondegenerate, and let `J_∞(t)` be structures on the tangent spaces of `M`, of period one, tamed
-by `ω` and `C²` in the charts of `M`. Let `e : M → F` be an injective `C¹` map with injective
-differential into a finite-dimensional normed space.
+/-- *The first level along the recentred output end of the left capping family starts at the end
+orbit of the limit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+$`H_{\infty}` be $`C^3` and of period one, with every one-periodic orbit of the reversed Hamiltonian
+$`-H_{\infty}(-t)` nondegenerate, and let $`J_{\infty}(t)` be structures on the tangent spaces of
+{lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space.
 
-Let `uₖ` be `C³` solutions on the capped domain `S₁ = ℂ ∖ {1}` of the Floer equation of the left
-capping data `K_{Lₖ,cₖ}`, `Lₖ ≥ 2`, `0 ≤ cₖ ≤ 1`, for structures `Jₖ` which are `J_∞(t)` beyond the
-height `T₀` of the output end read through `(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, and write
-`wₖ(z) = uₖ(φ_∞(-z) + (cₖ, 0))`. No bound on the energy of the `uₖ` is assumed. Let `Rₖ → ∞`,
-and suppose that no energy is lost along the necks between the heights `ρ` and `Rₖ - ρ` of the
-end: for every `δ > 0` there is `ρ` such that the energy of `wₖ` for the datum `-H_∞(-t) dt` over
-`(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `e(wₖ(s, t)) → e(v(s, t))` for all large
-`s`, and `e(wₖ(s + Rₖ, t)) → e(g(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. If
-the loops of `v` converge uniformly to `e ∘ x` as `s → ∞`, then the loops of the level `g`
-converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` of the Floer
+equation of the left capping data $`K_{L_k,c_k}`, $`L_k \ge 2`, $`0 \le c_k \le 1`, for structures
+$`J_k` which are $`J_{\infty}(t)` beyond the height {lean}`T₀` of the output end read through
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, and write
+$`w_k(z) = u_k(\varphi_{\infty}(-z) + (c_k, 0))`. No bound on the energy of the $`u_k` is assumed.
+Let $`R_k \to \infty`, and suppose that no energy is lost along the necks between the heights
+$`\rho` and $`R_k - \rho` of the end: for every $`\delta > 0` there is $`\rho` such that the energy
+of $`w_k` for the datum $`-H_{\infty}(-t) dt` over $`(\rho, R_k - \rho) \times [0, 1]` is eventually
+less than $`\delta`. Let $`e(w_k(s, t)) \to e(v(s, t))` for all large $`s`, and
+$`e(w_k(s + R_k, t)) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for $`t \in [0, 1]`.
+If the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`, then the loops of
+the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H inf)))
@@ -159,11 +171,11 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchan
   · simpa only [realChart_ofReal_add_one_mul_positiveEndChart_inf] using hv
   · simpa only [realChart_ofReal_add_one_mul_positiveEndChart_inf] using hg
 
-/-- **The limit along the recentred output end of the left capping family ends at the start of
-the first level.** Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`, if the loops of the
-level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit `v` along the end
-converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along the recentred output end of the left capping family ends at the start of the
+first level.* Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`, if the loops of
+the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops of the
+limit {lean}`v` along the end converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_endChart_inf_cappedExchange_of_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H inf)))
@@ -221,15 +233,16 @@ theorem tendstoUniformlyOn_endChart_inf_cappedExchange_of_tendstoUniformlyOn_atB
 
 /-! ### The end orbit of the solutions -/
 
-/-- **The last level along the recentred output end of the left capping family ends at the end
-orbit of the solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`, let `uₖ` be `C³`
-solutions of the left capping family, with readings `wₖ(z) = uₖ(φ_∞(-z) + (cₖ, 0))` of the output
-end whose loops all converge uniformly to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and suppose that no
-energy is lost beyond the heights `Rₖ`: for every `δ > 0` there is `ρ` such that the energy of
-`wₖ` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If `e(wₖ(s + Rₖ, t)) → e(g(s, t))`
-for all large `s` and `t ∈ [0, 1]`, then the loops of the level `g` converge uniformly to `e ∘ x`
-as `s → ∞`. -/
+/-- *The last level along the recentred output end of the left capping family ends at the end orbit
+of the solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`, let $`u_k` be
+$`C^3` solutions of the left capping family, with readings
+$`w_k(z) = u_k(\varphi_{\infty}(-z) + (c_k, 0))` of the output end whose loops all converge
+uniformly to $`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is
+lost beyond the heights $`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`w_k` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(w_k(s + R_k, t)) \to e(g(s, t))` for all large $`s` and $`t \in [0, 1]`, then the loops of the
+level {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_endChart_inf_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H inf)))
@@ -283,14 +296,16 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_endChart_inf_cappe
       positiveEndHamiltonian_of_endSign_eq_neg_one H endSign_inf] using hE
   · simpa only [realChart_ofReal_add_one_mul_positiveEndChart_inf] using hg
 
-/-- **Without breaking along the recentred output end of the left capping family, the limit keeps
-the end orbit.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`, let `uₖ` be `C³`
-solutions of the left capping family, with readings `wₖ(z) = uₖ(φ_∞(-z) + (cₖ, 0))` of the output
-end whose loops all converge uniformly to `e ∘ x` as `s → ∞`. Suppose that no energy is lost along
-the end: for every `δ > 0` there is `ρ` such that the energy of `wₖ` over `(ρ, ∞) × [0, 1]` is
-eventually less than `δ`. If `e(wₖ(s, t)) → e(v(s, t))` for all large `s` and `t ∈ [0, 1]`, then
-the loops of the limit `v` along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along the recentred output end of the left capping family, the limit keeps the
+end orbit.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_endChart_inf_cappedExchange`, let $`u_k` be
+$`C^3` solutions of the left capping family, with readings
+$`w_k(z) = u_k(\varphi_{\infty}(-z) + (c_k, 0))` of the output end whose loops all converge
+uniformly to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost along the end: for
+every $`\delta > 0` there is $`\rho` such that the energy of $`w_k` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If $`e(w_k(s, t)) \to e(v(s, t))`
+for all large $`s` and $`t \in [0, 1]`, then the loops of the limit {lean}`v` along the end converge
+uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_endChart_inf_cappedExchange_of_forall_tendstoUniformlyOn
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H inf)))

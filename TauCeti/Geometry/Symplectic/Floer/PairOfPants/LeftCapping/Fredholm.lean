@@ -13,72 +13,79 @@ import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Domain
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized operator along the input-exchange family capped at `0` is Fredholm
+# The linearized operator along the input-exchange family capped at $`0` is Fredholm
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for
-`0 ≤ c ≤ 1`. Its domain is the capped surface `U = ℂ ∖ {1}`: the input end at `1` carries `H_1`
-and is read in the positive end chart `φ'_1` of the pair of pants, the output end carries `H_∞` and
-is read in the end chart `c + φ'_∞` recentred at `c`, and the capped puncture `0` is an interior
-point. Along a map `u` that solves the Floer equation far out on the two ends and converges there
-to nondegenerate orbits, the realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` of the linearized Floer
-operator, for the cylindrical weight `ρ` of the capped surface
-(`TauCeti.Floer.cappedCylindricalWeight`), has finite-dimensional kernel and closed range
-(`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation` and
-`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`, in the namespace
-`TauCeti.SymplecticForm`). This file proves that its cokernel is finite-dimensional too, so that
-`D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedExchangePerturbation`).
-These are the operators that cut out the moduli spaces of the family behind the left unit law of
-the product.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+for $`0 \le c \le 1`. Its domain is the capped surface $`U = \mathbb{C} \setminus \{1\}`: the input
+end at $`1` carries $`H_1` and is read in the positive end chart $`\varphi'_1` of the pair of pants,
+the output end carries $`H_{\infty}` and is read in the end chart $`c + \varphi'_{\infty}` recentred
+at $`c`, and the capped puncture $`0` is an interior point. Along a map $`u` that solves the Floer
+equation far out on the two ends and converges there to nondegenerate orbits, the realization
+$`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` of the linearized Floer operator, for the cylindrical weight
+$`\rho` of the capped surface ({name}`TauCeti.Floer.cappedCylindricalWeight`), has
+finite-dimensional kernel and closed range
+({name (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation)}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`
+and
+{name (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation)}`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`). This file proves that its cokernel is
+finite-dimensional too, so that $`D_u` is Fredholm
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedExchangePerturbation`).
+These are the operators that cut out the moduli spaces of the family behind the left unit law of the
+product.
 
-The cokernel is the kernel of the formal adjoint `D_u^*`, and Peetre's argument
-(`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`, in
-the namespace `TauCeti.SymplecticForm`) shows it is finite-dimensional once every cokernel element
-`η` satisfies `∫_U ‖η‖² ≤ A ∫_Σ ‖η‖²` for a compact core `Σ ⊆ U`. This bound comes from cutting
-`η` off (`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`, in the same
-namespace), given three facts about the capped surface.
+The cokernel is the kernel of the formal adjoint $`D_u^*`, and Peetre's argument
+({name (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`,
+in the namespace {name}`TauCeti.SymplecticForm`) shows it is finite-dimensional once every cokernel
+element $`\eta` satisfies $`\int_U \|\eta\|^2 \le A \int_\Sigma \|\eta\|^2` for a compact core
+$`\Sigma \subseteq U`. This bound comes from cutting $`\eta` off
+({name (full := TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff)}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`,
+in the same namespace), given three facts about the capped surface.
 
-* **The `L²` norm from the energies.** The core
-  `Σ_T = {exp (-2πT) / 2 ≤ |w - 1|, |w - c| ≤ 2 exp (2πT)}` (`TauCeti.Floer.cappedCore`) and the
-  images of the bands `(T, ∞) × [0, 1)` under the charts `φ'_1` and `c + φ'_∞`
-  (`TauCeti.Floer.cappedEndChart`) cover `U`
-  (`TauCeti.Floer.cappedDomain_subset_cappedCore_union_iUnion_image`). Both charts are holomorphic,
-  the second being the real chart of `w ↦ c + φ_∞(-w)`
-  (`TauCeti.Floer.cappedEndChart_false_eq_realChart`), so a covector field `η` and its pullback
-  `η'` to an end satisfy `det (dψ) ‖η ∘ ψ‖² ≤ (1 + ‖J‖)² ‖η'‖²`
-  (`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart`). Since `J` is
-  bounded along `u` on `U`, changing variables bounds `∫_U ‖η‖²` by the energies on the left of
-  the semi-Fredholm estimate of `D_u^*`
-  (`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`, in
-  the namespace `TauCeti.SymplecticForm`), whose right side is
-  `C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{Σ_{T+1}} ‖η‖²)`.
-* **Cutoffs.** The weight satisfies `ρ^{-1/2} ≤ 1 + |w|` and `ρ^{-1/2} ≤ |w - 1|`, so the cutoffs
-  of the plane minus the single center `1` (`TauCeti.exists_cutoff_puncturedPlaneHeight`)
-  have `ρ^{-1/2} |dχ_n|` bounded uniformly in `n`, and supported where the height
-  `|w| + 2 / |w - 1|` is at least `n`.
-* **`J` is bounded along `u`**, far out on the ends because the ends of `u` converge to the orbits,
+* *The $`L^2` norm from the energies.* The core
+  $`\Sigma_T = \{\exp(-2\pi T) / 2 \le |w - 1|, |w - c| \le 2 \exp(2\pi T)\}`
+  ({name}`TauCeti.Floer.cappedCore`) and the images of the bands $`(T, \infty) \times [0, 1)` under
+  the charts $`\varphi'_1` and $`c + \varphi'_{\infty}` ({name}`TauCeti.Floer.cappedEndChart`) cover
+  $`U` ({name}`TauCeti.Floer.cappedDomain_subset_cappedCore_union_iUnion_image`). Both charts are
+  holomorphic, the second being the real chart of $`w \mapsto c + \varphi_{\infty}(-w)`
+  ({name}`TauCeti.Floer.cappedEndChart_false_eq_realChart`), so a covector field $`\eta` and its
+  pullback $`\eta'` to an end satisfy
+  $`\det(d\psi) \|\eta \circ \psi\|^2 \le (1 + \|J\|)^2 \|\eta'\|^2`
+  ({name}`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart`). Since $`J` is bounded
+  along $`u` on $`U`, changing variables bounds $`\int_U \|\eta\|^2` by the energies on the left of
+  the semi-Fredholm estimate of $`D_u^*`
+  ({name (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`,
+  in the namespace {name}`TauCeti.SymplecticForm`), whose right side is
+  $`C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{\Sigma_{T+1}} \|\eta\|^2\right)`.
+* *Cutoffs.* The weight satisfies $`\rho^{-1/2} \le 1 + |w|` and $`\rho^{-1/2} \le |w - 1|`, so the
+  cutoffs of the plane minus the single center $`1`
+  ({name}`TauCeti.exists_cutoff_puncturedPlaneHeight`) have $`\rho^{-1/2} |d\chi_n|` bounded
+  uniformly in $`n`, and supported where the height $`|w| + 2 / |w - 1|` is at least $`n`.
+* *$`J` is bounded along $`u`*, far out on the ends because the ends of $`u` converge to the orbits,
   and on the compact core by continuity.
 
-The same three facts show that the cokernel vanishes when `D_u^*` satisfies an injectivity
-estimate, bounding the energies of a compactly supported covector field `η` on the bands and on the
-core by `C ∫ ρ⁻¹ ‖D_u^* η‖²` with no term on the core on the right
-(`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_capped_eq_bot`). Here `u`
-is any map regular enough for the cokernel to be represented by covector fields; it need not solve
-the Floer equation. This is the sense in which such an estimate, which is what gluing produces
-along pre-glued maps, expresses that `D_u` has dense range, so `D_u` is onto whenever its range is
-closed.
+The same three facts show that the cokernel vanishes when $`D_u^*` satisfies an injectivity
+estimate, bounding the energies of a compactly supported covector field $`\eta` on the bands and on
+the core by $`C \int \rho^{-1} \|D_u^* \eta\|^2` with no term on the core on the right
+({forward}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_capped_eq_bot`).
+Here $`u` is any map regular enough for the cokernel to be represented by covector fields; it need
+not solve the Floer equation. This is the sense in which such an estimate, which is what gluing
+produces along pre-glued maps, expresses that $`D_u` has dense range, so $`D_u` is onto whenever its
+range is closed.
 
-The target is a symplectic vector space. The index of `D_u` is not computed here.
+The target is a symplectic vector space. The index of $`D_u` is not computed here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendices B and C, on the formal adjoint and
   the Fredholm property of real Cauchy–Riemann operators on punctured Riemann surfaces.
 -/
@@ -97,12 +104,13 @@ open Floer ConformalSobolev
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {c : ℝ}
 
-/-! ### `J` is bounded along `u` -/
+/-! ### $`J` is bounded along $`u` -/
 
-/-- **`J` is bounded along `u` on the capped surface.** Let `J` be continuous along `u` on the
-capped surface, equal beyond a height `R₁` to continuous families `J_q(t)` in the end charts `φ'_1`
-and `c + φ'_∞`, and let the loops of `u` in these end charts converge uniformly to loops continuous
-on `[0, 1]`. Then `‖J(z, u z)‖` is bounded on the capped surface. -/
+/-- *{lean}`J` is bounded along {lean}`u` on the capped surface.* Let {lean}`J` be continuous along
+{lean}`u` on the capped surface, equal beyond a height {lean}`R₁` to continuous families $`J_q(t)`
+in the end charts $`\varphi'_1` and $`c + \varphi'_{\infty}`, and let the loops of {lean}`u` in
+these end charts converge uniformly to loops continuous on $`[0, 1]`. Then $`\|J(z, u z)\|` is
+bounded on the capped surface. -/
 private theorem exists_forall_norm_le_of_capped {x : Puncture → ℝ → V}
     (hx : ∀ q, q ≠ zero → ContinuousOn (x q) (Icc 0 1))
     {Je : Puncture → ℝ → V → AlmostComplexStructure V}
@@ -146,13 +154,13 @@ private theorem exists_forall_norm_le_of_capped {x : Puncture → ℝ → V}
     linarith [hS₁ s (by linarith [le_abs_self S₁, abs_nonneg R₁, abs_nonneg S₂]) t
       (Ico_subset_Icc_self hζ.2), le_abs_self B₁, abs_nonneg B₀, abs_nonneg B₂]
 
-/-! ### The `L²` norm from the energies on the ends -/
+/-! ### The $`L^2` norm from the energies on the ends -/
 
-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)‖ ≤ B` on the capped surface and
-`c ∈ [0, 1]`, then beyond the height `0` of the end `e` the quantity `|det dψ| ‖g ∘ ψ‖²`, for the
-chart `ψ = cappedEndChart c e` of that end, is at most `(1 + B)²` times the energy density of the
-pulled-back form: `ψ` is the real chart of the holomorphic map `w ↦ φ_1(w)` or
-`w ↦ c + φ_∞(-w)`. -/
+/-- *The $`L^2` density on the band of an end.* If $`\|J(z, u z)\| \le B` on the capped surface and
+$`c \in [0, 1]`, then beyond the height $`0` of the end {lean}`e` the quantity
+$`|\det d\psi| \|g \circ \psi\|^2`, for the chart {forward_lean}`ψ = cappedEndChart c e` of that
+end, is at most $`(1 + B)^2` times the energy density of the pulled-back form: $`\psi` is the real
+chart of the holomorphic map $`w \mapsto \varphi_1(w)` or $`w \mapsto c + \varphi_{\infty}(-w)`. -/
 private theorem abs_det_mul_norm_sq_le_mul_sobolevDensity_cappedEndChart (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (e : Bool) {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V}
     {B : ℝ} (hB : ∀ z, Complex.equivRealProdCLM.symm z ≠ 1 →
@@ -183,11 +191,12 @@ private theorem abs_det_mul_norm_sq_le_mul_sobolevDensity_cappedEndChart (hc₀ 
       (by rw [← hφ]
           exact hB _ (mem_cappedDomain.1 (cappedEndChart_mem_cappedDomain hc₀ hc₁ true hζ)))
 
-/-- **The `L²` norm on the capped surface from the energies.** Let `J` and `u` be `C¹` along `u`
-on the capped surface, with `‖J(z, u z)‖ ≤ B` there, and let `T ≥ 0`. Then for every `C¹`
-covector field `g` with compact support in the capped surface, `∫ ‖g‖²` over the capped surface is
-at most `(1 + B)²` times the energies of the pulled-back forms on the half-cylinders `s > T` of the
-end charts `φ'_1` and `c + φ'_∞`, plus the `W^{1,2}` energy of `g` on the core `Σ_T`. -/
+/-- *The $`L^2` norm on the capped surface from the energies.* Let {lean}`J` and {lean}`u` be $`C^1`
+along {lean}`u` on the capped surface, with $`\|J(z, u z)\| \le B` there, and let $`T \ge 0`. Then
+for every $`C^1` covector field {lean}`g` with compact support in the capped surface,
+$`\int \|g\|^2` over the capped surface is at most $`(1 + B)^2` times the energies of the
+pulled-back forms on the half-cylinders $`s > T` of the end charts $`\varphi'_1` and
+$`c + \varphi'_{\infty}`, plus the $`W^{1,2}` energy of {lean}`g` on the core $`\Sigma_T`. -/
 private theorem setIntegral_norm_sq_le_of_capped (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V}
     (hJ : ∀ z, Complex.equivRealProdCLM.symm z ≠ 1 → ContDiffAt ℝ 1
@@ -228,11 +237,11 @@ private theorem setIntegral_norm_sq_le_of_capped (hc₀ : 0 ≤ c) (hc₁ : c �
 
 /-! ### Cutoffs on the capped surface -/
 
-/-- **Cutoffs on the capped surface.** There is `M` such that for every large `n` there is a `C²`
-cutoff `χ` with compact support in the capped surface, equal to `1` where the height
-`|w| + 2 / |w - 1|` of the plane minus the single center `1` is less than `n`, with
-`ρ^{-1/2} |dχ| ≤ M` where the height is at least `n` and `dχ = 0` at the other points of the
-capped surface, for the cylindrical weight `ρ` of the capped surface. -/
+/-- *Cutoffs on the capped surface.* There is $`M` such that for every large $`n` there is a $`C^2`
+cutoff $`\chi` with compact support in the capped surface, equal to $`1` where the height
+$`|w| + 2 / |w - 1|` of the plane minus the single center $`1` is less than $`n`, with
+$`\rho^{-1/2} |d\chi| \le M` where the height is at least $`n` and $`d\chi = 0` at the other points
+of the capped surface, for the cylindrical weight $`\rho` of the capped surface. -/
 private theorem exists_cutoff_capped :
     ∃ M, ∀ᶠ n : ℕ in atTop, ∃ χ : ℝ × ℝ → ℝ, ContDiff ℝ 2 χ ∧ HasCompactSupport χ ∧
       tsupport χ ⊆ {z | Complex.equivRealProdCLM.symm z ≠ 1} ∧
@@ -253,9 +262,9 @@ private theorem exists_cutoff_capped :
 
 /-! ### Cokernel elements are controlled on the core -/
 
-/-- For `c ≥ 0`, the height `|w| + 2 / |w - 1|` of the capped surface, with the single center `1`,
-is at most `c + 2 exp (2πT) + 4 / exp (-2πT)` on the core `Σ_T`, where `|w - c| ≤ 2 exp (2πT)` and
-`|w - 1| ≥ exp (-2πT) / 2`. -/
+/-- For $`c \ge 0`, the height $`|w| + 2 / |w - 1|` of the capped surface, with the single center
+$`1`, is at most $`c + 2 \exp(2\pi T) + 4 / \exp(-2\pi T)` on the core $`\Sigma_T`, where
+$`|w - c| \le 2 \exp(2\pi T)` and $`|w - 1| \ge \exp(-2\pi T) / 2`. -/
 private theorem puncturedPlaneHeight_le_of_mem_cappedCore (hc₀ : 0 ≤ c) {T : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ cappedCore c T) :
     puncturedPlaneHeight (fun _ : Unit ↦ (1 : ℂ)) z ≤
@@ -271,13 +280,14 @@ private theorem puncturedPlaneHeight_le_of_mem_cappedCore (hc₀ : 0 ≤ c) {T :
   linarith
 
 
-/-- **The `L²` norm of a cokernel element is controlled on the core.** Under the hypotheses of
-the semi-Fredholm estimate of the formal adjoint along the input-exchange family capped at `0`
-(`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`), there
-are `A` and `T` such that every covector field `η`, `C²` on the capped surface, with `D_u^* η = 0`
-there and `‖η‖²` integrable there, satisfies `∫ ‖η‖² ≤ A ∫_{Σ_T} ‖η‖²` for the core `Σ_T`, the
-integral on the left over the capped surface. The cutoffs are those of the plane minus the single
-center `1` (`TauCeti.exists_cutoff_puncturedPlaneHeight`). -/
+/-- *The $`L^2` norm of a cokernel element is controlled on the core.* Under the hypotheses of the
+semi-Fredholm estimate of the formal adjoint along the input-exchange family capped at $`0`
+({name}`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`),
+there are $`A` and $`T` such that every covector field $`\eta`, $`C^2` on the capped surface, with
+$`D_u^* \eta = 0` there and $`\|\eta\|^2` integrable there, satisfies
+$`\int \|\eta\|^2 \le A \int_{\Sigma_T} \|\eta\|^2` for the core $`\Sigma_T`, the integral on the
+left over the capped surface. The cutoffs are those of the plane minus the single center $`1`
+({name}`TauCeti.exists_cutoff_puncturedPlaneHeight`). -/
 private theorem exists_setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_capped
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -374,20 +384,24 @@ private theorem exists_setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_ze
 
 /-! ### The Fredholm property -/
 
-/-- **The linearized operator along the input-exchange family capped at `0` is Fredholm.** Let `H_q`
-be jointly `C⁴` period-one Hamiltonians, let `L > 4` and `c ∈ [0, 1]`, and let `K_c` be the member
-`c` of the input-exchange family capped at `0`, `TauCeti.Floer.cappedExchangePerturbation H L c`,
-with components `K_s`, `K_t`, on the capped surface `ℂ ∖ {1}`. Suppose that on the input end at `1`
-and on the output end the positive end Hamiltonians `H'_q` have globally Lipschitz suspended vector
-fields, and let `x_q` be orbits of `H'_q` starting at nondegenerate fixed points of the time-one
-maps. Let `J` be almost complex structures on `ℂ ∖ {1}` that far out on these two ends, beyond a
-height `R₁`, are `C²` families `J_q(t)` compatible along `x_q`: in the positive end chart `φ'_1` on
-the input end and in the recentred end chart `c + φ'_∞` on the output end, where `K_c` is
-`H_q(t) dt`. Let `u` and `J` along `u` be `C³` on `ℂ ∖ {1}`, with `J` compatible along `u` there,
-let `u` solve the Floer equation for `(J, K_c)` beyond `R₁` on the two ends, and let its ends, read
-in these end charts, converge uniformly to the orbits `x_q` while the slice defects tend uniformly
-to zero. Then the realization `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized
-Floer operator of `(J, K_c)`, for the cylindrical weight of the capped surface, is Fredholm. -/
+/-- *The linearized operator along the input-exchange family capped at $`0` is Fredholm.* Let $`H_q`
+be jointly $`C^4` period-one Hamiltonians, let $`L > 4` and $`c \in [0, 1]`, and let $`K_c` be the
+member {lean}`c` of the input-exchange family capped at $`0`,
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c`, with components $`K_s`, $`K_t`, on the
+capped surface $`\mathbb{C} \setminus \{1\}`. Suppose that on the input end at $`1` and on the
+output end the positive end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields,
+and let $`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let
+{lean}`J` be almost complex structures on $`\mathbb{C} \setminus \{1\}` that far out on these two
+ends, beyond a height {lean}`R₁`, are $`C^2` families $`J_q(t)` compatible along $`x_q`: in the
+positive end chart $`\varphi'_1` on the input end and in the recentred end chart
+$`c + \varphi'_{\infty}` on the output end, where $`K_c` is $`H_q(t) dt`. Let {lean}`u` and
+{lean}`J` along {lean}`u` be $`C^3` on $`\mathbb{C} \setminus \{1\}`, with {lean}`J` compatible
+along {lean}`u` there, let {lean}`u` solve the Floer equation for $`(J, K_c)` beyond {lean}`R₁` on
+the two ends, and let its ends, read in these end charts, converge uniformly to the orbits $`x_q`
+while the slice defects tend uniformly to zero. Then the realization
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`(J, K_c)`, for the cylindrical weight of the capped surface, is
+Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_cappedExchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 4 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -476,18 +490,20 @@ theorem isFredholm_floerConformalSobolevOperator_cappedExchangePerturbation
 
 /-! ### The injectivity estimate kills the cokernel -/
 
-/-- **The injectivity estimate of the formal adjoint kills the cokernel on the capped surface.**
-Let `c ∈ [0, 1]`. Let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a map `u`
-that is `C³` on the capped surface `ℂ ∖ {1}`, and let the coefficient field of the linearized
-Floer operator `D_u` on the conformal jets of the cylindrical weight `ρ` of the capped surface be
-essentially bounded there. Suppose that for some `T ≥ 0` the formal adjoint satisfies the
-injectivity estimate `E_u(η) ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²` for every `C²` covector field `η` with compact
-support in the capped surface, where `E_u(η)` is the energy of the `(0, 1)`-forms
-`η (ψ ·) ∘ (a' + b' J)` on the half-cylinders `s > T` of the charts
-`ψ = TauCeti.Floer.cappedEndChart c e` of the input end and of the output end recentred at `c`,
-plus the `W^{1,2}` energy of `η` on the core `Σ_T` (`TauCeti.Floer.cappedCore c T`). Then the
-orthogonal complement of the range of the realization
-`D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` is zero. -/
+/-- *The injectivity estimate of the formal adjoint kills the cokernel on the capped surface.* Let
+$`c \in [0, 1]`. Let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))`
+along a map {lean}`u` that is $`C^3` on the capped surface $`\mathbb{C} \setminus \{1\}`, and let
+the coefficient field of the linearized Floer operator $`D_u` on the conformal jets of the
+cylindrical weight $`\rho` of the capped surface be essentially bounded there. Suppose that for some
+$`T \ge 0` the formal adjoint satisfies the injectivity estimate
+$`E_u(\eta) \le C \int \rho^{-1} \|D_u^* \eta\|^2` for every $`C^2` covector field $`\eta` with
+compact support in the capped surface, where $`E_u(\eta)` is the energy of the $`(0, 1)`-forms
+$`\eta (\psi \cdot) \circ (a' + b' J)` on the half-cylinders $`s > T` of the charts
+{forward_lean}`ψ = TauCeti.Floer.cappedEndChart c e` of the input end and of the output end
+recentred at {lean}`c`, plus the $`W^{1,2}` energy of $`\eta` on the core $`\Sigma_T`
+({lean}`TauCeti.Floer.cappedCore c T`). Then the orthogonal complement of the range of the
+realization $`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)`
+is zero. -/
 theorem orthogonal_range_floerConformalSobolevOperator_capped_eq_bot (ω : SymplecticForm V)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}

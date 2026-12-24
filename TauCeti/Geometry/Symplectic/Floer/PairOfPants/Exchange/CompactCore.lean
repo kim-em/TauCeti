@@ -7,34 +7,41 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of the input-exchange family with core perturbations
 
-The moduli spaces of the input-exchange family `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`0 ≤ c ≤ 1`, are made regular by perturbing the datum on the core of `S` by Hamiltonian one-forms
-`δ = δ_s ds + δ_t dt` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Transversality`).
-This file bounds the curvature of `K_c + δ`, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore` does for the pair of pants.
+The moduli spaces of the input-exchange family $`K_c` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, are made
+regular by perturbing the datum on the core of $`S` by Hamiltonian one-forms
+$`\delta = \delta_s ds + \delta_t dt`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Transversality`). This
+file bounds the curvature of $`K_c + \delta`, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore` does for the pair of pants.
 
-Let `δ` vanish off a set `D`, contained in an open set `U` of the disc `|w| < 3` on which the
-signed longitudinal coordinate of every end is at most `1`. On the disc `|w| ≤ 3` every member
-`K_c` is the pair-of-pants datum (`TauCeti.Floer.exchangePerturbation_of_norm_le`), so every member
-vanishes on `U`, and the curvature of `K_c + δ` is that of `K_c` plus that of `δ`.
+Let $`\delta` vanish off a set $`D`, contained in an open set $`U` of the disc $`|w| < 3` on which
+the signed longitudinal coordinate of every end is at most $`1`. On the disc $`|w| \le 3` every
+member $`K_c` is the pair-of-pants datum ({name}`TauCeti.Floer.exchangePerturbation_of_norm_le`), so
+every member vanishes on $`U`, and the curvature of $`K_c + \delta` is that of $`K_c` plus that of
+$`\delta`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`: along
-  every map, the integral of `|R_{K_c + δ}(u)|` is at most `B₀ + B₁ + B_∞` plus that of
-  `|R_δ(u)|`, when `|H_q| ≤ B_q`.
-* `exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: for a compact family `δ_p` on a manifold with a
-  nondegenerate two-form, along every map sending `D` into a compact target window `Q`, this is at
-  most `B₀ + B₁ + B_∞ + C` for one constant `C ≥ 0`, uniformly in `p ∈ A` and `c ∈ [0, 1]`.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`:
+  along every map, the integral of $`|R_{K_c + \delta}(u)|` is at most $`B_0 + B_1 + B_{\infty}`
+  plus that of $`|R_{\delta}(u)|`, when $`|H_q| \le B_q`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le)}`exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: for a compact family $`\delta_p`
+  on a manifold with a nondegenerate two-form, along every map sending $`D` into a compact target
+  window $`Q`, this is at most $`B_0 + B_1 + B_{\infty} + C` for one constant $`C \ge 0`, uniformly
+  in $`p \in A` and $`c \in [0, 1]`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations and their curvature.
 -/
 
@@ -51,11 +58,12 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ} {c : ℝ}
 
-/-- **The curvature of a core-perturbed member of the input-exchange family.** Let `δ` be a
-perturbation supported in a closed set `D`, contained in an open set `U` of the disc `|w| < 3` on
-which the signed longitudinal coordinate of every end is at most `1`, and let `0 ≤ c ≤ 1`. Then
-along every map `u` into a manifold, the integral of `|R_{K_c + δ}(u)|` is at most
-`B₀ + B₁ + B_∞` plus the integral of `|R_δ(u)|`, where `|H_q| ≤ B_q`. -/
+/-- *The curvature of a core-perturbed member of the input-exchange family.* Let $`\delta` be a
+perturbation supported in a closed set {lean}`D`, contained in an open set {lean}`U` of the disc
+$`|w| < 3` on which the signed longitudinal coordinate of every end is at most $`1`, and let
+$`0 \le c \le 1`. Then along every map {lean}`u` into a manifold, the integral of
+$`|R_{K_c + \delta}(u)|` is at most $`B_0 + B_1 + B_{\infty}` plus the integral of
+$`|R_{\delta}(u)|`, where $`|H_q| \le B_q`. -/
 theorem lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -87,13 +95,13 @@ variable [FiniteDimensional ℝ E]
   {E' G' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace G']
   {J : ModelWithCorners ℝ E' G'} [TopologicalSpace N] [ChartedSpace G' N] [IsManifold J 1 N]
 
-/-- **The curvature allowance of the core-perturbed input-exchange family, uniformly.** Let
-`δ_p` be a jointly `C¹` family of perturbations, for parameters `p` in a compact set `A`,
-vanishing off a common compact set `D`, contained in an open set `U` of the disc `|w| < 3` on which
-the signed longitudinal coordinate of every end is at most `1`. Then there is a constant `C ≥ 0`
-such that, along every map sending `D` into the compact target window `Q`, the integrated
-curvature of `K_c + δ_p` is at most `B₀ + B₁ + B_∞ + C` for every `p ∈ A` and every `c ∈ [0, 1]`,
-where `|H_q| ≤ B_q`. -/
+/-- *The curvature allowance of the core-perturbed input-exchange family, uniformly.* Let
+$`\delta_p` be a jointly $`C^1` family of perturbations, for parameters $`p` in a compact set
+{lean}`A`, vanishing off a common compact set {lean}`D`, contained in an open set {lean}`U` of the
+disc $`|w| < 3` on which the signed longitudinal coordinate of every end is at most $`1`. Then there
+is a constant $`C \ge 0` such that, along every map sending {lean}`D` into the compact target window
+{lean}`Q`, the integrated curvature of $`K_c + \delta_p` is at most $`B_0 + B_1 + B_{\infty} + C`
+for every $`p \in A` and every $`c \in [0, 1]`, where $`|H_q| \le B_q`. -/
 theorem IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))

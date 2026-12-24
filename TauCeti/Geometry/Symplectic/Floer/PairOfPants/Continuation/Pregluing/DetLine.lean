@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line along a pair of pants glued to a continuation cylinder
 
-Pair-of-pants products for two choices of end Hamiltonians are compared through the family of
-pairs of pants with continuation necks (`TauCeti.Floer.pairOfPantsContinuationPerturbation`). As
-the neck on the end `q` moves out to `2R`, `R → ∞`, its members break into a pair of pants `u`,
-whose end `q` carries the Hamiltonian `G_q`, and a continuation cylinder `v` from `G_q` to `H_q`,
-both converging to the same orbit `x`. Counting the moduli spaces of this family with signs needs
-the orientation of the glued solutions near the broken configuration `(u, v)` to be the product of
-the orientations of the pieces, through an isomorphism of determinant lines
+Pair-of-pants products for two choices of end Hamiltonians are compared through the family of pairs
+of pants with continuation necks ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`). As the
+neck on the end $`q` moves out to $`2R`, $`R \to \infty`, its members break into a pair of pants
+$`u`, whose end $`q` carries the Hamiltonian $`G_q`, and a continuation cylinder $`v` from $`G_q` to
+$`H_q`, both converging to the same orbit $`x`. Counting the moduli spaces of this family with signs
+needs the orientation of the glued solutions near the broken configuration $`(u, v)` to be the
+product of the orientations of the pieces, through an isomorphism of determinant lines
 
-`det D_u ⊗ det D_v ≃ det D_{w_R}`
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}`
 
-for the realizations `D_u : W^{1,2}_0(S, V) → L²(S, V)` (for the cylindrical weight),
-`D_v : W^{1,2}(ℝ × S¹, V) → L²` and `D_{w_R}` along the pre-glued pair of pants
-`w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`), for the datum with its neck on `q` at
-`2R`.
+for the realizations $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` (for the cylindrical weight),
+$`D_v : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2` and $`D_{w_R}` along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), for the datum
+with its neck on $`q` at $`2R`.
 
-The isomorphism is the gluing isomorphism of a cylinder into the end `q`, for any stabilizers
-(`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`), and for regular pieces
-(`TauCeti.SymplecticForm.preglueEndDetLineEquiv`); both are stated for any cylinder Hamiltonian
-`H_{(s, t)}`, here the continuation homotopy from `G_q` to `H_q`, and for any glued map, here
-`w_R`. Read through the kernels, it is the exterior product transported along the gluing of the
-kernels, with no sign (`TauCeti.SymplecticForm.detLineEquivOfSurjective_preglueEndDetLineEquiv`).
-This file proves, in the namespace `TauCeti.SymplecticForm`, that for regular pieces the glued
-orientation is well defined for long necks: for every bound `C₁` and every large `R`, the
-isomorphisms built from two right inverses of `D_{w_R}` of norm at most `C₁` differ by a positive
-factor (`eventually_forall_exists_pos_preglueEndDetLineEquiv_continuationNecks_apply_eq_smul`).
+The isomorphism is the gluing isomorphism of a cylinder into the end $`q`, for any stabilizers
+({name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`), and for regular pieces
+({name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`); both are stated for any cylinder
+Hamiltonian $`H_{(s, t)}`, here the continuation homotopy from $`G_q` to $`H_q`, and for any glued
+map, here $`w_R`. Read through the kernels, it is the exterior product transported along the gluing
+of the kernels, with no sign
+({name}`TauCeti.SymplecticForm.detLineEquivOfSurjective_preglueEndDetLineEquiv`). This file proves,
+in the namespace {name}`TauCeti.SymplecticForm`, that for regular pieces the glued orientation is
+well defined for long necks: for every bound $`C_1` and every large $`R`, the isomorphisms built
+from two right inverses of $`D_{w_R}` of norm at most $`C_1` differ by a positive factor
+({forward (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_continuationNecks_apply_eq_smul)}`eventually_forall_exists_pos_preglueEndDetLineEquiv_continuationNecks_apply_eq_smul`).
 This is the statement for glued coefficient fields
-(`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued`), whose hypotheses
-the coefficient fields of `D_u`, of `D_v` read in the end chart and of `D_{w_R}` satisfy by
-`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`. With the
-same coefficient fields, `eventually_forall_endGluingKerMap_bijective_of_glued` and
-`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued` give the
-glued orientation of pieces that are not regular, through finite-dimensional stabilizers.
+({name (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued)}`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued`),
+whose hypotheses the coefficient fields of $`D_u`, of $`D_v` read in the end chart and of $`D_{w_R}`
+satisfy by
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`.
+With the same coefficient fields,
+{name (full := TauCeti.SymplecticForm.eventually_forall_endGluingKerMap_bijective_of_glued)}`eventually_forall_endGluingKerMap_bijective_of_glued`
+and
+{name (full := TauCeti.SymplecticForm.eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued)}`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued`
+give the glued orientation of pieces that are not regular, through finite-dimensional stabilizers.
 
 ## References
 
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of the pair of pants and the
   compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing and determinant line bundles).
 -/
 
@@ -66,20 +73,21 @@ open Floer ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **For long necks the glued orientation along a pair of pants glued to a continuation cylinder
-does not depend on the right inverse.** Let `u` be a pair of pants whose end `q` carries the
-Hamiltonian `G_q` and `v` a continuation cylinder from `G_q` to `H_q`, both converging to the orbit
-`x`, and let `D_u` and `D_v` have bounded right inverses `Q_u` and `Q_v`, as for regular pieces.
-Fix a bound `C₁`. For every large gluing parameter `R` and any two right inverses `Q` and `Q'` of
-norm at most `C₁` of the linearized operator `D_{w_R}` of the datum with its neck on `q` at `2R`
-along `w_R = preglueEnd q x u v R`, the gluing isomorphisms `det D_u ⊗ det D_v ≃ det D_{w_R}`
-built from `Q` and from `Q'` (`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) differ by a positive
-factor, so they carry an orientation of `det D_u ⊗ det D_v` to the same orientation of
-`det D_{w_R}`. Here `h` and `h'` are the bijectivity of the kernel gluing maps along `Q` and `Q'`;
-it holds for every large `R` and every such right inverse
-(`eventually_forall_projKerOfRightInverse_endPreglue_bijective_continuationNecks_preglueEnd`), and
-such right inverses exist for a suitable `C₁` and every large `R`
-(`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`). -/
+/-- *For long necks the glued orientation along a pair of pants glued to a continuation cylinder
+does not depend on the right inverse.* Let {lean}`u` be a pair of pants whose end {lean}`q` carries
+the Hamiltonian $`G_q` and {lean}`v` a continuation cylinder from $`G_q` to $`H_q`, both converging
+to the orbit {lean}`x`, and let $`D_u` and $`D_v` have bounded right inverses $`Q_u` and $`Q_v`, as
+for regular pieces. Fix a bound {lean}`C₁`. For every large gluing parameter $`R` and any two right
+inverses $`Q` and $`Q'` of norm at most {lean}`C₁` of the linearized operator $`D_{w_R}` of the
+datum with its neck on {lean}`q` at $`2R` along $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`,
+the gluing isomorphisms $`\det D_u \otimes \det D_v \simeq \det D_{w_R}` built from $`Q` and from
+$`Q'` ({name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) differ by a positive factor, so they
+carry an orientation of $`\det D_u \otimes \det D_v` to the same orientation of $`\det D_{w_R}`.
+Here $`h` and $`h'` are the bijectivity of the kernel gluing maps along $`Q` and $`Q'`; it holds for
+every large $`R` and every such right inverse
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Kernel")}`TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_continuationNecks_preglueEnd`),
+and such right inverses exist for a suitable {lean}`C₁` and every large $`R`
+({name}`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`). -/
 theorem eventually_forall_exists_pos_preglueEndDetLineEquiv_continuationNecks_apply_eq_smul
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))

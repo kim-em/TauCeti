@@ -7,55 +7,61 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.Levels
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LimitOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of the capping family converge to a broken configuration
 
 The pair-of-pants product is unital on the right because of the capping family: plumbing the
-negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` on the capped plane
-`S₀ = ℂ ∖ {0}`, a cylinder with the input end at `0` and the output end at `∞`. This file assembles
-the broken limit of solutions of this family over a compact window of neck lengths, in a closed
-manifold `M`: along one subsequence the solutions converge, off finitely many bubbling points of
-`S₀`, to a solution `v` of the limit datum, and along each of the two ends to a chain of Floer
-cylinders of the end data, which starts at the end orbit of `v` and ends at the common asymptotic
-orbit of the solutions at that end.
+negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L`, given by {name}`TauCeti.Floer.plumbedPerturbation` applied
+to {name}`Pi.single` at $`\infty` of $`H_1`, to $`H`, to $`1` and to $`L`, on the capped plane
+$`S_0 = \mathbb{C} \setminus \{0\}`, a cylinder with the input end at $`0` and the output end at
+$`\infty`. This file assembles the broken limit of solutions of this family over a compact window of
+neck lengths, in a closed manifold $`M`: along one subsequence the solutions converge, off finitely
+many bubbling points of $`S_0`, to a solution $`v` of the limit datum, and along each of the two
+ends to a chain of Floer cylinders of the end data, which starts at the end orbit of $`v` and ends
+at the common asymptotic orbit of the solutions at that end.
 
-* `exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_capping`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: the broken limit. It combines the compactness
-  theorem of the family with the convergence of its limit along each whole end
-  (`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_capping_ne_zero`) and the
-  chains of levels along both ends
-  (`exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart_capping`). The chains hold
-  along every further subsequence of their own extraction, so they hold along the subsequence on
-  which the solutions converge on `S₀`. The first orbit of a chain is the end orbit of every limit
-  of the solutions along the end, and `v` is such a limit
-  (`tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq`).
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_capping)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_capping`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the broken limit. It combines the
+  compactness theorem of the family with the convergence of its limit along each whole end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_capping_ne_zero)}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_capping_ne_zero`)
+  and the chains of levels along both ends
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart_capping)}`exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart_capping`).
+  The chains hold along every further subsequence of their own extraction, so they hold along the
+  subsequence on which the solutions converge on $`S_0`. The first orbit of a chain is the end orbit
+  of every limit of the solutions along the end, and $`v` is such a limit
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq)}`tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq`).
 
-The solutions are taken with fixed asymptotic orbits `x_q` of `H_q` at the two ends `q ≠ 1`, read
-in the end charts `φ_q`, and with change of capped action at most `A`. This bounds their energy over
-`S₀` by `A + B_1 + (B_0 + B_1 + B_∞)` for bounds `|H_r| ≤ B_r`
-(`integrableOn_and_setIntegral_floerEnergyDensity_capping_le`), the energy budget of the levels.
-In the positive end chart `φ'_q` of `q`, in which `s → ∞` along both ends, the end Hamiltonian is
-`H'_q(t) = ±H_q(±t)` (`TauCeti.Floer.positiveEndHamiltonian`) and the asymptotic orbit is
-`t ↦ x_q(±t)`, with the sign of the end: the orbit itself at the input end at `0`, and the orbit run
-backwards at the output end at `∞`. In the end coordinates of `0`, in which the capped action is
-measured, the output end is the translate by `log 4 / (2π)` of the end coordinates of `∞`
-(`TauCeti.Floer.endChart_zero_eq_inf_add`).
+The solutions are taken with fixed asymptotic orbits $`x_q` of $`H_q` at the two ends $`q \ne 1`,
+read in the end charts $`\varphi_q`, and with change of capped action at most $`A`. This bounds
+their energy over $`S_0` by $`A + B_1 + (B_0 + B_1 + B_{\infty})` for bounds $`|H_r| \le B_r`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_capping_le)}`integrableOn_and_setIntegral_floerEnergyDensity_capping_le`),
+the energy budget of the levels. In the positive end chart $`\varphi'_q` of $`q`, in which
+$`s \to \infty` along both ends, the end Hamiltonian is $`H'_q(t) = \pm H_q(\pm t)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`) and the asymptotic orbit is $`t \mapsto x_q(\pm t)`,
+with the sign of the end: the orbit itself at the input end at $`0`, and the orbit run backwards at
+the output end at $`\infty`. In the end coordinates of $`0`, in which the capped action is measured,
+the output end is the translate by $`\log 4 / (2\pi)` of the end coordinates of $`\infty`
+({name}`TauCeti.Floer.endChart_zero_eq_inf_add`).
 
-The bubble trees at the bubbling points of `S₀` and of the levels, the energy carried by the necks
-between `v` and its levels, and the long-neck end `L → ∞` of the family are not treated here.
+The bubble trees at the bubbling points of $`S_0` and of the levels, the energy carried by the necks
+between $`v` and its levels, and the long-neck end $`L \to \infty` of the family are not treated
+here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants up to breaking at
   the ends.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -75,41 +81,46 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {Hb : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : Puncture → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ}
 
-/-- **Solutions of the capping family converge to a broken configuration.** Let `ω` be a
-nondegenerate two-form on a closed smooth manifold `M`, and let `K_L` be the datum obtained by
-plumbing the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants
-with Hamiltonians `Hb`, along a neck of length `L`, on the capped plane `S₀ = ℂ ∖ {0}` (in real
-coordinates). Suppose the hypotheses of the compactness theorem of the capping family with its end
-orbits, `exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_capping_ne_zero`: the
-Hamiltonians `Hb r` are `C⁴`, of period one and bounded by `Bb r`, the structures `J_L(z, x)` are
-`C³` in the charts of `M` jointly in `(L, z)` on an open `W ⊇ C × S₀` for a compact window
-`C ⊆ (4, ∞)` of neck lengths, tamed by `ω` and uniformly tame with respect to `e` over compact parts
-of `S₀`, and equal beyond the height `T₀` of every end `q` to end structures `J_q(t)` in the end
-chart `φ_q`, and every one-periodic orbit of `Hb 0` and of `Hb ∞` is nondegenerate. Suppose also
-that every one-periodic orbit of the end Hamiltonians `H'_q` of the positive end charts of these
-two ends is nondegenerate. Let `e : M → F` be an injective `C¹` map with injective differential
-into a finite-dimensional normed space. Then there are a threshold `δ > 0` and constants
-`δ_q > 0`, `ℓ_q > 0` and `κ_q > 0` for the ends with the following property.
+/-- *Solutions of the capping family converge to a broken configuration.* Let {lean}`ω` be a
+nondegenerate two-form on a closed smooth manifold {lean}`M`, and let $`K_L` be the datum obtained
+by plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the input end at $`1`
+of the pair of pants with Hamiltonians {lean}`Hb`, along a neck of length $`L`, on the capped plane
+$`S_0 = \mathbb{C} \setminus \{0\}` (in real coordinates). Suppose the hypotheses of the compactness
+theorem of the capping family with its end orbits,
+{name}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_capping_ne_zero`: the
+Hamiltonians $`\operatorname{Hb}(r)` are $`C^4`, of period one and bounded by
+$`\operatorname{Bb}(r)`, the structures $`J_L(z, x)` are $`C^3` in the charts of {lean}`M` jointly
+in $`(L, z)` on an open $`W \supseteq C \times S_0` for a compact window $`C \subseteq (4, \infty)`
+of neck lengths, tamed by {lean}`ω` and uniformly tame with respect to {lean}`e` over compact parts
+of $`S_0`, and equal beyond the height {lean}`T₀` of every end $`q` to end structures $`J_q(t)` in
+the end chart $`\varphi_q`, and every one-periodic orbit of $`\operatorname{Hb}(0)` and of
+$`\operatorname{Hb}(\infty)` is nondegenerate. Suppose also that every one-periodic orbit of the end
+Hamiltonians $`H'_q` of the positive end charts of these two ends is nondegenerate. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space. Then there are a threshold $`\delta > 0` and constants $`\delta_q > 0`,
+$`\mathcal{l}_q > 0` and $`\kappa_q > 0` for the ends with the following property.
 
-Let `uₖ` be smooth solutions of the capping family on `S₀` for neck lengths `Lₖ ∈ C`, whose loops
-`t ↦ uₖ(φ_q(±s, t))` converge as `s → ∞` to a one-periodic orbit `x_q` of `Hb q`, the same for all
-`k`, at each end `q ≠ 1`, with integrable area density in the end coordinates of `0` and change of
-capped action at most `A`. Write `E = A + Bb 1 + ∑ r, Bb r`. Then along a subsequence `φ`:
+Let $`u_k` be smooth solutions of the capping family on $`S_0` for neck lengths $`L_k \in C`, whose
+loops $`t \mapsto u_k(\varphi_q(\pm s, t))` converge as $`s \to \infty` to a one-periodic orbit
+$`x_q` of $`\operatorname{Hb}(q)`, the same for all $`k`, at each end $`q \ne 1`, with integrable
+area density in the end coordinates of $`0` and change of capped action at most $`A`. Write
+$`E = A + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`. Then along a subsequence $`\varphi`:
 
-* the neck lengths converge to some `L₀ ∈ C`, and the solutions converge, off a finite set
-  `Z ⊆ S₀`, to a solution `v` of the limit datum `K_{L₀}`, with every property of the compactness
-  theorem of the family: bubbling masses `m z ≥ δ` at the points of `Z`, `C¹` convergence off
-  `Z`, and energy of `v` plus the masses at most `E`;
-* along every end `q ≠ 1` there are heights `σ i n`, `i < N`, above `max T₀ 2 + 1`, escaping along
-  the end and drifting apart, at which the energy of `u_(φ n) ∘ φ'_q` concentrates, with the window
-  conditions of `exists_pos_forall_exists_strictMono_levels_positiveEndChart_capping` for the
-  constants `δ_q` and `ℓ_q`, and levels `w i`, Floer cylinders of `H'_q(t) dt` and `J_q(±t)` of
-  energy at most `E` off finite sets `Z i` with `#(Z i) * κ_q ≤ E`, to which the ends translated by
-  the heights converge;
-* the levels run between orbits `γ 0, …, γ N` of `H'_q`, where `γ N` is the asymptotic orbit
-  `t ↦ x_q(±t)` of the solutions read in `φ'_q`, and the chain starts at the end orbit of the
-  limit: the loops `t ↦ v(φ'_q(s, t))` converge to `γ 0` as `s → ∞`, pointwise in `M` and
-  uniformly after applying `e`. -/
+* the neck lengths converge to some $`L_0 \in C`, and the solutions converge, off a finite set
+  $`Z \subseteq S_0`, to a solution $`v` of the limit datum $`K_{L_0}`, with every property of the
+  compactness theorem of the family: bubbling masses $`m z \ge \delta` at the points of $`Z`, $`C^1`
+  convergence off $`Z`, and energy of $`v` plus the masses at most {lean}`E`;
+* along every end $`q \ne 1` there are heights $`\sigma i n`, $`i < N`, above {lean}`max T₀ 2 + 1`,
+  escaping along the end and drifting apart, at which the energy of
+  $`u_{\varphi n} \circ \varphi'_q` concentrates, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_levels_positiveEndChart_capping` for the constants
+  $`\delta_q` and $`\mathcal{l}_q`, and levels $`w(i)`, Floer cylinders of $`H'_q(t) dt` and
+  $`J_q(\pm t)` of energy at most {lean}`E` off finite sets $`Z(i)` with
+  $`\#(Z(i)) \cdot \kappa_q \le E`, to which the ends translated by the heights converge;
+* the levels run between orbits $`\gamma 0, \ldots, \gamma N` of $`H'_q`, where $`\gamma N` is the
+  asymptotic orbit $`t \mapsto x_q(\pm t)` of the solutions read in $`\varphi'_q`, and the chain
+  starts at the end orbit of the limit: the loops $`t \mapsto v(\varphi'_q(s, t))` converge to
+  $`\gamma 0` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_capping
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (Hb r)))

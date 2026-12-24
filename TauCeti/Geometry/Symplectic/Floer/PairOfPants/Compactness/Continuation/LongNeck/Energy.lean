@@ -11,66 +11,75 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Shift
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the limits at the long-neck end of the pair-of-pants continuation family
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data and a continuation
-cylinder on each end. In a closed manifold `M`, smooth solutions of bounded topological energy
-converge in `C¹` off finitely many bubbling points, on a window `Ω` of the truncation `S_T` of the
-pair of pants to a Floer solution `v` of the pair-of-pants data of `G`, and, read through the
-translations `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (L_k q - c)` which move
-the neck of `q` to a fixed position `c`, on a window `Ω'_q` of each neck to a Floer solution `v'_q`
-of the data with every neck at `c`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Regularity`).
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+applied to $`h_0`, $`J_1`, $`J_2`, $`hJ_1`, $`hJ_2` and $`L`. As every $`L_q \to \infty` the surface
+breaks into the pair of pants with the inner data and a continuation cylinder on each end. In a
+closed manifold $`M`, smooth solutions of bounded topological energy converge in $`C^1` off finitely
+many bubbling points, on a window $`\Omega` of the truncation $`S_T` of the pair of pants to a Floer
+solution $`v` of the pair-of-pants data of $`G`, and, read through the translations $`\chi_{q,k}` =
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to $`q` and $`L_k q - c` which move
+the neck of $`q` to a fixed position $`c`, on a window $`\Omega'_q` of each neck to a Floer solution
+$`v'_q` of the data with every neck at $`c`
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck`,
+in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Regularity`).
 
 This file proves that no energy is created at the long-neck end: along a further subsequence, the
 four limits have finite energy, every bubbling point of each piece carries a mass at least the
-bubbling threshold `δ`, and the energies of the four limits off their bubbling points and all the
-masses together are at most `A + ∑ q, (B_q + Δ_q)`, the bound that the energy identity of the
-family gives every solution of topological energy at most `A`
-(`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`, in the
-namespace `TauCeti.SmoothTwoForm.Compatible`). Finite energy is the hypothesis under which the
-punctures of the limits and their convergence to orbits along the ends are analysed, and the joint
-bound is the energy bookkeeping of the broken configuration.
+bubbling threshold $`\delta`, and the energies of the four limits off their bubbling points and all
+the masses together are at most $`A + \sum_q (B_q + \Delta_q)`, the bound that the energy identity
+of the family gives every solution of topological energy at most $`A`
+({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck)}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`). Finite energy is the hypothesis under
+which the punctures of the limits and their convergence to orbits along the ends are analysed, and
+the joint bound is the energy bookkeeping of the broken configuration.
 
 The joint bound needs the four windows to be disjoint in the domain of each solution
-(`setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation`). For
-`T < L_k q - c + 2` they are: a point of `Ω'_q` has signed longitudinal coordinate at least `2` on
-the end `q`, so `χ_{q,k}` moves it to signed longitudinal coordinate at least `L_k q - c + 2 > T`
-on it, outside `S_T`, and to nonpositive signed longitudinal coordinate on every other end
-(`TauCeti.ThricePuncturedSphere.pairwise_disjoint_elim_image_realChart_endShift`). The energy of
-`uₖ ∘ χ_{q,k}` over `Ω'_q` is the energy of `uₖ` over `χ_{q,k}(Ω'_q)`
-(`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endShift_pantsContinuation`), and the
-energy accounting for finitely many sequences of densities with a joint bound
-(`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`)
-applies, in its `_of_concentration` form giving masses at least `δ` at the bubbling points.
+({forward (full := TauCeti.SmoothTwoForm.Compatible.setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation)}`setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation`).
+For $`T < L_k q - c + 2` they are: a point of $`\Omega'_q` has signed longitudinal coordinate at
+least $`2` on the end $`q`, so $`\chi_{q,k}` moves it to signed longitudinal coordinate at least
+$`L_k q - c + 2 > T` on it, outside $`S_T`, and to nonpositive signed longitudinal coordinate on
+every other end
+({name}`TauCeti.ThricePuncturedSphere.pairwise_disjoint_elim_image_realChart_endShift`). The energy
+of $`u_k \circ \chi_{q,k}` over $`\Omega'_q` is the energy of $`u_k` over $`\chi_{q,k}(\Omega'_q)`
+({name}`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endShift_pantsContinuation`), and
+the energy accounting for finitely many sequences of densities with a joint bound
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`)
+applies, in its form
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration`)
+giving masses at least $`\delta` at the bubbling points.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.Compatible`:
+In the namespace {name}`TauCeti.SmoothTwoForm.Compatible`:
 
-* `setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation`: for one
-  solution, the energies of the pair-of-pants window and of the three translated neck windows add
-  up to at most `A + ∑ q, (B_q + Δ_q)`.
-* `exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`: the limits at
-  the long-neck end have finite energy, with masses at the bubbling points, and no energy is created
-  by the four pieces together.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation)}`setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation`:
+  for one solution, the energies of the pair-of-pants window and of the three translated neck
+  windows add up to at most $`A + \sum_q (B_q + \Delta_q)`.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck)}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`:
+  the limits at the long-neck end have finite energy, with masses at the bubbling points, and no
+  energy is created by the four pieces together.
 
 The parts of the ends between the truncation and the translated windows, where Floer cylinders of
 the inner Hamiltonians break off, and the bubbles at the bubbling points are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points and Theorem 4.6.1, the convergence of the energy densities)
   and Section 10.9 (gluing and the limits of glued domains).
 -/
@@ -94,16 +103,18 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The pieces of a solution at the long-neck end carry at most its energy.** Let `u` solve the
-Floer equation of the continuation family for neck positions `L` with `T ≤ L q`, `c ≤ L q` and
-`T < L q - c + 2` on every end, under the hypotheses of
-`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, with topological energy at
-most `A`. Let `Ω ⊆ S_T` be measurable, and for each end `q` let `Ω'_q` be measurable, made of points
-whose signed longitudinal coordinate on `q` is at least `2`. Then the energy of `u` over `Ω` for
-the pair-of-pants perturbation of `G` and the energies over `Ω'_q` of the maps `u ∘ χ_q`, for the
-translations `χ_q = TauCeti.ThricePuncturedSphere.Puncture.endShift q (L q - c)`, for the datum
-with every neck at `c`, are together at most `A + ∑ q, (B_q + Δ_q)`. The windows `Ω` and
-`χ_q(Ω'_q)` are disjoint: `χ_q(Ω'_q)` lies on the part `±s ≥ L q - c + 2` of the end `q`. -/
+/-- *The pieces of a solution at the long-neck end carry at most its energy.* Let {lean}`u` solve
+the Floer equation of the continuation family for neck positions {lean}`L` with $`T \le L q`,
+$`c \le L q` and $`T < L q - c + 2` on every end, under the hypotheses of
+{name}`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, with topological
+energy at most {lean}`A`. Let $`\Omega \subseteq S_T` be measurable, and for each end $`q` let
+$`\Omega'_q` be measurable, made of points whose signed longitudinal coordinate on $`q` is at least
+$`2`. Then the energy of {lean}`u` over {lean}`Ω` for the pair-of-pants perturbation of {lean}`G`
+and the energies over $`\Omega'_q` of the maps $`u \circ \chi_q`, for the translations $`\chi_q` =
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to $`q` and $`L q - c`, for the
+datum with every neck at {lean}`c`, are together at most $`A + \sum_q (B_q + \Delta_q)`. The windows
+{lean}`Ω` and $`\chi_q(\Omega'_q)` are disjoint: $`\chi_q(\Omega'_q)` lies on the part
+$`\pm s \ge L q - c + 2` of the end $`q`. -/
 theorem setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pantsContinuation
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -191,13 +202,13 @@ theorem setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le_pant
       hGs hHs hGB hHB hΔ hu hx harea hfl htop (iUnion_subset hUS))
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- On one solution of the continuation family for neck positions `L` with `T ≤ L q` and
-`c ≤ L q`, the energy densities of the pieces at the long-neck end are nonnegative and integrable:
-on a measurable window `Ω ⊆ S_T` the energy density for the pair-of-pants perturbation of `G`, and
-on a part `Ω'_q` of a compact window `D_q` of points of signed longitudinal coordinate at least `2`
-on the end `q`, the energy density of `u ∘ χ_q`, for the translation
-`χ_q = TauCeti.ThricePuncturedSphere.Puncture.endShift q (L q - c)`, for the datum with every neck
-at `c`. -/
+/-- On one solution of the continuation family for neck positions {lean}`L` with $`T \le L q` and
+$`c \le L q`, the energy densities of the pieces at the long-neck end are nonnegative and
+integrable: on a measurable window $`\Omega \subseteq S_T` the energy density for the pair-of-pants
+perturbation of {lean}`G`, and on a part $`\Omega'_q` of a compact window $`D_q` of points of signed
+longitudinal coordinate at least $`2` on the end $`q`, the energy density of $`u \circ \chi_q`, for
+the translation $`\chi_q` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to $`q`
+and $`L q - c`, for the datum with every neck at {lean}`c`. -/
 private theorem nonneg_and_integrableOn_floerEnergyDensity_pantsContinuation_pieces
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -304,35 +315,38 @@ variable
 include h₀ J₁ J₂ hJ₁ hJ₂ hJ₁p hJ₂p hJ₁s hJ₂s hG hH hGs hHs hGB hHB hΔ T c hD₀ hD₀T hD hDq he he_inj
   hκ hJcT hLsT hLtT hJc hLs hLt
 
-/-- **No energy is created at the long-neck end of the pair-of-pants continuation family.** Under
-the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck`, with a
-compact window `D₀` of the truncation `S_T` of the pair of pants and, for a position `c` of the
-necks, compact windows `D_q` of points whose signed longitudinal coordinate on the end `q` is at
-least `2`, there is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions
-of the continuation family for neck positions `Lₖ` with `T ≤ Lₖ q`, `c ≤ Lₖ q` and
-`T < Lₖ q - c + 2` on every end, with topological energy at most `A`. Let `Ω ⊆ D₀` and
-`Ω'_q ⊆ D_q` be open. Then along a single subsequence `φ`:
+/-- *No energy is created at the long-neck end of the pair-of-pants continuation family.* Under the
+hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck`,
+with a compact window {lean}`D₀` of the truncation $`S_T` of the pair of pants and, for a position
+{lean}`c` of the necks, compact windows $`D_q` of points whose signed longitudinal coordinate on the
+end $`q` is at least $`2`, there is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be smooth solutions of the continuation family for neck positions $`L_k` with $`T \le L_k q`,
+$`c \le L_k q` and $`T < L_k q - c + 2` on every end, with topological energy at most $`A`. Let
+$`\Omega \subseteq D_0` and $`\Omega'_q \subseteq D_q` be open. Then along a single subsequence
+$`\varphi`:
 
-* the maps `u_{φ n}` converge in `C¹` on `Ω` off a finite set `Z` to a map `v`, which solves there
-  the Floer equation of the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation G` of
-  the inner Hamiltonians, for the pair-of-pants structure of `J₁`; every disc about a point of `Z`
-  eventually carries energy at least `δ`, the energy density of `v` is integrable on `Ω \ Z`, and
-  every `z ∈ Z` carries a mass `m z ≥ δ`: for small `ε > 0` the energy of `u_{φ n}` over `B_ε(z)`
-  converges to `m z` plus the energy of `v` over the punctured disc;
-* for each end `q`, the translated maps `u_{φ n} ∘ χ_{q, φ n}`, for the translations
-  `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Lₖ q - c)`, converge in `C¹` on
-  `Ω'_q` off a finite set `Z'_q` to a map `v'_q`, which solves there the Floer equation of the datum
-  with every neck at `c`, for the structure of the family with every neck at `c`; with
-  concentration of energy `δ` at the points of `Z'_q`, energy density of `v'_q` integrable on
-  `Ω'_q \ Z'_q`, and masses `m'_q z ≥ δ` at the points of `Z'_q` in the same sense;
-* the energies of `v` off `Z` and of the `v'_q` off `Z'_q`, together with all the masses, are at
-  most `A + ∑ q, (B_q + Δ_q)`.
+* the maps $`u_{\varphi n}` converge in $`C^1` on $`\Omega` off a finite set $`Z` to a map $`v`,
+  which solves there the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
+  structure of {lean}`J₁`; every disc about a point of $`Z` eventually carries energy at least
+  $`\delta`, the energy density of $`v` is integrable on $`\Omega \setminus Z`, and every $`z \in Z`
+  carries a mass $`m z \ge \delta`: for small $`\varepsilon > 0` the energy of $`u_{\varphi n}` over
+  $`B_{\varepsilon}(z)` converges to $`m z` plus the energy of $`v` over the punctured disc;
+* for each end $`q`, the translated maps $`u_{\varphi n} \circ \chi_{q, \varphi n}`, for the
+  translations $`\chi_{q,k}` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to
+  $`q` and $`L_k q - c`, converge in $`C^1` on $`\Omega'_q` off a finite set $`Z'_q` to a map
+  $`v'_q`, which solves there the Floer equation of the datum with every neck at {lean}`c`, for the
+  structure of the family with every neck at {lean}`c`; with concentration of energy $`\delta` at
+  the points of $`Z'_q`, energy density of $`v'_q` integrable on $`\Omega'_q \setminus Z'_q`, and
+  masses $`m'_q z \ge \delta` at the points of $`Z'_q` in the same sense;
+* the energies of $`v` off $`Z` and of the $`v'_q` off $`Z'_q`, together with all the masses, are at
+  most $`A + \sum_q (B_q + \Delta_q)`.
 
-Convergence in `C¹` means: locally uniformly after applying `e`, pointwise in `M`, and with the
-derivatives of the coordinate expressions in the chart at every `α ∈ M` converging locally
-uniformly where the limit lies in the source of the chart. In particular `#Z * δ` and every
-`#Z'_q * δ` are at most `A + ∑ q, (B_q + Δ_q)`. -/
+Convergence in $`C^1` means: locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and
+with the derivatives of the coordinate expressions in the chart at every $`\alpha \in M` converging
+locally uniformly where the limit lies in the source of the chart. In particular $`\#Z \cdot \delta`
+and every $`\#Z'_q \cdot \delta` are at most $`A + \sum_q (B_q + \Delta_q)`. -/
 theorem exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck :
     ∃ δ > 0, ∀ ⦃Ω : Set (ℝ × ℝ)⦄ ⦃Ω' : Puncture → Set (ℝ × ℝ)⦄ ⦃L : ℕ → Puncture → ℝ⦄
       ⦃u : ℕ → ℝ × ℝ → M⦄ ⦃x : ℕ → Puncture → ℝ → M⦄ ⦃A : ℝ⦄, IsOpen Ω → Ω ⊆ D₀ →

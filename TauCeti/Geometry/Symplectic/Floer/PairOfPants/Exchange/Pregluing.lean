@@ -10,56 +10,61 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-gluing a Floer cylinder at the output end of the input-exchange family
 
-The output end of the input-exchange family `TauCeti.Floer.exchangePerturbation H c` is the output
-end of the pair of pants recentred at `c`, read through `z ↦ c + φ_∞(z)`: it is the end `∞` moved
-by the affine map `w ↦ c + w`, so a Floer cylinder breaking off it can be pre-glued there
-(`TauCeti.Floer.preglueAffineEnd`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine`).
+The output end of the input-exchange family {forward_lean}`TauCeti.Floer.exchangePerturbation H c`
+is the output end of the pair of pants recentred at $`c`, read through
+$`z \mapsto c + \varphi_{\infty}(z)`: it is the end $`\infty` moved by the affine map
+$`w \mapsto c + w`, so a Floer cylinder breaking off it can be pre-glued there
+({name}`TauCeti.Floer.preglueAffineEnd`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine`).
 
-* **The pre-gluing error is exponentially small.** For `0 ≤ c ≤ 1` the moved datum is
-  `H_∞(t) dt` far out on the output end, so when a solution `u` of the Floer equation of the family
-  converges to an orbit `x` in `C¹` at an exponential rate in the recentred chart
-  `ζ ↦ φ'_∞(ζ) + (c, 0)`, the Floer operator of the pre-glued map in that chart is at most
-  `C' e^{-κR}` for large `R`
-  (`TauCeti.SymplecticForm.`
-  `exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_exchange`).
-* **The far-end estimate of the formal adjoint.** If moreover the formal adjoint of the
-  linearized operator along `v` satisfies an injectivity estimate with constant `Cv`, then for
-  every large `R` the formal adjoint `D^*_{w_R}` along the pre-glued map `w_R` satisfies the
-  injectivity estimate with constant `64 π² Cv` and weight `|z - c|²` on covector fields supported
-  in the part `s > R / 2` of the recentred output end
-  (`TauCeti.SymplecticForm.`
-  `eventually_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd`).
+* *The pre-gluing error is exponentially small.* For $`0 \le c \le 1` the moved datum is
+  $`H_{\infty}(t) dt` far out on the output end, so when a solution $`u` of the Floer equation of
+  the family converges to an orbit $`x` in $`C^1` at an exponential rate in the recentred chart
+  $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, the Floer operator of the pre-glued map in
+  that chart is at most $`C' e^{-\kappa R}` for large $`R` (in the namespace
+  {name}`TauCeti.SymplecticForm`:
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_exchange)}`exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_exchange`).
+* *The far-end estimate of the formal adjoint.* If moreover the formal adjoint of the linearized
+  operator along $`v` satisfies an injectivity estimate with constant $`Cv`, then for every large
+  $`R` the formal adjoint $`D^*_{w_R}` along the pre-glued map $`w_R` satisfies the injectivity
+  estimate with constant $`64 \pi^2 Cv` and weight $`|z - c|^2` on covector fields supported in the
+  part $`s > R / 2` of the recentred output end (in the namespace {name}`TauCeti.SymplecticForm`:
+  {forward (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd`).
   This is the case of the recentred output end of the estimate at a moved end, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Adjoint`.
-* **The pre-glued map is `u` below the neck.** Near every point below the height `R - 1` of the
-  output end recentred at `c`, including the recentred centre, the pre-glued map is `u`
-  (`TauCeti.Floer.preglueAffineEnd_eventuallyEq_of_fst_positiveEndCoord_sub_lt`).
-* **The ends of the pre-glued map.** For `0 ≤ c ≤ 1` and `R > 2` it is `u` near every point beyond
-  the height `0` of an input end (`TauCeti.Floer.preglueAffineEnd_eventuallyEq_of_ne_inf`), and
-  beyond the height `R + 1` of the recentred output end it is the translate `v(s - 2R, t)`
-  (`TauCeti.Floer.preglueAffineEnd_positiveEndChart_inf_add_of_add_one_le`). So its loops and slice
-  defects on the input ends are those of `u`, and on the recentred output end those of `v` at
-  `s - 2R` (`TauCeti.Floer.tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_of_ne_inf`,
-  `TauCeti.Floer.tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_inf_add` and the
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Adjoint`.
+* *The pre-glued map is $`u` below the neck.* Near every point below the height $`R - 1` of the
+  output end recentred at $`c`, including the recentred centre, the pre-glued map is $`u`
+  ({forward}`TauCeti.Floer.preglueAffineEnd_eventuallyEq_of_fst_positiveEndCoord_sub_lt`).
+* *The ends of the pre-glued map.* For $`0 \le c \le 1` and $`R > 2` it is $`u` near every point
+  beyond the height $`0` of an input end
+  ({forward}`TauCeti.Floer.preglueAffineEnd_eventuallyEq_of_ne_inf`), and beyond the height $`R + 1`
+  of the recentred output end it is the translate $`v(s - 2R, t)`
+  ({forward}`TauCeti.Floer.preglueAffineEnd_positiveEndChart_inf_add_of_add_one_le`). So its loops
+  and slice defects on the input ends are those of $`u`, and on the recentred output end those of
+  $`v` at $`s - 2R`
+  ({forward}`TauCeti.Floer.tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_of_ne_inf`,
+  {forward}`TauCeti.Floer.tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_inf_add` and the
   corresponding statements for slice defects).
-* **The pre-glued map solves the Floer equation far out on every end** of the input-exchange datum
-  (`isComplexLinearMap_perturbedFDeriv_exchangePerturbation_preglueAffineEnd`, in the namespace
-  `TauCeti.SymplecticForm`): on the input ends it is `u` there, and on the recentred output end
-  it is the translate of the Floer cylinder `v`
-  (`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf_add`, in the
-  namespace `TauCeti.SymplecticForm`).
+* *The pre-glued map solves the Floer equation far out on every end* of the input-exchange datum
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_exchangePerturbation_preglueAffineEnd)}`isComplexLinearMap_perturbedFDeriv_exchangePerturbation_preglueAffineEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`): on the input ends it is $`u` there, and on the
+  recentred output end it is the translate of the Floer cylinder $`v`
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf_add)}`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf_add`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the
   family behind the commutativity of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction and its error estimate.
 -/
 
@@ -76,9 +81,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace Floer
 
-/-- **Below the neck, the map pre-glued at the recentred output end is `u`.** For `R ≥ 1` and a
-real `c`, near every point whose longitudinal coordinate on the output end recentred at `c` is below
-`R - 1`, including the recentred centre `c`, the map `preglueAffineEnd c 1 ∞ x u v R` is `u`. -/
+/-- *Below the neck, the map pre-glued at the recentred output end is {lean}`u`.* For $`R \ge 1` and
+a real {lean}`c`, near every point whose longitudinal coordinate on the output end recentred at
+{lean}`c` is below $`R - 1`, including the recentred centre {lean}`c`, the map
+$`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` is {lean}`u`. -/
 theorem preglueAffineEnd_eventuallyEq_of_fst_positiveEndCoord_sub_lt {c : ℝ} {x : ℝ → V}
     {u v : ℝ × ℝ → V} {R : ℝ} (hR : 1 ≤ R) {z : ℝ × ℝ}
     (hz : (positiveEndCoord inf (z - (c, 0))).1 < R - 1) :
@@ -98,10 +104,10 @@ section RecentredOutputEnd
 
 variable {c R : ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V}
 
-/-- **On the input ends the map pre-glued at the recentred output end is `u`.** For `0 ≤ c ≤ 1` and
-`R > 2`, near every point beyond the height `0` of an input end the map
-`preglueAffineEnd c 1 ∞ x u v R` is `u`: such a point lies within `5/2` of the recentred centre `c`,
-far below the neck. -/
+/-- *On the input ends the map pre-glued at the recentred output end is {lean}`u`.* For
+$`0 \le c \le 1` and $`R > 2`, near every point beyond the height $`0` of an input end the map
+$`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` is {lean}`u`: such a point lies within
+$`5/2` of the recentred centre {lean}`c`, far below the neck. -/
 theorem preglueAffineEnd_eventuallyEq_of_ne_inf (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {q : Puncture}
     (hq : q ≠ inf) {z : ℝ × ℝ} (hz : 0 < (positiveEndCoord q z).1) (hR : 2 < R) :
     preglueAffineEnd c 1 inf x u v R =ᶠ[𝓝 z] u := by
@@ -116,19 +122,20 @@ theorem preglueAffineEnd_eventuallyEq_of_ne_inf (hc₀ : 0 ≤ c) (hc₁ : c ≤
   rw [fst_positiveEndCoord, endSign_inf, neg_one_mul]
   linarith [neg_re_endCoord_inf_le zero_le_one h₂]
 
-/-- **Far out on the recentred output end the pre-glued map is the cylinder.** If the loop `x` and
-the map `v` have period one in `t` and `R ≥ 0`, then at the point `φ'_∞(s, t) + (c, 0)` of the
-output end recentred at `c`, with `s ≥ R + 1`, the map `preglueAffineEnd c 1 ∞ x u v R` is
-`v(s - 2R, t)`. -/
+/-- *Far out on the recentred output end the pre-glued map is the cylinder.* If the loop {lean}`x`
+and the map {lean}`v` have period one in {lean}`t` and $`R \ge 0`, then at the point
+$`\varphi'_{\infty}(s, t) + (c, 0)` of the output end recentred at {lean}`c`, with $`s \ge R + 1`,
+the map $`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` is $`v(s - 2R, t)`. -/
 theorem preglueAffineEnd_positiveEndChart_inf_add_of_add_one_le (hx : Periodic x 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 0 ≤ R) {s : ℝ} (hs : R + 1 ≤ s) (t : ℝ) :
     preglueAffineEnd c 1 inf x u v R (positiveEndChart inf (s, t) + (c, 0)) = v (s - 2 * R, t) := by
   rw [← TauCeti.Complex.realChart_ofReal_add_one_mul c]
   exact preglueAffineEnd_realChart_add_mul_positiveEndChart_of_add_one_le one_ne_zero hx hv hR hs t
 
-/-- **The input-end loops of the map pre-glued at the recentred output end.** If the loops of `u`
-in the positive end chart of an input end converge uniformly to `x'`, then so do those of
-`preglueAffineEnd c 1 ∞ x u v R`, for `0 ≤ c ≤ 1` and `R > 2`. -/
+/-- *The input-end loops of the map pre-glued at the recentred output end.* If the loops of
+{lean}`u` in the positive end chart of an input end converge uniformly to {lean}`x'`, then so do
+those of $`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`, for $`0 \le c \le 1` and
+$`R > 2`. -/
 theorem tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_of_ne_inf (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {q : Puncture} (hq : q ≠ inf) {x' : ℝ → V}
     (hux : TendstoUniformlyOn (fun s t ↦ u (positiveEndChart q (s, t))) x' atTop (Icc 0 1))
@@ -140,10 +147,11 @@ theorem tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_of_ne_inf (hc₀ : 
   exact ((preglueAffineEnd_eventuallyEq_of_ne_inf (x := x) (v := v) hc₀ hc₁ hq
     (by rwa [fst_positiveEndCoord_positiveEndChart]) hR).eq_of_nhds).symm
 
-/-- **The output-end loops of the map pre-glued at the recentred output end.** If the loops of
-`v` converge uniformly to `y` as `s → ∞`, with `v` and the loop `x` of period one in `t`, then the
-loops of `preglueAffineEnd c 1 ∞ x u v R` in the recentred output end chart converge uniformly to
-`y`, for `R ≥ 0`. -/
+/-- *The output-end loops of the map pre-glued at the recentred output end.* If the loops of
+{lean}`v` converge uniformly to {lean}`y` as $`s \to \infty`, with {lean}`v` and the loop {lean}`x`
+of period one in $`t`, then the loops of
+$`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` in the recentred output end chart
+converge uniformly to {lean}`y`, for $`R \ge 0`. -/
 theorem tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_inf_add (hx : Periodic x 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {y : ℝ → V}
     (hvy : TendstoUniformlyOn (fun s t ↦ v (s, t)) y atTop (Icc 0 1)) (hR : 0 ≤ R) :
@@ -154,9 +162,10 @@ theorem tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_inf_add (hx : Perio
     tendstoUniformlyOn_preglueAffineEnd_realChart_add_mul_positiveEndChart (c := c) (q := inf)
       (u := u) one_ne_zero hx hv hvy hR
 
-/-- **The input-end slice defects of the map pre-glued at the recentred output end.** If the slice
-defects of `u` read in the positive end chart of an input end tend uniformly to zero, then so do
-those of `preglueAffineEnd c 1 ∞ x u v R`, for `0 ≤ c ≤ 1` and `R > 2`. -/
+/-- *The input-end slice defects of the map pre-glued at the recentred output end.* If the slice
+defects of {lean}`u` read in the positive end chart of an input end tend uniformly to zero, then so
+do those of $`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`, for $`0 \le c \le 1` and
+$`R > 2`. -/
 theorem tendstoUniformlyOn_sliceDefect_preglueAffineEnd_positiveEndChart_of_ne_inf
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {q : Puncture} (hq : q ≠ inf) (X : ℝ → V → V)
     (hδ : TendstoUniformlyOn (fun s t ↦ sliceDefect X (u ∘ positiveEndChart q) (s, t)) 0 atTop
@@ -169,10 +178,11 @@ theorem tendstoUniformlyOn_sliceDefect_preglueAffineEnd_positiveEndChart_of_ne_i
     (fun _ hζ ↦ preglueAffineEnd_eventuallyEq_of_ne_inf hc₀ hc₁ hq
       (by rwa [fst_positiveEndCoord_positiveEndChart]) hR) hδ
 
-/-- **The output-end slice defects of the map pre-glued at the recentred output end.** If the
-slice defects of `v` tend uniformly to zero as `s → ∞`, with `v` and the loop `x` of period one in
-`t`, then so do those of `preglueAffineEnd c 1 ∞ x u v R` read in the recentred output end chart,
-for `R ≥ 0`. -/
+/-- *The output-end slice defects of the map pre-glued at the recentred output end.* If the slice
+defects of {lean}`v` tend uniformly to zero as $`s \to \infty`, with {lean}`v` and the loop
+{lean}`x` of period one in $`t`, then so do those of
+$`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` read in the recentred output end chart,
+for $`R \ge 0`. -/
 theorem tendstoUniformlyOn_sliceDefect_preglueAffineEnd_positiveEndChart_inf_add
     (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (X : ℝ → V → V)
     (hδv : TendstoUniformlyOn (fun s t ↦ sliceDefect X v (s, t)) 0 atTop (Icc 0 1)) (hR : 0 ≤ R) :
@@ -193,16 +203,18 @@ open Floer
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The pre-gluing error at the output end of the input-exchange family.** For `0 ≤ c ≤ 1`, let
-`u` solve the Floer equation of the input-exchange datum `TauCeti.Floer.exchangePerturbation H c`
-at the points of the recentred output end chart `ζ ↦ φ'_∞(ζ) + (c, 0)` beyond the height `2`,
-for an almost complex structure which is `J_∞(t)` there, with `J_∞` continuous, and for
-one-periodic `C²` Hamiltonians `H`. Let `x` be a one-periodic orbit of the end Hamiltonian `H'_∞`
-of the positive output end, and `v` a Floer cylinder for `J_∞`, `H'_∞`, of period one in `t`. If
-`u` read in the recentred chart converges to `x` in `C¹` at the exponential rate `κ > 0` as
-`s → ∞`, and `v` as `s → -∞`, then for every large `R` the Floer operator of the pre-glued map at
-the recentred output end, read in the recentred chart, is at most `C' e^{-κR}` on
-`(2, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error at the output end of the input-exchange family.* For $`0 \le c \le 1`, let
+{lean}`u` solve the Floer equation of the input-exchange datum
+{lean}`TauCeti.Floer.exchangePerturbation H c` at the points of the recentred output end chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` beyond the height $`2`, for an almost complex
+structure which is $`J_{\infty}(t)` there, with $`J_{\infty}` continuous, and for one-periodic
+$`C^2` Hamiltonians {lean}`H`. Let {lean}`x` be a one-periodic orbit of the end Hamiltonian
+$`H'_{\infty}` of the positive output end, and {lean}`v` a Floer cylinder for $`J_{\infty}`,
+$`H'_{\infty}`, of period one in $`t`. If {lean}`u` read in the recentred chart converges to
+{lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`, then for every large $`R` the Floer operator of the pre-glued map at the recentred
+output end, read in the recentred chart, is at most $`C' e^{-\kappa R}` on
+$`(2, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_exchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : Periodic (H inf) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {x : ℝ → V}
@@ -251,24 +263,27 @@ theorem exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_exchang
       hHs hJq hJc hu hfloer hx hxper hκ hu' hdu hvd hv hdv hvper hvF
 
 
-/-- **The far-end estimate of the formal adjoint at the output end of the input-exchange family.**
-For `0 ≤ c ≤ 1` and one-periodic jointly `C²` Hamiltonians `H`, let `J(z, y)` be structures which
-are `J_e(t)` at the points of the recentred output end chart `ζ ↦ φ'_∞(ζ) + (c, 0)` beyond the
-height `2`, for a `C²` family `J_e`, with `J` `C¹` there. Let `x` be a one-periodic orbit of the end
-Hamiltonian `H'_∞` of the positive output end, let `u` be `C²` and solve the Floer equation of the
-input-exchange datum `TauCeti.Floer.exchangePerturbation H c` at those points, and let `v` be a
-`C²` Floer cylinder for `J_e(t)` and `H'_∞(t) dt`, of period one in `t`. Suppose that `u` read in
-the recentred chart converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v`
-as `s → -∞`, and that the formal adjoint `D^*_v` satisfies the injectivity estimate
-`‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector fields of period one in `t` vanishing
-outside a strip. Then for every large gluing parameter `R`, every `C²` covector field `η` with
-compact support in the part `s > R / 2` of the recentred output end satisfies
+/-- *The far-end estimate of the formal adjoint at the output end of the input-exchange family.* For
+$`0 \le c \le 1` and one-periodic jointly $`C^2` Hamiltonians {lean}`H`, let $`J(z, y)` be
+structures which are $`J_e(t)` at the points of the recentred output end chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` beyond the height $`2`, for a $`C^2` family
+$`J_e`, with {lean}`J` $`C^1` there. Let {lean}`x` be a one-periodic orbit of the end Hamiltonian
+$`H'_{\infty}` of the positive output end, let {lean}`u` be $`C^2` and solve the Floer equation of
+the input-exchange datum {lean}`TauCeti.Floer.exchangePerturbation H c` at those points, and let
+{lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H'_{\infty}(t) dt`, of period one in $`t`.
+Suppose that {lean}`u` read in the recentred chart converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the
+formal adjoint $`D^*_v` satisfies the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le Cv \|D^*_v \eta\|^2_{L^2}` on $`C^2` covector fields of period one in
+$`t` vanishing outside a strip. Then for every large gluing parameter $`R`, every $`C^2` covector
+field $`\eta` with compact support in the part $`s > R / 2` of the recentred output end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z - c|² ‖D^*_{w_R} η (z)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 64 \pi^2 Cv \int |z - c|^2 \|D^*_{w_R} \eta(z)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of the input-exchange datum
-along the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end, where
-`η'` is `η` read in the recentred chart as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`). -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of the input-exchange datum
+along the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the
+recentred output end, where $`\eta'` is $`\eta` read in the recentred chart as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`). -/
 theorem
 eventually_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -357,13 +372,15 @@ eventually_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_preglu
   simpa only [hψ, endCenter_inf, mul_zero, add_zero] using hR hη hηc hηR'
 
 
-/-- **The map pre-glued at the recentred output end solves the Floer equation far out there.** Let
-`H` be period-one Hamiltonians differentiable in the target point and `0 ≤ c ≤ 1`, let `x` be a
-`C¹` loop and `v` a `C¹` Floer cylinder for `J_e(t)` and `H'_∞(t) dt`, both of period one in `t`,
-and let `u` be `C¹` on `S`. Then for `R ≥ 1`, at every point `φ'_∞(ζ) + (c, 0)` of the recentred
-output end with `ζ.1 ≥ R + 2` at which the structure is `J_e(ζ.2)`, the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` solves the Floer equation of the input-exchange datum
-`TauCeti.Floer.exchangePerturbation H c`: there it is the translate `v(s - 2R, t)`. -/
+/-- *The map pre-glued at the recentred output end solves the Floer equation far out there.* Let
+{lean}`H` be period-one Hamiltonians differentiable in the target point and $`0 \le c \le 1`, let
+{lean}`x` be a $`C^1` loop and {lean}`v` a $`C^1` Floer cylinder for $`J_e(t)` and
+$`H'_{\infty}(t) dt`, both of period one in $`t`, and let {lean}`u` be $`C^1` on $`S`. Then for
+$`R \ge 1`, at every point $`\varphi'_{\infty}(\zeta) + (c, 0)` of the recentred output end with
+{lean}`ζ.1 ≥ R + 2` at which the structure is {lean}`Je ζ.2`, the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` solves the Floer equation of the
+input-exchange datum {lean}`TauCeti.Floer.exchangePerturbation H c`: there it is the translate
+$`v(s - 2R, t)`. -/
 theorem isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHd : ∀ q t, Differentiable ℝ (H q t)) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -401,13 +418,14 @@ theorem isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf
       (by rw [realChart_ofReal_add_one_mul]; exact hwd)
   simpa only [realChart_ofReal_add_one_mul] using h
 
-/-- **The map pre-glued at the recentred output end solves the Floer equation far out on every
-end.** Under the hypotheses of
-`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf_add`, with the structure
-`J_e,∞(t)` beyond the height `R₁` of the recentred output end, let `u` solve the Floer equation of
-the input-exchange datum beyond the height `R₁` on the input ends. Then for `R > 2` the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` solves it beyond the height `max R₁ (R + 2)` on the input
-ends, where it is `u`, and on the recentred output end, where it is the translate of `v`. -/
+/-- *The map pre-glued at the recentred output end solves the Floer equation far out on every end.*
+Under the hypotheses of
+{name}`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_positiveEndChart_inf_add`, with the
+structure $`J_e,\infty(t)` beyond the height {lean}`R₁` of the recentred output end, let {lean}`u`
+solve the Floer equation of the input-exchange datum beyond the height {lean}`R₁` on the input ends.
+Then for $`R > 2` the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` solves
+it beyond the height {lean}`max R₁ (R + 2)` on the input ends, where it is {lean}`u`, and on the
+recentred output end, where it is the translate of {lean}`v`. -/
 theorem isComplexLinearMap_perturbedFDeriv_exchangePerturbation_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHd : ∀ q t, Differentiable ℝ (H q t)) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.ConleyZehnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a pair of pants with continuation necks
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`). Far out on the ends the datum
-with continuation necks from inner Hamiltonians `G` to outer Hamiltonians `H`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation`) is the pair-of-pants datum of `H`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_components_eq`), so the index formula for pairs
-of pants
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`, in the
-namespace `TauCeti.SymplecticForm`) holds for it with the nondegenerate end orbits `y_q` of the end
-Hamiltonians `H'_q` of `H`:
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`). Far out on the ends the datum with continuation necks from
+inner Hamiltonians $`G` to outer Hamiltonians $`H`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`) is the pair-of-pants datum of $`H`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_components_eq`), so the index formula for
+pairs of pants
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`,
+in the namespace {name}`TauCeti.SymplecticForm`) holds for it with the nondegenerate end orbits
+$`y_q` of the end Hamiltonians $`H'_q` of $`H`:
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`.
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`.
 
 The index of a pair of pants with continuation necks depends neither on the inner Hamiltonians nor
 on the neck positions: it is the expected dimension of its moduli spaces, constant as the necks move
@@ -28,8 +32,8 @@ along the families comparing continuation maps with pair-of-pants products.
 
 ## Main results
 
-* `isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_and_index_eq_sum`,
-  in the namespace `TauCeti.SymplecticForm`: the index formula for a pair of pants with
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_and_index_eq_sum)}`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_and_index_eq_sum`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the index formula for a pair of pants with
   continuation necks.
 -/
 
@@ -46,22 +50,25 @@ open Floer ThricePuncturedSphere ThricePuncturedSphere.Puncture
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The index of a pair of pants with continuation necks.** Let `F` be a finite-dimensional
-complex inner product space of complex dimension `n`, with the symplectic form `ω = Im ⟪·, ·⟫`.
-Let `G_q` be period-one, jointly `C²` inner Hamiltonians and `H_q` period-one, jointly `C³` outer
-Hamiltonians on the three ends `q` of `S = ℂ ∖ {0, 1}`, with continuation necks at the positions
-`L_q` (`TauCeti.Floer.pairOfPantsContinuationPerturbation`), and suppose that the end
-Hamiltonians `H'_q` of the outer Hamiltonians have globally Lipschitz vector fields and
-nondegenerate one-periodic orbits `y_q`. Let `u`, `C¹` on `S`, have the ends `u ∘ φ'_q = y_q`
-beyond the height `R` of every end, and let `J` be a `C¹` family `J_q(t)` of structures of the end
-coordinate there, `ω`-tame everywhere, `C¹` along `u` and compatible with `ω` along `u`. Then the
-realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of the datum with
+/-- *The index of a pair of pants with continuation necks.* Let {lean}`F` be a finite-dimensional
+complex inner product space of complex dimension $`n`, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`. Let $`G_q` be period-one, jointly $`C^2`
+inner Hamiltonians and $`H_q` period-one, jointly $`C^3` outer Hamiltonians on the three ends $`q`
+of $`S = \mathbb{C} \setminus \{0, 1\}`, with continuation necks at the positions $`L_q`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`), and suppose that the end Hamiltonians
+$`H'_q` of the outer Hamiltonians have globally Lipschitz vector fields and nondegenerate
+one-periodic orbits $`y_q`. Let {lean}`u`, $`C^1` on $`S`, have the ends $`u \circ \varphi'_q = y_q`
+beyond the height {lean}`R` of every end, and let {lean}`J` be a $`C^1` family $`J_q(t)` of
+structures of the end coordinate there, $`\omega`-tame everywhere, $`C^1` along {lean}`u` and
+compatible with $`\omega` along {lean}`u`. Then the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of the datum with
 continuation necks is Fredholm, of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`.
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`.
 
 The index depends only on the outer Hamiltonians and the end orbits: not on the inner Hamiltonians
-`G`, on the neck positions `L`, on the structures on the ends or on the data over the core. -/
+{lean}`G`, on the neck positions {lean}`L`, on the structures on the ends or on the data over the
+core. -/
 theorem
     isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_and_index_eq_sum
     {G H : Puncture → ℝ → F → ℝ} (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)

@@ -12,87 +12,95 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Shift
 import Mathlib.MeasureTheory.Function.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive cylindrical end charts of the pair of pants
 
-On the input ends `0`, `1` the end coordinate `s` tends to `+∞`, on the output end `∞` to `-∞`.
-The positive end chart `φ'_q(s, t) = φ_q(±s, ±t)` (`TauCeti.Floer.positiveEndChart q`), with the
-sign of the end, reads every end as a positive end; it is again holomorphic, orientation
-preserving and `1`-periodic in `t`. Where a perturbation is `H_q(t) dt` on the end `q`, it pulls
-back along `φ'_q` to `H'_q(t) dt` for the Hamiltonian `H'_q(t, x) = ±H_q(±t, x)`
-(`TauCeti.Floer.positiveEndHamiltonian`), so that results about positive Floer half-cylinders
-apply to all three ends.
+On the input ends $`0`, $`1` the end coordinate $`s` tends to $`+\infty`, on the output end
+$`\infty` to $`-\infty`. The positive end chart $`\varphi'_q(s, t) = \varphi_q(\pm s, \pm t)`
+({forward_lean}`TauCeti.Floer.positiveEndChart q`), with the sign of the end, reads every end as a
+positive end; it is again holomorphic, orientation preserving and $`1`-periodic in $`t`. Where a
+perturbation is $`H_q(t) dt` on the end $`q`, it pulls back along $`\varphi'_q` to $`H'_q(t) dt` for
+the Hamiltonian $`H'_q(t, x) = \pm H_q(\pm t, x)` ({forward}`TauCeti.Floer.positiveEndHamiltonian`),
+so that results about positive Floer half-cylinders apply to all three ends.
 
 ## Main definitions
 
-* `TauCeti.Floer.positiveEndChart q`: the end chart of `q` read as a positive end.
-* `TauCeti.Floer.positiveEndHamiltonian H q`: the end Hamiltonian in the positive end chart.
+* {forward_lean}`TauCeti.Floer.positiveEndChart q`: the end chart of $`q` read as a positive end.
+* {forward_lean}`TauCeti.Floer.positiveEndHamiltonian H q`: the end Hamiltonian in the positive end
+  chart.
 
 ## Main results
 
-* `TauCeti.Floer.isComplexLinearMap_fderiv_positiveEndChart`,
-  `TauCeti.Floer.det_fderiv_positiveEndChart_pos`,
-  `TauCeti.Floer.surjective_fderiv_positiveEndChart`, `TauCeti.Floer.injOn_positiveEndChart`,
-  `TauCeti.Floer.positiveEndChart_add_one`: the positive end chart is holomorphic, orientation
-  preserving with onto derivative, injective on every band `ℝ × [t₀, t₀ + 1)` and `1`-periodic in
-  `t`, so loops read far out in it have period one
-  (`TauCeti.Floer.periodic_of_forall_positiveEndChart_eq`,
-  `TauCeti.Floer.periodic_apply_of_forall_positiveEndChart_add_eq`).
-* `TauCeti.Floer.positiveEndChart_eq_realChart`: the positive end chart is the real chart of
-  `w ↦ φ_q(ε_q w)`, where `ε_q` is the sign of the end.
-* `TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_ne_endCenter`,
-  `TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_ne_zero`: the positive end chart avoids
-  the center of the end, so on the ends `0` and `∞` it lands in `ℂ ∖ {0}`.
-* `TauCeti.Floer.positiveEndChart_endSign_mul_endCoord`,
-  `TauCeti.Floer.exists_endCoord_positiveEndChart`: the signed end coordinates `(±Re ζ_q, ±Im ζ_q)`
-  invert the positive end chart, up to an integer shift of the angular coordinate.
-* `TauCeti.Floer.positiveEndChart_positiveEndCoord`,
-  `TauCeti.Floer.exists_positiveEndCoord_positiveEndChart`,
-  `TauCeti.Floer.fst_positiveEndCoord_positiveEndChart`,
-  `TauCeti.Floer.endSign_mul_re_endCoord_positiveEndChart`: the positive end coordinates invert
-  the positive end chart, up to an integer shift of `t`.
-* `TauCeti.Floer.endBandCoord`, `TauCeti.Floer.positiveEndChart_endBandCoord`,
-  `TauCeti.Floer.endBandCoord_positiveEndChart`,
-  `TauCeti.Floer.image_positiveEndChart_univ_prod_Ico`: the band coordinates, the positive end
-  coordinates with `t` reduced to `[0, 1)`, invert the positive end chart on the band
-  `ℝ × [0, 1)`, whose image is the plane with the center of the end removed.
-* `TauCeti.Floer.positiveEndChartScale`, `TauCeti.Floer.sq_positiveEndChartScale`,
-  `TauCeti.Floer.sq_positiveEndChartScale_eq_sq_add_sq`: the derivative of the positive end chart
-  at `ζ` is a rotation followed by multiplication by the conformal scale `2π |φ'_q(ζ) - c_q|`,
-  whose square is the Jacobian; in particular it vanishes nowhere
-  (`TauCeti.Floer.fderiv_positiveEndChart_ne_zero`).
-* `TauCeti.Floer.norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter`,
-  `TauCeti.Floer.norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter_of_ne_inf`: the distance
-  `|φ'_q(s, t) - c_q| = |b_q| exp (∓2πs)` to the center of the end, which on a finite end is the
-  radius `r_q(s)` of the circle `s_q = s`.
-* `TauCeti.Floer.tendsto_equivRealProdCLM_symm_positiveEndChart_of_ne_inf`,
-  `TauCeti.Floer.tendsto_norm_equivRealProdCLM_symm_positiveEndChart_inf`: far out on an end,
-  uniformly in `t`, the point `φ'_q(s, t)` tends to the center of a finite end, and to infinity on
-  the output end.
-* `TauCeti.Floer.fderiv_positiveEndChart_add_fst`, `TauCeti.Floer.positiveEndChartScale_add_fst`,
-  `TauCeti.Floer.positiveEndChartScale_inv_smul_fderiv_positiveEndChart_eq_of_snd_eq`: translating
-  `ζ` by `L` along the end multiplies both `dφ'_q(ζ)` and the conformal scale by `e^{-2π (±L)}`, so
-  the rotation `r⁻¹ dφ'_q(ζ)` depends only on `t`.
-* `TauCeti.Floer.subset_preimage_truncation_union_iUnion_image_positiveEndChart`: `S` is covered
-  by the truncation `S_T` and the images of the bands `(T, ∞) × [0, 1)` under the three positive
-  end charts.
-* `TauCeti.Floer.comp_positiveEndChart_eventuallyEq_zero_of_le`,
-  `TauCeti.Floer.exists_forall_comp_positiveEndChart_eventuallyEq_zero`: a function vanishes in the
-  positive end chart beyond a bound of the height on its support, so beyond some height when its
-  support is compact and avoids the center of the end.
-* `TauCeti.Floer.perturbationPullback_positiveEndChart_stdComplexLineReal_of_le`,
-  `TauCeti.Floer.perturbationPullback_positiveEndChart_stdComplexLineImag_of_le`: where a
-  perturbation is `H_q(t) dt` on the end `q`, its pullback along the positive end chart is
-  `H'_q(t) dt`.
-* `TauCeti.Floer.perturbation_positiveEndChart_eq_mul_of_le`,
-  `TauCeti.Floer.differentiableAt_perturbation_positiveEndChart`: there, at a point of the end,
-  each component of the perturbation is a constant multiple of `H_q(t₀)`, so it is differentiable
-  in the target point when `H_q(t₀)` is.
+* {forward}`TauCeti.Floer.isComplexLinearMap_fderiv_positiveEndChart`,
+  {forward}`TauCeti.Floer.det_fderiv_positiveEndChart_pos`,
+  {forward}`TauCeti.Floer.surjective_fderiv_positiveEndChart`,
+  {forward}`TauCeti.Floer.injOn_positiveEndChart`,
+  {forward}`TauCeti.Floer.positiveEndChart_add_one`: the positive end chart is holomorphic,
+  orientation preserving with onto derivative, injective on every band
+  $`\mathbb{R} \times [t_0, t_0 + 1)` and $`1`-periodic in $`t`, so loops read far out in it have
+  period one ({forward}`TauCeti.Floer.periodic_of_forall_positiveEndChart_eq`,
+  {forward}`TauCeti.Floer.periodic_apply_of_forall_positiveEndChart_add_eq`).
+* {forward}`TauCeti.Floer.positiveEndChart_eq_realChart`: the positive end chart is the real chart
+  of $`w \mapsto \varphi_q(\varepsilon_q w)`, where $`\varepsilon_q` is the sign of the end.
+* {forward}`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_ne_endCenter`,
+  {forward}`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_ne_zero`: the positive end chart
+  avoids the center of the end, so on the ends $`0` and $`\infty` it lands in
+  $`\mathbb{C} \setminus \{0\}`.
+* {forward}`TauCeti.Floer.positiveEndChart_endSign_mul_endCoord`,
+  {forward}`TauCeti.Floer.exists_endCoord_positiveEndChart`: the signed end coordinates
+  $`(\pm\operatorname{Re} \zeta_q, \pm\operatorname{Im} \zeta_q)` invert the positive end chart, up
+  to an integer shift of the angular coordinate.
+* {forward}`TauCeti.Floer.positiveEndChart_positiveEndCoord`,
+  {forward}`TauCeti.Floer.exists_positiveEndCoord_positiveEndChart`,
+  {forward}`TauCeti.Floer.fst_positiveEndCoord_positiveEndChart`,
+  {forward}`TauCeti.Floer.endSign_mul_re_endCoord_positiveEndChart`: the positive end coordinates
+  invert the positive end chart, up to an integer shift of $`t`.
+* {forward}`TauCeti.Floer.endBandCoord`, {forward}`TauCeti.Floer.positiveEndChart_endBandCoord`,
+  {forward}`TauCeti.Floer.endBandCoord_positiveEndChart`,
+  {forward}`TauCeti.Floer.image_positiveEndChart_univ_prod_Ico`: the band coordinates, the positive
+  end coordinates with $`t` reduced to $`[0, 1)`, invert the positive end chart on the band
+  $`\mathbb{R} \times [0, 1)`, whose image is the plane with the center of the end removed.
+* {forward}`TauCeti.Floer.positiveEndChartScale`, {forward}`TauCeti.Floer.sq_positiveEndChartScale`,
+  {forward}`TauCeti.Floer.sq_positiveEndChartScale_eq_sq_add_sq`: the derivative of the positive end
+  chart at $`\zeta` is a rotation followed by multiplication by the conformal scale
+  $`2\pi |\varphi'_q(\zeta) - c_q|`, whose square is the Jacobian; in particular it vanishes nowhere
+  ({forward}`TauCeti.Floer.fderiv_positiveEndChart_ne_zero`).
+* {forward}`TauCeti.Floer.norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter`,
+  {forward}`TauCeti.Floer.norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter_of_ne_inf`: the
+  distance $`|\varphi'_q(s, t) - c_q| = |b_q| \exp(\mp 2\pi s)` to the center of the end, which on a
+  finite end is the radius $`r_q(s)` of the circle $`s_q = s`.
+* {forward}`TauCeti.Floer.tendsto_equivRealProdCLM_symm_positiveEndChart_of_ne_inf`,
+  {forward}`TauCeti.Floer.tendsto_norm_equivRealProdCLM_symm_positiveEndChart_inf`: far out on an
+  end, uniformly in $`t`, the point $`\varphi'_q(s, t)` tends to the center of a finite end, and to
+  infinity on the output end.
+* {forward}`TauCeti.Floer.fderiv_positiveEndChart_add_fst`,
+  {forward}`TauCeti.Floer.positiveEndChartScale_add_fst`,
+  {forward}`TauCeti.Floer.positiveEndChartScale_inv_smul_fderiv_positiveEndChart_eq_of_snd_eq`:
+  translating $`\zeta` by $`L` along the end multiplies both $`d\varphi'_q(\zeta)` and the conformal
+  scale by $`e^{-2\pi (\pm L)}`, so the rotation $`r^{-1} d\varphi'_q(\zeta)` depends only on $`t`.
+* {forward}`TauCeti.Floer.subset_preimage_truncation_union_iUnion_image_positiveEndChart`: $`S` is
+  covered by the truncation $`S_T` and the images of the bands $`(T, \infty) \times [0, 1)` under
+  the three positive end charts.
+* {forward}`TauCeti.Floer.comp_positiveEndChart_eventuallyEq_zero_of_le`,
+  {forward}`TauCeti.Floer.exists_forall_comp_positiveEndChart_eventuallyEq_zero`: a function
+  vanishes in the positive end chart beyond a bound of the height on its support, so beyond some
+  height when its support is compact and avoids the center of the end.
+* {forward}`TauCeti.Floer.perturbationPullback_positiveEndChart_stdComplexLineReal_of_le`,
+  {forward}`TauCeti.Floer.perturbationPullback_positiveEndChart_stdComplexLineImag_of_le`: where a
+  perturbation is $`H_q(t) dt` on the end $`q`, its pullback along the positive end chart is
+  $`H'_q(t) dt`.
+* {forward}`TauCeti.Floer.perturbation_positiveEndChart_eq_mul_of_le`,
+  {forward}`TauCeti.Floer.differentiableAt_perturbation_positiveEndChart`: there, at a point of the
+  end, each component of the perturbation is a constant multiple of $`H_q(t_0)`, so it is
+  differentiable in the target point when $`H_q(t_0)` is.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Chapter 4, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Chapter 4, on the
   cylindrical end coordinates of a punctured Riemann surface.
 -/
 
@@ -107,9 +115,10 @@ namespace Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Puncture → ℝ → V → ℝ}
 
-/-- The end chart of `q` read as a positive end: `(s, t) ↦ φ_q(±s, ±t)`, with the sign `±` of the
-end, so that `s → ∞` along every end. It is the end chart `TauCeti.Floer.endChart q` on the input
-ends, and `(s, t) ↦ φ_∞(-s, -t)` on the output end. -/
+/-- The end chart of {lean}`q` read as a positive end: $`(s, t) \mapsto \varphi_q(\pm s, \pm t)`,
+with the sign $`\pm` of the end, so that $`s \to \infty` along every end. It is the end chart
+{lean}`TauCeti.Floer.endChart q` on the input ends, and $`(s, t) \mapsto \varphi_{\infty}(-s, -t)`
+on the output end. -/
 noncomputable def positiveEndChart (q : Puncture) (z : ℝ × ℝ) : ℝ × ℝ :=
   endChart q (q.endSign • z)
 
@@ -120,37 +129,38 @@ theorem positiveEndChart_mk (q : Puncture) (s t : ℝ) :
     positiveEndChart q (s, t) = endChart q (q.endSign * s, q.endSign * t) := by
   simp [positiveEndChart_apply]
 
-/-- On the output end, the positive end chart is `(s, t) ↦ φ_∞(-s, -t)`. -/
+/-- On the output end, the positive end chart is $`(s, t) \mapsto \varphi_{\infty}(-s, -t)`. -/
 theorem positiveEndChart_inf (s t : ℝ) : positiveEndChart .inf (s, t) = endChart .inf (-s, -t) := by
   rw [positiveEndChart_mk, endSign_inf, neg_one_mul, neg_one_mul]
 
-/-- On an input end, the positive end chart is the end chart `φ_q`. -/
+/-- On an input end, the positive end chart is the end chart $`\varphi_q`. -/
 theorem positiveEndChart_of_endSign_eq_one {q : Puncture} (h : q.endSign = 1) :
     positiveEndChart q = endChart q :=
   funext fun z ↦ by rw [positiveEndChart_apply, h, one_smul]
 
-/-- The end chart at `(±s, t)` is the positive end chart at `(s, ±t)`. -/
+/-- The end chart at $`(\pm s, t)` is the positive end chart at $`(s, \pm t)`. -/
 theorem endChart_eq_positiveEndChart (q : Puncture) (s t : ℝ) :
     endChart q (q.endSign * s, t) = positiveEndChart q (s, q.endSign * t) := by
   rw [positiveEndChart_mk, ← mul_assoc, endSign_mul_self, one_mul]
 
-/-- The positive end chart of `q` is the real chart of `w ↦ φ_q(ε_q w)`, for the sign `ε_q`. -/
+/-- The positive end chart of {lean}`q` is the real chart of
+$`w \mapsto \varphi_q(\varepsilon_q w)`, for the sign $`\varepsilon_q`. -/
 theorem positiveEndChart_eq_realChart (q : Puncture) : positiveEndChart q =
     TauCeti.Complex.realChart fun w ↦ q.cylindricalEndLift ((q.endSign : ℂ) * w) := by
   funext z
   rw [positiveEndChart_apply, endChart_eq_realChart, TauCeti.Complex.realChart_apply,
     TauCeti.Complex.realChart_apply, map_smul, Complex.real_smul]
 
-/-- The end loop `t ↦ u(φ_q(±s, t))` is the loop of `u ∘ φ'_q` at the height `s`, read with the
-time `±t` of the end. -/
+/-- The end loop $`t \mapsto u(\varphi_q(\pm s, t))` is the loop of $`u \circ \varphi'_q` at the
+height {lean}`s`, read with the time $`\pm t` of the end. -/
 theorem comp_endChart_eq_comp_positiveEndChart {α : Type*} (u : ℝ × ℝ → α) (q : Puncture)
     (s : ℝ) :
     (fun t ↦ u (endChart q (q.endSign * s, t))) =
       (fun t ↦ (u ∘ positiveEndChart q) (s, t)) ∘ fun t ↦ q.endSign * t :=
   funext fun t ↦ by simp only [comp_apply, endChart_eq_positiveEndChart]
 
-/-- A family which is `J_q(t, u)` along the end `q` beyond `T₀` is `J_q(±t, u)` in the positive end
-chart. -/
+/-- A family which is $`J_q(t, u)` along the end {lean}`q` beyond {lean}`T₀` is $`J_q(\pm t, u)` in
+the positive end chart. -/
 theorem eq_comp_positiveEndChart {α β : Type*} {u : ℝ × ℝ → α} {J : ℝ × ℝ → β}
     {Jq : ℝ → α → β} {q : Puncture} {T₀ : ℝ}
     (hJ : ∀ s t, T₀ ≤ s →
@@ -161,16 +171,16 @@ theorem eq_comp_positiveEndChart {α β : Type*} {u : ℝ × ℝ → α} {J : �
   simp only [comp_apply, positiveEndChart_mk]
   exact hJ s _ hz
 
-/-- A family which is `J_q(±t)` in the positive end chart beyond `T₀` is `J_q(t)` along the end `q`
-beyond `T₀`, read in the end chart `φ_q(±s, t)`. -/
+/-- A family which is $`J_q(\pm t)` in the positive end chart beyond {lean}`T₀` is $`J_q(t)` along
+the end {lean}`q` beyond {lean}`T₀`, read in the end chart $`\varphi_q(\pm s, t)`. -/
 theorem apply_endChart_eq_of_positiveEndChart {β : Type*} {J : ℝ × ℝ → β} {Jq : ℝ → β}
     {q : Puncture} {T₀ : ℝ}
     (hJ : ∀ ζ : ℝ × ℝ, T₀ ≤ ζ.1 → J (positiveEndChart q ζ) = Jq (q.endSign * ζ.2)) {s : ℝ}
     (hs : T₀ ≤ s) (t : ℝ) : J (endChart q (q.endSign * s, t)) = Jq t := by
   rw [endChart_eq_positiveEndChart, hJ _ hs, endSign_mul_endSign_mul]
 
-/-- If the end loops `t ↦ u(φ_q(±s, t))` converge uniformly to `y`, then the loops of `u ∘ φ'_q`
-converge uniformly to `t ↦ y(±t)`. -/
+/-- If the end loops $`t \mapsto u(\varphi_q(\pm s, t))` converge uniformly to {lean}`y`, then the
+loops of $`u \circ \varphi'_q` converge uniformly to $`t \mapsto y(\pm t)`. -/
 theorem tendstoUniformly_comp_positiveEndChart {α : Type*} [UniformSpace α] {u : ℝ × ℝ → α}
     {q : Puncture} {y : ℝ → α} {l : Filter ℝ}
     (h : TendstoUniformly (fun s t ↦ u (endChart q (q.endSign * s, t))) y l) :
@@ -184,7 +194,7 @@ theorem tendstoUniformly_comp_positiveEndChart {α : Type*} [UniformSpace α] {u
   rw [funext hloop]
   exact h.comp _
 
-/-- The positive end chart is `1`-periodic in the angular coordinate. -/
+/-- The positive end chart is $`1`-periodic in the angular coordinate. -/
 theorem positiveEndChart_add_one (q : Puncture) (s t : ℝ) :
     positiveEndChart q (s, t + 1) = positiveEndChart q (s, t) := by
   rw [positiveEndChart_mk, positiveEndChart_mk]
@@ -192,16 +202,17 @@ theorem positiveEndChart_add_one (q : Puncture) (s t : ℝ) :
   · exact endChart_add_one q s t
   · rw [← endChart_add_one q (-s) (-(t + 1)), neg_add, neg_add_cancel_right]
 
-/-- A loop `J_t` of structures which far out on the end `q` are the values of `J` in the positive
-end chart, `J(φ'_q(s, t)) = J_t` for `s ≥ R`, has period one, as the end chart does. -/
+/-- A loop $`J_t` of structures which far out on the end {lean}`q` are the values of {lean}`J` in
+the positive end chart, $`J(\varphi'_q(s, t)) = J_t` for $`s \ge R`, has period one, as the end
+chart does. -/
 theorem periodic_of_forall_positiveEndChart_eq {α : Type*} {J : ℝ × ℝ → α} {Je : ℝ → α}
     (q : Puncture) {R : ℝ} (hJ : ∀ ζ : ℝ × ℝ, R ≤ ζ.1 → J (positiveEndChart q ζ) = Je ζ.2) :
     Periodic Je 1 := fun t ↦ by
   rw [← hJ (R, t + 1) le_rfl, ← hJ (R, t) le_rfl, positiveEndChart_add_one]
 
-/-- A loop `J_t` of structures which far out on the end `q` are the values of `J` in the positive
-end chart translated by `v`, `J(φ'_q(s, t) + v) = J_t` for `s ≥ R`, has period one, and so has the
-loop `J_t(x(t))` along a loop `x` of period one. -/
+/-- A loop $`J_t` of structures which far out on the end {lean}`q` are the values of {lean}`J` in
+the positive end chart translated by {lean}`v`, $`J(\varphi'_q(s, t) + v) = J_t` for $`s \ge R`, has
+period one, and so has the loop $`J_t(x(t))` along a loop {lean}`x` of period one. -/
 theorem periodic_apply_of_forall_positiveEndChart_add_eq {α β : Type*} {J : ℝ × ℝ → α → β}
     {Je : ℝ → α → β} (q : Puncture) (v : ℝ × ℝ) {R : ℝ}
     (hJ : ∀ ζ : ℝ × ℝ, R ≤ ζ.1 → J (positiveEndChart q ζ + v) = Je ζ.2) {x : ℝ → α}
@@ -211,7 +222,7 @@ theorem periodic_apply_of_forall_positiveEndChart_add_eq {α β : Type*} {J : �
   simp only [hx t, ← h]
 
 /-- The derivative of the positive end chart is the derivative of the end chart at the reflected
-point, composed with the reflection `v ↦ ±v`. -/
+point, composed with the reflection $`v \mapsto \pm v`. -/
 theorem hasFDerivAt_positiveEndChart (q : Puncture) (z : ℝ × ℝ) :
     HasFDerivAt (positiveEndChart q)
       ((fderiv ℝ (endChart q) (q.endSign • z)).comp
@@ -223,9 +234,9 @@ theorem fderiv_positiveEndChart_apply (q : Puncture) (z v : ℝ × ℝ) :
     fderiv ℝ (positiveEndChart q) z v = q.endSign • fderiv ℝ (endChart q) (q.endSign • z) v := by
   simp [(hasFDerivAt_positiveEndChart q z).fderiv]
 
-/-- The end chart is the positive end chart after the reflection `z ↦ ±z`, so a map read in the end
-chart has, at `z`, the derivative of the map read in the positive end chart at `±z`, composed with
-the reflection. -/
+/-- The end chart is the positive end chart after the reflection $`z \mapsto \pm z`, so a map read
+in the end chart has, at {lean}`z`, the derivative of the map read in the positive end chart at
+$`\pm z`, composed with the reflection. -/
 theorem fderiv_comp_endChart {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (q : Puncture)
     (u : ℝ × ℝ → E) (z : ℝ × ℝ) :
     fderiv ℝ (u ∘ endChart q) z =
@@ -237,8 +248,8 @@ theorem contDiff_positiveEndChart (q : Puncture) (n : WithTop ℕ∞) :
     ContDiff ℝ n (positiveEndChart q) :=
   (contDiff_endChart q n).comp (contDiff_const_smul q.endSign)
 
-/-- The derivative at `z` of the translate `z ↦ φ'_q(z + c)` of the positive end chart is the
-derivative of the positive end chart at `z + c`. -/
+/-- The derivative at {lean}`z` of the translate $`z \mapsto \varphi'_q(z + c)` of the positive end
+chart is the derivative of the positive end chart at $`z + c`. -/
 theorem hasFDerivAt_positiveEndChart_add (q : Puncture) (c z : ℝ × ℝ) :
     HasFDerivAt (fun z ↦ positiveEndChart q (z + c)) (fderiv ℝ (positiveEndChart q) (z + c)) z :=
   ((contDiff_positiveEndChart q 1).differentiable one_ne_zero _).hasFDerivAt.comp z
@@ -254,8 +265,8 @@ theorem isComplexLinearMap_fderiv_positiveEndChart (q : Puncture) (z : ℝ × �
   simp only [ContinuousLinearMap.coe_coe, fderiv_positiveEndChart_apply] at h ⊢
   rw [h, map_smul]
 
-/-- The Jacobian of the positive end chart at `ζ` is `4π² |φ'_q(ζ) - c_q|²`, where `c_q` is the
-center of the end, as for the end chart at the reflected point. -/
+/-- The Jacobian of the positive end chart at {lean}`ζ` is $`4\pi^2 |\varphi'_q(\zeta) - c_q|^2`,
+where $`c_q` is the center of the end, as for the end chart at the reflected point. -/
 theorem det_fderiv_positiveEndChart (q : Puncture) (ζ : ℝ × ℝ) :
     (fderiv ℝ (positiveEndChart q) ζ).det =
       4 * π ^ 2 * ‖Complex.equivRealProdCLM.symm (positiveEndChart q ζ) - q.endCenter‖ ^ 2 := by
@@ -278,13 +289,13 @@ theorem surjective_fderiv_positiveEndChart (q : Puncture) (z : ℝ × ℝ) :
   ((Module.End.isUnit_iff _).1 ((LinearMap.isUnit_iff_isUnit_det _).2
     (isUnit_iff_ne_zero.2 (det_fderiv_positiveEndChart_pos q z).ne'))).2
 
-/-- The positive end chart of `q` avoids the center of the end. -/
+/-- The positive end chart of {lean}`q` avoids the center of the end. -/
 theorem equivRealProdCLM_symm_positiveEndChart_ne_endCenter (q : Puncture) (ζ : ℝ × ℝ) :
     Complex.equivRealProdCLM.symm (positiveEndChart q ζ) ≠ q.endCenter :=
   positiveEndChart_apply q ζ ▸ equivRealProdCLM_symm_endChart_ne_endCenter q _
 
-/-- The positive end chart of an end `q ≠ 1` avoids `0`, the center of the end, so it lands in the
-plane `ℂ ∖ {0}`. -/
+/-- The positive end chart of an end $`q \ne 1` avoids $`0`, the center of the end, so it lands in
+the plane $`\mathbb{C} \setminus \{0\}`. -/
 theorem equivRealProdCLM_symm_positiveEndChart_ne_zero {q : Puncture} (hq : q ≠ .one)
     (ζ : ℝ × ℝ) : Complex.equivRealProdCLM.symm (positiveEndChart q ζ) ≠ 0 := by
   have h := equivRealProdCLM_symm_positiveEndChart_ne_endCenter q ζ
@@ -293,16 +304,16 @@ theorem equivRealProdCLM_symm_positiveEndChart_ne_zero {q : Puncture} (hq : q �
   · exact absurd rfl hq
   · rwa [Puncture.endCenter_inf] at h
 
-/-- The distance from a point of the positive end chart of `q` to the center of the end:
-`|φ'_q(s, t) - c_q| = |b_q| exp (∓2πs)`, with the sign of the end. -/
+/-- The distance from a point of the positive end chart of {lean}`q` to the center of the end:
+$`|\varphi'_q(s, t) - c_q| = |b_q| \exp(\mp 2\pi s)`, with the sign of the end. -/
 theorem norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter (q : Puncture) (ζ : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm (positiveEndChart q ζ) - q.endCenter‖ =
       ‖q.endScale‖ * exp (-(2 * π * (q.endSign * ζ.1))) := by
   rw [positiveEndChart_apply, equivRealProdCLM_symm_endChart, norm_cylindricalEndLift_sub_endCenter]
   simp [endRadius_def]
 
-/-- On a finite end, the point `φ'_q(s, t)` lies on the circle `s_q = s` about the center `c_q`:
-`|φ'_q(s, t) - c_q| = r_q(s)`. -/
+/-- On a finite end, the point $`\varphi'_q(s, t)` lies on the circle $`s_q = s` about the center
+$`c_q`: $`|\varphi'_q(s, t) - c_q| = r_q(s)`. -/
 theorem norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter_of_ne_inf {q : Puncture}
     (hq : q ≠ inf) (ζ : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm (positiveEndChart q ζ) - q.endCenter‖ = q.endRadius ζ.1 := by
@@ -310,8 +321,8 @@ theorem norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter_of_ne_inf {q :
     endRadius_def]
 
 open Filter Topology in
-/-- On a finite end `q`, the point `φ'_q(s, t)` tends to the center `c_q` of the end as `s → ∞`,
-uniformly in `t`. -/
+/-- On a finite end {lean}`q`, the point $`\varphi'_q(s, t)` tends to the center $`c_q` of the end
+as $`s \to \infty`, uniformly in $`t`. -/
 theorem tendsto_equivRealProdCLM_symm_positiveEndChart_of_ne_inf {q : Puncture} (hq : q ≠ inf) :
     Tendsto (fun ζ ↦ Complex.equivRealProdCLM.symm (positiveEndChart q ζ))
       (comap Prod.fst atTop) (𝓝 q.endCenter) := by
@@ -323,8 +334,8 @@ theorem tendsto_equivRealProdCLM_symm_positiveEndChart_of_ne_inf {q : Puncture} 
   simpa using (h.comp tendsto_comap).const_mul ‖q.endScale‖
 
 open Filter Topology in
-/-- On the output end, the point `φ'_∞(s, t)` tends to infinity as `s → ∞`, uniformly in `t`:
-its norm is `2 exp (2πs)`. -/
+/-- On the output end, the point $`\varphi'_{\infty}(s, t)` tends to infinity as $`s \to \infty`,
+uniformly in $`t`: its norm is $`2 \exp(2\pi s)`. -/
 theorem tendsto_norm_equivRealProdCLM_symm_positiveEndChart_inf :
     Tendsto (fun ζ ↦ ‖Complex.equivRealProdCLM.symm (positiveEndChart inf ζ)‖)
       (comap Prod.fst atTop) atTop := by
@@ -335,9 +346,10 @@ theorem tendsto_norm_equivRealProdCLM_symm_positiveEndChart_inf :
   exact ((tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop
     (by positivity : (0 : ℝ) < 2 * π))).comp tendsto_comap).const_mul_atTop two_pos
 
-/-- The **conformal scale** `2π |φ'_q(ζ) - c_q|` of the positive end chart `φ'_q` at `ζ`, where
-`c_q` is the center of the end: the derivative of `φ'_q` at `ζ` is a rotation followed by
-multiplication by this scale, whose square is the Jacobian (`sq_positiveEndChartScale`). -/
+/-- The *conformal scale* $`2\pi |\varphi'_q(\zeta) - c_q|` of the positive end chart $`\varphi'_q`
+at {lean}`ζ`, where $`c_q` is the center of the end: the derivative of $`\varphi'_q` at {lean}`ζ` is
+a rotation followed by multiplication by this scale, whose square is the Jacobian
+({forward}`sq_positiveEndChartScale`). -/
 noncomputable def positiveEndChartScale (q : Puncture) (ζ : ℝ × ℝ) : ℝ :=
   2 * π * ‖Complex.equivRealProdCLM.symm (positiveEndChart q ζ) - q.endCenter‖
 
@@ -362,7 +374,7 @@ theorem continuous_positiveEndChartScale (q : Puncture) : Continuous (positiveEn
   fun_prop
 
 /-- The derivative of the positive end chart is multiplication by a complex number: it sends
-`(0, 1)` to the image of `(1, 0)` rotated by a quarter turn. -/
+$`(0, 1)` to the image of $`(1, 0)` rotated by a quarter turn. -/
 theorem fderiv_positiveEndChart_apply_zero_one (q : Puncture) (ζ : ℝ × ℝ) :
     fderiv ℝ (positiveEndChart q) ζ (0, 1) =
       (-(fderiv ℝ (positiveEndChart q) ζ (1, 0)).2,
@@ -370,7 +382,7 @@ theorem fderiv_positiveEndChart_apply_zero_one (q : Puncture) (ζ : ℝ × ℝ) 
   have h := (isComplexLinearMap_fderiv_positiveEndChart q ζ).apply_stdComplexLineImag_eq
   rwa [ContinuousLinearMap.coe_coe, stdComplexLineImag_eq, stdComplexLineReal_eq] at h
 
-/-- The square of the conformal scale is the squared norm of the image of `(1, 0)` under the
+/-- The square of the conformal scale is the squared norm of the image of $`(1, 0)` under the
 derivative of the positive end chart. -/
 theorem sq_positiveEndChartScale_eq_sq_add_sq (q : Puncture) (ζ : ℝ × ℝ) :
     positiveEndChartScale q ζ ^ 2 =
@@ -386,28 +398,29 @@ theorem fderiv_positiveEndChart_ne_zero (q : Puncture) (ζ : ℝ × ℝ) :
   (pow_pos (positiveEndChartScale_pos q ζ) 2).ne' <| by
     simpa [h] using sq_positiveEndChartScale_eq_sq_add_sq q ζ
 
-/-- The first coordinate of the image of `(1, 0)` under the derivative of the positive end chart
+/-- The first coordinate of the image of $`(1, 0)` under the derivative of the positive end chart
 is at most the conformal scale in absolute value. -/
 theorem abs_fst_fderiv_positiveEndChart_le (q : Puncture) (ζ : ℝ × ℝ) :
     |(fderiv ℝ (positiveEndChart q) ζ (1, 0)).1| ≤ positiveEndChartScale q ζ :=
   abs_le_of_sq_le_sq ((le_add_of_nonneg_right (sq_nonneg _)).trans_eq
     (sq_positiveEndChartScale_eq_sq_add_sq q ζ).symm) (positiveEndChartScale_pos q ζ).le
 
-/-- The second coordinate of the image of `(1, 0)` under the derivative of the positive end chart
+/-- The second coordinate of the image of $`(1, 0)` under the derivative of the positive end chart
 is at most the conformal scale in absolute value. -/
 theorem abs_snd_fderiv_positiveEndChart_le (q : Puncture) (ζ : ℝ × ℝ) :
     |(fderiv ℝ (positiveEndChart q) ζ (1, 0)).2| ≤ positiveEndChartScale q ζ :=
   abs_le_of_sq_le_sq ((le_add_of_nonneg_left (sq_nonneg _)).trans_eq
     (sq_positiveEndChartScale_eq_sq_add_sq q ζ).symm) (positiveEndChartScale_pos q ζ).le
 
-/-- The point `±(ζ + (L, 0))` of `ℂ` is the point `±ζ` translated by `±L`. -/
+/-- The point $`\pm(\zeta + (L, 0))` of $`\mathbb{C}` is the point $`\pm\zeta` translated by
+$`\pm L`. -/
 private theorem equivRealProdCLM_symm_endSign_smul_add_fst (q : Puncture) (ζ : ℝ × ℝ) (L : ℝ) :
     Complex.equivRealProdCLM.symm (q.endSign • (ζ + (L, 0))) =
       Complex.equivRealProdCLM.symm (q.endSign • ζ) + ↑(q.endSign * L) := by
   apply Complex.ext <;> simp
 
-/-- Translating the positive end chart of `q` by `L` along the end multiplies its derivative by
-`e^{-2π (±L)}`, with the sign `±` of the end. -/
+/-- Translating the positive end chart of {lean}`q` by {lean}`L` along the end multiplies its
+derivative by $`e^{-2\pi (\pm L)}`, with the sign $`\pm` of the end. -/
 theorem fderiv_positiveEndChart_add_fst (q : Puncture) (ζ : ℝ × ℝ) (L : ℝ) :
     fderiv ℝ (positiveEndChart q) (ζ + (L, 0)) =
       Real.exp (-(2 * π * (q.endSign * L))) • fderiv ℝ (positiveEndChart q) ζ := by
@@ -418,8 +431,8 @@ theorem fderiv_positiveEndChart_add_fst (q : Puncture) (ζ : ℝ × ℝ) (L : �
   simp only [← Complex.real_smul, smul_mul_assoc, map_smul]
   module
 
-/-- Translating the positive end chart of `q` by `L` along the end multiplies its conformal scale
-by `e^{-2π (±L)}`, with the sign `±` of the end. -/
+/-- Translating the positive end chart of {lean}`q` by {lean}`L` along the end multiplies its
+conformal scale by $`e^{-2\pi (\pm L)}`, with the sign $`\pm` of the end. -/
 theorem positiveEndChartScale_add_fst (q : Puncture) (ζ : ℝ × ℝ) (L : ℝ) :
     positiveEndChartScale q (ζ + (L, 0)) =
       Real.exp (-(2 * π * (q.endSign * L))) * positiveEndChartScale q ζ := by
@@ -429,9 +442,9 @@ theorem positiveEndChartScale_add_fst (q : Puncture) (ζ : ℝ × ℝ) (L : ℝ)
     Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
   ring
 
-/-- **The rotation of the positive end chart depends only on the angular coordinate.** The
-derivative of `φ'_q` at `ζ`, divided by the conformal scale, is a rotation that does not change
-when `ζ` moves along the end. -/
+/-- *The rotation of the positive end chart depends only on the angular coordinate.* The derivative
+of $`\varphi'_q` at {lean}`ζ`, divided by the conformal scale, is a rotation that does not change
+when {lean}`ζ` moves along the end. -/
 theorem positiveEndChartScale_inv_smul_fderiv_positiveEndChart_eq_of_snd_eq (q : Puncture)
     {ζ ζ' : ℝ × ℝ} (h : ζ.2 = ζ'.2) :
     (positiveEndChartScale q ζ)⁻¹ • fderiv ℝ (positiveEndChart q) ζ =
@@ -441,20 +454,22 @@ theorem positiveEndChartScale_inv_smul_fderiv_positiveEndChart_eq_of_snd_eq (q :
   congr 1
   field_simp
 
-/-- The positive end chart sends the part `s > 0` of the end into `S`. -/
+/-- The positive end chart sends the part $`s > 0` of the end into $`S`. -/
 theorem positiveEndChart_mem_thricePuncturedSphereReal {q : Puncture} {z : ℝ × ℝ}
     (hz : 0 < z.1) : positiveEndChart q z ∈ thricePuncturedSphereReal :=
   endChart_mem_thricePuncturedSphereReal (by simpa [← mul_assoc] using hz.le)
 
-/-- A map `Cⁿ` on `S` is `Cⁿ` at the points `φ'_q(ζ)` of the end `q` with `ζ.1 > 0`. -/
+/-- A map $`C^n` on $`S` is $`C^n` at the points $`\varphi'_q(\zeta)` of the end {lean}`q` with
+{lean}`ζ.1 > 0`. -/
 theorem contDiffAt_positiveEndChart_of_contDiffOn {n : WithTop ℕ∞} {u : ℝ × ℝ → V} {q : Puncture}
     {ζ : ℝ × ℝ} (hu : ContDiffOn ℝ n u thricePuncturedSphereReal) (hζ : 0 < ζ.1) :
     ContDiffAt ℝ n u (positiveEndChart q ζ) :=
   hu.contDiffAt (isOpen_thricePuncturedSphereReal.mem_nhds
     (positiveEndChart_mem_thricePuncturedSphereReal hζ))
 
-/-- The positive end chart inverts the signed end coordinates `(±Re ζ_q, ±Im ζ_q)` at every point
-`z` other than the center of the end `q`. -/
+/-- The positive end chart inverts the signed end coordinates
+$`(\pm\operatorname{Re} \zeta_q, \pm\operatorname{Im} \zeta_q)` at every point {lean}`z` other than
+the center of the end {lean}`q`. -/
 theorem positiveEndChart_endSign_mul_endCoord {q : Puncture} {z : ℝ × ℝ}
     (hw : Complex.equivRealProdCLM.symm z ≠ q.endCenter) :
     positiveEndChart q (q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm z)).re,
@@ -462,8 +477,8 @@ theorem positiveEndChart_endSign_mul_endCoord {q : Puncture} {z : ℝ × ℝ}
   rw [positiveEndChart_mk, endSign_mul_endSign_mul, endSign_mul_endSign_mul, endChart_mk,
     Complex.re_add_im, q.cylindricalEndLift_endCoord hw, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The signed end coordinates of the image of `y` under the positive end chart are `y`, up to an
-integer shift of the angular coordinate. -/
+/-- The signed end coordinates of the image of {lean}`y` under the positive end chart are {lean}`y`,
+up to an integer shift of the angular coordinate. -/
 theorem exists_endCoord_positiveEndChart (q : Puncture) (y : ℝ × ℝ) :
     ∃ k : ℤ,
       q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm (positiveEndChart q y))).re = y.1 ∧
@@ -484,7 +499,8 @@ theorem isOpenMap_positiveEndChart (q : Puncture) : IsOpenMap (positiveEndChart 
   funext z
   simp [positiveEndChart_apply, endChart_apply]
 
-/-- The positive end chart is injective on every band `ℝ × [t₀, t₀ + 1)` of angular width one. -/
+/-- The positive end chart is injective on every band $`\mathbb{R} \times [t_0, t_0 + 1)` of angular
+width one. -/
 theorem injOn_positiveEndChart (q : Puncture) (t₀ : ℝ) :
     InjOn (positiveEndChart q) (univ ×ˢ Ico t₀ (t₀ + 1)) := by
   intro a ha b hb hab
@@ -514,7 +530,7 @@ theorem positiveEndChart_positiveEndCoord_of_pos_fst_positiveEndCoord {q : Punct
   positiveEndChart_positiveEndCoord q
     (q.ne_endCenter_of_endSign_mul_re_endCoord_pos (by rwa [← fst_positiveEndCoord]))
 
-/-- A point beyond a positive height of an end lies on the pair of pants `S`. -/
+/-- A point beyond a positive height of an end lies on the pair of pants $`S`. -/
 theorem mem_thricePuncturedSphereReal_of_pos_fst_positiveEndCoord {q : Puncture} {z : ℝ × ℝ}
     (hz : 0 < (positiveEndCoord q z).1) : z ∈ thricePuncturedSphereReal :=
   positiveEndChart_positiveEndCoord_of_pos_fst_positiveEndCoord hz ▸
@@ -542,8 +558,8 @@ theorem fst_positiveEndCoord_positiveEndChart (q : Puncture) (ζ : ℝ × ℝ) :
   obtain ⟨k, hk⟩ := exists_positiveEndCoord_positiveEndChart q ζ
   simp [hk]
 
-/-- The signed longitudinal coordinate `±Re ζ_q` of the end `q` at the point `φ'_q(ζ)` is
-`ζ.1`. -/
+/-- The signed longitudinal coordinate $`\pm\operatorname{Re} \zeta_q` of the end {lean}`q` at the
+point $`\varphi'_q(\zeta)` is {lean}`ζ.1`. -/
 @[simp]
 theorem endSign_mul_re_endCoord_positiveEndChart (q : Puncture) (ζ : ℝ × ℝ) :
     q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm (positiveEndChart q ζ))).re = ζ.1 := by
@@ -559,17 +575,18 @@ theorem comp_positiveEndCoord_positiveEndChart {α : Type*} {ξ : ℝ × ℝ →
   rw [comp_apply, comp_apply, hk]
   simpa using (periodic_zero_prodMk_iff.2 hξp).zsmul k ζ
 
-/-- The **band coordinates** of a point `z` in the positive end chart of `q`: its positive end
-coordinates `(s, t)` (`TauCeti.Floer.positiveEndCoord`) with the angular coordinate reduced to
-`[0, 1)`. Away from the center of the end they invert the positive end chart on the band
-`ℝ × [0, 1)` (`positiveEndChart_endBandCoord`, `endBandCoord_positiveEndChart`). -/
+/-- The *band coordinates* of a point {lean}`z` in the positive end chart of {lean}`q`: its positive
+end coordinates $`(s, t)` ({name}`TauCeti.Floer.positiveEndCoord`) with the angular coordinate
+reduced to $`[0, 1)`. Away from the center of the end they invert the positive end chart on the band
+$`\mathbb{R} \times [0, 1)` ({forward}`positiveEndChart_endBandCoord`,
+{forward}`endBandCoord_positiveEndChart`). -/
 noncomputable def endBandCoord (q : Puncture) (z : ℝ × ℝ) : ℝ × ℝ :=
   ((positiveEndCoord q z).1, Int.fract (positiveEndCoord q z).2)
 
 theorem endBandCoord_apply (q : Puncture) (z : ℝ × ℝ) :
     endBandCoord q z = ((positiveEndCoord q z).1, Int.fract (positiveEndCoord q z).2) := (rfl)
 
-/-- The band coordinates lie in the band `ℝ × [0, 1)`. -/
+/-- The band coordinates lie in the band $`\mathbb{R} \times [0, 1)`. -/
 theorem endBandCoord_mem (q : Puncture) (z : ℝ × ℝ) :
     endBandCoord q z ∈ (univ : Set ℝ) ×ˢ Ico (0 : ℝ) 1 :=
   ⟨mem_univ _, Int.fract_nonneg _, Int.fract_lt_one _⟩
@@ -594,7 +611,7 @@ theorem positiveEndChart_endBandCoord (q : Puncture) {z : ℝ × ℝ}
   rw [← apply_positiveEndCoord_eq_apply_endBandCoord (positiveEndChart_add_one q),
     positiveEndChart_positiveEndCoord q hz]
 
-/-- The band coordinates invert the positive end chart on the band `ℝ × [0, 1)`. -/
+/-- The band coordinates invert the positive end chart on the band $`\mathbb{R} \times [0, 1)`. -/
 theorem endBandCoord_positiveEndChart (q : Puncture) {ζ : ℝ × ℝ} (hζ : ζ.2 ∈ Ico (0 : ℝ) 1) :
     endBandCoord q (positiveEndChart q ζ) = ζ := by
   obtain ⟨k, hk⟩ := exists_positiveEndCoord_positiveEndChart q ζ
@@ -603,16 +620,16 @@ theorem endBandCoord_positiveEndChart (q : Puncture) {ζ : ℝ × ℝ} (hζ : ζ
   · simp
   · simp [Int.fract_eq_self.2 hζ]
 
-/-- The image of the band `ℝ × [0, 1)` under the positive end chart is the plane with the center
-of the end removed. -/
+/-- The image of the band $`\mathbb{R} \times [0, 1)` under the positive end chart is the plane with
+the center of the end removed. -/
 theorem image_positiveEndChart_univ_prod_Ico (q : Puncture) :
     positiveEndChart q '' ((univ : Set ℝ) ×ˢ Ico (0 : ℝ) 1) =
       {z | Complex.equivRealProdCLM.symm z ≠ q.endCenter} := Set.ext fun z ↦
   ⟨fun ⟨ζ, _, hζ⟩ ↦ hζ ▸ equivRealProdCLM_symm_positiveEndChart_ne_endCenter q ζ,
     fun hz ↦ ⟨_, endBandCoord_mem q z, positiveEndChart_endBandCoord q hz⟩⟩
 
-/-- Every point of `S` lies in the truncation `S_T` or, for some end `q`, in the image under the
-positive end chart `φ'_q` of the band `(T, ∞) × [0, 1)`. -/
+/-- Every point of $`S` lies in the truncation $`S_T` or, for some end $`q`, in the image under the
+positive end chart $`\varphi'_q` of the band $`(T, \infty) \times [0, 1)`. -/
 theorem subset_preimage_truncation_union_iUnion_image_positiveEndChart (T : ℝ) :
     thricePuncturedSphereReal ⊆ Complex.equivRealProdCLM.symm ⁻¹' truncation T ∪
       ⋃ q, positiveEndChart q '' (Ioi T ×ˢ Ico 0 1) := by
@@ -628,7 +645,8 @@ theorem subset_preimage_truncation_union_iUnion_image_positiveEndChart (T : ℝ)
   exact positiveEndChart_positiveEndCoord q
     (ne_endCenter (mem_thricePuncturedSphereReal_iff.1 hz) q)
 
-/-- A function vanishes in the positive end chart of `q` beyond a height bound on its support. -/
+/-- A function vanishes in the positive end chart of {lean}`q` beyond a height bound on its support.
+-/
 theorem comp_positiveEndChart_eventuallyEq_zero_of_le {M : Type*} [Zero M] {f : ℝ × ℝ → M}
     {q : Puncture} {N : ℝ} (hN : ∀ z ∈ tsupport f, (positiveEndCoord q z).1 ≤ N) {ζ : ℝ × ℝ}
     (hζ : N < ζ.1) : f ∘ positiveEndChart q =ᶠ[nhds ζ] 0 := by
@@ -636,8 +654,8 @@ theorem comp_positiveEndChart_eventuallyEq_zero_of_le {M : Type*} [Zero M] {f : 
   refine image_eq_zero_of_notMem_tsupport (f := f) fun h ↦ absurd hζ' (not_lt.2 ?_)
   simpa only [fst_positiveEndCoord_positiveEndChart] using hN _ h
 
-/-- A function vanishing on `S` beyond the height `R` of the end `q` vanishes, in the positive end
-chart of `q`, near every point `ζ` with `ζ.1 > max R 0`. -/
+/-- A function vanishing on $`S` beyond the height {lean}`R` of the end {lean}`q` vanishes, in the
+positive end chart of {lean}`q`, near every point {lean}`ζ` with {lean}`ζ.1 > max R 0`. -/
 theorem comp_positiveEndChart_eventuallyEq_zero_of_max_lt {M : Type*} [Zero M] {f : ℝ × ℝ → M}
     {q : Puncture} {R : ℝ}
     (hf : ∀ z ∈ thricePuncturedSphereReal, R ≤ (positiveEndCoord q z).1 → f z = 0) {ζ : ℝ × ℝ}
@@ -646,8 +664,9 @@ theorem comp_positiveEndChart_eventuallyEq_zero_of_max_lt {M : Type*} [Zero M] {
   exact hf _ (positiveEndChart_mem_thricePuncturedSphereReal ((le_max_right R 0).trans_lt hξ))
     (by rw [fst_positiveEndCoord_positiveEndChart]; exact (le_max_left R 0).trans hξ.le)
 
-/-- A function with compact support avoiding the center of the end `q`, for instance with compact
-support in `S`, vanishes, in the positive end chart of `q`, near every point beyond some height. -/
+/-- A function with compact support avoiding the center of the end {lean}`q`, for instance with
+compact support in $`S`, vanishes, in the positive end chart of {lean}`q`, near every point beyond
+some height. -/
 theorem exists_forall_comp_positiveEndChart_eventuallyEq_zero {M : Type*} [Zero M]
     {f : ℝ × ℝ → M} {q : Puncture} (hfc : HasCompactSupport f)
     (hf : ∀ z ∈ tsupport f, Complex.equivRealProdCLM.symm z ≠ q.endCenter) :
@@ -658,21 +677,22 @@ theorem exists_forall_comp_positiveEndChart_eventuallyEq_zero {M : Type*} [Zero 
   exact ⟨N, fun _ ↦ comp_positiveEndChart_eventuallyEq_zero_of_le fun z hz ↦
     (Real.le_norm_self _).trans (hN z hz)⟩
 
-/-- The Hamiltonian of the end `q` in its positive end chart: `H'_q(t, x) = ±H_q(±t, x)` with the
-sign of the end. It is `H_q` on the input ends and `(t, x) ↦ -H_∞(-t, x)` on the output end. -/
+/-- The Hamiltonian of the end {lean}`q` in its positive end chart:
+$`H'_q(t, x) = \pm H_q(\pm t, x)` with the sign of the end. It is $`H_q` on the input ends and
+$`(t, x) \mapsto -H_{\infty}(-t, x)` on the output end. -/
 noncomputable def positiveEndHamiltonian {X : Type*} (H : Puncture → ℝ → X → ℝ) (q : Puncture)
     (t : ℝ) (x : X) : ℝ := q.endSign * H q (q.endSign * t) x
 
 theorem positiveEndHamiltonian_apply {X : Type*} (H : Puncture → ℝ → X → ℝ) (q : Puncture)
     (t : ℝ) (x : X) : positiveEndHamiltonian H q t x = q.endSign * H q (q.endSign * t) x := (rfl)
 
-/-- The end Hamiltonian at the end `q` only depends on the Hamiltonian `H_q` of that end. -/
+/-- The end Hamiltonian at the end {lean}`q` only depends on the Hamiltonian $`H_q` of that end. -/
 theorem positiveEndHamiltonian_congr {X : Type*} {G H : Puncture → ℝ → X → ℝ} {q : Puncture}
     (h : G q = H q) : positiveEndHamiltonian G q = positiveEndHamiltonian H q :=
   funext₂ fun t x ↦ by rw [positiveEndHamiltonian_apply, positiveEndHamiltonian_apply, h]
 
-/-- The end Hamiltonian of Hamiltonians chosen end by end from `H` on `s` and from `G` elsewhere is
-chosen in the same way. -/
+/-- The end Hamiltonian of Hamiltonians chosen end by end from {lean}`H` on {lean}`s` and from
+{lean}`G` elsewhere is chosen in the same way. -/
 theorem positiveEndHamiltonian_piecewise {X : Type*} (s : Finset Puncture)
     (H G : Puncture → ℝ → X → ℝ) (p : Puncture) :
     positiveEndHamiltonian (s.piecewise H G) p =
@@ -683,20 +703,20 @@ theorem positiveEndHamiltonian_piecewise {X : Type*} (s : Finset Puncture)
   · rw [Finset.piecewise_eq_of_notMem _ _ _ hp,
       positiveEndHamiltonian_congr (Finset.piecewise_eq_of_notMem _ _ _ hp)]
 
-/-- On an input end, the end Hamiltonian in the positive end chart is `H_q`. -/
+/-- On an input end, the end Hamiltonian in the positive end chart is $`H_q`. -/
 theorem positiveEndHamiltonian_of_endSign_eq_one {X : Type*} (H : Puncture → ℝ → X → ℝ)
     {q : Puncture} (h : q.endSign = 1) : positiveEndHamiltonian H q = H q :=
   funext₂ fun t x ↦ by simp only [positiveEndHamiltonian_apply, h, one_mul]
 
 /-- On the output end, the end Hamiltonian in the positive end chart is the reversed Hamiltonian
-`(t, x) ↦ -H_q(-t, x)`. -/
+$`(t, x) \mapsto -H_q(-t, x)`. -/
 theorem positiveEndHamiltonian_of_endSign_eq_neg_one {X : Type*} (H : Puncture → ℝ → X → ℝ)
     {q : Puncture} (h : q.endSign = -1) : positiveEndHamiltonian H q = fun t x ↦ -H q (-t) x :=
   funext₂ fun t x ↦ by simp only [positiveEndHamiltonian_apply, h, neg_one_mul]
 
 /-- On the output end, the end Hamiltonian of the Hamiltonians whose only nonzero one is the output
-Hamiltonian `G` is the reversed Hamiltonian `(t, x) ↦ -G(-t, x)`: the case of
-`positiveEndHamiltonian_of_endSign_eq_neg_one`. -/
+Hamiltonian {lean}`G` is the reversed Hamiltonian $`(t, x) \mapsto -G(-t, x)`: the case of
+{name}`positiveEndHamiltonian_of_endSign_eq_neg_one`. -/
 @[simp]
 theorem positiveEndHamiltonian_single_inf {X : Type*} (G : ℝ → X → ℝ) :
     positiveEndHamiltonian (Pi.single (M := fun _ : Puncture ↦ ℝ → X → ℝ) inf G) inf =
@@ -704,7 +724,7 @@ theorem positiveEndHamiltonian_single_inf {X : Type*} (G : ℝ → X → ℝ) :
   rw [positiveEndHamiltonian_of_endSign_eq_neg_one _ endSign_inf, Pi.single_eq_same]
 
 /-- Passing to the positive end chart twice gives back the end Hamiltonian:
-`(H'_q)'(t, x) = ±(±H_q(±(±t), x)) = H_q(t, x)`. -/
+$`(H'_q)'(t, x) = \pm(\pm H_q(\pm(\pm t), x)) = H_q(t, x)`. -/
 @[simp]
 theorem positiveEndHamiltonian_positiveEndHamiltonian {X : Type*} (H : Puncture → ℝ → X → ℝ)
     (q : Puncture) : positiveEndHamiltonian (positiveEndHamiltonian H) q = H q :=
@@ -722,14 +742,15 @@ theorem contDiff_uncurry_positiveEndHamiltonian {E : Type*} [NormedAddCommGroup 
     (hH : ContDiff ℝ n (uncurry (H q))) : ContDiff ℝ n (uncurry (positiveEndHamiltonian H q)) :=
   contDiff_const.mul (hH.comp ((contDiff_const.mul contDiff_fst).prodMk contDiff_snd))
 
-/-- The Hamiltonian `(s, t) ↦ H'_q(t)` of the end datum, constant in `s`, is `Cⁿ` when `H_q` is. -/
+/-- The Hamiltonian $`(s, t) \mapsto H'_q(t)` of the end datum, constant in $`s`, is $`C^n` when
+$`H_q` is. -/
 theorem contDiff_uncurry_positiveEndHamiltonian_snd {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Puncture → ℝ → E → ℝ} {q : Puncture} {n : WithTop ℕ∞}
     (hH : ContDiff ℝ n (uncurry (H q))) :
     ContDiff ℝ n (uncurry fun p : ℝ × ℝ ↦ positiveEndHamiltonian H q p.2) :=
   (contDiff_uncurry_positiveEndHamiltonian hH).comp (contDiff_fst.snd.prodMk contDiff_snd)
 
-/-- The positive end Hamiltonian of a `Cⁿ` end Hamiltonian on a manifold is `Cⁿ`. -/
+/-- The positive end Hamiltonian of a $`C^n` end Hamiltonian on a manifold is $`C^n`. -/
 theorem contMDiff_uncurry_positiveEndHamiltonian {E G M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M]
     [ChartedSpace G M] {H : Puncture → ℝ → M → ℝ} {q : Puncture} {n : WithTop ℕ∞}
@@ -737,7 +758,7 @@ theorem contMDiff_uncurry_positiveEndHamiltonian {E G M : Type*} [NormedAddCommG
     ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) n (uncurry (positiveEndHamiltonian H q)) :=
   contMDiff_uncurry_const_mul_comp_const_mul q.endSign hH
 
-/-- A `1`-periodic loop read with the time `±t` of an end is `1`-periodic. -/
+/-- A $`1`-periodic loop read with the time $`\pm t` of an end is $`1`-periodic. -/
 theorem periodic_comp_endSign_mul {α : Type*} {q : Puncture} {x : ℝ → α} (hx : Periodic x 1) :
     Periodic (fun t ↦ x (q.endSign * t)) 1 := by
   have h := hx.const_mul q.endSign
@@ -760,8 +781,8 @@ theorem perturbationPullback_positiveEndChart {X : Type*} {K : ℂ → X → ℂ
     Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   ring
 
-/-- Where `K = H_q(t) dt` on the end `q`, its pullback along the positive end chart sends `∂_s`
-to `0`. -/
+/-- Where $`K = H_q(t) dt` on the end {lean}`q`, its pullback along the positive end chart sends
+$`\partial_s` to $`0`. -/
 theorem perturbationPullback_positiveEndChart_stdComplexLineReal_of_le {X : Type*}
     {K : ℂ → X → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → X → ℝ} {T₀ : ℝ} {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -775,8 +796,8 @@ theorem perturbationPullback_positiveEndChart_stdComplexLineReal_of_le {X : Type
     perturbationPullback_endChart_stdComplexLineReal_of_le hKH (by simpa [← mul_assoc] using hζ),
     mul_zero]
 
-/-- Where `K = H_q(t) dt` on the end `q`, its pullback along the positive end chart sends `∂_t`
-to the end Hamiltonian `H'_q(t)` of the positive end. -/
+/-- Where $`K = H_q(t) dt` on the end {lean}`q`, its pullback along the positive end chart sends
+$`\partial_t` to the end Hamiltonian $`H'_q(t)` of the positive end. -/
 theorem perturbationPullback_positiveEndChart_stdComplexLineImag_of_le {X : Type*}
     {K : ℂ → X → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → X → ℝ} {T₀ : ℝ} {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -790,8 +811,9 @@ theorem perturbationPullback_positiveEndChart_stdComplexLineImag_of_le {X : Type
     perturbationPullback_endChart_stdComplexLineImag_of_le hKH hH
       (by simpa [← mul_assoc] using hζ), positiveEndHamiltonian_apply, Prod.smul_snd, smul_eq_mul]
 
-/-- Where `K = H_q(t) dt` on the end `q`, each component of `K` at the point `φ'_q(ζ)` of the end is
-a constant multiple of the end Hamiltonian `H_q(t₀)`, for the end coordinate `t₀` of the point. -/
+/-- Where $`K = H_q(t) dt` on the end {lean}`q`, each component of {lean}`K` at the point
+$`\varphi'_q(\zeta)` of the end is a constant multiple of the end Hamiltonian $`H_q(t_0)`, for the
+end coordinate $`t_0` of the point. -/
 theorem perturbation_positiveEndChart_eq_mul_of_le {X : Type*}
     {K : ℂ → X → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → X → ℝ} {T₀ : ℝ} {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -803,8 +825,9 @@ theorem perturbation_positiveEndChart_eq_mul_of_le {X : Type*}
   rw [hKH _ x (by simpa [positiveEndChart_apply, re_endCoord_endChart, ← mul_assoc] using hζ),
     smul_apply, smul_eq_mul, mul_comm]
 
-/-- Where `K = H_q(t) dt` on the end `q` and the Hamiltonians `H_q(t)` are differentiable, the
-components of `K` at the point `φ'_q(ζ)` of the end are differentiable in the target point. -/
+/-- Where $`K = H_q(t) dt` on the end {lean}`q` and the Hamiltonians $`H_q(t)` are differentiable,
+the components of {lean}`K` at the point $`\varphi'_q(\zeta)` of the end are differentiable in the
+target point. -/
 theorem differentiableAt_perturbation_positiveEndChart {K : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     {q : Puncture} (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)

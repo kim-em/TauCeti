@@ -7,73 +7,75 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Surjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of pants with a continuation neck converging to a broken configuration are glued solutions
 
-Pair-of-pants products for two choices of end Hamiltonians are compared through the
-one-dimensional moduli spaces of pairs of pants with continuation necks. At an end of such a
-moduli space a continuation cylinder breaks off an end of a pair of pants. Let `u` be a Floer pair
-of pants on `S = ℂ ∖ {0, 1}` for the perturbation with continuation necks with no continuation on
-the end `q`, with its end `q` converging exponentially to a one-periodic orbit `x` of the end
-Hamiltonian `G'_q`, and let `v` be a continuation cylinder from `G'_q` to `H'_q` converging to `x`
-as `s → -∞`, as in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing`.
-For a gluing parameter `R` the pre-glued pair of pants `w_R = preglueEnd q x u v R` is an
-approximate solution of the datum `K_R` with its continuation neck on `q` at `2R`. Given right
-inverses of the linearized operators `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)`, `2 < p < ∞`, of norm
-bounded independently of `R`, the solutions of the Floer equation of `K_R` near `w_R` form a graph
-over the kernel of `D_{w_R}`, uniformly in `R`
-(`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq`).
-This file proves that a sequence of pairs of pants with continuation necks converging to the
-broken configuration in `W^{1,p}` enters that graph: it is eventually in the image of the gluing
+Pair-of-pants products for two choices of end Hamiltonians are compared through the one-dimensional
+moduli spaces of pairs of pants with continuation necks. At an end of such a moduli space a
+continuation cylinder breaks off an end of a pair of pants. Let $`u` be a Floer pair of pants on
+$`S = \mathbb{C} \setminus \{0, 1\}` for the perturbation with continuation necks with no
+continuation on the end $`q`, with its end $`q` converging exponentially to a one-periodic orbit
+$`x` of the end Hamiltonian $`G'_q`, and let $`v` be a continuation cylinder from $`G'_q` to $`H'_q`
+converging to $`x` as $`s \to -\infty`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing`. For a gluing
+parameter $`R` the pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` is an
+approximate solution of the datum $`K_R` with its continuation neck on $`q` at $`2R`. Given right
+inverses of the linearized operators $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)`,
+$`2 < p < \infty`, of norm bounded independently of $`R`, the solutions of the Floer equation of
+$`K_R` near $`w_R` form a graph over the kernel of $`D_{w_R}`, uniformly in $`R`
+({name}`TauCeti.SymplecticForm`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq`).
+This file proves that a sequence of pairs of pants with continuation necks converging to the broken
+configuration in $`W^{1,p}` enters that graph: it is eventually in the image of the gluing
 construction.
 
-Let `w_k` be pairs of pants, `C²` on `S`, and `R_k → ∞` gluing parameters such that `w_k` solves
-the Floer equation of `K_{R_k}`, the datum with its neck on `q` at `2 R_k`, and the orthonormal
-jets of the differences `w_k - w_{R_k}` eventually lie in `Lᵖ(S, ρ ds dt)` for the cylindrical
-weight `ρ`, with `Lᵖ` norms tending to zero. Then for every `ε > 0` and every large `k`, the class
-`ξ_k ∈ W^{1,p}_0(S)` of the jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component has
-norm at most `ε`, and `ξ_k` is the only solution of the Floer equation of `K_{R_k}` around
-`w_{R_k}` in the ball of the gluing theorem with that kernel component
-(`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd`).
-So, for `ε` at most half that radius, `w_k` is the solution which the gluing construction attaches
-to a small kernel element.
+Let $`w_k` be pairs of pants, $`C^2` on $`S`, and $`R_k \to \infty` gluing parameters such that
+$`w_k` solves the Floer equation of $`K_{R_k}`, the datum with its neck on $`q` at $`2 R_k`, and the
+orthonormal jets of the differences $`w_k - w_{R_k}` eventually lie in $`L^p(S, \rho ds dt)` for the
+cylindrical weight $`\rho`, with $`L^p` norms tending to zero. Then for every $`\varepsilon > 0` and
+every large $`k`, the class $`\xi_k \in W^{1,p}_0(S)` of the jet of $`w_k - w_{R_k}` has norm at
+most $`\varepsilon`, its kernel component has norm at most $`\varepsilon`, and $`\xi_k` is the only
+solution of the Floer equation of $`K_{R_k}` around $`w_{R_k}` in the ball of the gluing theorem
+with that kernel component ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd`).
+So, for $`\varepsilon` at most half that radius, $`w_k` is the solution which the gluing
+construction attaches to a small kernel element.
 
-This is the statement for pairs of pants without continuation necks
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`) for the
-datum `K_R`, which depends on the gluing parameter. Like it, it is an instance of the version for
-data depending on the gluing parameter, which takes the pre-gluing error as a hypothesis
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error`),
-applied to the error estimate of the datum with a continuation neck
-(`TauCeti.SymplecticForm.`
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le`).
+This is the statement for pairs of pants without continuation necks ({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`)
+for the datum $`K_R`, which depends on the gluing parameter. Like it, it is an instance of the
+version for data depending on the gluing parameter, which takes the pre-gluing error as a hypothesis
+({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error`),
+applied to the error estimate of the datum with a continuation neck ({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le`).
 
-The convergence of the jets of `w_k - w_{R_k}` in `Lᵖ(S, ρ ds dt)` is a hypothesis. It does not
-involve the Floer data: it follows from the `C¹` convergence of the `w_k` to the broken
+The convergence of the jets of $`w_k - w_{R_k}` in $`L^p(S, \rho ds dt)` is a hypothesis. It does
+not involve the Floer data: it follows from the $`C^1` convergence of the $`w_k` to the broken
 configuration with exponential bounds along the neck and the ends
-(`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`). The uniform
-right inverses on `W^{1,p}_0(S)` are a hypothesis as well; for regular pieces `u` and `v` they are
-`TauCeti.SymplecticForm.`
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_continuationNecks_preglueEnd`.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Convergence")}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
+The uniform right inverses on $`W^{1,p}_0(S)` are a hypothesis as well; for regular pieces $`u` and
+$`v` they are {name}`TauCeti.SymplecticForm`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_continuationNecks_preglueEnd`.
 The target is a symplectic vector space.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.`
-  `exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd`:
-  pairs of pants with a continuation neck converging to a broken configuration in `W^{1,p}` are
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd`:
+  pairs of pants with a continuation neck converging to a broken configuration in $`W^{1,p}` are
   eventually glued solutions.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of the pair of pants and the
   compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the surjectivity of the gluing map.
 -/
 
@@ -91,23 +93,25 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {G H : Puncture → ℝ → V → ℝ} {q : Puncture} {L : Puncture → ℝ}
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
 
-/-- **Pairs of pants with a continuation neck converging to a broken configuration are glued
-solutions.** Let `2 < p < ∞`. Under the hypotheses of
-`exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq`, in the
-namespace `TauCeti.SymplecticForm`, with `u` and `v` of class `C²`, let `w_k` be maps of class `C²`
-on `S` and `R_k → ∞` gluing parameters such that `w_k` solves on `S` the Floer equation of the datum
-`K_{R_k}` with its continuation neck on `q` at `2 R_k`, and the orthonormal jets of `w_k - w_{R_k}`,
-for the pre-glued pairs of pants `w_{R_k} = preglueEnd q x u v R_k`, eventually lie in
-`Lᵖ(S, ρ ds dt)` for the cylindrical weight `ρ`, with `Lᵖ` norms tending to zero.
+/-- *Pairs of pants with a continuation neck converging to a broken configuration are glued
+solutions.* Let $`2 < p < \infty`. Under the hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq`,
+in the namespace {name}`TauCeti.SymplecticForm`, with {lean}`u` and {lean}`v` of class $`C^2`, let
+$`w_k` be maps of class $`C^2` on $`S` and $`R_k \to \infty` gluing parameters such that $`w_k`
+solves on $`S` the Floer equation of the datum $`K_{R_k}` with its continuation neck on {lean}`q` at
+$`2 R_k`, and the orthonormal jets of $`w_k - w_{R_k}`, for the pre-glued pairs of pants
+$`w_{R_k} = \operatorname{preglueEnd}(q, x, u, v, R_k)`, eventually lie in $`L^p(S, \rho ds dt)` for
+the cylindrical weight $`\rho`, with $`L^p` norms tending to zero.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every
-large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` of `K_{R_k}` along the pre-glued pair of pants, of norm at most `C₁`. The class
-`ξ ∈ W^{1,p}_0(S)` of the orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel
-component `ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation of
-`K_{R_k}` in the orthonormal frame, and `ξ` is the only such solution of norm at most `r` with that
-kernel component. For `ε ≤ r / 2`, `w_k` is thus the solution that the gluing construction
-attaches to a kernel element of norm at most `r / 2`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` of $`K_{R_k}` along the pre-glued pair of pants, of norm at most {lean}`C₁`. The
+class $`\xi \in W^{1,p}_0(S)` of the orthonormal jet of $`w_k - w_{R_k}` has norm at most
+$`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most $`\varepsilon`,
+$`w_{R_k} + \xi` solves the Floer equation of $`K_{R_k}` in the orthonormal frame, and $`\xi` is the
+only such solution of norm at most $`r` with that kernel component. For $`\varepsilon \le r / 2`,
+$`w_k` is thus the solution that the gluing construction attaches to a kernel element of norm at
+most $`r / 2`. -/
 theorem
     exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_continuationNecks_preglueEnd
     (ω : SymplecticForm V) (hG : Periodic (G q) 1) (hH : Periodic (H q) 1)

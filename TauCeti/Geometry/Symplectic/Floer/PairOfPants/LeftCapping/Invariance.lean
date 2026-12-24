@@ -11,81 +11,92 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.LocalPerturbation
 import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Analysis.Fredholm.SemiFredholm
 import TauCeti.Geometry.Symplectic.ExistsCompatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index along the capped exchange family does not depend on the core data
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}`, whose input end at `1` carries `H_1` and whose
-output end, recentred at `c`, carries `H_∞`; the capped puncture `0` is an interior point. The
-realization `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized Floer operator of such
-data (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.cappedCylindricalWeight`) has finite-dimensional kernel and closed range under the
-hypotheses of the semi-Fredholm theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev`: `0 ≤ c ≤ 1`, the almost
-complex structure `J` is compatible with `ω` along `u` and far out on the two ends is a `C¹` family
-`J_q(t)` compatible along nondegenerate limit orbits `x_q`, and `u` solves the Floer equation on
-the ends and converges to the `x_q`.
+input-exchange family capped at $`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation`
+applied to $`H`, $`L` and $`c` for $`0 \le c \le 1`, on the capped surface
+$`\mathbb{C} \setminus \{1\}`, whose input end at $`1` carries $`H_1` and whose output end,
+recentred at $`c`, carries $`H_{\infty}`; the capped puncture $`0` is an interior point. The
+realization $`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)`
+of the linearized Floer operator of such data
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
+{name}`TauCeti.Floer.cappedCylindricalWeight`) has finite-dimensional kernel and closed range under
+the hypotheses of the semi-Fredholm theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev`: $`0 \le c \le 1`, the
+almost complex structure $`J` is compatible with $`\omega` along $`u` and far out on the two ends is
+a $`C^1` family $`J_q(t)` compatible along nondegenerate limit orbits $`x_q`, and $`u` solves the
+Floer equation on the ends and converges to the $`x_q`.
 
-This file proves that the Fredholm property and the index of `D_u` depend only on the data near
-the two ends. Let `(J', K'_s, K'_t)` be Floer data on `ℂ ∖ {1}` that agree with `(J, K_c)` off a
-compact subset `K` of `ℂ ∖ {1}`: over `K`, which may contain the capped puncture `0`, they are
-arbitrary `ω`-tame structures, compatible with `ω` along `u` and `C¹` along `u`, and Hamiltonians
-`C²` along `u`. Then the realization of the linearized operator of `(J', K'_s, K'_t)` is Fredholm
-exactly when that of `(J, K_c)` is
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`), and
-then the two have the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_data`). So the
-index along the capped family may be computed from any convenient choice of data over a compact
-part of `ℂ ∖ {1}`, including a neighbourhood of the capped puncture `0`.
+This file proves that the Fredholm property and the index of $`D_u` depend only on the data near the
+two ends. Let $`(J', K'_s, K'_t)` be Floer data on $`\mathbb{C} \setminus \{1\}` that agree with
+$`(J, K_c)` off a compact subset $`K` of $`\mathbb{C} \setminus \{1\}`: over $`K`, which may contain
+the capped puncture $`0`, they are arbitrary $`\omega`-tame structures, compatible with $`\omega`
+along $`u` and $`C^1` along $`u`, and Hamiltonians $`C^2` along $`u`. Then the realization of the
+linearized operator of $`(J', K'_s, K'_t)` is Fredholm exactly when that of $`(J, K_c)` is
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`),
+and then the two have the same index
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_data`).
+So the index along the capped family may be computed from any convenient choice of data over a
+compact part of $`\mathbb{C} \setminus \{1\}`, including a neighbourhood of the capped puncture
+$`0`.
 
 This is the capped-surface counterpart of the invariance under the data for the pair of pants
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance`) and for the PSS plane
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Invariance`), and the proof follows the same route.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance`) and for the
+PSS plane ({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Invariance`), and the proof
+follows the same route.
 
 The proof has two steps.
 
-* **The almost complex structures.** The structures `J` and `J'` are joined by the path of Cayley
-  coordinates relative to a compatible structure (`TauCeti.Floer.pathAlmostComplex`). Every member
-  agrees with `J` off `K`, and a compact subset of `ℂ ∖ {1}` lies below some height of the input end
-  and of the recentred output end (`TauCeti.Floer.exists_forall_notMem_of_isCompact_capped`), so
-  far out on the ends every member is the end structure `J_q(t)`. Every member is compatible with
-  `ω` along `u`, so its operator, for the fixed perturbation `K_c`, has finite-dimensional kernel
-  and closed range
-  (`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`,
-  `isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`). The coefficient fields
-  of the members agree off `K` and are jointly continuous over `K`, so the operators depend
-  continuously on the parameter (`continuousOn_floerConformalSobolevOperator_family`), and the
-  Fredholm property and the index are constant along the path
-  (`ContinuousOn.isFredholm_of_isPreconnected`, `ContinuousOn.index_eq_of_isPreconnected`).
-* **The Hamiltonian perturbation.** Changing the perturbation over the compact set `K` changes
-  `D_u` by a compact operator (`isFredholm_floerConformalSobolevOperator_iff_of_eqOn`,
-  `index_floerConformalSobolevOperator_eq_of_eqOn`).
+* *The almost complex structures.* The structures $`J` and $`J'` are joined by the path of Cayley
+  coordinates relative to a compatible structure ({name}`TauCeti.Floer.pathAlmostComplex`). Every
+  member agrees with $`J` off $`K`, and a compact subset of $`\mathbb{C} \setminus \{1\}` lies below
+  some height of the input end and of the recentred output end
+  ({name}`TauCeti.Floer.exists_forall_notMem_of_isCompact_capped`), so far out on the ends every
+  member is the end structure $`J_q(t)`. Every member is compatible with $`\omega` along $`u`, so
+  its operator, for the fixed perturbation $`K_c`, has finite-dimensional kernel and closed range
+  ({name (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation)}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`,
+  {name (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation)}`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`).
+  The coefficient fields of the members agree off $`K` and are jointly continuous over $`K`, so the
+  operators depend continuously on the parameter
+  ({name (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family)}`continuousOn_floerConformalSobolevOperator_family`),
+  and the Fredholm property and the index are constant along the path
+  ({name}`ContinuousOn.isFredholm_of_isPreconnected`,
+  {name}`ContinuousOn.index_eq_of_isPreconnected`).
+* *The Hamiltonian perturbation.* Changing the perturbation over the compact set $`K` changes $`D_u`
+  by a compact operator
+  ({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_eqOn)}`isFredholm_floerConformalSobolevOperator_iff_of_eqOn`,
+  {name (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn)}`index_floerConformalSobolevOperator_eq_of_eqOn`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`:
+* {forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`:
   the Fredholm property of the operator along the capped family does not depend on the data over a
-  compact subset of `ℂ ∖ {1}`.
-* `TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_data`: nor does
-  its index.
-* `TauCeti.SymplecticForm.exists_forall_endData_of_eqOn_cappedExchange`: data agreeing with the end
-  data off a compact subset of `ℂ ∖ {1}` are end data far out on both ends.
-* `TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_cappedExchange_data`: the coefficient
-  field of such data on conformal jets is essentially bounded, so their realization represents the
-  linearized operator.
+  compact subset of $`\mathbb{C} \setminus \{1\}`.
+* {forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_data`:
+  nor does its index.
+* {forward}`TauCeti.SymplecticForm.exists_forall_endData_of_eqOn_cappedExchange`: data agreeing with
+  the end data off a compact subset of $`\mathbb{C} \setminus \{1\}` are end data far out on both
+  ends.
+* {forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_cappedExchange_data`: the
+  coefficient field of such data on conformal jets is essentially bounded, so their realization
+  represents the linearized operator.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)`, which depends
-  only on the asymptotic operators.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)`,
+  which depends only on the asymptotic operators.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on the Fredholm theory of real Cauchy–Riemann operators on punctured surfaces.
 -/
 
@@ -107,14 +118,16 @@ section Path
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Data agreeing with the end data off a compact set are end data far out.** Let `J` be the
-end structures `J_q(t)` beyond the height `R₁` of the input end at `1` and of the output end of
-the capped surface `ℂ ∖ {1}` recentred at `c`, where `u` solves the Floer equation of `(J, K_c)`,
-and let `K` be a compact subset of `ℂ ∖ {1}`. Then there is a height `R₂` such that every family of
-structures `J'` agreeing with `J` off `K` is the end structure beyond `R₂` on both ends, where `u`
-solves the Floer equation of `(J', K_c)`. These are the end hypotheses of the semi-Fredholm
-theorems of the capped family
-(`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`) for `J'`. -/
+/-- *Data agreeing with the end data off a compact set are end data far out.* Let {lean}`J` be the
+end structures $`J_q(t)` beyond the height {lean}`R₁` of the input end at $`1` and of the output end
+of the capped surface $`\mathbb{C} \setminus \{1\}` recentred at {lean}`c`, where {lean}`u` solves
+the Floer equation of $`(J, K_c)`, and let {lean}`K` be a compact subset of
+$`\mathbb{C} \setminus \{1\}`. Then there is a height $`R_2` such that every family of structures
+$`J'` agreeing with {lean}`J` off {lean}`K` is the end structure beyond $`R_2` on both ends, where
+{lean}`u` solves the Floer equation of $`(J', K_c)`. These are the end hypotheses of the
+semi-Fredholm theorems of the capped family
+({name}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`) for $`J'`.
+-/
 theorem exists_forall_endData_of_eqOn_cappedExchange (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} {L c : ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ {z | Complex.equivRealProdCLM.symm z ≠ 1})
@@ -175,14 +188,15 @@ theorem exists_forall_endData_of_eqOn_cappedExchange (ω : SymplecticForm V)
   · rw [← hJJ' (hinf hzR)]
     exact hF_inf z ((le_max_left _ _).trans hzR)
 
-/-- **The members of the path of structures satisfy the hypotheses of the semi-Fredholm
-theorems.** Let `J'` agree with `J` off a compact subset `K` of the capped surface `ℂ ∖ {1}`, let
-both be `C¹` and compatible with `ω` along `u`, and let `J` be the end structures `J_q(t)` beyond
-the height `R₁` of the input end at `1` and of the output end recentred at `c`, where `u` solves the
-Floer equation of `(J, K_c)`. Then every member of the path of structures from `J` to `J'`
-(`TauCeti.Floer.pathAlmostComplex`) is `C¹` and compatible with `ω` along `u`, and there is a
-height beyond which every member is the end structure on both ends and `u` solves the Floer
-equation of the member with `K_c`. -/
+/-- *The members of the path of structures satisfy the hypotheses of the semi-Fredholm theorems.*
+Let {lean}`J'` agree with {lean}`J` off a compact subset {lean}`K` of the capped surface
+$`\mathbb{C} \setminus \{1\}`, let both be $`C^1` and compatible with {lean}`ω` along {lean}`u`, and
+let {lean}`J` be the end structures $`J_q(t)` beyond the height {lean}`R₁` of the input end at $`1`
+and of the output end recentred at {lean}`c`, where {lean}`u` solves the Floer equation of
+$`(J, K_c)`. Then every member of the path of structures from {lean}`J` to {lean}`J'`
+({name}`TauCeti.Floer.pathAlmostComplex`) is $`C^1` and compatible with {lean}`ω` along {lean}`u`,
+and there is a height beyond which every member is the end structure on both ends and {lean}`u`
+solves the Floer equation of the member with $`K_c`. -/
 private theorem exists_pathAlmostComplex_cappedExchange_hypotheses (ω : SymplecticForm V)
     {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀) {H : Puncture → ℝ → V → ℝ} {L c : ℝ}
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} (hJt : ∀ z y, ω.Tames (J z y))
@@ -248,11 +262,12 @@ private theorem exists_pathAlmostComplex_cappedExchange_hypotheses (ω : Symplec
       ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd).contDiffAt :),
     fun z hz ↦ compatible_pathAlmostComplex h₀ (p := (μ, z)) (hc z hz) (hc' z hz), hFμ, hFμ_inf⟩
 
-/-- **The operators along the path of structures depend continuously on the parameter.** For
-structures `J` and `J'` that agree off a compact subset `K` of `ℂ ∖ {1}` and are `C¹` along `u`, the
-realizations of the linearized operators of the members of the path of structures from `J` to `J'`,
-with the perturbation `K_c` of the capped family, depend continuously on the parameter in
-`[0, 1]` once their coefficient fields on conformal jets are essentially bounded. -/
+/-- *The operators along the path of structures depend continuously on the parameter.* For
+structures {lean}`J` and {lean}`J'` that agree off a compact subset {lean}`K` of
+$`\mathbb{C} \setminus \{1\}` and are $`C^1` along {lean}`u`, the realizations of the linearized
+operators of the members of the path of structures from {lean}`J` to {lean}`J'`, with the
+perturbation $`K_c` of the capped family, depend continuously on the parameter in $`[0, 1]` once
+their coefficient fields on conformal jets are essentially bounded. -/
 private theorem continuousOn_floerConformalSobolevOperator_pathAlmostComplex_cappedExchange
     (ω : SymplecticForm V) {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -303,15 +318,17 @@ end Path
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The coefficient field stays essentially bounded under a change of the core data.** Let
-`(J, K_c)` satisfy the end hypotheses of the member `c ∈ [0, 1]` of the capped exchange family
-(`memLp_floerConformalJetCoeff_cappedExchangePerturbation`): far out on the input end at `1` and on
-the output end recentred at `c`, `J` is a `C¹` family `J_q(t)` and `u` solves the Floer equation and
-converges to the loops `x_q`. Let `(J', K'_s, K'_t)` be Floer data agreeing with `(J, K_c)` off a
-compact subset `K` of `ℂ ∖ {1}`, with `J'` `C¹` and `K'_s`, `K'_t` `C²` along `u`, and let `u` be
-`C¹`. Then the coefficient field of the linearized operator of `(J', K'_s, K'_t)` on the conformal
-jets of the cylindrical weight of the capped surface is essentially bounded on `ℂ ∖ {1}`, so that
-its realization `TauCeti.SymplecticForm.floerConformalSobolevOperator` represents the operator. -/
+/-- *The coefficient field stays essentially bounded under a change of the core data.* Let
+$`(J, K_c)` satisfy the end hypotheses of the member $`c \in [0, 1]` of the capped exchange family
+({name}`memLp_floerConformalJetCoeff_cappedExchangePerturbation`): far out on the input end at $`1`
+and on the output end recentred at {lean}`c`, {lean}`J` is a $`C^1` family $`J_q(t)` and {lean}`u`
+solves the Floer equation and converges to the loops $`x_q`. Let $`(J', K'_s, K'_t)` be Floer data
+agreeing with $`(J, K_c)` off a compact subset {lean}`K` of $`\mathbb{C} \setminus \{1\}`, with
+{lean}`J'` $`C^1` and $`K'_s`, $`K'_t` $`C^2` along {lean}`u`, and let {lean}`u` be $`C^1`. Then the
+coefficient field of the linearized operator of $`(J', K'_s, K'_t)` on the conformal jets of the
+cylindrical weight of the capped surface is essentially bounded on $`\mathbb{C} \setminus \{1\}`, so
+that its realization {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` represents the
+operator. -/
 theorem memLp_floerConformalJetCoeff_of_cappedExchange_data (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -373,11 +390,11 @@ theorem memLp_floerConformalJetCoeff_of_cappedExchange_data (ω : SymplecticForm
     (ω.continuousOn_floerConformalJetCoeff isWeight_cappedCylindricalWeight hJ' hKs' hKt'
       fun z hz ↦ (hu z hz).contDiffWithinAt) hK hKU hKs hKt
 
-/-- **The structure step.** Under the hypotheses of the semi-Fredholm theorems of the capped
-family for `(J, K_c)`, and for a structure `J'` agreeing with `J` off a compact subset of `ℂ ∖ {1}`,
-tame, compatible with `ω` and `C¹` along `u`, the operators of `(J', K_c)` and `(J, K_c)` are
-Fredholm together, with the same index when they are, and the coefficient field of `(J', K_c)` on
-conformal jets is essentially bounded. -/
+/-- *The structure step.* Under the hypotheses of the semi-Fredholm theorems of the capped family
+for $`(J, K_c)`, and for a structure {lean}`J'` agreeing with {lean}`J` off a compact subset of
+$`\mathbb{C} \setminus \{1\}`, tame, compatible with {lean}`ω` and $`C^1` along {lean}`u`, the
+operators of $`(J', K_c)` and $`(J, K_c)` are Fredholm together, with the same index when they are,
+and the coefficient field of $`(J', K_c)` on conformal jets is essentially bounded. -/
 private theorem isFredholm_iff_and_index_eq_of_cappedExchange_almostComplex
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -511,8 +528,8 @@ private theorem isFredholm_iff_and_index_eq_of_cappedExchange_almostComplex
     (fun μ hμ ↦ hFred hmem0 hμ h) isPreconnected_Icc hmem1 hmem0, ?_⟩
   simpa only [pathAlmostComplex_one] using hM 1
 
-/-- The two steps of the invariance under the data over a compact subset of the capped surface:
-the operators of `(J', K'_s, K'_t)` and of `(J, K_c)` are Fredholm together, and when the latter is
+/-- The two steps of the invariance under the data over a compact subset of the capped surface: the
+operators of $`(J', K'_s, K'_t)` and of $`(J, K_c)` are Fredholm together, and when the latter is
 Fredholm they have the same index. -/
 private theorem isFredholm_iff_and_index_eq_of_cappedExchange_data (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -608,17 +625,19 @@ private theorem isFredholm_iff_and_index_eq_of_cappedExchange_data (ω : Symplec
   rw [ω.index_floerConformalSobolevOperator_eq_of_eqOn isWeight_cappedCylindricalWeight hM1 hM'
     hK hKU hKs hKt (hiff.2 h), hindex h]
 
-/-- **The Fredholm property along the capped exchange family does not depend on the core data.**
-Let `(J, K_c)` satisfy the hypotheses of the semi-Fredholm theorems of the member `c ∈ [0, 1]` of
-the input-exchange family capped at `0` on `ℂ ∖ {1}`
-(`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`): `J` is far out
-on the input end at `1` and on the output end a `C¹` family `J_q(t)`, compatible along the
-nondegenerate limit orbits `x_q`, and `u` solves the Floer equation there and converges to the
-`x_q`. Let `(J', K'_s, K'_t)` be Floer data that agree with `(J, K_c)` off a compact subset `K` of
-`ℂ ∖ {1}`, with `J` and `J'` tame, `J'` compatible with `ω` and `C¹` along `u`, and `K'_s`, `K'_t`
-`C²` along `u`. Then the realization `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the
-linearized Floer operator of `(J', K'_s, K'_t)`, for the cylindrical weight of the capped surface,
-is Fredholm exactly when that of `(J, K_c)` is. -/
+/-- *The Fredholm property along the capped exchange family does not depend on the core data.* Let
+$`(J, K_c)` satisfy the hypotheses of the semi-Fredholm theorems of the member $`c \in [0, 1]` of
+the input-exchange family capped at $`0` on $`\mathbb{C} \setminus \{1\}`
+({name}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`): {lean}`J`
+is far out on the input end at $`1` and on the output end a $`C^1` family $`J_q(t)`, compatible
+along the nondegenerate limit orbits $`x_q`, and {lean}`u` solves the Floer equation there and
+converges to the $`x_q`. Let $`(J', K'_s, K'_t)` be Floer data that agree with $`(J, K_c)` off a
+compact subset {lean}`K` of $`\mathbb{C} \setminus \{1\}`, with {lean}`J` and {lean}`J'` tame,
+{lean}`J'` compatible with {lean}`ω` and $`C^1` along {lean}`u`, and $`K'_s`, $`K'_t` $`C^2` along
+{lean}`u`. Then the realization
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`(J', K'_s, K'_t)`, for the cylindrical weight of the capped surface,
+is Fredholm exactly when that of $`(J, K_c)` is. -/
 theorem isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -692,11 +711,11 @@ theorem isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data
     hJeq_inf hJ hu hc hF hF_inf hux hux_inf hδ hδ_inf hK hKU hJJ' hKs hKt hJt hJt' hJ' hc' hKs'
     hKt').1
 
-/-- **The index along the capped exchange family does not depend on the core data.** Under the
-hypotheses of `isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`, if the
-realization of the linearized Floer operator of `(J, K_c)` on `ℂ ∖ {1}` is Fredholm, then that of
-Floer data `(J', K'_s, K'_t)` agreeing with `(J, K_c)` off a compact subset of `ℂ ∖ {1}` has the
-same index. -/
+/-- *The index along the capped exchange family does not depend on the core data.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`, if the
+realization of the linearized Floer operator of $`(J, K_c)` on $`\mathbb{C} \setminus \{1\}` is
+Fredholm, then that of Floer data $`(J', K'_s, K'_t)` agreeing with $`(J, K_c)` off a compact subset
+of $`\mathbb{C} \setminus \{1\}` has the same index. -/
 theorem index_floerConformalSobolevOperator_eq_of_cappedExchange_data
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

@@ -19,140 +19,154 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated curvature and the energy identity of the pair-of-pants perturbation
 
-The energy identity `E = A₁ + A₂ - A₀ + ω(A) - ∫ R_K` for pairs of pants turns a bound
-`∫_S sup_X |R_K| ≤ C` on the curvature of the perturbation datum `K` into the lower bound on the
-valuation of product coefficients and the upper bound on the energy of the curves they count.
-This file computes such a constant `C` for the perturbation
-`TauCeti.Floer.pairOfPantsPerturbation` built from period-one Hamiltonians `H_q` on the three ends
-of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`. The curvature bound holds for Hamiltonians on any
-manifold `M` with a two-form `ω`, and the energy identity below for a finite-dimensional manifold
-with a nondegenerate two-form, such as a closed symplectic manifold. Both specialize to a symplectic
-vector space target `V` through the constant form `SymplecticForm.constSmooth`.
+The energy identity $`E = A_1 + A_2 - A_0 + \omega(A) - \int R_K` for pairs of pants turns a bound
+$`\int_S \sup_X |R_K| \le C` on the curvature of the perturbation datum $`K` into the lower bound on
+the valuation of product coefficients and the upper bound on the energy of the curves they count.
+This file computes such a constant $`C` for the perturbation
+{name}`TauCeti.Floer.pairOfPantsPerturbation` built from period-one Hamiltonians $`H_q` on the three
+ends of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}`. The curvature bound holds
+for Hamiltonians on any manifold $`M` with a two-form $`\omega`, and the energy identity below for a
+finite-dimensional manifold with a nondegenerate two-form, such as a closed symplectic manifold.
+Both specialize to a symplectic vector space target $`V` through the constant form
+{name (full := TauCeti.SymplecticForm.constSmooth)}`SymplecticForm.constSmooth`.
 
-In the coordinates `(s, t)` of the end `q` the perturbation is `β(±s) H_q(t) dt` with the cutoff
-`β(±s) = smoothTransition (±s - 1)`
-(`TauCeti.Floer.pairOfPantsPerturbation_cylindricalEndLift_of_pos`), so its curvature there is the
-continuation curvature `±β'(±s - 1) H_q(t)`
-(`SmoothTwoForm.hamiltonianCurvature_pairOfPantsEndComponent`), and the perturbation vanishes
-off the parts `±s > 1` of the ends. Since the curvature is a two-form
-(`SmoothTwoForm.hamiltonianCurvature_perturbationPullback`), its absolute integral over
-`S` is the sum over the three ends of the integrals of `β'(±s - 1) |H_q(t)|` over half-cylinders,
-and the cutoff has total increase `∫ β' = 1`. Hence, if `|H_q| ≤ B_q`, then
+In the coordinates $`(s, t)` of the end $`q` the perturbation is $`\beta(\pm s) H_q(t) dt` with the
+cutoff $`\beta(\pm s) = \operatorname{smoothTransition}(\pm s - 1)`
+({name}`TauCeti.Floer.pairOfPantsPerturbation_cylindricalEndLift_of_pos`), so its curvature there is
+the continuation curvature $`\pm\beta'(\pm s - 1) H_q(t)`
+({name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_pairOfPantsEndComponent)}`SmoothTwoForm.hamiltonianCurvature_pairOfPantsEndComponent`),
+and the perturbation vanishes off the parts $`\pm s > 1` of the ends. Since the curvature is a
+two-form
+({name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback)}`SmoothTwoForm.hamiltonianCurvature_perturbationPullback`),
+its absolute integral over $`S` is the sum over the three ends of the integrals of
+$`\beta'(\pm s - 1) |H_q(t)|` over half-cylinders, and the cutoff has total increase
+$`\int \beta' = 1`. Hence, if $`|H_q| \le B_q`, then
 
-`∫_S |R_K(z, u(z))| dz ≤ B₀ + B₁ + B_∞`
+$`\int_S |R_K(z, u(z))| dz \le B_0 + B_1 + B_{\infty}`
 
-for every map `u : S → M`, measurable or not
-(`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`). The bound uses
-only that `K_s ds + K_t dt` is a multiple of `H_q(t) dt` on each end, so the Poisson bracket term
-of the curvature vanishes there, whatever the target; for a vector space target it specializes to
-`SymplecticForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`. The curvature
-is computed in the global coordinate `z = s + i t` of `S ⊆ ℂ`, in which the `ds` and `dt`
-components of `K` are its values on the tangent vectors `1` and `i`.
+for every map $`u : S \to M`, measurable or not
+({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`).
+The bound uses only that $`K_s ds + K_t dt` is a multiple of $`H_q(t) dt` on each end, so the
+Poisson bracket term of the curvature vanishes there, whatever the target; for a vector space target
+it specializes to
+{forward (full := TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le)}`SymplecticForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`.
+The curvature is computed in the global coordinate $`z = s + i t` of $`S \subseteq \mathbb{C}`, in
+which the $`ds` and $`dt` components of $`K` are its values on the tangent vectors $`1` and $`i`.
 
-In the coordinates of an end, multiplied by the Jacobian of the end chart, the curvature along a
-map `u` continuous on `S` is the continuous function `±β'(±s - 1) H_q(t, u)`, and it vanishes off
-the images of the collars `1 ≤ ±s ≤ 2`. So the curvature is integrable over `S`
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`), and, along a map
-which is only continuous on a truncation of `S` at nonnegative heights, over that truncation
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt`).
+In the coordinates of an end, multiplied by the Jacobian of the end chart, the curvature along a map
+$`u` continuous on $`S` is the continuous function $`\pm\beta'(\pm s - 1) H_q(t, u)`, and it
+vanishes off the images of the collars $`1 \le \pm s \le 2`. So the curvature is integrable over
+$`S`
+({forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`),
+and, along a map which is only continuous on a truncation of $`S` at nonnegative heights, over that
+truncation
+({forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt`).
 
-The same decomposition of `S` into its core, where `K` vanishes, and the three ends integrates
-the energy identity over the truncation `S_R` of `S`
-(`TauCeti.ThricePuncturedSphere.truncation`), where every `±s ≤ R`. On each end the rectangle
-identity `TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity` applies in cylinder
-coordinates; the boundary terms along the angular sides cancel by periodicity, and those on the
-circles `±s = 1` vanish with the cutoff. For `R ≥ 1` and a map `u` which is `C¹` on an open set
-containing `S_R`, for instance on `S`, this gives
+The same decomposition of $`S` into its core, where $`K` vanishes, and the three ends integrates the
+energy identity over the truncation $`S_R` of $`S`
+({name}`TauCeti.ThricePuncturedSphere.truncation`), where every $`\pm s \le R`. On each end the
+rectangle identity {name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity` applies
+in cylinder coordinates; the boundary terms along the angular sides cancel by periodicity, and those
+on the circles $`\pm s = 1` vanish with the cutoff. For $`R \ge 1` and a map $`u` which is $`C^1` on
+an open set containing $`S_R`, for instance on $`S`, this gives
 
-`∫_{S_R} E = ∫_{S_R} u^*ω + β(R - 1) ∑ q, ±∫₀¹ H_q(t, u(φ_q(±R + i t))) dt - ∫_{S_R} R_K(u)`,
+$`\int_{S_R} E = \int_{S_R} u^*\omega + \beta(R - 1) \sum_q \pm\int_0^1 H_q(t, u(\varphi_q(\pm R + i t)))\, dt - \int_{S_R} R_K(u)`,
 
-with the sign `+` on the input ends `0`, `1` and `-` on the output end `∞`. Here the area density
-`ω(∂_s u, ∂_t u)` is continuous near `S_R`, so integrable over the compact set `S_R`, and so is the
-energy density, since it differs from the area density by the curvature and the exterior
-derivative `d(K(u))`, which is continuous near `S_R`. Since nothing is assumed of `u` away from
-`S_R`, the identity applies to the pieces of a map defined on a larger surface into which the
-pair of pants is glued, such as the plumbed four-punctured sphere. With the curvature bound, the
-energy over `S_R` therefore differs from the area plus the Hamiltonian boundary terms by at most
-`B₀ + B₁ + B_∞`, uniformly in `R`. Letting `R → ∞`
+with the sign $`+` on the input ends $`0`, $`1` and $`-` on the output end $`\infty`. Here the area
+density $`\omega(\partial_s u, \partial_t u)` is continuous near $`S_R`, so integrable over the
+compact set $`S_R`, and so is the energy density, since it differs from the area density by the
+curvature and the exterior derivative $`d(K(u))`, which is continuous near $`S_R`. Since nothing is
+assumed of $`u` away from $`S_R`, the identity applies to the pieces of a map defined on a larger
+surface into which the pair of pants is glued, such as the plumbed four-punctured sphere. With the
+curvature bound, the energy over $`S_R` therefore differs from the area plus the Hamiltonian
+boundary terms by at most $`B_0 + B_1 + B_{\infty}`, uniformly in $`R`. Letting $`R \to \infty`
 gives the energy identity on the whole pair of pants, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic`.
 
-The ends need not be truncated at a common height. Over the truncation at heights `R q ≥ 1`
-(`TauCeti.ThricePuncturedSphere.truncationAt`), where `±s ≤ R q` on the end `q`, the same argument
-gives
+The ends need not be truncated at a common height. Over the truncation at heights $`R q \ge 1`
+({name}`TauCeti.ThricePuncturedSphere.truncationAt`), where $`\pm s \le R q` on the end $`q`, the
+same argument gives
 
-`∫ E = ∫ u^*ω + ∑ q, β(R q - 1) (±∫₀¹ H_q(t, u(φ_q(±R q + i t))) dt) - ∫ R_K(u)`
+$`\int E = \int u^*\omega + \sum_q \beta(R(q) - 1) \left(\pm\int_0^1 H_q(t, u(\varphi_q(\pm R(q) + i t)))\, dt\right) - \int R_K(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`),
-of which the identity on `S_R` is the case of equal heights. With the height `c ≤ R` on one end
-`q` and `R` on the other two, this is the truncation `S_R` cut short along the circle `±s = c` of
-`q` (`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter`):
-the piece of a pair of pants glued into a larger surface along `q`, such as either half of the
-truncated plumbed four-punctured sphere, on which `u` need not extend beyond the gluing circle.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`),
+of which the identity on $`S_R` is the case of equal heights. With the height $`c \le R` on one end
+$`q` and $`R` on the other two, this is the truncation $`S_R` cut short along the circle
+$`\pm s = c` of $`q`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter`):
+the piece of a pair of pants glued into a larger surface along $`q`, such as either half of the
+truncated plumbed four-punctured sphere, on which $`u` need not extend beyond the gluing circle.
 
-The two-sided constant `B₀ + B₁ + B_∞` does not behave well under a change of normalization
-`H_q ↦ H_q + c_q(t)`, which leaves the Floer equation unchanged and shifts the actions of the ends
-by `∫₀¹ c_q`. A one-sided constant transforms correctly. Let `h_q` be functions of time,
-integrable over one period, with `h_q ≤ H_q` on the input ends and `H_∞ ≤ h_∞` on the output end.
-In the coordinates of the end `q` the curvature, multiplied by the Jacobian of the end chart, is
-`±β'(±s - 1) H_q(t)`, and `β' ≥ 0` has integral one. Since the curvature is supported in the
-disjoint images of the strips of the ends, the change of variables formula gives
+The two-sided constant $`B_0 + B_1 + B_{\infty}` does not behave well under a change of
+normalization $`H_q \mapsto H_q + c_q(t)`, which leaves the Floer equation unchanged and shifts the
+actions of the ends by $`\int_0^1 c_q`. A one-sided constant transforms correctly. Let $`h_q` be
+functions of time, integrable over one period, with $`h_q \le H_q` on the input ends and
+$`H_{\infty} \le h_{\infty}` on the output end. In the coordinates of the end $`q` the curvature,
+multiplied by the Jacobian of the end chart, is $`\pm\beta'(\pm s - 1) H_q(t)`, and $`\beta' \ge 0`
+has integral one. Since the curvature is supported in the disjoint images of the strips of the ends,
+the change of variables formula gives
 
-`∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞ ≤ ∫_S R_K(u)`.
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty} \le \int_S R_K(u)`.
 
-For the best choices `h_q = inf H_q(t, ·)` on the inputs and `h_∞ = sup H_∞(t, ·)`, when they are
-integrable, this is the estimate of Schwarz.
+For the best choices $`h_q = \inf H_q(t, \cdot)` on the inputs and
+$`h_{\infty} = \sup H_{\infty}(t, \cdot)`, when they are integrable, this is the estimate of
+Schwarz.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`: the
-  integrated curvature of the pair-of-pants perturbation along any map into a manifold is at most
-  the sum of bounds for the three end Hamiltonians.
-* `SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le`: hence the
-  integral of the curvature over any set has absolute value at most the same sum.
-* `SmoothTwoForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt`: the curvature
-  vanishes where the perturbation is cylindrical, beyond the collars `1 ≤ ±s ≤ 2` of the ends.
-* `SymplecticForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`,
-  `SymplecticForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le`,
-  `SymplecticForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt`: the same
-  statements for a symplectic vector space target.
-* `SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`,
-  `SymplecticForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`: the curvature along a
-  map continuous on `S` is integrable over `S`.
-* `SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt`,
-  `SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncation`: the
-  curvature along a map continuous on a truncation at given heights, or on `S_R`, is integrable
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`:
+  the integrated curvature of the pair-of-pants perturbation along any map into a manifold is at
+  most the sum of bounds for the three end Hamiltonians.
+* {forward (full := TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le)}`SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le`:
+  hence the integral of the curvature over any set has absolute value at most the same sum.
+* {forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt)}`SmoothTwoForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt`:
+  the curvature vanishes where the perturbation is cylindrical, beyond the collars
+  $`1 \le \pm s \le 2` of the ends.
+* {forward (full := TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le)}`SymplecticForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`,
+  {forward (full := TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le)}`SymplecticForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt)}`SymplecticForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt`:
+  the same statements for a symplectic vector space target.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`,
+  {forward (full := TauCeti.SymplecticForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation)}`SymplecticForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`:
+  the curvature along a map continuous on $`S` is integrable over $`S`.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt`,
+  {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncation)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncation`:
+  the curvature along a map continuous on a truncation at given heights, or on $`S_R`, is integrable
   over it.
-* `SmoothTwoForm`'s
-  `IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`: the
-  energy density along a map of class `C¹` near a truncation at nonnegative heights is integrable
-  over it, for a manifold target.
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`:
+* {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`'s
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_truncationAt)}`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`:
+  the energy density along a map of class $`C^1` near a truncation at nonnegative heights is
+  integrable over it, for a manifold target.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`:
   the energy identity on the truncation at given heights, for a manifold target, and its case
-  `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter` with
-  one end cut short.
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`:
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter`
+  with one end cut short.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`:
   the energy identity on the truncated pair of pants, for a manifold target; the vector-space case
-  is `SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`.
-* `SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le`: the
-  resulting energy bound, uniform in the truncation; the manifold version is
-  `IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le` in
-  the namespace `SmoothTwoForm`.
-* `SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`:
+  is
+  {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation)}`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`.
+* {forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le`:
+  the resulting energy bound, uniform in the truncation; the manifold version is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le`
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`.
+* {forward (full := TauCeti.SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation)}`SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`:
   the one-sided curvature bound, for a manifold target; the vector-space case is
-  `SymplecticForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`.
+  {forward (full := TauCeti.SymplecticForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation)}`SymplecticForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8, on perturbation data on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8, on perturbation data on
   surfaces with strip-like ends and their energy.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the one-sided action estimate for the pair-of-pants product.
 -/
 
@@ -168,8 +182,9 @@ namespace Floer
 
 /-! ### The pieces of a truncation of the pair of pants -/
 
-/-- The part `1 ≤ ±s ≤ R`, `t ∈ [-1/2, 1/2)` of the end `q` in its cylinder coordinates: the
-collar and the cylindrical part of the end inside the truncation `S_R`, over one period. -/
+/-- The part $`1 \le \pm s \le R`, $`t \in [-1/2, 1/2)` of the end {lean}`q` in its cylinder
+coordinates: the collar and the cylindrical part of the end inside the truncation $`S_R`, over one
+period. -/
 private noncomputable def endPiece (q : Puncture) (R : ℝ) : Set (ℝ × ℝ) :=
   {s | 1 ≤ q.endSign * s ∧ q.endSign * s ≤ R} ×ˢ Ico (-1 / 2) (1 / 2)
 
@@ -183,14 +198,14 @@ private theorem measurableSet_endPiece (q : Puncture) (R : ℝ) : MeasurableSet 
 private theorem endPiece_subset_endStrip (q : Puncture) (R : ℝ) : endPiece q R ⊆ endStrip q :=
   fun z hz => mem_endStrip_iff.2 ⟨by linarith [hz.1.1], hz.2⟩
 
-/-- The closure of an end piece, `1 ≤ ±s ≤ R`, `t ∈ [-1/2, 1/2]`, is compact. -/
+/-- The closure of an end piece, $`1 \le \pm s \le R`, $`t \in [-1/2, 1/2]`, is compact. -/
 private theorem isCompact_closedEndPiece (q : Puncture) (R : ℝ) :
     IsCompact ({s | 1 ≤ q.endSign * s ∧ q.endSign * s ≤ R} ×ˢ Icc (-1 / 2 : ℝ) (1 / 2)) :=
   ((Homeomorph.mulLeft₀ q.endSign q.endSign_ne_zero).isCompact_preimage.2
     (isCompact_Icc (a := 1) (b := R))).prod isCompact_Icc
 
-/-- For nonnegative heights `R`, the end chart sends the part `0 < ±s ≤ R q` of the end `q`, at
-every angle, into the truncation at heights `R`. -/
+/-- For nonnegative heights {lean}`R`, the end chart sends the part $`0 < \pm s \le R q` of the end
+{lean}`q`, at every angle, into the truncation at heights {lean}`R`. -/
 private theorem endChart_mem_preimage_truncationAt {R : Puncture → ℝ} (hR : ∀ r, 0 ≤ R r)
     {q : Puncture} {z : ℝ × ℝ} (hz₀ : 0 < q.endSign * z.1) (hzR : q.endSign * z.1 ≤ R q) :
     endChart q z ∈ Complex.equivRealProdCLM.symm ⁻¹' truncationAt R := by
@@ -203,14 +218,14 @@ private theorem endChart_mem_preimage_truncationAt {R : Puncture → ℝ} (hR : 
       (by rwa [re_endCoord_endChart])
     linarith [hR r]
 
-/-- For nonnegative heights `R`, the end piece of `q` up to the height `R q` lies in the truncation
-at heights `R`. -/
+/-- For nonnegative heights {lean}`R`, the end piece of {lean}`q` up to the height {lean}`R q` lies
+in the truncation at heights {lean}`R`. -/
 private theorem image_endPiece_subset {R : Puncture → ℝ} (hR : ∀ r, 0 ≤ R r) (q : Puncture) :
     endChart q '' endPiece q (R q) ⊆ Complex.equivRealProdCLM.symm ⁻¹' truncationAt R := by
   rintro _ ⟨z, hz, rfl⟩
   exact endChart_mem_preimage_truncationAt hR (by linarith [hz.1.1]) hz.1.2
 
-/-- A point of `S` on the part `1 ≤ ±s ≤ R` of the end `q` lies in its end piece. -/
+/-- A point of $`S` on the part $`1 \le \pm s \le R` of the end {lean}`q` lies in its end piece. -/
 private theorem mem_image_endPiece {R : ℝ} {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal)
     {q : Puncture} (hq : 1 ≤ (positiveEndCoord q z).1) (hqR : (positiveEndCoord q z).1 ≤ R) :
     z ∈ endChart q '' endPiece q R := by
@@ -235,15 +250,15 @@ private theorem disjoint_image_endPiece {R R' : ℝ} {q r : Puncture} (hqr : q �
   exact cylindricalEndLift_ne_cylindricalEndLift hqr (z := Complex.equivRealProdCLM.symm a)
     (z' := Complex.equivRealProdCLM.symm b) (by simp; linarith) (by simp; linarith) h.symm
 
-/-- The image of an end piece in `S` is measurable. -/
+/-- The image of an end piece in $`S` is measurable. -/
 private theorem measurableSet_image_endPiece (q : Puncture) (R : ℝ) :
     MeasurableSet (endChart q '' endPiece q R) :=
   measurable_image_of_fderivWithin (measurableSet_endPiece q R)
     (fun w _ => (hasFDerivAt_endChart q w).hasFDerivWithinAt)
     ((injOn_endChart q).mono (endPiece_subset_endStrip q R))
 
-/-- **The boundary circle of an end piece.** By periodicity, the integral of the end Hamiltonian
-over the circle `±s = R` may be taken over `[0, 1]` instead of `[-1/2, 1/2]`. -/
+/-- *The boundary circle of an end piece.* By periodicity, the integral of the end Hamiltonian
+over the circle $`\pm s = R` may be taken over $`[0, 1]` instead of $`[-1/2, 1/2]`. -/
 private theorem intervalIntegral_endChart_boundary_eq {M : Type*} {H : Puncture → ℝ → M → ℝ}
     (hH : ∀ q, Periodic (H q) 1) {u : ℝ × ℝ → M} {R : ℝ} (q : Puncture) :
     ∫ t in (-1 / 2 : ℝ)..1 / 2, H q t (u (endChart q (q.endSign * R, t))) =
@@ -269,8 +284,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **The curvature in the coordinates of an end.** On the end `q`, where `±s > 0`, the curvature
-of the pulled-back perturbation `β(±s) H_q(t) dt` is `±β'(±s - 1) H_q(t)`. -/
+/-- *The curvature in the coordinates of an end.* On the end {lean}`q`, where $`\pm s > 0`, the
+curvature of the pulled-back perturbation $`\beta(\pm s) H_q(t) dt` is
+$`\pm\beta'(\pm s - 1) H_q(t)`. -/
 private theorem hamiltonianCurvature_perturbationPullback_endChart (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {q : Puncture}
@@ -291,8 +307,8 @@ private theorem hamiltonianCurvature_perturbationPullback_endChart (ω : SmoothT
     equivRealProdCLM_symm_stdComplexLineReal, equivRealProdCLM_symm_stdComplexLineImag,
     ω.hamiltonianCurvature_pairOfPantsEndComponent (hH q) hz hHt]
 
-/-- **The curvature on an end.** The curvature is a two-form, so on the end `q` it is
-`±β'(±s - 1) H_q(t)` divided by the Jacobian of the end chart. -/
+/-- *The curvature on an end.* The curvature is a two-form, so on the end {lean}`q` it is
+$`\pm\beta'(\pm s - 1) H_q(t)` divided by the Jacobian of the end chart. -/
 private theorem det_mul_hamiltonianCurvature_pairOfPantsPerturbation_endChart
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {q : Puncture}
@@ -314,8 +330,9 @@ private theorem det_mul_hamiltonianCurvature_pairOfPantsPerturbation_endChart
   rw [hamiltonianCurvature_perturbationPullback_endChart ω hH hHs hζ] at k
   exact k.symm
 
-/-- The curvature of the perturbation over the image of the strip of the end `q` is at most a
-bound `B_q` for the Hamiltonian of that end: the cutoff `β(±s - 1)` has total increase one. -/
+/-- The curvature of the perturbation over the image of the strip of the end {lean}`q` is at most a
+bound $`B_q` for the Hamiltonian of that end: the cutoff $`\beta(\pm s - 1)` has total increase one.
+-/
 private theorem setLIntegral_image_endChart_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -352,12 +369,12 @@ private theorem setLIntegral_image_endChart_le (ω : SmoothTwoForm I M)
       (differentiableAt_id.sub_const 1)) hHt (hB q) u).trans_eq ?_
   rw [hβ, one_mul]
 
-/-- **The integrated curvature of the pair-of-pants perturbation, for a manifold target.** Let `K`
-be the pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` on a manifold `M` with a
-two-form `ω`, attached to the three ends of `S = ℂ ∖ {0, 1}`, with `|H_q| ≤ B_q`, and write its
-components in the global coordinate `z = s + i t` of `ℂ` as `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)`. Then for every map `u` into `M`, the integral of `|R_K(z, u(z))|` over the
-plane is at most `B₀ + B₁ + B_∞`. -/
+/-- *The integrated curvature of the pair-of-pants perturbation, for a manifold target.* Let $`K` be
+the pair-of-pants perturbation of period-one $`C^1` Hamiltonians $`H_q` on a manifold {lean}`M` with
+a two-form {lean}`ω`, attached to the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, with
+$`|H_q| \le B_q`, and write its components in the global coordinate $`z = s + i t` of $`\mathbb{C}`
+as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for every map {lean}`u` into {lean}`M`, the
+integral of $`|R_K(z, u(z))|` over the plane is at most $`B_0 + B_1 + B_{\infty}`. -/
 theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -371,7 +388,7 @@ theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : Sm
     (Finset.sum_le_sum fun q _ ↦ setLIntegral_image_endChart_le ω hH hHs hB u q)
 
 /-- The integral of the curvature of the pair-of-pants perturbation along any map into a manifold,
-over any set, has absolute value at most `B₀ + B₁ + B_∞` when `|H_q| ≤ B_q`. -/
+over any set, has absolute value at most $`B_0 + B_1 + B_{\infty}` when $`|H_q| \le B_q`. -/
 theorem abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -386,11 +403,11 @@ theorem abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : Sm
   exact (eNorm_integral_le_lintegral_eNorm _).trans ((setLIntegral_le_lintegral _ _).trans
     (lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB u))
 
-/-- **The curvature vanishes on the cylindrical parts of the ends, for a manifold target.** At a
-point of `S` where the signed longitudinal coordinate of some end is greater than `2`, the
-perturbation is `H_q(t) dt` in the coordinates of that end, and its curvature vanishes. Together
+/-- *The curvature vanishes on the cylindrical parts of the ends, for a manifold target.* At a
+point of $`S` where the signed longitudinal coordinate of some end is greater than $`2`, the
+perturbation is $`H_q(t) dt` in the coordinates of that end, and its curvature vanishes. Together
 with the vanishing of the perturbation on the core, this confines the curvature to the collars
-`1 ≤ ±s ≤ 2` of the three ends, a compact part of `S`. -/
+$`1 \le \pm s \le 2` of the three ends, a compact part of $`S`. -/
 theorem hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {z : ℝ × ℝ}
@@ -414,9 +431,10 @@ theorem hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt (ω : Smo
 /-! ### The energy identity on the truncated pair of pants -/
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- Along a map continuous on a set `U`, the curvature of the pair-of-pants perturbation in the
-coordinates of the end `q`, multiplied by the Jacobian of the end chart, is
-`±β'(±s - 1) H_q(t, u)`, a continuous function on the preimage of `U` under the end chart. -/
+/-- Along a map continuous on a set {lean}`U`, the curvature of the pair-of-pants perturbation in
+the coordinates of the end {lean}`q`, multiplied by the Jacobian of the end chart, is
+$`\pm\beta'(\pm s - 1) H_q(t, u)`, a continuous function on the preimage of {lean}`U` under the end
+chart. -/
 private theorem continuousOn_endSign_mul_deriv_smoothTransition_mul
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
     {U : Set (ℝ × ℝ)} (hu : ContinuousOn u U) (q : Puncture) :
@@ -431,11 +449,11 @@ private theorem continuousOn_endSign_mul_deriv_smoothTransition_mul
     (hHs q).continuous.comp_continuousOn (continuousOn_snd.prodMk hu')
   exact (continuous_const.mul (hβ.comp (by fun_prop))).continuousOn.mul hHu
 
-/-- **The curvature is integrable over the pair of pants, for a manifold target.** Along a map `u`
-which is continuous on `S`, the curvature of the pair-of-pants perturbation of period-one `C¹`
-Hamiltonians on a manifold is integrable over `S`. It vanishes off the images of the collars
-`1 ≤ ±s ≤ 2` of the three ends, and in the coordinates of an end, multiplied by the Jacobian of
-the end chart, it is the continuous function `±β'(±s - 1) H_q(t, u)`. -/
+/-- *The curvature is integrable over the pair of pants, for a manifold target.* Along a map
+{lean}`u` which is continuous on $`S`, the curvature of the pair-of-pants perturbation of period-one
+$`C^1` Hamiltonians on a manifold is integrable over $`S`. It vanishes off the images of the collars
+$`1 \le \pm s \le 2` of the three ends, and in the coordinates of an end, multiplied by the Jacobian
+of the end chart, it is the continuous function $`\pm\beta'(\pm s - 1) H_q(t, u)`. -/
 theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -468,13 +486,13 @@ theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation (ω : SmoothTw
   · rw [hamiltonianCurvature_perturbationPullback_endChart ω hH hHs
       (endSign_mul_pos_of_mem_endStrip hw)]
 
-/-- **The curvature is integrable over a truncation of the pair of pants at given heights, for a
-manifold target.** Along a map `u` which is continuous on the truncation at nonnegative heights
-`R`, the curvature of the pair-of-pants perturbation of period-one `C¹` Hamiltonians on a manifold
-is integrable over that truncation. It vanishes on the core, where every `±s < 1`, and in the
-coordinates of the end `q`, multiplied by the Jacobian of the end chart, it is the function
-`±β'(±s - 1) H_q(t, u)`, continuous on the compact closure of the part `1 ≤ ±s ≤ R q` of the end.
-Nothing is assumed about `u` off the truncation. -/
+/-- *The curvature is integrable over a truncation of the pair of pants at given heights, for a
+manifold target.* Along a map {lean}`u` which is continuous on the truncation at nonnegative heights
+{lean}`R`, the curvature of the pair-of-pants perturbation of period-one $`C^1` Hamiltonians on a
+manifold is integrable over that truncation. It vanishes on the core, where every $`\pm s < 1`, and
+in the coordinates of the end $`q`, multiplied by the Jacobian of the end chart, it is the function
+$`\pm\beta'(\pm s - 1) H_q(t, u)`, continuous on the compact closure of the part
+$`1 \le \pm s \le R q` of the end. Nothing is assumed about {lean}`u` off the truncation. -/
 theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -528,12 +546,12 @@ theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt
     · exact Or.inr h
     · exact Or.inl ⟨hz, h⟩
 
-/-- **The curvature is integrable over a truncation of the pair of pants, for a manifold target.**
-Along a map `u` which is continuous on the truncation `S_R`, the curvature of the pair-of-pants
-perturbation of period-one `C¹` Hamiltonians on a manifold is integrable over `S_R`. This is the
-case of equal heights of
-`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt`;
-for `R < 0` the curvature vanishes on `S_R`. Nothing is assumed about `u` off `S_R`. -/
+/-- *The curvature is integrable over a truncation of the pair of pants, for a manifold target.*
+Along a map {lean}`u` which is continuous on the truncation $`S_R`, the curvature of the
+pair-of-pants perturbation of period-one $`C^1` Hamiltonians on a manifold is integrable over
+$`S_R`. This is the case of equal heights of
+{name}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt`;
+for $`R < 0` the curvature vanishes on $`S_R`. Nothing is assumed about {lean}`u` off $`S_R`. -/
 theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncation
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M} {R : ℝ}
@@ -555,20 +573,20 @@ theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncation
 
 /-! ### One-sided curvature bounds -/
 
-/-- The derivative of the cutoff of the end `q` has integral one over the part `±s > 1/2` of the
-end, which contains its support. -/
+/-- The derivative of the cutoff of the end {lean}`q` has integral one over the part $`\pm s > 1/2`
+of the end, which contains its support. -/
 private theorem setIntegral_deriv_smoothTransition_endSign (q : Puncture) :
     ∫ s in {s : ℝ | 1 / 2 < q.endSign * s}, deriv smoothTransition (q.endSign * s - 1) = 1 := by
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun s hs ↦
       smoothTransition.deriv_of_nonpos (by linarith [not_lt.1 (notMem_ofPred_iff.1 hs)]),
     smoothTransition.integral_deriv_mul_sub, abs_endSign, inv_one]
 
-/-- **The one-sided curvature bound on one end, for a manifold target.** If `h` is a function of
-time, integrable over one period, with `±h(t) ≤ ±H_q(t, x)` for the sign of the end `q`, then along
-every map `u` continuous on `S` the curvature of the pair-of-pants perturbation over the image of
-the strip of the end `q` integrates to at least `±∫₀¹ h`. In the coordinates of the end the
-curvature, multiplied by the Jacobian of the end chart, is `±β'(±s - 1) H_q(t)`, and `β' ≥ 0` has
-integral one. -/
+/-- *The one-sided curvature bound on one end, for a manifold target.* If {lean}`h` is a function of
+time, integrable over one period, with $`\pm h(t) \le \pm H_q(t, x)` for the sign of the end
+{lean}`q`, then along every map {lean}`u` continuous on $`S` the curvature of the pair-of-pants
+perturbation over the image of the strip of the end {lean}`q` integrates to at least
+$`\pm\int_0^1 h`. In the coordinates of the end the curvature, multiplied by the Jacobian of the end
+chart, is $`\pm\beta'(\pm s - 1) H_q(t)`, and $`\beta' \ge 0` has integral one. -/
 private theorem endSign_mul_integral_le_setIntegral_image_endChart (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {q : Puncture}
@@ -632,17 +650,17 @@ private theorem endSign_mul_integral_le_setIntegral_image_endChart (ω : SmoothT
           exact (mul_le_mul_of_nonneg_left (hgH ζ.2 (u (endChart q ζ)))
             smoothTransition.monotone.deriv_nonneg).trans_eq (by ring)
 
-/-- **The one-sided curvature bound on the pair of pants, for a manifold target.** Let `h_q` be
-functions of time, integrable over one period, with `h_q ≤ H_q` on the input ends and `H_∞ ≤ h_∞`
-on the output end, that is `±h_q(t) ≤ ±H_q(t, x)`. Along every map `u` continuous on `S`, the
-integrated curvature of the pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` on a
-manifold with a two-form satisfies
+/-- *The one-sided curvature bound on the pair of pants, for a manifold target.* Let $`h_q` be
+functions of time, integrable over one period, with $`h_q \le H_q` on the input ends and
+$`H_{\infty} \le h_{\infty}` on the output end, that is $`\pm h_q(t) \le \pm H_q(t, x)`. Along every
+map {lean}`u` continuous on $`S`, the integrated curvature of the pair-of-pants perturbation of
+period-one $`C^1` Hamiltonians $`H_q` on a manifold with a two-form satisfies
 
-`∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞ ≤ ∫_S R_K(u)`.
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty} \le \int_S R_K(u)`.
 
-Unlike the two-sided bound `|∫_S R_K(u)| ≤ B_0 + B_1 + B_∞`, it needs no bound on `|H_q|`, and
-the constant transforms correctly under a change of normalization `H_q ↦ H_q + c_q(t)`, which
-shifts the actions of the ends by `∫₀¹ c_q`. -/
+Unlike the two-sided bound $`|\int_S R_K(u)| \le B_0 + B_1 + B_{\infty}`, it needs no bound on
+$`|H_q|`, and the constant transforms correctly under a change of normalization
+$`H_q \mapsto H_q + c_q(t)`, which shifts the actions of the ends by $`\int_0^1 c_q`. -/
 theorem sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -676,11 +694,12 @@ section Energy
 
 variable [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
 
-/-- **The energy identity over a rectangle of an end, for a manifold target.** Over the image in
-`S` of a rectangle `[a₁, b₁] × [-1/2, 1/2)` of the part `±s > 1/2` of the end `q`, the Floer
-energy is the symplectic area, plus the integrals of the Hamiltonian term `β(±s - 1) H_q(t)` over
-the outgoing boundary circle minus the incoming one, minus the integrated curvature. The map `u`
-need only be `C¹` on an open set `V` containing the image of the whole strip `[a₁, b₁] × ℝ`. -/
+/-- *The energy identity over a rectangle of an end, for a manifold target.* Over the image in $`S`
+of a rectangle $`[a_1, b_1] \times [-1/2, 1/2)` of the part $`\pm s > 1/2` of the end {lean}`q`, the
+Floer energy is the symplectic area, plus the integrals of the Hamiltonian term
+$`\beta(\pm s - 1) H_q(t)` over the outgoing boundary circle minus the incoming one, minus the
+integrated curvature. The map {lean}`u` need only be $`C^1` on an open set {lean}`V` containing the
+image of the whole strip $`[a_1, b_1] \times \mathbb{R}`. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_image_endChart
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -749,10 +768,11 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_image_endChart
     ((injOn_endChart q).mono fun z hz ↦ mem_endStrip_iff.2 ⟨(hU₁ hz.1).1, hz.2⟩),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
 
-/-- **The energy identity on an end piece, for a manifold target.** Over the end piece
-`1 ≤ ±s ≤ R` of the end `q`, the Floer energy is the symplectic area, plus `±β(R - 1)` times the
-integral of `H_q(t)` over the boundary circle `±s = R`, minus the integrated curvature, for a map
-`u` which is `C¹` on an open set containing the image of the part `0 < ±s ≤ R` of the end. -/
+/-- *The energy identity on an end piece, for a manifold target.* Over the end piece
+$`1 \le \pm s \le R` of the end {lean}`q`, the Floer energy is the symplectic area, plus
+$`\pm\beta(R - 1)` times the integral of $`H_q(t)` over the boundary circle $`\pm s = R`, minus the
+integrated curvature, for a map {lean}`u` which is $`C^1` on an open set containing the image of the
+part $`0 < \pm s \le R` of the end. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_image_endPiece
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -794,11 +814,12 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_image_endPiece
       intervalIntegral.integral_zero, zero_sub, intervalIntegral.integral_const_mul]
     ring
 
-/-- **The energy density is integrable over a truncation, for a manifold target.** Let `K` be the
-pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` on a finite-dimensional manifold
-with a nondegenerate two-form, let `R q ≥ 0` be heights on the three ends, and let `u` be a map
-which is `C¹` on an open set `V` containing the truncation `S_R` at these heights. Then the Floer
-energy density of `u` for `K` is integrable over `S_R`. Nothing is assumed about `u` off `V`. -/
+/-- *The energy density is integrable over a truncation, for a manifold target.* Let $`K` be the
+pair-of-pants perturbation of period-one $`C^1` Hamiltonians $`H_q` on a finite-dimensional manifold
+with a nondegenerate two-form, let $`R q \ge 0` be heights on the three ends, and let {lean}`u` be a
+map which is $`C^1` on an open set {lean}`V` containing the truncation $`S_R` at these heights. Then
+the Floer energy density of {lean}`u` for $`K` is integrable over $`S_R`. Nothing is assumed about
+{lean}`u` off {lean}`V`. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_truncationAt
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -819,22 +840,24 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_
     (integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_truncationAt ω hH hHs hR
       (hu.continuousOn.mono hTV))
 
-/-- **The energy identity on a truncation of the pair of pants at given heights, for a manifold
-target.** Let `K` be the pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` on a
-finite-dimensional manifold with a nondegenerate two-form, with components `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, let `R q ≥ 1` be heights on the
-three ends, and let `u` be a map which is `C¹` on an open set `V` containing the truncation `S_R`
-at these heights (`TauCeti.ThricePuncturedSphere.truncationAt`). Then the Floer energy over `S_R`
-is the symplectic area, plus the signed sum over the three ends of `β(R q - 1)` times the integral
-of `H_q(t)` along the boundary circle `±s = R q`, minus the integrated curvature:
+/-- *The energy identity on a truncation of the pair of pants at given heights, for a manifold
+target.* Let $`K` be the pair-of-pants perturbation of period-one $`C^1` Hamiltonians $`H_q` on a
+finite-dimensional manifold with a nondegenerate two-form, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, let $`R q \ge 1` be
+heights on the three ends, and let {lean}`u` be a map which is $`C^1` on an open set {lean}`V`
+containing the truncation $`S_R` at these heights
+({name}`TauCeti.ThricePuncturedSphere.truncationAt`). Then the Floer energy over $`S_R` is the
+symplectic area, plus the signed sum over the three ends of $`\beta(R q - 1)` times the integral of
+$`H_q(t)` along the boundary circle $`\pm s = R q`, minus the integrated curvature:
 
-`∫_{S_R} E = ∫_{S_R} u^*ω + ∑ q, β(R q - 1) (±∫₀¹ H_q(t, u(φ_q(±R q + i t))) dt) - ∫_{S_R} R_K(u)`.
+$`\int_{S_R} E = \int_{S_R} u^*\omega + \sum_q \beta(R(q) - 1) \left(\pm\int_0^1 H_q(t, u(\varphi_q(\pm R(q) + i t)))\, dt\right) - \int_{S_R} R_K(u)`.
 
-Here `φ_q` is the end lift of `q`, the sign is `+` on the input ends `0` and `1` and `-` on the
-output end `∞`, and `β = smoothTransition` is the cutoff of the perturbation. The energy, area and
-curvature densities are integrable over `S_R` automatically. Nothing is assumed about `u` off `V`:
-with a short height on one end this applies to a pair of pants glued into a larger surface along
-that end, where `u` may be singular beyond the gluing circle. -/
+Here $`\varphi_q` is the end lift of $`q`, the sign is $`+` on the input ends $`0` and $`1` and $`-`
+on the output end $`\infty`, and {forward_lean}`β = smoothTransition` is the cutoff of the
+perturbation. The energy, area and curvature densities are integrable over $`S_R` automatically.
+Nothing is assumed about {lean}`u` off {lean}`V`: with a short height on one end this applies to a
+pair of pants glued into a larger surface along that end, where {lean}`u` may be singular beyond the
+gluing circle. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -910,23 +933,24 @@ theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_trun
   simp only [intervalIntegral_endChart_boundary_eq hH]
   ring
 
-/-- **The energy identity on the truncated pair of pants, for a manifold target.** Let `K` be the
-pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` on a finite-dimensional manifold
-with a nondegenerate two-form, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the
-global coordinate `z = s + i t` of `ℂ`, and let `u` be a map which is `C¹` on an open set `V`
-containing the truncation `S_R` of `S`, for instance on `S` itself. For `R ≥ 1`, the Floer energy
-over `S_R` is the symplectic area, plus `β(R - 1)` times
-the signed sum over the three ends of the integrals of `H_q(t)` along the boundary circles
-`±s = R`, minus the integrated curvature:
+/-- *The energy identity on the truncated pair of pants, for a manifold target.* Let $`K` be the
+pair-of-pants perturbation of period-one $`C^1` Hamiltonians $`H_q` on a finite-dimensional manifold
+with a nondegenerate two-form, with components $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the
+global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a map which is $`C^1` on an
+open set {lean}`V` containing the truncation $`S_R` of $`S`, for instance on $`S` itself. For
+$`R \ge 1`, the Floer energy over $`S_R` is the symplectic area, plus $`\beta(R - 1)` times the
+signed sum over the three ends of the integrals of $`H_q(t)` along the boundary circles
+$`\pm s = R`, minus the integrated curvature:
 
-`∫_{S_R} E = ∫_{S_R} u^*ω + β(R - 1) ∑ q, ±∫₀¹ H_q(t, u(φ_q(±R + i t))) dt - ∫_{S_R} R_K(u)`.
+$`\int_{S_R} E = \int_{S_R} u^*\omega + \beta(R - 1) \sum_q \pm\int_0^1 H_q(t, u(\varphi_q(\pm R + i t)))\, dt - \int_{S_R} R_K(u)`.
 
-Here `φ_q` is the end lift of `q`, the sign is `+` on the input ends `0` and `1` and `-` on the
-output end `∞`, and `β = smoothTransition` is the cutoff of the perturbation, so `β(R - 1) = 1`
-for `R ≥ 2`. The energy, area and curvature densities are integrable over `S_R` automatically.
-Nothing is assumed about `u` off `V`, so `u` may be singular beyond `S_R`, as happens for a map
-on a pair of pants glued into a larger surface. This is the case of equal heights of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`.
+Here $`\varphi_q` is the end lift of $`q`, the sign is $`+` on the input ends $`0` and $`1` and $`-`
+on the output end $`\infty`, and {forward_lean}`β = smoothTransition` is the cutoff of the
+perturbation, so $`\beta(R - 1) = 1` for $`R \ge 2`. The energy, area and curvature densities are
+integrable over $`S_R` automatically. Nothing is assumed about {lean}`u` off {lean}`V`, so {lean}`u`
+may be singular beyond $`S_R`, as happens for a map on a pair of pants glued into a larger surface.
+This is the case of equal heights of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt`.
 -/
 theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -952,16 +976,17 @@ theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_trun
   rw [hω.integral_floerEnergyDensity_pairOfPantsPerturbation_truncationAt hH hHs hVo hTV hu
     fun _ ↦ hR, Finset.mul_sum]
 
-/-- **The energy identity on a truncated pair of pants with one end cut short, for a manifold
-target.** Let `1 ≤ c ≤ R`, and cut the truncation `S_R` along the circle `±s = c` of the end `q`,
-keeping the part `±s ≤ c`. For a map `u` which is `C¹` on an open set `V` containing this region,
-the Floer energy over it is the symplectic area, plus `β(R - 1)` times the signed integrals of the
-Hamiltonians of the two other ends along their circles `±s = R`, plus `β(c - 1)` times the signed
-integral of `H_q` along the cut, minus the integrated curvature. Nothing is assumed about `u`
-beyond the cut, which is how this applies to a pair of pants glued into a larger domain along
-the end `q`. This is the manifold-target form of the identity with one end cut short in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action`, with the area of `u` in place of the
-actions of its boundary loops. -/
+/-- *The energy identity on a truncated pair of pants with one end cut short, for a manifold
+target.* Let $`1 \le c \le R`, and cut the truncation $`S_R` along the circle $`\pm s = c` of the
+end {lean}`q`, keeping the part $`\pm s \le c`. For a map {lean}`u` which is $`C^1` on an open set
+{lean}`V` containing this region, the Floer energy over it is the symplectic area, plus
+$`\beta(R - 1)` times the signed integrals of the Hamiltonians of the two other ends along their
+circles $`\pm s = R`, plus $`\beta(c - 1)` times the signed integral of $`H_q` along the cut, minus
+the integrated curvature. Nothing is assumed about {lean}`u` beyond the cut, which is how this
+applies to a pair of pants glued into a larger domain along the end {lean}`q`. This is the
+manifold-target form of the identity with one end cut short in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action`, with the area of {lean}`u`
+in place of the actions of its boundary loops. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {u : ℝ × ℝ → M}
@@ -1001,11 +1026,11 @@ theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inte
     Function.update_self]
   ring
 
-/-- **The energy bound on the truncated pair of pants, for a manifold target.** If the end
-Hamiltonians are bounded, `|H_q| ≤ B_q`, then for every `R ≥ 1` and every map `u` which is `C¹`
-on an open set containing the truncation `S_R`, the Floer energy over `S_R` differs from the
-symplectic area plus the Hamiltonian boundary terms by at most `B₀ + B₁ + B_∞`, uniformly in
-`R`. -/
+/-- *The energy bound on the truncated pair of pants, for a manifold target.* If the end
+Hamiltonians are bounded, $`|H_q| \le B_q`, then for every $`R \ge 1` and every map {lean}`u` which
+is $`C^1` on an open set containing the truncation $`S_R`, the Floer energy over $`S_R` differs from
+the symplectic area plus the Hamiltonian boundary terms by at most $`B_0 + B_1 + B_{\infty}`,
+uniformly in {lean}`R`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -1038,14 +1063,14 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Puncture → ℝ → V → ℝ}
 
-/-- `C¹` Hamiltonians on a vector space are `C¹` maps of manifolds. -/
+/-- $`C^1` Hamiltonians on a vector space are $`C^1` maps of manifolds. -/
 private theorem contMDiff_uncurry_of_contDiff
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (q : Puncture) :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, V)) 𝓘(ℝ, ℝ) 1 (uncurry (H q)) :=
   contMDiff_prod_modelWithCornersSelf_iff.2 (hHs q).contMDiff
 
 /-- The components of the perturbation in real coordinates are differentiable in the domain
-point, at points of `S`. -/
+point, at points of $`S`. -/
 private theorem differentiableAt_pairOfPantsPerturbation_domain (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal)
     (x : V) (v : ℂ) :
@@ -1056,8 +1081,8 @@ private theorem differentiableAt_pairOfPantsPerturbation_domain (hH : ∀ q, Per
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The curvature on an end.** The curvature is a two-form, so on the end `q` it is
-`±β'(±s - 1) H_q(t)` divided by the Jacobian of the end chart. -/
+/-- *The curvature on an end.* The curvature is a two-form, so on the end {lean}`q` it is
+$`\pm\beta'(\pm s - 1) H_q(t)` divided by the Jacobian of the end chart. -/
 private theorem det_mul_hamiltonianCurvature_pairOfPantsPerturbation_endChart
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {q : Puncture} {ζ : ℝ × ℝ} (hζ : 0 < q.endSign * ζ.1) (x : V) :
@@ -1070,12 +1095,13 @@ private theorem det_mul_hamiltonianCurvature_pairOfPantsPerturbation_endChart
     ω.constSmooth.det_mul_hamiltonianCurvature_pairOfPantsPerturbation_endChart hH
       (contMDiff_uncurry_of_contDiff hHs) hζ x
 
-/-- **The integrated curvature of the pair-of-pants perturbation.** Let `K` be the pair-of-pants
-perturbation of period-one `C¹` Hamiltonians `H_q` on the three ends of `S = ℂ ∖ {0, 1}`, with
-`|H_q| ≤ B_q`, and write its components in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map `u` into the target, the integral
-of `|R_K(z, u(z))|` over the plane is at most `B₀ + B₁ + B_∞`. This is the vector-space case of
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`. -/
+/-- *The integrated curvature of the pair-of-pants perturbation.* Let $`K` be the pair-of-pants
+perturbation of period-one $`C^1` Hamiltonians $`H_q` on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, with $`|H_q| \le B_q`, and write its components in the global
+coordinate $`z = s + i t` of $`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for
+every map {lean}`u` into the target, the integral of $`|R_K(z, u(z))|` over the plane is at most
+$`B_0 + B_1 + B_{\infty}`. This is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`. -/
 theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (u : ℝ × ℝ → V) :
@@ -1087,7 +1113,7 @@ theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : Sy
     (contMDiff_uncurry_of_contDiff hHs) hB u
 
 /-- The integral of the curvature of the pair-of-pants perturbation along any map, over any set,
-has absolute value at most `B₀ + B₁ + B_∞` when `|H_q| ≤ B_q`. -/
+has absolute value at most $`B_0 + B_1 + B_{\infty}` when $`|H_q| \le B_q`. -/
 theorem abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (u : ℝ × ℝ → V) (s : Set (ℝ × ℝ)) :
@@ -1100,11 +1126,12 @@ theorem abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le (ω : Sy
 
 /-! ### The energy identity on the truncated pair of pants -/
 
-/-- **The curvature vanishes on the cylindrical parts of the ends.** At a point of `S` where the
-signed longitudinal coordinate of some end is greater than `2`, the perturbation is `H_q(t) dt` in
+/-- *The curvature vanishes on the cylindrical parts of the ends.* At a point of $`S` where the
+signed longitudinal coordinate of some end is greater than $`2`, the perturbation is $`H_q(t) dt` in
 the coordinates of that end, and its curvature vanishes. Together with
-`hamiltonianCurvature_pairOfPantsPerturbation_eq_zero` on the core, this confines the curvature to
-the collars `1 ≤ ±s ≤ 2` of the three ends, a compact part of `S`. -/
+{forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsPerturbation_eq_zero)}`hamiltonianCurvature_pairOfPantsPerturbation_eq_zero`
+on the core, this confines the curvature to the collars $`1 \le \pm s \le 2` of the three ends, a
+compact part of $`S`. -/
 theorem hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ 0 ∧ Complex.equivRealProdCLM.symm z ≠ 1)
@@ -1117,7 +1144,7 @@ theorem hamiltonianCurvature_pairOfPantsPerturbation_eq_zero_of_two_lt (ω : Sym
     (contMDiff_uncurry_of_contDiff hHs) hz hq x
 
 /-- The Floer energy density, the symplectic area density and the curvature of the pair-of-pants
-perturbation, along a map that is `C¹` on `S`, are integrable over every truncation. -/
+perturbation, along a map that is $`C^1` on $`S`, are integrable over every truncation. -/
 theorem integrableOn_truncation_pairOfPantsPerturbation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 1 u thricePuncturedSphereReal) (R : ℝ) :
@@ -1145,19 +1172,21 @@ theorem integrableOn_truncation_pairOfPantsPerturbation (ω : SymplecticForm V)
   · exact ((ω.continuousOn_hamiltonianCurvature_comp isOpen_thricePuncturedSphereReal
       hu.continuousOn hKs hKt).mono hTS).integrableOn_compact hT
 
-/-- **The energy identity on the truncated pair of pants.** Let `K` be the pair-of-pants
-perturbation of period-one `C¹` Hamiltonians `H_q` on the three ends of `S = ℂ ∖ {0, 1}`, with
-components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`,
-and let `u` be a map which is `C¹` on `S`. For `R ≥ 1`, over the truncation `S_R` of `S` the Floer
-energy of `u` is its symplectic area, plus `β(R - 1)` times the signed sum over the three ends of
-the integrals of `H_q(t)` along the boundary circles `±s = R`, minus the integrated curvature:
+/-- *The energy identity on the truncated pair of pants.* Let $`K` be the pair-of-pants perturbation
+of period-one $`C^1` Hamiltonians $`H_q` on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`,
+with components $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t`
+of $`\mathbb{C}`, and let {lean}`u` be a map which is $`C^1` on $`S`. For $`R \ge 1`, over the
+truncation $`S_R` of $`S` the Floer energy of {lean}`u` is its symplectic area, plus $`\beta(R - 1)`
+times the signed sum over the three ends of the integrals of $`H_q(t)` along the boundary circles
+$`\pm s = R`, minus the integrated curvature:
 
-`∫_{S_R} E = ∫_{S_R} u^*ω + β(R - 1) ∑ q, ±∫₀¹ H_q(t, u(φ_q(±R + i t))) dt - ∫_{S_R} R_K(u)`.
+$`\int_{S_R} E = \int_{S_R} u^*\omega + \beta(R - 1) \sum_q \pm\int_0^1 H_q(t, u(\varphi_q(\pm R + i t)))\, dt - \int_{S_R} R_K(u)`.
 
-Here `φ_q` is the end lift of `q`, the sign is `+` on the input ends `0` and `1` and `-` on the
-output end `∞`, and `β = smoothTransition` is the cutoff of the perturbation, so `β(R - 1) = 1`
-for `R ≥ 2`. This is the vector-space case of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`. -/
+Here $`\varphi_q` is the end lift of $`q`, the sign is $`+` on the input ends $`0` and $`1` and $`-`
+on the output end $`\infty`, and {forward_lean}`β = smoothTransition` is the cutoff of the
+perturbation, so $`\beta(R - 1) = 1` for $`R \ge 2`. This is the vector-space case of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`.
+-/
 theorem integral_floerEnergyDensity_pairOfPantsPerturbation_truncation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 1 u thricePuncturedSphereReal)
@@ -1182,9 +1211,10 @@ theorem integral_floerEnergyDensity_pairOfPantsPerturbation_truncation (ω : Sym
     (preimage_truncation_subset_thricePuncturedSphereReal R) (contMDiffOn_iff_contDiffOn.mpr hu) hR
 
 
-/-- **The energy bound on the truncated pair of pants.** If the end Hamiltonians are bounded,
-`|H_q| ≤ B_q`, then for every `R ≥ 1` the Floer energy over the truncation `S_R` differs from the
-symplectic area plus the Hamiltonian boundary terms by at most `B₀ + B₁ + B_∞`, uniformly in `R`.
+/-- *The energy bound on the truncated pair of pants.* If the end Hamiltonians are bounded,
+$`|H_q| \le B_q`, then for every $`R \ge 1` the Floer energy over the truncation $`S_R` differs from
+the symplectic area plus the Hamiltonian boundary terms by at most $`B_0 + B_1 + B_{\infty}`,
+uniformly in {lean}`R`.
 -/
 theorem abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_le
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -1205,10 +1235,10 @@ theorem abs_integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_sub_l
     abs_neg]
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB u _
 
-/-- **The curvature is integrable over the pair of pants.** Along a map `u` which is continuous
-on `S`, the curvature of the pair-of-pants perturbation of period-one `C¹` Hamiltonians is
-integrable over `S`. This is the vector-space case of
-`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`. -/
+/-- *The curvature is integrable over the pair of pants.* Along a map {lean}`u` which is continuous
+on $`S`, the curvature of the pair-of-pants perturbation of period-one $`C^1` Hamiltonians is
+integrable over $`S`. This is the vector-space case of
+{name}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`. -/
 theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {u : ℝ × ℝ → V}
     (hu : ContinuousOn u {z : ℝ × ℝ | Complex.equivRealProdCLM.symm z ≠ 0 ∧
@@ -1227,18 +1257,20 @@ theorem integrableOn_hamiltonianCurvature_pairOfPantsPerturbation (ω : Symplect
 
 /-! ### One-sided curvature bounds -/
 
-/-- **The one-sided curvature bound on the pair of pants.** Let `h_q` be functions of time,
-integrable over one period, with `h_q ≤ H_q` on the input ends and `H_∞ ≤ h_∞` on the output
-end, that is `±h_q(t) ≤ ±H_q(t, x)`. Along every map `u` continuous on `S`, the integrated
-curvature of the pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` satisfies
+/-- *The one-sided curvature bound on the pair of pants.* Let $`h_q` be functions of time,
+integrable over one period, with $`h_q \le H_q` on the input ends and $`H_{\infty} \le h_{\infty}`
+on the output end, that is $`\pm h_q(t) \le \pm H_q(t, x)`. Along every map {lean}`u` continuous on
+$`S`, the integrated curvature of the pair-of-pants perturbation of period-one $`C^1` Hamiltonians
+$`H_q` satisfies
 
-`∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞ ≤ ∫_S R_K(u)`.
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty} \le \int_S R_K(u)`.
 
-Unlike the two-sided bound `|∫_S R_K(u)| ≤ B_0 + B_1 + B_∞`, it needs no bound on `|H_q|`, and
-the constant transforms correctly under a change of normalization `H_q ↦ H_q + c_q(t)`, which
-shifts the actions of the ends by `∫₀¹ c_q`. This is the vector-space case of the
-manifold-target bound
-`SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`. -/
+Unlike the two-sided bound $`|\int_S R_K(u)| \le B_0 + B_1 + B_{\infty}`, it needs no bound on
+$`|H_q|`, and the constant transforms correctly under a change of normalization
+$`H_q \mapsto H_q + c_q(t)`, which shifts the actions of the ends by $`\int_0^1 c_q`. This is the
+vector-space case of the manifold-target bound
+{name}`SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`.
+-/
 theorem sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {h : Puncture → ℝ → ℝ} (hh : ∀ q, IntervalIntegrable (h q) volume 0 1)

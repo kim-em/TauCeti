@@ -9,64 +9,72 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped.Bubble
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped.Pole
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the capped comparison family in a closed weakly exact manifold
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes. The result is a sphere
-with three poles `0`, `1` and `∞`, carrying the one-parameter family of Hamiltonian data
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R` and of almost complex structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`, for `R ≥ 0`.
-Let `σ` be a two-form on a closed manifold `M`, compatible with a smooth almost complex structure
-`J₀`, which is weakly exact: its integral over every sphere vanishes (`TauCeti.IsWeaklyExact`), as
-for the symplectic form of a closed symplectically aspherical manifold.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes. The result
+is a sphere with three poles $`0`, $`1` and $`\infty`, carrying the one-parameter family of
+Hamiltonian data $`K_R = \operatorname{cappedComparisonPerturbation}(H, R)` and of almost complex
+structures $`J_R`, given by {name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex`
+built from $`h_0`, $`J`, $`hJ` and $`R`, for $`R \ge 0`. Let $`\sigma` be a two-form on a closed
+manifold $`M`, compatible with a smooth almost complex structure $`J_0`, which is weakly exact: its
+integral over every sphere vanishes ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of a
+closed symplectically aspherical manifold.
 
-In a general closed manifold, solutions `uₖ` of the family for parameters in a compact window
-`C ⊆ [0, ∞)`, of bounded symplectic area, converge along a subsequence off finitely many bubbling
-points, and every bubbling point carries a bubble: a plane holomorphic for a frozen smooth
-structure tamed by `σ`, whose area lies between a positive quantum and the mass lost there. This is
-so on the plane chart `ℝ × ℝ ≅ ℂ` (in the namespace `TauCeti.SmoothTwoForm.Compatible`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_univ`) and in the
-chart `y ↦ y⁻¹` at the pole `∞`, where the data are standard and the bubbles are `J₀`-holomorphic
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_update_inv`). In
-a weakly exact manifold a holomorphic plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so neither
+In a general closed manifold, solutions $`u_k` of the family for parameters in a compact window
+$`C \subseteq [0, \infty)`, of bounded symplectic area, converge along a subsequence off finitely
+many bubbling points, and every bubbling point carries a bubble: a plane holomorphic for a frozen
+smooth structure tamed by $`\sigma`, whose area lies between a positive quantum and the mass lost
+there. This is so on the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` (in the
+namespace {name}`TauCeti.SmoothTwoForm.Compatible`,
+{name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_univ)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_univ`)
+and in the chart $`y \mapsto y^{-1}` at the pole $`\infty`, where the data are standard and the
+bubbles are $`J_0`-holomorphic
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_update_inv)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_update_inv`).
+In a weakly exact manifold a holomorphic plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so neither
 chart has a bubbling point. This file draws the consequences, in the namespace
-`TauCeti.SmoothTwoForm.Compatible`.
+{name}`TauCeti.SmoothTwoForm.Compatible`.
 
-* **The plane chart**
-  (`exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyExact`). Along a
-  subsequence the parameters converge to some `R₀ ∈ C`, and the solutions converge in `C¹` on
-  compact subsets of the whole plane chart to a `C¹` solution `v` for `R₀`, with integrable energy
-  density and energy at most `A + 2 (B₀ + B₁ + B_∞)`.
-* **The pole `∞`**
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_cappedComparison_update_inv_of_isWeaklyExact`).
-  There is a disc `‖y‖ < ρ` of the chart at `∞` on which the expressions `wₖ(y) = uₖ(y⁻¹)`,
-  filled at `0` with the limits of the `uₖ` at `∞`, are `J₀`-holomorphic, and on every open subset
-  `Ω` of that disc they converge along a subsequence in `C¹` to a `J₀`-holomorphic map, with area
-  over `Ω` at most `A + 2 (B₀ + B₁ + B_∞)`. The pole `∞` itself is not a bubbling point.
-* **The whole three-pole sphere**
-  (`exists_pos_forall_tendstoLocallyUniformly_cappedComparison_sphere_of_isWeaklyExact`).
-  One subsequence does both: the solutions converge in `C¹` on the plane chart to `v`, and their
-  expressions in the chart at `∞` converge in `C¹` on the disc `‖y‖ < ρ` to a `J₀`-holomorphic
-  map `v'` that is `v` read in that chart off the pole. So `v` has the limit `v'(0)` at `∞`, the
-  values of the solutions at `∞` converge to it, and the limit is a solution on the whole sphere.
+* *The plane chart*
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyExact`).
+  Along a subsequence the parameters converge to some $`R_0 \in C`, and the solutions converge in
+  $`C^1` on compact subsets of the whole plane chart to a $`C^1` solution $`v` for $`R_0`, with
+  integrable energy density and energy at most $`A + 2 (B_0 + B_1 + B_{\infty})`.
+* *The pole $`\infty`*
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_cappedComparison_update_inv_of_isWeaklyExact)}`exists_pos_forall_tendstoLocallyUniformlyOn_cappedComparison_update_inv_of_isWeaklyExact`).
+  There is a disc $`\|y\| < \rho` of the chart at $`\infty` on which the expressions
+  $`w_k(y) = u_k(y^{-1})`, filled at $`0` with the limits of the $`u_k` at $`\infty`, are
+  $`J_0`-holomorphic, and on every open subset $`\Omega` of that disc they converge along a
+  subsequence in $`C^1` to a $`J_0`-holomorphic map, with area over $`\Omega` at most
+  $`A + 2 (B_0 + B_1 + B_{\infty})`. The pole $`\infty` itself is not a bubbling point.
+* *The whole three-pole sphere*
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformly_cappedComparison_sphere_of_isWeaklyExact)}`exists_pos_forall_tendstoLocallyUniformly_cappedComparison_sphere_of_isWeaklyExact`).
+  One subsequence does both: the solutions converge in $`C^1` on the plane chart to $`v`, and their
+  expressions in the chart at $`\infty` converge in $`C^1` on the disc $`\|y\| < \rho` to a
+  $`J_0`-holomorphic map $`v'` that is $`v` read in that chart off the pole. So $`v` has the limit
+  $`v'(0)` at $`\infty`, the values of the solutions at $`\infty` converge to it, and the limit is a
+  solution on the whole sphere.
 
-At every parameter `R` the domain of the family is a closed sphere, with no cylindrical ends, so
+At every parameter $`R` the domain of the family is a closed sphere, with no cylindrical ends, so
 over a compact window of parameters no Floer cylinder breaks off, and in a weakly exact manifold no
 sphere bubbles off: every sequence of solutions over a compact window, of bounded area, has a
-subsequence converging in `C¹` on the whole sphere to a solution. The long-neck end `R → ∞`, where
-Floer cylinders break off along the three necks, is not treated here.
+subsequence converging in $`C^1` on the whole sphere to a solution. The long-neck end
+$`R \to \infty`, where Floer cylinders break off along the three necks, is not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.5
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.5
   (removal of singularities) and Section 4.6 (bubbling off at the points where energy
   concentrates).
 -/
@@ -87,22 +95,24 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
   {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Compactness of the capped comparison family on the plane chart, in a closed weakly exact
-manifold.** Let `σ` be a two-form on a closed manifold `M` compatible with a smooth almost complex
-structure `J₀` and weakly exact, let the end structures `J q t` be tamed by `σ`, of period one in
-`t` and jointly `C²` on `ℝ × M`, and let `H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`.
-Take the data `K_R` and the structures `J_R` of the capped comparison family, an injective `C¹`
-map `e : M → F` into a normed space, such as the Whitney embedding, and a compact window
-`C ⊆ [0, ∞)` of parameters. Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the
-three-pole sphere into `M` solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the
-structures `J_{Rₖ}(z, u)`, with `Rₖ ∈ C`, integrable symplectic area density and area
-`∫ uₖ^* σ ≤ A`. Then no bubbling occurs: there are a subsequence `φ`, a limit `R₀ ∈ C` of the
-parameters `R_{φ n}` and a map `v` such that, along `φ`,
+/-- *Compactness of the capped comparison family on the plane chart, in a closed weakly exact
+manifold.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth
+almost complex structure {lean}`J₀` and weakly exact, let the end structures {lean}`J` evaluated at
+$`q` and $`t` be tamed by {lean}`σ`, of period one in $`t` and jointly $`C^2` on
+$`\mathbb{R} \times M`, and let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`. Take
+the data $`K_R` and the structures $`J_R` of the capped comparison family, an injective $`C^1` map
+$`e : M \to F` into a normed space, such as the Whitney embedding, and a compact window
+$`C \subseteq [0, \infty)` of parameters. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)`, with
+$`R_k \in C`, integrable symplectic area density and area $`\int u_k^* \sigma \le A`. Then no
+bubbling occurs: there are a subsequence $`\varphi`, a limit $`R_0 \in C` of the parameters
+$`R_{\varphi n}` and a map $`v` such that, along $`\varphi`,
 
-* `v` is `C¹`, and the solutions converge to `v` on the whole plane chart, locally uniformly after
-  applying `e`, pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation `(dv - X_{K_{R₀}})^{0,1} = 0` for `J_{R₀}(z, v)`, with integrable
-  energy density and energy at most `A + 2 (B₀ + B₁ + B_∞)`. -/
+* $`v` is $`C^1`, and the solutions converge to $`v` on the whole plane chart, locally uniformly
+  after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_{K_{R_0}})^{0,1} = 0` for $`J_{R_0}(z, v)`, with
+  integrable energy density and energy at most $`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyExact
     (h₀ : σ.Compatible J₀) (hW : IsWeaklyExact σ.val)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -175,21 +185,24 @@ theorem exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyE
     Measure.restrict_univ, Finset.sum_empty, add_zero] at hv hconv hpt hdconv hvfl hint_v hvE
   exact ⟨φ, hφ, R₀, hR₀, hRφ, v, hv, hconv, hpt, hdconv, hvfl, hint_v, hvE⟩
 
-/-- **Compactness of the capped comparison family at the pole `∞`, in a closed weakly exact
-manifold.** Let `σ` be a two-form on a closed manifold `M` compatible with a smooth almost complex
-structure `J₀` and weakly exact, let the end structures `J q t` be tamed by `σ`, and let `H_q` be
-period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`. Take the data `K_R` and the structures `J_R` of
-the capped comparison family, an injective `C¹` map `e : M → F` into a normed space, and a compact
-window `C ⊆ [0, ∞)` of parameters. There is a radius `ρ > 0` with the following property. Let `uₖ`
-be `C¹` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer
-equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)`, with `Rₖ ∈ C`, integrable
-symplectic area density and area `∫ uₖ^* σ ≤ A`. Then each `uₖ` has a limit `qₖ` at the pole `∞`,
-and its expression `wₖ(y) = uₖ(y⁻¹)` in the chart at `∞`, filled with `qₖ` at `0`, is smooth and
-`J₀`-holomorphic on the disc `‖y‖ < ρ`. For every open set `Ω` of that disc no bubbling occurs:
-there are a subsequence `φ` and a map `v` such that, along `φ`, the `wₖ` converge to `v` on `Ω`,
-locally uniformly after applying `e`, pointwise in `M`, and in `C¹` in every chart of `M`, and `v`
-is `C¹` and `J₀`-holomorphic on `Ω`, with integrable area density there and area over `Ω` at most
-`A + 2 (B₀ + B₁ + B_∞)`. -/
+/-- *Compactness of the capped comparison family at the pole $`\infty`, in a closed weakly exact
+manifold.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth
+almost complex structure {lean}`J₀` and weakly exact, let the end structures {lean}`J` evaluated at
+$`q` and $`t` be tamed by {lean}`σ`, and let $`H_q` be period-one $`C^1` Hamiltonians with
+$`|H_q| \le B_q`. Take the data $`K_R` and the structures $`J_R` of the capped comparison family, an
+injective $`C^1` map $`e : M \to F` into a normed space, and a compact window
+$`C \subseteq [0, \infty)` of parameters. There is a radius $`\rho > 0` with the following property.
+Let $`u_k` be $`C^1` maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the
+three-pole sphere into {lean}`M` solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the
+structures $`J_{R_k}(z, u)`, with $`R_k \in C`, integrable symplectic area density and area
+$`\int u_k^* \sigma \le A`. Then each $`u_k` has a limit $`q_k` at the pole $`\infty`, and its
+expression $`w_k(y) = u_k(y^{-1})` in the chart at $`\infty`, filled with $`q_k` at $`0`, is smooth
+and {lean}`J₀`-holomorphic on the disc $`\|y\| < \rho`. For every open set $`\Omega` of that disc no
+bubbling occurs: there are a subsequence $`\varphi` and a map $`v` such that, along $`\varphi`, the
+$`w_k` converge to $`v` on $`\Omega`, locally uniformly after applying {lean}`e`, pointwise in
+{lean}`M`, and in $`C^1` in every chart of {lean}`M`, and $`v` is $`C^1` and {lean}`J₀`-holomorphic
+on $`\Omega`, with integrable area density there and area over $`\Omega` at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_cappedComparison_update_inv_of_isWeaklyExact
     (h₀ : σ.Compatible J₀) (hW : IsWeaklyExact σ.val)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -259,32 +272,35 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_cappedComparison_update_inv_
     add_zero] at hv hconv hpt hdconv hvhol hint_v hvE
   exact ⟨q, w, hq, hw, hws, hwhol, φ, v, hφ, hv, hconv, hpt, hdconv, hvhol, hint_v, hvE⟩
 
-/-- **Compactness of the capped comparison family on the whole three-pole sphere, in a closed
-weakly exact manifold.** Let `σ` be a two-form on a closed manifold `M` compatible with a smooth
-almost complex structure `J₀` and weakly exact, let the end structures `J q t` be tamed by `σ`, of
-period one in `t` and jointly `C²` on `ℝ × M`, and let `H_q` be period-one `C³` Hamiltonians with
-`|H_q| ≤ B_q`. Take the data `K_R` and the structures `J_R` of the capped comparison family, an
-injective `C¹` map `e : M → F` into a normed space, such as the Whitney embedding, and a compact
-window `C ⊆ [0, ∞)` of parameters. There is a radius `ρ > 0`, bounding a disc `D` about the pole
-`∞` in the chart `y ↦ y⁻¹`, with the following property. Let `uₖ` be smooth maps of the plane chart
-`ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)`, with `Rₖ ∈ C`, integrable
-symplectic area density and area `∫ uₖ^* σ ≤ A`. Then there are a subsequence `φ`, a limit
-`R₀ ∈ C` of the parameters `R_{φ n}` and maps `v` and `v'` such that, along `φ`,
+/-- *Compactness of the capped comparison family on the whole three-pole sphere, in a closed weakly
+exact manifold.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth
+almost complex structure {lean}`J₀` and weakly exact, let the end structures {lean}`J` evaluated at
+$`q` and $`t` be tamed by {lean}`σ`, of period one in $`t` and jointly $`C^2` on
+$`\mathbb{R} \times M`, and let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`. Take
+the data $`K_R` and the structures $`J_R` of the capped comparison family, an injective $`C^1` map
+$`e : M \to F` into a normed space, such as the Whitney embedding, and a compact window
+$`C \subseteq [0, \infty)` of parameters. There is a radius $`\rho > 0`, bounding a disc $`D` about
+the pole $`\infty` in the chart $`y \mapsto y^{-1}`, with the following property. Let $`u_k` be
+smooth maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole
+sphere into {lean}`M` solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures
+$`J_{R_k}(z, u)`, with $`R_k \in C`, integrable symplectic area density and area
+$`\int u_k^* \sigma \le A`. Then there are a subsequence $`\varphi`, a limit $`R_0 \in C` of the
+parameters $`R_{\varphi n}` and maps $`v` and $`v'` such that, along $`\varphi`,
 
 * on the plane chart, the conclusions of
-  `exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyExact` hold for `v`: it
-  is a `C¹` solution for `R₀` with energy at most `A + 2 (B₀ + B₁ + B_∞)`, and the solutions
-  converge to it in `C¹` on compact subsets;
-* each `u_{φ n}` has a limit `qₙ` at `∞`, and the `qₙ` converge to `v'(0)`;
-* `v' : D → M` is `v` read in the chart at `∞` off the pole, `v'(y) = v(y⁻¹)` for `y ≠ 0`, and `v`
-  has the limit `v'(0)` at `∞`;
-* `v'` is `C¹` and `J₀`-holomorphic on `D`, and the expressions `y ↦ u_{φ n}(y⁻¹)` of the solutions
-  in the chart at `∞`, filled with `qₙ` at `0`, converge to `v'` on `D`, locally uniformly after
-  applying `e` and in `C¹` in every chart of `M`.
+  {name}`exists_tendstoLocallyUniformly_comp_subseq_cappedComparison_of_isWeaklyExact` hold for
+  $`v`: it is a $`C^1` solution for $`R_0` with energy at most $`A + 2 (B_0 + B_1 + B_{\infty})`,
+  and the solutions converge to it in $`C^1` on compact subsets;
+* each $`u_{\varphi n}` has a limit $`q_n` at $`\infty`, and the $`q_n` converge to $`v'(0)`;
+* $`v' : D \to M` is $`v` read in the chart at $`\infty` off the pole, $`v'(y) = v(y^{-1})` for
+  $`y \ne 0`, and $`v` has the limit $`v'(0)` at $`\infty`;
+* $`v'` is $`C^1` and {lean}`J₀`-holomorphic on $`D`, and the expressions
+  $`y \mapsto u_{\varphi n}(y^{-1})` of the solutions in the chart at $`\infty`, filled with $`q_n`
+  at $`0`, converge to $`v'` on $`D`, locally uniformly after applying {lean}`e` and in $`C^1` in
+  every chart of {lean}`M`.
 
-So the limit is a solution on the whole sphere, the solutions converge to it in `C¹` in both
-charts of the sphere, and the pole `∞` is not a bubbling point. -/
+So the limit is a solution on the whole sphere, the solutions converge to it in $`C^1` in both
+charts of the sphere, and the pole $`\infty` is not a bubbling point. -/
 theorem exists_pos_forall_tendstoLocallyUniformly_cappedComparison_sphere_of_isWeaklyExact
     (h₀ : σ.Compatible J₀) (hW : IsWeaklyExact σ.val)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)

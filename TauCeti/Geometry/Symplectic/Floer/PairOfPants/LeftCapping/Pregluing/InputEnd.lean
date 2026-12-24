@@ -9,78 +9,86 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Adjoint
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The capped input-exchange family pre-glued at its input end
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), in the real
-coordinates `ℝ × ℝ ≃ ℂ`. The surface has two ends: the input end at `1`, read in the positive end
-chart `φ'_1` of the pair of pants, and the output end recentred at `c`. The one-dimensional moduli
-spaces of this family break off Floer cylinders at both ends. Gluing at the recentred output end
-starts from `TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing`; this file
-supplies the same linear estimates at the input end.
+input-exchange family capped at $`0`, $`K_c`, given by
+{name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c`, $`0 \le c \le 1`,
+on the capped surface $`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), in the
+real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. The surface has two ends: the
+input end at $`1`, read in the positive end chart $`\varphi'_1` of the pair of pants, and the output
+end recentred at $`c`. The one-dimensional moduli spaces of this family break off Floer cylinders at
+both ends. Gluing at the recentred output end starts from
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing`; this file supplies
+the same linear estimates at the input end.
 
-Let `u` solve the Floer equation of `K_c`, converging along the input end to an orbit `x` of
-`H_1`, and let `v` be a Floer cylinder breaking off there. The input end is not moved along the
-family: on its part `s > 0` the capped datum is the pair-of-pants datum
-(`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`), which beyond the
-height `2` is `H_1(t) dt` (`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm_one`).
-So the broken configuration is pre-glued by the pre-glued pair of pants
-`w_R = preglueEnd 1 x u v R` (`TauCeti.Floer.preglueEnd`), which is `u` up to the height `R - 1` of
-the input end and the translate of `v` beyond `R + 1`.
+Let $`u` solve the Floer equation of $`K_c`, converging along the input end to an orbit $`x` of
+$`H_1`, and let $`v` be a Floer cylinder breaking off there. The input end is not moved along the
+family: on its part $`s > 0` the capped datum is the pair-of-pants datum
+({name}`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`), which beyond
+the height $`2` is $`H_1(t) dt`
+({name}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm_one`). So the broken
+configuration is pre-glued by the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(1, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), which is $`u`
+up to the height $`R - 1` of the input end and the translate of $`v` beyond $`R + 1`.
 
-* **The pre-gluing error is exponentially small.** The Floer operator of `w_R`, read in `φ'_1`, is
-  at most `C' e^{-κR}` beyond the height `2`
-  (`exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange`, in the namespace
-  `TauCeti.SymplecticForm`).
-* **The far-end estimate of the formal adjoint.** If the formal adjoint along `v` satisfies an
-  injectivity estimate with constant `Cv`, then for every large `R` the formal adjoint `D^*_{w_R}`
-  satisfies the injectivity estimate with constant `64 π² Cv` and weight `|z - 1|²` on covector
-  fields supported in the part `s > R / 2` of the input end
-  (`eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd`, in
-  the namespace `TauCeti.SymplecticForm`).
-* **Patching at a long neck of the input end.** As at the output end, the injectivity estimate
-  along `w_R` on all of the capped surface is patched together from the estimate along `u` on the
-  near part, where `w_R = u`, and the far-end estimate. A covector field `η` is cut as
-  `η = f η + (1 - f) η` by the cutoff `f = TauCeti.Floer.cappedEndCutoff c true a b` of the
-  longitudinal coordinate of the input end, rising from `0` to `1` on a neck `[a, b]`; the error of
-  the cutoff is absorbed by a long neck through the patching lemma of the capped surface, stated
-  for either end
-  (`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain`, in
-  the namespace `TauCeti.SymplecticForm`), and beyond the
-  height `0` of the input end the weight `|z - 1|²` is at most `5 ρ⁻¹` for the cylindrical weight
-  `ρ` of the capped surface (`TauCeti.Floer.norm_sub_one_sq_le_inv_cappedCylindricalWeight`). For
-  `w_R` this gives the injectivity estimate with the constant `8 (C₀ + 320 π² Cv)`, which does not
-  depend on `R`.
-* **The cokernel vanishes.** Hence, for every large `R`, the orthogonal complement of the range of
-  the realization `D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` is zero.
+* *The pre-gluing error is exponentially small.* The Floer operator of $`w_R`, read in
+  $`\varphi'_1`, is at most $`C' e^{-\kappa R}` beyond the height $`2`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange)}`exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *The far-end estimate of the formal adjoint.* If the formal adjoint along $`v` satisfies an
+  injectivity estimate with constant $`Cv`, then for every large $`R` the formal adjoint
+  $`D^*_{w_R}` satisfies the injectivity estimate with constant $`64 \pi^2 Cv` and weight
+  $`|z - 1|^2` on covector fields supported in the part $`s > R / 2` of the input end
+  ({forward (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Patching at a long neck of the input end.* As at the output end, the injectivity estimate along
+  $`w_R` on all of the capped surface is patched together from the estimate along $`u` on the near
+  part, where $`w_R = u`, and the far-end estimate. A covector field $`\eta` is cut as
+  $`\eta = f \eta + (1 - f) \eta` by the cutoff
+  {forward_lean}`f = TauCeti.Floer.cappedEndCutoff c true a b` of the longitudinal coordinate of the
+  input end, rising from $`0` to $`1` on a neck $`[a, b]`; the error of the cutoff is absorbed by a
+  long neck through the patching lemma of the capped surface, stated for either end
+  ({name (full := TauCeti.SymplecticForm.sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain)}`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain`,
+  in the namespace {name}`TauCeti.SymplecticForm`), and beyond the height $`0` of the input end the
+  weight $`|z - 1|^2` is at most $`5 \rho^{-1}` for the cylindrical weight $`\rho` of the capped
+  surface ({name}`TauCeti.Floer.norm_sub_one_sq_le_inv_cappedCylindricalWeight`). For $`w_R` this
+  gives the injectivity estimate with the constant $`8 (C_0 + 320 \pi^2 Cv)`, which does not depend
+  on $`R`.
+* *The cokernel vanishes.* Hence, for every large $`R`, the orthogonal complement of the range of
+  the realization
+  $`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` is
+  zero.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange`: the pre-gluing
-  error at the input end.
-* `eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd`:
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange)}`exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange`:
+  the pre-gluing error at the input end.
+* {forward (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd`:
   the far-end estimate of the formal adjoint at the input end.
-* `eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_cappedExchange`: the
-  injectivity estimate along `w_R`, with a constant independent of `R`.
-* `eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange`:
-  the cokernel of `D_{w_R}` vanishes for long necks.
+* {forward (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_cappedExchange)}`eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_cappedExchange`:
+  the injectivity estimate along $`w_R`, with a constant independent of $`R`.
+* {forward (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange`:
+  the cokernel of $`D_{w_R}` vanishes for long necks.
 
 The target is a symplectic vector space.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and on
   capping its inputs.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction, its error estimate and the uniformly bounded right inverses of
   glued Cauchy–Riemann operators.
 -/
@@ -98,7 +106,7 @@ open Floer
 
 variable {c : ℝ}
 
-/-- The input end at `1` of the pair of pants avoids `1`. -/
+/-- The input end at $`1` of the pair of pants avoids $`1`. -/
 private theorem equivRealProdCLM_symm_positiveEndChart_one_ne_one (ζ : ℝ × ℝ) :
     Complex.equivRealProdCLM.symm (positiveEndChart one ζ) ≠ 1 :=
   endCenter_one ▸ equivRealProdCLM_symm_positiveEndChart_ne_endCenter one ζ
@@ -107,10 +115,11 @@ section NormedSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The pre-glued pair of pants at the input end is smooth on the capped surface.** The map
-`TauCeti.Floer.preglueEnd 1 x u v R` is `Cⁿ` on the capped surface `ℂ ∖ {1}`, which avoids the
-centre `1` of that end, if `u` is `Cⁿ` there, `x` and `v` are `Cⁿ` and of period one in `t`, and
-`R ≥ 1`. -/
+/-- *The pre-glued pair of pants at the input end is smooth on the capped surface.* The map
+{name}`TauCeti.Floer.preglueEnd` at the input end $`1` applied to $`x`, $`u`, $`v` and $`R` is
+$`C^n` on the capped surface $`\mathbb{C} \setminus \{1\}`, which avoids the centre $`1` of that
+end, if {lean}`u` is $`C^n` there, {lean}`x` and {lean}`v` are $`C^n` and of period one in $`t`, and
+$`R \ge 1`. -/
 theorem _root_.TauCeti.Floer.contDiffOn_preglueEnd_one_cappedDomain {n : ℕ∞} {x : ℝ → V}
     {u v : ℝ × ℝ → V} {R : ℝ} (hx : ContDiff ℝ n x) (hxp : Periodic x 1) (hv : ContDiff ℝ n v)
     (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R) (hu : ContDiffOn ℝ n u cappedDomain) :
@@ -123,15 +132,17 @@ theorem _root_.TauCeti.Floer.contDiffOn_preglueEnd_one_cappedDomain {n : ℕ∞}
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The pre-gluing error at the input end of the capped input-exchange family.** For `L ≥ 0`
-and `0 ≤ c ≤ 1`, let `u` solve the Floer equation of the capped input-exchange datum
-`TauCeti.Floer.cappedExchangePerturbation H L c` at the points of the positive end chart `φ'_1` of
-the input end beyond the height `2`, for an almost complex structure which is `J_1(t)` there, with
-`J_1` continuous, and for a one-periodic `C²` Hamiltonian `H_1`. Let `x` be a one-periodic orbit of
-`H_1`, and `v` a Floer cylinder for `J_1`, `H_1`, of period one in `t`. If `u ∘ φ'_1` converges to
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, then for every large
-`R` the Floer operator of the pre-glued pair of pants `TauCeti.Floer.preglueEnd 1 x u v R`, read in
-`φ'_1`, is at most `C' e^{-κR}` on `(2, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error at the input end of the capped input-exchange family.* For $`L \ge 0` and
+$`0 \le c \le 1`, let {lean}`u` solve the Floer equation of the capped input-exchange datum
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c` at the points of the positive end chart
+$`\varphi'_1` of the input end beyond the height $`2`, for an almost complex structure which is
+$`J_1(t)` there, with $`J_1` continuous, and for a one-periodic $`C^2` Hamiltonian $`H_1`. Let
+{lean}`x` be a one-periodic orbit of $`H_1`, and {lean}`v` a Floer cylinder for $`J_1`, $`H_1`, of
+period one in $`t`. If $`u \circ \varphi'_1` converges to {lean}`x` in $`C^1` at the exponential
+rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, then for every large $`R`
+the Floer operator of the pre-glued pair of pants {name}`TauCeti.Floer.preglueEnd` at the input end
+$`1` applied to $`x`, $`u`, $`v` and $`R`, read in $`\varphi'_1`, is at most $`C' e^{-\kappa R}` on
+$`(2, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : Periodic (H one) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H one))) {L : ℝ} (hL : 0 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -183,25 +194,27 @@ theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_cappedExchang
     (by simpa only [hHe] using hdv) hvper (by simpa only [hHe] using hvF)
   simpa only [hHe, preglueAffineEnd_zero_one, comp_def, realChart_zero_add_one_mul] using h
 
-/-- **The far-end estimate of the formal adjoint at the input end of the capped input-exchange
-family.** For `L > 4`, `0 ≤ c ≤ 1` and one-periodic jointly `C²` Hamiltonians `H`, let `J(z, y)` be
-structures which are `J_e(t)` at the points of the positive end chart `φ'_1` of the input end beyond
-the height `2`, for a `C²` family `J_e`, with `J` `C¹` there. Let `x` be a one-periodic orbit of
-`H_1`, let `u` be `C²` and solve the Floer equation of the capped input-exchange datum
-`TauCeti.Floer.cappedExchangePerturbation H L c` at those points, and let `v` be a `C²` Floer
-cylinder for `J_e(t)` and `H_1(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_1` converges to
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that the formal
-adjoint `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-covector fields of period one in `t` vanishing outside a strip. Then for every large gluing
-parameter `R`, every `C²` covector field `η` with compact support in the part `s > R / 2` of the
-input end satisfies
+/-- *The far-end estimate of the formal adjoint at the input end of the capped input-exchange
+family.* For $`L > 4`, $`0 \le c \le 1` and one-periodic jointly $`C^2` Hamiltonians {lean}`H`, let
+$`J(z, y)` be structures which are $`J_e(t)` at the points of the positive end chart $`\varphi'_1`
+of the input end beyond the height $`2`, for a $`C^2` family $`J_e`, with {lean}`J` $`C^1` there.
+Let {lean}`x` be a one-periodic orbit of $`H_1`, let {lean}`u` be $`C^2` and solve the Floer
+equation of the capped input-exchange datum {lean}`TauCeti.Floer.cappedExchangePerturbation H L c`
+at those points, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H_1(t) dt`, of
+period one in $`t`. Suppose that $`u \circ \varphi'_1` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the
+formal adjoint $`D^*_v` satisfies the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le Cv \|D^*_v \eta\|^2_{L^2}` on $`C^2` covector fields of period one in
+$`t` vanishing outside a strip. Then for every large gluing parameter $`R`, every $`C^2` covector
+field $`\eta` with compact support in the part $`s > R / 2` of the input end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z - 1|² ‖D^*_{w_R} η (z)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 64 \pi^2 Cv \int |z - 1|^2 \|D^*_{w_R} \eta(z)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of the capped input-exchange
-datum along the pre-glued pair of pants `w_R = TauCeti.Floer.preglueEnd 1 x u v R`, where `η'` is
-`η` read in `φ'_1` as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`). The constant does not
-depend on `R`, `c` or `L`. -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of the capped input-exchange
+datum along the pre-glued pair of pants $`w_R`, given by {name}`TauCeti.Floer.preglueEnd` at the
+input end $`1` applied to $`x`, $`u`, $`v` and $`R`, where $`\eta'` is $`\eta` read in $`\varphi'_1`
+as a $`(0, 1)`-form ({name}`TauCeti.Floer.covectorPullback`). The constant does not depend on $`R`,
+{lean}`c` or {lean}`L`. -/
 theorem eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -288,9 +301,10 @@ theorem eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePertu
 
 /-! ### Along the capped input-exchange family -/
 
-/-- **From the weight `|z - 1|²` to the weight `ρ⁻¹`.** For a covector field `η` with compact
-support beyond the height `r ≥ 0` of the input end, a bound by `∫ |z - 1|² ‖D^* η‖²` gives a bound
-by `5 ∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight `ρ` of the capped surface. -/
+/-- *From the weight $`|z - 1|^2` to the weight $`\rho^{-1}`.* For a covector field {lean}`η` with
+compact support beyond the height $`r \ge 0` of the input end, a bound by
+$`\int |z - 1|^2 \|D^* \eta\|^2` gives a bound by $`5 \int \rho^{-1} \|D^* \eta\|^2` for the
+cylindrical weight $`\rho` of the capped surface. -/
 private theorem mul_integral_norm_sub_one_sq_le_of_cappedDomain (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
     (hJ : ∀ z ∈ cappedDomain, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -309,32 +323,35 @@ private theorem mul_integral_norm_sub_one_sq_le_of_cappedDomain (ω : Symplectic
       (continuousOn_inv_cappedCylindricalWeight.mono fun _ ↦ mem_cappedDomain.1) hη subset_rfl hηc
       fun z hz ↦ (hηR hz).1) C
 
-/-- **The estimate of the formal adjoint along the capped input-exchange family pre-glued at its
-input end.** For `L > 4`, `0 ≤ c ≤ 1` and one-periodic jointly `C²` Hamiltonians `H`, let `J(z, y)`
-be structures, `C¹` on the capped surface `ℂ ∖ {1}` times `V`, which are `J_e(t)` at the points of
-the positive end chart `φ'_1` of the input end beyond the height `2`, for a `C²` family `J_e`. Let
-`x` be a one-periodic orbit of `H_1`, let `u` be `C¹` on the capped surface, `C²` and a solution of
-the Floer equation of the capped input-exchange datum
-`TauCeti.Floer.cappedExchangePerturbation H L c` at those points, and let `v` be a `C²` Floer
-cylinder for `J_e(t)` and `H_1(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_1` converges to
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The estimate of the formal adjoint along the capped input-exchange family pre-glued at its
+input end.* For $`L > 4`, $`0 \le c \le 1` and one-periodic jointly $`C^2` Hamiltonians {lean}`H`,
+let $`J(z, y)` be structures, $`C^1` on the capped surface $`\mathbb{C} \setminus \{1\}` times
+{lean}`V`, which are $`J_e(t)` at the points of the positive end chart $`\varphi'_1` of the input
+end beyond the height $`2`, for a $`C^2` family $`J_e`. Let {lean}`x` be a one-periodic orbit of
+$`H_1`, let {lean}`u` be $`C^1` on the capped surface, $`C^2` and a solution of the Floer equation
+of the capped input-exchange datum {lean}`TauCeti.Floer.cappedExchangePerturbation H L c` at those
+points, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H_1(t) dt`, of period one
+in $`t`. Suppose that $`u \circ \varphi'_1` converges to {lean}`x` in $`C^1` at the exponential rate
+$`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the capped surface, where `E_u(η)` is the energy of
-  `η` read beyond the height `T ≥ 0` in the charts `TauCeti.Floer.cappedEndChart c e` of the input
-  end and the recentred output end, as the `(0, 1)`-forms `η (φ ·) ∘ (a' + b' J)`, plus the energy
-  of `η` on the core `Σ_T`, and `ρ` is the cylindrical weight of the capped surface;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-  fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the capped surface, where
+  $`E_u(\eta)` is the energy of $`\eta` read beyond the height $`T \ge 0` in the charts
+  {forward_lean}`TauCeti.Floer.cappedEndChart c e` of the input end and the recentred output end, as
+  the $`(0, 1)`-forms $`\eta (\varphi \cdot) \circ (a' + b' J)`, plus the energy of $`\eta` on the
+  core $`\Sigma_T`, and $`\rho` is the cylindrical weight of the capped surface;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le Cv \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R`, the formal adjoint `D^*_{w_R}` of the linearized Floer
-operator of the capped input-exchange datum along the pre-glued pair of pants
-`w_R = TauCeti.Floer.preglueEnd 1 x u v R` satisfies the injectivity estimate
+Then for every large gluing parameter $`R`, the formal adjoint $`D^*_{w_R}` of the linearized Floer
+operator of the capped input-exchange datum along the pre-glued pair of pants $`w_R`, given by
+{name}`TauCeti.Floer.preglueEnd` at the input end $`1` applied to $`x`, $`u`, $`v` and $`R`
+satisfies the injectivity estimate
 
-`E_{w_R}(η) ≤ 8 (C₀ + 320 π² Cv) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 (C_0 + 320 \pi^2 Cv) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-for every `C²` covector field `η` with compact support in the capped surface. The constant does not
-depend on `R`. -/
+for every $`C^2` covector field $`\eta` with compact support in the capped surface. The constant
+does not depend on $`R`. -/
 theorem eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_cappedExchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -450,28 +467,33 @@ end NormedSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The cokernel along the capped input-exchange family pre-glued at its input end vanishes for
-long necks.** For `L > 4`, `0 ≤ c ≤ 1` and one-periodic jointly `C⁴` Hamiltonians `H`, let `J(z, y)`
-be structures, `C³` on the capped surface `ℂ ∖ {1}` times `V`, which are `J_e(t)` at the points of
-the positive end chart `φ'_1` of the input end beyond the height `2`, for a `C²` family `J_e`. Let
-`x` be a one-periodic orbit of `H_1`, let `u` be `C³` on the capped surface and a solution of the
-Floer equation of the capped input-exchange datum `TauCeti.Floer.cappedExchangePerturbation H L c`
-at the points of `φ'_1` beyond the height `2`, and let `v` be a `C³` Floer cylinder for `J_e(t)` and
-`H_1(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_1` converges to `x` in `C¹` at the
-exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The cokernel along the capped input-exchange family pre-glued at its input end vanishes for
+long necks.* For $`L > 4`, $`0 \le c \le 1` and one-periodic jointly $`C^4` Hamiltonians {lean}`H`,
+let $`J(z, y)` be structures, $`C^3` on the capped surface $`\mathbb{C} \setminus \{1\}` times
+{lean}`V`, which are $`J_e(t)` at the points of the positive end chart $`\varphi'_1` of the input
+end beyond the height $`2`, for a $`C^2` family $`J_e`. Let {lean}`x` be a one-periodic orbit of
+$`H_1`, let {lean}`u` be $`C^3` on the capped surface and a solution of the Floer equation of the
+capped input-exchange datum {lean}`TauCeti.Floer.cappedExchangePerturbation H L c` at the points of
+$`\varphi'_1` beyond the height $`2`, and let {lean}`v` be a $`C^3` Floer cylinder for $`J_e(t)` and
+$`H_1(t) dt`, of period one in $`t`. Suppose that $`u \circ \varphi'_1` converges to {lean}`x` in
+$`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`,
+and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the capped surface, where `E_u(η)` is the energy of
-  `η` read beyond the height `T ≥ 0` in the charts `TauCeti.Floer.cappedEndChart c e` of the input
-  end and the recentred output end, as the `(0, 1)`-forms `η (φ ·) ∘ (a' + b' J)`, plus the energy
-  of `η` on the core `Σ_T`, and `ρ` is the cylindrical weight of the capped surface;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-  fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the capped surface, where
+  $`E_u(\eta)` is the energy of $`\eta` read beyond the height $`T \ge 0` in the charts
+  {forward_lean}`TauCeti.Floer.cappedEndChart c e` of the input end and the recentred output end, as
+  the $`(0, 1)`-forms $`\eta (\varphi \cdot) \circ (a' + b' J)`, plus the energy of $`\eta` on the
+  core $`\Sigma_T`, and $`\rho` is the cylindrical weight of the capped surface;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le Cv \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator along `w_R = TauCeti.Floer.preglueEnd 1 x u v R` on conformal jets is essentially bounded
-on the capped surface, the orthogonal complement of the range of the realization
-`D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` is zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator along $`w_R`, given by {name}`TauCeti.Floer.preglueEnd` at the input end $`1` applied to
+$`x`, $`u`, $`v` and $`R` on conformal jets is essentially bounded on the capped surface, the
+orthogonal complement of the range of the realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` is
+zero. -/
 theorem
 eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

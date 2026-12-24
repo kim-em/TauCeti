@@ -7,57 +7,61 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of pairs of pants with core perturbations at cap classes, uniformly over families
 
 Transversality for the pair-of-pants product perturbs the canonical datum
-`K = TauCeti.Floer.pairOfPantsPerturbation H` on `S = ℂ ∖ {0, 1}` by Hamiltonian one-forms
-`δ_p = δ_{s,p} ds + δ_{t,p} dt`, for parameters `p` in a compact set `A`, supported in a common
-compact set `D` of the core on which `K` vanishes. The product counts the solutions of
-`(du - X_{K + δ_p})^{0,1} = 0` class by class, with the class `A(u) = (κ₀ ⊔_u κ₁) -ᵥ κ` of `u`
-relative to cap classes `κ₀`, `κ₁`, `κ` of its asymptotic orbits (the cap class `κ₀ ⊔_u κ₁` is
-glued from `κ₀` and `κ₁` along the seamed pair of pants of `u`,
-`TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom`). Its coefficients are supported by a
-lower bound on the area of these classes, and the compactness of its moduli spaces below an area
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` on $`S = \mathbb{C} \setminus \{0, 1\}`
+by Hamiltonian one-forms $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt`, for parameters $`p` in a
+compact set $`A`, supported in a common compact set $`D` of the core on which $`K` vanishes. The
+product counts the solutions of $`(du - X_{K + \delta_p})^{0,1} = 0` class by class, with the class
+$`A(u) = (\kappa_0 \sqcup_u \kappa_1) -_v \kappa` of $`u` relative to cap classes $`\kappa_0`,
+$`\kappa_1`, $`\kappa` of its asymptotic orbits (the cap class $`\kappa_0 \sqcup_u \kappa_1` is
+glued from $`\kappa_0` and $`\kappa_1` along the seamed pair of pants of $`u`,
+{name}`TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom`). Its coefficients are supported by
+a lower bound on the area of these classes, and the compactness of its moduli spaces below an area
 level rests on an energy cutoff; both have to hold uniformly over the family, so that one support
 bound serves every perturbation used.
 
-This file proves both, for Floer solutions in a closed symplectic manifold `(M, ω)` whose ends are
-cylindrical and nondegenerate in symplectic charts, as in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate`. With `|H_q| ≤ B_q`,
-there is a constant `C ≥ 0`, depending on the Hamiltonians, the family and its support but on no
-solution and no cap class, such that for every `p ∈ A`, every such solution `u` for `K + δ_p` with
-almost complex structures tamed by `ω`, and all cap classes:
+This file proves both, for Floer solutions in a closed symplectic manifold $`(M, \omega)` whose ends
+are cylindrical and nondegenerate in symplectic charts, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate`. With
+$`|H_q| \le B_q`, there is a constant $`C \ge 0`, depending on the Hamiltonians, the family and its
+support but on no solution and no cap class, such that for every $`p \in A`, every such solution
+$`u` for $`K + \delta_p` with almost complex structures tamed by $`\omega`, and all cap classes:
 
-* **the energy cutoff**: the energy of `u` over every region `Ω ⊆ S` is at most
-  `A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A(u)) + B₀ + B₁ + B_∞ + C`
-  (`exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPerturbation_add`, in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), where `A_H` is the capped action
-  `TauCeti.Floer.SphericalCapClass.action`;
-* **the action bound**: `-(B₀ + B₁ + B_∞ + C) ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) +
-  ω(A(u))`
-  (`exists_neg_sum_add_le_action_add_action_sub_action_of_pairOfPantsPerturbation_add`, in the same
-  namespace). Fixing reference cap classes, this bounds below the areas of the classes of all
-  solutions between given capped orbits, uniformly over the family.
+* *the energy cutoff*: the energy of $`u` over every region $`\Omega \subseteq S` is at most
+  $`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A(u)) + B_0 + B_1 + B_{\infty} + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPerturbation_add)}`exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPerturbation_add`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), where $`A_H` is the capped action
+  {name}`TauCeti.Floer.SphericalCapClass.action`;
+* *the action bound*:
+  $`-(B_0 + B_1 + B_{\infty} + C) \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A(u))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_neg_sum_add_le_action_add_action_sub_action_of_pairOfPantsPerturbation_add)}`exists_neg_sum_add_le_action_add_action_sub_action_of_pairOfPantsPerturbation_add`,
+  in the same namespace). Fixing reference cap classes, this bounds below the areas of the classes
+  of all solutions between given capped orbits, uniformly over the family.
 
-The perturbed datum `K + δ_p` is equal to `H_q(t) dt` beyond the height `2` on each end
-(`TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`) and smooth on `S × M`
-(`TauCeti.Floer.contMDiffAt_pairOfPantsPerturbation_add`), so the energy cutoff at cap classes for
-data cylindrical on the ends
-(`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`) applies to
-it. In the namespace `TauCeti.SmoothTwoForm`, its curvature is integrable
-(`IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add`), and its
-integrated curvature is bounded by `B₀ + B₁ + B_∞ + C` uniformly over the family, since `M` is
-compact
-(`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`).
+The perturbed datum $`K + \delta_p` is equal to $`H_q(t) dt` beyond the height $`2` on each end
+({name}`TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`) and smooth on
+$`S \times M` ({name}`TauCeti.Floer.contMDiffAt_pairOfPantsPerturbation_add`), so the energy cutoff
+at cap classes for data cylindrical on the ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical)}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`)
+applies to it. In the namespace {name}`TauCeti.SmoothTwoForm`, its curvature is integrable
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add)}`IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add`),
+and its integrated curvature is bounded by $`B_0 + B_1 + B_{\infty} + C` uniformly over the family,
+since $`M` is compact
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le)}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   capped orbits and the energy of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -86,23 +90,25 @@ variable {E G V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {E' G' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace G']
   {IN : ModelWithCorners ℝ E' G'} [TopologicalSpace N] [ChartedSpace G' N] [IsManifold IN 1 N]
 
-/-- **The energy cutoff at cap classes for core perturbations, uniform over a compact family.** Let
-`ω` be a closed nondegenerate two-form on a compact manifold `M`, and `a` a homomorphism on
-`H₂(M; ℤ)` which is the integral of `ω` on spherical classes. Let `K` be the pair-of-pants
-perturbation of period-one `C¹` Hamiltonians `H_q` with `|H_q| ≤ B_q`, and let `δ_p` be a jointly
-`C¹` family of perturbations, for parameters `p` in a compact set `A`, supported in a common
-compact set `D` of the core: `D` lies in an open set `U` on which the signed longitudinal
-coordinate of every end is at most `1`. Then there is a constant `C ≥ 0` with the following
-property.
+/-- *The energy cutoff at cap classes for core perturbations, uniform over a compact family.* Let
+{lean}`ω` be a closed nondegenerate two-form on a compact manifold {lean}`M`, and {lean}`a` a
+homomorphism on $`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω` on spherical classes. Let
+$`K` be the pair-of-pants perturbation of period-one $`C^1` Hamiltonians $`H_q` with
+$`|H_q| \le B_q`, and let $`\delta_p` be a jointly $`C^1` family of perturbations, for parameters
+$`p` in a compact set {lean}`A`, supported in a common compact set {lean}`D` of the core: {lean}`D`
+lies in an open set {lean}`U` on which the signed longitudinal coordinate of every end is at most
+$`1`. Then there is a constant $`C \ge 0` with the following property.
 
-Let `p ∈ A` and let `u` be a smooth solution of `(du - X_{K + δ_p})^{0,1} = 0` on `S`
-for almost complex structures `J z` tamed by `ω`, with integrable symplectic area density, whose
-loops along the input ends `0`, `1` and the output end converge to loops `γ₀`, `γ₁` and `γ`, and
-whose ends are cylindrical and nondegenerate in symplectic charts beyond a height `s₀ ≥ 2`, as in
-`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`. Then for all
-cap classes `κ₀`, `κ₁`, `κ` of these loops and every region `Ω ⊆ S`, the energy of `u` over `Ω` is
-at most
-`A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + B₀ + B₁ + B_∞ + C`. -/
+Let $`p \in A` and let $`u` be a smooth solution of $`(du - X_{K + \delta_p})^{0,1} = 0` on $`S` for
+almost complex structures $`J(z)` tamed by {lean}`ω`, with integrable symplectic area density, whose
+loops along the input ends $`0`, $`1` and the output end converge to loops $`\gamma_0`, $`\gamma_1`
+and $`\gamma`, and whose ends are cylindrical and nondegenerate in symplectic charts beyond a height
+$`s_0 \ge 2`, as in
+{name}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`. Then for
+all cap classes $`\kappa_0`, $`\kappa_1`, $`\kappa` of these loops and every region
+$`\Omega \subseteq S`, the energy of $`u` over $`\Omega` is at most
+$`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_v \kappa) + B_0 + B_1 + B_{\infty} + C`.
+-/
 theorem exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (H q)))
@@ -228,14 +234,14 @@ theorem exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPer
     hH hHs hu hfloer harea hR hs₀ hY huY hJq hJt φ hYφ hφ hHH' hH' hH'per hJJ' hW hJ' hJ'per hYW
     hL hnd hγ₀ hγ₁ hγ ha₀ ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ hRC hJ hΩ
 
-/-- **The action bound at cap classes for core perturbations, uniform over a compact family.**
-Under the hypotheses of
-`exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPerturbation_add` there is a
-constant `C ≥ 0` such that, for every `p ∈ A`, every solution `u` of the Floer equation
-`(du - X_{K + δ_p})^{0,1} = 0` on `S` as there, and all cap classes `κ₀`, `κ₁`, `κ` of its
-asymptotic loops,
+/-- *The action bound at cap classes for core perturbations, uniform over a compact family.* Under
+the hypotheses of
+{name}`exists_setIntegral_le_action_add_action_sub_action_add_of_pairOfPantsPerturbation_add` there
+is a constant $`C \ge 0` such that, for every $`p \in A`, every solution $`u` of the Floer equation
+$`(du - X_{K + \delta_p})^{0,1} = 0` on $`S` as there, and all cap classes $`\kappa_0`, $`\kappa_1`,
+$`\kappa` of its asymptotic loops,
 
-`-(B₀ + B₁ + B_∞ + C) ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`.
+$`-(B_0 + B_1 + B_{\infty} + C) \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_v \kappa)`.
 
 For fixed cap classes of the asymptotic orbits this bounds below the area of the class of every
 solution between them, by a constant that serves every perturbation of the family: the lower

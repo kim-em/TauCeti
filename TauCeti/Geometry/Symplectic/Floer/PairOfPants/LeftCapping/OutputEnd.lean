@@ -10,93 +10,102 @@ public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Translate
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Cylinder
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a cylinder operator into the output end of an operator on the capped surface
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, whose domain is the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`) with the
-cylindrical weight `ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²`
-(`TauCeti.Floer.cappedCylindricalWeight`). Its output end is the output end of the pair of pants
-recentred at `c`, read in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)` (`TauCeti.Floer.cappedEndChart c false`).
-At the boundary of the one-dimensional moduli spaces of the family a member `u` breaks off a Floer
-cylinder `v` there. Gluing reverses the breaking by a Newton iteration starting from the map
-pre-glued at the recentred output end (`TauCeti.Floer.preglueAffineEnd`), whose linear input is a
-right inverse of the linearized operator along the pre-glued map, bounded independently of the neck
-length, and whose moduli count needs the index of that operator and the identification of its
-kernel. This file proves these linear statements for first-order operators on the capped surface
-into whose recentred output end the operator of a cylinder is glued.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+({name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c`), $`0 \le c \le 1`,
+whose domain is the capped surface $`\mathbb{C} \setminus \{1\}`
+({name}`TauCeti.Floer.cappedDomain`) with the cylindrical weight
+$`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}` ({name}`TauCeti.Floer.cappedCylindricalWeight`).
+Its output end is the output end of the pair of pants recentred at $`c`, read in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`
+({forward_lean}`TauCeti.Floer.cappedEndChart c false`). At the boundary of the one-dimensional
+moduli spaces of the family a member $`u` breaks off a Floer cylinder $`v` there. Gluing reverses
+the breaking by a Newton iteration starting from the map pre-glued at the recentred output end
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine")}`TauCeti.Floer.preglueAffineEnd`),
+whose linear input is a right inverse of the linearized operator along the pre-glued map, bounded
+independently of the neck length, and whose moduli count needs the index of that operator and the
+identification of its kernel. This file proves these linear statements for first-order operators on
+the capped surface into whose recentred output end the operator of a cylinder is glued.
 
-* **The band chart of the output end.** The output end chart `φ'_∞` of the pair of pants, moved by
-  `(c, 0)` (`TauCeti.ConformalBandChart.translate`), is a conformal band chart of the capped
-  surface with center `(c, 0)` (`TauCeti.Floer.cappedOutputBandChart c`): a band chart only asks
-  its domain to have full measure. Beyond the height `0` of the end the recentred chart stays off
-  the disc `|w| < 1/2`, where the weight of the capped surface is that of the pair of pants
-  (`TauCeti.Floer.cappedCylindricalWeight_positiveEndChart_inf_add`), so the bounds
-  `π ≤ r √ρ ≤ 13π` of the recentred output end of the pair of pants hold there
-  (`TauCeti.Floer.pi_le_cappedOutputBandChart_scale_mul_sqrt`,
-  `TauCeti.Floer.cappedOutputBandChart_scale_mul_sqrt_le`), for the conformal scale
-  `r = 2π |w - c|`.
-* **The far-end transfer.** Sections of the cylinder are moved to the capped surface by the
-  transfer along the recentred chart with the end cutoff of the output end at the height `1`
-  moved by `(c, 0)` (`TauCeti.Floer.endCutoff`), which vanishes below the height `0` and is `1`
-  beyond the height `2` (`TauCeti.Floer.cappedOutputFarEndTransfer`). Its jet coefficient is
-  bounded uniformly in the height of the cutoff
-  (`TauCeti.Floer.exists_forall_norm_transferCoeff_cappedOutputBandChart_endCutoff_le`), since the
-  cutoff vanishes below the height `0`, `r √ρ ≤ 13π` beyond it, and `|w - c| ‖dβ‖` is bounded
-  (`TauCeti.Floer.exists_endCutoff_bound`).
-* **Right inverses.** If the pieces, or their stabilized operators, have bounded right inverses,
-  then so do the glued operators, with a bound independent of the neck
-  (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing`,
-  `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`).
-* **The kernel.** If the pieces have bounded right inverses and finite-dimensional kernels, then
-  for every long neck and every right inverse `Q` of a glued operator `D'` of bounded norm, the
-  pregluing of the kernels of `D` and `D_N` followed by the projection `p ↦ p - Q (D' p)` is a
-  bijection `ker D × ker D_N ≃ ker D'`
-  (`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing`).
-* **The index.** If the pieces are Fredholm, every operator glued along a long neck is Fredholm
-  with `ind D' = ind D + ind D_N`
-  (`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedOutputEndGluing_eq`).
-  For the kernel and the index, the recentred chart leaves every compact set as `s → +∞`
-  (`TauCeti.Floer.exists_forall_le_fst_cappedOutputBandChart_chart_notMem`) and `r √ρ ≥ π ≥ 1`
-  beyond the height `0`.
+* *The band chart of the output end.* The output end chart $`\varphi'_{\infty}` of the pair of
+  pants, moved by $`(c, 0)` ({name}`TauCeti.ConformalBandChart.translate`), is a conformal band
+  chart of the capped surface with center $`(c, 0)`
+  ({forward_lean}`TauCeti.Floer.cappedOutputBandChart c`): a band chart only asks its domain to have
+  full measure. Beyond the height $`0` of the end the recentred chart stays off the disc
+  $`|w| < 1/2`, where the weight of the capped surface is that of the pair of pants
+  ({name}`TauCeti.Floer.cappedCylindricalWeight_positiveEndChart_inf_add`), so the bounds
+  $`\pi \le r \sqrt{\rho} \le 13\pi` of the recentred output end of the pair of pants hold there
+  ({forward}`TauCeti.Floer.pi_le_cappedOutputBandChart_scale_mul_sqrt`,
+  {forward}`TauCeti.Floer.cappedOutputBandChart_scale_mul_sqrt_le`), for the conformal scale
+  $`r = 2\pi |w - c|`.
+* *The far-end transfer.* Sections of the cylinder are moved to the capped surface by the transfer
+  along the recentred chart with the end cutoff of the output end at the height $`1` moved by
+  $`(c, 0)` ({name}`TauCeti.Floer.endCutoff`), which vanishes below the height $`0` and is $`1`
+  beyond the height $`2` ({forward}`TauCeti.Floer.cappedOutputFarEndTransfer`). Its jet coefficient
+  is bounded uniformly in the height of the cutoff
+  ({forward}`TauCeti.Floer.exists_forall_norm_transferCoeff_cappedOutputBandChart_endCutoff_le`),
+  since the cutoff vanishes below the height $`0`, $`r \sqrt{\rho} \le 13\pi` beyond it, and
+  $`|w - c| \, \|d\beta\|` is bounded ({name}`TauCeti.Floer.exists_endCutoff_bound`).
+* *Right inverses.* If the pieces, or their stabilized operators, have bounded right inverses, then
+  so do the glued operators, with a bound independent of the neck
+  ({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing`,
+  {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`).
+* *The kernel.* If the pieces have bounded right inverses and finite-dimensional kernels, then for
+  every long neck and every right inverse $`Q` of a glued operator $`D'` of bounded norm, the
+  pregluing of the kernels of $`D` and $`D_N` followed by the projection $`p \mapsto p - Q (D' p)`
+  is a bijection $`\ker D \times \ker D_N \simeq \ker D'`
+  ({forward (full := TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing)}`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing`).
+* *The index.* If the pieces are Fredholm, every operator glued along a long neck is Fredholm with
+  $`\operatorname{ind}(D') = \operatorname{ind}(D) + \operatorname{ind}(D_N)`
+  ({forward}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedOutputEndGluing_eq`).
+  For the kernel and the index, the recentred chart leaves every compact set as $`s \to +\infty`
+  ({forward}`TauCeti.Floer.exists_forall_le_fst_cappedOutputBandChart_chart_notMem`) and
+  $`r \sqrt{\rho} \ge \pi \ge 1` beyond the height $`0`.
 
 These are the gluing theorems for a cylinder glued into the end of a domain with a conformal band
 chart,
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
-`TauCeti.ConformalBandChart.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective` and
-`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`, for
-the band chart `TauCeti.Floer.cappedOutputBandChart c`. They are the counterparts for the capped
-surface of the gluing theorems at an end of the pair of pants
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
-`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`).
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`
+and
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`,
+for the band chart {forward_lean}`TauCeti.Floer.cappedOutputBandChart c`. They are the counterparts
+for the capped surface of the gluing theorems at an end of the pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing")}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Index")}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`).
 
 ## Main definitions
 
-* `TauCeti.Floer.cappedOutputBandChart`: the output end chart of the pair of pants recentred at
-  `c`, as a conformal band chart of the capped surface.
-* `TauCeti.Floer.cappedOutputFarEndTransfer`: the transfer along it with the end cutoff at the
-  height `1`, from `W^{1,2}` of the cylinder to `W^{1,2}_0(ℂ ∖ {1})`.
+* {forward}`TauCeti.Floer.cappedOutputBandChart`: the output end chart of the pair of pants
+  recentred at $`c`, as a conformal band chart of the capped surface.
+* {forward}`TauCeti.Floer.cappedOutputFarEndTransfer`: the transfer along it with the end cutoff at
+  the height $`1`, from $`W^{1,2}` of the cylinder to $`W^{1,2}_0(\mathbb{C} \setminus \{1\})`.
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing`:
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing`:
   the stabilized operators glued from an operator on the capped surface and a cylinder operator at
   the recentred output end have right inverses bounded independently of the neck length.
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`: the same
-  without stabilizers, for pieces with right inverses.
-* `exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing`:
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`:
+  the same without stabilizers, for pieces with right inverses.
+* {forward (full := TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing)}`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing`:
   the kernel of an operator glued from onto pieces along a long neck is glued from their kernels.
-* `TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedOutputEndGluing_eq`: an
-  operator glued from Fredholm pieces along a long neck is Fredholm, of index `ind D + ind D_N`.
+* {forward}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedOutputEndGluing_eq`:
+  an operator glued from Fredholm pieces along a long neck is Fredholm, of index
+  $`\operatorname{ind}(D) + \operatorname{ind}(D_N)`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator) and Chapter 10 (uniformly bounded right inverses of glued
   Cauchy–Riemann operators).
 -/
@@ -115,9 +124,9 @@ open StripSobolev
 
 /-! ### The band chart of the recentred output end -/
 
-/-- **The recentred output end of the capped surface as a band chart**: the output end chart
-`φ'_∞` of the pair of pants, moved by `(c, 0)`, as a conformal band chart of the capped surface
-`ℂ ∖ {1}`. Its center is the point `(c, 0)`. -/
+/-- *The recentred output end of the capped surface as a band chart*: the output end chart
+$`\varphi'_{\infty}` of the pair of pants, moved by $`(c, 0)`, as a conformal band chart of the
+capped surface $`\mathbb{C} \setminus \{1\}`. Its center is the point $`(c, 0)`. -/
 def cappedOutputBandChart (c : ℝ) : ConformalBandChart cappedDomain :=
   ((positiveEndBandChart inf).translate (c, 0)).ofAeMem
     (ae_mem_thricePuncturedSphereReal.mono fun _ hz ↦
@@ -145,8 +154,8 @@ theorem cappedOutputBandChart_bandCoord (c : ℝ) (z : ℝ × ℝ) :
 theorem cappedOutputBandChart_center (c : ℝ) : (cappedOutputBandChart c).center = (c, 0) := by
   simp [cappedOutputBandChart]
 
-/-- The band coordinates of the recentred output end read `C²` sections of the cylinder of period
-one in the angular coordinate as maps that are `C²` away from the center `(c, 0)`. -/
+/-- The band coordinates of the recentred output end read $`C^2` sections of the cylinder of period
+one in the angular coordinate as maps that are $`C^2` away from the center $`(c, 0)`. -/
 theorem contDiffAt_comp_cappedOutputBandChart_bandCoord {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (ξ : ℝ × ℝ → V) (hξ : ContDiff ℝ 2 ξ) (hξp : ∀ s t, ξ (s, t + 1) = ξ (s, t))
     (z : ℝ × ℝ) (hz : z ≠ (cappedOutputBandChart c).center) :
@@ -156,9 +165,9 @@ theorem contDiffAt_comp_cappedOutputBandChart_bandCoord {V : Type*} [NormedAddCo
     (.of_forall fun y ↦ ?_)
   simp only [comp_apply, cappedOutputBandChart_bandCoord]
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, the conformal scale
-`r = 2π |w - c|` of its chart and the cylindrical weight `ρ` of the capped surface satisfy
-`π ≤ r √ρ`. -/
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`, the conformal scale
+$`r = 2\pi |w - c|` of its chart and the cylindrical weight $`\rho` of the capped surface satisfy
+$`\pi \le r \sqrt{\rho}`. -/
 theorem pi_le_cappedOutputBandChart_scale_mul_sqrt (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
     π ≤ (cappedOutputBandChart c).scale ζ *
@@ -170,9 +179,9 @@ theorem pi_le_cappedOutputBandChart_scale_mul_sqrt (hc₀ : 0 ≤ c) (hc₁ : c 
       hζ] at h
   rwa [cappedOutputBandChart_scale, cappedOutputBandChart_chart]
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, the conformal scale
-`r = 2π |w - c|` of its chart and the cylindrical weight `ρ` of the capped surface satisfy
-`r √ρ ≤ 13π`. -/
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`, the conformal scale
+$`r = 2\pi |w - c|` of its chart and the cylindrical weight $`\rho` of the capped surface satisfy
+$`r \sqrt{\rho} \le 13\pi`. -/
 theorem cappedOutputBandChart_scale_mul_sqrt_le (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
     (cappedOutputBandChart c).scale ζ *
@@ -184,22 +193,22 @@ theorem cappedOutputBandChart_scale_mul_sqrt_le (hc₀ : 0 ≤ c) (hc₁ : c ≤
       hζ] at h
   rwa [cappedOutputBandChart_scale, cappedOutputBandChart_chart]
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, the conformal scale
-`r = 2π |w - c|` of its chart and the cylindrical weight `ρ` of the capped surface satisfy
-`1 ≤ r √ρ`. -/
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`, the conformal scale
+$`r = 2\pi |w - c|` of its chart and the cylindrical weight $`\rho` of the capped surface satisfy
+$`1 \le r \sqrt{\rho}`. -/
 theorem one_le_cappedOutputBandChart_scale_mul_sqrt (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
     1 ≤ (cappedOutputBandChart c).scale ζ *
       √(cappedCylindricalWeight ((cappedOutputBandChart c).chart ζ)) := by
   linarith [pi_le_cappedOutputBandChart_scale_mul_sqrt hc₀ hc₁ hζ, Real.two_le_pi]
 
-/-- The output end chart recentred at `c` is smooth of every order. -/
+/-- The output end chart recentred at {lean}`c` is smooth of every order. -/
 theorem contDiff_cappedOutputBandChart_chart (c : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (cappedOutputBandChart c).chart := by
   rw [cappedOutputBandChart_chart]
   exact (contDiff_positiveEndChart inf n).add contDiff_const
 
-/-- Beyond the height `0`, the output end chart recentred at `c ∈ [0, 1]` lands in the capped
+/-- Beyond the height $`0`, the output end chart recentred at $`c \in [0, 1]` lands in the capped
 surface. -/
 theorem cappedOutputBandChart_chart_mem (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     (cappedOutputBandChart c).chart ζ ∈ cappedDomain := by
@@ -207,8 +216,8 @@ theorem cappedOutputBandChart_chart_mem (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ 
   exact thricePuncturedSphereReal_subset_cappedDomain
     (positiveEndChart_inf_add_mem_thricePuncturedSphereReal ((abs_of_nonneg hc₀).trans_le hc₁) hζ)
 
-/-- **The recentred output end chart leaves every compact set** of the plane as `s → +∞`, since
-`|φ'_∞(s, t)| = 2 e^{2πs}`. -/
+/-- *The recentred output end chart leaves every compact set* of the plane as $`s \to +\infty`,
+since $`|\varphi'_{\infty}(s, t)| = 2 e^{2\pi s}`. -/
 theorem exists_forall_le_fst_cappedOutputBandChart_chart_notMem (c : ℝ) {K : Set (ℝ × ℝ)}
     (hK : IsCompact K) :
     ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → (cappedOutputBandChart c).chart ζ ∉ K := by
@@ -221,9 +230,9 @@ section Transfer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The end cutoff of the output end at a height `T ≥ 1`, moved by `(c, 0)` with `0 ≤ c ≤ 1`, is
-supported in the capped surface: every point of its support other than the center `(c, 0)` of the
-recentred chart lies in `ℂ ∖ {1}`. -/
+/-- The end cutoff of the output end at a height $`T \ge 1`, moved by $`(c, 0)` with
+$`0 \le c \le 1`, is supported in the capped surface: every point of its support other than the
+center $`(c, 0)` of the recentred chart lies in $`\mathbb{C} \setminus \{1\}`. -/
 theorem mem_cappedDomain_of_mem_tsupport_endCutoff_sub (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {T : ℝ}
     (hT : 1 ≤ T) {z : ℝ × ℝ} (hz : z ∈ tsupport fun z ↦ endCutoff inf T (z - (c, 0)))
     (hzc : z ≠ (cappedOutputBandChart c).center) :
@@ -243,8 +252,8 @@ theorem mem_cappedDomain_of_mem_tsupport_endCutoff_sub (hc₀ : 0 ≤ c) (hc₁ 
   linarith
 
 /-- The jet coefficients of the transfers along the recentred output end chart of the capped
-surface with the end cutoffs of the output end at the heights `T ≥ 1`, moved by `(c, 0)`, are
-bounded, uniformly in `T`. -/
+surface with the end cutoffs of the output end at the heights $`T \ge 1`, moved by $`(c, 0)`, are
+bounded, uniformly in $`T`. -/
 theorem exists_forall_norm_transferCoeff_cappedOutputBandChart_endCutoff_le (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) :
     ∃ τ : ℝ, 0 ≤ τ ∧ ∀ T, 1 ≤ T → ∀ ζ,
@@ -283,7 +292,7 @@ theorem exists_forall_norm_transferCoeff_cappedOutputBandChart_endCutoff_le (hc�
   linarith
 
 /-- The jet coefficient of the transfer along the recentred output end chart of the capped surface
-with the end cutoff of the output end at a height `T ≥ 1`, moved by `(c, 0)`, is essentially
+with the end cutoff of the output end at a height $`T \ge 1`, moved by $`(c, 0)`, is essentially
 bounded. -/
 theorem memLp_transferCoeff_cappedOutputBandChart_endCutoff (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {T : ℝ}
     (hT : 1 ≤ T) :
@@ -300,9 +309,9 @@ theorem memLp_transferCoeff_cappedOutputBandChart_endCutoff (hc₀ : 0 ≤ c) (h
         (mem_cappedDomain_of_mem_tsupport_endCutoff_sub hc₀ hc₁ hT hz hzc))).aestronglyMeasurable
     τ (ae_of_all _ (hτ T hT))
 
-/-- Beyond the height `T + 1` of the recentred output end, where the end cutoff at the height `T`
-moved by `(c, 0)` is `1` to first order, the transfer along the recentred chart of the capped
-surface with it has the jet coefficient of the transfer with the cutoff `1`. -/
+/-- Beyond the height $`T + 1` of the recentred output end, where the end cutoff at the height
+{lean}`T` moved by $`(c, 0)` is $`1` to first order, the transfer along the recentred chart of the
+capped surface with it has the jet coefficient of the transfer with the cutoff $`1`. -/
 theorem transferCoeff_cappedOutputBandChart_endCutoff_of_add_one_le {T : ℝ} {ζ : ℝ × ℝ}
     (hζ : T + 1 ≤ ζ.1) :
     (cappedOutputBandChart c).transferCoeff (V := V) cappedCylindricalWeight
@@ -315,11 +324,12 @@ theorem transferCoeff_cappedOutputBandChart_endCutoff_of_add_one_le {T : ℝ} {�
     simp only [cappedOutputBandChart_chart, add_sub_cancel_right]
     exact fderiv_endCutoff_positiveEndChart_eq_zero inf (.inr hζ)
 
-/-- **The far-end transfer of the recentred output end of the capped surface.** For `0 ≤ c ≤ 1`,
-the transfer along the output end chart recentred at `c` with the end cutoff of the output end at
-the height `1` moved by `(c, 0)`, which vanishes below the height `0` and is `1` beyond the height
-`2`, as a bounded operator from `W^{1,2}` of the cylinder to `W^{1,2}_0(ℂ ∖ {1})` for the
-cylindrical weight of the capped surface (`TauCeti.ConformalBandChart.transferH1`). -/
+/-- *The far-end transfer of the recentred output end of the capped surface.* For $`0 \le c \le 1`,
+the transfer along the output end chart recentred at {lean}`c` with the end cutoff of the output end
+at the height $`1` moved by $`(c, 0)`, which vanishes below the height $`0` and is $`1` beyond the
+height $`2`, as a bounded operator from $`W^{1,2}` of the cylinder to
+$`W^{1,2}_0(\mathbb{C} \setminus \{1\})` for the cylindrical weight of the capped surface
+({name}`TauCeti.ConformalBandChart.transferH1`). -/
 def cappedOutputFarEndTransfer (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V cappedDomain cappedCylindricalWeight :=
   (cappedOutputBandChart c).transferH1 contDiffAt_comp_cappedOutputBandChart_bandCoord
@@ -327,8 +337,8 @@ def cappedOutputFarEndTransfer (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     (fun _ hz hzc ↦ mem_cappedDomain_of_mem_tsupport_endCutoff_sub hc₀ hc₁ le_rfl hz hzc)
     (memLp_transferCoeff_cappedOutputBandChart_endCutoff hc₀ hc₁ le_rfl)
 
-/-- As an `L²` jet, the far-end transfer of the recentred output end of the capped surface is the
-transfer along its chart with the end cutoff at the height `1`, moved by `(c, 0)`. -/
+/-- As an $`L^2` jet, the far-end transfer of the recentred output end of the capped surface is the
+transfer along its chart with the end cutoff at the height $`1`, moved by $`(c, 0)`. -/
 @[simp]
 theorem coe_cappedOutputFarEndTransfer (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (x : CylinderSobolev.H1 V) :
     (cappedOutputFarEndTransfer hc₀ hc₁ x : Lp (V × V × V) 2 (volume.restrict cappedDomain)) =
@@ -336,9 +346,9 @@ theorem coe_cappedOutputFarEndTransfer (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (x : 
         (fun z ↦ endCutoff inf 1 (z - (c, 0))) (x : Lp (V × V × V) 2 stripMeasure) :=
   ConformalBandChart.coe_transferH1 _ _ _ _ _ x
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, the jet coefficient of the
-transfer along the recentred chart of the capped surface, for its cylindrical weight, is that along
-the recentred output end chart of the pair of pants, for the cylindrical weight of the pair of
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`, the jet coefficient of
+the transfer along the recentred chart of the capped surface, for its cylindrical weight, is that
+along the recentred output end chart of the pair of pants, for the cylindrical weight of the pair of
 pants. -/
 theorem transferCoeff_cappedOutputBandChart_eq_positiveEndBandChart_translate (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) (β : ℝ × ℝ → ℝ) :
@@ -362,25 +372,31 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
   [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
 
-/-- **Gluing a stabilized cylinder operator into the recentred output end of a stabilized operator
-on the capped surface.** Let `0 ≤ c ≤ 1`. Let `D` be a first-order operator on the capped surface
-`ℂ ∖ {1}`, realized from `W^{1,2}_0(ℂ ∖ {1}, V)` to `L²(ℂ ∖ {1}, W)` through an essentially bounded
-coefficient field `M` on the conformal jets of the cylindrical weight `ρ` of the capped surface,
-and let `D_N` be a first-order operator on the cylinder `ℝ × S¹` with an essentially bounded
-coefficient field `N`. Suppose that their ends match at the output end recentred at `c`: read along
-the chart `ζ ↦ φ'_∞(ζ) + (c, 0)` with the jet coefficient of the transfer, the coefficient field
-of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly
-in `t`. Let `ι₁ : S₁ → L²(ℂ ∖ {1})` and `ι₂ : S₂ → L²` be bounded linear maps, the sections
-`ι₂ σ₂` vanishing for `s < -T`, and suppose that the stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ`
-and `(ξ, σ) ↦ D_N ξ + ι₂ σ` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a stabilized cylinder operator into the recentred output end of a stabilized operator on
+the capped surface.* Let $`0 \le c \le 1`. Let $`D` be a first-order operator on the capped surface
+$`\mathbb{C} \setminus \{1\}`, realized from $`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to
+$`L^2(\mathbb{C} \setminus \{1\}, W)` through an essentially bounded coefficient field {lean}`M` on
+the conformal jets of the cylindrical weight $`\rho` of the capped surface, and let $`D_N` be a
+first-order operator on the cylinder $`\mathbb{R} \times S^1` with an essentially bounded
+coefficient field {lean}`N`. Suppose that their ends match at the output end recentred at {lean}`c`:
+read along the chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` with the jet coefficient of
+the transfer, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)`
+converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let
+$`\iota_1 : S_1 \to L^2(\mathbb{C} \setminus \{1\})` and $`\iota_2 : S_2 \to L^2` be bounded linear
+maps, the sections $`\iota_2 \sigma_2` vanishing for $`s < -T`, and suppose that the stabilized
+operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀` and every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height `s` of the recentred output end is below `R`, and, read along
-its chart, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the
-stabilized operator `(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with the glued stabilizer
-`j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)` (`TauCeti.ConformalBandChart.endGluedStabilizer`) has
-a bounded linear right inverse of norm at most `C`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0` and every first-order operator $`D'` on the capped surface whose coefficient field
+$`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` of the
+recentred output end is below $`R`, and, read along its chart, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued stabilizer
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`) has a bounded linear right inverse of norm
+at most $`C`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
@@ -428,24 +444,28 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndG
       (by simpa only [cappedOutputBandChart_chart] using hMG) hNG
       hι₂ hQ₁ hQ₂ B
 
-/-- **Gluing a cylinder operator into the recentred output end of an operator on the capped
-surface.** Let `0 ≤ c ≤ 1`. Let `D` be a first-order operator on the capped surface `ℂ ∖ {1}`,
-realized from `W^{1,2}_0(ℂ ∖ {1}, V)` to `L²(ℂ ∖ {1}, W)` through an essentially bounded coefficient
-field `M` on the conformal jets of the cylindrical weight of the capped surface, and let `D_N` be a
-first-order operator on the cylinder `ℝ × S¹` with an essentially bounded coefficient field `N`.
-Suppose that their ends match at the output end recentred at `c`: read along the chart
-`ζ ↦ φ'_∞(ζ) + (c, 0)` with the jet coefficient of the transfer, the coefficient field of `D`
-converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`.
-Suppose that `D` and `D_N` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a cylinder operator into the recentred output end of an operator on the capped surface.*
+Let $`0 \le c \le 1`. Let $`D` be a first-order operator on the capped surface
+$`\mathbb{C} \setminus \{1\}`, realized from $`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to
+$`L^2(\mathbb{C} \setminus \{1\}, W)` through an essentially bounded coefficient field {lean}`M` on
+the conformal jets of the cylindrical weight of the capped surface, and let $`D_N` be a first-order
+operator on the cylinder $`\mathbb{R} \times S^1` with an essentially bounded coefficient field
+{lean}`N`. Suppose that their ends match at the output end recentred at {lean}`c`: read along the
+chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` with the jet coefficient of the transfer,
+the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear
+right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height `s` of the recentred output end is below `R`, and, read along
-its chart, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a
-bounded linear right inverse of norm at most `C`. So the operators obtained by gluing the cylinder
-into the recentred output end of the capped surface along a neck of length `2R` have right inverses
-bounded independently of `R`. This is the case of zero stabilizers in
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on the capped surface whose coefficient field $`M'`
+is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` of the recentred
+output end is below $`R`, and, read along its chart, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, has a bounded linear right inverse of norm at
+most $`C`. So the operators obtained by gluing the cylinder into the recentred output end of the
+capped surface along a neck of length $`2R` have right inverses bounded independently of $`R`. This
+is the case of zero stabilizers in
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedOutputEndGluing`.
+-/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
@@ -488,17 +508,18 @@ theorem exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing
       (by simpa only [cappedOutputBandChart_chart] using hMG) hNG
       hQ₁ hQ₂ B
 
-/-- **The gluing isomorphism of the kernels at the recentred output end of the capped surface.**
-Let `0 ≤ c ≤ 1`, and let `D` and `D_N` be as in
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`, onto with
-right inverses `Q₁` and `Q₂` and with finite-dimensional kernels, as for regular pieces. Then for
-every bound `B` and every bound `C` there are `δ > 0` and `R₀` such that for every `R ≥ R₀`, every
-operator `D'` glued along the neck `R` as there, with coefficient field bounded by `B`, and every
-right inverse `Q` of `D'` with `‖Q‖ ≤ C`, the map sending `(ξ₁, ξ₂) ∈ ker D × ker D_N` to
-`p - Q (D' p)`, for the pregluing `p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
-(`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
-`TauCeti.Floer.cappedOutputFarEndTransfer`, with the zero stabilizers on `Unit`), is a bijection
-onto `ker D'`. -/
+/-- *The gluing isomorphism of the kernels at the recentred output end of the capped surface.* Let
+$`0 \le c \le 1`, and let $`D` and $`D_N` be as in
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`, onto
+with right inverses {lean}`Q₁` and {lean}`Q₂` and with finite-dimensional kernels, as for regular
+pieces. Then for every bound {lean}`B` and every bound {lean}`C` there are $`\delta > 0` and $`R_0`
+such that for every $`R \ge R_0`, every operator $`D'` glued along the neck $`R` as there, with
+coefficient field bounded by {lean}`B`, and every right inverse $`Q` of $`D'` with $`\|Q\| \le C`,
+the map sending $`(\xi_1, \xi_2) \in \ker D \times \ker D_N` to $`p - Q (D' p)`, for the pregluing
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+({name}`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
+{name}`TauCeti.Floer.cappedOutputFarEndTransfer`, with the zero stabilizers on {name}`Unit`), is a
+bijection onto $`\ker D'`. -/
 theorem exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedOutputEndGluing
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
@@ -558,21 +579,24 @@ theorem exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappe
       (fun _ hζ ↦ one_le_cappedOutputBandChart_scale_mul_sqrt hc₀ hc₁ (by linarith)) hM hN
       (by simpa only [cappedOutputBandChart_chart] using hMG) hNG hQ₁ hQ₂ B C
 
-/-- **Index additivity for a cylinder glued into the recentred output end of the capped surface.**
-Let `0 ≤ c ≤ 1`. Let `D` be a first-order operator on the capped surface `ℂ ∖ {1}`, from
-`W^{1,2}_0(ℂ ∖ {1}, V)` to `L²(ℂ ∖ {1}, W)`, with an essentially bounded coefficient field `M` on
-the conformal jets of the cylindrical weight of the capped surface, and `D_N` a first-order
-operator on the cylinder `ℝ × S¹`, from `W^{1,2}` to `L²`, with an essentially bounded coefficient
-field `N`, whose ends match at the output end recentred at `c`: read along the chart
-`ζ ↦ φ'_∞(ζ) + (c, 0)` with the jet coefficient of the transfer, the coefficient field of `D`
-converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`.
-Suppose that `D` and `D_N` are Fredholm.
+/-- *Index additivity for a cylinder glued into the recentred output end of the capped surface.* Let
+$`0 \le c \le 1`. Let $`D` be a first-order operator on the capped surface
+$`\mathbb{C} \setminus \{1\}`, from $`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to
+$`L^2(\mathbb{C} \setminus \{1\}, W)`, with an essentially bounded coefficient field {lean}`M` on
+the conformal jets of the cylindrical weight of the capped surface, and $`D_N` a first-order
+operator on the cylinder $`\mathbb{R} \times S^1`, from $`W^{1,2}` to $`L^2`, with an essentially
+bounded coefficient field {lean}`N`, whose ends match at the output end recentred at {lean}`c`: read
+along the chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` with the jet coefficient of the
+transfer, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)`
+converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` are
+Fredholm.
 
-Then for every bound `B` there are `δ > 0` and `R₀` such that for every `R ≥ R₀` and every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height of the recentred output end is below `R`, and, read along its
-chart, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, `D'` is
-Fredholm and `ind D' = ind D + ind D_N`. -/
+Then for every bound {lean}`B` there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0`
+and every first-order operator $`D'` on the capped surface whose coefficient field $`M'` is bounded
+by {lean}`B`, is within $`\delta` of {lean}`M` where the height of the recentred output end is below
+$`R`, and, read along its chart, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, $`D'` is Fredholm and
+$`\operatorname{ind}(D') = \operatorname{ind}(D) + \operatorname{ind}(D_N)`. -/
 theorem exists_forall_ge_isFredholm_and_index_jetOperator_cappedOutputEndGluing_eq
     [CompleteSpace V] (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))

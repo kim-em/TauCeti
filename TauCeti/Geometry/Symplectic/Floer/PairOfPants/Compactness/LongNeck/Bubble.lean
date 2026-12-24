@@ -10,68 +10,76 @@ public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
 import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point at the long-neck end of the capped comparison family
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles, with the data `K_R = TauCeti.Floer.cappedComparisonPerturbation H R` and the
-structures `J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. As
-`R → ∞` the necks of length `R - 1` along the three ends stretch, and in a closed manifold `M`
-solutions of bounded symplectic area converge, along one subsequence, in `C¹` off finite sets of
-bubbling points: on a window `Ω` of the truncation `S_T` of the pair of pants to a Floer solution
-`v` of the pair-of-pants data, and, read through the translations
-`χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` by the neck lengths, on a
-window `Ω'_q` of the cap of each PSS plane to a Floer solution `v'_q` of the data with no neck.
-Every bubbling point carries a mass, and the energies of the four limits and all the masses
-together are at most `A + 2 (B₀ + B₁ + B_∞)`
-(`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Energy`).
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles, with the data $`K_R` = {name}`TauCeti.Floer.cappedComparisonPerturbation`
+applied to $`H` and $`R`, and the structures
+$`J_R` = {name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` built from
+$`h_0`, $`J`, $`hJ` and $`R`. As $`R \to \infty` the necks of length $`R - 1` along the three ends
+stretch, and in a closed manifold $`M` solutions of bounded symplectic area converge, along one
+subsequence, in $`C^1` off finite sets of bubbling points: on a window $`\Omega` of the truncation
+$`S_T` of the pair of pants to a Floer solution $`v` of the pair-of-pants data, and, read through
+the translations $`\chi_{q,k}` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to
+$`q` and $`R_k - 1` by the neck lengths, on a window $`\Omega'_q` of the cap of each PSS plane to a
+Floer solution $`v'_q` of the data with no neck. Every bubbling point carries a mass, and the
+energies of the four limits and all the masses together are at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck)}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Energy`).
 
-This file proves that, along that same subsequence, every bubbling point of each of the four
-pieces carries a bubble
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`): along a further subsequence, the solutions of the piece,
-rescaled at points `cₙ → z` by factors `εₙ → 0`, converge to a smooth plane `w : ℝ × ℝ → M`,
-holomorphic for the capped structure frozen at `z` (of neck length `T` on the pair of pants, and
-with no neck on the caps), whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a quantum `κ z > 0`, fixed with
-the data and the windows before the sequence, and the mass lost at `z`.
+This file proves that, along that same subsequence, every bubbling point of each of the four pieces
+carries a bubble
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`): along a further subsequence, the
+solutions of the piece, rescaled at points $`c_n \to z` by factors $`\varepsilon_n \to 0`, converge
+to a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for the capped structure
+frozen at $`z` (of neck length $`T` on the pair of pants, and with no neck on the caps), whose area
+$`\int \omega(\partial_s w, \partial_t w)` lies between a quantum $`\kappa z > 0`, fixed with the
+data and the windows before the sequence, and the mass lost at $`z`.
 
 The four pieces need one common subsequence, the one along which the masses are defined, so the
 bubbles are taken at those masses, piece by piece, by the bubble at a mass point
-(`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`, in the same
-namespace). On each compact window the capped structures are uniformly tame and the Hamiltonian
-vector fields of the data bounded, by the hypotheses of the energy theorem, and each frozen
-structure is a smooth almost complex structure, a capped structure at a fixed point of the domain.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`,
+in the same namespace). On each compact window the capped structures are uniformly tame and the
+Hamiltonian vector fields of the data bounded, by the hypotheses of the energy theorem, and each
+frozen structure is a smooth almost complex structure, a capped structure at a fixed point of the
+domain.
 
-When `ω` is closed and `M` Hausdorff, each bubble extends, by the removal of its singularity at
-infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen capped structure,
-whose class in `π₂(M)` has symplectic area between the quantum and the mass lost at its bubbling
-point (`exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck`, in the same
-namespace, from
-`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le` in
-`TauCeti.SmoothTwoForm`).
+When $`\omega` is closed and $`M` Hausdorff, each bubble extends, by the removal of its singularity
+at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen capped
+structure, whose class in $`\pi_2(M)` has symplectic area between the quantum and the mass lost at
+its bubbling point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck`,
+in the same namespace, from
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`
+in {name}`TauCeti.SmoothTwoForm`).
 
 ## Main results
 
-* `exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: the conclusions of the energy theorem at the long-neck
-  end, and a bubble at every bubbling point of the pair of pants and of the caps of the three PSS
-  planes.
-* `exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck`, in the same
-  namespace: for closed `ω`, a pseudoholomorphic sphere at every such bubbling point, whose class
-  has area between the quantum and the mass.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the conclusions of the energy
+  theorem at the long-neck end, and a bubble at every bubbling point of the pair of pants and of the
+  caps of the three PSS planes.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck`,
+  in the same namespace: for closed $`\omega`, a pseudoholomorphic sphere at every such bubbling
+  point, whose class has area between the quantum and the mass.
 
 Iterating the spheres to sphere trees, the cylindrical ends of the PSS planes below their caps, the
-Floer cylinders that break off along the three necks and the pole `∞` are not treated here.
+Floer cylinders that break off along the three necks and the pole $`\infty` are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
 -/
@@ -94,13 +102,13 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {J : Puncture → ℝ → SmoothAlmostComplexStructure I M}
   {e : M → F}
 
-/-- **Bubbles on the pair of pants at the long-neck end.** On a window `D₀` of the truncation
-`S_T` on which the capped structures of neck length `T` are uniformly tame and the Hamiltonian
-vector fields of the pair-of-pants perturbation bounded, there are quanta `κ z > 0` such that
-energy concentrating at a point `z₀` of an open `Ω ⊆ D₀` along solutions of the comparison family
-at parameters `Rₖ ≥ 2` with `T ≤ Rₖ + 1`, where `z₀` carries a mass `m`, produces a bubble at
-`z₀` holomorphic for the capped structure of neck length `T` frozen at `z₀`, of area between
-`κ z₀` and `m`. -/
+/-- *Bubbles on the pair of pants at the long-neck end.* On a window {lean}`D₀` of the truncation
+$`S_T` on which the capped structures of neck length {lean}`T` are uniformly tame and the
+Hamiltonian vector fields of the pair-of-pants perturbation bounded, there are quanta
+$`\kappa z > 0` such that energy concentrating at a point $`z_0` of an open $`\Omega \subseteq D_0`
+along solutions of the comparison family at parameters $`R_k \ge 2` with $`T \le R_k + 1`, where
+$`z_0` carries a mass $`m`, produces a bubble at $`z_0` holomorphic for the capped structure of neck
+length {lean}`T` frozen at $`z_0`, of area between $`\kappa z_0` and $`m`. -/
 private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_pants
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -193,14 +201,14 @@ private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_pants
       hconc hv hm
   exact ⟨ψ, c', ε, w, hψ, hε, hc', hε0, hconv, hw, hhol, hκw, hwle⟩
 
-/-- **Bubbles on the cap of a PSS plane at the long-neck end.** For an end `q` and a window `D` of
-the plane on which the capped structures with no neck are uniformly tame and the Hamiltonian
-vector fields of the datum with no neck bounded, there are quanta `κ z > 0` such that energy
-concentrating at a point `z₀` of an open `Ω ⊆ D`, made of points that are the center of the end
-`q` or have signed longitudinal coordinate at least `2` on it, along the translations
-`uₖ ∘ χ_{q,k}` of solutions of the comparison family at parameters `Rₖ ≥ 2`, where `z₀` carries a
-mass `m`, produces a bubble at `z₀` holomorphic for the capped structure with no neck frozen at
-`z₀`, of area between `κ z₀` and `m`. -/
+/-- *Bubbles on the cap of a PSS plane at the long-neck end.* For an end {lean}`q` and a window
+{lean}`D` of the plane on which the capped structures with no neck are uniformly tame and the
+Hamiltonian vector fields of the datum with no neck bounded, there are quanta $`\kappa z > 0` such
+that energy concentrating at a point $`z_0` of an open $`\Omega \subseteq D`, made of points that
+are the center of the end {lean}`q` or have signed longitudinal coordinate at least $`2` on it,
+along the translations $`u_k \circ \chi_{q,k}` of solutions of the comparison family at parameters
+$`R_k \ge 2`, where $`z_0` carries a mass $`m`, produces a bubble at $`z_0` holomorphic for the
+capped structure with no neck frozen at $`z_0`, of area between $`\kappa z_0` and $`m`. -/
 private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_cap
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -300,27 +308,30 @@ private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_cap
       hconc hv hm
   exact ⟨ψ, c', ε, w, hψ, hε, hc', hε0, hconv, hw, hhol, hκw, hwle⟩
 
-/-- **A bubble at every bubbling point at the long-neck end of the capped comparison family.**
-Under the hypotheses of
-`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`, with a compact
-window `D₀` of the truncation `S_T` of the pair of pants and compact windows `D_q` of the plane for
-the three PSS planes, there are a threshold `δ > 0`, quanta `κ z > 0` for the pair of pants and
-quanta `κ'_q z > 0` for the cap of the PSS plane at each end `q` with the following property. Let
-`uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the
-Floer equation of the comparison family at parameters `Rₖ ≥ 2` with `T < Rₖ + 1`, with integrable
-symplectic area density and area `∫ uₖ^* ω ≤ A`, and let `Ω ⊆ D₀` and
-`Ω'_q ⊆ D_q` be open windows as in that theorem. Then there are a subsequence `φ`, finite sets
-`Z ⊆ Ω` and `Z'_q ⊆ Ω'_q` of bubbling points, limits `v` and `v'_q` and masses `m` and `m'_q` for
-which all the conclusions of that theorem hold, and moreover:
+/-- *A bubble at every bubbling point at the long-neck end of the capped comparison family.* Under
+the hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`, with a
+compact window {lean}`D₀` of the truncation $`S_T` of the pair of pants and compact windows $`D_q`
+of the plane for the three PSS planes, there are a threshold $`\delta > 0`, quanta $`\kappa z > 0`
+for the pair of pants and quanta $`\kappa'_q z > 0` for the cap of the PSS plane at each end $`q`
+with the following property. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family at parameters $`R_k \ge 2` with $`T < R_k + 1`, with
+integrable symplectic area density and area $`\int u_k^* \omega \le A`, and let
+$`\Omega \subseteq D_0` and $`\Omega'_q \subseteq D_q` be open windows as in that theorem. Then
+there are a subsequence $`\varphi`, finite sets $`Z \subseteq \Omega` and
+$`Z'_q \subseteq \Omega'_q` of bubbling points, limits $`v` and $`v'_q` and masses $`m` and $`m'_q`
+for which all the conclusions of that theorem hold, and moreover:
 
-* every `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres `cₙ → z`, scales
-  `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the capped structure of neck
-  length `T` frozen at `z`, such that the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to
-  `w` locally uniformly through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and
-  the mass `m z`;
-* for each end `q`, every `z ∈ Z'_q` carries a bubble in the same sense for the translated maps
-  `u_{φ n} ∘ χ_{q, φ n}`, holomorphic for the capped structure with no neck frozen at `z`, of area
-  between `κ'_q z` and the mass `m'_q z`. -/
+* every $`z \in Z` carries a bubble: there are a further subsequence $`\psi`, centres $`c_n \to z`,
+  scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane $`w`, holomorphic for
+  the capped structure of neck length {lean}`T` frozen at $`z`, such that the rescaled maps
+  $`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly
+  through {lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+  $`\kappa z` and the mass $`m z`;
+* for each end $`q`, every $`z \in Z'_q` carries a bubble in the same sense for the translated maps
+  $`u_{\varphi n} \circ \chi_{q, \varphi n}`, holomorphic for the capped structure with no neck
+  frozen at $`z`, of area between $`\kappa'_q z` and the mass $`m'_q z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -496,20 +507,21 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_l
       (fun k ↦ hu (φ k)) (fun k ↦ hfl (φ k)) (hconc' z hz)
       (hvint'.mono_set hrZ) (hm' z hz)
 
-/-- **A pseudoholomorphic sphere at every bubbling point at the long-neck end of the capped
-comparison family.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`, and if moreover
-`ω` is closed and `M` Hausdorff, the conclusions of that theorem hold with each bubble replaced by a
-sphere:
+/-- *A pseudoholomorphic sphere at every bubbling point at the long-neck end of the capped
+comparison family.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`, and if
+moreover {lean}`ω` is closed and {lean}`M` Hausdorff, the conclusions of that theorem hold with each
+bubble replaced by a sphere:
 
-* every `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for the capped
-  structure of neck length `T` frozen at `z`, to which the solutions rescaled at points `cₙ → z` by
-  factors `εₙ → 0` converge locally uniformly through `e` on the plane, read in the real
-  coordinates `y = (Re ζ, Im ζ)`; the symplectic area `ω(B)` of its class `B = b_*[S²]` in
-  `π₂(M, b ∞)` lies between the quantum `κ z` and the mass `m z` lost at `z`;
-* for each end `q`, every `z ∈ Z'_q` carries such a sphere for the translated maps
-  `u_{φ n} ∘ χ_{q, φ n}`, pseudoholomorphic for the capped structure with no neck frozen at `z`,
-  whose class has area between `κ'_q z` and `m'_q z`.
+* every $`z \in Z` carries a smooth map $`b` of the Riemann sphere, pseudoholomorphic for the capped
+  structure of neck length {lean}`T` frozen at $`z`, to which the solutions rescaled at points
+  $`c_n \to z` by factors $`\varepsilon_n \to 0` converge locally uniformly through {lean}`e` on the
+  plane, read in the real coordinates $`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the
+  symplectic area $`\omega(B)` of its class $`B = b_*[S^2]` in $`\pi_2(M, b \infty)` lies between
+  the quantum $`\kappa z` and the mass $`m z` lost at $`z`;
+* for each end $`q`, every $`z \in Z'_q` carries such a sphere for the translated maps
+  $`u_{\varphi n} \circ \chi_{q, \varphi n}`, pseudoholomorphic for the capped structure with no
+  neck frozen at $`z`, whose class has area between $`\kappa'_q z` and $`m'_q z`.
 
 In particular every sphere bubbling off at this end has a class of positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_cappedComparison_longNeck

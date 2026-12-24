@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport along pairs of pants with moving continuation necks
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by gluing continuation
-cylinders to the ends of the pair of pants `S = ℂ ∖ {0, 1}`. The datum of this gluing,
-`TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, is the pair-of-pants datum of the inner
-Hamiltonians `G` on the pants side of necks placed at the positions `L_q`, a continuation datum from
-`G_q` to `H_q` along each neck, and `H_q(t) dt` beyond it. Moving the neck positions along a path
-`μ ↦ L(μ)` gives the one-parameter families of pairs of pants whose broken ends are the two
-compositions of continuation maps with pair-of-pants products. Orienting the moduli spaces of these
-families, hence counting their boundaries with signs, starts from orientations of the determinant
-lines `det (ker D_u) ⊗ (det (coker D_u))^*` of the realizations
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the
-cylindrical weight) of the linearized Floer operators of the members, transported along the path.
+cylinders to the ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. The datum of this
+gluing, {forward_lean}`TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, is the
+pair-of-pants datum of the inner Hamiltonians $`G` on the pants side of necks placed at the
+positions $`L_q`, a continuation datum from $`G_q` to $`H_q` along each neck, and $`H_q(t) dt`
+beyond it. Moving the neck positions along a path $`\mu \mapsto L(\mu)` gives the one-parameter
+families of pairs of pants whose broken ends are the two compositions of continuation maps with
+pair-of-pants products. Orienting the moduli spaces of these families, hence counting their
+boundaries with signs, starts from orientations of the determinant lines
+$`\det(\ker D_u) \otimes (\det(\operatorname{coker} D_u))^*` of the realizations
+$`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+for the cylindrical weight) of the linearized Floer operators of the members, transported along the
+path.
 
 These families satisfy the hypotheses of the orientation transport theorems for the pair-of-pants
 operator along paths of data with fixed end data, and so inherit them. Near every parameter, and
 over a compact interval of parameters, the neck positions are bounded, so beyond a single height
-`2 + max_μ ∑_q |L_q(μ)|` every member is the pair-of-pants datum of the outer Hamiltonians `H`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_components_eq`); and for neck positions which
-are `C²` in the parameter the data are `C²` jointly in the parameter, the domain point and the
-target point (`TauCeti.Floer.contDiffAt_uncurry_pairOfPantsContinuationPerturbation_comp`). Hence,
-in the namespace `TauCeti.SymplecticForm`:
+$`2 + \max_{\mu} \sum_q |L_q(\mu)|` every member is the pair-of-pants datum of the outer
+Hamiltonians $`H` ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_components_eq`); and for
+neck positions which are $`C^2` in the parameter the data are $`C^2` jointly in the parameter, the
+domain point and the target point
+({name}`TauCeti.Floer.contDiffAt_uncurry_pairOfPantsContinuationPerturbation_comp`). Hence, in the
+namespace {name}`TauCeti.SymplecticForm`:
 
-* the operators `D_u` of the data with neck positions `L(p)` and almost complex structures `J_p`
-  depend continuously on the parameter `p`
-  (`continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_family`), which
-  is the continuity that orientation transport along the path requires; on a complex inner product
-  space with `ω = Im ⟪·, ·⟫`, for `C³` outer Hamiltonians, one-periodic orbits `x_q` and
-  structures `t ↦ J_q(t, x_q(t))` of class `C²` along them, they are Fredholm by
-  `isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`;
+* the operators $`D_u` of the data with neck positions $`L(p)` and almost complex structures $`J_p`
+  depend continuously on the parameter $`p`
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_family)}`continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_family`),
+  which is the continuity that orientation transport along the path requires; on a complex inner
+  product space with $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, for $`C^3` outer
+  Hamiltonians, one-periodic orbits $`x_q` and structures $`t \mapsto J_q(t, x_q(t))` of class
+  $`C^2` along them, they are Fredholm by
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`;
 * orientation transport of the determinant lines of these operators along a path of neck positions
   and almost complex structures depends only on the data at the endpoints
-  (`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr`), and
-  transport around a loop is trivial
-  (`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_eq_map`);
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr`),
+  and transport around a loop is trivial
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_eq_map`);
 * the same holds along paths of neck positions, almost complex structures and maps
-  `μ ↦ u + d(μ, ·)`, with `d` jointly `C³` and vanishing far out on the ends
-  (`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_congr`,
-  `detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_eq_map`).
+  $`\mu \mapsto u + d(\mu, \cdot)`, with $`d` jointly $`C^3` and vanishing far out on the ends
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_congr`,
+  {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_eq_map`).
 
 So the orientation of the determinant line at one neck position that transport assigns to an
 orientation at another does not depend on how the necks, the almost complex structures over the
@@ -58,9 +65,9 @@ core or the maps are moved in between, as long as the end data stay fixed.
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -76,9 +83,10 @@ namespace TauCeti.SymplecticForm
 
 open Floer ConformalSobolev
 
-/-- If the neck positions `L p` satisfy `∑_q |L_q(p)| ≤ Λ` for every parameter `p ∈ s`, there is
-a height `R ≥ R₁` beyond which, on every end, the components of every datum with continuation
-necks at the positions `L p` are those of the pair-of-pants datum of the outer Hamiltonians. -/
+/-- If the neck positions {lean}`L` at $`p` satisfy $`\sum_q |L_q(p)| \le \Lambda` for every
+parameter $`p \in s`, there is a height $`R \ge R_1` beyond which, on every end, the components of
+every datum with continuation necks at the positions {lean}`L` at $`p` are those of the
+pair-of-pants datum of the outer Hamiltonians. -/
 private theorem exists_le_forall_pairOfPantsContinuationPerturbation_components_eq_of_le
     {M : Type*} {G H : Puncture → ℝ → M → ℝ} {P : Type*} {s : Set P} {L : P → Puncture → ℝ}
     {Λ : ℝ} (hΛ : ∀ p ∈ s, ∑ r, |L p r| ≤ Λ) (R₁ : ℝ) :
@@ -92,9 +100,10 @@ private theorem exists_le_forall_pairOfPantsContinuationPerturbation_components_
     pairOfPantsContinuationPerturbation_components_eq
       ((add_le_add_right (hΛ p hp) 2).trans (le_max_right _ _)) q hz⟩
 
-/-- On a compact set `s` of parameters along which the neck positions `L p` are continuous, there
-is a height `R ≥ R₁` beyond which, on every end, the components of every datum with continuation
-necks at the positions `L p` are those of the pair-of-pants datum of the outer Hamiltonians. -/
+/-- On a compact set {lean}`s` of parameters along which the neck positions {lean}`L` at $`p` are
+continuous, there is a height $`R \ge R_1` beyond which, on every end, the components of every datum
+with continuation necks at the positions {lean}`L` at $`p` are those of the pair-of-pants datum of
+the outer Hamiltonians. -/
 private theorem exists_le_forall_pairOfPantsContinuationPerturbation_components_eq
     {M : Type*} {G H : Puncture → ℝ → M → ℝ} {P : Type*} [TopologicalSpace P] {s : Set P}
     (hs : IsCompact s) {L : P → Puncture → ℝ} (hL : ContinuousOn L s) (R₁ : ℝ) :
@@ -111,18 +120,19 @@ private theorem exists_le_forall_pairOfPantsContinuationPerturbation_components_
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Continuity of the operators along a family of continuation necks.** Let `G_q` and `H_q` be
-jointly `C²` period-one inner and outer Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, on a
-finite-dimensional symplectic inner product space `(V, ω)`, and let `L p` be neck positions
-depending on a parameter `p` of a set `s` of a normed space, `C²` at every point of `s`. Let
-`J_p` be almost complex structures on `S`, `C¹` jointly in the parameter, the domain point and the
-target point along the graph of a map `u` which is `C¹` on `S`, and equal to `C¹` families
-`J_q(t)` beyond the height `R₁` of every end. Suppose that beyond `R₁` the map `u` solves the Floer
-equation of every member, its loops in each end chart converging uniformly to a loop `x_q`,
-continuous on `[0, 1]`, with slice defects tending uniformly to zero. Then the realizations
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operators of the data
-`(J_p, TauCeti.Floer.pairOfPantsContinuationPerturbation G H (L p))` depend continuously on
-`p ∈ s` in the operator norm. -/
+/-- *Continuity of the operators along a family of continuation necks.* Let $`G_q` and $`H_q` be
+jointly $`C^2` period-one inner and outer Hamiltonians on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, on a finite-dimensional symplectic inner product space
+$`(V, \omega)`, and let {lean}`L` at $`p` be neck positions depending on a parameter $`p` of a set
+{lean}`s` of a normed space, $`C^2` at every point of {lean}`s`. Let $`J_p` be almost complex
+structures on $`S`, $`C^1` jointly in the parameter, the domain point and the target point along the
+graph of a map {lean}`u` which is $`C^1` on $`S`, and equal to $`C^1` families $`J_q(t)` beyond the
+height {lean}`R₁` of every end. Suppose that beyond {lean}`R₁` the map {lean}`u` solves the Floer
+equation of every member, its loops in each end chart converging uniformly to a loop $`x_q`,
+continuous on $`[0, 1]`, with slice defects tending uniformly to zero. Then the realizations
+$`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operators of the data $`J_p` and
+{forward_lean}`TauCeti.Floer.pairOfPantsContinuationPerturbation G H (L p)` depend continuously on
+$`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_family
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -185,32 +195,34 @@ theorem continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPertur
 
 /-! ### Paths of neck positions and almost complex structures -/
 
-/-- **Orientation transport along moving continuation necks depends only on the endpoints.** Let
-`G_q` and `H_q` be jointly `C²` period-one inner and outer Hamiltonians on the three ends of
-`S = ℂ ∖ {0, 1}`, on a finite-dimensional symplectic inner product space `(V, ω)`, and `J_q(t)` a
-`C¹` family of almost complex structures for each end `q`. Let `u` be a `C¹` map on `S` whose loops
-in each end chart converge uniformly to a nondegenerate one-periodic orbit `x_q` of the end-chart
-Hamiltonian `H'_q(t, x) = ±H_q(±t, x)` of the outer Hamiltonians, along which `J_q` is compatible
-with `ω`, with slice defects tending uniformly to zero.
+/-- *Orientation transport along moving continuation necks depends only on the endpoints.* Let
+$`G_q` and $`H_q` be jointly $`C^2` period-one inner and outer Hamiltonians on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, on a finite-dimensional symplectic inner product space
+$`(V, \omega)`, and $`J_q(t)` a $`C^1` family of almost complex structures for each end $`q`. Let
+{lean}`u` be a $`C^1` map on $`S` whose loops in each end chart converge uniformly to a
+nondegenerate one-periodic orbit $`x_q` of the end-chart Hamiltonian
+$`H'_q(t, x) = \pm H_q(\pm t, x)` of the outer Hamiltonians, along which $`J_q` is compatible with
+{lean}`ω`, with slice defects tending uniformly to zero.
 
-Let `μ ↦ (J_{i,μ}, L_i(μ))`, `i = 1, 2`, be two paths of `ω`-tame almost complex structures on `S`
-and neck positions, with the data `(J_{i,μ}, TauCeti.Floer.pairOfPantsContinuationPerturbation G H
-(L_i(μ)))`. Suppose that for `μ ∈ [[a, b]]` the neck positions are `C²` in `μ`, the structures are
-`C¹` jointly in the parameter, the domain point and the target point along the graph of `u`,
-compatible with `ω` along `u`, and equal to `J_q(t)` beyond the height `R_i` of every end, where
-`u` solves the Floer equation of each path. Suppose the two paths have the same structures and
-neck positions at `μ = a` and at `μ = b`, and that their operators `D_u` are Fredholm on
-`[[a, b]]`, as orientation transport requires; on a complex inner product space with
-`ω = Im ⟪·, ·⟫`, for `C³` outer Hamiltonians, one-periodic orbits `x_q` and structures
-`t ↦ J_q(t, x_q(t))` of class `C²`, this holds by
-`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`. The operators are
-continuous in `μ` by
-`continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_family`, which
+Let $`\mu \mapsto (J_{i,\mu}, L_i(\mu))`, $`i = 1, 2`, be two paths of {lean}`ω`-tame almost complex
+structures on $`S` and neck positions, with the data $`J_{i,\mu}` and
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L_i(\mu)`.
+Suppose that for $`\mu \in [[a, b]]` the neck positions are $`C^2` in $`\mu`, the structures are
+$`C^1` jointly in the parameter, the domain point and the target point along the graph of {lean}`u`,
+compatible with {lean}`ω` along {lean}`u`, and equal to $`J_q(t)` beyond the height $`R_i` of every
+end, where {lean}`u` solves the Floer equation of each path. Suppose the two paths have the same
+structures and neck positions at $`\mu = a` and at $`\mu = b`, and that their operators $`D_u` are
+Fredholm on $`[[a, b]]`, as orientation transport requires; on a complex inner product space with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, for $`C^3` outer Hamiltonians,
+one-periodic orbits $`x_q` and structures $`t \mapsto J_q(t, x_q(t))` of class $`C^2`, this holds by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`.
+The operators are continuous in $`\mu` by
+{name}`continuousOn_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_family`, which
 supplies the continuity that orientation transport also requires. Then transporting an orientation
-of the determinant line of `D_u` for the data at `a` to `b` along the first path, and along the
-second path, gives the same orientation of the determinant line of `D_u` for the data at `b`, once
-the determinant lines of the equal operators of the two paths at `a` and at `b` are identified by
-`LinearMap.detLineCongrOfEq`. -/
+of the determinant line of $`D_u` for the data at {lean}`a` to {lean}`b` along the first path, and
+along the second path, gives the same orientation of the determinant line of $`D_u` for the data at
+{lean}`b`, once the determinant lines of the equal operators of the two paths at {lean}`a` and at
+{lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -318,13 +330,14 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNe
     (fun _ ↦ by simp only [hLa]) (fun _ ↦ by simp only [hLa]) hJb (fun _ ↦ by simp only [hLb])
     (fun _ ↦ by simp only [hLb]) _ hFr₁ _ hFr₂
 
-/-- **Orientation transport around a loop of continuation necks is trivial.** Under the hypotheses
-of `detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr` on a single
-path `μ ↦ (J_μ, L(μ))` of almost complex structures and neck positions, with the same structures and
-neck positions at `μ = a` and at `μ = b`, transporting an orientation of the determinant line of
-`D_u` from `a` to `b` along the path is the identification of the determinant lines of the equal
-operators at `a` and at `b`. So the determinant lines are orientable over every loop of neck
-positions and almost complex structures with fixed end data. -/
+/-- *Orientation transport around a loop of continuation necks is trivial.* Under the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr` on a
+single path $`\mu \mapsto (J_{\mu}, L(\mu))` of almost complex structures and neck positions, with
+the same structures and neck positions at $`\mu = a` and at $`\mu = b`, transporting an orientation
+of the determinant line of $`D_u` from {lean}`a` to {lean}`b` along the path is the identification
+of the determinant lines of the equal operators at {lean}`a` and at {lean}`b`. So the determinant
+lines are orientable over every loop of neck positions and almost complex structures with fixed end
+data. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_eq_map
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -391,22 +404,23 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNe
 
 /-! ### Paths of neck positions, almost complex structures and maps -/
 
-/-- **Orientation transport along moving continuation necks and maps depends only on the
-endpoints.** Under the hypotheses on the end data of
-`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr`, let
-`μ ↦ (J_{i,μ}, L_i(μ))`, `i = 1, 2`, be two paths of `ω`-tame almost complex structures on
-`S = ℂ ∖ {0, 1}` and neck positions, `C²` in `μ`, with the structures equal to `J_q(t)` beyond the
-height `R_i` of every end, where `u` solves the Floer equation of the first path. Let `d_i` be two
-families of maps, jointly `C³` in `(μ, z)` on `[[a, b]] × S`, with every `d_i(μ, ·)` vanishing
-beyond the height `R₀` of every end, and consider the paths of maps `u + d_i(μ, ·)`, which need not
-solve the Floer equation over the core. Suppose that along them the structures are `C¹` jointly in
-the parameter, the domain point and the target point, and compatible with `ω`, that the two paths
-have the same structures, neck positions and maps at `μ = a` and at `μ = b`, and that the operators
-`D_{u + d_i(μ, ·)}` of the paths are continuous in `μ` and Fredholm on `[[a, b]]`. Then
-transporting an orientation of the determinant line of the operator at `a` to `b` along the first
-path, and along the second path, gives the same orientation of the determinant line of the
-operator at `b`, once the determinant lines of the equal operators of the two paths at `a` and at
-`b` are identified by `LinearMap.detLineCongrOfEq`. -/
+/-- *Orientation transport along moving continuation necks and maps depends only on the endpoints.*
+Under the hypotheses on the end data of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_congr`, let
+$`\mu \mapsto (J_{i,\mu}, L_i(\mu))`, $`i = 1, 2`, be two paths of {lean}`ω`-tame almost complex
+structures on $`S = \mathbb{C} \setminus \{0, 1\}` and neck positions, $`C^2` in $`\mu`, with the
+structures equal to $`J_q(t)` beyond the height $`R_i` of every end, where {lean}`u` solves the
+Floer equation of the first path. Let $`d_i` be two families of maps, jointly $`C^3` in $`(\mu, z)`
+on $`[[a, b]] \times S`, with every $`d_i(\mu, \cdot)` vanishing beyond the height {lean}`R₀` of
+every end, and consider the paths of maps $`u + d_i(\mu, \cdot)`, which need not solve the Floer
+equation over the core. Suppose that along them the structures are $`C^1` jointly in the parameter,
+the domain point and the target point, and compatible with {lean}`ω`, that the two paths have the
+same structures, neck positions and maps at $`\mu = a` and at $`\mu = b`, and that the operators
+$`D_{u + d_i(\mu, \cdot)}` of the paths are continuous in $`\mu` and Fredholm on $`[[a, b]]`. Then
+transporting an orientation of the determinant line of the operator at {lean}`a` to {lean}`b` along
+the first path, and along the second path, gives the same orientation of the determinant line of the
+operator at {lean}`b`, once the determinant lines of the equal operators of the two paths at
+{lean}`a` and at {lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_congr
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -525,13 +539,14 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNe
     (fun _ ↦ by simp only [hLa]) (fun _ ↦ by simp only [hLa]) hda hJb (fun _ ↦ by simp only [hLb])
     (fun _ ↦ by simp only [hLb]) hdb hT₁ hFr₁ hT₂ hFr₂
 
-/-- **Orientation transport around a loop of continuation necks and maps is trivial.** Under the
+/-- *Orientation transport around a loop of continuation necks and maps is trivial.* Under the
 hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_congr` on a
-single path of almost complex structures and neck positions `μ ↦ (J_μ, L(μ))` and maps
-`μ ↦ u + d(μ, ·)`, with the same structures, neck positions and map at `μ = a` and at `μ = b`,
-transporting an orientation of the determinant line of the operator at `a` to `b` along the path is
-the identification of the determinant lines of the equal operators at `a` and at `b`. -/
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_congr` on
+a single path of almost complex structures and neck positions $`\mu \mapsto (J_{\mu}, L(\mu))` and
+maps $`\mu \mapsto u + d(\mu, \cdot)`, with the same structures, neck positions and map at
+$`\mu = a` and at $`\mu = b`, transporting an orientation of the determinant line of the operator at
+{lean}`a` to {lean}`b` along the path is the identification of the determinant lines of the equal
+operators at {lean}`a` and at {lean}`b`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_continuationNecks_fun_add_eq_map
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))

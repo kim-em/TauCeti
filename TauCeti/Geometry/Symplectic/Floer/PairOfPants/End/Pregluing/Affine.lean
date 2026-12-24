@@ -8,75 +8,86 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Affine
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-gluing a Floer cylinder at a moved end of the pair of pants
 
-The ends of a sphere whose punctures move are ends of the pair of pants `S = ℂ ∖ {0, 1}` moved by
-an affine map `A(w) = c + a w`, `a ≠ 0`. The input ends of a sphere with moving input ends have
-centres `c` and scales `a`, read through the end lifts `z ↦ c + a φ₀(z)`, and the output end of
-the input-exchange family `TauCeti.Floer.exchangePerturbation H c` is the output end of the pair of
-pants recentred at `c`, read through `z ↦ c + φ_∞(z)`. In the moved positive end chart `A ∘ φ'_q`
-(`TauCeti.Floer.positiveEndChart`) such an end is the half-cylinder `s > 0`
-(`TauCeti.Floer.isEndChart_realChart_add_mul_comp_positiveEndChart`), so a Floer cylinder `v`
-breaking off it at an orbit `x` can be pre-glued to a map `u` there, as at an end of the pair of
-pants itself (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing`). This is the first
-step of gluing the broken configurations at the boundary of the one-dimensional moduli spaces of
-these families.
+The ends of a sphere whose punctures move are ends of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` moved by an affine map $`A(w) = c + a w`, $`a \ne 0`. The input
+ends of a sphere with moving input ends have centres $`c` and scales $`a`, read through the end
+lifts $`z \mapsto c + a \varphi_0(z)`, and the output end of the input-exchange family of $`H`
+and $`c`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange")}`TauCeti.Floer.exchangePerturbation`)
+is the output end of the pair of pants recentred at $`c`, read through
+$`z \mapsto c + \varphi_{\infty}(z)`. In the moved positive end chart
+$`A \circ \varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`) such an end is the half-cylinder
+$`s > 0` ({forward}`TauCeti.Floer.isEndChart_realChart_add_mul_comp_positiveEndChart`), so a Floer
+cylinder $`v` breaking off it at an orbit $`x` can be pre-glued to a map $`u` there, as at an end of
+the pair of pants itself ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing`).
+This is the first step of gluing the broken configurations at the boundary of the one-dimensional
+moduli spaces of these families.
 
-The *pre-glued map at the moved end*, `TauCeti.Floer.preglueAffineEnd c a q x u v R`, is the
-pre-glued map `TauCeti.Floer.preglueEndChart` of the moved chart. It is the pre-glued pair of pants
-of `u ∘ A` at the end `q`, read back through `A⁻¹`
-(`TauCeti.Floer.preglueAffineEnd_eq_preglueEnd_comp`); for a real translation `A(w) = c + w` this
-is the pre-glued pair of pants of `z ↦ u(z + (c, 0))` read at `z - (c, 0)`
-(`TauCeti.Floer.preglueAffineEnd_eq_preglueEnd_sub`), and for `A = id` it is the pre-glued pair of
-pants itself (`TauCeti.Floer.preglueAffineEnd_zero_one`).
+The _pre-glued map at the moved end_, {forward}`TauCeti.Floer.preglueAffineEnd` applied to
+$`c, a, q, x, u, v, R`, is the pre-glued map {name}`TauCeti.Floer.preglueEndChart` of the moved
+chart. It is the pre-glued pair of pants of $`u \circ A` at the end $`q`, read back through
+$`A^{-1}` ({forward}`TauCeti.Floer.preglueAffineEnd_eq_preglueEnd_comp`); for a real translation
+$`A(w) = c + w` this is the pre-glued pair of pants of $`z \mapsto u(z + (c, 0))` read at
+$`z - (c, 0)` ({forward}`TauCeti.Floer.preglueAffineEnd_eq_preglueEnd_sub`), and for
+$`A = \operatorname{id}` it is the pre-glued pair of pants itself
+({forward}`TauCeti.Floer.preglueAffineEnd_zero_one`).
 
-* **Away from the neck it is `u`.** Where the longitudinal coordinate of `A⁻¹ z` on the end `q` is
-  at most `R - 1` it is `u` (`TauCeti.Floer.preglueAffineEnd_of_le`), and near such points other
-  than the moved centre `c + a e_q` of the end, where the coordinate is less than `R - 1`, it agrees
-  with `u` (`TauCeti.Floer.preglueAffineEnd_eventuallyEq_of_lt`).
-* **In the moved end chart it is the translated pre-glued cylinder** for `R ≥ 1`
-  (`TauCeti.Floer.preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart`), and the
-  translate `v(s - 2R, t)` beyond the height `R + 1`
-  (`TauCeti.Floer.preglueAffineEnd_realChart_add_mul_positiveEndChart_of_add_one_le`), near every
-  point there (`preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart_eventuallyEq` in the
-  namespace `TauCeti.Floer`). So its loops and slice defects in the moved end chart are those of `v`
-  at `s - 2R` (`tendstoUniformlyOn_preglueAffineEnd_realChart_add_mul_positiveEndChart` and
-  `tendstoUniformlyOn_sliceDefect_preglueAffineEnd_realChart_add_mul_positiveEndChart`, in the same
-  namespace),
-  and where the datum read through the moved end is `H_q(t) dt` and `v` is a Floer cylinder for
-  it, the pre-glued map solves the Floer equation there
-  (`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart` in
-  the namespace `TauCeti.SymplecticForm`).
-* **It is smooth.** For `R ≥ 1` and `Cⁿ` data it is `Cⁿ` wherever `u` is, off the moved centre of
-  the end (`TauCeti.Floer.contDiffAt_preglueAffineEnd`). The centre of the output end is not a
-  puncture: near it the longitudinal coordinate tends to `-∞`, so the pre-glued map agrees with `u`
-  there (`TauCeti.Floer.preglueAffineEnd_inf_eventuallyEq`); so the pre-glued pair of pants at
-  the output end agrees with `u` near every point below the height `R - 1`, `0` included
-  (`TauCeti.Floer.preglueEnd_inf_eventuallyEq_of_lt`). Hence it is `Cⁿ` on every open set on
-  which `u` is, for the output end (`TauCeti.Floer.contDiffOn_preglueAffineEnd_inf`, and unmoved
-  `TauCeti.Floer.contDiffOn_preglueEnd_inf`), and for an input end on open sets avoiding its moved
-  centre (`TauCeti.Floer.contDiffOn_preglueAffineEnd`).
-* **The pre-gluing error is exponentially small.** If the datum `w ↦ K(A w) ∘ (a ·)` is `H_q(t) dt`
-  far out on the end `q`, a solution `u` of the Floer equation for `K` there reads in the moved end
-  chart as a solution of the cylindrical equation of the end
-  (`TauCeti.SymplecticForm.floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero`), and
-  when it converges to `x` in `C¹` at an exponential rate, the Floer operator of the pre-glued map
-  in the moved end chart is at most `C' e^{-κR}` for large `R`
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_floer`).
+* *Away from the neck it is $`u`.* Where the longitudinal coordinate of $`A^{-1} z` on the end $`q`
+  is at most $`R - 1` it is $`u` ({forward}`TauCeti.Floer.preglueAffineEnd_of_le`), and near such
+  points other than the moved centre $`c + a e_q` of the end, where the coordinate is less than
+  $`R - 1`, it agrees with $`u` ({forward}`TauCeti.Floer.preglueAffineEnd_eventuallyEq_of_lt`).
+* *In the moved end chart it is the translated pre-glued cylinder* for $`R \ge 1`
+  ({forward}`TauCeti.Floer.preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart`), and the
+  translate $`v(s - 2R, t)` beyond the height $`R + 1`
+  ({forward}`TauCeti.Floer.preglueAffineEnd_realChart_add_mul_positiveEndChart_of_add_one_le`), near
+  every point there
+  ({forward (full := TauCeti.Floer.preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart_eventuallyEq)}`preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart_eventuallyEq`
+  in the namespace TauCeti.Floer). So its loops and slice defects in the moved end chart are those
+  of $`v` at $`s - 2R`
+  ({forward (full := TauCeti.Floer.tendstoUniformlyOn_preglueAffineEnd_realChart_add_mul_positiveEndChart)}`tendstoUniformlyOn_preglueAffineEnd_realChart_add_mul_positiveEndChart`
+  and
+  {forward (full := TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueAffineEnd_realChart_add_mul_positiveEndChart)}`tendstoUniformlyOn_sliceDefect_preglueAffineEnd_realChart_add_mul_positiveEndChart`,
+  in the same namespace), and where the datum read through the moved end is $`H_q(t) dt` and $`v` is
+  a Floer cylinder for it, the pre-glued map solves the Floer equation there
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart)}`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart`
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *It is smooth.* For $`R \ge 1` and $`C^n` data it is $`C^n` wherever $`u` is, off the moved centre
+  of the end ({forward}`TauCeti.Floer.contDiffAt_preglueAffineEnd`). The centre of the output end is
+  not a puncture: near it the longitudinal coordinate tends to $`-\infty`, so the pre-glued map
+  agrees with $`u` there ({forward}`TauCeti.Floer.preglueAffineEnd_inf_eventuallyEq`); so the
+  pre-glued pair of pants at the output end agrees with $`u` near every point below the height
+  $`R - 1`, $`0` included ({forward}`TauCeti.Floer.preglueEnd_inf_eventuallyEq_of_lt`). Hence it is
+  $`C^n` on every open set on which $`u` is, for the output end
+  ({forward}`TauCeti.Floer.contDiffOn_preglueAffineEnd_inf`, and unmoved
+  {forward}`TauCeti.Floer.contDiffOn_preglueEnd_inf`), and for an input end on open sets avoiding
+  its moved centre ({forward}`TauCeti.Floer.contDiffOn_preglueAffineEnd`).
+* *The pre-gluing error is exponentially small.* If the datum $`w \mapsto K(A w) \circ (a \cdot)` is
+  $`H_q(t) dt` far out on the end $`q`, a solution $`u` of the Floer equation for $`K` there reads
+  in the moved end chart as a solution of the cylindrical equation of the end
+  ({name}`TauCeti.SymplecticForm.floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero`),
+  and when it converges to $`x` in $`C^1` at an exponential rate, the Floer operator of the
+  pre-glued map in the moved end chart is at most $`C' e^{-\kappa R}` for large $`R`
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_floer`).
 
 ## Main definitions
 
-* `TauCeti.Floer.preglueAffineEnd c a q x u v R`: the pre-glued map of `u` and the Floer cylinder
-  `v` at the end `q` of the pair of pants moved by `w ↦ c + a w`, with gluing parameter `R`.
+* {forward}`TauCeti.Floer.preglueAffineEnd` applied to $`c, a, q, x, u, v, R`: the pre-glued map of
+  $`u` and the Floer cylinder $`v` at the end $`q` of the pair of pants moved by
+  $`w \mapsto c + a w`, with gluing parameter $`R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the
   families behind the commutativity and associativity of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction and its error estimate.
 -/
 
@@ -94,9 +105,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace Floer
 
-/-- The positive end chart of the end `q` moved by `w ↦ c + a w`, `a ≠ 0`, is a cylindrical end
-chart, with the signed end coordinates of `q` read through `w ↦ (w - c) / a` as end
-coordinates. -/
+/-- The positive end chart of the end {lean}`q` moved by $`w \mapsto c + a w`, $`a \ne 0`, is a
+cylindrical end chart, with the signed end coordinates of {lean}`q` read through
+$`w \mapsto (w - c) / a` as end coordinates. -/
 theorem isEndChart_realChart_add_mul_comp_positiveEndChart (q : Puncture) {c a : ℂ}
     (ha : a ≠ 0) :
     IsEndChart (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q)
@@ -106,11 +117,11 @@ theorem isEndChart_realChart_add_mul_comp_positiveEndChart (q : Puncture) {c a :
   (isEndChart_positiveEndChart q).comp_left (realChart_add_mul_realChart_sub_div ha)
     (realChart_sub_div_realChart_add_mul ha)
 
-/-- **The pre-glued map at a moved end** of a map `u` and a map `v` at the end `q` of the pair of
-pants moved by `w ↦ c + a w`, through the loop `x`, with gluing parameter `R`: the pre-glued map
-`TauCeti.Floer.preglueEndChart` of the moved positive end chart. For `a ≠ 0` it is the pre-glued
-pair of pants of `u ∘ (w ↦ c + a w)` read through `w ↦ (w - c) / a`
-(`TauCeti.Floer.preglueAffineEnd_eq_preglueEnd_comp`). -/
+/-- *The pre-glued map at a moved end* of a map {lean}`u` and a map {lean}`v` at the end {lean}`q`
+of the pair of pants moved by $`w \mapsto c + a w`, through the loop {lean}`x`, with gluing
+parameter {lean}`R`: the pre-glued map {name}`TauCeti.Floer.preglueEndChart` of the moved positive
+end chart. For $`a \ne 0` it is the pre-glued pair of pants of $`u \circ (w \mapsto c + a w)` read
+through $`w \mapsto (w - c) / a` ({forward}`TauCeti.Floer.preglueAffineEnd_eq_preglueEnd_comp`). -/
 noncomputable def preglueAffineEnd (c a : ℂ) (q : Puncture) (x : ℝ → V) (u v : ℝ × ℝ → V)
     (R : ℝ) : ℝ × ℝ → V :=
   preglueEndChart (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q)
@@ -129,7 +140,7 @@ theorem preglueAffineEnd_eq_preglueEndChart (c a : ℂ) (q : Puncture) (x : ℝ 
 
 variable {c a : ℂ} {q : Puncture} {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} {z : ℝ × ℝ}
 
-/-- At the identity `w ↦ 0 + 1 w` the pre-glued map at the moved end is the pre-glued pair of
+/-- At the identity $`w \mapsto 0 + 1 w` the pre-glued map at the moved end is the pre-glued pair of
 pants. -/
 @[simp]
 theorem preglueAffineEnd_zero_one : preglueAffineEnd 0 1 q x u v R = preglueEnd q x u v R := by
@@ -138,8 +149,9 @@ theorem preglueAffineEnd_zero_one : preglueAffineEnd 0 1 q x u v R = preglueEnd 
   rw [preglueAffineEnd_eq_preglueEndChart, TauCeti.Complex.realChart_zero_add_one_mul_eq_id, hid',
     id_comp, comp_id, preglueEnd_eq_preglueEndChart]
 
-/-- **The pre-glued map at a moved end is a moved pre-glued pair of pants.** For `a ≠ 0` it is the
-pre-glued pair of pants of `u ∘ A`, `A(w) = c + a w`, at the end `q`, read through `A⁻¹`. -/
+/-- *The pre-glued map at a moved end is a moved pre-glued pair of pants.* For $`a \ne 0` it is the
+pre-glued pair of pants of $`u \circ A`, $`A(w) = c + a w`, at the end {lean}`q`, read through
+$`A^{-1}`. -/
 theorem preglueAffineEnd_eq_preglueEnd_comp (ha : a ≠ 0) :
     preglueAffineEnd c a q x u v R =
       preglueEnd q x (u ∘ realChart fun w ↦ c + a * w) v R ∘ realChart fun w ↦ (w - c) / a := by
@@ -147,8 +159,8 @@ theorem preglueAffineEnd_eq_preglueEnd_comp (ha : a ≠ 0) :
     preglueEndChart_comp_left (realChart_add_mul_realChart_sub_div ha),
     preglueEnd_eq_preglueEndChart]
 
-/-- Read through `A(w) = c + a w`, `a ≠ 0`, the pre-glued map at the end `q` moved by `A` is the
-pre-glued pair of pants of `u ∘ A` at the end `q`. -/
+/-- Read through $`A(w) = c + a w`, $`a \ne 0`, the pre-glued map at the end {lean}`q` moved by $`A`
+is the pre-glued pair of pants of $`u \circ A` at the end {lean}`q`. -/
 theorem preglueAffineEnd_comp_realChart_add_mul (ha : a ≠ 0) :
     preglueAffineEnd c a q x u v R ∘ realChart (fun w ↦ c + a * w) =
       preglueEnd q x (u ∘ realChart fun w ↦ c + a * w) v R := by
@@ -156,9 +168,10 @@ theorem preglueAffineEnd_comp_realChart_add_mul (ha : a ≠ 0) :
   rw [preglueAffineEnd_eq_preglueEnd_comp ha, comp_apply, comp_apply,
     realChart_sub_div_realChart_add_mul ha]
 
-/-- **The pre-glued map at a translated end is a translated pre-glued pair of pants.** For the
-translation `A(w) = c + w` by a real `c`, the pre-glued map at the end `q` moved by `A` is the
-pre-glued pair of pants of the translate `z ↦ u(z + (c, 0))`, read at `z - (c, 0)`. -/
+/-- *The pre-glued map at a translated end is a translated pre-glued pair of pants.* For the
+translation $`A(w) = c + w` by a real {lean}`c`, the pre-glued map at the end {lean}`q` moved by
+$`A` is the pre-glued pair of pants of the translate $`z \mapsto u(z + (c, 0))`, read at
+$`z - (c, 0)`. -/
 theorem preglueAffineEnd_eq_preglueEnd_sub (c : ℝ) :
     preglueAffineEnd c 1 q x u v R z =
       preglueEnd q x (fun z ↦ u (z + (c, 0))) v R (z - (c, 0)) := by
@@ -168,17 +181,17 @@ theorem preglueAffineEnd_eq_preglueEnd_sub (c : ℝ) :
   ext1 y
   rw [comp_apply, TauCeti.Complex.realChart_ofReal_add_one_mul]
 
-/-- **Away from the neck the pre-glued map at a moved end is `u`.** If the longitudinal coordinate
-on the end `q` of `A⁻¹ z = (z - c) / a` is at most `R - 1`, the pre-glued map at the end moved by
-`A(w) = c + a w` is `u` at `z`. -/
+/-- *Away from the neck the pre-glued map at a moved end is {lean}`u`.* If the longitudinal
+coordinate on the end {lean}`q` of $`A^{-1} z = (z - c) / a` is at most $`R - 1`, the pre-glued map
+at the end moved by $`A(w) = c + a w` is {lean}`u` at {lean}`z`. -/
 theorem preglueAffineEnd_of_le (ha : a ≠ 0)
     (h : (positiveEndCoord q (realChart (fun w ↦ (w - c) / a) z)).1 ≤ R - 1) :
     preglueAffineEnd c a q x u v R z = u z := by
   rw [preglueAffineEnd_eq_preglueEnd_comp ha, comp_apply, preglueEnd_of_le h, comp_apply,
     realChart_add_mul_realChart_sub_div ha]
 
-/-- Away from the moved centre `c + a e_q` of the end `q`, the inverse `w ↦ (w - c) / a` of the
-affine map avoids the centre `e_q`. -/
+/-- Away from the moved centre $`c + a e_q` of the end {lean}`q`, the inverse
+$`w \mapsto (w - c) / a` of the affine map avoids the centre $`e_q`. -/
 theorem equivRealProdCLM_symm_realChart_sub_div_ne (ha : a ≠ 0)
     (hz : Complex.equivRealProdCLM.symm z ≠ c + a * q.endCenter) :
     Complex.equivRealProdCLM.symm (realChart (fun w ↦ (w - c) / a) z) ≠ q.endCenter := by
@@ -187,9 +200,9 @@ theorem equivRealProdCLM_symm_realChart_sub_div_ne (ha : a ≠ 0)
   rw [div_eq_iff ha] at h
   exact hz (by linear_combination h)
 
-/-- Near a point other than the moved centre `c + a e_q` of the end `q`, at which the longitudinal
-coordinate of `A⁻¹ z` on `q` is less than `R - 1`, the pre-glued map at the end moved by
-`A(w) = c + a w` agrees with `u`. -/
+/-- Near a point other than the moved centre $`c + a e_q` of the end {lean}`q`, at which the
+longitudinal coordinate of $`A^{-1} z` on {lean}`q` is less than $`R - 1`, the pre-glued map at the
+end moved by $`A(w) = c + a w` agrees with {lean}`u`. -/
 theorem preglueAffineEnd_eventuallyEq_of_lt (ha : a ≠ 0)
     (hz : Complex.equivRealProdCLM.symm z ≠ c + a * q.endCenter)
     (h : (positiveEndCoord q (realChart (fun w ↦ (w - c) / a) z)).1 < R - 1) :
@@ -200,10 +213,10 @@ theorem preglueAffineEnd_eventuallyEq_of_lt (ha : a ≠ 0)
     (equivRealProdCLM_symm_realChart_sub_div_ne ha hz)).comp hA.continuousAt).eventually_lt
       continuousAt_const h).mono fun w hw ↦ preglueAffineEnd_of_le ha hw.le
 
-/-- **The pre-glued map at a moved end in the moved end chart.** At the image under the moved end
-chart `A ∘ φ'_q`, `A(w) = c + a w`, of a point `(s, t)` with `s > 0`, the pre-glued map is the
-pre-glued map of `u ∘ A ∘ φ'_q` and `v` at `(s - R, t)`, when the loop `x` and the map `v` have
-period one in `t`. -/
+/-- *The pre-glued map at a moved end in the moved end chart.* At the image under the moved end
+chart $`A \circ \varphi'_q`, $`A(w) = c + a w`, of a point $`(s, t)` with $`s > 0`, the pre-glued
+map is the pre-glued map of $`u \circ A \circ \varphi'_q` and {lean}`v` at $`(s - R, t)`, when the
+loop {lean}`x` and the map {lean}`v` have period one in {lean}`t`. -/
 theorem preglueAffineEnd_realChart_add_mul_positiveEndChart (ha : a ≠ 0) (hx : Periodic x 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     preglueAffineEnd c a q x u v R (realChart (fun w ↦ c + a * w) (positiveEndChart q (s, t))) =
@@ -211,9 +224,10 @@ theorem preglueAffineEnd_realChart_add_mul_positiveEndChart (ha : a ≠ 0) (hx :
   rw [preglueAffineEnd_eq_preglueEndChart]
   exact preglueEndChart_chart (isEndChart_realChart_add_mul_comp_positiveEndChart q ha) hx hv hs t
 
-/-- **The pre-glued map at a moved end, read in the moved end chart.** If the loop `x` and the map
-`v` have period one in `t` and `R ≥ 1`, the pre-glued map read in the moved end chart `A ∘ φ'_q` is
-the pre-glued map of `u ∘ A ∘ φ'_q` and `v`, translated by `R`. -/
+/-- *The pre-glued map at a moved end, read in the moved end chart.* If the loop {lean}`x` and the
+map {lean}`v` have period one in $`t` and $`R \ge 1`, the pre-glued map read in the moved end chart
+$`A \circ \varphi'_q` is the pre-glued map of $`u \circ A \circ \varphi'_q` and {lean}`v`,
+translated by {lean}`R`. -/
 theorem preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart (ha : a ≠ 0)
     (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R) :
     preglueAffineEnd c a q x u v R ∘ realChart (fun w ↦ c + a * w) ∘ positiveEndChart q =
@@ -223,9 +237,10 @@ theorem preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart (ha : a �
   exact preglueEndChart_comp_chart (isEndChart_realChart_add_mul_comp_positiveEndChart q ha) hx hv
     hR
 
-/-- **Far out on a moved end the pre-glued map is the cylinder.** If the loop `x` and the map `v`
-have period one in `t` and `R ≥ 0`, then at the image under the moved end chart `A ∘ φ'_q` of a
-point `(s, t)` with `s ≥ R + 1` the pre-glued map is `v(s - 2R, t)`. -/
+/-- *Far out on a moved end the pre-glued map is the cylinder.* If the loop {lean}`x` and the map
+{lean}`v` have period one in {lean}`t` and $`R \ge 0`, then at the image under the moved end chart
+$`A \circ \varphi'_q` of a point $`(s, t)` with $`s \ge R + 1` the pre-glued map is $`v(s - 2R, t)`.
+-/
 theorem preglueAffineEnd_realChart_add_mul_positiveEndChart_of_add_one_le (ha : a ≠ 0)
     (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 0 ≤ R) {s : ℝ}
     (hs : R + 1 ≤ s) (t : ℝ) :
@@ -235,10 +250,10 @@ theorem preglueAffineEnd_realChart_add_mul_positiveEndChart_of_add_one_le (ha : 
   exact preglueEndChart_chart_of_add_one_le
     (isEndChart_realChart_add_mul_comp_positiveEndChart q ha) hx hv hR hs t
 
-/-- **The pre-glued map at a moved end is smooth off the moved centre.** If the loop `x` and the
-map `v` are `Cⁿ` and of period one in `t`, and `R ≥ 1`, the pre-glued map at the end `q` moved by
-`w ↦ c + a w` is `Cⁿ` at every point other than the moved centre `c + a e_q` at which `u` is
-`Cⁿ`. -/
+/-- *The pre-glued map at a moved end is smooth off the moved centre.* If the loop {lean}`x` and the
+map {lean}`v` are $`C^n` and of period one in $`t`, and $`R \ge 1`, the pre-glued map at the end
+{lean}`q` moved by $`w \mapsto c + a w` is $`C^n` at every point other than the moved centre
+$`c + a e_q` at which {lean}`u` is $`C^n`. -/
 theorem contDiffAt_preglueAffineEnd {n : ℕ∞} (ha : a ≠ 0) (hx : ContDiff ℝ n x)
     (hxper : Periodic x 1) (hv : ContDiff ℝ n v) (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     (hR : 1 ≤ R) (hz : Complex.equivRealProdCLM.symm z ≠ c + a * q.endCenter)
@@ -255,10 +270,10 @@ theorem contDiffAt_preglueAffineEnd {n : ℕ∞} (ha : a ≠ 0) (hx : ContDiff �
   refine ContDiffAt.comp w ?_ (contDiff_realChart (by fun_prop)).contDiffAt
   rwa [hw_def, realChart_add_mul_realChart_sub_div ha]
 
-/-- **Near the moved centre of the output end the pre-glued map is `u`.** The centre of the output
-end is not a puncture: approaching it, the longitudinal coordinate of the output end tends to
-`-∞`. So for `R ≥ 1` the pre-glued map at the output end moved by `w ↦ c + a w` agrees with `u`
-near the moved centre `c`. -/
+/-- *Near the moved centre of the output end the pre-glued map is {lean}`u`.* The centre of the
+output end is not a puncture: approaching it, the longitudinal coordinate of the output end tends to
+$`-\infty`. So for $`R \ge 1` the pre-glued map at the output end moved by $`w \mapsto c + a w`
+agrees with {lean}`u` near the moved centre {lean}`c`. -/
 theorem preglueAffineEnd_inf_eventuallyEq (ha : a ≠ 0) (hR : 1 ≤ R) :
     preglueAffineEnd c a inf x u v R =ᶠ[𝓝 (Complex.equivRealProdCLM c)] u := by
   have hA : Continuous (realChart fun w ↦ (w - c) / a) :=
@@ -281,9 +296,10 @@ theorem preglueAffineEnd_inf_eventuallyEq (ha : a ≠ 0) (hR : 1 ≤ R) :
     rw [mul_zero, Real.exp_zero, mul_one] at h2
     exact absurd hz (not_lt.2 h2.le)
 
-/-- **Below the neck the pre-glued map at the output end is `u`.** Near a point whose longitudinal
-coordinate on the output end is less than `R - 1`, for `R ≥ 1`, the pre-glued map at the output
-end agrees with `u`; this includes `0`, where the coordinate is not continuous. -/
+/-- *Below the neck the pre-glued map at the output end is {lean}`u`.* Near a point whose
+longitudinal coordinate on the output end is less than $`R - 1`, for $`R \ge 1`, the pre-glued map
+at the output end agrees with {lean}`u`; this includes $`0`, where the coordinate is not continuous.
+-/
 theorem preglueEnd_inf_eventuallyEq_of_lt (hR : 1 ≤ R) (hz : (positiveEndCoord inf z).1 < R - 1) :
     preglueEnd inf x u v R =ᶠ[𝓝 z] u := by
   by_cases hz0 : Complex.equivRealProdCLM.symm z = 0
@@ -293,9 +309,10 @@ theorem preglueEnd_inf_eventuallyEq_of_lt (hR : 1 ≤ R) (hz : (positiveEndCoord
     exact preglueAffineEnd_inf_eventuallyEq one_ne_zero hR
   · exact preglueEnd_eventuallyEq_of_lt (by rwa [endCenter_inf]) hz
 
-/-- **The pre-glued map at a moved end is smooth.** If `u` is `Cⁿ` on an open set `U` avoiding the
-moved centre `c + a e_q` of the end `q`, the loop `x` and the map `v` are `Cⁿ` and of period one in
-`t`, and `R ≥ 1`, the pre-glued map at the end `q` moved by `w ↦ c + a w` is `Cⁿ` on `U`. -/
+/-- *The pre-glued map at a moved end is smooth.* If {lean}`u` is $`C^n` on an open set {lean}`U`
+avoiding the moved centre $`c + a e_q` of the end {lean}`q`, the loop {lean}`x` and the map
+{lean}`v` are $`C^n` and of period one in $`t`, and $`R \ge 1`, the pre-glued map at the end
+{lean}`q` moved by $`w \mapsto c + a w` is $`C^n` on {lean}`U`. -/
 theorem contDiffOn_preglueAffineEnd {n : ℕ∞} (ha : a ≠ 0) (hx : ContDiff ℝ n x)
     (hxper : Periodic x 1) (hv : ContDiff ℝ n v) (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     (hR : 1 ≤ R) {U : Set (ℝ × ℝ)} (hU : IsOpen U)
@@ -305,10 +322,10 @@ theorem contDiffOn_preglueAffineEnd {n : ℕ∞} (ha : a ≠ 0) (hx : ContDiff �
   (contDiffAt_preglueAffineEnd ha hx hxper hv hvper hR (hUc z hz)
     (hu.contDiffAt (hU.mem_nhds hz))).contDiffWithinAt
 
-/-- **The pre-glued map at a moved output end is smooth.** If `u` is `Cⁿ` on an open set `U`, the
-loop `x` and the map `v` are `Cⁿ` and of period one in `t`, and `R ≥ 1`, the pre-glued map at the
-output end moved by `w ↦ c + a w` is `Cⁿ` on `U`, including at the moved centre `c` when it lies in
-`U`. -/
+/-- *The pre-glued map at a moved output end is smooth.* If {lean}`u` is $`C^n` on an open set
+{lean}`U`, the loop {lean}`x` and the map {lean}`v` are $`C^n` and of period one in $`t`, and
+$`R \ge 1`, the pre-glued map at the output end moved by $`w \mapsto c + a w` is $`C^n` on
+{lean}`U`, including at the moved centre {lean}`c` when it lies in {lean}`U`. -/
 theorem contDiffOn_preglueAffineEnd_inf {n : ℕ∞} (ha : a ≠ 0) (hx : ContDiff ℝ n x)
     (hxper : Periodic x 1) (hv : ContDiff ℝ n v) (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     (hR : 1 ≤ R) {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContDiffOn ℝ n u U) :
@@ -322,9 +339,10 @@ theorem contDiffOn_preglueAffineEnd_inf {n : ℕ∞} (ha : a ≠ 0) (hx : ContDi
     exact (huz.congr_of_eventuallyEq (preglueAffineEnd_inf_eventuallyEq ha hR)).contDiffWithinAt
   · exact (contDiffAt_preglueAffineEnd ha hx hxper hv hvper hR hzc huz).contDiffWithinAt
 
-/-- **The pair of pants pre-glued at its output end is smooth.** If `u` is `Cⁿ` on an open set
-`U`, the loop `x` and the map `v` are `Cⁿ` and of period one in `t`, and `R ≥ 1`, the pre-glued map
-`preglueEnd ∞ x u v R` is `Cⁿ` on `U`, including at `0` when it lies in `U`. -/
+/-- *The pair of pants pre-glued at its output end is smooth.* If {lean}`u` is $`C^n` on an open set
+{lean}`U`, the loop {lean}`x` and the map {lean}`v` are $`C^n` and of period one in $`t`, and
+$`R \ge 1`, the pre-glued map $`\operatorname{preglueEnd}(\infty, x, u, v, R)` is $`C^n` on
+{lean}`U`, including at $`0` when it lies in {lean}`U`. -/
 theorem contDiffOn_preglueEnd_inf {n : ℕ∞} (hx : ContDiff ℝ n x) (hxper : Periodic x 1)
     (hv : ContDiff ℝ n v) (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R)
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContDiffOn ℝ n u U) :
@@ -332,10 +350,10 @@ theorem contDiffOn_preglueEnd_inf {n : ℕ∞} (hx : ContDiff ℝ n x) (hxper : 
   rw [← preglueAffineEnd_zero_one]
   exact contDiffOn_preglueAffineEnd_inf one_ne_zero hx hxper hv hvper hR hU hu
 
-/-- **Far out on a moved end the pre-glued map is locally the translated cylinder.** If the loop
-`x` and the map `v` have period one in `t` and `R ≥ 0`, then near a point `ζ` with `ζ.1 > R + 1`
-the pre-glued map at the end `q` moved by `A(w) = c + a w`, read in the moved end chart `A ∘ φ'_q`,
-is `y ↦ v(y - (2R, 0))`. -/
+/-- *Far out on a moved end the pre-glued map is locally the translated cylinder.* If the loop
+{lean}`x` and the map {lean}`v` have period one in $`t` and $`R \ge 0`, then near a point {lean}`ζ`
+with {lean}`ζ.1 > R + 1` the pre-glued map at the end {lean}`q` moved by $`A(w) = c + a w`, read in
+the moved end chart $`A \circ \varphi'_q`, is $`y \mapsto v(y - (2R, 0))`. -/
 theorem preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart_eventuallyEq (ha : a ≠ 0)
     (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 0 ≤ R) {ζ : ℝ × ℝ}
     (hζ : R + 1 < ζ.1) :
@@ -345,10 +363,11 @@ theorem preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart_eventually
   exact preglueEndChart_comp_chart_eventuallyEq
     (isEndChart_realChart_add_mul_comp_positiveEndChart q ha) hx hv hR hζ
 
-/-- **The loops of the pre-glued map on the moved end.** If the loops of `v` converge uniformly to
-`y` as `s → ∞`, with `v` and the loop `x` of period one in `t`, then for `R ≥ 0` the loops of the
-pre-glued map at the end `q` moved by `A(w) = c + a w`, read in the moved end chart `A ∘ φ'_q`,
-converge uniformly to `y`: beyond the height `R + 1` they are the loops of `v` at `s - 2R`. -/
+/-- *The loops of the pre-glued map on the moved end.* If the loops of {lean}`v` converge uniformly
+to {lean}`y` as $`s \to \infty`, with {lean}`v` and the loop {lean}`x` of period one in $`t`, then
+for $`R \ge 0` the loops of the pre-glued map at the end {lean}`q` moved by $`A(w) = c + a w`, read
+in the moved end chart $`A \circ \varphi'_q`, converge uniformly to {lean}`y`: beyond the height
+$`R + 1` they are the loops of {lean}`v` at $`s - 2R`. -/
 theorem tendstoUniformlyOn_preglueAffineEnd_realChart_add_mul_positiveEndChart (ha : a ≠ 0)
     (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {y : ℝ → V}
     (hvy : TendstoUniformlyOn (fun s t ↦ v (s, t)) y atTop (Icc 0 1)) (hR : 0 ≤ R) :
@@ -358,10 +377,10 @@ theorem tendstoUniformlyOn_preglueAffineEnd_realChart_add_mul_positiveEndChart (
   filter_upwards [eventually_ge_atTop (R + 1)] with s hs t _
   exact (preglueAffineEnd_realChart_add_mul_positiveEndChart_of_add_one_le ha hx hv hR hs t).symm
 
-/-- **The slice defects of the pre-glued map on the moved end.** If the slice defects of `v` for a
-family `X` of vector fields tend uniformly to zero as `s → ∞`, with `v` and the loop `x` of period
-one in `t`, then for `R ≥ 0` so do those of the pre-glued map at the end `q` moved by
-`A(w) = c + a w`, read in the moved end chart `A ∘ φ'_q`. -/
+/-- *The slice defects of the pre-glued map on the moved end.* If the slice defects of {lean}`v` for
+a family {lean}`X` of vector fields tend uniformly to zero as $`s \to \infty`, with {lean}`v` and
+the loop {lean}`x` of period one in $`t`, then for $`R \ge 0` so do those of the pre-glued map at
+the end {lean}`q` moved by $`A(w) = c + a w`, read in the moved end chart $`A \circ \varphi'_q`. -/
 theorem tendstoUniformlyOn_sliceDefect_preglueAffineEnd_realChart_add_mul_positiveEndChart
     (ha : a ≠ 0) (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (X : ℝ → V → V)
     (hδv : TendstoUniformlyOn (fun s t ↦ sliceDefect X v (s, t)) 0 atTop (Icc 0 1)) (hR : 0 ≤ R) :
@@ -382,15 +401,17 @@ open Floer
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The pre-gluing error at a moved end.** Let `A(w) = c + a w`, `a ≠ 0`, and let the datum
-`w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T₀` on the end `q`, for a one-periodic `C²` Hamiltonian
-`H_q`. Let `u` be differentiable and solve the Floer equation `(du - X_K)^{0,1} = 0` at the points
-of the moved end chart `A ∘ φ'_q` beyond `T₀`, for an almost complex structure `J(z, y)` which is
-`J_q(t, y)` there, with `J_q` continuous. Let `x` be a one-periodic orbit of the end Hamiltonian
-`H'_q` of the positive end, and `v` a Floer cylinder for `J_q`, `H'_q`, of period one in `t`. If
-`u ∘ A ∘ φ'_q` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as
-`s → -∞`, then for every large `R` the Floer operator of the pre-glued map at the moved end, read
-in the moved end chart, is at most `C' e^{-κR}` on `(T₀, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error at a moved end.* Let $`A(w) = c + a w`, $`a \ne 0`, and let the datum
+$`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for a
+one-periodic $`C^2` Hamiltonian $`H_q`. Let {lean}`u` be differentiable and solve the Floer equation
+$`(du - X_K)^{0,1} = 0` at the points of the moved end chart $`A \circ \varphi'_q` beyond
+{lean}`T₀`, for an almost complex structure $`J(z, y)` which is $`J_q(t, y)` there, with $`J_q`
+continuous. Let {lean}`x` be a one-periodic orbit of the end Hamiltonian $`H'_q` of the positive
+end, and {lean}`v` a Floer cylinder for $`J_q`, $`H'_q`, of period one in $`t`. If
+$`u \circ A \circ \varphi'_q` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0`
+as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, then for every large $`R` the Floer operator
+of the pre-glued map at the moved end, read in the moved end chart, is at most $`C' e^{-\kappa R}`
+on $`(T_0, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_floer
     (ω : SymplecticForm V) {q : Puncture} {c a : ℂ} (ha : a ≠ 0) {x : ℝ → V} {u v : ℝ × ℝ → V}
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ}
@@ -452,14 +473,16 @@ theorem exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_floer
   exact floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero ω ha hKH hH hHd
     hζ.1.le (hJq ζ hζ.1.le) (hu ζ hζ.1) (hfloer ζ hζ.1)
 
-/-- **Far out on a moved end the pre-glued map solves the Floer equation.** Let `A(w) = c + a w`,
-`a ≠ 0`, and let the datum `w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T₀` on the end `q`, for a
-period-one Hamiltonian `H_q` differentiable in the target point. Let the loop `x` and the map `v`
-have period one in `t`, with `v` a Floer cylinder for `J_q(t)` and the end Hamiltonian `H'_q(t)`
-of the positive end, and let `R ≥ 0`. At the image under the moved end chart `A ∘ φ'_q` of a point
-`ζ` with `ζ.1 ≥ T₀` and `ζ.1 > R + 1`, where the almost complex structure is `J_q(ζ.2)` and the
-pre-glued map `w_R = preglueAffineEnd c a q x u v R` is differentiable, `w_R` solves the Floer
-equation `(dw_R - X_K)^{0,1} = 0`: there it is the translate `v(s - 2R, t)` read in the chart. -/
+/-- *Far out on a moved end the pre-glued map solves the Floer equation.* Let $`A(w) = c + a w`,
+$`a \ne 0`, and let the datum $`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T₀`
+on the end {lean}`q`, for a period-one Hamiltonian $`H_q` differentiable in the target point. Let
+the loop {lean}`x` and the map {lean}`v` have period one in $`t`, with {lean}`v` a Floer cylinder
+for $`J_q(t)` and the end Hamiltonian $`H'_q(t)` of the positive end, and let $`R \ge 0`. At the
+image under the moved end chart $`A \circ \varphi'_q` of a point {lean}`ζ` with {lean}`ζ.1 ≥ T₀` and
+{lean}`ζ.1 > R + 1`, where the almost complex structure is $`J_q` at {lean}`ζ.2` and the pre-glued
+map $`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` is differentiable, $`w_R` solves
+the Floer equation $`(dw_R - X_K)^{0,1} = 0`: there it is the translate $`v(s - 2R, t)` read in the
+chart. -/
 theorem isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {q : Puncture}
     {c a : ℂ} (ha : a ≠ 0) {T₀ : ℝ}

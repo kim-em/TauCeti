@@ -7,70 +7,72 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of pairs of pants with core perturbations
 
 Transversality for the pair-of-pants product perturbs the canonical datum
-`K = TauCeti.Floer.pairOfPantsPerturbation H` on `S = ℂ ∖ {0, 1}` by Hamiltonian one-forms
-`δ_p = δ_{s,p} ds + δ_{t,p} dt`, depending on a parameter `p`, supported in a compact set `D` of
-the interior of the core: `D` lies in an open set `U` on which the signed longitudinal coordinate
-of every end is at most `1`, so that `K` vanishes on `U`. The universal moduli space of the
-transversality argument consists of the pairs `(p, u)` with `u` a solution of
-`(du - X_{K + δ_p})^{0,1} = 0`. This file proves the interior part of Gromov–Floer compactness for
-these solutions, uniformly over a compact window of parameters, for a symplectic vector space
-target `(V, ω)` and for solutions in a symplectic chart of a manifold.
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` on $`S = \mathbb{C} \setminus \{0, 1\}`
+by Hamiltonian one-forms $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt`, depending on a parameter
+$`p`, supported in a compact set $`D` of the interior of the core: $`D` lies in an open set $`U` on
+which the signed longitudinal coordinate of every end is at most $`1`, so that $`K` vanishes on
+$`U`. The universal moduli space of the transversality argument consists of the pairs $`(p, u)` with
+$`u` a solution of $`(du - X_{K + \delta_p})^{0,1} = 0`. This file proves the interior part of
+Gromov–Floer compactness for these solutions, uniformly over a compact window of parameters, for a
+symplectic vector space target $`(V, \omega)` and for solutions in a symplectic chart of a manifold.
 
-**The energy bound.** For a compact parameter window `A` and a compact target window `Q`
-containing `u(D)`, a solution `u` with tamed almost complex structures whose end loops have limiting
-actions `a_q` has integrable energy at most `a_0 + a_1 - a_∞ + B_0 + B_1 + B_∞ + C`, for bounds
-`|H_q| ≤ B_q` and a constant `C` independent of `p ∈ A` and of `u`
-(`SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le`
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore`).
+*The energy bound.* For a compact parameter window $`A` and a compact target window $`Q` containing
+$`u(D)`, a solution $`u` with tamed almost complex structures whose end loops have limiting actions
+$`a_q` has integrable energy at most $`a_0 + a_1 - a_{\infty} + B_0 + B_1 + B_{\infty} + C`, for
+bounds $`|H_q| \le B_q` and a constant $`C` independent of $`p \in A` and of $`u`
+({name (full := TauCeti.SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le)}`SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le`
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore`).
 
-**Compactness.** The data `K + δ_p` and almost complex structures `J_p(z, x)` are jointly smooth in
-`(p, z, x)`, so the compactness theorem over a compact parameter window
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-applies on every compact window `D'` of `S`. The main result,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation_add`
-in the namespace `TauCeti.SymplecticForm`, gives a constant `C ≥ 0` and a threshold `δ > 0` such
-that every sequence of solutions for parameters `pₖ ∈ A`, with action differences
-`aₖ(0) + aₖ(1) - aₖ(∞) ≤ E`, core images in `Q` and images of an open `Ω ⊆ D'` in a compact `L`,
-has a subsequence whose parameters converge to some `p₀ ∈ A` and which converges locally uniformly
-on `Ω` off a finite set `Z` of bubbling points, with `#Z * δ ≤ E + B_0 + B_1 + B_∞ + C`. The
-regularity of the limit, the bubbles at the points of `Z`, and breaking along the three ends are
-not treated here.
+*Compactness.* The data $`K + \delta_p` and almost complex structures $`J_p(z, x)` are jointly
+smooth in $`(p, z, x)`, so the compactness theorem over a compact parameter window
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on every compact window $`D'` of $`S`. The main result,
+{forward}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation_add`
+in the namespace {name}`TauCeti.SymplecticForm`, gives a constant $`C \ge 0` and a threshold
+$`\delta > 0` such that every sequence of solutions for parameters $`p_k \in A`, with action
+differences $`a_k(0) + a_k(1) - a_k(\infty) \le E`, core images in $`Q` and images of an open
+$`\Omega \subseteq D'` in a compact $`L`, has a subsequence whose parameters converge to some
+$`p_0 \in A` and which converges locally uniformly on $`\Omega` off a finite set $`Z` of bubbling
+points, with $`\#Z \cdot \delta \le E + B_0 + B_1 + B_{\infty} + C`. The regularity of the limit,
+the bubbles at the points of $`Z`, and breaking along the three ends are not treated here.
 
-**A manifold target.** Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`,
-such as a closed symplectic manifold, and let `φ : M ⊇ U → V` be a symplectic chart onto an open
-subset of a symplectic vector space `(V, ω₀)`, such as a Darboux chart. For solutions
-`u : S → M` whose image of an open `Ω ⊆ D'` stays in a compact subset of the source of `φ`, the
-same conclusion holds for the coordinate maps `φ ∘ u`, and the solutions converge pointwise in `M`
-off `Z`
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation_add`
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). Its two inputs are the uniform energy
-bound for a manifold target
-(`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le` in the
-namespace `TauCeti.SmoothTwoForm`), which bounds the energy by the topological energy
-`∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt` plus `B_0 + B_1 + B_∞ + C`, and the compactness theorem in
-a symplectic chart over a compact parameter window
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), which applies because the data `K + δ_p` read in the
-chart, `(p, z, y) ↦ (K + δ_p)(z, φ⁻¹ y)`, are jointly `C³`
-(`TauCeti.Floer.contDiffOn_pairOfPantsPerturbation_add_comp_symm`). The energy density of a
-solution is integrable once its area density is
-(`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add`), so only the area
-density is assumed integrable; both facts are combined in
-`IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add`.
-Localizing the images of small discs into charts on a closed
-manifold is not treated here.
+*A manifold target.* Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold
+$`M`, such as a closed symplectic manifold, and let $`\varphi : M \supseteq U \to V` be a symplectic
+chart onto an open subset of a symplectic vector space $`(V, \omega_0)`, such as a Darboux chart.
+For solutions $`u : S \to M` whose image of an open $`\Omega \subseteq D'` stays in a compact subset
+of the source of $`\varphi`, the same conclusion holds for the coordinate maps $`\varphi \circ u`,
+and the solutions converge pointwise in $`M` off $`Z`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation_add`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Its two inputs are the uniform
+energy bound for a manifold target
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le)}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`
+in the namespace {name}`TauCeti.SmoothTwoForm`), which bounds the energy by the topological energy
+$`\int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt` plus $`B_0 + B_1 + B_{\infty} + C`, and
+the compactness theorem in a symplectic chart over a compact parameter window
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), which applies because the data
+$`K + \delta_p` read in the chart, $`(p, z, y) \mapsto (K + \delta_p)(z, \varphi^{-1} y)`, are
+jointly $`C^3` ({forward}`TauCeti.Floer.contDiffOn_pairOfPantsPerturbation_add_comp_symm`). The
+energy density of a solution is integrable once its area density is
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add)}`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add`),
+so only the area density is assumed integrable; both facts are combined in
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add)}`IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add`.
+Localizing the images of small discs into charts on a closed manifold is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (Hamiltonian perturbations of the
   inhomogeneous equation and their energy).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for the pair-of-pants product.
 -/
 
@@ -90,22 +92,26 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Puncture → ℝ → V → ℝ} {B : Puncture → ℝ}
   {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
 
-/-- **Floer pairs of pants with core perturbations converge off finitely many bubbling points,
-uniformly over a compact window of parameters.** Let `K` be the pair-of-pants perturbation of
-period-one `C³` Hamiltonians `H_q` with `|H_q| ≤ B_q`, let `δ_p = δ_{s,p} ds + δ_{t,p} dt` be a
-jointly `C³` family of perturbations supported in a common compact set `D` of the core for
-parameters `p` in a compact set `A`, as in
-`SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le`,
-and let `J_p(z, x)` be a family of almost complex structures, jointly `C²` on `P × S × V` and
-tamed by `ω` for `p ∈ A`. Fix a compact target window `Q` for the core, and compact sets
-`D' ⊆ S` and `L ⊆ V`. There are a constant `C ≥ 0` and a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` solutions of `(du - X_{K + δ_{pₖ}})^{0,1} = 0` on `S` for
-`J_{pₖ}(z, u)`, with parameters `pₖ ∈ A`, limiting end actions `aₖ(q)` satisfying
-`aₖ(0) + aₖ(1) - aₖ(∞) ≤ E`, `uₖ(D) ⊆ Q`, and `uₖ(Ω) ⊆ L` for an open `Ω ⊆ D'`. Then there are a
-subsequence `φ`, a limit parameter `p₀ ∈ A` of `p_{φ n}`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ E + B_0 + B_1 + B_∞ + C`, and a continuous `v : Ω \ Z → L` such that along `φ` every
-disc about a point of `Z` eventually carries energy at least `δ`, the differentials are uniformly
-bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer pairs of pants with core perturbations converge off finitely many bubbling points,
+uniformly over a compact window of parameters.* Let $`K` be the pair-of-pants perturbation of
+period-one $`C^3` Hamiltonians $`H_q` with $`|H_q| \le B_q`, let
+$`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` be a jointly $`C^3` family of perturbations
+supported in a common compact set {lean}`D` of the core for parameters $`p` in a compact set
+{lean}`A`, as in
+{name}`SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le`,
+and let $`J_p(z, x)` be a family of almost complex structures, jointly $`C^2` on
+$`P \times S \times V` and tamed by {lean}`ω` for $`p \in A`. Fix a compact target window {lean}`Q`
+for the core, and compact sets $`D' \subseteq S` and $`L \subseteq V`. There are a constant
+$`C \ge 0` and a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions
+of $`(du - X_{K + \delta_{p_k}})^{0,1} = 0` on $`S` for $`J_{p_k}(z, u)`, with parameters
+$`p_k \in A`, limiting end actions $`a_k(q)` satisfying $`a_k(0) + a_k(1) - a_k(\infty) \le E`,
+$`u_k(D) \subseteq Q`, and $`u_k(\Omega) \subseteq L` for an open $`\Omega \subseteq D'`. Then there
+are a subsequence $`\varphi`, a limit parameter $`p_0 \in A` of $`p_{\varphi n}`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E + B_0 + B_1 + B_{\infty} + C`, and a continuous
+$`v : \Omega \setminus Z \to L` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries energy at least $`\delta`, the differentials are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem
   exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation_add
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
@@ -197,12 +203,13 @@ variable {E G M V P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [NormedAddCommGroup V]
   [NormedSpace ℝ V] [NormedAddCommGroup P] [NormedSpace ℝ P] {H : Puncture → ℝ → M → ℝ}
 
-/-- **The core-perturbed datum read in a chart is smooth.** For period-one Hamiltonians which are
-`C^n` on `ℝ × M`, a family of functions `δ_p(z, x)` which is `C^n` jointly in the parameter `p`, the
-real coordinates `z` of `S = ℂ ∖ {0, 1}` and the target point `x`, and a `C^n` partial
-diffeomorphism `φ` from `M` to a normed space `V`, each component
-`K(z, φ⁻¹ y)(w) + δ_p(z, φ⁻¹ y)` of the pair-of-pants perturbation plus `δ_p`, read in the chart, is
-`C^n` jointly in `p`, `z` and the chart coordinate `y` over `S` and the target of `φ`. -/
+/-- *The core-perturbed datum read in a chart is smooth.* For period-one Hamiltonians which are
+$`C^n` on $`\mathbb{R} \times M`, a family of functions $`\delta_p(z, x)` which is $`C^n` jointly in
+the parameter $`p`, the real coordinates $`z` of $`S = \mathbb{C} \setminus \{0, 1\}` and the target
+point {lean}`x`, and a $`C^n` partial diffeomorphism {lean}`φ` from {lean}`M` to a normed space
+{lean}`V`, each component $`K(z, \varphi^{-1} y)(w) + \delta_p(z, \varphi^{-1} y)` of the
+pair-of-pants perturbation plus $`\delta_p`, read in the chart, is $`C^n` jointly in $`p`, $`z` and
+the chart coordinate $`y` over $`S` and the target of {lean}`φ`. -/
 theorem contDiffOn_pairOfPantsPerturbation_add_comp_symm {n : ℕ∞} {m : WithTop ℕ∞}
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q)))
@@ -226,11 +233,12 @@ theorem contDiffOn_pairOfPantsPerturbation_add_comp_symm {n : ℕ∞} {m : WithT
     (s := univ ×ˢ (thricePuncturedSphereReal ×ˢ φ.target)) contDiff_snd.contDiffOn
     fun _ hq ↦ hq.2).add (contMDiffOn_iff_contDiffOn.1 (hδ.comp_contMDiffOn hg))
 
-/-- **The core-perturbed datum is smooth jointly in the parameter.** For period-one Hamiltonians
-which are `C^n` on `ℝ × M` and a family of functions `δ_p(z, x)` which is `C^n` jointly in the
-parameter `p`, the real coordinates `z` of `S = ℂ ∖ {0, 1}` and the target point `x`, each
-component `(p, z, x) ↦ K(z, x)(w) + δ_p(z, x)` of the pair-of-pants perturbation plus `δ_p` is `C^n`
-at every point with `z ∈ S`, as a function on `(P × ℝ²) × M`. -/
+/-- *The core-perturbed datum is smooth jointly in the parameter.* For period-one Hamiltonians which
+are $`C^n` on $`\mathbb{R} \times M` and a family of functions $`\delta_p(z, x)` which is $`C^n`
+jointly in the parameter {lean}`p`, the real coordinates {lean}`z` of
+$`S = \mathbb{C} \setminus \{0, 1\}` and the target point {lean}`x`, each component
+$`(p, z, x) \mapsto K(z, x)(w) + \delta_p(z, x)` of the pair-of-pants perturbation plus $`\delta_p`
+is $`C^n` at every point with $`z \in S`, as a function on $`(P \times \mathbb{R}^2) \times M`. -/
 theorem contMDiffAt_uncurry_pairOfPantsPerturbation_add {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q)))
     {δ : P → ℝ × ℝ → M → ℝ} (hδ : ContMDiff ((𝓘(ℝ, P).prod 𝓘(ℝ, ℝ × ℝ)).prod I) 𝓘(ℝ) n
@@ -262,28 +270,33 @@ variable {E G M V P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [NormedAddCommGroup P] [InnerProductSpace ℝ P]
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ}
 
-/-- **Floer pairs of pants with core perturbations in a symplectic chart of a manifold converge off
-finitely many bubbling points, uniformly over a compact window of parameters.** Let `K` be the
-pair-of-pants perturbation of period-one `C³` Hamiltonians `H_q` on `M` with `|H_q| ≤ B_q`, let
-`δ_p = δ_{s,p} ds + δ_{t,p} dt` be a jointly `C³` family of perturbations supported in a common
-compact set `D` of the core for parameters `p` in a compact set `A`, as in
-`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`, and let
-`J_p(z, x)` be structures on the tangent spaces of `M` tamed by `ω` for `p ∈ A` and `z ∈ S`. Fix a
-compact target window `Q` for the core and compact sets `D' ⊆ S` and `C ⊆ φ.source`, where `φ` is a
-smooth partial diffeomorphism from `M` onto an open subset of `V` pulling `ω₀` back to `ω` at the
-points of `C`, and let `J'` be the family `J` read in the chart,
-`dφ_x ∘ J_p(z, x) = J'_p(z, φ x) ∘ dφ_x` for `p ∈ A`, `z ∈ D'` and `x ∈ C`, and `C²` jointly in
-`(p, z, y)` on an open set containing `A × D' × φ(C)`. There are a constant `c ≥ 0` and a threshold
-`δ > 0` with the following property. Let `uₖ` be `C³` solutions of `(du - X_{K + δ_{pₖ}})^{0,1} = 0`
-on `S` for `J_{pₖ}(z, u)`, with parameters `pₖ ∈ A`, whose end loops converge pointwise to loops
-`xₖ(q)`, with integrable area density and topological energy
-`∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ(q)(t)) dt ≤ E`, with `uₖ(D) ⊆ Q` and `uₖ(Ω) ⊆ C` for an open
-`Ω ⊆ D'`. Then there are a subsequence `ψ`, a limit `p₀ ∈ A` of `p_{ψ n}`, a finite set `Z ⊆ Ω`
-with `#Z * δ ≤ E + B₀ + B₁ + B_∞ + c`, and a map `v`, continuous on `Ω \ Z` with values in `C`,
-such that along `ψ` every disc about a point of `Z` eventually carries energy at least `δ`, the
-differentials of the coordinate maps `φ ∘ u_{ψ n}` are uniformly bounded on every compact subset
-of `Ω \ Z`, the coordinate maps converge to `φ ∘ v` locally uniformly on `Ω \ Z`, and
-`u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+/-- *Floer pairs of pants with core perturbations in a symplectic chart of a manifold converge off
+finitely many bubbling points, uniformly over a compact window of parameters.* Let $`K` be the
+pair-of-pants perturbation of period-one $`C^3` Hamiltonians $`H_q` on {lean}`M` with
+$`|H_q| \le B_q`, let $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` be a jointly $`C^3` family of
+perturbations supported in a common compact set {lean}`D` of the core for parameters $`p` in a
+compact set {lean}`A`, as in
+{name}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`,
+and let $`J_p(z, x)` be structures on the tangent spaces of {lean}`M` tamed by {lean}`ω` for
+$`p \in A` and $`z \in S`. Fix a compact target window {lean}`Q` for the core and compact sets
+$`D' \subseteq S` and {lean}`C ⊆ φ.source`, where {lean}`φ` is a smooth partial diffeomorphism from
+{lean}`M` onto an open subset of {lean}`V` pulling {lean}`ω₀` back to {lean}`ω` at the points of
+{lean}`C`, and let {lean}`J'` be the family {lean}`J` read in the chart,
+$`d\varphi_x \circ J_p(z, x) = J'_p(z, \varphi(x)) \circ d\varphi_x` for $`p \in A`, $`z \in D'` and
+$`x \in C`, and $`C^2` jointly in $`(p, z, y)` on an open set containing
+$`A \times D' \times \varphi(C)`. There are a constant $`c \ge 0` and a threshold $`\delta > 0` with
+the following property. Let $`u_k` be $`C^3` solutions of $`(du - X_{K + \delta_{p_k}})^{0,1} = 0`
+on $`S` for $`J_{p_k}(z, u)`, with parameters $`p_k \in A`, whose end loops converge pointwise to
+loops $`x_k(q)`, with integrable area density and topological energy
+$`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q)(t))\,dt \le E`, with $`u_k(D) \subseteq Q`
+and $`u_k(\Omega) \subseteq C` for an open $`\Omega \subseteq D'`. Then there are a subsequence
+$`\psi`, a limit $`p_0 \in A` of $`p_{\psi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E + B_0 + B_1 + B_{\infty} + c`, and a map $`v`, continuous on
+$`\Omega \setminus Z` with values in {lean}`C`, such that along $`\psi` every disc about a point of
+$`Z` eventually carries energy at least $`\delta`, the differentials of the coordinate maps
+$`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem
   exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)

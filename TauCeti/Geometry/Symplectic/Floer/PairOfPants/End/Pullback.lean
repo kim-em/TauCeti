@@ -10,70 +10,75 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ends of a Floer pair of pants in a manifold as Floer half-cylinders
 
-Let `ω` be a two-form on a manifold `M` and let `K` be a Hamiltonian perturbation on the pair of
-pants `S = ℂ ∖ {0, 1}` with values in functions on `M`, equal to `H_q(t) dt` beyond some height
-`T₀` on each end `q`. On the end `q`, the positive end chart `φ'_q(s, t) = φ_q(±s, ±t)`
-(`TauCeti.Floer.positiveEndChart`) is holomorphic, and beyond `T₀` it pulls `K` back to
-`H'_q(t) dt` for the positive end Hamiltonian `H'_q(t, x) = ±H_q(±t, x)`
-(`TauCeti.Floer.positiveEndHamiltonian`). This file transfers the Floer equation and the energy of
-a map `u : S → M` to `u ∘ φ'_q`:
+Let $`\omega` be a two-form on a manifold $`M` and let $`K` be a Hamiltonian perturbation on the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with values in functions on $`M`, equal to
+$`H_q(t) dt` beyond some height $`T_0` on each end $`q`. On the end $`q`, the positive end chart
+$`\varphi'_q(s, t) = \varphi_q(\pm s, \pm t)` ({name}`TauCeti.Floer.positiveEndChart`) is
+holomorphic, and beyond $`T_0` it pulls $`K` back to $`H'_q(t) dt` for the positive end Hamiltonian
+$`H'_q(t, x) = \pm H_q(\pm t, x)` ({name}`TauCeti.Floer.positiveEndHamiltonian`). This file
+transfers the Floer equation and the energy of a map $`u : S \to M` to $`u \circ \varphi'_q`:
 
 * since the perturbed derivative is natural under changes of domain coordinates
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_perturbationPullback`), `u ∘ φ'_q` solves the Floer
-  equation of a half-cylinder for `H'_q` exactly when `u` solves `(du - X_K)^{0,1} = 0`, since
-  the derivative of `φ'_q` is complex linear and invertible
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_iff`);
-  so for a `Cⁿ` solution `u` on `S`, with `n ≥ 1`, and structures `J_q(t)` beyond `T₀`, the reading
-  `u ∘ φ'_q` is `Cⁿ` on the half-cylinder `s > 0`, of period one in `t`, and solves the Floer
-  equation of `H'_q(t) dt` and `J_q(t)` beyond the height `max T₀ 2`
-  (`SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`, and
-  for the Floer equation alone
-  `SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_of_max_le`);
-* its energy over a part `s` of a band of angular width one beyond `max T₀ 0` is the energy of `u`
-  over `φ'_q(s)`
-  (`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset`),
-  and more generally, when `u` is only defined on an open set `U` containing the part `±s > a`
-  of the end, for `a ≥ T₀`, on a part `s` of a band beyond `a`
-  (`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset_of_isOpen`);
-* so its energy over a half-cylinder `(a, ∞) × [0, 1]` with `a ≥ max T₀ 0` is at most the
-  energy of `u` over `S`
-  (`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le`),
-  and more generally, when `u` is only defined near the end, at most its energy over any open set
-  containing the part `±s > a` of the end
-  (`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_isOpen`, and for a
-  measurable subset of a band of angular width one
-  `SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen`);
-* pointwise, its energy density is the Jacobian of `φ'_q` times the energy density of `u`
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_positiveEndChart`);
-* at the time `±t` of the end, `X_{H'_q(±t)} = ±X_{H_q(t)}`
-  (`TauCeti.SmoothTwoForm.hamiltonianVectorField_positiveEndHamiltonian_endSign_mul`).
+  ({name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_perturbationPullback`), $`u \circ \varphi'_q`
+  solves the Floer equation of a half-cylinder for $`H'_q` exactly when $`u` solves
+  $`(du - X_K)^{0,1} = 0`, since the derivative of $`\varphi'_q` is complex linear and invertible
+  ({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_iff`);
+  so for a $`C^n` solution $`u` on $`S`, with $`n \ge 1`, and structures $`J_q(t)` beyond $`T_0`,
+  the reading $`u \circ \varphi'_q` is $`C^n` on the half-cylinder $`s > 0`, of period one in $`t`,
+  and solves the Floer equation of $`H'_q(t) dt` and $`J_q(t)` beyond the height $`\max T_0 2`
+  ({forward (full := TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart)}`SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`,
+  and for the Floer equation alone
+  {forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_of_max_le)}`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_of_max_le`);
+* its energy over a part $`s` of a band of angular width one beyond $`\max T_0 0` is the energy of
+  $`u` over $`\varphi'_q(s)`
+  ({forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset`),
+  and more generally, when $`u` is only defined on an open set $`U` containing the part $`\pm s > a`
+  of the end, for $`a \ge T_0`, on a part $`s` of a band beyond $`a`
+  ({forward (full := TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset_of_isOpen)}`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset_of_isOpen`);
+* so its energy over a half-cylinder $`(a, \infty) \times [0, 1]` with $`a \ge \max T_0 0` is at
+  most the energy of $`u` over $`S`
+  ({forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le`), and
+  more generally, when $`u` is only defined near the end, at most its energy over any open set
+  containing the part $`\pm s > a` of the end
+  ({forward (full := TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_isOpen)}`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_isOpen`,
+  and for a measurable subset of a band of angular width one
+  {forward (full := TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen)}`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen`);
+* pointwise, its energy density is the Jacobian of $`\varphi'_q` times the energy density of $`u`
+  ({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_positiveEndChart`);
+* at the time $`\pm t` of the end, $`X_{H'_q(\pm t)} = \pm X_{H_q(t)}`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_positiveEndHamiltonian_endSign_mul`).
 
-The datum `H'_q(t) dt` does not depend on `s`, so the same holds for the translated ends
-`v(z) = u(φ'_q(z + (R, 0)))` at every height `R`: they solve one cylindrical Floer equation,
-whatever `R`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add`), and
-their energy over a part of a window of angular width one is the energy of `u` over its image
-(`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq`), hence at
-most the energy of `u` over `S`
-(`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le`). Both hold
-as well when `u` is only defined on an open set containing the part `±s > a` of the end, for
-`a ≥ T₀` (`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq_of_isOpen`,
-`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le_of_isOpen`). These are
-the two inputs of compactness along the ends, where the heights `R` tend to infinity.
+The datum $`H'_q(t) dt` does not depend on $`s`, so the same holds for the translated ends
+$`v(z) = u(\varphi'_q(z + (R, 0)))` at every height $`R`: they solve one cylindrical Floer equation,
+whatever $`R`
+({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add`),
+and their energy over a part of a window of angular width one is the energy of $`u` over its image
+({forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq`),
+hence at most the energy of $`u` over $`S`
+({forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le`).
+Both hold as well when $`u` is only defined on an open set containing the part $`\pm s > a` of the
+end, for $`a \ge T_0`
+({forward (full := TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq_of_isOpen)}`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq_of_isOpen`,
+{forward (full := TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le_of_isOpen)}`SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le_of_isOpen`).
+These are the two inputs of compactness along the ends, where the heights $`R` tend to infinity.
 
-These are used in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold` to obtain the
-orbits at the ends of a pair of pants in a manifold, and, for a constant form, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit` for a symplectic vector space.
+These are used in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold` to
+obtain the orbits at the ends of a pair of pants in a manifold, and, for a constant form, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit` for a symplectic vector
+space.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the asymptotics of the pair-of-pants product.
 -/
 
@@ -96,8 +101,8 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
 
 /-! ### Hamiltonian vector fields in positive end charts -/
 
-/-- At the time `±t` of the end, the Hamiltonian vector field of the positive end Hamiltonian
-`H'_q` is `±` that of `H_q` at the time `t`: `X_{H'_q(±t)} = ±X_{H_q(t)}`. -/
+/-- At the time $`\pm t` of the end, the Hamiltonian vector field of the positive end Hamiltonian
+$`H'_q` is $`\pm` that of $`H_q` at the time {lean}`t`: $`X_{H'_q(\pm t)} = \pm X_{H_q(t)}`. -/
 theorem hamiltonianVectorField_positiveEndHamiltonian_endSign_mul (q : Puncture) (t : ℝ)
     (x : M) :
     ω.hamiltonianVectorField (positiveEndHamiltonian H q (q.endSign * t)) x =
@@ -111,8 +116,8 @@ theorem hamiltonianVectorField_positiveEndHamiltonian_endSign_mul (q : Puncture)
 /-! ### The ends of a Floer pair of pants as Floer half-cylinders -/
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- Beyond `T₀` on the end `q`, the components of `K` in the end coordinates are differentiable
-in the target point when the end Hamiltonian is. -/
+/-- Beyond {lean}`T₀` on the end {lean}`q`, the components of {lean}`K` in the end coordinates are
+differentiable in the target point when the end Hamiltonian is. -/
 private theorem mdifferentiableAt_perturbation_positiveEndChart {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -132,7 +137,7 @@ private theorem mdifferentiableAt_perturbation_positiveEndChart {q : Puncture}
   rw [h]
   exact ((hHd _) y).mul mdifferentiableAt_const
 
-/-- On the positive end beyond `T₀`, the pulled-back perturbation is `H'_q(t) dt`. -/
+/-- On the positive end beyond {lean}`T₀`, the pulled-back perturbation is $`H'_q(t) dt`. -/
 private theorem perturbedMFDeriv_comp_positiveEndChart_eq {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -154,12 +159,13 @@ private theorem perturbedMFDeriv_comp_positiveEndChart_eq {q : Puncture}
   refine ContinuousLinearMap.ext fun v ↦ ?_
   rw [perturbedMFDeriv_apply, perturbedMFDeriv_apply, hs, ht]
 
-/-- **The ends of a Floer pair of pants are exactly Floer half-cylinders.** Let `K` be equal to
-`H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable at
-the image `φ'_q(ζ)` of a point `ζ` with `s ≥ T₀` of the positive end chart. Then `u ∘ φ'_q` solves
-the Floer equation `∂_s v + J (∂_t v - X_{H'_q}(v)) = 0` of a half-cylinder at `ζ`, for the end
-Hamiltonian `H'_q` of the positive end, exactly when `u` solves the Floer equation
-`(du - X_K)^{0,1} = 0` for the almost complex structure `J` at `φ'_q(ζ)`. -/
+/-- *The ends of a Floer pair of pants are exactly Floer half-cylinders.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable at the image $`\varphi'_q(\zeta)` of a point {lean}`ζ` with $`s \ge T_0` of the
+positive end chart. Then $`u \circ \varphi'_q` solves the Floer equation
+$`\partial_s v + J (\partial_t v - X_{H'_q}(v)) = 0` of a half-cylinder at {lean}`ζ`, for the end
+Hamiltonian $`H'_q` of the positive end, exactly when {lean}`u` solves the Floer equation
+$`(du - X_K)^{0,1} = 0` for the almost complex structure {lean}`J` at $`\varphi'_q(\zeta)`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_iff {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -184,12 +190,13 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_iff {q : Punct
     ContinuousLinearMap.toLinearMap_comp]
   exact isComplexLinearMap_comp_iff_of_surjective hφ (surjective_fderiv_positiveEndChart q ζ)
 
-/-- **The ends of a Floer pair of pants solve the Floer equation of a half-cylinder.** Let `K` be
-equal to `H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` solve the
-Floer equation `(du - X_K)^{0,1} = 0` for the almost complex structure `J` at the image `φ'_q(ζ)`
-of a point `ζ` with `s ≥ T₀` of the positive end chart. Then `u ∘ φ'_q` solves the Floer equation
-`∂_s v + J (∂_t v - X_{H'_q}(v)) = 0` of a half-cylinder at `ζ`, for the end Hamiltonian `H'_q` of
-the positive end. -/
+/-- *The ends of a Floer pair of pants solve the Floer equation of a half-cylinder.* Let {lean}`K`
+be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let
+{lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` for the almost complex structure
+{lean}`J` at the image $`\varphi'_q(\zeta)` of a point {lean}`ζ` with $`s \ge T_0` of the positive
+end chart. Then $`u \circ \varphi'_q` solves the Floer equation
+$`\partial_s v + J (\partial_t v - X_{H'_q}(v)) = 0` of a half-cylinder at {lean}`ζ`, for the end
+Hamiltonian $`H'_q` of the positive end. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -206,12 +213,13 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart {q : Puncture}
         (u ∘ positiveEndChart q) ζ).toLinearMap :=
   (isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_iff hKH hH hHd hζ hu).2 hfloer
 
-/-- **The end of a Floer solution with a cylindrical end solves the Floer equation of a
-half-cylinder.** Let `K` be equal to `H_q(t) dt` beyond `T₀` on the end `q` of `S = ℂ ∖ {0, 1}`,
-and let `u` be a `C¹` solution on `S` of the Floer equation of `K` for structures `J` which on the
-end `q` beyond `T₀` are structures `J_q(t)` in the positive end chart `φ'_q`. Then its reading
-`u ∘ φ'_q` solves the Floer equation of the cylindrical datum `H'_q(t) dt`, for the end Hamiltonian
-`H'_q` in the positive end chart, and the structures `J_q(t)` beyond the height `max T₀ 2`. -/
+/-- *The end of a Floer solution with a cylindrical end solves the Floer equation of a
+half-cylinder.* Let {lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q` of
+$`S = \mathbb{C} \setminus \{0, 1\}`, and let {lean}`u` be a $`C^1` solution on $`S` of the Floer
+equation of {lean}`K` for structures {lean}`J` which on the end {lean}`q` beyond {lean}`T₀` are
+structures $`J_q(t)` in the positive end chart $`\varphi'_q`. Then its reading $`u \circ \varphi'_q`
+solves the Floer equation of the cylindrical datum $`H'_q(t) dt`, for the end Hamiltonian $`H'_q` in
+the positive end chart, and the structures $`J_q(t)` beyond the height {lean}`max T₀ 2`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_of_max_le {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -240,12 +248,13 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_of_max_le {q :
       one_ne_zero) (hfl _ hS)
   rwa [hJz] at h
 
-/-- **The reading of a Floer solution with a cylindrical end.** Let `K` be equal to `H_q(t) dt`
-beyond `T₀` on the end `q` of `S = ℂ ∖ {0, 1}`, and let `u` be a `Cⁿ` solution on `S`, with
-`n ≥ 1`, of the Floer equation of `K` for structures `J` which on the end `q` beyond `T₀` are
-structures `J_q(t)` in the positive end chart `φ'_q`. Then its reading `u ∘ φ'_q` is `Cⁿ` on the
-half-cylinder `s > 0`, of period one in `t`, and solves the Floer equation of the cylindrical datum
-`H'_q(t) dt` and the structures `J_q(t)` beyond the height `max T₀ 2`. -/
+/-- *The reading of a Floer solution with a cylindrical end.* Let {lean}`K` be equal to $`H_q(t) dt`
+beyond {lean}`T₀` on the end {lean}`q` of $`S = \mathbb{C} \setminus \{0, 1\}`, and let {lean}`u` be
+a $`C^n` solution on $`S`, with $`n \ge 1`, of the Floer equation of {lean}`K` for structures
+{lean}`J` which on the end {lean}`q` beyond {lean}`T₀` are structures $`J_q(t)` in the positive end
+chart $`\varphi'_q`. Then its reading $`u \circ \varphi'_q` is $`C^n` on the half-cylinder $`s > 0`,
+of period one in $`t`, and solves the Floer equation of the cylindrical datum $`H'_q(t) dt` and the
+structures $`J_q(t)` beyond the height {lean}`max T₀ 2`. -/
 theorem contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -272,11 +281,12 @@ theorem contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart {q
     isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_of_max_le hKH hH hHs hJe
       (hu.of_le hn) hfl⟩
 
-/-- **The energy density of an end of a Floer pair of pants.** Let `K` be equal to `H_q(t) dt`
-beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable at the image
-`φ'_q(ζ)` of a point `ζ` with `s ≥ T₀` of the positive end chart. Then the energy density of
-`u ∘ φ'_q` for the end Hamiltonian `H'_q` at `ζ` is the Jacobian of `φ'_q` at `ζ` times the energy
-density of `u` at `φ'_q(ζ)`. -/
+/-- *The energy density of an end of a Floer pair of pants.* Let {lean}`K` be equal to $`H_q(t) dt`
+beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable at the image $`\varphi'_q(\zeta)` of a point {lean}`ζ` with $`s \ge T_0` of the
+positive end chart. Then the energy density of $`u \circ \varphi'_q` for the end Hamiltonian $`H'_q`
+at {lean}`ζ` is the Jacobian of $`\varphi'_q` at {lean}`ζ` times the energy density of {lean}`u` at
+$`\varphi'_q(\zeta)`. -/
 theorem floerEnergyDensity_comp_positiveEndChart {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -297,12 +307,13 @@ theorem floerEnergyDensity_comp_positiveEndChart {q : Puncture}
     (mdifferentiableAt_perturbation_positiveEndChart hKH hHd hζ 1 _)
     (mdifferentiableAt_perturbation_positiveEndChart hKH hHd hζ Complex.I _)
 
-/-- **The energy of a part of an end of a Floer solution on an open set is the energy of its
-image.** Let `K` be equal to `H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and
-let `u` be differentiable on an open set `U` which contains the part `±s > a` of the end `q`, for
-some `a ≥ T₀`. The energy of `u ∘ φ'_q` for the end Hamiltonian `H'_q` over a measurable subset `s`
-of a band `(a, ∞) × (t₀, t₀ + 1)` of angular width one is the energy of `u` over the image
-`φ'_q(s)`. -/
+/-- *The energy of a part of an end of a Floer solution on an open set is the energy of its image.*
+Let {lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable
+$`H_q`, and let {lean}`u` be differentiable on an open set {lean}`U` which contains the part
+$`\pm s > a` of the end {lean}`q`, for some $`a \ge T_0`. The energy of $`u \circ \varphi'_q` for
+the end Hamiltonian $`H'_q` over a measurable subset {lean}`s` of a band
+$`(a, \infty) \times (t_0, t_0 + 1)` of angular width one is the energy of {lean}`u` over the image
+$`\varphi'_q(s)`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset_of_isOpen (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -332,11 +343,12 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset_of_is
       (hst.trans (prod_mono (subset_univ _) Ioo_subset_Ico_self)))
     (fun ζ _ ↦ (contDiff_positiveEndChart q 1).differentiable one_ne_zero ζ) hdens).symm
 
-/-- **The energy of a part of an end of a Floer solution on an open set.** Let `K` be equal to
-`H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable on
-an open set `U` which contains the part `±s > a` of the end `q`, for some `a ≥ T₀`. The energy of
-`u ∘ φ'_q` for the end Hamiltonian `H'_q` over a measurable subset `s` of a band
-`(a, ∞) × (t₀, t₀ + 1)` of angular width one is at most the energy of `u` over `U`. -/
+/-- *The energy of a part of an end of a Floer solution on an open set.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable on an open set {lean}`U` which contains the part $`\pm s > a` of the end {lean}`q`,
+for some $`a \ge T_0`. The energy of $`u \circ \varphi'_q` for the end Hamiltonian $`H'_q` over a
+measurable subset {lean}`s` of a band $`(a, \infty) \times (t_0, t_0 + 1)` of angular width one is
+at most the energy of {lean}`u` over {lean}`U`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -356,11 +368,12 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_is
   rintro _ ⟨ζ, hζ, rfl⟩
   exact haU ζ (hst hζ).1
 
-/-- **The energy of a part of an end of a Floer pair of pants is the energy of its image.** Let
-`K` be equal to `H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be
-differentiable on `S`. The energy of `u ∘ φ'_q` for the end Hamiltonian `H'_q` over a measurable
-subset `s` of a band `(max T₀ 0, ∞) × (t₀, t₀ + 1)` of angular width one is the energy of `u` over
-the image `φ'_q(s)`. -/
+/-- *The energy of a part of an end of a Floer pair of pants is the energy of its image.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable
+$`H_q`, and let {lean}`u` be differentiable on $`S`. The energy of $`u \circ \varphi'_q` for the end
+Hamiltonian $`H'_q` over a measurable subset {lean}`s` of a band
+$`(\max T_0 0, \infty) \times (t_0, t_0 + 1)` of angular width one is the energy of {lean}`u` over
+the image $`\varphi'_q(s)`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -378,10 +391,11 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_eq_of_subset (q : 
     (fun _ hζ ↦ positiveEndChart_mem_thricePuncturedSphereReal ((le_max_right T₀ 0).trans_lt hζ))
     hs hst
 
-/-- **The energy of a part of an end of a Floer pair of pants.** Let `K` be equal to `H_q(t) dt`
-beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable on `S`. The
-energy of `u ∘ φ'_q` for the end Hamiltonian `H'_q` over a measurable subset `s` of a band
-`(max T₀ 0, ∞) × (t₀, t₀ + 1)` of angular width one is at most the energy of `u` over `S`. -/
+/-- *The energy of a part of an end of a Floer pair of pants.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable on $`S`. The energy of $`u \circ \varphi'_q` for the end Hamiltonian $`H'_q` over a
+measurable subset {lean}`s` of a band $`(\max T_0 0, \infty) \times (t_0, t_0 + 1)` of angular width
+one is at most the energy of {lean}`u` over $`S`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -399,11 +413,11 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset (q : 
     (fun _ hζ ↦ positiveEndChart_mem_thricePuncturedSphereReal ((le_max_right T₀ 0).trans_lt hζ))
     hs hst
 
-/-- **The energy of an end of a Floer solution on an open set.** Let `K` be equal to `H_q(t) dt`
-beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable on an open set
-`U` which contains the part `±s > a` of the end `q`, for some `a ≥ T₀`. The energy of `u ∘ φ'_q`
-for the end Hamiltonian `H'_q` over the half-cylinder `(a, ∞) × [0, 1]` is at most the energy of
-`u` over `U`. -/
+/-- *The energy of an end of a Floer solution on an open set.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable on an open set {lean}`U` which contains the part $`\pm s > a` of the end {lean}`q`,
+for some $`a \ge T_0`. The energy of $`u \circ \varphi'_q` for the end Hamiltonian $`H'_q` over the
+half-cylinder $`(a, \infty) \times [0, 1]` is at most the energy of {lean}`u` over {lean}`U`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_isOpen (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -424,10 +438,11 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_isOpen (q : 
   exact setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen q hKH hH hHd
     hU hu haT haU (measurableSet_Ioi.prod measurableSet_Ioo) (by rw [zero_add])
 
-/-- **The energy of an end of a Floer pair of pants.** Let `K` be equal to `H_q(t) dt` beyond `T₀`
-on the end `q`, for differentiable `H_q`, and let `u` be differentiable on `S`. The energy of
-`u ∘ φ'_q` for the end Hamiltonian `H'_q` over the half-cylinder `(a, ∞) × [0, 1]`, for
-`a ≥ max T₀ 0`, is at most the energy of `u` over `S`. -/
+/-- *The energy of an end of a Floer pair of pants.* Let {lean}`K` be equal to $`H_q(t) dt` beyond
+{lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be differentiable on
+$`S`. The energy of $`u \circ \varphi'_q` for the end Hamiltonian $`H'_q` over the half-cylinder
+$`(a, \infty) \times [0, 1]`, for {lean}`a ≥ max T₀ 0`, is at most the energy of {lean}`u` over
+$`S`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -446,12 +461,14 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_le (q : Puncture)
 
 /-! ### Translated ends -/
 
-/-- **The translated ends of a Floer pair of pants solve one cylindrical Floer equation.** Let `K`
-be equal to `H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, let `R` be a height,
-and let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` for the structure `J` at the image
-`φ'_q(z + (R, 0))` of a point `z` with `T₀ ≤ z.1 + R`. Then the translated end
-`v(w) = u(φ'_q(w + (R, 0)))` solves `∂_s v + J (∂_t v - X_{H'_q(t)}(v)) = 0` at `z`, for the end
-Hamiltonian `H'_q` of the positive end, which does not depend on `R`. -/
+/-- *The translated ends of a Floer pair of pants solve one cylindrical Floer equation.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable
+$`H_q`, let {lean}`R` be a height, and let {lean}`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` for the structure {lean}`J` at the image $`\varphi'_q(z + (R, 0))` of a
+point {lean}`z` with {lean}`T₀ ≤ z.1 + R`. Then the translated end
+$`v(w) = u(\varphi'_q(w + (R, 0)))` solves $`\partial_s v + J (\partial_t v - X_{H'_q(t)}(v)) = 0`
+at {lean}`z`, for the end Hamiltonian $`H'_q` of the positive end, which does not depend on
+{lean}`R`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -475,13 +492,14 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add {q : Punct
   simp only [Prod.snd_add, add_zero, comp_apply] at heq
   rwa [heq]
 
-/-- **The energy of a translated end of a Floer solution on an open set is the energy of its
-image.** Let `K` be equal to `H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and
-let `u` be differentiable on an open set `U` which contains the part `±s > a` of the end `q`, for
-some `a ≥ T₀`. Let `R` be a height and `s` a measurable set whose translate `s + (R, 0)` lies in a
-band `(a, ∞) × (t₀, t₀ + 1)` of angular width one. Then the energy of the translated end
-`z ↦ u(φ'_q(z + (R, 0)))` for the end Hamiltonian `H'_q` over `s` is the energy of `u` over the
-image of `s` under `z ↦ φ'_q(z + (R, 0))`. -/
+/-- *The energy of a translated end of a Floer solution on an open set is the energy of its image.*
+Let {lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable
+$`H_q`, and let {lean}`u` be differentiable on an open set {lean}`U` which contains the part
+$`\pm s > a` of the end {lean}`q`, for some $`a \ge T_0`. Let {lean}`R` be a height and {lean}`s` a
+measurable set whose translate $`s + (R, 0)` lies in a band $`(a, \infty) \times (t_0, t_0 + 1)` of
+angular width one. Then the energy of the translated end $`z \mapsto u(\varphi'_q(z + (R, 0)))` for
+the end Hamiltonian $`H'_q` over {lean}`s` is the energy of {lean}`u` over the image of {lean}`s`
+under $`z \mapsto \varphi'_q(z + (R, 0))`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq_of_isOpen (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -506,12 +524,13 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq_of_isOpen (
     hU hu haT haU ((measurableEmbedding_addRight _).measurableSet_image' hs)
     (by rintro _ ⟨z, hz, rfl⟩; exact hst z hz), image_image]
 
-/-- **The energy of a translated end of a Floer pair of pants is the energy of its image.** Let `K`
-be equal to `H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be
-differentiable on `S`. Let `R` be a height and `s` a measurable set whose translate `s + (R, 0)`
-lies in a band `(max T₀ 0, ∞) × (t₀, t₀ + 1)` of angular width one. Then the energy of the
-translated end `z ↦ u(φ'_q(z + (R, 0)))` for the end Hamiltonian `H'_q` over `s` is the energy of
-`u` over the image of `s` under `z ↦ φ'_q(z + (R, 0))`. -/
+/-- *The energy of a translated end of a Floer pair of pants is the energy of its image.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable
+$`H_q`, and let {lean}`u` be differentiable on $`S`. Let {lean}`R` be a height and {lean}`s` a
+measurable set whose translate $`s + (R, 0)` lies in a band
+$`(\max T_0 0, \infty) \times (t_0, t_0 + 1)` of angular width one. Then the energy of the
+translated end $`z \mapsto u(\varphi'_q(z + (R, 0)))` for the end Hamiltonian $`H'_q` over {lean}`s`
+is the energy of {lean}`u` over the image of {lean}`s` under $`z \mapsto \varphi'_q(z + (R, 0))`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -529,13 +548,13 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_eq (q : Punctu
     (fun _ hζ ↦ positiveEndChart_mem_thricePuncturedSphereReal ((le_max_right T₀ 0).trans_lt hζ))
     R hs hst
 
-/-- **The energy of a translated end of a Floer solution on an open set.** Let `K` be equal to
-`H_q(t) dt` beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable on
-an open set `U` which contains the part `±s > a` of the end `q`, for some `a ≥ T₀`. Let `R` be a
-height and `s` a measurable set whose translate `s + (R, 0)` lies in a band
-`(a, ∞) × (t₀, t₀ + 1)` of angular width one. Then the energy of the translated end
-`z ↦ u(φ'_q(z + (R, 0)))` for the end Hamiltonian `H'_q` over `s` is at most the energy of `u`
-over `U`. -/
+/-- *The energy of a translated end of a Floer solution on an open set.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable on an open set {lean}`U` which contains the part $`\pm s > a` of the end {lean}`q`,
+for some $`a \ge T_0`. Let {lean}`R` be a height and {lean}`s` a measurable set whose translate
+$`s + (R, 0)` lies in a band $`(a, \infty) \times (t_0, t_0 + 1)` of angular width one. Then the
+energy of the translated end $`z \mapsto u(\varphi'_q(z + (R, 0)))` for the end Hamiltonian $`H'_q`
+over {lean}`s` is at most the energy of {lean}`u` over {lean}`U`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le_of_isOpen (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -556,12 +575,12 @@ theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le_of_isOpen (
   rintro _ ⟨z, hz, rfl⟩
   exact haU _ (hst z hz).1
 
-/-- **The energy of a translated end of a Floer pair of pants.** Let `K` be equal to `H_q(t) dt`
-beyond `T₀` on the end `q`, for differentiable `H_q`, and let `u` be differentiable on `S`. Let `R`
-be a height and `s` a measurable set whose translate `s + (R, 0)` lies in a band
-`(max T₀ 0, ∞) × (t₀, t₀ + 1)` of angular width one. Then the energy of the translated end
-`z ↦ u(φ'_q(z + (R, 0)))` for the end Hamiltonian `H'_q` over `s` is at most the energy of `u`
-over `S`. -/
+/-- *The energy of a translated end of a Floer pair of pants.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for differentiable $`H_q`, and let {lean}`u` be
+differentiable on $`S`. Let {lean}`R` be a height and {lean}`s` a measurable set whose translate
+$`s + (R, 0)` lies in a band $`(\max T_0 0, \infty) \times (t_0, t_0 + 1)` of angular width one.
+Then the energy of the translated end $`z \mapsto u(\varphi'_q(z + (R, 0)))` for the end Hamiltonian
+$`H'_q` over {lean}`s` is at most the energy of {lean}`u` over $`S`. -/
 theorem setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)

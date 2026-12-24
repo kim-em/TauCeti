@@ -7,71 +7,78 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.End
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a continuation cylinder into an end of the pair of pants
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by gluing continuation
-cylinders to the ends of the pair of pants `S = ℂ ∖ {0, 1}`. On the end `q` the pair-of-pants
-perturbation with continuation necks `TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` is,
-read in the positive end chart `φ'_q`, the continuation datum `C'_q(s - L_q, t) dt` from the end
-Hamiltonian `G'_q` to `H'_q` translated by the neck position `L_q`
-(`floerConformalJetCoeff_pairOfPantsContinuationPerturbation_comp_transferCoeff_eq_comp`, in the
-namespace `TauCeti.SymplecticForm`).
-As `L_q → ∞` the pair of pants breaks into a pair of pants `u` whose end `q` carries `G_q`, and a
-continuation cylinder `v` from `G'_q` to `H'_q`. This file proves the linear part of gluing them
-back.
+cylinders to the ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. On the end $`q` the
+pair-of-pants perturbation with continuation necks
+{forward_lean}`TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` is, read in the positive end
+chart $`\varphi'_q`, the continuation datum $`C'_q(s - L_q, t) dt` from the end Hamiltonian $`G'_q`
+to $`H'_q` translated by the neck position $`L_q`
+({name (full := TauCeti.SymplecticForm.floerConformalJetCoeff_pairOfPantsContinuationPerturbation_comp_transferCoeff_eq_comp)}`floerConformalJetCoeff_pairOfPantsContinuationPerturbation_comp_transferCoeff_eq_comp`,
+in the namespace {name}`TauCeti.SymplecticForm`). As $`L_q \to \infty` the pair of pants breaks into
+a pair of pants $`u` whose end $`q` carries $`G_q`, and a continuation cylinder $`v` from $`G'_q` to
+$`H'_q`. This file proves the linear part of gluing them back.
 
-Let `u` solve the Floer equation of the datum `K` with inner and outer Hamiltonian `G_q` on the end
-`q` (and continuation necks at the positions `L_r` on the other ends) beyond some height of `q`,
-and let `v` be a continuation cylinder of `C'_q`, with `U = u ∘ φ'_q` and `v` converging to the same
-orbit `x` of `G'_q` as `s → ∞` and `s → -∞`, exponentially in `C¹`. For a gluing parameter `R`, put
-the neck of `q` at `2R`, and let `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`) be the
-pre-glued pair of pants, which is `u` below the height `R - 1` and `v(s - 2R, t)` beyond `R + 1`.
+Let $`u` solve the Floer equation of the datum $`K` with inner and outer Hamiltonian $`G_q` on the
+end $`q` (and continuation necks at the positions $`L_r` on the other ends) beyond some height of
+$`q`, and let $`v` be a continuation cylinder of $`C'_q`, with $`U = u \circ \varphi'_q` and $`v`
+converging to the same orbit $`x` of $`G'_q` as $`s \to \infty` and $`s \to -\infty`, exponentially
+in $`C^1`. For a gluing parameter $`R`, put the neck of $`q` at $`2R`, and let
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`) be the
+pre-glued pair of pants, which is $`u` below the height $`R - 1` and $`v(s - 2R, t)` beyond
+$`R + 1`.
 
-* Below the height `2R` of the end `q` the datum with its neck at `2R` is `K`
-  (`TauCeti.Floer.pairOfPantsContinuationPerturbation_update_of_le`), so the neck of `w_R` lies in
-  the region of the datum of `u`; beyond `R + 1` the map `w_R` and the datum are the translates of
-  the continuation cylinder and its datum. So the coefficient field of the linearized operator
-  along `w_R` is glued from those of `D_u` and of the rotated operator of `D_v`
-  (`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`, in the
-  namespace `TauCeti.SymplecticForm`), an instance of the gluing estimate for data moving with the
-  neck (`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`).
-* If `D_u` and `D_v` have bounded right inverses, then so does the linearized operator `D_{w_R}`
-  of the datum with the neck at `2R`, for every large `R`, with a bound independent of `R`
-  (`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`, in the namespace
-  `TauCeti.SymplecticForm`). The same holds on `W^{1,p}`, `2 ≤ p < ∞`, for the realizations
-  `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric and
-  `D_v : W^{1,p}(ℝ × S¹) → Lᵖ`
-  (`exists_eventually_exists_rightInverse_floerConformalW1pOperator_continuationNecks_preglueEnd`,
-  in the namespace `TauCeti.SymplecticForm`); for `p > 2` these are the right inverses that the
-  Newton iteration of gluing takes as its hypothesis
-  (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing`).
-* If `D_u` and `D_v` are Fredholm, then so is `D_{w_R}` for every large `R`, and
-  `ind D_{w_R} = ind D_u + ind D_v`
-  (`eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd`, in
-  the namespace `TauCeti.SymplecticForm`).
-* If `D_u` and `D_v` have bounded right inverses and finite-dimensional kernels, then for every
-  large `R` the kernel of `D_{w_R}` is finite-dimensional and
-  `dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-  (`eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd`, in the namespace
-  `TauCeti.SymplecticForm`). The kernel itself is glued from those of `D_u` and `D_v` in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Kernel`.
+* Below the height $`2R` of the end $`q` the datum with its neck at $`2R` is $`K`
+  ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_update_of_le`), so the neck of $`w_R`
+  lies in the region of the datum of $`u`; beyond $`R + 1` the map $`w_R` and the datum are the
+  translates of the continuation cylinder and its datum. So the coefficient field of the linearized
+  operator along $`w_R` is glued from those of $`D_u` and of the rotated operator of $`D_v`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`,
+  in the namespace {name}`TauCeti.SymplecticForm`), an instance of the gluing estimate for data
+  moving with the neck
+  ({name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`).
+* If $`D_u` and $`D_v` have bounded right inverses, then so does the linearized operator $`D_{w_R}`
+  of the datum with the neck at $`2R`, for every large $`R`, with a bound independent of $`R`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_continuationNecks_preglueEnd)}`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The same holds on $`W^{1,p}`,
+  $`2 \le p < \infty`, for the realizations $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the
+  cylindrical metric and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_continuationNecks_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_continuationNecks_preglueEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`); for $`p > 2` these are the right inverses that
+  the Newton iteration of gluing takes as its hypothesis
+  ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing`).
+* If $`D_u` and $`D_v` are Fredholm, then so is $`D_{w_R}` for every large $`R`, and
+  $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
+  ({forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* If $`D_u` and $`D_v` have bounded right inverses and finite-dimensional kernels, then for every
+  large $`R` the kernel of $`D_{w_R}` is finite-dimensional and
+  $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+  ({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The kernel itself is glued from those of $`D_u`
+  and $`D_v` in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Kernel`.
 
-Along a fixed map, under its hypotheses (among them `ω`-tame structures, compatible along the
+Along a fixed map, under its hypotheses (among them $`\omega`-tame structures, compatible along the
 map), the index of the datum with continuation necks does not depend on the inner Hamiltonians, the
 neck positions or the structures
-(`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq`, in the namespace
-`TauCeti.SymplecticForm`). This file does not check those hypotheses along `w_R`; the last
-statement is the step of moving the index of a pair of pants from the end Hamiltonian `G_q` to
-`H_q` by the index of a continuation cylinder.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Fredholm")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq`,
+in the namespace {name}`TauCeti.SymplecticForm`). This file does not check those hypotheses along
+$`w_R`; the last statement is the step of moving the index of a pair of pants from the end
+Hamiltonian $`G_q` to $`H_q` by the index of a continuation cylinder.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of the pair of pants and the
   compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -86,12 +93,13 @@ open Floer ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The datum with a continuation neck at `2R`, read in the end chart.** At the point `φ'_q(ζ)`
-of the end `q` with `ζ.1 ≥ 2`, where the structures are `J_q(t)`, the coefficient field on
-conformal jets of the pair-of-pants perturbation with its neck on `q` at `2R`, along a map `f`
-differentiable there, composed with the jet coefficient of the transfer, differs from the rotated
-coefficient field on jets of the translated continuation datum `C'_q(s - 2R, t) dt` along
-`f ∘ φ'_q` by at most `(1 + ‖J‖)² ‖dJ‖` times the Floer operator of that datum. -/
+/-- *The datum with a continuation neck at $`2R`, read in the end chart.* At the point
+$`\varphi'_q(\zeta)` of the end {lean}`q` with {lean}`ζ.1 ≥ 2`, where the structures are $`J_q(t)`,
+the coefficient field on conformal jets of the pair-of-pants perturbation with its neck on {lean}`q`
+at $`2R`, along a map {lean}`f` differentiable there, composed with the jet coefficient of the
+transfer, differs from the rotated coefficient field on jets of the translated continuation datum
+$`C'_q(s - 2R, t) dt` along $`f \circ \varphi'_q` by at most $`(1 + \|J\|)^2 \|dJ\|` times the Floer
+operator of that datum. -/
 private theorem norm_floerConformalJetCoeff_comp_sub_le_of_continuationNecks
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} {q : Puncture} (hG : Periodic (G q) 1)
     (hH : Periodic (H q) 1) (hGs : ∀ t, ContDiff ℝ 2 (G q t)) (hHs : ∀ t, ContDiff ℝ 2 (H q t))
@@ -123,23 +131,25 @@ private theorem norm_floerConformalJetCoeff_comp_sub_le_of_continuationNecks
   simp only [update_self] at h
   exact ω.norm_sub_endModelRotation_comp_floerJetCoeff_le_of_chart hJ h
 
-/-- **The linearized operator along a pair of pants glued to a continuation cylinder is glued.** Let
-`G_q`, `H_q` be jointly `C²` period-one Hamiltonians, `L` neck positions, and `K` the pair-of-pants
-perturbation with continuation necks with no continuation on the end `q`: inner and outer
-Hamiltonian `G_q` there, and the necks `L_r` from `G_r` to `H_r` on the other ends. Let `u`, `C¹` on
-`S`, solve the Floer equation of `K` for structures `J`, which are `J_q(t)` there, beyond the height
-`T₀ ≥ 2` of the end `q`, and let `v` be a `C¹` continuation cylinder of the continuation datum
-`C'_q` from `G'_q` to `H'_q` with the structures `J_q(t)`, of period one in `t`, with bounded
-coefficients. Suppose that `U = u ∘ φ'_q` converges to an orbit `x` of `G'_q` in `C¹` at the
-exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`.
+/-- *The linearized operator along a pair of pants glued to a continuation cylinder is glued.* Let
+$`G_q`, $`H_q` be jointly $`C^2` period-one Hamiltonians, {lean}`L` neck positions, and $`K` the
+pair-of-pants perturbation with continuation necks with no continuation on the end {lean}`q`: inner
+and outer Hamiltonian $`G_q` there, and the necks $`L_r` from $`G_r` to $`H_r` on the other ends.
+Let {lean}`u`, $`C^1` on $`S`, solve the Floer equation of $`K` for structures {lean}`J`, which are
+$`J_q(t)` there, beyond the height $`T_0 \ge 2` of the end {lean}`q`, and let {lean}`v` be a $`C^1`
+continuation cylinder of the continuation datum $`C'_q` from $`G'_q` to $`H'_q` with the structures
+$`J_q(t)`, of period one in $`t`, with bounded coefficients. Suppose that $`U = u \circ \varphi'_q`
+converges to an orbit {lean}`x` of $`G'_q` in $`C^1` at the exponential rate $`\kappa > 0` as
+$`s \to \infty`, and {lean}`v` as $`s \to -\infty`.
 
-Then the coefficient fields of `D_u` and of the rotated operator `N` of `D_v` are essentially
-bounded and converge to the end model of `x` along the end `q` and at `s = -∞`, and there is a
-bound `B` such that, for every `δ > 0` and every large `R`, the coefficient field of the linearized
-operator of the pair-of-pants perturbation with its neck on `q` at `2R` along
-`w_R = preglueEnd q x u v R` is essentially bounded by `B`, within `δ` of that of `D_u` below the
-height `R` of the end `q`, and, read in the end chart, within `δ` of the translate `N(s - 2R, t)`
-beyond it: the hypotheses of the linear gluing theorems at the end `q`. -/
+Then the coefficient fields of $`D_u` and of the rotated operator $`N` of $`D_v` are essentially
+bounded and converge to the end model of {lean}`x` along the end {lean}`q` and at $`s = -\infty`,
+and there is a bound $`B` such that, for every $`\delta > 0` and every large $`R`, the coefficient
+field of the linearized operator of the pair-of-pants perturbation with its neck on {lean}`q` at
+$`2R` along $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` is essentially bounded by $`B`, within
+$`\delta` of that of $`D_u` below the height $`R` of the end {lean}`q`, and, read in the end chart,
+within $`\delta` of the translate $`N(s - 2R, t)` beyond it: the hypotheses of the linear gluing
+theorems at the end {lean}`q`. -/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -283,15 +293,16 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_pr
     have h (y : V) := pairOfPantsContinuationPerturbation_update_of_le (G := G) (H := H) hz.le L y
     exact ⟨funext fun y ↦ congrArg (· 1) (h y), funext fun y ↦ congrArg (· Complex.I) (h y)⟩
 
-/-- **Uniformly bounded right inverses along a pair of pants glued to a continuation cylinder.**
-Under the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`, suppose
-that the linearized operators `D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight, for the datum
-with no continuation on the end `q`, and `D_v : W^{1,2}(ℝ × S¹) → L²` of the continuation datum
-have bounded right inverses. Then there is a constant `C₁` such that for every large gluing
-parameter `R` the linearized operator of the pair-of-pants perturbation with its neck on `q` at
-`2R`, along the pre-glued pair of pants `w_R = preglueEnd q x u v R`, has a right inverse of norm
-at most `C₁`. -/
+/-- *Uniformly bounded right inverses along a pair of pants glued to a continuation cylinder.* Under
+the hypotheses of
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`,
+suppose that the linearized operators $`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight,
+for the datum with no continuation on the end {lean}`q`, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the continuation datum have bounded right
+inverses. Then there is a constant $`C_1` such that for every large gluing parameter $`R` the
+linearized operator of the pair-of-pants perturbation with its neck on {lean}`q` at $`2R`, along the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, has a right inverse of
+norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_continuationNecks_preglueEnd
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -376,17 +387,18 @@ theorem exists_eventually_exists_rightInverse_continuationNecks_preglueEnd
       (Complex.equivRealProdCLM.symm z) y Complex.I) (w := preglueEnd q x u v)
     hglued hQu hQv
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along a pair of pants glued to a continuation
-cylinder.** Let `2 ≤ p < ∞`. Under the hypotheses of
-`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`, with the linearized operators
-`D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric, for the datum with no continuation
-on the end `q`, and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` of the continuation datum having bounded right
-inverses, there is a constant `C₁` such that for every large gluing parameter `R` the linearized
-operator `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the pair-of-pants perturbation with its neck
-on `q` at `2R`, along the pre-glued pair of pants `w_R = preglueEnd q x u v R`, has a right inverse
-of norm at most `C₁`. For `p > 2` these are the right inverses that the Newton iteration of
-`exists_eventually_exists_floerOperator_eq_zero_continuationNecks_preglueEnd` takes as its
-hypothesis. -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along a pair of pants glued to a continuation
+cylinder.* Let $`2 \le p < \infty`. Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`, with the linearized
+operators $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the cylindrical metric, for the datum with
+no continuation on the end {lean}`q`, and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` of the
+continuation datum having bounded right inverses, there is a constant $`C_1` such that for every
+large gluing parameter $`R` the linearized operator $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)`
+of the pair-of-pants perturbation with its neck on {lean}`q` at $`2R`, along the pre-glued pair of
+pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, has a right inverse of norm at most $`C_1`.
+For $`p > 2` these are the right inverses that the Newton iteration of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_continuationNecks_preglueEnd`
+takes as its hypothesis. -/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_continuationNecks_preglueEnd
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -473,15 +485,16 @@ theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_continua
       (Complex.equivRealProdCLM.symm z) y Complex.I) (w := preglueEnd q x u v)
     hglued hQu hQv
 
-/-- **The index of a pair of pants glued to a continuation cylinder is additive.** Under the
+/-- *The index of a pair of pants glued to a continuation cylinder is additive.* Under the
 hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`, suppose
-that the linearized operators `D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight, for the datum
-with no continuation on the end `q`, and `D_v : W^{1,2}(ℝ × S¹) → L²` of the continuation datum
-from `G'_q` to `H'_q` are Fredholm. Then for every large gluing parameter `R` the linearized
-operator `D_{w_R}` of the pair-of-pants perturbation with its neck on `q` at `2R`, along the
-pre-glued pair of pants `w_R = preglueEnd q x u v R`, is Fredholm, and
-`ind D_{w_R} = ind D_u + ind D_v`. -/
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`,
+suppose that the linearized operators $`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight,
+for the datum with no continuation on the end {lean}`q`, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the continuation datum from $`G'_q` to $`H'_q`
+are Fredholm. Then for every large gluing parameter $`R` the linearized operator $`D_{w_R}` of the
+pair-of-pants perturbation with its neck on {lean}`q` at $`2R`, along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))
@@ -578,14 +591,14 @@ theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_continuati
       (Complex.equivRealProdCLM.symm z) y Complex.I) (w := preglueEnd q x u v)
     hglued hDu hDv
 
-/-- **The kernel along a pair of pants glued to a continuation cylinder.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`, suppose moreover that the
-kernels of `D_u`, for the datum with no continuation on the end `q`, and of `D_v`, for the
-continuation datum, are finite-dimensional, as they are along regular pieces. Then for every large
-gluing parameter `R` the kernel of the linearized operator `D_{w_R}` of the pair-of-pants
-perturbation with its neck on `q` at `2R`, along the pre-glued pair of pants
-`w_R = preglueEnd q x u v R`, is finite-dimensional, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The kernel along a pair of pants glued to a continuation cylinder.* Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`, suppose moreover that
+the kernels of $`D_u`, for the datum with no continuation on the end {lean}`q`, and of $`D_v`, for
+the continuation datum, are finite-dimensional, as they are along regular pieces. Then for every
+large gluing parameter $`R` the kernel of the linearized operator $`D_{w_R}` of the pair-of-pants
+perturbation with its neck on {lean}`q` at $`2R`, along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))

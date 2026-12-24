@@ -8,61 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.APriori
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform neck and end bounds near a pair of pants broken at its recentred output end
 
-Along the input-exchange family of the pair-of-pants product, and on the capped surface `ℂ ∖ {1}`
-of the left unit, the output end of the member `c ∈ [0, 1]` is the output end of the pair of pants
-`S = ℂ ∖ {0, 1}` recentred at `c`, read in the chart `ψ_c(ζ) = φ'_∞(ζ) + (c, 0)`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`. A Floer cylinder `v` breaking off there at a nondegenerate orbit `x`, with
-far orbit `x₊`, is pre-glued to a map `u` by `w_R = TauCeti.Floer.preglueAffineEnd c 1 ∞ x u v R`,
-which is `u` up to the height `R - 1` of the recentred output end and the translate `v(s - 2R, t)`
-beyond `R + 1`. To place a sequence of maps `w_k` converging to the broken configuration `(u, v)`
-near these pre-glued maps, one needs uniform exponential bounds on the neck of `w_k` along the
-recentred output end and on its input ends. This file proves these bounds, for maps on `S` whose
-readings `ζ ↦ w_k(ψ_c(ζ))` along the recentred output end and `w_k ∘ φ'_r` along the input ends
-solve the Floer equation `∂_s w + J_t(w) (∂_t w - X_{H_t}(w)) = 0` of the end data beyond a height
-`R₁`, with values there in a compact set `K` on which the structures are tame, in a symplectic
-inner product space `(V, ω)`.
+Along the input-exchange family of the pair-of-pants product, and on the capped surface
+$`\mathbb{C} \setminus \{1\}` of the left unit, the output end of the member $`c \in [0, 1]` is the
+output end of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` recentred at $`c`, read in the
+chart $`\psi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. A Floer cylinder $`v` breaking off there at a
+nondegenerate orbit $`x`, with far orbit $`x_+`, is pre-glued to a map $`u` by
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`, which is $`u` up to the height
+$`R - 1` of the recentred output end and the translate $`v(s - 2R, t)` beyond $`R + 1`. To place a
+sequence of maps $`w_k` converging to the broken configuration $`(u, v)` near these pre-glued maps,
+one needs uniform exponential bounds on the neck of $`w_k` along the recentred output end and on its
+input ends. This file proves these bounds, for maps on $`S` whose readings
+$`\zeta \mapsto w_k(\psi_c(\zeta))` along the recentred output end and $`w_k \circ \varphi'_r` along
+the input ends solve the Floer equation $`\partial_s w + J_t(w) (\partial_t w - X_{H_t}(w)) = 0` of
+the end data beyond a height $`R_1`, with values there in a compact set $`K` on which the structures
+are tame, in a symplectic inner product space $`(V, \omega)`.
 
-The hypotheses say that the neck and the ends are thin: for every `δ > 0` and every large `T`, for
-all large `k`, the reading is `δ`-close to an orbit and has energy at most `δ`
+The hypotheses say that the neck and the ends are thin: for every $`\delta > 0` and every large
+$`T`, for all large $`k`, the reading is $`\delta`-close to an orbit and has energy at most
+$`\delta`
 
-* on the neck `[T, 2 R_k - T] × [0, 1]` of the recentred output end, near `x`;
-* on every window `[2 R_k + T, b] × [0, 1]` of that end beyond the neck, near `x₊`;
-* on every window `[T, b] × [0, 1]` of an end `r` in a set `E` of ends that do not break, near its
-  orbit `y_r`.
+* on the neck $`[T, 2 R_k - T] \times [0, 1]` of the recentred output end, near $`x`;
+* on every window $`[2 R_k + T, b] \times [0, 1]` of that end beyond the neck, near $`x_+`;
+* on every window $`[T, b] \times [0, 1]` of an end $`r` in a set $`E` of ends that do not break,
+  near its orbit $`y_r`.
 
-Then, with constants `C`, `κ > 0` and `ρ ≥ 0` independent of `k`, for all large `k` the distance to
-the stationary cylinder over the orbit is at most `C e^{-κ (R_k - |s - R_k|)}` on the neck
-`|s - R_k| ≤ R_k - ρ`, `C e^{-κ (s - 2 R_k)}` for `s ≥ 2 R_k + ρ` beyond it, and `C e^{-κ s}` for
-`s ≥ ρ` on the ends of `E` (in the namespace `TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
+Then, with constants $`C`, $`\kappa > 0` and $`\rho \ge 0` independent of $`k`, for all large $`k`
+the distance to the stationary cylinder over the orbit is at most $`C e^{-\kappa (R_k - |s - R_k|)}`
+on the neck $`|s - R_k| \le R_k - \rho`, $`C e^{-\kappa (s - 2 R_k)}` for $`s \ge 2 R_k + \rho`
+beyond it, and $`C e^{-\kappa s}` for $`s \ge \rho` on the ends of $`E` (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin)}`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
 with the neck and the far bounds alone in
-`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_neck`).
-For the input-exchange family `E` consists of the two input ends. On the capped surface, whose
-end at `0` is filled in, `E = {1}`, and its maps, `C³` on `ℂ ∖ {1}`, are in particular `C³` on `S`.
+{forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_neck)}`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_neck`).
+For the input-exchange family $`E` consists of the two input ends. On the capped surface, whose end
+at $`0` is filled in, $`E = \{1\}`, and its maps, $`C^3` on $`\mathbb{C} \setminus \{1\}`, are in
+particular $`C^3` on $`S`.
 
 The bounds along the recentred output end are the bounds along a cylindrical end of
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.APriori` (in the same namespace,
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_halfCylinder_neck`), applied
-to the readings `w_k ∘ ψ_c`. For `|c| ≤ 1` these are `C³` on the half-plane `s > 0`, which `ψ_c`
-maps into `S` (`TauCeti.Floer.positiveEndChart_inf_add_mem_thricePuncturedSphereReal`), and of
-period one in `t`. The bounds on the ends of `E` are those of the pair of pants, in the same
-namespace,
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_ends`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.APriori` (in the same namespace,
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_halfCylinder_neck)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_halfCylinder_neck`),
+applied to the readings $`w_k \circ \psi_c`. For $`|c| \le 1` these are $`C^3` on the half-plane
+$`s > 0`, which $`\psi_c` maps into $`S`
+({name}`TauCeti.Floer.positiveEndChart_inf_add_mem_thricePuncturedSphereReal`), and of period one in
+$`t`. The bounds on the ends of $`E` are those of the pair of pants, in the same namespace,
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_ends)}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_ends`.
 
 That the neck and the ends of a sequence of maps converging to a pair of pants broken at its
 recentred output end are thin is proved in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.ThinNeck`, by the energy
-accounting and the isolation of the orbits along the sequence.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.ThinNeck`, by the
+energy accounting and the isolation of the orbits along the sequence.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the surjectivity of the gluing map.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
 -/
@@ -80,10 +88,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {W : Set (ℝ × V)} {K : Set V}
 
 omit [FiniteDimensional ℝ V] in
-/-- The readings `ζ ↦ w_k(φ'_∞(ζ) + (c, 0))` along the output end recentred at `c`, `|c| ≤ 1`, of
-maps on the pair of pants are `C³` beyond the height `max R₁ 0` and of period one in time, the
-hypotheses of the half-cylinder bounds
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_halfCylinder_neck`. -/
+/-- The readings $`\zeta \mapsto w_k(\varphi'_{\infty}(\zeta) + (c, 0))` along the output end
+recentred at {lean}`c`, $`|c| \le 1`, of maps on the pair of pants are $`C^3` beyond the height
+{lean}`max R₁ 0` and of period one in time, the hypotheses of the half-cylinder bounds
+{name}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_halfCylinder_neck`. -/
 private theorem contDiffOn_positiveEndChart_inf_add_and_periodic {ι : Type*} {c : ℝ}
     (hc : |c| ≤ 1) {w : ι → ℝ × ℝ → V} (hw : ∀ k, ContDiffOn ℝ 3 (w k) thricePuncturedSphereReal)
     (R₁ : ℝ) :
@@ -95,24 +103,28 @@ private theorem contDiffOn_positiveEndChart_inf_add_and_periodic {ι : Type*} {c
       ((le_max_right R₁ 0).trans_lt hζ),
     fun k s _ t ↦ by simp only [positiveEndChart_add_one]⟩
 
-/-- **Uniform bounds on the neck and beyond it at the recentred output end.** Let `H` be a `C³`
-Hamiltonian of period one in time and `J_t(y)` a family of almost complex structures of period one,
-`C²` on an open set `W ⊇ ℝ × K` and tamed by `ω` on a compact set `K`, and let `x` and `x₊` be
-orbits of `H` with `x(1) = x(0)` and `x₊(1) = x₊(0)` whose linearized return maps have no fixed
-vector. Let `|c| ≤ 1`, and let `w_k` be `C³` maps on `S = ℂ ∖ {0, 1}` whose readings
-`ζ ↦ w_k(φ'_∞(ζ) + (c, 0))` along the output end recentred at `c` take values in `K` and solve the
-Floer equation of `(J, H)` beyond the height `R₁`. Let `R_k ≥ 0` be gluing parameters such that for
-every `δ > 0` and every large `T`, for all large `k`:
+/-- *Uniform bounds on the neck and beyond it at the recentred output end.* Let {lean}`H` be a
+$`C^3` Hamiltonian of period one in time and $`J_t(y)` a family of almost complex structures of
+period one, $`C^2` on an open set $`W \supseteq \mathbb{R} \times K` and tamed by {lean}`ω` on a
+compact set {lean}`K`, and let {lean}`x` and $`x_+` be orbits of {lean}`H` with $`x(1) = x(0)` and
+$`x_+(1) = x_+(0)` whose linearized return maps have no fixed vector. Let $`|c| \le 1`, and let
+$`w_k` be $`C^3` maps on $`S = \mathbb{C} \setminus \{0, 1\}` whose readings
+$`\zeta \mapsto w_k(\varphi'_{\infty}(\zeta) + (c, 0))` along the output end recentred at {lean}`c`
+take values in {lean}`K` and solve the Floer equation of $`(J, H)` beyond the height {lean}`R₁`. Let
+$`R_k \ge 0` be gluing parameters such that for every $`\delta > 0` and every large $`T`, for all
+large $`k`:
 
-* on the neck `[T, 2 R_k - T] × [0, 1]`, the reading is `δ`-close to `x` and has energy at most
-  `δ`;
-* on every window `[2 R_k + T, b] × [0, 1]` beyond the neck, the reading is `δ`-close to `x₊` and
-  has energy at most `δ`.
+* on the neck $`[T, 2 R_k - T] \times [0, 1]`, the reading is $`\delta`-close to {lean}`x` and has
+  energy at most $`\delta`;
+* on every window $`[2 R_k + T, b] \times [0, 1]` beyond the neck, the reading is $`\delta`-close to
+  $`x_+` and has energy at most $`\delta`.
 
-Then there are `C`, `κ > 0` and `ρ ≥ 0` such that, for all large `k` and `t ∈ [0, 1]`, the
-distance `‖w_k(φ'_∞(s, t) + (c, 0)) - y(t)‖ + ‖d(w_k ∘ ψ_c)(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the
-stationary cylinder over the orbit `y` is at most `C e^{-κ (R_k - |s - R_k|)}` for `y = x` and
-`|s - R_k| ≤ R_k - ρ`, and at most `C e^{-κ (s - 2 R_k)}` for `y = x₊` and `s ≥ 2 R_k + ρ`. -/
+Then there are $`C`, $`\kappa > 0` and $`\rho \ge 0` such that, for all large $`k` and
+$`t \in [0, 1]`, the distance
+$`\|w_k(\varphi'_{\infty}(s, t) + (c, 0)) - y(t)\| + \|d(w_k \circ \psi_c)(s, t) - dt \otimes X_{H_t}(y(t))\|`
+to the stationary cylinder over the orbit $`y` is at most $`C e^{-\kappa (R_k - |s - R_k|)}` for
+$`y = x` and $`|s - R_k| \le R_k - \rho`, and at most $`C e^{-\kappa (s - 2 R_k)}` for $`y = x_+`
+and $`s \ge 2 R_k + \rho`. -/
 theorem
     exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_neck
     {ι : Type*} {l : Filter ι} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
@@ -161,26 +173,28 @@ theorem
     (fun k ζ hζ ↦ hwK k ζ ((le_max_left _ _).trans hζ.le))
     (fun k ζ hζ ↦ hwF k ζ ((le_max_left _ _).trans hζ.le)) hneck hendp
 
-/-- **Uniform bounds on the neck and the ends near a pair of pants broken at its recentred output
-end.** Let `H_r`, `J_r`, `K` be as in
-`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_neck`
-for `r = ∞` and for every end `r` of a set `E` of ends of `S = ℂ ∖ {0, 1}`. Let `x` and `x₊` be
-orbits of `H_∞` and, for every `r ∈ E`, `y_r` an orbit of `H_r`, all with `y(1) = y(0)` and
-linearized return maps without fixed vectors. Let `|c| ≤ 1`, and let `w_k` be `C³` maps on `S`
-whose readings `ζ ↦ w_k(φ'_∞(ζ) + (c, 0))` along the output end recentred at `c`, and
-`w_k ∘ φ'_r` along the ends `r ∈ E`, take values in `K` and solve the Floer equations of
-`(J_∞, H_∞)` and of `(J_r, H_r)` beyond the height `R₁`. Let `R_k ≥ 0` be gluing parameters such
-that the neck `[T, 2 R_k - T]` of the recentred output end is thin near `x`, that end beyond
-`2 R_k + T` is thin near `x₊`, and the end of every `r ∈ E` beyond `T` is thin near `y_r`. Then one
-choice of `C`, `κ > 0` and `ρ ≥ 0` gives, for all large `k` and `t ∈ [0, 1]`, the bounds
-`C e^{-κ (R_k - |s - R_k|)}` to the stationary cylinder over `x` on the neck
-`|s - R_k| ≤ R_k - ρ` of the recentred output end, `C e^{-κ (s - 2 R_k)}` to that over `x₊` for
-`s ≥ 2 R_k + ρ` on that end, and `C e^{-κ s}` to that over `y_r` for `s ≥ ρ` on every end
-`r ∈ E`.
+/-- *Uniform bounds on the neck and the ends near a pair of pants broken at its recentred output
+end.* Let $`H_r`, $`J_r`, {lean}`K` be as in
+{name}`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_neck`
+for $`r = \infty` and for every end $`r` of a set {lean}`E` of ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`. Let {lean}`x` and $`x_+` be orbits of $`H_{\infty}` and, for
+every $`r \in E`, $`y_r` an orbit of $`H_r`, all with $`y(1) = y(0)` and linearized return maps
+without fixed vectors. Let $`|c| \le 1`, and let $`w_k` be $`C^3` maps on $`S` whose readings
+$`\zeta \mapsto w_k(\varphi'_{\infty}(\zeta) + (c, 0))` along the output end recentred at {lean}`c`,
+and $`w_k \circ \varphi'_r` along the ends $`r \in E`, take values in {lean}`K` and solve the Floer
+equations of $`(J_{\infty}, H_{\infty})` and of $`(J_r, H_r)` beyond the height {lean}`R₁`. Let
+$`R_k \ge 0` be gluing parameters such that the neck $`[T, 2 R_k - T]` of the recentred output end
+is thin near {lean}`x`, that end beyond $`2 R_k + T` is thin near $`x_+`, and the end of every
+$`r \in E` beyond $`T` is thin near $`y_r`. Then one choice of $`C`, $`\kappa > 0` and $`\rho \ge 0`
+gives, for all large $`k` and $`t \in [0, 1]`, the bounds $`C e^{-\kappa (R_k - |s - R_k|)}` to the
+stationary cylinder over {lean}`x` on the neck $`|s - R_k| \le R_k - \rho` of the recentred output
+end, $`C e^{-\kappa (s - 2 R_k)}` to that over $`x_+` for $`s \ge 2 R_k + \rho` on that end, and
+$`C e^{-\kappa s}` to that over $`y_r` for $`s \ge \rho` on every end $`r \in E`.
 
-Nothing is assumed on the ends outside `E`. For the input-exchange family `E` consists of the two
-input ends; on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), whose end at `0` is
-filled in, `E = {1}`. -/
+Nothing is assumed on the ends outside {lean}`E`. For the input-exchange family {lean}`E` consists
+of the two input ends; on the capped surface $`\mathbb{C} \setminus \{1\}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Domain")}`TauCeti.Floer.cappedDomain`),
+whose end at $`0` is filled in, $`E = \{1\}`. -/
 theorem
     exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin
     {ι : Type*} {l : Filter ι} {H : Puncture → ℝ → V → ℝ}

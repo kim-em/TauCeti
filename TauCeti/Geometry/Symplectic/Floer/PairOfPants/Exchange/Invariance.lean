@@ -11,102 +11,112 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Analysis.Fredholm.SemiFredholm
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the operator with a recentred output end does not depend on the core data or map
 
-The input-exchange family `K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair
-of pants `S = ℂ ∖ {0, 1}` is the pair-of-pants datum far out on the two input ends, and on the
-output end it is the pair-of-pants datum translated by `c`: it is `H_∞(t) dt` in the end chart
-`c + φ'_∞` recentred at `c`. Let `u` be a `C¹` map on `S` into a finite-dimensional symplectic inner
-product space `(V, ω)`, and let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be two sets of Floer data on
-`S` with the same such end data beyond some height of every end: in the positive end charts `φ'_q`
-of the input ends and in the recentred chart `c + φ'_∞` of the output end, both are a `C¹` family
-`J_q(t)` of almost complex structures, compatible along the limit orbits `x_q`, together with the
-pair-of-pants perturbation of the same period-one Hamiltonians `H_q` (translated by `c` on the
-output end). Suppose that `u` solves the Floer equation of the first data there and converges, in
-these end charts, to nondegenerate one-periodic orbits `x_q`. Over the compact core of `S` the two
-sets of data are arbitrary: `ω`-tame almost complex structures, compatible with `ω` along the graph
-of `u`, and `C¹` (with `C²` Hamiltonians) along it.
+The input-exchange family $`K_c`, given by {name}`TauCeti.Floer.exchangePerturbation` applied to
+$`H` and $`c`, $`0 \le c \le 1`, on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` is the
+pair-of-pants datum far out on the two input ends, and on the output end it is the pair-of-pants
+datum translated by $`c`: it is $`H_{\infty}(t) dt` in the end chart $`c + \varphi'_{\infty}`
+recentred at $`c`. Let $`u` be a $`C^1` map on $`S` into a finite-dimensional symplectic inner
+product space $`(V, \omega)`, and let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be two sets of Floer
+data on $`S` with the same such end data beyond some height of every end: in the positive end charts
+$`\varphi'_q` of the input ends and in the recentred chart $`c + \varphi'_{\infty}` of the output
+end, both are a $`C^1` family $`J_q(t)` of almost complex structures, compatible along the limit
+orbits $`x_q`, together with the pair-of-pants perturbation of the same period-one Hamiltonians
+$`H_q` (translated by $`c` on the output end). Suppose that $`u` solves the Floer equation of the
+first data there and converges, in these end charts, to nondegenerate one-periodic orbits $`x_q`.
+Over the compact core of $`S` the two sets of data are arbitrary: $`\omega`-tame almost complex
+structures, compatible with $`\omega` along the graph of $`u`, and $`C^1` (with $`C^2` Hamiltonians)
+along it.
 
-This file proves that the realizations `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer
-operators of the two sets of data (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the
-cylindrical weight) are Fredholm together
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_data`), and then
-have the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_data`). So the index
-of the linearized operator along a member of the input-exchange family only depends on the data on
-the ends, and it may be computed for any convenient choice of the data over the core. For a complex
-inner product space whose symplectic form is `Im ⟪·, ·⟫`, under the stronger regularity hypotheses
-of `TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_recentered` (`C³`
-Hamiltonians, periodic orbits `x_q`, and `J_q` of class `C²` in `t` along `x_q`), these operators
-are Fredholm.
+This file proves that the realizations $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized
+Floer operators of the two sets of data
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight) are
+Fredholm together
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_data`),
+and then have the same index
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_data`). So
+the index of the linearized operator along a member of the input-exchange family only depends on the
+data on the ends, and it may be computed for any convenient choice of the data over the core. For a
+complex inner product space whose symplectic form is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, under the stronger regularity hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_recentered`
+($`C^3` Hamiltonians, periodic orbits $`x_q`, and $`J_q` of class $`C^2` in $`t` along $`x_q`),
+these operators are Fredholm.
 
-The same holds for the map over the core. Let `u'` be a map equal to `u` beyond some height of the
-input ends and of the recentred output end, with `u' - u` of class `C³` on `S`, along which the
-data are regular and `J` is compatible with `ω`; it need not solve the Floer equation over the
-core. Then `D_{u'}` is Fredholm exactly when `D_u` is
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_map`), and
-then with the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_map`). So the
-Fredholm property and the index along a member of the input-exchange family only depend on the
-data and the map on the ends.
+The same holds for the map over the core. Let $`u'` be a map equal to $`u` beyond some height of the
+input ends and of the recentred output end, with $`u' - u` of class $`C^3` on $`S`, along which the
+data are regular and $`J` is compatible with $`\omega`; it need not solve the Floer equation over
+the core. Then $`D_{u'}` is Fredholm exactly when $`D_u` is
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_map`),
+and then with the same index
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_map`). So the
+Fredholm property and the index along a member of the input-exchange family only depend on the data
+and the map on the ends.
 
-For `c = 0` these are the invariance of the pair-of-pants operator under the data and the map over
-the core (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`,
-`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_map`), which are
-derived from them. The two sets of data are joined by the path of data `(J_μ, K_{s,μ}, K_{t,μ})`,
-`0 ≤ μ ≤ 1`, whose almost complex structures run along the path of Cayley coordinates relative to a
-fixed compatible structure (`TauCeti.Floer.pathAlmostComplex`) and whose Hamiltonians run along the
-segment (`TauCeti.Floer.pathHamiltonian`). Where the two sets of data agree, in particular far out
-on the ends, so does every member of the path, so every member has the same end data, and its
-operator has finite-dimensional kernel and closed range
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_recentered`,
-`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_recentered`). A point of
-`S` outside the truncation `S_{T+1}` lies beyond the height `T` of an input end or of the recentred
-output end
-(`exists_lt_fst_positiveEndCoord_or_eq_positiveEndChart_inf_add_of_notMem_truncation`),
-so the members agree outside a compact truncation, and their operators depend continuously on `μ`
-(`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family`). Along a continuous
-path of operators with finite-dimensional kernel and closed range the Fredholm property and the
-index are constant (`ContinuousOn.isFredholm_of_isPreconnected`,
-`ContinuousOn.index_eq_of_isPreconnected`).
+For $`c = 0` these are the invariance of the pair-of-pants operator under the data and the map over
+the core
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_map`),
+which are derived from them. The two sets of data are joined by the path of data
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})`, $`0 \le \mu \le 1`, whose almost complex structures run along
+the path of Cayley coordinates relative to a fixed compatible structure
+({name}`TauCeti.Floer.pathAlmostComplex`) and whose Hamiltonians run along the segment
+({name}`TauCeti.Floer.pathHamiltonian`). Where the two sets of data agree, in particular far out on
+the ends, so does every member of the path, so every member has the same end data, and its operator
+has finite-dimensional kernel and closed range
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_recentered`,
+{name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_recentered`). A point
+of $`S` outside the truncation $`S_{T+1}` lies beyond the height $`T` of an input end or of the
+recentred output end
+({name (full := TauCeti.Floer.exists_lt_fst_positiveEndCoord_or_eq_positiveEndChart_inf_add_of_notMem_truncation)}`exists_lt_fst_positiveEndCoord_or_eq_positiveEndChart_inf_add_of_notMem_truncation`),
+so the members agree outside a compact truncation, and their operators depend continuously on $`\mu`
+({name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family`). Along a
+continuous path of operators with finite-dimensional kernel and closed range the Fredholm property
+and the index are constant ({name}`ContinuousOn.isFredholm_of_isPreconnected`,
+{name}`ContinuousOn.index_eq_of_isPreconnected`).
 
 The two steps of this argument hold more generally. The continuity holds along every family of data
-with fixed end data, parametrized by a subset of a normed space, that is jointly `C¹` (with `C²`
-Hamiltonians) along the graph of `u`, where `u` solves the Floer equation of every member on the
+with fixed end data, parametrized by a subset of a normed space, that is jointly $`C^1` (with $`C^2`
+Hamiltonians) along the graph of $`u`, where $`u` solves the Floer equation of every member on the
 ends and its loops converge uniformly along them, with slice defects tending to zero
-(`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_of_recentered_family`). Far out
-on the ends every member of the path of data between two sets of data read along any map
-`ι : ℝ × ℝ → Z` is the end data
-(`TauCeti.SymplecticForm.pathAlmostComplex_pathHamiltonian_eq_recentered_endData`). For `c = 0`
-these are the corresponding steps for the pair-of-pants data: a pair-of-pants hypothesis beyond the
-height `R` of every end gives the matching hypotheses at `c = 0` beyond the height `max R 1`
-(`TauCeti.Floer.forall_positiveEndChart_eq_recentered_zero`,
-`TauCeti.Floer.forall_eq_and_eq_recentered_zero`,
-`TauCeti.Floer.forall_positiveEndCoord_recentered_zero`,
-`TauCeti.Floer.tendstoUniformlyOn_positiveEndChart_recentered_zero`,
-`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_recentered_zero`).
+({forward}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_of_recentered_family`).
+Far out on the ends every member of the path of data between two sets of data read along any map
+$`\iota : \mathbb{R} \times \mathbb{R} \to Z` is the end data
+({forward}`TauCeti.SymplecticForm.pathAlmostComplex_pathHamiltonian_eq_recentered_endData`). For
+$`c = 0` these are the corresponding steps for the pair-of-pants data: a pair-of-pants hypothesis
+beyond the height $`R` of every end gives the matching hypotheses at $`c = 0` beyond the height
+{forward_lean}`max R 1` ({forward}`TauCeti.Floer.forall_positiveEndChart_eq_recentered_zero`,
+{forward}`TauCeti.Floer.forall_eq_and_eq_recentered_zero`,
+{forward}`TauCeti.Floer.forall_positiveEndCoord_recentered_zero`,
+{forward}`TauCeti.Floer.tendstoUniformlyOn_positiveEndChart_recentered_zero`,
+{forward}`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_recentered_zero`).
 
-Moving the map is moving the data. With `d = u' - u`, the operator along `u'` is the operator along
-`u` of the data `J(z, y + d(z))`, `K_s(z, y + d(z))` and `K_t(z, y + d(z)) - ω(∂t d(z), y)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right`):
-the target point is moved by `d(z)`, and the linear correction of `K_t`, whose Hamiltonian vector
-field is `-∂t d(z)`, keeps the slice defect `∂t u - X_{K_t}(u)` of the moved map. These data are as
-regular along `u` as the original data along `u'`, the correction being `C²` because `d` is `C³`
-(`TauCeti.SymplecticForm.contDiffAt_apply_clm_apply`). Where `d` vanishes beyond some height of an
-input end or of the recentred output end, so does its derivative
-(`TauCeti.Floer.eq_zero_and_fderiv_eq_zero_of_lt_fst_positiveEndCoord`,
-`TauCeti.Floer.eq_zero_and_fderiv_eq_zero_of_lt_fst_positiveEndCoord_inf_add`), and there the
+Moving the map is moving the data. With $`d = u' - u`, the operator along $`u'` is the operator
+along $`u` of the data $`J(z, y + d(z))`, $`K_s(z, y + d(z))` and
+$`K_t(z, y + d(z)) - \omega(\partial t d(z), y)`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right`):
+the target point is moved by $`d(z)`, and the linear correction of $`K_t`, whose Hamiltonian vector
+field is $`-\partial t d(z)`, keeps the slice defect $`\partial t u - X_{K_t}(u)` of the moved map.
+These data are as regular along $`u` as the original data along $`u'`, the correction being $`C^2`
+because $`d` is $`C^3` ({name}`TauCeti.SymplecticForm.contDiffAt_apply_clm_apply`). Where $`d`
+vanishes beyond some height of an input end or of the recentred output end, so does its derivative
+({name}`TauCeti.Floer.eq_zero_and_fderiv_eq_zero_of_lt_fst_positiveEndCoord`,
+{name}`TauCeti.Floer.eq_zero_and_fderiv_eq_zero_of_lt_fst_positiveEndCoord_inf_add`), and there the
 moved data are the original ones; so the invariance under the data gives the invariance under the
 map.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)`, which depends
-  only on the asymptotic operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)`,
+  which depends only on the asymptotic operators.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its graded
   commutativity.
 -/
@@ -119,17 +129,17 @@ open Set Function Filter MeasureTheory TauCeti.ThricePuncturedSphere
   TauCeti.ThricePuncturedSphere.Puncture
 open scoped ENNReal NNReal Manifold
 
-/-! ### Pair-of-pants end hypotheses are recentred end hypotheses at `c = 0`
+/-! ### Pair-of-pants end hypotheses are recentred end hypotheses at $`c = 0`
 
-A hypothesis on all three ends beyond the height `R` gives the matching hypotheses of the
-input-exchange family at `c = 0` beyond the positive height `max R 1`: on the input ends, and on
-the output end read in the end chart `φ'_∞ + (0, 0)`. -/
+A hypothesis on all three ends beyond the height $`R` gives the matching hypotheses of the
+input-exchange family at $`c = 0` beyond the positive height {forward_lean}`max R 1`: on the input
+ends, and on the output end read in the end chart $`\varphi'_{\infty} + (0, 0)`. -/
 
 namespace TauCeti.Floer
 
-/-- A function on the plane equal to end data `g_q(t)` beyond the height `R` of every positive end
-chart `φ'_q` is equal to them beyond the height `max R 1` on the input ends and on the output end
-read in the end chart `φ'_∞ + (0, 0)` recentred at `0`. -/
+/-- A function on the plane equal to end data $`g_q(t)` beyond the height {lean}`R` of every
+positive end chart $`\varphi'_q` is equal to them beyond the height {lean}`max R 1` on the input
+ends and on the output end read in the end chart $`\varphi'_{\infty} + (0, 0)` recentred at $`0`. -/
 theorem forall_positiveEndChart_eq_recentered_zero {β : Type*} {f : ℝ × ℝ → β}
     {g : Puncture → ℝ → β} {R : ℝ}
     (h : ∀ q (ζ : ℝ × ℝ), R ≤ ζ.1 → f (positiveEndChart q ζ) = g q ζ.2) :
@@ -138,9 +148,9 @@ theorem forall_positiveEndChart_eq_recentered_zero {β : Type*} {f : ℝ × ℝ 
   ⟨fun q _ ζ hζ ↦ h q ζ (le_of_max_le_left hζ), fun ζ hζ ↦ by
     simpa only [Prod.mk_zero_zero, add_zero] using h inf ζ (le_of_max_le_left hζ)⟩
 
-/-- A property of the points of `S` beyond the height `R` of every end holds beyond the height
-`max R 1` on the input ends and, on the output end, at every point `z + (0, 0)` with `z` beyond the
-height `max R 1`; such a point `z` lies in `S`. -/
+/-- A property of the points of $`S` beyond the height {lean}`R` of every end holds beyond the
+height {lean}`max R 1` on the input ends and, on the output end, at every point $`z + (0, 0)` with
+$`z` beyond the height {lean}`max R 1`; such a point $`z` lies in $`S`. -/
 theorem forall_positiveEndCoord_recentered_zero {P : ℝ × ℝ → Prop} {R : ℝ}
     (h : ∀ q, ∀ z ∈ thricePuncturedSphereReal, R ≤ (positiveEndCoord q z).1 → P z) :
     (∀ q, q ≠ inf → ∀ z ∈ thricePuncturedSphereReal, max R 1 ≤ (positiveEndCoord q z).1 → P z) ∧
@@ -151,9 +161,10 @@ theorem forall_positiveEndCoord_recentered_zero {P : ℝ × ℝ → Prop} {R : �
         (one_pos.trans_le (le_of_max_le_right hzR)))
       (le_of_max_le_left hzR)⟩
 
-/-- Two functions on the plane equal to the functions `Φ_s`, `Φ_t` at the points of `S` beyond the
-height `R` of every end are equal to them beyond the height `max R 1` on the input ends and, on the
-output end, at `z + (0, 0)` equal to them at every `z` beyond the height `max R 1`. -/
+/-- Two functions on the plane equal to the functions $`\Phi_s`, $`\Phi_t` at the points of $`S`
+beyond the height {lean}`R` of every end are equal to them beyond the height {lean}`max R 1` on the
+input ends and, on the output end, at $`z + (0, 0)` equal to them at every $`z` beyond the height
+{lean}`max R 1`. -/
 theorem forall_eq_and_eq_recentered_zero {β : Type*} {Ks Kt Φs Φt : ℝ × ℝ → β} {R : ℝ}
     (h : ∀ q, ∀ z ∈ thricePuncturedSphereReal, R ≤ (positiveEndCoord q z).1 →
       Ks z = Φs z ∧ Kt z = Φt z) :
@@ -164,8 +175,9 @@ theorem forall_eq_and_eq_recentered_zero {β : Type*} {Ks Kt Φs Φt : ℝ × �
   refine ⟨(forall_positiveEndCoord_recentered_zero h).1, fun z hzR ↦ ?_⟩
   simpa only [Prod.mk_zero_zero, add_zero] using (forall_positiveEndCoord_recentered_zero h).2 z hzR
 
-/-- If the loops of a map in the positive end chart `φ'_q` of every end converge uniformly to `x_q`,
-then so do they on the input ends and, on the output end, in the end chart `φ'_∞ + (0, 0)`. -/
+/-- If the loops of a map in the positive end chart $`\varphi'_q` of every end converge uniformly to
+$`x_q`, then so do they on the input ends and, on the output end, in the end chart
+$`\varphi'_{\infty} + (0, 0)`. -/
 theorem tendstoUniformlyOn_positiveEndChart_recentered_zero {β : Type*} [UniformSpace β]
     {u : ℝ × ℝ → β} {x : Puncture → ℝ → β}
     (h : ∀ q, TendstoUniformlyOn (fun s t ↦ u (positiveEndChart q (s, t))) (x q) atTop
@@ -176,9 +188,9 @@ theorem tendstoUniformlyOn_positiveEndChart_recentered_zero {β : Type*} [Unifor
         (Icc 0 1) :=
   ⟨fun q _ ↦ h q, by simpa only [Prod.mk_zero_zero, add_zero] using h inf⟩
 
-/-- If the slice defects of a map read in the positive end chart `φ'_q` of every end, for vector
-fields `X_q`, tend uniformly to zero, then so do they on the input ends and, on the output end, read
-in the end chart `φ'_∞ + (0, 0)`. -/
+/-- If the slice defects of a map read in the positive end chart $`\varphi'_q` of every end, for
+vector fields $`X_q`, tend uniformly to zero, then so do they on the input ends and, on the output
+end, read in the end chart $`\varphi'_{\infty} + (0, 0)`. -/
 theorem tendstoUniformlyOn_sliceDefect_recentered_zero {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {X : Puncture → ℝ → V → V} {u : ℝ × ℝ → V}
     (h : ∀ q, TendstoUniformlyOn (fun s t ↦ sliceDefect (X q) (u ∘ positiveEndChart q) (s, t)) 0
@@ -198,8 +210,9 @@ open Floer ConformalSobolev
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- Beyond a positive height `R ≥ R₁, R₁'` of an input end, and of the output end recentred at
-`c`, two sets of data that are the same end data beyond the heights `R₁` and `R₁'` agree. -/
+/-- Beyond a positive height $`R \ge R_1, R_1'` of an input end, and of the output end recentred at
+{lean}`c`, two sets of data that are the same end data beyond the heights {lean}`R₁` and {lean}`R₁'`
+agree. -/
 private theorem eq_of_recentered_endData {c : ℝ} {H : Puncture → ℝ → V → ℝ}
     {Je : Puncture → ℝ → V → AlmostComplexStructure V}
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {R₁ R₁' R : ℝ} (hR₁ : R₁ ≤ R)
@@ -241,16 +254,18 @@ private theorem eq_of_recentered_endData {c : ℝ} {H : Puncture → ℝ → V �
     refine ⟨?_, hs.trans hs'.symm, ht.trans ht'.symm⟩
     rw [← hchart hzR, hJeq_inf _ (hR₁.trans hzR), hJeq'_inf _ (hR₁'.trans hzR)]
 
-/-- **Far out on the ends, the path of data between two sets of data with the same end data, the
-output end recentred at `c`, is that end data.** Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be data
-on a space `Z`, read on `S` along a map `ι : ℝ × ℝ → Z`, for instance the identity or the slice
-`w ↦ (p, w)` of a family of data. If beyond the heights `R₁` and `R₁'` of every end the data read
-along `ι` are the end data, a `C¹` family `J_q(t)` in the positive end charts `φ'_q` of the input
-ends and in the end chart `c + φ'_∞` of the output end recentred at `c`, together with the
-pair-of-pants perturbation of `H` (translated by `c` on the output end), then beyond every positive
-height `R ≥ R₁, R₁'` so is every member `σ` of the path of data between them
-(`TauCeti.Floer.pathAlmostComplex`, `TauCeti.Floer.pathHamiltonian`), read along `ι`, and `u`
-solves its Floer equation there when it solves that of `(J, K_s, K_t)`. -/
+/-- *Far out on the ends, the path of data between two sets of data with the same end data, the
+output end recentred at {lean}`c`, is that end data.* Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)`
+be data on a space {lean}`Z`, read on $`S` along a map
+$`\iota : \mathbb{R} \times \mathbb{R} \to Z`, for instance the identity or the slice
+$`w \mapsto (p, w)` of a family of data. If beyond the heights {lean}`R₁` and {lean}`R₁'` of every
+end the data read along {lean}`ι` are the end data, a $`C^1` family $`J_q(t)` in the positive end
+charts $`\varphi'_q` of the input ends and in the end chart $`c + \varphi'_{\infty}` of the output
+end recentred at {lean}`c`, together with the pair-of-pants perturbation of {lean}`H` (translated by
+{lean}`c` on the output end), then beyond every positive height $`R \ge R_1, R_1'` so is every
+member {lean}`σ` of the path of data between them ({name}`TauCeti.Floer.pathAlmostComplex`,
+{name}`TauCeti.Floer.pathHamiltonian`), read along {lean}`ι`, and {lean}`u` solves its Floer
+equation there when it solves that of $`(J, K_s, K_t)`. -/
 theorem pathAlmostComplex_pathHamiltonian_eq_recentered_endData
     {J₀ : AlmostComplexStructure V} (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) {c : ℝ}
     {H : Puncture → ℝ → V → ℝ} {Je : Puncture → ℝ → V → AlmostComplexStructure V} {Z : Type*}
@@ -339,16 +354,16 @@ theorem pathAlmostComplex_pathHamiltonian_eq_recentered_endData
     rw [hJz, ω.perturbedFDeriv_congr u (Ks' := fun w ↦ Ks (ι w)) (Kt' := fun w ↦ Kt (ι w)) hsz htz]
     exact hF_inf z (hR₁.trans hzR)
 
-/-- **Continuity of the operators along a family of data with a recentred output end.** Let
-`(J_p, K_{s,p}, K_{t,p})`, for `p` in a subset `s` of a normed space `P`, be a family of Floer data
-on `S`, `C¹` (with `C²` Hamiltonians) jointly in the parameter, the domain point and the target
-point along the graph of a map `u` which is `C¹` on `S`, at every parameter of `s`, all equal to the
-same end data beyond the height `R` of every end, read on the output end in the chart `c + φ'_∞`
-recentred at `c`, `|c| ≤ 1`. Suppose that `u` solves the Floer equation of every member there, and
-that its loops in these end charts converge uniformly to loops `x_q`, continuous on `[0, 1]`, with
-slice defects tending uniformly to zero. Then the realizations `D_u : W^{1,2}_0(S, V) → L²(S, V)`
-of the linearized Floer operators of the members depend continuously on `p ∈ s` in the operator
-norm. -/
+/-- *Continuity of the operators along a family of data with a recentred output end.* Let
+$`(J_p, K_{s,p}, K_{t,p})`, for $`p` in a subset {lean}`s` of a normed space {lean}`P`, be a family
+of Floer data on $`S`, $`C^1` (with $`C^2` Hamiltonians) jointly in the parameter, the domain point
+and the target point along the graph of a map {lean}`u` which is $`C^1` on $`S`, at every parameter
+of {lean}`s`, all equal to the same end data beyond the height {lean}`R` of every end, read on the
+output end in the chart $`c + \varphi'_{\infty}` recentred at {lean}`c`, $`|c| \le 1`. Suppose that
+{lean}`u` solves the Floer equation of every member there, and that its loops in these end charts
+converge uniformly to loops $`x_q`, continuous on $`[0, 1]`, with slice defects tending uniformly to
+zero. Then the realizations $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operators
+of the members depend continuously on $`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_of_recentered_family
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc : |c| ≤ 1) {x : Puncture → ℝ → V}
@@ -424,13 +439,14 @@ theorem continuousOn_floerConformalSobolevOperator_of_recentered_family
     · exact hout _ (by rw [fst_positiveEndCoord_positiveEndChart]; exact hζ.le)
   exact ⟨by simp only [hJz], hsz, htz⟩
 
-/-- **The Fredholm property and the index along a family of data with a recentred output end.**
-Let `(J_μ, K_{s,μ}, K_{t,μ})` be a family of Floer data on `S`, `C¹` (with `C²` Hamiltonians)
-jointly in the parameter `μ`, the domain point and the target point along the graph of `u`,
-compatible with `ω` along `u`, all equal to the same end data beyond the height `R` of every end,
-read on the output end in the chart recentred at `c`, along which `u` solves the Floer equation and
-converges to nondegenerate orbits. If the operator of the data at `μ = 0` is Fredholm, then so is
-the operator of the data at `μ = 1`, with the same index. -/
+/-- *The Fredholm property and the index along a family of data with a recentred output end.* Let
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` be a family of Floer data on $`S`, $`C^1` (with $`C^2`
+Hamiltonians) jointly in the parameter $`\mu`, the domain point and the target point along the graph
+of {lean}`u`, compatible with {lean}`ω` along {lean}`u`, all equal to the same end data beyond the
+height {lean}`R` of every end, read on the output end in the chart recentred at {lean}`c`, along
+which {lean}`u` solves the Floer equation and converges to nondegenerate orbits. If the operator of
+the data at $`\mu = 0` is Fredholm, then so is the operator of the data at $`\mu = 1`, with the same
+index. -/
 private theorem isFredholm_and_index_eq_of_recentered_family (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -531,9 +547,9 @@ private theorem isFredholm_and_index_eq_of_recentered_family (ω : SymplecticFor
     hT.isFredholm_of_isPreconnected hker hrange isPreconnected_Icc h0 h hμ
   exact ⟨hFred 1 h1, hT.index_eq_of_isPreconnected hFred isPreconnected_Icc h1 h0⟩
 
-/-- The Fredholm property and the index pass from the data `(J, K_s, K_t)` to the data
-`(J', K'_s, K'_t)` with the same end data, the output end recentred at `c`, along the path of data
-joining them. -/
+/-- The Fredholm property and the index pass from the data $`(J, K_s, K_t)` to the data
+$`(J', K'_s, K'_t)` with the same end data, the output end recentred at {lean}`c`, along the path of
+data joining them. -/
 private theorem isFredholm_and_index_eq_of_recentered_data (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -630,23 +646,25 @@ private theorem isFredholm_and_index_eq_of_recentered_data (ω : SymplecticForm 
   simpa only [pathAlmostComplex_zero, pathAlmostComplex_one, pathHamiltonian_zero,
     pathHamiltonian_one] using key
 
-/-- **The Fredholm property of the operator with a recentred output end does not depend on the
-data over the core.** Let `H_q` be jointly `C²` period-one Hamiltonians on the three ends of
-`S = ℂ ∖ {0, 1}`, on a finite-dimensional symplectic inner product space `(V, ω)`, let `J_q(t)` be a
-`C¹` family of almost complex structures for each end `q`, and let `0 ≤ c ≤ 1`. Let `(J, K_s, K_t)`
-and `(J', K'_s, K'_t)` be Floer data on `S` with `ω`-tame almost complex structures, `C¹` (with `C²`
-Hamiltonians) along the graph of a map `u` which is `C¹` on `S`, and `ω`-compatible along it.
-Suppose that beyond the heights `R₁` and `R₁'` of every end both sets of data are the end data: in
-the positive end charts `φ'_q` of the input ends and in the end chart `c + φ'_∞` of the output end
-recentred at `c`, the structures are `J_q(t)` and the perturbation is the pair-of-pants
-perturbation of `H` (translated by `c` on the output end). Suppose also that beyond the height `R₁`
-the map `u` solves the Floer equation of the first data, and that its loops in these end charts
-converge uniformly to nondegenerate one-periodic orbits `x_q` of the end-chart Hamiltonians
-`H'_q(t, x) = ±H_q(±t, x)` (`TauCeti.Floer.positiveEndHamiltonian`), along which `J_q` is
-compatible, with slice defects tending uniformly to zero. Then the realization
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator of the first data is Fredholm if
-and only if that of the second data is. The members of the input-exchange family
-`TauCeti.Floer.exchangePerturbation` are such data. -/
+/-- *The Fredholm property of the operator with a recentred output end does not depend on the data
+over the core.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, on a finite-dimensional symplectic inner product space
+$`(V, \omega)`, let $`J_q(t)` be a $`C^1` family of almost complex structures for each end $`q`, and
+let $`0 \le c \le 1`. Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be Floer data on $`S` with
+{lean}`ω`-tame almost complex structures, $`C^1` (with $`C^2` Hamiltonians) along the graph of a map
+{lean}`u` which is $`C^1` on $`S`, and {lean}`ω`-compatible along it. Suppose that beyond the
+heights {lean}`R₁` and {lean}`R₁'` of every end both sets of data are the end data: in the positive
+end charts $`\varphi'_q` of the input ends and in the end chart $`c + \varphi'_{\infty}` of the
+output end recentred at {lean}`c`, the structures are $`J_q(t)` and the perturbation is the
+pair-of-pants perturbation of {lean}`H` (translated by {lean}`c` on the output end). Suppose also
+that beyond the height {lean}`R₁` the map {lean}`u` solves the Floer equation of the first data, and
+that its loops in these end charts converge uniformly to nondegenerate one-periodic orbits $`x_q` of
+the end-chart Hamiltonians $`H'_q(t, x) = \pm H_q(\pm t, x)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), along which $`J_q` is compatible, with slice defects
+tending uniformly to zero. Then the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the
+linearized Floer operator of the first data is Fredholm if and only if that of the second data is.
+The members of the input-exchange family {name}`TauCeti.Floer.exchangePerturbation` are such data.
+-/
 theorem isFredholm_floerConformalSobolevOperator_iff_of_recentered_data (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -733,11 +751,11 @@ theorem isFredholm_floerConformalSobolevOperator_iff_of_recentered_data (ω : Sy
     (fun z hzR ↦ hK'_inf z (hR₁'.trans hzR)) hK hK_inf hJ' hJ hKs' hKt' hKs hKt hJ't hJt hc' hc hu
     hF' hF'_inf hux hux_inf hδ hδ_inf h).1
 
-/-- **The index of the operator with a recentred output end does not depend on the data over the
-core.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_data`, if the
-realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator of the first data is
-Fredholm, then that of the second data has the same index. -/
+/-- *The index of the operator with a recentred output end does not depend on the data over the
+core.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_data`, if
+the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator of the first
+data is Fredholm, then that of the second data has the same index. -/
 theorem index_floerConformalSobolevOperator_eq_of_recentered_data (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -814,10 +832,11 @@ theorem index_floerConformalSobolevOperator_eq_of_recentered_data (ω : Symplect
 /-! ### Changing the map over the core -/
 
 omit [FiniteDimensional ℝ V] in
-/-- Let `d` vanish beyond the height `R₀` of the input ends and of the output end recentred at `c`.
-Beyond the height `max R₁ (max R₀ 0 + 1)` of these ends, the data `J'`, `K'_s`, `K'_t` read at the
-target point moved by `d`, with `K_t` corrected by `-ω(∂t d, ·)`, are the end data which `J`, `K_s`,
-`K_t` are beyond the height `R₁`: there `d` vanishes near the point, with its derivative. -/
+/-- Let {lean}`d` vanish beyond the height {lean}`R₀` of the input ends and of the output end
+recentred at {lean}`c`. Beyond the height {lean}`max R₁ (max R₀ 0 + 1)` of these ends, the data
+{lean}`J'`, $`K'_s`, $`K'_t` read at the target point moved by {lean}`d`, with $`K_t` corrected by
+$`-\omega(\partial t d, \cdot)`, are the end data which {lean}`J`, $`K_s`, $`K_t` are beyond the
+height {lean}`R₁`: there {lean}`d` vanishes near the point, with its derivative. -/
 theorem moved_eq_recentered_endData (ω : SymplecticForm V) {c : ℝ}
     {H : Puncture → ℝ → V → ℝ} {Je : Puncture → ℝ → V → AlmostComplexStructure V}
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
@@ -877,14 +896,16 @@ theorem moved_eq_recentered_endData (ω : SymplecticForm V) {c : ℝ}
   · rw [(hdata_inf z hzR).2.1, (hdata_inf z hzR).2.2]
     exact hK_inf z (hR₁.trans hzR)
 
-/-- The Fredholm property and the index of the operator with a recentred output end along `u'` and
-along `u` agree, for maps `u` and `u'` equal on the input ends and on the recentred output end. This
-is `isFredholm_floerConformalSobolevOperator_iff_of_recentered_data` and
-`index_floerConformalSobolevOperator_eq_of_recentered_data` for the data read at the moved target
-point `y + d(z)`, `d = u' - u`, with `K_t` corrected by `-ω(∂t d(z), ·)`: along `u` these data have
-the operator of the original data along `u'`
-(`floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right`), and they agree with the
-original data where `d` vanishes near `z`, in particular far out on the ends. -/
+/-- The Fredholm property and the index of the operator with a recentred output end along {lean}`u'`
+and along {lean}`u` agree, for maps {lean}`u` and {lean}`u'` equal on the input ends and on the
+recentred output end. This is
+{name}`isFredholm_floerConformalSobolevOperator_iff_of_recentered_data` and
+{name}`index_floerConformalSobolevOperator_eq_of_recentered_data` for the data read at the moved
+target point $`y + d(z)`, $`d = u' - u`, with $`K_t` corrected by
+$`-\omega(\partial t d(z), \cdot)`: along {lean}`u` these data have the operator of the original
+data along {lean}`u'` ({name}`floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right`),
+and they agree with the original data where $`d` vanishes near $`z`, in particular far out on the
+ends. -/
 private theorem isFredholm_iff_and_index_eq_of_recentered_map
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -989,17 +1010,18 @@ private theorem isFredholm_iff_and_index_eq_of_recentered_map
       hJeq hJeq_inf hJeq' hJeq'_inf hK hK_inf hK' hK'_inf hJ hJ'' hKs hKt hKs'' hKt'' hJt
       (fun z y ↦ hJt z (y + d z)) hc hc'' hu hF hF_inf hux hux_inf hδ hδ_inf⟩
 
-/-- **The Fredholm property of the operator with a recentred output end does not depend on the map
-over the core.** Let `0 ≤ c ≤ 1`, and let `u` satisfy the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_data` for the
-Floer data `(J, K_s, K_t)`: beyond the height `R₁` of the input ends and of the output end recentred
-at `c` the data are the end data, `u` solves the Floer equation there and converges to
-nondegenerate orbits. Let `u'` be a map equal to `u` on `S` beyond the height `R₀` of the input ends
-and of the output end recentred at `c`, with `u' - u` of class `C³` on `S`, along which `J` is `C¹`
-and compatible with `ω` and the Hamiltonians are `C²`. The map `u'` need not solve the Floer
-equation over the core. Then the realization `D_{u'} : W^{1,2}_0(S, V) → L²(S, V)` of the
-linearized Floer operator along `u'` is Fredholm if and only if `D_u` is. The members of the
-input-exchange family `TauCeti.Floer.exchangePerturbation` are such data. -/
+/-- *The Fredholm property of the operator with a recentred output end does not depend on the map
+over the core.* Let $`0 \le c \le 1`, and let {lean}`u` satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_data` for
+the Floer data $`(J, K_s, K_t)`: beyond the height {lean}`R₁` of the input ends and of the output
+end recentred at {lean}`c` the data are the end data, {lean}`u` solves the Floer equation there and
+converges to nondegenerate orbits. Let {lean}`u'` be a map equal to {lean}`u` on $`S` beyond the
+height {lean}`R₀` of the input ends and of the output end recentred at {lean}`c`, with $`u' - u` of
+class $`C^3` on $`S`, along which {lean}`J` is $`C^1` and compatible with {lean}`ω` and the
+Hamiltonians are $`C^2`. The map {lean}`u'` need not solve the Floer equation over the core. Then
+the realization $`D_{u'} : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator along
+{lean}`u'` is Fredholm if and only if $`D_u` is. The members of the input-exchange family
+{name}`TauCeti.Floer.exchangePerturbation` are such data. -/
 theorem isFredholm_floerConformalSobolevOperator_iff_of_recentered_map
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -1067,12 +1089,12 @@ theorem isFredholm_floerConformalSobolevOperator_iff_of_recentered_map
     hJeq_inf hK hK_inf huu' huu'_inf hJ hJ' hKs hKt hKs' hKt' hJt hc hc' hu hd hF hF_inf hux
     hux_inf hδ hδ_inf).1
 
-/-- **The index of the operator with a recentred output end does not depend on the map over the
-core.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_map`, if the
-realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator along `u` is
-Fredholm, then the realization `D_{u'}` along any map `u'` equal to `u` on the input ends and on the
-recentred output end has the same index. -/
+/-- *The index of the operator with a recentred output end does not depend on the map over the
+core.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_recentered_map`, if
+the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator along
+{lean}`u` is Fredholm, then the realization $`D_{u'}` along any map {lean}`u'` equal to {lean}`u` on
+the input ends and on the recentred output end has the same index. -/
 theorem index_floerConformalSobolevOperator_eq_of_recentered_map
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

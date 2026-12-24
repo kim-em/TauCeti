@@ -9,82 +9,93 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Closed
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.MovingEnds
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.AssociativityPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of spheres with moving input ends in a closed manifold
 
-The associativity of the pair-of-pants product compares the two broken products `(a ⋆ b) ⋆ c` and
-`a ⋆ (b ⋆ c)` through a family of four-punctured spheres whose three inputs sit at moving punctures
-of `ℂ`. A configuration of input ends is a family of centers `c i` and nonzero scales `a i`; the
-sphere carries the perturbation datum `TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, which
-is `H_i(t) dt` far out on the input end `i` and `Hout(t) dt` far out on the output end at `∞`. The
-truncation `Σ_R` (`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`) cuts the sphere along
-the circle `s = R` of every end.
+The associativity of the pair-of-pants product compares the two broken products
+$`(a \star b) \star c` and $`a \star (b \star c)` through a family of four-punctured spheres whose
+three inputs sit at moving punctures of $`\mathbb{C}`. A configuration of input ends is a family of
+centers $`c(i)` and nonzero scales $`a(i)`; the sphere carries the perturbation datum
+{name}`TauCeti.Floer.puncturedSpherePerturbation` of $`c`, $`a`, $`H` and $`Hout`, which is
+$`H_i(t) dt` far out on the input end $`i` and $`\mathrm{Hout}(t)\, dt` far out on the output end at
+$`\infty`. The truncation $`\Sigma_R`
+({name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`) cuts the sphere along the circle
+$`s = R` of every end.
 
-This file proves the interior part of Gromov–Floer compactness for this family in a closed
-manifold `M`, uniformly over a compact window of configurations, with no condition on where the
-solutions take their values. The theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.MovingEnds.Manifold` assume instead
-that the images stay in a compact subset of one symplectic chart.
+This file proves the interior part of Gromov–Floer compactness for this family in a closed manifold
+$`M`, uniformly over a compact window of configurations, with no condition on where the solutions
+take their values. The theorems of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.MovingEnds.Manifold`
+assume instead that the images stay in a compact subset of one symplectic chart.
 
 The compactness theorem over a compact parameter window in a closed manifold,
-`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in
-the namespace `TauCeti.SmoothTwoForm` (`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`),
-applies once its hypotheses are checked for the family.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm`
+({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`), applies once its hypotheses are
+checked for the family.
 
-* **The data in the charts of `M`.** Along a `C³` family of configurations `p ↦ (c p, a p)` with
-  nonzero scales, the datum is `C³` jointly in the parameter, the domain point off the centers and
-  the target point (`TauCeti.Floer.isOpen_and_contMDiffAt_puncturedSpherePerturbation`), so its
-  Hamiltonian vector fields read in the chart at any point of `M` are `C²`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`).
-* **The energy bound.** If the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in
-  `‖w‖ ≤ 2 exp (2π)`, and `|H i| ≤ B i`, `|Hout| ≤ Bout`, the Floer energy of a solution over any
-  part of `Σ_R` is at most its topological energy on `Σ_R` plus `∑ i, B i + Bout`, uniformly in
-  the configuration (`IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`
-  in the namespace `TauCeti.SmoothTwoForm`).
-* **The associativity path.** Along the path `τ ↦ (associativityCenter f τ, associativityScale f τ)`
-  joining the two broken products, for a plumbing factor `0 < f` with `3 f ≤ 1`, the separation and
-  nonvanishing hypotheses hold automatically. For the structures
-  `TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex` of the path, built from a
-  compatible base structure and period-one `C²` end structures, the structures read in the charts
-  are `C²` in `(τ, z, y)` off the centers
-  (`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_puncturedSphereAlmostComplex_associativity`, read
-  in the charts by `TauCeti.Floer.contDiffOn_almostComplexInChartAt_almostComplexStructureAt`), and
-  they are tame everywhere (`TauCeti.SmoothTwoForm.Compatible.tames_puncturedSphereAlmostComplex`).
+* *The data in the charts of $`M`.* Along a $`C^3` family of configurations $`p \mapsto (c p, a p)`
+  with nonzero scales, the datum is $`C^3` jointly in the parameter, the domain point off the
+  centers and the target point
+  ({name}`TauCeti.Floer.isOpen_and_contMDiffAt_puncturedSpherePerturbation`), so its Hamiltonian
+  vector fields read in the chart at any point of $`M` are $`C^2`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`).
+* *The energy bound.* If the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in
+  $`\|w\| \le 2 \exp (2\pi)`, and $`|H i| \le B i`, $`|\mathrm{Hout}| \le \mathrm{Bout}`, the Floer
+  energy of a solution over any part of $`\Sigma_R` is at most its topological energy on $`\Sigma_R`
+  plus $`\sum_i B(i) + \mathrm{Bout}`, uniformly in the configuration
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
+* *The associativity path.* Along the path
+  $`\tau \mapsto (\operatorname{associativityCenter}(f, \tau), \operatorname{associativityScale}(f, \tau))`
+  joining the two broken products, for a plumbing factor $`0 < f` with $`3 f \le 1`, the separation
+  and nonvanishing hypotheses hold automatically. For the structures
+  {name}`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex` of the path, built from a
+  compatible base structure and period-one $`C^2` end structures, the structures read in the charts
+  are $`C^2` in $`(\tau, z, y)` off the centers
+  ({name}`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_puncturedSphereAlmostComplex_associativity`,
+  read in the charts by
+  {name}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_almostComplexStructureAt`), and they are
+  tame everywhere ({name}`TauCeti.SmoothTwoForm.Compatible.tames_puncturedSphereAlmostComplex`).
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in `M` are measured through an
-injective differentiable map `e : M → F` into a normed space, such as the Whitney embedding of a
-closed manifold, with the structures uniformly tame with respect to `e` and the pushforwards
-through `e` of the Hamiltonian vector fields bounded.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F` into a normed space, such as the Whitney
+embedding of a closed manifold, with the structures uniformly tame with respect to $`e` and the
+pushforwards through $`e` of the Hamiltonian vector fields bounded.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_puncturedSphere`: for
-  a `C³` family of configurations over a finite-dimensional normed space of parameters, structures
-  `J_p` which are `C²` read in the charts of `M` near the parameter and domain windows, and a
-  compact window `D` of the domain lying in the truncation `Σ_R` of every configuration of the
-  parameter window, there is a threshold `δ > 0` such that every sequence of solutions with
-  topological energy on `Σ_R` at most `A` has a subsequence with convergent parameters, converging
-  on an open `Ω ⊆ D` off a finite set `Z` with `#Z * δ ≤ A + ∑ i, B i + Bout`.
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity`: the
-  same along the associativity path.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_puncturedSphere)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_puncturedSphere`:
+  for a $`C^3` family of configurations over a finite-dimensional normed space of parameters,
+  structures $`J_p` which are $`C^2` read in the charts of $`M` near the parameter and domain
+  windows, and a compact window $`D` of the domain lying in the truncation $`\Sigma_R` of every
+  configuration of the parameter window, there is a threshold $`\delta > 0` such that every sequence
+  of solutions with topological energy on $`\Sigma_R` at most $`A` has a subsequence with convergent
+  parameters, converging on an open $`\Omega \subseteq D` off a finite set $`Z` with
+  $`\#Z \cdot \delta \le A + \sum_i B(i) + \mathrm{Bout}`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity`:
+  the same along the associativity path.
 
-In the namespace `TauCeti.SmoothTwoForm.Compatible`:
+In the namespace {name}`TauCeti.SmoothTwoForm.Compatible`:
 
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity`: the
-  same along the associativity path, for the almost complex structures of the path.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity`:
+  the same along the associativity path, for the almost complex structures of the path.
 
-The regularity of the limit, the bubbles at the points of `Z` and breaking along the ends are not
+The regularity of the limit, the bubbles at the points of $`Z` and breaking along the ends are not
 treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -108,27 +119,31 @@ namespace IsNondegenerate
 
 variable {ι : Type*} [Fintype ι] {H : ι → ℝ → M → ℝ}
 
-/-- **Solutions on spheres with moving input ends in a closed manifold converge off finitely many
-bubbling points, uniformly over a compact window of configurations.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M`, let `H i` and `Hout` be period-one `C³` Hamiltonians with
-`|H i| ≤ B i` and `|Hout| ≤ Bout`, and let `p ↦ (c p, a p)` be a `C³` family of configurations of
-input ends on an open set `U` of a finite-dimensional normed space. Fix a compact window `C ⊆ U` of
-parameters at which the scales are nonzero, the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise
-disjoint and lie in `‖w‖ ≤ 2 exp (2π)`, a cutoff `R ≥ 1` and a compact window `D` of the domain
-lying in the truncation `Σ_R` of every configuration of `C`. Let the structures `J_p(z, x)` on the
-tangent spaces of `M` be tamed by `ω` on `Σ_R`, and read in the chart at every point of `M` be `C²`
-jointly in `(p, z, y)` on `W × (chart target)` for an open `W` containing `C × D`. Let `e : M → F`
-be injective and differentiable, with the structures uniformly tame with respect to `e` over
-`C × D`, `κ ‖d e v‖² ≤ ω(v, J_p(z) v)` with `κ > 0`, and the pushforwards through `e` of the
-Hamiltonian vector fields of the two components of the datum at most `L` there. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be `C³` maps from the sphere minus the
-centers of the configuration `pₖ ∈ C` into `M` solving the Floer equation for the datum of `pₖ` and
-the structures `J_{pₖ}` on `Σ_R`, with topological energy on `Σ_R` at most `A`, and let `Ω ⊆ D` be
-open. Then there are a subsequence `φ`, a limit `p₀ ∈ C` of the parameters `p_{φ n}` and a finite
-set `Z ⊆ Ω` with `#Z * δ ≤ A + (∑ i, B i + Bout)` such that, along `φ`, every disc about a point of
-`Z` eventually carries energy at least `δ`, the energy densities are uniformly bounded on every
-compact subset of `Ω \ Z`, and the solutions converge on `Ω \ Z` to a continuous map `v`, locally
-uniformly after applying `e` and pointwise in `M`. -/
+/-- *Solutions on spheres with moving input ends in a closed manifold converge off finitely many
+bubbling points, uniformly over a compact window of configurations.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let $`H(i)` and {lean}`Hout` be period-one
+$`C^3` Hamiltonians with $`|H i| \le B i` and $`|\mathrm{Hout}| \le \mathrm{Bout}`, and let
+$`p \mapsto (c p, a p)` be a $`C^3` family of configurations of input ends on an open set {lean}`U`
+of a finite-dimensional normed space. Fix a compact window $`C \subseteq U` of parameters at which
+the scales are nonzero, the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in
+$`\|w\| \le 2 \exp (2\pi)`, a cutoff $`R \ge 1` and a compact window {lean}`D` of the domain lying
+in the truncation $`\Sigma_R` of every configuration of {lean}`C`. Let the structures $`J_p(z, x)`
+on the tangent spaces of {lean}`M` be tamed by {lean}`ω` on $`\Sigma_R`, and read in the chart at
+every point of {lean}`M` be $`C^2` jointly in $`(p, z, y)` on $`W \times (\text{chart target})` for
+an open {lean}`W` containing $`C \times D`. Let $`e : M \to F` be injective and differentiable, with
+the structures uniformly tame with respect to {lean}`e` over $`C \times D`,
+$`\kappa \|d e(v)\|^2 \le \omega(v, J_p(z) v)` with $`\kappa > 0`, and the pushforwards through
+{lean}`e` of the Hamiltonian vector fields of the two components of the datum at most {lean}`L`
+there. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps
+from the sphere minus the centers of the configuration $`p_k \in C` into {lean}`M` solving the Floer
+equation for the datum of $`p_k` and the structures $`J_{p_k}` on $`\Sigma_R`, with topological
+energy on $`\Sigma_R` at most $`A`, and let $`\Omega \subseteq D` be open. Then there are a
+subsequence $`\varphi`, a limit $`p_0 \in C` of the parameters $`p_{\varphi n}` and a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + (\sum_i B(i) + \mathrm{Bout})` such that,
+along $`\varphi`, every disc about a point of $`Z` eventually carries energy at least $`\delta`, the
+energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`, and the
+solutions converge on $`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after
+applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_puncturedSphere
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -223,14 +238,17 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_fins
       ne_of_mem_puncturedSphereTruncation (ha₀ _ (hpC k) i) (hΩT k hz))
     (fun k z hz ↦ hfl k z (hΩT k hz)) (fun k ↦ (hE k).1) fun k ↦ (hE k).2
 
-/-- **Solutions along the associativity path in a closed manifold converge off finitely many
-bubbling points.** For a plumbing factor `0 < f` with `3 f ≤ 1`, the configurations
-`τ ↦ (associativityCenter f τ, associativityScale f τ)` of the three input ends join the two
-broken products `(a ⋆ b) ⋆ c` (for `τ ≤ 0`) and `a ⋆ (b ⋆ c)` (for `τ ≥ 1`). Over a compact
-window `C ⊆ ℝ` of parameters, with a compact window `D` of the domain lying in the truncation
-`Σ_R`, `R ≥ 1`, of every configuration of `C`, solutions in a closed manifold of bounded
-topological energy on `Σ_R` have a subsequence converging off finitely many bubbling points, as in
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_puncturedSphere`. -/
+/-- *Solutions along the associativity path in a closed manifold converge off finitely many bubbling
+points.* For a plumbing factor $`0 < f` with $`3 f \le 1`, the configurations
+$`\tau \mapsto (\operatorname{associativityCenter}(f, \tau), \operatorname{associativityScale}(f, \tau))`
+of the three input ends join the two broken products $`(a \star b) \star c` (for $`\tau \le 0`) and
+$`a \star (b \star c)` (for $`\tau \ge 1`). Over a compact window $`C \subseteq \mathbb{R}` of
+parameters, with a compact window {lean}`D` of the domain lying in the truncation $`\Sigma_R`,
+$`R \ge 1`, of every configuration of {lean}`C`, solutions in a closed manifold of bounded
+topological energy on $`\Sigma_R` have a subsequence converging off finitely many bubbling points,
+as in
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_puncturedSphere`.
+-/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity
     (hω : ω.IsNondegenerate) {H : Fin 3 → ℝ → M → ℝ} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -309,20 +327,21 @@ namespace Compatible
 
 variable {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
 
-/-- **Solutions along the associativity path in a closed manifold converge off finitely many
-bubbling points, for the structures of the path.** Let `σ` be a two-form on a closed manifold `M`
-compatible with a smooth almost complex structure `J₀`, and let the input structures `J i t` and
-the output structures `Jout t` be tamed by `σ`, of period one in `t` and jointly `C²` on `ℝ × M`.
-For a plumbing factor `0 < f` with `3 f ≤ 1`, take the structures
-`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex` of the configurations of the
-associativity path, and otherwise the hypotheses of
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: the structures of the path are tame and regular
-in the charts of `M`, so only the uniform tameness with respect to `e` and the bound on the
-Hamiltonian vector fields remain as hypotheses. Then there is a threshold `δ > 0` such that every
-sequence of solutions for parameters in a compact window `C` with topological energy on `Σ_R` at
-most `A` has a subsequence whose parameters converge in `C` and which converges on an open
-`Ω ⊆ D` off a finite set `Z` of bubbling points, with `#Z * δ ≤ A + (∑ i, B i + Bout)`. -/
+/-- *Solutions along the associativity path in a closed manifold converge off finitely many bubbling
+points, for the structures of the path.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M`
+compatible with a smooth almost complex structure {lean}`J₀`, and let the input structures
+$`J(i, t)` and the output structures $`\mathrm{Jout}(t)` be tamed by {lean}`σ`, of period one in
+$`t` and jointly $`C^2` on $`\mathbb{R} \times M`. For a plumbing factor $`0 < f` with $`3 f \le 1`,
+take the structures {name}`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex` of the
+configurations of the associativity path, and otherwise the hypotheses of
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity` in
+the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the structures of the path are tame and
+regular in the charts of {lean}`M`, so only the uniform tameness with respect to {lean}`e` and the
+bound on the Hamiltonian vector fields remain as hypotheses. Then there is a threshold $`\delta > 0`
+such that every sequence of solutions for parameters in a compact window {lean}`C` with topological
+energy on $`\Sigma_R` at most $`A` has a subsequence whose parameters converge in {lean}`C` and
+which converges on an open $`\Omega \subseteq D` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + (\sum_i B(i) + \mathrm{Bout})`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity
     (h₀ : σ.Compatible J₀) {J : Fin 3 → ℝ → SmoothAlmostComplexStructure I M}
     (hJ : ∀ i t, σ.Tames (J i t)) (hJp : ∀ i, Periodic (J i) 1)

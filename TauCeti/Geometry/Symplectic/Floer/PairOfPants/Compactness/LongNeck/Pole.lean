@@ -10,77 +10,88 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.Rescaling.Manifold
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pole `∞` of the capped comparison family as the necks stretch
+# The pole $`\infty` of the capped comparison family as the necks stretch
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes. The result is a sphere
-with three poles `0`, `1` and `∞`, carrying the data
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R` and the structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`, with necks of
-length `L(R) = TauCeti.Floer.comparisonNeckLength R` along the three ends; for `R ≥ 2`,
-`L(R) = R - 1`. The data are standard beyond the radius `2 exp (2π (L(R) + 3))`, which
-grows without bound as `R → ∞`, so the theorem at the pole `∞` of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped.Pole`, which needs one radius for
-all parameters of a compact window, does not apply to the long-neck end `R → ∞`.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes. The result
+is a sphere with three poles $`0`, $`1` and $`\infty`, carrying the data
+$`K_R = \operatorname{cappedComparisonPerturbation}(H, R)` and the structures $`J_R`, given by
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to h₀, J, hJ and R,
+with necks of length $`L(R)`, given by {name}`TauCeti.Floer.comparisonNeckLength` at $`R` along the
+three ends; for $`R \ge 2`, $`L(R) = R - 1`. The data are standard beyond the radius
+$`2 \exp (2\pi (L(R) + 3))`, which grows without bound as $`R \to \infty`, so the theorem at the
+pole $`\infty` of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped.Pole`, which
+needs one radius for all parameters of a compact window, does not apply to the long-neck end
+$`R \to \infty`.
 
-This file treats the pole `∞` uniformly in `R ≥ 0`, in a chart moved with the neck. Let
-`χ_R = TauCeti.ThricePuncturedSphere.Puncture.endShift ∞ (L(R))` be the translation by the neck
-length along the output end, the dilation `w ↦ exp (2π L(R)) w`. For `R ≥ 2` it is the translation
-under which `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed` reads the
-cap of the output PSS plane. Beyond the fixed radius `2 exp (6π)` the data pulled back along `χ_R`
-are standard for every `R`: the perturbation vanishes and the structure is the base structure `J₀`
-(`cappedComparison_endShift_eq_of_lt_norm`, in the namespace
-`TauCeti.SmoothTwoForm.Compatible`). So the translate `u ∘ χ_R` of a solution of symplectic area at
-most `A` is `J₀`-holomorphic there, with area there at most `A + 2 (B₀ + B₁ + B_∞)`, the energy
-bound of the family
-(`isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_endShift_cappedComparison`, in the
-same namespace).
+This file treats the pole $`\infty` uniformly in $`R \ge 0`, in a chart moved with the neck. Let
+$`\chi_R`, the map {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` at the puncture $`\infty`
+and the length $`L(R)` be the translation by the neck length along the output end, the dilation
+$`w \mapsto \exp (2\pi L(R)) w`. For $`R \ge 2` it is the translation under which
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed` reads
+the cap of the output PSS plane. Beyond the fixed radius $`2 \exp (6\pi)` the data pulled back along
+$`\chi_R` are standard for every $`R`: the perturbation vanishes and the structure is the base
+structure $`J_0`
+({name (full := TauCeti.SmoothTwoForm.Compatible.cappedComparison_endShift_eq_of_lt_norm)}`cappedComparison_endShift_eq_of_lt_norm`,
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`). So the translate $`u \circ \chi_R` of a
+solution of symplectic area at most $`A` is $`J_0`-holomorphic there, with area there at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`, the energy bound of the family
+({forward (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_endShift_cappedComparison)}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_endShift_cappedComparison`,
+in the same namespace).
 
-The analysis at `∞` for maps that are `J₀`-holomorphic near `∞`
-(`IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_update_inv`, in the
-namespace `TauCeti.SmoothTwoForm`) then applies to the translates, with one radius for all `R ≥ 0`
-(in the namespace `TauCeti.SmoothTwoForm.Compatible`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_endShift_update_inv`). Each
-translate `uₖ ∘ χ_{Rₖ}` has a limit `qₖ` at `∞`, and its expression `wₖ(y) = uₖ(χ_{Rₖ}(y⁻¹))` in
-the chart at `∞`, filled with `qₖ` at `0`, is smooth and `J₀`-holomorphic on the disc
-`‖y‖ < (2 exp (6π))⁻¹`. Along a subsequence the `wₖ`
-converge in `C¹` on an open set `Ω` of that disc off a finite set `Z` of bubbling points; every
-point of `Z` carries a mass and a bubble, a smooth `J₀`-holomorphic plane whose area lies between a
-quantum fixed before the sequence and the mass. The pole `∞` itself is the point `0` of the chart:
-at the long-neck end it is either a point of convergence or a bubbling point carrying a bubble.
+The analysis at $`\infty` for maps that are $`J_0`-holomorphic near $`\infty`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_update_inv)}`IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_update_inv`,
+in the namespace {name}`TauCeti.SmoothTwoForm`) then applies to the translates, with one radius for
+all $`R \ge 0` (in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`,
+{forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_endShift_update_inv)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_endShift_update_inv`).
+Each translate $`u_k \circ \chi_{R_k}` has a limit $`q_k` at $`\infty`, and its expression
+$`w_k(y) = u_k(\chi_{R_k}(y^{-1}))` in the chart at $`\infty`, filled with $`q_k` at $`0`, is smooth
+and $`J_0`-holomorphic on the disc $`\|y\| < (2 \exp (6\pi))^{-1}`. Along a subsequence the $`w_k`
+converge in $`C^1` on an open set $`\Omega` of that disc off a finite set $`Z` of bubbling points;
+every point of $`Z` carries a mass and a bubble, a smooth $`J_0`-holomorphic plane whose area lies
+between a quantum fixed before the sequence and the mass. The pole $`\infty` itself is the point
+$`0` of the chart: at the long-neck end it is either a point of convergence or a bubbling point
+carrying a bubble.
 
-The points `y ≠ 0` of the chart are the points `y⁻¹` of the cap windows of the output PSS plane in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`. The energy accounting
-of the limit at the pole jointly with the other pieces, the sphere trees at the bubbling points and
-the Floer cylinders breaking off along the necks are not treated here.
+The points $`y \ne 0` of the chart are the points $`y^{-1}` of the cap windows of the output PSS
+plane in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`. The
+energy accounting of the limit at the pole jointly with the other pieces, the sphere trees at the
+bubbling points and the Floer cylinders breaking off along the necks are not treated here.
 
-**The pole chart of the output plane.** The same pole is also read in the pole chart of the output
-plane piece. For every `R ≥ 0` the datum `K_R` vanishes and `J_R` is the base structure `J₀`
-outside the disc of radius `2 exp (2π (R + 3))`
-(`TauCeti.SmoothTwoForm.Compatible.cappedComparison_eq_of_lt_norm`, with the bound
-`TauCeti.Floer.comparisonNeckLength_le_max` on the neck length). Let `λ_R = 4 exp (2π (R + 3))`.
-The rescaled solution `w ↦ u (λ_R w)` is `J₀`-holomorphic outside the disc of radius `1/2`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_rescale_iff`), and its area there
-is the area of `u` outside the disc of radius `λ_R / 2`
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_zero_rescale` and the scaling of Lebesgue measure). So
-the analysis at `∞` applies to the expression `w(y) = u (λ_R y⁻¹)` on the disc `‖y‖ < 2`, with a
-threshold and quanta that do not depend on `R`
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_longNeck_inv`).
-The plane piece at the long-neck end is the solution read in the end coordinates `z = (s, t)` of
-the output end translated by `R + 3`, `ψ_R(z) = φ'_∞(z + (R + 3, 0))`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Plane`), and
-`λ_R φ_∞(z)⁻¹ = ψ_R(z)` (`TauCeti.Floer.smul_realChart_inv_endChart_inf`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output`). Hence `w ∘ φ_∞` is the plane
-piece, and `w` extends it across its pole.
+*The pole chart of the output plane.* The same pole is also read in the pole chart of the output
+plane piece. For every $`R \ge 0` the datum $`K_R` vanishes and $`J_R` is the base structure $`J_0`
+outside the disc of radius $`2 \exp (2\pi (R + 3))`
+({name}`TauCeti.SmoothTwoForm.Compatible.cappedComparison_eq_of_lt_norm`, with the bound
+{name}`TauCeti.Floer.comparisonNeckLength_le_max` on the neck length). Let
+$`\lambda_R = 4 \exp (2\pi (R + 3))`. The rescaled solution $`w \mapsto u(\lambda_R w)` is
+$`J_0`-holomorphic outside the disc of radius $`1/2`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_rescale_iff`), and its area
+there is the area of $`u` outside the disc of radius $`\lambda_R / 2`
+({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_zero_rescale` and the scaling of Lebesgue measure).
+So the analysis at $`\infty` applies to the expression $`w(y) = u(\lambda_R y^{-1})` on the disc
+$`\|y\| < 2`, with a threshold and quanta that do not depend on $`R`
+({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_longNeck_inv)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_longNeck_inv`).
+The plane piece at the long-neck end is the solution read in the end coordinates $`z = (s, t)` of
+the output end translated by $`R + 3`, $`\psi_R(z) = \varphi'_{\infty}(z + (R + 3, 0))`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Plane`), and
+$`\lambda_R \varphi_{\infty}(z)^{-1} = \psi_R(z)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output")}`TauCeti.Floer.smul_realChart_inv_endChart_inf`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output`). Hence
+$`w \circ \varphi_{\infty}` is the plane piece, and $`w` extends it across its pole.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.5
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.5
   (removal of singularities) and Section 4.6 (bubbling off at the points where energy
   concentrates).
 -/
@@ -103,17 +114,19 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I (⊤ : ℕ∞) M] {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
   {H : Puncture → ℝ → M → ℝ}
 
-/-- **A solution of the capped comparison family near the pole `∞`, translated by the neck
-length.** Let `σ` be a two-form on `M` compatible with a smooth almost complex structure `J₀`, let
-the end structures `J q t` be tamed by `σ`, and let `H_q` be period-one `C¹` Hamiltonians with
-`|H_q| ≤ B_q`. Let `R ≥ 0`, and let `χ_R` be the translation
-`TauCeti.ThricePuncturedSphere.Puncture.endShift ∞ (L(R))` by the neck length
-`L(R) = TauCeti.Floer.comparisonNeckLength R` along the output end. Let `u` be a `C¹` map of the
-plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation
-`(du - X_{K_R})^{0,1} = 0` for the structures `J_R(z, u)` of the comparison family, with integrable
-symplectic area density and area `∫ u^* σ ≤ A`. Then outside the disc of radius `2 exp (6π)`, which
-does not depend on `R`, the translate `u ∘ χ_R` is `J₀`-holomorphic, its area density is
-integrable, and its area is at most `A + 2 (B₀ + B₁ + B_∞)`. -/
+/-- *A solution of the capped comparison family near the pole $`\infty`, translated by the neck
+length.* Let {lean}`σ` be a two-form on {lean}`M` compatible with a smooth almost complex structure
+{lean}`J₀`, let the end structures $`J(q, t)` be tamed by {lean}`σ`, and let $`H_q` be period-one
+$`C^1` Hamiltonians with $`|H_q| \le B_q`. Let $`R \ge 0`, and let $`\chi_R` be the translation
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` at the puncture $`\infty` and the length
+$`L(R)` by the neck length $`L(R)`, given by {name}`TauCeti.Floer.comparisonNeckLength` at $`R`
+along the output end. Let {lean}`u` be a $`C^1` map of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_R})^{0,1} = 0` for the structures $`J_R(z, u)` of the comparison family,
+with integrable symplectic area density and area $`\int u^* \sigma \le A`. Then outside the disc of
+radius $`2 \exp (6\pi)`, which does not depend on {lean}`R`, the translate $`u \circ \chi_R` is
+{lean}`J₀`-holomorphic, its area density is integrable, and its area is at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_endShift_cappedComparison
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hH : ∀ q, Periodic (H q) 1)
@@ -210,35 +223,38 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
   {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Bubbles at the pole `∞` of the capped comparison family as the necks stretch, in a closed
-manifold.** Let `σ` be a two-form on a closed manifold `M` compatible with a smooth almost complex
-structure `J₀`, let the end structures `J q t` be tamed by `σ`, and let `H_q` be period-one `C¹`
-Hamiltonians with `|H_q| ≤ B_q`. Take the data `K_R` and the structures `J_R` of the capped
-comparison family, and let `χ_R` be the translation
-`TauCeti.ThricePuncturedSphere.Puncture.endShift ∞ (L(R))` by the neck length
-`L(R) = TauCeti.Floer.comparisonNeckLength R` along the output end, which is `R - 1` for `R ≥ 2`.
-Let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There
-are a threshold `δ > 0` and quanta `κ z > 0` with the following property. Let `uₖ` be `C¹` maps of
-the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)`, with `Rₖ ≥ 0` (for instance along
-the long-neck end `Rₖ → ∞`), integrable symplectic area density and area `∫ uₖ^* σ ≤ A`. Then each
-translate `uₖ ∘ χ_{Rₖ}` has a limit `qₖ` at the pole `∞`, and its expression
-`wₖ(y) = uₖ(χ_{Rₖ}(y⁻¹))` in the chart at `∞`, filled with `qₖ` at `0`, is smooth and
-`J₀`-holomorphic on the disc `‖y‖ < (2 exp (6π))⁻¹`. For every open set `Ω` of that disc there are
-a subsequence `φ`, a finite set `Z ⊆ Ω`, a map `v` and masses `m` such that, along `φ`,
+/-- *Bubbles at the pole $`\infty` of the capped comparison family as the necks stretch, in a closed
+manifold.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth
+almost complex structure {lean}`J₀`, let the end structures $`J(q, t)` be tamed by {lean}`σ`, and
+let $`H_q` be period-one $`C^1` Hamiltonians with $`|H_q| \le B_q`. Take the data $`K_R` and the
+structures $`J_R` of the capped comparison family, and let $`\chi_R` be the translation
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` at the puncture $`\infty` and the length
+$`L(R)` by the neck length $`L(R)`, given by {name}`TauCeti.Floer.comparisonNeckLength` at $`R`
+along the output end, which is $`R - 1` for $`R \ge 2`. Let $`e : M \to F` be an injective $`C^1`
+map into a normed space, such as the Whitney embedding. There are a threshold $`\delta > 0` and
+quanta $`\kappa z > 0` with the following property. Let $`u_k` be $`C^1` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)`, with
+$`R_k \ge 0` (for instance along the long-neck end $`R_k \to \infty`), integrable symplectic area
+density and area $`\int u_k^* \sigma \le A`. Then each translate $`u_k \circ \chi_{R_k}` has a limit
+$`q_k` at the pole $`\infty`, and its expression $`w_k(y) = u_k(\chi_{R_k}(y^{-1}))` in the chart at
+$`\infty`, filled with $`q_k` at $`0`, is smooth and {lean}`J₀`-holomorphic on the disc
+$`\|y\| < (2 \exp (6\pi))^{-1}`. For every open set $`\Omega` of that disc there are a subsequence
+$`\varphi`, a finite set $`Z \subseteq \Omega`, a map $`v` and masses $`m` such that, along
+$`\varphi`,
 
-* every disc about a point of `Z` eventually carries area of `wₖ` at least `δ`;
-* `v` is `C¹` and `J₀`-holomorphic on `Ω \ Z`, with integrable area density there, and the `wₖ`
-  converge to `v` on `Ω \ Z`, locally uniformly after applying `e`, pointwise in `M`, and in `C¹`
-  in every chart of `M`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`, and the area of `v` over `Ω \ Z` and the masses
-  together are at most `A + 2 (B₀ + B₁ + B_∞)`;
-* every point `z ∈ Z` carries a bubble: along a further subsequence the maps `wₖ` rescaled at
-  points `cₙ → z` by factors `εₙ → 0` converge to a smooth `J₀`-holomorphic plane, whose area lies
-  between `κ z` and the mass `m z`.
+* every disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`;
+* $`v` is $`C^1` and {lean}`J₀`-holomorphic on $`\Omega \setminus Z`, with integrable area density
+  there, and the $`w_k` converge to $`v` on $`\Omega \setminus Z`, locally uniformly after applying
+  {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`, and the area of $`v` over
+  $`\Omega \setminus Z` and the masses together are at most $`A + 2 (B_0 + B_1 + B_{\infty})`;
+* every point $`z \in Z` carries a bubble: along a further subsequence the maps $`w_k` rescaled at
+  points $`c_n \to z` by factors $`\varepsilon_n \to 0` converge to a smooth {lean}`J₀`-holomorphic
+  plane, whose area lies between $`\kappa z` and the mass $`m z`.
 
-The pole `∞` is the point `0` of the chart: if it lies in `Ω`, it is a point of `C¹` convergence
-or a bubbling point carrying a bubble. -/
+The pole $`\infty` is the point $`0` of the chart: if it lies in $`\Omega`, it is a point of $`C^1`
+convergence or a bubbling point carrying a bubble. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_endShift_update_inv
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hH : ∀ q, Periodic (H q) 1)
@@ -340,10 +356,10 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **A solution of the capped comparison family, rescaled into the pole chart.** For `R ≥ 0` and
-`λ = 4 exp (2π (R + 3))`, the rescaled solution `w ↦ u (λ w)` is `C¹`, `J₀`-holomorphic outside
-the disc of radius `1/2`, and has integrable area density there, with area at most
-`A + 2 (B₀ + B₁ + B_∞)`. -/
+/-- *A solution of the capped comparison family, rescaled into the pole chart.* For $`R \ge 0` and
+$`\lambda = 4 \exp (2\pi (R + 3))`, the rescaled solution $`w \mapsto u(\lambda w)` is $`C^1`,
+{lean}`J₀`-holomorphic outside the disc of radius $`1/2`, and has integrable area density there,
+with area at most $`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 private theorem rescale_cappedComparison (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1)
@@ -425,35 +441,40 @@ private theorem rescale_cappedComparison (h₀ : σ.Compatible J₀)
     rw [← mul_assoc, mul_inv_cancel₀ (by positivity), one_mul]
     exact hle
 
-/-- **Bubbles at the pole of the output plane at the long-neck end of the capped comparison
-family.** Let `σ` be a two-form on a closed manifold `M` compatible with a smooth almost complex
-structure `J₀`, let the end structures `J q t` be tamed by `σ`, and let `H_q` be period-one `C¹`
-Hamiltonians with `|H_q| ≤ B_q`. Take the data `K_R` and the structures `J_R` of the capped
-comparison family. Let `e : M → F` be an injective `C¹` map into a normed space, such as the
-Whitney embedding. There are a threshold `δ > 0` and quanta `κ z > 0` with the following property.
-Let `uₖ` be `C¹` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the
-Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)`, with parameters
-`Rₖ ≥ 0`, which may tend to infinity, integrable symplectic area density and area
-`∫ uₖ^* σ ≤ A`. Then each `uₖ` has a limit `qₖ` at the pole `∞`, and its expression
-`wₖ(y) = uₖ(λₖ y⁻¹)` in the pole chart of the output plane, with `λₖ = 4 exp (2π (Rₖ + 3))`,
-filled with `qₖ` at `0`, is smooth and `J₀`-holomorphic on the disc `‖y‖ < 2`. For every open set
-`Ω` of that disc there are a subsequence `φ`, a finite set `Z ⊆ Ω`, a map `v` and masses `m` such
-that, along `φ`,
+/-- *Bubbles at the pole of the output plane at the long-neck end of the capped comparison family.*
+Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth almost complex
+structure {lean}`J₀`, let the end structures $`J(q, t)` be tamed by {lean}`σ`, and let $`H_q` be
+period-one $`C^1` Hamiltonians with $`|H_q| \le B_q`. Take the data $`K_R` and the structures $`J_R`
+of the capped comparison family. Let $`e : M \to F` be an injective $`C^1` map into a normed space,
+such as the Whitney embedding. There are a threshold $`\delta > 0` and quanta $`\kappa z > 0` with
+the following property. Let $`u_k` be $`C^1` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)`, with parameters
+$`R_k \ge 0`, which may tend to infinity, integrable symplectic area density and area
+$`\int u_k^* \sigma \le A`. Then each $`u_k` has a limit $`q_k` at the pole $`\infty`, and its
+expression $`w_k(y) = u_k(\lambda_k y^{-1})` in the pole chart of the output plane, with
+$`\lambda_k = 4 \exp (2\pi (R_k + 3))`, filled with $`q_k` at $`0`, is smooth and
+{lean}`J₀`-holomorphic on the disc $`\|y\| < 2`. For every open set $`\Omega` of that disc there are
+a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega`, a map $`v` and masses $`m` such that,
+along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries area of `wₖ` at least `δ`;
-* `v` is `C¹` and `J₀`-holomorphic on `Ω \ Z`, with integrable area density there, and the `wₖ`
-  converge to `v` on `Ω \ Z`, locally uniformly after applying `e`, pointwise in `M`, and in `C¹`
-  in every chart of `M`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`, and the area of `v` over `Ω \ Z` and the masses
-  together are at most `A + 2 (B₀ + B₁ + B_∞)`;
-* every point `z ∈ Z` carries a bubble: along a further subsequence the maps `wₖ` rescaled at
-  points `cₙ → z` by factors `εₙ → 0` converge to a smooth `J₀`-holomorphic plane, whose area lies
-  between `κ z` and the mass `m z`.
+* every disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`;
+* $`v` is $`C^1` and {lean}`J₀`-holomorphic on $`\Omega \setminus Z`, with integrable area density
+  there, and the $`w_k` converge to $`v` on $`\Omega \setminus Z`, locally uniformly after applying
+  {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`, and the area of $`v` over
+  $`\Omega \setminus Z` and the masses together are at most $`A + 2 (B_0 + B_1 + B_{\infty})`;
+* every point $`z \in Z` carries a bubble: along a further subsequence the maps $`w_k` rescaled at
+  points $`c_n \to z` by factors $`\varepsilon_n \to 0` converge to a smooth {lean}`J₀`-holomorphic
+  plane, whose area lies between $`\kappa z` and the mass $`m z`.
 
-The pole `∞` is the point `0` of the chart: if it lies in `Ω`, it is a point of `C¹` convergence
-or a bubbling point carrying a bubble. Read through the end chart `φ_∞` of the output end, `wₖ` is
-the solution on the output plane piece, `wₖ ∘ φ_∞ = uₖ ∘ ψ_{Rₖ}` with
-`ψ_R(z) = φ'_∞(z + (R + 3, 0))` (`TauCeti.Floer.smul_realChart_inv_endChart_inf`). -/
+The pole $`\infty` is the point $`0` of the chart: if it lies in $`\Omega`, it is a point of $`C^1`
+convergence or a bubbling point carrying a bubble. Read through the end chart $`\varphi_{\infty}` of
+the output end, $`w_k` is the solution on the output plane piece,
+$`w_k \circ \varphi_{\infty} = u_k \circ \psi_{R_k}` with
+$`\psi_R(z) = \varphi'_{\infty}(z + (R + 3, 0))`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output")}`TauCeti.Floer.smul_realChart_inv_endChart_inf`).
+-/
 theorem
     exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_cappedComparison_longNeck_inv
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)

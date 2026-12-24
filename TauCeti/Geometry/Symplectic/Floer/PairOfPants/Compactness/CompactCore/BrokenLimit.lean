@@ -7,73 +7,81 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.CompactCore.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of pants with core perturbations converge to a broken configuration
 
-The pair-of-pants product counts the rigid solutions `u` on `S = ℂ ∖ {0, 1}` of the Floer equation
-`(du - X_{K + δ_p})^{0,1} = 0`, where `K = TauCeti.Floer.pairOfPantsPerturbation H` is the
-pair-of-pants perturbation of the end Hamiltonians `H_q` and `δ_p = δ_{s,p} ds + δ_{t,p} dt` is a
-core perturbation, depending on a parameter `p` of a finite-dimensional space `P` and supported in a
-compact set `D` of the core, which the transversality argument chooses generically. This file
-proves Gromov–Floer compactness up to bubble trees for these solutions, with fixed asymptotic orbits
-at the three ends: a sequence `uₖ` of such solutions for parameters `pₖ` in a compact window `A`,
-all asymptotic to the same orbit `x_q` of `H_q` at each end `q` and of topological energy at most
-`E`, has a subsequence which converges to a broken configuration. In the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate` this is
-`exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add`.
+The pair-of-pants product counts the rigid solutions $`u` on $`S = \mathbb{C} \setminus \{0, 1\}` of
+the Floer equation $`(du - X_{K + \delta_p})^{0,1} = 0`, where
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` is the pair-of-pants perturbation of the
+end Hamiltonians $`H_q` and $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` is a core perturbation,
+depending on a parameter $`p` of a finite-dimensional space $`P` and supported in a compact set $`D`
+of the core, which the transversality argument chooses generically. This file proves Gromov–Floer
+compactness up to bubble trees for these solutions, with fixed asymptotic orbits at the three ends:
+a sequence $`u_k` of such solutions for parameters $`p_k` in a compact window $`A`, all asymptotic
+to the same orbit $`x_q` of $`H_q` at each end $`q` and of topological energy at most $`E`, has a
+subsequence which converges to a broken configuration. In the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate` this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add`.
 
-* **The limit on `S`.** The parameters converge to some `p₀ ∈ A`, and the solutions converge off a
-  finite set `Z ⊆ S` of bubbling points, at each of which energy at least `δ` concentrates, to a
-  `C¹` solution `v` of the Floer equation of `K + δ_{p₀}` and `J_{p₀}` on `S \ Z`.
-* **The chains of levels.** Along each end `q`, read in its positive end chart `φ'_q`, a chain of
-  Floer cylinders `w i` of the end data `H'_q(t) dt` and `J_q(t)` breaks off at heights escaping
-  along the end and drifting apart, each level carrying energy at least `δ'_q`; the levels run
-  between orbits `γ 0, …, γ m` of `H'_q`. No level is missed: far out along the end and away from
-  all the heights, every window of length `ℓ_q` eventually carries energy less than `δ'_q`.
-* **The matching.** The chain along `q` starts at the end orbit of `v` at `q`, and ends at the
-  orbit `t ↦ x_q(±t)` of `H'_q`, the common asymptotic orbit of the solutions read in `φ'_q`.
+* *The limit on $`S`.* The parameters converge to some $`p_0 \in A`, and the solutions converge off
+  a finite set $`Z \subseteq S` of bubbling points, at each of which energy at least $`\delta`
+  concentrates, to a $`C^1` solution $`v` of the Floer equation of $`K + \delta_{p_0}` and
+  $`J_{p_0}` on $`S \setminus Z`.
+* *The chains of levels.* Along each end $`q`, read in its positive end chart $`\varphi'_q`, a chain
+  of Floer cylinders $`w i` of the end data $`H'_q(t) dt` and $`J_q(t)` breaks off at heights
+  escaping along the end and drifting apart, each level carrying energy at least $`\delta'_q`; the
+  levels run between orbits $`\gamma 0, \ldots, \gamma m` of $`H'_q`. No level is missed: far out
+  along the end and away from all the heights, every window of length $`\mathcal{l}_q` eventually
+  carries energy less than $`\delta'_q`.
+* *The matching.* The chain along $`q` starts at the end orbit of $`v` at $`q`, and ends at the
+  orbit $`t \mapsto x_q(\pm t)` of $`H'_q`, the common asymptotic orbit of the solutions read in
+  $`\varphi'_q`.
 
 This is the theorem on families of data cylindrical on the ends,
-`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical` in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit`, for the data `K + δ_p`.
-Its hypotheses on the data hold for them:
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit`, for the data
+$`K + \delta_p`. Its hypotheses on the data hold for them:
 
-* beyond the height `2` of every end, `K + δ_p` is the cylindrical datum `H_q(t) dt`, whatever the
-  parameter (`TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`);
-* the components of `K + δ_p` are `C⁴` jointly in the parameter, the point of `S` and the target
-  point, so their Hamiltonian vector fields are `C³` in the charts of `M` and, `M` being compact,
-  bounded over every compact window of parameters and points of `S` (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation_add` and
-  `exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_add_le`).
+* beyond the height $`2` of every end, $`K + \delta_p` is the cylindrical datum $`H_q(t) dt`,
+  whatever the parameter ({name}`TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`);
+* the components of $`K + \delta_p` are $`C^4` jointly in the parameter, the point of $`S` and the
+  target point, so their Hamiltonian vector fields are $`C^3` in the charts of $`M` and, $`M` being
+  compact, bounded over every compact window of parameters and points of $`S` (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation_add)}`contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation_add`
+  and
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_add_le)}`exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_add_le`).
 
-The bound on the energies over `S`, and their integrability, which that theorem takes, is the
-energy identity with core perturbations (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add`): a
-topological energy at most `E` bounds the energy by `E + B₀ + B₁ + B_∞ + c`, for bounds
-`|H_q| ≤ B_q` and a constant `c ≥ 0` controlling the curvature of the core perturbations. The
-convergence of the solutions along each end to the orbit `x_q`, pointwise in the end coordinates,
-gives at `t = 0` the convergence in the positive end chart which the chains of levels take.
+The bound on the energies over $`S`, and their integrability, which that theorem takes, is the
+energy identity with core perturbations (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add)}`IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add`):
+a topological energy at most $`E` bounds the energy by $`E + B_0 + B_1 + B_{\infty} + c`, for bounds
+$`|H_q| \le B_q` and a constant $`c \ge 0` controlling the curvature of the core perturbations. The
+convergence of the solutions along each end to the orbit $`x_q`, pointwise in the end coordinates,
+gives at $`t = 0` the convergence in the positive end chart which the chains of levels take.
 
-The bubble trees at the points of `Z` and at the bubbling points of the levels
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.CompactCore.Bubble`) are not joined to
-this configuration here, and the energy carried by the necks, between `v` and the first levels as
-well as between consecutive levels, is not accounted for.
+The bubble trees at the points of $`Z` and at the bubbling points of the levels
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.CompactCore.Bubble`)
+are not joined to this configuration here, and the energy carried by the necks, between $`v` and the
+first levels as well as between consecutive levels, is not accounted for.
 
 ## Main results
 
-* `exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate`): pairs of pants with core perturbations, of bounded
-  topological energy and with fixed asymptotic orbits, converge to a broken configuration.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate`): pairs of pants with core perturbations, of
+  bounded topological energy and with fixed asymptotic orbits, converge to a broken configuration.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 8.1
   (Hamiltonian perturbations of the inhomogeneous equation).
 -/
 
@@ -94,48 +102,56 @@ variable {E G M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [FiniteDimensional ℝ P] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
   {B : Puncture → ℝ}
 
-/-- **Pairs of pants with core perturbations converge to a broken configuration.** Let `ω` be a
-nondegenerate two-form on a closed smooth manifold `M`, let `K` be the
-pair-of-pants perturbation of period-one `C⁴` Hamiltonians `H_q` with `|H_q| ≤ B_q`, every
-one-periodic orbit of `H_q` and of the Hamiltonian `H'_q` of the positive end
-(`TauCeti.Floer.positiveEndHamiltonian`) being nondegenerate, and let
-`δ_p = δ_{s,p} ds + δ_{t,p} dt` be a jointly `C⁴` family of perturbations, for parameters `p` of a
-finite-dimensional space `P`, supported for `p` in a compact window `A` in a common compact set `D`
-of the core: `D` lies in an open set `U` on which the signed longitudinal coordinate of every end is
-at most `1`. Let `J_p(z, x)` be structures on the tangent spaces of `M`, tamed by `ω` for `p ∈ A`
-and `z ∈ S = ℂ ∖ {0, 1}`, which read in the chart at every point of `M` are `C³` jointly in
-`(p, z, y)` on `W × (chart target)` for an open `W ⊇ A × S`, which over every compact part of `S`
-are uniformly tame with respect to `e` for `p ∈ A`, and which beyond the height `T₀` are structures
-`J_q(t)` independent of `p` in the positive end chart `φ'_q` of each end `q`. Let `e : M → F` be an
-injective `C¹` map with injective differential into a finite-dimensional normed space, such as the
-Whitney embedding. Then there are constants `c ≥ 0` and `δ > 0`, and `δ'_q > 0`, `ℓ_q > 0` and
-`κ_q > 0` for the ends, with the following property.
+/-- *Pairs of pants with core perturbations converge to a broken configuration.* Let {lean}`ω` be a
+nondegenerate two-form on a closed smooth manifold {lean}`M`, let $`K` be the pair-of-pants
+perturbation of period-one $`C^4` Hamiltonians $`H_q` with $`|H_q| \le B_q`, every one-periodic
+orbit of $`H_q` and of the Hamiltonian $`H'_q` of the positive end
+({name}`TauCeti.Floer.positiveEndHamiltonian`) being nondegenerate, and let
+$`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` be a jointly $`C^4` family of perturbations, for
+parameters $`p` of a finite-dimensional space {lean}`P`, supported for $`p` in a compact window
+{lean}`A` in a common compact set {lean}`D` of the core: {lean}`D` lies in an open set {lean}`U` on
+which the signed longitudinal coordinate of every end is at most $`1`. Let $`J_p(z, x)` be
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` for $`p \in A` and
+$`z \in S = \mathbb{C} \setminus \{0, 1\}`, which read in the chart at every point of {lean}`M` are
+$`C^3` jointly in $`(p, z, y)` on $`W \times (\text{chart target})` for an open
+$`W \supseteq A \times S`, which over every compact part of $`S` are uniformly tame with respect to
+{lean}`e` for $`p \in A`, and which beyond the height {lean}`T₀` are structures $`J_q(t)`
+independent of $`p` in the positive end chart $`\varphi'_q` of each end $`q`. Let $`e : M \to F` be
+an injective $`C^1` map with injective differential into a finite-dimensional normed space, such as
+the Whitney embedding. Then there are constants $`c \ge 0` and $`\delta > 0`, and $`\delta'_q > 0`,
+$`\mathcal{l}_q > 0` and $`\kappa_q > 0` for the ends, with the following property.
 
-Let `uₖ` be smooth solutions on `S` of `(du - X_{K + δ_{pₖ}})^{0,1} = 0` for `J_{pₖ}(z, u)`, with
-`pₖ ∈ A`, whose end loops `uₖ(φ_q(±R + i t))` converge pointwise to a one-periodic orbit `x_q` of
-`H_q` as `R → ∞`, the same for every `k`, whose symplectic area densities are integrable over `S`,
-and whose topological energy `∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, x_q t) dt` is at most `E`. Then along a
-subsequence `φ`:
+Let $`u_k` be smooth solutions on $`S` of $`(du - X_{K + \delta_{p_k}})^{0,1} = 0` for
+$`J_{p_k}(z, u)`, with $`p_k \in A`, whose end loops $`u_k(\varphi_q(\pm R + i t))` converge
+pointwise to a one-periodic orbit $`x_q` of $`H_q` as $`R \to \infty`, the same for every $`k`,
+whose symplectic area densities are integrable over $`S`, and whose topological energy
+$`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t)) \, dt` is at most {lean}`E`. Then along a
+subsequence $`\varphi`:
 
-* the parameters converge to some `p₀ ∈ A`, and the solutions converge, locally uniformly after
-  applying `e` and pointwise in `M`, to a `C¹` solution `v` of the Floer equation of `K + δ_{p₀}`
-  and `J_{p₀}` on `S \ Z`, of integrable energy density, for a finite set `Z ⊆ S` with
-  `#Z * δ ≤ E + B₀ + B₁ + B_∞ + c`, every disc about a point of `Z` eventually carrying energy at
-  least `δ`;
-* along every end `q` there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping
-  along the end and drifting apart, at which the energy of `u_(φ n) ∘ φ'_q` concentrates: every
-  window `(σ i n, σ i n + ℓ_q)` carries energy at least `δ'_q` for the datum `H'_q(t) dt`, and far
-  out along the end every window of length `ℓ_q` away from all heights carries less;
-* there are levels `w i`, Floer cylinders of `H'_q(t) dt` and `J_q(t)` of energy at most
-  `E + B₀ + B₁ + B_∞ + c` off finite sets `Z i` with `#(Z i) * κ_q ≤ E + B₀ + B₁ + B_∞ + c`, to
-  which the ends translated by the heights converge locally uniformly after applying `e`;
-* the levels run between orbits `γ 0, …, γ m` of `H'_q`, the chain ends at the orbit
-  `γ m = (t ↦ x_q(±t))` of the solutions read in `φ'_q`, and it starts at the end orbit of the
-  limit: the loops `t ↦ v(φ'_q(s, t))` converge to `γ 0` as `s → ∞`, pointwise in `M` and
-  uniformly after applying `e`.
+* the parameters converge to some $`p_0 \in A`, and the solutions converge, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`, to a $`C^1` solution $`v` of the Floer equation of
+  $`K + \delta_{p_0}` and $`J_{p_0}` on $`S \setminus Z`, of integrable energy density, for a finite
+  set $`Z \subseteq S` with $`\#Z \cdot \delta \le E + B_0 + B_1 + B_{\infty} + c`, every disc about
+  a point of $`Z` eventually carrying energy at least $`\delta`;
+* along every end $`q` there are heights $`\sigma i n`, $`i < m`, above {lean}`max T₀ 2 + 1`,
+  escaping along the end and drifting apart, at which the energy of
+  $`u_{\varphi n} \circ \varphi'_q` concentrates: every window
+  $`(\sigma i n, \sigma i n + \mathcal{l}_q)` carries energy at least $`\delta'_q` for the datum
+  $`H'_q(t) dt`, and far out along the end every window of length $`\mathcal{l}_q` away from all
+  heights carries less;
+* there are levels $`w i`, Floer cylinders of $`H'_q(t) dt` and $`J_q(t)` of energy at most
+  $`E + B_0 + B_1 + B_{\infty} + c` off finite sets $`Z i` with
+  $`\#(Z i) \cdot \kappa_q \le E + B_0 + B_1 + B_{\infty} + c`, to which the ends translated by the
+  heights converge locally uniformly after applying {lean}`e`;
+* the levels run between orbits $`\gamma 0, \ldots, \gamma m` of $`H'_q`, the chain ends at the
+  orbit $`\gamma m = (t \mapsto x_q(\pm t))` of the solutions read in $`\varphi'_q`, and it starts
+  at the end orbit of the limit: the loops $`t \mapsto v(\varphi'_q(s, t))` converge to $`\gamma 0`
+  as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`.
 
-On the output end the orbits of `H'_∞ = -H_∞(-t)` are those of `H_∞` run backwards
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`). -/
+On the output end the orbits of $`H'_{\infty} = -H_{\infty}(-t)` are those of $`H_{\infty}` run
+backwards
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+-/
 theorem
     exists_pos_forall_exists_strictMono_levels_and_tendsto_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)

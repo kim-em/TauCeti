@@ -16,9 +16,9 @@ set_option doc.verso true
 
 Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
 pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
-of length $`L > 4`, gives a Floer datum on the standard cylinder, with components
-`TauCeti.Floer.cappedCylinderComponent Hb L 1` and
-`TauCeti.Floer.cappedCylinderComponent Hb L Complex.I`
+of length $`L > 4`, gives a Floer datum on the standard cylinder, whose components in the
+directions $`1` and $`i` are {name}`TauCeti.Floer.cappedCylinderComponent` applied to the
+Hamiltonians $`H_b`, the neck length $`L` and $`1` or $`i`
 ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). It is $`H_{\infty}(t) dt`
 far out on the negative end and $`H_0(t) dt` far out on the positive end. The unit property of the
 pair-of-pants product counts the rigid cylinders of this datum: in the unit homotopies of

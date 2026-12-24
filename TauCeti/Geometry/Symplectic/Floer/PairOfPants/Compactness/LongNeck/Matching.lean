@@ -10,69 +10,80 @@ public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.Topology.UniformSpace.UniformConvergence.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the necks of the comparison family with the pieces at its ends
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`, with the Floer data `K_R = TauCeti.Floer.cappedComparisonPerturbation
-H R` and `J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. For
-`R ≥ 2`, read in the positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`) of an end `q`,
-the band `2 ≤ s ≤ R + 1` is a neck on which these data are the cylindrical data `H'_q(t) dt` and
-`J_q(±t)` of the end Hamiltonian `H'_q = TauCeti.Floer.positiveEndHamiltonian H q`. As `R → ∞`
-solutions `uₖ` of the family break into a limit `v` on the pair of pants
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.LimitOrbit`), a limit `w` on
-the PSS plane piece of the end `q`, the limit of `uₖ(φ'_q(z + (Rₖ + 3, 0)))`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Plane`), and Floer cylinders
-of `H'_q(t) dt` between them, the limits of the readings `uₖ(φ'_q(s + ρₖ, t))` of the neck at
-heights `ρₖ` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck`). For the
-limit configuration to be a broken solution, consecutive levels must meet at orbits. This file
-proves these matching conditions, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-assuming that every one-periodic orbit of `H'_q` is nondegenerate.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`, with the Floer data $`K_R`, given by
+{name}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H` and $`R`, and $`J_R`, given by
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to $`h_0`, $`J`,
+$`hJ` and $`R`. For $`R \ge 2`,
+read in the positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`) of an end
+$`q`, the band $`2 \le s \le R + 1` is a neck on which these data are the cylindrical data
+$`H'_q(t) dt` and $`J_q(\pm t)` of the end Hamiltonian $`H'_q`, given by
+{name}`TauCeti.Floer.positiveEndHamiltonian` applied to $`H` and $`q`. As $`R \to \infty` solutions
+$`u_k` of the family break into a limit $`v` on the pair of pants
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.LimitOrbit`),
+a limit $`w` on the PSS plane piece of the end $`q`, the limit of
+$`u_k(\varphi'_q(z + (R_k + 3, 0)))`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Plane`), and Floer
+cylinders of $`H'_q(t) dt` between them, the limits of the readings
+$`u_k(\varphi'_q(s + \rho_k, t))` of the neck at heights $`\rho_k`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck`). For the limit
+configuration to be a broken solution, consecutive levels must meet at orbits. This file proves
+these matching conditions, in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming
+that every one-periodic orbit of $`H'_q` is nondegenerate.
 
-* **Consecutive neck levels meet.** Take two levels `g` and `g'` of the neck, read at heights
-  `aₖ` and `bₖ` with `2 ≤ aₖ`, `bₖ ≤ Rₖ + 1` and `bₖ - aₖ → ∞`, with no energy lost between them.
-  Then `g` ends at an orbit `x` as `s → ∞` exactly when `g'` starts at `x` as `s → -∞`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`).
-* **The first neck level starts at the end orbit of the pair-of-pants limit.** With no energy
-  lost between the pair of pants and a level read at heights `bₖ → ∞`, the end loops
-  `t ↦ v(φ'_q(s, t))` of the pair-of-pants limit converge to `x` as `s → ∞` exactly when the level
-  starts at `x`
-  (`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`).
-* **The last neck level ends at the end orbit of the plane limit.** With no energy lost between a
-  level read at heights `aₖ` with `Rₖ - aₖ → ∞` and the PSS plane piece, the level ends at `x` as
-  `s → ∞` exactly when the loops `t ↦ w(s, t)` of the plane limit converge to `x` as `s → -∞`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_plane`).
-* **Without breaking along the neck the two pieces share their orbit.** With no energy lost along
-  the whole neck, the end loops of the pair-of-pants limit converge to `x` exactly when those of
-  the plane limit do
-  (`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_plane`).
+* *Consecutive neck levels meet.* Take two levels $`g` and $`g'` of the neck, read at heights $`a_k`
+  and $`b_k` with $`2 \le a_k`, $`b_k \le R_k + 1` and $`b_k - a_k \to \infty`, with no energy lost
+  between them. Then $`g` ends at an orbit $`x` as $`s \to \infty` exactly when $`g'` starts at $`x`
+  as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`).
+* *The first neck level starts at the end orbit of the pair-of-pants limit.* With no energy lost
+  between the pair of pants and a level read at heights $`b_k \to \infty`, the end loops
+  $`t \mapsto v(\varphi'_q(s, t))` of the pair-of-pants limit converge to $`x` as $`s \to \infty`
+  exactly when the level starts at $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_neck)}`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`).
+* *The last neck level ends at the end orbit of the plane limit.* With no energy lost between a
+  level read at heights $`a_k` with $`R_k - a_k \to \infty` and the PSS plane piece, the level ends
+  at $`x` as $`s \to \infty` exactly when the loops $`t \mapsto w(s, t)` of the plane limit converge
+  to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_plane)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_plane`).
+* *Without breaking along the neck the two pieces share their orbit.* With no energy lost along the
+  whole neck, the end loops of the pair-of-pants limit converge to $`x` exactly when those of the
+  plane limit do
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_plane)}`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_plane`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
 to the levels and to the limits on the pieces is only assumed pointwise at heights far enough out,
-as for the limits of Gromov–Floer compactness off their finitely many bubbling points. These are
-the matching conditions for Floer cylinders of
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, applied to the readings
-`uₖ ∘ φ'_q` on the necks. There they solve the Floer equation of the end data (in the namespace
-`TauCeti.SmoothTwoForm.Compatible`,
-`isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck`): in the
-coordinates `(s - Rₖ - 3, t)` of the PSS plane piece the neck is the part `s ≤ -2` of its end, where
-the plane data are cylindrical. The end data satisfy the hypotheses of these matching conditions
-(`contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt`). The parameters need not
-satisfy `Rₖ ≥ 2` for every `k`: the hypotheses on the lengths of the necks force it eventually, and
-the proofs pass to that tail. The no-energy-loss windows are shrunk with
-`TauCeti.forall_exists_eventually_lintegral_Ioo_prod_lt_of_le`.
+as for the limits of Gromov–Floer compactness off their finitely many bubbling points. These are the
+matching conditions for Floer cylinders of
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, applied to the readings
+$`u_k \circ \varphi'_q` on the necks. There they solve the Floer equation of the end data (in the
+namespace {name}`TauCeti.SmoothTwoForm.Compatible`,
+{name (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck)}`isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck`):
+in the coordinates $`(s - R_k - 3, t)` of the PSS plane piece the neck is the part $`s \le -2` of
+its end, where the plane data are cylindrical. The end data satisfy the hypotheses of these matching
+conditions
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt)}`contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt`).
+The parameters need not satisfy $`R_k \ge 2` for every $`k`: the hypotheses on the lengths of the
+necks force it eventually, and the proofs pass to that tail. The no-energy-loss windows are shrunk
+with {name}`TauCeti.forall_exists_eventually_lintegral_Ioo_prod_lt_of_le`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 12.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 12.1
   (the PSS isomorphism).
 -/
 
@@ -96,11 +107,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### The data and the solutions on the necks -/
 
 omit [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- **The necks of a solution of the comparison family are Floer bands.** For `R ≥ 2`, let `u` be
-`C³` on the plane chart of the three-pole sphere and solve the Floer equation of the comparison
-family. On a band `a < s < b` inside the neck `2 ≤ s ≤ R + 1` of the end `q`, the reading
-`u ∘ φ'_q` is `C³`, of period one in `t`, and solves the Floer equation of the cylindrical data
-`H'_q(t) dt` and `J_q(±t)`. -/
+/-- *The necks of a solution of the comparison family are Floer bands.* For $`R \ge 2`, let
+{lean}`u` be $`C^3` on the plane chart of the three-pole sphere and solve the Floer equation of the
+comparison family. On a band $`a < s < b` inside the neck $`2 \le s \le R + 1` of the end {lean}`q`,
+the reading $`u \circ \varphi'_q` is $`C^3`, of period one in $`t`, and solves the Floer equation of
+the cylindrical data $`H'_q(t) dt` and $`J_q(\pm t)`. -/
 private theorem neckBand (h₀ : ω.Compatible J₀) {hJ : ∀ q t, ω.Tames (J q t)}
     (hJp : Periodic (J q) 1) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) {R : ℝ} (hR : 2 ≤ R)
@@ -131,23 +142,25 @@ private theorem neckBand (h₀ : ω.Compatible J₀) {hJ : ∀ q t, ω.Tames (J 
 
 /-! ### Consecutive levels along the neck -/
 
-/-- **Consecutive levels along a neck of the comparison family meet at orbits.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible, let `J_q(t)` be
-`ω`-tame end structures, and let `H_q` be period-one `C¹` Hamiltonians. Fix an end `q`, whose end
-structures `J_q(t)` have period one and are `C²` on `ℝ × M` and whose Hamiltonian `H_q` is `C³`,
-such that all `1`-periodic orbits of the end Hamiltonian `H'_q = positiveEndHamiltonian H q` are
-nondegenerate. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space.
+/-- *Consecutive levels along a neck of the comparison family meet at orbits.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be {lean}`ω`-compatible, let
+$`J_q(t)` be {lean}`ω`-tame end structures, and let $`H_q` be period-one $`C^1` Hamiltonians. Fix an
+end {lean}`q`, whose end structures $`J_q(t)` have period one and are $`C^2` on
+$`\mathbb{R} \times M` and whose Hamiltonian $`H_q` is $`C^3`, such that all $`1`-periodic orbits of
+the end Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are nondegenerate. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space.
 
-Let `uₖ` be `C³` maps of the plane chart of the three-pole sphere solving the Floer equation of the
-comparison family for parameters `Rₖ`. Let `2 ≤ aₖ` and `bₖ ≤ Rₖ + 1` be heights of the neck of
-the end `q` with `bₖ - aₖ → ∞`, and suppose that no energy is lost between them: for every `δ > 0`
-there is `ρ` such that the energy of `uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over
-`(aₖ + ρ, bₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `g` be the level at the heights `aₖ`
-and `g'` the level at the heights `bₖ`: `e(uₖ(φ'_q(s + aₖ, t))) → e(g(s, t))` for all large `s`,
-and `e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`.
-Then the loops of `g` converge uniformly to `e ∘ x` as `s → ∞` exactly when the loops of `g'` do as
-`s → -∞`. -/
+Let $`u_k` be $`C^3` maps of the plane chart of the three-pole sphere solving the Floer equation of
+the comparison family for parameters $`R_k`. Let $`2 \le a_k` and $`b_k \le R_k + 1` be heights of
+the neck of the end {lean}`q` with $`b_k - a_k \to \infty`, and suppose that no energy is lost
+between them: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over $`(a_k + \rho, b_k - \rho) \times [0, 1]`
+is eventually less than $`\delta`. Let {lean}`g` be the level at the heights $`a_k` and {lean}`g'`
+the level at the heights $`b_k`: $`e(u_k(\varphi'_q(s + a_k, t))) \to e(g(s, t))` for all large
+$`s`, and $`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`,
+for $`t \in [0, 1]`. Then the loops of {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty` exactly when the loops of {lean}`g'` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture)
     (hJp : Periodic (J q) 1)
@@ -224,16 +237,18 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_n
 
 /-! ### The pieces at the ends of the necks -/
 
-/-- **The first level along a neck of the comparison family starts at the end orbit of the
-pair-of-pants limit.** Under the hypotheses on the data and the solutions of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`, let `v` be a map
-with `e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s` and `t ∈ [0, 1]`, such as the limit
-of the solutions on the pair of pants. Let `bₖ → ∞` be heights with `bₖ ≤ Rₖ + 1`, and suppose that
-no energy is lost along the neck below them: for every `δ > 0` there is `ρ` such that the energy of
-`uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over `(ρ, bₖ - ρ) × [0, 1]` is eventually less than `δ`. Let
-`g` be the level at the heights `bₖ`: `e(uₖ(φ'_q(s + bₖ, t))) → e(g(s, t))` for all `s` close
-enough to `-∞` and `t ∈ [0, 1]`. Then the loops `t ↦ v(φ'_q(s, t))` converge uniformly to `e ∘ x`
-as `s → ∞` exactly when the loops of `g` do as `s → -∞`. -/
+/-- *The first level along a neck of the comparison family starts at the end orbit of the
+pair-of-pants limit.* Under the hypotheses on the data and the solutions of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`, let {lean}`v`
+be a map with $`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all large $`s` and
+$`t \in [0, 1]`, such as the limit of the solutions on the pair of pants. Let $`b_k \to \infty` be
+heights with $`b_k \le R_k + 1`, and suppose that no energy is lost along the neck below them: for
+every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_q` for the datum
+$`H'_q(t) dt` over $`(\rho, b_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+{lean}`g` be the level at the heights $`b_k`: $`e(u_k(\varphi'_q(s + b_k, t))) \to e(g(s, t))` for
+all $`s` close enough to $`-\infty` and $`t \in [0, 1]`. Then the loops
+$`t \mapsto v(\varphi'_q(s, t))` converge uniformly to $`e \circ x` as $`s \to \infty` exactly when
+the loops of {lean}`g` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_neck
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture)
     (hJp : Periodic (J q) 1)
@@ -284,17 +299,18 @@ theorem tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedC
   rw [← hlev]
   exact (tendstoUniformlyOn_atTop_comp_add_const_iff 2).symm
 
-/-- **The last level along a neck of the comparison family ends at the end orbit of the plane
-limit.** Under the hypotheses on the data and the solutions of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`, let `w` be a map
-with `e(uₖ(φ'_q(z + (Rₖ + 3, 0)))) → e(w(z))` for all `z = (s, t)` with `s` close enough to `-∞`
-and `t ∈ [0, 1]`, such as the limit of the solutions on the PSS plane piece of the end `q`. Let
-`aₖ ≥ 2` be heights with `Rₖ - aₖ → ∞`, and suppose that no energy is lost along the neck above
-them: for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_q` for the datum
-`H'_q(t) dt` over `(aₖ + ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `g` be the level
-at the heights `aₖ`: `e(uₖ(φ'_q(s + aₖ, t))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`.
-Then the loops of `g` converge uniformly to `e ∘ x` as `s → ∞` exactly when the loops
-`t ↦ w(s, t)` do as `s → -∞`. -/
+/-- *The last level along a neck of the comparison family ends at the end orbit of the plane limit.*
+Under the hypotheses on the data and the solutions of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`, let {lean}`w`
+be a map with $`e(u_k(\varphi'_q(z + (R_k + 3, 0)))) \to e(w(z))` for all $`z = (s, t)` with $`s`
+close enough to $`-\infty` and $`t \in [0, 1]`, such as the limit of the solutions on the PSS plane
+piece of the end {lean}`q`. Let $`a_k \ge 2` be heights with $`R_k - a_k \to \infty`, and suppose
+that no energy is lost along the neck above them: for every $`\delta > 0` there is $`\rho` such that
+the energy of $`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over
+$`(a_k + \rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let {lean}`g` be the
+level at the heights $`a_k`: $`e(u_k(\varphi'_q(s + a_k, t))) \to e(g(s, t))` for all large $`s` and
+$`t \in [0, 1]`. Then the loops of {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`
+exactly when the loops $`t \mapsto w(s, t)` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture)
     (hJp : Periodic (J q) 1)
@@ -349,16 +365,18 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_p
   rw [hlev]
   exact tendstoUniformlyOn_atBot_comp_add_const_iff (F := fun s t ↦ e (w (s, t))) (-2)
 
-/-- **Without breaking along a neck of the comparison family, the pair-of-pants limit and the plane
-limit share their end orbit.** Under the hypotheses on the data and the solutions of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`, with `Rₖ → ∞`, let
-`v` and `w` be maps with `e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s`, and
-`e(uₖ(φ'_q(z + (Rₖ + 3, 0)))) → e(w(z))` for all `z = (s, t)` with `s` close enough to `-∞`, for
-`t ∈ [0, 1]`, such as the limits of the solutions on the pair of pants and on the PSS plane piece of
-the end `q`. Suppose that no energy is lost along the whole neck: for every `δ > 0` there is `ρ`
-such that the energy of `uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is
-eventually less than `δ`. Then the loops `t ↦ v(φ'_q(s, t))` converge uniformly to `e ∘ x` as
-`s → ∞` exactly when the loops `t ↦ w(s, t)` do as `s → -∞`. -/
+/-- *Without breaking along a neck of the comparison family, the pair-of-pants limit and the plane
+limit share their end orbit.* Under the hypotheses on the data and the solutions of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_cappedComparison_neck`, with
+$`R_k \to \infty`, let {lean}`v` and {lean}`w` be maps with
+$`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all large $`s`, and
+$`e(u_k(\varphi'_q(z + (R_k + 3, 0)))) \to e(w(z))` for all $`z = (s, t)` with $`s` close enough to
+$`-\infty`, for $`t \in [0, 1]`, such as the limits of the solutions on the pair of pants and on the
+PSS plane piece of the end {lean}`q`. Suppose that no energy is lost along the whole neck: for every
+$`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_q` for the datum
+$`H'_q(t) dt` over $`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Then the
+loops $`t \mapsto v(\varphi'_q(s, t))` converge uniformly to $`e \circ x` as $`s \to \infty` exactly
+when the loops $`t \mapsto w(s, t)` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_cappedComparison_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture)
     (hJp : Periodic (J q) 1)

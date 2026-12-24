@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator on the ends of the pair of pants
 
-Let `K` be the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` of period-one
-Hamiltonians `H_q` on the three ends of `S = ℂ ∖ {0, 1}`, with values in a symplectic vector
-space `(V, ω)`, and let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on `S` for structures
-`J(z, x)`. The linearized operator `D_u` along `u` (`TauCeti.SymplecticForm.floerLinearization`)
-is written in the global coordinate `z = s + i t` of `ℂ`. Its Fredholm theory is governed by the
-ends, where `u` converges to the asymptotic orbits and `D_u` to the translation-invariant operator
-of the orbit (`TauCeti.Geometry.Symplectic.Floer.EndLinearization`); there the natural coordinates
-are those of the positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), in which every end
-is a positive half-cylinder.
+Let $`K` be the pair-of-pants perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation` of
+period-one Hamiltonians $`H_q` on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, with
+values in a symplectic vector space $`(V, \omega)`, and let $`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S` for structures $`J(z, x)`. The linearized operator $`D_u` along $`u`
+({name}`TauCeti.SymplecticForm.floerLinearization`) is written in the global coordinate
+$`z = s + i t` of $`\mathbb{C}`. Its Fredholm theory is governed by the ends, where $`u` converges
+to the asymptotic orbits and $`D_u` to the translation-invariant operator of the orbit
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.EndLinearization`); there the natural
+coordinates are those of the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`), in which every end is a positive half-cylinder.
 
-This file identifies the operator `D_u` read on the far part `s ≥ 2` of an end with the
-linearized operator of a Floer half-cylinder. In the positive end chart the datum `K` is
-`H'_q(t) dt` for the end Hamiltonian `H'_q(t, x) = ±H_q(±t, x)`
-(`TauCeti.Floer.positiveEndHamiltonian`), so the linearized operator along `u ∘ φ'_q` in the
-direction `ξ ∘ φ'_q` is that of the cylindrical datum `K_s = 0`, `K_t = H'_q(t)` with the
-structures `J(φ'_q(s, t), ·)`. It is `a D_u ξ - b J D_u ξ` at `φ'_q(s, t)`, where `a + i b` is
-the complex derivative of `φ'_q`
-(`TauCeti.SymplecticForm.floerLinearization_comp_positiveEndChart`). Away from solutions the
-Floer operators correspond in the same way
-(`TauCeti.SymplecticForm.floerOperator_comp_positiveEndChart`), and the zeroth-order parts of the
-linearized operators differ from this correspondence by the term `-b (dJ(·)) F(u)` in the Floer
-operator `F(u)` (`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_positiveEndChart_eq_sub`).
-Only the regularity of the end Hamiltonian `H_q` in the target point is used: when it is `C²`, the
-Hamiltonian vector fields of the components of `K` on the end are differentiable
-(`TauCeti.SymplecticForm.differentiableAt_hamiltonianVectorField_perturbation_positiveEndChart`).
-Since `a - b J` multiplies the form
-`g(v, v) = ω(v, J v)` by `a² + b² = det dφ'_q`, the `L²` norms of the two operators, measured by
-`g`, correspond under the change of variables `φ'_q`
-(`TauCeti.SymplecticForm.integral_associatedBilinForm_floerLinearization_image`). This is the form
-in which the estimates of the linearized operator on a cylindrical end apply to the pair of
+This file identifies the operator $`D_u` read on the far part $`s \ge 2` of an end with the
+linearized operator of a Floer half-cylinder. In the positive end chart the datum $`K` is
+$`H'_q(t) dt` for the end Hamiltonian $`H'_q(t, x) = \pm H_q(\pm t, x)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), so the linearized operator along
+$`u \circ \varphi'_q` in the direction $`\xi \circ \varphi'_q` is that of the cylindrical datum
+$`K_s = 0`, $`K_t = H'_q(t)` with the structures $`J(\varphi'_q(s, t), \cdot)`. It is
+$`a D_u \xi - b J D_u \xi` at $`\varphi'_q(s, t)`, where $`a + i b` is the complex derivative of
+$`\varphi'_q` ({forward}`TauCeti.SymplecticForm.floerLinearization_comp_positiveEndChart`). Away
+from solutions the Floer operators correspond in the same way
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.FloerOperator")}`TauCeti.SymplecticForm.floerOperator_comp_positiveEndChart`),
+and the zeroth-order parts of the linearized operators differ from this correspondence by the term
+$`-b (dJ(\cdot)) F(u)` in the Floer operator $`F(u)`
+({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_positiveEndChart_eq_sub`). Only the
+regularity of the end Hamiltonian $`H_q` in the target point is used: when it is $`C^2`, the
+Hamiltonian vector fields of the components of $`K` on the end are differentiable
+({forward}`TauCeti.SymplecticForm.differentiableAt_hamiltonianVectorField_perturbation_positiveEndChart`).
+Since $`a - b J` multiplies the form $`g(v, v) = \omega(v, J v)` by $`a^2 + b^2 = \det d\varphi'_q`,
+the $`L^2` norms of the two operators, measured by $`g`, correspond under the change of variables
+$`\varphi'_q`
+({name}`TauCeti.SymplecticForm.integral_associatedBilinForm_floerLinearization_image`). This is the
+form in which the estimates of the linearized operator on a cylindrical end apply to the pair of
 pants.
 
-The same holds for the energy density of a covector field: if `‖J(z, u z)‖ ≤ B` at `z = φ'_q ζ`,
-then `|det dφ'_q(ζ)| ‖g(φ'_q ζ)‖²` is at most `(1 + B)²` times the energy density at `ζ` of the
-pulled-back form (`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_positiveEndChart`).
+The same holds for the energy density of a covector field: if $`\|J(z, u z)\| \le B` at
+$`z = \varphi'_q \zeta`, then $`|\det d\varphi'_q(\zeta)| \, \|g(\varphi'_q \zeta)\|^2` is at most
+$`(1 + B)^2` times the energy density at $`\zeta` of the pulled-back form
+({forward}`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_positiveEndChart`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   and Section 8.1.
 -/
 
@@ -67,8 +73,9 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- Where `K = H_q(t) dt` on the end `q` and the Hamiltonians `H_q(t)` are `C²`, the Hamiltonian
-vector fields of the components of `K` at the point `φ'_q(ζ)` of the end are differentiable. -/
+/-- Where $`K = H_q(t) dt` on the end {lean}`q` and the Hamiltonians $`H_q(t)` are $`C^2`, the
+Hamiltonian vector fields of the components of {lean}`K` at the point $`\varphi'_q(\zeta)` of the
+end are differentiable. -/
 theorem differentiableAt_hamiltonianVectorField_perturbation_positiveEndChart
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ : ℝ} {q : Puncture}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -82,11 +89,11 @@ theorem differentiableAt_hamiltonianVectorField_perturbation_positiveEndChart
   exact ((ω.contDiff_hamiltonianVectorField (n := 1) (hHs _)).differentiable
     (by norm_num) _).const_smul _
 
-/-- On the far part `s ≥ 2` of the end `q`, where the Hamiltonians `H_q(t)` are `C²`, the
-components of the pair-of-pants perturbation at `φ'_q(ζ)` and their Hamiltonian vector fields are
-differentiable near the point `y`, as the transformation laws under `φ'_q` require, and the
-pullback of the perturbation along `φ'_q` at `ζ` is the cylindrical datum `H'_q(t) dt` of the end
-Hamiltonian. -/
+/-- On the far part $`s \ge 2` of the end {lean}`q`, where the Hamiltonians $`H_q(t)` are $`C^2`,
+the components of the pair-of-pants perturbation at $`\varphi'_q(\zeta)` and their Hamiltonian
+vector fields are differentiable near the point {lean}`y`, as the transformation laws under
+$`\varphi'_q` require, and the pullback of the perturbation along $`\varphi'_q` at {lean}`ζ` is the
+cylindrical datum $`H'_q(t) dt` of the end Hamiltonian. -/
 private theorem pairOfPantsPerturbation_positiveEndChart_of_two_le (ω : SymplecticForm V)
     {q : Puncture} (hH : Periodic (H q) 1) (hHs : ∀ t, ContDiff ℝ 2 (H q t)) {ζ : ℝ × ℝ}
     (hζ : 2 ≤ ζ.1) (y : V) :
@@ -112,14 +119,14 @@ private theorem pairOfPantsPerturbation_positiveEndChart_of_two_le (ω : Symplec
     funext (perturbationPullback_positiveEndChart_stdComplexLineReal_of_le hKH hζ),
     funext (perturbationPullback_positiveEndChart_stdComplexLineImag_of_le hKH hH hζ)⟩
 
-/-- **The linearized operator of the pair of pants on its ends.** Let `u` solve the Floer
-equation for the pair-of-pants perturbation of period-one Hamiltonians `H_q` at the point
-`φ'_q(ζ)` of the end `q`, with `ζ = (s, t)` and `s ≥ 2`, where `φ'_q` is the positive end chart,
-and let each `H_q(t)` be `C²` on `V`.
-Read in this chart, the linearized operator along `u ∘ φ'_q` in the direction `ξ ∘ φ'_q`, for the
-cylindrical datum `H'_q(t) dt` of the end Hamiltonian and the structures `J(φ'_q(·), ·)`, is
-`a D_u ξ - b J D_u ξ`, where `D_u ξ` is the linearized operator in the global coordinate at
-`φ'_q(ζ)` and `(a, b) = dφ'_q (1, 0)`. -/
+/-- *The linearized operator of the pair of pants on its ends.* Let {lean}`u` solve the Floer
+equation for the pair-of-pants perturbation of period-one Hamiltonians $`H_q` at the point
+$`\varphi'_q(\zeta)` of the end {lean}`q`, with $`\zeta = (s, t)` and $`s \ge 2`, where
+$`\varphi'_q` is the positive end chart, and let each $`H_q(t)` be $`C^2` on {lean}`V`. Read in this
+chart, the linearized operator along $`u \circ \varphi'_q` in the direction $`\xi \circ \varphi'_q`,
+for the cylindrical datum $`H'_q(t) dt` of the end Hamiltonian and the structures
+$`J(\varphi'_q(\cdot), \cdot)`, is $`a D_u \xi - b J D_u \xi`, where $`D_u \xi` is the linearized
+operator in the global coordinate at $`\varphi'_q(\zeta)` and $`(a, b) = d\varphi'_q (1, 0)`. -/
 theorem floerLinearization_comp_positiveEndChart (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture} (hHs : ∀ t, ContDiff ℝ 2 (H q t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u ξ : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -156,14 +163,15 @@ theorem floerLinearization_comp_positiveEndChart (ω : SymplecticForm V)
     (hX Complex.I) ((floerOperator_eq_zero_iff ω J _ _ u _).2 hfl))
   rw [floerLinearization_def, floerLinearization_def, h₀, hH']
 
-/-- **The zeroth-order part of the linearized operator on an end, off solutions.** Let `u` be
-differentiable at the point `φ'_q(ζ)` of the end `q`, with `ζ = (s, t)` and `s ≥ 2`, where the
-perturbation is the pair-of-pants perturbation of period-one Hamiltonians `H_q` with each `H_q(t)`
-of class `C²`. Read in the positive end chart, the zeroth-order part of the linearized operator of
-the end datum `H'_q(t) dt` along `u ∘ φ'_q` is `a C - b J C - b (dJ(·)) F(u)`, where `C` is the
-zeroth-order part in the coordinate of `ℂ`, `J = J(φ'_q ζ, u (φ'_q ζ))`, `dJ` is the target
-derivative of `J(φ'_q ζ, ·)`, `F(u)` is the Floer operator at `φ'_q ζ` and
-`(a, b) = dφ'_q (1, 0)`. The last term vanishes where `u` solves the Floer equation. -/
+/-- *The zeroth-order part of the linearized operator on an end, off solutions.* Let {lean}`u` be
+differentiable at the point $`\varphi'_q(\zeta)` of the end {lean}`q`, with $`\zeta = (s, t)` and
+$`s \ge 2`, where the perturbation is the pair-of-pants perturbation of period-one Hamiltonians
+$`H_q` with each $`H_q(t)` of class $`C^2`. Read in the positive end chart, the zeroth-order part of
+the linearized operator of the end datum $`H'_q(t) dt` along $`u \circ \varphi'_q` is
+$`a C - b J C - b (dJ(\cdot)) F(u)`, where $`C` is the zeroth-order part in the coordinate of
+$`\mathbb{C}`, $`J = J(\varphi'_q \zeta, u (\varphi'_q \zeta))`, $`dJ` is the target derivative of
+$`J(\varphi'_q \zeta, \cdot)`, $`F(u)` is the Floer operator at $`\varphi'_q \zeta` and
+$`(a, b) = d\varphi'_q (1, 0)`. The last term vanishes where {lean}`u` solves the Floer equation. -/
 theorem floerLinearizationCoeff_comp_positiveEndChart_eq_sub (ω : SymplecticForm V)
     {q : Puncture} (hH : Periodic (H q) 1) (hHs : ∀ t, ContDiff ℝ 2 (H q t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -204,9 +212,10 @@ end TauCeti.SymplecticForm
 
 namespace TauCeti.Floer
 
-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)‖ ≤ B` at the point `z = φ'_q ζ`,
-then `|det dφ'_q(ζ)| ‖g(φ'_q ζ)‖²` is at most `(1 + B)²` times the energy density at `ζ` of the
-pulled-back form: the positive end chart `φ'_q` is the real chart of a holomorphic map. -/
+/-- *The $`L^2` density on the band of an end.* If $`\|J(z, u z)\| \le B` at the point
+$`z = \varphi'_q \zeta`, then $`|\det d\varphi'_q(\zeta)| \, \|g(\varphi'_q \zeta)\|^2` is at most
+$`(1 + B)^2` times the energy density at {lean}`ζ` of the pulled-back form: the positive end chart
+$`\varphi'_q` is the real chart of a holomorphic map. -/
 theorem abs_det_mul_norm_sq_le_mul_sobolevDensity_positiveEndChart {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (J : ℝ × ℝ → V → AlmostComplexStructure V) (u : ℝ × ℝ → V) (g : ℝ × ℝ → V →L[ℝ] ℝ)

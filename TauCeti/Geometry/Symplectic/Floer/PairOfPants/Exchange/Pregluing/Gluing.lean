@@ -12,93 +12,104 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a Floer cylinder at the output end of the input-exchange family
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on `S = ℂ ∖ {0, 1}`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Far out on the output end, `K_c` is `H_∞(t) dt` in the end chart
-`ζ ↦ φ'_∞(ζ) + (c, 0)` recentred at `c`. Let `u` solve the Floer equation of `K_c` on `S`,
-converging along the recentred output end to an orbit `x`, and let `v` be a Floer cylinder breaking
-off there. Gluing the broken configuration corrects the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end
-(`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height `R - 1` of the recentred end and
-the translate `v(s - 2R, t)` beyond `R + 1`, to an actual solution of the Floer equation of `K_c`,
-by the Newton iteration along a family of approximate solutions
-(`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`) for the
-cylindrical metric `ρ (ds² + dt²)` of `S` and `2 < p < ∞`. This file supplies its inputs at the
-recentred output end, uniformly in `R`, and the resulting gluing theorems.
+$`K_c` = {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, on
+$`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Far out on the output end, $`K_c` is
+$`H_{\infty}(t) dt` in the end chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` recentred at
+$`c`. Let $`u` solve the Floer equation of $`K_c` on $`S`, converging along the recentred output end
+to an orbit $`x`, and let $`v` be a Floer cylinder breaking off there. Gluing the broken
+configuration corrects the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+pre-glued at the recentred output end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to
+the height $`R - 1` of the recentred end and the translate $`v(s - 2R, t)` beyond $`R + 1`, to an
+actual solution of the Floer equation of $`K_c`, by the Newton iteration along a family of
+approximate solutions
+({name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`) for the
+cylindrical metric $`\rho (ds^2 + dt^2)` of $`S` and $`2 < p < \infty`. This file supplies its
+inputs at the recentred output end, uniformly in $`R`, and the resulting gluing theorems.
 
-* **The recentred end as a band chart.** The band chart of the output end translated by `(c, 0)`
-  (`TauCeti.ConformalBandChart.translate`) is the recentred end chart
-  (`TauCeti.Floer.positiveEndBandChart_translate_chart`), with the conformal scale `r` of the
-  output end chart. On the part `s ≥ 0` of the recentred end, `π ≤ r √ρ ≤ 13π` (in the namespace
-  `TauCeti.Floer`, `pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight` and
-  `positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction`), and far out on it the
-  input-exchange datum is `H_∞(t) dt`
-  (`TauCeti.Floer.exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). So the estimates
-  at a moved end of a domain with a band chart
-  (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error`) apply with `U = S` and the
-  real translation `w ↦ c + 1 w`.
-* **A bounded `t`-derivative in the metric**: `ρ^(-1/2) ∂t w_R` is bounded on `S` independently of
-  `R` (in the namespace `TauCeti.Floer`,
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le`).
-* **A small defect**: `ρ^(-1/2) F(w_R)` is `O(e^{-κ R})` in `Lᵖ(S, ρ ds dt)` for every `p`, by
-  the theorem in the namespace `TauCeti.SymplecticForm`
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange`.
-* **Gluing.** Given right inverses of the linearized operator
-  `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` (`TauCeti.SymplecticForm.floerConformalW1pOperator`)
-  of norm at most `C₁` for every large `R`, some `ξ ∈ W^{1,p}_0(S)` of norm at most `C' e^{-κ R}`
-  makes `w_R + ξ` a solution of the Floer equation of `K_c` in jet form almost everywhere on `S`
-  (in the namespace `TauCeti.SymplecticForm`,
-  `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`), and for
-  `C^ℓ` data, `1 ≤ ℓ ≤ ∞`, a classical `C^ℓ` solution of it lies within `C'' e^{-κ R}` of `w_R` at
-  every point (`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`, in
-  the same namespace). These are the counterparts for the input-exchange family of the gluing
+* *The recentred end as a band chart.* The band chart of the output end translated by $`(c, 0)`
+  ({name}`TauCeti.ConformalBandChart.translate`) is the recentred end chart
+  ({name}`TauCeti.Floer.positiveEndBandChart_translate_chart`), with the conformal scale $`r` of the
+  output end chart. On the part $`s \ge 0` of the recentred end, $`\pi \le r \sqrt{\rho} \le 13\pi`
+  (in the namespace TauCeti.Floer,
+  {name (full := TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight)}`pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`
+  and
+  {name (full := TauCeti.Floer.positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi)}`positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction`), and far out on it
+  the input-exchange datum is $`H_{\infty}(t) dt`
+  ({name}`TauCeti.Floer.exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). So the
+  estimates at a moved end of a domain with a band chart
+  ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error`) apply with $`U = S`
+  and the real translation $`w \mapsto c + 1 w`.
+* *A bounded $`t`-derivative in the metric*: $`\rho^{-1/2} \partial t w_R` is bounded on $`S`
+  independently of $`R` (in the namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le`).
+* *A small defect*: $`\rho^{-1/2} F(w_R)` is $`O(e^{-\kappa R})` in $`L^p(S, \rho ds dt)` for every
+  $`p`, by the theorem in the namespace {name}`TauCeti.SymplecticForm`
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange`.
+* *Gluing.* Given right inverses of the linearized operator
+  $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)`
+  ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) of norm at most $`C_1` for every large
+  $`R`, some $`\xi \in W^{1,p}_0(S)` of norm at most $`C' e^{-\kappa R}` makes $`w_R + \xi` a
+  solution of the Floer equation of $`K_c` in jet form almost everywhere on $`S` (in the namespace
+  {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`),
+  and for $`C^{\mathcal{l}}` data, $`1 \le \mathcal{l} \le \infty`, a classical $`C^{\mathcal{l}}`
+  solution of it lies within $`C'' e^{-\kappa R}` of $`w_R` at every point
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`,
+  in the same namespace). These are the counterparts for the input-exchange family of the gluing
   theorems at a fixed end of the pair of pants,
-  `TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add` and
-  `TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`.
+  {name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`
+  and {name}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`.
 
-**Regular pieces.** The uniformly bounded right inverses on `W^{1,p}_0(S)`, `p > 2`, hold when `u`
-and `v` are regular: if `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have
-bounded right inverses, then so does `D_{w_R}` for every large `R`, with a bound independent of `R`
-(in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`). So gluing a
-Floer cylinder at the output end of a regular member of the input-exchange family gives classical
-solutions near the pre-glued maps
-(`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`, in the
-same namespace).
+*Regular pieces.* The uniformly bounded right inverses on $`W^{1,p}_0(S)`, $`p > 2`, hold when $`u`
+and $`v` are regular: if $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses, then so does $`D_{w_R}`
+for every large $`R`, with a bound independent of $`R` (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`).
+So gluing a Floer cylinder at the output end of a regular member of the input-exchange family gives
+classical solutions near the pre-glued maps
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`,
+in the same namespace).
 
 The target is a symplectic vector space.
 
 ## Main results
 
-In the namespace `TauCeti.Floer`:
+In the namespace TauCeti.Floer:
 
-* `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le`: the
-  `t`-derivative of the map pre-glued at the recentred output end in the cylindrical metric is
+* {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le`:
+  the $`t`-derivative of the map pre-glued at the recentred output end in the cylindrical metric is
   bounded uniformly in the gluing parameter.
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange`:
-  its pre-gluing error for the input-exchange datum is `O(e^{-κ R})` in `Lᵖ(S, ρ ds dt)`.
-* `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`: given
-  uniformly bounded right inverses, it is within `C' e^{-κ R}` of a weak solution.
-* `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`: for `C^ℓ` data,
-  it is within `C' e^{-κ R}` of a classical `C^ℓ` solution.
-* `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`: the
-  same conclusion when `u` and `v` are regular, their linearized operators on `W^{1,p}` having
-  bounded right inverses.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange`:
+  its pre-gluing error for the input-exchange datum is $`O(e^{-\kappa R})` in $`L^p(S, \rho ds dt)`.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`:
+  given uniformly bounded right inverses, it is within $`C' e^{-\kappa R}` of a weak solution.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`:
+  for $`C^{\mathcal{l}}` data, it is within $`C' e^{-\kappa R}` of a classical $`C^{\mathcal{l}}`
+  solution.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`:
+  the same conclusion when $`u` and $`v` are regular, their linearized operators on $`W^{1,p}`
+  having bounded right inverses.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the
   family behind the commutativity of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -118,8 +129,8 @@ open Real
 
 /-! ### The derivative of the map pre-glued at the recentred output end -/
 
-/-- Beyond the height `0`, the band chart of the output end recentred at `c ∈ [0, 1]` lands in
-`S`. -/
+/-- Beyond the height $`0`, the band chart of the output end recentred at $`c \in [0, 1]` lands in
+$`S`. -/
 private theorem positiveEndBandChart_translate_chart_mem_thricePuncturedSphereReal {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     ((positiveEndBandChart inf).translate (c, 0)).chart ζ ∈ thricePuncturedSphereReal := by
@@ -127,16 +138,18 @@ private theorem positiveEndBandChart_translate_chart_mem_thricePuncturedSphereRe
   exact positiveEndChart_inf_add_mem_thricePuncturedSphereReal ((abs_of_nonneg hc₀).trans_le hc₁)
     hζ
 
-/-- **The `t`-derivative of the map pre-glued at the recentred output end is bounded uniformly in
-the gluing parameter.** Let `0 ≤ c ≤ 1`, let `u` be differentiable on `S` with derivative at most
-`B` in the cylindrical metric `ρ (ds² + dt²)`, let `v` be differentiable with derivative at most
-`B`, of period one in `t`, and let `x` be a loop of period one with derivative `X`. Suppose that `u`
-read in the output end chart recentred at `c`, `ζ ↦ u(φ'_∞(ζ) + (c, 0))`, converges to `x` in `C¹`
-as `s → ∞`, and `v` to `x` in `C⁰` as `s → -∞`, at an exponential rate, uniformly for
-`t ∈ [0, 1]`. Then the `t`-derivative of the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued
-at the recentred output end, measured in the cylindrical metric, is bounded on `S` by a constant
-independent of every large gluing parameter `R`. This is the counterpart at the recentred output
-end of `TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`. -/
+/-- *The $`t`-derivative of the map pre-glued at the recentred output end is bounded uniformly in
+the gluing parameter.* Let $`0 \le c \le 1`, let {lean}`u` be differentiable on $`S` with derivative
+at most {lean}`B` in the cylindrical metric $`\rho (ds^2 + dt^2)`, let {lean}`v` be differentiable
+with derivative at most {lean}`B`, of period one in $`t`, and let {lean}`x` be a loop of period one
+with derivative {lean}`X`. Suppose that {lean}`u` read in the output end chart recentred at
+{lean}`c`, $`\zeta \mapsto u(\varphi'_{\infty}(\zeta) + (c, 0))`, converges to {lean}`x` in $`C^1`
+as $`s \to \infty`, and {lean}`v` to {lean}`x` in $`C^0` as $`s \to -\infty`, at an exponential
+rate, uniformly for $`t \in [0, 1]`. Then the $`t`-derivative of the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end, measured in the cylindrical metric, is bounded on $`S` by a constant independent of every large
+gluing parameter $`R`. This is the counterpart at the recentred output end of
+{name}`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`. -/
 theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {x X : ℝ → V} (hx : ∀ t, HasDerivAt x (X t) t)
     (hxp : Periodic x 1) {u v : ℝ × ℝ → V} (hu : DifferentiableOn ℝ u thricePuncturedSphereReal)
@@ -180,20 +193,23 @@ variable [FiniteDimensional ℝ V] {H : Puncture → ℝ → V → ℝ} {c : ℝ
 
 /-! ### The pre-gluing error -/
 
-/-- **The pre-gluing error at the output end of the input-exchange family in `Lᵖ` of the
-cylindrical metric.** For `0 ≤ c ≤ 1`, let `H_∞` be a `C²` Hamiltonian of period one, and let `J` be
-almost complex structures equal to a continuous family `J_e(t)` beyond the height `R₁` of the output
-end recentred at `c`, read in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)`. Let `u` be `C¹` on `S` and solve
-there the Floer equation of the member `c` of the input-exchange family
-`TauCeti.Floer.exchangePerturbation H c`, with `u` read in the recentred chart converging to a
-one-periodic orbit `x` of the end Hamiltonian `H'_∞` in `C¹` at the exponential rate `κ > 0`, and
-let `v` be a `C¹` Floer cylinder of period one in `t` for `(J_e, H'_∞)` converging to `x` at the
-same rate as `s → -∞`. Then for every exponent `p` and every large `R` the Floer operator of the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end, measured in the
-cylindrical metric `ρ (ds² + dt²)` of `S`, is exponentially small: `ρ^(-1/2) F(w_R)` lies in
-`Lᵖ(S, ρ ds dt)` with norm at most `C' e^{-κ R}`. This is the counterpart at the recentred output
-end of the estimate at a fixed end of the pair of pants, in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`. -/
+/-- *The pre-gluing error at the output end of the input-exchange family in $`L^p` of the
+cylindrical metric.* For $`0 \le c \le 1`, let $`H_{\infty}` be a $`C^2` Hamiltonian of period one,
+and let {lean}`J` be almost complex structures equal to a continuous family $`J_e(t)` beyond the
+height {lean}`R₁` of the output end recentred at {lean}`c`, read in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`. Let {lean}`u` be $`C^1` on $`S` and solve there
+the Floer equation of the member {lean}`c` of the input-exchange family
+{lean}`TauCeti.Floer.exchangePerturbation H c`, with {lean}`u` read in the recentred chart
+converging to a one-periodic orbit {lean}`x` of the end Hamiltonian $`H'_{\infty}` in $`C^1` at the
+exponential rate $`\kappa > 0`, and let {lean}`v` be a $`C^1` Floer cylinder of period one in $`t`
+for $`(J_e, H'_{\infty})` converging to {lean}`x` at the same rate as $`s \to -\infty`. Then for
+every exponent {lean}`p` and every large $`R` the Floer operator of the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end, measured in the cylindrical metric $`\rho (ds^2 + dt^2)` of $`S`, is exponentially small:
+$`\rho^{-1/2} F(w_R)` lies in $`L^p(S, \rho ds dt)` with norm at most $`C' e^{-\kappa R}`. This is
+the counterpart at the recentred output end of the estimate at a fixed end of the pair of pants, in
+the namespace {name}`TauCeti.SymplecticForm`,
+{name}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`. -/
 theorem
 exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange
     (ω : SymplecticForm V) (hH : Periodic (H inf) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
@@ -264,21 +280,24 @@ exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd
 
 /-! ### Gluing -/
 
-/-- **Gluing a Floer cylinder at the output end of the input-exchange family, given uniformly
-bounded right inverses.** For `0 ≤ c ≤ 1`, let `u` be a `C¹` solution on `S` of the Floer equation
-of the member `c` of the input-exchange family `TauCeti.Floer.exchangePerturbation H c`, for
-structures `J` equal to `J_e(t)` beyond the height `R₁` of the output end recentred at `c`, with `u`
-read in the recentred chart `ζ ↦ φ'_∞(ζ) + (c, 0)` converging in `C¹` at the exponential rate
-`κ > 0` to a one-periodic orbit `x` of the end Hamiltonian `H'_∞`, and let `v` be a `C¹` Floer
-cylinder of the end data, of period one in `t`, converging to `x` at the same rate as `s → -∞`; let
-the derivatives of `u` in the cylindrical metric `ρ (ds² + dt²)` and of `v` be bounded. Let
-`2 < p < ∞`, and let the data satisfy the bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`. Suppose that for every
-large `R` the linearized operator `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end has a right inverse of
-norm at most `C₁`. Then for every large `R` there is `ξ ∈ W^{1,p}_0(S)` of norm at most
-`C' e^{-κ R}` such that `w_R + ξ` solves the Floer equation of the member `c` in jet form, read in
-the orthonormal frame of the cylindrical metric, almost everywhere on `S`. -/
+/-- *Gluing a Floer cylinder at the output end of the input-exchange family, given uniformly bounded
+right inverses.* For $`0 \le c \le 1`, let {lean}`u` be a $`C^1` solution on $`S` of the Floer
+equation of the member {lean}`c` of the input-exchange family
+{lean}`TauCeti.Floer.exchangePerturbation H c`, for structures {lean}`J` equal to $`J_e(t)` beyond
+the height {lean}`R₁` of the output end recentred at {lean}`c`, with {lean}`u` read in the recentred
+chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` converging in $`C^1` at the exponential
+rate $`\kappa > 0` to a one-periodic orbit {lean}`x` of the end Hamiltonian $`H'_{\infty}`, and let
+{lean}`v` be a $`C^1` Floer cylinder of the end data, of period one in $`t`, converging to {lean}`x`
+at the same rate as $`s \to -\infty`; let the derivatives of {lean}`u` in the cylindrical metric
+$`\rho (ds^2 + dt^2)` and of {lean}`v` be bounded. Let $`2 < p < \infty`, and let the data satisfy
+the bounds of the Newton iteration
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`. Suppose that for
+every large $`R` the linearized operator $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` along the
+map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred
+output end has a right inverse of norm at most {lean}`C₁`. Then for every large $`R` there is
+$`\xi \in W^{1,p}_0(S)` of norm at most $`C' e^{-\kappa R}` such that $`w_R + \xi` solves the Floer
+equation of the member {lean}`c` in jet form, read in the orthonormal frame of the cylindrical
+metric, almost everywhere on $`S`. -/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange
     (ω : SymplecticForm V) (hH : Periodic (H inf) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -376,16 +395,18 @@ theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_
     (hv.of_le (by norm_num)) hvp hR1 isOpen_thricePuncturedSphereReal
     (hu.of_le (by norm_num))).continuousOn
 
-/-- **Gluing a Floer cylinder at the output end of the input-exchange family gives classical
-solutions.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`,
-with `1 ≤ ℓ ≤ ∞`, let moreover `u` and `v` be of class `C^ℓ`, the Hamiltonians `H_q` of class
-`C^(ℓ+1)` and of period one, and the structures `J` of class `C^ℓ` on `S × V`. Suppose that for
-every large `R` the linearized operator `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end has a right inverse of
-norm at most `C₁`. Then for every large `R` there is a map `w`, of class `C^ℓ` on `S`, which solves
-the Floer equation of the member `c` of the input-exchange family at every point of `S` and lies
-within `C' e^{-κ R}` of `w_R` at every point of the plane. -/
+/-- *Gluing a Floer cylinder at the output end of the input-exchange family gives classical
+solutions.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`, with
+$`1 \le \mathcal{l} \le \infty`, let moreover {lean}`u` and {lean}`v` be of class
+$`C^{\mathcal{l}}`, the Hamiltonians $`H_q` of class $`C^{\mathcal{l}+1}` and of period one, and the
+structures {lean}`J` of class $`C^{\mathcal{l}}` on $`S \times V`. Suppose that for every large $`R`
+the linearized operator $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end has a right inverse of norm at most {lean}`C₁`. Then for every large $`R` there is a map $`w`,
+of class $`C^{\mathcal{l}}` on $`S`, which solves the Floer equation of the member {lean}`c` of the
+input-exchange family at every point of $`S` and lies within $`C' e^{-\kappa R}` of $`w_R` at every
+point of the plane. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ (ℓ + 1) (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -479,20 +500,22 @@ theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_excha
     isOpen_thricePuncturedSphereReal hu
 
 
-/-- **Gluing a Floer cylinder at the output end of the input-exchange family from regular pieces.**
+/-- *Gluing a Floer cylinder at the output end of the input-exchange family from regular pieces.*
 Under the hypotheses of
-`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`, with the end
-structures `J_e(t)` of class `C¹` and of period one, and essentially bounded coefficients of the
-linearized operators along `u` and `v`, suppose instead of uniformly bounded right inverses along
-the pre-glued maps that `u` and `v` are regular: the linearized operators
-`D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ`
-have bounded right inverses. Then for every large `R` there is a map `w`, of class `C^ℓ` on `S`,
-which solves the Floer equation of the member `c` of the input-exchange family at every point of
-`S` and lies within `C' e^{-κ R}` of the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the
-recentred output end at every point of the plane. The right inverses along `w_R` are those of
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`. This is the
-counterpart at the recentred output end of the input-exchange family of
-`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`. -/
+{name}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`, with the end
+structures $`J_e(t)` of class $`C^1` and of period one, and essentially bounded coefficients of the
+linearized operators along {lean}`u` and {lean}`v`, suppose instead of uniformly bounded right
+inverses along the pre-glued maps that {lean}`u` and {lean}`v` are regular: the linearized operators
+$`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the cylindrical metric and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses. Then for every large
+$`R` there is a map $`w`, of class $`C^{\mathcal{l}}` on $`S`, which solves the Floer equation of
+the member {lean}`c` of the input-exchange family at every point of $`S` and lies within
+$`C' e^{-\kappa R}` of the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+pre-glued at the recentred output end at every point of the plane. The right inverses along $`w_R`
+are those of
+{name}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`. This is
+the counterpart at the recentred output end of the input-exchange family of
+{name}`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ (ℓ + 1) (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

@@ -10,74 +10,82 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the capping family on the whole capped plane
 
-The pair-of-pants product is unital on the right because gluing the negative PSS plane of `H_1`
-into the input at `1` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the capping family: the perturbations
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L`, for neck lengths `L > 4`, on
-the capped plane `S₀ = ℂ ∖ {0}`, where `1` is an ordinary point. Its solutions have one input end,
-at `0`, and one output end, at `∞`. Gromov–Floer compactness for this family is known on one
-compact window of `S₀` at a time
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves it on the whole capped plane,
-in a closed manifold `M`: a sequence of solutions for neck lengths in a compact window
-`C ⊆ (4, ∞)`, of change of capped action at most `A`, has a subsequence whose neck lengths converge
-in `C` and which converges on all of `S₀` off a finite set `Z` of bubbling points, with
-`#Z * δ ≤ A + B_1 + (B_0 + B_1 + B_∞)` for bounds `|H_r| ≤ B_r` and a threshold `δ > 0` that
-depends only on the data. The bubbling set may contain the point `1`, where the plane is inserted.
+The pair-of-pants product is unital on the right because gluing the negative PSS plane of $`H_1`
+into the input at $`1` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder
+whose counts compare with continuation maps. The comparison runs along the capping family: the
+perturbations $`K_L` given by {name}`TauCeti.Floer.plumbedPerturbation` applied to the function
+{name}`Pi.single` with value $`H_1` at $`\infty`, to $`H`, to $`1` and to $`L`, for neck lengths
+$`L > 4`, on the capped plane $`S_0 = \mathbb{C} \setminus \{0\}`, where $`1` is an ordinary point.
+Its solutions have one input end, at $`0`, and one output end, at $`\infty`. Gromov–Floer
+compactness for this family is known on one compact window of $`S_0` at a time
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves it on the whole
+capped plane, in a closed manifold $`M`: a sequence of solutions for neck lengths in a compact
+window $`C \subseteq (4, \infty)`, of change of capped action at most $`A`, has a subsequence whose
+neck lengths converge in $`C` and which converges on all of $`S_0` off a finite set $`Z` of bubbling
+points, with $`\#Z \cdot \delta \le A + B_1 + (B_0 + B_1 + B_\infty)` for bounds $`|H_r| \le B_r`
+and a threshold $`\delta > 0` that depends only on the data. The bubbling set may contain the point
+$`1`, where the plane is inserted.
 
-The capped plane `S₀` is the union of two windows, the pair of pants `S` and the disc
-`|w - 1| < 1/4` about the capped puncture.
+The capped plane $`S_0` is the union of two windows, the pair of pants $`S` and the disc
+$`|w - 1| < 1/4` about the capped puncture.
 
-* **On `S`.** Once the Hamiltonian of the capped end is set to `0`, the family is cylindrical on
-  the three ends of `S`, with data independent of the neck length: beyond the height `L` of each
-  end it is `H_0(t) dt` on the end at `0`, `0` on the capped end at `1` and `H_∞(t) dt` on the end
-  at `∞` (`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`). Since the neck
-  lengths of `C` are bounded, this holds beyond one height for the whole window, and the
+* *On $`S`.* Once the Hamiltonian of the capped end is set to $`0`, the family is cylindrical on the
+  three ends of $`S`, with data independent of the neck length: beyond the height $`L` of each end
+  it is $`H_0(t) dt` on the end at $`0`, $`0` on the capped end at $`1` and $`H_{\infty}(t) dt` on
+  the end at $`\infty`
+  ({name}`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`). Since the neck
+  lengths of $`C` are bounded, this holds beyond one height for the whole window, and the
   whole-domain compactness theorem for families that are cylindrical on the ends,
-  `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_cylindrical` in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, applies. The components of `K_L` are `C³`
-  jointly in the neck length, the point of `S₀` and the target point
-  (`TauCeti.Floer.contMDiffAt_uncurry_plumbedPerturbation_single_inf_apply`), so their Hamiltonian
-  vector fields are `C²` in every chart and bounded over compact parts of `C × S₀`.
-* **On the disc.** The closed disc lies in a compact window of `S₀`, where the compactness
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_cylindrical)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_cylindrical`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, applies. The components of $`K_L`
+  are $`C^3` jointly in the neck length, the point of $`S_0` and the target point
+  ({name}`TauCeti.Floer.contMDiffAt_uncurry_plumbedPerturbation_single_inf_apply`), so their
+  Hamiltonian vector fields are $`C^2` in every chart and bounded over compact parts of
+  $`C \times S_0`.
+* *On the disc.* The closed disc lies in a compact window of $`S_0`, where the compactness
   theorem of the family on compact windows applies.
 
-The energy over every measurable part of `S₀` is at most the change of capped action plus the
+The energy over every measurable part of $`S_0` is at most the change of capped action plus the
 curvature allowance
-(`IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le` in the namespace
-`TauCeti.SmoothTwoForm`), and the diagonal argument over the two windows
-(`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`) runs
-for the energy densities of the solutions on `S₀`. On the disc, the bounds on compact sets off the
-bubbling points are bounds near each of their points
-(`TauCeti.forall_exists_mem_nhds_eventually_forall_le_of_isCompact`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`
+in the namespace {name}`TauCeti.SmoothTwoForm`), and the diagonal argument over the two windows
+({name}`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`)
+runs for the energy densities of the solutions on $`S_0`. On the disc, the bounds on compact sets
+off the bubbling points are bounds near each of their points
+({name}`TauCeti.forall_exists_mem_nhds_eventually_forall_le_of_isCompact`).
 
-The structures `J_L` are taken cylindrical beyond some height `T₀` on each end of `S`, with end
-structures independent of `L`. On the capped end this forces `J_L` to be constant near `1`, as the
-structures of the family are near the pole of the inserted plane. For smooth solutions the limit
-is a `C¹` solution for the limit neck length off `Z`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.Regularity`). The bubbles at
-the points of `Z`, the Floer cylinders breaking off along the two ends and the long-neck end
-`L → ∞` are not treated here.
+The structures $`J_L` are taken cylindrical beyond some height $`T_0` on each end of $`S`, with end
+structures independent of $`L`. On the capped end this forces $`J_L` to be constant near $`1`, as
+the structures of the family are near the pole of the inserted plane. For smooth solutions the limit
+is a $`C^1` solution for the limit neck length off $`Z`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.Regularity`).
+The bubbles at the points of $`Z`, the Floer cylinders breaking off along the two ends and the
+long-neck end $`L \to \infty` are not treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_capping_ne_zero`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: compactness off finitely many bubbling points on the
-  whole capped plane `ℂ ∖ {0}` for the capping family in a closed manifold.
-* `integrableOn_and_setIntegral_floerEnergyDensity_capping_le`, in the same namespace: the energy
-  of a solution of the capping family over every measurable part of the capped plane is at most its
-  change of capped action plus the curvature allowance.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_capping_ne_zero)}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_capping_ne_zero`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: compactness off finitely many
+  bubbling points on the whole capped plane $`\mathbb{C} \setminus \{0\}` for the capping family in
+  a closed manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_capping_le)}`integrableOn_and_setIntegral_floerEnergyDensity_capping_le`,
+  in the same namespace: the energy of a solution of the capping family over every measurable part
+  of the capped plane is at most its change of capped action plus the curvature allowance.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
 -/
 
@@ -91,9 +99,10 @@ namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
 open Floer
 
-/-- **The two windows of the capped plane.** The capped plane `S₀ = ℂ ∖ {0}` is the union of the
-pair of pants `S = ℂ ∖ {0, 1}` and the open disc `|w - 1| < 1/4` about the capped puncture, and
-the closed disc `|w - 1| ≤ 1/4` is a compact part of `S₀`. -/
+/-- *The two windows of the capped plane.* The capped plane $`S_0 = \mathbb{C} \setminus \{0\}` is
+the union of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` and the open disc
+$`|w - 1| < 1/4` about the capped puncture, and the closed disc $`|w - 1| \le 1/4` is a compact part
+of $`S_0`. -/
 private theorem thricePuncturedSphereReal_union_ball_one :
     thricePuncturedSphereReal ∪ equivRealProdCLM.symm ⁻¹' ball 1 (1 / 4) =
       {z | equivRealProdCLM.symm z ≠ 0} ∧
@@ -122,9 +131,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {Hb : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [I.Boundaryless] in
-/-- Over a compact set of neck lengths `L > 4` and points of the capped plane `S₀ = ℂ ∖ {0}`, the
-pushforwards through `e` of the Hamiltonian vector fields of the components of the capping family
-are bounded. -/
+/-- Over a compact set of neck lengths $`L > 4` and points of the capped plane
+$`S_0 = \mathbb{C} \setminus \{0\}`, the pushforwards through {lean}`e` of the Hamiltonian vector
+fields of the components of the capping family are bounded. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_capping_le
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -145,10 +154,10 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_capping_le
   exact ⟨max Bs Bt, fun q hq x ↦ ⟨(hBs q hq x).trans (le_max_left _ _),
     (hBt q hq x).trans (le_max_right _ _)⟩⟩
 
-/-- **On the pair of pants.** With the Hamiltonian of the capped end set to `0`, the capping
-family is cylindrical on the three ends of `S = ℂ ∖ {0, 1}` beyond a height that serves every neck
-length of a compact window, so the whole-domain compactness theorem for families that are
-cylindrical on the ends applies on `S`. -/
+/-- *On the pair of pants.* With the Hamiltonian of the capped end set to $`0`, the capping family
+is cylindrical on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}` beyond a height that serves
+every neck length of a compact window, so the whole-domain compactness theorem for families that are
+cylindrical on the ends applies on $`S`. -/
 private theorem exists_pos_forall_subseq_off_finset_thricePuncturedSphereReal_capping
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -234,12 +243,13 @@ private theorem exists_pos_forall_subseq_off_finset_thricePuncturedSphereReal_ca
     (fun L hL q s t x hs ↦ hJe L hL q s t x ((le_max_left _ _).trans hs)) he he_inj
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The energy over the parts of the capped plane.** For a solution `u` of the capping family of
-neck length `L > 4` whose change of capped action is at most `A`, under the hypotheses of the
-capping-family energy bound
-(`IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le` in the namespace
-`TauCeti.SmoothTwoForm`), the energy density is integrable over every measurable part `Ω` of the
-capped plane, with integral at most `A + Bb 1 + ∑ r, Bb r`. -/
+/-- *The energy over the parts of the capped plane.* For a solution {lean}`u` of the capping family
+of neck length $`L > 4` whose change of capped action is at most {lean}`A`, under the hypotheses of
+the capping-family energy bound
+({name}`IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le` in the
+namespace {name}`TauCeti.SmoothTwoForm`), the energy density is integrable over every measurable
+part {lean}`Ω` of the capped plane, with integral at most
+$`A + \mathit{Bb}(1) + \sum_r \mathit{Bb}(r)`. -/
 theorem integrableOn_and_setIntegral_floerEnergyDensity_capping_le
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) {L : ℝ} (hL : 4 < L)
@@ -283,30 +293,36 @@ theorem integrableOn_and_setIntegral_floerEnergyDensity_capping_le
     hJ hfl hx₀ hx_inf hAr hΩ hΩS
   linarith
 
-/-- **Solutions of the capping family in a closed manifold converge off finitely many bubbling
-points on the whole capped plane.** Let `ω` be a nondegenerate two-form on a closed manifold `M`,
-let `Hb` be period-one `C³` Hamiltonians with `|Hb r| ≤ Bb r`, and let `K_L` be the datum obtained
-by plumbing the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of
-pants with Hamiltonians `Hb`, along a neck of length `L`. Let `J_L(z, x)` be structures on the
-tangent spaces of `M`, tamed by `ω` for `L` in a compact window `C ⊆ (4, ∞)` of neck lengths and
-`z` in the capped plane `S₀ = ℂ ∖ {0}` (in real coordinates), which read in the chart at every
-point of `M` are `C²` jointly in `(L, z, y)` on `W × (chart target)` for an open `W ⊇ C × S₀`, and
-which beyond `T₀` are structures `J_q(t, x)` independent of `L` in the end coordinates of each end
-`q` of `S = ℂ ∖ {0, 1}`. Let `e : M → F` be an injective `C¹` map into a normed space, such as the
-Whitney embedding, and over every compact `D ⊆ S₀` let the structures `J_L`, `L ∈ C`, be uniformly
-tame with respect to `e`. There is a threshold `δ > 0` with the following property. Let `uₖ` be
-`C³` maps from `S₀` to `M` solving the Floer equation `(du - X_{K_{Lₖ}})^{0,1} = 0` there for the
-structures `J_{Lₖ}(z, u)`, with `Lₖ ∈ C`. Read `uₖ` in the coordinates `(s, t)` of the end at `0`,
-and suppose that its loops converge pointwise to `x₀ₖ` as `s → ∞` and to `x_infₖ` as `s → -∞`,
-that its area density in these coordinates is integrable over the strip `ℝ × [0, 1]`, and that the
-change of capped action
-`∫ (uₖ ∘ φ_0)^*ω + ∫₀¹ Hb 0 (t, x₀ₖ(t)) dt - ∫₀¹ Hb ∞ (t, x_infₖ(t)) dt` is at most `A`. Then
-there are a subsequence `φ`, a limit `L₀ ∈ C` of the neck lengths `L_{φ n}`, a finite set
-`Z ⊆ S₀` with `#Z * δ ≤ A + Bb 1 + ∑ r, Bb r` and a map `v : S₀ \ Z → M`, continuous, such that
-along `φ` every disc about a point of `Z` eventually carries energy at least `δ`, the energy
-densities are eventually bounded near every point of `S₀ \ Z`, and the solutions converge to `v` on
-`S₀ \ Z`, locally uniformly after applying `e` and pointwise in `M`. The point `1`, where the plane
-is inserted, is treated like any other point of `S₀`. -/
+/-- *Solutions of the capping family in a closed manifold converge off finitely many bubbling points
+on the whole capped plane.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let {lean}`Hb` be period-one $`C^3` Hamiltonians with
+$`|\mathit{Hb}(r)| \le \mathit{Bb}(r)`, and let $`K_L` be the datum obtained by plumbing the
+negative plane with Hamiltonian $`\mathit{Hb}(1)` into the input end at $`1` of the pair of pants
+with Hamiltonians {lean}`Hb`, along a neck of length $`L`. Let $`J_L(z, x)` be structures on the
+tangent spaces of {lean}`M`, tamed by {lean}`ω` for $`L` in a compact window
+$`C \subseteq (4, \infty)` of neck lengths and $`z` in the capped plane
+$`S_0 = \mathbb{C} \setminus \{0\}` (in real coordinates), which read in the chart at every point of
+{lean}`M` are $`C^2` jointly in $`(L, z, y)` on $`W \times (\text{chart target})` for an open
+$`W \supseteq C \times S_0`, and which beyond {lean}`T₀` are structures $`J_q(t, x)` independent of
+$`L` in the end coordinates of each end $`q` of $`S = \mathbb{C} \setminus \{0, 1\}`. Let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding, and
+over every compact $`D \subseteq S_0` let the structures $`J_L`, $`L \in C`, be uniformly tame with
+respect to {lean}`e`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+$`C^3` maps from $`S_0` to {lean}`M` solving the Floer equation $`(du - X_{K_{L_k}})^{0,1} = 0`
+there for the structures $`J_{L_k}(z, u)`, with $`L_k \in C`. Read $`u_k` in the coordinates
+$`(s, t)` of the end at $`0`, and suppose that its loops converge pointwise to $`x_{0k}` as
+$`s \to \infty` and to $`x_{\mathrm{inf}, k}` as $`s \to -\infty`, that its area density in these
+coordinates is integrable over the strip $`\mathbb{R} \times [0, 1]`, and that the change of capped
+action
+$`\int (u_k \circ \varphi_0)^*\omega + \int_0^1 \mathit{Hb}(0)(t, x_{0k}(t))\,dt - \int_0^1 \mathit{Hb}(\infty)(t, x_{\mathrm{inf}, k}(t))\,dt`
+is at most $`A`. Then there are a subsequence $`\varphi`, a limit $`L_0 \in C` of the neck lengths
+$`L_{\varphi n}`, a finite set $`Z \subseteq S_0` with
+$`\#Z \cdot \delta \le A + \mathit{Bb}(1) + \sum_r \mathit{Bb}(r)` and a map
+$`v : S_0 \setminus Z \to M`, continuous, such that along $`\varphi` every disc about a point of
+$`Z` eventually carries energy at least $`\delta`, the energy densities are eventually bounded near
+every point of $`S_0 \setminus Z`, and the solutions converge to $`v` on $`S_0 \setminus Z`, locally
+uniformly after applying {lean}`e` and pointwise in {lean}`M`. The point $`1`, where the plane is
+inserted, is treated like any other point of $`S_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_capping_ne_zero
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))

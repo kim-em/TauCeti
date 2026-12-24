@@ -9,67 +9,74 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Neck
 import TauCeti.Geometry.Symplectic.Floer.Rotation
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Floer cylinders breaking off along the necks of the comparison family in a closed manifold
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`. Its one-parameter family of Floer data is
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R`, with the almost complex structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. For `R ≥ 2`
-there are necks of length `R - 1` along the three ends, and as `R → ∞` the sphere breaks into the
-pair of pants and three PSS planes. The limits on these pieces in a closed manifold are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`,
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.LimitOrbit` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Plane`. Between them lie the
-levels carried by the necks, which this file treats.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`. Its one-parameter family of Floer data is $`K_R`,
+given by {name}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H` and $`R`, with the
+almost complex structures $`J_R`, given by
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to $`h_0`, $`J`,
+$`hJ` and $`R`. For $`R \ge 2` there are necks of length $`R - 1` along the three ends, and as
+$`R \to \infty` the sphere breaks into the pair of pants and three PSS planes. The limits on these
+pieces in a closed manifold are in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.LimitOrbit` and
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Plane`. Between them lie
+the levels carried by the necks, which this file treats.
 
-Read the end `q` in its positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`). At the
-points `(s', t)` with `2 ≤ s' ≤ R + 1` the comparison datum is the cylindrical datum
-`H'_q(t) dt` of the end Hamiltonian `H'_q = TauCeti.Floer.positiveEndHamiltonian H q`, and the
-comparison structure is the end structure `J_q(±t)`: in the coordinates `z = (s, t)` of the PSS
-plane piece, `s' = s + R + 3`, these are the points with `-1 - R ≤ s ≤ -2`, where the plane data
-are cylindrical
-(`TauCeti.SmoothTwoForm.Compatible.negativePlane_data_eq_cylindrical_of_le_neg_two`).
+Read the end $`q` in its positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`).
+At the points $`(s', t)` with $`2 \le s' \le R + 1` the comparison datum is the cylindrical datum
+$`H'_q(t) dt` of the end Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, and the
+comparison structure is the end structure $`J_q(\pm t)`: in the coordinates $`z = (s, t)` of the PSS
+plane piece, $`s' = s + R + 3`, these are the points with $`-1 - R \le s \le -2`, where the plane
+data are cylindrical
+({name}`TauCeti.SmoothTwoForm.Compatible.negativePlane_data_eq_cylindrical_of_le_neg_two`).
 
-* **The necks are Floer bands.** Read a solution `u` at a height `ρ` along the neck,
-  `w(z) = u(φ'_q(z + (ρ, 0)))`. Then `w` solves the Floer equation of `H'_q(t) dt` and `J_q(±t)`
-  on the band `2 - ρ ≤ s ≤ R + 1 - ρ` (in the namespace `TauCeti.SmoothTwoForm.Compatible`,
-  `isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck`), and its
-  energy over the rectangle `[2 - ρ, R + 1 - ρ] × [0, 1)` is at most the bound
-  `A + 2 (B₀ + B₁ + B_∞)` of the energy identity of the family, for solutions of symplectic area at
-  most `A` and `|H_q| ≤ B_q`
-  (`isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck` in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`). The energy of `w` over the band is that of the PSS plane
-  piece over the corresponding translated band, which is at most its energy over the whole
-  half-strip `[-1 - R, ∞) × [0, 1)`, the energy density being nonnegative there.
-* **The necks break off Floer cylinders.** For solutions `uₖ` with `2 ≤ Rₖ`, read at heights
-  `ρₖ → ∞` with `Rₖ - ρₖ → ∞`, the bands exhaust the cylinder. The theorem on long necks
-  (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`) then
-  gives a subsequence converging off the translates `Z + (0, n)` of a finite set `Z` of
-  bubbling points to a `C¹` Floer cylinder of `H'_q(t) dt` and `J_q(±t)` of energy at most
-  `A + 2 (B₀ + B₁ + B_∞)`. When the orbits of `H'_q` are nondegenerate, it runs from an orbit `x₋`
-  at `s → -∞` to an orbit `x₊` at `s → ∞`
-  (`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_cappedComparison_neck`
+* *The necks are Floer bands.* Read a solution $`u` at a height $`\rho` along the neck,
+  $`w(z) = u(\varphi'_q(z + (\rho, 0)))`. Then $`w` solves the Floer equation of $`H'_q(t) dt` and
+  $`J_q(\pm t)` on the band $`2 - \rho \le s \le R + 1 - \rho` (in the namespace
+  {name}`TauCeti.SmoothTwoForm.Compatible`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck)}`isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck`),
+  and its energy over the rectangle $`[2 - \rho, R + 1 - \rho] \times [0, 1)` is at most the bound
+  $`A + 2 (B_0 + B_1 + B_{\infty})` of the energy identity of the family, for solutions of
+  symplectic area at most $`A` and $`|H_q| \le B_q`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck)}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The energy of $`w` over the band
+  is that of the PSS plane piece over the corresponding translated band, which is at most its energy
+  over the whole half-strip $`[-1 - R, \infty) \times [0, 1)`, the energy density being nonnegative
+  there.
+* *The necks break off Floer cylinders.* For solutions $`u_k` with $`2 \le R_k`, read at heights
+  $`\rho_k \to \infty` with $`R_k - \rho_k \to \infty`, the bands exhaust the cylinder. The theorem
+  on long necks (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`)
+  then gives a subsequence converging off the translates $`Z + (0, n)` of a finite set $`Z` of
+  bubbling points to a $`C^1` Floer cylinder of $`H'_q(t) dt` and $`J_q(\pm t)` of energy at most
+  $`A + 2 (B_0 + B_1 + B_{\infty})`. When the orbits of $`H'_q` are nondegenerate, it runs from an
+  orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_cappedComparison_neck)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_cappedComparison_neck`
   in the same namespace).
 
-The limit may be stationary, when no energy is caught at the chosen heights. Matching `x₋` and
-`x₊` with the end orbits of the pair-of-pants limit and of the PSS plane limit, and consecutive
+The limit may be stationary, when no energy is caught at the chosen heights. Matching $`x_-` and
+$`x_+` with the end orbits of the pair-of-pants limit and of the PSS plane limit, and consecutive
 levels with each other, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Matching`. Choosing the heights
-so that no energy is lost between the levels, and the bubbles at the points of `Z`, are not treated
-here.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Matching`.
+Choosing the heights so that no energy is lost between the levels, and the bubbles at the points of
+$`Z`, are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 12.1 (the PSS isomorphism).
 -/
 
@@ -91,14 +98,17 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The necks of the comparison family solve the cylindrical Floer equation.** Let `J₀` be
-`ω`-compatible, let `J_q(t)` be `ω`-tame end structures, of period one for the end `q`, and let
-`H_q` be period-one `C¹` Hamiltonians. Let `u` be a differentiable map of the plane chart
-`ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation of the comparison family
-for a parameter `R ≥ 2`. Read it on the end `q` at a height `ρ` of its positive end chart,
-`w(z) = u(φ'_q(z + (ρ, 0)))`. Then on the band `2 - ρ ≤ s ≤ R + 1 - ρ`, the neck, `w` solves the
-Floer equation `∂ₛw + J_q(±t)(w) (∂ₜw - X_{H'_q(t)}(w)) = 0` of the end Hamiltonian
-`H'_q = positiveEndHamiltonian H q`: there the PSS plane data of the end are cylindrical. -/
+/-- *The necks of the comparison family solve the cylindrical Floer equation.* Let {lean}`J₀` be
+{lean}`ω`-compatible, let $`J_q(t)` be {lean}`ω`-tame end structures, of period one for the end
+{lean}`q`, and let $`H_q` be period-one $`C^1` Hamiltonians. Let {lean}`u` be a differentiable map
+of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into
+{lean}`M` solving the Floer equation of the comparison family for a parameter $`R \ge 2`. Read it on
+the end {lean}`q` at a height {lean}`ρ` of its positive end chart,
+$`w(z) = u(\varphi'_q(z + (\rho, 0)))`. Then on the band $`2 - \rho \le s \le R + 1 - \rho`, the
+neck, $`w` solves the Floer equation
+$`\partial_s w + J_q(\pm t)(w)\,(\partial_t w - X_{H'_q(t)}(w)) = 0` of the end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`: there the PSS plane data of the end are
+cylindrical. -/
 theorem
     Compatible.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck
     (h₀ : ω.Compatible J₀) {hJ : ∀ q t, ω.Tames (J q t)} {q : Puncture} (hJp : Periodic (J q) 1)
@@ -146,17 +156,18 @@ theorem
 namespace IsNondegenerate
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The end of a negative PSS plane solution is a Floer band.** Let `ω` be a nondegenerate
-two-form on a manifold `M`, let `J₀` be `ω`-compatible, and let `Hq` and `Jq(t)` be a period-one
-Hamiltonian and period-one `ω`-tame structures. Let `g` solve, on the half-cylinder `s ≥ a` of the
-end coordinates of the end at `∞`, the Floer equation of the negative PSS plane datum of `Hq` for
-the negative plane structure of `Jq`, with integrable energy density over the half-strip
-`[a, ∞) × [0, 1)` and energy at most `E₀` there. Then for every `c` the translate
-`w(z) = g(z + (c, 0))` solves on the band `a - c ≤ s ≤ -2 - c` the Floer equation
-`∂ₛw + Jq(t)(w) (∂ₜw - X_{Hq(t)}(w)) = 0` of the cylindrical datum `Hq(t) dt`, and its energy
-density for these data is integrable over the rectangle `[a - c, -2 - c] × [0, 1)`, with energy at
-most `E₀` there: on `s ≤ -2` the plane data are cylindrical, and the energy density is nonnegative
-on the half-strip. -/
+/-- *The end of a negative PSS plane solution is a Floer band.* Let {lean}`ω` be a nondegenerate
+two-form on a manifold {lean}`M`, let {lean}`J₀` be {lean}`ω`-compatible, and let {lean}`Hq` and
+$`\mathit{Jq}(t)` be a period-one Hamiltonian and period-one {lean}`ω`-tame structures. Let
+{lean}`g` solve, on the half-cylinder $`s \ge a` of the end coordinates of the end at $`\infty`, the
+Floer equation of the negative PSS plane datum of {lean}`Hq` for the negative plane structure of
+{lean}`Jq`, with integrable energy density over the half-strip $`[a, \infty) \times [0, 1)` and
+energy at most {lean}`E₀` there. Then for every {lean}`c` the translate $`w(z) = g(z + (c, 0))`
+solves on the band $`a - c \le s \le -2 - c` the Floer equation
+$`\partial_s w + \mathit{Jq}(t)(w)\,(\partial_t w - X_{\mathit{Hq}(t)}(w)) = 0` of the cylindrical
+datum $`\mathit{Hq}(t)\,dt`, and its energy density for these data is integrable over the rectangle
+$`[a - c, -2 - c] \times [0, 1)`, with energy at most {lean}`E₀` there: on $`s \le -2` the plane
+data are cylindrical, and the energy density is nonnegative on the half-strip. -/
 theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_add_negative_endComponent
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) {Jq : ℝ → SmoothAlmostComplexStructure I M}
     (hJq : ∀ t, ω.Tames (Jq t)) (hJqp : Periodic Jq 1) {Hq : ℝ → M → ℝ} (hHq : Periodic Hq 1)
@@ -222,16 +233,19 @@ theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_add_negative
   constructor <;> linarith [hz.1, hz.2]
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The necks of the comparison family are Floer bands.** Let `ω` be a nondegenerate two-form on
-a manifold `M`, let `J₀` be `ω`-compatible, let `J_q(t)` be `ω`-tame end structures, of period one
-for the end `q`, and let `H_q` be period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`. Let `u` be a
-`C¹` map of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer
-equation of the comparison family for a parameter `R ≥ 2`, with integrable symplectic area density
-and area `∫ u^* ω ≤ A`. Read it on the end `q` at a height `ρ` of its positive end chart,
-`w(z) = u(φ'_q(z + (ρ, 0)))`. Then on the band `2 - ρ ≤ s ≤ R + 1 - ρ`, the neck, `w` solves the
-Floer equation `∂ₛw + J_q(±t)(w) (∂ₜw - X_{H'_q(t)}(w)) = 0` of the end Hamiltonian
-`H'_q = positiveEndHamiltonian H q`, and its energy density for these data is integrable over the
-rectangle `[2 - ρ, R + 1 - ρ] × [0, 1)`, with energy at most `A + 2 (B₀ + B₁ + B_∞)` there. -/
+/-- *The necks of the comparison family are Floer bands.* Let {lean}`ω` be a nondegenerate two-form
+on a manifold {lean}`M`, let {lean}`J₀` be {lean}`ω`-compatible, let $`J_q(t)` be {lean}`ω`-tame end
+structures, of period one for the end {lean}`q`, and let $`H_q` be period-one $`C^1` Hamiltonians
+with $`|H_q| \le B_q`. Let {lean}`u` be a $`C^1` map of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family for a parameter $`R \ge 2`, with integrable symplectic area
+density and area $`\int u^* \omega \le A`. Read it on the end {lean}`q` at a height {lean}`ρ` of its
+positive end chart, $`w(z) = u(\varphi'_q(z + (\rho, 0)))`. Then on the band
+$`2 - \rho \le s \le R + 1 - \rho`, the neck, $`w` solves the Floer equation
+$`\partial_s w + J_q(\pm t)(w)\,(\partial_t w - X_{H'_q(t)}(w)) = 0` of the end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, and its energy density for these data is
+integrable over the rectangle $`[2 - \rho, R + 1 - \rho] \times [0, 1)`, with energy at most
+$`A + 2 (B_0 + B_1 + B_{\infty})` there. -/
 theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture)
     (hJp : Periodic (J q) 1) (hH : ∀ q, Periodic (H q) 1)
@@ -281,28 +295,34 @@ theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_
   exact ⟨h₀.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison_neck hJp
     hH hHs hR (hu.mdifferentiable one_ne_zero) hfl, h.2⟩
 
-/-- **Floer cylinders break off along the necks of the comparison family in a closed manifold.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible, let
-`J_q(t)` be `ω`-tame end structures, and let `H_q` be period-one `C¹` Hamiltonians with
-`|H_q| ≤ B_q`. Fix an end `q`, whose end structures `J_q(t)` have period one and are `C³` on
-`ℝ × M` and whose Hamiltonian `H_q` is `C⁴`, such that all `1`-periodic orbits of the end
-Hamiltonian `H'_q = positiveEndHamiltonian H q` are nondegenerate. Let `e : M → F` be a `C¹`
-injective map with injective differential into a finite-dimensional normed space, such as a Whitney
-embedding. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps of the
-plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation of the
-comparison family for parameters `Rₖ ≥ 2`, with integrable symplectic area density and area
-`∫ u^* ω ≤ A`, and read them along the neck of the end `q` at heights `ρₖ` of its positive end
-chart, `wₖ(z) = uₖ(φ'_q(z + (ρₖ, 0)))`, with `ρₖ → ∞` and `Rₖ - ρₖ → ∞`. Then there are a
-subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`
-and a map `v` of period one in `t` such that, writing `G` for the complement of the translates
-`Z + (0, n)` of `Z`,
+/-- *Floer cylinders break off along the necks of the comparison family in a closed manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be
+{lean}`ω`-compatible, let $`J_q(t)` be {lean}`ω`-tame end structures, and let $`H_q` be period-one
+$`C^1` Hamiltonians with $`|H_q| \le B_q`. Fix an end {lean}`q`, whose end structures $`J_q(t)` have
+period one and are $`C^3` on $`\mathbb{R} \times M` and whose Hamiltonian $`H_q` is $`C^4`, such
+that all $`1`-periodic orbits of the end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are nondegenerate. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space, such as a
+Whitney embedding. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole
+sphere into {lean}`M` solving the Floer equation of the comparison family for parameters
+$`R_k \ge 2`, with integrable symplectic area density and area $`\int u^* \omega \le A`, and read
+them along the neck of the end {lean}`q` at heights $`\rho_k` of its positive end chart,
+$`w_k(z) = u_k(\varphi'_q(z + (\rho_k, 0)))`, with $`\rho_k \to \infty` and
+$`R_k - \rho_k \to \infty`. Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip
+$`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` and a map
+$`v` of period one in $`t` such that, writing {lean}`G` for the complement of the translates
+$`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G` and solves there the Floer equation of `H'_q(t) dt` and `J_q(±t)`;
-* along `φ` the `wₖ` converge to `v` on `G`, locally uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, with energy at most
-  `A + 2 (B₀ + B₁ + B_∞)`;
-* there are `1`-periodic orbits `x₋` and `x₊` of `H'_q` such that the loops `t ↦ v(s, t)` converge
-  to `x₋` as `s → -∞` and to `x₊` as `s → ∞`, pointwise in `M` and uniformly after applying `e`. -/
+* $`v` is $`C^1` on {lean}`G` and solves there the Floer equation of $`H'_q(t) dt` and
+  $`J_q(\pm t)`;
+* along $`\varphi` the $`w_k` converge to $`v` on {lean}`G`, locally uniformly after applying
+  {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, with energy
+  at most $`A + 2 (B_0 + B_1 + B_{\infty})`;
+* there are $`1`-periodic orbits $`x_-` and $`x_+` of $`H'_q` such that the loops
+  $`t \mapsto v(s, t)` converge to $`x_-` as $`s \to -\infty` and to $`x_+` as $`s \to \infty`,
+  pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_cappedComparison_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture) (hJp : Periodic (J q) 1)

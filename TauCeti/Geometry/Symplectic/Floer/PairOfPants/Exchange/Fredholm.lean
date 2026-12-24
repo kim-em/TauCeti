@@ -11,70 +11,77 @@ import TauCeti.Analysis.Sobolev.Conformal.BandChart.Restriction
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the input-exchange family is Fredholm
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair of pants
-`S = ℂ ∖ {0, 1}`. Each member is the pair-of-pants datum far out on the two input ends, and on the
-output end it is the pair-of-pants datum translated by `c`: it is `H_∞(t) dt` in the end chart
-`c + φ'_∞` recentred at `c`, not in the standard end chart `φ'_∞`. The realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of its linearized operator for the cylindrical metric has
+$`K_c`, given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`,
+$`0 \le c \le 1`, on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. Each member is the
+pair-of-pants datum far out on the two input ends, and on the output end it is the pair-of-pants
+datum translated by $`c`: it is $`H_{\infty}(t) dt` in the end chart $`c + \varphi'_{\infty}`
+recentred at $`c`, not in the standard end chart $`\varphi'_{\infty}`. The realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of its linearized operator for the cylindrical metric has
 finite-dimensional kernel and closed range
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_recentered`). This
-file proves that its cokernel is finite too, so that `D_u` is Fredholm, for data with a recentred
-output end (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_recentered`) and
-along the whole input-exchange family
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation`).
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_recentered`).
+This file proves that its cokernel is finite too, so that $`D_u` is Fredholm, for data with a
+recentred output end
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_recentered`) and along
+the whole input-exchange family
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation`).
 
-The finiteness of the cokernel comes from a right parametrix spliced from local inverses, as for
-the pair of pants
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_endParametrix`).
-The core pieces are those of the pair of pants, and so are the pieces of the two input ends
-(`hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt`, in the namespace
-`TauCeti.SymplecticForm`). The new piece is the output end, where the parametrix is still
-transferred along the standard end chart `φ'_∞`, so its inverse must be that of the end model in
-the standard chart
-(`TauCeti.Floer.hasEndParametrixPiece_of_tendsto_endModelCoeff`). This needs the
-coefficient field of `D_u` read in the standard chart to converge to that end model
-(`exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered`, in the
-namespace `TauCeti.SymplecticForm`), which gives the end piece of the output end
-(`hasEndParametrixPiece_floerConformalJetCoeff_of_recentered`, in the same
-namespace).
+The finiteness of the cokernel comes from a right parametrix spliced from local inverses, as for the
+pair of pants
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_endParametrix`). The core
+pieces are those of the pair of pants, and so are the pieces of the two input ends
+({name (full := TauCeti.SymplecticForm.hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt)}`hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt`,
+in the namespace {name}`TauCeti.SymplecticForm`). The new piece is the output end, where the
+parametrix is still transferred along the standard end chart $`\varphi'_{\infty}`, so its inverse
+must be that of the end model in the standard chart
+({name}`TauCeti.Floer.hasEndParametrixPiece_of_tendsto_endModelCoeff`). This needs the coefficient
+field of $`D_u` read in the standard chart to converge to that end model
+({forward (full := TauCeti.SymplecticForm.exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered)}`exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered`,
+in the namespace {name}`TauCeti.SymplecticForm`), which gives the end piece of the output end
+({forward (full := TauCeti.SymplecticForm.hasEndParametrixPiece_floerConformalJetCoeff_of_recentered)}`hasEndParametrixPiece_floerConformalJetCoeff_of_recentered`,
+in the same namespace).
 
-* **Translating the data.** The translates by `c` of the data and of `u` are, far out, the
+* *Translating the data.* The translates by $`c` of the data and of $`u` are, far out, the
   pair-of-pants datum and a solution of its Floer equation in the standard chart, so their
   coefficient field converges to the end model there
-  (`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`, in the namespace
-  `TauCeti.SymplecticForm`).
-  At the point `φ'_∞(ζ')` it is the coefficient field of the original data at
-  `z = φ'_∞(ζ') + c`, except that the weight is read at `φ'_∞(ζ')` rather than at `z`.
-* **Comparing the charts.** The point `z = φ'_∞(ζ)` is also `φ'_∞(ζ') + c`. Writing `Z` for `z` as
-  a complex number, far out the translation by `c` changes `|Z|² ρ(Z)`, which tends to `2`, the
-  weight `ρ(Z)` relative to `ρ(Z - c)`, and the direction `Z / |Z|`, by vanishing amounts
-  (`|c| ≤ 1` while `|Z| → ∞`). The direction is `exp (2π i t)` at `ζ = (s, t)`
-  (`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_inf_div_norm`), so the angular
-  coordinates of `ζ` and `ζ'` are close on the circle, and the end model, a continuous function of
-  period one in `t`, is uniformly continuous in `exp (2π i t)`. The jet coefficients of the transfer
-  along the chart at `ζ` and `ζ'` differ by the difference of the weighted conformal scales `r √ρ`
-  and of the unit tangents of the chart (`TauCeti.Floer.norm_transferCoeff_one_sub_le`).
-* **Uniformly in the translation.** These amounts vanish uniformly for `|c| ≤ 1`, so far out on
-  the output end the coefficient field of data translated by any `|c| ≤ 1` is uniformly close to
-  that of the data themselves
-  (`TauCeti.SymplecticForm.exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`): both are
-  close to the end model in the standard chart, and the jet coefficient of the transfer along the
-  chart has a right inverse of norm at most `2`. This is what makes the linearized operators along
-  the input-exchange family depend continuously on `c`.
+  ({name (full := TauCeti.SymplecticForm.eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt)}`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`,
+  in the namespace {name}`TauCeti.SymplecticForm`). At the point $`\varphi'_{\infty}(\zeta')` it is
+  the coefficient field of the original data at $`z = \varphi'_{\infty}(\zeta') + c`, except that
+  the weight is read at $`\varphi'_{\infty}(\zeta')` rather than at $`z`.
+* *Comparing the charts.* The point $`z = \varphi'_{\infty}(\zeta)` is also
+  $`\varphi'_{\infty}(\zeta') + c`. Writing $`Z` for $`z` as a complex number, far out the
+  translation by $`c` changes $`|Z|^2 \rho(Z)`, which tends to $`2`, the weight $`\rho(Z)` relative
+  to $`\rho(Z - c)`, and the direction $`Z / |Z|`, by vanishing amounts ($`|c| \le 1` while
+  $`|Z| \to \infty`). The direction is $`\exp(2\pi i t)` at $`\zeta = (s, t)`
+  ({name}`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_inf_div_norm`), so the angular
+  coordinates of $`\zeta` and $`\zeta'` are close on the circle, and the end model, a continuous
+  function of period one in $`t`, is uniformly continuous in $`\exp(2\pi i t)`. The jet coefficients
+  of the transfer along the chart at $`\zeta` and $`\zeta'` differ by the difference of the weighted
+  conformal scales $`r \sqrt{\rho}` and of the unit tangents of the chart
+  ({name}`TauCeti.Floer.norm_transferCoeff_one_sub_le`).
+* *Uniformly in the translation.* These amounts vanish uniformly for $`|c| \le 1`, so far out on the
+  output end the coefficient field of data translated by any $`|c| \le 1` is uniformly close to that
+  of the data themselves
+  ({forward}`TauCeti.SymplecticForm.exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`):
+  both are close to the end model in the standard chart, and the jet coefficient of the transfer
+  along the chart has a right inverse of norm at most $`2`. This is what makes the linearized
+  operators along the input-exchange family depend continuously on $`c`.
 
-The index of `D_u` is not computed here.
+The index of $`D_u` is not computed here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its graded
   commutativity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on real Cauchy–Riemann operators on surfaces with cylindrical ends and their
   parametrices spliced from local inverses.
 -/
@@ -89,10 +96,10 @@ open scoped ENNReal NNReal Topology Manifold
 
 namespace TauCeti.Floer
 
-/-- In the variable `w = Z⁻¹` and for `c` near `c₀`, the quantities compared in
-`exists_forall_le_norm_normSqMulCylindricalWeight` are close to their values at `w = 0`: there both
-weights `|Z|² ρ(Z) = 1 + |(1 - w)⁻¹|²` and `|Z - c|² ρ(Z - c)` are `2`, and
-`g = 1 - c w = (Z - c) / Z` is `1`. -/
+/-- In the variable $`w = Z^{-1}` and for $`c` near {lean}`c₀`, the quantities compared in
+{forward}`TauCeti.Floer.exists_forall_le_norm_normSqMulCylindricalWeight` are close to their values
+at $`w = 0`: there both weights $`|Z|^2 \rho(Z) = 1 + |(1 - w)^{-1}|^2` and $`|Z - c|^2 \rho(Z - c)`
+are $`2`, and $`g = 1 - c w = (Z - c) / Z` is $`1`. -/
 private theorem eventually_nhds_normSqMulCylindricalWeight {η δ : ℝ} (hη : 0 < η) (hδ : 0 < δ)
     (c₀ : ℝ) :
     ∀ᶠ p : ℂ × ℝ in 𝓝 ((0 : ℂ), c₀),
@@ -139,14 +146,15 @@ private theorem eventually_nhds_normSqMulCylindricalWeight {η δ : ℝ} (hη : 
   · simp
   · norm_num [hg0]
 
-/-- **Far out, a translation by at most `1` barely changes the weight and the direction.** For
-tolerances `η, δ > 0` there is a radius `R` beyond which, for every real `c` with `|c| ≤ 1`,
-`√(|Z|² ρ(Z))` and `√(|Z - c|² ρ(Z - c))` differ by less than `η`, their ratio times
-`|1 - c Z⁻¹| = |Z - c| / |Z|` (which is `√ρ(Z) / √ρ(Z - c)`) is within `η` of `1`, the directions
-of `Z` and `Z - c` differ by less than `δ`, `|Z|² ρ(Z) ≤ 4` and `|Z| ≥ 2`. In the variable
-`w = Z⁻¹` these quantities are continuous at `w = 0` jointly in `c`
-(`eventually_nhds_normSqMulCylindricalWeight`), so the radius can be chosen uniformly on the compact
-interval `|c| ≤ 1`. -/
+/-- *Far out, a translation by at most $`1` barely changes the weight and the direction.* For
+tolerances $`\eta, \delta > 0` there is a radius $`R` beyond which, for every real $`c` with
+$`|c| \le 1`, $`\sqrt{|Z|^2 \rho(Z)}` and $`\sqrt{|Z - c|^2 \rho(Z - c)}` differ by less than
+{lean}`η`, their ratio times $`|1 - c Z^{-1}| = |Z - c| / |Z|` (which is
+$`\sqrt{\rho}(Z) / \sqrt{\rho}(Z - c)`) is within {lean}`η` of $`1`, the directions of $`Z` and
+$`Z - c` differ by less than {lean}`δ`, $`|Z|^2 \rho(Z) \le 4` and $`|Z| \ge 2`. In the variable
+$`w = Z^{-1}` these quantities are continuous at $`w = 0` jointly in $`c`
+({name}`eventually_nhds_normSqMulCylindricalWeight`), so the radius can be chosen uniformly on the
+compact interval $`|c| \le 1`. -/
 private theorem exists_forall_le_norm_normSqMulCylindricalWeight {η δ : ℝ} (hη : 0 < η)
     (hδ : 0 < δ) :
     ∃ R, ∀ c : ℝ, |c| ≤ 1 → ∀ Z : ℂ, R ≤ ‖Z‖ →
@@ -198,8 +206,8 @@ private theorem exists_forall_le_norm_normSqMulCylindricalWeight {η δ : ℝ} (
   rw [hdir, norm_mul, norm_div, Complex.norm_real, norm_norm, div_self hZpos.ne', one_mul]
   exact hd
 
-/-- With `|Z|² ρ(Z) ≤ 4` at `Z = φ'_∞(ζ)`, the jet coefficient of the transfer along the output end
-chart with the cutoff `1` has norm at most `4π + 2`. -/
+/-- With $`|Z|^2 \rho(Z) \le 4` at $`Z = \varphi'_{\infty}(\zeta)`, the jet coefficient of the
+transfer along the output end chart with the cutoff $`1` has norm at most $`4\pi + 2`. -/
 private theorem norm_transferCoeff_inf_one_le {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {ζ : ℝ × ℝ}
     (h4 : normSqMulCylindricalWeight (Complex.equivRealProdCLM.symm (positiveEndChart inf ζ)) ≤
@@ -217,10 +225,11 @@ private theorem norm_transferCoeff_inf_one_le {V : Type*} [NormedAddCommGroup V]
     exact Real.sqrt_le_sqrt h4
   nlinarith [Real.pi_pos]
 
-/-- If `φ'_∞(ζ) = φ'_∞(ζ') + c`, the jet coefficients of the transfer along the output end chart
-with the cutoff `1` at `ζ` and `ζ'` differ by at most `2π η + 2η`, when the weighted scales
-`√(|Z|² ρ(Z))` at `Z = φ'_∞(ζ)` and `Z - c` and the unit tangents at `ζ` and `ζ'` differ by less
-than `η`. -/
+/-- If $`\varphi'_{\infty}(\zeta) = \varphi'_{\infty}(\zeta') + c`, the jet coefficients of the
+transfer along the output end chart with the cutoff $`1` at {lean}`ζ` and {lean}`ζ'` differ by at
+most $`2\pi \eta + 2\eta`, when the weighted scales $`\sqrt{|Z|^2 \rho(Z)}` at
+$`Z = \varphi'_{\infty}(\zeta)` and $`Z - c` and the unit tangents at {lean}`ζ` and {lean}`ζ'`
+differ by less than {lean}`η`. -/
 private theorem norm_transferCoeff_inf_one_sub_le_of_eq_add {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {c η : ℝ} {ζ ζ' : ℝ × ℝ} {Z : ℂ}
     (hζζ' : positiveEndChart inf ζ = positiveEndChart inf ζ' + (c, 0))
@@ -238,9 +247,12 @@ private theorem norm_transferCoeff_inf_one_sub_le_of_eq_add {V : Type*} [NormedA
     abs_of_pos (by positivity)]
   gcongr
 
-/-- **Assembling four comparisons.** If `a` is within `η B` of `a'` with `‖a'‖ ≤ 2B`, `T` has norm
-at most `4π + 2` and is within `2π η + 2η` of `T'`, `a' T'` is within `ε / 4` of `g'` and `g'`
-within `η` of `g`, and `η (40 B + 1) ≤ ε / 4`, then `a T` is within `ε` of `g`. -/
+/-- *Assembling four comparisons.* If {lean}`a` is within $`\eta B` of {lean}`a'` with
+$`\|a'\| \le 2B`, {lean}`T` has norm at most $`4\pi + 2` and is within $`2\pi \eta + 2\eta` of
+{lean}`T'`, {lean}`a'.comp T'` is within $`\varepsilon / 4` of {lean}`g'` and {lean}`g'` within
+{lean}`η` of {lean}`g`, and $`\eta (40 B + 1) \le \varepsilon / 4`, then {lean}`a.comp T` is within
+{lean}`ε` of {lean}`g`.
+-/
 private theorem norm_comp_sub_le_of_le {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     {a a' : F →L[ℝ] G} {T T' : E →L[ℝ] F} {g g' : E →L[ℝ] G} {B η ε : ℝ} (hη : 0 ≤ η)
@@ -274,13 +286,15 @@ open Floer StripSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The pointwise comparison with the end model across the recentring.** Let
-`z = φ'_∞(ζ) = φ'_∞(ζ') + c`, with `Z = z` read in `ℂ`. Suppose that at `Z` the translation by `c`
-changes `√(|Z|² ρ(Z))` by less than `η` and the weight by a factor within `η` of `1`, with
-`|Z|² ρ(Z) ≤ 4`; that the unit tangents of the chart at `ζ` and `ζ'`, and the values of `G`
-there, differ by less than `η`; that the coefficient field of the data translated by `c`, read at
-`ζ'` in the standard chart, is within `ε / 4` of `G`; and that `‖M(z)‖ ≤ B` with
-`η (40 B + 1) ≤ ε / 4`, `η ≤ 1`. Then `M` read at `ζ` in the standard chart is within `ε` of `G`. -/
+/-- *The pointwise comparison with the end model across the recentring.* Let
+$`z = \varphi'_{\infty}(\zeta) = \varphi'_{\infty}(\zeta') + c`, with $`Z = z` read in
+$`\mathbb{C}`. Suppose that at {lean}`Z` the translation by {lean}`c` changes
+$`\sqrt{|Z|^2 \rho(Z)}` by less than {lean}`η` and the weight by a factor within {lean}`η` of $`1`,
+with $`|Z|^2 \rho(Z) \le 4`; that the unit tangents of the chart at {lean}`ζ` and {lean}`ζ'`, and
+the values of {lean}`G` there, differ by less than {lean}`η`; that the coefficient field of the data
+translated by {lean}`c`, read at {lean}`ζ'` in the standard chart, is within $`\varepsilon / 4` of
+{lean}`G`; and that $`\|M(z)\| \le B` with $`\eta (40 B + 1) \le \varepsilon / 4`, $`\eta \le 1`.
+Then $`M` read at {lean}`ζ` in the standard chart is within {lean}`ε` of {lean}`G`. -/
 private theorem norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_eq_add
     (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     {c : ℝ} (G : ℝ × ℝ → V × V × V →L[ℝ] V) {ζ ζ' : ℝ × ℝ}
@@ -341,11 +355,12 @@ private theorem norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_eq_add
   exact norm_comp_sub_le_of_le hη.le hB0 hε hηε ha1 ha3 (norm_transferCoeff_inf_one_le h4)
     (norm_transferCoeff_inf_one_sub_le_of_eq_add hζζ' rfl h1 he) h5 hg.le
 
-/-- **The translated data converge to the end model in the standard chart.** Under the
-hypotheses of `exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered`,
-the translates by `c` of the data and of `u` are, beyond the height `R₁` of the standard chart
-`φ'_∞`, the pair-of-pants data and a solution of their Floer equation, so their coefficient field
-read along `φ'_∞` is eventually uniformly within `ε` of the end model of `x`. -/
+/-- *The translated data converge to the end model in the standard chart.* Under the hypotheses of
+{forward}`exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered`, the
+translates by {lean}`c` of the data and of {lean}`u` are, beyond the height {lean}`R₁` of the
+standard chart $`\varphi'_{\infty}`, the pair-of-pants data and a solution of their Floer equation,
+so their coefficient field read along $`\varphi'_{\infty}` is eventually uniformly within {lean}`ε`
+of the end model of {lean}`x`. -/
 private theorem eventually_forall_norm_floerConformalJetCoeff_comp_add_comp_transferCoeff_sub_lt
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ}
@@ -389,9 +404,9 @@ private theorem eventually_forall_norm_floerConformalJetCoeff_comp_add_comp_tran
       exact hF _ (by rwa [fst_positiveEndCoord_positiveEndChart]))
     (β := fun _ ↦ 1) (fun _ _ ↦ ⟨rfl, by simp⟩) hxc hux hδ hε
 
-/-- Along a continuous loop `x`, the end data of the output end, the structures
-`t ↦ J_∞(t, x(t))` of a `C¹` family and the linearizations `t ↦ dX_{H_∞(t)}(x(t))` of a jointly
-`C²` Hamiltonian, are continuous. -/
+/-- Along a continuous loop {lean}`x`, the end data of the output end, the structures
+$`t \mapsto J_{\infty}(t, x(t))` of a $`C^1` family and the linearizations
+$`t \mapsto dX_{H_{\infty}(t)}(x(t))` of a jointly $`C^2` Hamiltonian, are continuous. -/
 private theorem continuous_endData (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ}
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -402,14 +417,15 @@ private theorem continuous_endData (ω : SymplecticForm V) {H : Puncture → ℝ
   ⟨hJe.continuous.comp (continuous_id.prodMk hxc),
     ω.continuous_fderiv_hamiltonianVectorField_positiveEndHamiltonian hHs hxc⟩
 
-/-- **Far out, translating by at most `1` barely changes the chart data.** Let `x` be a continuous
-loop of period one along which the structures `J_∞(t, x(t))` have period one. For every `η > 0`
-there is a height `T₀` such that, for every real `c` with `|c| ≤ 1`, every `T ≥ 0` and every `ζ`
-beyond the height `max (T + 1) T₀` of the output end, the point `z = φ'_∞(ζ)`, read as `Z` in `ℂ`,
-is `φ'_∞(ζ') + c` for some `ζ'` beyond the height `T` with `t ∈ [0, 1)`; at `Z` the translation
-by `c` changes `√(|Z|² ρ(Z))` by less than `η` and the weight by a factor within `η` of `1`,
-`|Z|² ρ(Z) ≤ 4`, and the unit tangents of the chart and the end models of `x` at `ζ` and `ζ'`
-differ by less than `η`. -/
+/-- *Far out, translating by at most $`1` barely changes the chart data.* Let {lean}`x` be a
+continuous loop of period one along which the structures $`J_{\infty}(t, x(t))` have period one. For
+every $`\eta > 0` there is a height $`T_0` such that, for every real $`c` with $`|c| \le 1`, every
+$`T \ge 0` and every $`\zeta` beyond the height $`\max (T + 1) T_0` of the output end, the point
+$`z = \varphi'_{\infty}(\zeta)`, read as $`Z` in $`\mathbb{C}`, is $`\varphi'_{\infty}(\zeta') + c`
+for some $`\zeta'` beyond the height $`T` with $`t \in [0, 1)`; at $`Z` the translation by $`c`
+changes $`\sqrt{|Z|^2 \rho(Z)}` by less than {lean}`η` and the weight by a factor within {lean}`η`
+of $`1`, $`|Z|^2 \rho(Z) \le 4`, and the unit tangents of the chart and the end models of {lean}`x`
+at $`\zeta` and $`\zeta'` differ by less than {lean}`η`. -/
 private theorem exists_forall_exists_positiveEndChart_inf_eq_add_and_lt (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -449,21 +465,22 @@ private theorem exists_forall_exists_positiveEndChart_inf_eq_add_and_lt (ω : Sy
     exact h3)
   exact ⟨ζ', hζ'1, hζ'2, hζζ', h1, h2, h4, he, hg⟩
 
-/-- **The linearized operator with a recentred output end converges to the end model in the
-standard end chart.** Let `|c| ≤ 1`, and far out on the output end, beyond the height `R₁` of the
-end chart `c + φ'_∞` recentred at `c`, let the Floer data be cylindrical, `J(φ'_∞(s, t) + c) =
-J_∞(t)` for a `C¹` family `J_∞`, with the pair-of-pants perturbation of period-one Hamiltonians
-`H_q` (with `H_∞` jointly `C²`) translated by `c`; let `u` be differentiable and solve the Floer
-equation there, and let the loops of `u` read in the recentred chart converge uniformly to a
-continuous loop `x` of period one, with slice defect tending uniformly to zero. If the coefficient
-field `M` of the linearized operator on the conformal jets of the cylindrical weight is
-essentially bounded on `S`, then `M` read in the standard end chart `φ'_∞` with the cutoff `1`
-converges in `L^∞` to the end model `TauCeti.Floer.endModelCoeff` of the orbit `x`: for every
-`ε > 0`, beyond some height it is within `ε` of the end model almost everywhere.
+/-- *The linearized operator with a recentred output end converges to the end model in the standard
+end chart.* Let $`|c| \le 1`, and far out on the output end, beyond the height {lean}`R₁` of the end
+chart $`c + \varphi'_{\infty}` recentred at {lean}`c`, let the Floer data be cylindrical,
+$`J(\varphi'_{\infty}(s, t) + c) = J_{\infty}(t)` for a $`C^1` family $`J_{\infty}`, with the
+pair-of-pants perturbation of period-one Hamiltonians $`H_q` (with $`H_{\infty}` jointly $`C^2`)
+translated by {lean}`c`; let {lean}`u` be differentiable and solve the Floer equation there, and let
+the loops of {lean}`u` read in the recentred chart converge uniformly to a continuous loop {lean}`x`
+of period one, with slice defect tending uniformly to zero. If the coefficient field $`M` of the
+linearized operator on the conformal jets of the cylindrical weight is essentially bounded on $`S`,
+then $`M` read in the standard end chart $`\varphi'_{\infty}` with the cutoff $`1` converges in
+$`L^{\infty}` to the end model {name}`TauCeti.Floer.endModelCoeff` of the orbit {lean}`x`: for every
+$`\varepsilon > 0`, beyond some height it is within {lean}`ε` of the end model almost everywhere.
 
-The two charts differ by the translation by `c`, which far out on the end moves points by an
+The two charts differ by the translation by {lean}`c`, which far out on the end moves points by an
 amount that is small compared with their distance to the centre: it changes the weighted
-conformal scale `r √ρ`, the direction of the chart and the angular coordinate by vanishing
+conformal scale $`r \sqrt{\rho}`, the direction of the chart and the angular coordinate by vanishing
 amounts, while the translated data are the pair-of-pants data in the standard chart. -/
 theorem exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -529,12 +546,12 @@ theorem exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recen
     (min_le_left _ _) hε hηε (hζM.trans (le_add_of_nonneg_right zero_le_one)) rfl h1 h2 h4 he
     (by rw [norm_sub_rev]; exact hg) h5.le
 
-/-- **Translating the data barely changes the weight in front of the zeroth-order term.** Let
-`z = φ'_∞(ζ) = φ'_∞(ζ') + c` with `Z = z` read in `ℂ`, and suppose that at `Z` the translation by
-`c` changes the weight by a factor within `η ≤ 1/2` of `1`. Then the coefficient field on conformal
-jets at `z` of the data and map translated by `c` is at most twice the coefficient field of the
-data at `z - c`: only the weight is read at a different point, and the two weights differ by a
-factor less than `2`. -/
+/-- *Translating the data barely changes the weight in front of the zeroth-order term.* Let
+$`z = \varphi'_{\infty}(\zeta) = \varphi'_{\infty}(\zeta') + c` with $`Z = z` read in $`\mathbb{C}`,
+and suppose that at {lean}`Z` the translation by {lean}`c` changes the weight by a factor within
+$`\eta \le 1/2` of $`1`. Then the coefficient field on conformal jets at $`z` of the data and map
+translated by {lean}`c` is at most twice the coefficient field of the data at $`z - c`: only the
+weight is read at a different point, and the two weights differ by a factor less than $`2`. -/
 private theorem norm_floerConformalJetCoeff_comp_sub_le (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) {c : ℝ}
     {ζ ζ' : ℝ × ℝ} (hζζ' : positiveEndChart inf ζ = positiveEndChart inf ζ' + (c, 0)) {η : ℝ}
@@ -589,7 +606,7 @@ private theorem norm_floerConformalJetCoeff_comp_sub_le (ω : SymplecticForm V)
 
 /-- Far out on the output end the coefficient field of pair-of-pants data, read in the standard
 chart over a period, is bounded: it converges to the end model, which is bounded, and the jet
-coefficient of the transfer along the chart has a right inverse of norm at most `2`. -/
+coefficient of the transfer along the chart has a right inverse of norm at most $`2`. -/
 private theorem exists_forall_norm_floerConformalJetCoeff_positiveEndChart_inf_le
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf)))
@@ -645,14 +662,16 @@ private theorem exists_forall_norm_floerConformalJetCoeff_positiveEndChart_inf_l
     (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u (positiveEndChart inf ζ)).comp
       ((positiveEndBandChart inf).transferCoeff cylindricalWeight (fun _ ↦ 1) ζ)) (G ζ), hG h2]
 
-/-- **The pointwise comparison of a translate with the data.** Let
-`z = φ'_∞(ζ) = φ'_∞(ζ') + c` with `Z = z` read in `ℂ`. Suppose that at `Z` the translation by `c`
-changes `√(|Z|² ρ(Z))` by less than `η` and the weight by a factor within `η ≤ 1/2` of `1`, with
-`|Z|² ρ(Z) ≤ 4`; that the unit tangents of the chart at `ζ` and `ζ'`, and the values of `G` there,
-differ by less than `η`; that the coefficient field `M` of the data, read in the standard chart, is
-within `ε / 16` of `G` at `ζ` and at `ζ'`; and that `2 ‖M(φ'_∞(ζ'))‖ ≤ B` with
-`η (40 B + 1) ≤ ε / 16`. Then at `z` the coefficient fields of the data translated by `c` and of
-the data themselves differ by at most `ε`. -/
+/-- *The pointwise comparison of a translate with the data.* Let
+$`z = \varphi'_{\infty}(\zeta) = \varphi'_{\infty}(\zeta') + c` with $`Z = z` read in $`\mathbb{C}`.
+Suppose that at {lean}`Z` the translation by {lean}`c` changes $`\sqrt{|Z|^2 \rho(Z)}` by less than
+{lean}`η` and the weight by a factor within $`\eta \le 1/2` of $`1`, with $`|Z|^2 \rho(Z) \le 4`;
+that the unit tangents of the chart at {lean}`ζ` and {lean}`ζ'`, and the values of {lean}`G` there,
+differ by less than {lean}`η`; that the coefficient field $`M` of the data, read in the standard
+chart, is within $`\varepsilon / 16` of {lean}`G` at {lean}`ζ` and at {lean}`ζ'`; and that
+$`2 \|M(\varphi'_{\infty}(\zeta'))\| \le B` with $`\eta (40 B + 1) \le \varepsilon / 16`. Then at
+$`z` the coefficient fields of the data translated by {lean}`c` and of the data themselves differ by
+at most {lean}`ε`. -/
 private theorem norm_floerConformalJetCoeff_comp_sub_sub_le_of_eq_add (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) {c : ℝ}
     (G : ℝ × ℝ → V × V × V →L[ℝ] V) {ζ ζ' : ℝ × ℝ}
@@ -694,20 +713,20 @@ private theorem norm_floerConformalJetCoeff_comp_sub_sub_le_of_eq_add (ω : Symp
   rw [norm_sub_rev (G ζ)] at this
   linarith
 
-/-- **Far out on the output end, translating the data by at most `1` barely changes the linearized
-operator.** Let the Floer data be, beyond the height `R₁` of the output end chart `φ'_∞`, the
-structures `J(φ'_∞(s, t)) = J_∞(t)` of a `C¹` family and the pair-of-pants perturbation of
-period-one Hamiltonians `H_q` with `H_∞` jointly `C²`, and let `u` be differentiable and solve the
-Floer equation there, with loops converging uniformly to a continuous loop `x` of period one and
-slice defect tending uniformly to zero. Then for every `ε > 0` there is a height `T` beyond which,
-for every real `c` with `|c| ≤ 1`, the coefficient field on conformal jets of the data and map
-translated by `c`, `z ↦ (J, K_s, K_t, u)(z - c)`, is within `ε` of that of the data and map
-themselves.
+/-- *Far out on the output end, translating the data by at most $`1` barely changes the linearized
+operator.* Let the Floer data be, beyond the height {lean}`R₁` of the output end chart
+$`\varphi'_{\infty}`, the structures $`J(\varphi'_{\infty}(s, t)) = J_{\infty}(t)` of a $`C^1`
+family and the pair-of-pants perturbation of period-one Hamiltonians $`H_q` with $`H_{\infty}`
+jointly $`C^2`, and let {lean}`u` be differentiable and solve the Floer equation there, with loops
+converging uniformly to a continuous loop {lean}`x` of period one and slice defect tending uniformly
+to zero. Then for every $`\varepsilon > 0` there is a height $`T` beyond which, for every real $`c`
+with $`|c| \le 1`, the coefficient field on conformal jets of the data and map translated by $`c`,
+$`z \mapsto (J, K_s, K_t, u)(z - c)`, is within {lean}`ε` of that of the data and map themselves.
 
-Both coefficient fields, read in the standard chart, converge to the end model of `x`, and this
-convergence is uniform in `c`: far out, the translation by `c` changes the weighted conformal scale,
-the direction of the chart and the angular coordinate by amounts which vanish uniformly for
-`|c| ≤ 1`. -/
+Both coefficient fields, read in the standard chart, converge to the end model of {lean}`x`, and
+this convergence is uniform in $`c`: far out, the translation by $`c` changes the weighted conformal
+scale, the direction of the chart and the angular coordinate by amounts which vanish uniformly for
+$`|c| \le 1`. -/
 theorem exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf)))
@@ -782,15 +801,17 @@ section Fredholm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The output-end contribution to a right parametrix for a recentred output end.** Under the
-hypotheses of `exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered`,
-if the stationary cylinder operator `∂s + J_∞(t, x(t)) (∂t - dX_{H'_∞(t)}(x(t)))` is invertible on
-`W^{1,2}(ℝ × S¹, F)`, then the output end carries an end piece of a right parametrix of `D_u` in the
-standard end chart `φ'_∞` (`TauCeti.Floer.HasEndParametrixPiece`): an operator `Q` such that `D_u`
-applied to the transfer `β · (Q h ∘ ψ)` along `φ'_∞`, for a cutoff `β` living far enough out on the
-end, is the transfer of `β(φ'_∞) h + K h + E h` with `K` compact and `‖E‖ ≤ B ε`. This is the
-recentred counterpart of
-`hasEndParametrixPiece_floerConformalJetCoeff`. -/
+/-- *The output-end contribution to a right parametrix for a recentred output end.* Under the
+hypotheses of {name}`exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered`,
+if the stationary cylinder operator
+$`\partial_s + J_{\infty}(t, x(t)) (\partial_t - dX_{H'_{\infty}(t)}(x(t)))` is invertible on
+$`W^{1,2}(\mathbb{R} \times S^1, F)`, then the output end carries an end piece of a right parametrix
+of $`D_u` in the standard end chart $`\varphi'_{\infty}`
+({name}`TauCeti.Floer.HasEndParametrixPiece`): an operator $`Q` such that $`D_u` applied to the
+transfer $`\beta \cdot (Q h \circ \psi)` along $`\varphi'_{\infty}`, for a cutoff $`\beta` living
+far enough out on the end, is the transfer of $`\beta(\varphi'_{\infty}) h + K h + E h` with $`K`
+compact and $`\|E\| \le B \varepsilon`. This is the recentred counterpart of
+{name}`hasEndParametrixPiece_floerConformalJetCoeff`. -/
 theorem hasEndParametrixPiece_floerConformalJetCoeff_of_recentered
     (ω : SymplecticForm F) {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc : |c| ≤ 1)
@@ -826,18 +847,20 @@ theorem hasEndParametrixPiece_floerConformalJetCoeff_of_recentered
     fun _ hε ↦ ω.exists_ae_norm_floerConformalJetCoeff_comp_transferCoeff_sub_le_of_recentered hH
       hHs hc hJe hJeq hK hu hF hM hxc hxp hux hδ hε
 
-/-- **The linearized operator with a recentred output end is Fredholm.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_q`
-be jointly `C³` period-one Hamiltonians on the three ends of the pair of pants `S = ℂ ∖ {0, 1}`,
-with nondegenerate one-periodic orbits `x_q` of the end Hamiltonians, and let `0 ≤ c ≤ 1`. Let
-`(J, K_s, K_t)` be Floer data on `S` which far out on the input ends are the structures `J_q(t)` of
-a `C¹` family and the pair-of-pants perturbation of the `H_q` in the positive end charts `φ'_q`,
-and far out on the output end are the structures `J_∞(t)` and the pair-of-pants perturbation
-translated by `c`, in the end chart `c + φ'_∞` recentred at `c`; the structures `J_q(t)` are
-compatible with `ω` and `C²` in `t` along `x_q`. Let `u` be `C¹` on `S`, solve the Floer equation
-far out on the ends, and converge there, in these end charts, to the orbits `x_q`, while on all of
-`S` the structures `J(z, u z)` are `ω`-compatible and the data are regular along `u`. Then the
-realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator for the
+/-- *The linearized operator with a recentred output end is Fredholm.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the three ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, with
+nondegenerate one-periodic orbits $`x_q` of the end Hamiltonians, and let $`0 \le c \le 1`. Let
+$`(J, K_s, K_t)` be Floer data on $`S` which far out on the input ends are the structures $`J_q(t)`
+of a $`C^1` family and the pair-of-pants perturbation of the $`H_q` in the positive end charts
+$`\varphi'_q`, and far out on the output end are the structures $`J_{\infty}(t)` and the
+pair-of-pants perturbation translated by {lean}`c`, in the end chart $`c + \varphi'_{\infty}`
+recentred at {lean}`c`; the structures $`J_q(t)` are compatible with {lean}`ω` and $`C^2` in $`t`
+along $`x_q`. Let {lean}`u` be $`C^1` on $`S`, solve the Floer equation far out on the ends, and
+converge there, in these end charts, to the orbits $`x_q`, while on all of $`S` the structures
+$`J(z, u(z))` are {lean}`ω`-compatible and the data are regular along {lean}`u`. Then the
+realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator for the
 cylindrical metric is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_of_recentered
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
@@ -925,17 +948,18 @@ theorem isFredholm_floerConformalSobolevOperator_of_recentered
       (hX q) (hx q) (hxp q) (hnd q) (hJe q) (hJex q) (hJx q) (hJeq q hq) (hK q hq)
       (fun z hz _ ↦ (hu z hz).differentiableAt one_ne_zero) (hF q hq) hM (hux q hq) (hδ q hq)
 
-/-- **The linearized operator along the input-exchange family is Fredholm.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_q`
-be jointly `C³` period-one Hamiltonians on the three ends of the pair of pants `S = ℂ ∖ {0, 1}`,
-with nondegenerate one-periodic orbits `x_q` of the end Hamiltonians, and let `0 ≤ c ≤ 1`. For
-the member `K_c = TauCeti.Floer.exchangePerturbation H c` of the input-exchange family, whose
-output end is recentred at `c`, and structures `J` which far out on the ends are `C¹` families
-`J_q(t)`, compatible with `ω` and `C²` in `t` along `x_q`, let `u` be `C¹` on `S`, solve the Floer
-equation of `(J, K_c)` far out on the ends and converge there, in the end charts of `K_c`, to the
-orbits `x_q`, while `J(z, u z)` is `ω`-compatible on all of `S`. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `(J, K_c)` for the
-cylindrical metric is Fredholm. -/
+/-- *The linearized operator along the input-exchange family is Fredholm.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the three ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, with
+nondegenerate one-periodic orbits $`x_q` of the end Hamiltonians, and let $`0 \le c \le 1`. For the
+member $`K_c`, given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c` of the
+input-exchange family, whose output end is recentred at {lean}`c`, and structures {lean}`J` which
+far out on the ends are $`C^1` families $`J_q(t)`, compatible with {lean}`ω` and $`C^2` in $`t`
+along $`x_q`, let {lean}`u` be $`C^1` on $`S`, solve the Floer equation of $`(J, K_c)` far out on
+the ends and converge there, in the end charts of $`K_c`, to the orbits $`x_q`, while $`J(z, u(z))`
+is {lean}`ω`-compatible on all of $`S`. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)`
+of the linearized Floer operator of $`(J, K_c)` for the cylindrical metric is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_exchangePerturbation
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)

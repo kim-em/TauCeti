@@ -8,56 +8,60 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay.Manifold
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a Floer pair of pants with nondegenerate ends at cap classes of its orbits
 
-Let `u` be a finite-energy solution of a Floer equation `(du - X_K)^{0,1} = 0` on the pair of pants
-`S = ℂ ∖ {0, 1}` with values in a closed symplectic manifold `(M, ω)`, for a perturbation datum
-`K` equal to `H_q(t) dt` far out on each end `q`, whose almost complex structures are cylindrical
-on the ends. The energy identity at cap classes
-(`integral_floerEnergyDensity_eq_action_add_action_sub_action`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, like the theorems below) holds for maps whose end loops
-converge in `C¹`, through charts of `M`, to smooth loops. The ends of such a Floer solution do so
-when its asymptotic orbits are nondegenerate
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay.Manifold`), and this file
-uses this to remove these `C¹` hypotheses from the energy identity, the energy cutoff and the
+Let $`u` be a finite-energy solution of a Floer equation $`(du - X_K)^{0,1} = 0` on the pair of
+pants $`S = \mathbb{C} \setminus \{0, 1\}` with values in a closed symplectic manifold
+$`(M, \omega)`, for a perturbation datum $`K` equal to $`H_q(t) dt` far out on each end $`q`, whose
+almost complex structures are cylindrical on the ends. The energy identity at cap classes
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_eq_action_add_action_sub_action`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, like the theorems below) holds for
+maps whose end loops converge in $`C^1`, through charts of $`M`, to smooth loops. The ends of such a
+Floer solution do so when its asymptotic orbits are nondegenerate
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay.Manifold`), and this
+file uses this to remove these $`C^1` hypotheses from the energy identity, the energy cutoff and the
 action bound for Floer solutions.
 
-**The ends in charts.** Suppose that, beyond some height, the end `q` of `u` lies in a compact set
-`B_q` in the source of a symplectic chart `φ_q` which reads `H_q` as a smooth `1`-periodic
-Hamiltonian `F_q` whose `1`-periodic orbits in `φ_q(B_q)` are nondegenerate, and the cylindrical
-structures as a `C²` family. By the exponential decay of the ends
-(`exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`),
-`φ_q ∘ u ∘ φ_q'`, for the end chart `φ_q'` (`TauCeti.Floer.endChart`), converges in `C¹`,
-exponentially fast, to the stationary cylinder over a `1`-periodic orbit `ξ_q` of `F_q`. This
-orbit is smooth, since `F_q` is
-(`TauCeti.SymplecticForm.contDiff_of_hasDerivAt_hamiltonianVectorField`); it stays in the target
-of `φ_q`, as a limit of points of the compact set `φ_q(B_q)`; and its derivative is the
-Hamiltonian vector field along it, the derivative of the stationary cylinder. These are the end
-hypotheses of the energy identity at cap classes: on the input ends they are
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`, and on the output
-end, read with the height reversed, which does not change the distance of the derivative to that
-of a stationary cylinder (`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`), they are
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`.
+*The ends in charts.* Suppose that, beyond some height, the end $`q` of $`u` lies in a compact set
+$`B_q` in the source of a symplectic chart $`\varphi_q` which reads $`H_q` as a smooth $`1`-periodic
+Hamiltonian $`F_q` whose $`1`-periodic orbits in $`\varphi_q(B_q)` are nondegenerate, and the
+cylindrical structures as a $`C^2` family. By the exponential decay of the ends
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`),
+$`\varphi_q \circ u \circ \varphi_q'`, for the end chart $`\varphi_q'`
+({name}`TauCeti.Floer.endChart`), converges in $`C^1`, exponentially fast, to the stationary
+cylinder over a $`1`-periodic orbit $`\xi_q` of $`F_q`. This orbit is smooth, since $`F_q` is
+({name}`TauCeti.SymplecticForm.contDiff_of_hasDerivAt_hamiltonianVectorField`); it stays in the
+target of $`\varphi_q`, as a limit of points of the compact set $`\varphi_q(B_q)`; and its
+derivative is the Hamiltonian vector field along it, the derivative of the stationary cylinder.
+These are the end hypotheses of the energy identity at cap classes: on the input ends they are
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`,
+and on the output end, read with the height reversed, which does not change the distance of the
+derivative to that of a stationary cylinder
+({name}`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`), they are
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`.
 
-**The energy at cap classes.** Let `γ₀`, `γ₁`, `γ` be the loops in `M` to which the end loops of
-`u` converge, and `κ₀`, `κ₁`, `κ` cap classes of them. Then
+*The energy at cap classes.* Let $`\gamma_0`, $`\gamma_1`, $`\gamma` be the loops in $`M` to which
+the end loops of $`u` converge, and $`\kappa_0`, $`\kappa_1`, $`\kappa` cap classes of them. Then
 - the energy is
-  `E(u) = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) - ∫_S R_K(u)`
-  (`integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindrical`), where `A_H` is
-  the capped action `TauCeti.Floer.SphericalCapClass.action` and `A = (κ₀ ⊔_u κ₁) -ᵥ κ` the class
-  of `u`;
-- for almost complex structures tamed by `ω` and integrated curvature at least `-C`, with no
-  hypothesis on the energy of `u`, its energy over every region of `S` is at most
-  `A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) + C`
-  (`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`), and this
-  combination is at least `-C`
-  (`neg_le_action_add_action_sub_action_of_isComplexLinearMap_of_cylindrical`).
+  $`E(u) = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) - \int_S R_K(u)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindrical)}`integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindrical`),
+  where $`A_H` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action` and
+  $`A = (\kappa_0 \sqcup_u \kappa_1) - \kappa` the class of $`u`;
+- for almost complex structures tamed by $`\omega` and integrated curvature at least $`-C`, with no
+  hypothesis on the energy of $`u`, its energy over every region of $`S` is at most
+  $`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical)}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`),
+  and this combination is at least $`-C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_action_add_action_sub_action_of_isComplexLinearMap_of_cylindrical)}`neg_le_action_add_action_sub_action_of_isComplexLinearMap_of_cylindrical`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Spectral invariants with bulk, quasi-morphisms and
   Lagrangian Floer theory*, arXiv:1105.5123, Lemma 11.10, on the energy of pairs of pants.
@@ -88,11 +92,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
   {J : ∀ z, AlmostComplexStructure (TangentSpace I (u z))}
 
 /-- The ends of a Floer pair of pants that are cylindrical and nondegenerate in symplectic charts
-satisfy the end hypotheses of the energy identity at cap classes: there are smooth `1`-periodic
-loops `ξ_q` in the targets of the charts to which the ends converge in `C¹`. On the input ends the
-height is `s` (`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`); on
-the output end it is `-s` and the derivative is taken in the reflected coordinates
-(`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`). -/
+satisfy the end hypotheses of the energy identity at cap classes: there are smooth $`1`-periodic
+loops $`\xi_q` in the targets of the charts to which the ends converge in $`C^1`. On the input ends
+the height is $`s`
+({name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`); on the
+output end it is $`-s` and the derivative is taken in the reflected coordinates
+({name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`). -/
 private theorem exists_endHypotheses_of_cylindrical
     (hω : ω.IsNondegenerate)
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -191,26 +196,30 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace G M] [I.Boundaryless]
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **The energy identity of a Floer pair of pants with nondegenerate ends at cap classes of its
-asymptotic orbits.** Let `ω` be a closed nondegenerate two-form on a compact manifold `M`, and `a`
-a homomorphism on `H₂(M; ℤ)` which is the integral of `ω` on spherical classes based at the base
-points of the loops `γ₀`, `γ₁` and `γ` below. Let `K` be a perturbation datum on `S` which is `C¹`
-on `S × M` and equal to `H_q(t) dt` beyond the height `T₀` on each end `q`, for `1`-periodic `C¹`
-Hamiltonians `H_q`. Let `u` be a smooth solution of the Floer equation `(du - X_K)^{0,1} = 0` on `S`
-whose energy density, symplectic area density and curvature term are integrable over `S`, and
-whose loops along the input ends `0`, `1` and the output end converge to loops `γ₀`, `γ₁` and `γ`.
-Suppose that its ends are cylindrical and nondegenerate in symplectic charts, as in
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf` and
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`, with smooth
-Hamiltonians `F_q` in the charts. Then for cap classes `κ₀`, `κ₁`, `κ` of these loops
+/-- *The energy identity of a Floer pair of pants with nondegenerate ends at cap classes of its
+asymptotic orbits.* Let {lean}`ω` be a closed nondegenerate two-form on a compact manifold
+{lean}`M`, and {lean}`a` a homomorphism on $`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω`
+on spherical classes based at the base points of the loops {lean}`γ₀`, {lean}`γ₁` and {lean}`γ`
+below. Let {lean}`K` be a perturbation datum on $`S` which is $`C^1` on $`S \times M` and equal to
+$`H_q(t) dt` beyond the height {lean}`T₀` on each end $`q`, for $`1`-periodic $`C^1` Hamiltonians
+$`H_q`. Let {lean}`u` be a smooth solution of the Floer equation $`(du - X_K)^{0,1} = 0` on $`S`
+whose energy density, symplectic area density and curvature term are integrable over $`S`, and whose
+loops along the input ends $`0`, $`1` and the output end converge to loops {lean}`γ₀`, {lean}`γ₁`
+and {lean}`γ`. Suppose that its ends are cylindrical and nondegenerate in symplectic charts, as in
+{name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf` and
+{name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`, with smooth
+Hamiltonians $`F_q` in the charts. Then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these
+loops
 
-`∫_S E = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) - ∫_S R_K(u)`,
+$`\int_S E = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) - \kappa) - \int_S R_K(u)`,
 
-where `A_H` is the capped action `TauCeti.Floer.SphericalCapClass.action`, `κ₀ ⊔_u κ₁` the cap
-class of `γ` glued from `κ₀` and `κ₁` along the seamed pair of pants of `u`, and
-`a((κ₀ ⊔_u κ₁) -ᵥ κ)` the area `TauCeti.Floer.PeriodGroup.area` of the class of `u` relative to the
-three cap classes. The smooth based caps `h₀₁`, `h₀`, `h₁` of the loops of `u` at height `0`
-enter the gluing, and `hc₀`, `hc₁`, `h` those of the asymptotic loops define their actions. -/
+where $`A_H` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action`,
+$`\kappa_0 \sqcup_u \kappa_1` the cap class of {lean}`γ` glued from {lean}`κ₀` and {lean}`κ₁` along
+the seamed pair of pants of {lean}`u`, and $`a((\kappa_0 \sqcup_u \kappa_1) - \kappa)` the area
+{name}`TauCeti.Floer.PeriodGroup.area` of the class of {lean}`u` relative to the three cap classes.
+The smooth based caps {lean}`h₀₁`, {lean}`h₀`, {lean}`h₁` of the loops of {lean}`u` at height $`0`
+enter the gluing, and {lean}`hc₀`, {lean}`hc₁`, {lean}`h` those of the asymptotic loops define their
+actions. -/
 theorem integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindrical
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -296,15 +305,15 @@ theorem integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindric
       hξ₀ hp₀ ht₀ hsrc₀ hconv₀ hξ₁ hp₁ ht₁ hsrc₁ hconv₁ hξ hp ht hsrc hconv
     ha₀ ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ
 
-/-- **The energy cutoff of a Floer pair of pants with nondegenerate ends at cap classes of its
-asymptotic orbits.** Under the hypotheses of
-`integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindrical`, without the
-integrability of the energy density, let the almost complex structures `J z` be tamed by `ω` and
-the integrated curvature be at least `-C`; the energy density is then integrable
-(`integrableOn_floerEnergyDensity_of_isComplexLinearMap`). Then the energy of `u` over every
-region `Ω ⊆ S` is at most
-`A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + C`:
-bounding the actions and the area of the class of `u` bounds its energy. -/
+/-- *The energy cutoff of a Floer pair of pants with nondegenerate ends at cap classes of its
+asymptotic orbits.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_eq_action_add_action_sub_action_of_cylindrical`, without the
+integrability of the energy density, let the almost complex structures $`J(z)` be tamed by {lean}`ω`
+and the integrated curvature be at least $`-C`; the energy density is then integrable
+({name}`integrableOn_floerEnergyDensity_of_isComplexLinearMap`). Then the energy of {lean}`u` over
+every region $`\Omega \subseteq S` is at most
+$`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) - \kappa) + C`:
+bounding the actions and the area of the class of {lean}`u` bounds its energy. -/
 theorem setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -393,12 +402,13 @@ theorem setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cy
       hξ₀ hp₀ ht₀ hsrc₀ hconv₀ hξ₁ hp₁ ht₁ hsrc₁ hconv₁ hξ hp ht hsrc hconv
     ha₀ ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ hC hJ hfloer hΩ
 
-/-- **The capped actions of a Floer pair of pants with nondegenerate ends are bounded below.** Under
+/-- *The capped actions of a Floer pair of pants with nondegenerate ends are bounded below.* Under
 the hypotheses of
-`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`, the capped
-actions of the inputs minus that of the output plus the area of the class of `u` are at least `-C`:
+{name}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add_of_cylindrical`, the
+capped actions of the inputs minus that of the output plus the area of the class of {lean}`u` are at
+least $`-C`:
 
-`-C ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`.
+$`-C \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) - \kappa)`.
 
 This is the lower bound on the area of the classes of Floer pairs of pants between given capped
 nondegenerate orbits behind the support of the coefficients of the pair-of-pants product. -/

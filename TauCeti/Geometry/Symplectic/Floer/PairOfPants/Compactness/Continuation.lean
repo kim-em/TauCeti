@@ -11,73 +11,80 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Compactness of the pair-of-pants continuation family
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by gluing continuation
-cylinders to the ends of the pair of pants `S = ℂ ∖ {0, 1}`. The Floer data of this gluing are
-the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with
-continuation necks at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones
-`H_q`, together with almost complex structures `J_L`. Moving the neck positions along a path gives
-the one-parameter families whose broken ends are the two compositions of continuation maps with
+cylinders to the ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. The Floer data of
+this gluing are the perturbations $`K_L`, the perturbation
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` of $`G`, $`H` and $`L`, with continuation
+necks at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, together
+with almost complex structures $`J_L`. Moving the neck positions along a path gives the
+one-parameter families whose broken ends are the two compositions of continuation maps with
 pair-of-pants products. This file proves the interior part of Gromov–Floer compactness for the
-solutions of such families, for a symplectic vector space target `(V, ω)`, and for a manifold
+solutions of such families, for a symplectic vector space target $`(V, \omega)`, and for a manifold
 target on the part of the domain mapped into a symplectic chart.
 
-The neck positions are given by a `C³` map `L : P → (Puncture → ℝ)` on a real inner product
-space `P` of parameters, such as a path `P = ℝ` or the whole space of neck positions
-`P = EuclideanSpace ℝ Puncture`. The input is the energy bound of the family
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`):
-if `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`, a Floer solution for `(K_L, J_L)` on `S` whose
-end loops have limiting actions `a_q` has energy at most `a_0 + a_1 - a_∞ + ∑ q, (B_q + Δ_q)`,
-whatever the neck positions, although the necks become arbitrarily long. The data `K_L` are smooth
-jointly in the neck positions, in the domain point of `S` and in the target point
-(`TauCeti.Floer.contMDiffAt_pairOfPantsContinuationPerturbation`). Hence compactness over a
+The neck positions are given by a $`C^3` map $`L : P \to (\operatorname{Puncture} \to \mathbb{R})`
+on a real inner product space $`P` of parameters, such as a path $`P = \mathbb{R}` or the whole
+space of neck positions $`P` $`=` {lean}`EuclideanSpace ℝ TauCeti.ThricePuncturedSphere.Puncture`.
+The input is the energy bound of the family
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`):
+if $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`, a Floer solution for $`(K_L, J_L)` on
+$`S` whose end loops have limiting actions $`a_q` has energy at most
+$`a_0 + a_1 - a_\infty + \sum_q (B_q + \Delta_q)`, whatever the neck positions, although the necks
+become arbitrarily long. The data $`K_L` are smooth jointly in the neck positions, in the domain
+point of $`S` and in the target point
+({name}`TauCeti.Floer.contMDiffAt_pairOfPantsContinuationPerturbation`). Hence compactness over a
 compact parameter window
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-applies on every compact window `D` of `S`.
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on every compact window $`D` of $`S`.
 
 For a symplectic vector space target, two results are named
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation`:
+{name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation`:
 
-* in the namespace `TauCeti.SymplecticForm`, it is the statement for any family `J_p(z, x)` of
-  `ω`-tame structures which is `C²` jointly in `(p, z, x)` near the parameter window;
-* in the namespace `TauCeti.SymplecticForm.Compatible`, it applies the former to the almost complex
-  structures `TauCeti.Floer.pairOfPantsContinuationAlmostComplex` of the family, built from an
-  `ω`-compatible base structure and period-one `C²` inner and outer end structures
-  (`TauCeti.Floer.contMDiffAt_pairOfPantsContinuationAlmostComplex`).
+* in the namespace {name}`TauCeti.SymplecticForm`, it is the statement for any family $`J_p(z, x)`
+  of $`\omega`-tame structures which is $`C^2` jointly in $`(p, z, x)` near the parameter window;
+* in the namespace {name}`TauCeti.SymplecticForm.Compatible`, it applies the former to the almost
+  complex structures {name}`TauCeti.Floer.pairOfPantsContinuationAlmostComplex` of the family, built
+  from an $`\omega`-compatible base structure and period-one $`C^2` inner and outer end structures
+  ({name}`TauCeti.Floer.contMDiffAt_pairOfPantsContinuationAlmostComplex`).
 
-Both give a threshold `δ > 0` such that every sequence of solutions for parameters `pₖ` in a
-compact window `C ⊆ P`, with action differences `aₖ(0) + aₖ(1) - aₖ(∞) ≤ A` and images of an open
-`Ω ⊆ D` in a compact `K ⊆ V`, has a subsequence whose parameters converge to some `p₀ ∈ C` and
-which converges locally uniformly on `Ω` off a finite set `Z` of bubbling points, with
-`#Z * δ ≤ A + ∑ q, (B_q + Δ_q)`. The regularity of the limit, the bubbles at the points of `Z`,
-and breaking along the three ends and along the necks are not treated here.
+Both give a threshold $`\delta > 0` such that every sequence of solutions for parameters $`p_k` in a
+compact window $`C \subseteq P`, with action differences $`a_k(0) + a_k(1) - a_k(\infty) \le A` and
+images of an open $`\Omega \subseteq D` in a compact $`K \subseteq V`, has a subsequence whose
+parameters converge to some $`p_0 \in C` and which converges locally uniformly on $`\Omega` off a
+finite set $`Z` of bubbling points, with $`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)`. The
+regularity of the limit, the bubbles at the points of $`Z`, and breaking along the three ends and
+along the necks are not treated here.
 
-**Manifold targets.** For a target manifold `M` with a nondegenerate two-form `ω`, such as a
+*Manifold targets.* For a target manifold $`M` with a nondegenerate two-form $`\omega`, such as a
 closed symplectic manifold, the energy bound of the family (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le`) says that, whatever
-the neck positions, the Floer energy over `S` exceeds the topological energy
-`∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt`, the symplectic area plus the outer Hamiltonian terms at
-the asymptotic orbits `x_q`, by at most `∑ q, (B_q + Δ_q)`. The data `K_L` are smooth jointly in
-the neck positions, the domain point and the target point of `M`, so the Hamiltonians read in a
-symplectic chart `φ : M ⊇ U → V`, such as a Darboux chart, are `C³` in `(p, z, y)`. The
-compactness theorem over a compact parameter window in a symplectic chart (in the same namespace,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`) then applies to
-solutions with topological energy at most `A` whose images of `Ω` stay in a compact subset `K` of
-the chart source; the result has the same name in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`. The structures `J_p(z, x)` on the tangent spaces of `M` are
-any family tamed by `ω` on `S`, read in the chart by a family `J'_p(z, y)` with
-`dφ_x ∘ J_p(z, x) = J'_p(z, φ x) ∘ dφ_x` that is `C²` in `(p, z, y)`. The limit is read in `M`:
-the coordinate maps converge locally uniformly off the bubbling points, and the maps themselves
-converge pointwise. Covering `M` by several charts is not treated here.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le)}`abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le`)
+says that, whatever the neck positions, the Floer energy over $`S` exceeds the topological energy
+$`\int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\, dt`, the symplectic area plus the outer
+Hamiltonian terms at the asymptotic orbits $`x_q`, by at most $`\sum_q (B_q + \Delta_q)`. The data
+$`K_L` are smooth jointly in the neck positions, the domain point and the target point of $`M`, so
+the Hamiltonians read in a symplectic chart $`\varphi : M \supseteq U \to V`, such as a Darboux
+chart, are $`C^3` in $`(p, z, y)`. The compactness theorem over a compact parameter window in a
+symplectic chart (in the same namespace,
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+then applies to solutions with topological energy at most $`A` whose images of $`\Omega` stay in a
+compact subset $`K` of the chart source; the result has the same name in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`. The structures $`J_p(z, x)` on the tangent spaces of
+$`M` are any family tamed by $`\omega` on $`S`, read in the chart by a family $`J'_p(z, y)` with
+$`d\varphi_x \circ J_p(z, x) = J'_p(z, \varphi(x)) \circ d\varphi_x` that is $`C^2` in $`(p, z, y)`.
+The limit is read in $`M`: the coordinate maps converge locally uniformly off the bubbling points,
+and the maps themselves converge pointwise. Covering $`M` by several charts is not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -95,8 +102,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {G H : Puncture → ℝ → V → ℝ} {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
 
 omit [FiniteDimensional ℝ V] in
-/-- Reading the neck positions through `L : P → (Puncture → ℝ)` and the domain point of `S` in
-real coordinates is as smooth as `L`. -/
+/-- Reading the neck positions through {lean}`L : P → (Puncture → ℝ)` and the domain point of $`S`
+in real coordinates is as smooth as {lean}`L`. -/
 private theorem contMDiff_neckPositions_realCoordinates {n : WithTop ℕ∞} {L : P → Puncture → ℝ}
     (hL : ContDiff ℝ n L) :
     ContMDiff 𝓘(ℝ, P × ((ℝ × ℝ) × V)) (𝓘(ℝ, Puncture → ℝ).prod (𝓘(ℝ, ℂ).prod 𝓘(ℝ, V))) n
@@ -105,9 +112,9 @@ private theorem contMDiff_neckPositions_realCoordinates {n : WithTop ℕ∞} {L 
     ((equivRealProdCLM.symm.contDiff.comp (contDiff_fst.comp contDiff_snd)).contMDiff.prodMk
       (contDiff_snd.comp contDiff_snd).contMDiff)
 
-/-- The energy of a Floer solution of the continuation family over a measurable window `Ω ⊆ S`
-is a Bochner integral bounded by `a_0 + a_1 - a_∞ + ∑ q, (B_q + Δ_q)`, whatever the neck
-positions. -/
+/-- The energy of a Floer solution of the continuation family over a measurable window
+$`\Omega \subseteq S` is a Bochner integral bounded by
+$`a_0 + a_1 - a_\infty + \sum_q (B_q + \Delta_q)`, whatever the neck positions. -/
 private theorem integrableOn_and_setIntegral_floerEnergyDensity_continuation_le
     (ω : SymplecticForm V) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -157,21 +164,25 @@ private theorem integrableOn_and_setIntegral_floerEnergyDensity_continuation_le
       (fun z hz ↦ (contDiffAt_uncurry_pairOfPantsContinuationPerturbation hG hH hGs hHs L hz.1 z.2
         I).contDiffWithinAt)).mono hΩS).aestronglyMeasurable hΩ) hf0 subset_rfl hE0 hlin
 
-/-- **Solutions of the pair-of-pants continuation family converge off finitely many bubbling
-points.** Let `K_L` be the pair-of-pants perturbation with continuation necks at the positions
-`L` from period-one `C³` inner Hamiltonians `G_q` to outer Hamiltonians `H_q`, with
-`|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`, and let the neck positions `L(p)` depend `C³` on a
-parameter `p` in a real inner product space `P`. Let `J_p(z, x)` be almost complex structures
-which are `C²` jointly in `(p, z, x)` on `U × S × V`, for an open set `U ⊆ P` and
-`S = ℂ ∖ {0, 1}` read in real coordinates. Fix compact sets `C ⊆ U`, `D ⊆ S` and `K ⊆ V`, with
-`J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ S`. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` solutions of `(du - X_{K_{L(pₖ)}})^{0,1} = 0` on `S` for
-`J_{pₖ}(z, u)`, with `pₖ ∈ C`, limiting actions `aₖ(q)` of the end loops `uₖ(φ_q(±R + i t))`
-satisfying `aₖ(0) + aₖ(1) - aₖ(∞) ≤ A`, and `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a
-subsequence `φ`, a limit `p₀ ∈ C` of `p_{φ n}`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ A + ∑ q, (B_q + Δ_q)`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc
-about a point of `Z` eventually carries energy at least `δ`, the differentials are uniformly
-bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Solutions of the pair-of-pants continuation family converge off finitely many bubbling points.*
+Let $`K_L` be the pair-of-pants perturbation with continuation necks at the positions {lean}`L` from
+period-one $`C^3` inner Hamiltonians $`G_q` to outer Hamiltonians $`H_q`, with
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`, and let the neck positions $`L(p)` depend
+$`C^3` on a parameter $`p` in a real inner product space {lean}`P`. Let $`J_p(z, x)` be almost
+complex structures which are $`C^2` jointly in $`(p, z, x)` on $`U \times S \times V`, for an open
+set $`U \subseteq P` and $`S = \mathbb{C} \setminus \{0, 1\}` read in real coordinates. Fix compact
+sets $`C \subseteq U`, $`D \subseteq S` and $`K \subseteq V`, with $`J_p(z, x)` tamed by {lean}`ω`
+for $`p \in C` and $`z \in S`. There is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be $`C^3` solutions of $`(du - X_{K_{L(p_k)}})^{0,1} = 0` on $`S` for $`J_{p_k}(z, u)`, with
+$`p_k \in C`, limiting actions $`a_k(q)` of the end loops $`u_k(\varphi_q(\pm R + i t))` satisfying
+$`a_k(0) + a_k(1) - a_k(\infty) \le A`, and $`u_k(\Omega) \subseteq K` for an open
+$`\Omega \subseteq D`. Then there are a subsequence $`\varphi`, a limit $`p_0 \in C` of
+$`p_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries energy at least $`\delta`, the differentials are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem
     exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation
     (ω : SymplecticForm V) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
@@ -241,20 +252,22 @@ theorem
 
 namespace Compatible
 
-/-- **Solutions of the pair-of-pants continuation family converge off finitely many bubbling
-points**, for the almost complex structures `TauCeti.Floer.pairOfPantsContinuationAlmostComplex`
-of the family. Let `G_q`, `H_q` be period-one `C³` Hamiltonians with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`, let `J₀` be `ω`-compatible, let `J₁ q t x` and `J₂ q t x` be period-one `C²`
-families of `ω`-tame inner and outer structures on the three ends, and let the neck positions
-`L(p)` depend `C³` on a parameter `p` in a real inner product space `P`. Fix compact sets
-`C ⊆ P`, `D ⊆ S = ℂ ∖ {0, 1}` (in real coordinates) and `K ⊆ V`. There is a threshold `δ > 0`
-such that every sequence of `C³` solutions `uₖ` on `S` of the Floer equation for the data
-`(K_{L(pₖ)}, J_{L(pₖ)})` of the family, with `pₖ ∈ C`, limiting end actions satisfying
-`aₖ(0) + aₖ(1) - aₖ(∞) ≤ A` and `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`, has a subsequence with
-parameters converging in `C`, converging locally uniformly on `Ω` off a finite set `Z` of
-bubbling points with `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)`, as in the statement
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation`
-for any family of tame structures in the namespace `TauCeti.SymplecticForm`.
+/-- *Solutions of the pair-of-pants continuation family converge off finitely many bubbling points*,
+for the almost complex structures {name}`TauCeti.Floer.pairOfPantsContinuationAlmostComplex` of the
+family. Let $`G_q`, $`H_q` be period-one $`C^3` Hamiltonians with $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le \Delta_q`, let {lean}`J₀` be {lean}`ω`-compatible, let $`J_1 q t x` and
+$`J_2 q t x` be period-one $`C^2` families of {lean}`ω`-tame inner and outer structures on the three
+ends, and let the neck positions $`L(p)` depend $`C^3` on a parameter $`p` in a real inner product
+space {lean}`P`. Fix compact sets $`C \subseteq P`, $`D \subseteq S = \mathbb{C} \setminus \{0, 1\}`
+(in real coordinates) and $`K \subseteq V`. There is a threshold $`\delta > 0` such that every
+sequence of $`C^3` solutions $`u_k` on $`S` of the Floer equation for the data
+$`(K_{L(p_k)}, J_{L(p_k)})` of the family, with $`p_k \in C`, limiting end actions satisfying
+$`a_k(0) + a_k(1) - a_k(\infty) \le A` and $`u_k(\Omega) \subseteq K` for an open
+$`\Omega \subseteq D`, has a subsequence with parameters converging in {lean}`C`, converging locally
+uniformly on $`\Omega` off a finite set $`Z` of bubbling points with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)`, as in the statement
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation`
+for any family of tame structures in the namespace {name}`TauCeti.SymplecticForm`.
 -/
 theorem
     exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation
@@ -335,27 +348,32 @@ variable {E F M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {G H : Puncture → ℝ → M → ℝ}
   {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
 
-/-- **Solutions of the pair-of-pants continuation family in a symplectic chart of a manifold
-converge off finitely many bubbling points.** Let `ω` be a nondegenerate two-form on `M`, let
-`G_q`, `H_q` be period-one `C³` Hamiltonians on `M` with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`, and let the neck positions `L(p)` depend `C³` on a parameter `p` in a real
-inner product space `P`. Let `φ` be a smooth partial diffeomorphism from `M` onto an open subset of
-`V` pulling the symplectic form `ω₀` back to `ω` on a compact set `K ⊆ φ.source`, such as a
-Darboux chart. Let `J_p(z, x)` be structures on the tangent spaces of `M`, tamed by `ω` for `p` in
-a compact window `C ⊆ P` and `z ∈ S = ℂ ∖ {0, 1}` (in real coordinates), and let `J'_p(z, y)` be
-these structures read in the chart, `dφ_x ∘ J_p(z, x) = J'_p(z, φ x) ∘ dφ_x` for `p ∈ C`, `z ∈ D`
-and `x ∈ K`, which are `C²` jointly in `(p, z, y)` on an open set `W` containing `C × D × φ(K)`,
-for a compact `D ⊆ S`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³`
-maps from `S` to `M` solving the Floer equation `(du - X_{K_{L(pₖ)}})^{0,1} = 0` for the structures
-`J_{pₖ}(z, u)`, with `pₖ ∈ C`, whose end loops `uₖ(φ_q(±R + i t))` converge pointwise to loops
-`xₖ q` as `R → ∞`, whose symplectic area density is integrable over `S`, whose topological energy
-`∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`, and with `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`;
-finiteness of their energy is not assumed. Then there are a subsequence `ψ`, a limit `p₀ ∈ C` of
-`p_{ψ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)`, and a map `v`, continuous on
-`Ω \ Z` with values in `K`, such that along `ψ` every disc about a point of `Z` eventually carries
-Floer energy at least `δ`, the differentials of the coordinate maps `φ ∘ u_{ψ n}` are uniformly
-bounded on every compact subset of `Ω \ Z`, the coordinate maps converge to `φ ∘ v` locally
-uniformly on `Ω \ Z`, and `u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+/-- *Solutions of the pair-of-pants continuation family in a symplectic chart of a manifold converge
+off finitely many bubbling points.* Let {lean}`ω` be a nondegenerate two-form on {lean}`M`, let
+$`G_q`, $`H_q` be period-one $`C^3` Hamiltonians on {lean}`M` with $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le \Delta_q`, and let the neck positions $`L(p)` depend $`C^3` on a parameter $`p` in
+a real inner product space {lean}`P`. Let {lean}`φ` be a smooth partial diffeomorphism from
+{lean}`M` onto an open subset of {lean}`V` pulling the symplectic form {lean}`ω₀` back to {lean}`ω`
+on a compact set {lean}`K ⊆ φ.source`, such as a Darboux chart. Let $`J_p(z, x)` be structures on
+the tangent spaces of {lean}`M`, tamed by {lean}`ω` for $`p` in a compact window $`C \subseteq P`
+and $`z \in S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates), and let $`J'_p(z, y)` be these
+structures read in the chart, $`d\varphi_x \circ J_p(z, x) = J'_p(z, \varphi(x)) \circ d\varphi_x`
+for $`p \in C`, $`z \in D` and $`x \in K`, which are $`C^2` jointly in $`(p, z, y)` on an open set
+{lean}`W` containing $`C \times D \times \varphi(K)`, for a compact $`D \subseteq S`. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps from $`S` to
+{lean}`M` solving the Floer equation $`(du - X_{K_{L(p_k)}})^{0,1} = 0` for the structures
+$`J_{p_k}(z, u)`, with $`p_k \in C`, whose end loops $`u_k(\varphi_q(\pm R + i t))` converge
+pointwise to loops $`x_k q` as $`R \to \infty`, whose symplectic area density is integrable over
+$`S`, whose topological energy $`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q, t))\, dt` is
+at most $`A`, and with $`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`; finiteness of
+their energy is not assumed. Then there are a subsequence $`\psi`, a limit $`p_0 \in C` of
+$`p_{\psi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)`, and a map $`v`, continuous on
+$`\Omega \setminus Z` with values in {lean}`K`, such that along $`\psi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the differentials of the coordinate maps
+$`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem
     exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsContinuation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)

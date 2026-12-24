@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Bubble
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long-neck end of the capped comparison family in a closed weakly exact manifold
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles, with the data `K_R = TauCeti.Floer.cappedComparisonPerturbation H R` and the
-structures `J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. As
-`R → ∞` the necks of length `R - 1` along the three ends stretch.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles, with the data $`K_R = \operatorname{cappedComparisonPerturbation}(H, R)`
+and the structures $`J_R` given by
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to $`h_0`, $`J`,
+$`hJ` and $`R`. As $`R \to \infty` the necks of length $`R - 1` along the three ends stretch.
 
-In a closed manifold, solutions of bounded symplectic area have a subsequence converging in `C¹`
-off finite sets of bubbling points: on a window `Ω` of a truncation of the pair of pants to a Floer
-solution of the pair-of-pants data, and, read through the translations
-`χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` by the neck lengths, on a
-window `Ω'_q` of the cap of each PSS plane to a Floer solution of the data with no neck; every
-bubbling point carries a bubble, a plane holomorphic for the frozen capped structure there, whose
-area lies between a positive quantum and the mass lost there (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`). When the
-two-form is weakly exact (`TauCeti.IsWeaklyExact`), as the symplectic form of a closed
-symplectically aspherical manifold is, such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so there are
-no bubbling points. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+In a closed manifold, solutions of bounded symplectic area have a subsequence converging in $`C^1`
+off finite sets of bubbling points: on a window $`\Omega` of a truncation of the pair of pants to a
+Floer solution of the pair-of-pants data, and, read through the translations
+$`\chi_{q,k} = \operatorname{endShift}(q, R_k - 1)` by the neck lengths, on a window $`\Omega'_q` of
+the cap of each PSS plane to a Floer solution of the data with no neck; every bubbling point carries
+a bubble, a plane holomorphic for the frozen capped structure there, whose area lies between a
+positive quantum and the mass lost there (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`).
+When the two-form is weakly exact ({name}`TauCeti.IsWeaklyExact`), as the symplectic form of a
+closed symplectically aspherical manifold is, such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so there
+are no bubbling points. This file draws the consequence, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling at the long-neck end**
-  (`exists_tendstoLocallyUniformlyOn_comp_subseq_cappedComparison_longNeck_of_isWeaklyExact`).
-  Along one subsequence the solutions converge in `C¹` on the whole window `Ω` to a Floer solution
-  `v` of the pair-of-pants data, and the translated solutions converge in `C¹` on the whole window
-  `Ω'_q` of each cap to a Floer solution `v'_q` of the data with no neck; the limits have integrable
-  energy densities, and their energies together are at most `A + 2 (B₀ + B₁ + B_∞)`.
+* *Compactness without bubbling at the long-neck end*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_cappedComparison_longNeck_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_cappedComparison_longNeck_of_isWeaklyExact`).
+  Along one subsequence the solutions converge in $`C^1` on the whole window $`\Omega` to a Floer
+  solution $`v` of the pair-of-pants data, and the translated solutions converge in $`C^1` on the
+  whole window $`\Omega'_q` of each cap to a Floer solution $`v'_q` of the data with no neck; the
+  limits have integrable energy densities, and their energies together are at most
+  $`A + 2 (B_0 + B_1 + B_{\infty})`.
 
 The cylindrical ends of the PSS planes below their caps, the Floer cylinders that break off along
-the three necks and the pole `∞` are not treated here.
+the three necks and the pole $`\infty` are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
 -/
 
@@ -69,25 +74,28 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {J : Puncture → ℝ → SmoothAlmostComplexStructure I M}
   {e : M → F}
 
-/-- **Compactness without bubbling at the long-neck end of the capped comparison family in a closed
-weakly exact manifold.** Let `ω` be weakly exact, under the hypotheses of the compactness theorem
-with bubbles at this end,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`: a compact window
-`D₀` of the truncation `S_T` of the pair of pants and compact windows `D_q` of the plane for the
-three PSS planes. Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere
-into `M` solving the Floer equation of the comparison family at parameters `Rₖ ≥ 2` with
-`T < Rₖ + 1`, with integrable symplectic area density and area `∫ uₖ^* ω ≤ A`, and let `Ω ⊆ D₀`
-and `Ω'_q ⊆ D_q` be open windows as in that theorem. Then no bubbling occurs: there are a
-subsequence `φ` and maps `v`, `v'_q` such that, along `φ`,
+/-- *Compactness without bubbling at the long-neck end of the capped comparison family in a closed
+weakly exact manifold.* Let {lean}`ω` be weakly exact, under the hypotheses of the compactness
+theorem with bubbles at this end,
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_cappedComparison_longNeck`: a compact
+window {lean}`D₀` of the truncation $`S_T` of the pair of pants and compact windows $`D_q` of the
+plane for the three PSS planes. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family at parameters $`R_k \ge 2` with $`T < R_k + 1`, with
+integrable symplectic area density and area $`\int u_k^* \omega \le A`, and let
+$`\Omega \subseteq D_0` and $`\Omega'_q \subseteq D_q` be open windows as in that theorem. Then no
+bubbling occurs: there are a subsequence $`\varphi` and maps $`v`, $`v'_q` such that, along
+$`\varphi`,
 
-* `v` is `C¹` on `Ω`, the solutions converge to `v` on `Ω` locally uniformly after applying `e`,
-  pointwise, and in `C¹` in every chart of `M`, and `v` solves the Floer equation of the
-  pair-of-pants data for the capped structure of neck length `T` on `Ω`, with integrable energy
-  density;
-* for each end `q`, the same holds on `Ω'_q` for the translated maps `u_{φ n} ∘ χ_{q, φ n}`, the
-  limit `v'_q`, the capped data with no neck and the capped structure with no neck;
-* the energies of `v` over `Ω` and of the `v'_q` over the `Ω'_q` are together at most
-  `A + 2 (B₀ + B₁ + B_∞)`. -/
+* $`v` is $`C^1` on {lean}`Ω`, the solutions converge to $`v` on {lean}`Ω` locally uniformly after
+  applying {lean}`e`, pointwise, and in $`C^1` in every chart of {lean}`M`, and $`v` solves the
+  Floer equation of the pair-of-pants data for the capped structure of neck length {lean}`T` on
+  {lean}`Ω`, with integrable energy density;
+* for each end $`q`, the same holds on $`\Omega'_q` for the translated maps
+  $`u_{\varphi n} \circ \chi_{q, \varphi n}`, the limit $`v'_q`, the capped data with no neck and
+  the capped structure with no neck;
+* the energies of $`v` over {lean}`Ω` and of the $`v'_q` over the $`\Omega'_q` are together at most
+  $`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_cappedComparison_longNeck_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

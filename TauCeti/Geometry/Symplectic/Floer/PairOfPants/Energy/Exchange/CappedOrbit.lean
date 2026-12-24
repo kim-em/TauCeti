@@ -8,75 +8,78 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.Limit
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the input-exchange family at its capped asymptotic orbits
 
-Graded commutativity of the pair-of-pants product is proved with the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, of perturbation data on the pair of
-pants `S = ℂ ∖ {0, 1}`, whose output end is the end at `∞` recentred at `c`. The chain homotopy it
-produces must have supported coefficients, and on a closed symplectic manifold this support is an
-action bound for capped orbits. This file writes the energy identity of a member of the family
-through capped actions of the asymptotic orbits, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` does for the pair of pants, and
-deduces the action bound and the energy cutoff, uniformly in `c`.
+Graded commutativity of the pair-of-pants product is proved with the input-exchange family $`K_c` =
+{forward_lean}`TauCeti.Floer.exchangePerturbation H c`, $`0 \le c \le 1`, of perturbation data on
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, whose output end is the end at $`\infty`
+recentred at $`c`. The chain homotopy it produces must have supported coefficients, and on a closed
+symplectic manifold this support is an action bound for capped orbits. This file writes the energy
+identity of a member of the family through capped actions of the asymptotic orbits, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` does for the pair of
+pants, and deduces the action bound and the energy cutoff, uniformly in $`c`.
 
-Let `u` be a map of `S` into a finite-dimensional manifold `M` with a nondegenerate two-form `ω`,
-`C¹` on `S`, whose loops `t ↦ u(φ_q(R + i t))` along the circles of the input ends `q ∈ {0, 1}` and
-`t ↦ u(c + φ_∞(-R + i t))` along the circles of the recentred output end converge pointwise to
-loops `x_q` as `R → ∞`. Let `D₀` and `D₁` be discs of the loops of `u` along the input ends at
-height `0` which share their seam, and cap the output by the disc
-`TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` glued from them along `u`. The caps of the asymptotic
-orbits are these discs followed by `u` along the whole end, and the capped actions are
-`TauCeti.Floer.asymptoticCappedAction`.
+Let $`u` be a map of $`S` into a finite-dimensional manifold $`M` with a nondegenerate two-form
+$`\omega`, $`C^1` on $`S`, whose loops $`t \mapsto u(\varphi_q(R + i t))` along the circles of the
+input ends $`q \in \{0, 1\}` and $`t \mapsto u(c + \varphi_{\infty}(-R + i t))` along the circles of
+the recentred output end converge pointwise to loops $`x_q` as $`R \to \infty`. Let $`D_0` and
+$`D_1` be discs of the loops of $`u` along the input ends at height $`0` which share their seam, and
+cap the output by the disc {forward_lean}`TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` glued from
+them along $`u`. The caps of the asymptotic orbits are these discs followed by $`u` along the whole
+end, and the capped actions are {name}`TauCeti.Floer.asymptoticCappedAction`.
 
-* **The asymptotic orbits do not move under recentring.** The member `c` of the family is the
-  pullback of the pair-of-pants datum along the diffeomorphism `Φ_c` of the plane
-  (`TauCeti.Floer.exchangeMap`), which is the identity on the disc `‖w‖ ≤ 3`. The input ends beyond
-  the height `0`, the core of `S` and the circle `‖w‖ = 2` of the output end at height `0` all lie
-  in this disc, and `Φ_c` maps the part `‖w‖ > 2` of `S` beyond the height `0` of the output end
-  onto itself
-  (`TauCeti.Floer.image_exchangeMap_thricePuncturedSphereReal_inter_pos_fst_positiveEndCoord_inf`).
-  So the glued disc and the asymptotic capped actions of `u ∘ Φ_c` are those of `u`
-  (`TauCeti.Floer.pairOfPantsGluedDisc_comp_exchangeMap`,
-  `TauCeti.Floer.asymptoticCappedAction_comp_exchangeMap`): along the output end the area of
-  `u ∘ Φ_c` beyond the height `0` is that of `u`, by the change of variables along `Φ_c`.
-* **The energy identity.** If the Floer energy density and the symplectic area density of `u` are
-  integrable over `S`, then
+* *The asymptotic orbits do not move under recentring.* The member $`c` of the family is the
+  pullback of the pair-of-pants datum along the diffeomorphism $`\Phi_c` of the plane
+  ({name}`TauCeti.Floer.exchangeMap`), which is the identity on the disc $`\|w\| \le 3`. The input
+  ends beyond the height $`0`, the core of $`S` and the circle $`\|w\| = 2` of the output end at
+  height $`0` all lie in this disc, and $`\Phi_c` maps the part $`\|w\| > 2` of $`S` beyond the
+  height $`0` of the output end onto itself
+  ({name}`TauCeti.Floer.image_exchangeMap_thricePuncturedSphereReal_inter_pos_fst_positiveEndCoord_inf`).
+  So the glued disc and the asymptotic capped actions of $`u \circ \Phi_c` are those of $`u`
+  ({forward}`TauCeti.Floer.pairOfPantsGluedDisc_comp_exchangeMap`,
+  {forward}`TauCeti.Floer.asymptoticCappedAction_comp_exchangeMap`): along the output end the area
+  of $`u \circ \Phi_c` beyond the height $`0` is that of $`u`, by the change of variables along
+  $`\Phi_c`.
+* *The energy identity.* If the Floer energy density and the symplectic area density of $`u` are
+  integrable over $`S`, then
 
-  `∫_S E = A_{H_0}(x_0, D₀ ⋆ u|_0) + A_{H_1}(x_1, D₁ ⋆ u|_1) - A_{H_∞}(x_∞, D ⋆ u|_∞)
-    - ∫_S R_{K_c}(u)`
+  $`\int_S E = A_{H_0}(x_0, D_0 \star u|_0) + A_{H_1}(x_1, D_1 \star u|_1) - A_{H_{\infty}}(x_{\infty}, D \star u|_{\infty}) - \int_S R_{K_c}(u)`
 
-  for the disc `D` glued from `D₀` and `D₁` along `u`
-  (`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asymptoticCappedAction`
-  in `TauCeti.SmoothTwoForm`). It is the identity of the pair of pants for `u ∘ Φ_c`, transported
-  along `Φ_c`.
-* **The action bound and the energy cutoff.** Let `u` solve the Floer equation for `K_c` with
-  almost complex structures tamed by `ω`, with `|H_q| ≤ B_q` and with integrable symplectic area
-  density over `S`. Its energy is then integrable
-  (`IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop` in
-  `TauCeti.SmoothTwoForm`) and nonnegative, and its integrated curvature is at most
-  `B₀ + B₁ + B_∞` in absolute value, so:
+  for the disc $`D` glued from $`D_0` and $`D_1` along $`u`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asymptoticCappedAction)}`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asymptoticCappedAction`
+  in {name}`TauCeti.SmoothTwoForm`). It is the identity of the pair of pants for $`u \circ \Phi_c`,
+  transported along $`\Phi_c`.
+* *The action bound and the energy cutoff.* Let $`u` solve the Floer equation for $`K_c` with almost
+  complex structures tamed by $`\omega`, with $`|H_q| \le B_q` and with integrable symplectic area
+  density over $`S`. Its energy is then integrable
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop)}`IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop`
+  in {name}`TauCeti.SmoothTwoForm`) and nonnegative, and its integrated curvature is at most
+  $`B_0 + B_1 + B_{\infty}` in absolute value, so:
   - the action of the output, capped by the cap glued from the caps of the inputs, is at most the
-    sum of the capped actions of the inputs plus `B₀ + B₁ + B_∞`
-    (`IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation`
-    in `TauCeti.SmoothTwoForm`), the action bound behind the support of the coefficients of the
-    commutativity homotopy;
+    sum of the capped actions of the inputs plus $`B_0 + B_1 + B_{\infty}`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation)}`IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation`
+    in {name}`TauCeti.SmoothTwoForm`), the action bound behind the support of the coefficients of
+    the commutativity homotopy;
   - the energy is at most the capped actions of the inputs minus that of the output plus
-    `B₀ + B₁ + B_∞`
-  (`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_le_asymptoticCappedAction_add`
-    in `TauCeti.SmoothTwoForm`), the energy cutoff behind the compactness of the moduli spaces of
-    the family contributing below a given action level.
+    $`B_0 + B_1 + B_{\infty}`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_le_asymptoticCappedAction_add)}`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_le_asymptoticCappedAction_add`
+    in {name}`TauCeti.SmoothTwoForm`), the energy cutoff behind the compactness of the moduli spaces
+    of the family contributing below a given action level.
 
-  Both constants are those of the pair of pants and do not depend on `c`.
+  Both constants are those of the pair of pants and do not depend on $`c`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product and its energy
   estimate.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   capped orbits and the energy of the pair of pants.
 -/
 
@@ -92,9 +95,9 @@ namespace Floer
 
 variable {c : ℝ}
 
-/-- **The glued disc does not change under `Φ_c`.** The core of the pair of pants and its output
-cylinder lie in the disc `‖w‖ ≤ 2`, where `Φ_c` is the identity, so the disc glued from `D₀` and
-`D₁` along `u ∘ Φ_c` is the one glued along `u`. -/
+/-- *The glued disc does not change under $`\Phi_c`.* The core of the pair of pants and its output
+cylinder lie in the disc $`\|w\| \le 2`, where $`\Phi_c` is the identity, so the disc glued from
+{lean}`D₀` and {lean}`D₁` along $`u \circ \Phi_c` is the one glued along {lean}`u`. -/
 theorem pairOfPantsGluedDisc_comp_exchangeMap {M : Type*} (D₀ D₁ u : ℝ × ℝ → M) :
     pairOfPantsGluedDisc D₀ D₁ (u ∘ exchangeMap c) = pairOfPantsGluedDisc D₀ D₁ u := by
   have hcore : exchangeMap c ∘ pairOfPantsCoreChart = pairOfPantsCoreChart := funext fun z ↦ by
@@ -112,12 +115,12 @@ section Manifold
 variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **The asymptotic capped actions do not change under `Φ_c`.** For `|c| ≤ 1` and a map `u`
-which is `C¹` on `S`, the asymptotic capped action of a loop at an end of `S`, capped by a map `D`
-followed by `u ∘ Φ_c` along the end, is the one capped by `D` followed by `u` along the end. On
-the input ends `u ∘ Φ_c` agrees with `u` near every point beyond the height `0`; on the output end
-the area of `u ∘ Φ_c` beyond the height `0` is that of `u`, since `Φ_c` maps that part of `S` onto
-itself. -/
+/-- *The asymptotic capped actions do not change under $`\Phi_c`.* For $`|c| \le 1` and a map
+{lean}`u` which is $`C^1` on $`S`, the asymptotic capped action of a loop at an end of $`S`, capped
+by a map {lean}`D` followed by $`u \circ \Phi_c` along the end, is the one capped by {lean}`D`
+followed by {lean}`u` along the end. On the input ends $`u \circ \Phi_c` agrees with {lean}`u` near
+every point beyond the height $`0`; on the output end the area of $`u \circ \Phi_c` beyond the
+height $`0` is that of {lean}`u`, since $`\Phi_c` maps that part of $`S` onto itself. -/
 theorem asymptoticCappedAction_comp_exchangeMap (ω : SmoothTwoForm I M) (hc : |c| ≤ 1)
     {H : ℝ → M → ℝ} {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) (q : Puncture)
@@ -167,19 +170,20 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
   {H : Puncture → ℝ → M → ℝ} {c : ℝ}
 
-/-- **The energy identity of the input-exchange family at its capped asymptotic orbits.** Let
-`K_c` be the member `c ∈ [0, 1]` of the input-exchange family of bounded period-one `C¹`
-Hamiltonians `H_q` on a finite-dimensional manifold with a nondegenerate two-form, and let `u` be a
-map which is `C¹` on `S`, whose Floer energy density for `K_c` and symplectic area density are
-integrable over `S`, and whose loops `t ↦ u(φ_q(R + i t))` along the circles of the input ends
-`q ∈ {0, 1}` and `t ↦ u(c + φ_∞(-R + i t))` along the circles of the recentred output end converge
-pointwise to loops `x_q` as `R → ∞`. Let `D₀` and `D₁` be `C¹` maps of the plane which end at
-`s = 1` at the loops of `u` along the input ends `0` and `1` at height `0` and share their seam.
-Then the energy of `u` is the asymptotic capped actions of the inputs `x₀`, `x₁`, capped by `D₀` and
-`D₁` followed by `u` along their ends, minus that of the output `x_∞`, capped by the disc glued
-from `D₀` and `D₁` along `u` followed by `u` along the output end, minus the integrated
-curvature. For `c = 0` this is
-`IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_eq_asymptoticCappedAction`.
+/-- *The energy identity of the input-exchange family at its capped asymptotic orbits.* Let $`K_c`
+be the member $`c \in [0, 1]` of the input-exchange family of bounded period-one $`C^1` Hamiltonians
+$`H_q` on a finite-dimensional manifold with a nondegenerate two-form, and let {lean}`u` be a map
+which is $`C^1` on $`S`, whose Floer energy density for $`K_c` and symplectic area density are
+integrable over $`S`, and whose loops $`t \mapsto u(\varphi_q(R + i t))` along the circles of the
+input ends $`q \in \{0, 1\}` and $`t \mapsto u(c + \varphi_{\infty}(-R + i t))` along the circles of
+the recentred output end converge pointwise to loops $`x_q` as $`R \to \infty`. Let {lean}`D₀` and
+{lean}`D₁` be $`C^1` maps of the plane which end at $`s = 1` at the loops of {lean}`u` along the
+input ends $`0` and $`1` at height $`0` and share their seam. Then the energy of {lean}`u` is the
+asymptotic capped actions of the inputs $`x_0`, $`x_1`, capped by {lean}`D₀` and {lean}`D₁` followed
+by {lean}`u` along their ends, minus that of the output $`x_{\infty}`, capped by the disc glued from
+{lean}`D₀` and {lean}`D₁` along {lean}`u` followed by {lean}`u` along the output end, minus the
+integrated curvature. For $`c = 0` this is
+{name}`IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_eq_asymptoticCappedAction`.
 -/
 theorem IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asymptoticCappedAction
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -239,15 +243,15 @@ theorem IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asym
     ω.integral_hamiltonianCurvature_image_exchangeMap hK hp hc u hs subset_rfl]
   exact key
 
-/-- **The capped asymptotic actions along the input-exchange family are bounded below.** Under the
+/-- *The capped asymptotic actions along the input-exchange family are bounded below.* Under the
 hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asymptoticCappedAction`,
-without integrability of the energy density, let `u` solve the Floer equation
-`(du - X_{K_c})^{0,1} = 0` on `S` for almost complex structures `J z` on the tangent spaces
-`T_{u(z)} M` tamed by the two-form. Since the energy is nonnegative and the integrated curvature is
-at most `B₀ + B₁ + B_∞` in absolute value, the asymptotic capped actions of the inputs minus that of
-the output, capped by the disc glued from the input caps along `u`, is at least
-`-(B₀ + B₁ + B_∞)`, uniformly in `c`. -/
+{name}`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_asymptoticCappedAction`,
+without integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_{K_c})^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the tangent spaces
+$`T_{u(z)} M` tamed by the two-form. Since the energy is nonnegative and the integrated curvature is
+at most $`B_0 + B_1 + B_{\infty}` in absolute value, the asymptotic capped actions of the inputs
+minus that of the output, capped by the disc glued from the input caps along {lean}`u`, is at least
+$`-(B_0 + B_1 + B_{\infty})`, uniformly in {lean}`c`. -/
 theorem IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -285,11 +289,11 @@ theorem IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_
   linarith [(abs_le.1 (abs_setIntegral_hamiltonianCurvature_exchangePerturbation_le ω hH hHs hB
     hc₀ hc₁ u thricePuncturedSphereReal)).1]
 
-/-- **The energy cutoff along the input-exchange family.** Under the hypotheses of
-`IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation`,
-the energy of the Floer solution `u` is at most the asymptotic capped actions of the inputs minus
-that of the output, capped by the disc glued from the input caps along `u`, plus
-`B₀ + B₁ + B_∞`, uniformly in `c`. -/
+/-- *The energy cutoff along the input-exchange family.* Under the hypotheses of
+{name}`IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation`,
+the energy of the Floer solution {lean}`u` is at most the asymptotic capped actions of the inputs
+minus that of the output, capped by the disc glued from the input caps along {lean}`u`, plus
+$`B_0 + B_1 + B_{\infty}`, uniformly in {lean}`c`. -/
 theorem
     IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_le_asymptoticCappedAction_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)

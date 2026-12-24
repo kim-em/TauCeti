@@ -12,75 +12,82 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Regularity
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the ends of a Floer pair of pants in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, and let `K` be a Hamiltonian perturbation on the pair of pants
-`S = ℂ ∖ {0, 1}` equal to `H_q(t) dt` beyond some height `T₀` on an end `q`, for a `1`-periodic
-Hamiltonian `H_q` all of whose `1`-periodic orbits are nondegenerate. Let the almost complex
-structures be cylindrical on that end: beyond `T₀` they are end structures `J_q(t, x)`, `C²` in the
-charts of `M`. This file proves that the end loops `t ↦ u(φ_q(±s, t))` of every smooth
-finite-energy solution `u` of the Floer equation `(du - X_K)^{0,1} = 0` converge, as `s → ∞`, to a
-single `1`-periodic orbit of `H_q`
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical_of_isOpen`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, with `U = S`). This is the asymptotic
-condition under which the pairs of pants with ends at given orbits are counted in the pair-of-pants
-product.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, and let $`K` be a Hamiltonian perturbation on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` equal to $`H_q(t) dt` beyond some height $`T_0` on an end $`q`,
+for a $`1`-periodic Hamiltonian $`H_q` all of whose $`1`-periodic orbits are nondegenerate. Let the
+almost complex structures be cylindrical on that end: beyond $`T_0` they are end structures
+$`J_q(t, x)`, $`C^2` in the charts of $`M`. This file proves that the end loops
+$`t \mapsto u(\varphi_q(\pm s, t))` of every smooth finite-energy solution $`u` of the Floer
+equation $`(du - X_K)^{0,1} = 0` converge, as $`s \to \infty`, to a single $`1`-periodic orbit of
+$`H_q`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical_of_isOpen)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical_of_isOpen`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, with $`U = S`). This is the
+asymptotic condition under which the pairs of pants with ends at given orbits are counted in the
+pair-of-pants product.
 
 The convergence theorem for the ends of a Floer pair of pants in a manifold
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer`, in the same namespace)
-assumes a bound on the derivative of the solution along the end. In the positive end chart
-`φ'_q` the end is a finite-energy Floer half-cylinder for the end Hamiltonian `H'_q` and the
-structures `J_q(±t)`, which are cylindrical, and on a closed manifold such a half-cylinder has
-bounded derivative
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer`), so the bound
-holds for every smooth finite-energy solution.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer`,
+in the same namespace) assumes a bound on the derivative of the solution along the end. In the
+positive end chart $`\varphi'_q` the end is a finite-energy Floer half-cylinder for the end
+Hamiltonian $`H'_q` and the structures $`J_q(\pm t)`, which are cylindrical, and on a closed
+manifold such a half-cylinder has bounded derivative
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer`), so the
+bound holds for every smooth finite-energy solution.
 
-Only the part of the domain along the end matters: the theorem holds for a `C³` solution defined
-on any open set `U` containing the part `±s > a` of the end. In particular it holds for a `C¹`
-finite-energy solution on `S` minus a finite set `Z`, with data `C³` in the charts of `M` over
-`S \ Z`
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`): such a
-solution is `C³` by elliptic regularity
-(`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`), and beyond the
-points of `Z` the end lies in `S \ Z` (`TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt`). These
-are the limits of sequences of Floer pairs of pants off their bubbling points, so the limit
-configurations of Gromov–Floer compactness have well-defined asymptotic orbits.
+Only the part of the domain along the end matters: the theorem holds for a $`C^3` solution defined
+on any open set $`U` containing the part $`\pm s > a` of the end. In particular it holds for a
+$`C^1` finite-energy solution on $`S` minus a finite set $`Z`, with data $`C^3` in the charts of
+$`M` over $`S \setminus Z`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`):
+such a solution is $`C^3` by elliptic regularity
+({name}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`), and beyond the
+points of $`Z` the end lies in $`S \setminus Z`
+({name}`TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt`). These are the limits of sequences of
+Floer pairs of pants off their bubbling points, so the limit configurations of Gromov–Floer
+compactness have well-defined asymptotic orbits.
 
-For a sequence of Floer solutions `u_k` converging to such a limit `v`, the end `q` may break:
-energy may escape along it, and Floer cylinders then break off between the `u_k` and `v`. Suppose
-instead that no energy escapes along the end: for every `δ > 0` the energy of `u_k` over the part
-`±s > R` of the end is less than `δ` for some `R` and all large `k`. Read in the positive end
-chart, the ends of the `u_k` are then Floer half-cylinders without escaping energy
-(`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Uniform`), so:
+For a sequence of Floer solutions $`u_k` converging to such a limit $`v`, the end $`q` may break:
+energy may escape along it, and Floer cylinders then break off between the $`u_k` and $`v`. Suppose
+instead that no energy escapes along the end: for every $`\delta > 0` the energy of $`u_k` over the
+part $`\pm s > R` of the end is less than $`\delta` for some $`R` and all large $`k`. Read in the
+positive end chart, the ends of the $`u_k` are then Floer half-cylinders without escaping energy
+({module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Uniform`), so:
 
-* if the `u_k` converge to `v` locally uniformly beyond the height `R₀` of the end, as off the
+* if the $`u_k` converge to $`v` locally uniformly beyond the height $`R_0` of the end, as off the
   bubbling points of Gromov–Floer compactness, they converge uniformly on the whole part
-  `±s ≥ R` of the end for every `R > R₀`
-  (`tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer`);
-* if moreover the end loops of each `u_k` converge to an orbit `y_k`, and those of `v` to an orbit
-  `y`, then `y_k = y` for all large `k` (`eventually_eq_of_floer_endChart`): the `u_k` and their
-  limit have the same asymptotic orbit at `q`.
+  $`\pm s \ge R` of the end for every $`R > R_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer)}`tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer`);
+* if moreover the end loops of each $`u_k` converge to an orbit $`y_k`, and those of $`v` to an
+  orbit $`y`, then $`y_k = y` for all large $`k`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_eq_of_floer_endChart)}`eventually_eq_of_floer_endChart`):
+  the $`u_k` and their limit have the same asymptotic orbit at $`q`.
 
-Both are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`. The case where energy escapes
-along the end is not treated here.
+Both are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`. The case where energy
+escapes along the end is not treated here.
 
-Sizes in `M` are measured through a `C¹` map `e : M → F` into a finite-dimensional normed space,
-injective and with injective differential, such as a Whitney embedding of `M`
-(`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`), with respect to which the end
-structures are uniformly tame: `c ‖d e v‖² ≤ ω(v, J_q(t, x) v)` with `c > 0`.
+Sizes in $`M` are measured through a $`C^1` map $`e : M \to F` into a finite-dimensional normed
+space, injective and with injective differential, such as a Whitney embedding of $`M`
+({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean")}`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`),
+with respect to which the end structures are uniformly tame:
+$`c \|d e\, v\|^2 \le \omega(v, J_q(t, x) v)` with $`c > 0`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   nondegenerate orbits, and Lecture 3, on the compactness of the moduli spaces of Floer
   trajectories.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the asymptotics of the pair-of-pants product.
 -/
 
@@ -101,10 +108,10 @@ variable {E HM M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   {T₀ : ℝ} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- Let `u` be a `C³` Floer solution on an open set `U` containing the part `±s > a` of the end
-`q`, for some `a ≥ T₀`. Beyond `a`, the end `q` of `u`, read in the positive end chart, is a `C³`
-Floer half-cylinder of period one in `t`, for the end Hamiltonian `H'_q` and the cylindrical
-structures `J_q(±t)`. -/
+/-- Let {lean}`u` be a $`C^3` Floer solution on an open set {lean}`U` containing the part
+$`\pm s > a` of the end {lean}`q`, for some $`a \ge T_0`. Beyond {lean}`a`, the end {lean}`q` of
+{lean}`u`, read in the positive end chart, is a $`C^3` Floer half-cylinder of period one in $`t`,
+for the end Hamiltonian $`H'_q` and the cylindrical structures $`J_q(\pm t)`. -/
 private theorem positiveEndChart_halfCylinder_of_cylindrical (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -138,19 +145,21 @@ private theorem positiveEndChart_halfCylinder_of_cylindrical (q : Puncture)
       (fun s t hs ↦ funext fun x ↦ hJe s t x hs) (haT.trans hz.1.le)
   rwa [hJz] at h
 
-/-- **Convergence of an end of a Floer solution in a closed manifold to a nondegenerate orbit, for
-cylindrical structures.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold
-`M`, `K` equal to `H_q(t) dt` beyond `T₀` on an end `q` for a `1`-periodic `C³` Hamiltonian `H_q`
-all of whose `1`-periodic orbits are nondegenerate, and let the structures `J(z, x)` be end
-structures beyond `T₀`, `J(φ_q(±s, t), x) = J_q(t, x)` for `s ≥ T₀`, with `J_q` `C²` in the charts
-of `M`. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, with the end structures uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_q(t, x) v)` with `c > 0`.
+/-- *Convergence of an end of a Floer solution in a closed manifold to a nondegenerate orbit, for
+cylindrical structures.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless
+manifold {lean}`M`, {lean}`K` equal to $`H_q(t) dt` beyond {lean}`T₀` on an end {lean}`q` for a
+$`1`-periodic $`C^3` Hamiltonian $`H_q` all of whose $`1`-periodic orbits are nondegenerate, and let
+the structures $`J(z, x)` be end structures beyond {lean}`T₀`,
+$`J(\varphi_q(\pm s, t), x) = J_q(t, x)` for $`s \ge T_0`, with $`J_q` $`C^2` in the charts of
+{lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with injective differential into a
+finite-dimensional normed space, with the end structures uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J_q(t, x) v)` with $`c > 0`.
 
-Let `u` be `C³` on an open set `U` containing the part `±s > a` of the end `q`, solving
-`(du - X_K)^{0,1} = 0` for `J(z, u)` on `U` with finite energy over `U`. Then the end loops
-`t ↦ u(φ_q(±s, t))` converge as `s → ∞` to a single `1`-periodic orbit `y` of `H_q`, uniformly
-after applying `e` and pointwise in `M`. No bound on the derivative of `u` is assumed. -/
+Let {lean}`u` be $`C^3` on an open set {lean}`U` containing the part $`\pm s > a` of the end
+{lean}`q`, solving $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on {lean}`U` with finite energy over
+{lean}`U`. Then the end loops $`t \mapsto u(\varphi_q(\pm s, t))` converge as $`s \to \infty` to a
+single $`1`-periodic orbit $`y` of $`H_q`, uniformly after applying {lean}`e` and pointwise in
+{lean}`M`. No bound on the derivative of {lean}`u` is assumed. -/
 theorem
     exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical_of_isOpen
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (q : Puncture)
@@ -219,24 +228,27 @@ theorem
         (hHs.of_le (by norm_num)) fun y hy _ ↦ hnd y hy)
   exact ⟨y, hy, h⟩
 
-/-- **A finite-energy Floer solution off finitely many points converges along each cylindrical end
-to a nondegenerate orbit.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold
-`M`, `K` equal to `H_q(t) dt` beyond `T₀` on an end `q` for a `1`-periodic `C³` Hamiltonian `H_q`
-all of whose `1`-periodic orbits are nondegenerate, and let the structures `J(z, x)` be end
-structures beyond `T₀`, `J(φ_q(±s, t), x) = J_q(t, x)` for `s ≥ T₀`, with `J_q` `C²` in the charts
-of `M` (for instance by `TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_endChart`) and
-uniformly tame with respect to a `C¹` injective map `e : M → F` with injective
-differential into a finite-dimensional normed space, `c ‖d e v‖² ≤ ω(v, J_q(t, x) v)` with `c > 0`.
-Let `Z` be a finite set, and suppose that over `S \ Z` the structures `J` and the Hamiltonian vector
-fields of `K` are `C³` in the charts of `M`.
+/-- *A finite-energy Floer solution off finitely many points converges along each cylindrical end to
+a nondegenerate orbit.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, {lean}`K` equal to $`H_q(t) dt` beyond {lean}`T₀` on an end {lean}`q` for a $`1`-periodic
+$`C^3` Hamiltonian $`H_q` all of whose $`1`-periodic orbits are nondegenerate, and let the
+structures $`J(z, x)` be end structures beyond {lean}`T₀`, $`J(\varphi_q(\pm s, t), x) = J_q(t, x)`
+for $`s \ge T_0`, with $`J_q` $`C^2` in the charts of {lean}`M` (for instance by
+{name}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_endChart`) and uniformly tame with respect
+to a $`C^1` injective map $`e : M \to F` with injective differential into a finite-dimensional
+normed space, $`c \|d e\, v\|^2 \le \omega(v, J_q(t, x) v)` with $`c > 0`. Let {lean}`Z` be a finite
+set, and suppose that over $`S \setminus Z` the structures {lean}`J` and the Hamiltonian vector
+fields of {lean}`K` are $`C^3` in the charts of {lean}`M`.
 
-Let `u` be `C¹` on `S \ Z`, solving `(du - X_K)^{0,1} = 0` for `J(z, u)` there with finite energy
-over `S \ Z`. Then the end loops `t ↦ u(φ_q(±s, t))` converge as `s → ∞` to a single `1`-periodic
-orbit `y` of `H_q`, uniformly after applying `e` and pointwise in `M`. Such maps are the limits of
-sequences of Floer pairs of pants off their bubbling points: by elliptic regularity
-(`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`) the `C¹` solution is
-`C³`, and beyond the points of `Z` the end is covered by
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical_of_isOpen`. -/
+Let {lean}`u` be $`C^1` on $`S \setminus Z`, solving $`(du - X_K)^{0,1} = 0` for $`J(z, u)` there
+with finite energy over $`S \setminus Z`. Then the end loops $`t \mapsto u(\varphi_q(\pm s, t))`
+converge as $`s \to \infty` to a single $`1`-periodic orbit $`y` of $`H_q`, uniformly after applying
+{lean}`e` and pointwise in {lean}`M`. Such maps are the limits of sequences of Floer pairs of pants
+off their bubbling points: by elliptic regularity
+({name}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`) the $`C^1`
+solution is $`C^3`, and beyond the points of {lean}`Z` the end is covered by
+{name}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical_of_isOpen`.
+-/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -288,9 +300,9 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of
 /-! ### Sequences of solutions along which no energy escapes -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- If the energy of the solutions `u_k` over the part `±s > R` of the end `q` in `U` is
-eventually small for large `R`, then so is their energy along the end read in the positive end
-chart, for the end Hamiltonian `H'_q`. -/
+/-- If the energy of the solutions $`u_k` over the part $`\pm s > R` of the end {lean}`q` in
+{lean}`U` is eventually small for large $`R`, then so is their energy along the end read in the
+positive end chart, for the end Hamiltonian $`H'_q`. -/
 private theorem exists_eventually_setLIntegral_comp_positiveEndChart_lt (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -322,10 +334,10 @@ private theorem exists_eventually_setLIntegral_comp_positiveEndChart_lt (q : Pun
     _ ≤ _ := lintegral_mono_set fun z hz ↦ (⟨hU'U' z hz, hU'R z hz⟩ : z ∈ U ∩ {z | R₁ < _})
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- The data of `IsNondegenerate.tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer` read in
-the positive end chart: beyond a height, the ends of the `u_k` are Floer half-cylinders for the end
-Hamiltonian `H'_q` and the structures `J_q(±t)`, the orbits of `H'_q` are isolated, and no energy
-escapes along these half-cylinders. -/
+/-- The data of {forward}`IsNondegenerate.tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer`
+read in the positive end chart: beyond a height, the ends of the $`u_k` are Floer half-cylinders for
+the end Hamiltonian $`H'_q` and the structures $`J_q(\pm t)`, the orbits of $`H'_q` are isolated,
+and no energy escapes along these half-cylinders. -/
 private theorem floer_comp_positiveEndChart_of_cylindrical (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -375,26 +387,29 @@ private theorem floer_comp_positiveEndChart_of_cylindrical (q : Puncture)
     (hHs.of_le (by norm_num)) hJe hU (hu k) (hfloer k) (le_max_left _ _) haU'
   exact ⟨h₁, fun s hs ↦ h₂ s hs, h₃⟩
 
-/-- **Without energy escaping along an end, Floer pairs of pants converge uniformly along it.** Let
-`ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, `K` equal to `H_q(t) dt`
-beyond `T₀` on an end `q` for a `1`-periodic `C³` Hamiltonian `H_q` all of whose `1`-periodic
-orbits `y` are isolated at `t = 0`, as nondegenerate orbits are
-(`IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq`), and let the
-structures `J(z, x)` be end structures beyond `T₀`,
-`J(φ_q(±s, t), x) = J_q(t, x)` for `s ≥ T₀`, with `J_q` `C²` in the charts of `M` and uniformly
-tame with respect to a `C¹` injective map `e : M → F` with injective differential into a
-finite-dimensional normed space, `c ‖d e v‖² ≤ ω(v, J_q(t, x) v)` with `c > 0`.
+/-- *Without energy escaping along an end, Floer pairs of pants converge uniformly along it.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, {lean}`K` equal
+to $`H_q(t) dt` beyond {lean}`T₀` on an end {lean}`q` for a $`1`-periodic $`C^3` Hamiltonian $`H_q`
+all of whose $`1`-periodic orbits {lean}`y` are isolated at $`t = 0`, as nondegenerate orbits are
+({name}`IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq`), and let
+the structures $`J(z, x)` be end structures beyond {lean}`T₀`,
+$`J(\varphi_q(\pm s, t), x) = J_q(t, x)` for $`s \ge T_0`, with $`J_q` $`C^2` in the charts of
+{lean}`M` and uniformly tame with respect to a $`C^1` injective map $`e : M \to F` with injective
+differential into a finite-dimensional normed space, $`c \|d e\, v\|^2 \le \omega(v, J_q(t, x) v)`
+with $`c > 0`.
 
-Let `u_k` be `C³` solutions of `(du - X_K)^{0,1} = 0` on an open set `U` containing the part
-`±s > a` of the end `q`, such that no energy escapes along the end: for every `δ > 0` there is `R`
-such that the energy of `u_k` over the part `±s > R` of the end in `U` is less than `δ` for all
-large `k`. Suppose that the maps `e ∘ u_k` converge locally uniformly to `e ∘ v` on a set `V`
-containing the part `±s > R₀` of the end, as the solutions of Gromov–Floer compactness do off
-their bubbling points, and that the end loops `t ↦ e(v(φ_q(±s, t)))` converge uniformly as
-`s → ∞`, as they do for every limit of Floer pairs of pants
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`). Then for
-every `R > R₀` the maps `e ∘ u_k ∘ φ'_q` converge to `e ∘ v ∘ φ'_q` uniformly on
-`[R, ∞) × [0, 1]`, for the positive end chart `φ'_q(s, t) = φ_q(±s, ±t)`. -/
+Let $`u_k` be $`C^3` solutions of $`(du - X_K)^{0,1} = 0` on an open set {lean}`U` containing the
+part $`\pm s > a` of the end {lean}`q`, such that no energy escapes along the end: for every
+$`\delta > 0` there is {lean}`R` such that the energy of $`u_k` over the part $`\pm s > R` of the
+end in {lean}`U` is less than $`\delta` for all large $`k`. Suppose that the maps $`e \circ u_k`
+converge locally uniformly to $`e \circ v` on a set {lean}`V` containing the part $`\pm s > R_0` of
+the end, as the solutions of Gromov–Floer compactness do off their bubbling points, and that the end
+loops $`t \mapsto e(v(\varphi_q(\pm s, t)))` converge uniformly as $`s \to \infty`, as they do for
+every limit of Floer pairs of pants
+({name}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`). Then for
+every $`R > R_0` the maps $`e \circ u_k \circ \varphi'_q` converge to $`e \circ v \circ \varphi'_q`
+uniformly on $`[R, \infty) \times [0, 1]`, for the positive end chart
+$`\varphi'_q(s, t) = \varphi_q(\pm s, \pm t)`. -/
 theorem tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -443,14 +458,14 @@ theorem tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer
       (contDiff_positiveEndChart q 0).continuous.continuousOn)
     (tendstoUniformly_comp_positiveEndChart (u := fun z ↦ e (v z)) hv).tendstoUniformlyOn hR
 
-/-- **Without energy escaping along an end, Floer pairs of pants eventually have the asymptotic
-orbit of their limit at that end.** Under the hypotheses of
-`IsNondegenerate.tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer`, let the end loops of the
-limit `v` converge to a `1`-periodic orbit `y` of `H_q`, and let the end loops
-`t ↦ u_k(φ_q(±s, t))` of each solution converge, as `s → ∞`, to a `1`-periodic orbit `y_k` of
-`H_q`, uniformly after applying `e`. Then `y_k = y` for all large `k`: when no energy escapes along
-the end, no Floer cylinder breaks off there, and the solutions are pairs of pants with the same
-asymptotic orbit at `q` as their limit. -/
+/-- *Without energy escaping along an end, Floer pairs of pants eventually have the asymptotic orbit
+of their limit at that end.* Under the hypotheses of
+{name}`IsNondegenerate.tendstoUniformlyOn_Ici_comp_positiveEndChart_of_floer`, let the end loops of
+the limit {lean}`v` converge to a $`1`-periodic orbit {lean}`y` of $`H_q`, and let the end loops
+$`t \mapsto u_k(\varphi_q(\pm s, t))` of each solution converge, as $`s \to \infty`, to a
+$`1`-periodic orbit $`y_k` of $`H_q`, uniformly after applying {lean}`e`. Then $`y_k = y` for all
+large $`k`: when no energy escapes along the end, no Floer cylinder breaks off there, and the
+solutions are pairs of pants with the same asymptotic orbit at {lean}`q` as their limit. -/
 theorem eventually_eq_of_floer_endChart
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →

@@ -12,58 +12,63 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.Stationary
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame
 import TauCeti.Geometry.Symplectic.Floer.Translation.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a pair of pants with converging ends and arbitrary end structures
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`), and let `u` be a map of the pair
-of pants `S = ℂ ∖ {0, 1}` into `F` whose data are, far out on each end `q`, a family `J_q(t)` of
-almost complex structures of the end coordinate and the pair-of-pants perturbation of period-one
-Hamiltonians `H_q`. Suppose that `u` solves the Floer equation far out on the ends, where it
-converges in `C¹`, at an exponential rate, to nondegenerate one-periodic orbits `y_q` of the end
-Hamiltonians `H'_q`, as Floer pairs of pants at nondegenerate ends do (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`).
-This file proves that the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`), and let $`u` be a map of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` into $`F` whose data are, far out on each end $`q`, a family
+$`J_q(t)` of almost complex structures of the end coordinate and the pair-of-pants perturbation of
+period-one Hamiltonians $`H_q`. Suppose that $`u` solves the Floer equation far out on the ends,
+where it converges in $`C^1`, at an exponential rate, to nondegenerate one-periodic orbits $`y_q` of
+the end Hamiltonians $`H'_q`, as Floer pairs of pants at nondegenerate ends do (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay") (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`).
+This file proves that the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer
 operator is Fredholm, of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`
 
-(`isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure`,
-in the namespace `TauCeti.SymplecticForm`), for end structures `J_q(t)` compatible with `ω`. The
-same formula holds for such maps when the end structures are the complex structure `i`
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`),
-and for arbitrary end structures when the ends of `u` are exactly the orbits beyond a height
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`).
+({forward (full := TauCeti.SymplecticForm.isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure)}`isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure`,
+in the namespace {name}`TauCeti.SymplecticForm`), for end structures $`J_q(t)` compatible with
+$`\omega`. The same formula holds for such maps when the end structures are the complex structure
+$`i`
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`),
+and for arbitrary end structures when the ends of $`u` are exactly the orbits beyond a height
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`).
 
-**Closing the ends by gluing.** The stationary cylinder `v_q(s, t) = y_q(t)` over a nondegenerate
-orbit solves the Floer equation of the end data, and its linearized operator is invertible for
-every loop of compatible structures (in the namespace `TauCeti.SymplecticForm`,
-`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`), so it has index `0`.
-Gluing `v_q` into the end `q` of `u` along a long neck adds the indices
-(`TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`),
-so the pre-glued map `TauCeti.Floer.preglueEnd q y_q u v_q R` has the index of `u`. It agrees
-with `u` near the other ends and is the orbit `y_q` beyond the neck of the end `q`. Closing the
-three ends one after the other gives a map whose ends are the orbits, along which the index is the
-formula.
+*Closing the ends by gluing.* The stationary cylinder $`v_q(s, t) = y_q(t)` over a nondegenerate
+orbit solves the Floer equation of the end data, and its linearized operator is invertible for every
+loop of compatible structures (in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible)}`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`),
+so it has index $`0`. Gluing $`v_q` into the end $`q` of $`u` along a long neck adds the indices
+({name}`TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`),
+so the pre-glued map {name}`TauCeti.Floer.preglueEnd` applied to $`q, y_q, u, v_q, R` has the index
+of $`u`. It agrees with $`u` near the other ends and is the orbit $`y_q` beyond the neck of the end
+$`q`. Closing the three ends one after the other gives a map whose ends are the orbits, along which
+the index is the formula.
 
-Unlike the case of the structure `i`, the comparison maps leave `u` on the necks, where the data are
-the end structures. So the data `J`, `K_s` and `K_t` are asked to be regular on all of `S` and the
-end structures to be compatible with `ω` at every point, as they are for the Floer data of the
-product, rather than only along `u`.
+Unlike the case of the structure $`i`, the comparison maps leave $`u` on the necks, where the data
+are the end structures. So the data $`J`, $`K_s` and $`K_t` are asked to be regular on all of $`S`
+and the end structures to be compatible with $`\omega` at every point, as they are for the Floer
+data of the product, rather than only along $`u`.
 
 ## Main results
 
-* `isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure`,
-  in the namespace `TauCeti.SymplecticForm`: the index formula for a pair of pants converging
+* {forward (full := TauCeti.SymplecticForm.isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure)}`isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the index formula for a pair of pants converging
   exponentially to its orbits, for compatible structures on the ends.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the index of the pair-of-pants operator.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Chapter 10, on the index of glued Cauchy–Riemann operators.
 -/
 
@@ -84,10 +89,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 attribute [local instance] InnerProductSpace.complexToReal
 
-/-- The map `u` converges on the end `q`, read in the positive end chart `φ'_q`, to the loop `y`
-in `C¹` at an exponential rate: `‖u(φ'_q(s, t)) - y(t)‖` and the distance from `d(u ∘ φ'_q)(s, t)`
-to the derivative `(σ, τ) ↦ τ X_{H'_q(t)}(y(t))` of the stationary cylinder are at most `C e^{-κ s}`
-for `t ∈ [0, 1]` and all large `s`. -/
+/-- The map {lean}`u` converges on the end {lean}`q`, read in the positive end chart $`\varphi'_q`,
+to the loop {lean}`y` in $`C^1` at an exponential rate: $`\|u(\varphi'_q(s, t)) - y(t)\|` and the
+distance from $`d(u \circ \varphi'_q)(s, t)` to the derivative
+$`(\sigma, \tau) \mapsto \tau X_{H'_q(t)}(y(t))` of the stationary cylinder are at most
+$`C e^{-\kappa s}` for $`t \in [0, 1]` and all large $`s`. -/
 private def ConvergesExpAt (H : Puncture → ℝ → F → ℝ) (q : Puncture) (y : ℝ → F)
     (u : ℝ × ℝ → F) : Prop :=
   ∃ C κ : ℝ, 0 < κ ∧
@@ -98,12 +104,12 @@ private def ConvergesExpAt (H : Puncture → ℝ → F → ℝ) (q : Puncture) (
         ((imInnerSymplecticForm F).hamiltonianVectorField (positiveEndHamiltonian H q t) (y t))‖ ≤
           C * Real.exp (-(κ * s))
 
-/-- **The operator along a map converging exponentially to its orbits.** For data on `S` that are
-regular everywhere and agree with end structures `J_q(t)` and the pair-of-pants perturbation of `H`
-beyond the height `T`, and a map `u`, `C¹` on `S`, along which `J` is compatible with `ω`, which
-solves the Floer equation beyond `T` and converges exponentially to nondegenerate orbits `y_q`, the
-realization of the linearized Floer operator along `u` is Fredholm and its coefficients are
-essentially bounded. -/
+/-- *The operator along a map converging exponentially to its orbits.* For data on $`S` that are
+regular everywhere and agree with end structures $`J_q(t)` and the pair-of-pants perturbation of
+{lean}`H` beyond the height {lean}`T`, and a map {lean}`u`, $`C^1` on $`S`, along which {lean}`J` is
+compatible with $`\omega`, which solves the Floer equation beyond {lean}`T` and converges
+exponentially to nondegenerate orbits $`y_q`, the realization of the linearized Floer operator along
+{lean}`u` is Fredholm and its coefficients are essentially bounded. -/
 private theorem isFredholm_and_memLp_of_convergesExpAt {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
     (hX : ∀ q, LipschitzWith (Λ q) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -156,11 +162,11 @@ private theorem isFredholm_and_memLp_of_convergesExpAt {H : Puncture → ℝ →
     hK (fun z hz ↦ hJ z hz (u z)) (fun z hz ↦ hKs z hz (u z)) (fun z hz ↦ hKt z hz (u z)) hu₁ hF
     (fun q ↦ (hend q).1) (fun q ↦ (hend q).2)⟩
 
-/-- **The stationary cylinder over a nondegenerate orbit.** For a nondegenerate one-periodic orbit
-`y` of the end Hamiltonian `H'_q` and a `C¹` family of structures `J_q(t)` of period one, compatible
-with `ω` and `C²` along `y`, the stationary cylinder `v(s, t) = y(t)` solves the Floer equation of
-the end data, the coefficients of its linearized operator are bounded, and the realization of that
-operator on `W^{1,2}` is invertible. -/
+/-- *The stationary cylinder over a nondegenerate orbit.* For a nondegenerate one-periodic orbit
+{lean}`y` of the end Hamiltonian $`H'_q` and a $`C^1` family of structures $`J_q(t)` of period one,
+compatible with $`\omega` and $`C^2` along {lean}`y`, the stationary cylinder $`v(s, t) = y(t)`
+solves the Floer equation of the end data, the coefficients of its linearized operator are bounded,
+and the realization of that operator on $`W^{1,2}` is invertible. -/
 private theorem stationary_end {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     {q : Puncture} (hHs : ContDiff ℝ 3 (uncurry (H q))) {Λ : ℝ≥0}
     (hX : LipschitzWith Λ ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -200,10 +206,11 @@ private theorem stationary_end {H : Puncture → ℝ → F → ℝ} (hH : ∀ q,
       (fun v ↦ by simp) (fun v w ↦ imInnerSymplecticForm_apply v w) hJqc hJqx
       (fun t ↦ by simp only [hJqp t, hyp t]) le_rfl ENNReal.ofNat_ne_top hnd
 
-/-- **Gluing a stationary cylinder keeps the index.** Under the hypotheses of `exists_closeEnd`
-below, for every large `R` the linearized operator along the map `preglueEnd q y_q u v_q R`, the
-stationary cylinder `v_q(s, t) = y_q(t)` glued into the end `q` of `u`, has the index of the
-operator along `u`: the indices add, and the operator along `v_q` is invertible. -/
+/-- *Gluing a stationary cylinder keeps the index.* Under the hypotheses of
+{forward}`TauCeti.SymplecticForm.exists_closeEnd` below, for every large $`R` the linearized
+operator along the map $`\operatorname{preglueEnd}(q, y_q, u, v_q, R)`, the stationary cylinder
+$`v_q(s, t) = y_q(t)` glued into the end {lean}`q` of {lean}`u`, has the index of the operator along
+{lean}`u`: the indices add, and the operator along $`v_q` is invertible. -/
 private theorem eventually_index_preglueEnd_orbit_eq {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
     (hX : ∀ q, LipschitzWith (Λ q) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -276,10 +283,10 @@ private theorem eventually_index_preglueEnd_orbit_eq {H : Puncture → ℝ → F
     hM hDu hDv.isFredholm] with R hR
   rw [hR.2, ContinuousLinearMap.index_eq_zero_of_bijective _ hDv.bijective, add_zero]
 
-/-- **The glued map converges exponentially.** For `R > 1`, if `u` converges exponentially to the
-orbits `y_p` on every end, so does the map `preglueEnd q y_q u v_q R` with the stationary cylinder
-`v_q(s, t) = y_q(t)` glued into the end `q`: on the end `q` it is `y_q` beyond the neck, and on the
-other ends it agrees with `u`. -/
+/-- *The glued map converges exponentially.* For $`R > 1`, if {lean}`u` converges exponentially to
+the orbits $`y_p` on every end, so does the map $`\operatorname{preglueEnd}(q, y_q, u, v_q, R)` with
+the stationary cylinder $`v_q(s, t) = y_q(t)` glued into the end {lean}`q`: on the end {lean}`q` it
+is $`y_q` beyond the neck, and on the other ends it agrees with {lean}`u`. -/
 private theorem convergesExpAt_preglueEnd_orbit {H : Puncture → ℝ → F → ℝ} {y : Puncture → ℝ → F}
     (hy : ∀ q t, HasDerivAt (y q)
       ((imInnerSymplecticForm F).hamiltonianVectorField (positiveEndHamiltonian H q t) (y q t)) t)
@@ -315,10 +322,11 @@ private theorem convergesExpAt_preglueEnd_orbit {H : Puncture → ℝ → F → 
         hR).fderiv_eq]
       exact hs t ht
 
-/-- **The glued map solves the Floer equation on the ends.** For `R ≥ T + 1`, if `u` solves the
-Floer equation beyond the height `T` of every end, the map `w = preglueEnd q y_q u v_q R` with the
-stationary cylinder `v_q(s, t) = y_q(t)` glued into the end `q` solves it beyond the height
-`R + 2` of every end, and `J` is compatible with `ω` along `w` when it is along `u` and the end
+/-- *The glued map solves the Floer equation on the ends.* For $`R \ge T + 1`, if {lean}`u` solves
+the Floer equation beyond the height {lean}`T` of every end, the map
+$`w = \operatorname{preglueEnd}(q, y_q, u, v_q, R)` with the stationary cylinder
+$`v_q(s, t) = y_q(t)` glued into the end {lean}`q` solves it beyond the height $`R + 2` of every
+end, and {lean}`J` is compatible with $`\omega` along $`w` when it is along {lean}`u` and the end
 structures are compatible. -/
 private theorem compatible_and_isComplexLinearMap_preglueEnd_orbit {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {y : Puncture → ℝ → F}
@@ -377,12 +385,13 @@ private theorem compatible_and_isComplexLinearMap_preglueEnd_orbit {H : Puncture
     rw [heq.eq_of_nhds, (imInnerSymplecticForm F).perturbedFDeriv_congr_of_eventuallyEq Ks Kt heq]
     exact hF p z hz (by linarith)
 
-/-- **Closing one end.** Let `u` be `C¹` on `S`, with `J` compatible with `ω` along `u`, solve the
-Floer equation beyond the height `T` of every end and converge there exponentially to the
-nondegenerate orbits `y_p`, and let `u ∘ φ'_p = y_p` beyond `T` on the ends `p ∈ P`. Gluing the
-stationary cylinder over `y_q` into the end `q` gives a map `w` with the same properties, for a
-larger height `T'` and the ends `insert q P`, along which the linearized operator has the index of
-the operator along `u`. -/
+/-- *Closing one end.* Let {lean}`u` be $`C^1` on $`S`, with {lean}`J` compatible with $`\omega`
+along {lean}`u`, solve the Floer equation beyond the height {lean}`T` of every end and converge
+there exponentially to the nondegenerate orbits $`y_p`, and let $`u \circ \varphi'_p = y_p` beyond
+{lean}`T` on the ends $`p \in P`. Gluing the stationary cylinder over $`y_q` into the end {lean}`q`
+gives a map $`w` with the same properties, for a larger height $`T'` and the ends
+{lean}`insert q P`, along which the linearized operator has the index of the operator along
+{lean}`u`. -/
 private theorem exists_closeEnd {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
     (hX : ∀ q, LipschitzWith (Λ q) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -446,29 +455,32 @@ private theorem exists_closeEnd {H : Puncture → ℝ → F → ℝ}
       (by linarith)).eq_of_nhds]
     exact hP p ((Set.mem_insert_iff.1 hp).resolve_left hpq) ζ (by linarith)
 
-/-- **The index of a pair of pants converging to its orbits, for compatible end structures.** Let
-`F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫`, and let `H_q` be period-one, jointly `C³` Hamiltonians on the
-three ends `q` of the pair of pants `S = ℂ ∖ {0, 1}`, whose end Hamiltonians `H'_q`, read in the
-positive end charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits
-`y_q`. Let `(J, K_s, K_t)` be data on `S`, with `J` tame and `C¹` and `(K_s, K_t)` `C²` at every
-point of `S × F`, which agree beyond the height `R` of every end `q` with a `C¹` family `J_q(t)` of
-structures compatible with `ω`, `C²` in `t` along `y_q`, and with the pair-of-pants perturbation of
-`H`. Let `u` be `C¹` on `S`, with `J` compatible with `ω` along `u`, and let `u` solve the Floer
-equation beyond the height `R` of every end, where `u ∘ φ'_q` converges to `y_q` in `C¹` at an
-exponential rate: `‖u(φ'_q(s, t)) - y_q(t)‖` and the distance from `d(u ∘ φ'_q)(s, t)` to the
-derivative `(σ, τ) ↦ τ X_{H'_q(t)}(y_q(t))` of the stationary cylinder are at most `C_q e^{-κ_q s}`
-on `t ∈ [0, 1]` for all large `s`. Then the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the
-linearized Floer operator of `(J, K_s, K_t)` along `u` is Fredholm, of index
+/-- *The index of a pair of pants converging to its orbits, for compatible end structures.* Let
+{lean}`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be
+period-one, jointly $`C^3` Hamiltonians on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, whose end Hamiltonians $`H'_q`, read in the positive end
+charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits $`y_q`. Let
+$`(J, K_s, K_t)` be data on $`S`, with {lean}`J` tame and $`C^1` and $`(K_s, K_t)` $`C^2` at every
+point of $`S \times F`, which agree beyond the height {lean}`R` of every end $`q` with a $`C^1`
+family $`J_q(t)` of structures compatible with $`\omega`, $`C^2` in $`t` along $`y_q`, and with the
+pair-of-pants perturbation of {lean}`H`. Let {lean}`u` be $`C^1` on $`S`, with {lean}`J` compatible
+with $`\omega` along {lean}`u`, and let {lean}`u` solve the Floer equation beyond the height
+{lean}`R` of every end, where $`u \circ \varphi'_q` converges to $`y_q` in $`C^1` at an exponential
+rate: $`\|u(\varphi'_q(s, t)) - y_q(t)\|` and the distance from $`d(u \circ \varphi'_q)(s, t)` to
+the derivative $`(\sigma, \tau) \mapsto \tau X_{H'_q(t)}(y_q(t))` of the stationary cylinder are at
+most $`C_q e^{-\kappa_q s}` on $`t \in [0, 1]` for all large $`s`. Then the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of $`(J, K_s, K_t)` along
+{lean}`u` is Fredholm, of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`.
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`.
 
 Floer pairs of pants converge to nondegenerate orbits in this way (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`). For the
-complex structure `i` on the ends this is
-`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`, in
-the same namespace, which asks for regularity and compatibility only along `u`. -/
+{name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay") (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`).
+For the complex structure $`i` on the ends this is
+{name}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`,
+in the same namespace, which asks for regularity and compatibility only along {lean}`u`. -/
 theorem isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp_of_endStructure
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}

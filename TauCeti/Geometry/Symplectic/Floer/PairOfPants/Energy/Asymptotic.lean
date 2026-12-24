@@ -13,87 +13,96 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the whole pair of pants
 
-Let `K` be the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` built from
-bounded period-one `C¹` Hamiltonians `H_q` on the three ends of `S = ℂ ∖ {0, 1}`, and let `u` be
-a map which is `C¹` on `S`, with values in a finite-dimensional manifold `M` carrying a
-nondegenerate two-form `ω`, such as a closed symplectic manifold. Suppose that the loops
-`t ↦ u(φ_q(±R + i t))` along the circles of the end `q` converge pointwise to loops `x_q` as
-`R → ∞`, and that the energy density and the area density of `u` are integrable over `S`. The
-curvature is integrable over `S`
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`), and by dominated
-convergence the integrals of the bounded Hamiltonians `H_q` along these loops converge to their
-integrals along `x_q`. Since `K` is `H_q(t) dt` beyond the height `2` on each end, the energy
-identity for data cylindrical on the ends
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`) gives
+Let $`K` be the pair-of-pants perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation` built from
+bounded period-one $`C^1` Hamiltonians $`H_q` on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, and let $`u` be a map which is $`C^1` on $`S`, with values in
+a finite-dimensional manifold $`M` carrying a nondegenerate two-form $`\omega`, such as a closed
+symplectic manifold. Suppose that the loops $`t \mapsto u(\varphi_q(\pm R + i t))` along the circles
+of the end $`q` converge pointwise to loops $`x_q` as $`R \to \infty`, and that the energy density
+and the area density of $`u` are integrable over $`S`. The curvature is integrable over $`S`
+({name (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`),
+and by dominated convergence the integrals of the bounded Hamiltonians $`H_q` along these loops
+converge to their integrals along $`x_q`. Since $`K` is $`H_q(t) dt` beyond the height $`2` on each
+end, the energy identity for data cylindrical on the ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`)
+gives
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_K(u)`,
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_K(u)`,
 
-the identity `E = ∫ u^*ω + ∫_∂ K(u) - ∫ R_K(u)` with the boundary term evaluated at the asymptotic
-orbits, with the sign `+` on the input ends `0`, `1` and `-` on the output end `∞`. Hence the
-energy differs from this topological part by at most `B₀ + B₁ + B_∞` for bounds `|H_q| ≤ B_q`.
-For a solution of the Floer equation with tamed almost complex structures the energy density is
-nonnegative, so on a manifold target it is integrable as soon as the area density is, and the
-topological part is at least `-(B₀ + B₁ + B_∞)`. Once the area is expressed
-through the actions of capped orbits and the product class, this becomes the lower bound on the
-valuation of the output monomials of the pair-of-pants product. By the one-sided curvature bound
-`SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`, the
-constant `-(B₀ + B₁ + B_∞)` may be replaced by `∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞` for functions of time
-with `h_q ≤ H_q` on the inputs and `H_∞ ≤ h_∞` on the output. Both sides of the resulting bound
-change by `∑ q, ±∫₀¹ c_q` under a change of normalization `H_q ↦ H_q + c_q(t)`,
-`h_q ↦ h_q + c_q(t)`.
+the identity $`E = \int u^*\omega + \int_\partial K(u) - \int R_K(u)` with the boundary term
+evaluated at the asymptotic orbits, with the sign $`+` on the input ends $`0`, $`1` and $`-` on the
+output end $`\infty`. Hence the energy differs from this topological part by at most
+$`B_0 + B_1 + B_{\infty}` for bounds $`|H_q| \le B_q`. For a solution of the Floer equation with
+tamed almost complex structures the energy density is nonnegative, so on a manifold target it is
+integrable as soon as the area density is, and the topological part is at least
+$`-(B_0 + B_1 + B_{\infty})`. Once the area is expressed through the actions of capped orbits and
+the product class, this becomes the lower bound on the valuation of the output monomials of the
+pair-of-pants product. By the one-sided curvature bound
+{name (full := TauCeti.SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation)}`SmoothTwoForm.sum_mul_integral_le_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation`,
+the constant $`-(B_0 + B_1 + B_{\infty})` may be replaced by
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty}` for functions of time with $`h_q \le H_q` on
+the inputs and $`H_{\infty} \le h_{\infty}` on the output. Both sides of the resulting bound change
+by $`\sum_q \pm\int_0^1 c_q` under a change of normalization $`H_q \mapsto H_q + c_q(t)`,
+$`h_q \mapsto h_q + c_q(t)`.
 
 The results are stated for a manifold target, and the vector-space statements are their
-specializations to the constant form `SymplecticForm.constSmooth`.
+specializations to the constant form
+{name (full := TauCeti.SymplecticForm.constSmooth)}`SymplecticForm.constSmooth`.
 
 ## Main results
 
-* `TauCeti.Floer.tendsto_setIntegral_exchangeTruncation`,
-  `TauCeti.Floer.tendsto_setIntegral_truncation`,
-  `TauCeti.Floer.tendsto_setIntegral_preimage_truncation_inter`,
-  `TauCeti.Floer.tendsto_intervalIntegral_endLoop`,
-  `TauCeti.Floer.tendsto_intervalIntegral_endChart`,
-  `TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact`,
-  `TauCeti.Floer.tendsto_intervalIntegral_endChart_puncture_rec`: integrals over `S` are limits of
-  integrals over its truncations, with the output end recentred at any `c` or not, and so are
-  integrals over the part of `S` in a measurable set, such as the part beyond a given height on
+* {forward}`TauCeti.Floer.tendsto_setIntegral_exchangeTruncation`,
+  {forward}`TauCeti.Floer.tendsto_setIntegral_truncation`,
+  {forward}`TauCeti.Floer.tendsto_setIntegral_preimage_truncation_inter`,
+  {forward}`TauCeti.Floer.tendsto_intervalIntegral_endLoop`,
+  {forward}`TauCeti.Floer.tendsto_intervalIntegral_endChart`,
+  {forward}`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact`,
+  {forward}`TauCeti.Floer.tendsto_intervalIntegral_endChart_puncture_rec`: integrals over $`S` are
+  limits of integrals over its truncations, with the output end recentred at any $`c` or not, and so
+  are integrals over the part of $`S` in a measurable set, such as the part beyond a given height on
   one end; integrals of a Hamiltonian along the end loops converge to its integral along their
-  pointwise limits, either when the Hamiltonian is globally bounded or when the map takes values
-  in a compact set, and then on all three ends at once.
-* `SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact`: when `u` maps
-  `S` into a compact set `B`, a nonnegative Floer energy density has finite integral as soon as the
-  area density and curvature term are integrable, without assuming convergence of the end integrals
-  beforehand.
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation`: the energy
-  identity on the whole pair of pants, for a map with asymptotic loops at the ends; the
-  vector-space case is `SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation`.
-* `SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation`: a
-  solution of the Floer equation with asymptotic loops at the ends and integrable area density has
-  integrable energy density, so the results below for Floer solutions on a manifold target assume
-  no finiteness of the energy.
-* `SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le`,
-  `SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le`: the resulting
-  energy bound.
-* `SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap`,
-  `SymplecticForm.neg_sum_le_integral_add_sum_of_isComplexLinearMap`: the lower bound on the
-  topological energy of a Floer solution.
-* `SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`: the
-  energy of a Floer solution over any part of the pair of pants is at most its topological energy
-  plus `B₀ + B₁ + B_∞`, the energy bound of compactness.
-* `SmoothTwoForm.IsNondegenerate.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap`,
-  `SymplecticForm.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap`: the lower bound
-  with the one-sided constant `∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞` for functions of time `h_q ≤ H_q` on
-  the inputs and `H_∞ ≤ h_∞` on the output, which is invariant under a change of normalization
-  `H_q ↦ H_q + c_q(t)`, `h_q ↦ h_q + c_q(t)`.
+  pointwise limits, either when the Hamiltonian is globally bounded or when the map takes values in
+  a compact set, and then on all three ends at once.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact`:
+  when $`u` maps $`S` into a compact set $`B`, a nonnegative Floer energy density has finite
+  integral as soon as the area density and curvature term are integrable, without assuming
+  convergence of the end integrals beforehand.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation`:
+  the energy identity on the whole pair of pants, for a map with asymptotic loops at the ends; the
+  vector-space case is
+  {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation)}`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation)}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation`:
+  a solution of the Floer equation with asymptotic loops at the ends and integrable area density has
+  integrable energy density, so the results below for Floer solutions on a manifold target assume no
+  finiteness of the energy.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le`,
+  {forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le`:
+  the resulting energy bound.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap)}`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap`,
+  {forward (full := TauCeti.SymplecticForm.neg_sum_le_integral_add_sum_of_isComplexLinearMap)}`SymplecticForm.neg_sum_le_integral_add_sum_of_isComplexLinearMap`:
+  the lower bound on the topological energy of a Floer solution.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le)}`SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`:
+  the energy of a Floer solution over any part of the pair of pants is at most its topological
+  energy plus $`B_0 + B_1 + B_{\infty}`, the energy bound of compactness.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap)}`SmoothTwoForm.IsNondegenerate.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap`,
+  {forward (full := TauCeti.SymplecticForm.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap)}`SymplecticForm.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap`:
+  the lower bound with the one-sided constant $`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty}`
+  for functions of time $`h_q \le H_q` on the inputs and $`H_{\infty} \le h_{\infty}` on the output,
+  which is invariant under a change of normalization $`H_q \mapsto H_q + c_q(t)`,
+  $`h_q \mapsto h_q + c_q(t)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for the pair-of-pants product.
 -/
 
@@ -107,12 +116,12 @@ namespace TauCeti
 
 namespace Floer
 
-/-- The truncation with output end recentred at `c` lies in `S`, in real coordinates. -/
+/-- The truncation with output end recentred at {lean}`c` lies in $`S`, in real coordinates. -/
 theorem preimage_exchangeTruncation_subset (c R : ℝ) :
     Complex.equivRealProdCLM.symm ⁻¹' exchangeTruncation c R ⊆ thricePuncturedSphereReal :=
   fun _ hz ↦ exchangeTruncation_subset c R hz
 
-/-- The truncations with output end recentred at `c` exhaust `S`, in real coordinates. -/
+/-- The truncations with output end recentred at {lean}`c` exhaust $`S`, in real coordinates. -/
 theorem iUnion_preimage_exchangeTruncation (c : ℝ) :
     ⋃ R : ℝ, Complex.equivRealProdCLM.symm ⁻¹' exchangeTruncation c R =
       thricePuncturedSphereReal := by
@@ -120,8 +129,8 @@ theorem iUnion_preimage_exchangeTruncation (c : ℝ) :
   simp only [← preimage_iUnion, iUnion_exchangeTruncation, mem_preimage, mem_ofPred_eq,
     mem_thricePuncturedSphereReal_iff]
 
-/-- Integrals over `S` are the limits of the integrals over its truncations with output end
-recentred at `c`. -/
+/-- Integrals over $`S` are the limits of the integrals over its truncations with output end
+recentred at {lean}`c`. -/
 theorem tendsto_setIntegral_exchangeTruncation (c : ℝ) {f : ℝ × ℝ → ℝ}
     (hf : IntegrableOn f thricePuncturedSphereReal) :
     Tendsto (fun R : ℝ ↦ ∫ z in Complex.equivRealProdCLM.symm ⁻¹' exchangeTruncation c R, f z)
@@ -130,24 +139,25 @@ theorem tendsto_setIntegral_exchangeTruncation (c : ℝ) {f : ℝ × ℝ → ℝ
   exact tendsto_setIntegral_of_monotone (measurableSet_preimage_exchangeTruncation c)
     (fun _ _ h ↦ preimage_mono (exchangeTruncation_mono c h)) hf
 
-/-- Integrals over `S` are the limits of the integrals over its truncations. -/
+/-- Integrals over $`S` are the limits of the integrals over its truncations. -/
 theorem tendsto_setIntegral_truncation {f : ℝ × ℝ → ℝ}
     (hf : IntegrableOn f thricePuncturedSphereReal) :
     Tendsto (fun R : ℝ => ∫ z in Complex.equivRealProdCLM.symm ⁻¹' truncation R, f z) atTop
       (𝓝 (∫ z in thricePuncturedSphereReal, f z)) := by
   simpa only [exchangeTruncation_zero] using tendsto_setIntegral_exchangeTruncation 0 hf
 
-/-- Integrals over the part of `S` in a measurable set `s`, such as the part beyond a given height
-on one end, are the limits of the integrals over the parts of the truncations `S_R` in `s`. -/
+/-- Integrals over the part of $`S` in a measurable set {lean}`s`, such as the part beyond a given
+height on one end, are the limits of the integrals over the parts of the truncations $`S_R` in
+{lean}`s`. -/
 theorem tendsto_setIntegral_preimage_truncation_inter {f : ℝ × ℝ → ℝ}
     (hf : IntegrableOn f thricePuncturedSphereReal) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :
     Tendsto (fun R : ℝ ↦ ∫ z in Complex.equivRealProdCLM.symm ⁻¹' truncation R ∩ s, f z) atTop
       (𝓝 (∫ z in thricePuncturedSphereReal ∩ s, f z)) := by
   simpa only [setIntegral_indicator hs] using tendsto_setIntegral_truncation (hf.indicator hs)
 
-/-- If the loops of `u` along the circles `±s = R` of the end `q` converge pointwise to a loop `x`
-as `R → ∞`, then the integrals of a bounded continuous Hamiltonian along them converge to its
-integral along `x`. -/
+/-- If the loops of {lean}`u` along the circles $`\pm s = R` of the end {lean}`q` converge pointwise
+to a loop {lean}`x` as $`R \to \infty`, then the integrals of a bounded continuous Hamiltonian along
+them converge to its integral along {lean}`x`. -/
 theorem tendsto_intervalIntegral_endLoop {M : Type*} [TopologicalSpace M]
     {H : Puncture → ℝ → M → ℝ} (hHc : ∀ q, Continuous (uncurry (H q))) {B : Puncture → ℝ}
     (hB : ∀ q t x, |H q t x| ≤ B q) {u : ℝ × ℝ → M}
@@ -170,9 +180,10 @@ theorem tendsto_intervalIntegral_endLoop {M : Type*} [TopologicalSpace M]
   refine cylindricalEndLift_ne_zero_and_ne_one q ?_
   rcases endSign_eq_one_or_eq_neg_one q with h | h <;> simp [h, hR]
 
-/-- `TauCeti.Floer.tendsto_intervalIntegral_endLoop` in the end chart: if `H_q` is continuous and
-bounded, and the end loops `t ↦ u(φ_q(±s, t))` converge pointwise to `x` as `s → ∞`, then the
-integrals `∫₀¹ H_q(t, u(φ_q(±s, t))) dt` converge to `∫₀¹ H_q(t, x(t)) dt`. -/
+/-- {name}`TauCeti.Floer.tendsto_intervalIntegral_endLoop` in the end chart: if $`H_q` is continuous
+and bounded, and the end loops $`t \mapsto u(\varphi_q(\pm s, t))` converge pointwise to {lean}`x`
+as $`s \to \infty`, then the integrals $`\int_0^1 H_q(t, u(\varphi_q(\pm s, t)))\,dt` converge to
+$`\int_0^1 H_q(t, x(t))\,dt`. -/
 theorem tendsto_intervalIntegral_endChart {M : Type*} [TopologicalSpace M]
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} (hHc : Continuous (uncurry (H q))) {B : ℝ}
     (hB : ∀ t x, |H q t x| ≤ B) {u : ℝ × ℝ → M} (hu : ContinuousOn u thricePuncturedSphereReal)
@@ -184,10 +195,11 @@ theorem tendsto_intervalIntegral_endChart {M : Type*} [TopologicalSpace M]
     tendsto_intervalIntegral_endLoop (H := fun _ ↦ H q) (fun _ ↦ hHc) (fun _ ↦ hB) hu (q := q)
       (by simpa only [endChart_apply, Complex.equivRealProdCLM_symm_apply] using hx)
 
-/-- If `u` maps `S` into a compact set `B`, `H_q` is continuous, and the end loops
-`t ↦ u(φ_q(±s, t))` converge pointwise on `[0, 1]` to `x` as `s → ∞`, then the integrals
-`∫₀¹ H_q(t, u(φ_q(±s, t))) dt` converge to `∫₀¹ H_q(t, x(t)) dt`. Unlike
-`TauCeti.Floer.tendsto_intervalIntegral_endLoop`, no global bound on `H_q` is needed. -/
+/-- If {lean}`u` maps $`S` into a compact set {lean}`B`, $`H_q` is continuous, and the end loops
+$`t \mapsto u(\varphi_q(\pm s, t))` converge pointwise on $`[0, 1]` to {lean}`x` as $`s \to \infty`,
+then the integrals $`\int_0^1 H_q(t, u(\varphi_q(\pm s, t)))\,dt` converge to
+$`\int_0^1 H_q(t, x(t))\,dt`. Unlike {name}`TauCeti.Floer.tendsto_intervalIntegral_endLoop`, no
+global bound on $`H_q` is needed. -/
 theorem tendsto_intervalIntegral_endChart_of_isCompact {M : Type*} [TopologicalSpace M]
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} (hHc : Continuous (uncurry (H q))) {B : Set M}
     (hB : IsCompact B) {u : ℝ × ℝ → M} (hu : ContinuousOn u thricePuncturedSphereReal)
@@ -213,9 +225,10 @@ theorem tendsto_intervalIntegral_endChart_of_isCompact {M : Type*} [TopologicalS
         ((eventually_ge_atTop (1 : ℝ)).mono fun s hs ↦ by simp only [max_eq_left hs])
   exact hlim.congr' ((eventually_ge_atTop (1 : ℝ)).mono fun s hs ↦ by simp only [max_eq_left hs])
 
-/-- The Hamiltonian terms along the circles of the three ends of `u` converge to the Hamiltonian
-terms at the asymptotic loops `γ₀`, `γ₁` and `γ`, for continuous Hamiltonians on a compact
-space (`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact` on each end). -/
+/-- The Hamiltonian terms along the circles of the three ends of {lean}`u` converge to the
+Hamiltonian terms at the asymptotic loops {lean}`γ₀`, {lean}`γ₁` and {lean}`γ`, for continuous
+Hamiltonians on a compact space
+({name}`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact` on each end). -/
 theorem tendsto_intervalIntegral_endChart_puncture_rec {M : Type*} [TopologicalSpace M]
     [CompactSpace M] {u : ℝ × ℝ → M} {H : Puncture → ℝ → M → ℝ}
     (hu : ContinuousOn u thricePuncturedSphereReal) (hHc : ∀ q, Continuous (uncurry (H q)))
@@ -260,13 +273,14 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
 
-/-- **Finite Floer energy on a compact target set, without asymptotic convergence.** Let `ω` be a
-nondegenerate two-form on a finite-dimensional manifold `M`, and let `K` be `C¹` on `S × M` and
-equal to `H_q(t) dt` beyond `T₀` on each end `q`, for period-one Hamiltonians `H_q` that are
-jointly continuous on `ℝ × M`. Let `u` be `C¹` on `S`, mapping `S` into a compact set `B ⊆ M`,
-with nonnegative Floer energy density on `S` and integrable symplectic area density and curvature
-term `R_K(u)`. Then the Lebesgue integral of the Floer energy density of `u` is finite, without
-assuming beforehand that the end-loop integrals of `H_q` converge. -/
+/-- *Finite Floer energy on a compact target set, without asymptotic convergence.* Let {lean}`ω` be
+a nondegenerate two-form on a finite-dimensional manifold {lean}`M`, and let {lean}`K` be $`C^1` on
+$`S \times M` and equal to $`H_q(t) dt` beyond {lean}`T₀` on each end $`q`, for period-one
+Hamiltonians $`H_q` that are jointly continuous on $`\mathbb{R} \times M`. Let {lean}`u` be $`C^1`
+on $`S`, mapping $`S` into a compact set $`B \subseteq M`, with nonnegative Floer energy density on
+$`S` and integrable symplectic area density and curvature term $`R_K(u)`. Then the Lebesgue integral
+of the Floer energy density of {lean}`u` is finite, without assuming beforehand that the end-loop
+integrals of $`H_q` converge. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {u : ℝ × ℝ → M} {T₀ : ℝ}
     (hω : ω.IsNondegenerate)
@@ -309,18 +323,19 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
 
-/-- **The energy identity on the pair of pants, for a manifold target.** Let `K` be the
-pair-of-pants perturbation of bounded period-one `C¹` Hamiltonians `H_q` on a finite-dimensional
-manifold with a nondegenerate two-form, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`
-in the global coordinate `z = s + i t` of `ℂ`. Let `u` be a map which is `C¹` on `S`, whose loops
-`t ↦ u(φ_q(±R + i t))` along the circles of the end `q` converge pointwise to loops `x_q` as
-`R → ∞`, and whose Floer energy density and symplectic area density are integrable over `S`. Then
+/-- *The energy identity on the pair of pants, for a manifold target.* Let $`K` be the pair-of-pants
+perturbation of bounded period-one $`C^1` Hamiltonians $`H_q` on a finite-dimensional manifold with
+a nondegenerate two-form, with components $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global
+coordinate $`z = s + i t` of $`\mathbb{C}`. Let {lean}`u` be a map which is $`C^1` on $`S`, whose
+loops $`t \mapsto u(\varphi_q(\pm R + i t))` along the circles of the end $`q` converge pointwise to
+loops $`x_q` as $`R \to \infty`, and whose Floer energy density and symplectic area density are
+integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_K(u)`,
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_K(u)`,
 
-with the sign `+` on the input ends `0`, `1` and `-` on the output end `∞`. The middle term is the
-boundary integral `∫_∂ K(u)` at the asymptotic orbits, and the curvature term is integrable
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`). -/
+with the sign $`+` on the input ends $`0`, $`1` and $`-` on the output end $`\infty`. The middle
+term is the boundary integral $`\int_\partial K(u)` at the asymptotic orbits, and the curvature term
+is integrable ({name}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`). -/
 theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -361,13 +376,14 @@ theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation
   simpa only [endChart_apply, Complex.equivRealProdCLM_symm_apply] using
     tendsto_intervalIntegral_endLoop (fun q ↦ (hHs q).continuous) hB hu.continuousOn (hx q)
 
-/-- **A Floer pair of pants has finite energy, for a manifold target.** Let `u` be `C¹` on `S`,
-with loops `t ↦ u(φ_q(±R + i t))` converging pointwise to loops `x_q` as `R → ∞` and with
-integrable symplectic area density, and let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on
-`S` for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form.
-Then the Floer energy density of `u` is integrable over `S`, so the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation` applies to `u`
-with no integrability hypothesis on its energy density. -/
+/-- *A Floer pair of pants has finite energy, for a manifold target.* Let {lean}`u` be $`C^1` on
+$`S`, with loops $`t \mapsto u(\varphi_q(\pm R + i t))` converging pointwise to loops $`x_q` as
+$`R \to \infty` and with integrable symplectic area density, and let {lean}`u` solve the Floer
+equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the tangent spaces
+$`T_{u(z)} M` tamed by the two-form. Then the Floer energy density of {lean}`u` is integrable over
+$`S`, so the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation` applies to
+{lean}`u` with no integrability hypothesis on its energy density. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -404,10 +420,10 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation
   simpa only [endChart_apply, Complex.equivRealProdCLM_symm_apply] using
     tendsto_intervalIntegral_endLoop (fun q ↦ (hHs q).continuous) hB hu.continuousOn (hx q)
 
-/-- **The energy bound on the pair of pants, for a manifold target.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation`, the Floer
-energy over `S` differs from its topological part, the symplectic area plus the Hamiltonian terms
-at the asymptotic orbits, by at most `B₀ + B₁ + B_∞`. -/
+/-- *The energy bound on the pair of pants, for a manifold target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation`, the Floer
+energy over $`S` differs from its topological part, the symplectic area plus the Hamiltonian terms
+at the asymptotic orbits, by at most $`B_0 + B_1 + B_{\infty}`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -434,14 +450,14 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_
   rw [hω.integral_floerEnergyDensity_pairOfPantsPerturbation hH hHs hB hu hx hE hA, hsub, abs_neg]
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB u _
 
-/-- **The topological energy of a pair-of-pants solution is bounded below, for a manifold
-target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on `S` for almost complex
-structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation` other than the
-integrability of its energy density, which follows
-(`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation`). Since its
-energy is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic orbits is
-at least `-(B₀ + B₁ + B_∞)`. -/
+/-- *The topological energy of a pair-of-pants solution is bounded below, for a manifold target.*
+Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures
+$`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation` other than
+the integrability of its energy density, which follows
+({name}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation`).
+Since its energy is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic
+orbits is at least $`-(B_0 + B_1 + B_{\infty})`. -/
 theorem IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -473,17 +489,18 @@ theorem IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap
     (hω.abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le hH hHs hB hu hx hE hA)
   linarith [h.2]
 
-/-- **The energy of a Floer pair of pants over any part of the domain, for a manifold target.**
-Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap`, the energy of
-the solution over any part `Ω` of `S` is at most its topological energy plus `B₀ + B₁ + B_∞`:
+/-- *The energy of a Floer pair of pants over any part of the domain, for a manifold target.* Under
+the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap`, the energy
+of the solution over any part {lean}`Ω` of $`S` is at most its topological energy plus
+$`B_0 + B_1 + B_{\infty}`:
 
-`∫_Ω ρ(u) ≤ ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt + ∑ q, B_q`.
+$`\int_\Omega \rho(u) \le \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt + \sum_q B_q`.
 
-The energy density is nonnegative, since the structures are tamed, so the energy over `Ω` is at
-most the energy over `S`, which the energy identity bounds. This is the energy bound with which
-Gromov–Floer compactness applies to the solutions on every part of the domain, with no finiteness
-of the energy assumed. -/
+The energy density is nonnegative, since the structures are tamed, so the energy over {lean}`Ω` is
+at most the energy over $`S`, which the energy identity bounds. This is the energy bound with which
+Gromov–Floer compactness applies to the solutions on every part of the domain, with no finiteness of
+the energy assumed. -/
 theorem IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -517,17 +534,17 @@ theorem IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_l
   refine (hω.setIntegral_floerEnergyDensity_mono_set hΩ hE hJ hfloer).trans ?_
   linarith [h.2]
 
-/-- **The one-sided lower bound on the topological energy of a pair-of-pants solution, for a
-manifold target.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap`, let `h_q` be
-functions of time, integrable over one period, with `h_q ≤ H_q` on the input ends and
-`H_∞ ≤ h_∞` on the output end, that is `±h_q(t) ≤ ±H_q(t, x)`. Then
+/-- *The one-sided lower bound on the topological energy of a pair-of-pants solution, for a manifold
+target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap`, let $`h_q`
+be functions of time, integrable over one period, with $`h_q \le H_q` on the input ends and
+$`H_{\infty} \le h_{\infty}` on the output end, that is $`\pm h_q(t) \le \pm H_q(t, x)`. Then
 
-`∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞ ≤ ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt`.
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty} \le \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt`.
 
-Unlike the constant `-(B₀ + B₁ + B_∞)`, the left side changes by the same amount
-`∑ q, ±∫₀¹ c_q` as the right side under a change of normalization `H_q ↦ H_q + c_q(t)`,
-`h_q ↦ h_q + c_q(t)`. -/
+Unlike the constant $`-(B_0 + B_1 + B_{\infty})`, the left side changes by the same amount
+$`\sum_q \pm\int_0^1 c_q` as the right side under a change of normalization
+$`H_q \mapsto H_q + c_q(t)`, $`h_q \mapsto h_q + c_q(t)`. -/
 theorem IsNondegenerate.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -571,18 +588,19 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **The energy identity on the pair of pants.** Let `K` be the pair-of-pants perturbation of
-bounded period-one `C¹` Hamiltonians `H_q` on the three ends of `S = ℂ ∖ {0, 1}`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`. Let `u`
-be a map which is `C¹` on `S`, whose loops `t ↦ u(φ_q(±R + i t))` along the circles of the end
-`q` converge pointwise to loops `x_q` as `R → ∞`, and whose Floer energy density and symplectic
-area density are integrable over `S`. Then
+/-- *The energy identity on the pair of pants.* Let $`K` be the pair-of-pants perturbation of
+bounded period-one $`C^1` Hamiltonians $`H_q` on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, with components $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in
+the global coordinate $`z = s + i t` of $`\mathbb{C}`. Let {lean}`u` be a map which is $`C^1` on
+$`S`, whose loops $`t \mapsto u(\varphi_q(\pm R + i t))` along the circles of the end $`q` converge
+pointwise to loops $`x_q` as $`R \to \infty`, and whose Floer energy density and symplectic area
+density are integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_K(u)`,
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_K(u)`,
 
-with the sign `+` on the input ends `0`, `1` and `-` on the output end `∞`. The middle term is the
-boundary integral `∫_∂ K(u)` at the asymptotic orbits, and the curvature term is integrable
-(`integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`). -/
+with the sign $`+` on the input ends $`0`, $`1` and $`-` on the output end $`\infty`. The middle
+term is the boundary integral $`\int_\partial K(u)` at the asymptotic orbits, and the curvature term
+is integrable ({name}`integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`). -/
 theorem integral_floerEnergyDensity_pairOfPantsPerturbation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) {u : ℝ × ℝ → V}
@@ -631,10 +649,10 @@ theorem integral_floerEnergyDensity_pairOfPantsPerturbation (ω : SymplecticForm
     eval₂_constSmooth_mfderiv_stdComplexLine] at h
   exact h
 
-/-- **The energy bound on the pair of pants.** Under the hypotheses of
-`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation`, the Floer energy over `S`
-differs from its topological part, the symplectic area plus the Hamiltonian terms at the
-asymptotic orbits, by at most `B₀ + B₁ + B_∞`. -/
+/-- *The energy bound on the pair of pants.* Under the hypotheses of
+{name}`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation`, the Floer energy over
+$`S` differs from its topological part, the symplectic area plus the Hamiltonian terms at the
+asymptotic orbits, by at most $`B_0 + B_1 + B_{\infty}`. -/
 theorem abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) {u : ℝ × ℝ → V}
@@ -663,11 +681,12 @@ theorem abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le (ω : Sym
   rw [integral_floerEnergyDensity_pairOfPantsPerturbation ω hH hHs hB hu hx hE hA, hsub, abs_neg]
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB u _
 
-/-- **The topological energy of a pair-of-pants solution is bounded below.** Let `u` solve the
-Floer equation `(du - X_K)^{0,1} = 0` on `S` for almost complex structures `J z` tamed by `ω`,
-under the hypotheses of `SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation`.
-Since its energy is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic
-orbits is at least `-(B₀ + B₁ + B_∞)`. -/
+/-- *The topological energy of a pair-of-pants solution is bounded below.* Let {lean}`u` solve the
+Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures $`J(z)` tamed by
+{lean}`ω`, under the hypotheses of
+{name}`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation`. Since its energy is
+nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic orbits is at least
+$`-(B_0 + B_1 + B_{\infty})`. -/
 theorem neg_sum_le_integral_add_sum_of_isComplexLinearMap (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) {u : ℝ × ℝ → V}
@@ -706,15 +725,15 @@ theorem neg_sum_le_integral_add_sum_of_isComplexLinearMap (ω : SymplecticForm V
     (abs_integral_floerEnergyDensity_pairOfPantsPerturbation_sub_le ω hH hHs hB hu hx hE hA)
   linarith [h.2]
 
-/-- **The one-sided lower bound on the topological energy of a pair-of-pants solution.** Under the
-hypotheses of `SymplecticForm.neg_sum_le_integral_add_sum_of_isComplexLinearMap`, let `h_q` be
-functions of time, integrable over one period, with `h_q ≤ H_q` on the input ends and
-`H_∞ ≤ h_∞` on the output end, that is `±h_q(t) ≤ ±H_q(t, x)`. Then
+/-- *The one-sided lower bound on the topological energy of a pair-of-pants solution.* Under the
+hypotheses of {name}`SymplecticForm.neg_sum_le_integral_add_sum_of_isComplexLinearMap`, let $`h_q`
+be functions of time, integrable over one period, with $`h_q \le H_q` on the input ends and
+$`H_{\infty} \le h_{\infty}` on the output end, that is $`\pm h_q(t) \le \pm H_q(t, x)`. Then
 
-`∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞ ≤ ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt`.
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty} \le \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt`.
 
 This is the vector-space case of
-`SmoothTwoForm.IsNondegenerate.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap`. -/
+{name}`SmoothTwoForm.IsNondegenerate.sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap`. -/
 theorem sum_mul_integral_le_integral_add_sum_of_isComplexLinearMap (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q)

@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Topology.Separation.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on a truncated sphere with moving input ends
@@ -23,59 +26,61 @@ four-punctured spheres with moving input ends. The finite-truncation identity gi
 estimates uniform in the configuration that are needed for finiteness of counts below each energy
 level in this family.
 
-Assume the input and output Hamiltonians are jointly `C¹` in time and the target point and are
-period one in time. Suppose the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in
-the disc `‖w‖ ≤ 2 exp (2π)`, and the scales are nonzero. For `R ≥ 1` the truncation `Σ_R`
-(`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`) cuts the sphere along the circle
-`s = R` of every input end and the circle `s = -R` of the output end. For a map `u` which is `C¹`
-on an open set containing `Σ_R`, into a finite-dimensional manifold with a nondegenerate
-two-form `ω`,
+Assume the input and output Hamiltonians are jointly $`C^1` in time and the target point and are
+period one in time. Suppose the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in
+the disc $`\|w\| \le 2 \exp (2\pi)`, and the scales are nonzero. For $`R \ge 1` the truncation
+$`\Sigma_R` ({name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`) cuts the sphere along
+the circle $`s = R` of every input end and the circle $`s = -R` of the output end. For a map $`u`
+which is $`C^1` on an open set containing $`\Sigma_R`, into a finite-dimensional manifold with a
+nondegenerate two-form $`\omega`,
 
-`∫_{Σ_R} E = ∫_{Σ_R} u^*ω + β(R - 1) (∑ i, ∫₀¹ H_i(t, u(φ_i(R + i t))) dt -`
-`  ∫₀¹ Hout(t, u(φ_∞(-R + i t))) dt) - ∫_{Σ_R} R_K(u)`,
+$`\int_{\Sigma_R} E = \int_{\Sigma_R} u^*\omega + \beta(R - 1) (\sum_i \int_0^1 H_i(t, u(\varphi_i(R + i t)))\,dt -`
+$`\int_0^1 \operatorname{Hout}(t, u(\varphi_{\infty}(-R + i t)))\,dt) - \int_{\Sigma_R} R_K(u)`,
 
-where `φ_i(z) = c i + a i φ₀(z)` is the end lift of the input `i`, `φ_∞` that of the output, and
-`β = smoothTransition`, so the boundary factor equals one for `R ≥ 2`.
+where $`\varphi_i(z) = c i + a i \varphi_0(z)` is the end lift of the input $`i`,
+$`\varphi_{\infty}` that of the output, and $`\beta` = {name}`Real.smoothTransition`, so the
+boundary factor equals one for $`R \ge 2`.
 
-The truncation is the disjoint union of the pieces `1 ≤ s ≤ R` of the input ends, the piece
-`-R ≤ s ≤ -1` of the output end, and a core on which the datum vanishes nearby. In the coordinates
-of each end the datum is the continuation datum `β(±s - 1) H(t) dt`, so each piece is handled by
-the energy identity over the image of a rectangle,
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback`.
+The truncation is the disjoint union of the pieces $`1 \le s \le R` of the input ends, the piece
+$`-R \le s \le -1` of the output end, and a core on which the datum vanishes nearby. In the
+coordinates of each end the datum is the continuation datum $`\beta(\pm s - 1) H(t) dt`, so each
+piece is handled by the energy identity over the image of a rectangle,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback`.
 
 The energy density is integrable on the compact truncation for arbitrary centers and scales:
 inputs with zero scale contribute zero, and the density is continuous away from the centers of
 the remaining inputs.
 
 The vector-space statements are the specializations to the constant form
-`SymplecticForm.constSmooth` of a symplectic vector space.
+{name (full := TauCeti.SymplecticForm.constSmooth)}`SymplecticForm.constSmooth` of a symplectic
+vector space.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_truncation`: for nonzero scales and
-  pairwise disjoint input discs of radii `‖a i‖ / 2` contained in `‖w‖ ≤ 2 exp (2π)`, the
-  curvature is integrable along any map continuous on `Σ_R`.
-* `IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation`: the
-  Floer energy density is integrable over `Σ_R` along any map `C¹` near `Σ_R`.
-* `IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`: the energy
-  identity on `Σ_R`.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_truncation)}`integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_truncation`:
+  for nonzero scales and pairwise disjoint input discs of radii $`\|a i\| / 2` contained in
+  $`\|w\| \le 2 \exp (2\pi)`, the curvature is integrable along any map continuous on $`\Sigma_R`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation)}`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation`:
+  the Floer energy density is integrable over $`\Sigma_R` along any map $`C^1` near $`\Sigma_R`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation)}`IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`:
+  the energy identity on $`\Sigma_R`.
 
-In the namespace `TauCeti.SymplecticForm`, for a symplectic vector space target:
+In the namespace {name}`TauCeti.SymplecticForm`, for a symplectic vector space target:
 
-* `integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation`: the Floer energy
-  density is integrable over `Σ_R` along any map `C¹` near `Σ_R`.
-* `integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`: the energy identity on
-  `Σ_R`.
+* {forward}`TauCeti.SymplecticForm.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation`:
+  the Floer energy density is integrable over $`\Sigma_R` along any map $`C^1` near $`\Sigma_R`.
+* {forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`:
+  the energy identity on $`\Sigma_R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for operations on punctured spheres.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 8–10, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 8–10, on
   families of punctured surfaces with cylindrical ends and consistent perturbation data over them.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations on punctured surfaces.
 -/
 
@@ -94,8 +99,9 @@ section Pieces
 
 variable {ι : Type*} {c a : ι → ℂ} {R : ℝ}
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in `‖w‖ ≤ 2 exp (2π)`, the
-end lift of the input end `i`, in real coordinates, maps the strip `1 ≤ s ≤ R` into `Σ_R`. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in
+$`\|w\| \le 2 \exp (2\pi)`, the end lift of the input end {lean}`i`, in real coordinates, maps the
+strip $`1 \le s \le R` into $`\Sigma_R`. -/
 private theorem mapsTo_realChart_add_mul_cylindricalEndLift
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (i : ι) :
@@ -106,8 +112,8 @@ private theorem mapsTo_realChart_add_mul_cylindricalEndLift
   exact add_mul_cylindricalEndLift_mem_puncturedSphereTruncation hsep hout
     (by simpa using hz.1.1) (by simpa using hz.1.2)
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` lie in `‖w‖ ≤ 2 exp (2π)`, the end chart of the output
-end maps the strip `-R ≤ s ≤ -1` into `Σ_R`. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` lie in $`\|w\| \le 2 \exp (2\pi)`, the end chart of
+the output end maps the strip $`-R \le s \le -1` into $`\Sigma_R`. -/
 private theorem mapsTo_endChart_inf (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) :
     MapsTo (endChart inf) (Icc (-R) (-1) ×ˢ univ)
       (Complex.equivRealProdCLM.symm ⁻¹' puncturedSphereTruncation c a R) := fun z hz ↦ by
@@ -116,16 +122,18 @@ private theorem mapsTo_endChart_inf (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤
   exact cylindricalEndLift_inf_mem_puncturedSphereTruncation hout (by simpa using hz.1.1)
     (by simpa using hz.1.2)
 
-/-- The pieces of the ends in the truncation `Σ_R` of a sphere with moving input ends, in real
-coordinates: for `some i`, the image of the part `1 ≤ s ≤ R`, `t ∈ [-1/2, 1/2)` of the input end
-`i` under its end lift `z ↦ c i + a i φ₀(z)`; for `none`, the image of the part `-R ≤ s ≤ -1`,
-`t ∈ [-1/2, 1/2)` of the output end under its end chart. -/
+/-- The pieces of the ends in the truncation $`\Sigma_R` of a sphere with moving input ends, in real
+coordinates: for {forward_lean}`some i`, the image of the part $`1 \le s \le R`,
+$`t \in [-1/2, 1/2)` of the input end $`i` under its end lift $`z \mapsto c i + a i \varphi_0(z)`;
+for {name}`none`, the image of the part $`-R \le s \le -1`, $`t \in [-1/2, 1/2)` of the output end
+under its end chart. -/
 private noncomputable abbrev movingEndPiece (c a : ι → ℂ) (R : ℝ) : Option ι → Set (ℝ × ℝ)
   | none => endChart inf '' (Icc (-R) (-1) ×ˢ Ico (-1 / 2 : ℝ) (-1 / 2 + 1))
   | some i => realChart (fun z ↦ c i + a i * zero.cylindricalEndLift z) ''
       (Icc 1 R ×ˢ Ico (-1 / 2 : ℝ) (-1 / 2 + 1))
 
-/-- The piece of the input end `i` lies in the disc `‖w - c i‖ ≤ ‖a i‖ exp (-2π) / 2`. -/
+/-- The piece of the input end {lean}`i` lies in the disc
+$`\|w - c i\| \le \|a i\| \exp (-2\pi) / 2`. -/
 private theorem norm_sub_le_of_mem_movingEndPiece {i : ι} {z : ℝ × ℝ}
     (hz : z ∈ movingEndPiece c a R (some i)) :
     ‖Complex.equivRealProdCLM.symm z - c i‖ ≤ ‖a i‖ * Real.exp (-(2 * π)) / 2 := by
@@ -136,7 +144,7 @@ private theorem norm_sub_le_of_mem_movingEndPiece {i : ι} {z : ℝ × ℝ}
       Real.exp (-(2 * π)) := Real.exp_le_exp.2 (by nlinarith [Real.pi_pos])
   nlinarith [norm_nonneg (a i)]
 
-/-- The piece of the output end lies outside the open disc `‖w‖ < 2 exp (2π)`. -/
+/-- The piece of the output end lies outside the open disc $`\|w\| < 2 \exp (2\pi)`. -/
 private theorem le_norm_of_mem_movingEndPiece_none {z : ℝ × ℝ}
     (hz : z ∈ movingEndPiece c a R none) :
     2 * Real.exp (2 * π) ≤ ‖Complex.equivRealProdCLM.symm z‖ := by
@@ -145,7 +153,7 @@ private theorem le_norm_of_mem_movingEndPiece_none {z : ℝ × ℝ}
   simpa using two_mul_exp_le_norm_cylindricalEndLift_inf (R := 1)
     (z := Complex.equivRealProdCLM.symm p) (by simpa using hp.1.2)
 
-/-- The pieces of the ends lie in the truncation `Σ_R`. -/
+/-- The pieces of the ends lie in the truncation $`\Sigma_R`. -/
 private theorem movingEndPiece_subset
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (o : Option ι) :
@@ -172,8 +180,8 @@ private theorem measurableSet_movingEndPiece (ha : ∀ i, a i ≠ 0) (o : Option
       (fun w _ ↦ (hΦ.differentiable one_ne_zero w).hasFDerivAt.hasFDerivWithinAt)
       (injOn_realChart_add_mul_cylindricalEndLift (ha i))
 
-/-- For nonzero scales, if the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in the
-disc `‖w‖ ≤ 2 exp (2π)`, then the pieces of the ends are pairwise disjoint. -/
+/-- For nonzero scales, if the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in
+the disc $`\|w\| \le 2 \exp (2\pi)`, then the pieces of the ends are pairwise disjoint. -/
 private theorem pairwise_disjoint_movingEndPiece (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) :
@@ -204,8 +212,9 @@ private theorem pairwise_disjoint_movingEndPiece (ha : ∀ i, a i ≠ 0)
         norm_mul_exp_neg_two_pi_div_two_lt (ha i), norm_mul_exp_neg_two_pi_div_two_lt (ha j),
         hsep hij]
 
-/-- Off the pieces of the ends, a point of the truncation `Σ_R` lies at distance more than
-`‖a i‖ exp (-2π) / 2` from every center `c i`, inside the open disc `‖w‖ < 2 exp (2π)`. -/
+/-- Off the pieces of the ends, a point of the truncation $`\Sigma_R` lies at distance more than
+$`\|a i\| \exp (-2\pi) / 2` from every center $`c i`, inside the open disc $`\|w\| < 2 \exp (2\pi)`.
+-/
 private theorem lt_norm_of_notMem_movingEndPiece (ha : ∀ i, a i ≠ 0) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ∈ puncturedSphereTruncation c a R)
     (hA : z ∉ ⋃ o, movingEndPiece c a R o) :
@@ -242,9 +251,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → M → ℝ} {Hout : ℝ → M → ℝ}
 
 omit [Fintype ι] in
-/-- Points with `s ≤ -1` on the output end lie outside every disc
-`‖w‖ ≤ ‖c i‖ + ‖a i‖ exp (-2π) / 2`, if the discs `‖w - c i‖ < ‖a i‖ / 2` lie in
-`‖w‖ ≤ 2 exp (2π)` and the scales are nonzero. -/
+/-- Points with $`s \le -1` on the output end lie outside every disc
+$`\|w\| \le \|c i\| + \|a i\| \exp (-2\pi) / 2`, if the discs $`\|w - c i\| < \|a i\| / 2` lie in
+$`\|w\| \le 2 \exp (2\pi)` and the scales are nonzero. -/
 private theorem lt_norm_cylindricalEndLift_inf (ha : ∀ i, a i ≠ 0)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {w : ℝ × ℝ} (hw : w.1 ≤ -1) (i : ι) :
     ‖c i‖ + ‖a i‖ * Real.exp (-(2 * π)) / 2 <
@@ -255,8 +264,8 @@ private theorem lt_norm_cylindricalEndLift_inf (ha : ∀ i, a i ≠ 0)
   linarith [hout i, norm_mul_exp_neg_two_pi_div_two_lt (ha i)]
 
 omit [Fintype ι] in
-/-- The points of the output end outside every disc `‖w‖ ≤ ‖c i‖ + ‖a i‖ exp (-2π) / 2` form an open
-set. -/
+/-- The points of the output end outside every disc $`\|w\| \le \|c i\| + \|a i\| \exp (-2\pi) / 2`
+form an open set. -/
 private theorem isOpen_setOf_lt_norm_cylindricalEndLift_inf [Finite ι] :
     IsOpen {w : ℝ × ℝ | ∀ i, ‖c i‖ + ‖a i‖ * Real.exp (-(2 * π)) / 2 <
       ‖inf.cylindricalEndLift (Complex.equivRealProdCLM.symm w)‖} := by
@@ -266,9 +275,10 @@ private theorem isOpen_setOf_lt_norm_cylindricalEndLift_inf [Finite ι] :
       Complex.equivRealProdCLM.symm.continuous).norm
 
 omit [TopologicalSpace M] in
-/-- On the part of the output end outside every disc `‖w‖ ≤ ‖c i‖ + ‖a i‖ exp (-2π) / 2`, the datum
-of a sphere with moving input ends is the continuation datum `β(-s - 1) Hout(t) dt` in the
-coordinates of the end chart. -/
+/-- On the part of the output end outside every disc
+$`\|w\| \le \|c i\| + \|a i\| \exp (-2\pi) / 2`, the datum of a sphere with moving input ends is the
+continuation datum $`\beta(-s - 1) \operatorname{Hout}(t)\, dt` in the coordinates of the end chart.
+-/
 private theorem perturbationPullback_endChart_inf_puncturedSpherePerturbation
     (hHout : Periodic Hout 1) {w : ℝ × ℝ}
     (hw : ∀ i, ‖c i‖ + ‖a i‖ * Real.exp (-(2 * π)) / 2 <
@@ -287,8 +297,8 @@ private theorem perturbationPullback_endChart_inf_puncturedSpherePerturbation
       norm_sub_norm_le (inf.cylindricalEndLift (Complex.equivRealProdCLM.symm w)) (c i)]
 
 omit [Fintype ι] in
-/-- The points of the output end outside every disc `‖w‖ ≤ ‖c i‖ + ‖a i‖ exp (-2π) / 2` are not
-centers of input ends. -/
+/-- The points of the output end outside every disc $`\|w\| \le \|c i\| + \|a i\| \exp (-2\pi) / 2`
+are not centers of input ends. -/
 private theorem endChart_inf_ne {w : ℝ × ℝ}
     (hw : ∀ i, ‖c i‖ + ‖a i‖ * Real.exp (-(2 * π)) / 2 <
       ‖inf.cylindricalEndLift (Complex.equivRealProdCLM.symm w)‖) (j : ι) :
@@ -301,7 +311,7 @@ private theorem endChart_inf_ne {w : ℝ × ℝ}
 
 omit [TopologicalSpace M] in
 /-- For nonzero scales, the datum of a sphere with moving input ends vanishes near every point of
-the truncation `Σ_R` off the pieces of the ends. -/
+the truncation $`\Sigma_R` off the pieces of the ends. -/
 private theorem eventually_puncturedSpherePerturbation_eq_zero (ha : ∀ i, a i ≠ 0) {R : ℝ}
     {z : ℝ × ℝ} (hz : z ∈ Complex.equivRealProdCLM.symm ⁻¹' puncturedSphereTruncation c a R)
     (hA : z ∉ ⋃ o, movingEndPiece c a R o) :
@@ -317,7 +327,7 @@ private theorem eventually_puncturedSpherePerturbation_eq_zero (ha : ∀ i, a i 
     puncturedSpherePerturbation_eq_zero_of_le_norm_sub_of_norm_le (fun i ↦ (hw.1 i).le) hw.2.le
 
 /-- For nonzero scales, the curvature of the datum of a sphere with moving input ends vanishes at
-the points of the truncation `Σ_R` off the pieces of the ends. -/
+the points of the truncation $`\Sigma_R` off the pieces of the ends. -/
 private theorem hamiltonianCurvature_puncturedSpherePerturbation_eq_zero (ω : SmoothTwoForm I M)
     (ha : ∀ i, a i ≠ 0) {R : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ Complex.equivRealProdCLM.symm ⁻¹' puncturedSphereTruncation c a R)
@@ -331,8 +341,9 @@ private theorem hamiltonianCurvature_puncturedSpherePerturbation_eq_zero (ω : S
     (h.mono fun w hw ↦ funext fun x ↦ by simp [hw])
     (h.mono fun w hw ↦ funext fun x ↦ by simp [hw]) x
 
-/-- For nonzero scales, at the points of the truncation `Σ_R` off the pieces of the ends, the Floer
-energy density of the datum of a sphere with moving input ends is the symplectic area density. -/
+/-- For nonzero scales, at the points of the truncation $`\Sigma_R` off the pieces of the ends, the
+Floer energy density of the datum of a sphere with moving input ends is the symplectic area density.
+-/
 private theorem floerEnergyDensity_puncturedSpherePerturbation_eq (ω : SmoothTwoForm I M)
     (ha : ∀ i, a i ≠ 0) {R : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ Complex.equivRealProdCLM.symm ⁻¹' puncturedSphereTruncation c a R)
@@ -348,11 +359,11 @@ private theorem floerEnergyDensity_puncturedSpherePerturbation_eq (ω : SmoothTw
   exact ω.floerEnergyDensity_of_eq_zero u (funext fun x ↦ by simp [hK])
     (funext fun x ↦ by simp [hK])
 
-/-- The curvature is integrable over the image of a rectangle `[a₁, b₁] × [-1/2, 1/2)` under a
-change of coordinates `φ`, `C²` on an open set `U` containing the closed rectangle, along which
-the datum of a sphere with moving input ends is the continuation datum `P(s) H(t) dt` and whose
-image avoids the centers of the input ends, for a map `u` continuous on a set containing the image
-of the closed rectangle. -/
+/-- The curvature is integrable over the image of a rectangle $`[a_1, b_1] \times [-1/2, 1/2)` under
+a change of coordinates {lean}`φ`, $`C^2` on an open set {lean}`U` containing the closed rectangle,
+along which the datum of a sphere with moving input ends is the continuation datum $`P(s) H(t)\, dt`
+and whose image avoids the centers of the input ends, for a map {lean}`u` continuous on a set
+containing the image of the closed rectangle. -/
 private theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_image
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -383,8 +394,8 @@ private theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_im
     (fun w hw ↦ funext fun x ↦ by rw [hpull w hw]; simp)
     (fun w hw ↦ funext fun x ↦ by rw [hpull w hw]; simp) hP hHφ hrect hinj
 
-/-- Along a map `u` continuous on the truncation `Σ_R`, the curvature is integrable over the piece
-`1 ≤ s ≤ R` of the input end `i`. -/
+/-- Along a map {lean}`u` continuous on the truncation $`\Sigma_R`, the curvature is integrable over
+the piece $`1 \le s \le R` of the input end {lean}`i`. -/
 private theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_inputPiece
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -412,8 +423,8 @@ private theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_in
     (fun _ hz ↦ mem_ofPred.2 <| by linarith [hz.1.1])
     (injOn_realChart_add_mul_cylindricalEndLift (ha i))
 
-/-- Along a map `u` continuous on the truncation `Σ_R`, the curvature is integrable over the piece
-`-R ≤ s ≤ -1` of the output end. -/
+/-- Along a map {lean}`u` continuous on the truncation $`\Sigma_R`, the curvature is integrable over
+the piece $`-R \le s \le -1` of the output end. -/
 private theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_outputPiece
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -435,12 +446,13 @@ private theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_ou
     (fun _ hz i ↦ lt_norm_cylindricalEndLift_inf ha hout hz.1.2 i)
     ((injOn_endChart_univ_prod_Ico inf (-1 / 2)).mono (prod_mono (subset_univ _) subset_rfl))
 
-/-- **The curvature is integrable over the truncated sphere with moving input ends.** Let `K` be
-the datum `puncturedSpherePerturbation c a H Hout` of input ends with centers `c i`, nonzero
-scales `a i` and period-one `C¹` Hamiltonians `H i`, and of the output end at `∞` with the
-period-one `C¹` Hamiltonian `Hout`, and suppose the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise
-disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`. Along a map `u` continuous on the truncation
-`Σ_R`, the curvature `R_K(u)` is integrable over `Σ_R`. Nothing is assumed about `u` off `Σ_R`. -/
+/-- *The curvature is integrable over the truncated sphere with moving input ends.* Let $`K` be the
+datum {lean}`puncturedSpherePerturbation c a H Hout` of input ends with centers $`c i`, nonzero
+scales $`a i` and period-one $`C^1` Hamiltonians $`H i`, and of the output end at $`\infty` with the
+period-one $`C^1` Hamiltonian {lean}`Hout`, and suppose the discs $`\|w - c i\| < \|a i\| / 2` are
+pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`. Along a map {lean}`u` continuous
+on the truncation $`\Sigma_R`, the curvature $`R_K(u)` is integrable over $`\Sigma_R`. Nothing is
+assumed about {lean}`u` off $`\Sigma_R`. -/
 theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_truncation
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -468,10 +480,11 @@ theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation_truncation
 
 variable [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
 
-/-- The energy identity over the image of a rectangle `[a₁, b₁] × [-1/2, 1/2)` under a change of
-coordinates `φ`, `C²` on an open set `U` containing the closed rectangle, along which the datum of
-a sphere with moving input ends is the continuation datum `P(s) H(t) dt` and whose image avoids
-the centers of the input ends, for a map `u` which is `C¹` on an open set containing `φ(U)`. -/
+/-- The energy identity over the image of a rectangle $`[a_1, b_1] \times [-1/2, 1/2)` under a
+change of coordinates {lean}`φ`, $`C^2` on an open set {lean}`U` containing the closed rectangle,
+along which the datum of a sphere with moving input ends is the continuation datum $`P(s) H(t)\, dt`
+and whose image avoids the centers of the input ends, for a map {lean}`u` which is $`C^1` on an open
+set containing $`\varphi(U)`. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_image
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -511,8 +524,9 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePertu
     (fun w hw ↦ funext fun x ↦ by rw [hpull w hw]; simp)
     (fun w hw ↦ funext fun x ↦ by rw [hpull w hw]; simp) hP hHφ hab (by norm_num) hrect hinj
 
-/-- The energy identity on the piece `1 ≤ s ≤ R`, `t ∈ [-1/2, 1/2)` of the input end `i` of a
-sphere with moving input ends, in the coordinates of its end lift `z ↦ c i + a i φ₀(z)`. -/
+/-- The energy identity on the piece $`1 \le s \le R`, $`t \in [-1/2, 1/2)` of the input end
+{lean}`i` of a sphere with moving input ends, in the coordinates of its end lift
+$`z \mapsto c i + a i \varphi_0(z)`. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_inputPiece
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -565,7 +579,7 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePertu
   rw [hloop, sub_self, smoothTransition.zero, zero_mul, sub_zero] at h
   exact h
 
-/-- The energy identity on the piece `-R ≤ s ≤ -1`, `t ∈ [-1/2, 1/2)` of the output end of a
+/-- The energy identity on the piece $`-R \le s \le -1`, $`t \in [-1/2, 1/2)` of the output end of a
 sphere with moving input ends, in the coordinates of its end lift. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_outputPiece
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -612,9 +626,10 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePertu
   refine h.trans ?_
   ring
 
-/-- For a map `u` which is `C¹` on an open set containing the truncation `Σ_R`, the Floer energy
-density of the datum of a sphere with moving input ends is integrable over `Σ_R` for arbitrary
-centers and scales. The truncation avoids the centers of all inputs with nonzero scale. -/
+/-- For a map {lean}`u` which is $`C^1` on an open set containing the truncation $`\Sigma_R`, the
+Floer energy density of the datum of a sphere with moving input ends is integrable over $`\Sigma_R`
+for arbitrary centers and scales. The truncation avoids the centers of all inputs with nonzero
+scale. -/
 theorem
     IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -647,18 +662,19 @@ theorem
     (hX Complex.I)).mono hTU).integrableOn_compact
       (isCompact_preimage_puncturedSphereTruncation c a R)
 
-/-- **The energy identity on the truncated sphere with moving input ends, for a manifold
-target.** Let `K` be the datum `puncturedSpherePerturbation c a H Hout` of input ends with centers
-`c i`, nonzero scales `a i` and period-one `C¹` Hamiltonians `H i` on a finite-dimensional
-manifold with a nondegenerate two-form, and of the output end at `∞` with the period-one `C¹`
-Hamiltonian `Hout`. Write its components in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Suppose the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise
-disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, and let `u` be `C¹` on an open set `V` containing
-the truncation `Σ_R`, `R ≥ 1`. Then the Floer energy over `Σ_R` is the symplectic area, plus
-`β(R - 1)` times the integrals of the input Hamiltonians along the circles `s = R` of the input
-ends minus that of the output Hamiltonian along the circle `s = -R` of the output end, minus the
-integrated curvature. The densities are integrable over `Σ_R` automatically, and nothing is assumed
-about `u` off `V`. -/
+/-- *The energy identity on the truncated sphere with moving input ends, for a manifold target.* Let
+$`K` be the datum {lean}`puncturedSpherePerturbation c a H Hout` of input ends with centers $`c i`,
+nonzero scales $`a i` and period-one $`C^1` Hamiltonians $`H i` on a finite-dimensional manifold
+with a nondegenerate two-form, and of the output end at $`\infty` with the period-one $`C^1`
+Hamiltonian {lean}`Hout`. Write its components in the global coordinate $`z = s + i t` of
+$`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Suppose the discs
+$`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`,
+and let {lean}`u` be $`C^1` on an open set {lean}`V` containing the truncation $`\Sigma_R`,
+$`R \ge 1`. Then the Floer energy over $`\Sigma_R` is the symplectic area, plus $`\beta(R - 1)`
+times the integrals of the input Hamiltonians along the circles $`s = R` of the input ends minus
+that of the output Hamiltonian along the circle $`s = -R` of the output end, minus the integrated
+curvature. The densities are integrable over $`\Sigma_R` automatically, and nothing is assumed about
+{lean}`u` off {lean}`V`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -733,10 +749,12 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ}
 
-/-- For a symplectic vector space target and a map `u` which is `C¹` on an open set containing the
-truncation `Σ_R`, the Floer energy density of the datum of a sphere with moving input ends is
-integrable over `Σ_R`. This is the case of the constant form of the manifold statement
-`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation`. -/
+/-- For a symplectic vector space target and a map {lean}`u` which is $`C^1` on an open set
+containing the truncation $`\Sigma_R`, the Floer energy density of the datum of a sphere with moving
+input ends is integrable over $`\Sigma_R`. This is the case of the constant form of the manifold
+statement
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation)}`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation`.
+-/
 theorem integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout))
@@ -756,14 +774,14 @@ theorem integrableOn_floerEnergyDensity_puncturedSpherePerturbation_truncation
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHouts.contMDiff) hUo hTU
     (contMDiffOn_iff_contDiffOn.2 hu)
 
-/-- **The energy identity on the truncated sphere with moving input ends, for a symplectic vector
-space target.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`,
-for period-one `C¹` Hamiltonians on a symplectic vector space and a map `u` which is `C¹` on an
-open set containing the truncation `Σ_R`, `R ≥ 1`, the Floer energy over `Σ_R` is the symplectic
-area, plus `β(R - 1)` times the integrals of the input Hamiltonians along the circles `s = R` of
-the input ends minus that of the output Hamiltonian along the circle `s = -R` of the output end,
-minus the integrated curvature. This is the special case of a constant form. -/
+/-- *The energy identity on the truncated sphere with moving input ends, for a symplectic vector
+space target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`,
+for period-one $`C^1` Hamiltonians on a symplectic vector space and a map {lean}`u` which is $`C^1`
+on an open set containing the truncation $`\Sigma_R`, $`R \ge 1`, the Floer energy over $`\Sigma_R`
+is the symplectic area, plus $`\beta(R - 1)` times the integrals of the input Hamiltonians along the
+circles $`s = R` of the input ends minus that of the output Hamiltonian along the circle $`s = -R`
+of the output end, minus the integrated curvature. This is the special case of a constant form. -/
 theorem integral_floerEnergyDensity_puncturedSpherePerturbation_truncation
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)

@@ -10,59 +10,66 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Basic
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the capping family over compact windows of neck lengths
 
 The unit of the pair-of-pants product is the count of negative PSS planes, and the unit property is
-proved with the *capping family*: the negative plane with Hamiltonian `H_1` is glued into the input
-end at `1` of the pair of pants with Hamiltonians `H_0`, `H_1`, `H_∞` along a neck of length `L`.
-The result is a cylinder whose ends are the remaining input at `0` and the output at `∞`, carrying
-the perturbation `K_L` with components `TauCeti.Floer.cappedCylinderComponent H L v` on the
-standard cylinder `ℝ × ℝ/ℤ` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`).
-This file proves the interior part of Gromov–Floer compactness for this family over a compact
-window `C ⊆ (4, ∞)` of neck lengths, for a symplectic vector space target `(V, ω)`, in the
-coordinates of the cylinder. The same family on the capped plane `ℂ ∖ {0}`, for structures defined
-there, is treated in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping`; here the
-structures `J_L(z, x)` are arbitrary functions of the cylinder point, and the windows may span
+proved with the _capping family_: the negative plane with Hamiltonian $`H_1` is glued into the input
+end at $`1` of the pair of pants with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}` along a neck of
+length $`L`. The result is a cylinder whose ends are the remaining input at $`0` and the output at
+$`\infty`, carrying the perturbation $`K_L` with components
+{forward_lean}`TauCeti.Floer.cappedCylinderComponent H L v` on the standard cylinder
+$`\mathbb{R} \times \mathbb{R}/\mathbb{Z}`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). This file proves the
+interior part of Gromov–Floer compactness for this family over a compact window
+$`C \subseteq (4, \infty)` of neck lengths, for a symplectic vector space target $`(V, \omega)`, in
+the coordinates of the cylinder. The same family on the capped plane $`\mathbb{C} \setminus \{0\}`,
+for structures defined there, is treated in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping`; here the
+structures $`J_L(z, x)` are arbitrary functions of the cylinder point, and the windows may span
 several periods of the cylinder.
 
 The inputs are the following.
 
 * The data are jointly smooth in the neck length, the cylinder point and the target point
-  (`TauCeti.Floer.contDiffOn_cappedCylinderComponent_family`).
-* The energy over one period `ℝ × [0, 1]` of the cylinder of a solution with limiting actions
-  `a_0` at `+∞` and `a_∞` at `-∞` is at most `a_0 - a_∞ + B_1 + (B_0 + B_1 + B_∞)` when
-  `|H_r| ≤ B_r`, uniformly in the neck length
-  (`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_cappedCylinderComponent_le`).
-* The energy density of a solution of period one in `t` has period one in `t`
-  (`TauCeti.SymplecticForm.periodic_floerEnergyDensity`), so its energy over `N` consecutive
-  periods is at most `N` times that bound
-  (`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_cappedCylinderComponent_le`).
+  ({name}`TauCeti.Floer.contDiffOn_cappedCylinderComponent_family`).
+* The energy over one period $`\mathbb{R} \times [0, 1]` of the cylinder of a solution with limiting
+  actions $`a_0` at $`+\infty` and $`a_{\infty}` at $`-\infty` is at most
+  $`a_0 - a_{\infty} + B_1 + (B_0 + B_1 + B_{\infty})` when $`|H_r| \le B_r`, uniformly in the neck
+  length ({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_cappedCylinderComponent_le`).
+* The energy density of a solution of period one in $`t` has period one in $`t`
+  ({name}`TauCeti.SymplecticForm.periodic_floerEnergyDensity`), so its energy over $`N` consecutive
+  periods is at most $`N` times that bound
+  ({name}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_cappedCylinderComponent_le`).
 
 With these, compactness over a compact parameter window
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-applies on every compact window `D` of the cylinder lying in `N` consecutive periods. The main
-result, in the namespace `TauCeti.SymplecticForm`,
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedCylinder`)
-gives a threshold `δ > 0` such that every sequence of solutions for neck lengths `Lₖ ∈ C`, for any
-family of almost complex structures `J_L(z, x)` tamed by `ω` and jointly `C²` in `(L, z, x)`, with
-action differences `aₖ(0) - aₖ(∞) ≤ A` and images of an open `Ω ⊆ D` in a compact `K ⊆ V`, has a
-subsequence whose neck lengths converge to some `L₀ ∈ C` and which converges locally uniformly on
-`Ω` off a finite set `Z` of bubbling points, with `#Z * δ ≤ N (A + B_1 + (B_0 + B_1 + B_∞))`. The
-structures are arbitrary, as for domain-dependent structures perturbed for transversality. The
-regularity of the limit, the bubbles at the points of `Z` and breaking along the two ends are not
-treated here. Interior compactness at the long-neck end `L → ∞`, on a truncation of the pair of
-pants and on compact windows of the inserted plane including its pole, is proved on the capped
-plane in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping`; the cylinders
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on every compact window $`D` of the cylinder lying in $`N` consecutive periods. The main
+result, in the namespace {name}`TauCeti.SymplecticForm`,
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedCylinder)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedCylinder`)
+gives a threshold $`\delta > 0` such that every sequence of solutions for neck lengths $`L_k \in C`,
+for any family of almost complex structures $`J_L(z, x)` tamed by $`\omega` and jointly $`C^2` in
+$`(L, z, x)`, with action differences $`a_k(0) - a_k(\infty) \le A` and images of an open
+$`\Omega \subseteq D` in a compact $`K \subseteq V`, has a subsequence whose neck lengths converge
+to some $`L_0 \in C` and which converges locally uniformly on $`\Omega` off a finite set $`Z` of
+bubbling points, with $`\#Z \cdot \delta \le N (A + B_1 + (B_0 + B_1 + B_{\infty}))`. The structures
+are arbitrary, as for domain-dependent structures perturbed for transversality. The regularity of
+the limit, the bubbles at the points of $`Z` and breaking along the two ends are not treated here.
+Interior compactness at the long-neck end $`L \to \infty`, on a truncation of the pair of pants and
+on compact windows of the inserted plane including its pole, is proved on the capped plane in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping`; the cylinders
 breaking off along the neck are not treated.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -79,20 +86,24 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Hb : Puncture → ℝ → V → ℝ}
 
-/-- **Solutions of the capping family converge off finitely many bubbling points.** Let `Hb` be
-period-one `C³` Hamiltonians with `|Hb r| ≤ Bb r`, and for neck lengths `L > 4` let `J_L(z, x)` be
-`ω`-tame structures, jointly `C²` in `L`, the cylinder point `z` and the target point `x`. Fix a
-compact window `C ⊆ (4, ∞)` of neck lengths, a compact set `K ⊆ V` and a compact set `D` of the
-cylinder lying in the `N` periods `ℝ × [m, m + N)`. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C³` maps of period one in `t` solving the Floer equation
-`(du - X_{K_{Lₖ}})^{0,1} = 0` for the capped datum on the cylinder and the structures
-`J_{Lₖ}(z, u)`, with `Lₖ ∈ C`, whose actions for `Hb ∞` tend to `a_∞(k)` as `s → -∞` and for
-`Hb 0` to `a_0(k)` as `s → ∞`, with `a_0(k) - a_∞(k) ≤ A`, and with `uₖ(Ω) ⊆ K` for an open
-`Ω ⊆ D`. Then there are a subsequence `φ`, a limit `L₀ ∈ C` of `L_{φ n}`, a finite set `Z ⊆ Ω`
-with `#Z * δ ≤ N (A + Bb 1 + ∑ r, Bb r)`, and a continuous `v : Ω \ Z → K` such that along `φ`
-every disc about a point of `Z` eventually carries Floer energy at least `δ`, the differentials
-are uniformly bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on
-`Ω \ Z`. -/
+/-- *Solutions of the capping family converge off finitely many bubbling points.* Let {lean}`Hb` be
+period-one $`C^3` Hamiltonians with $`|\operatorname{Hb}(r)| \le \operatorname{Bb}(r)`, and for neck
+lengths $`L > 4` let $`J_L(z, x)` be {lean}`ω`-tame structures, jointly $`C^2` in $`L`, the cylinder
+point $`z` and the target point $`x`. Fix a compact window $`C \subseteq (4, \infty)` of neck
+lengths, a compact set $`K \subseteq V` and a compact set {lean}`D` of the cylinder lying in the
+{lean}`N` periods $`\mathbb{R} \times [m, m + N)`. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` maps of period one in $`t` solving the Floer equation
+$`(du - X_{K_{L_k}})^{0,1} = 0` for the capped datum on the cylinder and the structures
+$`J_{L_k}(z, u)`, with $`L_k \in C`, whose actions for $`\operatorname{Hb}(\infty)` tend to
+$`a_{\infty}(k)` as $`s \to -\infty` and for $`\operatorname{Hb}(0)` to $`a_0(k)` as
+$`s \to \infty`, with $`a_0(k) - a_{\infty}(k) \le A`, and with $`u_k(\Omega) \subseteq K` for an
+open $`\Omega \subseteq D`. Then there are a subsequence $`\varphi`, a limit $`L_0 \in C` of
+$`L_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le N (A + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r))`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta`, the differentials are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedCylinder
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 3 (uncurry (Hb r))) {Bb : Puncture → ℝ}

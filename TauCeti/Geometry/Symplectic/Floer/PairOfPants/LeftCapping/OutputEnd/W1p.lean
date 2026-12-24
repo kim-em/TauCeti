@@ -8,62 +8,66 @@ module
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.OutputEnd
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing a cylinder operator into the recentred output end of the capped surface, on `W^{1,p}`
+# Gluing a cylinder operator into the recentred output end of the capped surface, on $`W^{1,p}`
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), with the cylindrical
-weight `ρ` of the capped surface (`TauCeti.Floer.cappedCylindricalWeight`). Its one-dimensional
-moduli spaces break off Floer cylinders at the output end recentred at `c`, read in the chart
-`ζ ↦ φ'_∞(ζ) + (c, 0)` (`TauCeti.Floer.cappedOutputBandChart`). The Newton iteration that glues a
-Floer cylinder into this end works on `W^{1,p}`, `p > 2`, of the metric `ρ (ds² + dt²)`
-(`TauCeti.ConformalSobolev.W1p`), and its linear input is a right inverse of the linearized
-operator along the pre-glued map on `W^{1,p}`, bounded independently of the neck length. This file
-is the `W^{1,p}` counterpart, for `2 ≤ p < ∞`, of the gluing estimate on `W^{1,2}` at the
-recentred output end of the capped surface
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`), and the
-counterpart at the recentred output end of the gluing estimate on `W^{1,p}` at the input end of
+input-exchange family capped at $`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation`
+$`H`, $`L`, $`c`, $`0 \le c \le 1`, on the capped surface $`\mathbb{C} \setminus \{1\}`
+({name}`TauCeti.Floer.cappedDomain`), with the cylindrical weight $`\rho` of the capped surface
+({name}`TauCeti.Floer.cappedCylindricalWeight`). Its one-dimensional moduli spaces break off Floer
+cylinders at the output end recentred at $`c`, read in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` ({name}`TauCeti.Floer.cappedOutputBandChart`).
+The Newton iteration that glues a Floer cylinder into this end works on $`W^{1,p}`, $`p > 2`, of the
+metric $`\rho (ds^2 + dt^2)` ({name}`TauCeti.ConformalSobolev.W1p`), and its linear input is a right
+inverse of the linearized operator along the pre-glued map on $`W^{1,p}`, bounded independently of
+the neck length. This file is the $`W^{1,p}` counterpart, for $`2 \le p < \infty`, of the gluing
+estimate on $`W^{1,2}` at the recentred output end of the capped surface
+({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`), and
+the counterpart at the recentred output end of the gluing estimate on $`W^{1,p}` at the input end of
 the capped surface
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing_w1p`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Gluing.W1p")}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing_w1p`).
 
-* **The far-end transfer on `W^{1,p}`.** Beyond the height `0` of the recentred output end the
-  conformal factor `r √ρ` of the metric read in the chart is at least `π`
-  (`TauCeti.Floer.pi_le_cappedOutputBandChart_scale_mul_sqrt`), and below it the end cutoff at the
-  height `1` moved by `(c, 0)` vanishes to first order. So for `p ≥ 2` the `W^{1,p}` jet
-  coefficient of the transfer with that cutoff is at most the jet coefficient of the `W^{1,2}`
-  transfer (`TauCeti.Floer.norm_areaTransferCoeff_cappedOutputBandChart_endCutoff_le`), and the
-  `W^{1,p}` transfer along the recentred chart is a far-end transfer
-  (`TauCeti.Floer.cappedOutputFarEndTransferW1p`), the counterpart of
-  `TauCeti.Floer.cappedOutputFarEndTransfer` on `W^{1,2}`.
-* **The conformal factor far out.** Beyond the height `0` of the recentred output end the weight of
-  the capped surface is that of the pair of pants, so `r √ρ` tends to `2π √2`, its limit along the
-  recentred output end of the pair of pants
-  (`TauCeti.Floer.tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight`).
-* **The linear gluing estimate.** It is the linear gluing estimate for an `Lᵖ` scale (in the
-  namespace `TauCeti.ConformalBandChart.IsLpScale`,
-  `exists_forall_ge_exists_rightInverse_jetOperator_endGluing`) for the area scale of the recentred
-  chart and the far-end transfer on `W^{1,p}`.
+* *The far-end transfer on $`W^{1,p}`.* Beyond the height $`0` of the recentred output end the
+  conformal factor $`r \sqrt{\rho}` of the metric read in the chart is at least $`\pi`
+  ({name}`TauCeti.Floer.pi_le_cappedOutputBandChart_scale_mul_sqrt`), and below it the end cutoff at
+  the height $`1` moved by $`(c, 0)` vanishes to first order. So for $`p \ge 2` the $`W^{1,p}` jet
+  coefficient of the transfer with that cutoff is at most the jet coefficient of the $`W^{1,2}`
+  transfer ({forward}`TauCeti.Floer.norm_areaTransferCoeff_cappedOutputBandChart_endCutoff_le`), and
+  the $`W^{1,p}` transfer along the recentred chart is a far-end transfer
+  ({forward}`TauCeti.Floer.cappedOutputFarEndTransferW1p`), the counterpart of
+  {name}`TauCeti.Floer.cappedOutputFarEndTransfer` on $`W^{1,2}`.
+* *The conformal factor far out.* Beyond the height $`0` of the recentred output end the weight of
+  the capped surface is that of the pair of pants, so $`r \sqrt{\rho}` tends to $`2\pi \sqrt{2}`,
+  its limit along the recentred output end of the pair of pants
+  ({forward}`TauCeti.Floer.tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight`).
+* *The linear gluing estimate.* It is the linear gluing estimate for an $`L^p` scale (in the
+  namespace {name}`TauCeti.ConformalBandChart.IsLpScale`,
+  {name (full := TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing)}`exists_forall_ge_exists_rightInverse_jetOperator_endGluing`)
+  for the area scale of the recentred chart and the far-end transfer on $`W^{1,p}`.
 
 ## Main definitions
 
-* `TauCeti.Floer.cappedOutputFarEndTransferW1p`: the transfer along the recentred output end chart
-  of the capped surface with the end cutoff at the height `1`, from `W^{1,p}` of the cylinder to
-  `W^{1,p}_0(ℂ ∖ {1})`.
+* {forward}`TauCeti.Floer.cappedOutputFarEndTransferW1p`: the transfer along the recentred output
+  end chart of the capped surface with the end cutoff at the height $`1`, from $`W^{1,p}` of the
+  cylinder to $`W^{1,p}_0(\mathbb{C} \setminus \{1\})`.
 
 ## Main results
 
-* `TauCeti.Floer.tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight`: the
+* {forward}`TauCeti.Floer.tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight`: the
   conformal factor of the capped surface read along its recentred output end chart tends to
-  `2π √2`.
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing_w1p`:
+  $`2\pi \sqrt{2}`.
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing_w1p`:
   operators glued from an operator on the capped surface and a cylinder operator at the recentred
-  output end have right inverses on `W^{1,p}` bounded independently of the neck length.
+  output end have right inverses on $`W^{1,p}` bounded independently of the neck length.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -81,16 +85,17 @@ namespace Floer
 
 open StripSobolev
 
-/-! ### The far-end transfer on `W^{1,p}` along the recentred output end -/
+/-! ### The far-end transfer on $`W^{1,p}` along the recentred output end -/
 
 section FarEndTransferW1p
 
 variable {p : ℝ≥0∞} {c : ℝ}
 
-/-- For `p ≥ 2` and `0 ≤ c ≤ 1`, the `W^{1,p}` jet coefficient of the transfer along the recentred
-output end chart of the capped surface, with the end cutoff of the output end at the height `1`
-moved by `(c, 0)`, is at most the jet coefficient of the transfer: where the cutoff does not vanish
-to first order, the conformal factor of the cylindrical metric read in the chart is at least `π`. -/
+/-- For $`p \ge 2` and $`0 \le c \le 1`, the $`W^{1,p}` jet coefficient of the transfer along the
+recentred output end chart of the capped surface, with the end cutoff of the output end at the
+height $`1` moved by $`(c, 0)`, is at most the jet coefficient of the transfer: where the cutoff
+does not vanish to first order, the conformal factor of the cylindrical metric read in the chart is
+at least $`\pi`. -/
 theorem norm_areaTransferCoeff_cappedOutputBandChart_endCutoff_le (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     (hp : 2 ≤ p) (ζ : ℝ × ℝ) :
     ‖(cappedOutputBandChart c).areaTransferCoeff (V := V) p cappedCylindricalWeight
@@ -114,9 +119,9 @@ theorem norm_areaTransferCoeff_cappedOutputBandChart_endCutoff_le (hc₀ : 0 ≤
         exact fderiv_endCutoff_positiveEndChart_eq_zero inf (.inl (by linarith))
     rw [ConformalBandChart.areaTransferCoeff_def, h0, smul_zero]
 
-/-- For `p ≥ 2` and `0 ≤ c ≤ 1`, the `W^{1,p}` jet coefficient of the transfer along the recentred
-output end chart of the capped surface, with the end cutoff of the output end at the height `1`
-moved by `(c, 0)`, is essentially bounded. -/
+/-- For $`p \ge 2` and $`0 \le c \le 1`, the $`W^{1,p}` jet coefficient of the transfer along the
+recentred output end chart of the capped surface, with the end cutoff of the output end at the
+height $`1` moved by $`(c, 0)`, is essentially bounded. -/
 theorem memLp_areaTransferCoeff_cappedOutputBandChart_endCutoff (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     (hp : 2 ≤ p) :
     MemLp ((cappedOutputBandChart c).areaTransferCoeff (V := V) p cappedCylindricalWeight
@@ -130,9 +135,9 @@ theorem memLp_areaTransferCoeff_cappedOutputBandChart_endCutoff (hc₀ : 0 ≤ c
     (.of_forall fun ζ ↦ (norm_areaTransferCoeff_cappedOutputBandChart_endCutoff_le hc₀ hc₁ hp
       ζ).trans (hτ 1 le_rfl ζ))
 
-/-- Beyond the height `2` of the recentred output end, the `W^{1,p}` jet coefficient of the
-transfer along the recentred chart of the capped surface with the end cutoff at the height `1`
-moved by `(c, 0)` is that of the cutoff `1`. -/
+/-- Beyond the height $`2` of the recentred output end, the $`W^{1,p}` jet coefficient of the
+transfer along the recentred chart of the capped surface with the end cutoff at the height $`1`
+moved by $`(c, 0)` is that of the cutoff $`1`. -/
 theorem areaTransferCoeff_cappedOutputBandChart_endCutoff_of_two_le {ζ : ℝ × ℝ} (hζ : 2 ≤ ζ.1) :
     (cappedOutputBandChart c).areaTransferCoeff (V := V) p cappedCylindricalWeight
         (fun z ↦ endCutoff inf 1 (z - (c, 0))) ζ =
@@ -142,12 +147,14 @@ theorem areaTransferCoeff_cappedOutputBandChart_endCutoff_of_two_le {ζ : ℝ ×
 
 variable [Fact (1 ≤ p)]
 
-/-- **The far-end transfer on `W^{1,p}` along the recentred output end of the capped surface.**
-For `0 ≤ c ≤ 1` and `2 ≤ p < ∞`, the `W^{1,p}` transfer `W^{1,p}(ℝ × S¹) → W^{1,p}_0(ℂ ∖ {1})`
-for the cylindrical metric of the capped surface along the recentred output end chart
-`ζ ↦ φ'_∞(ζ) + (c, 0)`, with the end cutoff of the output end at the height `1` moved by
-`(c, 0)`, which vanishes below the height `0` of the recentred end and is `1` beyond its height
-`2`. It is the counterpart on `W^{1,p}` of `TauCeti.Floer.cappedOutputFarEndTransfer`. -/
+/-- *The far-end transfer on $`W^{1,p}` along the recentred output end of the capped surface.* For
+$`0 \le c \le 1` and $`2 \le p < \infty`, the $`W^{1,p}` transfer
+$`W^{1,p}(\mathbb{R} \times S^1) \to W^{1,p}_0(\mathbb{C} \setminus \{1\})` for the cylindrical
+metric of the capped surface along the recentred output end chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, with the end cutoff of the output end at the
+height $`1` moved by $`(c, 0)`, which vanishes below the height $`0` of the recentred end and is
+$`1` beyond its height $`2`. It is the counterpart on $`W^{1,p}` of
+{name}`TauCeti.Floer.cappedOutputFarEndTransfer`. -/
 noncomputable def cappedOutputFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hp : 2 ≤ p)
     (hpt : p ≠ ∞) :
     CylinderSobolev.W1p V p →L[ℝ]
@@ -158,9 +165,9 @@ noncomputable def cappedOutputFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤
     (fun _ hz hzc ↦ mem_cappedDomain_of_mem_tsupport_endCutoff_sub hc₀ hc₁ le_rfl hz hzc)
     (memLp_areaTransferCoeff_cappedOutputBandChart_endCutoff hc₀ hc₁ hp)
 
-/-- As an `Lᵖ` jet, the far-end transfer on `W^{1,p}` along the recentred output end of the capped
-surface is the `W^{1,p}` transfer along its chart with the end cutoff at the height `1` moved by
-`(c, 0)`. -/
+/-- As an $`L^p` jet, the far-end transfer on $`W^{1,p}` along the recentred output end of the
+capped surface is the $`W^{1,p}` transfer along its chart with the end cutoff at the height $`1`
+moved by $`(c, 0)`. -/
 @[simp]
 theorem coe_cappedOutputFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hp : 2 ≤ p)
     (hpt : p ≠ ∞) (x : CylinderSobolev.W1p V p) :
@@ -172,11 +179,12 @@ theorem coe_cappedOutputFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (h
 
 end FarEndTransferW1p
 
-/-- **The conformal factor of the capped surface at its recentred output end.** For `0 ≤ c ≤ 1`,
-read along the recentred output end chart `ζ ↦ φ'_∞(ζ) + (c, 0)` of the capped surface, the
-conformal factor `r √ρ` of its cylindrical metric tends to `2π √2` as the height `s → ∞`: beyond
-the height `0` the weight is the cylindrical weight of the pair of pants, whose conformal factor
-along the recentred output end tends to `2π √2`. -/
+/-- *The conformal factor of the capped surface at its recentred output end.* For $`0 \le c \le 1`,
+read along the recentred output end chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` of the
+capped surface, the conformal factor $`r \sqrt{\rho}` of its cylindrical metric tends to
+$`2\pi \sqrt{2}` as the height $`s \to \infty`: beyond the height $`0` the weight is the cylindrical
+weight of the pair of pants, whose conformal factor along the recentred output end tends to
+$`2\pi \sqrt{2}`. -/
 theorem tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) :
     Tendsto (fun ζ ↦ (cappedOutputBandChart c).scale ζ *
@@ -188,27 +196,31 @@ theorem tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight {c 
     positiveEndBandChart_scale, positiveEndBandChart_translate_chart,
     cappedCylindricalWeight_positiveEndChart_inf_add hc₀ hc₁ hζ]
 
-/-! ### Gluing a cylinder operator into the recentred output end on `W^{1,p}` -/
+/-! ### Gluing a cylinder operator into the recentred output end on $`W^{1,p}` -/
 
-/-- **Gluing a cylinder operator into the recentred output end of an operator on the capped surface,
-on `W^{1,p}`.** Let `0 ≤ c ≤ 1` and `2 ≤ p < ∞`. Let `D` be a first-order operator on the capped
-surface `ℂ ∖ {1}`, realized from `W^{1,p}_0(ℂ ∖ {1}, V)` to `Lᵖ(ℂ ∖ {1}, W)` of the cylindrical
-metric of the capped surface through a coefficient field `M` on orthonormal jets, essentially
-bounded for the area measure, as for `TauCeti.SymplecticForm.floerConformalW1pOperator`, and let
-`D_N` be a first-order operator on the cylinder `ℝ × S¹`, realized from `W^{1,p}(ℝ × S¹, V)` to
-`Lᵖ` through an essentially bounded coefficient field `N`. Suppose that their ends match at the
-output end recentred at `c`: read along the chart `ζ ↦ φ'_∞(ζ) + (c, 0)` with the `W^{1,p}` jet
-coefficient of the transfer with the cutoff `1`, the coefficient field of `D` converges to `G(t)` as
-`s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`. Suppose that `D` and
-`D_N` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a cylinder operator into the recentred output end of an operator on the capped surface,
+on $`W^{1,p}`.* Let $`0 \le c \le 1` and $`2 \le p < \infty`. Let $`D` be a first-order operator on
+the capped surface $`\mathbb{C} \setminus \{1\}`, realized from
+$`W^{1,p}_0(\mathbb{C} \setminus \{1\}, V)` to $`L^p(\mathbb{C} \setminus \{1\}, W)` of the
+cylindrical metric of the capped surface through a coefficient field {lean}`M` on orthonormal jets,
+essentially bounded for the area measure, as for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`,
+and let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1`, realized from
+$`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p` through an essentially bounded coefficient field
+{lean}`N`. Suppose that their ends match at the output end recentred at {lean}`c`: read along the
+chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` with the $`W^{1,p}` jet coefficient of the
+transfer with the cutoff $`1`, the coefficient field of $`D` converges to $`G(t)` as
+$`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`.
+Suppose that $`D` and $`D_N` have bounded linear right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height `s` of the recentred output end is below `R`, and, read along
-its chart, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a
-bounded linear right inverse `Lᵖ(ℂ ∖ {1}, W) → W^{1,p}_0(ℂ ∖ {1}, V)` of norm at most `C`. This is
-the `W^{1,p}` counterpart of
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on the capped surface whose coefficient field $`M'`
+is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` of the recentred
+output end is below $`R`, and, read along its chart, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, has a bounded linear right inverse
+$`L^p(\mathbb{C} \setminus \{1\}, W) \to W^{1,p}_0(\mathbb{C} \setminus \{1\}, V)` of norm at most
+$`C`. This is the $`W^{1,p}` counterpart of
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing_w1p
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W] {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞)

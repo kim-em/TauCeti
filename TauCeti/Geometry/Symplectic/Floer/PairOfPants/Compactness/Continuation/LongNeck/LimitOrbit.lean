@@ -9,77 +9,84 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continua
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Global
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair of pants at the long-neck end of the continuation family: energy and end orbits
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians. The
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data `G`, `J₁` and a
-continuation cylinder on each end. In a closed manifold `M`, two compactness statements for the
-pair-of-pants piece are known:
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+built from $`h_0`, $`J_1`, $`J_2`, $`hJ_1`, $`hJ_2` and $`L`. As every $`L_q \to \infty` the surface
+breaks into the pair of pants with the inner data $`G`, $`J_1` and a continuation cylinder on each
+end. In a closed manifold $`M`, two compactness statements for the pair-of-pants piece are known:
 
-* a subsequence converges in `C⁰` on `S` off a *finite* set `Z` of bubbling points, with
-  `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)` for a threshold `δ > 0` depending only on the data
-  (the theorem
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_pairOfPants`
-  in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Finite`);
-* for smooth solutions, a subsequence converges in `C¹` off a set of bubbling points that is only
-  known to meet each compact subset of `S` in finitely many points, to a Floer pair of pants of
-  the inner data whose energy is at most the energy bound `A + ∑ q, (B_q + Δ_q)` of the solutions
-  (`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Global`).
+* a subsequence converges in $`C^0` on $`S` off a _finite_ set $`Z` of bubbling points, with
+  $`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)` for a threshold $`\delta > 0` depending only
+  on the data (the theorem
+  {name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_pairOfPants)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_pairOfPants`
+  in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Finite`);
+* for smooth solutions, a subsequence converges in $`C^1` off a set of bubbling points that is only
+  known to meet each compact subset of $`S` in finitely many points, to a Floer pair of pants of the
+  inner data whose energy is at most the energy bound $`A + \sum_q (B_q + \Delta_q)` of the
+  solutions
+  ({name (full := TauCeti.SmoothTwoForm.Compatible.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck`,
+  in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Global`).
 
 This file puts the two together along one subsequence, and deduces that the limit breaks off a
-periodic orbit of the inner Hamiltonian `G_q` at each end `q` and, when these orbits are
+periodic orbit of the inner Hamiltonian $`G_q` at each end $`q` and, when these orbits are
 nondegenerate, converges to a single one along each whole end. All three results are in the
-namespace `TauCeti.SmoothTwoForm.Compatible`.
+namespace {name}`TauCeti.SmoothTwoForm.Compatible`.
 
-* **One subsequence.** Apply the finite theorem, then the `C¹` theorem to the subsequence it gives.
-  The second set `Z'` of bubbling points lies in the finite set `Z` of the first: near a point of
-  `S \ Z` the energy densities of the pair-of-pants data are eventually bounded, and they are those
-  of the family once the necks have passed a truncation containing a neighbourhood of the point;
-  energy that concentrates at a point of measure zero forces the densities to blow up there, so
-  none concentrates where they are bounded
-  (`TauCeti.not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn`). So the
-  limit is a `C¹` Floer pair of pants of the inner data off the finite set `Z`, of energy on
-  `S \ Z` at most `A + ∑ q, (B_q + Δ_q)`. This is the theorem
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants`.
-* **The orbits at the ends.** The pair-of-pants data of `G` are `G_q(t) dt` far out on each end,
-  where the pair-of-pants structure is the end structure `J₁ q t`. A finite-energy Floer solution
+* *One subsequence.* Apply the finite theorem, then the $`C^1` theorem to the subsequence it gives.
+  The second set $`Z'` of bubbling points lies in the finite set $`Z` of the first: near a point of
+  $`S \setminus Z` the energy densities of the pair-of-pants data are eventually bounded, and they
+  are those of the family once the necks have passed a truncation containing a neighbourhood of the
+  point; energy that concentrates at a point of measure zero forces the densities to blow up there,
+  so none concentrates where they are bounded
+  ({name}`TauCeti.not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn`). So the limit is a
+  $`C^1` Floer pair of pants of the inner data off the finite set $`Z`, of energy on
+  $`S \setminus Z` at most $`A + \sum_q (B_q + \Delta_q)`. This is the theorem
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants`.
+* *The orbits at the ends.* The pair-of-pants data of $`G` are $`G_q(t) dt` far out on each end,
+  where the pair-of-pants structure is the end structure $`J_1 q t`. A finite-energy Floer solution
   of such data off finitely many points breaks off a periodic orbit at each end (the theorem
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants` in the namespace
-  `TauCeti.SmoothTwoForm.Compatible`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum`): there are an orbit `y_q`
-  of `G_q` and heights `s_n → ∞` such that the end loops `t ↦ v(φ_q(±s_n, t))` converge to `y_q`.
-  This is the theorem
-`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_pantsContinuation_pairOfPants`.
-* **Convergence along the whole ends.** For inner Hamiltonians `G_q` of class `C⁴`, inner end
-  structures `J₁ q t` of class `C³` and nondegenerate orbits of every `G_q`, the end loops of `v`
-  converge, as `s → ∞`, to a single orbit of `G_q` along each whole end (the theorem
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants` in the
-  namespace `TauCeti.SmoothTwoForm.Compatible`, also in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum`). For the limit at the
-  long-neck end this is the theorem
-  `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants`.
+  {name (full := TauCeti.SmoothTwoForm.Compatible.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants`
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`, in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum`): there are an orbit
+  $`y_q` of $`G_q` and heights $`s_n \to \infty` such that the end loops
+  $`t \mapsto v(\varphi_q(\pm s_n, t))` converge to $`y_q`. This is the theorem
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_pantsContinuation_pairOfPants)}`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_pantsContinuation_pairOfPants`.
+* *Convergence along the whole ends.* For inner Hamiltonians $`G_q` of class $`C^4`, inner end
+  structures $`J_1 q t` of class $`C^3` and nondegenerate orbits of every $`G_q`, the end loops of
+  $`v` converge, as $`s \to \infty`, to a single orbit of $`G_q` along each whole end (the theorem
+  {name (full := TauCeti.SmoothTwoForm.Compatible.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants`
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`, also in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum`). For the limit at
+  the long-neck end this is the theorem
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants`.
 
 These are the asymptotic orbits of the pair-of-pants level of the limit configuration, independent
 of any sequence of heights. Nothing here links them to the orbits at which the levels that break
 off along the necks begin: the continuation cylinders on the whole necks, the Floer cylinders of
 the inner Hamiltonians that break off between the pair of pants and the necks, and the bubbles at
-the points of `Z` are not treated here.
+the points of $`Z` are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -100,11 +107,11 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- **No energy of the family concentrates where the pair-of-pants densities are bounded.** Let
-`uₖ` be maps and `Lₖ` neck positions with `Lₖ q → ∞` on every end. Near a point `z` of `S` at which
-the energy densities of the pair-of-pants data of `G` along the `uₖ` are eventually bounded, no
-energy of the continuation family concentrates: for no `δ > 0` does every disc about `z`
-eventually carry family energy at least `δ`. -/
+/-- *No energy of the family concentrates where the pair-of-pants densities are bounded.* Let $`u_k`
+be maps and $`L_k` neck positions with $`L_k q \to \infty` on every end. Near a point {lean}`z` of
+$`S` at which the energy densities of the pair-of-pants data of {lean}`G` along the $`u_k` are
+eventually bounded, no energy of the continuation family concentrates: for no $`\delta > 0` does
+every disc about {lean}`z` eventually carry family energy at least {lean}`δ`. -/
 private theorem not_forall_eventually_le_setIntegral_ball_pantsContinuation
     {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} (hL : ∀ q, Tendsto (fun k ↦ L k q) atTop atTop)
     {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) {N : Set (ℝ × ℝ)} (hN : N ∈ 𝓝 z) {A' : ℝ}
@@ -136,35 +143,39 @@ private theorem not_forall_eventually_le_setIntegral_ball_pantsContinuation
 
 variable [I.Boundaryless] [CompactSpace M]
 
-/-- **At the long-neck end of the continuation family, the limit on the whole pair of pants is a
-`C¹` Floer pair of pants of finite energy off finitely many bubbling points.** Let `σ` be a
-two-form on a closed manifold `M` compatible with a smooth almost complex structure `J₀`, let the
-inner and outer end structures `J₁ q t`, `J₂ q t` be tamed by `σ`, with `J₁ q` of period one in `t`
-and jointly `C²` on `ℝ × M`, and let `G_q`, `H_q` be period-one Hamiltonians, `G_q` of class `C³`
-and `H_q` of class `C¹`, with `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`. Let `e : M → F` be an
-injective `C¹` map into a normed space, such as the Whitney embedding, and over each compact subset
-of `S` let the pair-of-pants structure of `J₁` be uniformly tame with respect to `e` and the
-pushforwards through `e` of the Hamiltonian vector fields of the two components of the
-pair-of-pants perturbation of `G` be bounded. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth maps from `S` to `M` solving the Floer equation of the continuation
-family for neck positions `Lₖ`, for the structures of the family, with `Lₖ q → ∞` on every end,
-whose end loops converge pointwise to loops `xₖ q`, whose symplectic area density is integrable
-over `S`, and whose topological energy `∫_S uₖ^*σ + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`.
-Then there are a subsequence `φ`, a finite set `Z ⊆ S` with `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)` and a
-map `v` such that along `φ`
+/-- *At the long-neck end of the continuation family, the limit on the whole pair of pants is a
+$`C^1` Floer pair of pants of finite energy off finitely many bubbling points.* Let {lean}`σ` be a
+two-form on a closed manifold {lean}`M` compatible with a smooth almost complex structure
+{lean}`J₀`, let the inner and outer end structures $`J_1 q t`, $`J_2 q t` be tamed by {lean}`σ`,
+with $`J_1 q` of period one in $`t` and jointly $`C^2` on $`\mathbb{R} \times M`, and let $`G_q`,
+$`H_q` be period-one Hamiltonians, $`G_q` of class $`C^3` and $`H_q` of class $`C^1`, with
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`. Let $`e : M \to F` be an injective $`C^1`
+map into a normed space, such as the Whitney embedding, and over each compact subset of $`S` let the
+pair-of-pants structure of {lean}`J₁` be uniformly tame with respect to {lean}`e` and the
+pushforwards through {lean}`e` of the Hamiltonian vector fields of the two components of the
+pair-of-pants perturbation of {lean}`G` be bounded. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth maps from $`S` to {lean}`M` solving the Floer equation of
+the continuation family for neck positions $`L_k`, for the structures of the family, with
+$`L_k q \to \infty` on every end, whose end loops converge pointwise to loops $`x_k q`, whose
+symplectic area density is integrable over $`S`, and whose topological energy
+$`\int_S u_k^*\sigma + \sum_q \pm\int_0^1 H_q(t, x_k(q, t))\, dt` is at most $`A`. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq S` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)` and a map $`v` such that along $`\varphi`
 
-* every disc about a point of `Z` eventually carries Floer energy of the solutions at least `δ`;
-* the energy densities of the pair-of-pants perturbation of `G` along the solutions are eventually
-  bounded near every point of `S \ Z`;
-* `v` is `C¹` on `S \ Z`, and the solutions converge to `v` there, locally uniformly after applying
-  `e`, pointwise in `M`, and in `C¹`: in the chart at every `α ∈ M`, the derivatives of the
-  coordinate expressions converge locally uniformly where `v` lies in the source of the chart;
-* `v` solves on `S \ Z` the Floer equation of the pair-of-pants perturbation
-  `TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
-  structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J₁ hJ₁` of the inner end
-  structures;
-* the energy density of `v` for these data is integrable on `S \ Z`, with energy there at most
-  `A + ∑ q, (B_q + Δ_q)`. -/
+* every disc about a point of $`Z` eventually carries Floer energy of the solutions at least
+  $`\delta`;
+* the energy densities of the pair-of-pants perturbation of {lean}`G` along the solutions are
+  eventually bounded near every point of $`S \setminus Z`;
+* $`v` is $`C^1` on $`S \setminus Z`, and the solutions converge to $`v` there, locally uniformly
+  after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1`: in the chart at every
+  $`\alpha \in M`, the derivatives of the coordinate expressions converge locally uniformly where
+  $`v` lies in the source of the chart;
+* $`v` solves on $`S \setminus Z` the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
+  structure {lean}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J₁ hJ₁` of the inner
+  end structures;
+* the energy density of $`v` for these data is integrable on $`S \setminus Z`, with energy there at
+  most $`A + \sum_q (B_q + \Delta_q)`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -285,14 +296,15 @@ theorem
     (setIntegral_mono_set hvint (ae_restrict_of_forall_mem hS'm hv0)
       hsub.eventuallySubset).trans hvE⟩
 
-/-- **At the long-neck end of the continuation family, the limit on the whole pair of pants breaks
-off a periodic orbit of the inner Hamiltonian at each end.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants`,
-and for `e` with injective differential into a finite-dimensional normed space, there is a
-threshold `δ > 0` such that every sequence of solutions as there has a subsequence with all the
-conclusions of that theorem, whose limit `v` on `S \ Z` also breaks off a `1`-periodic orbit of the
-inner Hamiltonian `G_q` at each end `q`: there are heights `s_n → ∞` such that the loops
-`t ↦ v(φ_q(±s_n, t))` converge to the orbit, pointwise in `M` and uniformly after applying `e`. -/
+/-- *At the long-neck end of the continuation family, the limit on the whole pair of pants breaks
+off a periodic orbit of the inner Hamiltonian at each end.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants`,
+and for {lean}`e` with injective differential into a finite-dimensional normed space, there is a
+threshold $`\delta > 0` such that every sequence of solutions as there has a subsequence with all
+the conclusions of that theorem, whose limit $`v` on $`S \setminus Z` also breaks off a
+$`1`-periodic orbit of the inner Hamiltonian $`G_q` at each end $`q`: there are heights
+$`s_n \to \infty` such that the loops $`t \mapsto v(\varphi_q(\pm s_n, t))` converge to the orbit,
+pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem
     exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_pantsContinuation_pairOfPants
     [FiniteDimensional ℝ F]
@@ -386,16 +398,17 @@ theorem
     fun q ↦ exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants h₀ J₁ hJ₁
       hJ₁p hJ₁s q (hG q) ((hGs q).of_le (by norm_num)) he he_inj hde hJc hvC1 hvfl hvint⟩
 
-/-- **At the long-neck end of the continuation family, the limit on the whole pair of pants
-converges to an orbit of the inner Hamiltonian along each whole end.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants`,
-with inner end structures `J₁ q t` jointly `C³` on `ℝ × M`, inner Hamiltonians `G_q` of class `C⁴`,
-every `1`-periodic orbit of every `G_q` nondegenerate, and `e` with injective differential into a
-finite-dimensional normed space, there is a threshold `δ > 0` such that every sequence of solutions
-as there has a subsequence with all the conclusions of that theorem, whose limit `v` on `S \ Z`
-also converges along each whole end to a single orbit: for every end `q` there is a `1`-periodic
-orbit `y` of the Hamiltonian vector field of `G_q` such that the loops `t ↦ v(φ_q(±s, t))`
-converge to `y` as `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+/-- *At the long-neck end of the continuation family, the limit on the whole pair of pants converges
+to an orbit of the inner Hamiltonian along each whole end.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_pairOfPants`,
+with inner end structures $`J_1 q t` jointly $`C^3` on $`\mathbb{R} \times M`, inner Hamiltonians
+$`G_q` of class $`C^4`, every $`1`-periodic orbit of every $`G_q` nondegenerate, and {lean}`e` with
+injective differential into a finite-dimensional normed space, there is a threshold $`\delta > 0`
+such that every sequence of solutions as there has a subsequence with all the conclusions of that
+theorem, whose limit $`v` on $`S \setminus Z` also converges along each whole end to a single orbit:
+for every end $`q` there is a $`1`-periodic orbit $`y` of the Hamiltonian vector field of $`G_q`
+such that the loops $`t \mapsto v(\varphi_q(\pm s, t))` converge to $`y` as $`s \to \infty`,
+pointwise in {lean}`M` and uniformly after applying {lean}`e`.
 
 So the pair-of-pants level of the limit configuration at the long-neck end has well-defined
 asymptotic orbits of the inner Hamiltonians at its three ends, independent of any sequence of

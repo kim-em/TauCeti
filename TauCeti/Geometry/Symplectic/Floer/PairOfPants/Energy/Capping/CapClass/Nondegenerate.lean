@@ -7,69 +7,79 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Capping.CapClass
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the capping family with nondegenerate ends at cap classes
 
-The capping families plumb the negative PSS plane with Hamiltonian `H_q` into the input end
-`q ≠ ∞` of the pair of pants `S = ℂ ∖ {0, 1}` with Hamiltonians `H`, along a neck of length
-`L > 4`, giving the perturbation `K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L`.
-The maps they count extend across the capped puncture `c_q`, the centre of the pole disc of the
-plane. For such a map `u`, `C¹` at `c_q`, the energy identity at cap classes
-(`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action` and its
-counterpart at `1`, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, like the theorems
-below) assumes that the loops of `u` along the other input `q'` and the output end converge in
-`C¹`, through charts, to smooth loops. This file removes these `C¹` hypotheses for Floer solutions
-whose two remaining ends are cylindrical and nondegenerate in symplectic charts, and writes the
-energy cutoff and the action bound of the capping family across the capped puncture in the same
-form.
+The capping families plumb the negative PSS plane with Hamiltonian $`H_q` into the input end
+$`q \ne \infty` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H`,
+along a neck of length $`L > 4`, giving the perturbation $`K_L`, given by
+{name}`TauCeti.Floer.plumbedPerturbation` applied to {name}`Pi.single` of $`\infty` and $`H_q`, then
+$`H`, $`q` and $`L`. The maps they count extend across the capped puncture $`c_q`, the centre of the
+pole disc of the plane. For such a map $`u`, $`C^1` at $`c_q`, the energy identity at cap classes
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action)}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action`
+and its counterpart at $`1`, in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, like
+the theorems below) assumes that the loops of $`u` along the other input $`q'` and the output end
+converge in $`C^1`, through charts, to smooth loops. This file removes these $`C^1` hypotheses for
+Floer solutions whose two remaining ends are cylindrical and nondegenerate in symplectic charts, and
+writes the energy cutoff and the action bound of the capping family across the capped puncture in
+the same form.
 
-**The ends in charts.** Beyond the height `L` the datum `K_L` is `H_r(t) dt` on the two ends
-`r ≠ q` (`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`). Suppose that,
-beyond some height, each of these ends lies in a compact set `B_r` in the source of a symplectic
-chart `φ_r` reading `H_r` as a smooth `1`-periodic Hamiltonian `F_r` whose `1`-periodic orbits in
-`φ_r(B_r)` are nondegenerate, and the cylindrical structures as a `C²` family. By the exponential
-decay of an end, read in the end coordinates of the energy identity
-(`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf` on the input and
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf` on the output), `φ_r ∘ u`
-then converges in `C¹` along the end to the stationary cylinder over a smooth `1`-periodic orbit of
-`F_r` in the target of `φ_r`: these are the end hypotheses of the energy identity. The capped end
-carries the zero Hamiltonian, whose orbits are all degenerate, so no such hypothesis is made
-there; instead its loops converge in `C¹` to the constant loop at `u(c_q)`
-(`TauCeti.Floer.exists_partialDiffeomorph_eventually_forall_mem_and_norm_le`), capped by the
-constant cap, of action `0` (`TauCeti.Floer.SphericalCapClass.action_zero_mk_refl`).
+*The ends in charts.* Beyond the height $`L` the datum $`K_L` is $`H_r(t) dt` on the two ends
+$`r \ne q` ({name}`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`). Suppose
+that, beyond some height, each of these ends lies in a compact set $`B_r` in the source of a
+symplectic chart $`\varphi_r` reading $`H_r` as a smooth $`1`-periodic Hamiltonian $`F_r` whose
+$`1`-periodic orbits in $`\varphi_r(B_r)` are nondegenerate, and the cylindrical structures as a
+$`C^2` family. By the exponential decay of an end, read in the end coordinates of the energy
+identity
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`
+on the input and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`
+on the output), $`\varphi_r \circ u` then converges in $`C^1` along the end to the stationary
+cylinder over a smooth $`1`-periodic orbit of $`F_r` in the target of $`\varphi_r`: these are the
+end hypotheses of the energy identity. The capped end carries the zero Hamiltonian, whose orbits are
+all degenerate, so no such hypothesis is made there; instead its loops converge in $`C^1` to the
+constant loop at $`u(c_q)`
+({name}`TauCeti.Floer.exists_partialDiffeomorph_eventually_forall_mem_and_norm_le`), capped by the
+constant cap, of action $`0` ({name}`TauCeti.Floer.SphericalCapClass.action_zero_mk_refl`).
 
-**The energy at cap classes.** Let `γ'` and `γ` be the loops to which the loops of `u` along the
-other input and the output converge, `κ'` and `κ` cap classes of them, and `κ_c` the constant cap
-class at `u(c_q)`, and let the symplectic area density of `u` be integrable over `S`. Then
-- if the energy density of `u` is also integrable over `S`, the energy is
-  `E(u) = A_{H_q'}(γ', κ') - A_{H_∞}(γ, κ) + a(A) - ∫_S R_{K_L}(u)`, where `A` is the class of `u`
-  relative to `κ_c`, `κ'` and `κ`
-  (`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action_`
-  `of_cylindrical`, and
-  `integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action_`
-  `of_cylindrical` for the capping family at `1`);
-- for almost complex structures tamed by the form and `|H_r| ≤ B_r`, with no hypothesis on the
-  energy of `u` (its energy density is then integrable,
-  `integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto`), the energy of
-  `u` over every region of `S` is at most
-  `A_{H_q'}(γ', κ') - A_{H_∞}(γ, κ) + a(A) + B_q + B₀ + B₁ + B_∞`
-  (`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub_`
-  `of_cylindrical`),
-  and this combination of actions and area is at least `-(B_q + B₀ + B₁ + B_∞)`
-  (`neg_add_sum_le_action_sub_action_plumbedPerturbation_single_inf_zero_of_cylindrical`).
+*The energy at cap classes.* Let $`\gamma'` and $`\gamma` be the loops to which the loops of $`u`
+along the other input and the output converge, $`\kappa'` and $`\kappa` cap classes of them, and
+$`\kappa_c` the constant cap class at $`u(c_q)`, and let the symplectic area density of $`u` be
+integrable over $`S`. Then
+- if the energy density of $`u` is also integrable over $`S`, the energy is
+  $`E(u) = A_{H_q'}(\gamma', \kappa') - A_{H_{\infty}}(\gamma, \kappa) + a(A) - \int_S R_{K_L}(u)`,
+  where $`A` is the class of $`u` relative to $`\kappa_c`, $`\kappa'` and $`\kappa`
+  (
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action_of_cylindrical)}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action_of_cylindrical`,
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action_of_cylindrical)}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action_of_cylindrical`
+  for the capping family at $`1`);
+- for almost complex structures tamed by the form and $`|H_r| \le B_r`, with no hypothesis on the
+  energy of $`u` (its energy density is then integrable,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto)}`integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto`),
+  the energy of $`u` over every region of $`S` is at most
+  $`A_{H_q'}(\gamma', \kappa') - A_{H_{\infty}}(\gamma, \kappa) + a(A) + B_q + B_0 + B_1 + B_{\infty}`
+  (
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub_of_cylindrical)}`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub_of_cylindrical`),
+  and this combination of actions and area is at least
+  $`-(B_q + B_0 + B_1 + B_{\infty})`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_add_sum_le_action_sub_action_plumbedPerturbation_single_inf_zero_of_cylindrical)}`neg_add_sum_le_action_sub_action_plumbedPerturbation_single_inf_zero_of_cylindrical`).
 
-The constant `B_q + B₀ + B₁ + B_∞` does not depend on the neck length, so the last two bounds are
-uniform along the family. They are the energy cutoff and the lower bound on the area of the classes
-behind the compactness and the support of the counts of the capping families, which prove the unit
-property of the pair-of-pants product, at the cap classes indexing these counts.
+The constant $`B_q + B_0 + B_1 + B_{\infty}` does not depend on the neck length, so the last two
+bounds are uniform along the family. They are the energy cutoff and the lower bound on the area of
+the classes behind the compactness and the support of the counts of the capping families, which
+prove the unit property of the pair-of-pants product, at the cap classes indexing these counts.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
 -/
 
@@ -96,14 +106,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ωᵣ : SymplecticForm Vᵣ} {ωₒ : SymplecticForm V}
 
-/-- The other input `r` and the output of a Floer solution of the capping family at `q`,
-cylindrical and nondegenerate in symplectic charts beyond a height `s₀ ≥ L`, satisfy the end
-hypotheses of the energy identity at cap classes. Beyond the height `L` the capped datum is
-`H_r(t) dt` on these ends (`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`), so
-the one-end readings of the decay theorem apply: on the input `r` in the coordinates `(s, t)`
-(`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`), on the output
-in the reflected coordinates `(s, t) ↦ φ_∞(-s, t)`
-(`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`). -/
+/-- The other input {lean}`r` and the output of a Floer solution of the capping family at {lean}`q`,
+cylindrical and nondegenerate in symplectic charts beyond a height $`s_0 \ge L`, satisfy the end
+hypotheses of the energy identity at cap classes. Beyond the height {lean}`L` the capped datum is
+$`H_r(t) dt` on these ends ({name}`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`),
+so the one-end readings of the decay theorem apply: on the input {lean}`r` in the coordinates
+$`(s, t)` ({name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`),
+on the output in the reflected coordinates $`(s, t) \mapsto \varphi_{\infty}(-s, t)`
+({name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`). -/
 private theorem exists_endHypotheses_plumbedPerturbation_single_inf_of_cylindrical
     (hω : ω.IsNondegenerate) {q r : Puncture} (hq : q ≠ inf) (hr : r ≠ inf) (hrq : r ≠ q)
     (hH : ∀ r, Periodic (H r) 1)
@@ -212,19 +222,20 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace G M] [I.Boundaryless] [Is
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **The energy identity of the capping family at `0` with nondegenerate ends.** Plumb the
-negative plane with Hamiltonian `H_0` into the input end `0` of the pair of pants with
-period-one `C¹` Hamiltonians `H`, on a compact manifold with a closed nondegenerate two-form `ω`,
-along a neck of length `L > 4`. Let `u` be a smooth solution of the Floer equation
-`(du - X_{K_L})^{0,1} = 0` on `S`, `C¹` at the capped puncture `0`, whose energy density and
-symplectic area density are integrable over `S`, and whose loops along the input `1` and the
-output converge to loops `γ₁` and `γ`. Suppose that, beyond a height `s₀ ≥ L`, these two ends are
-cylindrical and nondegenerate in symplectic charts, as in
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`, with smooth Hamiltonians
-`F₁` and `Fₒ` in the charts. Then for cap classes `κ₁` and `κ` of these loops the energy of `u`
-is the capped action of the input `1` minus that of the output, plus the area of the class of `u`
-relative to `κ₁`, `κ` and the constant cap class at `u(c_0)`, minus the integrated curvature,
-as in `integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action`. -/
+/-- *The energy identity of the capping family at $`0` with nondegenerate ends.* Plumb the negative
+plane with Hamiltonian $`H_0` into the input end $`0` of the pair of pants with period-one $`C^1`
+Hamiltonians {lean}`H`, on a compact manifold with a closed nondegenerate two-form {lean}`ω`, along
+a neck of length $`L > 4`. Let {lean}`u` be a smooth solution of the Floer equation
+$`(du - X_{K_L})^{0,1} = 0` on $`S`, $`C^1` at the capped puncture $`0`, whose energy density and
+symplectic area density are integrable over $`S`, and whose loops along the input $`1` and the
+output converge to loops {lean}`γ₁` and {lean}`γ`. Suppose that, beyond a height $`s_0 \ge L`, these
+two ends are cylindrical and nondegenerate in symplectic charts, as in
+{name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`, with smooth
+Hamiltonians {lean}`F₁` and {lean}`Fₒ` in the charts. Then for cap classes {lean}`κ₁` and {lean}`κ`
+of these loops the energy of {lean}`u` is the capped action of the input $`1` minus that of the
+output, plus the area of the class of {lean}`u` relative to {lean}`κ₁`, {lean}`κ` and the constant
+cap class at $`u(c_0)`, minus the integrated curvature, as in
+{name}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action`. -/
 theorem
 integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : ∀ r, Periodic (H r) 1)
@@ -344,15 +355,14 @@ integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_ac
     hH hHs hL hu hu₀ hE hA hγ₁ hγ hξ₁ hξp₁ hξΦ₁ hsrc₁ hconv₁ hξ hξp hξΦ hsrc hconv ha₀ ha₁ ha hc₁
       h₀₁ h₀ h₁ h κ₁ κ
 
-/-- **The energy cutoff of the capping family at `0` with nondegenerate ends.** Under the
-hypotheses of
-`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action_`
-`of_cylindrical`,
-without the integrability of the energy density, let the almost complex structures `J z` be tamed
-by `ω`, and let `|H_r| ≤ B_r`. Then the energy of `u` over every region `Ω ⊆ S` is at most the
-capped action of the input `1` minus that of the output, plus the area of the class of `u`
-relative to `κ₁`, `κ` and the constant cap class at `u(c_0)`, plus `B₀ + ∑_r B_r`, whatever
-the neck length `L > 4`. -/
+/-- *The energy cutoff of the capping family at $`0` with nondegenerate ends.* Under the hypotheses
+of
+{name}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_eq_action_sub_action_of_cylindrical`,
+without the integrability of the energy density, let the almost complex structures
+$`J(z)` be tamed by {lean}`ω`, and let $`|H_r| \le B_r`. Then the energy of {lean}`u` over every
+region $`\Omega \subseteq S` is at most the capped action of the input $`1` minus that of the
+output, plus the area of the class of {lean}`u` relative to {lean}`κ₁`, {lean}`κ` and the constant
+cap class at $`u(c_0)`, plus $`B_0 + \sum_r B_r`, whatever the neck length $`L > 4`. -/
 theorem
 setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : ∀ r, Periodic (H r) 1)
@@ -481,13 +491,13 @@ setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub
     SphericalCapClass.action_zero_mk_refl] at e
   linarith
 
-/-- **The action bound of the capping family at `0` with nondegenerate ends.** Under the
+/-- *The action bound of the capping family at $`0` with nondegenerate ends.* Under the
 hypotheses of
-`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub_`
-`of_cylindrical`, the
-capped action of the input `1` minus that of the output, plus the area of the class of `u`
-relative to `κ₁`, `κ` and the constant cap class at `u(c_0)`, is at least
-`-(B₀ + ∑_r B_r)`, whatever the neck length `L > 4`. This is the lower bound on the area
+{name}`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_zero_le_action_sub_of_cylindrical`,
+the
+capped action of the input $`1` minus that of the output, plus the area of the class of {lean}`u`
+relative to {lean}`κ₁`, {lean}`κ` and the constant cap class at $`u(c_0)`, is at least
+$`-(B_0 + \sum_r B_r)`, whatever the neck length $`L > 4`. This is the lower bound on the area
 of the classes of the capping family between given capped orbits behind the support of its
 counts. -/
 theorem neg_add_sum_le_action_sub_action_plumbedPerturbation_single_inf_zero_of_cylindrical
@@ -592,19 +602,20 @@ theorem neg_add_sum_le_action_sub_action_plumbedPerturbation_single_inf_zero_of_
   rw [Measure.restrict_empty, integral_zero_measure] at e
   linarith
 
-/-- **The energy identity of the capping family at `1` with nondegenerate ends.** Plumb the
-negative plane with Hamiltonian `H_1` into the input end `1` of the pair of pants with
-period-one `C¹` Hamiltonians `H`, on a compact manifold with a closed nondegenerate two-form `ω`,
-along a neck of length `L > 4`. Let `u` be a smooth solution of the Floer equation
-`(du - X_{K_L})^{0,1} = 0` on `S`, `C¹` at the capped puncture `1`, whose energy density and
-symplectic area density are integrable over `S`, and whose loops along the input `0` and the
-output converge to loops `γ₀` and `γ`. Suppose that, beyond a height `s₀ ≥ L`, these two ends are
-cylindrical and nondegenerate in symplectic charts, as in
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`, with smooth Hamiltonians
-`F₀` and `Fₒ` in the charts. Then for cap classes `κ₀` and `κ` of these loops the energy of `u`
-is the capped action of the input `0` minus that of the output, plus the area of the class of `u`
-relative to `κ₀`, `κ` and the constant cap class at `u(c_1)`, minus the integrated curvature,
-as in `integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action`. -/
+/-- *The energy identity of the capping family at $`1` with nondegenerate ends.* Plumb the negative
+plane with Hamiltonian $`H_1` into the input end $`1` of the pair of pants with period-one $`C^1`
+Hamiltonians {lean}`H`, on a compact manifold with a closed nondegenerate two-form {lean}`ω`, along
+a neck of length $`L > 4`. Let {lean}`u` be a smooth solution of the Floer equation
+$`(du - X_{K_L})^{0,1} = 0` on $`S`, $`C^1` at the capped puncture $`1`, whose energy density and
+symplectic area density are integrable over $`S`, and whose loops along the input $`0` and the
+output converge to loops {lean}`γ₀` and {lean}`γ`. Suppose that, beyond a height $`s_0 \ge L`, these
+two ends are cylindrical and nondegenerate in symplectic charts, as in
+{name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`, with smooth
+Hamiltonians {lean}`F₀` and {lean}`Fₒ` in the charts. Then for cap classes {lean}`κ₀` and {lean}`κ`
+of these loops the energy of {lean}`u` is the capped action of the input $`0` minus that of the
+output, plus the area of the class of {lean}`u` relative to {lean}`κ₀`, {lean}`κ` and the constant
+cap class at $`u(c_1)`, minus the integrated curvature, as in
+{name}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action`. -/
 theorem
 integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : ∀ r, Periodic (H r) 1)
@@ -724,15 +735,14 @@ integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_act
     hH hHs hL hu hu₁ hE hA hγ₀ hγ hξ₀ hξp₀ hξΦ₀ hsrc₀ hconv₀ hξ hξp hξΦ hsrc hconv ha₁ ha₀ ha hc₀
       h₀₁ h₀ h₁ h κ₀ κ
 
-/-- **The energy cutoff of the capping family at `1` with nondegenerate ends.** Under the
-hypotheses of
-`integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action_`
-`of_cylindrical`,
-without the integrability of the energy density, let the almost complex structures `J z` be tamed
-by `ω`, and let `|H_r| ≤ B_r`. Then the energy of `u` over every region `Ω ⊆ S` is at most the
-capped action of the input `0` minus that of the output, plus the area of the class of `u`
-relative to `κ₀`, `κ` and the constant cap class at `u(c_1)`, plus `B₁ + ∑_r B_r`, whatever
-the neck length `L > 4`. -/
+/-- *The energy cutoff of the capping family at $`1` with nondegenerate ends.* Under the hypotheses
+of
+{name}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_one_eq_action_sub_action_of_cylindrical`,
+without the integrability of the energy density, let the almost complex structures
+$`J(z)` be tamed by {lean}`ω`, and let $`|H_r| \le B_r`. Then the energy of {lean}`u` over every
+region $`\Omega \subseteq S` is at most the capped action of the input $`0` minus that of the
+output, plus the area of the class of {lean}`u` relative to {lean}`κ₀`, {lean}`κ` and the constant
+cap class at $`u(c_1)`, plus $`B_1 + \sum_r B_r`, whatever the neck length $`L > 4`. -/
 theorem
 setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_one_le_action_sub_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : ∀ r, Periodic (H r) 1)
@@ -863,13 +873,13 @@ setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_one_le_action_sub_
     SphericalCapClass.action_zero_mk_refl] at e
   linarith
 
-/-- **The action bound of the capping family at `1` with nondegenerate ends.** Under the
+/-- *The action bound of the capping family at $`1` with nondegenerate ends.* Under the
 hypotheses of
-`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_one_le_action_sub_`
-`of_cylindrical`, the
-capped action of the input `0` minus that of the output, plus the area of the class of `u`
-relative to `κ₀`, `κ` and the constant cap class at `u(c_1)`, is at least
-`-(B₁ + ∑_r B_r)`, whatever the neck length `L > 4`. This is the lower bound on the area
+{name}`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_one_le_action_sub_of_cylindrical`,
+the
+capped action of the input $`0` minus that of the output, plus the area of the class of {lean}`u`
+relative to {lean}`κ₀`, {lean}`κ` and the constant cap class at $`u(c_1)`, is at least
+$`-(B_1 + \sum_r B_r)`, whatever the neck length $`L > 4`. This is the lower bound on the area
 of the classes of the capping family between given capped orbits behind the support of its
 counts. -/
 theorem neg_add_sum_le_action_sub_action_plumbedPerturbation_single_inf_one_of_cylindrical

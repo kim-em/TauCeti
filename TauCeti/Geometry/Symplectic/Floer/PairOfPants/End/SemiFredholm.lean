@@ -14,57 +14,65 @@ import TauCeti.Geometry.Symplectic.Floer.EndLinearization.Chart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import TauCeti.Topology.Instances.Real.TSupport
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The end estimate of the linearized Floer operator on the pair of pants
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let `u` be a Floer pair of pants
-for the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` of period-one
-Hamiltonians `H_q`, on `S = ℂ ∖ {0, 1}` in the real coordinates `ℝ × ℝ ≃ ℂ`. In the positive end
-chart `φ'_q` (`TauCeti.Floer.positiveEndChart`) the end `q` is a Floer half-cylinder of the
-positive end Hamiltonian `H'_q`, and at a nondegenerate asymptotic orbit the linearized operator
-of the half-cylinder controls the whole `W^{1,2}` norm of sections supported far out on the end
-(`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`). This file
-transfers that estimate to the linearized operator `D_u` of the pair of pants on `S`
-(`exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization`): the energy
-of a section `ξ` supported far out on the end, read in the end chart, is controlled by
-`∫_S ‖D_u ξ‖²`. It is the end ingredient of the semi-Fredholm estimate of `D_u` in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let $`u` be a Floer pair of
+pants for the pair-of-pants perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation` of period-one
+Hamiltonians $`H_q`, on $`S = \mathbb{C} \setminus \{0, 1\}` in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. In the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`) the end $`q` is a Floer half-cylinder of the positive end
+Hamiltonian $`H'_q`, and at a nondegenerate asymptotic orbit the linearized operator of the
+half-cylinder controls the whole $`W^{1,2}` norm of sections supported far out on the end
+({name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`).
+This file transfers that estimate to the linearized operator $`D_u` of the pair of pants on $`S`
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization)}`exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization`):
+the energy of a section $`\xi` supported far out on the end, read in the end chart, is controlled by
+$`\int_S \|D_u \xi\|^2`. It is the end ingredient of the semi-Fredholm estimate of $`D_u` in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`.
 
 Only the end matters: the estimate holds for Floer data whose perturbation agrees with the
 pair-of-pants perturbation far out on the end, and for maps solving the Floer equation there. The
 linearized operator at a point only depends on the data at that point
-(`TauCeti.SymplecticForm.floerLinearization_congr_data`), so on sections supported far out on the
-end it is the operator of the pair-of-pants data.
+({name}`TauCeti.SymplecticForm.floerLinearization_congr_data`), so on sections supported far out on
+the end it is the operator of the pair-of-pants data.
 
-Read in the chart, the operator is `a D_u ξ - b J D_u ξ` for the complex derivative `a + i b` of
-`φ'_q` (`floerLinearization_comp_positiveEndChart`), so its square norm is at most
-`2 (1 + B)² (a² + b²) ‖D_u ξ‖²` where `‖J‖ ≤ B`; such a bound holds far out on the end because the
-loops of `u` converge to the orbit. The factor `a² + b²` is the Jacobian determinant of `φ'_q`,
-and changing variables along the chart, which is injective on `ℝ × (0, 1)`, bounds the integral
-by `∫_S ‖D_u ξ‖²`.
+Read in the chart, the operator is $`a D_u \xi - b J D_u \xi` for the complex derivative $`a + i b`
+of $`\varphi'_q`
+({name (full := TauCeti.SymplecticForm.floerLinearization_comp_positiveEndChart)}`floerLinearization_comp_positiveEndChart`),
+so its square norm is at most $`2 (1 + B)^2 (a^2 + b^2) \|D_u \xi\|^2` where $`\|J\| \le B`; such a
+bound holds far out on the end because the loops of $`u` converge to the orbit. The factor
+$`a^2 + b^2` is the Jacobian determinant of $`\varphi'_q`, and changing variables along the chart,
+which is injective on $`\mathbb{R} \times (0, 1)`, bounds the integral by $`\int_S \|D_u \xi\|^2`.
 
-The same holds for the formal adjoint `D_u^*` on covector fields, whose kernel is the cokernel of
-`D_u` (`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`),
+The same holds for the formal adjoint $`D_u^*` on covector fields, whose kernel is the cokernel of
+$`D_u`
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`),
 again for data that agree with the pair-of-pants data only far out on the end: on covector fields
-supported there the two adjoints agree (`floerLinearizationAdjoint_congr_data_of_tsupport`). A
-covector field `η` is read in the chart as the `(0, 1)`-form `η' = η (φ'_q ·) ∘ (a + b J)`
-(`TauCeti.Floer.covectorPullback`), on which the adjoint of the half-cylinder is `a² + b²` times
-`D_u^* η` (`floerLinearizationAdjoint_covectorPullback_of_chart`). The end estimate of the
-adjoint on the half-cylinder
-(`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint`)
-then bounds the energy of `η'` by `∫_S |z - c_q|² ‖D_u^* η‖²`, for the center `c_q` of the end:
-of the two factors `a² + b² = 4π² |z - c_q|²`, one is absorbed by the change of variables. The
-weight `|z - c_q|²` is comparable to the inverse of the cylindrical weight of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev` on the end, as for the dual of
-`W^{1,2}`. Since the cylinder estimate is stated for `C²` fields, `J` and `u` are assumed `C²` far
-out on the end, so that `η'` is `C²`.
+supported there the two adjoints agree
+({name (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_congr_data_of_tsupport)}`floerLinearizationAdjoint_congr_data_of_tsupport`).
+A covector field $`\eta` is read in the chart as the $`(0, 1)`-form
+$`\eta' = \eta (\varphi'_q \cdot) \circ (a + b J)` ({name}`TauCeti.Floer.covectorPullback`), on
+which the adjoint of the half-cylinder is $`a^2 + b^2` times $`D_u^* \eta`
+({name (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_covectorPullback_of_chart)}`floerLinearizationAdjoint_covectorPullback_of_chart`).
+The end estimate of the adjoint on the half-cylinder
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Adjoint")}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint`)
+then bounds the energy of $`\eta'` by $`\int_S |z - c_q|^2 \|D_u^* \eta\|^2`, for the center $`c_q`
+of the end: of the two factors $`a^2 + b^2 = 4\pi^2 |z - c_q|^2`, one is absorbed by the change of
+variables. The weight $`|z - c_q|^2` is comparable to the inverse of the cylindrical weight of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev` on the end, as for the dual
+of $`W^{1,2}`. Since the cylinder estimate is stated for $`C^2` fields, $`J` and $`u` are assumed
+$`C^2` far out on the end, so that $`\eta'` is $`C^2`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1,
   on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -79,10 +87,10 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The operator in an end chart, pointwise.** Where `u` solves the Floer equation for the
-pair-of-pants perturbation at `φ'_q(ζ)` with `ζ = (s, t)`, `s ≥ 2`, and `‖J‖ ≤ B` there, the
-linearized operator read in the positive end chart satisfies
-`‖D' (ξ ∘ φ'_q)‖² ≤ 2 (1 + B)² det (dφ'_q) ‖D_u ξ‖²` at `ζ`. -/
+/-- *The operator in an end chart, pointwise.* Where {lean}`u` solves the Floer equation for the
+pair-of-pants perturbation at $`\varphi'_q(\zeta)` with $`\zeta = (s, t)`, $`s \ge 2`, and
+$`\|J\| \le B` there, the linearized operator read in the positive end chart satisfies
+$`\|D' (\xi \circ \varphi'_q)\|^2 \le 2 (1 + B)^2 \det (d\varphi'_q) \|D_u \xi\|^2` at {lean}`ζ`. -/
 private theorem norm_floerLinearization_comp_positiveEndChart_sq_le (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     (hHs : ∀ t, ContDiff ℝ 2 (H q t)) {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -123,11 +131,11 @@ private theorem norm_floerLinearization_comp_positiveEndChart_sq_le (ω : Symple
   gcongr
   nlinarith
 
-/-- **The operator of an end, read in its chart.** Far out on the end `q`, where `J` is the
-cylindrical structure `J_q(t)` bounded by `B` along `u` and `u` solves the Floer equation for the
-pair-of-pants perturbation, the `L²` norm over a band `[a, b] × [0, 1]` of the operator of the end
-data along `u ∘ φ'_q` on `ξ ∘ φ'_q` is at most `2 (1 + B)²` times the `L²` norm of `D_u ξ` on
-`S`. -/
+/-- *The operator of an end, read in its chart.* Far out on the end {lean}`q`, where {lean}`J` is
+the cylindrical structure $`J_q(t)` bounded by {lean}`B` along {lean}`u` and {lean}`u` solves the
+Floer equation for the pair-of-pants perturbation, the $`L^2` norm over a band
+$`[a, b] \times [0, 1]` of the operator of the end data along $`u \circ \varphi'_q` on
+$`\xi \circ \varphi'_q` is at most $`2 (1 + B)^2` times the $`L^2` norm of $`D_u \xi` on $`S`. -/
 private theorem setIntegral_norm_floerLinearization_comp_positiveEndChart_sq_le
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {q : Puncture}
@@ -204,8 +212,8 @@ private theorem setIntegral_norm_floerLinearization_comp_positiveEndChart_sq_le
   rw [hJeq ζ (ha₁.trans hζ.1.1)]
   exact hB ζ (ha₃.trans hζ.1.1) hζ.2
 
-/-- Far out on the end `q`, where the perturbation `(K_s, K_t)` is the pair-of-pants
-perturbation, a solution of the Floer equation for `(K_s, K_t)` solves it for the pair-of-pants
+/-- Far out on the end {lean}`q`, where the perturbation $`(K_s, K_t)` is the pair-of-pants
+perturbation, a solution of the Floer equation for $`(K_s, K_t)` solves it for the pair-of-pants
 perturbation. -/
 private theorem isComplexLinearMap_perturbedFDeriv_positiveEndChart (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} {q : Puncture} {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -231,7 +239,7 @@ private theorem isComplexLinearMap_perturbedFDeriv_positiveEndChart (ω : Symple
   exact hF _ hS hc
 
 /-- The end estimate for the pair-of-pants perturbation itself, for a map solving the Floer
-equation far out on the end `q`, with a height `R ≥ R₁` beyond which it holds. -/
+equation far out on the end {lean}`q`, with a height $`R \ge R_1` beyond which it holds. -/
 private theorem exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_pairOfPants
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (q : Puncture) {L : ℝ≥0}
@@ -314,19 +322,21 @@ private theorem exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_
               ((le_max_right _ _).trans (le_max_left _ _)) hR2) (le_max_right _ _))
     _ = _ := by ring
 
-/-- **The end estimate along a Floer pair of pants.** Let `H` be jointly `C²` period-one
-Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}` whose perturbation agrees
-with the pair-of-pants perturbation of `H` far out on the end `q`, beyond the height `R₁`, where `J`
-is a `C¹` family `J_q(t)` compatible along `x`. Let `u` be a `C¹` map on `S`, along which `J` is
-`C¹`, that solves the Floer equation for these data beyond `R₁` on the end `q`, whose end `q`, read
-in the positive end chart `φ'_q`, converges uniformly to an orbit `x` of the positive end
-Hamiltonian `H'_q` starting at a nondegenerate fixed point of the time-one map, while the slice
-defect `∂t (u ∘ φ'_q) - X_{H'_q}` tends uniformly to zero. Then there are `C` and `R` such that
-every `C²` section `ξ` with compact support in the part `±s > R` of the end satisfies
+/-- *The end estimate along a Floer pair of pants.* Let {lean}`H` be jointly $`C^2` period-one
+Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on $`S = \mathbb{C} \setminus \{0, 1\}` whose
+perturbation agrees with the pair-of-pants perturbation of {lean}`H` far out on the end {lean}`q`,
+beyond the height {lean}`R₁`, where {lean}`J` is a $`C^1` family $`J_q(t)` compatible along
+{lean}`x`. Let {lean}`u` be a $`C^1` map on $`S`, along which {lean}`J` is $`C^1`, that solves the
+Floer equation for these data beyond {lean}`R₁` on the end {lean}`q`, whose end {lean}`q`, read in
+the positive end chart $`\varphi'_q`, converges uniformly to an orbit {lean}`x` of the positive end
+Hamiltonian $`H'_q` starting at a nondegenerate fixed point of the time-one map, while the slice
+defect $`\partial t (u \circ \varphi'_q) - X_{H'_q}` tends uniformly to zero. Then there are $`C`
+and $`R` such that every $`C^2` section $`\xi` with compact support in the part $`\pm s > R` of the
+end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²) ≤ C ∫ ‖D_u ξ‖²`
+$`\int_{(0, \infty) \times [0, 1]} \left(\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2\right) \le C \int \|D_u \xi\|^2`
 
-for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`. The data need not agree with
+for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`. The data need not agree with
 the pair-of-pants data elsewhere, so this applies to every family of data that only modifies the
 pair-of-pants perturbation away from the end, such as continuation necks moved in from the end. -/
 theorem exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization
@@ -378,30 +388,32 @@ theorem exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLin
 
 /-! ### The formal adjoint -/
 
-/-- **The end estimate of the formal adjoint along a Floer pair of pants.** Let `H` be jointly
-`C²` period-one Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}` whose
-perturbation agrees with the pair-of-pants perturbation of `H` far out on the end `q`, beyond the
-height `R₁`. Let `u` be a `C¹` map on `S` that solves the Floer equation for these data beyond `R₁`
-on the end `q`, whose end `q`, read in the positive end chart `φ'_q`, converges uniformly to an
-orbit `x` of the positive end Hamiltonian `H'_q` starting at a nondegenerate fixed point of the
-time-one map, while the slice defect `∂t (u ∘ φ'_q) - X_{H'_q}` tends uniformly to zero. Suppose
-that `J` is `C¹` and compatible along `u` on `S`, and that far out on the end, where `u` is `C²`,
-`J` is a `C²` family `J_q(t)` compatible along `x`. Then there are `C` and `R` such that every `C²`
-covector field `η` with compact support in the part `±s > R` of the end satisfies
+/-- *The end estimate of the formal adjoint along a Floer pair of pants.* Let {lean}`H` be jointly
+$`C^2` period-one Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}` whose perturbation agrees with the pair-of-pants perturbation
+of {lean}`H` far out on the end {lean}`q`, beyond the height {lean}`R₁`. Let {lean}`u` be a $`C^1`
+map on $`S` that solves the Floer equation for these data beyond {lean}`R₁` on the end {lean}`q`,
+whose end {lean}`q`, read in the positive end chart $`\varphi'_q`, converges uniformly to an orbit
+{lean}`x` of the positive end Hamiltonian $`H'_q` starting at a nondegenerate fixed point of the
+time-one map, while the slice defect $`\partial t (u \circ \varphi'_q) - X_{H'_q}` tends uniformly
+to zero. Suppose that {lean}`J` is $`C^1` and compatible along {lean}`u` on $`S`, and that far out
+on the end, where {lean}`u` is $`C^2`, {lean}`J` is a $`C^2` family $`J_q(t)` compatible along
+{lean}`x`. Then there are $`C` and $`R` such that every $`C^2` covector field $`\eta` with compact
+support in the part $`\pm s > R` of the end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C ∫ |z - c_q|² ‖D_u^* η (z)‖²`
+$`\int_{(0, \infty) \times [0, 1]} \left(\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2\right) \le C \int |z - c_q|^2 \|D_u^* \eta (z)\|^2`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the data `(J, K_s, K_t)`, where
-`η' = η (φ'_q ·) ∘ (a + b J)` is `η` read in the chart as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`) and `c_q` is the center of the end. The data need not agree with
-the pair-of-pants data elsewhere, as for
-`exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization`.
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the data $`(J, K_s, K_t)`, where
+$`\eta' = \eta (\varphi'_q \cdot) \circ (a + b J)` is $`\eta` read in the chart as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`) and $`c_q` is the center of the end. The data need not
+agree with the pair-of-pants data elsewhere, as for
+{name}`exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization`.
 
-The weight `|z - c_q|²` is, up to `4π²`, the Jacobian of the chart at `z`
-(`det_fderiv_positiveEndChart`), so this is an instance of the estimate of the adjoint in a
+The weight $`|z - c_q|^2` is, up to $`4\pi^2`, the Jacobian of the chart at $`z`
+({name}`det_fderiv_positiveEndChart`), so this is an instance of the estimate of the adjoint in a
 holomorphic end chart,
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`,
-beyond the height `2` where the perturbation is `H'_q(t) dt` in the chart. -/
+{name}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`,
+beyond the height $`2` where the perturbation is $`H'_q(t) dt` in the chart. -/
 theorem exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (q : Puncture) {L : ℝ≥0}

@@ -8,81 +8,93 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The energy of the input-exchange family capped at `0` at cap classes of its asymptotic orbits
+# The energy of the input-exchange family capped at $`0` at cap classes of its asymptotic orbits
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the input-exchange family capped at `0`,
-`K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for `0 ≤ c ≤ 1`: the capping datum at `0`
-along a neck of length `L`, with the output end recentred at `c`. The rigid members of the family
-are counted by their classes relative to cap classes of their asymptotic orbits, and the
-coefficients of the left unit homotopy are supported when the classes contributing between given
-capped orbits have area bounded below. This file proves the energy identity of a member of the
-family at cap classes, and the action bound and the energy cutoff it gives, uniformly in `c` and in
-the neck length `L`. They are the cap-class forms of the identity and bounds of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping.CappedOrbit`, which cap the
-output by the disc glued from discs of the input loops at height `0`, and the capped counterparts
-of those of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass` for the
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder whose
+counts compare with continuation maps. The comparison runs along the input-exchange family capped at
+$`0`, $`K_c` given by {name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and
+$`c` for $`0 \le c \le 1`: the capping datum at $`0` along a neck of length $`L`, with the output
+end recentred at $`c`. The rigid members of the family are counted by their classes relative to cap
+classes of their asymptotic orbits, and the coefficients of the left unit homotopy are supported
+when the classes contributing between given capped orbits have area bounded below. This file proves
+the energy identity of a member of the family at cap classes, and the action bound and the energy
+cutoff it gives, uniformly in $`c` and in the neck length $`L`. They are the cap-class forms of the
+identity and bounds of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping.CappedOrbit`,
+which cap the output by the disc glued from discs of the input loops at height $`0`, and the capped
+counterparts of those of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass` for the
 uncapped input-exchange family.
 
-Let `u` be a member of the family, a smooth map of `S` into a closed manifold `M` with a closed
-nondegenerate two-form `ω`, whose loops along the input ends `0`, `1` and the recentred output end
-converge, in `C¹` through charts, to loops `γ₀`, `γ₁` and `γ`. For a map of the capped surface
-`ℂ ∖ {1}` which is `C¹` across the capped puncture, `γ₀` is the constant loop at the value of `u` at
-`0`. The member `c` of the family is the pullback of its start, the capping datum `K_0` at `0`,
-along the diffeomorphism `Φ_c` of the plane
-(`TauCeti.Floer.perturbationPullback_exchangeMap_cappedExchangePerturbation`), which is the
-identity on the input ends beyond the height `0` (`TauCeti.Floer.exchangeMap_endChart`) and the
-translation by `c` on the output end beyond the height `1`
-(`TauCeti.Floer.exchangeMap_endChart_inf`). So `u ∘ Φ_c` is a map of `S` with the same asymptotic
-loops along the unrecentred ends, and the class of `u` relative to cap classes `κ₀`, `κ₁`, `κ` of
-the three loops is the class of `u ∘ Φ_c`: the difference between `κ` and the cap class
-`κ₀ ⊔_u κ₁` glued from `κ₀` and `κ₁` along the seamed pair of pants of `u ∘ Φ_c`
-(`TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom`). The datum `K_0` is `H_1(t) dt` and
-`H_∞(t) dt` far out on the ends at `1` and `∞`, and it vanishes beyond the height `L` of the end at
-`0` (`TauCeti.Floer.cappedExchangePerturbation_zero_eq_smul_endAngularForm`). So the capped end
-carries the zero Hamiltonian, and its capped action `A_0(γ₀, κ₀)` is minus the area of `κ₀`
-(`TauCeti.Floer.SphericalCapClass.action_eq_neg_area_add`).
+Let $`u` be a member of the family, a smooth map of $`S` into a closed manifold $`M` with a closed
+nondegenerate two-form $`\omega`, whose loops along the input ends $`0`, $`1` and the recentred
+output end converge, in $`C^1` through charts, to loops $`\gamma_0`, $`\gamma_1` and $`\gamma`. For
+a map of the capped surface $`\mathbb{C} \setminus \{1\}` which is $`C^1` across the capped
+puncture, $`\gamma_0` is the constant loop at the value of $`u` at $`0`. The member $`c` of the
+family is the pullback of its start, the capping datum $`K_0` at $`0`, along the diffeomorphism
+$`\Phi_c` of the plane
+({name}`TauCeti.Floer.perturbationPullback_exchangeMap_cappedExchangePerturbation`), which is the
+identity on the input ends beyond the height $`0` ({name}`TauCeti.Floer.exchangeMap_endChart`) and
+the translation by $`c` on the output end beyond the height $`1`
+({name}`TauCeti.Floer.exchangeMap_endChart_inf`). So $`u \circ \Phi_c` is a map of $`S` with the
+same asymptotic loops along the unrecentred ends, and the class of $`u` relative to cap classes
+$`\kappa_0`, $`\kappa_1`, $`\kappa` of the three loops is the class of $`u \circ \Phi_c`: the
+difference between $`\kappa` and the cap class $`\kappa_0 \sqcup_u \kappa_1` glued from $`\kappa_0`
+and $`\kappa_1` along the seamed pair of pants of $`u \circ \Phi_c`
+({name}`TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom`). The datum $`K_0` is $`H_1(t) dt`
+and $`H_{\infty}(t) dt` far out on the ends at $`1` and $`\infty`, and it vanishes beyond the height
+$`L` of the end at $`0`
+({name}`TauCeti.Floer.cappedExchangePerturbation_zero_eq_smul_endAngularForm`). So the capped end
+carries the zero Hamiltonian, and its capped action $`A_0(\gamma_0, \kappa_0)` is minus the area of
+$`\kappa_0` ({name}`TauCeti.Floer.SphericalCapClass.action_eq_neg_area_add`).
 
-* **The energy identity.** If the energy density of `u` for `K_c` and its symplectic area density
-  are integrable over `S`, then
-  `E(u) = A_0(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) - ∫_S R_{K_c}(u)`
-  for the class `A = (κ₀ ⊔_u κ₁) -ᵥ κ` (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_action_sub_action`). It is
-  the cap-class identity of the pair of pants
-  (`integral_floerEnergyDensity_eq_action_add_action_sub_action`) for `u ∘ Φ_c` and `K_0`, whose
-  energy and integrated curvature are those of `u` for `K_c` by the change of variables along
-  `Φ_c`.
-* **The action bound and the energy cutoff.** Let `u` solve the Floer equation for `K_c` with
-  almost complex structures tamed by `ω`, with `|H_q| ≤ B_q`. Its energy is then integrable and
-  nonnegative, and its integrated curvature is at most `B_0 + (B_0 + B_1 + B_∞)` in absolute value
-  (`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le`),
+* *The energy identity.* If the energy density of $`u` for $`K_c` and its symplectic area density
+  are integrable over $`S`, then
+  $`E(u) = A_0(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) - \int_S R_{K_c}(u)`
+  for the class $`A = (\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa` (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_action_sub_action`).
+  It is the cap-class identity of the pair of pants
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_eq_action_add_action_sub_action`)
+  for $`u \circ \Phi_c` and $`K_0`, whose energy and integrated curvature are those of $`u` for
+  $`K_c` by the change of variables along $`\Phi_c`.
+* *The action bound and the energy cutoff.* Let $`u` solve the Floer equation for $`K_c` with almost
+  complex structures tamed by $`\omega`, with $`|H_q| \le B_q`. Its energy is then integrable and
+  nonnegative, and its integrated curvature is at most $`B_0 + (B_0 + B_1 + B_{\infty})` in absolute
+  value
+  ({name}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le`),
   so:
-  - `-(B_0 + (B_0 + B_1 + B_∞)) ≤ A_0(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A)`, by
-    `neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_cappedExchangePerturbation`,
+  - $`-(B_0 + (B_0 + B_1 + B_{\infty})) \le A_0(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A)`,
+    by
+    {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_cappedExchangePerturbation)}`neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_cappedExchangePerturbation`,
     the lower bound on the area of the classes counted by the left unit homotopy between given
     capped orbits behind the support of its coefficients;
-  - `E(u) ≤ A_0(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) + B_0 + (B_0 + B_1 + B_∞)`
-    (`integral_floerEnergyDensity_cappedExchangePerturbation_le_action_add_action_sub_action_add`),
+  - $`E(u) \le A_0(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) + B_0 + (B_0 + B_1 + B_{\infty})`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_le_action_add_action_sub_action_add)}`integral_floerEnergyDensity_cappedExchangePerturbation_le_action_add_action_sub_action_add`),
     the energy cutoff behind the compactness of the moduli spaces of the family contributing to a
     class of bounded area.
 
-  Both constants are those of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping`
-  and depend neither on `c` nor on `L`.
+  Both constants are those of
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping` and depend neither on
+  $`c` nor on $`L`.
 
-The Floer equation for `K_c` is not the Floer equation of `K_0` along `u ∘ Φ_c`, since `Φ_c` is
-not holomorphic, so the bounds do not come from the solutions of `K_0`: they come from the
-nonnegativity of the energy density of `u` itself.
+The Floer equation for $`K_c` is not the Floer equation of $`K_0` along $`u \circ \Phi_c`, since
+$`\Phi_c` is not holomorphic, so the bounds do not come from the solutions of $`K_0`: they come from
+the nonnegativity of the energy density of $`u` itself.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product and on the classes and energies of pairs of pants relative to
   caps of their asymptotic orbits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants and its energy estimates.
 -/
 
@@ -107,7 +119,7 @@ variable {E G V V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [T
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M]
   [T2Space M] in
-/-- The capping datum `K_0` at `0`, the start of the family, is `C¹` on `S × M`. -/
+/-- The capping datum $`K_0` at $`0`, the start of the family, is $`C^1` on $`S \times M`. -/
 private theorem contMDiffAt_cappedExchangePerturbation_zero (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L)
     (w : ThricePuncturedSphere) (x : M) :
@@ -120,12 +132,12 @@ private theorem contMDiffAt_cappedExchangePerturbation_zero (hH : ∀ q, Periodi
   rwa [ContinuousLinearEquiv.symm_apply_apply] at h
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Finite energy along the input-exchange family capped at `0` from converging end loops at cap
-classes.** A Floer solution `u` of the member `c` of the input-exchange family capped at `0`, for
-almost complex structures tamed by `ω`, with integrable symplectic area density and whose loops
-converge along the input end at `1` and the recentred output end, jointly in the height and the
-angle, has integrable energy density: the Hamiltonian terms along the circles of these ends
-converge, by those of `u ∘ Φ_c` along the unrecentred ends. -/
+/-- *Finite energy along the input-exchange family capped at $`0` from converging end loops at cap
+classes.* A Floer solution {lean}`u` of the member {lean}`c` of the input-exchange family capped at
+$`0`, for almost complex structures tamed by {lean}`ω`, with integrable symplectic area density and
+whose loops converge along the input end at $`1` and the recentred output end, jointly in the height
+and the angle, has integrable energy density: the Hamiltonian terms along the circles of these ends
+converge, by those of $`u \circ \Phi_c` along the unrecentred ends. -/
 private theorem integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c)
@@ -174,24 +186,27 @@ variable {hσ : IsSmoothForm I 1 ω.val} {hdσ : mextDeriv ω.val = 0}
     (TopCat.of M) →+ ℤ}
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
-/-- **The energy identity of the input-exchange family capped at `0` at cap classes of its
-asymptotic orbits.** Let `ω` be a closed nondegenerate two-form on a compact manifold `M`, and `a`
-a homomorphism on `H₂(M; ℤ)` which is the integral of `ω` on spherical classes based at the base
-points of the loops `γ₀`, `γ₁` and `γ` below. Let `K_c` be the member `c ∈ [0, 1]` of the
-input-exchange family capped at `0` along a neck of length `L > 4`, for `C¹` period-one
-Hamiltonians `H_q`, and let `u` be a smooth map of `S` whose energy density for `K_c` and
-symplectic area density are integrable over `S`, and whose loops along the input ends `0`, `1` and
-along the output end recentred at `c` converge, in `C¹` through charts as for a Floer solution at
-nondegenerate orbits, to loops `γ₀`, `γ₁` and `γ`. Then for cap classes `κ₀`, `κ₁`, `κ` of these
-loops
+/-- *The energy identity of the input-exchange family capped at $`0` at cap classes of its
+asymptotic orbits.* Let {lean}`ω` be a closed nondegenerate two-form on a compact manifold
+{lean}`M`, and {lean}`a` a homomorphism on $`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω`
+on spherical classes based at the base points of the loops {lean}`γ₀`, {lean}`γ₁` and {lean}`γ`
+below. Let $`K_c` be the member $`c \in [0, 1]` of the input-exchange family capped at $`0` along a
+neck of length $`L > 4`, for $`C^1` period-one Hamiltonians $`H_q`, and let {lean}`u` be a smooth
+map of $`S` whose energy density for $`K_c` and symplectic area density are integrable over $`S`,
+and whose loops along the input ends $`0`, $`1` and along the output end recentred at {lean}`c`
+converge, in $`C^1` through charts as for a Floer solution at nondegenerate orbits, to loops
+{lean}`γ₀`, {lean}`γ₁` and {lean}`γ`. Then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of
+these loops
 
-`∫_S E = A_0(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) - ∫_S R_{K_c}(u)`,
+$`\int_S E = A_0(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa) - \int_S R_{K_c}(u)`,
 
-where `κ₀ ⊔_u κ₁` is the cap class of `γ` glued from `κ₀` and `κ₁` along the seamed pair of pants
-of `u ∘ Φ_c`, whose loops along the unrecentred ends are those of `u`. The capped end carries the
-zero Hamiltonian, so `A_0(γ₀, κ₀)` is minus the area of `κ₀`. The smooth based caps `h₀₁`, `h₀`,
-`h₁` of the loops of `u ∘ Φ_c` at height `0`, which are the loops of `u` there, enter the gluing,
-and `hc₀'`, `hc₁'`, `hc'` those of the asymptotic loops define their actions. -/
+where $`\kappa_0 \sqcup_u \kappa_1` is the cap class of {lean}`γ` glued from {lean}`κ₀` and
+{lean}`κ₁` along the seamed pair of pants of $`u \circ \Phi_c`, whose loops along the unrecentred
+ends are those of {lean}`u`. The capped end carries the zero Hamiltonian, so
+$`A_0(\gamma_0, \kappa_0)` is minus the area of {lean}`κ₀`. The smooth based caps {lean}`h₀₁`,
+{lean}`h₀`, {lean}`h₁` of the loops of $`u \circ \Phi_c` at height $`0`, which are the loops of
+{lean}`u` there, enter the gluing, and {lean}`hc₀'`, {lean}`hc₁'`, {lean}`hc'` those of the
+asymptotic loops define their actions. -/
 theorem integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_action_sub_action
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c)
@@ -320,19 +335,19 @@ theorem integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_act
   rw [himage] at hEeq hReq
   rwa [hEeq, hReq]
 
-/-- **The capped actions along the input-exchange family capped at `0` are bounded below.** Under
-the hypotheses of
-`integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_action_sub_action`, without
-integrability of the energy density, let `u` solve the Floer equation `(du - X_{K_c})^{0,1} = 0` on
-`S` for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by `ω`, with
-`|H_q| ≤ B_q`. Since the energy is nonnegative and the integrated curvature is at most
-`B_0 + (B_0 + B_1 + B_∞)` in absolute value,
+/-- *The capped actions along the input-exchange family capped at $`0` are bounded below.* Under the
+hypotheses of
+{name}`integral_floerEnergyDensity_cappedExchangePerturbation_eq_action_add_action_sub_action`,
+without integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_{K_c})^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the tangent spaces
+$`T_{u(z)} M` tamed by {lean}`ω`, with $`|H_q| \le B_q`. Since the energy is nonnegative and the
+integrated curvature is at most $`B_0 + (B_0 + B_1 + B_{\infty})` in absolute value,
 
-`-(B_0 + (B_0 + B_1 + B_∞)) ≤ A_0(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`,
+$`-(B_0 + (B_0 + B_1 + B_{\infty})) \le A_0(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa)`,
 
-uniformly in `c` and in the neck length `L`. This is the lower bound on the area of the classes of
-the members of the family between given capped orbits behind the support of the coefficients of
-the left unit homotopy. -/
+uniformly in {lean}`c` and in the neck length {lean}`L`. This is the lower bound on the area of the
+classes of the members of the family between given capped orbits behind the support of the
+coefficients of the left unit homotopy. -/
 theorem neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_cappedExchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -420,15 +435,15 @@ theorem neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_capped
     fun z hz ↦ floerEnergyDensity_nonneg hω (hJ z hz) (hfloer z hz)
   linarith
 
-/-- **The energy cutoff along the input-exchange family capped at `0` at cap classes.** Under the
+/-- *The energy cutoff along the input-exchange family capped at $`0` at cap classes.* Under the
 hypotheses of
-`neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_cappedExchangePerturbation`, the
-energy of the Floer solution `u` is at most
+{name}`neg_add_sum_le_action_add_action_sub_action_of_isComplexLinearMap_cappedExchangePerturbation`,
+the energy of the Floer solution {lean}`u` is at most
 
-`A_0(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + (B_0 + (B_0 + B_1 + B_∞))`,
+$`A_0(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa) + (B_0 + (B_0 + B_1 + B_{\infty}))`,
 
-uniformly in `c` and in the neck length `L`: bounding the actions and the area of the class of `u`
-bounds its energy. -/
+uniformly in {lean}`c` and in the neck length {lean}`L`: bounding the actions and the area of the
+class of {lean}`u` bounds its energy. -/
 theorem integral_floerEnergyDensity_cappedExchangePerturbation_le_action_add_action_sub_action_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}

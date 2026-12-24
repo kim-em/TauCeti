@@ -9,78 +9,85 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point of families of Floer pairs of pants in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `K_p` and `J_p(z, x)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}` (read in real
-coordinates) depending on a parameter `p` in a compact window `C` of a finite-dimensional space,
-`C²` in the charts of `M` jointly in `(p, z)` on an open set `W ⊇ C × S`, and cylindrical on the
-three ends with data independent of `p`, the output end being recentred at a point `a(p)`
-depending continuously on `p`. These are the families behind the identities of the pair-of-pants
-product: the input-exchange family behind graded commutativity is recentred, while the
-continuation family with bounded neck positions and the core perturbations of the transversality
-argument are cylindrical in the fixed end charts (`a = 0`); data that do not depend on `p` are
-the constant family. Smooth solutions `uₖ` of `(du - X_{K_{pₖ}})^{0,1} = 0` for parameters
-`pₖ ∈ C`, with Floer energy at most `E`, have a subsequence whose parameters converge to some
-`p₀ ∈ C`, converging in `C¹` off a finite set `Z` of bubbling points to a Floer pair of pants `v`
-of the limit datum `K_{p₀}`, `J_{p₀}`, and every `z ∈ Z` carries a mass `m z ≥ δ`, the energy lost
-there, with `∫_{S \ Z} ρ(v) + ∑ m z ≤ E` (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_recentered`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K_p` and $`J_p(z, x)` be Floer data on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` (read in real coordinates) depending on a parameter $`p` in a
+compact window $`C` of a finite-dimensional space, $`C^2` in the charts of $`M` jointly in $`(p, z)`
+on an open set $`W \supseteq C \times S`, and cylindrical on the three ends with data independent of
+$`p`, the output end being recentred at a point $`a(p)` depending continuously on $`p`. These are
+the families behind the identities of the pair-of-pants product: the input-exchange family behind
+graded commutativity is recentred, while the continuation family with bounded neck positions and the
+core perturbations of the transversality argument are cylindrical in the fixed end charts
+($`a = 0`); data that do not depend on $`p` are the constant family. Smooth solutions $`u_k` of
+$`(du - X_{K_{p_k}})^{0,1} = 0` for parameters $`p_k \in C`, with Floer energy at most $`E`, have a
+subsequence whose parameters converge to some $`p_0 \in C`, converging in $`C^1` off a finite set
+$`Z` of bubbling points to a Floer pair of pants $`v` of the limit datum $`K_{p_0}`, $`J_{p_0}`, and
+every $`z \in Z` carries a mass $`m z \ge \delta`, the energy lost there, with
+$`\int_{S \setminus Z} \rho(v) + \sum m(z) \le E` (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_recentered)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_recentered`).
 
-This file proves that, when the structures are tamed by `ω` on `W`, uniformly tame and with
-bounded Hamiltonian vector fields over every compact subset of `W`, and every frozen structure
-`J_p(z, ·)` with `p ∈ C` and `z ∈ S` is a smooth almost complex structure, each bubbling point
-carries a bubble, whose area is at most the energy lost there
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`, in the
-same namespace, and its case `a = 0`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_cylindrical`): along a
-further subsequence, the solutions rescaled at points `cₙ → z` by factors `εₙ → 0` converge to a
-smooth plane `w : ℝ × ℝ → M`, holomorphic for the structure `J_{p₀}(z, ·)` frozen at the limit
-parameter and the bubbling point, whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a quantum
-`κ(p₀, z) > 0`, fixed with the data before the sequence, and the mass `m z`.
+This file proves that, when the structures are tamed by $`\omega` on $`W`, uniformly tame and with
+bounded Hamiltonian vector fields over every compact subset of $`W`, and every frozen structure
+$`J_p(z, \cdot)` with $`p \in C` and $`z \in S` is a smooth almost complex structure, each bubbling
+point carries a bubble, whose area is at most the energy lost there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`,
+in the same namespace, and its case $`a = 0`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_cylindrical)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_cylindrical`):
+along a further subsequence, the solutions rescaled at points $`c_n \to z` by factors
+$`\varepsilon_n \to 0` converge to a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`,
+holomorphic for the structure $`J_{p_0}(z, \cdot)` frozen at the limit parameter and the bubbling
+point, whose area $`\int \omega(\partial_s w, \partial_t w)` lies between a quantum
+$`\kappa(p_0, z) > 0`, fixed with the data before the sequence, and the mass $`m(z)`.
 
-The quanta, the bubbles and the upper bound by the mass come from the bubbles at the bubbling
-points of a family on an open domain
-(`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`, in the
-same namespace), which applies the bubble at an energy concentration point on a compact
-neighbourhood of `(p₀, z)` in `W` on which the structures are uniformly tame and the Hamiltonian
-vector fields bounded; the quantum at `(p, z)` depends only on the frozen structure `J_p(z, ·)`.
+The quanta, the bubbles and the upper bound by the mass come from the bubbles at the bubbling points
+of a family on an open domain
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`,
+in the same namespace), which applies the bubble at an energy concentration point on a compact
+neighbourhood of $`(p_0, z)` in $`W` on which the structures are uniformly tame and the Hamiltonian
+vector fields bounded; the quantum at $`(p, z)` depends only on the frozen structure
+$`J_p(z, \cdot)`.
 
-On a truncation `S_R` of the pair of pants, which is compact, the bubble at an energy concentration
-point applies directly, with the quanta fixed on `S_R`: every point of an open `Ω ⊆ S_R` at which
-energy concentrates along Floer pairs of pants on `Ω` carries a bubble whose area is at most the
-mass lost there (`exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation`, in
-the same namespace). It serves the pieces of the long-neck ends, on which only a truncation is
+On a truncation $`S_R` of the pair of pants, which is compact, the bubble at an energy concentration
+point applies directly, with the quanta fixed on $`S_R`: every point of an open
+$`\Omega \subseteq S_R` at which energy concentrates along Floer pairs of pants on $`\Omega` carries
+a bubble whose area is at most the mass lost there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation`,
+in the same namespace). It serves the pieces of the long-neck ends, on which only a truncation is
 fixed.
 
-The bubbles are planes. They extend to spheres of `M` by the removal of their singularity at
-infinity (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`, in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`) under three conditions: `M` is closed,
-the frozen structure is tamed by `ω` at every point of `M`, and it is uniformly tame with respect
-to an injective differentiable map `e` on all of `M`. When moreover `ω` is closed and `M`
-Hausdorff, the symplectic area of the class in `π₂(M)` of the sphere extending a bubble is the
-area of the bubble (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`, in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere`); for a frozen structure equal to a
-smooth one, the class area thus inherits the bounds on the area of the bubble
-(`IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq`, in the
-same file). So every bubbling point carries a
-pseudoholomorphic sphere for the frozen structure whose class has area between the quantum
-`κ(p₀, z)` and the mass `m z`
-(`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_of_recentered`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, in this file); the frozen structures are
-uniformly tame on `M` because `M` is compact. The iteration of bubbling to sphere trees and the
-breaking of Floer cylinders off the ends are not proved here.
+The bubbles are planes. They extend to spheres of $`M` by the removal of their singularity at
+infinity (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`) under three conditions: $`M` is
+closed, the frozen structure is tamed by $`\omega` at every point of $`M`, and it is uniformly tame
+with respect to an injective differentiable map $`e` on all of $`M`. When moreover $`\omega` is
+closed and $`M` Hausdorff, the symplectic area of the class in $`\pi_2(M)` of the sphere extending a
+bubble is the area of the bubble (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂)}`IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere`); for a frozen structure equal to
+a smooth one, the class area thus inherits the bounds on the area of the bubble
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq)}`IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq`,
+in the same file). So every bubbling point carries a pseudoholomorphic sphere for the frozen
+structure whose class has area between the quantum $`\kappa(p_0, z)` and the mass $`m(z)`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_of_recentered)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_of_recentered`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, in this file); the frozen structures
+are uniformly tame on $`M` because $`M` is compact. The iteration of bubbling to sphere trees and
+the breaking of Floer cylinders off the ends are not proved here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
 -/
 
@@ -99,40 +106,44 @@ variable {E G M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [NormedSpace ℝ F] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Gromov–Floer compactness for families of Floer pairs of pants in a closed manifold, with a
-bubble at every bubbling point.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and
-let `K_p`, `J_p(z, x)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}`, read in real
-coordinates, depending on a parameter `p` of a finite-dimensional space, under the hypotheses of
-the energy theorem for the limit
-(`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_recentered`):
-read in the chart at every point of `M`, the structures and the Hamiltonian vector fields are `C²`
-on `W × (chart target)` for an open set `W ⊇ C × S`, where `C` is a compact window of parameters;
-the data are cylindrical on the input ends and, recentred at `a(p)`, on the output end, with end
-data independent of `p`; and `e : M → F` is an injective `C¹` map into a normed space, such as the
-Whitney embedding. Let moreover the structures `J_p(z, ·)` be tamed by `ω` for `(p, z) ∈ W`,
-uniformly tame with respect to `e` and with bounded Hamiltonian vector fields over every compact
-subset of `W`, and let every frozen structure `J_p(z, ·)`, `p ∈ C`, `z ∈ S`, be a smooth almost
-complex structure. There are a threshold `δ > 0` and quanta `κ(p, z) > 0` for `p ∈ C`, `z ∈ S`
-with the following property. Let `uₖ` be smooth solutions of `(du - X_{K_{pₖ}})^{0,1} = 0` on `S`
-for `J_{pₖ}(z, u)` and parameters `pₖ ∈ C`, with integrable energy density and Floer energy at
-most `E` over `S`. Then there are a subsequence `φ`, a limit parameter `p₀ ∈ C` of the `p_{φ n}`,
-a finite set `Z ⊆ S` with `#Z * δ ≤ E`, a map `v` and masses `m` such that, along `φ`, the
-conclusions of the energy theorem hold:
+/-- *Gromov–Floer compactness for families of Floer pairs of pants in a closed manifold, with a
+bubble at every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, and let $`K_p`, $`J_p(z, x)` be Floer data on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, read in real coordinates, depending on a parameter $`p` of a
+finite-dimensional space, under the hypotheses of the energy theorem for the limit
+({name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_recentered`):
+read in the chart at every point of {lean}`M`, the structures and the Hamiltonian vector fields are
+$`C^2` on $`W \times (\text{chart target})` for an open set $`W \supseteq C \times S`, where
+{lean}`C` is a compact window of parameters; the data are cylindrical on the input ends and,
+recentred at $`a(p)`, on the output end, with end data independent of $`p`; and $`e : M \to F` is an
+injective $`C^1` map into a normed space, such as the Whitney embedding. Let moreover the structures
+$`J_p(z, \cdot)` be tamed by {lean}`ω` for $`(p, z) \in W`, uniformly tame with respect to {lean}`e`
+and with bounded Hamiltonian vector fields over every compact subset of {lean}`W`, and let every
+frozen structure $`J_p(z, \cdot)`, $`p \in C`, $`z \in S`, be a smooth almost complex structure.
+There are a threshold $`\delta > 0` and quanta $`\kappa(p, z) > 0` for $`p \in C`, $`z \in S` with
+the following property. Let $`u_k` be smooth solutions of $`(du - X_{K_{p_k}})^{0,1} = 0` on $`S`
+for $`J_{p_k}(z, u)` and parameters $`p_k \in C`, with integrable energy density and Floer energy at
+most {lean}`E` over $`S`. Then there are a subsequence $`\varphi`, a limit parameter $`p_0 \in C` of
+the $`p_{\varphi n}`, a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E`, a map $`v` and
+masses $`m` such that, along $`\varphi`, the conclusions of the energy theorem hold:
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* the energy densities are uniformly bounded on every compact subset of `S \ Z`;
-* `v` is `C¹` on `S \ Z`, and the solutions converge to `v` on `S \ Z`, locally uniformly after
-  applying `e`, pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation for `K_{p₀}`, `J_{p₀}` on `S \ Z`, with integrable energy
-  density there;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`, the limit of the energies of small discs about `z`
-  minus the energy of `v` on the punctured disc, and `∫_{S \ Z} ρ(v) + ∑ m z ≤ E`;
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* the energy densities are uniformly bounded on every compact subset of $`S \setminus Z`;
+* $`v` is $`C^1` on $`S \setminus Z`, and the solutions converge to $`v` on $`S \setminus Z`,
+  locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart
+  of {lean}`M`;
+* $`v` solves the Floer equation for $`K_{p_0}`, $`J_{p_0}` on $`S \setminus Z`, with integrable
+  energy density there;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`, the limit of the energies of small discs
+  about $`z` minus the energy of $`v` on the punctured disc, and
+  $`\int_{S \setminus Z} \rho(v) + \sum m(z) \le E`;
 
-and moreover every point `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres
-`cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the frozen
-structure `J_{p₀}(z, ·)`, such that the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w`
-locally uniformly through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ(p₀, z)` and
-the mass `m z` lost at `z`. -/
+and moreover every point $`z \in Z` carries a bubble: there are a further subsequence $`\psi`,
+centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane
+$`w`, holomorphic for the frozen structure $`J_{p_0}(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+$`\kappa(p_0, z)` and the mass $`m(z)` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered
     (hω : ω.IsNondegenerate) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -252,15 +263,17 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_
     hint_v, hδm, hm, hmE, fun z hz ↦ hbub (fun n ↦ hpC (φ n)) hp₀ hpφ (hZ hz) Z.finite_toSet hδ
       (fun n ↦ hu (φ n)) (fun n ↦ hfl (φ n)) (fun n ↦ hint (φ n)) (hconc z hz) hint_v (hm z hz)⟩
 
-/-- **Gromov–Floer compactness for families of Floer pairs of pants in a closed manifold, with a
-pseudoholomorphic sphere at every bubbling point.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`, with `ω`
-moreover closed and `M` Hausdorff, its conclusions hold with spheres in place of planes: every
-bubbling point `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for the
-frozen structure `J_{p₀}(z, ·)`, to which the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge
-locally uniformly through `e` on the plane, read in the real coordinates `y = (Re ζ, Im ζ)`, and
-the symplectic area `ω(B)` of its class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum
-`κ(p₀, z)` and the mass `m z` lost at `z`. In particular `B` has positive area. -/
+/-- *Gromov–Floer compactness for families of Floer pairs of pants in a closed manifold, with a
+pseudoholomorphic sphere at every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`, with
+{lean}`ω` moreover closed and {lean}`M` Hausdorff, its conclusions hold with spheres in place of
+planes: every bubbling point $`z \in Z` carries a smooth map $`b` of the Riemann sphere,
+pseudoholomorphic for the frozen structure $`J_{p_0}(z, \cdot)`, to which the rescaled maps
+$`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge locally uniformly through
+{lean}`e` on the plane, read in the real coordinates
+$`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`, and the symplectic area $`\omega(B)` of
+its class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa(p_0, z)` and the
+mass $`m(z)` lost at $`z`. In particular $`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_of_recentered
     [T2Space M]
     (hω : ω.IsNondegenerate) (hωc : ω.IsClosed) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
@@ -367,17 +380,18 @@ theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_of_rec
         (hJt (p₀, z) (hCW ⟨hp₀, hZ hz⟩)) (hJ₀ p₀ hp₀ z (hZ hz)) he he_inj
         (hκ p₀ hp₀ z (hZ hz)) (u := fun n ↦ u (φ n)) (by simp) (hbub z hz)⟩
 
-/-- **Gromov–Floer compactness for families of Floer pairs of pants cylindrical in the fixed end
-charts, with a bubble at every bubbling point.** The case of an output end that is not recentred
-(`a = 0`) of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`: for
+/-- *Gromov–Floer compactness for families of Floer pairs of pants cylindrical in the fixed end
+charts, with a bubble at every bubbling point.* The case of an output end that is not recentred
+($`a = 0`) of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`: for
 families cylindrical on all three ends in the fixed end charts, with end data independent of the
-parameter, such as the continuation family with bounded neck positions or data that do not depend
-on the parameter at all, smooth solutions for parameters in the compact window `C` with Floer
-energy at most `E` converge, along a subsequence with converging parameters `p_{φ n} → p₀ ∈ C`, in
-`C¹` off a finite set `Z` of bubbling points to a Floer pair of pants of the limit datum, and every
-`z ∈ Z` carries a smooth plane holomorphic for `J_{p₀}(z, ·)`, whose area lies between the quantum
-`κ(p₀, z) > 0`, fixed with the data before the sequence, and the mass `m z` lost at `z`. -/
+parameter, such as the continuation family with bounded neck positions or data that do not depend on
+the parameter at all, smooth solutions for parameters in the compact window {lean}`C` with Floer
+energy at most {lean}`E` converge, along a subsequence with converging parameters
+$`p_{\varphi n} \to p_0 \in C`, in $`C^1` off a finite set $`Z` of bubbling points to a Floer pair
+of pants of the limit datum, and every $`z \in Z` carries a smooth plane holomorphic for
+$`J_{p_0}(z, \cdot)`, whose area lies between the quantum $`\kappa(p_0, z) > 0`, fixed with the data
+before the sequence, and the mass $`m(z)` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_cylindrical
     (hω : ω.IsNondegenerate) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -472,23 +486,25 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_
     (fun p hp q _ ↦ hJe p hp q) (fun p hp ↦ Puncture.eq_of_endChart_inf_add_zero (hJe p hp .inf)) he
     he_inj
 
-/-- **Bubbles of Floer pairs of pants on a truncation.** Let `J` be structures over the pair of
-pants which over the truncation `S_R` are `C¹` read in the chart at every point of the closed
-manifold `M`, tamed by `ω`, uniformly tame with respect to an injective differentiable map
-`e : M → F`, with frozen structures `J(z, ·)` that are smooth almost complex structures, and for
-which the pushforwards through `e` of the Hamiltonian vector fields of the pair-of-pants
-perturbation of `H` are bounded. There are quanta `κ z > 0` with the following property. Let `uₙ`
-be smooth solutions of the Floer equation of that pair of pants on an open `Ω ⊆ S_R`, at a point
-`z ∈ Ω` of which energy at least `δ > 0` concentrates, and suppose that the energies of `uₙ` over
-small discs about `z` converge to `m` plus the energy over the punctured disc of a map `v` whose
-energy density is integrable on `Ω \ Z` for a finite set `Z`. Then `z` carries a bubble: there are
-a subsequence `ψ`, centres `cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth plane `w`,
-holomorphic for `J(z, ·)`, such that the rescaled maps `y ↦ u_{ψ n}(cₙ + εₙ y)` converge to `w`
-locally uniformly through `e`, and the area of `w` lies between `κ z` and `m`. This is
-`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto` on a small disc
-about `z` which lies in `Ω` and which, punctured at `z`, avoids `Z`: there the Hamiltonian vector
-fields of the pair-of-pants perturbation are `C¹` in the charts and the energy densities are
-continuous. -/
+/-- *Bubbles of Floer pairs of pants on a truncation.* Let {lean}`J` be structures over the pair of
+pants which over the truncation $`S_R` are $`C^1` read in the chart at every point of the closed
+manifold {lean}`M`, tamed by {lean}`ω`, uniformly tame with respect to an injective differentiable
+map $`e : M \to F`, with frozen structures $`J(z, \cdot)` that are smooth almost complex structures,
+and for which the pushforwards through {lean}`e` of the Hamiltonian vector fields of the
+pair-of-pants perturbation of {lean}`H` are bounded. There are quanta $`\kappa z > 0` with the
+following property. Let $`u_n` be smooth solutions of the Floer equation of that pair of pants on an
+open $`\Omega \subseteq S_R`, at a point $`z \in \Omega` of which energy at least $`\delta > 0`
+concentrates, and suppose that the energies of $`u_n` over small discs about $`z` converge to $`m`
+plus the energy over the punctured disc of a map $`v` whose energy density is integrable on
+$`\Omega \setminus Z` for a finite set $`Z`. Then $`z` carries a bubble: there are a subsequence
+$`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth
+plane $`w`, holomorphic for $`J(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\psi n}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through {lean}`e`,
+and the area of $`w` lies between $`\kappa z` and $`m`. This is
+{name}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto` on a small disc
+about $`z` which lies in $`\Omega` and which, punctured at $`z`, avoids $`Z`: there the Hamiltonian
+vector fields of the pair-of-pants perturbation are $`C^1` in the charts and the energy densities
+are continuous. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation
     (hω : ω.IsNondegenerate) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H r))) (R : ℝ)

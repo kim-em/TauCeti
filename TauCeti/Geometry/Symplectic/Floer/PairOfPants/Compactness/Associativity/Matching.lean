@@ -11,66 +11,73 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Matching
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the ends of the associativity family with its end orbits
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-input ends at the moving punctures `c τ i = associativityCenter f τ i`, of scales
-`a τ i = associativityScale f τ i`, for the plumbing factor `f = e^{-2πL} / 4`, and output end at
-`∞`. Let `uₖ` be Floer solutions for parameters `τₖ` in a closed manifold `M`, whose structures are
-end structures beyond a common height `T₀` of an end. Along the ends, energy may escape, and
-Floer cylinders break off: read at heights `Rₖ → ∞` of the end, the solutions converge to a level
-`g` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`). For the
-limit configuration to be a broken solution, the levels must be joined at orbits. This file proves
-the matching conditions along the four ends, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming that every one-periodic orbit of the end
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)`
+({name}`TauCeti.Floer.associativityPerturbation`), $`\tau \in \mathbb{R}`, on spheres with three
+input ends at the moving punctures $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`,
+of scales $`a(\tau, i) = \operatorname{associativityScale}(f, \tau, i)`, for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and output end at $`\infty`. Let $`u_k` be Floer solutions for parameters
+$`\tau_k` in a closed manifold $`M`, whose structures are end structures beyond a common height
+$`T_0` of an end. Along the ends, energy may escape, and Floer cylinders break off: read at heights
+$`R_k \to \infty` of the end, the solutions converge to a level $`g`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`). For
+the limit configuration to be a broken solution, the levels must be joined at orbits. This file
+proves the matching conditions along the four ends, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming that every one-periodic orbit of the end
 Hamiltonian is nondegenerate.
 
-* **The input ends.** The input end `i` moves with `τ`, and is read through its end lift
-  `ψₖ(z) = c τₖ i + a τₖ i φ₀(z)`, in whose coordinates it is a Floer half-cylinder of `H_i(t) dt`
-  and of the end structures `J_i(t)` beyond the height `max T₀ 2`. The limit of the solutions along
-  the end is therefore a map `v` of the half-cylinder, the limit of the readings `uₖ ∘ ψₖ`.
-  - If no energy is lost along the neck between the heights `ρ` and `Rₖ - ρ` and the loops of `v`
-    converge to an orbit `x` as `s → ∞`, then the loops of the level `g` at the heights `Rₖ`
-    converge to `x` as `s → -∞`
-    (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`),
+* *The input ends.* The input end $`i` moves with $`\tau`, and is read through its end lift
+  $`\psi_k(z) = c \tau_k i + a \tau_k i \varphi_0(z)`, in whose coordinates it is a Floer
+  half-cylinder of $`H_i(t) dt` and of the end structures $`J_i(t)` beyond the height $`\max T_0 2`.
+  The limit of the solutions along the end is therefore a map $`v` of the half-cylinder, the limit
+  of the readings $`u_k \circ \psi_k`.
+  - If no energy is lost along the neck between the heights $`\rho` and $`R_k - \rho` and the loops
+    of $`v` converge to an orbit $`x` as $`s \to \infty`, then the loops of the level $`g` at the
+    heights $`R_k` converge to $`x` as $`s \to -\infty`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`),
     and conversely
-    (`tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_realChart`).
-  - If every `uₖ` converges along the end to the same orbit `x`, and no energy is lost beyond the
-    heights `Rₖ`, then the loops of `g` converge to `x` as `s → ∞`
-    (`tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_realChart`).
-  - If every `uₖ` converges along the end to the same orbit `x`, and no energy is lost along the
-    whole end, then the loops of `v` converge to `x`
-    (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_realChart`).
-* **The output end.** Read in its positive end chart `φ'_∞(ζ) = φ_∞(-ζ)`, the output end is a
-  Floer half-cylinder of the reversed Hamiltonian `-Hout(-t)` and the structures `J_∞(-t)` beyond
-  `max T₀ 2`, and the same four conditions hold
-  (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`,
-  `tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_endChart`,
-  `tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_endChart`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_realChart)}`tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_realChart`).
+  - If every $`u_k` converges along the end to the same orbit $`x`, and no energy is lost beyond the
+    heights $`R_k`, then the loops of $`g` converge to $`x` as $`s \to \infty`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_realChart)}`tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_realChart`).
+  - If every $`u_k` converges along the end to the same orbit $`x`, and no energy is lost along the
+    whole end, then the loops of $`v` converge to $`x`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_realChart)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_realChart`).
+* *The output end.* Read in its positive end chart
+  $`\varphi'_{\infty}(\zeta) = \varphi_{\infty}(-\zeta)`, the output end is a Floer half-cylinder of
+  the reversed Hamiltonian $`-\mathrm{Hout}(-t)` and the structures $`J_{\infty}(-t)` beyond
+  $`\max T_0 2`, and the same four conditions hold
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_endChart)}`tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_endChart`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_endChart)}`tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_endChart`
   and
-  `tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_endChart`).
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_endChart)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_endChart`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to `v` and to `g` is only assumed pointwise at heights far enough out, as for the limits of
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+to $`v` and to $`g` is only assumed pointwise at heights far enough out, as for the limits of
 Gromov–Floer compactness off their finitely many bubbling points. These are the matching conditions
-for half-cylinders of `TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Matching`, applied to the
-readings of the end, which solve the Floer equation of the end
-(`contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). Neither the parameters `τₖ` nor the
-energies of the solutions need to be bounded: beyond the height `max T₀ 2` every member of the
-family is the end datum.
+for half-cylinders of {module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Matching`, applied to
+the readings of the end, which solve the Floer equation of the end
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Neither the parameters $`\tau_k`
+nor the energies of the solutions need to be bounded: beyond the height $`\max T_0 2` every member
+of the family is the end datum.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -96,12 +103,13 @@ variable {H : Fin 3 → ℝ → M → ℝ} {Hout G G' : ℝ → M → ℝ} {L : 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- **An input end of the associativity family is a Floer half-cylinder.** Let `L > 2`, let `H_i` be
-`C¹` and of period one, and let `u` be a `C³` solution of the Floer equation for `K_τ` and
-structures `J` on the plane minus the punctures of `τ`, where `J` is `J_i(t)` beyond `T₀` on the
-input end `i` read through its end lift `ψ(z) = c τ i + a τ i φ₀(z)`. Then the reading `u ∘ ψ` is
-`C³` on `s > max T₀ 2`, of period one in `t`, and solves there the Floer equation of `H_i(t) dt`
-and the structures `J_i(t)`. -/
+/-- *An input end of the associativity family is a Floer half-cylinder.* Let $`L > 2`, let $`H_i` be
+$`C^1` and of period one, and let {lean}`u` be a $`C^3` solution of the Floer equation for
+$`K_{\tau}` and structures {lean}`J` on the plane minus the punctures of {lean}`τ`, where {lean}`J`
+is $`J_i(t)` beyond {lean}`T₀` on the input end {lean}`i` read through its end lift
+$`\psi(z) = c \tau i + a \tau i \varphi_0(z)`. Then the reading $`u \circ \psi` is $`C^3` on
+$`s > \max T_0 2`, of period one in $`t`, and solves there the Floer equation of $`H_i(t) dt` and
+the structures $`J_i(t)`. -/
 private theorem inputReading {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hL : 2 < L) (τ : ℝ)
     {T₀ : ℝ} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -155,12 +163,14 @@ private theorem inputReading {i : Fin 3} (hH : Periodic (H i) 1)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- **The output end of the associativity family is a Floer half-cylinder.** Let `L > 2`, let
-`Hout` be `C¹` and of period one, and let `u` be a `C³` solution of the Floer equation for `K_τ` and
-structures `J` on the plane minus the punctures of `τ`, where `J` is `J_∞(t)` beyond `T₀` on the
-output end read through `(s, t) ↦ φ_∞(-s, t)`. Then the reading `ζ ↦ u(φ_∞(-ζ))` in the positive end
-chart is `C³` on `s > max T₀ 2`, of period one in `t`, and solves there the
-Floer equation of the reversed Hamiltonian `-Hout(-t)` and the structures `J_∞(-t)`. -/
+/-- *The output end of the associativity family is a Floer half-cylinder.* Let $`L > 2`, let
+{lean}`Hout` be $`C^1` and of period one, and let {lean}`u` be a $`C^3` solution of the Floer
+equation for $`K_{\tau}` and structures {lean}`J` on the plane minus the punctures of {lean}`τ`,
+where {lean}`J` is $`J_{\infty}(t)` beyond {lean}`T₀` on the output end read through
+$`(s, t) \mapsto \varphi_{\infty}(-s, t)`. Then the reading
+$`\zeta \mapsto u(\varphi_{\infty}(-\zeta))` in the positive end chart is $`C^3` on
+$`s > \max T_0 2`, of period one in $`t`, and solves there the Floer equation of the reversed
+Hamiltonian $`-\mathrm{Hout}(-t)` and the structures $`J_{\infty}(-t)`. -/
 private theorem outputReading (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry Hout)) (hL : 2 < L) (τ : ℝ)
     {T₀ : ℝ} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -200,10 +210,10 @@ private theorem outputReading (hHout : Periodic Hout 1)
   exact h
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- The end data `-Hout(-t) dt` and `J_∞(-t)` of the output end, read in its positive end chart,
-are of period one, `C³` and `C²` in the charts of `M`, and the structures are tamed by `ω`, when
-`Hout` is `C³` and of period one and `J_∞(t)` is of period one, tamed by `ω` and `C²` in the charts
-of `M`. -/
+/-- The end data $`-\mathrm{Hout}(-t) \, dt` and $`J_{\infty}(-t)` of the output end, read in its
+positive end chart, are of period one, $`C^3` and $`C^2` in the charts of {lean}`M`, and the
+structures are tamed by {lean}`ω`, when {lean}`Hout` is $`C^3` and of period one and
+$`J_{\infty}(t)` is of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`. -/
 private theorem outputData (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Hout))
     {Jout : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -226,21 +236,23 @@ private theorem outputData (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
 
 /-! ### The input ends -/
 
-/-- **The first level along an input end of the associativity family starts at the end orbit of
-the limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `L > 2`, let `H_i` be
-`C³` and of period one, with every one-periodic orbit nondegenerate, and let `J_i(t)` be structures
-on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the charts of `M`. Let
-`e : M → F` be an injective `C¹` map with injective differential into a finite-dimensional normed
-space.
+/-- *The first level along an input end of the associativity family starts at the end orbit of the
+limit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`L > 2`, let
+$`H_i` be $`C^3` and of period one, with every one-periodic orbit nondegenerate, and let $`J_i(t)`
+be structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in
+the charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential
+into a finite-dimensional normed space.
 
-Let `uₖ` be `C³` solutions of the Floer equation for `K_{τₖ}` and structures `Jₖ` on the plane
-minus the punctures of `τₖ`, where `Jₖ` is `J_i(t)` beyond `T₀` on the input end `i` read through
-its end lift `ψₖ(z) = c τₖ i + a τₖ i φ₀(z)`. Let `Rₖ → ∞`, and suppose that no energy is lost
-along the necks between the heights `ρ` and `Rₖ - ρ`: for every `δ > 0` there is `ρ` such that the
-energy of `uₖ ∘ ψₖ` for the datum `H_i(t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is eventually less than
-`δ`. Let `e(uₖ(ψₖ(s, t))) → e(v(s, t))` for all large `s`, and `e(uₖ(ψₖ(s + Rₖ, t))) → e(g(s, t))`
-for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. If the loops of `v` converge uniformly to
-`e ∘ x` as `s → ∞`, then the loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions of the Floer equation for $`K_{\tau_k}` and structures $`J_k` on the
+plane minus the punctures of $`\tau_k`, where $`J_k` is $`J_i(t)` beyond {lean}`T₀` on the input end
+{lean}`i` read through its end lift $`\psi_k(z) = c \tau_k i + a \tau_k i \varphi_0(z)`. Let
+$`R_k \to \infty`, and suppose that no energy is lost along the necks between the heights $`\rho`
+and $`R_k - \rho`: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \psi_k` for the datum $`H_i(t) dt` over $`(\rho, R_k - \rho) \times [0, 1]` is
+eventually less than $`\delta`. Let $`e(u_k(\psi_k(s, t))) \to e(v(s, t))` for all large $`s`, and
+$`e(u_k(\psi_k(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. If the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`,
+then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart
     (hω : ω.IsNondegenerate) {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hL : 2 < L)
@@ -296,11 +308,12 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPer
     hω hH hHs hJin hJt hJper he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1)
     (fun k ↦ (hr k).2.2) hR hE hv hg hvx
 
-/-- **The limit along an input end of the associativity family ends at the start of the first
-level.** Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`, if
-the loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit
-`v` of the readings `uₖ ∘ ψₖ` along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along an input end of the associativity family ends at the start of the first level.*
+Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`,
+if the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the
+loops of the limit {lean}`v` of the readings $`u_k \circ \psi_k` along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_realChart
     (hω : ω.IsNondegenerate) {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hL : 2 < L)
@@ -356,14 +369,16 @@ theorem tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPer
     hω hH hHs hJin hJt hJper he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1)
     (fun k ↦ (hr k).2.2) hR hE hv hg hgx
 
-/-- **The last level along an input end of the associativity family ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`, let
-`uₖ` be `C³` solutions whose loops `t ↦ uₖ(ψₖ(s, t))` along the input end `i` all converge uniformly
-to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and suppose that no energy is lost beyond the heights `Rₖ`: for
-every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ ψₖ` over `(Rₖ + ρ, ∞) × [0, 1]` is
-eventually less than `δ`. If `e(uₖ(ψₖ(s + Rₖ, t))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`,
-then the loops of the level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along an input end of the associativity family ends at the end orbit of the
+solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`,
+let $`u_k` be $`C^3` solutions whose loops $`t \mapsto u_k(\psi_k(s, t))` along the input end
+{lean}`i` all converge uniformly to $`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and
+suppose that no energy is lost beyond the heights $`R_k`: for every $`\delta > 0` there is $`\rho`
+such that the energy of $`u_k \circ \psi_k` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually
+less than $`\delta`. If $`e(u_k(\psi_k(s + R_k, t))) \to e(g(s, t))` for all large $`s` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_realChart
     (hω : ω.IsNondegenerate) {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hL : 2 < L)
@@ -416,14 +431,15 @@ theorem tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_r
     hω hH hHs hJin hJt hJper he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1)
     (fun k ↦ (hr k).2.2) hux (hR.eventually_ge_atTop _) hE hg
 
-/-- **Without breaking along an input end, the limit of the associativity family keeps the end
-orbit.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`, let
-`uₖ` be `C³` solutions whose loops `t ↦ uₖ(ψₖ(s, t))` along the input end `i` all converge uniformly
-to `e ∘ x` as `s → ∞`. Suppose that no energy is lost along the end: for every `δ > 0` there is `ρ`
-such that the energy of `uₖ ∘ ψₖ` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If `e(uₖ(ψₖ(s,
-t))) → e(v(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of `v` converge uniformly to
-`e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along an input end, the limit of the associativity family keeps the end
+orbit.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_realChart`,
+let $`u_k` be $`C^3` solutions whose loops $`t \mapsto u_k(\psi_k(s, t))` along the input end
+{lean}`i` all converge uniformly to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost
+along the end: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \psi_k`
+over $`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\psi_k(s, t))) \to e(v(s, t))` for all large $`s` and $`t \in [0, 1]`, then the loops of
+{lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_realChart
     (hω : ω.IsNondegenerate) {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hL : 2 < L)
@@ -477,22 +493,25 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPertu
 
 /-! ### The output end -/
 
-/-- **The first level along the output end of the associativity family starts at the end orbit of
-the limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `L > 2`, let `Hout`
-be `C³` and of period one, with every one-periodic orbit of the reversed Hamiltonian `-Hout(-t)`
-nondegenerate, and let `J_∞(t)` be structures on the tangent spaces of `M`, of period one, tamed by
-`ω` and `C²` in the charts of `M`. Let `e : M → F` be an injective `C¹` map with injective
-differential into a finite-dimensional normed space.
+/-- *The first level along the output end of the associativity family starts at the end orbit of the
+limit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`L > 2`, let
+{lean}`Hout` be $`C^3` and of period one, with every one-periodic orbit of the reversed Hamiltonian
+$`-\mathrm{Hout}(-t)` nondegenerate, and let $`J_{\infty}(t)` be structures on the tangent spaces of
+{lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space.
 
-Let `uₖ` be `C³` solutions of the Floer equation for `K_{τₖ}` and structures `Jₖ` on the plane
-minus the punctures of `τₖ`, where `Jₖ` is `J_∞(t)` beyond `T₀` on the output end read through
-`(s, t) ↦ φ_∞(-s, t)`. Read the output end in its positive end chart `φ'_∞(ζ) = φ_∞(-ζ)`. Let
-`Rₖ → ∞`, and suppose that no energy is lost along the necks between the heights `ρ` and `Rₖ - ρ`:
-for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_∞` for the datum `-Hout(-t) dt` over
-`(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `e(uₖ(φ'_∞(s, t))) → e(v(s, t))` for all
-large `s`, and `e(uₖ(φ'_∞(s + Rₖ, t))) → e(g(s, t))` for all `s` close enough to `-∞`, for
-`t ∈ [0, 1]`. If the loops of `v` converge uniformly to `e ∘ x` as `s → ∞`, then the loops of the
-level `g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions of the Floer equation for $`K_{\tau_k}` and structures $`J_k` on the
+plane minus the punctures of $`\tau_k`, where $`J_k` is $`J_{\infty}(t)` beyond {lean}`T₀` on the
+output end read through $`(s, t) \mapsto \varphi_{\infty}(-s, t)`. Read the output end in its
+positive end chart $`\varphi'_{\infty}(\zeta) = \varphi_{\infty}(-\zeta)`. Let $`R_k \to \infty`,
+and suppose that no energy is lost along the necks between the heights $`\rho` and $`R_k - \rho`:
+for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_{\infty}` for
+the datum $`-\mathrm{Hout}(-t) \, dt` over $`(\rho, R_k - \rho) \times [0, 1]` is eventually less
+than $`\delta`. Let $`e(u_k(\varphi'_{\infty}(s, t))) \to e(v(s, t))` for all large $`s`, and
+$`e(u_k(\varphi'_{\infty}(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. If the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`,
+then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart
     (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Hout)) (hL : 2 < L)
@@ -535,11 +554,12 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPer
     hω hH' hHs' hJ' hJt' hJp' he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1)
     (fun k ↦ (hr k).2.2) hR hE hv hg hvx
 
-/-- **The limit along the output end of the associativity family ends at the start of the first
-level.** Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`, if the
-loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit `v`
-of the readings `uₖ ∘ φ'_∞` along the output end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along the output end of the associativity family ends at the start of the first
+level.* Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`,
+if the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the
+loops of the limit {lean}`v` of the readings $`u_k \circ \varphi'_{\infty}` along the output end
+converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPerturbation_endChart
     (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Hout)) (hL : 2 < L)
@@ -582,14 +602,16 @@ theorem tendstoUniformlyOn_atTop_of_tendstoUniformlyOn_atBot_of_associativityPer
     hω hH' hHs' hJ' hJt' hJp' he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1)
     (fun k ↦ (hr k).2.2) hR hE hv hg hgx
 
-/-- **The last level along the output end of the associativity family ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`, let
-`uₖ` be `C³` solutions whose loops `t ↦ uₖ(φ'_∞(s, t))` along the output end all converge uniformly
-to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and suppose that no energy is lost beyond the heights `Rₖ`:
-for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_∞` over `(Rₖ + ρ, ∞) × [0, 1]` is
-eventually less than `δ`. If `e(uₖ(φ'_∞(s + Rₖ, t))) → e(g(s, t))` for all large `s` and
-`t ∈ [0, 1]`, then the loops of the level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along the output end of the associativity family ends at the end orbit of the
+solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`,
+let $`u_k` be $`C^3` solutions whose loops $`t \mapsto u_k(\varphi'_{\infty}(s, t))` along the
+output end all converge uniformly to $`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and
+suppose that no energy is lost beyond the heights $`R_k`: for every $`\delta > 0` there is $`\rho`
+such that the energy of $`u_k \circ \varphi'_{\infty}` over $`(R_k + \rho, \infty) \times [0, 1]` is
+eventually less than $`\delta`. If $`e(u_k(\varphi'_{\infty}(s + R_k, t))) \to e(g(s, t))` for all
+large $`s` and $`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_endChart
     (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Hout)) (hL : 2 < L)
@@ -630,14 +652,16 @@ theorem tendstoUniformlyOn_atTop_of_tendsto_atTop_of_associativityPerturbation_e
     hω hH' hHs' hJ' hJt' hJp' he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1)
     (fun k ↦ (hr k).2.2) hux (hR.eventually_ge_atTop _) hE hg
 
-/-- **Without breaking along the output end, the limit of the associativity family keeps the end
-orbit.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`, let
-`uₖ` be `C³` solutions whose loops `t ↦ uₖ(φ'_∞(s, t))` along the output end all converge uniformly
-to `e ∘ x` as `s → ∞`. Suppose that no energy is lost along the end: for every `δ > 0` there is `ρ`
-such that the energy of `uₖ ∘ φ'_∞` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(φ'_∞(s, t))) → e(v(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of `v` converge
-uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along the output end, the limit of the associativity family keeps the end
+orbit.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_atTop_of_associativityPerturbation_endChart`,
+let $`u_k` be $`C^3` solutions whose loops $`t \mapsto u_k(\varphi'_{\infty}(s, t))` along the
+output end all converge uniformly to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost
+along the end: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \varphi'_{\infty}` over $`(\rho, \infty) \times [0, 1]` is eventually less than
+$`\delta`. If $`e(u_k(\varphi'_{\infty}(s, t))) \to e(v(s, t))` for all large $`s` and
+$`t \in [0, 1]`, then the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`.
+-/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_associativityPerturbation_endChart
     (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Hout)) (hL : 2 < L)

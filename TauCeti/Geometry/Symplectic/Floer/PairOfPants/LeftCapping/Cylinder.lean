@@ -10,66 +10,75 @@ public import TauCeti.Analysis.Sobolev.Conformal.BandChart.OfAeMem
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Transfer
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.BandChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The capped surface read as a cylinder
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, whose domain is the capped surface `ℂ ∖ {1}`
-(`TauCeti.Floer.cappedDomain`), with the cylindrical weight
-`ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²` (`TauCeti.Floer.cappedCylindricalWeight`). The capped surface
-is a plane with a single puncture, so it is a cylinder: the positive end chart `φ'_1` of the input
-end at `1` of the pair of pants maps the band `ℝ × [0, 1)` bijectively onto `ℂ ∖ {1}`, sending
-`s → ∞` to the puncture `1` and `s → -∞` to the point at infinity. This file records that
-`φ'_1` is a conformal band chart of the capped surface (`TauCeti.Floer.cappedBandChart`) satisfying
-the hypotheses of `TauCeti.ConformalBandChart.h1Equiv` for the weight `ρ`:
+input-exchange family capped at $`0`, whose domain is the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), with the cylindrical weight
+$`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}` ({name}`TauCeti.Floer.cappedCylindricalWeight`).
+The capped surface is a plane with a single puncture, so it is a cylinder: the positive end chart
+$`\varphi'_1` of the input end at $`1` of the pair of pants maps the band
+$`\mathbb{R} \times [0, 1)` bijectively onto $`\mathbb{C} \setminus \{1\}`, sending $`s \to \infty`
+to the puncture $`1` and $`s \to -\infty` to the point at infinity. This file records that
+$`\varphi'_1` is a conformal band chart of the capped surface
+({forward}`TauCeti.Floer.cappedBandChart`) satisfying the hypotheses of
+{name}`TauCeti.ConformalBandChart.h1Equiv` for the weight $`\rho`:
 
-* the band coordinates read smooth sections of the cylinder as smooth maps away from `1`, and every
-  point of the plane other than `1` lies in the capped surface;
+* the band coordinates read smooth sections of the cylinder as smooth maps away from $`1`, and every
+  point of the plane other than $`1` lies in the capped surface;
 * the chart leaves every compact subset of the capped surface at both ends of the cylinder
-  (`TauCeti.Floer.exists_forall_le_abs_cappedBandChart_chart_notMem`);
-* `r √ρ` read along the chart lies between `2π` and `8π`
-  (`TauCeti.Floer.two_pi_le_cappedBandChart_scale_mul_sqrt`,
-  `TauCeti.Floer.cappedBandChart_scale_mul_sqrt_le`), for the conformal scale `r = 2π |w - 1|` of
-  the chart: `ρ ≥ |w - 1|⁻²` everywhere, and `|w - 1|² ρ ≤ 10`.
+  ({forward}`TauCeti.Floer.exists_forall_le_abs_cappedBandChart_chart_notMem`);
+* $`r \sqrt{\rho}` read along the chart lies between $`2\pi` and $`8\pi`
+  ({forward}`TauCeti.Floer.two_pi_le_cappedBandChart_scale_mul_sqrt`,
+  {forward}`TauCeti.Floer.cappedBandChart_scale_mul_sqrt_le`), for the conformal scale
+  $`r = 2\pi |w - 1|` of the chart: $`\rho \ge |w - 1|^{-2}` everywhere, and
+  $`|w - 1|^2 \rho \le 10`.
 
-So `W^{1,2}_0(ℂ ∖ {1}, V)` is `W^{1,2}(ℝ × S¹, V)` transferred along `φ'_1`, and along a solution
-of the Floer equation on the whole capped surface the linearized Floer operator on it is Fredholm
-exactly when the linearized operator on the cylinder of the data read through `φ'_1` is
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff`),
+So $`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` is $`W^{1,2}(\mathbb{R} \times S^1, V)` transferred
+along $`\varphi'_1`, and along a solution of the Floer equation on the whole capped surface the
+linearized Floer operator on it is Fredholm exactly when the linearized operator on the cylinder of
+the data read through $`\varphi'_1` is
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff`),
 with the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedCylindricalWeight_eq`). This
-reduces the Fredholm theory of the operators of the capped family to that of operators on the
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedCylindricalWeight_eq`).
+This reduces the Fredholm theory of the operators of the capped family to that of operators on the
 cylinder, whose index the cylinder index theorems compute from the asymptotic data; identifying the
-data read through `φ'_1` near `s = -∞` with the output end datum is not treated here.
+data read through $`\varphi'_1` near $`s = -\infty` with the output end datum is not treated here.
 
-For gluing a cylinder into the end at `1`, the file also records the transfer along `φ'_1` with
-the end cutoffs `β` of the end at `1` (`TauCeti.Floer.endCutoff`). Its jet coefficient is bounded
-uniformly in the height of the cutoff, since `r √ρ ≤ 8π` and `|w - 1| ‖dβ‖` is bounded
-(`TauCeti.Floer.exists_forall_norm_transferCoeff_cappedBandChart_endCutoff_le`), and the cutoff at
-the height `1` gives the far-end transfer from `W^{1,2}` of the cylinder to
-`W^{1,2}_0(ℂ ∖ {1})` (`TauCeti.Floer.cappedFarEndTransfer`).
+For gluing a cylinder into the end at $`1`, the file also records the transfer along $`\varphi'_1`
+with the end cutoffs $`\beta` of the end at $`1` ({name}`TauCeti.Floer.endCutoff`). Its jet
+coefficient is bounded uniformly in the height of the cutoff, since $`r \sqrt{\rho} \le 8\pi` and
+$`|w - 1| \, \|d\beta\|` is bounded
+({forward}`TauCeti.Floer.exists_forall_norm_transferCoeff_cappedBandChart_endCutoff_le`), and the
+cutoff at the height $`1` gives the far-end transfer from $`W^{1,2}` of the cylinder to
+$`W^{1,2}_0(\mathbb{C} \setminus \{1\})` ({forward}`TauCeti.Floer.cappedFarEndTransfer`).
 
-Since also `ρ r² ≤ 64π²` along the chart
-(`TauCeti.Floer.cappedCylindricalWeight_cappedBandChart_chart_mul_sq_scale_le`), a function read
-from a bounded function on the neck `[R - 1, R + 1] × [0, 1]` of the strip, such as the pre-gluing
-error of a cylinder glued into the end at `1`, lies in `Lᵖ(ℂ ∖ {1}, ρ ds dt)` with a bound
-independent of `R`
-(`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator_of_cappedDomain`).
+Since also $`\rho r^2 \le 64\pi^2` along the chart
+({forward}`TauCeti.Floer.cappedCylindricalWeight_cappedBandChart_chart_mul_sq_scale_le`), a function
+read from a bounded function on the neck $`[R - 1, R + 1] \times [0, 1]` of the strip, such as the
+pre-gluing error of a cylinder glued into the end at $`1`, lies in
+$`L^p(\mathbb{C} \setminus \{1\}, \rho \, ds \, dt)` with a bound independent of $`R`
+({forward}`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator_of_cappedDomain`).
 
 ## Main definitions
 
-* `TauCeti.Floer.cappedBandChart`: the positive end chart `φ'_1` as a conformal band chart of the
-  capped surface.
-* `TauCeti.Floer.cappedFarEndTransfer`: the transfer along the chart of the capped surface with
-  the end cutoff at the height `1`, from `W^{1,2}` of the cylinder to `W^{1,2}_0(ℂ ∖ {1})`.
+* {forward}`TauCeti.Floer.cappedBandChart`: the positive end chart $`\varphi'_1` as a conformal band
+  chart of the capped surface.
+* {forward}`TauCeti.Floer.cappedFarEndTransfer`: the transfer along the chart of the capped surface
+  with the end cutoff at the height $`1`, from $`W^{1,2}` of the cylinder to
+  $`W^{1,2}_0(\mathbb{C} \setminus \{1\})`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -85,9 +94,9 @@ namespace TauCeti
 
 namespace Floer
 
-/-- **The capped surface as a cylinder**: the positive end chart `φ'_1` of the input end at `1`
-of the pair of pants, as a conformal band chart of the capped surface `ℂ ∖ {1}`. Its center is
-the puncture `1`. -/
+/-- *The capped surface as a cylinder*: the positive end chart $`\varphi'_1` of the input end at
+$`1` of the pair of pants, as a conformal band chart of the capped surface
+$`\mathbb{C} \setminus \{1\}`. Its center is the puncture $`1`. -/
 def cappedBandChart : ConformalBandChart cappedDomain :=
   (positiveEndBandChart one).ofAeMem
     (ae_mem_thricePuncturedSphereReal.mono fun _ hz ↦
@@ -116,10 +125,10 @@ theorem ne_cappedBandChart_center_iff {z : ℝ × ℝ} :
   rw [cappedBandChart_center, mem_cappedDomain]
   exact Complex.equivRealProdCLM.symm_apply_eq.not.symm
 
-/-- **The chart of the capped surface leaves every compact subset.** For a compact subset `K` of
-the capped surface there is an `N` such that `φ'_1` misses `K` wherever `|s| ≥ N`: `K` avoids the
-center `1` of the end, so this is
-`TauCeti.Floer.exists_forall_le_abs_positiveEndBandChart_chart_notMem`. -/
+/-- *The chart of the capped surface leaves every compact subset.* For a compact subset {lean}`K` of
+the capped surface there is an $`N` such that $`\varphi'_1` misses {lean}`K` wherever $`|s| \ge N`:
+{lean}`K` avoids the center $`1` of the end, so this is
+{name}`TauCeti.Floer.exists_forall_le_abs_positiveEndBandChart_chart_notMem`. -/
 theorem exists_forall_le_abs_cappedBandChart_chart_notMem {K : Set (ℝ × ℝ)}
     (hKU : K ⊆ cappedDomain) (hK : IsCompact K) :
     ∃ N, ∀ ζ : ℝ × ℝ, N ≤ |ζ.1| → cappedBandChart.chart ζ ∉ K := by
@@ -127,8 +136,9 @@ theorem exists_forall_le_abs_cappedBandChart_chart_notMem {K : Set (ℝ × ℝ)}
   exact exists_forall_le_abs_positiveEndBandChart_chart_notMem one
     (fun _ hz ↦ by rw [endCenter_one]; exact mem_cappedDomain.1 (hKU hz)) hK
 
-/-- Read along the chart of the capped surface, the cylindrical weight `ρ` satisfies
-`2π ≤ r √ρ`, for the conformal scale `r = 2π |w - 1|`: the weight is at least `|w - 1|⁻²`. -/
+/-- Read along the chart of the capped surface, the cylindrical weight $`\rho` satisfies
+$`2\pi \le r \sqrt{\rho}`, for the conformal scale $`r = 2\pi |w - 1|`: the weight is at least
+$`|w - 1|^{-2}`. -/
 theorem two_pi_le_cappedBandChart_scale_mul_sqrt (ζ : ℝ × ℝ) :
     2 * π ≤ cappedBandChart.scale ζ * √(cappedCylindricalWeight (cappedBandChart.chart ζ)) := by
   set z := positiveEndChart one ζ
@@ -141,25 +151,26 @@ theorem two_pi_le_cappedBandChart_scale_mul_sqrt (ζ : ℝ × ℝ) :
   rw [cappedBandChart_scale, cappedBandChart_chart, positiveEndChartScale_apply, endCenter_one]
   nlinarith [Real.pi_pos]
 
-/-- **The chart of the capped surface leaves every compact subset as `s → +∞`.** For a compact
-subset `K` of the capped surface there is an `N` such that `φ'_1` misses `K` wherever `s ≥ N`; this
-is the half of `TauCeti.Floer.exists_forall_le_abs_cappedBandChart_chart_notMem` taken by the
-gluing theorems at the input end. -/
+/-- *The chart of the capped surface leaves every compact subset as $`s \to +\infty`.* For a compact
+subset {lean}`K` of the capped surface there is an $`N` such that $`\varphi'_1` misses {lean}`K`
+wherever $`s \ge N`; this is the half of
+{name}`TauCeti.Floer.exists_forall_le_abs_cappedBandChart_chart_notMem` taken by the gluing theorems
+at the input end. -/
 theorem exists_forall_le_fst_cappedBandChart_chart_notMem {K : Set (ℝ × ℝ)}
     (hKU : K ⊆ cappedDomain) (hK : IsCompact K) :
     ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → cappedBandChart.chart ζ ∉ K := by
   obtain ⟨N, hN⟩ := exists_forall_le_abs_cappedBandChart_chart_notMem hKU hK
   exact ⟨N, fun ζ hζ ↦ hN ζ (hζ.trans (le_abs_self ζ.1))⟩
 
-/-- Read along the chart of the capped surface, the cylindrical weight `ρ` satisfies `1 ≤ r √ρ`,
-for the conformal scale `r = 2π |w - 1|`, since `2π ≤ r √ρ`
-(`TauCeti.Floer.two_pi_le_cappedBandChart_scale_mul_sqrt`). -/
+/-- Read along the chart of the capped surface, the cylindrical weight $`\rho` satisfies
+$`1 \le r \sqrt{\rho}`, for the conformal scale $`r = 2\pi |w - 1|`, since $`2\pi \le r \sqrt{\rho}`
+({name}`TauCeti.Floer.two_pi_le_cappedBandChart_scale_mul_sqrt`). -/
 theorem one_le_cappedBandChart_scale_mul_sqrt (ζ : ℝ × ℝ) :
     1 ≤ cappedBandChart.scale ζ * √(cappedCylindricalWeight (cappedBandChart.chart ζ)) := by
   linarith [two_pi_le_cappedBandChart_scale_mul_sqrt ζ, Real.two_le_pi]
 
-/-- Read along the chart of the capped surface, the cylindrical weight `ρ` satisfies
-`r √ρ ≤ 8π`, for the conformal scale `r = 2π |w - 1|`: `|w - 1|² ρ ≤ 10`. -/
+/-- Read along the chart of the capped surface, the cylindrical weight $`\rho` satisfies
+$`r \sqrt{\rho} \le 8\pi`, for the conformal scale $`r = 2\pi |w - 1|`: $`|w - 1|^2 \rho \le 10`. -/
 theorem cappedBandChart_scale_mul_sqrt_le (ζ : ℝ × ℝ) :
     cappedBandChart.scale ζ * √(cappedCylindricalWeight (cappedBandChart.chart ζ)) ≤ 8 * π := by
   set z := positiveEndChart one ζ
@@ -185,8 +196,9 @@ theorem cappedBandChart_scale_mul_sqrt_le (ζ : ℝ × ℝ) :
   rw [cappedBandChart_scale, cappedBandChart_chart, positiveEndChartScale_apply, endCenter_one]
   nlinarith [Real.pi_pos]
 
-/-- Read along the chart of the capped surface, the area factor `ρ r²` of the cylindrical weight `ρ`
-is at most `64π²`, for the conformal scale `r = 2π |w - 1|`: `r √ρ ≤ 8π`. -/
+/-- Read along the chart of the capped surface, the area factor $`\rho r^2` of the cylindrical
+weight $`\rho` is at most $`64\pi^2`, for the conformal scale $`r = 2\pi |w - 1|`:
+$`r \sqrt{\rho} \le 8\pi`. -/
 theorem cappedCylindricalWeight_cappedBandChart_chart_mul_sq_scale_le (ζ : ℝ × ℝ) :
     cappedCylindricalWeight (cappedBandChart.chart ζ) * cappedBandChart.scale ζ ^ 2 ≤
       64 * π ^ 2 := by
@@ -199,7 +211,7 @@ theorem cappedCylindricalWeight_cappedBandChart_chart_mul_sq_scale_le (ζ : ℝ 
     _ ≤ (8 * π) ^ 2 := pow_le_pow_left₀ (by linarith [pi_pos]) h 2
     _ = 64 * π ^ 2 := by ring
 
-/-- The jet coefficient of the transfer along the chart of the capped surface with the cutoff `1`
+/-- The jet coefficient of the transfer along the chart of the capped surface with the cutoff $`1`
 is essentially bounded. -/
 theorem memLp_transferCoeff_cappedBandChart {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] :
@@ -220,8 +232,8 @@ theorem memLp_transferCoeff_cappedBandChart {V : Type*} [NormedAddCommGroup V]
 theorem cappedBandChart_chart_mem (ζ : ℝ × ℝ) : cappedBandChart.chart ζ ∈ cappedDomain :=
   ne_cappedBandChart_center_iff.1 (cappedBandChart.chart_ne_center ζ)
 
-/-- The band coordinates of the capped surface read `C²` sections of the cylinder as `C²` maps away
-from the puncture `1`. -/
+/-- The band coordinates of the capped surface read $`C^2` sections of the cylinder as $`C^2` maps
+away from the puncture $`1`. -/
 theorem contDiffAt_comp_cappedBandChart_bandCoord {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (ξ : ℝ × ℝ → V) (hξ : ContDiff ℝ 2 ξ)
     (hξp : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (z : ℝ × ℝ) (hz : z ≠ cappedBandChart.center) :
@@ -230,15 +242,17 @@ theorem contDiffAt_comp_cappedBandChart_bandCoord {V : Type*} [NormedAddCommGrou
   exact contDiffAt_comp_endBandCoord one hξ hξp
     (by rw [endCenter_one]; exact mem_cappedDomain.1 (ne_cappedBandChart_center_iff.1 hz))
 
-/-! ### Reading a neck function back in `Lᵖ` of the cylindrical metric -/
+/-! ### Reading a neck function back in $`L^p` of the cylindrical metric -/
 
-/-- **Reading a neck function back on the capped surface, in `Lᵖ` of its cylindrical metric.**
-Let `Φ` be continuous on the neck `N = [R - 1, R + 1] × [0, 1]` of the strip and bounded there by
-`c`. If a function `g` on the capped surface is almost everywhere `r⁻¹ 1_N Φ` read in the band
-coordinates of its input end, of conformal scale `r`, then for every exponent `p`,
-`ρ_c^(-1/2) g` lies in `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` with norm at most `(128π²)^(1/p) c / (2π)`. This
-is the capped-surface counterpart of
-`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator` on `S`. -/
+/-- *Reading a neck function back on the capped surface, in $`L^p` of its cylindrical metric.* Let
+{lean}`Φ` be continuous on the neck $`N = [R - 1, R + 1] \times [0, 1]` of the strip and bounded
+there by {lean}`c`. If a function {lean}`g` on the capped surface is almost everywhere
+$`r^{-1} 1_N \Phi` read in the band coordinates of its input end, of conformal scale $`r`, then for
+every exponent {lean}`p`, $`\rho_c^{-1/2} g` lies in
+$`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` with norm at most
+$`(128\pi^2)^{1/p} c / (2\pi)`. This is the capped-surface counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction")}`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`
+on $`S`. -/
 theorem memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator_of_cappedDomain
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {Φ : ℝ × ℝ → V} {R c : ℝ}
     (hΦ : ContinuousOn Φ (Icc (R - 1) (R + 1) ×ˢ Icc (0 : ℝ) 1))
@@ -268,7 +282,7 @@ section Transfer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The jet coefficients of the transfers along the chart of the capped surface with the end
-cutoffs of the end at `1` at the heights `T ≥ 1` are bounded, uniformly in `T`. -/
+cutoffs of the end at $`1` at the heights $`T \ge 1` are bounded, uniformly in $`T`. -/
 theorem exists_forall_norm_transferCoeff_cappedBandChart_endCutoff_le :
     ∃ τ : ℝ, 0 ≤ τ ∧ ∀ T, 1 ≤ T → ∀ ζ,
       ‖cappedBandChart.transferCoeff (V := V) cappedCylindricalWeight (endCutoff one T) ζ‖ ≤
@@ -300,7 +314,7 @@ theorem exists_forall_norm_transferCoeff_cappedBandChart_endCutoff_le :
   linarith
 
 /-- The jet coefficient of the transfer along the chart of the capped surface with the end cutoff
-of the end at `1` at a height `T ≥ 1` is essentially bounded. -/
+of the end at $`1` at a height $`T \ge 1` is essentially bounded. -/
 theorem memLp_transferCoeff_cappedBandChart_endCutoff {T : ℝ} (hT : 1 ≤ T) :
     MemLp (cappedBandChart.transferCoeff (V := V) cappedCylindricalWeight (endCutoff one T)) ∞
       StripSobolev.stripMeasure := by
@@ -316,9 +330,9 @@ theorem memLp_transferCoeff_cappedBandChart_endCutoff {T : ℝ} (hT : 1 ≤ T) :
     (cappedBandChart.continuous_transferCoeff (contDiff_endCutoff one T) hκ).aestronglyMeasurable
     τ (ae_of_all _ (hτ T hT))
 
-/-- Beyond the height `T + 1` of the end at `1`, where the end cutoff at the height `T` is `1` to
-first order, the transfer along the chart of the capped surface with it has the jet coefficient of
-the transfer with the cutoff `1`. -/
+/-- Beyond the height $`T + 1` of the end at $`1`, where the end cutoff at the height {lean}`T` is
+$`1` to first order, the transfer along the chart of the capped surface with it has the jet
+coefficient of the transfer with the cutoff $`1`. -/
 theorem transferCoeff_cappedBandChart_endCutoff_of_add_one_le {T : ℝ} {ζ : ℝ × ℝ}
     (hζ : T + 1 ≤ ζ.1) :
     cappedBandChart.transferCoeff (V := V) cappedCylindricalWeight (endCutoff one T) ζ =
@@ -327,7 +341,7 @@ theorem transferCoeff_cappedBandChart_endCutoff_of_add_one_le {T : ℝ} {ζ : �
     (by rw [cappedBandChart_chart]; exact endCutoff_positiveEndChart_eq_one one hζ)
     (by rw [cappedBandChart_chart]; exact fderiv_endCutoff_positiveEndChart_eq_zero one (.inr hζ))
 
-/-- Beyond the height `0` of the input end, the jet coefficient of the transfer along the chart of
+/-- Beyond the height $`0` of the input end, the jet coefficient of the transfer along the chart of
 the capped surface, for its cylindrical weight, is that along the positive end chart of the input
 end of the pair of pants, for the cylindrical weight of the pair of pants. -/
 theorem transferCoeff_cappedBandChart_eq_positiveEndBandChart {ζ : ℝ × ℝ} (hζ : 0 < ζ.1)
@@ -339,19 +353,19 @@ theorem transferCoeff_cappedBandChart_eq_positiveEndBandChart {ζ : ℝ × ℝ} 
     cappedBandChart_chart, cappedBandChart_scale, positiveEndBandChart_chart,
     positiveEndBandChart_scale, cappedCylindricalWeight_positiveEndChart (by decide) hζ]
 
-/-- **The far-end transfer of the capped surface.** The transfer along the chart `φ'_1` of the
-capped surface with the end cutoff of the end at `1` at the height `1`, which vanishes below the
-height `0` and is `1` beyond the height `2`, as a bounded operator from `W^{1,2}` of the cylinder
-to `W^{1,2}_0(ℂ ∖ {1})` for the cylindrical weight of the capped surface
-(`TauCeti.ConformalBandChart.transferH1`). -/
+/-- *The far-end transfer of the capped surface.* The transfer along the chart $`\varphi'_1` of the
+capped surface with the end cutoff of the end at $`1` at the height $`1`, which vanishes below the
+height $`0` and is $`1` beyond the height $`2`, as a bounded operator from $`W^{1,2}` of the
+cylinder to $`W^{1,2}_0(\mathbb{C} \setminus \{1\})` for the cylindrical weight of the capped
+surface ({name}`TauCeti.ConformalBandChart.transferH1`). -/
 def cappedFarEndTransfer :
     CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V cappedDomain cappedCylindricalWeight :=
   cappedBandChart.transferH1 contDiffAt_comp_cappedBandChart_bandCoord (contDiff_endCutoff one 1)
     (fun _ _ hz ↦ ne_cappedBandChart_center_iff.1 hz)
     (memLp_transferCoeff_cappedBandChart_endCutoff le_rfl)
 
-/-- As an `L²` jet, the far-end transfer of the capped surface is the transfer along its chart with
-the end cutoff at the height `1`. -/
+/-- As an $`L^2` jet, the far-end transfer of the capped surface is the transfer along its chart
+with the end cutoff at the height $`1`. -/
 @[simp]
 theorem coe_cappedFarEndTransfer (x : CylinderSobolev.H1 V) :
     (cappedFarEndTransfer x : Lp (V × V × V) 2 (volume.restrict cappedDomain)) =
@@ -381,12 +395,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 include hM hJ hJB hKs hKt hu hF in
 /-- The Fredholm property and the index of the linearized Floer operator on the capped surface are
-those of the operator of the data read on the cylinder through the chart `φ'_1` of the capped
-surface: read along the chart, the structures along `u` are almost everywhere strongly measurable
-and bounded, and `u` is differentiable and solves the Floer equation, which are the hypotheses on
-the data of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart` and
-`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_conformalBandChart`. -/
+those of the operator of the data read on the cylinder through the chart $`\varphi'_1` of the capped
+surface: read along the chart, the structures along {lean}`u` are almost everywhere strongly
+measurable and bounded, and {lean}`u` is differentiable and solves the Floer equation, which are the
+hypotheses on the data of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart`
+and {name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_conformalBandChart`. -/
 private theorem isFredholm_iff_and_index_eq_cappedCylindricalWeight :
     ((ω.floerConformalSobolevOperator cappedDomain cappedCylindricalWeight
         (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u).IsFredholm ↔
@@ -423,15 +437,17 @@ private theorem isFredholm_iff_and_index_eq_cappedCylindricalWeight :
       two_pi_le_cappedBandChart_scale_mul_sqrt hM hJm hJB' hKs' hKt' hu' hF'⟩
 
 include hM hJ hJB hKs hKt hu hF in
-/-- **The linearized Floer operator on the capped surface is Fredholm exactly when the operator of
-the data read on the cylinder is.** Let `u` solve the Floer equation on the whole capped surface
-`ℂ ∖ {1}`, for structures `J` continuous and bounded along `u` there and Hamiltonians `C²` in the
-target point at every point of the capped surface, with an essentially bounded coefficient field on
-conformal jets for the cylindrical weight `ρ` of the capped surface. Then the realization
-`D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` is Fredholm exactly when the realization
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator along `u ∘ φ'_1` of the data read
-through the positive end chart `φ'_1` of the end at `1` is: the structures `J(φ'_1(·), ·)` and the
-pulled-back perturbation `φ'_1^* K`. -/
+/-- *The linearized Floer operator on the capped surface is Fredholm exactly when the operator of
+the data read on the cylinder is.* Let {lean}`u` solve the Floer equation on the whole capped
+surface $`\mathbb{C} \setminus \{1\}`, for structures {lean}`J` continuous and bounded along
+{lean}`u` there and Hamiltonians $`C^2` in the target point at every point of the capped surface,
+with an essentially bounded coefficient field on conformal jets for the cylindrical weight $`\rho`
+of the capped surface. Then the realization
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` is Fredholm
+exactly when the realization $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`
+of the linearized operator along $`u \circ \varphi'_1` of the data read through the positive end
+chart $`\varphi'_1` of the end at $`1` is: the structures $`J(\varphi'_1(\cdot), \cdot)` and the
+pulled-back perturbation $`\varphi_1'^{*} K`. -/
 theorem isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff :
     (ω.floerConformalSobolevOperator cappedDomain cappedCylindricalWeight
         (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u).IsFredholm ↔
@@ -443,12 +459,14 @@ theorem isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff :
   (isFredholm_iff_and_index_eq_cappedCylindricalWeight ω hM hJ hJB hKs hKt hu hF).1
 
 include hM hJ hJB hKs hKt hu hF in
-/-- **The index of the linearized Floer operator on the capped surface is the index of the
-operator of the data read on the cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff`, the
-realization `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` has the index of the realization
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator along `u ∘ φ'_1` of the data read
-through the positive end chart `φ'_1` of the end at `1`. -/
+/-- *The index of the linearized Floer operator on the capped surface is the index of the operator
+of the data read on the cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff`,
+the realization
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` has the
+index of the realization $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of
+the linearized operator along $`u \circ \varphi'_1` of the data read through the positive end chart
+$`\varphi'_1` of the end at $`1`. -/
 theorem index_floerConformalSobolevOperator_cappedCylindricalWeight_eq :
     (ω.floerConformalSobolevOperator cappedDomain cappedCylindricalWeight
         (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u).index =

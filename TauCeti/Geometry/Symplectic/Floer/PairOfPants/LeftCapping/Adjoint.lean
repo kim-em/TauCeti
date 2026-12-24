@@ -13,39 +13,44 @@ import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The semi-Fredholm estimate of the formal adjoint along the input-exchange family capped at `0`
+# The semi-Fredholm estimate of the formal adjoint along the input-exchange family capped at $`0`
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for
-`0 ≤ c ≤ 1`. Its domain is the capped surface `ℂ ∖ {1}`: the input end at `1` carries `H_1`, the
-output end, recentred at `c`, carries `H_∞`, and the capped puncture `0` is an interior point. The
-linearized Floer operator `D_u` of this family has finite-dimensional kernel and closed range on
-`W^{1,2}` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev`). Its cokernel is
-the kernel of the formal adjoint `D_u^*`, and this file proves the semi-Fredholm estimate of
-`D_u^*` on which the finiteness of that cokernel rests, as for the PSS plane and the pair of pants
-with continuation necks:
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+for $`0 \le c \le 1`. Its domain is the capped surface $`\mathbb{C} \setminus \{1\}`: the input end
+at $`1` carries $`H_1`, the output end, recentred at $`c`, carries $`H_{\infty}`, and the capped
+puncture $`0` is an interior point. The linearized Floer operator $`D_u` of this family has
+finite-dimensional kernel and closed range on $`W^{1,2}`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev`). Its cokernel is the
+kernel of the formal adjoint $`D_u^*`, and this file proves the semi-Fredholm estimate of $`D_u^*`
+on which the finiteness of that cokernel rests, as for the PSS plane and the pair of pants with
+continuation necks:
 
-`∑_{e} ∫_{(T, ∞) × [0, 1]} (‖∂s η'_e‖² + ‖∂t η'_e‖² + ‖η'_e‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`,
+$`\sum_{e} \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_e\|^2 + \|\partial_t \eta'_e\|^2 + \|\eta'_e\|^2)`
+$`+ \int_{\Sigma_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2\right)`,
 
-in the namespace `TauCeti.SymplecticForm`:
-`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`. Here
-`ρ` is the cylindrical weight of the capped surface (`TauCeti.Floer.cappedCylindricalWeight`),
-`η'_e` is the covector field `η` read on the end `e` as a `(0, 1)`-form, in the positive end chart
-`φ'_1` of the pair of pants on the input end and in the chart `c + φ'_∞` on the output end, and
-`Σ_T` is the annulus `exp (-2πT) / 2 ≤ |w - 1|`, `|w - c| ≤ 2 exp (2πT)`.
+in the namespace {name}`TauCeti.SymplecticForm`:
+{forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`.
+Here $`\rho` is the cylindrical weight of the capped surface
+({name}`TauCeti.Floer.cappedCylindricalWeight`), $`\eta'_e` is the covector field $`\eta` read on
+the end $`e` as a $`(0, 1)`-form, in the positive end chart $`\varphi'_1` of the pair of pants on
+the input end and in the chart $`c + \varphi'_{\infty}` on the output end, and $`\Sigma_T` is the
+annulus $`\exp(-2\pi T) / 2 \le |w - 1|`, $`|w - c| \le 2 \exp(2\pi T)`.
 
-The estimate is patched together from estimates of `D_u^*` on the two ends by
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Patching`. On the input end the end
-estimate of the pair of pants applies, since far out the capped datum is the pair-of-pants datum
-(`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`); on the output end
-the end estimate of the adjoint in a holomorphic end chart applies to the chart `c + φ'_∞`, in
-which the capped datum is `H_∞(t) dt`
-(`TauCeti.Floer.cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`). The weights
-`|w - 1|²` and `4π² |w - c|²` of these two estimates are at most `5 ρ⁻¹` and `32π² ρ⁻¹` on the
-ends.
+The estimate is patched together from estimates of $`D_u^*` on the two ends by
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Patching`. On the input end the
+end estimate of the pair of pants applies, since far out the capped datum is the pair-of-pants datum
+({name}`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`); on the output
+end the end estimate of the adjoint in a holomorphic end chart applies to the chart
+$`c + \varphi'_{\infty}`, in which the capped datum is $`H_{\infty}(t) dt`
+({name}`TauCeti.Floer.cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`). The
+weights $`|w - 1|^2` and $`4\pi^2 |w - c|^2` of these two estimates are at most $`5 \rho^{-1}` and
+$`32\pi^2 \rho^{-1}` on the ends.
 
 The Peetre argument giving a finite cokernel from this estimate, and the index, are not treated
 here.
@@ -53,9 +58,9 @@ here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendices B and C.1, on the formal adjoint and the semi-Fredholm estimate on punctured
   Riemann surfaces with cylindrical ends.
 -/
@@ -72,7 +77,7 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {c : ℝ}
 
-/-- The weighted square norm of the formal adjoint of the capped datum on a `C¹` covector field
+/-- The weighted square norm of the formal adjoint of the capped datum on a $`C^1` covector field
 with compact support in the capped surface is integrable, for a weight continuous there. -/
 private theorem integrable_mul_norm_floerLinearizationAdjoint_sq_cappedExchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -95,11 +100,11 @@ private theorem integrable_mul_norm_floerLinearizationAdjoint_sq_cappedExchangeP
     (fun z hz ↦ contDiffAt_uncurry_cappedExchangePerturbation hH hHs hL c hz (u z) Complex.I)
     (fun z hz ↦ hu z hz) hw (hη.of_le one_le_two) subset_rfl hηc hηU
 
-/-- **The input end of the capped family.** Far out on the input end at `1`, read in the positive
-end chart `φ'_1`, the formal adjoint of the linearized operator of the capped datum controls the
-energy of covector fields against the weight `ρ⁻¹`: on the part `s > 0` the capped datum is the
-pair-of-pants datum, so the end estimate of the pair of pants applies, and its weight `|w - 1|²` is
-at most `5 ρ⁻¹` there. -/
+/-- *The input end of the capped family.* Far out on the input end at $`1`, read in the positive end
+chart $`\varphi'_1`, the formal adjoint of the linearized operator of the capped datum controls the
+energy of covector fields against the weight $`\rho^{-1}`: on the part $`s > 0` the capped datum is
+the pair-of-pants datum, so the end estimate of the pair of pants applies, and its weight
+$`|w - 1|^2` is at most $`5 \rho^{-1}` there. -/
 private theorem exists_forall_setIntegral_covectorPullback_le_capped_one (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -191,8 +196,8 @@ private theorem exists_forall_setIntegral_covectorPullback_le_capped_one (ω : S
         (w₂ := fun z ↦ (cappedCylindricalWeight z)⁻¹) (fun z ↦ sq_nonneg _) hw hint C
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Far out on the output end, the pullback of the capped datum along `c + φ'_∞` is the pullback of
-the pair-of-pants datum along `φ'_∞`. -/
+/-- Far out on the output end, the pullback of the capped datum along $`c + \varphi'_{\infty}` is
+the pullback of the pair-of-pants datum along $`\varphi'_{\infty}`. -/
 private theorem perturbationPullback_positiveEndChart_inf_add_cappedExchangePerturbation
     {H : Puncture → ℝ → V → ℝ} {L : ℝ} (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ}
     (hζ : 1 < ζ.1) (v : ℝ × ℝ) :
@@ -210,9 +215,10 @@ private theorem perturbationPullback_positiveEndChart_inf_add_cappedExchangePert
   simp only [perturbationPullback_apply, fderiv_add_const,
     cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord hL hc₀ hc₁ h1]
 
-/-- **The end estimate on the output end of the capped family, in its chart.** The end estimate
-in a holomorphic end chart applies to the chart `c + φ'_∞`, in which the capped datum is
-`H_∞(t) dt` beyond the height `2`, with the weight `4π² |w - c|²`, the Jacobian of the chart. -/
+/-- *The end estimate on the output end of the capped family, in its chart.* The end estimate in a
+holomorphic end chart applies to the chart $`c + \varphi'_{\infty}`, in which the capped datum is
+$`H_{\infty}(t) dt` beyond the height $`2`, with the weight $`4\pi^2 |w - c|^2`, the Jacobian of the
+chart. -/
 private theorem exists_forall_setIntegral_covectorPullback_le_capped_inf_chart
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -301,11 +307,11 @@ private theorem exists_forall_setIntegral_covectorPullback_le_capped_inf_chart
         rw [fderiv_add_const, det_fderiv_positiveEndChart, endCenter_inf, sub_zero,
           TauCeti.Complex.equivRealProdCLM_symm_add_prodMk_zero, add_sub_cancel_right])
 
-/-- **The output end of the capped family.** Far out on the output end, read in the chart
-`c + φ'_∞` in which the capped datum is `H_∞(t) dt`, the formal adjoint of the linearized operator
-of the capped datum controls the energy of covector fields against the weight `ρ⁻¹`: this is the
-end estimate in a holomorphic end chart, whose weight `4π² |w - c|²`, the Jacobian of the chart,
-is at most `32π² ρ⁻¹` there. -/
+/-- *The output end of the capped family.* Far out on the output end, read in the chart
+$`c + \varphi'_{\infty}` in which the capped datum is $`H_{\infty}(t) dt`, the formal adjoint of the
+linearized operator of the capped datum controls the energy of covector fields against the weight
+$`\rho^{-1}`: this is the end estimate in a holomorphic end chart, whose weight $`4\pi^2 |w - c|^2`,
+the Jacobian of the chart, is at most $`32\pi^2 \rho^{-1}` there. -/
 private theorem exists_forall_setIntegral_covectorPullback_le_capped_inf (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -399,32 +405,33 @@ private theorem exists_forall_setIntegral_covectorPullback_le_capped_inf (ω : S
         (w₂ := fun z ↦ (cappedCylindricalWeight z)⁻¹) (fun z ↦ by positivity) hw
         (hint continuousOn_inv_cappedCylindricalWeight) C
 
-/-- **The semi-Fredholm estimate of the formal adjoint along the input-exchange family capped at
-`0`.** Let `H_q` be jointly `C²` period-one Hamiltonians, let `L > 4` and `c ∈ [0, 1]`, and let
-`K_c` be the member `c` of the input-exchange family capped at `0`,
-`TauCeti.Floer.cappedExchangePerturbation H L c`, with components `K_s`, `K_t`, on the capped
-surface `ℂ ∖ {1}`. Suppose that on the input end at `1` and on the output end the positive end
-Hamiltonians `H'_q` have globally Lipschitz suspended vector fields, and let `x_q` be orbits of
-`H'_q` starting at nondegenerate fixed points of the time-one maps. Let `J` be almost complex
-structures on `ℂ ∖ {1}` that far out on these two ends, beyond a height `R₁`, are `C²` families
-`J_q(t)` compatible along `x_q`: in the positive end chart `φ'_1` on the input end and in the
-recentred end chart `c + φ'_∞` on the output end, where `K_c` is `H_q(t) dt`. Let `u` be a `C¹`
-map on `ℂ ∖ {1}`, along which `J` is `C¹` and compatible, that is `C²` and solves the Floer
-equation for `(J, K_c)` beyond `R₁` on the two ends, and whose ends, read in these end charts,
-converge uniformly to the orbits `x_q` while the slice defects tend uniformly to zero. Then there
-are `C ≥ 0` and `T ≥ 1` such that every `C²` covector field `η` with compact support in
-`ℂ ∖ {1}` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint along the input-exchange family capped at
+$`0`.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians, let $`L > 4` and $`c \in [0, 1]`, and
+let $`K_c` be the member {lean}`c` of the input-exchange family capped at $`0`,
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c`, with components $`K_s`, $`K_t`, on the
+capped surface $`\mathbb{C} \setminus \{1\}`. Suppose that on the input end at $`1` and on the
+output end the positive end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields,
+and let $`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let
+{lean}`J` be almost complex structures on $`\mathbb{C} \setminus \{1\}` that far out on these two
+ends, beyond a height {lean}`R₁`, are $`C^2` families $`J_q(t)` compatible along $`x_q`: in the
+positive end chart $`\varphi'_1` on the input end and in the recentred end chart
+$`c + \varphi'_{\infty}` on the output end, where $`K_c` is $`H_q(t) dt`. Let {lean}`u` be a $`C^1`
+map on $`\mathbb{C} \setminus \{1\}`, along which {lean}`J` is $`C^1` and compatible, that is $`C^2`
+and solves the Floer equation for $`(J, K_c)` beyond {lean}`R₁` on the two ends, and whose ends,
+read in these end charts, converge uniformly to the orbits $`x_q` while the slice defects tend
+uniformly to zero. Then there are $`C \ge 0` and $`T \ge 1` such that every $`C^2` covector field
+$`\eta` with compact support in $`\mathbb{C} \setminus \{1\}` satisfies
 
-`∑_{e} ∫_{(T, ∞) × [0, 1]} (‖∂s η'_e‖² + ‖∂t η'_e‖² + ‖η'_e‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`
+$`\sum_{e} \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_e\|^2 + \|\partial_t \eta'_e\|^2 + \|\eta'_e\|^2)`
+$`+ \int_{\Sigma_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the data `(J, K_c)`, where
-`η'_e` is `η` read in the chart of the end `e` as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`), `Σ_T` is the annulus `exp (-2πT) / 2 ≤ |w - 1|`,
-`|w - c| ≤ 2 exp (2πT)`, and `ρ` is the cylindrical weight of the capped surface
-(`TauCeti.Floer.cappedCylindricalWeight`). This is the counterpart for `D_u^*`, whose kernel is the
-cokernel of `D_u`, of
-`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add`. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the data $`(J, K_c)`, where
+$`\eta'_e` is $`\eta` read in the chart of the end $`e` as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`), $`\Sigma_T` is the annulus
+$`\exp(-2\pi T) / 2 \le |w - 1|`, $`|w - c| \le 2 \exp(2\pi T)`, and $`\rho` is the cylindrical
+weight of the capped surface ({name}`TauCeti.Floer.cappedCylindricalWeight`). This is the
+counterpart for $`D_u^*`, whose kernel is the cokernel of $`D_u`, of
+{name}`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add`. -/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

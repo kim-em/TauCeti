@@ -12,66 +12,73 @@ import TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ends of the pair of pants read through affine maps
 
-An end of a sphere whose punctures move, such as an input end with centre `c` and scale `a` of a
+An end of a sphere whose punctures move, such as an input end with centre $`c` and scale $`a` of a
 sphere with moving input ends, is the image of an end of the pair of pants under the affine map
-`A(w) = c + a w`. This file records how the ends of the pair of pants and the data on them behave
+$`A(w) = c + a w`. This file records how the ends of the pair of pants and the data on them behave
 under such a map, for use both by compactness arguments on spheres with moving input ends and by
 the asymptotic analysis of their ends.
 
-* `TauCeti.Floer.endRegion q T` is the part `s > T` of the end of the puncture `q`, in real
-  coordinates: the points off the centre of `q` whose positive longitudinal coordinate exceeds `T`
-  (`TauCeti.Floer.mem_endRegion`). It is open (`TauCeti.Floer.isOpen_endRegion`) and contains the
-  part `s > T` of the positive end chart (`TauCeti.Floer.positiveEndChart_mem_endRegion`).
-* Read through `A⁻¹`, the part `s > T` of the end of `q` moved by `A(w) = c + a w` lies off the
-  moved centre `c + a c_q` (`TauCeti.Floer.equivRealProdCLM_symm_ne_add_mul_endCenter`) and is
-  covered by the moved end chart `A ∘ φ'_q`
-  (`TauCeti.Floer.realChart_add_mul_positiveEndChart_positiveEndCoord`); a function with compact
-  support there vanishes in that chart outside a finite band `(T, b) × ℝ`
-  (`TauCeti.Floer.exists_forall_realChart_add_mul_positiveEndChart_eq_zero`).
-* The end chart of `0` moved by `A` is the end lift `z ↦ c + a φ₀(z)` of the input end with centre
-  `c` and scale `a` (`TauCeti.Floer.realChart_add_mul_endChart_zero`,
-  `TauCeti.Floer.realChart_add_mul_positiveEndChart_zero`, and as maps
-  `TauCeti.Floer.realChart_add_mul_comp_positiveEndChart_zero`). The end chart `φ'_q` moved by a
-  real translation `w ↦ c + 1 w` is the translate `ζ ↦ φ'_q(ζ) + (c, 0)`
-  (`TauCeti.Floer.realChart_ofReal_add_one_mul_comp_positiveEndChart`).
-* The moved positive end chart `A ∘ φ'_q` is holomorphic
-  (`TauCeti.Floer.isComplexLinearMap_fderiv_realChart_add_mul_comp_positiveEndChart`), with
-  Jacobian `4π² |z - (c + a c_q)|²` at the point `z` it reaches, where `c_q` is the centre of `q`
-  (`TauCeti.Floer.det_fderiv_realChart_add_mul_comp_positiveEndChart`): the Jacobian of `φ'_q`
-  times `|a|²`. So for `a ≠ 0` its derivative vanishes nowhere
-  (`TauCeti.Floer.fderiv_realChart_add_mul_comp_positiveEndChart_ne_zero`).
-* The pullback of a datum `K` along `A ∘ φ'_q` is the pullback along `φ'_q` of the datum
-  `w ↦ K(A w) ∘ (a ·)`
-  (`TauCeti.Floer.perturbationPullback_realChart_add_mul_comp_positiveEndChart`).
-* If the datum `w ↦ K(A w) ∘ (a ·)` is `H_q(t) dt` beyond `T₀` on the end `q`, the pullback of `K`
-  along `A ∘ φ'_q` is the cylindrical datum `H'_q(t) dt` of the positive end there
-  (`perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineReal_of_le` and
-  `perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineImag_of_le`, in the
-  namespace `TauCeti.Floer`).
-* If the pullback of a datum `K` along `A ∘ φ_q` is `H(t) dt` beyond `T`, then `K(A w) ∘ (a ·)` is
-  `H(t(w))` times the angular form of `q` there
-  (`TauCeti.Floer.comp_mul_eq_smul_endAngularForm`). In particular, if the pullback of `K` along
-  the end lift `z ↦ c + a φ₀(z)` of an input end, or along `φ_∞`, is `H(t) dt` beyond `T₀`, this
-  holds beyond every positive `T ≥ T₀` on the end `0` read through `A`, respectively on the end `∞`
-  read through `w ↦ 0 + 1 w`
-  (`TauCeti.Floer.comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_zero` and
-  `TauCeti.Floer.comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_inf`).
-* A map `u` which is `Cⁿ`, `n ≥ 1`, on an open set containing the image under `A` of the part
-  `s > T` of the end of `q` is differentiable on that image, so are the components of a datum `K`
-  read as `H_q(t) dt` there, and the reading `u ∘ A` is `Cⁿ` on the part `s > T` of the end
-  (`TauCeti.Floer.mapsTo_and_mdifferentiableAt_and_contMDiffOn_comp_realChart_add_mul`).
-* If the datum `w ↦ K(A w) ∘ (a ·)` is `H_q(t) dt` far out on the end `q`, a solution `u` of the
-  Floer equation for `K` there reads in the moved end chart `A ∘ φ'_q` as a solution of the
-  cylindrical equation of the end
-  (`TauCeti.SymplecticForm.floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero`),
+* {forward_lean}`TauCeti.Floer.endRegion q T` is the part $`s > T` of the end of the puncture $`q`,
+  in real coordinates: the points off the centre of $`q` whose positive longitudinal coordinate
+  exceeds $`T` ({forward}`TauCeti.Floer.mem_endRegion`). It is open
+  ({forward}`TauCeti.Floer.isOpen_endRegion`) and contains the part $`s > T` of the positive end
+  chart ({forward}`TauCeti.Floer.positiveEndChart_mem_endRegion`).
+* Read through $`A^{-1}`, the part $`s > T` of the end of $`q` moved by $`A(w) = c + a w` lies off
+  the moved centre $`c + a c_q`
+  ({forward}`TauCeti.Floer.equivRealProdCLM_symm_ne_add_mul_endCenter`) and is covered by the moved
+  end chart $`A \circ \varphi'_q`
+  ({forward}`TauCeti.Floer.realChart_add_mul_positiveEndChart_positiveEndCoord`); a function with
+  compact support there vanishes in that chart outside a finite band $`(T, b) \times \mathbb{R}`
+  ({forward}`TauCeti.Floer.exists_forall_realChart_add_mul_positiveEndChart_eq_zero`).
+* The end chart of $`0` moved by $`A` is the end lift $`z \mapsto c + a \varphi_0(z)` of the input
+  end with centre $`c` and scale $`a` ({forward}`TauCeti.Floer.realChart_add_mul_endChart_zero`,
+  {forward}`TauCeti.Floer.realChart_add_mul_positiveEndChart_zero`, and as maps
+  {forward}`TauCeti.Floer.realChart_add_mul_comp_positiveEndChart_zero`). The end chart
+  $`\varphi'_q` moved by a real translation $`w \mapsto c + 1 w` is the translate
+  $`\zeta \mapsto \varphi'_q(\zeta) + (c, 0)`
+  ({forward}`TauCeti.Floer.realChart_ofReal_add_one_mul_comp_positiveEndChart`).
+* The moved positive end chart $`A \circ \varphi'_q` is holomorphic
+  ({forward}`TauCeti.Floer.isComplexLinearMap_fderiv_realChart_add_mul_comp_positiveEndChart`), with
+  Jacobian $`4\pi^2 |z - (c + a c_q)|^2` at the point $`z` it reaches, where $`c_q` is the centre of
+  $`q` ({forward}`TauCeti.Floer.det_fderiv_realChart_add_mul_comp_positiveEndChart`): the Jacobian
+  of $`\varphi'_q` times $`|a|^2`. So for $`a \ne 0` its derivative vanishes nowhere
+  ({forward}`TauCeti.Floer.fderiv_realChart_add_mul_comp_positiveEndChart_ne_zero`).
+* The pullback of a datum $`K` along $`A \circ \varphi'_q` is the pullback along $`\varphi'_q` of
+  the datum $`w \mapsto K(A w) \circ (a \cdot)`
+  ({forward}`TauCeti.Floer.perturbationPullback_realChart_add_mul_comp_positiveEndChart`).
+* If the datum $`w \mapsto K(A w) \circ (a \cdot)` is $`H_q(t) dt` beyond $`T_0` on the end $`q`,
+  the pullback of $`K` along $`A \circ \varphi'_q` is the cylindrical datum $`H'_q(t) dt` of the
+  positive end there
+  ({forward (full := TauCeti.Floer.perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineReal_of_le)}`perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineReal_of_le`
+  and
+  {forward (full := TauCeti.Floer.perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineImag_of_le)}`perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineImag_of_le`).
+* If the pullback of a datum $`K` along $`A \circ \varphi_q` is $`H(t) dt` beyond $`T`, then
+  $`K(A w) \circ (a \cdot)` is $`H(t(w))` times the angular form of $`q` there
+  ({forward}`TauCeti.Floer.comp_mul_eq_smul_endAngularForm`). In particular, if the pullback of $`K`
+  along the end lift $`z \mapsto c + a \varphi_0(z)` of an input end, or along $`\varphi_{\infty}`,
+  is $`H(t) dt` beyond $`T_0`, this holds beyond every positive $`T \ge T_0` on the end $`0` read
+  through $`A`, respectively on the end $`\infty` read through $`w \mapsto 0 + 1 w`
+  ({forward}`TauCeti.Floer.comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_zero` and
+  {forward}`TauCeti.Floer.comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_inf`).
+* A map $`u` which is $`C^n`, $`n \ge 1`, on an open set containing the image under $`A` of the part
+  $`s > T` of the end of $`q` is differentiable on that image, so are the components of a datum $`K`
+  read as $`H_q(t) dt` there, and the reading $`u \circ A` is $`C^n` on the part $`s > T` of the end
+  ({forward}`TauCeti.Floer.mapsTo_and_mdifferentiableAt_and_contMDiffOn_comp_realChart_add_mul`).
+* If the datum $`w \mapsto K(A w) \circ (a \cdot)` is $`H_q(t) dt` far out on the end $`q`, a
+  solution $`u` of the Floer equation for $`K` there reads in the moved end chart
+  $`A \circ \varphi'_q` as a solution of the cylindrical equation of the end
+  ({forward}`TauCeti.SymplecticForm.floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero`),
   and conversely a map whose reading in the moved end chart solves the cylindrical equation of the
-  end there solves the Floer equation for `K`
-  (`floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero_iff` in the namespace
-  `TauCeti.SymplecticForm`).
+  end there solves the Floer equation for $`K`
+  ({forward (full := TauCeti.SymplecticForm.floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero_iff)}`floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero_iff`
+  in the namespace {name}`TauCeti.SymplecticForm`).
 -/
 
 public section
@@ -83,26 +90,26 @@ open TauCeti.ThricePuncturedSphere
 
 namespace TauCeti.Floer
 
-/-- The part `s > T` of the end of `q` in real coordinates: the points off the centre of `q`
-whose positive longitudinal coordinate exceeds `T`. -/
+/-- The part $`s > T` of the end of {lean}`q` in real coordinates: the points off the centre of
+{lean}`q` whose positive longitudinal coordinate exceeds {lean}`T`. -/
 def endRegion (q : Puncture) (T : ℝ) : Set (ℝ × ℝ) :=
   {z | equivRealProdCLM.symm z ≠ q.endCenter ∧ T < (positiveEndCoord q z).1}
 
-/-- A point lies in the part `s > T` of the end of `q` when it is off the centre of `q` and its
-positive longitudinal coordinate exceeds `T`. -/
+/-- A point lies in the part $`s > T` of the end of {lean}`q` when it is off the centre of {lean}`q`
+and its positive longitudinal coordinate exceeds {lean}`T`. -/
 @[simp] theorem mem_endRegion {q : Puncture} {T : ℝ} {z : ℝ × ℝ} :
     z ∈ endRegion q T ↔ equivRealProdCLM.symm z ≠ q.endCenter ∧ T < (positiveEndCoord q z).1 :=
   .rfl
 
-/-- The part `s > T` of the end of `q` is open. -/
+/-- The part $`s > T` of the end of {lean}`q` is open. -/
 theorem isOpen_endRegion (q : Puncture) (T : ℝ) : IsOpen (endRegion q T) :=
   isOpen_iff_mem_nhds.2 fun _ hz ↦ by
     obtain ⟨hc, hT⟩ := mem_endRegion.1 hz
     exact (equivRealProdCLM.symm.continuous.continuousAt.eventually_ne hc).and
       (continuousAt_const.eventually_lt (continuousAt_fst_positiveEndCoord q hc) hT)
 
-/-- The positive end chart of `q` sends the part `s > T` of the half-plane into the part `s > T`
-of the end of `q`. -/
+/-- The positive end chart of {lean}`q` sends the part $`s > T` of the half-plane into the part
+$`s > T` of the end of {lean}`q`. -/
 theorem positiveEndChart_mem_endRegion (q : Puncture) {T : ℝ} {ζ : ℝ × ℝ}
     (hζ : T < ζ.1) : positiveEndChart q ζ ∈ endRegion q T := by
   refine mem_endRegion.2 ⟨?_, ?_⟩
@@ -110,16 +117,16 @@ theorem positiveEndChart_mem_endRegion (q : Puncture) {T : ℝ} {ζ : ℝ × ℝ
     exact equivRealProdCLM_symm_endChart_ne_endCenter q _
   · rwa [fst_positiveEndCoord_positiveEndChart]
 
-/-- A point whose image under `w ↦ (w - c) / a` lies off the centre `c_q` of the end `q` lies off
-the moved centre `c + a c_q`. -/
+/-- A point whose image under $`w \mapsto (w - c) / a` lies off the centre $`c_q` of the end
+{lean}`q` lies off the moved centre $`c + a c_q`. -/
 theorem equivRealProdCLM_symm_ne_add_mul_endCenter {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
     {z : ℝ × ℝ} (hz : equivRealProdCLM.symm (realChart (fun w ↦ (w - c) / a) z) ≠ q.endCenter) :
     equivRealProdCLM.symm z ≠ c + a * q.endCenter := fun h ↦ hz (by
   rw [TauCeti.Complex.equivRealProdCLM_symm_realChart, h, add_sub_cancel_left,
     mul_div_cancel_left₀ _ ha])
 
-/-- A point of the part `s > T` of the end `q` moved by `A(w) = c + a w` is the image under the
-moved end chart `A ∘ φ'_q` of its end coordinates read through `A⁻¹`. -/
+/-- A point of the part $`s > T` of the end {lean}`q` moved by $`A(w) = c + a w` is the image under
+the moved end chart $`A \circ \varphi'_q` of its end coordinates read through $`A^{-1}`. -/
 theorem realChart_add_mul_positiveEndChart_positiveEndCoord {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
     {T : ℝ} {z : ℝ × ℝ} (hz : realChart (fun w ↦ (w - c) / a) z ∈ endRegion q T) :
     realChart (fun w ↦ c + a * w)
@@ -127,8 +134,9 @@ theorem realChart_add_mul_positiveEndChart_positiveEndCoord {q : Puncture} {c a 
   rw [positiveEndChart_positiveEndCoord q (mem_endRegion.1 hz).1,
     TauCeti.Complex.realChart_add_mul_realChart_sub_div ha]
 
-/-- A function with compact support in the part `s > T` of the end `q` moved by `A(w) = c + a w`
-vanishes in the moved end chart `A ∘ φ'_q` outside a finite band `(T, b) × ℝ`. -/
+/-- A function with compact support in the part $`s > T` of the end {lean}`q` moved by
+$`A(w) = c + a w` vanishes in the moved end chart $`A \circ \varphi'_q` outside a finite band
+$`(T, b) \times \mathbb{R}`. -/
 theorem exists_forall_realChart_add_mul_positiveEndChart_eq_zero {M : Type*} [Zero M]
     {q : Puncture} {c a : ℂ} (ha : a ≠ 0) {T : ℝ} {f : ℝ × ℝ → M} (hfc : HasCompactSupport f)
     (hfT : tsupport f ⊆ realChart (fun w ↦ (w - c) / a) ⁻¹' endRegion q T) :
@@ -149,44 +157,45 @@ theorem exists_forall_realChart_add_mul_positiveEndChart_eq_zero {M : Type*} [Ze
   simp only [comp_apply, hfst] at hT hNs
   exact ⟨hT, by linarith [le_max_left N T]⟩
 
-/-- If an affine map sends the part `s > T` of the positive end chart of `q` into `U`, it sends the
-part `s > T` of the end of `q` into `U`. -/
+/-- If an affine map sends the part $`s > T` of the positive end chart of {lean}`q` into {lean}`U`,
+it sends the part $`s > T` of the end of {lean}`q` into {lean}`U`. -/
 private theorem mapsTo_realChart_endRegion {q : Puncture} {c a : ℂ} {T : ℝ} {U : Set (ℝ × ℝ)}
     (hUq : ∀ ζ : ℝ × ℝ, T < ζ.1 → realChart (fun w ↦ c + a * w) (positiveEndChart q ζ) ∈ U) :
     MapsTo (realChart fun w ↦ c + a * w) (endRegion q T) U := fun z hz ↦ by
   simpa only [positiveEndChart_positiveEndCoord q (mem_endRegion.1 hz).1] using
     hUq _ (mem_endRegion.1 hz).2
 
-/-- The end chart of `0` moved by `w ↦ c + a w` is the end lift `z ↦ c + a φ₀(z)` of the input end
-with centre `c` and scale `a`. -/
+/-- The end chart of $`0` moved by $`w \mapsto c + a w` is the end lift
+$`z \mapsto c + a \varphi_0(z)` of the input end with centre {lean}`c` and scale {lean}`a`. -/
 theorem realChart_add_mul_endChart_zero (c a : ℂ) (z : ℝ × ℝ) :
     realChart (fun w ↦ c + a * w) (endChart .zero z) =
       realChart (fun z ↦ c + a * Puncture.zero.cylindricalEndLift z) z := by
   rw [realChart_apply, realChart_apply, equivRealProdCLM_symm_endChart]
 
-/-- The positive end chart of `0` moved by `w ↦ c + a w` is the end lift `z ↦ c + a φ₀(z)` of the
-input end with centre `c` and scale `a`. -/
+/-- The positive end chart of $`0` moved by $`w \mapsto c + a w` is the end lift
+$`z \mapsto c + a \varphi_0(z)` of the input end with centre {lean}`c` and scale {lean}`a`. -/
 theorem realChart_add_mul_positiveEndChart_zero (c a : ℂ) (ζ : ℝ × ℝ) :
     realChart (fun w ↦ c + a * w) (positiveEndChart .zero ζ) =
       realChart (fun z ↦ c + a * Puncture.zero.cylindricalEndLift z) ζ := by
   rw [positiveEndChart_apply, Puncture.endSign_zero, one_smul, realChart_add_mul_endChart_zero]
 
-/-- The positive end chart of `0` moved by `w ↦ c + a w` is the end lift `z ↦ c + a φ₀(z)` of the
-input end with centre `c` and scale `a`, as maps. -/
+/-- The positive end chart of $`0` moved by $`w \mapsto c + a w` is the end lift
+$`z \mapsto c + a \varphi_0(z)` of the input end with centre {lean}`c` and scale {lean}`a`, as maps.
+-/
 theorem realChart_add_mul_comp_positiveEndChart_zero (c a : ℂ) :
     (realChart fun w ↦ c + a * w) ∘ positiveEndChart .zero =
       realChart fun z ↦ c + a * Puncture.zero.cylindricalEndLift z :=
   funext (realChart_add_mul_positiveEndChart_zero c a)
 
-/-- The end chart `φ'_q` moved by the real translation `w ↦ c + 1 w` is `ζ ↦ φ'_q(ζ) + (c, 0)`: the
-translated ends are moved ends. -/
+/-- The end chart $`\varphi'_q` moved by the real translation $`w \mapsto c + 1 w` is
+$`\zeta \mapsto \varphi'_q(\zeta) + (c, 0)`: the translated ends are moved ends. -/
 theorem realChart_ofReal_add_one_mul_comp_positiveEndChart (q : Puncture) (c : ℝ) :
     realChart (fun w ↦ (c : ℂ) + 1 * w) ∘ positiveEndChart q =
       fun ζ ↦ positiveEndChart q ζ + (c, 0) :=
   funext fun _ ↦ TauCeti.Complex.realChart_ofReal_add_one_mul c _
 
-/-- The derivative of the moved positive end chart `A ∘ φ'_q`, `A(w) = c + a w`, is that of `A`
-at `φ'_q(ζ)` after that of `φ'_q`. -/
+/-- The derivative of the moved positive end chart $`A \circ \varphi'_q`, $`A(w) = c + a w`, is that
+of $`A` at $`\varphi'_q(\zeta)` after that of $`\varphi'_q`. -/
 theorem fderiv_realChart_add_mul_comp_positiveEndChart (q : Puncture) (c a : ℂ)
     (ζ : ℝ × ℝ) :
     fderiv ℝ (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q) ζ =
@@ -196,8 +205,8 @@ theorem fderiv_realChart_add_mul_comp_positiveEndChart (q : Puncture) (c a : ℂ
     (TauCeti.Complex.hasFDerivAt_realChart ((hasDerivAt_const_mul a).const_add c)).differentiableAt
     ((contDiff_positiveEndChart q 1).differentiable one_ne_zero ζ)
 
-/-- The derivative of the moved chart `A ∘ φ'_q` along `(1, 0)` is `a` times that of `φ'_q`, read as
-complex numbers. -/
+/-- The derivative of the moved chart $`A \circ \varphi'_q` along $`(1, 0)` is {lean}`a` times that
+of $`\varphi'_q`, read as complex numbers. -/
 theorem fderiv_realChart_add_mul_comp_positiveEndChart_one_zero (q : Puncture) (c a : ℂ)
     (ζ : ℝ × ℝ) :
     fderiv ℝ (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q) ζ (1, 0) =
@@ -206,7 +215,7 @@ theorem fderiv_realChart_add_mul_comp_positiveEndChart_one_zero (q : Puncture) (
   rw [fderiv_realChart_add_mul_comp_positiveEndChart, ContinuousLinearMap.comp_apply,
     TauCeti.Complex.fderiv_realChart_apply ((hasDerivAt_const_mul a).const_add c)]
 
-/-- The positive end chart of `q` moved by `w ↦ c + a w` is holomorphic. -/
+/-- The positive end chart of {lean}`q` moved by $`w \mapsto c + a w` is holomorphic. -/
 theorem isComplexLinearMap_fderiv_realChart_add_mul_comp_positiveEndChart (q : Puncture)
     (c a : ℂ) (ζ : ℝ × ℝ) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) (AlmostComplexStructure.product ℝ)
@@ -216,9 +225,9 @@ theorem isComplexLinearMap_fderiv_realChart_add_mul_comp_positiveEndChart (q : P
   exact (isComplexLinearMap_fderiv_realChart ((hasDerivAt_const_mul a).const_add c)).comp
     (isComplexLinearMap_fderiv_positiveEndChart q ζ)
 
-/-- The Jacobian of the positive end chart of `q` moved by `w ↦ c + a w` at `ζ` is
-`4π² |z - (c + a c_q)|²` at its image `z`, where `c_q` is the centre of the end: the Jacobian of
-the positive end chart times `|a|²`. -/
+/-- The Jacobian of the positive end chart of {lean}`q` moved by $`w \mapsto c + a w` at {lean}`ζ`
+is $`4\pi^2 |z - (c + a c_q)|^2` at its image $`z`, where $`c_q` is the centre of the end: the
+Jacobian of the positive end chart times $`|a|^2`. -/
 theorem det_fderiv_realChart_add_mul_comp_positiveEndChart (q : Puncture) (c a : ℂ)
     (ζ : ℝ × ℝ) :
     (fderiv ℝ (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q) ζ).det =
@@ -232,8 +241,8 @@ theorem det_fderiv_realChart_add_mul_comp_positiveEndChart (q : Puncture) (c a :
   simp [TauCeti.Complex.equivRealProdCLM_symm_realChart, ← mul_sub, Complex.normSq_eq_norm_sq]
   ring
 
-/-- The derivative of the positive end chart of `q` moved by `w ↦ c + a w`, `a ≠ 0`, vanishes
-nowhere: its Jacobian `4π² |a|² |φ'_q(ζ) - c_q|²` is positive. -/
+/-- The derivative of the positive end chart of {lean}`q` moved by $`w \mapsto c + a w`, $`a \ne 0`,
+vanishes nowhere: its Jacobian $`4\pi^2 |a|^2 |\varphi'_q(\zeta) - c_q|^2` is positive. -/
 theorem fderiv_realChart_add_mul_comp_positiveEndChart_ne_zero (q : Puncture) (c : ℂ) {a : ℂ}
     (ha : a ≠ 0) (ζ : ℝ × ℝ) :
     fderiv ℝ (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q) ζ ≠ 0 := by
@@ -253,9 +262,10 @@ theorem fderiv_realChart_add_mul_comp_positiveEndChart_ne_zero (q : Puncture) (c
 
 variable {M : Type*}
 
-/-- **From end lifts to angular forms.** Let `q` be a puncture and `A(w) = c + a w`, `a ≠ 0`. If the
-pullback of `K` along `A ∘ φ_q` is `H(t) dt` for `±s ≥ T₀`, then for `w` off the centre of `q`
-with `±s(w) ≥ T₀` the datum `K(A w) ∘ (a ·)` is `H(t(w))` times the angular form of `q`. -/
+/-- *From end lifts to angular forms.* Let {lean}`q` be a puncture and $`A(w) = c + a w`,
+$`a \ne 0`. If the pullback of {lean}`K` along $`A \circ \varphi_q` is $`H(t) dt` for
+$`\pm s \ge T_0`, then for {lean}`w` off the centre of {lean}`q` with $`\pm s(w) \ge T_0` the datum
+$`K(A w) \circ (a \cdot)` is $`H(t(w))` times the angular form of {lean}`q`. -/
 theorem comp_mul_eq_smul_endAngularForm {K : ℂ → M → ℂ →L[ℝ] ℝ} {q : Puncture} {c a : ℂ}
     {Hq : ℝ → M → ℝ} {T₀ : ℝ}
     (h : ∀ z x v, T₀ ≤ q.endSign * z.re →
@@ -276,10 +286,11 @@ theorem comp_mul_eq_smul_endAngularForm {K : ℂ → M → ℂ →L[ℝ] ℝ} {q
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.mul_apply', hK,
     smul_apply, smul_eq_mul, hA, mul_comm]
 
-/-- **From the end lift of an input end to angular forms.** If the pullback of `K` along the end
-lift `z ↦ c + a φ₀(z)` of the input end with centre `c` and scale `a` is `H(t) dt` for `s ≥ T₀`,
-then for every `T ≥ T₀` with `T > 0` and every `w` with `s(w) ≥ T` on the end `0`, the datum
-`K(c + a w) ∘ (a ·)` is `H(t(w))` times the angular form of `0`. -/
+/-- *From the end lift of an input end to angular forms.* If the pullback of {lean}`K` along the end
+lift $`z \mapsto c + a \varphi_0(z)` of the input end with centre {lean}`c` and scale {lean}`a` is
+$`H(t) dt` for $`s \ge T_0`, then for every $`T \ge T_0` with $`T > 0` and every {lean}`w` with
+$`s(w) \ge T` on the end $`0`, the datum $`K(c + a w) \circ (a \cdot)` is $`H(t(w))` times the
+angular form of $`0`. -/
 theorem comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_zero {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {c a : ℂ} {Hq : ℝ → M → ℝ} {T₀ T : ℝ}
     (h : ∀ z x v, T₀ ≤ z.re →
@@ -296,10 +307,11 @@ theorem comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_zero {K : ℂ → 
       linarith)
     (hT₀.trans hw) x
 
-/-- **From the end lift of the output end to angular forms.** If the pullback of `K` along the end
-lift `φ_∞` of the output end is `H(t) dt` for `s ≤ -T₀`, then for every `T ≥ T₀` with `T > 0` and
-every `w` with `-s(w) ≥ T` on the end `∞`, the datum `K(0 + 1 w) ∘ (1 ·)`, read through the
-identity `w ↦ 0 + 1 w`, is `H(t(w))` times the angular form of `∞`. -/
+/-- *From the end lift of the output end to angular forms.* If the pullback of {lean}`K` along the
+end lift $`\varphi_{\infty}` of the output end is $`H(t) dt` for $`s \le -T_0`, then for every
+$`T \ge T_0` with $`T > 0` and every {lean}`w` with $`-s(w) \ge T` on the end $`\infty`, the datum
+$`K(0 + 1 w) \circ (1 \cdot)`, read through the identity $`w \mapsto 0 + 1 w`, is $`H(t(w))` times
+the angular form of $`\infty`. -/
 theorem comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_inf {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {Hq : ℝ → M → ℝ} {T₀ T : ℝ}
     (h : ∀ z x v, z.re ≤ -T₀ →
@@ -318,8 +330,9 @@ theorem comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_inf {K : ℂ → M
       linarith)
     (hT₀.trans hw) x
 
-/-- The pullback of a datum `K` on `ℂ` along the positive end chart of `q` moved by
-`w ↦ c + a w` is the pullback along the positive end chart of the datum `w ↦ K(c + a w) ∘ (a ·)`. -/
+/-- The pullback of a datum {lean}`K` on $`\mathbb{C}` along the positive end chart of {lean}`q`
+moved by $`w \mapsto c + a w` is the pullback along the positive end chart of the datum
+$`w \mapsto K(c + a w) \circ (a \cdot)`. -/
 theorem perturbationPullback_realChart_add_mul_comp_positiveEndChart (K : ℂ → M → ℂ →L[ℝ] ℝ)
     (q : Puncture) (c a : ℂ) (v ζ : ℝ × ℝ) :
     perturbationPullback (realChart (fun w ↦ c + a * w) ∘ positiveEndChart q)
@@ -335,8 +348,9 @@ theorem perturbationPullback_realChart_add_mul_comp_positiveEndChart (K : ℂ �
     perturbationPullback_realChart_add_mul_stdComplexLineReal,
     perturbationPullback_realChart_add_mul_stdComplexLineImag]
 
-/-- Where the datum `w ↦ K(c + a w) ∘ (a ·)` is `H_q(t) dt` on the end `q`, the pullback of `K`
-along the positive end chart moved by `w ↦ c + a w` sends `∂_s` to `0`. -/
+/-- Where the datum $`w \mapsto K(c + a w) \circ (a \cdot)` is $`H_q(t) dt` on the end {lean}`q`,
+the pullback of {lean}`K` along the positive end chart moved by $`w \mapsto c + a w` sends
+$`\partial_s` to $`0`. -/
 theorem perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineReal_of_le
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → M → ℝ} {T₀ : ℝ} {q : Puncture} {c a : ℂ}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -351,9 +365,9 @@ theorem perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexL
   exact perturbationPullback_positiveEndChart_stdComplexLineReal_of_le
     (K := fun w x ↦ (K (c + a * w) x).comp (ContinuousLinearMap.mul ℝ ℂ a)) hKH hζ x
 
-/-- Where the datum `w ↦ K(c + a w) ∘ (a ·)` is `H_q(t) dt` on the end `q`, the pullback of `K`
-along the positive end chart moved by `w ↦ c + a w` sends `∂_t` to the end Hamiltonian `H'_q(t)` of
-the positive end. -/
+/-- Where the datum $`w \mapsto K(c + a w) \circ (a \cdot)` is $`H_q(t) dt` on the end {lean}`q`,
+the pullback of {lean}`K` along the positive end chart moved by $`w \mapsto c + a w` sends
+$`\partial_t` to the end Hamiltonian $`H'_q(t)` of the positive end. -/
 theorem perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexLineImag_of_le
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → M → ℝ} {T₀ : ℝ} {q : Puncture} {c a : ℂ}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -372,8 +386,9 @@ theorem perturbationPullback_realChart_add_mul_comp_positiveEndChart_stdComplexL
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- If the datum `w ↦ K(c + a w) ∘ (a ·)` at `w` is `H(t) R` for a target-differentiable `H(t)`,
-then the components of `K` at `c + a w` are target-differentiable. -/
+/-- If the datum $`w \mapsto K(c + a w) \circ (a \cdot)` at {lean}`w` is $`H(t) R` for a
+target-differentiable $`H(t)`, then the components of {lean}`K` at {lean}`c + a * w` are
+target-differentiable. -/
 private theorem mdifferentiableAt_apply_of_comp_mul_eq {K : ℂ → M → ℂ →L[ℝ] ℝ} {c a w : ℂ}
     (ha : a ≠ 0) {Hq : ℝ → M → ℝ} {t : ℝ} (hHd : MDifferentiable I 𝓘(ℝ) (Hq t))
     {R : ℂ →L[ℝ] ℝ} (h : ∀ x, (K (c + a * w) x).comp (ContinuousLinearMap.mul ℝ ℂ a) = Hq t x • R)
@@ -383,9 +398,9 @@ private theorem mdifferentiableAt_apply_of_comp_mul_eq {K : ℂ → M → ℂ �
   rw [heq]
   exact (hHd x).mul mdifferentiableAt_const
 
-/-- On the image of the part `s > T` of the end of `q` under `A(w) = c + a w`, a map `C¹` on an
-open set containing it is differentiable, and so are the components of a datum `K` which, read
-through `A`, is `H_q(t) dt` beyond `T`. -/
+/-- On the image of the part $`s > T` of the end of {lean}`q` under $`A(w) = c + a w`, a map $`C^1`
+on an open set containing it is differentiable, and so are the components of a datum {lean}`K`
+which, read through $`A`, is $`H_q(t) dt` beyond {lean}`T`. -/
 private theorem forall_mem_image_endRegion_mdifferentiableAt {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {Hq : ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0) {T : ℝ}
     (hHd : ∀ t, MDifferentiable I 𝓘(ℝ) (Hq t))
@@ -407,11 +422,12 @@ private theorem forall_mem_image_endRegion_mdifferentiableAt {K : ℂ → M → 
     mdifferentiableAt_apply_of_comp_mul_eq ha (hHd _) hKw _ _,
     mdifferentiableAt_apply_of_comp_mul_eq ha (hHd _) hKw _ _⟩
 
-/-- **Solutions read through an affine map on an end.** Let `A(w) = c + a w`, `a ≠ 0`, send the
-part `s > T` of the positive end chart of `q` into an open set `U`, let the datum
-`w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T`, and let `u` be `Cⁿ`, `n ≥ 1`, on `U`. Then `A` sends
-the part `s > T` of the end of `q` into `U`, on its image `u` and the components of `K` are
-differentiable, and the reading `u ∘ A` is `Cⁿ` on it. -/
+/-- *Solutions read through an affine map on an end.* Let $`A(w) = c + a w`, $`a \ne 0`, send the
+part $`s > T` of the positive end chart of {lean}`q` into an open set {lean}`U`, let the datum
+$`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T`, and let {lean}`u` be $`C^n`,
+$`n \ge 1`, on {lean}`U`. Then $`A` sends the part $`s > T` of the end of {lean}`q` into {lean}`U`,
+on its image {lean}`u` and the components of {lean}`K` are differentiable, and the reading
+$`u \circ A` is $`C^n` on it. -/
 theorem mapsTo_and_mdifferentiableAt_and_contMDiffOn_comp_realChart_add_mul
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {Hq : ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
     {T : ℝ} (hHd : ∀ t, MDifferentiable I 𝓘(ℝ) (Hq t))
@@ -439,13 +455,15 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Solutions read in a moved end chart.** Let `A(w) = c + a w`, `a ≠ 0`, and let the datum
-`w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T₀` on the end `q`, for a period-one Hamiltonian `H_q`
-differentiable in the target point. Let `u` be differentiable at the image under the moved end chart
-`A ∘ φ'_q` of a point `ζ` with `s ≥ T₀`, where the almost complex structure is `J_q(t)`. Then
-`u ∘ A ∘ φ'_q` solves the Floer equation of the end data `(J_q(t), 0, H'_q(t))` at `ζ` exactly when
-`u` solves the Floer equation `(du - X_K)^{0,1} = 0` at `A(φ'_q(ζ))`: the moved end chart is
-holomorphic with nonzero derivative, and pulls `K` back to the cylindrical datum of the end. -/
+/-- *Solutions read in a moved end chart.* Let $`A(w) = c + a w`, $`a \ne 0`, and let the datum
+$`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for a
+period-one Hamiltonian $`H_q` differentiable in the target point. Let {lean}`u` be differentiable at
+the image under the moved end chart $`A \circ \varphi'_q` of a point {lean}`ζ` with $`s \ge T_0`,
+where the almost complex structure is $`J_q(t)`. Then $`u \circ A \circ \varphi'_q` solves the Floer
+equation of the end data $`(J_q(t), 0, H'_q(t))` at {lean}`ζ` exactly when {lean}`u` solves the
+Floer equation $`(du - X_K)^{0,1} = 0` at $`A(\varphi'_q(\zeta))`: the moved end chart is
+holomorphic with nonzero derivative, and pulls {lean}`K` back to the cylindrical datum of the end.
+-/
 theorem floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero_iff
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {q : Puncture}
     {c a : ℂ} (ha : a ≠ 0) {T₀ : ℝ}
@@ -491,12 +509,13 @@ theorem floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero_iff
       hζ)).symm rfl
   simp only [comp_apply, p, hJq]
 
-/-- **A solution read in a moved end chart.** Let `A(w) = c + a w`, `a ≠ 0`, and let the datum
-`w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T₀` on the end `q`, for a period-one Hamiltonian `H_q`
-differentiable in the target point. If `u` solves the Floer equation `(du - X_K)^{0,1} = 0` at the
-image under the moved end chart `A ∘ φ'_q` of a point `ζ` with `s ≥ T₀`, for an almost complex
-structure equal to `J_q(t)` there, then `u ∘ A ∘ φ'_q` solves the Floer equation of the end data
-`(J_q(t), 0, H'_q(t))` at `ζ`. -/
+/-- *A solution read in a moved end chart.* Let $`A(w) = c + a w`, $`a \ne 0`, and let the datum
+$`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for a
+period-one Hamiltonian $`H_q` differentiable in the target point. If {lean}`u` solves the Floer
+equation $`(du - X_K)^{0,1} = 0` at the image under the moved end chart $`A \circ \varphi'_q` of a
+point {lean}`ζ` with $`s \ge T_0`, for an almost complex structure equal to $`J_q(t)` there, then
+$`u \circ A \circ \varphi'_q` solves the Floer equation of the end data $`(J_q(t), 0, H'_q(t))` at
+{lean}`ζ`. -/
 theorem floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {q : Puncture}
     {c a : ℂ} (ha : a ≠ 0) {T₀ : ℝ}

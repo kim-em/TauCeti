@@ -9,95 +9,110 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluin
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.W1p
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Family
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a Floer cylinder into the recentred output end of the capped surface
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), in the real
-coordinates `ℝ × ℝ ≃ ℂ`, with the cylindrical weight `ρ_c(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²` of
-the capped surface (`TauCeti.Floer.cappedCylindricalWeight`). Its output end is the output end of
-the pair of pants recentred at `c`, read in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)`, and far out on it,
-for a neck length `L ≥ 2`, the member `c` is `H_∞(t) dt` there
-(`TauCeti.Floer.cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). Let `u` solve
-the Floer equation of `K_c` on the capped surface, converging along the recentred output end to an
-orbit `x`, and let `v` be a Floer cylinder breaking off there. Gluing the broken configuration
-corrects the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end
-(`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height `R - 1` of the recentred end and
-the translate `v(s - 2R, t)` beyond `R + 1`, to an actual solution of the Floer equation of `K_c`,
-by the Newton iteration along a family of approximate solutions
-(`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`) for the metric
-`ρ_c (ds² + dt²)`, which has bounded geometry on the capped surface
-(`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`), and `2 < p < ∞`. This file supplies
-the resulting gluing theorems at the recentred output end.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`,
+$`0 \le c \le 1`, on the capped surface $`\mathbb{C} \setminus \{1\}`
+({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with the cylindrical weight
+$`\rho_c(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}` of the capped surface
+({name}`TauCeti.Floer.cappedCylindricalWeight`). Its output end is the output end of the pair of
+pants recentred at $`c`, read in the chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, and
+far out on it, for a neck length $`L \ge 2`, the member $`c` is $`H_{\infty}(t) dt` there
+({name}`TauCeti.Floer.cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). Let $`u`
+solve the Floer equation of $`K_c` on the capped surface, converging along the recentred output end
+to an orbit $`x`, and let $`v` be a Floer cylinder breaking off there. Gluing the broken
+configuration corrects the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+pre-glued at the recentred output end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to
+the height $`R - 1` of the recentred end and the translate $`v(s - 2R, t)` beyond $`R + 1`, to an
+actual solution of the Floer equation of $`K_c`, by the Newton iteration along a family of
+approximate solutions
+({name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`) for the
+metric $`\rho_c (ds^2 + dt^2)`, which has bounded geometry on the capped surface
+({name}`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`), and $`2 < p < \infty`. This file
+supplies the resulting gluing theorems at the recentred output end.
 
-Two of the inputs of the iteration, uniformly in `R`, are proved in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Error`:
+Two of the inputs of the iteration, uniformly in $`R`, are proved in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Error`:
 
-* **A bounded `t`-derivative in the metric**: `ρ_c^(-1/2) ∂t w_R` is bounded on the capped surface
-  independently of `R` (in the namespace `TauCeti.Floer`,
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain`).
-* **A small defect**: `ρ_c^(-1/2) F(w_R)` is `O(e^{-κ R})` in `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` for every
-  `p` (in the namespace `TauCeti.SymplecticForm`, the pre-gluing error bound
+* *A bounded $`t`-derivative in the metric*: $`\rho_c^{-1/2} \partial t w_R` is bounded on the
+  capped surface independently of $`R` (in the namespace TauCeti.Floer,
+  {name (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain`).
+* *A small defect*: $`\rho_c^{-1/2} F(w_R)` is $`O(e^{-\kappa R})` in
+  $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` for every $`p` (in the namespace
+  {name}`TauCeti.SymplecticForm`, the pre-gluing error bound
   `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_`
   `cappedDomain`).
 
-This file combines them with the third input, uniformly bounded right inverses along `w_R`:
+This file combines them with the third input, uniformly bounded right inverses along $`w_R`:
 
-* **Gluing.** Given right inverses of the linearized operator
-  `D_{w_R} : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ_c ds dt)`
-  (`TauCeti.SymplecticForm.floerConformalW1pOperator`) of norm at most `C₁` for every large `R`,
-  some `ξ ∈ W^{1,p}_0(ℂ ∖ {1})` of norm at most `C' e^{-κ R}` makes `w_R + ξ` a solution of the
-  Floer equation of `K_c` in jet form almost everywhere on the capped surface (in the namespace
-  `TauCeti.SymplecticForm`,
-  `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain`), and
-  for `C^ℓ` data, `1 ≤ ℓ ≤ ∞`, and a neck length `L > 4`, a classical `C^ℓ` solution on the capped
-  surface lies within `C'' e^{-κ R}` of `w_R` at every point
-  (`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain`, in the same
-  namespace).
-* **Gluing from regular pieces.** If instead `u` and `v` are regular, their linearized operators
-  `D_u : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` having
-  bounded right inverses, then the uniformly bounded right inverses along `w_R` of
-  `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`
+* *Gluing.* Given right inverses of the linearized operator
+  $`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`
+  ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) of norm at most $`C_1` for every large
+  $`R`, some $`\xi \in W^{1,p}_0(\mathbb{C} \setminus \{1\})` of norm at most $`C' e^{-\kappa R}`
+  makes $`w_R + \xi` a solution of the Floer equation of $`K_c` in jet form almost everywhere on the
+  capped surface (in the namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain`),
+  and for $`C^{\mathcal{l}}` data, $`1 \le \mathcal{l} \le \infty`, and a neck length $`L > 4`, a
+  classical $`C^{\mathcal{l}}` solution on the capped surface lies within $`C'' e^{-\kappa R}` of
+  $`w_R` at every point
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain`,
+  in the same namespace).
+* *Gluing from regular pieces.* If instead $`u` and $`v` are regular, their linearized operators
+  $`D_u : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`
+  and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` having bounded right inverses, then the
+  uniformly bounded right inverses along $`w_R` of
+  {name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`
   supply the hypothesis, and the same classical solutions exist
-  (`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular`, in
-  the same namespace).
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular`,
+  in the same namespace).
 
 These are the counterparts at the recentred output end of the gluing theorems at the input end of
-the capped surface, in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_cappedDomain`,
-`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain` and
-`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain_of_regular`, and on the
-capped surface of the gluing theorems at the recentred output end of the input-exchange family, in
-the same namespace, `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_`
-`exchange`, `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange` and
-`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`.
+the capped surface, in the namespace {name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_cappedDomain`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain_of_regular`,
+and on the capped surface of the gluing theorems at the recentred output end of the input-exchange
+family, in the same namespace,
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_`
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exchange`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`
+and
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`.
 
 The target is a symplectic vector space. The gluing theorems take uniformly bounded right inverses
-on `W^{1,p}_0(ℂ ∖ {1})`, `p > 2`, as a hypothesis, which regularity of `u` and `v` supplies.
+on $`W^{1,p}_0(\mathbb{C} \setminus \{1\})`, $`p > 2`, as a hypothesis, which regularity of $`u` and
+$`v` supplies.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain`:
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain`:
   given uniformly bounded right inverses, the map pre-glued at the recentred output end of the
-  capped surface is within `C' e^{-κ R}` of a weak solution.
-* `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain`: for `C^ℓ`
-  data, it is within `C' e^{-κ R}` of a classical `C^ℓ` solution.
-* `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular`:
-  the same conclusion when `u` and `v` are regular, their linearized operators on `W^{1,p}` having
-  bounded right inverses.
+  capped surface is within $`C' e^{-\kappa R}` of a weak solution.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain`:
+  for $`C^{\mathcal{l}}` data, it is within $`C' e^{-\kappa R}` of a classical $`C^{\mathcal{l}}`
+  solution.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular`:
+  the same conclusion when $`u` and $`v` are regular, their linearized operators on $`W^{1,p}`
+  having bounded right inverses.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -120,22 +135,23 @@ variable [FiniteDimensional ℝ V] {H : Puncture → ℝ → V → ℝ} {L c : �
 
 /-! ### Gluing -/
 
-/-- **Gluing a Floer cylinder into the recentred output end of the capped surface, given uniformly
-bounded right inverses.** Under the hypotheses of the pre-gluing error bound
+/-- *Gluing a Floer cylinder into the recentred output end of the capped surface, given uniformly
+bounded right inverses.* Under the hypotheses of the pre-gluing error bound
 `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_`
-`cappedDomain`, let the derivatives of `u` in the cylindrical metric `ρ_c (ds² + dt²)` of the
-capped surface `ℂ ∖ {1}` and of `v` be bounded. Let `2 < p < ∞`, and let the data satisfy the
-bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` for the weight `ρ_c`: `J`
-is bounded, and the derivatives `J'` of `J` and `G'` of the zeroth-order term `ρ_c^(-1/2) G` in the
-target point are bounded and Lipschitz in the target point, uniformly on the plane.
-Suppose that for every large `R` the linearized operator
-`D_{w_R} : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end has a right inverse of
-norm at most `C₁`. Then for every large `R` there is `ξ ∈ W^{1,p}_0(ℂ ∖ {1})` of norm at most
-`C' e^{-κ R}` such that `w_R + ξ` solves the Floer equation of the member `c` of the capped
-input-exchange family in jet form, read in the orthonormal frame of the metric, almost everywhere
-on the capped surface. -/
+{name}`cappedDomain`, let the derivatives of {lean}`u` in the cylindrical metric
+$`\rho_c (ds^2 + dt^2)` of the capped surface $`\mathbb{C} \setminus \{1\}` and of {lean}`v` be
+bounded. Let $`2 < p < \infty`, and let the data satisfy the bounds of the Newton iteration
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` for the weight
+$`\rho_c`: {lean}`J` is bounded, and the derivatives {lean}`J'` of {lean}`J` and {lean}`G'` of the
+zeroth-order term $`\rho_c^{-1/2} G` in the target point are bounded and Lipschitz in the target
+point, uniformly on the plane. Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`
+along the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the
+recentred output end has a right inverse of norm at most {lean}`C₁`. Then for every large $`R` there
+is $`\xi \in W^{1,p}_0(\mathbb{C} \setminus \{1\})` of norm at most $`C' e^{-\kappa R}` such that
+$`w_R + \xi` solves the Floer equation of the member {lean}`c` of the capped input-exchange family
+in jet form, read in the orthonormal frame of the metric, almost everywhere on the capped surface.
+-/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain
     (ω : SymplecticForm V) (hH : Periodic (H inf) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
     (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -233,18 +249,19 @@ exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd
   exact (contDiffOn_preglueAffineEnd_inf (n := 0) one_ne_zero (contDiff_zero.2 hxc) hxp
     (hv.of_le (by norm_num)) hvp hR1 isOpen_cappedDomain (hu.of_le (by norm_num))).continuousOn
 
-/-- **Gluing a Floer cylinder into the recentred output end of the capped surface gives classical
-solutions.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain`, with
-`1 ≤ ℓ ≤ ∞` and a neck length `L > 4`, let moreover `u` and `v` be of class `C^ℓ`, the Hamiltonians
-`H_q` of class `C^(ℓ+1)` and of period one, and the structures `J` of class `C^ℓ` on
-`(ℂ ∖ {1}) × V`. Suppose that for every large `R` the linearized operator
-`D_{w_R} : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end has a right inverse of
-norm at most `C₁`. Then for every large `R` there is a map `w`, of class `C^ℓ` on the capped
-surface, which solves the Floer equation of the member `c` of the capped input-exchange family at
-every point of the capped surface and lies within `C' e^{-κ R}` of `w_R` at every point of the
-plane. -/
+/-- *Gluing a Floer cylinder into the recentred output end of the capped surface gives classical
+solutions.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_cappedDomain`,
+with $`1 \le \mathcal{l} \le \infty` and a neck length $`L > 4`, let moreover {lean}`u` and
+{lean}`v` be of class $`C^{\mathcal{l}}`, the Hamiltonians $`H_q` of class $`C^{\mathcal{l}+1}` and
+of period one, and the structures {lean}`J` of class $`C^{\mathcal{l}}` on
+$`(\mathbb{C} \setminus \{1\}) \times V`. Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`
+along the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the
+recentred output end has a right inverse of norm at most {lean}`C₁`. Then for every large $`R` there
+is a map $`w`, of class $`C^{\mathcal{l}}` on the capped surface, which solves the Floer equation of
+the member {lean}`c` of the capped input-exchange family at every point of the capped surface and
+lies within $`C' e^{-\kappa R}` of $`w_R` at every point of the plane. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ (ℓ + 1) (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -341,21 +358,24 @@ exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd
   filter_upwards [eventually_ge_atTop 1] with R hR1
   exact contDiffOn_preglueAffineEnd_inf one_ne_zero hxℓ hxp hv hvp hR1 isOpen_cappedDomain hu
 
-/-- **Gluing a Floer cylinder into the recentred output end of a regular solution on the capped
-surface.** Under the hypotheses of
-`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain`, with the end
-structures `J_e(t)` of class `C¹` and of period one, and essentially bounded coefficients of the
-linearized operators along `u` and `v`, suppose instead of uniformly bounded right inverses along
-the pre-glued maps that `u` and `v` are regular: the linearized operators
-`D_u : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` of the cylindrical metric of the capped surface
-and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses. Then for every large `R` there is a
-map `w`, of class `C^ℓ` on the capped surface, which solves the Floer equation of the member `c` of
+/-- *Gluing a Floer cylinder into the recentred output end of a regular solution on the capped
+surface.* Under the hypotheses of
+{name}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain`, with the
+end structures $`J_e(t)` of class $`C^1` and of period one, and essentially bounded coefficients of
+the linearized operators along {lean}`u` and {lean}`v`, suppose instead of uniformly bounded right
+inverses along the pre-glued maps that {lean}`u` and {lean}`v` are regular: the linearized operators
+$`D_u : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`
+of the cylindrical metric of the capped surface and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p`
+have bounded right inverses. Then for every large $`R` there is a map $`w`, of class
+$`C^{\mathcal{l}}` on the capped surface, which solves the Floer equation of the member {lean}`c` of
 the capped input-exchange family at every point of the capped surface and lies within
-`C' e^{-κ R}` of the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output
-end at every point of the plane. The right inverses along `w_R` are those of
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`.
+$`C' e^{-\kappa R}` of the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+pre-glued at the recentred output end at every point of the plane. The right inverses along $`w_R`
+are those of
+{name}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`.
 This is the counterpart at the recentred output end of
-`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain_of_regular`. -/
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain_of_regular`.
+-/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_cappedDomain_of_regular
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ (ℓ + 1) (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

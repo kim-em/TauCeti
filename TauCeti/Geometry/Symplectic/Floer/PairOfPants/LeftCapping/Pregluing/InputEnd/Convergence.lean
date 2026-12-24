@@ -12,66 +12,73 @@ import TauCeti.Analysis.Calculus.FDeriv.UniformConvergence
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.W1p
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Near a capped surface broken at its input end, the jets of `w_k - w_{R_k}` tend to zero
+# Near a capped surface broken at its input end, the jets of $`w_k - w_{R_k}` tend to zero
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, on the capped surface `ℂ ∖ {1}`
-(`TauCeti.Floer.cappedDomain`), in the real coordinates `ℝ × ℝ ≃ ℂ`, with the cylindrical weight
-`ρ_c` of the capped surface (`TauCeti.Floer.cappedCylindricalWeight`). Its one-dimensional moduli
-spaces break off Floer cylinders at the input end at `1`. There a broken configuration, a map `u`
-on the capped surface converging to a loop `x` along the input end and a cylinder `v` breaking
-off there, is pre-glued by the pre-glued pair of pants `w_R = preglueEnd 1 x u v R`
-(`TauCeti.Floer.preglueEnd`). Gluing describes the solutions within an `R`-independent distance
-of `w_R` in `W^{1,p}_0(ℂ ∖ {1})`, normed by the `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` norm of the orthonormal
-jet, as glued solutions. This file proves the analytic core of the a priori estimate placing a
-sequence of maps converging to the broken configuration within that distance: the counterpart on
-the capped surface of the statement for pairs of pants (in the namespace `TauCeti.Floer`,
-`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
+input-exchange family capped at $`0`, on the capped surface $`\mathbb{C} \setminus \{1\}`
+({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with the cylindrical weight $`\rho_c` of the
+capped surface ({name}`TauCeti.Floer.cappedCylindricalWeight`). Its one-dimensional moduli spaces
+break off Floer cylinders at the input end at $`1`. There a broken configuration, a map $`u` on the
+capped surface converging to a loop $`x` along the input end and a cylinder $`v` breaking off there,
+is pre-glued by the pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(1, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEnd`). Gluing describes the solutions within an $`R`-independent
+distance of $`w_R` in $`W^{1,p}_0(\mathbb{C} \setminus \{1\})`, normed by the
+$`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` norm of the orthonormal jet, as glued
+solutions. This file proves the analytic core of the a priori estimate placing a sequence of maps
+converging to the broken configuration within that distance: the counterpart on the capped surface
+of the statement for pairs of pants (in the namespace TauCeti.Floer,
+{name (full := TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd)}`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
 
-Let `w_k` be maps `C¹` on the capped surface and `R_k → ∞` gluing parameters such that
-`w_k → u` in `C¹` locally uniformly on the capped surface, the translates `w_k(φ'_1(s + 2R_k, t))`
-converge to `v` in `C¹` locally uniformly, and, with constants independent of `k`, `w_k` is
-exponentially close to the stationary cylinders over `x` on the neck, over the end loop `x₊` of `v`
-far out on the input end, and over the end loop `y` of `u` on the output end, read in the positive
-end chart `φ'_∞`. Then for `1 ≤ p < ∞` the orthonormal jets of `w_k - w_{R_k}` eventually lie in
-`Lᵖ(ℂ ∖ {1}, ρ_c ds dt)`, and their norms tend to zero (in the namespace `TauCeti.Floer`,
-`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain`).
+Let $`w_k` be maps $`C^1` on the capped surface and $`R_k \to \infty` gluing parameters such that
+$`w_k \to u` in $`C^1` locally uniformly on the capped surface, the translates
+$`w_k(\varphi'_1(s + 2R_k, t))` converge to $`v` in $`C^1` locally uniformly, and, with constants
+independent of $`k`, $`w_k` is exponentially close to the stationary cylinders over $`x` on the
+neck, over the end loop $`x_+` of $`v` far out on the input end, and over the end loop $`y` of $`u`
+on the output end, read in the positive end chart $`\varphi'_{\infty}`. Then for $`1 \le p < \infty`
+the orthonormal jets of $`w_k - w_{R_k}` eventually lie in
+$`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`, and their norms tend to zero (in the
+namespace TauCeti.Floer,
+{forward (full := TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain)}`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain`).
 
-The proof splits the capped surface at the circle `‖w‖ = 1/2`.
+The proof splits the capped surface at the circle $`\|w\| = 1/2`.
 
-* **The disc around the capped point.** The disc `‖w‖ ≤ 1/2` is a compact subset of the capped
-  surface, on which the pre-glued map is eventually `u`. So near each point of it `w_k - w_{R_k}`
-  is eventually `w_k - u`, which converges to zero in `C¹` uniformly there, and the `Lᵖ` norms of
-  the orthonormal jets over it tend to zero
-  (`TauCeti.ConformalSobolev.IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub`).
-* **The two ends.** Off the disc the weight `ρ_c` is the cylindrical weight `ρ` of the pair of pants
-  (`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`), so there the area measures of the
-  two surfaces agree (`TauCeti.ConformalSobolev.restrict_areaMeasure_congr`). Cut `u` and the `w_k`
-  off near the capped point `0` by a smooth function equal to `1` off the disc. The cut-off maps
-  agree with `u` and `w_k` off the disc, and, read in the chart of the end at `0` of the pair of
-  pants, they vanish far out, so they converge exponentially to the constant loop `0` there. So the
-  cut-off configuration satisfies the hypotheses of the theorem for pairs of pants, which bounds the
-  jets of `w_k - w_{R_k}` off the disc.
+* *The disc around the capped point.* The disc $`\|w\| \le 1/2` is a compact subset of the capped
+  surface, on which the pre-glued map is eventually $`u`. So near each point of it $`w_k - w_{R_k}`
+  is eventually $`w_k - u`, which converges to zero in $`C^1` uniformly there, and the $`L^p` norms
+  of the orthonormal jets over it tend to zero
+  ({name}`TauCeti.ConformalSobolev.IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub`).
+* *The two ends.* Off the disc the weight $`\rho_c` is the cylindrical weight $`\rho` of the pair of
+  pants ({name}`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`), so there the area
+  measures of the two surfaces agree ({name}`TauCeti.ConformalSobolev.restrict_areaMeasure_congr`).
+  Cut $`u` and the $`w_k` off near the capped point $`0` by a smooth function equal to $`1` off the
+  disc. The cut-off maps agree with $`u` and $`w_k` off the disc, and, read in the chart of the end
+  at $`0` of the pair of pants, they vanish far out, so they converge exponentially to the constant
+  loop $`0` there. So the cut-off configuration satisfies the hypotheses of the theorem for pairs of
+  pants, which bounds the jets of $`w_k - w_{R_k}` off the disc.
 
 The exponential bounds are assumed here; for Floer solutions they are the decay estimates of
-half-cylinders of small energy near a nondegenerate orbit. The target is a normed space `V`.
+half-cylinders of small energy near a nondegenerate orbit. The target is a normed space $`V`.
 
 ## Main results
 
-* `TauCeti.Floer.`
-  `eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain`:
-  the orthonormal jets of `w_k - w_{R_k}` eventually lie in `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)`, and their
-  norms tend to zero.
+* In the namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain)}`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain`:
+  the orthonormal jets of $`w_k - w_{R_k}` eventually lie in
+  $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`, and their norms tend to zero.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
 -/
 
@@ -88,8 +95,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### A cutoff at the capped point -/
 
-/-- A smooth cutoff `β(8 ‖w‖² - 1)` at the capped point `0`, for the smooth transition function
-`β`: it vanishes on the disc `‖w‖ < 1/4` and is `1` off the disc `‖w‖ < 1/2`. -/
+/-- A smooth cutoff $`\beta(8 \|w\|^2 - 1)` at the capped point $`0`, for the smooth transition
+function $`\beta`: it vanishes on the disc $`\|w\| < 1/4` and is $`1` off the disc $`\|w\| < 1/2`.
+-/
 private noncomputable def capCutoff (z : ℝ × ℝ) : ℝ :=
   Real.smoothTransition (8 * ‖Complex.equivRealProdCLM.symm z‖ ^ 2 - 1)
 
@@ -106,16 +114,16 @@ private theorem capCutoff_of_lt_quarter {z : ℝ × ℝ}
   Real.smoothTransition.zero_of_nonpos
     (by nlinarith [norm_nonneg (Complex.equivRealProdCLM.symm z)])
 
-/-- Read in the positive end chart of the input end at `1` or of the output end, a map cut off at
-the capped point agrees with the map near every point beyond the height `0`. -/
+/-- Read in the positive end chart of the input end at $`1` or of the output end, a map cut off at
+the capped point agrees with the map near every point beyond the height $`0`. -/
 private theorem capCutoff_smul_comp_positiveEndChart_eventuallyEq {q : Puncture} (hq : q ≠ zero)
     (f : ℝ × ℝ → V) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     (fun z ↦ capCutoff z • f z) ∘ positiveEndChart q =ᶠ[𝓝 ζ] f ∘ positiveEndChart q := by
   filter_upwards [(isOpen_lt continuous_const continuous_fst).mem_nhds hζ] with ζ' hζ'
   simp only [comp_apply, capCutoff_of_half_le (half_le_norm_positiveEndChart hq hζ'), one_smul]
 
-/-- Read in the positive end chart of the end at `0`, a map cut off at the capped point vanishes
-near every point beyond the height `1`. -/
+/-- Read in the positive end chart of the end at $`0`, a map cut off at the capped point vanishes
+near every point beyond the height $`1`. -/
 private theorem capCutoff_smul_comp_positiveEndChart_zero_eventuallyEq (f : ℝ × ℝ → V)
     {ζ : ℝ × ℝ} (hζ : 1 < ζ.1) :
     (fun z ↦ capCutoff z • f z) ∘ positiveEndChart zero =ᶠ[𝓝 ζ] fun _ ↦ 0 := by
@@ -126,8 +134,8 @@ private theorem capCutoff_smul_comp_positiveEndChart_zero_eventuallyEq (f : ℝ 
       exact hζ')
   simp only [comp_apply, capCutoff_of_lt_quarter h, zero_smul]
 
-/-- Beyond the height `0` of the input end at `1` or of the output end, the distance in `C¹` of the
-reading of a map cut off at the capped point to a stationary cylinder is that of the map. -/
+/-- Beyond the height $`0` of the input end at $`1` or of the output end, the distance in $`C^1` of
+the reading of a map cut off at the capped point to a stationary cylinder is that of the map. -/
 private theorem norm_capCutoff_smul_comp_positiveEndChart_sub {q : Puncture} (hq : q ≠ zero)
     (f : ℝ × ℝ → V) (y : ℝ → V) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     ‖((fun z ↦ capCutoff z • f z) ∘ positiveEndChart q) (s, t) - y t‖ +
@@ -138,8 +146,8 @@ private theorem norm_capCutoff_smul_comp_positiveEndChart_sub {q : Puncture} (hq
   have h := capCutoff_smul_comp_positiveEndChart_eventuallyEq hq f (ζ := (s, t)) hs
   rw [h.eq_of_nhds, h.fderiv_eq]
 
-/-- Beyond the height `1` of the end at `0`, the reading of a map cut off at the capped point is
-the stationary cylinder over the constant loop `0`. -/
+/-- Beyond the height $`1` of the end at $`0`, the reading of a map cut off at the capped point is
+the stationary cylinder over the constant loop $`0`. -/
 private theorem norm_capCutoff_smul_comp_positiveEndChart_zero (f : ℝ × ℝ → V) {s : ℝ}
     (hs : 1 < s) (t : ℝ) :
     ‖((fun z ↦ capCutoff z • f z) ∘ positiveEndChart zero) (s, t) - (fun _ ↦ (0 : V)) t‖ +
@@ -149,7 +157,7 @@ private theorem norm_capCutoff_smul_comp_positiveEndChart_zero (f : ℝ × ℝ �
   rw [h.eq_of_nhds, h.fderiv_eq]
   simp
 
-/-- Cutting off at the capped point preserves locally uniform convergence in `C¹` on the pair of
+/-- Cutting off at the capped point preserves locally uniform convergence in $`C^1` on the pair of
 pants. -/
 private theorem tendstoLocallyUniformlyOn_capCutoff_smul {ι : Type*} {l : Filter ι}
     {u : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} (hu : ContDiffOn ℝ 1 u thricePuncturedSphereReal)
@@ -177,17 +185,18 @@ private theorem tendstoLocallyUniformlyOn_capCutoff_smul {ι : Type*} {l : Filte
     (fun z hz ↦ hd hu (hKS hz)) (.of_forall fun k z hz ↦ hd (hw k) (hKS hz)) (B := max B₀ B₁)
     fun z hz ↦ ⟨(hB₀ z hz).trans (le_max_left _ _), (hB₁ z hz).trans (le_max_right _ _)⟩
 
-/-- The loops of the cut-off configuration at the ends of the pair of pants: the constant loop `0`
-at the end at `0`, `x` at the input end at `1` and `y` at the output end. -/
+/-- The loops of the cut-off configuration at the ends of the pair of pants: the constant loop $`0`
+at the end at $`0`, {lean}`x` at the input end at $`1` and {lean}`y` at the output end. -/
 private def capEndLoop (x y : ℝ → V) : Puncture → ℝ → V
   | Puncture.zero => fun _ ↦ 0
   | Puncture.one => x
   | Puncture.inf => y
 
-/-- **The ends of the cut-off map other than the input end.** If, read in `φ'_∞`, a map `f` is
-within `C e^{-κ s}` of the stationary cylinder over `y` for `s ≥ T`, then on every end `r` other
-than the input end at `1`, the cut-off map is within `max C 0 e^{-κ s}` of the stationary cylinder
-over the loop `capEndLoop x y r` for `s ≥ max T 2`. -/
+/-- *The ends of the cut-off map other than the input end.* If, read in $`\varphi'_{\infty}`, a map
+{lean}`f` is within $`C e^{-\kappa s}` of the stationary cylinder over {lean}`y` for $`s \ge T`,
+then on every end {lean}`r` other than the input end at $`1`, the cut-off map is within
+$`\max C 0 e^{-\kappa s}` of the stationary cylinder over the loop {lean}`capEndLoop x y r` for
+{lean}`s ≥ max T 2`. -/
 private theorem capCutoff_smul_bound_of_ne_one {f : ℝ × ℝ → V} {x y : ℝ → V} {C κ T : ℝ}
     (hf : ∀ s, T ≤ s → ∀ t ∈ Icc (0 : ℝ) 1, ‖(f ∘ positiveEndChart inf) (s, t) - y t‖ +
       ‖fderiv ℝ (f ∘ positiveEndChart inf) (s, t) - (snd ℝ ℝ ℝ).smulRight (deriv y t)‖ ≤
@@ -210,11 +219,11 @@ private theorem capCutoff_smul_bound_of_ne_one {f : ℝ × ℝ → V} {x y : ℝ
     exact (hf s (hT.trans hs) t ht).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (exp_pos _).le)
 
-/-- **The cut-off configuration satisfies the hypotheses of the theorem for pairs of pants.** Under
+/-- *The cut-off configuration satisfies the hypotheses of the theorem for pairs of pants.* Under
 the hypotheses of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain`,
-the jets of the maps `w_k` cut off at the capped point minus the pre-glued maps of the cut-off `u`
-tend to zero in `Lᵖ(S, ρ ds dt)`. -/
+{forward}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain`,
+the jets of the maps $`w_k` cut off at the capped point minus the pre-glued maps of the cut-off
+{lean}`u` tend to zero in $`L^p(S, \rho ds dt)`. -/
 private theorem tendsto_eLpNorm_orthonormalJet_capCutoff_smul_sub_preglueEnd
     {ι : Type*} {l : Filter ι} {x xp y : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V}
     {R : ι → ℝ} {C κ T₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hκ : 0 < κ)
@@ -293,7 +302,7 @@ private theorem tendsto_eLpNorm_orthonormalJet_capCutoff_smul_sub_preglueEnd
 
 /-! ### The disc around the capped point -/
 
-/-- The closed disc `‖w‖ ≤ 1/2` around the capped point `0`. -/
+/-- The closed disc $`\|w\| \le 1/2` around the capped point $`0`. -/
 private def capDisc : Set (ℝ × ℝ) := {z | ‖Complex.equivRealProdCLM.symm z‖ ≤ 1 / 2}
 
 private theorem isCompact_capDisc : IsCompact capDisc := by
@@ -309,8 +318,9 @@ private theorem capDisc_subset_cappedDomain : capDisc ⊆ cappedDomain := fun z 
     rw [h1, norm_one] at hz'
     norm_num at hz'
 
-/-- **On the disc around the capped point the jets of `w_k - w_{R_k}` tend to zero.** There the
-pre-glued map is eventually `u`, and `w_k - u` tends to zero in `C¹` uniformly on the disc. -/
+/-- *On the disc around the capped point the jets of $`w_k - w_{R_k}` tend to zero.* There the
+pre-glued map is eventually {lean}`u`, and $`w_k - u` tends to zero in $`C^1` uniformly on the disc.
+-/
 private theorem tendsto_eLpNorm_indicator_capDisc_orthonormalJet_sub_preglueEnd {ι : Type*}
     {l : Filter ι} {x : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} {R : ι → ℝ}
     (p : ℝ≥0∞) (hR : Tendsto R l atTop) (hu : ContDiffOn ℝ 1 u cappedDomain)
@@ -332,11 +342,11 @@ private theorem tendsto_eLpNorm_indicator_capDisc_orthonormalJet_sub_preglueEnd 
   exact preglueEnd_eventuallyEq_of_lt (ne_endCenter_one_of_mem_cappedDomain (hDU hz))
     (by have := hN z hz; rw [cappedEndCoord_true] at this; linarith)
 
-/-- **Off the disc around the capped point the jets are those of the cut-off configuration.** Off
-the disc `‖w‖ ≤ 1/2` the cut-off maps agree with the maps and the weight of the capped surface is
-the cylindrical weight of the pair of pants, so the `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)` norm there of the
-orthonormal jet of `w - w_R` is at most the `Lᵖ(S, ρ ds dt)` norm of that of the cut-off
-configuration. -/
+/-- *Off the disc around the capped point the jets are those of the cut-off configuration.* Off the
+disc $`\|w\| \le 1/2` the cut-off maps agree with the maps and the weight of the capped surface is
+the cylindrical weight of the pair of pants, so the
+$`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` norm there of the orthonormal jet of
+$`w - w_R` is at most the $`L^p(S, \rho ds dt)` norm of that of the cut-off configuration. -/
 private theorem eLpNorm_indicator_compl_capDisc_orthonormalJet_le {x : ℝ → V}
     {u v w : ℝ × ℝ → V} {R : ℝ} (p : ℝ≥0∞) :
     eLpNorm ((capDiscᶜ ∩ cappedDomain).indicator
@@ -378,25 +388,30 @@ private theorem eLpNorm_indicator_compl_capDisc_orthonormalJet_le {x : ℝ → V
 /-! ### The orthonormal jets near a capped surface broken at its input end -/
 
 
-/-- **Near a capped surface broken at its input end, the orthonormal jets of `w_k - w_{R_k}` tend
-to zero in `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)`.** Let `u` be a map `C¹` on the capped surface `ℂ ∖ {1}`,
-converging exponentially in `C¹` along the input end at `1`, read in its positive end chart `φ'_1`,
-to the loop `x`, and along the output end, read in `φ'_∞`, to a loop `y`. Let `v` be a `C¹`
-cylinder of period one in `t`, converging exponentially to `x` as `s → -∞` and to a loop `x₊` as
-`s → ∞`. Let `w_k` be maps `C¹` on the capped surface and `R_k → ∞` gluing parameters such that
+/-- *Near a capped surface broken at its input end, the orthonormal jets of $`w_k - w_{R_k}` tend to
+zero in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`.* Let {lean}`u` be a map $`C^1` on
+the capped surface $`\mathbb{C} \setminus \{1\}`, converging exponentially in $`C^1` along the input
+end at $`1`, read in its positive end chart $`\varphi'_1`, to the loop {lean}`x`, and along the
+output end, read in $`\varphi'_{\infty}`, to a loop {lean}`y`. Let {lean}`v` be a $`C^1` cylinder of
+period one in $`t`, converging exponentially to {lean}`x` as $`s \to -\infty` and to a loop $`x_+`
+as $`s \to \infty`. Let $`w_k` be maps $`C^1` on the capped surface and $`R_k \to \infty` gluing
+parameters such that
 
-* **the levels converge**: `w_k → u` in `C¹` locally uniformly on the capped surface, and read in
-  `φ'_1`, the translates `w_k(φ'_1(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly;
-* **the neck is exponentially thin**: read in `φ'_1`, `w_k` is within
-  `C e^{-κ (R_k - |s - R_k|)}` of the stationary cylinder over `x` for `|s - R_k| ≤ R_k - T₁`;
-* **the ends are exponentially thin**: read in `φ'_1`, `w_k` is within `C e^{-κ (s - 2R_k)}` of
-  the stationary cylinder over `x₊` for `s ≥ 2R_k + T₁`, and read in `φ'_∞`, within `C e^{-κ s}` of
-  that over `y` for `s ≥ T₁`,
+* *the levels converge*: $`w_k \to u` in $`C^1` locally uniformly on the capped surface, and read in
+  $`\varphi'_1`, the translates $`w_k(\varphi'_1(s + 2R_k, t))` converge to {lean}`v` in $`C^1`
+  locally uniformly;
+* *the neck is exponentially thin*: read in $`\varphi'_1`, $`w_k` is within
+  $`C e^{-\kappa (R_k - |s - R_k|)}` of the stationary cylinder over {lean}`x` for
+  $`|s - R_k| \le R_k - T_1`;
+* *the ends are exponentially thin*: read in $`\varphi'_1`, $`w_k` is within
+  $`C e^{-\kappa (s - 2R_k)}` of the stationary cylinder over $`x_+` for $`s \ge 2R_k + T_1`, and
+  read in $`\varphi'_{\infty}`, within $`C e^{-\kappa s}` of that over {lean}`y` for $`s \ge T_1`,
 
-all in `C¹` and with constants independent of `k`. Then for `1 ≤ p < ∞` the orthonormal jets of
-`w_k - w_{R_k}`, for the maps `w_{R_k} = preglueEnd 1 x u v R_k` pre-glued at the input end, for
-the cylindrical weight `ρ_c` of the capped surface, eventually lie in `Lᵖ(ℂ ∖ {1}, ρ_c ds dt)`, and
-their `Lᵖ` norms tend to zero. All bounds are only required for `t ∈ [0, 1]`. -/
+all in $`C^1` and with constants independent of $`k`. Then for $`1 \le p < \infty` the orthonormal
+jets of $`w_k - w_{R_k}`, for the maps $`w_{R_k} = \operatorname{preglueEnd}(1, x, u, v, R_k)`
+pre-glued at the input end, for the cylindrical weight $`\rho_c` of the capped surface, eventually
+lie in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`, and their $`L^p` norms tend to zero.
+All bounds are only required for $`t \in [0, 1]`. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_cappedDomain
     {ι : Type*} {l : Filter ι} {x xp y : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V}
     {R : ι → ℝ} {C κ T₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hκ : 0 < κ)

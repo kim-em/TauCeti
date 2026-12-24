@@ -9,89 +9,99 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Homotopy
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Invariance
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.ExistsCompatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport along the capped exchange family
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}`, whose input end at `1` carries `H_1` and whose
-output end, recentred at `c`, carries `H_∞`. Let `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)`
-be the realization of the linearized Floer operator of Floer data on `ℂ ∖ {1}`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.cappedCylindricalWeight`). When `D_u` is Fredholm it has a determinant line
-`det (ker D_u) ⊗ (det (coker D_u))^*`, and orienting the moduli spaces of the capped family, hence
-counting them with signs, starts from orientations of these lines. They must be compared for
-different choices of the data over the core of the capped surface.
+input-exchange family capped at $`0`, $`K_c` given by
+{name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c` for
+$`0 \le c \le 1`, on the capped surface $`\mathbb{C} \setminus \{1\}`, whose input end at $`1`
+carries $`H_1` and whose output end, recentred at $`c`, carries $`H_{\infty}`. Let
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` be the
+realization of the linearized Floer operator of Floer data on $`\mathbb{C} \setminus \{1\}`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
+{name}`TauCeti.Floer.cappedCylindricalWeight`). When $`D_u` is Fredholm it has a determinant line
+$`\det(\ker D_u) \otimes (\det(\operatorname{coker} D_u))^*`, and orienting the moduli spaces of the
+capped family, hence counting them with signs, starts from orientations of these lines. They must be
+compared for different choices of the data over the core of the capped surface.
 
-Fix a reference datum `(J, K_c)` satisfying the hypotheses of the semi-Fredholm theorems of the
-capped family (`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`),
-and a compact subset `K` of `ℂ ∖ {1}`, which may contain the capped puncture `0`. Along a path
-`μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of Floer data agreeing with `(J, K_c)` off `K`, `C¹` (with `C²`
-Hamiltonians) jointly in the parameter, the domain point and the target point along `u`, and
-compatible with `ω` along `u`, the operators `D_u` depend continuously on `μ`, so orientations of
-their determinant lines are transported along the path (`TauCeti.detLineOrientationTransport`).
-This file proves, in the namespace `TauCeti.SymplecticForm`, that the transport depends only on
-the endpoints of the path
-(`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`): for two such
-paths on `[[a, b]]`, agreeing at `a` and at `b`, the transports from `a` to `b` along the two paths
-agree, once the determinant lines of the equal operators at `a` and at `b` are identified. In
-particular transport around a loop of data is trivial
-(`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map`), so the
-determinant lines are orientable over every loop of data agreeing with `(J, K_c)` off `K`, and the
-orientation of one determinant line that transport assigns to an orientation of another does not
-depend on the path of such data joining them. This is the capped-surface counterpart of the
-statements for the pair of pants (in the namespace `TauCeti.SymplecticForm`,
-`detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_congr`) and for the PSS plane
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`).
+Fix a reference datum $`(J, K_c)` satisfying the hypotheses of the semi-Fredholm theorems of the
+capped family
+({name (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation)}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`),
+and a compact subset $`K` of $`\mathbb{C} \setminus \{1\}`, which may contain the capped puncture
+$`0`. Along a path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of Floer data agreeing with
+$`(J, K_c)` off $`K`, $`C^1` (with $`C^2` Hamiltonians) jointly in the parameter, the domain point
+and the target point along $`u`, and compatible with $`\omega` along $`u`, the operators $`D_u`
+depend continuously on $`\mu`, so orientations of their determinant lines are transported along the
+path ({name}`TauCeti.detLineOrientationTransport`). This file proves, in the namespace
+{name}`TauCeti.SymplecticForm`, that the transport depends only on the endpoints of the path
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`):
+for two such paths on $`[[a, b]]`, agreeing at $`a` and at $`b`, the transports from $`a` to $`b`
+along the two paths agree, once the determinant lines of the equal operators at $`a` and at $`b` are
+identified. In particular transport around a loop of data is trivial
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map`),
+so the determinant lines are orientable over every loop of data agreeing with $`(J, K_c)` off $`K`,
+and the orientation of one determinant line that transport assigns to an orientation of another does
+not depend on the path of such data joining them. This is the capped-surface counterpart of the
+statements for the pair of pants (in the namespace {name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_congr`)
+and for the PSS plane
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`).
 
-The proof joins the two paths by a homotopy of data relative to the endpoints. At `(σ, μ)` its
-almost complex structures run along the path of Cayley coordinates, relative to a structure
-compatible with `ω`, from those of the first path at `μ` to those of the second
-(`TauCeti.Floer.pathAlmostComplex`), and its Hamiltonians along the segment between them
-(`TauCeti.Floer.pathHamiltonian`). Off `K` both paths are `(J, K_c)`, hence so is every member of
-the homotopy, and along `u` its structures stay compatible with `ω`. So every member is Fredholm
-exactly when the reference is, by the invariance of the Fredholm property under a change of the
-data over a compact set
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`); the
-coefficient fields of the members are essentially bounded
-(`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_cappedExchange_data`), agree off `K` and
-are jointly continuous over `K`, so the members depend continuously on `(σ, μ)`
-(`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family`). Orientation
+The proof joins the two paths by a homotopy of data relative to the endpoints. At $`(\sigma, \mu)`
+its almost complex structures run along the path of Cayley coordinates, relative to a structure
+compatible with $`\omega`, from those of the first path at $`\mu` to those of the second
+({name}`TauCeti.Floer.pathAlmostComplex`), and its Hamiltonians along the segment between them
+({name}`TauCeti.Floer.pathHamiltonian`). Off $`K` both paths are $`(J, K_c)`, hence so is every
+member of the homotopy, and along $`u` its structures stay compatible with $`\omega`. So every
+member is Fredholm exactly when the reference is, by the invariance of the Fredholm property under a
+change of the data over a compact set
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_cappedExchange_data`);
+the coefficient fields of the members are essentially bounded
+({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_cappedExchange_data`), agree off $`K`
+and are jointly continuous over $`K`, so the members depend continuously on $`(\sigma, \mu)`
+({name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family`). Orientation
 transport is invariant under such a homotopy
-(`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
+({name}`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
 
 The moduli spaces of the capped family vary the map as well as the data, so orientations must also
-be transported along paths of maps. Let `d_i` be families of maps, jointly `C³` in `(μ, z)` and
-vanishing on `ℂ ∖ {1}` off `K`, and consider the paths of maps `μ ↦ u + d_i(μ, ·)`, which need not
-solve the Floer equation over `K`. Transport along paths of data and maps with the same data and
-the same maps at the endpoints again depends only on the endpoints
-(`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr`), and
-transport around a loop of data and maps is trivial
-(`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map`).
+be transported along paths of maps. Let $`d_i` be families of maps, jointly $`C^3` in $`(\mu, z)`
+and vanishing on $`\mathbb{C} \setminus \{1\}` off $`K`, and consider the paths of maps
+$`\mu \mapsto u + d_i(\mu, \cdot)`, which need not solve the Floer equation over $`K`. Transport
+along paths of data and maps with the same data and the same maps at the endpoints again depends
+only on the endpoints
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr`),
+and transport around a loop of data and maps is trivial
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map`).
 Moving the map is moving the data
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_moved`): the operator along
-`u + d(μ, ·)` is that along `u` of the data read at the target point moved by `d(μ, z)`, with `K_t`
-corrected by `-ω(∂t d(μ, z), ·)`. Off `K` the map `d(μ, ·)` vanishes on an open set, so there the
-moved data are the original data, which are `(J, K_c)`; over `K` they are as regular and as
-compatible along `u` as the original data along `u + d(μ, ·)`, because `d` is `C³`. So the two
-paths of operators are paths of operators along `u` for moved paths of data agreeing with
-`(J, K_c)` off `K`, and transport along paths of operators which agree on the interval of
-transport agrees (`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`).
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_moved`): the operator along
+$`u + d(\mu, \cdot)` is that along $`u` of the data read at the target point moved by $`d(\mu, z)`,
+with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`. Off $`K` the map $`d(\mu, \cdot)`
+vanishes on an open set, so there the moved data are the original data, which are $`(J, K_c)`; over
+$`K` they are as regular and as compatible along $`u` as the original data along
+$`u + d(\mu, \cdot)`, because $`d` is $`C^3`. So the two paths of operators are paths of operators
+along $`u` for moved paths of data agreeing with $`(J, K_c)` off $`K`, and transport along paths of
+operators which agree on the interval of transport agrees
+({name}`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`: orientation
-  transport of the determinant lines of the operator of the capped family along a path of data
-  agreeing with `(J, K_c)` off a compact set depends only on the data at the endpoints.
-* `detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map`: orientation
-  transport around a loop of such data is trivial.
-* `detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr`:
-  orientation transport along a path of such data and of maps `u + d(μ, ·)`, with `d(μ, ·)`
-  vanishing off the compact set, depends only on the data and the maps at the endpoints.
-* `detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map`:
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`:
+  orientation transport of the determinant lines of the operator of the capped family along a path
+  of data agreeing with $`(J, K_c)` off a compact set depends only on the data at the endpoints.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map`:
+  orientation transport around a loop of such data is trivial.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr`:
+  orientation transport along a path of such data and of maps $`u + d(\mu, \cdot)`, with
+  $`d(\mu, \cdot)` vanishing off the compact set, depends only on the data and the maps at the
+  endpoints.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map`:
   orientation transport around a loop of such data and maps is trivial.
 
 ## References
@@ -100,9 +110,9 @@ In the namespace `TauCeti.SymplecticForm`:
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -120,11 +130,12 @@ open Floer ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The homotopy between two paths of core data of the capped family.** Under the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`, the operators of
-the homotopy `(σ, μ) ↦ (pathAlmostComplex (σ, (μ, ·)), pathHamiltonian (σ, (μ, ·)))` from the first
-path (`σ = 0`) to the second (`σ = 1`) depend continuously on `(σ, μ)` over `[[0, 1]] ×ˢ [[a, b]]`,
-and they are Fredholm there. -/
+/-- *The homotopy between two paths of core data of the capped family.* Under the hypotheses of
+{forward}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`, the
+operators of the homotopy
+$`(\sigma, \mu) \mapsto (\operatorname{pathAlmostComplex}(\sigma, (\mu, \cdot)), \operatorname{pathHamiltonian}(\sigma, (\mu, \cdot)))`
+from the first path ($`\sigma = 0`) to the second ($`\sigma = 1`) depend continuously on
+$`(\sigma, \mu)` over {lean}`[[0, 1]] ×ˢ [[a, b]]`, and they are Fredholm there. -/
 private theorem continuousOn_and_isFredholm_cappedExchange_homotopy (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -276,25 +287,26 @@ private theorem continuousOn_and_isFredholm_cappedExchange_homotopy (ω : Symple
   · exact (hiff p hp.2).2 ((hiff (0, p.2) hp.2).1 (by
       simpa only [pathAlmostComplex_zero, pathHamiltonian_zero] using hFr₁ p.2 hp.2))
 
-/-- **Orientation transport along the capped exchange family depends only on the endpoints of the
-path of core data.** Let `(J, K_c)` satisfy the hypotheses of the semi-Fredholm theorems of the
-member `c ∈ [0, 1]` of the input-exchange family capped at `0` on `ℂ ∖ {1}`
-(`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`), with `J` tame,
-`C¹` and compatible with `ω` along `u`: far out on the input end at `1` and on the output end
-recentred at `c`, `J` is a `C¹` family `J_q(t)` compatible along the nondegenerate limit orbits
-`x_q`, and `u` solves the Floer equation there and converges to the `x_q`. Let `K` be a compact
-subset of `ℂ ∖ {1}`.
+/-- *Orientation transport along the capped exchange family depends only on the endpoints of the
+path of core data.* Let $`(J, K_c)` satisfy the hypotheses of the semi-Fredholm theorems of the
+member $`c \in [0, 1]` of the input-exchange family capped at $`0` on $`\mathbb{C} \setminus \{1\}`
+({name}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`), with
+{lean}`J` tame, $`C^1` and compatible with {lean}`ω` along {lean}`u`: far out on the input end at
+$`1` and on the output end recentred at {lean}`c`, {lean}`J` is a $`C^1` family $`J_q(t)` compatible
+along the nondegenerate limit orbits $`x_q`, and {lean}`u` solves the Floer equation there and
+converges to the $`x_q`. Let {lean}`K` be a compact subset of $`\mathbb{C} \setminus \{1\}`.
 
-Let `μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data on `ℂ ∖ {1}` with
-`ω`-tame almost complex structures such that for `μ ∈ [[a, b]]` the data agree with `(J, K_c)` off
-`K`, are `C¹` (with `C²` Hamiltonians) jointly in the parameter, the domain point and the target
-point along the graph of `u`, and are compatible with `ω` along `u`. Suppose the two paths have
-the same data at `μ = a` and at `μ = b`, and that their operators `D_u` are continuous in `μ` and
-Fredholm on `[[a, b]]`, as orientation transport requires. Then transporting an orientation of the
-determinant line of `D_u` for the data at `a` to `b` along the first path, and along the second
-path, gives the same orientation of the determinant line of `D_u` for the data at `b`, once the
-determinant lines of the equal operators of the two paths at `a` and at `b` are identified by
-`LinearMap.detLineCongrOfEq`. -/
+Let $`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data on
+$`\mathbb{C} \setminus \{1\}` with {lean}`ω`-tame almost complex structures such that for
+$`\mu \in [[a, b]]` the data agree with $`(J, K_c)` off {lean}`K`, are $`C^1` (with $`C^2`
+Hamiltonians) jointly in the parameter, the domain point and the target point along the graph of
+{lean}`u`, and are compatible with {lean}`ω` along {lean}`u`. Suppose the two paths have the same
+data at $`\mu = a` and at $`\mu = b`, and that their operators $`D_u` are continuous in $`\mu` and
+Fredholm on $`[[a, b]]`, as orientation transport requires. Then transporting an orientation of the
+determinant line of $`D_u` for the data at {lean}`a` to {lean}`b` along the first path, and along
+the second path, gives the same orientation of the determinant line of $`D_u` for the data at
+{lean}`b`, once the determinant lines of the equal operators of the two paths at {lean}`a` and at
+{lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -419,14 +431,16 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange
       pathHamiltonian_of_eq _ (hKsb _), pathHamiltonian_of_eq _ (hKtb _)]
 
 
-/-- **Orientation transport around a loop of core data of the capped exchange family is
-trivial.** Under the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr` on a single path
-`μ ↦ (J'_μ, K'_{s,μ}, K'_{t,μ})` of data agreeing with `(J, K_c)` off a compact subset of
-`ℂ ∖ {1}`, with the same data at `μ = a` and at `μ = b`, transporting an orientation of the
-determinant line of `D_u` from `a` to `b` along the path is the identification of the determinant
-lines of the equal operators at `a` and at `b`. So the determinant lines of the operator of the
-capped family are orientable over every loop of such data. -/
+/-- *Orientation transport around a loop of core data of the capped exchange family is trivial.*
+Under the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr` on a single
+path $`\mu \mapsto (J'_{\mu}, K'_{s,\mu}, K'_{t,\mu})` of data agreeing with $`(J, K_c)` off a
+compact subset of $`\mathbb{C} \setminus \{1\}`, with the same data at $`\mu = a` and at $`\mu = b`,
+transporting an orientation of the determinant line of $`D_u` from {lean}`a` to {lean}`b` along the
+path is the identification of the determinant lines of the equal operators at {lean}`a` and at
+{lean}`b`. So the determinant lines of the operator of the capped family are orientable over every
+loop of such data.
+-/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_eq_map
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -540,17 +554,19 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange
 
 /-! ### Paths of data and maps -/
 
-/-- **Moving the maps of a path of capped data is moving its data.** Let
-`μ ↦ (J'_μ, K_{s,μ}, K_{t,μ})` be a path of Floer data on `ℂ ∖ {1}` agreeing with the reference
-`(J, K_c)` off a compact subset `K`, and `d` a family of maps, jointly `C³`, with every `d(μ, ·)`
-vanishing on `ℂ ∖ {1}` off `K`. Along `u`, the data read at the target point moved by `d(μ, z)`,
-with `K_t` corrected by `-ω(∂t d(μ, z), ·)`, have the operators of the original data along
-`u + d(μ, ·)` (`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_moved`). Since
-`d(μ, ·)` vanishes on the open set `(ℂ ∖ {1}) \ K`, the moved data still agree with `(J, K_c)` off
-`K`, and they are as regular and as compatible along `u` as the original data along
-`u + d(μ, ·)`: these are the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr` on the moved path,
-except tameness, which is that of the original structures at the moved target point. -/
+/-- *Moving the maps of a path of capped data is moving its data.* Let
+$`\mu \mapsto (J'_{\mu}, K_{s,\mu}, K_{t,\mu})` be a path of Floer data on
+$`\mathbb{C} \setminus \{1\}` agreeing with the reference $`(J, K_c)` off a compact subset
+{lean}`K`, and {lean}`d` a family of maps, jointly $`C^3`, with every $`d(\mu, \cdot)` vanishing on
+$`\mathbb{C} \setminus \{1\}` off {lean}`K`. Along {lean}`u`, the data read at the target point
+moved by $`d(\mu, z)`, with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`, have the
+operators of the original data along $`u + d(\mu, \cdot)`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_moved`). Since
+$`d(\mu, \cdot)` vanishes on the open set $`(\mathbb{C} \setminus \{1\}) \setminus K`, the moved
+data still agree with $`(J, K_c)` off {lean}`K`, and they are as regular and as compatible along
+{lean}`u` as the original data along $`u + d(\mu, \cdot)`: these are the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr` on the moved
+path, except tameness, which is that of the original structures at the moved target point. -/
 private theorem cappedExchange_moved (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ}
     {L c : ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {J' : ℝ × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : ℝ × (ℝ × ℝ) → V → ℝ}
@@ -628,27 +644,31 @@ private theorem cappedExchange_moved (ω : SymplecticForm V) {H : Puncture → �
           (contDiffAt_const.prodMk contDiffAt_id)).eventually (by simp)).mono
             fun y hy ↦ hy.differentiableAt (by norm_num)
 
-/-- **Orientation transport along the capped exchange family depends only on the endpoints of the
-path of core data and maps.** Let `(J, K_c)`, `u`, the orbits `x_q` and the compact subset `K` of
-`ℂ ∖ {1}` be as in `detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`,
-and let `μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data on `ℂ ∖ {1}`
-with `ω`-tame almost complex structures agreeing with `(J, K_c)` off `K` for `μ ∈ [[a, b]]`. Let
-`d_i` be two families of maps, jointly `C³` in `(μ, z)` on `[[a, b]] × (ℂ ∖ {1})`, with every
-`d_i(μ, ·)` vanishing on `ℂ ∖ {1}` off `K`, and consider the paths of maps `u + d_i(μ, ·)`, which
-need not solve the Floer equation over `K`. Suppose that along them the data are `C¹` (with `C²`
-Hamiltonians) jointly in the parameter, the domain point and the target point, and compatible
-with `ω`, that the two paths have the same data and the same maps at `μ = a` and at `μ = b`, and
-that the operators `D_{u + d_i(μ, ·)}` of the paths are continuous in `μ` and Fredholm on
-`[[a, b]]`. Then transporting an orientation of the determinant line of the operator at `a` to `b`
-along the first path, and along the second path, gives the same orientation of the determinant
-line of the operator at `b`, once the determinant lines of the equal operators of the two paths
-at `a` and at `b` are identified by `LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport along the capped exchange family depends only on the endpoints of the
+path of core data and maps.* Let $`(J, K_c)`, {lean}`u`, the orbits $`x_q` and the compact subset
+{lean}`K` of $`\mathbb{C} \setminus \{1\}` be as in
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_congr`, and let
+$`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data on
+$`\mathbb{C} \setminus \{1\}` with {lean}`ω`-tame almost complex structures agreeing with
+$`(J, K_c)` off {lean}`K` for $`\mu \in [[a, b]]`. Let $`d_i` be two families of maps, jointly
+$`C^3` in $`(\mu, z)` on $`[[a, b]] \times (\mathbb{C} \setminus \{1\})`, with every
+$`d_i(\mu, \cdot)` vanishing on $`\mathbb{C} \setminus \{1\}` off {lean}`K`, and consider the paths
+of maps $`u + d_i(\mu, \cdot)`, which need not solve the Floer equation over {lean}`K`. Suppose that
+along them the data are $`C^1` (with $`C^2` Hamiltonians) jointly in the parameter, the domain point
+and the target point, and compatible with {lean}`ω`, that the two paths have the same data and the
+same maps at $`\mu = a` and at $`\mu = b`, and that the operators $`D_{u + d_i(\mu, \cdot)}` of the
+paths are continuous in $`\mu` and Fredholm on $`[[a, b]]`. Then transporting an orientation of the
+determinant line of the operator at {lean}`a` to {lean}`b` along the first path, and along the
+second path, gives the same orientation of the determinant line of the operator at {lean}`b`, once
+the determinant lines of the equal operators of the two paths at {lean}`a` and at {lean}`b` are
+identified by {name}`LinearMap.detLineCongrOfEq`.
 
 Moving the map is moving the data
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_moved`): along `u + d(μ, ·)` the
-operator is that along `u` of the data read at the target point moved by `d(μ, z)`, with `K_t`
-corrected by `-ω(∂t d(μ, z), ·)`. These moved data agree with `(J, K_c)` off `K`, so this is the
-statement along `u` for the two moved paths of data. -/
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_moved`): along
+$`u + d(\mu, \cdot)` the operator is that along {lean}`u` of the data read at the target point moved
+by $`d(\mu, z)`, with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`. These moved data
+agree with $`(J, K_c)` off {lean}`K`, so this is the statement along {lean}`u` for the two moved
+paths of data. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -787,15 +807,16 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange
   -- Transport along each path of maps is transport along its moved path of data.
   exact detLineOrientationTransport_comp_map_eq_of_eqOn heq₁ heq₂ hT₁ hFr₁ hT₂ hFr₂ _ _ key
 
-/-- **Orientation transport around a loop of core data and maps of the capped exchange family is
-trivial.** Under the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr` on a
-single path `μ ↦ (J'_μ, K'_{s,μ}, K'_{t,μ})` of data agreeing with `(J, K_c)` off a compact subset
-`K` of `ℂ ∖ {1}` and a single path of maps `μ ↦ u + d(μ, ·)` with every `d(μ, ·)` vanishing off
-`K`, with the same data and the same map at `μ = a` and at `μ = b`, transporting an orientation of
-the determinant line of the operator at `a` to `b` along the path is the identification of the
-determinant lines of the equal operators at `a` and at `b`. So the determinant lines of the
-operator of the capped family are orientable over every loop of such data and maps. -/
+/-- *Orientation transport around a loop of core data and maps of the capped exchange family is
+trivial.* Under the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_congr` on a
+single path $`\mu \mapsto (J'_{\mu}, K'_{s,\mu}, K'_{t,\mu})` of data agreeing with $`(J, K_c)` off
+a compact subset {lean}`K` of $`\mathbb{C} \setminus \{1\}` and a single path of maps
+$`\mu \mapsto u + d(\mu, \cdot)` with every $`d(\mu, \cdot)` vanishing off {lean}`K`, with the same
+data and the same map at $`\mu = a` and at $`\mu = b`, transporting an orientation of the
+determinant line of the operator at {lean}`a` to {lean}`b` along the path is the identification of
+the determinant lines of the equal operators at {lean}`a` and at {lean}`b`. So the determinant lines
+of the operator of the capped family are orientable over every loop of such data and maps. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedExchange_fun_add_eq_map
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

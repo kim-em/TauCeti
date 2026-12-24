@@ -10,61 +10,70 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continua
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Shift
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limits at the long-neck end of the pair-of-pants continuation family are Floer solutions
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data and a continuation
-cylinder on each end. In a closed manifold `M`, solutions of bounded topological energy have a
-subsequence converging off finitely many bubbling points on a compact window of the truncation
-`S_T` of the pair of pants, and, read through the translations
-`χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (L_k q - c)` which move the neck of `q`
-to a fixed position `c`, on a compact window of each neck
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_longNeck`,
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck`).
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+built from $`h_0`, $`J_1`, $`J_2`, $`hJ_1`, $`hJ_2` and $`L`. As every $`L_q \to \infty` the surface
+breaks into the pair of pants with the inner data and a continuation cylinder on each end. In a
+closed manifold $`M`, solutions of bounded topological energy have a subsequence converging off
+finitely many bubbling points on a compact window of the truncation $`S_T` of the pair of pants,
+and, read through the translations $`\chi_{q,k}` =
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` of $`q` by $`L_k(q) - c` which move the neck
+of $`q` to a fixed position $`c`, on a compact window of each neck
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_longNeck`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck`).
 
 This file proves that for smooth solutions these limits are Floer solutions of the limit data and
-that the convergence holds in `C¹`: the derivatives of the coordinate expressions in every chart of
-`M` converge locally uniformly off the bubbling points.
+that the convergence holds in $`C^1`: the derivatives of the coordinate expressions in every chart
+of $`M` converge locally uniformly off the bubbling points.
 
-* **The pair of pants.** On `S_T`, once every neck is at `T` or beyond, the solutions solve the
-  Floer equation of the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation G` of the
-  inner Hamiltonians, for the pair-of-pants structure of `J₁`. These data do not depend on the neck
-  positions, so the limit `v` is a `C¹` Floer pair of pants for them off the bubbling points:
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation`.
-* **The necks.** Beyond the collar of the end `q`, the translated solutions `uₖ ∘ χ_{q,k}` solve the
-  Floer equation of the datum with every neck at `c`, the continuation datum `C_q(σ - c, t) dt` from
-  `G_q` to `H_q`, for the structure of the family with every neck at `c`. Again these do not depend
-  on `k`, so the limit is a `C¹` solution of these data off the bubbling points:
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_off_finset_pantsContinuation`.
-* **The long-neck end.** Along a single subsequence, both hold on the pair of pants and on the three
-  necks: `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck`.
+* *The pair of pants.* On $`S_T`, once every neck is at $`T` or beyond, the solutions solve the
+  Floer equation of the pair-of-pants perturbation
+  {forward_lean}`TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the
+  pair-of-pants structure of $`J_1`. These data do not depend on the neck positions, so the limit
+  $`v` is a $`C^1` Floer pair of pants for them off the bubbling points:
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation`.
+* *The necks.* Beyond the collar of the end $`q`, the translated solutions $`u_k \circ \chi_{q,k}`
+  solve the Floer equation of the datum with every neck at $`c`, the continuation datum
+  $`C_q(\sigma - c, t) dt` from $`G_q` to $`H_q`, for the structure of the family with every neck at
+  $`c`. Again these do not depend on $`k`, so the limit is a $`C^1` solution of these data off the
+  bubbling points:
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_off_finset_pantsContinuation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_off_finset_pantsContinuation`.
+* *The long-neck end.* Along a single subsequence, both hold on the pair of pants and on the three
+  necks:
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_longNeck`.
 
-These three are in the namespace `TauCeti.SmoothTwoForm.Compatible`. In each case the compactness
-theorem supplies uniform bounds on the energy densities on compact sets off the bubbling points,
-and the elliptic `C¹` convergence theorem for fixed data applies (in the namespace
-`TauCeti.SmoothTwoForm`,
-`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`): the structures
-of the family with fixed neck positions are `C²` in every chart of `M` (in the same namespace,
-`Compatible.contDiffOn_almostComplexInChartAt_of_eq_pairOfPantsContinuationAlmostComplex`), and the
-components of its perturbation are `C³` jointly in the domain point and the target point, so their
-Hamiltonian vector fields are regular in every chart as well.
+These three are in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`. In each case the
+compactness theorem supplies uniform bounds on the energy densities on compact sets off the bubbling
+points, and the elliptic $`C^1` convergence theorem for fixed data applies (in the namespace
+{name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn)}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`):
+the structures of the family with fixed neck positions are $`C^2` in every chart of $`M` (in the
+same namespace,
+{name (full := TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_of_eq_pairOfPantsContinuationAlmostComplex)}`Compatible.contDiffOn_almostComplexInChartAt_of_eq_pairOfPantsContinuationAlmostComplex`),
+and the components of its perturbation are $`C^3` jointly in the domain point and the target point,
+so their Hamiltonian vector fields are regular in every chart as well.
 
 The parts of the ends between the truncation and the translated windows, where Floer cylinders of
 the inner Hamiltonians break off, and the bubbles at the bubbling points are not treated here. The
 energy of the limits and of the bubbling points is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Energy`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Energy`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points), Section 10.9 (gluing and the limits of glued domains) and
   Appendix B (elliptic regularity).
 -/
@@ -88,13 +97,14 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [NormedSpace ℝ F] in
-/-- **Limits of solutions for fixed neck positions are `C¹` solutions.** On an open `Ω ⊆ S`, let
-`wₙ` be smooth solutions of the Floer equation of the continuation datum with fixed neck positions
-`L₀`, for the structures of the family at `L₀`, whose energy densities are uniformly bounded on
-every compact subset of `Ω`, and which converge to a map `v`, continuous on `Ω`, locally uniformly
-through a continuous injective `e` and pointwise in `M`. Then `v` is `C¹` on `Ω`, the derivatives of
-the coordinate expressions in every chart of `M` converge locally uniformly, and `v` solves the
-same Floer equation on `Ω`. -/
+/-- *Limits of solutions for fixed neck positions are $`C^1` solutions.* On an open
+$`\Omega \subseteq S`, let $`w_n` be smooth solutions of the Floer equation of the continuation
+datum with fixed neck positions {lean}`L₀`, for the structures of the family at {lean}`L₀`, whose
+energy densities are uniformly bounded on every compact subset of {lean}`Ω`, and which converge to a
+map {lean}`v`, continuous on {lean}`Ω`, locally uniformly through a continuous injective {lean}`e`
+and pointwise in {lean}`M`. Then {lean}`v` is $`C^1` on {lean}`Ω`, the derivatives of the coordinate
+expressions in every chart of {lean}`M` converge locally uniformly, and {lean}`v` solves the same
+Floer equation on {lean}`Ω`. -/
 private theorem contMDiffOn_and_isComplexLinearMap_pantsContinuation_of_tendstoLocallyUniformlyOn
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -171,29 +181,31 @@ private theorem contMDiffOn_and_isComplexLinearMap_pantsContinuation_of_tendstoL
   have h := hvfl y hy
   rwa [hJf (hΩS hy)] at h
 
-/-- **Solutions of the continuation family in a closed manifold converge in `C¹` on the pair of
-pants, uniformly along the long necks.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_truncation`,
-with a compact window `D` of the truncation `S_T` of the pair of pants, there is a threshold
-`δ > 0` with the following property. Let `uₖ` be smooth maps from `S` to `M` solving the Floer
-equation of the continuation family for neck positions `Lₖ` with `T ≤ Lₖ q` on every end, for the
-structures of the family, whose end loops converge pointwise to loops `xₖ q`, whose symplectic area
-density is integrable over `S`, and whose topological energy
-`∫_S uₖ^*σ + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`, and let `Ω ⊆ D` be open; finiteness of
-their energy is not assumed. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ A + ∑ q, (B_q + Δ_q)` and a map `v` such that, along `φ`,
+/-- *Solutions of the continuation family in a closed manifold converge in $`C^1` on the pair of
+pants, uniformly along the long necks.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_truncation`,
+with a compact window {lean}`D` of the truncation $`S_T` of the pair of pants, there is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth maps from $`S` to {lean}`M` solving
+the Floer equation of the continuation family for neck positions $`L_k` with $`T \le L_k q` on every
+end, for the structures of the family, whose end loops converge pointwise to loops $`x_k q`, whose
+symplectic area density is integrable over $`S`, and whose topological energy
+$`\int_S u_k^*\sigma + \sum_q \pm\int_0^1 H_q(t, x_k(q)(t))\,dt` is at most $`A`, and let
+$`\Omega \subseteq D` be open; finiteness of their energy is not assumed. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)` and a map $`v` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries Floer energy at least `δ` for the
-  pair-of-pants perturbation of `G`;
-* these energy densities are uniformly bounded on every compact subset of `Ω \ Z`;
-* `v` is `C¹` on `Ω \ Z`, and the solutions converge to `v` on `Ω \ Z`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `Ω \ Z` at which `v` lies in the source of the chart at `α`;
-* `v` solves on `Ω \ Z` the Floer equation of the pair-of-pants perturbation
-  `TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
-  structure of `J₁`.
+* every disc about a point of $`Z` eventually carries Floer energy at least $`\delta` for the
+  pair-of-pants perturbation of {lean}`G`;
+* these energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`;
+* $`v` is $`C^1` on $`\Omega \setminus Z`, and the solutions converge to $`v` on
+  $`\Omega \setminus Z`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`\Omega \setminus Z` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves on $`\Omega \setminus Z` the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
+  structure of {lean}`J₁`.
 
 The neck positions need not be bounded. -/
 theorem
@@ -297,31 +309,35 @@ theorem
   exact ⟨φ, hφ, Z, hZ, hcard, hconc, hbd, v, hvC1, hconv, hpt, hdconv, fun y hyS hy ↦
     (hfl' hT hy.1 hyS v).1 (hvfl y hy)⟩
 
-/-- **The translated solutions in a closed manifold converge in `C¹` on the necks of the
-continuation family, uniformly along the long necks.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_pantsContinuation`,
-for an end `q`, a position `c` for its neck and a compact window `D` of points whose signed
-longitudinal coordinate on `q` is at least `2`, there is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth solutions of the continuation family for neck positions `Lₖ` with
-`c ≤ Lₖ q`, as in
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation`, with
-topological energy at most `A`, and read them through the translations
-`χₖ = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Lₖ q - c)`, which move the neck of `q` to
-the position `c`. Let `Ω ⊆ D` be open. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ A + ∑ q, (B_q + Δ_q)` and a map `v` such that, along `φ`,
+/-- *The translated solutions in a closed manifold converge in $`C^1` on the necks of the
+continuation family, uniformly along the long necks.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_pantsContinuation`,
+for an end {lean}`q`, a position {lean}`c` for its neck and a compact window {lean}`D` of points
+whose signed longitudinal coordinate on {lean}`q` is at least $`2`, there is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth solutions of the continuation family
+for neck positions $`L_k` with $`c \le L_k q`, as in
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation`,
+with topological energy at most $`A`, and read them through the translations $`\chi_k` =
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` of $`q` by $`L_k(q) - c`, which move the
+neck of {lean}`q` to the position {lean}`c`. Let $`\Omega \subseteq D` be open. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)` and a map $`v` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries Floer energy of `u_{φ n} ∘ χ_{φ n}` at least
-  `δ` for the datum with every neck at `c`;
-* these energy densities are uniformly bounded on every compact subset of `Ω \ Z`;
-* `v` is `C¹` on `Ω \ Z`, and the maps `u_{φ n} ∘ χ_{φ n}` converge to `v` on `Ω \ Z`, locally
-  uniformly after applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n} ∘ χ_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally
-  uniformly on the open set of points of `Ω \ Z` at which `v` lies in the source of the chart at
-  `α`;
-* `v` solves on `Ω \ Z` the Floer equation of the datum with every neck at `c`, for the structure
-  of the family with every neck at `c`; on `D` this datum is the continuation datum
-  `C_q(σ - c, t) dt` from `G_q` to `H_q`.
+* every disc about a point of $`Z` eventually carries Floer energy of
+  $`u_{\varphi n} \circ \chi_{\varphi n}` at least $`\delta` for the datum with every neck at
+  {lean}`c`;
+* these energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`;
+* $`v` is $`C^1` on $`\Omega \setminus Z`, and the maps $`u_{\varphi n} \circ \chi_{\varphi n}`
+  converge to $`v` on $`\Omega \setminus Z`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n} \circ \chi_{\varphi n}`
+  converge to the derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on
+  the open set of points of $`\Omega \setminus Z` at which $`v` lies in the source of the chart at
+  $`\alpha`;
+* $`v` solves on $`\Omega \setminus Z` the Floer equation of the datum with every neck at {lean}`c`,
+  for the structure of the family with every neck at {lean}`c`; on {lean}`D` this datum is the
+  continuation datum $`C_q(\sigma - c, t) dt` from $`G_q` to $`H_q`.
 
 The neck positions need not be bounded. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_off_finset_pantsContinuation
@@ -441,31 +457,35 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_off_finset_p
       hbd hv hconv hpt
   exact ⟨φ, hφ, Z, hZ, hcard, hconc, hbd, v, hvC1, hconv, hpt, hdconv, fun y _ hy ↦ hvfl y hy⟩
 
-/-- **The limits at the long-neck end of the continuation family in a closed manifold are Floer
-solutions.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_longNeck`,
-with a compact window `D₀` of the truncation `S_T` of the pair of pants and, for a position `c` of
-the necks, compact windows `D_q` of points whose signed longitudinal coordinate on the end `q` is at
-least `2`, there is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions of
-the continuation family for neck positions `Lₖ` with `T ≤ Lₖ q` and `c ≤ Lₖ q` on every end, as in
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation`, with
-topological energy at most `A`. Let `Ω ⊆ D₀` and `Ω'_q ⊆ D_q` be open. Then along a single
-subsequence `φ`:
+/-- *The limits at the long-neck end of the continuation family in a closed manifold are Floer
+solutions.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_longNeck`,
+with a compact window {lean}`D₀` of the truncation $`S_T` of the pair of pants and, for a position
+{lean}`c` of the necks, compact windows $`D_q` of points whose signed longitudinal coordinate on the
+end $`q` is at least $`2`, there is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be smooth solutions of the continuation family for neck positions $`L_k` with $`T \le L_k q`
+and $`c \le L_k q` on every end, as in
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_pantsContinuation_truncation`,
+with topological energy at most $`A`. Let $`\Omega \subseteq D_0` and $`\Omega'_q \subseteq D_q` be
+open. Then along a single subsequence $`\varphi`:
 
-* the maps `u_{φ n}` converge in `C¹` on `Ω` off a finite set `Z` to a map `v`, which solves there
-  the Floer equation of the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation G` of
-  the inner Hamiltonians, for the pair-of-pants structure of `J₁`;
-* for each end `q`, the translated maps `u_{φ n} ∘ χ_{q, φ n}`, for the translations
-  `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Lₖ q - c)`, converge in `C¹` on
-  `Ω'_q` off a finite set `Z'_q` to a map `v'_q`, which solves there the Floer equation of the datum
-  with every neck at `c`, for the structure of the family with every neck at `c`.
+* the maps $`u_{\varphi n}` converge in $`C^1` on $`\Omega` off a finite set $`Z` to a map $`v`,
+  which solves there the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
+  structure of {lean}`J₁`;
+* for each end $`q`, the translated maps $`u_{\varphi n} \circ \chi_{q, \varphi n}`, for the
+  translations $`\chi_{q,k}` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` of $`q` by
+  $`L_k(q) - c`, converge in $`C^1` on $`\Omega'_q` off a finite set $`Z'_q` to a map $`v'_q`, which
+  solves there the Floer equation of the datum with every neck at {lean}`c`, for the structure of
+  the family with every neck at {lean}`c`.
 
-Here `#Z * δ` and every `#Z'_q * δ` are at most `A + ∑ q, (B_q + Δ_q)`, every disc about a
-bubbling point of a piece eventually carries energy at least `δ` for the limit data of that piece,
-the limits are `C¹` off the bubbling points, and convergence in `C¹` means: locally uniformly
-after applying `e`, pointwise in `M`, and with the derivatives of the coordinate expressions in
-the chart at every `α ∈ M` converging locally uniformly where the limit lies in the source of the
-chart. As every `Lₖ q → ∞` the surface breaks into the pair of pants with the inner data and a
+Here $`\#Z \cdot \delta` and every $`\#Z'_q \cdot \delta` are at most
+$`A + \sum_q (B_q + \Delta_q)`, every disc about a bubbling point of a piece eventually carries
+energy at least $`\delta` for the limit data of that piece, the limits are $`C^1` off the bubbling
+points, and convergence in $`C^1` means: locally uniformly after applying {lean}`e`, pointwise in
+{lean}`M`, and with the derivatives of the coordinate expressions in the chart at every
+$`\alpha \in M` converging locally uniformly where the limit lies in the source of the chart. As
+every $`L_k q \to \infty` the surface breaks into the pair of pants with the inner data and a
 continuation cylinder on each end, and the limits are Floer solutions on each piece off finitely
 many bubbling points; the parts of the ends between the truncation and the translated windows are
 not covered. -/

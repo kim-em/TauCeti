@@ -8,64 +8,71 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.CompactCore.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point of pairs of pants with core perturbations
 
 Transversality for the pair-of-pants product perturbs the canonical datum
-`K = TauCeti.Floer.pairOfPantsPerturbation H` on `S = ℂ ∖ {0, 1}` by Hamiltonian one-forms
-`δ_p = δ_{s,p} ds + δ_{t,p} dt`, depending on a parameter `p` of a finite-dimensional space `P`,
-supported in a compact set of the interior of the core, with structures `J_p`. The counts of the
-product are counts of solutions of `(du - X_{K + δ_p})^{0,1} = 0` for a regular parameter `p`. In a
-closed manifold `M`, a sequence of smooth solutions `uₖ` for parameters `pₖ` in a compact window
-`A`, of bounded topological energy, has a subsequence whose parameters converge to some `p₀ ∈ A`,
-converging in `C¹` off a finite set `Z ⊆ S` of bubbling points to a solution `v` for the limit
-parameter, and every `z ∈ Z` carries a mass `m z ≥ δ`, the energy lost there (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`).
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` on $`S = \mathbb{C} \setminus \{0, 1\}`
+by Hamiltonian one-forms $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt`, depending on a parameter
+$`p` of a finite-dimensional space $`P`, supported in a compact set of the interior of the core,
+with structures $`J_p`. The counts of the product are counts of solutions of
+$`(du - X_{K + \delta_p})^{0,1} = 0` for a regular parameter $`p`. In a closed manifold $`M`, a
+sequence of smooth solutions $`u_k` for parameters $`p_k` in a compact window $`A`, of bounded
+topological energy, has a subsequence whose parameters converge to some $`p_0 \in A`, converging in
+$`C^1` off a finite set $`Z \subseteq S` of bubbling points to a solution $`v` for the limit
+parameter, and every $`z \in Z` carries a mass $`m z \ge \delta`, the energy lost there (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`).
 
 This file proves that every bubbling point carries a bubble, whose area is at most the energy lost
-there (`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfPantsPerturbation_add`,
-in the same namespace): along a further subsequence, the solutions rescaled at points `cₙ → z` by
-factors `εₙ → 0` converge to a smooth plane `w : ℝ × ℝ → M`, holomorphic for the structure
-`J_{p₀}(z, ·)` frozen at the limit parameter and the bubbling point, whose area `∫ ω(∂ₛw, ∂ₜw)`
-lies between a quantum `κ(p₀, z) > 0`, fixed with the data before the sequence, and the mass `m z`.
-A bubbling point may lie in the support of the core perturbations, where the equation is not the
-Floer equation of `K`; the bubble is still holomorphic for the frozen structure alone, since the
-rescaling makes the Hamiltonian term vanish in the limit.
+there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfPantsPerturbation_add)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfPantsPerturbation_add`,
+in the same namespace): along a further subsequence, the solutions rescaled at points $`c_n \to z`
+by factors $`\varepsilon_n \to 0` converge to a smooth plane
+$`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for the structure $`J_{p_0}(z, \cdot)` frozen
+at the limit parameter and the bubbling point, whose area $`\int \omega(\partial_s w, \partial_t w)`
+lies between a quantum $`\kappa(p_0, z) > 0`, fixed with the data before the sequence, and the mass
+$`m(z)`. A bubbling point may lie in the support of the core perturbations, where the equation is
+not the Floer equation of $`K`; the bubble is still holomorphic for the frozen structure alone,
+since the rescaling makes the Hamiltonian term vanish in the limit.
 
-The rescaling at `z` reads the data on a neighbourhood of `(p₀, z)`, which contains parameters
-outside `A`. So the structures are assumed tamed by `ω` on the open set `W` of data, over `S`, and
-uniformly tame over its compact subsets, rather than only for parameters in `A`. The Hamiltonian
-vector fields of `K + δ_p` are bounded over every compact set of pairs `(p, z)` with `z ∈ S`
-(`exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_add_le`),
+The rescaling at $`z` reads the data on a neighbourhood of $`(p_0, z)`, which contains parameters
+outside $`A`. So the structures are assumed tamed by $`\omega` on the open set $`W` of data, over
+$`S`, and uniformly tame over its compact subsets, rather than only for parameters in $`A`. The
+Hamiltonian vector fields of $`K + \delta_p` are bounded over every compact set of pairs $`(p, z)`
+with $`z \in S`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_add_le)}`exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_add_le`),
 so no bound on them is assumed. The quanta, the bubbles and the upper bound by the mass come from
 the bubbles at the bubbling points of a family on an open domain, applied to the data on
-`W ∩ (P × S)`
-(`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`).
+$`W \cap (P \times S)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`).
 
 For an abstract family cylindrical on the ends, the same conclusion is
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_cylindrical`, which
-takes a bound on the Floer energy, the integrability of the energy densities and bounds on the
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Bubble")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_cylindrical`,
+which takes a bound on the Floer energy, the integrability of the energy densities and bounds on the
 Hamiltonian vector fields as hypotheses. Here these come from the family: the solutions are only
 assumed to have bounded topological energy, the energy of a pair of pants read off its asymptotic
-orbits, and the Floer energy is at most that bound plus `B₀ + B₁ + B_∞ + c`, with `c ≥ 0`
-controlling the curvature of the core perturbations.
+orbits, and the Floer energy is at most that bound plus $`B_0 + B_1 + B_{\infty} + c`, with
+$`c \ge 0` controlling the curvature of the core perturbations.
 
-The bubbles are planes. When `ω` is closed, each of them extends, by the removal of its singularity
-at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure,
-whose class in `π₂(M)` has symplectic area between the quantum `κ(p₀, z)` and the mass `m z` lost at
-its bubbling point
-(`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_pairOfPantsPerturbation_add`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). The iteration to sphere trees and the breaking
-of Floer cylinders off the three ends are not treated here.
+The bubbles are planes. When $`\omega` is closed, each of them extends, by the removal of its
+singularity at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen
+structure, whose class in $`\pi_2(M)` has symplectic area between the quantum $`\kappa(p_0, z)` and
+the mass $`m(z)` lost at its bubbling point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_pairOfPantsPerturbation_add)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_pairOfPantsPerturbation_add`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The iteration to sphere trees and
+the breaking of Floer cylinders off the three ends are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
 -/
 
@@ -85,44 +92,50 @@ variable {E G M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] {ω : SmoothTwoForm I M}
   {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ} {e : M → F}
 
-/-- **Gromov–Floer compactness for pairs of pants with core perturbations in a closed manifold,
-with a bubble at every bubbling point.** Let `ω` be a nondegenerate two-form on a closed manifold
-`M`, let `K` be the pair-of-pants perturbation of period-one `C³` Hamiltonians `H_q` with
-`|H_q| ≤ B_q`, and let `δ_p = δ_{s,p} ds + δ_{t,p} dt` be a jointly `C³` family of perturbations,
-for parameters `p` of a finite-dimensional space `P`, supported for `p` in a compact window `A` in a
-common compact set `D` of the core: `D` lies in an open set `U` on which the signed longitudinal
-coordinate of every end is at most `1`. Let `J_p(z, x)` be structures on the tangent spaces of `M`,
-which read in the chart at every point of `M` are `C²` jointly in `(p, z, y)` on
-`W × (chart target)` for an open `W ⊇ A × S`, where `S = ℂ ∖ {0, 1}` (in real coordinates), and
-which beyond `T₀` are structures `J_q(t, x)` independent of `p` in the end coordinates of each end
-`q`. Let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding.
-Let moreover the structures `J_p(z, ·)` be tamed by `ω` for `(p, z) ∈ W` with `z ∈ S`, uniformly
-tame with respect to `e` over every compact subset of `W` lying over `S`, and let every frozen
-structure `J_p(z, ·)`, `p ∈ A`, `z ∈ S`, be a smooth almost complex structure. There are a constant
-`c ≥ 0`, a threshold `δ > 0` and quanta `κ(p, z) > 0` for `p ∈ A`, `z ∈ S` with the following
-property. Let `uₖ` be smooth maps from `S` to `M` solving `(du - X_{K + δ_{pₖ}})^{0,1} = 0` for the
-structures `J_{pₖ}(z, u)`, with `pₖ ∈ A`, whose end loops `uₖ(φ_q(±R + i t))` converge pointwise to
-loops `xₖ q` as `R → ∞`, whose symplectic area densities are integrable over `S`, and whose
-topological energy `∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `E`. Then there are a
-subsequence `φ`, a limit `p₀ ∈ A` of the parameters `p_{φ n}`, a finite set `Z ⊆ S`, a map `v` and
-masses `m` such that, along `φ`, the conclusions of the energy theorem
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`
+/-- *Gromov–Floer compactness for pairs of pants with core perturbations in a closed manifold, with
+a bubble at every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let $`K` be the pair-of-pants perturbation of period-one $`C^3` Hamiltonians $`H_q` with
+$`|H_q| \le B_q`, and let $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` be a jointly $`C^3` family
+of perturbations, for parameters $`p` of a finite-dimensional space {lean}`P`, supported for $`p` in
+a compact window {lean}`A` in a common compact set {lean}`D` of the core: {lean}`D` lies in an open
+set {lean}`U` on which the signed longitudinal coordinate of every end is at most $`1`. Let
+$`J_p(z, x)` be structures on the tangent spaces of {lean}`M`, which read in the chart at every
+point of {lean}`M` are $`C^2` jointly in $`(p, z, y)` on $`W \times (\text{chart target})` for an
+open $`W \supseteq A \times S`, where $`S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates),
+and which beyond {lean}`T₀` are structures $`J_q(t, x)` independent of $`p` in the end coordinates
+of each end $`q`. Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the
+Whitney embedding. Let moreover the structures $`J_p(z, \cdot)` be tamed by {lean}`ω` for
+$`(p, z) \in W` with $`z \in S`, uniformly tame with respect to {lean}`e` over every compact subset
+of {lean}`W` lying over $`S`, and let every frozen structure $`J_p(z, \cdot)`, $`p \in A`,
+$`z \in S`, be a smooth almost complex structure. There are a constant $`c \ge 0`, a threshold
+$`\delta > 0` and quanta $`\kappa(p, z) > 0` for $`p \in A`, $`z \in S` with the following property.
+Let $`u_k` be smooth maps from $`S` to {lean}`M` solving $`(du - X_{K + \delta_{p_k}})^{0,1} = 0`
+for the structures $`J_{p_k}(z, u)`, with $`p_k \in A`, whose end loops
+$`u_k(\varphi_q(\pm R + i t))` converge pointwise to loops $`x_k q` as $`R \to \infty`, whose
+symplectic area densities are integrable over $`S`, and whose topological energy
+$`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q)(t))\, dt` is at most {lean}`E`. Then there
+are a subsequence $`\varphi`, a limit $`p_0 \in A` of the parameters $`p_{\varphi n}`, a finite set
+$`Z \subseteq S`, a map $`v` and masses $`m` such that, along $`\varphi`, the conclusions of the
+energy theorem
+{name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`
 hold:
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* `v` is `C¹` on `S \ Z`, and the solutions converge to `v` on `S \ Z`, locally uniformly after
-  applying `e`, pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation `(dv - X_{K + δ_{p₀}})^{0,1} = 0` on `S \ Z` for `J_{p₀}(z, v)`,
-  with integrable energy density there;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`, the limit of the energies of small discs about `z`
-  minus the energy of `v` on the punctured disc, and the energy of `v` over `S \ Z` and the masses
-  together are at most `E + B₀ + B₁ + B_∞ + c`;
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* $`v` is $`C^1` on $`S \setminus Z`, and the solutions converge to $`v` on $`S \setminus Z`,
+  locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart
+  of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_{K + \delta_{p_0}})^{0,1} = 0` on $`S \setminus Z` for
+  $`J_{p_0}(z, v)`, with integrable energy density there;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`, the limit of the energies of small discs
+  about $`z` minus the energy of $`v` on the punctured disc, and the energy of $`v` over
+  $`S \setminus Z` and the masses together are at most $`E + B_0 + B_1 + B_{\infty} + c`;
 
-and moreover every point `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres
-`cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the frozen
-structure `J_{p₀}(z, ·)`, such that the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w`
-locally uniformly through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ(p₀, z)` and
-the mass `m z` lost at `z`. -/
+and moreover every point $`z \in Z` carries a bubble: there are a further subsequence $`\psi`,
+centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane
+$`w`, holomorphic for the frozen structure $`J_{p_0}(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+$`\kappa(p_0, z)` and the mass $`m(z)` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -268,16 +281,17 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfP
     hmE, fun z hz ↦ hbub (fun n ↦ hpA (φ n)) hp₀ hpφ (hZ hz) Z.finite_toSet hδ (fun n ↦ hu (φ n))
       (fun n ↦ hfl (φ n)) (fun n ↦ hint (φ n)) (hconc z hz) hint_v (hm z hz)⟩
 
-/-- **Gromov–Floer compactness for the pair of pants with compactly supported core perturbations in
-a closed manifold, with a pseudoholomorphic sphere at every bubbling point.** Under the hypotheses
-of `exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfPantsPerturbation_add`, and
-if moreover `ω` is closed, the conclusions of that theorem hold, and every bubbling point `z ∈ Z`
-carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for a smooth almost complex
-structure `J₀` equal to the frozen structure `J_{p₀}(z, ·)`, to which the solutions rescaled at
-points `c'ₙ → z` by factors `εₙ → 0` converge locally uniformly through `e` on the plane, read in
-the real coordinates `y = (Re ζ, Im ζ)`; the symplectic area `ω(B)` of its class
-`B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum `κ(p₀, z)` and the mass `m z` lost at `z`. In
-particular `B` has positive area. -/
+/-- *Gromov–Floer compactness for the pair of pants with compactly supported core perturbations in a
+closed manifold, with a pseudoholomorphic sphere at every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pairOfPantsPerturbation_add`,
+and if moreover {lean}`ω` is closed, the conclusions of that theorem hold, and every bubbling point
+$`z \in Z` carries a smooth map $`b` of the Riemann sphere, pseudoholomorphic for a smooth almost
+complex structure $`J_0` equal to the frozen structure $`J_{p_0}(z, \cdot)`, to which the solutions
+rescaled at points $`c'_n \to z` by factors $`\varepsilon_n \to 0` converge locally uniformly
+through {lean}`e` on the plane, read in the real coordinates
+$`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the symplectic area $`\omega(B)` of its
+class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa(p_0, z)` and the
+mass $`m(z)` lost at $`z`. In particular {lean}`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_pairOfPantsPerturbation_add
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

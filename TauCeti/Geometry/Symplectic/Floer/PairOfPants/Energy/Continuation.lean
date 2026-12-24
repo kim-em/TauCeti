@@ -13,150 +13,172 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of pairs of pants with continuation necks
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by the one-parameter
 families of pairs of pants with continuation necks on their ends: the perturbation
-`K = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` on `S = ℂ ∖ {0, 1}` interpolates,
-on each end `q`, from the inner Hamiltonian `G_q` to the outer Hamiltonian `H_q` across a neck at
-the signed longitudinal coordinate `L_q`. As the neck positions move, the counts of rigid members
-of such a family form the kernel of a chain homotopy between the two compositions of continuation
-maps with pair-of-pants products, and that kernel has to satisfy a potential bound uniform in the
-neck positions. This file does not construct the moduli spaces or their counts. It proves the
-energy identity of the family and the action bound for individual Floer solutions, uniformly in the
-neck positions, from which such a potential bound follows, first for a symplectic vector space
-target `(V, ω)` and then for a manifold target.
+{forward_lean}`K = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` on
+$`S = \mathbb{C} \setminus \{0, 1\}` interpolates, on each end $`q`, from the inner Hamiltonian
+$`G_q` to the outer Hamiltonian $`H_q` across a neck at the signed longitudinal coordinate $`L_q`.
+As the neck positions move, the counts of rigid members of such a family form the kernel of a chain
+homotopy between the two compositions of continuation maps with pair-of-pants products, and that
+kernel has to satisfy a potential bound uniform in the neck positions. This file does not construct
+the moduli spaces or their counts. It proves the energy identity of the family and the action bound
+for individual Floer solutions, uniformly in the neck positions, from which such a potential bound
+follows, first for a symplectic vector space target $`(V, \omega)` and then for a manifold target.
 
-Far out on each end, where the signed coordinate `±s` is at least `2` and at least `L_q + 1`, the
-datum is `H_q(t) dt`, the pair-of-pants perturbation of the outer Hamiltonians `H`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_le`). So the two
-data agree outside a compact part of `S`, and its curvature vanishes there
-(`SymplecticForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_eq_zero_of_lt`). By the
-pointwise energy identity, the energy plus the integrated curvature over a compact region does not
-change when the datum is changed inside it
-(`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`).
+Far out on each end, where the signed coordinate $`\pm s` is at least $`2` and at least $`L_q + 1`,
+the datum is $`H_q(t) dt`, the pair-of-pants perturbation of the outer Hamiltonians $`H`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_le`). So the
+two data agree outside a compact part of $`S`, and its curvature vanishes there
+({forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_eq_zero_of_lt)}`SymplecticForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_eq_zero_of_lt`).
+By the pointwise energy identity, the energy plus the integrated curvature over a compact region
+does not change when the datum is changed inside it
+({name}`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`).
 Comparing with the energy identity of the pair of pants in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action` therefore gives, for a map `u` which is `C²`
-on `S` and every `R ≥ 2` with `R ≥ L_q + 1` for all `q`,
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action` therefore gives, for a map $`u` which
+is $`C^2` on $`S` and every $`R \ge 2` with $`R \ge L_q + 1` for all $`q`,
 
-`∫_{S_R} E = A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) - A_{H_∞}(ℓ_∞) - ∫_S R_K(u)`
+$`\int_{S_R} E = A_{H_0}(\mathcal{l}_0) + A_{H_1}(\mathcal{l}_1) - A_{H_{\infty}}(\mathcal{l}_{\infty}) - \int_S R_K(u)`
 
-(`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum`),
-where `ℓ_q(t) = u(φ_q(±R + i t))` are the loops on the boundary circles of the truncation `S_R` and
-`A_H` is the Hamiltonian action. The curvature bound of the family,
-`|∫ R_K(u)| ≤ ∑ q, (B_q + D_q)` for `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`, does not depend on
-the neck positions. For a solution of the Floer equation with tamed almost complex structures the
-energy is nonnegative, which gives the action bound
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum)}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum`),
+where $`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` are the loops on the boundary circles of the
+truncation $`S_R` and $`A_H` is the Hamiltonian action. The curvature bound of the family,
+$`\left|\int R_K(u)\right| \le \sum_q (B_q + D_q)` for $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le D_q`, does not depend on the neck positions. For a solution of the Floer equation
+with tamed almost complex structures the energy is nonnegative, which gives the action bound
 
-`A_{H_∞}(ℓ_∞) ≤ A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) + ∑ q, (B_q + D_q)`
+$`A_{H_{\infty}}(\mathcal{l}_{\infty}) \le A_{H_0}(\mathcal{l}_0) + A_{H_1}(\mathcal{l}_1) + \sum_q (B_q + D_q)`
 
 on every such truncation
-(`SymplecticForm.hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation`) and, in
-the limit, `a_∞ ≤ a_0 + a_1 + ∑ q, (B_q + D_q)` for the limiting actions of the ends
-(`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation`).
-The constant is the same for all neck positions `L`, although the necks become arbitrarily long.
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation)}`SymplecticForm.hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation`)
+and, in the limit, $`a_{\infty} \le a_0 + a_1 + \sum_q (B_q + D_q)` for the limiting actions of the
+ends
+({forward (full := TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation)}`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation`).
+The constant is the same for all neck positions $`L`, although the necks become arbitrarily long.
 
-Beyond the single height `2 + ∑ q, |L_q|` the datum is `H_q(t) dt` on every end, so the energy
-identity of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity` also applies to it on
-the whole of `S`. For a solution `u` of the Floer equation with tame almost complex structures
-whose end loops have actions converging to `a_q`, the energy is
-`E(u) = a_0 + a_1 - a_∞ - ∫_S R_K(u)`
-(`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`), and
-`E(u) ≤ a_0 + a_1 - a_∞ + ∑ q, (B_q + D_q)`
-(`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`), whatever
-the neck positions.
+Beyond the single height $`2 + \sum_q |L_q|` the datum is $`H_q(t) dt` on every end, so the energy
+identity of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity` also applies to
+it on the whole of $`S`. For a solution $`u` of the Floer equation with tame almost complex
+structures whose end loops have actions converging to $`a_q`, the energy is
+$`E(u) = a_0 + a_1 - a_{\infty} - \int_S R_K(u)`
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`),
+and $`E(u) \le a_0 + a_1 - a_{\infty} + \sum_q (B_q + D_q)`
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le)}`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`),
+whatever the neck positions.
 
-The same comparison works for a finite-dimensional manifold `M` with a nondegenerate two-form `ω`,
-such as a closed symplectic manifold, and a map `u` which is only `C¹` on `S`. Without caps for the
-boundary loops the area `∫ u^*ω` is not a difference of actions, so the identity keeps it, as the
-manifold energy identity of the pair of pants
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`)
-does: for `R ≥ 2` with `R ≥ L_q + 1` for all `q`,
+The same comparison works for a finite-dimensional manifold $`M` with a nondegenerate two-form
+$`\omega`, such as a closed symplectic manifold, and a map $`u` which is only $`C^1` on $`S`.
+Without caps for the boundary loops the area $`\int u^*\omega` is not a difference of actions, so
+the identity keeps it, as the manifold energy identity of the pair of pants
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`)
+does: for $`R \ge 2` with $`R \ge L_q + 1` for all $`q`,
 
-`∫_{S_R} E = ∫_{S_R} u^*ω + ∑ q, ±∫₀¹ H_q(t, ℓ_q(t)) dt - ∫_S R_K(u)`
+$`\int_{S_R} E = \int_{S_R} u^*\omega + \sum_q \pm\int_0^1 H_q(t, \mathcal{l}_q(t))\, dt - \int_S R_K(u)`
 
-(`IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation`, in
-the namespace `SmoothTwoForm`). The integrability of the energy density, which the comparison
-needs, follows from that of the curvature
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation)}`IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation`,
+in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`). The integrability of the
+energy density, which the comparison needs, follows from that of the curvature
+({name (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation`).
 For a solution of the Floer equation with tamed almost complex structures the right-hand side
-without the curvature term is at least `-∑ q, (B_q + D_q)`, on every such truncation and, letting
-`R → ∞`, for the asymptotic loops `x_q` of the ends
-(`IsNondegenerate.neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation`, in the
-namespace `SmoothTwoForm`). For such a solution the energy density is nonnegative, so it is
-integrable over `S` as soon as the end loops converge and the area density is integrable
-(`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation`, in the
-namespace `SmoothTwoForm`): these bounds assume no finiteness of the energy. So a solution whose
-topological energy is at most `A` has energy at most `A + ∑ q, (B_q + D_q)` over every part of `S`
-(`IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, in the
-namespace `SmoothTwoForm`), the energy bound that compactness of the family consumes.
+without the curvature term is at least $`-\sum_q (B_q + D_q)`, on every such truncation and, letting
+$`R \to \infty`, for the asymptotic loops $`x_q` of the ends
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation)}`IsNondegenerate.neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation`,
+in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`). For such a solution the
+energy density is nonnegative, so it is integrable over $`S` as soon as the end loops converge and
+the area density is integrable
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation`,
+in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`): these bounds assume no
+finiteness of the energy. So a solution whose topological energy is at most $`A` has energy at most
+$`A + \sum_q (B_q + D_q)` over every part of $`S`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`,
+in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`), the energy bound that
+compactness of the family consumes.
 
-Since the datum is `H_q(t) dt` beyond a single height on every end, the energy identity for data
+Since the datum is $`H_q(t) dt` beyond a single height on every end, the energy identity for data
 cylindrical on the ends
-(`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`) also
-gives the energy of a Floer solution as an extended integral, assuming only that the area density
-is integrable and that the integrals `∫₀¹ H_q(t, u(φ_q(s, t))) dt` of the outer Hamiltonians
-along the end loops tend to limits `h_q`: then `E(u) = ∫ u^*ω + h_0 + h_1 - h_∞ - ∫_S R_K(u)` and
-`E(u) ≤ ∫ u^*ω + h_0 + h_1 - h_∞ + ∑ q, (B_q + D_q)`, whatever the neck positions
-(`IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq` and
-`IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, in the
-namespace `SmoothTwoForm`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`)
+also gives the energy of a Floer solution as an extended integral, assuming only that the area
+density is integrable and that the integrals $`\int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt` of the
+outer Hamiltonians along the end loops tend to limits $`h_q`: then
+$`E(u) = \int u^*\omega + h_0 + h_1 - h_{\infty} - \int_S R_K(u)` and
+$`E(u) \le \int u^*\omega + h_0 + h_1 - h_{\infty} + \sum_q (B_q + D_q)`, whatever the neck
+positions
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq)}`IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le)}`IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`,
+in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`).
 
 The capped energy identity for data cylindrical on the ends
-(`integral_floerEnergyDensity_eq_asymptoticCappedAction_of_eq_smul_endAngularForm` in
-`TauCeti.SmoothTwoForm.IsNondegenerate`) writes the energy through the asymptotic capped
-actions `A_{H_q}(x_q, D_q ⋆ u)` of the outer Hamiltonians, capping the output by the disc glued
-from the input caps `D₀` and `D₁` along `u`. With the same curvature bound, for a Floer solution
-with tamed almost complex structures
-`A_{H_0}(x_0, D₀ ⋆ u) + A_{H_1}(x_1, D₁ ⋆ u) - A_{H_∞}(x_∞, (D₀ ⋆ u ⋆ D₁) ⋆ u)` is at least
-`-∑ q, (B_q + D_q)` and the energy is at most this combination plus `∑ q, (B_q + D_q)`, whatever
-the neck positions
-(`neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation` and
-`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add`,
-in the namespace `SmoothTwoForm.IsNondegenerate`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_asymptoticCappedAction_of_eq_smul_endAngularForm)}`integral_floerEnergyDensity_eq_asymptoticCappedAction_of_eq_smul_endAngularForm`
+in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) writes the energy through the asymptotic capped
+actions $`A_{H_q}(x_q, D_q \star u)` of the outer Hamiltonians, capping the output by the disc glued
+from the input caps $`D_0` and $`D_1` along $`u`. With the same curvature bound, for a Floer
+solution with tamed almost complex structures
+$`A_{H_0}(x_0, D_0 \star u) + A_{H_1}(x_1, D_1 \star u) - A_{H_{\infty}}(x_{\infty}, (D_0 \star u \star D_1) \star u)`
+is at least $`-\sum_q (B_q + D_q)` and the energy is at most this combination plus
+$`\sum_q (B_q + D_q)`, whatever the neck positions
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation)}`neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add)}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add`,
+in the namespace
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`SmoothTwoForm.IsNondegenerate`).
 
 ## Main results
 
-* `integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum`,
-  `hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation` and
-  `le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation`, in the
-  namespace `SymplecticForm`: the energy identity in terms of actions and the action bounds, for a
-  symplectic vector space target.
-* `lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq` and
-  `lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, in the namespace
-  `SymplecticForm`: the energy identity and the energy bound on the whole of `S` for a Floer
-  solution, for a symplectic vector space target.
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum)}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation)}`hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation`
+  and
+  {forward (full := TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation)}`le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation`,
+  in the namespace {forward_lean (ns := TauCeti.SmoothTwoForm.IsNondegenerate)}`SymplecticForm`: the
+  energy identity in terms of actions and the action bounds, for a symplectic vector space target.
+* {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq)}`lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`
+  and
+  {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le)}`lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`,
+  in the namespace {forward_lean (ns := TauCeti.SmoothTwoForm.IsNondegenerate)}`SymplecticForm`: the
+  energy identity and the energy bound on the whole of $`S` for a Floer solution, for a symplectic
+  vector space target.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
   and its truncated version: the energy identity for a manifold target.
-* `IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le`,
-  in the namespace `SmoothTwoForm`, and its truncated version: the energy differs from its
-  topological part by at most `∑ q, (B_q + D_q)`, for a manifold target.
-* `IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation`, in the
-  namespace `SmoothTwoForm`: a Floer solution with converging end loops and integrable area density
-  has finite energy, for a manifold target, whatever the neck positions.
-* `SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation`
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`, and its truncated version:
+  the energy differs from its topological part by at most $`\sum_q (B_q + D_q)`, for a manifold
+  target.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`: a Floer solution with
+  converging end loops and integrable area density has finite energy, for a manifold target,
+  whatever the neck positions.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation)}`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation`
   and its truncated version: the lower bound on the topological energy of a Floer solution, for a
   manifold target, uniform in the neck positions.
-* `IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, in the
-  namespace `SmoothTwoForm`: the energy over every part of `S` of a Floer solution of bounded
-  topological energy, for a manifold target, uniform in the neck positions.
-* `IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq` and
-  `IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`, in the
-  namespace `SmoothTwoForm`: the energy identity and the energy bound of a Floer solution, for a
-  manifold target, in terms of the limits of the end integrals.
-* `neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation` and
-  `integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add`,
-  in the namespace `SmoothTwoForm.IsNondegenerate`: the action bound and the energy cutoff of a
-  Floer solution at its capped asymptotic orbits, for a manifold target, uniform in the neck
-  positions.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`: the energy over every part
+  of $`S` of a Floer solution of bounded topological energy, for a manifold target, uniform in the
+  neck positions.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq)}`IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le)}`IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`: the energy identity and
+  the energy bound of a Floer solution, for a manifold target, in terms of the limits of the end
+  integrals.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation)}`neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add)}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add`,
+  in the namespace
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`SmoothTwoForm.IsNondegenerate`: the action
+  bound and the energy cutoff of a Floer solution at its capped asymptotic orbits, for a manifold
+  target, uniform in the neck positions.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps and their energy identity.
 -/
 
@@ -170,7 +192,7 @@ namespace TauCeti.Floer
 
 variable {X : Type*} {G H : Puncture → ℝ → X → ℝ} {L : Puncture → ℝ}
 
-/-- Near a point of `S` beyond the neck and the collar of some end, the components of the
+/-- Near a point of $`S` beyond the neck and the collar of some end, the components of the
 perturbation with continuation necks agree with those of the pair-of-pants perturbation of the
 outer Hamiltonians. -/
 private theorem pairOfPantsContinuationPerturbation_eventuallyEq {z : ℝ × ℝ}
@@ -184,8 +206,8 @@ private theorem pairOfPantsContinuationPerturbation_eventuallyEq {z : ℝ × ℝ
   rw [fst_positiveEndCoord] at hw₂ hwL
   rw [pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_le hw₂.le hwL.le]
 
-/-- On `S` outside a truncation `S_R` with `R ≥ 2` and `R ≥ L_q + 1` for all `q`, the perturbation
-with continuation necks is the pair-of-pants perturbation of the outer Hamiltonians. -/
+/-- On $`S` outside a truncation $`S_R` with $`R \ge 2` and $`R \ge L_q + 1` for all $`q`, the
+perturbation with continuation necks is the pair-of-pants perturbation of the outer Hamiltonians. -/
 private theorem eqOn_pairOfPantsContinuationPerturbation {R : ℝ} (hR : 2 ≤ R)
     (hRL : ∀ q, L q + 1 ≤ R) (v : ℂ) :
     EqOn
@@ -209,10 +231,10 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E F} [TopologicalSpace M] [ChartedSpace F M] [IsManifold I (⊤ : ℕ∞) M]
   {G H : Puncture → ℝ → M → ℝ} {L : Puncture → ℝ}
 
-/-- **The curvature vanishes beyond the necks, for a manifold target.** At a point of `S` where the
-signed longitudinal coordinate of some end `r` is greater than `2` and greater than `L_r + 1`, the
-perturbation with continuation necks is `H_r(t) dt` in the coordinates of that end, and its
-curvature vanishes. -/
+/-- *The curvature vanishes beyond the necks, for a manifold target.* At a point of $`S` where the
+signed longitudinal coordinate of some end {lean}`r` is greater than $`2` and greater than
+$`L_r + 1`, the perturbation with continuation necks is $`H_r(t) dt` in the coordinates of that end,
+and its curvature vanishes. -/
 theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_eq_zero_of_lt
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {z : ℝ × ℝ}
@@ -238,11 +260,11 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {G H : Puncture → ℝ → V → ℝ}
   {L : Puncture → ℝ}
 
-/-- **The curvature vanishes beyond the necks.** At a point of `S` where the signed longitudinal
-coordinate of some end `r` is greater than `2` and greater than `L_r + 1`, the perturbation with
-continuation necks is `H_r(t) dt` in the coordinates of that end, and its curvature vanishes.
+/-- *The curvature vanishes beyond the necks.* At a point of $`S` where the signed longitudinal
+coordinate of some end {lean}`r` is greater than $`2` and greater than $`L_r + 1`, the perturbation
+with continuation necks is $`H_r(t) dt` in the coordinates of that end, and its curvature vanishes.
 Together with the vanishing of the perturbation on the core, this confines the curvature to a
-compact part of `S`, which grows with the neck positions. -/
+compact part of $`S`, which grows with the neck positions. -/
 theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_eq_zero_of_lt
     [FiniteDimensional ℝ V] (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal)
@@ -258,18 +280,19 @@ theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_eq_zero_of_lt
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The energy identity on a truncated pair of pants with continuation necks, in terms of
-actions.** Let `K` be the pair-of-pants perturbation with continuation necks at the positions
-`L_q` from period-one `C¹` inner Hamiltonians `G_q` to outer Hamiltonians `H_q`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let
-`u` be a map which is `C²` on `S = ℂ ∖ {0, 1}`. For `R ≥ 2` with `R ≥ L_q + 1` for every end `q`,
-the Floer energy of `u` over the truncation `S_R` is the signed sum of the actions, for the outer
-Hamiltonians, of the loops `ℓ_q(t) = u(φ_q(±R + i t))` along its three boundary circles, minus the
-integrated curvature over `S`:
+/-- *The energy identity on a truncated pair of pants with continuation necks, in terms of actions.*
+Let $`K` be the pair-of-pants perturbation with continuation necks at the positions $`L_q` from
+period-one $`C^1` inner Hamiltonians $`G_q` to outer Hamiltonians $`H_q`, with components
+$`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of
+$`\mathbb{C}`, and let {lean}`u` be a map which is $`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}`.
+For $`R \ge 2` with $`R \ge L_q + 1` for every end $`q`, the Floer energy of {lean}`u` over the
+truncation $`S_R` is the signed sum of the actions, for the outer Hamiltonians, of the loops
+$`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` along its three boundary circles, minus the
+integrated curvature over $`S`:
 
-`∫_{S_R} E = ∑ q, ±A_{H_q}(ℓ_q) - ∫_S R_K(u)`,
+$`\int_{S_R} E = \sum_q \pm A_{H_q}(\mathcal{l}_q) - \int_S R_K(u)`,
 
-with the sign `+` on the input ends `0` and `1` and `-` on the output end `∞`. -/
+with the sign $`+` on the input ends $`0` and $`1` and $`-` on the output end $`\infty`. -/
 theorem integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_eq_sum
     (ω : SymplecticForm V) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -332,11 +355,12 @@ theorem integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncati
   rw [← thricePuncturedSphereReal, hRp] at hP
   linarith
 
-/-- **The energy and the actions on a truncated pair of pants with continuation necks.** If
-`|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`, then for every `R ≥ 2` with `R ≥ L_q + 1` for all
-`q`, the Floer energy of `u` over the truncation `S_R` differs from the signed sum
-`A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) - A_{H_∞}(ℓ_∞)` of the actions of its boundary loops by at most
-`∑ q, (B_q + D_q)`, uniformly in `R` and in the neck positions. -/
+/-- *The energy and the actions on a truncated pair of pants with continuation necks.* If
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`, then for every $`R \ge 2` with $`R \ge L_q + 1`
+for all $`q`, the Floer energy of {lean}`u` over the truncation $`S_R` differs from the signed sum
+$`A_{H_0}(\mathcal{l}_0) + A_{H_1}(\mathcal{l}_1) - A_{H_{\infty}}(\mathcal{l}_{\infty})` of the
+actions of its boundary loops by at most $`\sum_q (B_q + D_q)`, uniformly in {lean}`R` and in the
+neck positions. -/
 theorem abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_sub_sum_le
     (ω : SymplecticForm V) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -356,14 +380,15 @@ theorem abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_trun
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le ω hG hH hGs hHs
     hGB hHB hD L u _
 
-/-- **The action bound on a truncated pair of pants with continuation necks.** Let `u` be a map
-which is `C²` on `S = ℂ ∖ {0, 1}` and solves the Floer equation `(du - X_K)^{0,1} = 0` on the
-truncation `S_R` for almost complex structures `J(z)` tamed by `ω`, where `K` is the pair-of-pants
-perturbation with continuation necks at the positions `L_q` from period-one `C¹` Hamiltonians `G_q`
-to `H_q`, with `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`. If `R ≥ 2` and `R ≥ L_q + 1` for all
-`q`, then the loops `ℓ_q(t) = u(φ_q(±R + i t))` on the boundary of `S_R` satisfy
+/-- *The action bound on a truncated pair of pants with continuation necks.* Let {lean}`u` be a map
+which is $`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}` and solves the Floer equation
+$`(du - X_K)^{0,1} = 0` on the truncation $`S_R` for almost complex structures $`J(z)` tamed by
+{lean}`ω`, where $`K` is the pair-of-pants perturbation with continuation necks at the positions
+$`L_q` from period-one $`C^1` Hamiltonians $`G_q` to $`H_q`, with $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le D_q`. If $`R \ge 2` and $`R \ge L_q + 1` for all $`q`, then the loops
+$`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` on the boundary of $`S_R` satisfy
 
-`A_{H_∞}(ℓ_∞) ≤ A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) + ∑ q, (B_q + D_q)`.
+$`A_{H_{\infty}}(\mathcal{l}_{\infty}) \le A_{H_0}(\mathcal{l}_0) + A_{H_1}(\mathcal{l}_1) + \sum_q (B_q + D_q)`.
 
 The constant does not depend on the neck positions. -/
 theorem hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation
@@ -400,17 +425,17 @@ theorem hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation
   simp only [sum_univ, endSign_zero, endSign_one, endSign_inf, one_mul, neg_one_mul] at hE hC ⊢
   linarith
 
-/-- **The action bound for a pair of pants with continuation necks.** Let `u` be a map which is
-`C²` on `S = ℂ ∖ {0, 1}` and solves the Floer equation on `S` for almost complex structures tamed
-by `ω`, for the pair-of-pants perturbation with continuation necks at the positions `L_q` from
-period-one `C¹` Hamiltonians `G_q` to `H_q`, with `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`.
-If the actions `A_{H_q}` of the loops `ℓ_q(t) = u(φ_q(±R + i t))` converge to `a_q` as `R → ∞`,
-then
+/-- *The action bound for a pair of pants with continuation necks.* Let {lean}`u` be a map which is
+$`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}` and solves the Floer equation on $`S` for almost
+complex structures tamed by {lean}`ω`, for the pair-of-pants perturbation with continuation necks at
+the positions $`L_q` from period-one $`C^1` Hamiltonians $`G_q` to $`H_q`, with
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`. If the actions $`A_{H_q}` of the loops
+$`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` converge to $`a_q` as $`R \to \infty`, then
 
-`a_∞ ≤ a_0 + a_1 + ∑ q, (B_q + D_q)`.
+$`a_{\infty} \le a_0 + a_1 + \sum_q (B_q + D_q)`.
 
-This is the limit `R → ∞` of
-`SymplecticForm.hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation`; the
+This is the limit $`R \to \infty` of
+{name}`SymplecticForm.hamiltonianAction_le_add_add_sum_of_pairOfPantsContinuationPerturbation`; the
 constant does not depend on the neck positions. -/
 theorem le_add_add_sum_of_tendsto_hamiltonianAction_pairOfPantsContinuationPerturbation
     (ω : SymplecticForm V) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
@@ -454,15 +479,16 @@ section WholeEnergy
 
 variable {u : ℝ × ℝ → V}
 
-/-- **The energy identity for the pair of pants with continuation necks.** Let `K` be the
-pair-of-pants perturbation with continuation necks at the positions `L_q` from period-one `C¹`
-inner Hamiltonians `G_q` to outer Hamiltonians `H_q`, and let `u` be a `C²` map from
-`S = ℂ ∖ {0, 1}` to a symplectic vector space which solves the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` for almost complex structures `J(z)` tamed by `ω`, and whose
-curvature term `R_K(u)` is integrable. If on each end `q` the actions `A_{H_q}` of the loops
-`t ↦ u(φ_q(s, t))` tend to `a_q` as `±s → ∞`, then the energy of `u` is
+/-- *The energy identity for the pair of pants with continuation necks.* Let $`K` be the
+pair-of-pants perturbation with continuation necks at the positions $`L_q` from period-one $`C^1`
+inner Hamiltonians $`G_q` to outer Hamiltonians $`H_q`, and let {lean}`u` be a $`C^2` map from
+$`S = \mathbb{C} \setminus \{0, 1\}` to a symplectic vector space which solves the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures $`J(z)` tamed by {lean}`ω`, and whose
+curvature term $`R_K(u)` is integrable. If on each end $`q` the actions $`A_{H_q}` of the loops
+$`t \mapsto u(\varphi_q(s, t))` tend to $`a_q` as $`\pm s \to \infty`, then the energy of {lean}`u`
+is
 
-`E(u) = a_0 + a_1 - a_∞ - ∫ R_K(u)`. -/
+$`E(u) = a_0 + a_1 - a_{\infty} - \int R_K(u)`. -/
 theorem lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq (ω : SymplecticForm V)
     (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -500,10 +526,11 @@ theorem lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq (ω 
     (fun q ↦ (hHs q).continuous) hu
     (fun z hz ↦ ω.floerEnergyDensity_nonneg (hJ z hz) (hfloer z hz)) hR ha
 
-/-- **The energy bound for the pair of pants with continuation necks.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`, without the
-integrability of the curvature, if `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`, then the energy
-of `u` is at most `a_0 + a_1 - a_∞ + ∑ q, (B_q + D_q)`, whatever the neck positions. -/
+/-- *The energy bound for the pair of pants with continuation necks.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`, without
+the integrability of the curvature, if $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`, then the
+energy of {lean}`u` is at most $`a_0 + a_1 - a_{\infty} + \sum_q (B_q + D_q)`, whatever the neck
+positions. -/
 theorem lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le (ω : SymplecticForm V)
     (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -557,19 +584,20 @@ variable [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
 
 namespace IsNondegenerate
 
-/-- **The energy identity on a truncated pair of pants with continuation necks, for a manifold
-target.** Let `K` be the pair-of-pants perturbation with continuation necks at the positions `L_q`
-from period-one `C¹` inner Hamiltonians `G_q` to outer Hamiltonians `H_q` on a finite-dimensional
-manifold with a nondegenerate two-form, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`
-in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a map which is `C¹` on `S`. For
-`R ≥ 2` with `R ≥ L_q + 1` for every end `q`, the Floer energy of `u` over the truncation `S_R` is
-the symplectic area, plus the signed sum of the integrals of the outer Hamiltonians along the
-boundary loops `ℓ_q(t) = u(φ_q(±R + i t))`, minus the integrated curvature over `S`:
+/-- *The energy identity on a truncated pair of pants with continuation necks, for a manifold
+target.* Let $`K` be the pair-of-pants perturbation with continuation necks at the positions $`L_q`
+from period-one $`C^1` inner Hamiltonians $`G_q` to outer Hamiltonians $`H_q` on a
+finite-dimensional manifold with a nondegenerate two-form, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a
+map which is $`C^1` on $`S`. For $`R \ge 2` with $`R \ge L_q + 1` for every end $`q`, the Floer
+energy of {lean}`u` over the truncation $`S_R` is the symplectic area, plus the signed sum of the
+integrals of the outer Hamiltonians along the boundary loops
+$`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))`, minus the integrated curvature over $`S`:
 
-`∫_{S_R} E = ∫_{S_R} u^*ω + ∑ q, ±∫₀¹ H_q(t, ℓ_q(t)) dt - ∫_S R_K(u)`,
+$`\int_{S_R} E = \int_{S_R} u^*\omega + \sum_q \pm\int_0^1 H_q(t, \mathcal{l}_q(t))\, dt - \int_S R_K(u)`,
 
-with the sign `+` on the input ends `0` and `1` and `-` on the output end `∞`. The energy, area and
-curvature densities are integrable over `S_R` automatically. -/
+with the sign $`+` on the input ends $`0` and $`1` and $`-` on the output end $`\infty`. The energy,
+area and curvature densities are integrable over $`S_R` automatically. -/
 theorem integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -633,11 +661,11 @@ theorem integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncati
   rw [hRS]
   linarith
 
-/-- **The energy bound on a truncated pair of pants with continuation necks, for a manifold
-target.** If `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`, then for every `R ≥ 2` with
-`R ≥ L_q + 1` for all `q`, the Floer energy of `u` over the truncation `S_R` differs from the
-symplectic area plus the Hamiltonian boundary terms by at most `∑ q, (B_q + D_q)`, uniformly in
-`R` and in the neck positions. -/
+/-- *The energy bound on a truncated pair of pants with continuation necks, for a manifold target.*
+If $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`, then for every $`R \ge 2` with
+$`R \ge L_q + 1` for all $`q`, the Floer energy of {lean}`u` over the truncation $`S_R` differs from
+the symplectic area plus the Hamiltonian boundary terms by at most $`\sum_q (B_q + D_q)`, uniformly
+in {lean}`R` and in the neck positions. -/
 theorem abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation_sub_le
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -663,14 +691,14 @@ theorem abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_trun
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le ω hG hH hGs hHs
     hGB hHB hD L u _
 
-/-- **The topological energy of a truncated pair of pants with continuation necks is bounded
-below, for a manifold target.** Let `u` be a map which is `C¹` on `S` and solves the Floer equation
-`(du - X_K)^{0,1} = 0` on the truncation `S_R` for almost complex structures `J z` on the tangent
-spaces `T_{u(z)} M` tamed by the two-form, where `K` is the perturbation with continuation necks
-from period-one `C¹` Hamiltonians `G_q` to `H_q` with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ D_q`. If `R ≥ 2` and `R ≥ L_q + 1` for all `q`, then the symplectic area of `u`
-over `S_R` plus the Hamiltonian boundary terms is at least `-∑ q, (B_q + D_q)`. The constant does
-not depend on the neck positions. -/
+/-- *The topological energy of a truncated pair of pants with continuation necks is bounded below,
+for a manifold target.* Let {lean}`u` be a map which is $`C^1` on $`S` and solves the Floer equation
+$`(du - X_K)^{0,1} = 0` on the truncation $`S_R` for almost complex structures $`J(z)` on the
+tangent spaces $`T_{u(z)} M` tamed by the two-form, where $`K` is the perturbation with continuation
+necks from period-one $`C^1` Hamiltonians $`G_q` to $`H_q` with $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le D_q`. If $`R \ge 2` and $`R \ge L_q + 1` for all $`q`, then the symplectic area of
+{lean}`u` over $`S_R` plus the Hamiltonian boundary terms is at least $`-\sum_q (B_q + D_q)`. The
+constant does not depend on the neck positions. -/
 theorem neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation_truncation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -704,18 +732,18 @@ theorem neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation_trunc
       hGs hHs hGB hHB hD hu hR hRL)
   linarith [h.2]
 
-/-- **The energy identity on a pair of pants with continuation necks, for a manifold target.**
-Let `K` be the perturbation with continuation necks at the positions `L_q` from bounded period-one
-`C¹` Hamiltonians `G_q` to `H_q` on a finite-dimensional manifold with a nondegenerate two-form.
-Let `u` be a map which is `C¹` on `S`, whose loops `t ↦ u(φ_q(±R + i t))` along the circles of the
-end `q` converge pointwise to loops `x_q` as `R → ∞`, and whose Floer energy density and
-symplectic area density are integrable over `S`. Then
+/-- *The energy identity on a pair of pants with continuation necks, for a manifold target.* Let
+$`K` be the perturbation with continuation necks at the positions $`L_q` from bounded period-one
+$`C^1` Hamiltonians $`G_q` to $`H_q` on a finite-dimensional manifold with a nondegenerate two-form.
+Let {lean}`u` be a map which is $`C^1` on $`S`, whose loops $`t \mapsto u(\varphi_q(\pm R + i t))`
+along the circles of the end $`q` converge pointwise to loops $`x_q` as $`R \to \infty`, and whose
+Floer energy density and symplectic area density are integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_K(u)`,
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\, dt - \int_S R_K(u)`,
 
-with the sign `+` on the input ends `0`, `1` and `-` on the output end `∞`. Only the outer
+with the sign $`+` on the input ends $`0`, $`1` and $`-` on the output end $`\infty`. Only the outer
 Hamiltonians appear in the boundary term, and the curvature term is integrable
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation`). -/
+({name}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation`). -/
 theorem integral_floerEnergyDensity_pairOfPantsContinuationPerturbation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -765,12 +793,12 @@ theorem integral_floerEnergyDensity_pairOfPantsContinuationPerturbation
   exact (hω.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_truncation hG hH hGs
     hHs hu hR hRL).symm
 
-/-- **The energy bound on the pair of pants with continuation necks, for a manifold target.** Under
+/-- *The energy bound on the pair of pants with continuation necks, for a manifold target.* Under
 the hypotheses of the energy identity
-`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`, if `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ D_q`, the Floer energy over `S` differs from its topological part, the symplectic
-area plus the Hamiltonian terms at the asymptotic orbits, by at most `∑ q, (B_q + D_q)`, whatever
-the neck positions. -/
+{name}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`, if $`|G_q|, |H_q| \le B_q`
+and $`|H_q - G_q| \le D_q`, the Floer energy over $`S` differs from its topological part, the
+symplectic area plus the Hamiltonian terms at the asymptotic orbits, by at most
+$`\sum_q (B_q + D_q)`, whatever the neck positions. -/
 theorem abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_le
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -806,16 +834,16 @@ theorem abs_integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_sub_
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le ω hG hH hGs hHs
     hGB hHB hD L u _
 
-/-- **A Floer pair of pants with continuation necks has finite energy, for a manifold target.**
-Let `K` be the perturbation with continuation necks at the positions `L_q` from period-one `C¹`
-Hamiltonians `G_q` to bounded `H_q` on a finite-dimensional manifold with a nondegenerate two-form.
-Let `u` be `C¹` on `S`, with loops `t ↦ u(φ_q(±R + i t))` converging pointwise to loops `x_q` as
-`R → ∞` and with integrable symplectic area density, and let `u` solve the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` for almost complex structures `J z` on the tangent spaces
-`T_{u(z)} M` tamed by the two-form. Then the Floer energy density of `u` is integrable over `S`,
-whatever the neck positions, so the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
-applies to `u` with no integrability hypothesis on its energy density. -/
+/-- *A Floer pair of pants with continuation necks has finite energy, for a manifold target.* Let
+$`K` be the perturbation with continuation necks at the positions $`L_q` from period-one $`C^1`
+Hamiltonians $`G_q` to bounded $`H_q` on a finite-dimensional manifold with a nondegenerate
+two-form. Let {lean}`u` be $`C^1` on $`S`, with loops $`t \mapsto u(\varphi_q(\pm R + i t))`
+converging pointwise to loops $`x_q` as $`R \to \infty` and with integrable symplectic area density,
+and let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex
+structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form. Then the Floer energy
+density of {lean}`u` is integrable over $`S`, whatever the neck positions, so the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
+applies to {lean}`u` with no integrability hypothesis on its energy density. -/
 theorem integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -859,16 +887,16 @@ theorem integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation
   simpa only [endChart_apply, Complex.equivRealProdCLM_symm_apply] using
     tendsto_intervalIntegral_endLoop (fun q ↦ (hHs q).continuous) hHB hu.continuousOn (hx q)
 
-/-- **The topological energy of a pair of pants with continuation necks is bounded below, for a
-manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on `S` for almost
-complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form, under the
+/-- *The topological energy of a pair of pants with continuation necks is bounded below, for a
+manifold target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for almost
+complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form, under the
 hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
 other than the integrability of its energy density, which follows
-(`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation`, in the
-namespace `SmoothTwoForm`), with `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`. Since its energy
-is nonnegative, its symplectic area plus the Hamiltonian terms of the outer Hamiltonians at the
-asymptotic orbits is at least `-∑ q, (B_q + D_q)`, for all neck positions. -/
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsContinuationPerturbation`, in the
+namespace {name}`SmoothTwoForm`), with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`. Since its
+energy is nonnegative, its symplectic area plus the Hamiltonian terms of the outer Hamiltonians at
+the asymptotic orbits is at least $`-\sum_q (B_q + D_q)`, for all neck positions. -/
 theorem neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -907,15 +935,15 @@ theorem neg_sum_le_integral_add_sum_of_pairOfPantsContinuationPerturbation
     hA] at hpos
   linarith
 
-/-- **A solution of bounded topological energy has bounded energy over every part of `S`, on the
-pair of pants with continuation necks, for a manifold target.** Let `u` solve the Floer equation on
-`S` for almost complex structures tamed by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
-other than the integrability of its energy density, with `|G_q|, |H_q| ≤ B_q`,
-`|H_q - G_q| ≤ D_q`, and symplectic area plus the Hamiltonian terms of the outer Hamiltonians at
-the asymptotic orbits at most `A`. Then over every subset `Ω ⊆ S` the energy is at most
-`A + ∑ q, (B_q + D_q)`, whatever the neck positions; this is the energy bound that compactness of
-the family consumes, with no finiteness of the energy assumed. -/
+/-- *A solution of bounded topological energy has bounded energy over every part of $`S`, on the
+pair of pants with continuation necks, for a manifold target.* Let {lean}`u` solve the Floer
+equation on $`S` for almost complex structures tamed by the two-form, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`
+other than the integrability of its energy density, with $`|G_q|, |H_q| \le B_q`,
+$`|H_q - G_q| \le D_q`, and symplectic area plus the Hamiltonian terms of the outer Hamiltonians at
+the asymptotic orbits at most {lean}`A`. Then over every subset $`\Omega \subseteq S` the energy is
+at most $`A + \sum_q (B_q + D_q)`, whatever the neck positions; this is the energy bound that
+compactness of the family consumes, with no finiteness of the energy assumed. -/
 theorem setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -958,15 +986,15 @@ theorem setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le
   refine (hω.setIntegral_floerEnergyDensity_mono_set hΩ hE hJ hfloer).trans ?_
   linarith [(abs_sub_le_iff.1 habs).1]
 
-/-- **The energy identity for the pair of pants with continuation necks, for a manifold target,
-in terms of the limits of the end integrals.** Let `u` be a map which is `C¹` on `S` and solves the
-Floer equation `(du - X_K)^{0,1} = 0` on `S` for almost complex structures `J z` on the tangent
-spaces `T_{u(z)} M` tamed by the two-form, where `K` is the perturbation with continuation necks
-from period-one `C¹` Hamiltonians `G_q` to `H_q`, and suppose that its symplectic area density is
-integrable. If on each end `q` the integrals `∫₀¹ H_q(t, u(φ_q(s, t))) dt` tend to `h_q` as
-`±s → ∞`, then the energy of `u` is
+/-- *The energy identity for the pair of pants with continuation necks, for a manifold target, in
+terms of the limits of the end integrals.* Let {lean}`u` be a map which is $`C^1` on $`S` and solves
+the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the
+tangent spaces $`T_{u(z)} M` tamed by the two-form, where $`K` is the perturbation with continuation
+necks from period-one $`C^1` Hamiltonians $`G_q` to $`H_q`, and suppose that its symplectic area
+density is integrable. If on each end $`q` the integrals $`\int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt`
+tend to $`h_q` as $`\pm s \to \infty`, then the energy of {lean}`u` is
 
-`E(u) = ∫ u^*ω + h₀ + h₁ - h_∞ - ∫ R_K(u)`.
+$`E(u) = \int u^*\omega + h_0 + h_1 - h_{\infty} - \int R_K(u)`.
 
 Neither the integrability of the energy density nor the convergence of the end loops is
 assumed. -/
@@ -1018,11 +1046,11 @@ theorem lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq
     (fun _ _ x hw ↦ pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_le hw x) hH hu
     (fun z hz ↦ floerEnergyDensity_nonneg hω (hJ z hz) (hfloer z hz)) hA hR hh
 
-/-- **The energy bound for the pair of pants with continuation necks, for a manifold target, in
-terms of the limits of the end integrals.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`,
-if `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`, then the energy of `u` is at most
-`∫ u^*ω + h₀ + h₁ - h_∞ + ∑ q, (B_q + D_q)`, whatever the neck positions. -/
+/-- *The energy bound for the pair of pants with continuation necks, for a manifold target, in terms
+of the limits of the end integrals.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq`,
+if $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`, then the energy of {lean}`u` is at most
+$`\int u^*\omega + h_0 + h_1 - h_{\infty} + \sum_q (B_q + D_q)`, whatever the neck positions. -/
 theorem lintegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -1083,17 +1111,18 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
   {H : Puncture → ℝ → M → ℝ}
 
-/-- **The capped asymptotic actions of a Floer pair of pants with continuation necks are bounded
-below.** Let `K` be the pair-of-pants perturbation with continuation necks at the positions `L_q`
-from period-one `C¹` Hamiltonians `G_q` to `H_q` on a finite-dimensional manifold with a
-nondegenerate two-form `ω`, with `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`. Let `u` be a map of
-the pair of pants which is `C¹` on `S`, with integrable symplectic area density over `S`, whose
-loops along the circles of the end `q` converge pointwise to loops `x_q`, and which solves the
-Floer equation `(du - X_K)^{0,1} = 0` on `S` for almost complex structures tamed by the two-form.
-Let `D₀` and `D₁` be `C¹` maps of the plane which end at `s = 1` at the loops of `u` along the
-input ends `0` and `1` at height `0` and share their seam. Then the asymptotic capped actions of
-the outer Hamiltonians at the inputs minus that at the output, capped by the disc glued from the
-input caps along `u`, is at least `-∑ q, (B_q + D_q)`, whatever the neck positions. -/
+/-- *The capped asymptotic actions of a Floer pair of pants with continuation necks are bounded
+below.* Let $`K` be the pair-of-pants perturbation with continuation necks at the positions $`L_q`
+from period-one $`C^1` Hamiltonians $`G_q` to $`H_q` on a finite-dimensional manifold with a
+nondegenerate two-form {lean}`ω`, with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`. Let
+{lean}`u` be a map of the pair of pants which is $`C^1` on $`S`, with integrable symplectic area
+density over $`S`, whose loops along the circles of the end $`q` converge pointwise to loops $`x_q`,
+and which solves the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures
+tamed by the two-form. Let {lean}`D₀` and {lean}`D₁` be $`C^1` maps of the plane which end at
+$`s = 1` at the loops of {lean}`u` along the input ends $`0` and $`1` at height $`0` and share their
+seam. Then the asymptotic capped actions of the outer Hamiltonians at the inputs minus that at the
+output, capped by the disc glued from the input caps along {lean}`u`, is at least
+$`-\sum_q (B_q + D_q)`, whatever the neck positions. -/
 theorem neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation
     (hω : ω.IsNondegenerate) {G : Puncture → ℝ → M → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1)
@@ -1134,11 +1163,11 @@ theorem neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation
     (abs_le.1 (ω.abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le hG hH
       hGs hHs hGB hHB hD L u _)).1 hJ hfloer
 
-/-- **The energy cutoff of a Floer pair of pants with continuation necks.** Under the hypotheses
-of `IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation`, the
-energy of the Floer solution `u` is at most the asymptotic capped actions of the outer
+/-- *The energy cutoff of a Floer pair of pants with continuation necks.* Under the hypotheses of
+{name}`IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation`,
+the energy of the Floer solution {lean}`u` is at most the asymptotic capped actions of the outer
 Hamiltonians at the inputs minus that at the output, capped by the disc glued from the input caps
-along `u`, plus `∑ q, (B_q + D_q)`, whatever the neck positions. -/
+along {lean}`u`, plus $`\sum_q (B_q + D_q)`, whatever the neck positions. -/
 theorem
     integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add
     (hω : ω.IsNondegenerate) {G : Puncture → ℝ → M → ℝ} (hG : ∀ q, Periodic (G q) 1)

@@ -9,63 +9,69 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Brea
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the output end of the input-exchange family
 
 Graded commutativity of the pair-of-pants product runs through the input-exchange family of Floer
-data on `S = ℂ ∖ {0, 1}`: the perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`0 ≤ c ≤ 1`, whose output end is the end of `∞` recentred at the parameter `c`, with end lift
-`z ↦ c + φ_∞(z)`. Solutions of the family with bounded energy converge off finitely many bubbling
-points to a solution with an asymptotic orbit at each end
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.LimitOrbit`). Energy may also
-escape along an end, where a Floer cylinder breaks off. This file finds it along the output end,
-which moves with the parameter.
+data on $`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c` =
+{name}`TauCeti.Floer.exchangePerturbation` $`H` $`c`, $`0 \le c \le 1`, whose output end is the end
+of $`\infty` recentred at the parameter $`c`, with end lift $`z \mapsto c + \varphi_{\infty}(z)`.
+Solutions of the family with bounded energy converge off finitely many bubbling points to a solution
+with an asymptotic orbit at each end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.LimitOrbit`).
+Energy may also escape along an end, where a Floer cylinder breaks off. This file finds it along the
+output end, which moves with the parameter.
 
-Read the output end through its end chart moved by `c`, `(s, t) ↦ φ_∞(-s, t) + (c, 0)`, in which
-`s → ∞` along the end. Beyond the height `2`, every member of the family, read through the
-translation `w ↦ c + 1 w`, is `H_∞(t) dt` on the output end
-(`TauCeti.Floer.exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). For small `s` the
-moved end chart may meet the punctures `0` and `1`, but its part `s ≥ 1` lies in `S` for
-`0 ≤ c ≤ 1` (`TauCeti.Floer.positiveEndChart_inf_add_mem_thricePuncturedSphereReal`). So the
-breaking of Floer cylinders along ends read through affine maps
-(`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`) applies in the positive end chart
-`ζ ↦ φ_∞(-ζ)` of the output end, an end of sign `-1`
-(`TauCeti.ThricePuncturedSphere.Puncture.endSign_inf`), whose end data are the reversed
-Hamiltonian `-H_∞(-t)` and the structures `J_∞(-t)`
-(`TauCeti.Floer.positiveEndHamiltonian_of_endSign_eq_neg_one`). The threshold `δ` depends only on
-the end data, not on the parameters.
+Read the output end through its end chart moved by $`c`,
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c, 0)`, in which $`s \to \infty` along the end. Beyond
+the height $`2`, every member of the family, read through the translation $`w \mapsto c + 1 w`, is
+$`H_{\infty}(t) dt` on the output end
+({name}`TauCeti.Floer.exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). For small $`s`
+the moved end chart may meet the punctures $`0` and $`1`, but its part $`s \ge 1` lies in $`S` for
+$`0 \le c \le 1` ({name}`TauCeti.Floer.positiveEndChart_inf_add_mem_thricePuncturedSphereReal`). So
+the breaking of Floer cylinders along ends read through affine maps
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) applies in the positive end chart
+$`\zeta \mapsto \varphi_{\infty}(-\zeta)` of the output end, an end of sign $`-1`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.endSign_inf`), whose end data are the reversed
+Hamiltonian $`-H_{\infty}(-t)` and the structures $`J_{\infty}(-t)`
+({name}`TauCeti.Floer.positiveEndHamiltonian_of_endSign_eq_neg_one`). The threshold $`\delta`
+depends only on the end data, not on the parameters.
 
 ## Main results
 
-Both in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+Both in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_exchange`: for
-  smooth solutions of the input-exchange family with parameters `0 ≤ cₖ ≤ 1` and energy at most
-  `E₀`, and heights `Rₖ → ∞`, a subsequence of the translated readings
-  `uₖ(φ_∞(-(z + (Rₖ, 0))) + (cₖ, 0))` of the recentred output end converges in `C¹`, off the
-  translates `Z + (0, n)` of a finite set `Z` of the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer
-  cylinder of `-H_∞(-t) dt` and `J_∞(-t)` of energy at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_exchange`: when
-  moreover the one-periodic orbits of `-H_∞(-t)` are nondegenerate, the limit cylinder runs from
-  an orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_exchange)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_exchange`:
+  for smooth solutions of the input-exchange family with parameters $`0 \le c_k \le 1` and energy at
+  most $`E_0`, and heights $`R_k \to \infty`, a subsequence of the translated readings
+  $`u_k(\varphi_{\infty}(-(z + (R_k, 0))) + (c_k, 0))` of the recentred output end converges in
+  $`C^1`, off the translates $`Z + (0, n)` of a finite set $`Z` of the strip with
+  $`\#Z \cdot \delta \le E_0`, to a $`C^1` Floer cylinder of $`-H_{\infty}(-t) dt` and
+  $`J_{\infty}(-t)` of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_exchange)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_exchange`:
+  when moreover the one-periodic orbits of $`-H_{\infty}(-t)` are nondegenerate, the limit cylinder
+  runs from an orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
 
-Reflected back, `w ↦ v(-w)` is a Floer cylinder of `H_∞` and `J_∞(t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`), and the orbits of
-`-H_∞(-t)`, run backwards, are those of `H_∞`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+Reflected back, $`w \mapsto v(-w)` is a Floer cylinder of $`H_{\infty}` and $`J_{\infty}(t)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`),
+and the orbits of $`-H_{\infty}(-t)`, run backwards, are those of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 
 These are the first broken levels along the output end. The selection of the heights of all levels
-with no loss of energy and the bubbles at the points of `Z` are not treated here.
+with no loss of energy and the bubbles at the points of $`Z` are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -87,13 +93,14 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- **The output end of the input-exchange family as an end read through an affine map.** For the
-member `c ∈ [0, 1]` of the input-exchange family, read through the translation `w ↦ c + 1 w` in the
-positive end chart of the output end: beyond the height `max T₀ 2`, the datum is `H_∞(t) dt`,
-structures equal to `J_∞(t)` beyond `T₀` in the chart `(s, t) ↦ φ_∞(-s, t) + (c, 0)` are the end
-structures `J_∞(-t)`, with the time reversed by the positive end chart, and the end lies in `S`.
-These are the hypotheses on the data of the results along ends read through affine maps, such as
-`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`. -/
+/-- *The output end of the input-exchange family as an end read through an affine map.* For the
+member $`c \in [0, 1]` of the input-exchange family, read through the translation
+$`w \mapsto c + 1 w` in the positive end chart of the output end: beyond the height
+{lean}`max T₀ 2`, the datum is $`H_{\infty}(t) dt`, structures equal to $`J_{\infty}(t)` beyond
+{lean}`T₀` in the chart $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c, 0)` are the end structures
+$`J_{\infty}(-t)`, with the time reversed by the positive end chart, and the end lies in $`S`. These
+are the hypotheses on the data of the results along ends read through affine maps, such as
+{name}`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`. -/
 theorem exchangePerturbation_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_inf_mem
     {T₀ c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -114,31 +121,35 @@ theorem exchangePerturbation_add_one_mul_comp_eq_and_eq_and_realChart_positiveEn
     exact positiveEndChart_inf_add_mem_thricePuncturedSphereReal (abs_le.2 ⟨by linarith, hc₁⟩)
       (zero_lt_two.trans_le ((le_max_right T₀ 2).trans hζ.le))
 
-/-- **The translated recentred output ends of solutions of the input-exchange family in a closed
-manifold converge in `C¹` to a Floer cylinder of finite energy.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M`, let `H` be Hamiltonians with `H_∞` of period one and `C³`, and
-let `K_c = TauCeti.Floer.exchangePerturbation H c` be the input-exchange family on `S = ℂ ∖ {0, 1}`.
-Let `J_∞(t)` be end structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C²`
-in the charts of `M`, and let `e : M → F` be an injective `C¹` map into a normed space, such as the
-Whitney embedding. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth
-maps on `S` solving the Floer equation of `K_{cₖ}` there for structures `Jₖ`, with `0 ≤ cₖ ≤ 1`,
-where beyond the height `T₀` of the output end, read through `(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, the
-structures `Jₖ` are the end structures `J_∞(t)`, and with energy over `S` at most `E₀ ≥ 0`. Let
-`Rₖ → ∞` be heights. Read the output end in the positive end chart `ζ ↦ φ_∞(-ζ)` moved by `cₖ`,
-through the translates `vₖ(z) = uₖ(φ_∞(-(z + (Rₖ, 0))) + (cₖ, 0))`. Then there are a subsequence
-`φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in
-`t` such that, along `φ`, writing `G` for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated recentred output ends of solutions of the input-exchange family in a closed
+manifold converge in $`C^1` to a Floer cylinder of finite energy.* Let {lean}`ω` be a nondegenerate
+two-form on a closed manifold {lean}`M`, let {lean}`H` be Hamiltonians with $`H_{\infty}` of period
+one and $`C^3`, and let $`K_c` = {name}`TauCeti.Floer.exchangePerturbation` $`H` $`c` be the
+input-exchange family on $`S = \mathbb{C} \setminus \{0, 1\}`. Let $`J_{\infty}(t)` be end
+structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the
+charts of {lean}`M`, and let $`e : M \to F` be an injective $`C^1` map into a normed space, such as
+the Whitney embedding. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth maps on $`S` solving the Floer equation of $`K_{c_k}` there for structures $`J_k`, with
+$`0 \le c_k \le 1`, where beyond the height $`T_0` of the output end, read through
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, the structures $`J_k` are the end structures
+$`J_{\infty}(t)`, and with energy over $`S` at most $`E_0 \ge 0`. Let $`R_k \to \infty` be heights.
+Read the output end in the positive end chart $`\zeta \mapsto \varphi_{\infty}(-\zeta)` moved by
+$`c_k`, through the translates $`v_k(z) = u_k(\varphi_{\infty}(-(z + (R_k, 0))) + (c_k, 0))`. Then
+there are a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t` such that, along $`\varphi`,
+writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the reversed datum
-  `-H_∞(-t) dt`;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation for the reversed Hamiltonian `-H_∞(-t)` and the structures
-  `J_∞(-t)` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the reversed
+  datum $`-H_{\infty}(-t) dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation for the reversed Hamiltonian $`-H_{\infty}(-t)` and the structures
+  $`J_{\infty}(-t)` on {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_exchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H inf)))
@@ -207,25 +218,29 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endCha
   simpa only [realChart_ofReal_add_one_mul_positiveEndChart_inf,
     positiveEndHamiltonian_of_endSign_eq_neg_one H endSign_inf] using h'
 
-/-- **The translated recentred output ends of solutions of the input-exchange family in a closed
-manifold converge to a Floer cylinder between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_exchange`, let
-moreover `H_∞` be `C⁴`, the end structures `J_∞(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-reversed Hamiltonian `-H_∞(-t)` be nondegenerate. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth solutions on `S = ℂ ∖ {0, 1}` of the Floer equation of
-`K_{cₖ} = TauCeti.Floer.exchangePerturbation H cₖ` for structures `Jₖ`, with `0 ≤ cₖ ≤ 1`, equal to
-`J_∞(t)` beyond the height `T₀` of the output end read through `(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, and
-with energy over `S` at most `E₀ ≥ 0`, and let `Rₖ → ∞` be heights. Then there are a subsequence
-`φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in
-`t`, `C¹` off the translates `Z + (0, n)` of `Z` and solving there the Floer equation of
-`-H_∞(-t) dt` and `J_∞(-t)`, whose energy density is integrable over the strip with integral at
-most `E₀`, such that the translated ends `u_{φ n}(φ_∞(-(z + (R_{φ n}, 0))) + (c_{φ n}, 0))`
-converge to `v` off the translates of `Z`, locally uniformly after applying `e`, and the loops of
-`v` converge uniformly after applying `e`, and pointwise in `M`, to a one-periodic orbit `x₋` of
-`-H_∞(-t)` as `s → -∞` and to a one-periodic orbit `x₊` of `-H_∞(-t)` as `s → ∞`. Run backwards,
-these are orbits of `H_∞`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`). -/
+/-- *The translated recentred output ends of solutions of the input-exchange family in a closed
+manifold converge to a Floer cylinder between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_exchange`, let
+moreover $`H_{\infty}` be $`C^4`, the end structures $`J_{\infty}(t)` be $`C^3` in the charts of
+{lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
+one-periodic orbit of the reversed Hamiltonian $`-H_{\infty}(-t)` be nondegenerate. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions on
+$`S = \mathbb{C} \setminus \{0, 1\}` of the Floer equation of $`K_{c_k}` =
+{name}`TauCeti.Floer.exchangePerturbation` $`H` $`c_k` for structures $`J_k`, with
+$`0 \le c_k \le 1`, equal to $`J_{\infty}(t)` beyond the height $`T_0` of the output end read
+through $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, and with energy over $`S` at most
+$`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the
+Floer equation of $`-H_{\infty}(-t) dt` and $`J_{\infty}(-t)`, whose energy density is integrable
+over the strip with integral at most $`E_0`, such that the translated ends
+$`u_{\varphi n}(\varphi_{\infty}(-(z + (R_{\varphi n}, 0))) + (c_{\varphi n}, 0))` converge to $`v`
+off the translates of $`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v`
+converge uniformly after applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit
+$`x_-` of $`-H_{\infty}(-t)` as $`s \to -\infty` and to a one-periodic orbit $`x_+` of
+$`-H_{\infty}(-t)` as $`s \to \infty`. Run backwards, these are orbits of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+-/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_exchange
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H inf)))

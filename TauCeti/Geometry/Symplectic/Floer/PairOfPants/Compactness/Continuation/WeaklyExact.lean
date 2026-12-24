@@ -8,36 +8,41 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Bubble
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the pair-of-pants continuation family in a closed weakly exact manifold
 
-Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and
-the homotopy that proves it counts the pairs of pants with continuation necks on their ends: the
-perturbations `K_{L(p)} = TauCeti.Floer.pairOfPantsContinuationPerturbation G H (L p)` on
-`S = ℂ ∖ {0, 1}`, with necks at the positions `L(p)` from the inner Hamiltonians `G_q` to the outer
-ones `H_q`, for parameters `p` in a finite-dimensional real normed space `P`, with structures
-`J_p`. Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its
-integral over every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a
-closed symplectically aspherical manifold.
+Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
+homotopy that proves it counts the pairs of pants with continuation necks on their ends: the
+perturbations $`K_{L(p)}` = {name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to
+$`G`, $`H` and $`L(p)` on $`S = \mathbb{C} \setminus \{0, 1\}`, with necks at the positions $`L(p)`
+from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, for parameters $`p` in a
+finite-dimensional real normed space $`P`, with structures $`J_p`. Let $`\omega` be a nondegenerate
+two-form on a closed manifold $`M` that is weakly exact, its integral over every sphere vanishing
+({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed symplectically aspherical
+manifold.
 
-In general, smooth solutions `uₖ` for parameters `pₖ` in a compact window `C ⊆ P`, of bounded
-topological energy, have a subsequence converging in `C¹` off a finite set `Z` of bubbling points,
-and every point of `Z` carries a bubble: a plane holomorphic for the structure frozen at the limit
-parameter and the bubbling point, whose area lies between a positive quantum and the mass lost
-there (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pantsContinuation`). In a weakly
-exact manifold such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so `Z` is
+In general, smooth solutions $`u_k` for parameters $`p_k` in a compact window $`C \subseteq P`, of
+bounded topological energy, have a subsequence converging in $`C^1` off a finite set $`Z` of
+bubbling points, and every point of $`Z` carries a bubble: a plane holomorphic for the structure
+frozen at the limit parameter and the bubbling point, whose area lies between a positive quantum and
+the mass lost there (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pantsContinuation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pantsContinuation`).
+In a weakly exact manifold such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so $`Z` is
 empty and no sphere bubbles off. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling**
-  (`exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_of_isWeaklyExact`). Along a
-  subsequence the parameters converge to some `p₀ ∈ C`, the energy densities are bounded on
-  compact subsets of `S`, and the solutions converge in `C¹` on compact subsets of the whole pair
-  of pants to a `C¹` solution `v` for the limit datum `K_{L(p₀)}`, `J_{p₀}`, whose energy is at
-  most the topological energy bound plus the bounds of the end Hamiltonians and their differences.
+* *Compactness without bubbling*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_of_isWeaklyExact`).
+  Along a subsequence the parameters converge to some $`p_0 \in C`, the energy densities are bounded
+  on compact subsets of $`S`, and the solutions converge in $`C^1` on compact subsets of the whole
+  pair of pants to a $`C^1` solution $`v` for the limit datum $`K_{L(p_0)}`, $`J_{p_0}`, whose
+  energy is at most the topological energy bound plus the bounds of the end Hamiltonians and their
+  differences.
 
 The energy may still escape along the three ends, where Floer cylinders break off; that breaking
 is not treated here, and neither is the limit of neck positions going to infinity, which leaves
@@ -45,11 +50,11 @@ every compact window.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates).
 -/
 
@@ -68,31 +73,34 @@ variable {E X M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [NormedSpace ℝ F] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {ω : SmoothTwoForm I M} {G H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Compactness of the pair-of-pants continuation family in a closed weakly exact manifold.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, let `G_q`, `H_q`
-be period-one `C³` Hamiltonians with `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`, and let the neck
-positions `L(p)` depend `C³` on a parameter `p` in a finite-dimensional real normed space `P`. Let
-`J_p(z, x)` be structures under the hypotheses of the compactness theorem with bubbles
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pantsContinuation`): `C²` in the
-charts of `M` on an open set `W ⊇ C × S` for a compact window `C ⊆ P`, tamed by `ω` at the points of
-`W` lying over `S` (uniform tameness over compact subsets follows, `M` being compact), beyond `T₀`
-independent of `p` in the end coordinates of each end, with every frozen structure `J_p(z, ·)`,
-`p ∈ C`, `z ∈ S`, a smooth almost complex structure; and `e : M → F` is an injective `C¹` map into a
-normed space, such as the Whitney embedding. Let `uₖ` be smooth solutions of
-`(du - X_{K_{L(pₖ)}})^{0,1} = 0` on `S` for `J_{pₖ}(z, u)` and parameters `pₖ ∈ C`, whose end loops
-converge pointwise to loops `xₖ q`, whose symplectic area densities are integrable over `S`, and
-whose topological energy `∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`. Then no bubbling
-occurs: there are a subsequence `φ`, a limit parameter `p₀ ∈ C` of the `p_{φ n}` and a map `v` such
-that, along `φ`,
+/-- *Compactness of the pair-of-pants continuation family in a closed weakly exact manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, let
+$`G_q`, $`H_q` be period-one $`C^3` Hamiltonians with $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le \Delta_q`, and let the neck positions $`L(p)` depend $`C^3` on a parameter
+{lean}`p` in a finite-dimensional real normed space {lean}`P`. Let $`J_p(z, x)` be structures under
+the hypotheses of the compactness theorem with bubbles
+({name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_pantsContinuation`): $`C^2`
+in the charts of {lean}`M` on an open set $`W \supseteq C \times S` for a compact window
+$`C \subseteq P`, tamed by {lean}`ω` at the points of {lean}`W` lying over $`S` (uniform tameness
+over compact subsets follows, {lean}`M` being compact), beyond {lean}`T₀` independent of {lean}`p`
+in the end coordinates of each end, with every frozen structure $`J_p(z, \cdot)`, $`p \in C`,
+$`z \in S`, a smooth almost complex structure; and $`e : M \to F` is an injective $`C^1` map into a
+normed space, such as the Whitney embedding. Let $`u_k` be smooth solutions of
+$`(du - X_{K_{L(p_k)}})^{0,1} = 0` on $`S` for $`J_{p_k}(z, u)` and parameters $`p_k \in C`, whose
+end loops converge pointwise to loops $`x_k q`, whose symplectic area densities are integrable over
+$`S`, and whose topological energy $`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q, t))\,dt`
+is at most {lean}`A`. Then no bubbling occurs: there are a subsequence $`\varphi`, a limit parameter
+$`p_0 \in C` of the $`p_{\varphi n}` and a map $`v` such that, along $`\varphi`,
 
-* the energy densities are uniformly bounded on every compact subset of `S`;
-* `v` is `C¹` on `S`, and the solutions converge to `v` on `S`, locally uniformly after applying
-  `e`, and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `S` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation for `K_{L(p₀)}`, `J_{p₀}` on `S`, with integrable energy density
-  and energy at most `A + ∑ q, (B_q + Δ_q)`. -/
+* the energy densities are uniformly bounded on every compact subset of $`S`;
+* $`v` is $`C^1` on $`S`, and the solutions converge to $`v` on $`S`, locally uniformly after
+  applying {lean}`e`, and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`S` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation for $`K_{L(p_0)}`, $`J_{p_0}` on $`S`, with integrable energy
+  density and energy at most $`A + \sum_q (B_q + \Delta_q)`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (G q)))

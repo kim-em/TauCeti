@@ -13,42 +13,50 @@ import TauCeti.MeasureTheory.Function.Jacobian.Plane
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals along cylindrical end charts
 
-On the pair of pants `S = ℂ ∖ {0, 1}`, the signed end chart `endChart q` maps its fundamental
-half-strip `endStrip q` to a measurable set. Change of variables on that strip expresses a plane
-integral as an iterated integral in the angular and longitudinal coordinates. The positive end chart
-`TauCeti.Floer.positiveEndChart` is injective on bands of angular width one and has positive
-Jacobian determinant. Its change of variables transfers integral estimates from a finite band to
-the plane. This file also proves integrability of Sobolev densities in the output chart and in an
-input chart with center `c` and scale `a`.
+On the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, the signed end chart
+{forward_lean (ns := TauCeti.Floer)}`endChart q` maps its fundamental half-strip
+{forward_lean (ns := TauCeti.Floer)}`endStrip q` to a measurable set. Change of variables on that
+strip expresses a plane integral as an iterated integral in the angular and longitudinal
+coordinates. The positive end chart {name}`TauCeti.Floer.positiveEndChart` is injective on bands of
+angular width one and has positive Jacobian determinant. Its change of variables transfers integral
+estimates from a finite band to the plane. This file also proves integrability of Sobolev densities
+in the output chart and in an input chart with center $`c` and scale $`a`.
 
 ## Main results
 
-* `TauCeti.Floer.measurableSet_image_endChart_endStrip`: the end chart maps its fundamental
+* {forward}`TauCeti.Floer.measurableSet_image_endChart_endStrip`: the end chart maps its fundamental
   half-strip to a measurable subset of the plane.
-* `TauCeti.Floer.integral_image_endChart_eq_of_aeEq`: change of variables and angular integration
-  on a single end strip, with almost-everywhere hypotheses.
-* `TauCeti.Floer.injOn_positiveEndChart_add`: the positive end chart translated along the end is
-  injective on every band `ℝ × [t₀, t₀ + 1)` of angular width one.
-* `TauCeti.Floer.setIntegral_det_mul_comp_positiveEndChart_le_integral`: changing variables along
-  `φ'_q`, the integral of `det (dφ'_q) · g ∘ φ'_q` over a finite band `[a, b] × [0, 1]` is at most
-  the integral of a nonnegative integrable `g` over the plane.
-* `TauCeti.Floer.exists_forall_comp_positiveEndChart_eq_zero`: a section with compact support in
-  the part `±s > R` of the end `q`, read in `φ'_q`, vanishes outside a finite band `(R, b) × ℝ`.
-* `TauCeti.Floer.exists_forall_comp_positiveEndChart_inf_eventuallyEq_zero`: a compactly supported
-  field composed with the output chart vanishes locally beyond some height.
-* `TauCeti.Floer.integrableOn_sobolevDensity_comp_positiveEndChart_inf`: a compactly supported
-  `C¹` section composed with the output chart has integrable Sobolev density on every half-cylinder
-  `(b, ∞) × [0, 1]`.
-* `TauCeti.Floer.integrableOn_sobolevDensity_covectorPullback_positiveEndChart_inf`: a compactly
-  supported `C¹` covector field pulled back to the output chart has integrable Sobolev density on
-  every half-cylinder `(b, ∞) × [0, 1]` when `u` and `J` along `u` are `C¹` on its support.
-* `integrableOn_sobolevDensity_comp_realChart_add_mul_cylindricalEndLift` and
-  `integrableOn_sobolevDensity_covectorPullback_realChart_add_mul_cylindricalEndLift` give the
-  corresponding input-chart estimates when the support avoids the center.
+* {forward}`TauCeti.Floer.integral_image_endChart_eq_of_aeEq`: change of variables and angular
+  integration on a single end strip, with almost-everywhere hypotheses.
+* {forward}`TauCeti.Floer.injOn_positiveEndChart_add`: the positive end chart translated along the
+  end is injective on every band $`\mathbb{R} \times [t_0, t_0 + 1)` of angular width one.
+* {forward}`TauCeti.Floer.setIntegral_det_mul_comp_positiveEndChart_le_integral`: changing variables
+  along $`\varphi'_q`, the integral of $`\det(d\varphi'_q) \cdot g \circ \varphi'_q` over a finite
+  band $`[a, b] \times [0, 1]` is at most the integral of a nonnegative integrable $`g` over the
+  plane.
+* {forward}`TauCeti.Floer.exists_forall_comp_positiveEndChart_eq_zero`: a section with compact
+  support in the part $`\pm s > R` of the end $`q`, read in $`\varphi'_q`, vanishes outside a finite
+  band $`(R, b) \times \mathbb{R}`.
+* {forward}`TauCeti.Floer.exists_forall_comp_positiveEndChart_inf_eventuallyEq_zero`: a compactly
+  supported field composed with the output chart vanishes locally beyond some height.
+* {forward}`TauCeti.Floer.integrableOn_sobolevDensity_comp_positiveEndChart_inf`: a compactly
+  supported $`C^1` section composed with the output chart has integrable Sobolev density on every
+  half-cylinder $`(b, \infty) \times [0, 1]`.
+* {forward}`TauCeti.Floer.integrableOn_sobolevDensity_covectorPullback_positiveEndChart_inf`: a
+  compactly supported $`C^1` covector field pulled back to the output chart has integrable Sobolev
+  density on every half-cylinder $`(b, \infty) \times [0, 1]` when $`u` and $`J` along $`u` are
+  $`C^1` on its support.
+* {forward (full := TauCeti.Floer.integrableOn_sobolevDensity_comp_realChart_add_mul_cylindricalEndLift)}`integrableOn_sobolevDensity_comp_realChart_add_mul_cylindricalEndLift`
+  and
+  {forward (full := TauCeti.Floer.integrableOn_sobolevDensity_covectorPullback_realChart_add_mul_cylindricalEndLift)}`integrableOn_sobolevDensity_covectorPullback_realChart_add_mul_cylindricalEndLift`
+  give the corresponding input-chart estimates when the support avoids the center.
 -/
 
 public section
@@ -60,16 +68,17 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V]
 
-/-- The positive end chart translated by `c` along the end, `z ↦ φ'_q(z + (c, 0))`, is injective on
-every band `ℝ × [t₀, t₀ + 1)` of angular width one. -/
+/-- The positive end chart translated by {lean}`c` along the end,
+$`z \mapsto \varphi'_q(z + (c, 0))`, is injective on every band $`\mathbb{R} \times [t_0, t_0 + 1)`
+of angular width one. -/
 theorem injOn_positiveEndChart_add (q : Puncture) (c t₀ : ℝ) :
     InjOn (fun z ↦ positiveEndChart q (z + (c, 0))) (univ ×ˢ Ico t₀ (t₀ + 1)) :=
   fun a ha b hb hab ↦ add_right_cancel (injOn_positiveEndChart q t₀
     ⟨mem_univ _, by simpa using ha.2⟩ ⟨mem_univ _, by simpa using hb.2⟩ hab)
 
-/-- **Changing variables along an end chart.** For a nonnegative integrable function `g`, the
-integral of `det (dφ'_q) · g ∘ φ'_q` over a finite band `[a, b] × [0, 1]` is at most the integral
-of `g`. -/
+/-- *Changing variables along an end chart.* For a nonnegative integrable function {lean}`g`, the
+integral of $`\det(d\varphi'_q) \cdot g \circ \varphi'_q` over a finite band $`[a, b] \times [0, 1]`
+is at most the integral of {lean}`g`. -/
 theorem setIntegral_det_mul_comp_positiveEndChart_le_integral {g : ℝ × ℝ → ℝ}
     (hg : ∀ z, 0 ≤ g z) (hgi : Integrable g) (q : Puncture) (a b : ℝ) :
     ∫ ζ in Icc a b ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ (positiveEndChart q) ζ).det *
@@ -86,8 +95,8 @@ theorem setIntegral_det_mul_comp_positiveEndChart_le_integral {g : ℝ × ℝ �
         (fun ζ _ ↦ (contDiff_positiveEndChart q 1).differentiable one_ne_zero ζ)
         (fun ζ _ ↦ (det_fderiv_positiveEndChart_pos q ζ).le) hg hgi
 
-/-- A section with compact support in the part `±s > R` of the end `q` vanishes in the positive
-end chart outside a finite band `(R, b) × ℝ`. -/
+/-- A section with compact support in the part $`\pm s > R` of the end {lean}`q` vanishes in the
+positive end chart outside a finite band $`(R, b) \times \mathbb{R}`. -/
 theorem exists_forall_comp_positiveEndChart_eq_zero {q : Puncture} {R : ℝ}
     {ξ : ℝ × ℝ → V} (hξc : HasCompactSupport ξ)
     (hξR : tsupport ξ ⊆ {z | z ∈ thricePuncturedSphereReal ∧ R < (positiveEndCoord q z).1}) :
@@ -113,9 +122,9 @@ theorem measurableSet_image_endChart_endStrip (q : Puncture) :
     (fun ζ _ ↦ (hasFDerivAt_endChart q ζ).hasFDerivWithinAt) (injOn_endChart q)
 
 /-- Integrate over the image of an end strip by pulling back the density and integrating first
-in the angular coordinate. The Jacobian-weighted pullback agrees with `F` almost everywhere on
-the strip. Its angular integral is `-(±1) * A s` for almost every `s` in the longitudinal
-half-line, and `A` vanishes almost everywhere on the complement. -/
+in the angular coordinate. The Jacobian-weighted pullback agrees with {lean}`F` almost everywhere on
+the strip. Its angular integral is $`-(\pm1) \cdot A(s)` for almost every $`s` in the longitudinal
+half-line, and {lean}`A` vanishes almost everywhere on the complement. -/
 theorem integral_image_endChart_eq_of_aeEq {q : Puncture} {B : ℝ × ℝ → ℝ}
     (F : ℝ × ℝ → ℝ) {A : ℝ → ℝ} (hB : IntegrableOn B (endChart q '' endStrip q))
     (hcongr : (fun ζ ↦ |(fderiv ℝ (endChart q) ζ).det| • B (endChart q ζ)) =ᵐ[volume.restrict
@@ -154,7 +163,7 @@ theorem exists_forall_comp_positiveEndChart_inf_eventuallyEq_zero {W : Type*} [Z
   exact ⟨N, fun _ ↦ comp_positiveEndChart_eventuallyEq_zero_of_le fun z hz ↦
     by simpa only [Prod.mk_zero_zero, sub_zero] using hN z hz⟩
 
-/-- In the output chart a compactly supported `C¹` section has integrable Sobolev density on
+/-- In the output chart a compactly supported $`C^1` section has integrable Sobolev density on
 every half-cylinder. -/
 theorem integrableOn_sobolevDensity_comp_positiveEndChart_inf
     {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ) (b : ℝ) :
@@ -163,7 +172,7 @@ theorem integrableOn_sobolevDensity_comp_positiveEndChart_inf
   exact integrableOn_sobolevDensity_of_eventuallyEq_zero
     (continuous_sobolevDensity (hξ.comp (contDiff_positiveEndChart _ 1))) hN b
 
-/-- A compactly supported `C¹` covector has integrable pulled-back Sobolev density on every
+/-- A compactly supported $`C^1` covector has integrable pulled-back Sobolev density on every
 output half-cylinder when the coefficients are regular along its support. -/
 theorem integrableOn_sobolevDensity_covectorPullback_positiveEndChart_inf
     {J : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ}
@@ -182,8 +191,8 @@ theorem integrableOn_sobolevDensity_covectorPullback_positiveEndChart_inf
 open TauCeti.Complex (realChart contDiff_realChart)
 open TauCeti.ThricePuncturedSphere.Puncture (zero)
 
-/-- A `C¹` section supported away from `c` has integrable Sobolev density in the input chart
-`z ↦ c + a φ₀(z)` on every half-cylinder `(b, ∞) × [0, 1]`. -/
+/-- A $`C^1` section supported away from {lean}`c` has integrable Sobolev density in the input chart
+$`z \mapsto c + a \varphi_0(z)` on every half-cylinder $`(b, \infty) \times [0, 1]`. -/
 theorem integrableOn_sobolevDensity_comp_realChart_add_mul_cylindricalEndLift
     {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) {c : ℂ} (a : ℂ)
     (hc : Complex.equivRealProdCLM c ∉ tsupport ξ) (b : ℝ) :
@@ -195,9 +204,9 @@ theorem integrableOn_sobolevDensity_comp_realChart_add_mul_cylindricalEndLift
   exact integrableOn_sobolevDensity_of_eventuallyEq_zero
     (continuous_sobolevDensity (hξ.comp (contDiff_realChart (by fun_prop)))) hN b
 
-/-- A `C¹` covector field supported away from `c` has integrable pulled-back Sobolev density
-in the input chart `z ↦ c + a φ₀(z)` on each half-cylinder when `u` and `J` along `u`
-are `C¹` on its support. -/
+/-- A $`C^1` covector field supported away from {lean}`c` has integrable pulled-back Sobolev density
+in the input chart $`z \mapsto c + a \varphi_0(z)` on each half-cylinder when {lean}`u` and
+{lean}`J` along {lean}`u` are $`C^1` on its support. -/
 theorem integrableOn_sobolevDensity_covectorPullback_realChart_add_mul_cylindricalEndLift
     {J : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hJ : ∀ z ∈ tsupport η, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))

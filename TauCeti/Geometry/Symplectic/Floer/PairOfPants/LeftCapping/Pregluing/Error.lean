@@ -8,70 +8,80 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.OutputEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton estimates at the ends of the capped input-exchange family
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), in the real
-coordinates `ℝ × ℝ ≃ ℂ`, with the cylindrical weight
-`ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²` (`TauCeti.Floer.cappedCylindricalWeight`). The surface has two
-ends: the input end at `1`, read in the positive end chart `φ'_1` of the pair of pants, and the
-output end recentred at `c`, read in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)`. The one-dimensional moduli
-spaces of the family break off Floer cylinders at both ends, and gluing reverses the breaking by
-the Newton iteration for the metric `ρ (ds² + dt²)` off the puncture
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`, for which the
-weight has bounded geometry, `TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`), starting
-from the pre-glued map: the pre-glued pair of pants `w_R = preglueEnd 1 x u v R` at the input end
-(`TauCeti.Floer.preglueEnd`), and `w_R = preglueAffineEnd c 1 ∞ x u v R` at the recentred output
-end (`TauCeti.Floer.preglueAffineEnd`). This file proves two of the inputs of the iteration,
-uniformly in the gluing parameter `R`.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`,
+$`0 \le c \le 1`, on the capped surface $`\mathbb{C} \setminus \{1\}`
+({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with the cylindrical weight
+$`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}` ({name}`TauCeti.Floer.cappedCylindricalWeight`).
+The surface has two ends: the input end at $`1`, read in the positive end chart $`\varphi'_1` of the
+pair of pants, and the output end recentred at $`c`, read in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`. The one-dimensional moduli spaces of the family
+break off Floer cylinders at both ends, and gluing reverses the breaking by the Newton iteration for
+the metric $`\rho (ds^2 + dt^2)` off the puncture
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`,
+for which the weight has bounded geometry,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.W1p")}`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`),
+starting from the pre-glued map: the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(1, x, u, v, R)` at the input end
+({name}`TauCeti.Floer.preglueEnd`), and
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` at the recentred output end
+({name}`TauCeti.Floer.preglueAffineEnd`). This file proves two of the inputs of the iteration,
+uniformly in the gluing parameter $`R`.
 
-* **A small defect.** If `u` solves the Floer equation of `K_c` on the capped surface, converging
-  along the end to an orbit `x` in `C¹` at the exponential rate `κ > 0`, and `v` is a Floer
-  cylinder converging to `x` at the same rate, then for every exponent `p` the defect
-  `ρ^(-1/2) F(w_R)` lies in `Lᵖ(ℂ ∖ {1}, ρ ds dt)` with norm at most `C' e^{-κ R}`. At the
-  recentred output end this is proved here, in the namespace `TauCeti.SymplecticForm`, as the
-  `preglueAffineEnd` form of
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_cappedDomain`.
-  That theorem itself, the input end, is proved for all Floer data equal to the pair-of-pants
-  datum far out on the end, as `K_c` is
-  (`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`), in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing`.
-* **A bounded `t`-derivative in the metric.** If the derivative of `u` in the metric and that of
-  `v` are bounded, then `ρ^(-1/2) ∂t w_R` is bounded on the capped surface by a constant
-  independent of `R`, at the input end (in the namespace `TauCeti.Floer`,
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_cappedDomain`) and at
-  the recentred output end (in the same namespace,
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain`).
+* *A small defect.* If $`u` solves the Floer equation of $`K_c` on the capped surface, converging
+  along the end to an orbit $`x` in $`C^1` at the exponential rate $`\kappa > 0`, and $`v` is a
+  Floer cylinder converging to $`x` at the same rate, then for every exponent $`p` the defect
+  $`\rho^{-1/2} F(w_R)` lies in $`L^p(\mathbb{C} \setminus \{1\}, \rho\, ds\, dt)` with norm at most
+  $`C' e^{-\kappa R}`. At the recentred output end this is proved here, in the namespace
+  {name}`TauCeti.SymplecticForm`, as the
+  {name (full := TauCeti.Floer.preglueAffineEnd)}`preglueAffineEnd` form of
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing")}`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_cappedDomain`.
+  That theorem itself, the input end, is proved for all Floer data equal to the pair-of-pants datum
+  far out on the end, as $`K_c` is
+  ({name}`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`), in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing`.
+* *A bounded $`t`-derivative in the metric.* If the derivative of $`u` in the metric and that of
+  $`v` are bounded, then $`\rho^{-1/2} \partial t w_R` is bounded on the capped surface by a
+  constant independent of $`R`, at the input end (in the namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_cappedDomain)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_cappedDomain`)
+  and at the recentred output end (in the same namespace,
+  {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain`).
 
-Both ends are ends of the pair of pants translated by `(c, 0)` with a conformal band chart of the
-capped surface, `TauCeti.Floer.cappedBandChart` (`c = 0`) and
-`TauCeti.Floer.cappedOutputBandChart c`, along which `2π ≤ r √ρ ≤ 8π`, respectively `π ≤ r √ρ ≤ 13π`
-beyond the height `0`. Far out on them the capped datum is the cylindrical datum of the end
-(`TauCeti.Floer.cappedExchangePerturbation_zero_add_one_mul_comp_eq_smul_endAngularForm_one`,
-`TauCeti.Floer.cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`), so the
-estimates at a moved end of a domain with a band chart, for the real translation `w ↦ c + 1 w`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error`) apply. The input end avoids
-its centre `1`, which is not in the capped surface; the centre `c` of the output end is not a
-puncture of it.
+Both ends are ends of the pair of pants translated by $`(c, 0)` with a conformal band chart of the
+capped surface, {name}`TauCeti.Floer.cappedBandChart` ($`c = 0`) and
+{forward_lean}`TauCeti.Floer.cappedOutputBandChart c`, along which
+$`2\pi \le r \sqrt{\rho} \le 8\pi`, respectively $`\pi \le r \sqrt{\rho} \le 13\pi` beyond the
+height $`0`. Far out on them the capped datum is the cylindrical datum of the end
+({name}`TauCeti.Floer.cappedExchangePerturbation_zero_add_one_mul_comp_eq_smul_endAngularForm_one`,
+{name}`TauCeti.Floer.cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`), so the
+estimates at a moved end of a domain with a band chart, for the real translation
+$`w \mapsto c + 1 w` ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error`)
+apply. The input end avoids its centre $`1`, which is not in the capped surface; the centre $`c` of
+the output end is not a puncture of it.
 
 The third input of the iteration, right inverses of the linearized operator on
-`W^{1,p}_0(ℂ ∖ {1})` bounded uniformly in `R`, is a separate statement; on `W^{1,2}` it is, at the
-input end, in the namespace `TauCeti.SymplecticForm`,
+$`W^{1,p}_0(\mathbb{C} \setminus \{1\})` bounded uniformly in $`R`, is a separate statement; on
+$`W^{1,2}` it is, at the input end, in the namespace {name}`TauCeti.SymplecticForm`,
 `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_cappedDomain`.
 The target is a symplectic vector space.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and on
   capping its inputs.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction, its error estimate and gluing by the Newton iteration.
 -/
 
@@ -87,22 +97,23 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace Floer
 
-/-- The chart of the input end of the capped surface is the end chart `φ'_1` moved by the identity
-`w ↦ 0 + 1 w`. -/
+/-- The chart of the input end of the capped surface is the end chart $`\varphi'_1` moved by the
+identity $`w \mapsto 0 + 1 w`. -/
 private theorem cappedBandChart_chart_eq_comp :
     cappedBandChart.chart =
       TauCeti.Complex.realChart (fun w ↦ 0 + 1 * w) ∘ positiveEndChart one := by
   rw [cappedBandChart_chart, TauCeti.Complex.realChart_zero_add_one_mul_eq_id, id_comp]
 
-/-- **The `t`-derivative of the pre-glued map at the input end of the capped surface is bounded
-uniformly in the gluing parameter.** Let `u` be differentiable on the capped surface `ℂ ∖ {1}` with
-derivative at most `B` in the metric `ρ (ds² + dt²)` of its cylindrical weight `ρ`, let `v` be
-differentiable with derivative at most `B`, of period one in `t`, and let `x` be a loop of period
-one with derivative `X`. Suppose that `u ∘ φ'_1` converges to `x` in `C¹` as `s → ∞`, and `v` to
-`x` in `C⁰` as `s → -∞`, at an exponential rate, uniformly for `t ∈ [0, 1]`. Then the
-`t`-derivative of the pre-glued pair of pants `w_R = preglueEnd 1 x u v R`, measured in the
-metric, is bounded on the capped surface by a constant independent of every large gluing parameter
-`R`. -/
+/-- *The $`t`-derivative of the pre-glued map at the input end of the capped surface is bounded
+uniformly in the gluing parameter.* Let {lean}`u` be differentiable on the capped surface
+$`\mathbb{C} \setminus \{1\}` with derivative at most {lean}`B` in the metric $`\rho (ds^2 + dt^2)`
+of its cylindrical weight $`\rho`, let {lean}`v` be differentiable with derivative at most
+{lean}`B`, of period one in $`t`, and let {lean}`x` be a loop of period one with derivative
+{lean}`X`. Suppose that $`u \circ \varphi'_1` converges to {lean}`x` in $`C^1` as $`s \to \infty`,
+and {lean}`v` to {lean}`x` in $`C^0` as $`s \to -\infty`, at an exponential rate, uniformly for
+$`t \in [0, 1]`. Then the $`t`-derivative of the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(1, x, u, v, R)`, measured in the metric, is bounded on the capped
+surface by a constant independent of every large gluing parameter $`R`. -/
 theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_cappedDomain
     {x X : ℝ → V} (hx : ∀ t, HasDerivAt x (X t) t) (hxp : Periodic x 1) {u v : ℝ × ℝ → V}
     (hu : DifferentiableOn ℝ u cappedDomain) (hv : Differentiable ℝ v)
@@ -128,16 +139,18 @@ theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_o
     (by simpa only [TauCeti.Complex.realChart_zero_add_one_mul_eq_id, id_comp] using hdux) hvx
   simpa only [preglueAffineEnd_zero_one] using h
 
-/-- **The `t`-derivative of the pre-glued map at the recentred output end of the capped surface is
-bounded uniformly in the gluing parameter.** Let `0 ≤ c ≤ 1`, let `u` be differentiable on the
-capped surface `ℂ ∖ {1}` with derivative at most `B` in the metric `ρ (ds² + dt²)` of its
-cylindrical weight `ρ`, let `v` be differentiable with derivative at most `B`, of period one in
-`t`, and let `x` be a loop of period one with derivative `X`. Suppose that `u` read in the
-recentred chart, `ζ ↦ u(φ'_∞(ζ) + (c, 0))`, converges to `x` in `C¹` as `s → ∞`, and `v` to `x` in
-`C⁰` as `s → -∞`, at an exponential rate, uniformly for `t ∈ [0, 1]`. Then the `t`-derivative of
-the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end, measured in
-the metric, is bounded on the capped surface by a constant independent of every large gluing
-parameter `R`. -/
+/-- *The $`t`-derivative of the pre-glued map at the recentred output end of the capped surface is
+bounded uniformly in the gluing parameter.* Let $`0 \le c \le 1`, let {lean}`u` be differentiable on
+the capped surface $`\mathbb{C} \setminus \{1\}` with derivative at most {lean}`B` in the metric
+$`\rho (ds^2 + dt^2)` of its cylindrical weight $`\rho`, let {lean}`v` be differentiable with
+derivative at most {lean}`B`, of period one in $`t`, and let {lean}`x` be a loop of period one with
+derivative {lean}`X`. Suppose that {lean}`u` read in the recentred chart,
+$`\zeta \mapsto u(\varphi'_{\infty}(\zeta) + (c, 0))`, converges to {lean}`x` in $`C^1` as
+$`s \to \infty`, and {lean}`v` to {lean}`x` in $`C^0` as $`s \to -\infty`, at an exponential rate,
+uniformly for $`t \in [0, 1]`. Then the $`t`-derivative of the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end, measured in the metric, is bounded on the capped surface by a constant independent of every
+large gluing parameter $`R`. -/
 theorem
 exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_cappedDomain
     {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {x X : ℝ → V} (hx : ∀ t, HasDerivAt x (X t) t)
@@ -173,19 +186,21 @@ open Floer
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The pre-gluing error at the recentred output end of the capped input-exchange family in `Lᵖ`
-of the cylindrical metric.** For `L ≥ 2` and `0 ≤ c ≤ 1`, let `H_∞` be a `C²` Hamiltonian of
-period one, and let `J` be almost complex structures equal to a continuous family `J_∞(t)` beyond
-some height `R₁` of the output end recentred at `c`, read in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)`. Let
-`u` be `C¹` on the capped surface `ℂ ∖ {1}` and solve there the Floer equation of the capped
-input-exchange datum `TauCeti.Floer.cappedExchangePerturbation H L c`, with `u` read in the
-recentred chart converging to a one-periodic orbit `x` of the end Hamiltonian `H'_∞` in `C¹` at the
-exponential rate `κ > 0`, and let `v` be a `C¹` Floer cylinder of period one in `t` for
-`(J_∞, H'_∞)` converging to `x` at the same rate as `s → -∞`. Then for every exponent `p` and every
-large `R` the Floer operator of the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the
-recentred output end, measured in the metric `ρ (ds² + dt²)` of the cylindrical weight `ρ` of the
-capped surface, is exponentially small: `ρ^(-1/2) F(w_R)` lies in `Lᵖ(ℂ ∖ {1}, ρ ds dt)` with norm
-at most `C' e^{-κ R}`. -/
+/-- *The pre-gluing error at the recentred output end of the capped input-exchange family in $`L^p`
+of the cylindrical metric.* For $`L \ge 2` and $`0 \le c \le 1`, let $`H_{\infty}` be a $`C^2`
+Hamiltonian of period one, and let {lean}`J` be almost complex structures equal to a continuous
+family $`J_{\infty}(t)` beyond some height {lean}`R₁` of the output end recentred at {lean}`c`, read
+in the chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`. Let {lean}`u` be $`C^1` on the
+capped surface $`\mathbb{C} \setminus \{1\}` and solve there the Floer equation of the capped
+input-exchange datum {lean}`TauCeti.Floer.cappedExchangePerturbation H L c`, with {lean}`u` read in
+the recentred chart converging to a one-periodic orbit {lean}`x` of the end Hamiltonian
+$`H'_{\infty}` in $`C^1` at the exponential rate $`\kappa > 0`, and let {lean}`v` be a $`C^1` Floer
+cylinder of period one in $`t` for $`(J_{\infty}, H'_{\infty})` converging to {lean}`x` at the same
+rate as $`s \to -\infty`. Then for every exponent {lean}`p` and every large $`R` the Floer operator
+of the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the
+recentred output end, measured in the metric $`\rho (ds^2 + dt^2)` of the cylindrical weight $`\rho`
+of the capped surface, is exponentially small: $`\rho^{-1/2} F(w_R)` lies in
+$`L^p(\mathbb{C} \setminus \{1\}, \rho\, ds\, dt)` with norm at most $`C' e^{-\kappa R}`. -/
 theorem
 exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_cappedDomain
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : Periodic (H inf) 1)

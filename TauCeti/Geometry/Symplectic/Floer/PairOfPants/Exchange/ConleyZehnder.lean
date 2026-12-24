@@ -10,52 +10,60 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Translation
 import TauCeti.Analysis.ODE.PeriodicOrbitLimit
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index along the input-exchange family in terms of Conley–Zehnder indices
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair of pants
-`S = ℂ ∖ {0, 1}`: the pair-of-pants datum far out on the two input ends, and on the output end the
-pair-of-pants datum translated by `c`, which is `H_∞(t) dt` in the end chart `c + φ'_∞` recentred
-at `c`. Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with
-the symplectic form `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`), and let `y_q` be
-nondegenerate one-periodic orbits of the end Hamiltonians `H'_q`. This file proves that the
-realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `K_c`, along a
-map `u` whose ends are the orbits `y_q`, read in the end charts `φ'_0`, `φ'_1` of the inputs and in
-the recentred chart `c + φ'_∞` of the output, is Fredholm of index
+$`K_c`, the {name}`TauCeti.Floer.exchangePerturbation` of $`H` and $`c`, $`0 \le c \le 1`, on the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`: the pair-of-pants datum far out on the two input
+ends, and on the output end the pair-of-pants datum translated by $`c`, which is $`H_{\infty}(t) dt`
+in the end chart $`c + \varphi'_{\infty}` recentred at $`c`. Let $`F` be a finite-dimensional
+complex inner product space of complex dimension $`n`, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`),
+and let $`y_q` be nondegenerate one-periodic orbits of the end Hamiltonians $`H'_q`. This file
+proves that the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator
+of $`K_c`, along a map $`u` whose ends are the orbits $`y_q`, read in the end charts $`\varphi'_0`,
+$`\varphi'_1` of the inputs and in the recentred chart $`c + \varphi'_{\infty}` of the output, is
+Fredholm of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_{\infty}, y_{\infty}) - n`
 
-at every member `c` (in the namespace `TauCeti.SymplecticForm`,
-`isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq` and
-`index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub`).
-This is the index of a pair of pants with the same orbits at its ends
-(`TauCeti.SymplecticForm.`
-`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`), which
-the operator along every member of the family shares
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate`):
-the map `u ∘ Φ_c`, for the map `Φ_c` of `TauCeti.Floer.exchangeMap`, which is the identity near the
-input ends and the translation by `c` far out on the output end, is such a pair of pants.
+at every member $`c` (in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq)}`isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq`
+and
+{forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub`).
+This is the index of a pair of pants with the same orbits at its ends (namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`),
+which the operator along every member of the family shares
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate`):
+the map $`u \circ \Phi_c`, for the map $`\Phi_c` of {name}`TauCeti.Floer.exchangeMap`, which is the
+identity near the input ends and the translation by $`c` far out on the output end, is such a pair
+of pants.
 
-Far out on the ends, the structures `J` are `C¹` families `J_q(t)` of structures of the end
-coordinate; the comparison pair of pants is `(J ∘ Φ_c, u ∘ Φ_c)`, with the same end structures.
-For the index, `J` is moreover `ω`-tame everywhere and `C¹` and `ω`-compatible over `S`.
+Far out on the ends, the structures $`J` are $`C^1` families $`J_q(t)` of structures of the end
+coordinate; the comparison pair of pants is $`(J \circ \Phi_c, u \circ \Phi_c)`, with the same end
+structures. For the index, $`J` is moreover $`\omega`-tame everywhere and $`C^1` and
+$`\omega`-compatible over $`S`.
 
 ## Main results
 
-* `isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq`,
-  in the namespace `TauCeti.SymplecticForm`: the Fredholm property at every member of the
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq)}`isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the Fredholm property at every member of the
   input-exchange family, along a map whose ends are orbits.
-* `index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub`,
-  in the namespace `TauCeti.SymplecticForm`: the index formula at every member of the
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the index formula at every member of the
   input-exchange family.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the index of the pair-of-pants operator and its graded commutativity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix A, on the index of real Cauchy–Riemann operators on punctured Riemann surfaces and
   its stability under deformations.
 -/
@@ -75,9 +83,10 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 attribute [local instance] InnerProductSpace.complexToReal
 
-/-- **The ends of a map read through `Φ_c`.** If `u ∘ φ'_q` is `y_q` beyond the height `R` of the
-input ends and `u ∘ (c + φ'_∞)` is `y_∞` beyond `R` on the output end recentred at `c`, then
-`u ∘ Φ_c ∘ φ'_q` is `y_q` beyond the height `max R 2` of every end. -/
+/-- *The ends of a map read through $`\Phi_c`.* If $`u \circ \varphi'_q` is $`y_q` beyond the height
+{lean}`R` of the input ends and $`u \circ (c + \varphi'_{\infty})` is $`y_{\infty}` beyond {lean}`R`
+on the output end recentred at {lean}`c`, then $`u \circ \Phi_c \circ \varphi'_q` is $`y_q` beyond
+the height {lean}`max R 2` of every end. -/
 private theorem comp_exchangeMap_positiveEndChart_eq {α : Type*} {y : Puncture → ℝ → α}
     {c R : ℝ} {u : ℝ × ℝ → α}
     (hur : ∀ q, q ≠ inf → ∀ ζ : ℝ × ℝ, R ≤ ζ.1 → u (positiveEndChart q ζ) = y q ζ.2)
@@ -96,10 +105,11 @@ private theorem comp_exchangeMap_positiveEndChart_eq {α : Type*} {y : Puncture 
   · rw [exchangeMap_eq_self_of_pos hq (by linarith)]
     exact hur q hq ζ hR
 
-/-- **The end structures along the orbits are compatible.** If `J ∘ φ'_q = J_q(t)` and
-`u ∘ φ'_q = y_q` beyond the height `R` of the input ends, and likewise in the output end chart
-`c + φ'_∞` recentred at `c`, with `|c| ≤ 1`, then each `J_q(t)` is compatible with `ω` at `y_q(t)`
-as soon as `J` is compatible with `ω` along `u` over `S`. -/
+/-- *The end structures along the orbits are compatible.* If $`J \circ \varphi'_q = J_q(t)` and
+$`u \circ \varphi'_q = y_q` beyond the height {lean}`R` of the input ends, and likewise in the
+output end chart $`c + \varphi'_{\infty}` recentred at {lean}`c`, with $`|c| \le 1`, then each
+$`J_q(t)` is compatible with {lean}`ω` at $`y_q(t)` as soon as {lean}`J` is compatible with
+{lean}`ω` along {lean}`u` over $`S`. -/
 private theorem compatible_of_comp_positiveEndChart_eq {V : Type*} [AddCommGroup V] [Module ℝ V]
     {ω : SymplecticForm V} {c R : ℝ} (hc : |c| ≤ 1) {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Je : Puncture → ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {y : Puncture → ℝ → V}
@@ -118,11 +128,12 @@ private theorem compatible_of_comp_positiveEndChart_eq {V : Type*} [AddCommGroup
   exact hJc _ ((exchangeMap_mem_thricePuncturedSphereReal_iff hc _).2
     (positiveEndChart_mem_thricePuncturedSphereReal (lt_max_of_lt_right two_pos)))
 
-/-- **A map whose output end, recentred at `c`, is an orbit solves the Floer equation there.** If
-`J ∘ (c + φ'_∞)` is a family `J_∞(t)` of structures of the end coordinate and `u ∘ (c + φ'_∞)` is
-the orbit `y` of `H'_∞` beyond the height `T ≥ 2` of the output end recentred at `c`, then `u`
-solves the Floer equation of the member `K_c` of the input-exchange family at the points
-`z + (c, 0)` with `z` beyond `T` in the output end where it is differentiable. -/
+/-- *A map whose output end, recentred at {lean}`c`, is an orbit solves the Floer equation there.*
+If $`J \circ (c + \varphi'_{\infty})` is a family $`J_{\infty}(t)` of structures of the end
+coordinate and $`u \circ (c + \varphi'_{\infty})` is the orbit {lean}`y` of $`H'_{\infty}` beyond
+the height $`T \ge 2` of the output end recentred at {lean}`c`, then {lean}`u` solves the Floer
+equation of the member $`K_c` of the input-exchange family at the points $`z + (c, 0)` with
+{lean}`z` beyond {lean}`T` in the output end where it is differentiable. -/
 private theorem isComplexLinearMap_perturbedFDeriv_exchangePerturbation_add
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHd : ∀ q t, Differentiable ℝ (H q t)) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {y : ℝ → F}
@@ -155,14 +166,15 @@ private theorem isComplexLinearMap_perturbedFDeriv_exchangePerturbation_add
   rw [← perturbedFDeriv_comp_add_right]
   exact h
 
-/-- **The operator along a member is Fredholm when the ends of the map are orbits.** Let `H_q` be
-period-one, jointly `C³` Hamiltonians whose end Hamiltonians `H'_q` have globally Lipschitz vector
-fields and nondegenerate one-periodic orbits `y_q`. For `0 ≤ c ≤ 1`, structures `J` that are `C¹`
-and `ω`-compatible along a `C¹` map `u` on `S`, and equal to a `C¹` family `J_q(t)` of structures
-of the end coordinate, `C²` along `y_q`, beyond the height `R` of the input ends and of the output
-end recentred at `c`, where `u` runs along the orbits `y_q`, the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `J` and
-`K_c = TauCeti.Floer.exchangePerturbation H c` along `u` is Fredholm. -/
+/-- *The operator along a member is Fredholm when the ends of the map are orbits.* Let $`H_q` be
+period-one, jointly $`C^3` Hamiltonians whose end Hamiltonians $`H'_q` have globally Lipschitz
+vector fields and nondegenerate one-periodic orbits $`y_q`. For $`0 \le c \le 1`, structures
+{lean}`J` that are $`C^1` and $`\omega`-compatible along a $`C^1` map {lean}`u` on $`S`, and equal
+to a $`C^1` family $`J_q(t)` of structures of the end coordinate, $`C^2` along $`y_q`, beyond the
+height {lean}`R` of the input ends and of the output end recentred at {lean}`c`, where {lean}`u`
+runs along the orbits $`y_q`, the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the
+linearized Floer operator of {lean}`J` and $`K_c = \operatorname{exchangePerturbation}(H, c)` along
+{lean}`u` is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
@@ -229,27 +241,30 @@ theorem isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_po
     (fun q hq ↦ (hlim q hq).1.tendstoUniformlyOn) hlim_inf.1.tendstoUniformlyOn
     (fun q hq ↦ (hlim q hq).2.tendstoUniformlyOn) hlim_inf.2.tendstoUniformlyOn
 
-/-- **The index along the input-exchange family is given by the Conley–Zehnder indices of its
-ends.** Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with
-the symplectic form `ω = Im ⟪·, ·⟫`, and let `H_q` be period-one, jointly `C³` Hamiltonians on the
-three ends `q` of the pair of pants `S = ℂ ∖ {0, 1}`, whose end Hamiltonians `H'_q`, read in the
-positive end charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits
-`y_q`. For `0 ≤ c ≤ 1`, let `J` be `ω`-tame structures that are `C¹` and `ω`-compatible on `S`,
-and `u` a `C³` map on `S`, such that beyond the height `R` of the input ends `J ∘ φ'_q = J_q(t)`
-and `u ∘ φ'_q = y_q`, and beyond the height `R` of the output end recentred at `c`, in the chart
-`c + φ'_∞`, `J ∘ (c + φ'_∞) = J_∞(t)` and `u ∘ (c + φ'_∞) = y_∞`, for `C¹` families `J_q(t)` of
-structures of the end coordinate that are `C²` along `y_q`. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `J` and the member
-`K_c = TauCeti.Floer.exchangePerturbation H c` of the input-exchange family along `u`, which is
-Fredholm
-(`isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq`),
+/-- *The index along the input-exchange family is given by the Conley–Zehnder indices of its ends.*
+Let {lean}`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with
+the symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be
+period-one, jointly $`C^3` Hamiltonians on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, whose end Hamiltonians $`H'_q`, read in the positive end
+charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits $`y_q`. For
+$`0 \le c \le 1`, let {lean}`J` be $`\omega`-tame structures that are $`C^1` and
+$`\omega`-compatible on $`S`, and {lean}`u` a $`C^3` map on $`S`, such that beyond the height
+{lean}`R` of the input ends $`J \circ \varphi'_q = J_q(t)` and $`u \circ \varphi'_q = y_q`, and
+beyond the height {lean}`R` of the output end recentred at {lean}`c`, in the chart
+$`c + \varphi'_{\infty}`, $`J \circ (c + \varphi'_{\infty}) = J_{\infty}(t)` and
+$`u \circ (c + \varphi'_{\infty}) = y_{\infty}`, for $`C^1` families $`J_q(t)` of structures of the
+end coordinate that are $`C^2` along $`y_q`. Then the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of {lean}`J` and the member
+$`K_c = \operatorname{exchangePerturbation}(H, c)` of the input-exchange family along {lean}`u`,
+which is Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_exchangePerturbation_of_comp_positiveEndChart_eq`),
 has index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`,
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_{\infty}, y_{\infty}) - n`,
 
 the index of a pair of pants with the same orbits at its ends
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`): the
-pair of pants `(J ∘ Φ_c, u ∘ Φ_c)`. -/
+({name}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`): the
+pair of pants $`(J \circ \Phi_c, u \circ \Phi_c)`. -/
 theorem index_floerConformalSobolevOperator_exchangePerturbation_eq_sum_orbitConleyZehnderIndex_sub
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}

@@ -10,64 +10,69 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the input-exchange family with nondegenerate ends at cap classes
 
-Graded commutativity of the pair-of-pants product is proved with the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, of perturbation data on the pair of
-pants `S = ℂ ∖ {0, 1}`, whose output end is the end at `∞` recentred at `c`. The energy identity of
-a member of the family at cap classes of its asymptotic orbits, and the action bound and the energy
-cutoff it gives
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass`), hold for maps whose
-loops along the input ends and along the recentred output end converge in `C¹`, through charts of
-`M`, to smooth loops. This file shows that a Floer solution of the family whose ends are cylindrical
-and nondegenerate in symplectic charts has such ends, and so removes these `C¹` hypotheses from the
-three statements, as `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate`
-does for the pair of pants. The constants of the bounds are `C₀ + C₁ + C_∞` for `|H_q| ≤ C_q`,
-whatever `c ∈ [0, 1]`.
+Graded commutativity of the pair-of-pants product is proved with the input-exchange family $`K_c`,
+given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, of
+perturbation data on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, whose output end is the
+end at $`\infty` recentred at $`c`. The energy identity of a member of the family at cap classes of
+its asymptotic orbits, and the action bound and the energy cutoff it gives
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass`), hold for maps
+whose loops along the input ends and along the recentred output end converge in $`C^1`, through
+charts of $`M`, to smooth loops. This file shows that a Floer solution of the family whose ends are
+cylindrical and nondegenerate in symplectic charts has such ends, and so removes these $`C^1`
+hypotheses from the three statements, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate` does
+for the pair of pants. The constants of the bounds are $`C_0 + C_1 + C_{\infty}` for
+$`|H_q| \le C_q`, whatever $`c \in [0, 1]`.
 
-**The ends in charts.** Suppose that, beyond some height `s₀`, the end `q` of `u` lies in a
-compact set `B_q` in the source of a symplectic chart `φ_q` which reads `H_q` as a smooth
-`1`-periodic Hamiltonian `F_q` whose `1`-periodic orbits in `φ_q(B_q)` are nondegenerate, and the
-almost complex structures are cylindrical there, read in the chart as a `C²` family; for the
-output end, all this is asked of the end recentred at `c`, the points `φ_∞(-s, t) + c` for the end
-chart `φ_∞` of `∞`.
+*The ends in charts.* Suppose that, beyond some height $`s_0`, the end $`q` of $`u` lies in a
+compact set $`B_q` in the source of a symplectic chart $`\varphi_q` which reads $`H_q` as a smooth
+$`1`-periodic Hamiltonian $`F_q` whose $`1`-periodic orbits in $`\varphi_q(B_q)` are nondegenerate,
+and the almost complex structures are cylindrical there, read in the chart as a $`C^2` family; for
+the output end, all this is asked of the end recentred at $`c`, the points
+$`\varphi_{\infty}(-s, t) + c` for the end chart $`\varphi_{\infty}` of $`\infty`.
 
-* **The input ends.** Beyond the height `2` the member `K_c` is `H_q(t) dt` on the input end `q`
-  (`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`), so the exponential convergence of
-  an end of a Floer solution in a manifold
-  (`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`) applies to `u` there.
-* **The recentred output end.** Beyond the height `2` of the output end, `K_c` at `w + c` is
-  `H_∞(t) dt` in the end coordinate of `∞` at `w`
-  (`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm`). The translate
-  `v(z) = u(z + (c, 0))` solves the Floer equation for the translated datum
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_add_right`), with the same energy
-  (`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`), on the translate of `S`,
-  which contains the far part of the end of `∞`
-  (`TauCeti.Floer.exists_forall_positiveEndChart_inf_add_mem_sdiff`). The exponential convergence
-  applied to the end `∞` of `v` is the convergence of the recentred output end of `u`, read with
-  the height reversed (`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`).
+* *The input ends.* Beyond the height $`2` the member $`K_c` is $`H_q(t) dt` on the input end $`q`
+  ({name}`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`), so the exponential
+  convergence of an end of a Floer solution in a manifold
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`)
+  applies to $`u` there.
+* *The recentred output end.* Beyond the height $`2` of the output end, $`K_c` at $`w + c` is
+  $`H_{\infty}(t) dt` in the end coordinate of $`\infty` at $`w`
+  ({name}`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm`). The translate
+  $`v(z) = u(z + (c, 0))` solves the Floer equation for the translated datum
+  ({name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_add_right`), with the same energy
+  ({name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`), on the translate of
+  $`S`, which contains the far part of the end of $`\infty`
+  ({name}`TauCeti.Floer.exists_forall_positiveEndChart_inf_add_mem_sdiff`). The exponential
+  convergence applied to the end $`\infty` of $`v` is the convergence of the recentred output end of
+  $`u`, read with the height reversed ({name}`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action_of_cylindrical`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action_of_cylindrical)}`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action_of_cylindrical`:
   the energy identity
-  `E(u) = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) - ∫_S R_{K_c}(u)`
+  $`E(u) = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa) - \int_S R_{K_c}(u)`
   for a Floer solution with integrable energy and nondegenerate ends.
-* `neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_`
-  `of_cylindrical`: for tame structures, the combination of capped actions and the area of the
-  class is at least `-(C₀ + C₁ + C_∞)`, with no hypothesis on the energy of `u`.
-* `integral_floerEnergyDensity_exchangePerturbation_le_action_add_action_sub_action_add_`
-  `of_cylindrical`: the energy cutoff, the energy is at most that combination plus `C₀ + C₁ + C_∞`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_of_cylindrical)}`neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_of_cylindrical`:
+  for tame structures, the combination of capped actions and the area of the
+  class is at least $`-(C_0 + C_1 + C_{\infty})`, with no hypothesis on the energy of $`u`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_le_action_add_action_sub_action_add_of_cylindrical)}`integral_floerEnergyDensity_exchangePerturbation_le_action_add_action_sub_action_add_of_cylindrical`:
+  the energy cutoff, the energy is at most that combination plus $`C_0 + C_1 + C_{\infty}`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product and its energy
   estimate.
 -/
@@ -96,9 +101,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
   {u : ℝ × ℝ → M} {J : ∀ z, AlmostComplexStructure (TangentSpace I (u z))}
 
 /-- An input end of a Floer solution of the input-exchange family that is cylindrical and
-nondegenerate in a symplectic chart converges in `C¹` to a smooth loop in the chart: beyond the
-height `2` the member `K_c` is `H_q(t) dt` on the end `q`, so the exponential convergence of the
-ends of Floer solutions in a manifold applies. -/
+nondegenerate in a symplectic chart converges in $`C^1` to a smooth loop in the chart: beyond the
+height $`2` the member $`K_c` is $`H_q(t) dt` on the end {lean}`q`, so the exponential convergence
+of the ends of Floer solutions in a manifold applies. -/
 private theorem exists_inputEndHypotheses_exchangePerturbation (hω : ω.IsNondegenerate)
     {q : Puncture} (hq : q ≠ .inf) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -151,11 +156,11 @@ private theorem exists_inputEndHypotheses_exchangePerturbation (hω : ω.IsNonde
   simp only [hε, one_mul] at hsrc hconv
   exact ⟨ξ, hξ, hper, ht, hsrc, hconv⟩
 
-/-- The output end of a Floer solution of the input-exchange family, recentred at `c`, that is
-cylindrical and nondegenerate in a symplectic chart converges in `C¹` to a smooth loop in the
-chart, read with the height reversed: the translate `z ↦ u(z + (c, 0))` solves the Floer equation
-for the translated datum on the translate of `S`, with the same energy, and that datum is
-`H_∞(t) dt` beyond the height `2` of the end of `∞`. -/
+/-- The output end of a Floer solution of the input-exchange family, recentred at {lean}`c`, that is
+cylindrical and nondegenerate in a symplectic chart converges in $`C^1` to a smooth loop in the
+chart, read with the height reversed: the translate $`z \mapsto u(z + (c, 0))` solves the Floer
+equation for the translated datum on the translate of $`S`, with the same energy, and that datum is
+$`H_{\infty}(t) dt` beyond the height $`2` of the end of $`\infty`. -/
 private theorem exists_outputEndHypotheses_exchangePerturbation (hω : ω.IsNondegenerate)
     (hH : Periodic (H .inf) 1) (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (H .inf)))
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u thricePuncturedSphereReal)
@@ -233,8 +238,8 @@ private theorem exists_outputEndHypotheses_exchangePerturbation (hω : ω.IsNond
 
 /-- The ends of a Floer solution of the input-exchange family that are cylindrical and
 nondegenerate in symplectic charts satisfy the end hypotheses of the energy identity of the family
-at cap classes: the input ends converge in `C¹` to smooth loops in their charts, and so does the
-output end recentred at `c`, read with the height reversed. -/
+at cap classes: the input ends converge in $`C^1` to smooth loops in their charts, and so does the
+output end recentred at {lean}`c`, read with the height reversed. -/
 private theorem exists_endHypotheses_exchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
@@ -320,26 +325,28 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace G M] [I.Boundaryless] [Is
   {ch : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **The energy identity of the input-exchange family with nondegenerate ends at cap classes of
-its asymptotic orbits.** Let `ω` be a closed nondegenerate two-form on a compact manifold `M`, `a` a
-homomorphism on `H₂(M; ℤ)` which is the integral of `ω` on spherical classes based at the base
-points of the loops `γ₀`, `γ₁` and `γ` below, and `K_c` the member `c ∈ [0, 1]` of the
-input-exchange family of `C¹` period-one Hamiltonians `H_q`. Let `u` be a smooth solution of the
-Floer equation `(du - X_{K_c})^{0,1} = 0` on `S` with integrable energy and symplectic area
-densities, whose loops along the input ends `0`, `1` and along the output end recentred at `c`
-converge to loops `γ₀`, `γ₁` and `γ`. Suppose that beyond a height `s₀` these ends lie in
-compact sets `B_q` on which the almost complex structures are cylindrical structures `J_q(t)`, and
-that `B_q` lies in the source of a symplectic chart `φ_q` reading `H_q` as a smooth `1`-periodic
-Hamiltonian `F_q` with nondegenerate `1`-periodic orbits in `φ_q(B_q)` and `J_q` as a `C²` family,
-as in `exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`. Then for cap classes
-`κ₀`, `κ₁`, `κ` of these loops
+/-- *The energy identity of the input-exchange family with nondegenerate ends at cap classes of its
+asymptotic orbits.* Let {lean}`ω` be a closed nondegenerate two-form on a compact manifold
+{lean}`M`, {lean}`a` a homomorphism on $`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω` on
+spherical classes based at the base points of the loops {lean}`γ₀`, {lean}`γ₁` and {lean}`γ` below,
+and $`K_c` the member $`c \in [0, 1]` of the input-exchange family of $`C^1` period-one Hamiltonians
+$`H_q`. Let {lean}`u` be a smooth solution of the Floer equation $`(du - X_{K_c})^{0,1} = 0` on $`S`
+with integrable energy and symplectic area densities, whose loops along the input ends $`0`, $`1`
+and along the output end recentred at {lean}`c` converge to loops {lean}`γ₀`, {lean}`γ₁` and
+{lean}`γ`. Suppose that beyond a height {lean}`s₀` these ends lie in compact sets $`B_q` on which
+the almost complex structures are cylindrical structures $`J_q(t)`, and that $`B_q` lies in the
+source of a symplectic chart $`\varphi_q` reading $`H_q` as a smooth $`1`-periodic Hamiltonian
+$`F_q` with nondegenerate $`1`-periodic orbits in $`\varphi_q(B_q)` and $`J_q` as a $`C^2` family,
+as in {name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`. Then for cap
+classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these loops
 
-`∫_S E = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) - ∫_S R_{K_c}(u)`,
+$`\int_S E = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa) - \int_S R_{K_c}(u)`,
 
-where `A_H` is the capped action `TauCeti.Floer.SphericalCapClass.action` and `κ₀ ⊔_u κ₁` the cap
-class of `γ` glued from `κ₀` and `κ₁` along the seamed pair of pants of `u ∘ Φ_c`, for the
-diffeomorphism `Φ_c = TauCeti.Floer.exchangeMap c`, as in
-`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action`. -/
+where $`A_H` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action` and
+$`\kappa_0 \sqcup_u \kappa_1` the cap class of {lean}`γ` glued from {lean}`κ₀` and {lean}`κ₁` along
+the seamed pair of pants of $`u \circ \Phi_c`, for the diffeomorphism $`\Phi_c`, given by
+{lean}`TauCeti.Floer.exchangeMap c`, as in
+{name}`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action`. -/
 theorem
     integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -441,17 +448,17 @@ theorem
     hc₀ hc₁ hu hE hA hγ₀ hγ₁ hγ hξ₀ hp₀ ht₀ hsrc₀ hconv₀ hξ₁ hp₁ ht₁ hsrc₁ hconv₁
     hξ hp ht hsrc hconv ha₀ ha₁ ha hc₀' hc₁' h₀₁ h₀ h₁ hc' κ₀ κ₁ κ
 
-/-- **The capped actions along the input-exchange family with nondegenerate ends are bounded
-below.** Under the hypotheses of
-`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action_of_cylindrical`,
-without the integrability of the energy density, let the almost complex structures `J z` be tamed
-by `ω`, and let `|H_q| ≤ C_q`. Then
+/-- *The capped actions along the input-exchange family with nondegenerate ends are bounded below.*
+Under the hypotheses of
+{name}`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action_of_cylindrical`,
+without the integrability of the energy density, let the almost complex structures $`J(z)` be tamed
+by {lean}`ω`, and let $`|H_q| \le C_q`. Then
 
-`-(C₀ + C₁ + C_∞) ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`,
+$`-(C_0 + C_1 + C_\infty) \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa)`,
 
-uniformly in `c ∈ [0, 1]`. This is the lower bound on the area of the classes of the Floer solutions
-of the family between given capped nondegenerate orbits behind the support of the coefficients of
-the commutativity homotopy. -/
+uniformly in $`c \in [0, 1]`. This is the lower bound on the area of the classes of the Floer
+solutions of the family between given capped nondegenerate orbits behind the support of the
+coefficients of the commutativity homotopy. -/
 theorem
 neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -547,14 +554,14 @@ neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbati
     hHs hc₀ hc₁ hBq hu hA hγ₀ hγ₁ hγ hξ₀ hp₀ ht₀ hsrc₀ hconv₀ hξ₁ hp₁ ht₁ hsrc₁ hconv₁
     hξ hp ht hsrc hconv ha₀ ha₁ ha hc₀' hc₁' h₀₁ h₀ h₁ hc' κ₀ κ₁ κ hJ hfloer
 
-/-- **The energy cutoff along the input-exchange family with nondegenerate ends at cap classes.**
+/-- *The energy cutoff along the input-exchange family with nondegenerate ends at cap classes.*
 Under the hypotheses of
-`neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_of_cylindrical`,
-the energy of the Floer solution `u` is at most
+{name}`neg_sum_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_of_cylindrical`,
+the energy of the Floer solution {lean}`u` is at most
 
-`A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + C₀ + C₁ + C_∞`,
+$`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa) + C_0 + C_1 + C_\infty`,
 
-uniformly in `c ∈ [0, 1]`: bounding the actions and the area of the class of `u` bounds its
+uniformly in $`c \in [0, 1]`: bounding the actions and the area of the class of {lean}`u` bounds its
 energy. -/
 theorem
 integral_floerEnergyDensity_exchangePerturbation_le_action_add_action_sub_action_add_of_cylindrical

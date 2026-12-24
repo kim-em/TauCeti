@@ -11,88 +11,98 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds
 import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the ends of the pair of pants
 
 Solutions of bounded energy of a Floer problem in a closed manifold may lose energy along an end
-`q` of the thrice-punctured sphere, where a Floer cylinder breaks off. This file finds it for any
-perturbations `Kₖ` which beyond a common height of `q` are the cylindrical datum `H_q(t) dt`.
+$`q` of the thrice-punctured sphere, where a Floer cylinder breaks off. This file finds it for any
+perturbations $`K_k` which beyond a common height of $`q` are the cylindrical datum $`H_q(t) dt`.
 
-Read the end `q` in its positive end chart `φ'_q(s, t)` (`TauCeti.Floer.positiveEndChart`), in
-which `s → ∞` along the end: it is the end chart `φ_q` (`TauCeti.Floer.endChart`) on the input ends
-and `(s, t) ↦ φ_∞(-s, -t)` on the output end. In it the datum `H_q(t) dt` reads as the cylindrical
-datum `H'_q(t) dt` of the end Hamiltonian `H'_q(t) = ±H_q(±t)`
-(`TauCeti.Floer.positiveEndHamiltonian`).
+Read the end $`q` in its positive end chart $`\varphi'_q(s, t)`
+({name}`TauCeti.Floer.positiveEndChart`), in which $`s \to \infty` along the end: it is the end
+chart $`\varphi_q` ({name}`TauCeti.Floer.endChart`) on the input ends and
+$`(s, t) \mapsto \varphi_{\infty}(-s, -t)` on the output end. In it the datum $`H_q(t) dt` reads as
+the cylindrical datum $`H'_q(t) dt` of the end Hamiltonian $`H'_q(t) = \pm H_q(\pm t)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`).
 
-**Solutions on an open set containing the whole end.** Let the structures be end structures
-`J'_q(t)` beyond a height `a` in `φ'_q`, and let `uₖ` be smooth solutions on an open set `U`
-containing the whole image of `φ'_q`, with energy at most `E₀`. Their readings `uₖ ∘ φ'_q` are
-Floer half-cylinders of `H'_q(t) dt` beyond `a`, with energy at most `E₀`
-(`contMDiff_and_isComplexLinearMap_and_integral_le_comp_positiveEndChart` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). The breaking of Floer half-cylinders,
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`, therefore applies to the readings, with a
-threshold `δ` that depends only on the end data, not on the data `K` or the height `a`. This
-applies to every family of Floer data on the pair of pants and its capped domains whose members
-agree with `H_q(t) dt` beyond a uniform height on the end `q`, whenever the whole end lies in the
-domain of the solutions.
+*Solutions on an open set containing the whole end.* Let the structures be end structures $`J'_q(t)`
+beyond a height $`a` in $`\varphi'_q`, and let $`u_k` be smooth solutions on an open set $`U`
+containing the whole image of $`\varphi'_q`, with energy at most $`E_0`. Their readings
+$`u_k \circ \varphi'_q` are Floer half-cylinders of $`H'_q(t) dt` beyond $`a`, with energy at most
+$`E_0`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_and_isComplexLinearMap_and_integral_le_comp_positiveEndChart)}`contMDiff_and_isComplexLinearMap_and_integral_le_comp_positiveEndChart`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The breaking of Floer
+half-cylinders, {module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`, therefore applies
+to the readings, with a threshold $`\delta` that depends only on the end data, not on the data $`K`
+or the height $`a`. This applies to every family of Floer data on the pair of pants and its capped
+domains whose members agree with $`H_q(t) dt` beyond a uniform height on the end $`q`, whenever the
+whole end lies in the domain of the solutions.
 
-**Solutions on the pair of pants.** On `S = ℂ ∖ {0, 1}` itself, `φ'_q` meets the other punctures
-for negative `s`, so the reading `uₖ ∘ φ'_q` of a solution `uₖ` on `S` is only smooth on a
-half-cylinder. This covers, for instance, the members of the input-exchange family along its input
-ends (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Breaking`). Since
-`φ'_q` maps the half-cylinder `s > 0` into `S`, the reading is smooth there and of period one in
-`t`. Beyond the height `max T₀ 2 + 1` it solves the Floer equation of `H'_q(t) dt` and `J_q(t)`,
-with energy over the half-strip at most the energy of `uₖ`, by the readings of the ends of Floer
-pairs of pants (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback`). The breaking of
-Floer half-cylinders, which only asks for maps smooth on a half-cylinder, applies to the readings,
-with a threshold `δ` that depends only on the end data, not on the perturbations.
+*Solutions on the pair of pants.* On $`S = \mathbb{C} \setminus \{0, 1\}` itself, $`\varphi'_q`
+meets the other punctures for negative $`s`, so the reading $`u_k \circ \varphi'_q` of a solution
+$`u_k` on $`S` is only smooth on a half-cylinder. This covers, for instance, the members of the
+input-exchange family along its input ends
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Breaking`).
+Since $`\varphi'_q` maps the half-cylinder $`s > 0` into $`S`, the reading is smooth there and of
+period one in $`t`. Beyond the height $`\max T_0 2 + 1` it solves the Floer equation of
+$`H'_q(t) dt` and $`J_q(t)`, with energy over the half-strip at most the energy of $`u_k`, by the
+readings of the ends of Floer pairs of pants
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback`). The breaking of Floer
+half-cylinders, which only asks for maps smooth on a half-cylinder, applies to the readings, with a
+threshold $`\delta` that depends only on the end data, not on the perturbations.
 
 The end may also move with the members of the family. If, read through an affine map
-`Aₖ(w) = cₖ + aₖ w`, the member `k` is `H_q(t) dt` beyond the height `T` on the end `q`, as on the
-input ends of the associativity family or on the output end of the input-exchange family, recentred
-at its parameter, read the end through `Aₖ ∘ φ'_q`. Such a moved end may meet the other punctures
-for small `s`, so only its part `s > T` is assumed to lie in the domain `Uₖ` of the member `k`,
-which may move with `k` as well, as the punctures of the associativity family do. Beyond
-`T` the readings are Floer half-cylinders of the same end data
-(`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), and the breaking of Floer half-cylinders applies again,
-with a threshold `δ` independent of the affine maps.
+$`A_k(w) = c_k + a_k w`, the member $`k` is $`H_q(t) dt` beyond the height $`T` on the end $`q`, as
+on the input ends of the associativity family or on the output end of the input-exchange family,
+recentred at its parameter, read the end through $`A_k \circ \varphi'_q`. Such a moved end may meet
+the other punctures for small $`s`, so only its part $`s > T` is assumed to lie in the domain $`U_k`
+of the member $`k`, which may move with $`k` as well, as the punctures of the associativity family
+do. Beyond $`T` the readings are Floer half-cylinders of the same end data
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), and the breaking of Floer
+half-cylinders applies again, with a threshold $`\delta` independent of the affine maps.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_positiveEndChart`: for
-  solutions on an open set containing the whole end and heights `Rₖ → ∞`, a subsequence of the
-  translated readings `uₖ(φ'_q(z + (Rₖ, 0)))` converges in `C¹`, off the translates `Z + (0, n)`
-  of a finite set `Z` of the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer cylinder of `H'_q(t) dt`
-  and `J'_q(t)` of energy at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_comp_positiveEndChart`: when
-  moreover the one-periodic orbits of `H'_q` are nondegenerate, the limit cylinder runs from an
-  orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart`: for smooth
-  solutions with energy at most `E₀` of perturbations which are `H_q(t) dt` beyond a common height
-  of an end `q`, and heights `Rₖ → ∞`, a subsequence of the translated readings
-  `uₖ(φ'_q(z + (Rₖ, 0)))` converges in `C¹`, off the translates `Z + (0, n)` of a finite set `Z` of
-  the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer cylinder of `H'_q(t) dt` and `J_q(t)` of energy at
-  most `E₀`, and every disc about a point of `Z` eventually carries energy at least `δ`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart`: when moreover
-  the one-periodic orbits of `H'_q` are nondegenerate, the limit cylinder runs from an orbit `x₋`
-  of `H'_q` at `s → -∞` to an orbit `x₊` at `s → ∞`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart` and
-  `exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`: the same
-  along ends read through affine maps `Aₖ`, for the readings `uₖ(Aₖ(φ'_q(z + (Rₖ, 0))))`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_positiveEndChart`:
+  for solutions on an open set containing the whole end and heights $`R_k \to \infty`, a subsequence
+  of the translated readings $`u_k(\varphi'_q(z + (R_k, 0)))` converges in $`C^1`, off the
+  translates $`Z + (0, n)` of a finite set $`Z` of the strip with $`\#Z \cdot \delta \le E_0`, to a
+  $`C^1` Floer cylinder of $`H'_q(t) dt` and $`J'_q(t)` of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_comp_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_comp_positiveEndChart`:
+  when moreover the one-periodic orbits of $`H'_q` are nondegenerate, the limit cylinder runs from
+  an orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart`:
+  for smooth solutions with energy at most $`E_0` of perturbations which are $`H_q(t) dt` beyond a
+  common height of an end $`q`, and heights $`R_k \to \infty`, a subsequence of the translated
+  readings $`u_k(\varphi'_q(z + (R_k, 0)))` converges in $`C^1`, off the translates $`Z + (0, n)` of
+  a finite set $`Z` of the strip with $`\#Z \cdot \delta \le E_0`, to a $`C^1` Floer cylinder of
+  $`H'_q(t) dt` and $`J_q(t)` of energy at most $`E_0`, and every disc about a point of $`Z`
+  eventually carries energy at least $`\delta`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart`:
+  when moreover the one-periodic orbits of $`H'_q` are nondegenerate, the limit cylinder runs from
+  an orbit $`x_-` of $`H'_q` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`:
+  the same along ends read through affine maps $`A_k`, for the readings
+  $`u_k(A_k(\varphi'_q(z + (R_k, 0))))`.
 
-The bubbles at the points of `Z` and the matching of the levels are not treated here.
+The bubbles at the points of $`Z` and the matching of the levels are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the ends of the moduli spaces of the pair-of-pants product.
 -/
 
@@ -113,29 +123,33 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### Solutions on an open set containing the whole end -/
 
-/-- **The translated ends of Floer solutions in a closed manifold converge in `C¹` to a Floer
-cylinder of finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q`
-be a Hamiltonian of period one and `C³` for the end `q`, let `J'_q(t)` be end structures on the
-tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the charts of `M`, and let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There is a
-threshold `δ > 0` with the following property. Let `Kₖ` be data equal to `H_q(t) dt` beyond the
-height `a` of the end `q`, let `U` be an open set containing the whole image of the positive end
-chart `φ'_q`, and let `uₖ` be smooth maps on `U` solving the Floer equation of `Kₖ` there for
-structures `Jₖ`, which beyond `a` are the end structures `J'_q(t)` in the positive end chart, with
-energy over `U` at most `E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a
-finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`
-such that, along `φ`, for the translated ends `vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` and writing `G` for
-the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated ends of Floer solutions in a closed manifold converge in $`C^1` to a Floer
+cylinder of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let $`H_q` be a Hamiltonian of period one and $`C^3` for the end {lean}`q`, let
+$`J'_q(t)` be end structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω`
+and $`C^2` in the charts of {lean}`M`, and let $`e : M \to F` be an injective $`C^1` map into a
+normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the following
+property. Let $`K_k` be data equal to $`H_q(t) dt` beyond the height $`a` of the end {lean}`q`, let
+$`U` be an open set containing the whole image of the positive end chart $`\varphi'_q`, and let
+$`u_k` be smooth maps on $`U` solving the Floer equation of $`K_k` there for structures $`J_k`,
+which beyond $`a` are the end structures $`J'_q(t)` in the positive end chart, with energy over $`U`
+at most $`E_0 \ge 0`. Let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t` such that, along $`\varphi`, for the translated ends
+$`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` and writing {lean}`G` for the complement of the translates
+$`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H'_q(t) dt` of the positive end;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J'_q(t, v) (∂ₜv - X_{H'_q(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H'_q(t) dt` of the positive end;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J'_q(t, v) (\partial_t v - X_{H'_q(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_positiveEndChart
     (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -193,24 +207,25 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_p
     (fun k s t ↦ by simp only [comp_apply, positiveEndChart_add_one])
     (fun k ↦ (h k).2.1) (fun k ↦ (h k).2.2.1) fun k ↦ (h k).2.2.2
 
-/-- **The translated ends of Floer solutions in a closed manifold converge to a Floer cylinder
-between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_positiveEndChart`, let
-moreover `H_q` be `C⁴`, the end structures `J'_q(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-Hamiltonian `H'_q` of the positive end be nondegenerate. There is a threshold `δ > 0` with the
-following property. Let `Kₖ` be data equal to `H_q(t) dt` beyond the height `a` of the end `q`,
-let `U` be an open set containing the whole image of the positive end chart `φ'_q`, let `uₖ` be
-smooth solutions on `U` of the Floer equation of `Kₖ` for structures `Jₖ`, equal to `J'_q(t)`
-beyond `a` in the positive end chart, with energy over `U` at most `E₀ ≥ 0`, and let `Rₖ → ∞` be
-heights. Then there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with
-`#Z * δ ≤ E₀`, and a map `v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z` and
-solving there the Floer equation of `H'_q(t) dt` and `J'_q(t)`, whose energy density is integrable
-over the strip with integral at most `E₀`, such that the translated ends
-`u_{φ n}(φ'_q(z + (R_{φ n}, 0)))` converge to `v` off the translates of `Z`, locally uniformly
-after applying `e`, and the loops of `v` converge uniformly after applying `e`, and pointwise in
-`M`, to a one-periodic orbit `x₋` of `H'_q` as `s → -∞` and to a one-periodic orbit `x₊` of `H'_q`
-as `s → ∞`. -/
+/-- *The translated ends of Floer solutions in a closed manifold converge to a Floer cylinder
+between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_comp_positiveEndChart`, let
+moreover $`H_q` be $`C^4`, the end structures $`J'_q(t)` be $`C^3` in the charts of {lean}`M`,
+{lean}`e` have injective differential into a finite-dimensional space, and let every one-periodic
+orbit of the Hamiltonian $`H'_q` of the positive end be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`K_k` be data equal to $`H_q(t) dt` beyond the
+height $`a` of the end {lean}`q`, let $`U` be an open set containing the whole image of the positive
+end chart $`\varphi'_q`, let $`u_k` be smooth solutions on $`U` of the Floer equation of $`K_k` for
+structures $`J_k`, equal to $`J'_q(t)` beyond $`a` in the positive end chart, with energy over $`U`
+at most $`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`,
+a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a
+map $`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there
+the Floer equation of $`H'_q(t) dt` and $`J'_q(t)`, whose energy density is integrable over the
+strip with integral at most $`E_0`, such that the translated ends
+$`u_{\varphi n}(\varphi'_q(z + (R_{\varphi n}, 0)))` converge to $`v` off the translates of $`Z`,
+locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after applying
+{lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of $`H'_q` as $`s \to -\infty`
+and to a one-periodic orbit $`x_+` of $`H'_q` as $`s \to \infty`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_comp_positiveEndChart
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))
@@ -281,12 +296,13 @@ variable {q : Puncture}
 /-! ### The end of one solution -/
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The energy of an end of a Floer solution with a cylindrical end.** Let `K` be equal to
-`H_q(t) dt` beyond `T₀` on the end `q` of `S = ℂ ∖ {0, 1}`, and let `u` be a `C¹` solution on `S`
-of the Floer equation of `K` for structures `J` which on the end `q` beyond `T₀` are structures
-`J_q(t)` in the positive end chart `φ'_q`, tamed by `ω`, with energy over `S` at most `E₀ ≥ 0`.
-Then the energy density of its reading `u ∘ φ'_q`, for the datum `H'_q(t) dt`, is integrable over
-the half-strip `[max T₀ 2 + 1, ∞) × [0, 1)`, with integral at most `E₀`. -/
+/-- *The energy of an end of a Floer solution with a cylindrical end.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q` of $`S = \mathbb{C} \setminus \{0, 1\}`, and let
+{lean}`u` be a $`C^1` solution on $`S` of the Floer equation of {lean}`K` for structures {lean}`J`
+which on the end {lean}`q` beyond {lean}`T₀` are structures $`J_q(t)` in the positive end chart
+$`\varphi'_q`, tamed by {lean}`ω`, with energy over $`S` at most $`E_0 \ge 0`. Then the energy
+density of its reading $`u \circ \varphi'_q`, for the datum $`H'_q(t) dt`, is integrable over the
+half-strip $`[\max T_0 2 + 1, \infty) \times [0, 1)`, with integral at most {lean}`E₀`. -/
 private theorem integrableOn_and_setIntegral_le_comp_positiveEndChart (hω : ω.IsNondegenerate)
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -349,14 +365,16 @@ private theorem integrableOn_and_setIntegral_le_comp_positiveEndChart (hω : ω.
       hsub).trans hle⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The end of a Floer solution with a cylindrical end is a Floer half-cylinder.** Let `K` be
-equal to `H_q(t) dt` beyond `T₀` on the end `q` of `S = ℂ ∖ {0, 1}`. Let `u` be a smooth solution
-on `S` of the Floer equation of `K` for structures `J` which on the end `q` beyond `T₀` are
-structures `J_q(t)` in the positive end chart `φ'_q`, tamed by `ω`, with energy over `S` at most
-`E₀ ≥ 0`. Then its reading `u ∘ φ'_q` is smooth on the half-cylinder `s > 0`, of period one in `t`,
-and beyond the height `max T₀ 2 + 1` it solves the Floer equation of `H'_q(t) dt` and `J_q(t)`,
-with integrable energy density over the half-strip beyond that height and integral at most `E₀`.
-These are the hypotheses of the breaking of Floer half-cylinders. -/
+/-- *The end of a Floer solution with a cylindrical end is a Floer half-cylinder.* Let {lean}`K` be
+equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q` of
+$`S = \mathbb{C} \setminus \{0, 1\}`. Let {lean}`u` be a smooth solution on $`S` of the Floer
+equation of {lean}`K` for structures {lean}`J` which on the end {lean}`q` beyond {lean}`T₀` are
+structures $`J_q(t)` in the positive end chart $`\varphi'_q`, tamed by {lean}`ω`, with energy over
+$`S` at most $`E_0 \ge 0`. Then its reading $`u \circ \varphi'_q` is smooth on the half-cylinder
+$`s > 0`, of period one in $`t`, and beyond the height {lean}`max T₀ 2 + 1` it solves the Floer
+equation of $`H'_q(t) dt` and $`J_q(t)`, with integrable energy density over the half-strip beyond
+that height and integral at most {lean}`E₀`. These are the hypotheses of the breaking of Floer
+half-cylinders. -/
 theorem contMDiffOn_and_floer_and_setIntegral_le_comp_positiveEndChart (hω : ω.IsNondegenerate)
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -393,31 +411,35 @@ theorem contMDiffOn_and_floer_and_setIntegral_le_comp_positiveEndChart (hω : ω
 
 /-! ### Breaking along the ends -/
 
-/-- **The translated ends of Floer solutions with cylindrical ends in a closed manifold converge in
-`C¹` to a Floer cylinder of finite energy.** Let `ω` be a nondegenerate two-form on a closed
-manifold `M`, let `q` be an end of the pair of pants `S = ℂ ∖ {0, 1}`, read in its positive end
-chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), and let `H_q` be `C³` and of period one, with end
-Hamiltonian `H'_q(t) = ±H_q(±t)` in that chart (`TauCeti.Floer.positiveEndHamiltonian`). Let
-`J_q(t)` be structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the
-charts of `M`, and let `e : M → F` be an injective `C¹` map into a normed space, such as the
-Whitney embedding. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth
-maps on `S` solving the Floer equation of perturbations `Kₖ` there for structures `Jₖ`, where beyond
-the height `T₀` of the end `q` the perturbations `Kₖ` are `H_q(t) dt` and the structures `Jₖ` are
-`J_q(t)` in the positive end chart, and with energy over `S` at most `E₀ ≥ 0`. Let `Rₖ → ∞` be
-heights. Then there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with
-`#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`, for the translated ends
-`vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` and writing `G` for the complement of the translates `Z + (0, n)`
-of `Z`,
+/-- *The translated ends of Floer solutions with cylindrical ends in a closed manifold converge in
+$`C^1` to a Floer cylinder of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed
+manifold {lean}`M`, let {lean}`q` be an end of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, read in its positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`), and let $`H_q` be $`C^3` and of period one, with end
+Hamiltonian $`H'_q(t) = \pm H_q(\pm t)` in that chart
+({name}`TauCeti.Floer.positiveEndHamiltonian`). Let $`J_q(t)` be structures on the tangent spaces of
+{lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`, and let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding. There
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps on $`S` solving
+the Floer equation of perturbations $`K_k` there for structures $`J_k`, where beyond the height
+$`T_0` of the end {lean}`q` the perturbations $`K_k` are $`H_q(t) dt` and the structures $`J_k` are
+$`J_q(t)` in the positive end chart, and with energy over $`S` at most $`E_0 \ge 0`. Let
+$`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a finite set $`Z` in the
+strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in
+$`t` such that, along $`\varphi`, for the translated ends $`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))`
+and writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H'_q(t) dt`;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J_q(t, v) (∂ₜv - X_{H'_q(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H'_q(t) dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J_q(t, v) (\partial_t v - X_{H'_q(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart
     (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -475,25 +497,28 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positi
   exact h1 hR (by positivity) (fun k ↦ (hk k).1) (fun k ↦ (hk k).2.1) (fun k ↦ (hk k).2.2.1)
     (fun k ↦ (hk k).2.2.2.1) (fun k ↦ (hk k).2.2.2.2)
 
-/-- **The translated ends of Floer solutions with cylindrical ends in a closed manifold converge
-to a Floer cylinder between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart`, let moreover
-`H_q` be `C⁴`, the structures `J_q(t)` be `C³` in the charts of `M`, `e` have injective
-differential into a finite-dimensional normed space, and let every one-periodic orbit of the end
-Hamiltonian `H'_q` in the positive end chart be nondegenerate. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be smooth maps on `S` solving the Floer equation of perturbations `Kₖ`
-there for structures `Jₖ`, where beyond the height `T₀` of the end `q` the perturbations `Kₖ` are
-`H_q(t) dt` and the structures `Jₖ` are `J_q(t)` in the positive end chart, and with energy over
-`S` at most `E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z`
-in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, writing
-`G` for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated ends of Floer solutions with cylindrical ends in a closed manifold converge to a
+Floer cylinder between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart`, let
+moreover $`H_q` be $`C^4`, the structures $`J_q(t)` be $`C^3` in the charts of {lean}`M`, {lean}`e`
+have injective differential into a finite-dimensional normed space, and let every one-periodic orbit
+of the end Hamiltonian $`H'_q` in the positive end chart be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth maps on $`S` solving the Floer
+equation of perturbations $`K_k` there for structures $`J_k`, where beyond the height $`T_0` of the
+end {lean}`q` the perturbations $`K_k` are $`H_q(t) dt` and the structures $`J_k` are $`J_q(t)` in
+the positive end chart, and with energy over $`S` at most $`E_0 \ge 0`. Let $`R_k \to \infty` be
+heights. Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip
+$`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`
+such that, writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G` and solves there the Floer equation of `H'_q(t) dt` and `J_q(t)`;
-* along `φ` the translated ends `z ↦ uₖ(φ'_q(z + (Rₖ, 0)))` converge to `v` on `G`, locally
-  uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, with integral at most `E₀`;
-* there are one-periodic orbits `x₋` and `x₊` of `H'_q` such that the loops `t ↦ v(s, t)` converge
-  to `x₋` as `s → -∞` and to `x₊` as `s → ∞`, pointwise in `M` and uniformly after applying `e`. -/
+* $`v` is $`C^1` on {lean}`G` and solves there the Floer equation of $`H'_q(t) dt` and $`J_q(t)`;
+* along $`\varphi` the translated ends $`z \mapsto u_k(\varphi'_q(z + (R_k, 0)))` converge to $`v`
+  on {lean}`G`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, with integral
+  at most $`E_0`;
+* there are one-periodic orbits $`x_-` and $`x_+` of $`H'_q` such that the loops
+  $`t \mapsto v(s, t)` converge to $`x_-` as $`s \to -\infty` and to $`x_+` as $`s \to \infty`,
+  pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))
@@ -559,7 +584,8 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 /-! ### Ends read through affine maps
 
 The results of this section read solutions along an end through an affine map
-(`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`). -/
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`).
+-/
 
 namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
@@ -572,31 +598,35 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
   {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **The translated ends of Floer solutions along ends read through affine maps converge in `C¹`
-to a Floer cylinder of finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold
-`M`, let `H_q` be a Hamiltonian of period one and `C³` for the end `q`, let `J'_q(t)` be end
-structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the charts of `M`,
-and let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding.
-There is a threshold `δ > 0` with the following property. Let `Aₖ(w) = cₖ + aₖ w`, `aₖ ≠ 0`, be
-affine maps of `ℂ`, and `Kₖ` data such that `w ↦ Kₖ(Aₖ w) ∘ (aₖ ·)` is `H_q(t) dt` beyond the height
-`T` of the end `q`. Let `Uₖ` be open sets, `Uₖ` containing the image under `Aₖ` of the part
-`s > T` of the positive end chart `φ'_q`, and let `uₖ` be smooth maps on `Uₖ` solving the Floer
-equation of `Kₖ` there for structures `Jₖ`, which beyond `T` are the end structures `J'_q(t)` in
-the chart `Aₖ ∘ φ'_q`, with energy over `Uₖ` at most `E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there
-are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v`
-of period one in `t` such that, along `φ`, for the translated ends
-`vₖ(z) = uₖ(Aₖ(φ'_q(z + (Rₖ, 0))))` and writing `G` for the complement of the translates
-`Z + (0, n)` of `Z`,
+/-- *The translated ends of Floer solutions along ends read through affine maps converge in $`C^1`
+to a Floer cylinder of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed
+manifold {lean}`M`, let $`H_q` be a Hamiltonian of period one and $`C^3` for the end {lean}`q`, let
+$`J'_q(t)` be end structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω`
+and $`C^2` in the charts of {lean}`M`, and let $`e : M \to F` be an injective $`C^1` map into a
+normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the following
+property. Let $`A_k(w) = c_k + a_k w`, $`a_k \ne 0`, be affine maps of $`\mathbb{C}`, and $`K_k`
+data such that $`w \mapsto K_k(A_k w) \circ (a_k \cdot)` is $`H_q(t) dt` beyond the height $`T` of
+the end {lean}`q`. Let $`U_k` be open sets, $`U_k` containing the image under $`A_k` of the part
+$`s > T` of the positive end chart $`\varphi'_q`, and let $`u_k` be smooth maps on $`U_k` solving
+the Floer equation of $`K_k` there for structures $`J_k`, which beyond $`T` are the end structures
+$`J'_q(t)` in the chart $`A_k \circ \varphi'_q`, with energy over $`U_k` at most $`E_0 \ge 0`. Let
+$`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a finite set $`Z` in the
+strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in
+$`t` such that, along $`\varphi`, for the translated ends
+$`v_k(z) = u_k(A_k(\varphi'_q(z + (R_k, 0))))` and writing {lean}`G` for the complement of the
+translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H'_q(t) dt` of the positive end;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J'_q(t, v) (∂ₜv - X_{H'_q(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H'_q(t) dt` of the positive end;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J'_q(t, v) (\partial_t v - X_{H'_q(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart
     (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -665,25 +695,27 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_pos
     (lt_add_one T) (fun k ↦ (h k).1) (fun k ↦ (h k).2.1) (fun k ↦ (h k).2.2.1)
     (fun k ↦ (h k).2.2.2.1) fun k ↦ (h k).2.2.2.2
 
-/-- **The translated ends of Floer solutions along ends read through affine maps converge to a
-Floer cylinder between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart`, let
-moreover `H_q` be `C⁴`, the end structures `J'_q(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-Hamiltonian `H'_q` of the positive end be nondegenerate. There is a threshold `δ > 0` with the
-following property. Let `Aₖ(w) = cₖ + aₖ w`, `aₖ ≠ 0`, be affine maps of `ℂ`, and `Kₖ` data such
-that `w ↦ Kₖ(Aₖ w) ∘ (aₖ ·)` is `H_q(t) dt` beyond the height `T` of the end `q`. Let `Uₖ` be open
-sets, `Uₖ` containing the image under `Aₖ` of the part `s > T` of the positive end chart `φ'_q`,
-let `uₖ` be smooth solutions on `Uₖ` of the Floer equation of `Kₖ` for structures `Jₖ`, equal to
-`J'_q(t)` beyond `T` in the chart `Aₖ ∘ φ'_q`, with energy over `Uₖ` at most `E₀ ≥ 0`, and let
-`Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)`
-with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z`
-and solving there the Floer equation of `H'_q(t) dt` and `J'_q(t)`, whose energy density is
-integrable over the strip with integral at most `E₀`, such that the translated ends
-`u_{φ n}(A_{φ n}(φ'_q(z + (R_{φ n}, 0))))` converge to `v` off the translates of `Z`, locally
-uniformly after applying `e`, and the loops of `v` converge uniformly after applying `e`, and
-pointwise in `M`, to a one-periodic orbit `x₋` of `H'_q` as `s → -∞` and to a one-periodic orbit
-`x₊` of `H'_q` as `s → ∞`. -/
+/-- *The translated ends of Floer solutions along ends read through affine maps converge to a Floer
+cylinder between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart`, let
+moreover $`H_q` be $`C^4`, the end structures $`J'_q(t)` be $`C^3` in the charts of {lean}`M`,
+{lean}`e` have injective differential into a finite-dimensional space, and let every one-periodic
+orbit of the Hamiltonian $`H'_q` of the positive end be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`A_k(w) = c_k + a_k w`, $`a_k \ne 0`, be affine maps
+of $`\mathbb{C}`, and $`K_k` data such that $`w \mapsto K_k(A_k w) \circ (a_k \cdot)` is
+$`H_q(t) dt` beyond the height $`T` of the end {lean}`q`. Let $`U_k` be open sets, $`U_k` containing
+the image under $`A_k` of the part $`s > T` of the positive end chart $`\varphi'_q`, let $`u_k` be
+smooth solutions on $`U_k` of the Floer equation of $`K_k` for structures $`J_k`, equal to
+$`J'_q(t)` beyond $`T` in the chart $`A_k \circ \varphi'_q`, with energy over $`U_k` at most
+$`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the
+Floer equation of $`H'_q(t) dt` and $`J'_q(t)`, whose energy density is integrable over the strip
+with integral at most $`E_0`, such that the translated ends
+$`u_{\varphi n}(A_{\varphi n}(\varphi'_q(z + (R_{\varphi n}, 0))))` converge to $`v` off the
+translates of $`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v` converge
+uniformly after applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of
+$`H'_q` as $`s \to -\infty` and to a one-periodic orbit $`x_+` of $`H'_q` as $`s \to \infty`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))

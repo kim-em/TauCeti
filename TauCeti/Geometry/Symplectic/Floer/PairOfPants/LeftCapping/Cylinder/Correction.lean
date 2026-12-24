@@ -8,60 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Cylinder
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.LocalPerturbation
 import TauCeti.Geometry.Symplectic.Floer.Linearization.LinearHamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The capped surface read as a cylinder, along maps solving the Floer equation off a compact set
 
-The positive end chart `φ'_1` of the input end at `1` maps the cylinder onto the capped surface
-`ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`). Along a map `u` which solves the Floer equation of data
-`(J, K_s, K_t)` on the whole capped surface, the linearized Floer operator
-`D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` for the cylindrical weight `ρ` of the capped surface
-has the Fredholm property and the index of the operator on the cylinder of the data read through
-`φ'_1` (in the namespace `TauCeti.SymplecticForm`,
-`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff` and
-`index_floerConformalSobolevOperator_cappedCylindricalWeight_eq`). Away from
-solutions the two coefficient fields differ, since the linearized operator is not intrinsic there.
-This file proves the same comparison along a map `u` which solves the Floer equation only off a
-compact set `K ⊆ ℂ ∖ {1}`, when its Floer operator `F(u)` and the target derivative of `J` along `u`
-are continuous on `K` (in the namespace `TauCeti.SymplecticForm`,
-`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact` and
-`index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact`; the index statement
-assumes the operator on the cylinder Fredholm). Such maps arise when a solution for one datum is
-moved by a diffeomorphism that is the identity far out, for instance to compare the members of a
-family whose ends move.
+The positive end chart $`\varphi'_1` of the input end at $`1` maps the cylinder onto the capped
+surface $`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`). Along a map $`u` which
+solves the Floer equation of data $`(J, K_s, K_t)` on the whole capped surface, the linearized Floer
+operator $`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)`
+for the cylindrical weight $`\rho` of the capped surface has the Fredholm property and the index of
+the operator on the cylinder of the data read through $`\varphi'_1` (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff)}`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff`
+and
+{name (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedCylindricalWeight_eq)}`index_floerConformalSobolevOperator_cappedCylindricalWeight_eq`).
+Away from solutions the two coefficient fields differ, since the linearized operator is not
+intrinsic there. This file proves the same comparison along a map $`u` which solves the Floer
+equation only off a compact set $`K \subseteq \mathbb{C} \setminus \{1\}`, when its Floer operator
+$`F(u)` and the target derivative of $`J` along $`u` are continuous on $`K` (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact)}`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact`
+and
+{forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact)}`index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact`;
+the index statement assumes the operator on the cylinder Fredholm). Such maps arise when a solution
+for one datum is moved by a diffeomorphism that is the identity far out, for instance to compare the
+members of a family whose ends move.
 
-**The correction.** The derivative of `φ'_1` at a point sent to `z` is multiplication by the
-complex number `a(z) = -2π (z - 1)`. Let `c(z) = (a₁ F(u)(z) - a₂ J F(u)(z)) / |a(z)|²`, so that
-`(a₁ + a₂ J) c = F(u)`, and add to `K_s` and `K_t` the Hamiltonians `ω(a₁ c, ·)` and `ω(a₂ c, ·)`,
-linear in the target point and supported in `K`. Then:
+*The correction.* The derivative of $`\varphi'_1` at a point sent to $`z` is multiplication by the
+complex number $`a(z) = -2\pi (z - 1)`. Let $`c(z) = (a_1 F(u)(z) - a_2 J F(u)(z)) / |a(z)|^2`, so
+that $`(a_1 + a_2 J) c = F(u)`, and add to $`K_s` and $`K_t` the Hamiltonians
+$`\omega(a_1 c, \cdot)` and $`\omega(a_2 c, \cdot)`, linear in the target point and supported in
+$`K`. Then:
 
-* `u` solves the Floer equation of the corrected data on the whole capped surface
-  (`TauCeti.SymplecticForm.floerOperator_add_apply_left`);
-* the corrected data agree with the data off `K`, and change the coefficient field of `D_u` by the
-  zeroth-order term `ρ^(-1/2) (dJ(u) ·) (a₂ c)`, which is bounded on `K`
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_add_apply_left`), so `D_u` changes by a compact
-  operator (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn`);
-* read through `φ'_1`, the correction is the Hamiltonian `ω(|a|² c, ·)` added to the component of
-  the perturbation along `∂s` alone: its component along `∂t` is
-  `-a₂ ω(a₁ c, ·) + a₁ ω(a₂ c, ·) = 0`. A Hamiltonian linear in the target point added to `K_s` does
-  not change the linearized operator, so the operators on the cylinder of the corrected data and of
-  the data coincide.
+* $`u` solves the Floer equation of the corrected data on the whole capped surface
+  ({name}`TauCeti.SymplecticForm.floerOperator_add_apply_left`);
+* the corrected data agree with the data off $`K`, and change the coefficient field of $`D_u` by the
+  zeroth-order term $`\rho^{-1/2} (dJ(u)\, \cdot)(a_2 c)`, which is bounded on $`K`
+  ({name}`TauCeti.SymplecticForm.floerLinearizationCoeff_add_apply_left`), so $`D_u` changes by a
+  compact operator ({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn`);
+* read through $`\varphi'_1`, the correction is the Hamiltonian $`\omega(|a|^2 c, \cdot)` added to
+  the component of the perturbation along $`\partial s` alone: its component along $`\partial t` is
+  $`-a_2 \omega(a_1 c, \cdot) + a_1 \omega(a_2 c, \cdot) = 0`. A Hamiltonian linear in the target
+  point added to $`K_s` does not change the linearized operator, so the operators on the cylinder of
+  the corrected data and of the data coincide.
 
 ## Main results
 
-* `isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact`, in the
-  namespace `TauCeti.SymplecticForm`: along a map solving the Floer equation off a compact set,
-  `D_u` is Fredholm exactly when the operator of the data read on the cylinder is.
-* `index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact`, in the same
-  namespace: and then the two have the same index.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact)}`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact`,
+  in the namespace {name}`TauCeti.SymplecticForm`: along a map solving the Floer equation off a
+  compact set, $`D_u` is Fredholm exactly when the operator of the data read on the cylinder is.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact)}`index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact`,
+  in the same namespace: and then the two have the same index.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix A, on the linearized operator and the stability of the Fredholm index under compact
   perturbations.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)` on the cylinder.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)` on
+  the cylinder.
 -/
 
 public section
@@ -82,20 +91,21 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {u : ℝ × ℝ → V}
 
-/-- The cylindrical weight of the capped surface is a conformal weight on `cappedDomain`. -/
+/-- The cylindrical weight of the capped surface is a conformal weight on {name}`cappedDomain`. -/
 private theorem isWeight_cappedDomain :
     ConformalSobolev.IsWeight cappedDomain cappedCylindricalWeight :=
   cappedDomain_def ▸ isWeight_cappedCylindricalWeight
 
 /-! ### The correction -/
 
-/-- The derivative `-2π (z - 1)` of the chart `φ'_1` at the point it sends to `z`, as a pair of
-real numbers. -/
+/-- The derivative $`-2\pi (z - 1)` of the chart $`\varphi'_1` at the point it sends to {lean}`z`,
+as a pair of real numbers. -/
 private def chartCoeff (z : ℝ × ℝ) : ℝ × ℝ :=
   (-(2 * Real.pi * (z.1 - 1)), -(2 * Real.pi * z.2))
 
-/-- The vector field `c` with `(a₁ + a₂ J) c = F(u)`, for `a = chartCoeff z` and the Floer
-operator `F(u)` of `(J, K_s, K_t)` at `z`: `c = (a₁ F - a₂ J F) / (a₁² + a₂²)`. -/
+/-- The vector field $`c` with $`(a_1 + a_2 J) c = F(u)`, for $`a = \operatorname{chartCoeff}(z)`
+and the Floer operator $`F(u)` of $`(J, K_s, K_t)` at {lean}`z`:
+$`c = (a_1 F - a_2 J F) / (a_1^2 + a_2^2)`. -/
 private def correction (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
   ((chartCoeff z).1 ^ 2 + (chartCoeff z).2 ^ 2)⁻¹ •
@@ -104,12 +114,12 @@ private def correction (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks K
       (chartCoeff z).2 • (J z (u z)).toLinearMap.toContinuousLinearMap (ω.floerOperator
         (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u z))
 
-/-- The corrected perturbation `K_s + ω(a₁ c, ·)`. -/
+/-- The corrected perturbation $`K_s + \omega(a_1 c, \cdot)`. -/
 private def correctedKs (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) : ℝ × ℝ → V → ℝ :=
   fun z y ↦ Ks z y + ω ((chartCoeff z).1 • ω.correction J Ks Kt u z) y
 
-/-- The corrected perturbation `K_t + ω(a₂ c, ·)`. -/
+/-- The corrected perturbation $`K_t + \omega(a_2 c, \cdot)`. -/
 private def correctedKt (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) : ℝ × ℝ → V → ℝ :=
   fun z y ↦ Kt z y + ω ((chartCoeff z).2 • ω.correction J Ks Kt u z) y
@@ -129,8 +139,9 @@ private theorem correction_eq_zero {z : ℝ × ℝ}
     ω.correction J Ks Kt u z = 0 := by
   simp [correction, h]
 
-/-- **The correction makes the map a solution.** At a point of the capped surface where `K_s(z)`
-and `K_t(z)` are differentiable at `u(z)`, `u` solves the Floer equation of the corrected data. -/
+/-- *The correction makes the map a solution.* At a point of the capped surface where $`K_s(z)` and
+$`K_t(z)` are differentiable at $`u(z)`, {lean}`u` solves the Floer equation of the corrected data.
+-/
 private theorem floerOperator_corrected_eq_zero {z : ℝ × ℝ} (hz : z ∈ cappedDomain)
     (hKs : DifferentiableAt ℝ (Ks z) (u z)) (hKt : DifferentiableAt ℝ (Kt z) (u z)) :
     ω.floerOperator (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap)
@@ -170,14 +181,14 @@ private theorem contDiff_correctedKt {z : ℝ × ℝ} (hKt : ContDiff ℝ 2 (Kt 
   hKt.add (ω.toBilinForm.toContinuousBilinearMap _).contDiff
 
 /-- The zeroth-order term by which the correction changes the coefficient field on conformal jets:
-`(a, b, c) ↦ ρ^(-1/2) (dJ(u) a) (a₂ c)`. -/
+$`(a, b, c) \mapsto \rho^{-1/2} (dJ(u)\, a)(a_2 c)`. -/
 private def correctionCoeff (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : V × V × V →L[ℝ] V :=
   ((√(cappedCylindricalWeight z))⁻¹ •
     (fderiv ℝ (fun y ↦ (J z y).toLinearMap.toContinuousLinearMap) (u z)).flip
       ((chartCoeff z).2 • ω.correction J Ks Kt u z)).comp (ContinuousLinearMap.fst ℝ V (V × V))
 
-/-- **The correction changes the coefficient field by a zeroth-order term.** -/
+/-- *The correction changes the coefficient field by a zeroth-order term.* -/
 private theorem floerConformalJetCoeff_corrected {z : ℝ × ℝ} (hKs : ContDiff ℝ 2 (Ks z))
     (hKt : ContDiff ℝ 2 (Kt z)) :
     ω.floerConformalJetCoeff cappedCylindricalWeight
@@ -202,10 +213,10 @@ private theorem continuous_chartCoeff_fst : Continuous fun z : ℝ × ℝ ↦ (c
 private theorem continuous_chartCoeff_snd : Continuous fun z : ℝ × ℝ ↦ (chartCoeff z).2 := by
   unfold chartCoeff; fun_prop
 
-/-- **The change of the coefficient field is essentially bounded.** If `u` solves the Floer equation
-off a compact set `K` of the capped surface, and its Floer operator and the target derivative of
-`J` along `u` are continuous on `K`, the zeroth-order term by which the correction changes the
-coefficient field vanishes off `K` and is bounded on `K`. -/
+/-- *The change of the coefficient field is essentially bounded.* If {lean}`u` solves the Floer
+equation off a compact set {lean}`K` of the capped surface, and its Floer operator and the target
+derivative of {lean}`J` along {lean}`u` are continuous on {lean}`K`, the zeroth-order term by which
+the correction changes the coefficient field vanishes off {lean}`K` and is bounded on {lean}`K`. -/
 private theorem memLp_correctionCoeff
     (hJ : ContinuousOn (fun z ↦ (J z (u z)).toLinearMap.toContinuousLinearMap) cappedDomain)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ cappedDomain)
@@ -242,7 +253,7 @@ private theorem memLp_correctionCoeff
   exact (memLp_indicator_of_continuousOn_of_norm_le hK.measurableSet hK.measure_lt_top.ne hE
     hC).ae_eq hEK.symm
 
-/-- **The corrected coefficient field is essentially bounded.** -/
+/-- *The corrected coefficient field is essentially bounded.* -/
 private theorem memLp_floerConformalJetCoeff_corrected
     (hM : MemLp (ω.floerConformalJetCoeff cappedCylindricalWeight
       (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u) ∞
@@ -265,8 +276,9 @@ private theorem memLp_floerConformalJetCoeff_corrected
 
 /-! ### The corrected data read through the chart -/
 
-/-- Along the chart `φ'_1`, the derivative of the chart sends `(1, 0)` to `chartCoeff (φ'_1 ζ)`: the
-derivative of the end lift `w ↦ 1 - e^(-2πw) / 2` is `-2π` times its displacement from `1`. -/
+/-- Along the chart $`\varphi'_1`, the derivative of the chart sends $`(1, 0)` to
+$`\operatorname{chartCoeff}(\varphi'_1(\zeta))`: the derivative of the end lift
+$`w \mapsto 1 - e^{-2\pi w} / 2` is $`-2\pi` times its displacement from $`1`. -/
 private theorem fderiv_positiveEndChart_one_apply_stdComplexLineReal_eq_chartCoeff
     (ζ : ℝ × ℝ) :
     fderiv ℝ (positiveEndChart one) ζ stdComplexLineReal = chartCoeff (positiveEndChart one ζ) := by
@@ -274,8 +286,8 @@ private theorem fderiv_positiveEndChart_one_apply_stdComplexLineReal_eq_chartCoe
     deriv_cylindricalEndLift, endCenter_one]
   ext <;> simp [stdComplexLineReal_eq, chartCoeff]
 
-/-- Read through `φ'_1`, the correction does not change the component of the perturbation along
-`∂t`. -/
+/-- Read through $`\varphi'_1`, the correction does not change the component of the perturbation
+along $`\partial t`. -/
 private theorem perturbationPullback_corrected_stdComplexLineImag :
     perturbationPullback (positiveEndChart one) (ω.correctedKs J Ks Kt u) (ω.correctedKt J Ks Kt u)
         stdComplexLineImag =
@@ -288,8 +300,8 @@ private theorem perturbationPullback_corrected_stdComplexLineImag :
     LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- Read through `φ'_1`, the correction adds to the component of the perturbation along `∂s` the
-linear Hamiltonian `ω((a₁² + a₂²) c, ·)`. -/
+/-- Read through $`\varphi'_1`, the correction adds to the component of the perturbation along
+$`\partial s` the linear Hamiltonian $`\omega((a_1^2 + a_2^2) c, \cdot)`. -/
 private theorem perturbationPullback_corrected_stdComplexLineReal :
     perturbationPullback (positiveEndChart one) (ω.correctedKs J Ks Kt u) (ω.correctedKt J Ks Kt u)
         stdComplexLineReal =
@@ -303,7 +315,7 @@ private theorem perturbationPullback_corrected_stdComplexLineReal :
     map_smul, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- **Read through `φ'_1`, the correction does not change the linearized operator.** -/
+/-- *Read through $`\varphi'_1`, the correction does not change the linearized operator.* -/
 private theorem floerSobolevOperator_perturbationPullback_corrected
     (hKs : ∀ z ∈ cappedDomain, ContDiff ℝ 2 (Ks z))
     (hKt : ∀ z ∈ cappedDomain, ContDiff ℝ 2 (Kt z)) :
@@ -368,9 +380,10 @@ variable
 
 include hM hJ hJB hKs hKt hu hK hKU hF hFK hJK in
 /-- The facts about the corrected data used by both theorems: the corrected coefficient field is
-essentially bounded, the corrected data agree with the data off `K`, the operators on the capped
-surface of the corrected data and of the data read through `φ'_1` have the same Fredholm property
-and index, and the latter is the operator of the data read through `φ'_1`. -/
+essentially bounded, the corrected data agree with the data off {lean}`K`, the operators on the
+capped surface of the corrected data and of the data read through $`\varphi'_1` have the same
+Fredholm property and index, and the latter is the operator of the data read through $`\varphi'_1`.
+-/
 private theorem corrected_package :
     MemLp (ω.floerConformalJetCoeff cappedCylindricalWeight
       (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) (ω.correctedKs J Ks Kt u)
@@ -412,16 +425,18 @@ private theorem corrected_package :
       hF'
 
 include hM hJ hJB hKs hKt hu hK hKU hF hFK hJK in
-/-- **The linearized operator on the capped surface is Fredholm exactly when the operator of the
-data read on the cylinder is, along maps solving the Floer equation off a compact set.** Let `u`
-solve the Floer equation on the capped surface `ℂ ∖ {1}` off a compact subset `K`, for structures
-`J` continuous and bounded along `u` on the whole capped surface and Hamiltonians `C²` in the
-target point at every point of the capped surface, with an essentially bounded coefficient field
-on conformal jets for the cylindrical weight `ρ` of the capped surface; suppose that the Floer
-operator of `u` and the target derivative of `J` along `u` are continuous on `K`. Then the
-realization `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` is Fredholm exactly when the realization
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator along `u ∘ φ'_1` of the data read
-through the positive end chart `φ'_1` of the end at `1` is. -/
+/-- *The linearized operator on the capped surface is Fredholm exactly when the operator of the data
+read on the cylinder is, along maps solving the Floer equation off a compact set.* Let {lean}`u`
+solve the Floer equation on the capped surface $`\mathbb{C} \setminus \{1\}` off a compact subset
+{lean}`K`, for structures {lean}`J` continuous and bounded along {lean}`u` on the whole capped
+surface and Hamiltonians $`C^2` in the target point at every point of the capped surface, with an
+essentially bounded coefficient field on conformal jets for the cylindrical weight $`\rho` of the
+capped surface; suppose that the Floer operator of {lean}`u` and the target derivative of {lean}`J`
+along {lean}`u` are continuous on {lean}`K`. Then the realization
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` is Fredholm
+exactly when the realization $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`
+of the linearized operator along $`u \circ \varphi'_1` of the data read through the positive end
+chart $`\varphi'_1` of the end at $`1` is. -/
 theorem isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact :
     (ω.floerConformalSobolevOperator cappedDomain cappedCylindricalWeight
         (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u).IsFredholm ↔
@@ -436,13 +451,14 @@ theorem isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_
     hKs' hKt'
 
 include hM hJ hJB hKs hKt hu hK hKU hF hFK hJK in
-/-- **The index of the linearized operator on the capped surface is the index of the operator of
-the data read on the cylinder, along maps solving the Floer equation off a compact set.** Under
-the hypotheses of
-`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact`, if the
-realization `W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator along `u ∘ φ'_1` of
-the data read through `φ'_1` is Fredholm, then the realization
-`D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` has the same index. -/
+/-- *The index of the linearized operator on the capped surface is the index of the operator of the
+data read on the cylinder, along maps solving the Floer equation off a compact set.* Under the
+hypotheses of
+{name}`isFredholm_floerConformalSobolevOperator_cappedCylindricalWeight_iff_of_isCompact`, if the
+realization $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the linearized
+operator along $`u \circ \varphi'_1` of the data read through $`\varphi'_1` is Fredholm, then the
+realization $`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)`
+has the same index. -/
 theorem index_floerConformalSobolevOperator_cappedCylindricalWeight_eq_of_isCompact
     (hD : (ω.floerSobolevOperator 2
       (fun ζ y ↦ (J (positiveEndChart one ζ) y).toLinearMap.toContinuousLinearMap)

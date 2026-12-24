@@ -15,83 +15,91 @@ import TauCeti.Geometry.Symplectic.Floer.EndLinearization.Chart
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.Topology.Instances.Real.TSupport
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate along the input-exchange family
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair of pants
-`S = ℂ ∖ {0, 1}`, on a finite-dimensional symplectic vector space `(V, ω)`. Each member is the
-pair-of-pants datum far out on the two input ends, but on the output end it is the pair-of-pants
-datum translated by `c`: it is `H_∞(t) dt` in the end chart `c + φ'_∞` recentred at `c`, not in the
-standard end chart `φ'_∞`. So the semi-Fredholm estimate of the linearized Floer operator for data
-which are the pair-of-pants datum far out on every end does not apply to it as it stands. This file
-proves the same estimate for data with a recentred output end, and in particular along the whole
-input-exchange family: the `W^{1,2}` energy of a section, measured in the standard end charts and
-on a truncation `S_T`, is controlled by the `L²` norms of `D_u ξ` on `S` and of `ξ` on `S_{T + 1}`.
+$`K_c` = {name}`TauCeti.Floer.exchangePerturbation` $`H` $`c`, $`0 \le c \le 1`, on the pair of
+pants $`S = \mathbb{C} \setminus \{0, 1\}`, on a finite-dimensional symplectic vector space
+$`(V, \omega)`. Each member is the pair-of-pants datum far out on the two input ends, but on the
+output end it is the pair-of-pants datum translated by $`c`: it is $`H_{\infty}(t) dt` in the end
+chart $`c + \varphi'_{\infty}` recentred at $`c`, not in the standard end chart
+$`\varphi'_{\infty}`. So the semi-Fredholm estimate of the linearized Floer operator for data which
+are the pair-of-pants datum far out on every end does not apply to it as it stands. This file proves
+the same estimate for data with a recentred output end, and in particular along the whole
+input-exchange family: the $`W^{1,2}` energy of a section, measured in the standard end charts and
+on a truncation $`S_T`, is controlled by the $`L^2` norms of $`D_u \xi` on $`S` and of $`\xi` on
+$`S_{T + 1}`.
 
-* **Translating the output end.** The linearized operator commutes with translations of the domain
-  (`TauCeti.SymplecticForm.floerLinearization_comp_add_right`). Far out on the output end, the
-  translates by `c` of the data `(J, K_s, K_t)` and of `u` are the pair-of-pants datum and a
+* *Translating the output end.* The linearized operator commutes with translations of the domain
+  ({name}`TauCeti.SymplecticForm.floerLinearization_comp_add_right`). Far out on the output end, the
+  translates by $`c` of the data $`(J, K_s, K_t)` and of $`u` are the pair-of-pants datum and a
   solution of its Floer equation, so the end estimate of the pair of pants,
-  `exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization` in the
-  namespace `TauCeti.SymplecticForm`, applies to them. That estimate asks for data regular on all
-  of `S`, which the translates are not near the translated input punctures, so `J` and `u` are
-  composed instead with the diffeomorphism `TauCeti.Floer.exchangeMap` of `S`, which preserves `S`
-  and is the translation by `c` far out on the output end.
-* **Comparing the end charts.** The estimate for the translate controls the `W^{1,2}` energy of
-  `ξ` in the recentred chart `c + φ'_∞`. Changing variables along the two holomorphic charts, both
-  energies agree up to constants with the weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` for the
-  cylindrical weight `ρ` (`TauCeti.Floer.lintegral_comp_positiveEndChart_le`,
-  `TauCeti.Floer.lintegral_image_positiveEndChart_le`), and the weight changes by at most a factor
-  `8` under the translation far out (`TauCeti.Floer.cylindricalWeight_add_le`). So the energy in
-  the standard chart is at most `320π²` times that of the translate
-  (`TauCeti.Floer.setIntegral_sobolevDensity_comp_positiveEndChart_inf_le`).
-* **Patching.** With the end estimates of the pair of pants on the input ends, the patching
-  argument of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`,
-  `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`,
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization)}`exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization`
+  in the namespace {name}`TauCeti.SymplecticForm`, applies to them. That estimate asks for data
+  regular on all of $`S`, which the translates are not near the translated input punctures, so $`J`
+  and $`u` are composed instead with the diffeomorphism {name}`TauCeti.Floer.exchangeMap` of $`S`,
+  which preserves $`S` and is the translation by $`c` far out on the output end.
+* *Comparing the end charts.* The estimate for the translate controls the $`W^{1,2}` energy of
+  $`\xi` in the recentred chart $`c + \varphi'_{\infty}`. Changing variables along the two
+  holomorphic charts, both energies agree up to constants with the weighted energy
+  $`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` for the cylindrical weight
+  $`\rho` ({name}`TauCeti.Floer.lintegral_comp_positiveEndChart_le`,
+  {name}`TauCeti.Floer.lintegral_image_positiveEndChart_le`), and the weight changes by at most a
+  factor $`8` under the translation far out ({name}`TauCeti.Floer.cylindricalWeight_add_le`). So the
+  energy in the standard chart is at most $`320\pi^2` times that of the translate
+  ({forward}`TauCeti.Floer.setIntegral_sobolevDensity_comp_positiveEndChart_inf_le`).
+* *Patching.* With the end estimates of the pair of pants on the input ends, the patching argument
+  of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`,
+  {name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`,
   gives the semi-Fredholm estimate.
-* **The formal adjoint.** The cokernel of `D_u` is the kernel of its formal adjoint `D_u^*`, and the
-  same estimate holds for `D_u^*` on covector fields `η`, with the weight `ρ⁻¹` on `D_u^* η`. On the
-  output end `η` is read as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`) in the recentred
-  chart itself, shifted by one unit along the end, `ψ(ζ) = c + φ'_∞(ζ + 1)`: far out the data are
-  cylindrical in this chart, so the end estimate of the adjoint in a holomorphic end chart applies
-  to it, with the Jacobian `4π² |z - c|²` of `ψ` as weight, which far out is at most `20 ρ⁻¹`. The
-  shift makes `ψ` reach at least as far out on the end as `φ'_∞`, so the patching argument takes
-  `ψ` as the chart of the output end
-  (`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends`
-  in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`).
+* *The formal adjoint.* The cokernel of $`D_u` is the kernel of its formal adjoint $`D_u^*`, and the
+  same estimate holds for $`D_u^*` on covector fields $`\eta`, with the weight $`\rho^{-1}` on
+  $`D_u^* \eta`. On the output end $`\eta` is read as a $`(0, 1)`-form
+  ({name}`TauCeti.Floer.covectorPullback`) in the recentred chart itself, shifted by one unit along
+  the end, $`\psi(\zeta) = c + \varphi'_{\infty}(\zeta + 1)`: far out the data are cylindrical in
+  this chart, so the end estimate of the adjoint in a holomorphic end chart applies to it, with the
+  Jacobian $`4\pi^2 |z - c|^2` of $`\psi` as weight, which far out is at most $`20 \rho^{-1}`. The
+  shift makes $`\psi` reach at least as far out on the end as $`\varphi'_{\infty}`, so the patching
+  argument takes $`\psi` as the chart of the output end
+  ({name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`).
 
 ## Main results
 
-* `TauCeti.Floer.setIntegral_sobolevDensity_comp_positiveEndChart_inf_le`: the `W^{1,2}` energy of
-  a section far out on the output end, in the standard end chart, is at most `320π²` times that of
-  its translate by `c ∈ [0, 1]`.
+* {forward}`TauCeti.Floer.setIntegral_sobolevDensity_comp_positiveEndChart_inf_le`: the $`W^{1,2}`
+  energy of a section far out on the output end, in the standard end chart, is at most $`320\pi^2`
+  times that of its translate by $`c \in [0, 1]`.
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* the end estimate on an output end recentred at `c`:
-  `exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization_of_recentered`
-* `exists_forall_le_mul_integral_floerLinearization_add_of_recentered`: the semi-Fredholm estimate
-  for data which far out are the pair-of-pants datum on the input ends and its translate by `c` on
-  the output end;
-* `exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add`: the semi-Fredholm
-  estimate along every member of the input-exchange family;
-* the end estimate of the adjoint on an output end recentred at `c`:
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_recentered`
-* `exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_recentered` and
-  `exists_forall_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_add`: the
-  semi-Fredholm estimate of the adjoint for data with a recentred output end, and along every
+* the end estimate on an output end recentred at $`c`:
+  {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization_of_recentered)}`exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization_of_recentered`
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_recentered)}`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`:
+  the semi-Fredholm estimate for data which far out are the pair-of-pants datum on the input ends
+  and its translate by $`c` on the output end;
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add)}`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add`:
+  the semi-Fredholm estimate along every member of the input-exchange family;
+* the end estimate of the adjoint on an output end recentred at $`c`:
+  {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_recentered)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_recentered`
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_recentered)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_recentered`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_add)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_add`:
+  the semi-Fredholm estimate of the adjoint for data with a recentred output end, and along every
   member of the input-exchange family.
 
 The finiteness of the cokernel and the index of the operator are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its graded
   commutativity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical
   ends.
 -/
@@ -108,8 +116,8 @@ namespace Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {c : ℝ}
 
-/-- If the support of `ξ` lies at distance at least `r` from `0`, then the support of its translate
-`w ↦ ξ (w + c)` by `c ∈ [0, 1]` lies at distance at least `r - 1`. -/
+/-- If the support of {lean}`ξ` lies at distance at least {lean}`r` from $`0`, then the support of
+its translate $`w \mapsto \xi (w + c)` by $`c \in [0, 1]` lies at distance at least $`r - 1`. -/
 private theorem sub_one_le_norm_of_mem_tsupport_comp_add (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {α : Type*} [Zero α] {ξ : ℝ × ℝ → α} {r : ℝ}
     (hξR : ∀ z ∈ tsupport ξ, r ≤ ‖Complex.equivRealProdCLM.symm z‖)
@@ -121,8 +129,9 @@ private theorem sub_one_le_norm_of_mem_tsupport_comp_add (hc₀ : 0 ≤ c) (hc�
   rw [Complex.norm_real, Real.norm_of_nonneg hc₀] at this
   linarith
 
-/-- Beyond the height `1`, a map composed with `Φ_c` and read in the positive end chart `φ'_∞` is
-the map read in the end chart `c + φ'_∞` recentred at `c`, near every point. -/
+/-- Beyond the height $`1`, a map composed with $`\Phi_c` and read in the positive end chart
+$`\varphi'_{\infty}` is the map read in the end chart $`c + \varphi'_{\infty}` recentred at
+{lean}`c`, near every point. -/
 private theorem comp_exchangeMap_comp_positiveEndChart_eventuallyEq {α : Type*}
     (u : ℝ × ℝ → α) {ζ : ℝ × ℝ} (hζ : 1 < ζ.1) :
     (u ∘ exchangeMap c) ∘ positiveEndChart inf =ᶠ[𝓝 ζ]
@@ -131,8 +140,9 @@ private theorem comp_exchangeMap_comp_positiveEndChart_eventuallyEq {α : Type*}
   rw [comp_apply, comp_apply, (exchangeMap_eventuallyEq_add_of_one_lt (by
     rwa [fst_positiveEndCoord_positiveEndChart])).eq_of_nhds]
 
-/-- The `W^{1,2}` energy of a `C¹` section with compact support in `S` over the band
-`(0, ∞) × [0, 1]` of a positive end chart, as a lower integral over `(0, ∞) × [0, 1)`. -/
+/-- The $`W^{1,2}` energy of a $`C^1` section with compact support in $`S` over the band
+$`(0, \infty) \times [0, 1]` of a positive end chart, as a lower integral over
+$`(0, \infty) \times [0, 1)`. -/
 private theorem ofReal_setIntegral_sobolevDensity_comp_positiveEndChart (q : Puncture)
     {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ)
     (hξS : tsupport ξ ⊆ thricePuncturedSphereReal) :
@@ -149,11 +159,12 @@ private theorem ofReal_setIntegral_sobolevDensity_comp_positiveEndChart (q : Pun
   rw [setLIntegral_congr hae]
   simp_rw [sobolevDensity_apply, stdComplexLineReal_eq, stdComplexLineImag_eq, comp_apply]
 
-/-- **The weighted energy under a horizontal translation.** For a `C¹` section `ξ` with support at
-distance at least `5` from `0` and `0 ≤ c ≤ 1`, the weighted energy
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` of `ξ` is at most `8` times that of its translate
-`w ↦ ξ (w + c)` over the image of the band `(0, ∞) × [0, 1)` under `φ'_∞`, which contains the
-support of the translate. -/
+/-- *The weighted energy under a horizontal translation.* For a $`C^1` section {lean}`ξ` with
+support at distance at least $`5` from $`0` and $`0 \le c \le 1`, the weighted energy
+$`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` of {lean}`ξ` is at most $`8`
+times that of its translate $`w \mapsto \xi (w + c)` over the image of the band
+$`(0, \infty) \times [0, 1)` under $`\varphi'_{\infty}`, which contains the support of the
+translate. -/
 private theorem lintegral_le_mul_setLIntegral_image_positiveEndChart_inf_add (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {ξ : ℝ × ℝ → V}
     (hξR : ∀ z ∈ tsupport ξ, 5 ≤ ‖Complex.equivRealProdCLM.symm z‖) :
@@ -195,12 +206,12 @@ private theorem lintegral_le_mul_setLIntegral_image_positiveEndChart_inf_add (hc
     _ = _ := by
       rw [lintegral_const_mul' _ _ ENNReal.ofNat_ne_top, setLIntegral_eq_of_support_subset hsupp]
 
-/-- **The `W^{1,2}` energy on the output end under a horizontal translation.** Let `ξ` be a `C¹`
-section with compact support at distance at least `5` from `0`, and `0 ≤ c ≤ 1`. Then the
-`W^{1,2}` energy of `ξ` read in the positive end chart `φ'_∞` of the output end, over the band
-`(0, ∞) × [0, 1]`, is at most `320π²` times that of its translate `w ↦ ξ (w + c)`. Equivalently,
-measured in the end chart `c + φ'_∞` recentred at `c`, the energy of `ξ` controls its energy in the
-standard end chart. -/
+/-- *The $`W^{1,2}` energy on the output end under a horizontal translation.* Let {lean}`ξ` be a
+$`C^1` section with compact support at distance at least $`5` from $`0`, and $`0 \le c \le 1`. Then
+the $`W^{1,2}` energy of {lean}`ξ` read in the positive end chart $`\varphi'_{\infty}` of the output
+end, over the band $`(0, \infty) \times [0, 1]`, is at most $`320\pi^2` times that of its translate
+$`w \mapsto \xi (w + c)`. Equivalently, measured in the end chart $`c + \varphi'_{\infty}` recentred
+at {lean}`c`, the energy of {lean}`ξ` controls its energy in the standard end chart. -/
 theorem setIntegral_sobolevDensity_comp_positiveEndChart_inf_le (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ)
     (hξR : ∀ z ∈ tsupport ξ, 5 ≤ ‖Complex.equivRealProdCLM.symm z‖) :
@@ -248,8 +259,9 @@ theorem setIntegral_sobolevDensity_comp_positiveEndChart_inf_le (hc₀ : 0 ≤ c
 
 /-! ### The shifted recentred chart of the output end -/
 
-/-- The chart `ζ ↦ φ'_∞(ζ + 1) + c` of the output end, recentred at `c` and shifted by one unit
-along the end, sends `ζ` to a point at distance `2 exp (2π (ζ.1 + 1))` from `c`. -/
+/-- The chart $`\zeta \mapsto \varphi'_{\infty}(\zeta + 1) + c` of the output end, recentred at
+{lean}`c` and shifted by one unit along the end, sends {lean}`ζ` to a point at distance
+{lean}`2 * exp (2 * π * (ζ.1 + 1))` from {lean}`c`. -/
 theorem norm_sub_positiveEndChart_inf_add_add (c : ℝ) (ζ : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm (positiveEndChart inf (ζ + (1, 0)) + (c, 0)) - c‖ =
       2 * exp (2 * π * (ζ.1 + 1)) := by
@@ -257,8 +269,8 @@ theorem norm_sub_positiveEndChart_inf_add_add (c : ℝ) (ζ : ℝ × ℝ) :
     show ζ + (1, 0) = (ζ.1 + 1, ζ.2) by ext <;> simp,
     norm_equivRealProdCLM_symm_positiveEndChart_inf]
 
-/-- The norm of a point of the shifted recentred chart differs from `2 exp (2π (ζ.1 + 1))` by at
-most `c ∈ [0, 1]`. -/
+/-- The norm of a point of the shifted recentred chart differs from
+{lean}`2 * exp (2 * π * (ζ.1 + 1))` by at most $`c \in [0, 1]`. -/
 private theorem abs_norm_positiveEndChart_inf_add_add_sub_le (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     (ζ : ℝ × ℝ) :
     |‖Complex.equivRealProdCLM.symm (positiveEndChart inf (ζ + (1, 0)) + (c, 0))‖ -
@@ -268,7 +280,7 @@ private theorem abs_norm_positiveEndChart_inf_add_add_sub_le (hc₀ : 0 ≤ c) (
   rw [sub_sub_cancel, Complex.norm_real, Real.norm_of_nonneg hc₀]
   exact hc₁
 
-/-- Beyond `ζ.1 = 0`, the shifted recentred chart of the output end lands in `S`. -/
+/-- Beyond {lean}`ζ.1 = 0`, the shifted recentred chart of the output end lands in $`S`. -/
 theorem positiveEndChart_inf_add_add_mem_thricePuncturedSphereReal (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     positiveEndChart inf (ζ + (1, 0)) + (c, 0) ∈ thricePuncturedSphereReal := by
@@ -279,7 +291,7 @@ theorem positiveEndChart_inf_add_add_mem_thricePuncturedSphereReal (hc₀ : 0 �
   linarith
 
 /-- The shifted recentred chart of the output end reaches at least as far out on the end as the
-positive end chart `φ'_∞`. -/
+positive end chart $`\varphi'_{\infty}`. -/
 theorem le_fst_positiveEndCoord_positiveEndChart_inf_add_add (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     ζ.1 ≤ (positiveEndCoord inf (positiveEndChart inf (ζ + (1, 0)) + (c, 0))).1 := by
@@ -291,8 +303,8 @@ theorem le_fst_positiveEndCoord_positiveEndChart_inf_add_add (hc₀ : 0 ≤ c) (
   have := exp_lt_exp.2 (by nlinarith [pi_pos] : 2 * π * r < 2 * π * ζ.1)
   linarith
 
-/-- Up to the height `R`, the shifted recentred chart of the output end stays below the height
-`R + 2` of the positive end coordinate, for `R ≥ 0`. -/
+/-- Up to the height {lean}`R`, the shifted recentred chart of the output end stays below the height
+$`R + 2` of the positive end coordinate, for $`R \ge 0`. -/
 private theorem fst_positiveEndCoord_positiveEndChart_inf_add_add_le (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {R : ℝ} (hR : 0 ≤ R) {ζ : ℝ × ℝ} (hζ : ζ.1 ≤ R)
     (h₀ : Complex.equivRealProdCLM.symm (positiveEndChart inf (ζ + (1, 0)) + (c, 0)) ≠ 0) :
@@ -310,10 +322,10 @@ theorem contDiff_positiveEndChart_inf_add_add (c : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n fun ζ ↦ positiveEndChart inf (ζ + (1, 0)) + (c, 0) :=
   ((contDiff_positiveEndChart inf n).comp (contDiff_id.add contDiff_const)).add contDiff_const
 
-/-- The end charts in which the energy along the input-exchange family is measured: the positive
-end charts `φ'_p` on the input ends, and the shifted recentred chart `ψ(ζ) = φ'_∞(ζ + 1) + (c, 0)`
-on the output end, for `0 ≤ c ≤ 1`. Each is `C²` and reaches at least as far out on its end as the
-positive end chart. -/
+/-- The end charts in which the energy along the input-exchange family is measured: the positive end
+charts $`\varphi'_p` on the input ends, and the shifted recentred chart
+$`\psi(\zeta) = \varphi'_{\infty}(\zeta + 1) + (c, 0)` on the output end, for $`0 \le c \le 1`. Each
+is $`C^2` and reaches at least as far out on its end as the positive end chart. -/
 theorem contDiff_and_le_fst_positiveEndCoord_update (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     (q : Puncture) :
     ContDiff ℝ 2
@@ -328,8 +340,8 @@ theorem contDiff_and_le_fst_positiveEndCoord_update (hc₀ : 0 ≤ c) (hc₁ : c
   · simp only [update_of_ne hq]
     exact ⟨contDiff_positiveEndChart q 2, fun ζ _ ↦ (fst_positiveEndCoord_positiveEndChart q ζ).ge⟩
 
-/-- The derivative of the shifted recentred chart of the output end at `ζ` is that of `φ'_∞` at
-`ζ + 1`. -/
+/-- The derivative of the shifted recentred chart of the output end at {lean}`ζ` is that of
+$`\varphi'_{\infty}` at $`\zeta + 1`. -/
 private theorem fderiv_positiveEndChart_inf_add_add (c : ℝ) (ζ : ℝ × ℝ) :
     fderiv ℝ (fun ζ ↦ positiveEndChart inf (ζ + (1, 0)) + (c, 0)) ζ =
       fderiv ℝ (positiveEndChart inf) (ζ + (1, 0)) :=
@@ -344,8 +356,8 @@ theorem isComplexLinearMap_fderiv_positiveEndChart_inf_add_add_and_ne_zero (c : 
   rw [fderiv_positiveEndChart_inf_add_add]
   exact ⟨isComplexLinearMap_fderiv_positiveEndChart inf _, fderiv_positiveEndChart_ne_zero inf _⟩
 
-/-- The Jacobian of the shifted recentred chart of the output end at `ζ` is `4π² |z - c|²` at its
-image `z`. -/
+/-- The Jacobian of the shifted recentred chart of the output end at {lean}`ζ` is
+$`4\pi^2 |z - c|^2` at its image $`z`. -/
 theorem det_fderiv_positiveEndChart_inf_add_add (c : ℝ) (ζ : ℝ × ℝ) :
     (fderiv ℝ (fun ζ ↦ positiveEndChart inf (ζ + (1, 0)) + (c, 0)) ζ).det =
       4 * π ^ 2 *
@@ -353,7 +365,8 @@ theorem det_fderiv_positiveEndChart_inf_add_add (c : ℝ) (ζ : ℝ × ℝ) :
   rw [fderiv_positiveEndChart_inf_add_add, det_fderiv_positiveEndChart, endCenter_inf, sub_zero,
     TauCeti.Complex.equivRealProdCLM_symm_add_prodMk_zero, add_sub_cancel_right]
 
-/-- The shifted recentred chart of the output end is injective on the band `ℝ × [0, 1)`. -/
+/-- The shifted recentred chart of the output end is injective on the band
+$`\mathbb{R} \times [0, 1)`. -/
 theorem injOn_positiveEndChart_inf_add_add (c : ℝ) :
     InjOn (fun ζ ↦ positiveEndChart inf (ζ + (1, 0)) + (c, 0)) (univ ×ˢ Ico 0 1) := by
   intro a ha b hb hab
@@ -363,7 +376,7 @@ theorem injOn_positiveEndChart_inf_add_add (c : ℝ) :
   exact add_right_cancel ((injOn_positiveEndChart inf 0) (hmem ha) (hmem hb) (add_right_cancel hab))
 
 /-- Read in the shifted recentred chart of the output end, a map has the slice defect of the map
-read in the recentred chart `c + φ'_∞`, one unit further out. -/
+read in the recentred chart $`c + \varphi'_{\infty}`, one unit further out. -/
 private theorem sliceDefect_comp_positiveEndChart_inf_add_add (X : ℝ → V → V) (u : ℝ × ℝ → V)
     (s t : ℝ) :
     sliceDefect X (u ∘ fun ζ ↦ positiveEndChart inf (ζ + (1, 0)) + (c, 0)) (s, t) =
@@ -376,9 +389,10 @@ private theorem sliceDefect_comp_positiveEndChart_inf_add_add (X : ℝ → V →
   rw [sliceDefect_def, sliceDefect_def, hd]
   simp [hst]
 
-/-- A function with compact support in the part `-s > R + 2` of the output end, for `R ≥ 0`,
-vanishes in the shifted recentred chart outside a band `(R, b) × ℝ`: below the height `R` the chart
-stays below the height `R + 2` of `φ'_∞`, and far out it leaves the support. -/
+/-- A function with compact support in the part $`-s > R + 2` of the output end, for $`R \ge 0`,
+vanishes in the shifted recentred chart outside a band $`(R, b) \times \mathbb{R}`: below the height
+{lean}`R` the chart stays below the height $`R + 2` of $`\varphi'_{\infty}`, and far out it leaves
+the support. -/
 private theorem exists_forall_notMem_Ioo_positiveEndChart_inf_add_add_eq_zero {F : Type*} [Zero F]
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {f : ℝ × ℝ → F} (hfc : HasCompactSupport f) {R : ℝ} (hR : 0 ≤ R)
     (hfR : tsupport f ⊆ {z | z ∈ thricePuncturedSphereReal ∧ R + 2 < (positiveEndCoord inf z).1}) :
@@ -396,8 +410,9 @@ private theorem exists_forall_notMem_Ioo_positiveEndChart_inf_add_add_eq_zero {F
     have := hM _ hmem
     nlinarith [two_le_pi, le_abs_self M]
 
-/-- On the part `-s > 0` of the output end, `|z - c|² ≤ 20 ρ⁻¹` for `c ∈ [0, 1]` and the cylindrical
-weight `ρ`: there `|z| > 2`, so `|z - c| ≤ 2 |z|`, and `|z|² ρ ≤ 5`. -/
+/-- On the part $`-s > 0` of the output end, $`|z - c|^2 \le 20 \rho^{-1}` for $`c \in [0, 1]` and
+the cylindrical weight $`\rho`: there $`|z| > 2`, so $`|z - c| \le 2 |z|`, and $`|z|^2 \rho \le 5`.
+-/
 theorem norm_sub_ofReal_sq_le_mul_inv_cylindricalWeight_of_fst_positiveEndCoord_inf_pos
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hzS : z ∈ thricePuncturedSphereReal)
     (hz0 : 0 < (positiveEndCoord inf z).1) :
@@ -410,9 +425,9 @@ theorem norm_sub_ofReal_sq_le_mul_inv_cylindricalWeight_of_fst_positiveEndCoord_
   rw [Complex.norm_real, Real.norm_of_nonneg hc₀] at hcz
   nlinarith [norm_nonneg (Complex.equivRealProdCLM.symm z - c)]
 
-/-- Far out, where the perturbation is the pair-of-pants perturbation translated by `c`, its
+/-- Far out, where the perturbation is the pair-of-pants perturbation translated by {lean}`c`, its
 pullback along the shifted recentred chart of the output end is the pullback of the pair-of-pants
-perturbation along `φ'_∞`, at the shifted point. -/
+perturbation along $`\varphi'_{\infty}`, at the shifted point. -/
 private theorem perturbationPullback_positiveEndChart_inf_add_add {X : Type*}
     {H : Puncture → ℝ → X → ℝ} {Ks Kt : ℝ × ℝ → X → ℝ} {R₁ : ℝ}
     (hK : ∀ z : ℝ × ℝ, R₁ ≤ (positiveEndCoord inf z).1 →
@@ -431,9 +446,9 @@ private theorem perturbationPullback_positiveEndChart_inf_add_add {X : Type*}
   funext x
   simp only [perturbationPullback_apply, fderiv_positiveEndChart_inf_add_add, hs, ht]
 
-/-- Beyond the height `max R₁ 1`, where the perturbation is the pair-of-pants perturbation of `H`
-translated by `c`, its pullback along the shifted recentred chart of the output end is `H'_∞(t) dt`
-for the positive end Hamiltonian `H'_∞`. -/
+/-- Beyond the height {lean}`max R₁ 1`, where the perturbation is the pair-of-pants perturbation of
+{lean}`H` translated by {lean}`c`, its pullback along the shifted recentred chart of the output end
+is $`H'_{\infty}(t) dt` for the positive end Hamiltonian $`H'_{\infty}`. -/
 private theorem perturbationPullback_positiveEndChart_inf_add_add_eq {X : Type*}
     {H : Puncture → ℝ → X → ℝ} (hH : ∀ q, Periodic (H q) 1) {Ks Kt : ℝ × ℝ → X → ℝ} {R₁ : ℝ}
     (hK : ∀ z : ℝ × ℝ, R₁ ≤ (positiveEndCoord inf z).1 →
@@ -464,11 +479,11 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {c : ℝ}
 
-/-- The end estimate of the pair of pants for the data `(J ∘ Φ_c, K, u ∘ Φ_c)`, with `K` the
-pair-of-pants perturbation and `Φ_c = TauCeti.Floer.exchangeMap c`, where `(J, K_s, K_t)` and `u`
-are as in the end estimate on an output end recentred at `c` below. These data are regular on all
-of `S`, and far out on the output end they are the translates by `c` of `(J, K_s, K_t)` and of
-`u`. -/
+/-- The end estimate of the pair of pants for the data $`(J \circ \Phi_c, K, u \circ \Phi_c)`, with
+$`K` the pair-of-pants perturbation and $`\Phi_c` = {lean}`TauCeti.Floer.exchangeMap c`, where
+$`(J, K_s, K_t)` and {lean}`u` are as in the end estimate on an output end recentred at {lean}`c`
+below. These data are regular on all of $`S`, and far out on the output end they are the translates
+by {lean}`c` of $`(J, K_s, K_t)` and of {lean}`u`. -/
 private theorem exists_forall_setIntegral_comp_positiveEndChart_le_comp_exchangeMap
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {L : ℝ≥0}
@@ -556,10 +571,11 @@ private theorem exists_forall_setIntegral_comp_positiveEndChart_le_comp_exchange
     inf hX hx hnd hJe hJex hJeq' (fun _ _ _ ↦ ⟨rfl, rfl⟩) hJ'
     (fun z hz ↦ (hu (exchangeMap c z) (hΦS hz)).comp z hΦc.contDiffAt) hF' hux' hδ'
 
-/-- Far out on the output end, the linearized operator of the data `(J ∘ Φ_c, K, u ∘ Φ_c)` of
-`exists_forall_setIntegral_comp_positiveEndChart_le_comp_exchangeMap` on the translate
-`w ↦ ξ (w + c)` is the translate of the linearized operator of `(J, K_s, K_t, u)` on `ξ`, so the
-two have the same `L²` norm. -/
+/-- Far out on the output end, the linearized operator of the data
+$`(J \circ \Phi_c, K, u \circ \Phi_c)` of
+{name}`exists_forall_setIntegral_comp_positiveEndChart_le_comp_exchangeMap` on the translate
+$`w \mapsto \xi (w + c)` is the translate of the linearized operator of $`(J, K_s, K_t, u)` on
+{lean}`ξ`, so the two have the same $`L^2` norm. -/
 private theorem integral_norm_floerLinearization_comp_exchangeMap_sq (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
     {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -597,22 +613,23 @@ private theorem integral_norm_floerLinearization_comp_exchangeMap_sq (ω : Sympl
   exact integral_add_right_eq_self (fun z ↦ ‖ω.floerLinearization
     (fun w y ↦ (J w y).toLinearMap.toContinuousLinearMap) Ks Kt u ξ z‖ ^ 2) (c, 0)
 
-/-- **The end estimate on an output end recentred at `c`.** Let `H` be jointly `C²` period-one
-Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}` whose perturbation, far out
-on the output end, is the pair-of-pants perturbation of `H` translated by `c ∈ [0, 1]`, and whose
-almost complex structure is there a `C¹` family `J_∞(t)`, compatible along `x`, in the recentred
-end chart `c + φ'_∞`. Let `u` be a `C¹` map on `S`, along which `J` is `C¹`, that solves the Floer
-equation for these data far out on the output end, and whose output end, read in the recentred end
-chart, converges uniformly to an orbit `x` of the positive end Hamiltonian `H'_∞` starting at a
-nondegenerate fixed point of the time-one map, while the slice defect tends uniformly to zero. Then
-there are `C` and `R` such that every `C²` section `ξ` with compact support in the part `-s > R` of
-the output end satisfies
+/-- *The end estimate on an output end recentred at {lean}`c`.* Let {lean}`H` be jointly $`C^2`
+period-one Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}` whose perturbation, far out on the output end, is the
+pair-of-pants perturbation of {lean}`H` translated by $`c \in [0, 1]`, and whose almost complex
+structure is there a $`C^1` family $`J_{\infty}(t)`, compatible along {lean}`x`, in the recentred
+end chart $`c + \varphi'_{\infty}`. Let {lean}`u` be a $`C^1` map on $`S`, along which {lean}`J` is
+$`C^1`, that solves the Floer equation for these data far out on the output end, and whose output
+end, read in the recentred end chart, converges uniformly to an orbit {lean}`x` of the positive end
+Hamiltonian $`H'_{\infty}` starting at a nondegenerate fixed point of the time-one map, while the
+slice defect tends uniformly to zero. Then there are $`C` and $`R` such that every $`C^2` section
+$`\xi` with compact support in the part $`-s > R` of the output end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_∞)‖² + ‖∂t (ξ ∘ φ'_∞)‖² + ‖ξ ∘ φ'_∞‖²) ≤ C ∫ ‖D_u ξ‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_{\infty})\|^2 + \|\partial_t (\xi \circ \varphi'_{\infty})\|^2 + \|\xi \circ \varphi'_{\infty}\|^2) \le C \int \|D_u \xi\|^2`
 
-for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`, with the energy measured in the
-standard positive end chart `φ'_∞`. The members of the input-exchange family
-`TauCeti.Floer.exchangePerturbation` are such data. -/
+for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`, with the energy measured in
+the standard positive end chart $`\varphi'_{\infty}`. The members of the input-exchange family
+{name}`TauCeti.Floer.exchangePerturbation` are such data. -/
 theorem
     exists_forall_setIntegral_comp_positiveEndChart_le_mul_integral_floerLinearization_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -680,27 +697,28 @@ theorem
   have h := mul_le_mul_of_nonneg_left hest' (show (0 : ℝ) ≤ 320 * π ^ 2 by positivity)
   rwa [← mul_assoc] at h
 
-/-- **The semi-Fredholm estimate for data with a recentred output end.** Let `H_q` be jointly `C²`
-period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, whose positive end Hamiltonians
-`H'_q` have globally Lipschitz suspended vector fields, and let `x_q` be orbits of `H'_q` starting
-at nondegenerate fixed points of the time-one maps. Let `(J, K_s, K_t)` be Floer data on `S`, with
-`J` `C¹` and `K_s`, `K_t` `C²` along `u`, which far out on each end, beyond a height `R₁`, are
-cylindrical: on the input ends `q = 0, 1` they are `J_q(t)` and the pair-of-pants perturbation of
-`H` in the positive end charts `φ'_q`, and on the output end they are `J_∞(t)` and the pair-of-pants
-perturbation translated by `c ∈ [0, 1]`, in the recentred end chart `c + φ'_∞`. Let `u` be a `C¹`
-map on `S`, along which `J` is compatible, that solves the Floer equation beyond `R₁` on each end,
-and whose ends, read in these end charts, converge uniformly to the orbits `x_q` while the slice
-defects tend uniformly to zero. Then there are `C ≥ 0` and `T ≥ 0` such that every `C²` section `ξ`
-with compact support in `S` satisfies
+/-- *The semi-Fredholm estimate for data with a recentred output end.* Let $`H_q` be jointly $`C^2`
+period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, whose positive
+end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields, and let $`x_q` be orbits
+of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let $`(J, K_s, K_t)` be
+Floer data on $`S`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along {lean}`u`, which far out
+on each end, beyond a height {lean}`R₁`, are cylindrical: on the input ends $`q = 0, 1` they are
+$`J_q(t)` and the pair-of-pants perturbation of {lean}`H` in the positive end charts $`\varphi'_q`,
+and on the output end they are $`J_{\infty}(t)` and the pair-of-pants perturbation translated by
+$`c \in [0, 1]`, in the recentred end chart $`c + \varphi'_{\infty}`. Let {lean}`u` be a $`C^1` map
+on $`S`, along which {lean}`J` is compatible, that solves the Floer equation beyond {lean}`R₁` on
+each end, and whose ends, read in these end charts, converge uniformly to the orbits $`x_q` while
+the slice defects tend uniformly to zero. Then there are $`C \ge 0` and $`T \ge 0` such that every
+$`C^2` section $`\xi` with compact support in $`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`+ \int_{S_T} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`
 
-for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`, with the energy measured in
-the standard positive end charts `φ'_q`. For `c = 0` these are the data of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add`; the
-members of the input-exchange family are such data for every `c ∈ [0, 1]`
-(`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add`). -/
+for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`, with the energy measured in
+the standard positive end charts $`\varphi'_q`. For $`c = 0` these are the data of
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add`; the
+members of the input-exchange family are such data for every $`c \in [0, 1]`
+({forward}`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add`). -/
 theorem exists_forall_le_mul_integral_floerLinearization_add_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -778,23 +796,25 @@ theorem exists_forall_le_mul_integral_floerLinearization_add_of_recentered
   exact exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends
     ω hJ hKs hKt hu hc hest
 
-/-- **The semi-Fredholm estimate along the input-exchange family.** Let `H_q` be jointly `C²`
-period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, whose positive end Hamiltonians
-`H'_q` have globally Lipschitz suspended vector fields, and let `x_q` be orbits of `H'_q` starting
-at nondegenerate fixed points of the time-one maps. Let `K_c` be the member `c ∈ [0, 1]` of the
-input-exchange family `TauCeti.Floer.exchangePerturbation H c`, with components `K_s`, `K_t`, and
-let `J` be almost complex structures on `S` that far out on each end, beyond a height `R₁`, are
-`C¹` families `J_q(t)` compatible along `x_q`: in the positive end charts `φ'_q` on the input ends
-and in the recentred end chart `c + φ'_∞` on the output end, where `K_c` is `H_∞(t) dt`. Let `u`
-be a `C¹` map on `S`, along which `J` is `C¹` and compatible, that solves the Floer equation for
-`(J, K_c)` beyond `R₁` on each end, and whose ends, read in these end charts, converge uniformly to
-the orbits `x_q` while the slice defects tend uniformly to zero. Then there are `C ≥ 0` and
-`T ≥ 0` such that every `C²` section `ξ` with compact support in `S` satisfies
+/-- *The semi-Fredholm estimate along the input-exchange family.* Let $`H_q` be jointly $`C^2`
+period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, whose positive
+end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields, and let $`x_q` be orbits
+of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let $`K_c` be the member
+$`c \in [0, 1]` of the input-exchange family {lean}`TauCeti.Floer.exchangePerturbation H c`, with
+components $`K_s`, $`K_t`, and let {lean}`J` be almost complex structures on $`S` that far out on
+each end, beyond a height {lean}`R₁`, are $`C^1` families $`J_q(t)` compatible along $`x_q`: in the
+positive end charts $`\varphi'_q` on the input ends and in the recentred end chart
+$`c + \varphi'_{\infty}` on the output end, where $`K_c` is $`H_{\infty}(t) dt`. Let {lean}`u` be a
+$`C^1` map on $`S`, along which {lean}`J` is $`C^1` and compatible, that solves the Floer equation
+for $`(J, K_c)` beyond {lean}`R₁` on each end, and whose ends, read in these end charts, converge
+uniformly to the orbits $`x_q` while the slice defects tend uniformly to zero. Then there are
+$`C \ge 0` and $`T \ge 0` such that every $`C^2` section $`\xi` with compact support in $`S`
+satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`+ \int_{S_T} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`
 
-for the linearized Floer operator `D_u` of the data `(J, K_c)`. -/
+for the linearized Floer operator $`D_u` of the data $`(J, K_c)`. -/
 theorem exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -867,25 +887,27 @@ theorem exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_ad
 
 /-! ### The formal adjoint -/
 
-/-- **The end estimate of the formal adjoint on an output end recentred at `c`.** Let `H` be jointly
-`C²` period-one Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}`, with `K_s`,
-`K_t` `C²` along `u`, whose perturbation, far out on the output end, is the pair-of-pants
-perturbation of `H` translated by `c ∈ [0, 1]`, and whose almost complex structure is there a `C²`
-family `J_∞(t)`, compatible along `x`, in the recentred end chart `c + φ'_∞`. Let `u` be a `C¹`
-map on `S`, along which `J` is `C¹` and compatible, which far out on the output end is `C²`, solves
-the Floer equation for these data, and, read in the recentred end chart, converges uniformly to an
-orbit `x` of the positive end Hamiltonian `H'_∞` starting at a nondegenerate fixed point of the
-time-one map, while the slice defect tends uniformly to zero. Then there are `C` and `R` such that
-every `C²` covector field `η` with compact support in the part `-s > R` of the output end satisfies
+/-- *The end estimate of the formal adjoint on an output end recentred at {lean}`c`.* Let {lean}`H`
+be jointly $`C^2` period-one Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`, with $`K_s`, $`K_t` $`C^2` along {lean}`u`, whose
+perturbation, far out on the output end, is the pair-of-pants perturbation of {lean}`H` translated
+by $`c \in [0, 1]`, and whose almost complex structure is there a $`C^2` family $`J_{\infty}(t)`,
+compatible along {lean}`x`, in the recentred end chart $`c + \varphi'_{\infty}`. Let {lean}`u` be a
+$`C^1` map on $`S`, along which {lean}`J` is $`C^1` and compatible, which far out on the output end
+is $`C^2`, solves the Floer equation for these data, and, read in the recentred end chart, converges
+uniformly to an orbit {lean}`x` of the positive end Hamiltonian $`H'_{\infty}` starting at a
+nondegenerate fixed point of the time-one map, while the slice defect tends uniformly to zero. Then
+there are $`C` and $`R` such that every $`C^2` covector field $`\eta` with compact support in the
+part $`-s > R` of the output end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C ∫ |z - c|² ‖D_u^* η (z)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C \int |z - c|^2 \|D_u^* \eta(z)\|^2`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the data `(J, K_s, K_t)`, where
-`η' = η (ψ ·) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback`) is `η` read as a `(0, 1)`-form in
-the chart `ψ(ζ) = c + φ'_∞(ζ + 1)`, recentred at `c` and shifted by one unit along the end. The
-weight `|z - c|²` is, up to `4π²`, the Jacobian of `ψ`. The shift makes `ψ` reach at least as far
-out on the output end as `φ'_∞`, which is what the patching of end estimates asks of an end
-chart. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the data $`(J, K_s, K_t)`, where
+$`\eta' = \eta (\psi \cdot) \circ (a + b J)` ({name}`TauCeti.Floer.covectorPullback`) is $`\eta`
+read as a $`(0, 1)`-form in the chart $`\psi(\zeta) = c + \varphi'_{\infty}(\zeta + 1)`, recentred
+at {lean}`c` and shifted by one unit along the end. The weight $`|z - c|^2` is, up to $`4\pi^2`, the
+Jacobian of $`\psi`. The shift makes $`\psi` reach at least as far out on the output end as
+$`\varphi'_{\infty}`, which is what the patching of end estimates asks of an end chart. -/
 theorem
   exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -986,30 +1008,34 @@ theorem
             fun z hz ↦ (hηR hz).1)
     _ = _ := by simp only [mul_assoc, integral_const_mul]
 
-/-- **The semi-Fredholm estimate of the formal adjoint for data with a recentred output end.** Let
-`H_q` be jointly `C²` period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, whose positive
-end Hamiltonians `H'_q` have globally Lipschitz suspended vector fields, and let `x_q` be orbits of
-`H'_q` starting at nondegenerate fixed points of the time-one maps. Let `(J, K_s, K_t)` be Floer
-data on `S`, with `J` `C¹` and `K_s`, `K_t` `C²` along `u`, which far out on each end, beyond a
-height `R₁`, are cylindrical: on the input ends `q = 0, 1` they are `C²` families `J_q(t)` and the
-pair-of-pants perturbation of `H` in the positive end charts `φ'_q`, and on the output end they
-are `J_∞(t)` and the pair-of-pants perturbation translated by `c ∈ [0, 1]`, in the recentred end
-chart `c + φ'_∞`, with each `J_q(t)` compatible along `x_q`. Let `u` be a `C¹` map on `S`, along
-which `J` is compatible, which beyond `R₁` on each end is `C²` and solves the Floer equation, and
-whose ends, read in these end charts, converge uniformly to the orbits `x_q` while the slice defects
-tend uniformly to zero. Then there are `C ≥ 0` and `T ≥ 0` such that every `C²` covector field `η`
-with compact support in `S` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint for data with a recentred output end.* Let
+$`H_q` be jointly $`C^2` period-one Hamiltonians on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, whose positive end Hamiltonians $`H'_q` have globally
+Lipschitz suspended vector fields, and let $`x_q` be orbits of $`H'_q` starting at nondegenerate
+fixed points of the time-one maps. Let $`(J, K_s, K_t)` be Floer data on $`S`, with {lean}`J` $`C^1`
+and $`K_s`, $`K_t` $`C^2` along {lean}`u`, which far out on each end, beyond a height {lean}`R₁`,
+are cylindrical: on the input ends $`q = 0, 1` they are $`C^2` families $`J_q(t)` and the
+pair-of-pants perturbation of {lean}`H` in the positive end charts $`\varphi'_q`, and on the output
+end they are $`J_{\infty}(t)` and the pair-of-pants perturbation translated by $`c \in [0, 1]`, in
+the recentred end chart $`c + \varphi'_{\infty}`, with each $`J_q(t)` compatible along $`x_q`. Let
+{lean}`u` be a $`C^1` map on $`S`, along which {lean}`J` is compatible, which beyond {lean}`R₁` on
+each end is $`C^2` and solves the Floer equation, and whose ends, read in these end charts, converge
+uniformly to the orbits $`x_q` while the slice defects tend uniformly to zero. Then there are
+$`C \ge 0` and $`T \ge 0` such that every $`C^2` covector field $`\eta` with compact support in $`S`
+satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s η'_q‖² + ‖∂t η'_q‖² + ‖η'_q‖²)`
-`  + ∫_{S_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{S_{T + 1}} ‖η‖²)`
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_q\|^2 + \|\partial_t \eta'_q\|^2 + \|\eta'_q\|^2)`
+$`+ \int_{S_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{S_{T + 1}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the data, where `ρ` is the
-cylindrical weight and `η'_q` is `η` read as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`) in
-the positive end chart `φ'_q` on the input ends, and on the output end in the chart
-`ζ ↦ c + φ'_∞(ζ + 1)`, recentred at `c` and shifted by one unit along the end. This is the
-counterpart for `D_u^*` of `exists_forall_le_mul_integral_floerLinearization_add_of_recentered`;
-for `c = 0` the data are those of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add`. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the data, where $`\rho` is the
+cylindrical weight and $`\eta'_q` is $`\eta` read as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`) in the positive end chart $`\varphi'_q` on the input ends,
+and on the output end in the chart $`\zeta \mapsto c + \varphi'_{\infty}(\zeta + 1)`, recentred at
+{lean}`c` and shifted by one unit along the end. This is the counterpart for $`D_u^*` of
+{name}`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`; for $`c = 0` the data
+are those of
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add`.
+-/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -1107,27 +1133,29 @@ theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_recentere
   · exact (contDiff_and_le_fst_positiveEndCoord_update hc₀ hc₁ q).1
   · exact (contDiff_and_le_fst_positiveEndCoord_update hc₀ hc₁ q).2 ζ hζ
 
-/-- **The semi-Fredholm estimate of the formal adjoint along the input-exchange family.** Let `H_q`
-be jointly `C²` period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, whose positive end
-Hamiltonians `H'_q` have globally Lipschitz suspended vector fields, and let `x_q` be orbits of
-`H'_q` starting at nondegenerate fixed points of the time-one maps. Let `K_c` be the member
-`c ∈ [0, 1]` of the input-exchange family `TauCeti.Floer.exchangePerturbation H c`, with components
-`K_s`, `K_t`, and let `J` be almost complex structures on `S` that far out on each end, beyond a
-height `R₁`, are `C²` families `J_q(t)` compatible along `x_q`: in the positive end charts `φ'_q` on
-the input ends and in the recentred end chart `c + φ'_∞` on the output end, where `K_c` is
-`H_∞(t) dt`. Let `u` be a `C¹` map on `S`, along which `J` is `C¹` and compatible, which beyond
-`R₁` on each end is `C²` and solves the Floer equation for `(J, K_c)`, and whose ends, read in these
-end charts, converge uniformly to the orbits `x_q` while the slice defects tend uniformly to zero.
-Then there are `C ≥ 0` and `T ≥ 0` such that every `C²` covector field `η` with compact support in
-`S` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint along the input-exchange family.* Let $`H_q`
+be jointly $`C^2` period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`,
+whose positive end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields, and let
+$`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let $`K_c`
+be the member $`c \in [0, 1]` of the input-exchange family
+{lean}`TauCeti.Floer.exchangePerturbation H c`, with components $`K_s`, $`K_t`, and let {lean}`J` be
+almost complex structures on $`S` that far out on each end, beyond a height {lean}`R₁`, are $`C^2`
+families $`J_q(t)` compatible along $`x_q`: in the positive end charts $`\varphi'_q` on the input
+ends and in the recentred end chart $`c + \varphi'_{\infty}` on the output end, where $`K_c` is
+$`H_{\infty}(t) dt`. Let {lean}`u` be a $`C^1` map on $`S`, along which {lean}`J` is $`C^1` and
+compatible, which beyond {lean}`R₁` on each end is $`C^2` and solves the Floer equation for
+$`(J, K_c)`, and whose ends, read in these end charts, converge uniformly to the orbits $`x_q` while
+the slice defects tend uniformly to zero. Then there are $`C \ge 0` and $`T \ge 0` such that every
+$`C^2` covector field $`\eta` with compact support in $`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s η'_q‖² + ‖∂t η'_q‖² + ‖η'_q‖²)`
-`  + ∫_{S_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{S_{T + 1}} ‖η‖²)`
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_q\|^2 + \|\partial_t \eta'_q\|^2 + \|\eta'_q\|^2)`
+$`+ \int_{S_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{S_{T + 1}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of `(J, K_c)`, where `ρ` is the
-cylindrical weight and `η'_q` is `η` read as a `(0, 1)`-form in the positive end chart `φ'_q` on the
-input ends and in the chart `ζ ↦ c + φ'_∞(ζ + 1)` on the output end. The kernel of `D_u^*` is the
-cokernel of `D_u`, so this is the estimate from which the finiteness of that cokernel follows. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of $`(J, K_c)`, where $`\rho` is
+the cylindrical weight and $`\eta'_q` is $`\eta` read as a $`(0, 1)`-form in the positive end chart
+$`\varphi'_q` on the input ends and in the chart $`\zeta \mapsto c + \varphi'_{\infty}(\zeta + 1)`
+on the output end. The kernel of $`D_u^*` is the cokernel of $`D_u`, so this is the estimate from
+which the finiteness of that cokernel follows. -/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_exchangePerturbation_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

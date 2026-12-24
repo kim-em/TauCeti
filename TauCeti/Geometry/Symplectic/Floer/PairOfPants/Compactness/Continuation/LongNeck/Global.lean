@@ -9,83 +9,89 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continua
 import TauCeti.Geometry.Symplectic.Floer.Compactness.Exhaustion.Closed
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair of pants at the long-neck end of the continuation family, on the whole domain
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians. The
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with
-necks at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the
-structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data `G`, `J₁` and a
-continuation cylinder on each end. In a closed manifold `M`, compactness at this end is known on
-one compact window of a truncation `S_T` of the pair of pants at a time
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_truncation`
-in the namespace `TauCeti.SmoothTwoForm.Compatible`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck`). This file
-proves it on the whole pair of pants.
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{forward_lean}`TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks at the positions
+$`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the structures $`J_L` =
+{forward_lean}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
+As every $`L_q \to \infty` the surface breaks into the pair of pants with the inner data $`G`,
+$`J_1` and a continuation cylinder on each end. In a closed manifold $`M`, compactness at this end
+is known on one compact window of a truncation $`S_T` of the pair of pants at a time
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_truncation)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_truncation`
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck`). This
+file proves it on the whole pair of pants.
 
-On the truncation `S_T`, once `T ≤ L_q` on every end, the datum `K_L` is the pair-of-pants
-perturbation `TauCeti.Floer.pairOfPantsPerturbation G` and the structure `J_L` is the pair-of-pants
-structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J₁ hJ₁`; neither depends
-on `L`. So, as every `L_k q → ∞`, a solution `uₖ` of the family at `Lₖ` is a Floer pair of pants of
-the inner data on the interior `Uₖ` of the truncation `S_{Tₖ}`, `Tₖ = min_q Lₖ q`, and the sets
-`Uₖ` exhaust `S`: they eventually contain every compact subset of `S`
-(`TauCeti.ThricePuncturedSphere.eventually_subset_interior_truncation`). If `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`, the energy identity of the family bounds the Floer energy of `uₖ` over `Uₖ` by
-`A + ∑ q, (B_q + Δ_q)` for solutions of topological energy at most `A`
-(`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le` in the namespace
-`TauCeti.SmoothTwoForm.Compatible`). The compactness theorem for solutions on exhausting domains
-in a closed manifold
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`)
-then applies with the pair-of-pants data of `G` and `J₁` on `S`. Read in the charts of `M`, the
-pair-of-pants structure is `C²` on `S`
-(`TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`),
+On the truncation $`S_T`, once $`T \le L_q` on every end, the datum $`K_L` is the pair-of-pants
+perturbation {forward_lean}`TauCeti.Floer.pairOfPantsPerturbation G` and the structure $`J_L` is the
+pair-of-pants structure {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` built
+from $`J_1` relative to the compatible base structure $`J_0`;
+neither depends on $`L`. So, as every $`L_k q \to \infty`, a solution $`u_k` of the family at $`L_k`
+is a Floer pair of pants of the inner data on the interior $`U_k` of the truncation $`S_{T_k}`,
+$`T_k = \min_q L_k q`, and the sets $`U_k` exhaust $`S`: they eventually contain every compact
+subset of $`S` ({name}`TauCeti.ThricePuncturedSphere.eventually_subset_interior_truncation`). If
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`, the energy identity of the family bounds
+the Floer energy of $`u_k` over $`U_k` by $`A + \sum_q (B_q + \Delta_q)` for solutions of
+topological energy at most $`A`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation")}`TauCeti.SmoothTwoForm.Compatible.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le`
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`). The compactness theorem for solutions on
+exhausting domains in a closed manifold
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`)
+then applies with the pair-of-pants data of $`G` and $`J_1` on $`S`. Read in the charts of $`M`, the
+pair-of-pants structure is $`C^2` on $`S`
+({name}`TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`),
 and so are the Hamiltonian vector fields of the perturbation
-(`IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation` in the
-namespace `TauCeti.SmoothTwoForm`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation)}`IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation`
+in the namespace {name}`TauCeti.SmoothTwoForm`).
 
-For smooth solutions the `C¹` form of that compactness theorem,
-`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete` in the namespace
-`TauCeti.SmoothTwoForm`, applies with the same exhaustion. The limit is then a `C¹` Floer pair of
-pants of the inner data off the bubbling points: it solves the Floer equation of the pair-of-pants
-perturbation of `G` for the pair-of-pants structure of `J₁` there, and the convergence holds in
-`C¹`.
+For smooth solutions the $`C^1` form of that compactness theorem,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete`
+in the namespace {name}`TauCeti.SmoothTwoForm`, applies with the same exhaustion. The limit is then
+a $`C^1` Floer pair of pants of the inner data off the bubbling points: it solves the Floer equation
+of the pair-of-pants perturbation of $`G` for the pair-of-pants structure of $`J_1` there, and the
+convergence holds in $`C^1`.
 
 ## Main results
 
-* `exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuation_longNeck` in the
-  namespace `TauCeti.SmoothTwoForm.Compatible`:
-  as every neck position tends to infinity, a subsequence of the solutions converges on the whole
-  pair of pants off a set of bubbling points meeting every compact subset of `S` in finitely many
-  points. Every disc about a bubbling point eventually carries a fixed positive amount of the Floer
-  energy of the solutions, and their energy densities are eventually uniformly bounded on every
-  compact subset of `S` off the bubbling points.
-* `exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck` in the
-  namespace `TauCeti.SmoothTwoForm.Compatible`: for smooth solutions, the limit is moreover a `C¹`
-  Floer pair of pants of the inner data off the bubbling points, of energy at most the bound
-  `A + ∑ q, (B_q + Δ_q)` of the solutions, and the convergence holds in `C¹`.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuation_longNeck)}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuation_longNeck`
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`: as every neck position tends to
+  infinity, a subsequence of the solutions converges on the whole pair of pants off a set of
+  bubbling points meeting every compact subset of $`S` in finitely many points. Every disc about a
+  bubbling point eventually carries a fixed positive amount of the Floer energy of the solutions,
+  and their energy densities are eventually uniformly bounded on every compact subset of $`S` off
+  the bubbling points.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck`
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`: for smooth solutions, the limit is
+  moreover a $`C^1` Floer pair of pants of the inner data off the bubbling points, of energy at most
+  the bound $`A + \sum_q (B_q + \Delta_q)` of the solutions, and the convergence holds in $`C^1`.
 
 The energy threshold of the window theorems depends on the window, so the exhaustion argument here
-only shows that the set of bubbling points meets every compact subset of `S` in finitely many
-points. That the set `Z` of bubbling points is finite, with `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)` for a
-threshold `δ > 0` depending only on the data, is
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_pairOfPants`
-in the namespace `TauCeti.SmoothTwoForm.Compatible`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Finite`; the two
-are combined, with the periodic orbits at the ends of the limit, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.LimitOrbit`. The
-continuation cylinders on the necks, the Floer cylinders of the inner Hamiltonians that break off
-between the pair of pants and the necks, and the bubbles at the bubbling points are not treated
+only shows that the set of bubbling points meets every compact subset of $`S` in finitely many
+points. That the set $`Z` of bubbling points is finite, with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)` for a threshold $`\delta > 0` depending only on
+the data, is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Finite")}`TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pantsContinuation_pairOfPants`
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Finite`;
+the two are combined, with the periodic orbits at the ends of the limit, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.LimitOrbit`.
+The continuation cylinders on the necks, the Floer cylinders of the inner Hamiltonians that break
+off between the pair of pants and the necks, and the bubbles at the bubbling points are not treated
 here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain, through an exhaustion by compact
   sets).
 -/
@@ -108,18 +114,19 @@ variable {G H : Puncture → ℝ → M → ℝ}
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
 
-/-- **The pair of pants at the long-neck end of the continuation family is exhausted by the
-interiors of truncations.** Let `uₖ` be `C¹` solutions of the continuation family for neck
-positions `Lₖ` with `Lₖ q → ∞` on every end, with converging end loops, integrable symplectic area
-densities and topological energy at most `A`. Extend the pair-of-pants structure of `J₁` off `S` to
-a structure `J'` on the plane chart. Then `J'` is `C²` on `S` in the charts of `M`, tamed by `σ`
-there, and uniformly tame with respect to `e` over each compact subset of `S` on which the
-pair-of-pants structure is. The interiors `Uₖ` of the truncations `S_{Tₖ}` at the shortest necks
-`Tₖ = min_q Lₖ q` are open subsets of `S` which eventually contain every compact subset of `S`; on
-`Uₖ` the solution `uₖ` solves the Floer equation of the pair-of-pants data of `G` for `J'`, its
-energy density for these data is that for the family, and it is integrable on `Uₖ` with integral at
-most `A + ∑ q, (B_q + Δ_q)`. Over the part in `Uₖ` of a measurable set, this energy is at most the
-energy of the family over the part of the set in `S`. -/
+/-- *The pair of pants at the long-neck end of the continuation family is exhausted by the interiors
+of truncations.* Let $`u_k` be $`C^1` solutions of the continuation family for neck positions $`L_k`
+with $`L_k q \to \infty` on every end, with converging end loops, integrable symplectic area
+densities and topological energy at most {lean}`A`. Extend the pair-of-pants structure of {lean}`J₁`
+off $`S` to a structure $`J'` on the plane chart. Then $`J'` is $`C^2` on $`S` in the charts of
+{lean}`M`, tamed by {lean}`σ` there, and uniformly tame with respect to {lean}`e` over each compact
+subset of $`S` on which the pair-of-pants structure is. The interiors $`U_k` of the truncations
+$`S_{T_k}` at the shortest necks $`T_k = \min_q L_k q` are open subsets of $`S` which eventually
+contain every compact subset of $`S`; on $`U_k` the solution $`u_k` solves the Floer equation of the
+pair-of-pants data of {lean}`G` for $`J'`, its energy density for these data is that for the family,
+and it is integrable on $`U_k` with integral at most $`A + \sum_q (B_q + \Delta_q)`. Over the part
+in $`U_k` of a measurable set, this energy is at most the energy of the family over the part of the
+set in $`S`. -/
 private theorem exists_exhaustion_pantsContinuation_longNeck (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -241,13 +248,13 @@ private theorem exists_exhaustion_pantsContinuation_longNeck (h₀ : σ.Compatib
     (inter_subset_inter_right _ (hUS k)).eventuallySubset
 
 omit [FiniteDimensional ℝ E] in
-/-- **From the pair-of-pants data on the truncations to the continuation family.** Let `Uₖ` be sets
-on which the energy densities of the pair-of-pants data of `G` and of the continuation family along
-`uₖ` agree, eventually containing every compact subset of `S`, and over whose part in a measurable
-set the energy for the pair-of-pants data is at most the energy of the family over the part of the
-set in `S`. Energy concentration at the points of `Z` over the `U_{φ n}`, and eventual bounds on
-compact subsets of `S \ Z`, for the pair-of-pants data give the same statements for the family, on
-the discs in `S`. -/
+/-- *From the pair-of-pants data on the truncations to the continuation family.* Let $`U_k` be sets
+on which the energy densities of the pair-of-pants data of {lean}`G` and of the continuation family
+along $`u_k` agree, eventually containing every compact subset of $`S`, and over whose part in a
+measurable set the energy for the pair-of-pants data is at most the energy of the family over the
+part of the set in $`S`. Energy concentration at the points of {lean}`Z` over the $`U_{\varphi n}`,
+and eventual bounds on compact subsets of $`S \setminus Z`, for the pair-of-pants data give the same
+statements for the family, on the discs in $`S`. -/
 private theorem concentration_and_bound_pantsContinuation
     {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} {U : ℕ → Set (ℝ × ℝ)}
     (hUC : ∀ C, IsCompact C → C ⊆ thricePuncturedSphereReal → ∀ᶠ k in atTop, C ⊆ U k)
@@ -296,28 +303,30 @@ private theorem concentration_and_bound_pantsContinuation
 
 variable [I.Boundaryless] [CompactSpace M]
 
-/-- **Solutions of the continuation family in a closed manifold converge on the whole pair of
-pants as the necks stretch.** Let `σ` be a two-form on a closed manifold `M` compatible with a
-smooth almost complex structure `J₀`, let the inner and outer end structures `J₁ q t`, `J₂ q t` be
-tamed by `σ`, with `J₁ q` of period one in `t` and jointly `C²` on `ℝ × M`, and let `G_q`, `H_q` be
-period-one Hamiltonians, `G_q` of class `C³` and `H_q` of class `C¹`, with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`. Let `e : M → F` be injective and differentiable, such as the Whitney embedding,
-and over each compact subset of `S` let the pair-of-pants structure of `J₁` be uniformly tame with
-respect to `e` and the pushforwards through `e` of the Hamiltonian vector fields of the two
-components of the pair-of-pants perturbation of `G` be bounded. Let `uₖ` be `C³` maps from `S` to
-`M` solving the Floer equation of the continuation family for neck positions `Lₖ`, for the
-structures of the family, with `Lₖ q → ∞` on every end, whose end loops converge pointwise to loops
-`xₖ q`, whose symplectic area density is integrable over `S`, and whose topological energy
-`∫_S uₖ^*σ + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`; finiteness of their energy is not assumed.
-Then there are a subsequence `φ`, a set `Z ⊆ S` of bubbling points meeting every compact subset of
-`S` in finitely many points, and a map `v`, continuous on `S \ Z`, such that along `φ`
+/-- *Solutions of the continuation family in a closed manifold converge on the whole pair of pants
+as the necks stretch.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a
+smooth almost complex structure {lean}`J₀`, let the inner and outer end structures $`J_1 q t`,
+$`J_2 q t` be tamed by {lean}`σ`, with $`J_1 q` of period one in $`t` and jointly $`C^2` on
+$`\mathbb{R} \times M`, and let $`G_q`, $`H_q` be period-one Hamiltonians, $`G_q` of class $`C^3`
+and $`H_q` of class $`C^1`, with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`. Let
+$`e : M \to F` be injective and differentiable, such as the Whitney embedding, and over each compact
+subset of $`S` let the pair-of-pants structure of {lean}`J₁` be uniformly tame with respect to
+{lean}`e` and the pushforwards through {lean}`e` of the Hamiltonian vector fields of the two
+components of the pair-of-pants perturbation of {lean}`G` be bounded. Let $`u_k` be $`C^3` maps from
+$`S` to {lean}`M` solving the Floer equation of the continuation family for neck positions $`L_k`,
+for the structures of the family, with $`L_k q \to \infty` on every end, whose end loops converge
+pointwise to loops $`x_k q`, whose symplectic area density is integrable over $`S`, and whose
+topological energy $`\int_S u_k^*\sigma + \sum_q \pm\int_0^1 H_q(t, x_k(q, t))\,dt` is at most
+{lean}`A`; finiteness of their energy is not assumed. Then there are a subsequence $`\varphi`, a set
+$`Z \subseteq S` of bubbling points meeting every compact subset of $`S` in finitely many points,
+and a map $`v`, continuous on $`S \setminus Z`, such that along $`\varphi`
 
-* every disc about a point of `Z` eventually carries Floer energy of the solutions at least some
-  `δ > 0` depending on the point;
+* every disc about a point of $`Z` eventually carries Floer energy of the solutions at least some
+  $`\delta > 0` depending on the point;
 * the Floer energy densities of the solutions are eventually uniformly bounded on every compact
-  subset of `S \ Z`;
-* the solutions converge to `v` on `S \ Z`, locally uniformly after applying `e` and pointwise in
-  `M`.
+  subset of $`S \setminus Z`;
+* the solutions converge to $`v` on $`S \setminus Z`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`.
 
 No condition is put on the images of the solutions. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuation_longNeck
@@ -398,23 +407,23 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuat
   obtain ⟨hconc', hbd'⟩ := concentration_and_bound_pantsContinuation hUC hρ hmono hφ hconc hbd
   exact ⟨φ, Z, v, hφ, hZS, hZC, hconc', hbd', hvc, hlim, hpt⟩
 
-/-- **At the long-neck end of the continuation family, the limit on the whole pair of pants is a
-`C¹` Floer pair of pants.** Under the hypotheses of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuation_longNeck`, for smooth
-solutions `uₖ`, the subsequence, the set `Z ⊆ S` of bubbling points and the limit `v` can be chosen
-with all the conclusions of that theorem and moreover:
+/-- *At the long-neck end of the continuation family, the limit on the whole pair of pants is a
+$`C^1` Floer pair of pants.* Under the hypotheses of
+{name}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_pantsContinuation_longNeck`, for
+smooth solutions $`u_k`, the subsequence, the set $`Z \subseteq S` of bubbling points and the limit
+$`v` can be chosen with all the conclusions of that theorem and moreover:
 
-* `v` is `C¹` on `S \ Z`;
-* the convergence holds in `C¹`: in the chart at every `α ∈ M`, the derivatives of the coordinate
-  expressions of the solutions converge to that of `v` locally uniformly where `v` lies in the
-  source of the chart;
-* `v` solves on `S \ Z` the Floer equation of the pair-of-pants perturbation
-  `TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
-  structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J₁ hJ₁` of the inner end
-  structures;
-* no energy is created in the limit: the energy density of `v` for these data is integrable on
-  `S \ Z`, with energy there at most the bound `A + ∑ q, (B_q + Δ_q)` that the energy identity of
-  the family gives the solutions on the truncations. -/
+* $`v` is $`C^1` on $`S \setminus Z`;
+* the convergence holds in $`C^1`: in the chart at every $`\alpha \in M`, the derivatives of the
+  coordinate expressions of the solutions converge to that of $`v` locally uniformly where $`v` lies
+  in the source of the chart;
+* $`v` solves on $`S \setminus Z` the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation G` of the inner Hamiltonians, for the pair-of-pants
+  structure {lean}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J₁ hJ₁` of the inner
+  end structures;
+* no energy is created in the limit: the energy density of $`v` for these data is integrable on
+  $`S \setminus Z`, with energy there at most the bound $`A + \sum_q (B_q + \Delta_q)` that the
+  energy identity of the family gives the solutions on the truncations. -/
 theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_pantsContinuation_longNeck
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))

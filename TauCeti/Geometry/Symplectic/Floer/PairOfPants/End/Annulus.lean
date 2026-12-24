@@ -14,85 +14,98 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The end annuli of the pair of pants as cylinders
 
-The truncation `S_R = TauCeti.ThricePuncturedSphere.truncation R` of the pair of pants
-`S = ℂ ∖ {0, 1}` is what remains of `S` after removing the three cylindrical ends beyond the
-height `R`. For `0 ≤ a ≤ b`, the part of `S_b` beyond the height `a` on the end `q`, the points
-whose signed longitudinal coordinate `±s` on that end lies in `(a, b]`, is an annulus swept out by
-the end chart `TauCeti.Floer.endChart q`, which sends `(s, t)` to the end lift at `s + i t`. This
-file describes these annuli, and with them the whole truncation `S_R`, through the cylinders of
-the end charts.
+The truncation $`S_R` = {name}`TauCeti.ThricePuncturedSphere.truncation` $`R` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` is what remains of $`S` after removing the three cylindrical
+ends beyond the height $`R`. For $`0 \le a \le b`, the part of $`S_b` beyond the height $`a` on the
+end $`q`, the points whose signed longitudinal coordinate $`\pm s` on that end lies in $`(a, b]`, is
+an annulus swept out by the end chart {forward_lean}`TauCeti.Floer.endChart q`, which sends
+$`(s, t)` to the end lift at $`s + i t`. This file describes these annuli, and with them the whole
+truncation $`S_R`, through the cylinders of the end charts.
 
-For a map `u` of the pair of pants into a manifold `M`:
+For a map $`u` of the pair of pants into a manifold $`M`:
 
-* **The area of an end annulus.** If `u` is `C¹` on `S`, then for every continuous two-form `φ`
-  the integral of `φ` over `u` composed with the end chart on `[±a, ±b] × [0, 1]` is `±` the
-  integral of `u^* φ` over the annulus between the heights `a` and `b` of the end
-  (`TauCeti.Floer.rectangleIntegral_comp_endChart`). The sign is that of the end: the end chart
-  preserves orientation, and on the output end `∞` the heights `±s` grow as `s` decreases.
-* **The end annuli as cylinders.** The **end annulus chart**
-  `TauCeti.Floer.endAnnulusChart q a b` runs through the end chart from the circle at height `a`
-  to the circle at height `b`, reparametrized by the smooth transition in its first variable. If
-  `u` is `C²` on `S`, then `u` composed with it is a cylinder (`TauCeti.IsLoopCylinder`) from the
-  loop of `u` along the circle `±s = a` of the end to its loop along the circle `±s = b`
-  (`TauCeti.Floer.isLoopCylinder_comp_endAnnulusChart`), with the area of the end annulus
-  (`TauCeti.Floer.rectangleIntegral_comp_endAnnulusChart`). These loops are the loops
-  `t ↦ u(φ_q(±R + i t))` whose limits as `R → ∞` are the asymptotic orbits of a Floer pair of
-  pants.
-* **The truncation as core and annuli.** For `0 ≤ a ≤ b` the truncation `S_b` is the disjoint
-  union of `S_a` and of the three annuli between the heights `a` and `b`
-  (`TauCeti.Floer.setIntegral_preimage_truncation_eq_add_sum`), and `S` itself is the disjoint
-  union of `S_a` and of its three parts beyond the height `a` on the ends
-  (`TauCeti.Floer.setIntegral_thricePuncturedSphereReal_eq_add_sum`); both are cases of
-  `TauCeti.Floer.setIntegral_eq_setIntegral_preimage_truncation_add_sum`. With the core chart of
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart`, which describes `S₀`, the integral of
-  `u^* φ` over `S_R` is minus the integral over `u` composed with the core chart plus the signed
-  integrals over `u` composed with the three end charts on `[0, ±R] × [0, 1]`
-  (`TauCeti.Floer.setIntegral_preimage_truncation_eq_neg_rectangleIntegral_add_sum`).
-* **The whole ends.** If `u` is differentiable on `S`, then for every two-form `φ` the pullback
-  `u^* φ` is integrable over the part of `S` beyond the height `0` on an input end `q` exactly
-  when the pullback of `φ` by `u ∘ φ_q` is integrable over the half-cylinder `[0, ∞) × [0, 1]`,
-  and then the two integrals agree (`TauCeti.Floer.integrableOn_comp_endChart_iff`,
-  `TauCeti.Floer.setIntegral_comp_endChart`). On the output end, read with its height `s ≥ 0`
-  growing towards the puncture as `(s, t) ↦ u (φ_∞ (-s, t))`, the reading reverses the
-  orientation and the integral changes sign (`TauCeti.Floer.integrableOn_comp_endChart_inf_iff`,
-  `TauCeti.Floer.setIntegral_comp_endChart_inf`). These are the end readings of the area of the
-  caps glued along `u` in `TauCeti.Geometry.Symplectic.Floer.Cap.Asymptotic.PairOfPants`.
-* **Caps at height `R`.** Following a map `D` ending at the loop of `u` at height `0` of the end
-  `q` by `u` along the end annulus between the heights `0` and `R` adds `±` the integral of
-  `u^* φ` over that annulus to the integral of `φ`
-  (`TauCeti.Floer.rectangleIntegral_rectangleTrans_comp_endAnnulusChart`). Following maps `D₀`,
-  `D₁` ending at the input loops of `u` at height `0` and sharing their seam, and the disc
-  `TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` glued from them, in this way gives maps ending at
-  the loops of `u` at height `R` of the three ends. The integral of a two-form over the third is
-  the sum of the integrals over the first two minus the integral of `u^* φ` over `S_R`
-  (`TauCeti.Floer.rectangleIntegral_rectangleTrans_pairOfPantsGluedDisc_comp_endAnnulusChart`).
+* *The area of an end annulus.* If $`u` is $`C^1` on $`S`, then for every continuous two-form
+  $`\varphi` the integral of $`\varphi` over $`u` composed with the end chart on
+  $`[\pm a, \pm b] \times [0, 1]` is $`\pm` the integral of $`u^* \varphi` over the annulus between
+  the heights $`a` and $`b` of the end ({forward}`TauCeti.Floer.rectangleIntegral_comp_endChart`).
+  The sign is that of the end: the end chart preserves orientation, and on the output end $`\infty`
+  the heights $`\pm s` grow as $`s` decreases.
+* *The end annuli as cylinders.* The *end annulus chart*
+  {forward_lean}`TauCeti.Floer.endAnnulusChart q a b` runs through the end chart from the circle at
+  height $`a` to the circle at height $`b`, reparametrized by the smooth transition in its first
+  variable. If $`u` is $`C^2` on $`S`, then $`u` composed with it is a cylinder
+  ({name}`TauCeti.IsLoopCylinder`) from the loop of $`u` along the circle $`\pm s = a` of the end to
+  its loop along the circle $`\pm s = b`
+  ({forward}`TauCeti.Floer.isLoopCylinder_comp_endAnnulusChart`), with the area of the end annulus
+  ({forward}`TauCeti.Floer.rectangleIntegral_comp_endAnnulusChart`). These loops are the loops
+  $`t \mapsto u(\varphi_q(\pm R + i t))` whose limits as $`R \to \infty` are the asymptotic orbits
+  of a Floer pair of pants.
+* *The truncation as core and annuli.* For $`0 \le a \le b` the truncation $`S_b` is the disjoint
+  union of $`S_a` and of the three annuli between the heights $`a` and $`b`
+  ({forward}`TauCeti.Floer.setIntegral_preimage_truncation_eq_add_sum`), and $`S` itself is the
+  disjoint union of $`S_a` and of its three parts beyond the height $`a` on the ends
+  ({forward}`TauCeti.Floer.setIntegral_thricePuncturedSphereReal_eq_add_sum`); both are cases of
+  {forward}`TauCeti.Floer.setIntegral_eq_setIntegral_preimage_truncation_add_sum`. With the core
+  chart of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart`, which describes
+  $`S_0`, the integral of $`u^* \varphi` over $`S_R` is minus the integral over $`u` composed with
+  the core chart plus the signed integrals over $`u` composed with the three end charts on
+  $`[0, \pm R] \times [0, 1]`
+  ({forward}`TauCeti.Floer.setIntegral_preimage_truncation_eq_neg_rectangleIntegral_add_sum`).
+* *The whole ends.* If $`u` is differentiable on $`S`, then for every two-form $`\varphi` the
+  pullback $`u^* \varphi` is integrable over the part of $`S` beyond the height $`0` on an input end
+  $`q` exactly when the pullback of $`\varphi` by $`u \circ \varphi_q` is integrable over the
+  half-cylinder $`[0, \infty) \times [0, 1]`, and then the two integrals agree
+  ({forward}`TauCeti.Floer.integrableOn_comp_endChart_iff`,
+  {forward}`TauCeti.Floer.setIntegral_comp_endChart`). On the output end, read with its height
+  $`s \ge 0` growing towards the puncture as $`(s, t) \mapsto u (\varphi_{\infty} (-s, t))`, the
+  reading reverses the orientation and the integral changes sign
+  ({forward}`TauCeti.Floer.integrableOn_comp_endChart_inf_iff`,
+  {forward}`TauCeti.Floer.setIntegral_comp_endChart_inf`). These are the end readings of the area of
+  the caps glued along $`u` in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Asymptotic.PairOfPants`.
+* *Caps at height $`R`.* Following a map $`D` ending at the loop of $`u` at height $`0` of the end
+  $`q` by $`u` along the end annulus between the heights $`0` and $`R` adds $`\pm` the integral of
+  $`u^* \varphi` over that annulus to the integral of $`\varphi`
+  ({forward}`TauCeti.Floer.rectangleIntegral_rectangleTrans_comp_endAnnulusChart`). Following maps
+  $`D_0`, $`D_1` ending at the input loops of $`u` at height $`0` and sharing their seam, and the
+  disc {forward_lean}`TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` glued from them, in this way gives
+  maps ending at the loops of $`u` at height $`R` of the three ends. The integral of a two-form over
+  the third is the sum of the integrals over the first two minus the integral of $`u^* \varphi` over
+  $`S_R`
+  ({forward}`TauCeti.Floer.rectangleIntegral_rectangleTrans_pairOfPantsGluedDisc_comp_endAnnulusChart`).
 
-This is the form in which the topological term `∫ u^* ω` of the energy identity of a Floer pair of
-pants is carried from the core `S₀` out to the circles at height `R`, where the loops of a Floer
-solution converge to its asymptotic orbits: the caps of the input loops are transported along the
-input annuli, and the cap of the output loop along the output annulus, by the gluing of cylinders
-(`TauCeti.cappedLoopAction_rectangleTrans_sub_cappedLoopAction`). The output loop of the core chart
-is joined to the circle at height `0` of the output end by the zero-area cylinder
-`TauCeti.Floer.pairOfPantsOutputRotation`.
+This is the form in which the topological term $`\int u^* \omega` of the energy identity of a Floer
+pair of pants is carried from the core $`S_0` out to the circles at height $`R`, where the loops of
+a Floer solution converge to its asymptotic orbits: the caps of the input loops are transported
+along the input annuli, and the cap of the output loop along the output annulus, by the gluing of
+cylinders
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Capped")}`TauCeti.cappedLoopAction_rectangleTrans_sub_cappedLoopAction`).
+The output loop of the core chart is joined to the circle at height $`0` of the output end by the
+zero-area cylinder
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart.OutputLoop")}`TauCeti.Floer.pairOfPantsOutputRotation`.
 
 The area formula is the change of variables formula for the end chart, a holomorphic map whose
-Jacobian `|φ_q'|²` is positive (`TauCeti.Floer.det_fderiv_endChart_pos`), together with the
-Jacobian rule for the pullback of a two-form (`TauCeti.mpullback_comp_apply_eq_det_smul`). The end
-chart stays in `S` a little below the circle at height `0`
-(`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_ne_zero_and_ne_one_of_neg_log_two_lt`),
-so the composites with `u` are first replaced by globally `C¹` maps that agree with them on the
-closed annuli, through the clamped end charts `TauCeti.Floer.endClampChart`.
+Jacobian $`|\varphi_q'|^2` is positive ({name}`TauCeti.Floer.det_fderiv_endChart_pos`), together
+with the Jacobian rule for the pullback of a two-form
+({name}`TauCeti.mpullback_comp_apply_eq_det_smul`). The end chart stays in $`S` a little below the
+circle at height $`0`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_ne_zero_and_ne_one_of_neg_log_two_lt`),
+so the composites with $`u` are first replaced by globally $`C^1` maps that agree with them on the
+closed annuli, through the clamped end charts {forward}`TauCeti.Floer.endClampChart`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product and the energy of its solutions.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   capped orbits and the action of glued caps.
 -/
 
@@ -105,19 +118,19 @@ open scoped Topology
 
 namespace TauCeti.Floer
 
-/-! ### The end charts near the circles at height `0` -/
+/-! ### The end charts near the circles at height $`0` -/
 
-/-- The end chart of `q` sends the half-plane `2π (±s) > -log 2`, which contains the circle at
-height `0` of the end, into `S`. This extends
-`TauCeti.Floer.endChart_mem_thricePuncturedSphereReal`, for the part `±s ≥ 0` of the end, a little
-beyond that circle. -/
+/-- The end chart of {lean}`q` sends the half-plane $`2\pi (\pm s) > -\log 2`, which contains the
+circle at height $`0` of the end, into $`S`. This extends
+{name}`TauCeti.Floer.endChart_mem_thricePuncturedSphereReal`, for the part $`\pm s \ge 0` of the
+end, a little beyond that circle. -/
 theorem endChart_mem_thricePuncturedSphereReal_of_neg_log_two_lt {q : Puncture}
     {z : ℝ × ℝ} (hz : -Real.log 2 < 2 * π * (q.endSign * z.1)) :
     endChart q z ∈ thricePuncturedSphereReal := by
   rw [mem_thricePuncturedSphereReal_iff, equivRealProdCLM_symm_endChart]
   exact q.cylindricalEndLift_ne_zero_and_ne_one_of_neg_log_two_lt (by simpa using hz)
 
-/-- A smooth height that is the identity on `[0, ∞)` and stays above `-1/10`. -/
+/-- A smooth height that is the identity on $`[0, \infty)` and stays above $`-1/10`. -/
 private def heightClamp (x : ℝ) : ℝ :=
   x * smoothTransition (1 + 10 * x)
 
@@ -139,26 +152,26 @@ private theorem contDiff_heightClamp {n : ℕ∞} : ContDiff ℝ n heightClamp :
   contDiff_id.mul (smoothTransition.contDiff.comp (contDiff_const.add (contDiff_const.mul
     contDiff_id)))
 
-/-- The **clamped end chart** of `q`: the end chart with its signed height `±s` replaced by a smooth
-function of it which is the identity on `[0, ∞)` and stays above `-1/10`. It agrees with the end
-chart where `±s ≥ 0` (`TauCeti.Floer.endClampChart_of_nonneg`), lies in `S` everywhere
-(`TauCeti.Floer.endClampChart_mem_thricePuncturedSphereReal`) and is smooth
-(`TauCeti.Floer.contDiff_endClampChart`), so a map `C^n` on `S` composed with it is `C^n` on the
-whole plane (`TauCeti.Floer.contMDiff_comp_endClampChart`). -/
+/-- The *clamped end chart* of {lean}`q`: the end chart with its signed height $`\pm s` replaced by
+a smooth function of it which is the identity on $`[0, \infty)` and stays above $`-1/10`. It agrees
+with the end chart where $`\pm s \ge 0` ({forward}`TauCeti.Floer.endClampChart_of_nonneg`), lies in
+$`S` everywhere ({forward}`TauCeti.Floer.endClampChart_mem_thricePuncturedSphereReal`) and is smooth
+({forward}`TauCeti.Floer.contDiff_endClampChart`), so a map $`C^n` on $`S` composed with it is
+$`C^n` on the whole plane ({forward}`TauCeti.Floer.contMDiff_comp_endClampChart`). -/
 def endClampChart (q : Puncture) (z : ℝ × ℝ) : ℝ × ℝ :=
   endChart q (q.endSign * heightClamp (q.endSign * z.1), z.2)
 
-/-- The clamped end chart agrees with the end chart where `±s ≥ 0`. -/
+/-- The clamped end chart agrees with the end chart where $`\pm s \ge 0`. -/
 theorem endClampChart_of_nonneg {q : Puncture} {z : ℝ × ℝ} (hz : 0 ≤ q.endSign * z.1) :
     endClampChart q z = endChart q z := by
   rw [endClampChart, heightClamp_of_nonneg hz, Puncture.endSign_mul_endSign_mul]
 
-/-- Along an input end the clamped end chart is the end chart at the heights `s ≥ 0`. -/
+/-- Along an input end the clamped end chart is the end chart at the heights $`s \ge 0`. -/
 theorem endClampChart_of_ne_inf_of_nonneg {q : Puncture} (hq : q ≠ .inf) {z : ℝ × ℝ}
     (hz : 0 ≤ z.1) : endClampChart q z = endChart q z :=
   endClampChart_of_nonneg (by rwa [Puncture.endSign_eq_one hq, one_mul])
 
-/-- The clamped end chart agrees with the end chart near every point with `±s > 0`. -/
+/-- The clamped end chart agrees with the end chart near every point with $`\pm s > 0`. -/
 theorem endClampChart_eventuallyEq {q : Puncture} {z : ℝ × ℝ}
     (hz : 0 < q.endSign * z.1) : endClampChart q =ᶠ[𝓝 z] endChart q := by
   have hc : Continuous fun w : ℝ × ℝ ↦ q.endSign * w.1 := continuous_const.mul continuous_fst
@@ -166,7 +179,7 @@ theorem endClampChart_eventuallyEq {q : Puncture} {z : ℝ × ℝ}
     endClampChart_of_nonneg (le_of_lt hw)
 
 /-- Along an input end the clamped end chart agrees with the end chart near every point with
-`s > 0`. -/
+$`s > 0`. -/
 theorem endClampChart_eventuallyEq_of_ne_inf {q : Puncture} (hq : q ≠ .inf) {z : ℝ × ℝ}
     (hz : 0 < z.1) : endClampChart q =ᶠ[𝓝 z] endChart q :=
   endClampChart_eventuallyEq (by rwa [Puncture.endSign_eq_one hq, one_mul])
@@ -197,7 +210,7 @@ variable {E HM M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologi
   {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A map `C^n` on the pair of pants composed with the clamped end chart is `C^n` on the whole
+/-- A map $`C^n` on the pair of pants composed with the clamped end chart is $`C^n` on the whole
 plane. -/
 theorem contMDiff_comp_endClampChart {n : ℕ∞} {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I n u thricePuncturedSphereReal) (q : Puncture) :
@@ -205,8 +218,8 @@ theorem contMDiff_comp_endClampChart {n : ℕ∞} {u : ℝ × ℝ → M}
   hu.comp_contMDiff (contDiff_endClampChart q).contMDiff
     (endClampChart_mem_thricePuncturedSphereReal q)
 
-/-- Between two circles `±s = a` and `±s = b` of nonnegative heights the clamp does nothing, so
-the integrals over `u` composed with the clamped end chart and with the end chart agree. -/
+/-- Between two circles $`\pm s = a` and $`\pm s = b` of nonnegative heights the clamp does nothing,
+so the integrals over {lean}`u` composed with the clamped end chart and with the end chart agree. -/
 private theorem rectangleIntegral_comp_endClampChart {φ : RoughForm I M F 2} {u : ℝ × ℝ → M}
     (q : Puncture) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     rectangleIntegral φ (u ∘ endClampChart q) (q.endSign * a, 0) (q.endSign * b, 1) =
@@ -221,8 +234,9 @@ private theorem rectangleIntegral_comp_endClampChart {φ : RoughForm I M F 2} {u
 
 /-! ### The area of an end annulus -/
 
-/-- On the open part `±s > 0` of an end, the integrand along `u` composed with the clamped end
-chart is the Jacobian of the end chart times the area density of `u` at the image point. -/
+/-- On the open part $`\pm s > 0` of an end, the integrand along {lean}`u` composed with the clamped
+end chart is the Jacobian of the end chart times the area density of {lean}`u` at the image point.
+-/
 private theorem mpullback_comp_endClampChart_apply (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {q : Puncture} {z : ℝ × ℝ}
     (hz : 0 < q.endSign * z.1) :
@@ -240,7 +254,7 @@ private theorem mpullback_comp_endClampChart_apply (φ : RoughForm I M F 2) {u :
     abs_of_pos (det_fderiv_endChart_pos q z)]
   exact congrArg₂ (· • ·) rfl (mpullback_apply_pair u φ _ _ _)
 
-/-- The area of the annulus over a set `P` of heights a.e. equal to `[lo, hi]`, in the
+/-- The area of the annulus over a set {lean}`P` of heights a.e. equal to {lean}`[lo, hi]`, in the
 coordinates of the end. -/
 private theorem setIntegral_image_endChart_eq_rectangleIntegral [IsManifold I 1 M]
     {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
@@ -265,11 +279,12 @@ private theorem setIntegral_image_endChart_eq_rectangleIntegral [IsManifold I 1 
   rw [setIntegral_congr_set hae]
   exact setIntegral_congr_fun measurableSet_Icc fun z _ ↦ mpullback_apply_pair _ φ z _ _
 
-/-- **The area of an end annulus.** For a continuous two-form `φ` on a manifold `M`, a map `u` of
-the pair of pants `S` into `M` which is `C¹` on `S`, and heights `0 ≤ a ≤ b`, the integral of `φ`
-over `u` composed with the end chart of `q` on `[±a, ±b] × [0, 1]` is `±` the integral of `u^* φ`
-over the annulus of the points of the truncation `S_b` beyond the height `a` on the end `q`. The
-sign `±` is that of the end. -/
+/-- *The area of an end annulus.* For a continuous two-form {lean}`φ` on a manifold {lean}`M`, a map
+{lean}`u` of the pair of pants $`S` into {lean}`M` which is $`C^1` on $`S`, and heights
+$`0 \le a \le b`, the integral of {lean}`φ` over {lean}`u` composed with the end chart of {lean}`q`
+on $`[\pm a, \pm b] \times [0, 1]` is $`\pm` the integral of $`u^* \varphi` over the annulus of the
+points of the truncation $`S_b` beyond the height {lean}`a` on the end {lean}`q`. The sign $`\pm` is
+that of the end. -/
 theorem rectangleIntegral_comp_endChart [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) (q : Puncture) {a b : ℝ}
@@ -308,10 +323,11 @@ theorem rectangleIntegral_comp_endChart [IsManifold I 1 M] {φ : RoughForm I M F
 
 /-! ### The end annuli as cylinders -/
 
-/-- The **end annulus chart** of the end `q` between the heights `a` and `b`: the end chart of `q`
-at the signed height `±(a + (b - a) β (s))` and the angle `t`, where `β = Real.smoothTransition`
-rests at `0` for `s ≤ 0` and at `1` for `s ≥ 1`. It runs from the circle `±s = a` of the end to the
-circle `±s = b`, and is `1`-periodic in `t`. -/
+/-- The *end annulus chart* of the end {lean}`q` between the heights {lean}`a` and {lean}`b`: the
+end chart of {lean}`q` at the signed height $`\pm(a + (b - a) \beta (s))` and the angle $`t`, where
+{forward_lean}`β = Real.smoothTransition` rests at $`0` for $`s \le 0` and at $`1` for $`s \ge 1`.
+It runs from the circle $`\pm s = a` of the end to the circle $`\pm s = b`, and is $`1`-periodic in
+$`t`. -/
 def endAnnulusChart (q : Puncture) (a b : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   endChart q (q.endSign * (a + (b - a) * smoothTransition z.1), z.2)
 
@@ -319,25 +335,26 @@ theorem endAnnulusChart_apply (q : Puncture) (a b : ℝ) (z : ℝ × ℝ) :
     endAnnulusChart q a b z =
       endChart q (q.endSign * (a + (b - a) * smoothTransition z.1), z.2) := (rfl)
 
-/-- The end annulus chart starts at the circle `±s = a` of the end. -/
+/-- The end annulus chart starts at the circle $`\pm s = a` of the end. -/
 @[simp]
 theorem endAnnulusChart_mk_zero (q : Puncture) (a b t : ℝ) :
     endAnnulusChart q a b (0, t) = endChart q (q.endSign * a, t) := by
   simp [endAnnulusChart_apply]
 
-/-- The end annulus chart ends at the circle `±s = b` of the end. -/
+/-- The end annulus chart ends at the circle $`\pm s = b` of the end. -/
 @[simp]
 theorem endAnnulusChart_mk_one (q : Puncture) (a b t : ℝ) :
     endAnnulusChart q a b (1, t) = endChart q (q.endSign * b, t) := by
   simp [endAnnulusChart_apply]
 
-/-- The end annulus chart is `1`-periodic in its second variable. -/
+/-- The end annulus chart is $`1`-periodic in its second variable. -/
 @[simp]
 theorem endAnnulusChart_apply_add_one (q : Puncture) (a b s t : ℝ) :
     endAnnulusChart q a b (s, t + 1) = endAnnulusChart q a b (s, t) := by
   simp only [endAnnulusChart_apply, endChart_add_one]
 
-/-- The signed height `±(a + (b - a) β (s))` of the end annulus chart at the parameter `s`. -/
+/-- The signed height $`\pm(a + (b - a) \beta (s))` of the end annulus chart at the parameter
+{lean}`s`. -/
 private def endAnnulusHeight (q : Puncture) (a b s : ℝ) : ℝ :=
   q.endSign * (a + (b - a) * smoothTransition s)
 
@@ -358,21 +375,21 @@ theorem contDiff_endAnnulusChart (q : Puncture) (a b : ℝ) {n : ℕ∞} :
   rw [endAnnulusChart_eq_endChart_comp]
   exact (contDiff_endChart q n).comp ((contDiff_endAnnulusHeight q a b).prodMap contDiff_id)
 
-/-- The signed height of the end annulus chart lies between `a` and `b`. -/
+/-- The signed height of the end annulus chart lies between {lean}`a` and {lean}`b`. -/
 private theorem endSign_mul_endAnnulusHeight_mem (q : Puncture) {a b : ℝ} (s : ℝ) :
     q.endSign * endAnnulusHeight q a b s ∈ uIcc a b := by
   rw [endAnnulusHeight, Puncture.endSign_mul_endSign_mul]
   exact add_sub_mul_smoothTransition_mem_uIcc a b s
 
-/-- The end annulus chart of `q` between the heights `a` and `b` lies at heights between `a` and
-`b` on the end `q`. -/
+/-- The end annulus chart of {lean}`q` between the heights {lean}`a` and {lean}`b` lies at heights
+between {lean}`a` and {lean}`b` on the end {lean}`q`. -/
 theorem fst_positiveEndCoord_endAnnulusChart_mem_uIcc (q : Puncture) (a b : ℝ) (y : ℝ × ℝ) :
     (positiveEndCoord q (endAnnulusChart q a b y)).1 ∈ uIcc a b := by
   rw [endAnnulusChart_eq_endChart_comp, Function.comp_apply, Prod.map_apply',
     fst_positiveEndCoord_endChart]
   exact endSign_mul_endAnnulusHeight_mem q y.1
 
-/-- The end annulus chart of `q` between heights `a, b ≥ 0` takes values in `S`. -/
+/-- The end annulus chart of {lean}`q` between heights $`a, b \ge 0` takes values in $`S`. -/
 theorem endAnnulusChart_mem_thricePuncturedSphereReal (q : Puncture) {a b : ℝ} (ha : 0 ≤ a)
     (hb : 0 ≤ b) (y : ℝ × ℝ) : endAnnulusChart q a b y ∈ thricePuncturedSphereReal := by
   rw [endAnnulusChart_eq_endChart_comp, Function.comp_apply, Prod.map_apply']
@@ -390,8 +407,9 @@ private theorem endAnnulusChart_eq_endClampChart_comp {q : Puncture} {a b : ℝ}
   rw [Prod.map_apply']
   exact le_trans (le_min ha hb) h.1
 
-/-- For a map `u` of the pair of pants `S` into a manifold `M` which is `Cⁿ` on `S`, and heights
-`a, b ≥ 0`, the composite of `u` with the end annulus chart of `q` is `Cⁿ` on the whole plane. -/
+/-- For a map {lean}`u` of the pair of pants $`S` into a manifold {lean}`M` which is $`C^n` on $`S`,
+and heights $`a, b \ge 0`, the composite of {lean}`u` with the end annulus chart of {lean}`q` is
+$`C^n` on the whole plane. -/
 theorem contMDiff_comp_endAnnulusChart {n : ℕ∞} {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I n u thricePuncturedSphereReal) (q : Puncture) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) : ContMDiff 𝓘(ℝ, ℝ × ℝ) I n (u ∘ endAnnulusChart q a b) := by
@@ -399,10 +417,10 @@ theorem contMDiff_comp_endAnnulusChart {n : ℕ∞} {u : ℝ × ℝ → M}
   exact (contMDiff_comp_endClampChart hu q).comp
     ((contDiff_endAnnulusHeight q a b).prodMap contDiff_id).contMDiff
 
-/-- **An end annulus as a cylinder.** For a map `u` of the pair of pants `S` into a manifold `M`
-which is `C²` on `S`, and heights `a, b ≥ 0`, the composite of `u` with the end annulus chart of
-`q` is a cylinder from the loop of `u` along the circle `±s = a` of the end `q` to its loop along
-the circle `±s = b`. -/
+/-- *An end annulus as a cylinder.* For a map {lean}`u` of the pair of pants $`S` into a manifold
+{lean}`M` which is $`C^2` on $`S`, and heights $`a, b \ge 0`, the composite of {lean}`u` with the
+end annulus chart of {lean}`q` is a cylinder from the loop of {lean}`u` along the circle
+$`\pm s = a` of the end {lean}`q` to its loop along the circle $`\pm s = b`. -/
 theorem isLoopCylinder_comp_endAnnulusChart {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 2 u thricePuncturedSphereReal) (q : Puncture) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -416,11 +434,12 @@ theorem isLoopCylinder_comp_endAnnulusChart {u : ℝ × ℝ → M}
   apply_one t := by
     simp only [Function.comp_apply, endAnnulusChart_mk_one]
 
-/-- **The area of an end annulus cylinder.** For a continuous two-form `φ`, a map `u` of the pair
-of pants which is `C¹` on `S`, and heights `a, b ≥ 0`, the integral of `φ` over `u` composed with
-the end annulus chart of `q` is the integral over `u` composed with the end chart of `q` on
-`[±a, ±b] × [0, 1]`; for `a ≤ b` this is `±` the integral of `u^* φ` over the annulus between the
-heights `a` and `b` (`TauCeti.Floer.rectangleIntegral_comp_endChart`). -/
+/-- *The area of an end annulus cylinder.* For a continuous two-form {lean}`φ`, a map {lean}`u` of
+the pair of pants which is $`C^1` on $`S`, and heights $`a, b \ge 0`, the integral of {lean}`φ` over
+{lean}`u` composed with the end annulus chart of {lean}`q` is the integral over {lean}`u` composed
+with the end chart of {lean}`q` on $`[\pm a, \pm b] \times [0, 1]`; for $`a \le b` this is $`\pm`
+the integral of $`u^* \varphi` over the annulus between the heights {lean}`a` and {lean}`b`
+({name}`TauCeti.Floer.rectangleIntegral_comp_endChart`). -/
 theorem rectangleIntegral_comp_endAnnulusChart [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) (q : Puncture) {a b : ℝ}
@@ -436,11 +455,11 @@ theorem rectangleIntegral_comp_endAnnulusChart [IsManifold I 1 M] {φ : RoughFor
 
 /-! ### The truncation as its core and its end annuli -/
 
-/-- **A region of `S` as a truncation and the parts of the region beyond it.** Let `T` be a
-measurable subset of the pair of pants `S` which contains the truncation `S_a`, `a ≥ 0`, such as a
-larger truncation or `S` itself. Then `T` is the disjoint union of `S_a` and of the three parts of
-`T` beyond the height `a` on the ends `q`, so the integral over `T` of every function integrable
-on `T` splits accordingly. -/
+/-- *A region of $`S` as a truncation and the parts of the region beyond it.* Let {lean}`T` be a
+measurable subset of the pair of pants $`S` which contains the truncation $`S_a`, $`a \ge 0`, such
+as a larger truncation or $`S` itself. Then {lean}`T` is the disjoint union of $`S_a` and of the
+three parts of {lean}`T` beyond the height {lean}`a` on the ends $`q`, so the integral over
+{lean}`T` of every function integrable on {lean}`T` splits accordingly. -/
 theorem setIntegral_eq_setIntegral_preimage_truncation_add_sum {f : ℝ × ℝ → F} {a : ℝ}
     (ha : 0 ≤ a) {T : Set (ℝ × ℝ)} (hT : MeasurableSet T) (hTS : T ⊆ thricePuncturedSphereReal)
     (haT : Complex.equivRealProdCLM.symm ⁻¹' truncation a ⊆ T) (hf : IntegrableOn f T) :
@@ -472,10 +491,10 @@ theorem setIntegral_eq_setIntegral_preimage_truncation_add_sum {f : ℝ × ℝ �
   rw [setIntegral_union hdisj (MeasurableSet.iUnion hA) (hf.mono_set haT)
     (hf.mono_set (iUnion_subset fun q ↦ inter_subset_left)), integral_iUnion_fintype hA hpair hfA]
 
-/-- **The truncation as a smaller truncation and annuli.** For heights `0 ≤ a ≤ b`, the truncation
-`S_b` of the pair of pants is the disjoint union of `S_a` and of the three annuli of the points of
-`S_b` beyond the height `a` on the end `q`, so the integral of every function integrable on `S_b`
-splits accordingly. -/
+/-- *The truncation as a smaller truncation and annuli.* For heights $`0 \le a \le b`, the
+truncation $`S_b` of the pair of pants is the disjoint union of $`S_a` and of the three annuli of
+the points of $`S_b` beyond the height {lean}`a` on the end $`q`, so the integral of every function
+integrable on $`S_b` splits accordingly. -/
 theorem setIntegral_preimage_truncation_eq_add_sum {f : ℝ × ℝ → F} {a b : ℝ} (ha : 0 ≤ a)
     (hab : a ≤ b) (hf : IntegrableOn f (Complex.equivRealProdCLM.symm ⁻¹' truncation b)) :
     ∫ z in Complex.equivRealProdCLM.symm ⁻¹' truncation b, f z =
@@ -486,9 +505,9 @@ theorem setIntegral_preimage_truncation_eq_add_sum {f : ℝ × ℝ → F} {a b :
     (isCompact_preimage_truncation b).isClosed.measurableSet
     (preimage_truncation_subset_thricePuncturedSphereReal b) (fun _ hz ↦ truncation_mono hab hz) hf
 
-/-- **The pair of pants as its core and its ends.** For `a ≥ 0`, the pair of pants `S` is the
-disjoint union of the truncation `S_a` and of its three parts beyond the height `a` on the ends
-`q`, so the integral over `S` of every function integrable on `S` splits accordingly. -/
+/-- *The pair of pants as its core and its ends.* For $`a \ge 0`, the pair of pants $`S` is the
+disjoint union of the truncation $`S_a` and of its three parts beyond the height {lean}`a` on the
+ends $`q`, so the integral over $`S` of every function integrable on $`S` splits accordingly. -/
 theorem setIntegral_thricePuncturedSphereReal_eq_add_sum {f : ℝ × ℝ → F} {a : ℝ} (ha : 0 ≤ a)
     (hf : IntegrableOn f thricePuncturedSphereReal) :
     ∫ z in thricePuncturedSphereReal, f z =
@@ -499,8 +518,9 @@ theorem setIntegral_thricePuncturedSphereReal_eq_add_sum {f : ℝ × ℝ → F} 
     isOpen_thricePuncturedSphereReal.measurableSet subset_rfl
     (preimage_truncation_subset_thricePuncturedSphereReal a) hf
 
-/-- For a continuous two-form `φ` and a map `u` of the pair of pants which is `C¹` on `S`, the
-pullback `u^* φ` is integrable over each truncation `S_R`, a compact subset of `S`. -/
+/-- For a continuous two-form {lean}`φ` and a map {lean}`u` of the pair of pants which is $`C^1` on
+$`S`, the pullback $`u^* \varphi` is integrable over each truncation $`S_R`, a compact subset of
+$`S`. -/
 private theorem integrableOn_preimage_truncation_apply_mfderiv [IsManifold I 1 M]
     {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) (R : ℝ) :
@@ -511,11 +531,12 @@ private theorem integrableOn_preimage_truncation_apply_mfderiv [IsManifold I 1 M
     (preimage_truncation_subset_thricePuncturedSphereReal R)).integrableOn_compact
     (isCompact_preimage_truncation R)
 
-/-- **The area of a truncation through its core and its end annuli.** For a continuous two-form
-`φ` on a manifold `M`, a map `u` of the pair of pants `S` into `M` which is `C¹` on `S`, and
-`R ≥ 0`, the integral of `u^* φ` over the truncation `S_R` is minus the integral of `φ` over `u`
-composed with the core chart, plus, for each end `q`, `±` the integral of `φ` over `u` composed
-with the end chart of `q` on `[0, ±R] × [0, 1]`, with the sign of the end. -/
+/-- *The area of a truncation through its core and its end annuli.* For a continuous two-form
+{lean}`φ` on a manifold {lean}`M`, a map {lean}`u` of the pair of pants $`S` into {lean}`M` which is
+$`C^1` on $`S`, and $`R \ge 0`, the integral of $`u^* \varphi` over the truncation $`S_R` is minus
+the integral of {lean}`φ` over {lean}`u` composed with the core chart, plus, for each end $`q`,
+$`\pm` the integral of {lean}`φ` over {lean}`u` composed with the end chart of $`q` on
+$`[0, \pm R] \times [0, 1]`, with the sign of the end. -/
 theorem setIntegral_preimage_truncation_eq_neg_rectangleIntegral_add_sum [IsManifold I 1 M]
     {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {R : ℝ} (hR : 0 ≤ R) :
@@ -532,13 +553,13 @@ theorem setIntegral_preimage_truncation_eq_neg_rectangleIntegral_add_sum [IsMani
   rw [mul_zero] at h
   rw [h, smul_smul, Puncture.endSign_mul_self, one_smul]
 
-/-! ### Discs of the end loops at height `R` -/
+/-! ### Discs of the end loops at height $`R` -/
 
-/-- **A disc carried along an end annulus.** For a map `u` of the pair of pants which is `C¹` on
-`S`, a `C¹` map `D` of the plane ending at `s = 1` at the loop of `u` along the circle at height
-`0` of the end `q`, and `R ≥ 0`, following `D` by `u` along the end annulus between the heights
-`0` and `R` adds `±` the integral of `u^* φ` over that annulus to the integral of `φ`, with the
-sign of the end. -/
+/-- *A disc carried along an end annulus.* For a map {lean}`u` of the pair of pants which is $`C^1`
+on $`S`, a $`C^1` map {lean}`D` of the plane ending at $`s = 1` at the loop of {lean}`u` along the
+circle at height $`0` of the end {lean}`q`, and $`R \ge 0`, following {lean}`D` by {lean}`u` along
+the end annulus between the heights $`0` and {lean}`R` adds $`\pm` the integral of $`u^* \varphi`
+over that annulus to the integral of {lean}`φ`, with the sign of the end. -/
 theorem rectangleIntegral_rectangleTrans_comp_endAnnulusChart [IsManifold I 1 M]
     {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) (q : Puncture)
@@ -554,17 +575,19 @@ theorem rectangleIntegral_rectangleTrans_comp_endAnnulusChart [IsManifold I 1 M]
     rectangleIntegral_comp_endAnnulusChart hφ hu q le_rfl hR,
     rectangleIntegral_comp_endChart hφ hu q le_rfl hR]
 
-/-- **The area of the glued disc at height `R`.** Let `u` be a map of the pair of pants into a
-manifold `M`, `C¹` on `S`, let `D₀` and `D₁` be `C¹` maps of the plane which end at `s = 1` at the
-loops of `u` along the input ends `0` and `1` at height `0` and share their seam, and let `R ≥ 0`.
-Carry `D₀`, `D₁` and the glued disc `TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` of the output
-end loop out to the circles at height `R` of their ends, by following each of them by `u` along
-the end annulus between the heights `0` and `R`. Then for every continuous two-form `φ` the
-integral of `φ` over the glued disc carried out to height `R` is the sum of the integrals over the
-two input discs carried out to height `R`, minus the integral of `u^* φ` over the truncation
-`S_R`. When `D₀` and `D₁` are discs, the three maps are discs bounding the loops of `u` along the
-circles at height `R` of the three ends, and this is the area of the cap of the output end loop
-at height `R` obtained by gluing caps of the input end loops to `u` over `S_R`. -/
+/-- *The area of the glued disc at height {lean}`R`.* Let {lean}`u` be a map of the pair of pants
+into a manifold {lean}`M`, $`C^1` on $`S`, let {lean}`D₀` and {lean}`D₁` be $`C^1` maps of the plane
+which end at $`s = 1` at the loops of {lean}`u` along the input ends $`0` and $`1` at height $`0`
+and share their seam, and let $`R \ge 0`. Carry {lean}`D₀`, {lean}`D₁` and the glued disc
+{lean}`TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` of the output end loop out to the circles at
+height {lean}`R` of their ends, by following each of them by {lean}`u` along the end annulus between
+the heights $`0` and {lean}`R`. Then for every continuous two-form {lean}`φ` the integral of
+{lean}`φ` over the glued disc carried out to height {lean}`R` is the sum of the integrals over the
+two input discs carried out to height {lean}`R`, minus the integral of $`u^* \varphi` over the
+truncation $`S_R`. When {lean}`D₀` and {lean}`D₁` are discs, the three maps are discs bounding the
+loops of {lean}`u` along the circles at height {lean}`R` of the three ends, and this is the area of
+the cap of the output end loop at height {lean}`R` obtained by gluing caps of the input end loops to
+{lean}`u` over $`S_R`. -/
 theorem rectangleIntegral_rectangleTrans_pairOfPantsGluedDisc_comp_endAnnulusChart
     [IsManifold I 1 M] {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {D₀ D₁ : ℝ × ℝ → M}
@@ -597,16 +620,17 @@ theorem rectangleIntegral_rectangleTrans_pairOfPantsGluedDisc_comp_endAnnulusCha
 
 /-! ### The whole ends -/
 
-/-- The part of `S` beyond the height `0` on the end `q`. -/
+/-- The part of $`S` beyond the height $`0` on the end {lean}`q`. -/
 private abbrev endHalf (q : Puncture) : Set (ℝ × ℝ) :=
   thricePuncturedSphereReal ∩ {z | 0 < (positiveEndCoord q z).1}
 
-/-- **Change of variables over a whole end.** Let `v` be a differentiable map of the plane, with
-derivative `A z` at `z`, which is injective on the half-cylinder `(0, ∞) × [0, 1)` and maps it onto
-the part of `S` beyond the height `0` on the end `q`, with Jacobian of the sign of the end. Then
-for a map `u` differentiable on `S` and a two-form `φ`, the pullback `u^* φ` is integrable over
-that part of `S` exactly when `(u ∘ v)^* φ` is integrable over `[0, ∞) × [0, 1]`, and its integral
-there is `±` that of `(u ∘ v)^* φ`, with the sign of the end. -/
+/-- *Change of variables over a whole end.* Let {lean}`v` be a differentiable map of the plane, with
+derivative $`A(z)` at $`z`, which is injective on the half-cylinder $`(0, \infty) \times [0, 1)` and
+maps it onto the part of $`S` beyond the height $`0` on the end {lean}`q`, with Jacobian of the sign
+of the end. Then for a map {lean}`u` differentiable on $`S` and a two-form {lean}`φ`, the pullback
+$`u^* \varphi` is integrable over that part of $`S` exactly when $`(u \circ v)^* \varphi` is
+integrable over $`[0, \infty) \times [0, 1]`, and its integral there is $`\pm` that of
+$`(u \circ v)^* \varphi`, with the sign of the end. -/
 private theorem integrableOn_iff_and_setIntegral_eq_of_image {φ : RoughForm I M F 2}
     {u : ℝ × ℝ → M} (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal)
     (q : Puncture) {v : ℝ × ℝ → ℝ × ℝ} {A : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ × ℝ}
@@ -653,9 +677,10 @@ private theorem integrableOn_iff_and_setIntegral_eq_of_image {φ : RoughForm I M
   · rw [← himage, integral_image_eq_integral_of_eq_abs_det_smul hs hinj hvd hf,
       setIntegral_congr_set hae, integral_smul]
 
-/-- For a map `u` differentiable on `S` and a two-form `φ`, the pullback `u^* φ` is integrable
-over the part of `S` beyond the height `0` on an input end `q` exactly when the pullback of `φ` by
-`u ∘ φ_q` is integrable over `[0, ∞) × [0, 1]`, and the two integrals agree. -/
+/-- For a map {lean}`u` differentiable on $`S` and a two-form {lean}`φ`, the pullback $`u^* \varphi`
+is integrable over the part of $`S` beyond the height $`0` on an input end {lean}`q` exactly when
+the pullback of {lean}`φ` by $`u \circ \varphi_q` is integrable over $`[0, \infty) \times [0, 1]`,
+and the two integrals agree. -/
 private theorem integrableOn_iff_and_setIntegral_eq_comp_endChart {φ : RoughForm I M F 2}
     {u : ℝ × ℝ → M} (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal)
     {q : Puncture} (hq : q ≠ .inf) :
@@ -681,10 +706,11 @@ private theorem integrableOn_iff_and_setIntegral_eq_comp_endChart {φ : RoughFor
     ext z
     simp [fst_positiveEndCoord, hsign]
 
-/-- **The integrability of the pullback over an input end.** For a map `u` of the pair of pants
-differentiable on `S`, a two-form `φ` and an input end `q`, the pullback of `φ` by `u` read in
-the end chart of `q` is integrable over the half-cylinder `[0, ∞) × [0, 1]` exactly when `u^* φ`
-is integrable over the part of `S` beyond the height `0` on the end `q`. -/
+/-- *The integrability of the pullback over an input end.* For a map {lean}`u` of the pair of pants
+differentiable on $`S`, a two-form {lean}`φ` and an input end {lean}`q`, the pullback of {lean}`φ`
+by {lean}`u` read in the end chart of {lean}`q` is integrable over the half-cylinder
+$`[0, \infty) \times [0, 1]` exactly when $`u^* \varphi` is integrable over the part of $`S` beyond
+the height $`0` on the end {lean}`q`. -/
 theorem integrableOn_comp_endChart_iff {φ : RoughForm I M F 2} {u : ℝ × ℝ → M}
     (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal) {q : Puncture}
     (hq : q ≠ .inf) :
@@ -696,10 +722,10 @@ theorem integrableOn_comp_endChart_iff {φ : RoughForm I M F 2} {u : ℝ × ℝ 
         (thricePuncturedSphereReal ∩ {z | 0 < (positiveEndCoord q z).1}) :=
   (integrableOn_iff_and_setIntegral_eq_comp_endChart hu hq).1.symm
 
-/-- **The area of an input end.** For a map `u` of the pair of pants differentiable on `S`, a
-two-form `φ` and an input end `q`, the integral of the pullback of `φ` by `u` read in the end chart
-of `q` over the half-cylinder `[0, ∞) × [0, 1]` is the integral of `u^* φ` over the part of `S`
-beyond the height `0` on the end `q`. -/
+/-- *The area of an input end.* For a map {lean}`u` of the pair of pants differentiable on $`S`, a
+two-form {lean}`φ` and an input end {lean}`q`, the integral of the pullback of {lean}`φ` by
+{lean}`u` read in the end chart of {lean}`q` over the half-cylinder $`[0, \infty) \times [0, 1]` is
+the integral of $`u^* \varphi` over the part of $`S` beyond the height $`0` on the end {lean}`q`. -/
 theorem setIntegral_comp_endChart {φ : RoughForm I M F 2} {u : ℝ × ℝ → M}
     (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal) {q : Puncture}
     (hq : q ≠ .inf) :
@@ -710,10 +736,10 @@ theorem setIntegral_comp_endChart {φ : RoughForm I M F 2} {u : ℝ × ℝ → M
         φ (u z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (0, 1)] :=
   (integrableOn_iff_and_setIntegral_eq_comp_endChart hu hq).2.symm
 
-/-- For a map `u` differentiable on `S` and a two-form `φ`, the pullback `u^* φ` is integrable
-over the part of `S` beyond the height `0` on the output end exactly when the pullback of `φ` by
-`(s, t) ↦ u(φ_∞(-s, t))` is integrable over `[0, ∞) × [0, 1]`, and the integral of `u^* φ` is
-minus that of the latter. -/
+/-- For a map {lean}`u` differentiable on $`S` and a two-form {lean}`φ`, the pullback $`u^* \varphi`
+is integrable over the part of $`S` beyond the height $`0` on the output end exactly when the
+pullback of {lean}`φ` by $`(s, t) \mapsto u(\varphi_{\infty}(-s, t))` is integrable over
+$`[0, \infty) \times [0, 1]`, and the integral of $`u^* \varphi` is minus that of the latter. -/
 private theorem integrableOn_iff_and_setIntegral_eq_comp_endChart_inf {φ : RoughForm I M F 2}
     {u : ℝ × ℝ → M} (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal) :
     (IntegrableOn (fun z ↦ φ (u z)
@@ -763,11 +789,12 @@ private theorem integrableOn_iff_and_setIntegral_eq_comp_endChart_inf {φ : Roug
     simp only [Prod.mk.injEq, neg_inj] at h'
     exact Prod.ext h'.1 h'.2
 
-/-- **The integrability of the pullback over the output end.** For a map `u` of the pair of pants
-differentiable on `S` and a two-form `φ`, the pullback of `φ` by the output end of `u` read with
-its height `s ≥ 0` growing towards the puncture, `(s, t) ↦ u (φ_∞ (-s, t))`, is integrable over
-the half-cylinder `[0, ∞) × [0, 1]` exactly when `u^* φ` is integrable over the part of `S` beyond
-the height `0` on the output end. -/
+/-- *The integrability of the pullback over the output end.* For a map {lean}`u` of the pair of
+pants differentiable on $`S` and a two-form {lean}`φ`, the pullback of {lean}`φ` by the output end
+of {lean}`u` read with its height $`s \ge 0` growing towards the puncture,
+$`(s, t) \mapsto u (\varphi_{\infty} (-s, t))`, is integrable over the half-cylinder
+$`[0, \infty) \times [0, 1]` exactly when $`u^* \varphi` is integrable over the part of $`S` beyond
+the height $`0` on the output end. -/
 theorem integrableOn_comp_endChart_inf_iff {φ : RoughForm I M F 2} {u : ℝ × ℝ → M}
     (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal) :
     IntegrableOn (fun z ↦ φ (u (endChart .inf (-z.1, z.2)))
@@ -779,11 +806,12 @@ theorem integrableOn_comp_endChart_inf_iff {φ : RoughForm I M F 2} {u : ℝ × 
         (thricePuncturedSphereReal ∩ {z | 0 < (positiveEndCoord .inf z).1}) :=
   (integrableOn_iff_and_setIntegral_eq_comp_endChart_inf hu).1.symm
 
-/-- **The area of the output end.** For a map `u` of the pair of pants differentiable on `S` and a
-two-form `φ`, the integral over the half-cylinder `[0, ∞) × [0, 1]` of the pullback of `φ` by the
-output end of `u` read with its height `s ≥ 0` growing towards the puncture,
-`(s, t) ↦ u (φ_∞ (-s, t))`, is minus the integral of `u^* φ` over the part of `S` beyond the height
-`0` on the output end: this reading reverses the orientation of `S`. -/
+/-- *The area of the output end.* For a map {lean}`u` of the pair of pants differentiable on $`S`
+and a two-form {lean}`φ`, the integral over the half-cylinder $`[0, \infty) \times [0, 1]` of the
+pullback of {lean}`φ` by the output end of {lean}`u` read with its height $`s \ge 0` growing towards
+the puncture, $`(s, t) \mapsto u (\varphi_{\infty} (-s, t))`, is minus the integral of
+$`u^* \varphi` over the part of $`S` beyond the height $`0` on the output end: this reading reverses
+the orientation of $`S`. -/
 theorem setIntegral_comp_endChart_inf {φ : RoughForm I M F 2} {u : ℝ × ℝ → M}
     (hu : MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I u thricePuncturedSphereReal) :
     ∫ z in Ici 0 ×ˢ Icc 0 1, φ (u (endChart .inf (-z.1, z.2)))

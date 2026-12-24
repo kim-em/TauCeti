@@ -18,15 +18,15 @@ set_option doc.verso true
 # Compactness of the associativity family in a closed manifold
 
 The associativity of the pair-of-pants product on homology compares the two compositions
-$`(x_1 x_2) x_3` and `x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, $`\tau \in \mathbb{R}`, on spheres
-with three moving input ends: for $`\tau \le -1` it is the plumbed four-punctured sphere of
-$`(x_1 x_2) x_3`, for $`\tau \ge 2` that of `x₁ (x₂ x₃)`; on $`[-1, 0]` and $`[1, 2]` the neck
-Hamiltonians $`G`, $`G'` are turned off by the cutoffs $`\beta(-\tau)`, $`\beta(\tau - 1)`, where
-{forward_lean}`β = Real.smoothTransition`, and on $`[0, 1]` the input ends move along the
-associativity path with no neck terms. The counts of this family give the homotopy between the two
-compositions, and they are finite below each energy level only if its moduli spaces are compact up
-to bubbling and breaking.
+$`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{\tau}`,
+the value of {name}`TauCeti.Floer.associativityPerturbation` at $`H`, $`\mathrm{Hout}`, $`G`, $`G'`,
+$`L` and $`\tau`, $`\tau \in \mathbb{R}`, on spheres with three moving input ends: for
+$`\tau \le -1` it is the plumbed four-punctured sphere of $`(x_1 x_2) x_3`, for $`\tau \ge 2` that
+of $`x_1 (x_2 x_3)`; on $`[-1, 0]` and $`[1, 2]` the neck Hamiltonians $`G`, $`G'` are turned off by
+the cutoffs $`\beta(-\tau)`, $`\beta(\tau - 1)`, where {forward_lean}`β = Real.smoothTransition`,
+and on $`[0, 1]` the input ends move along the associativity path with no neck terms. The counts of
+this family give the homotopy between the two compositions, and they are finite below each energy
+level only if its moduli spaces are compact up to bubbling and breaking.
 
 This file proves the interior part of Gromov–Floer compactness for this family in a closed manifold
 $`M`, for a fixed neck length $`L > 4`, uniformly over a compact window $`C` of parameters $`\tau`,
@@ -40,45 +40,48 @@ the family as follows.
 * *The data in the charts of $`M`.* For $`L > 4` the family is smooth jointly in $`\tau`, the domain
   point off the three input punctures of the configuration at $`\tau`, and the target point
   ({name}`TauCeti.Floer.contMDiffAt_associativityPerturbation`). So its two components, read in the
-  real coordinates `z = s + i t` of the domain, have Hamiltonian vector fields which are $`C^2` in
+  real coordinates $`z = s + i t` of the domain, have Hamiltonian vector fields which are $`C^2` in
   $`(\tau, z, y)` in the chart at any point of $`M`
   ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`).
 * *The energy bound.* Let $`u_k` solve the Floer equation on the whole sphere minus its punctures,
   for the member $`K_{\tau_k}` and structures tamed by $`\omega`, with asymptotic loops $`x_k i`
-  along the input ends and `xoutₖ` along the output end. Its energy density is nonnegative, so its
-  energy over any part of the sphere is at most its total energy, and by the energy identity of the
-  family
+  along the input ends and $`\mathrm{xout}_k` along the output end. Its energy density is
+  nonnegative, so its energy over any part of the sphere is at most its total energy, and by the
+  energy identity of the family
   ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`)
   this is at most its topological energy
-  `∫ uₖ^*ω + ∑ i, ∫₀¹ H_i(t, xₖ i t) dt - ∫₀¹ Hout(t, xoutₖ t) dt` plus
-  `∑ i, B i + Bout + 2 (BG + BG')`, for bounds $`|H i| \le B i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and
-  `|G'| ≤ BG'`, whatever $`\tau`. When $`\omega` is closed (for instance symplectic), the
-  topological energy is fixed for solutions in a fixed class between fixed capped orbits; this file
-  assumes only that $`\omega` is nondegenerate.
+  $`\int u_k^*\omega + \sum_i \int_0^1 H_i(t, x_k(i, t))\,dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}_k(t))\,dt`
+  plus $`\sum_i B(i) + \mathrm{Bout} + 2 (\mathrm{BG} + \mathrm{BG'})`, for bounds $`|H i| \le B i`,
+  $`|\mathrm{Hout}| \le \mathrm{Bout}`, $`|G| \le \mathrm{BG}` and $`|G'| \le \mathrm{BG'}`,
+  whatever $`\tau`. When $`\omega` is closed (for instance symplectic), the topological energy is
+  fixed for solutions in a fixed class between fixed capped orbits; this file assumes only that
+  $`\omega` is nondegenerate.
 
 The almost complex structures $`J_{\tau}(z, x)` are any family tamed by $`\omega` on the sphere
 minus the punctures of the configuration at $`\tau` which, read in the charts of $`M`, is $`C^2`
 jointly in $`(\tau, z, y)` near the parameter and domain windows, such as the structures
-`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex` of the associativity path
-(`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_puncturedSphereAlmostComplex_associativity`). As in
-{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured through
-an injective differentiable map $`e : M \to F` into a normed space, such as the Whitney embedding of
-a closed manifold, with the structures uniformly tame with respect to $`e` and the pushforwards
-through $`e` of the Hamiltonian vector fields bounded.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.MovingEnds")}`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex`
+of the associativity path
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.MovingEnds")}`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_puncturedSphereAlmostComplex_associativity`).
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F` into a normed space, such as the Whitney
+embedding of a closed manifold, with the structures uniformly tame with respect to $`e` and the
+pushforwards through $`e` of the Hamiltonian vector fields bounded.
 
 The regularity of the limit, the bubbles at the bubbling points, the breaking of Floer cylinders
 along the ends and the necks, and the long-neck end $`L \to \infty` are not treated here.
 
 ## Main results
 
-* `…_off_finset_associativityPerturbation`, in the namespace
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativityPerturbation)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativityPerturbation`,
+  in the namespace
   {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, the case of the associativity family of
   {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`:
   there is a threshold $`\delta > 0` such that every sequence of solutions along the associativity
   family, for parameters in a compact window $`C`, with topological energy at most $`A`, has a
   subsequence whose parameters converge in $`C` and which converges on an open $`\Omega` of a
   compact window $`D` of the domain off a finite set $`Z` of bubbling points, with
-  `#Z * δ ≤ A + (∑ i, B i + Bout + 2 (BG + BG'))`.
+  $`\#Z \cdot \delta \le A + \left(\sum_i B(i) + \mathrm{Bout} + 2 (\mathrm{BG} + \mathrm{BG'})\right)`.
 
 ## References
 
@@ -108,30 +111,34 @@ variable {E E' M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
 
 /-- *Solutions along the associativity family in a closed manifold converge off finitely many
 bubbling points, uniformly over a compact window of parameters.* Let {lean}`ω` be a nondegenerate
-two-form on a closed manifold {lean}`M`, let `H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be
-period-one $`C^3` Hamiltonians with $`|H i| \le B i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and `|G'| ≤ BG'`,
-and let $`L > 4`. Fix a compact window {lean}`C` of parameters $`\tau` and a compact window
-{lean}`D` of the domain containing none of the input punctures of the configurations at the
-parameters of {lean}`C`. Let the structures $`J_{\tau}(z, x)` on the tangent spaces of {lean}`M` be
-tamed by {lean}`ω` off the punctures, for $`\tau \in C`, and read in the chart at every point of
-{lean}`M` be $`C^2` jointly in $`(\tau, z, y)` on `W × (chart target)` for an open {lean}`W`
-containing $`C \times D`. Let $`e : M \to F` be injective and differentiable, with the structures
-uniformly tame with respect to {lean}`e` over $`C \times D`, `κ ‖d e v‖² ≤ ω(v, J_τ(z) v)` with
+two-form on a closed manifold {lean}`M`, let $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be
+period-one $`C^3` Hamiltonians with $`|H i| \le B i`, $`|\mathrm{Hout}| \le \mathrm{Bout}`,
+$`|G| \le \mathrm{BG}` and $`|G'| \le \mathrm{BG'}`, and let $`L > 4`. Fix a compact window
+{lean}`C` of parameters $`\tau` and a compact window {lean}`D` of the domain containing none of the
+input punctures of the configurations at the parameters of {lean}`C`. Let the structures
+$`J_{\tau}(z, x)` on the tangent spaces of {lean}`M` be tamed by {lean}`ω` off the punctures, for
+$`\tau \in C`, and read in the chart at every point of {lean}`M` be $`C^2` jointly in
+$`(\tau, z, y)` on $`W \times (\text{chart target})` for an open {lean}`W` containing $`C \times D`.
+Let $`e : M \to F` be injective and differentiable, with the structures uniformly tame with respect
+to {lean}`e` over $`C \times D`, $`\kappa \|de(v)\|^2 \le \omega(v, J_{\tau}(z) v)` with
 $`\kappa > 0`, and the pushforwards through {lean}`e` of the Hamiltonian vector fields of the two
 components of the datum at most {lean}`b` there. There is a threshold $`\delta > 0` with the
 following property. Let $`u_k` be $`C^3` maps from the sphere minus the punctures of the
 configuration at $`\tau_k \in C` into {lean}`M` solving the Floer equation for $`K_{\tau_k}` and
 $`J_{\tau_k}` there, with integrable area density, whose loops along the input ends converge
-pointwise to loops $`x_k i` and along the output end to a loop `xoutₖ`, and whose topological energy
-`∫ uₖ^*ω + ∑ i, ∫₀¹ H_i(t, xₖ i t) dt - ∫₀¹ Hout(t, xoutₖ t) dt` is at most $`A`. Finite energy is
-not assumed: the energy densities are nonnegative, hence integrable
+pointwise to loops $`x_k i` and along the output end to a loop $`\mathrm{xout}_k`, and whose
+topological energy
+$`\int u_k^*\omega + \sum_i \int_0^1 H_i(t, x_k(i, t))\,dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}_k(t))\,dt`
+is at most $`A`. Finite energy is not assumed: the energy densities are nonnegative, hence
+integrable
 ({name}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`).
 Let $`\Omega \subseteq D` be open. Then there are a subsequence $`\varphi`, a limit $`\tau_0 \in C`
 of the parameters $`\tau_{\varphi n}` and a finite set $`Z \subseteq \Omega` with
-`#Z * δ ≤ A + (∑ i, B i + Bout + 2 (BG + BG'))` such that, along $`\varphi`, every disc about a
-point of $`Z` eventually carries energy at least $`\delta`, the energy densities are uniformly
-bounded on every compact subset of `Ω \ Z`, and the solutions converge on `Ω \ Z` to a continuous
-map $`v`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
+$`\#Z \cdot \delta \le A + \left(\sum_i B(i) + \mathrm{Bout} + 2 (\mathrm{BG} + \mathrm{BG'})\right)`
+such that, along $`\varphi`, every disc about a point of $`Z` eventually carries energy at least
+$`\delta`, the energy densities are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and the solutions converge on $`\Omega \setminus Z` to a continuous map $`v`,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem
 exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)

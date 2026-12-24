@@ -10,41 +10,45 @@ public import TauCeti.Geometry.Symplectic.Floer.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import Mathlib.MeasureTheory.Group.LIntegral
 import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature of perturbation data on the cylindrical ends of the pair of pants
 
-Integrals of Floer data over the thrice-punctured sphere `S = ℂ ∖ {0, 1}` are computed end by
-end, in the cylinder coordinates `(s, t)` of each end, through the end charts
-`TauCeti.Floer.endChart`. This file reduces curvature bounds for perturbation data supported on
-the ends to one-variable integrals along the ends. The target is a manifold `M` with a smooth
-two-form `ω`, as in `TauCeti.Geometry.Symplectic.Floer.Manifold`; a symplectic vector space is
-the case of the constant form `TauCeti.SymplecticForm.constSmooth`, whose curvature is the
-vector-space curvature (`TauCeti.SymplecticForm.hamiltonianCurvature_constSmooth`).
+Integrals of Floer data over the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}` are
+computed end by end, in the cylinder coordinates $`(s, t)` of each end, through the end charts
+{name}`TauCeti.Floer.endChart`. This file reduces curvature bounds for perturbation data supported
+on the ends to one-variable integrals along the ends. The target is a manifold $`M` with a smooth
+two-form $`\omega`, as in {module}`TauCeti.Geometry.Symplectic.Floer.Manifold`; a symplectic vector
+space is the case of the constant form {name}`TauCeti.SymplecticForm.constSmooth`, whose curvature
+is the vector-space curvature ({name}`TauCeti.SymplecticForm.hamiltonianCurvature_constSmooth`).
 
-* If a perturbation one-form `K` on `ℂ` is `P(±s) h(t) dt` on an end, so is its pullback along
-  the end chart (`TauCeti.Floer.perturbationPullback_endChart_of_eq`), and its curvature there is
-  `±P'(±s) h(t)`
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback_endChart_of_eq`).
-* If `K` vanishes wherever the signed longitudinal coordinate of every end is at most `1`, its
-  curvature vanishes where all of them are less than `1`
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_eq_zero_of_forall_endCoord_lt`), and its
-  integrated curvature along any map is at most the sum of its integrals over the images of the
-  end strips (`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_le_sum_endStrip`).
-* If, along a map `u`, the curvature of the pullback of `K` along each end chart is integrable over
-  the strip of its end, the curvature of `K` along `u` is integrable over `S`
-  (`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_of_forall_integrableOn_endStrip`).
-* If the curvature of the pullback of `K` along the end chart is at most `f(s)` on the strip of an
-  end, the integrated curvature over the image of the strip is at most `∫ f(s) ds`
-  (`TauCeti.SmoothTwoForm.setLIntegral_image_endChart_enorm_hamiltonianCurvature_le_lintegral`).
-  In particular, where `K` is `P(±s) h(t) dt` with `|h| ≤ B`, it is at most `B ∫ |P'(±s)| ds`
-  (`TauCeti.SmoothTwoForm.setLIntegral_image_endChart_enorm_hamiltonianCurvature_le`).
-* An integral over the strip of an end of a function of `s` alone is at most the integral over the
-  half-line `±s > 1/2` (`TauCeti.Floer.setLIntegral_endStrip_fst_le`).
+* If a perturbation one-form $`K` on $`\mathbb{C}` is $`P(\pm s) h(t) dt` on an end, so is its
+  pullback along the end chart ({forward}`TauCeti.Floer.perturbationPullback_endChart_of_eq`), and
+  its curvature there is $`\pm P'(\pm s) h(t)`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback_endChart_of_eq`).
+* If $`K` vanishes wherever the signed longitudinal coordinate of every end is at most $`1`, its
+  curvature vanishes where all of them are less than $`1`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_eq_zero_of_forall_endCoord_lt`), and its
+  integrated curvature along any map is at most the sum of its integrals over the images of the end
+  strips ({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_le_sum_endStrip`).
+* If, along a map $`u`, the curvature of the pullback of $`K` along each end chart is integrable
+  over the strip of its end, the curvature of $`K` along $`u` is integrable over $`S`
+  ({forward}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_of_forall_integrableOn_endStrip`).
+* If the curvature of the pullback of $`K` along the end chart is at most $`f(s)` on the strip of an
+  end, the integrated curvature over the image of the strip is at most $`\int f(s) \, ds`
+  ({forward}`TauCeti.SmoothTwoForm.setLIntegral_image_endChart_enorm_hamiltonianCurvature_le_lintegral`).
+  In particular, where $`K` is $`P(\pm s) h(t) dt` with $`|h| \le B`, it is at most
+  $`B \int |P'(\pm s)| \, ds`
+  ({forward}`TauCeti.SmoothTwoForm.setLIntegral_image_endChart_enorm_hamiltonianCurvature_le`).
+* An integral over the strip of an end of a function of $`s` alone is at most the integral over the
+  half-line $`\pm s > 1/2` ({forward}`TauCeti.Floer.setLIntegral_endStrip_fst_le`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Chapter 4, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Chapter 4, on
   cylindrical end coordinates of punctured Riemann surfaces, and Section 8.1, on the curvature of
   Hamiltonian perturbations.
 -/
@@ -60,9 +64,9 @@ open TauCeti.ThricePuncturedSphere
 
 variable {X : Type*}
 
-/-- An integral over the strip of the end `q` of a function of the longitudinal coordinate alone
-is at most its integral over the half-line `±s > 1/2`, since the angular coordinate ranges over an
-interval of length one. No measurability is needed for the inequality. -/
+/-- An integral over the strip of the end {lean}`q` of a function of the longitudinal coordinate
+alone is at most its integral over the half-line $`\pm s > 1/2`, since the angular coordinate ranges
+over an interval of length one. No measurability is needed for the inequality. -/
 theorem setLIntegral_endStrip_fst_le (q : Puncture) (f : ℝ → ℝ≥0∞) :
     ∫⁻ z in endStrip q, f z.1 ≤ ∫⁻ s in {s | 1 / 2 < q.endSign * s}, f s := by
   have hvol : volume (Ico (-1 / 2 : ℝ) (1 / 2)) = 1 := by
@@ -72,9 +76,10 @@ theorem setLIntegral_endStrip_fst_le (q : Puncture) (f : ℝ → ℝ≥0∞) :
   refine (lintegral_prod_le (fun z : ℝ × ℝ ↦ f z.1)).trans_eq ?_
   simp only [setLIntegral_const, hvol, mul_one]
 
-/-- **Data of the form `P(±s) h(t) dt` on an end.** If the datum `K`, pulled back along the end
-lift of `q`, is `P(±s) h(t) dt` on the part `±s > 0` of the end, then so is its pullback along the
-end chart: it sends a tangent vector `v = (v₁, v₂)` of the cylinder to `v₂ · P(±s) h(t)`. -/
+/-- *Data of the form $`P(\pm s) h(t) dt` on an end.* If the datum {lean}`K`, pulled back along the
+end lift of {lean}`q`, is $`P(\pm s) h(t) dt` on the part $`\pm s > 0` of the end, then so is its
+pullback along the end chart: it sends a tangent vector $`v = (v_1, v_2)` of the cylinder to
+$`v_2 \cdot P(\pm s) h(t)`. -/
 theorem perturbationPullback_endChart_of_eq {K : ℂ → X → ℂ →L[ℝ] ℝ} {q : Puncture} {P : ℝ → ℝ}
     {h : ℝ → X → ℝ}
     (hK : ∀ z : ℂ, 0 < q.endSign * z.re → ∀ x v,
@@ -102,10 +107,10 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {K : ℂ → M → ℂ →L[ℝ] ℝ}
 
-/-- **The curvature of a datum supported on the ends.** Let `K` be a perturbation one-form on
-`ℂ` that vanishes wherever the signed longitudinal coordinate of every end is at most `1`. At a
-point of `S` where the signed longitudinal coordinate of every end is less than `1`, `K` vanishes
-nearby, and so does its curvature. -/
+/-- *The curvature of a datum supported on the ends.* Let {lean}`K` be a perturbation one-form on
+$`\mathbb{C}` that vanishes wherever the signed longitudinal coordinate of every end is at most
+$`1`. At a point of $`S` where the signed longitudinal coordinate of every end is less than $`1`,
+{lean}`K` vanishes nearby, and so does its curvature. -/
 theorem hamiltonianCurvature_eq_zero_of_forall_endCoord_lt (ω : SmoothTwoForm I M)
     (hK : ∀ w, (∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ 1) → ∀ x, K w x = 0)
     {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal)
@@ -123,10 +128,11 @@ theorem hamiltonianCurvature_eq_zero_of_forall_endCoord_lt (ω : SmoothTwoForm I
     (hK'.mono fun z' hz' ↦ funext fun y ↦ by simp [hz' y]), hamiltonianCurvature_zero_left]
   simp
 
-/-- **The integrated curvature of a datum supported on the ends.** Let `K` be a perturbation
-one-form on `ℂ` that vanishes wherever the signed longitudinal coordinate of every end is at most
-`1`. Then for every map `u` into the target, the integral of `|R_K(z, u(z))|` over the plane is at
-most the sum over the three ends of its integrals over the images of their strips. -/
+/-- *The integrated curvature of a datum supported on the ends.* Let {lean}`K` be a perturbation
+one-form on $`\mathbb{C}` that vanishes wherever the signed longitudinal coordinate of every end is
+at most $`1`. Then for every map {lean}`u` into the target, the integral of $`|R_K(z, u(z))|` over
+the plane is at most the sum over the three ends of its integrals over the images of their strips.
+-/
 theorem lintegral_enorm_hamiltonianCurvature_le_sum_endStrip (ω : SmoothTwoForm I M)
     (hK : ∀ w, (∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ 1) → ∀ x, K w x = 0)
     (u : ℝ × ℝ → M) :
@@ -167,11 +173,11 @@ theorem lintegral_enorm_hamiltonianCurvature_le_sum_endStrip (ω : SmoothTwoForm
     _ ≤ _ := lintegral_iUnion_le _ _
     _ = _ := tsum_fintype _
 
-/-- **Integrability of the curvature of a datum supported on the ends.** Let `K` be a perturbation
-one-form on `ℂ` that vanishes wherever the signed longitudinal coordinate of every end is at most
-`1`, and which is differentiable on `S × M`. If, along a map `u`, the curvature of the pullback of
-`K` along the end chart of each end is integrable over the strip of that end, then the curvature of
-`K` along `u` is integrable over `S`. -/
+/-- *Integrability of the curvature of a datum supported on the ends.* Let {lean}`K` be a
+perturbation one-form on $`\mathbb{C}` that vanishes wherever the signed longitudinal coordinate of
+every end is at most $`1`, and which is differentiable on $`S \times M`. If, along a map {lean}`u`,
+the curvature of the pullback of {lean}`K` along the end chart of each end is integrable over the
+strip of that end, then the curvature of {lean}`K` along {lean}`u` is integrable over $`S`. -/
 theorem integrableOn_hamiltonianCurvature_of_forall_integrableOn_endStrip (ω : SmoothTwoForm I M)
     (hK : ∀ w, (∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ 1) → ∀ x, K w x = 0)
     (hKs : ∀ (w : ThricePuncturedSphere) x, MDifferentiableAt (𝓘(ℝ, ℂ).prod I)
@@ -225,9 +231,9 @@ theorem integrableOn_hamiltonianCurvature_of_forall_integrableOn_endStrip (ω : 
   by_contra! h
   exact hzA (mem_iUnion.2 ⟨q, mem_image_endChart hzS (by linarith)⟩)
 
-/-- **The curvature of data of the form `P(±s) h(t) dt` on an end.** If the datum `K`, pulled back
-along the end lift of `q`, is `P(±s) h(t) dt` on the part `±s > 0` of the end, then the curvature
-of its pullback along the end chart is `±P'(±s) h(t)` there. -/
+/-- *The curvature of data of the form $`P(\pm s) h(t) dt` on an end.* If the datum {lean}`K`,
+pulled back along the end lift of {lean}`q`, is $`P(\pm s) h(t) dt` on the part $`\pm s > 0` of the
+end, then the curvature of its pullback along the end chart is $`\pm P'(\pm s) h(t)` there. -/
 theorem hamiltonianCurvature_perturbationPullback_endChart_of_eq (ω : SmoothTwoForm I M)
     {q : Puncture} {P : ℝ → ℝ} {h : ℝ → M → ℝ}
     (hK : ∀ z : ℂ, 0 < q.endSign * z.re → ∀ x v,
@@ -264,12 +270,12 @@ theorem hamiltonianCurvature_perturbationPullback_endChart_of_eq (ω : SmoothTwo
     hβ.deriv]
   ring
 
-/-- **The integrated curvature over an end strip, from a pointwise bound.** Let `K` be a
-perturbation one-form on `ℂ` which is differentiable on `S` separately in the domain point and in
-the target point. If the curvature of its pullback along the end chart of `q` is at most `f(s)` at
-every point `(s, t)` of the strip of `q`, for any function `f`, then for every map `u` into the
-target, the integral of `|R_K(z, u(z))|` over the image of the strip of `q` is at most
-`∫ f(s) ds`. -/
+/-- *The integrated curvature over an end strip, from a pointwise bound.* Let {lean}`K` be a
+perturbation one-form on $`\mathbb{C}` which is differentiable on $`S` separately in the domain
+point and in the target point. If the curvature of its pullback along the end chart of {lean}`q` is
+at most $`f(s)` at every point $`(s, t)` of the strip of {lean}`q`, for any function {lean}`f`, then
+for every map {lean}`u` into the target, the integral of $`|R_K(z, u(z))|` over the image of the
+strip of {lean}`q` is at most $`\int f(s) \, ds`. -/
 theorem setLIntegral_image_endChart_enorm_hamiltonianCurvature_le_lintegral
     (ω : SmoothTwoForm I M) {q : Puncture}
     (hKd : ∀ w : ℂ, w ≠ 0 ∧ w ≠ 1 → ∀ x v, DifferentiableAt ℝ (fun w' ↦ K w' x v) w)
@@ -302,11 +308,12 @@ theorem setLIntegral_image_endChart_enorm_hamiltonianCurvature_le_lintegral
     _ ≤ ∫⁻ s in {s | 1 / 2 < q.endSign * s}, f s := setLIntegral_endStrip_fst_le q f
     _ ≤ _ := setLIntegral_le_lintegral _ _
 
-/-- **The integrated curvature over an end strip.** Let `K` be a perturbation one-form on `ℂ`
-which is differentiable on `S` separately in the domain point and in the target point, and which,
-pulled back along the end lift of `q`, is `P(±s) h(t) dt` on the part `±s > 0` of the end, with
-`|h| ≤ B`. Then for every map `u` into the target, the integral of `|R_K(z, u(z))|` over the image
-of the strip of `q` is at most `B` times the total variation `∫ |P'(±s)| ds` of the profile `P`. -/
+/-- *The integrated curvature over an end strip.* Let {lean}`K` be a perturbation one-form on
+$`\mathbb{C}` which is differentiable on $`S` separately in the domain point and in the target
+point, and which, pulled back along the end lift of {lean}`q`, is $`P(\pm s) h(t) dt` on the part
+$`\pm s > 0` of the end, with $`|h| \le B`. Then for every map {lean}`u` into the target, the
+integral of $`|R_K(z, u(z))|` over the image of the strip of {lean}`q` is at most {lean}`B` times
+the total variation $`\int |P'(\pm s)| \, ds` of the profile {lean}`P`. -/
 theorem setLIntegral_image_endChart_enorm_hamiltonianCurvature_le (ω : SmoothTwoForm I M)
     {q : Puncture} {P : ℝ → ℝ} {h : ℝ → M → ℝ}
     (hKd : ∀ w : ℂ, w ≠ 0 ∧ w ≠ 1 → ∀ x v, DifferentiableAt ℝ (fun w' ↦ K w' x v) w)

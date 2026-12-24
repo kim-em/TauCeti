@@ -10,50 +10,56 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Levels
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of the capping families converge to a broken configuration at the long-neck end
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. As `L → ∞` the capped cylinder breaks into the pair of
-pants, the inserted plane, read through the plumbing chart `ψ_L` of the end `q`, and the Floer
-cylinders of `H_q` that the neck carries between them.
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L`, the value of {name}`TauCeti.Floer.plumbedPerturbation` at
+{name}`Pi.single` $`\infty` $`H_q`, $`H`, $`q` and $`L` on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. As $`L \to \infty` the capped
+cylinder breaks into the pair of pants, the inserted plane, read through the plumbing chart
+$`\psi_L` of the end $`q`, and the Floer cylinders of $`H_q` that the neck carries between them.
 
-This file assembles that broken configuration in a closed manifold `M`
-(`exists_pos_forall_exists_strictMono_levels_and_tendsto_capping_longNeck`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). Let `uₖ` be smooth solutions of the family for neck
-lengths `4 < Lₖ → ∞`, with Floer energy at most `E₀`. Along one subsequence:
+This file assembles that broken configuration in a closed manifold $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_capping_longNeck)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_capping_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Let $`u_k` be smooth solutions of
+the family for neck lengths $`4 < L_k \to \infty`, with Floer energy at most $`E_0`. Along one
+subsequence:
 
-* **The pair of pants.** The solutions converge on `S`, off a finite set `Z` of bubbling points, to
-  a `C¹` solution `v` of the Floer equation of the pair-of-pants data of the `H_r`, whose loops
-  along each end `r` converge to a one-periodic orbit `y_r` of `H_r`
-  (`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`).
-* **The inserted plane.** The solutions read through `ψ_{Lₖ}` in the end coordinates `(s, t)` of
-  the end at `∞` of the plane converge, off the translates of a finite set `Z'` of the strip, to a
-  `C¹` solution `w` of the negative PSS plane data of `H_q`, whose loops converge to a one-periodic
-  orbit `x'` of `H_q` as `s → -∞`, towards the neck
-  (`exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane`).
-* **The neck.** Along the neck of the end `q`, the readings `uₖ ∘ φ'_q` in the positive end chart
-  converge to a chain of Floer cylinders of `H_q(t) dt` and the end structures `J_q(t)`, sphere
-  bubbles being allowed at their bubbling points, with no energy concentrating elsewhere in the
-  neck. These are the levels along the neck of the plumbed datum with inserted Hamiltonians
-  `Pi.single ∞ H_q`
-  (`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`).
-* **The matching.** The chain along the neck runs from the end orbit `y_q` of `v` to the end orbit
-  `x'` of `w`, and if it has no level then `y_q = x'`.
+* *The pair of pants.* The solutions converge on $`S`, off a finite set $`Z` of bubbling points, to
+  a $`C^1` solution $`v` of the Floer equation of the pair-of-pants data of the $`H_r`, whose loops
+  along each end $`r` converge to a one-periodic orbit $`y_r` of $`H_r`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`).
+* *The inserted plane.* The solutions read through $`\psi_{L_k}` in the end coordinates $`(s, t)` of
+  the end at $`\infty` of the plane converge, off the translates of a finite set $`Z'` of the strip,
+  to a $`C^1` solution $`w` of the negative PSS plane data of $`H_q`, whose loops converge to a
+  one-periodic orbit $`x'` of $`H_q` as $`s \to -\infty`, towards the neck
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane)}`exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane`).
+* *The neck.* Along the neck of the end $`q`, the readings $`u_k \circ \varphi'_q` in the positive
+  end chart converge to a chain of Floer cylinders of $`H_q(t) dt` and the end structures $`J_q(t)`,
+  sphere bubbles being allowed at their bubbling points, with no energy concentrating elsewhere in
+  the neck. These are the levels along the neck of the plumbed datum with inserted Hamiltonians
+  {name}`Pi.single` $`\infty` $`H_q`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck)}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`).
+* *The matching.* The chain along the neck runs from the end orbit $`y_q` of $`v` to the end orbit
+  $`x'` of $`w`, and if it has no level then $`y_q = x'`.
 
 The chain theorem says that its first and last orbits are the end orbits of every limit of the
 solutions on the receiving pair of pants and, read through the plumbing maps, on the inserted piece,
-along every further subsequence. The limits `v` and `w` are such limits: they are pointwise limits
+along every further subsequence. The limits $`v` and $`w` are such limits: they are pointwise limits
 off finite sets, which the points far out along the end avoid
-(`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`). The plane limit is read
-in the end coordinates of the plane, so it is carried to the coordinates of the inserted piece
-through the longitudinal coordinate of the end at `∞` (`re_endCoord_endChart`). The limits on the
-two pieces persist along further subsequences, so they are extracted first and the chain along the
-neck last.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart)}`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`).
+The plane limit is read in the end coordinates of the plane, so it is carried to the coordinates of
+the inserted piece through the longitudinal coordinate of the end at $`\infty`
+({name (full := TauCeti.Floer.re_endCoord_endChart)}`re_endCoord_endChart`). The limits on the two
+pieces persist along further subsequences, so they are extracted first and the chain along the neck
+last.
 
 The bubble trees at the bubbling points, the pole of the inserted plane, the chains along the other
 two ends of the capped cylinder and the energy carried by the neck between the pieces and the levels
@@ -62,9 +68,9 @@ are not treated here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -86,16 +92,18 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- **The limits on the two pieces fix the ends of the chain along the neck.** Let maps `uₙ`
-converge pointwise to `v` on `S` off a finite set `Z`, with the loops of `v` along the input end
-`q` converging to a one-periodic orbit `y` of `Hb q`, and let their readings
-`z ↦ uₙ(ψ_{Lₙ}(φ_∞(z)))` on the inserted plane converge pointwise to `w` off the translates by
-`(0, 1)` of a finite set `Z'` of the strip, with the loops of `w` converging to `x'` as `s → -∞`.
-Then every conclusion `P` that holds for all maps `g` on the receiving pair of pants and `g'` on the
-inserted piece which are limits of the `uₙ` far out along the neck, at the points `φ'_q(s, 0)` and
-`ψ_{Lₙ}(φ_∞(s, 0))`, with end orbits `y` and `x'`, holds. This is the form of the matching clause of
-`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`; `w` is read on the inserted
-piece through the longitudinal coordinate of its end at `∞`. -/
+/-- *The limits on the two pieces fix the ends of the chain along the neck.* Let maps $`u_n`
+converge pointwise to {lean}`v` on $`S` off a finite set {lean}`Z`, with the loops of {lean}`v`
+along the input end {lean}`q` converging to a one-periodic orbit {lean}`y` of {lean}`Hb q`, and let
+their readings $`z \mapsto u_n(\psi_{L_n}(\varphi_{\infty}(z)))` on the inserted plane converge
+pointwise to {lean}`w` off the translates by $`(0, 1)` of a finite set {lean}`Z'` of the strip, with
+the loops of {lean}`w` converging to {lean}`x'` as $`s \to -\infty`. Then every conclusion {lean}`P`
+that holds for all maps $`g` on the receiving pair of pants and $`g'` on the inserted piece which
+are limits of the $`u_n` far out along the neck, at the points $`\varphi'_q(s, 0)` and
+$`\psi_{L_n}(\varphi_{\infty}(s, 0))`, with end orbits {lean}`y` and {lean}`x'`, holds. This is the
+form of the matching clause of
+{name}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`; {lean}`w` is read on
+the inserted piece through the longitudinal coordinate of its end at $`\infty`. -/
 private theorem of_tendsto_capping_pieces (he : Continuous e) (hq : q ≠ inf) {L : ℕ → ℝ}
     {u : ℕ → ℝ × ℝ → M} {v w : ℝ × ℝ → M} {Z Z' : Finset (ℝ × ℝ)} {y x' : ℝ → M}
     (hpt : ∀ z ∈ thricePuncturedSphereReal \ ↑Z, Tendsto (fun n ↦ u n z) atTop (𝓝 (v z)))
@@ -126,36 +134,42 @@ private theorem of_tendsto_capping_pieces (he : Continuous e) (hq : q ≠ inf) {
       (he.tendsto _).comp (hyp 0)
   · simpa only [re_endCoord_endChart, comp_def] using (he.tendsto _).comp (hwp 0)
 
-/-- **Solutions of a capping family converge to a broken configuration at the long-neck end.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible, let `Hb` be
-period-one `C⁴` Hamiltonians all of whose one-periodic orbits are nondegenerate, and let `K_L` be
-the capping datum obtained by plumbing the negative plane with Hamiltonian `Hb q` into the input end
-`q ∈ {0, 1}` of the pair of pants with Hamiltonians `Hb`, along a neck of length `L`. Let `J` be
-structures over the pair of pants and `Jq r` end structures as in
-`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`, with `Jq q`
-moreover `C³` on `ℝ × M`, and let `e : M → F` be a `C¹` injective map with injective differential
-into a finite-dimensional normed space, such as a Whitney embedding. Then there are thresholds
-`δ > 0` of the pair of pants and `δP > 0` of the inserted plane, and constants `δ'`, `ℓ`, `κ > 0`
-of the neck, with the following property.
+/-- *Solutions of a capping family converge to a broken configuration at the long-neck end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be
+{lean}`ω`-compatible, let {lean}`Hb` be period-one $`C^4` Hamiltonians all of whose one-periodic
+orbits are nondegenerate, and let $`K_L` be the capping datum obtained by plumbing the negative
+plane with Hamiltonian {lean}`Hb q` into the input end $`q \in \{0, 1\}` of the pair of pants with
+Hamiltonians {lean}`Hb`, along a neck of length $`L`. Let {lean}`J` be structures over the pair of
+pants and {lean}`Jq` $`r` end structures as in
+{name}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`, with
+{lean}`Jq q` moreover $`C^3` on $`\mathbb{R} \times M`, and let $`e : M \to F` be a $`C^1` injective
+map with injective differential into a finite-dimensional normed space, such as a Whitney embedding.
+Then there are thresholds $`\delta > 0` of the pair of pants and $`\delta_P > 0` of the inserted
+plane, and constants $`\delta'`, $`\mathcal{l}`, $`\kappa > 0` of the neck, with the following
+property.
 
-Let `uₖ` be smooth maps on the capped cylinder solving the Floer equation of `K_{Lₖ}` there for
-structures `Jₖ`, with `4 < Lₖ → ∞` and Floer energy at most `E₀`. Let `Jₖ` be `J` on the truncation
-`S_{(Lₖ - 2)/2}`, the end structure `J_q(t)` on the neck `φ'_q(s, t)`, `2 ≤ s ≤ Lₖ - 2`, and the
-negative plane structure of `J_q` on the disc of the inserted plane that `ψ_{Lₖ}` carries into the
-capped cylinder. Then along a subsequence `φ`:
+Let $`u_k` be smooth maps on the capped cylinder solving the Floer equation of $`K_{L_k}` there for
+structures $`J_k`, with $`4 < L_k \to \infty` and Floer energy at most $`E_0`. Let $`J_k` be
+{lean}`J` on the truncation $`S_{(L_k - 2)/2}`, the end structure $`J_q(t)` on the neck
+$`\varphi'_q(s, t)`, $`2 \le s \le L_k - 2`, and the negative plane structure of $`J_q` on the disc
+of the inserted plane that $`\psi_{L_k}` carries into the capped cylinder. Then along a subsequence
+$`\varphi`:
 
-* the solutions converge on `S`, off a finite set `Z ⊆ S` with `#Z * δ ≤ E₀` at whose points energy
-  at least `δ` concentrates, to a `C¹` solution `v` of the pair-of-pants data of energy at most
-  `E₀`, locally uniformly after applying `e` and pointwise in `M`, and the loops of `v` along each
-  end `r` converge to a one-periodic orbit `y r` of `Hb r`;
-* the solutions read through `ψ_{L_(φ n)}` in the end coordinates of the inserted plane converge,
-  off the translates by `(0, 1)` of a finite set `Z'` of the strip with `#Z' * δP ≤ E₀`, to a `C¹`
-  solution `w` of the negative PSS plane data of `Hb q`, of period one and of energy at most `E₀`,
-  whose loops converge to a one-periodic orbit `x'` of `Hb q` as `s → -∞`;
-* along the neck of the end `q`, the readings `u_(φ n) ∘ φ'_q` converge to a chain of levels with
-  the properties of `exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`, which
-  runs from `y q` to `x'`: its orbits `γ 0, …, γ m` satisfy `γ 0 = y q` and `γ m = x'` when
-  `m > 0`, and `y q = x'` when there is no level. -/
+* the solutions converge on $`S`, off a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E_0`
+  at whose points energy at least $`\delta` concentrates, to a $`C^1` solution $`v` of the
+  pair-of-pants data of energy at most $`E_0`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`, and the loops of $`v` along each end $`r` converge to a one-periodic orbit
+  $`y(r)` of $`\operatorname{Hb}(r)`;
+* the solutions read through $`\psi_{L_{\varphi n}}` in the end coordinates of the inserted plane
+  converge, off the translates by $`(0, 1)` of a finite set $`Z'` of the strip with
+  $`\#Z' \cdot \delta_P \le E_0`, to a $`C^1` solution $`w` of the negative PSS plane data of
+  {lean}`Hb q`, of period one and of energy at most $`E_0`, whose loops converge to a one-periodic
+  orbit $`x'` of {lean}`Hb q` as $`s \to -\infty`;
+* along the neck of the end {lean}`q`, the readings $`u_{\varphi n} \circ \varphi'_q` converge to a
+  chain of levels with the properties of
+  {name}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`, which runs from
+  $`y(q)` to $`x'`: its orbits $`\gamma 0, \ldots, \gamma m` satisfy $`\gamma 0 = y q` and
+  $`\gamma m = x'` when $`m > 0`, and $`y(q) = x'` when there is no level. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_capping_longNeck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)

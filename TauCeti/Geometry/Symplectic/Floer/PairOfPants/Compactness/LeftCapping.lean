@@ -7,66 +7,72 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactness of the input-exchange family capped at `0`
+# Compactness of the input-exchange family capped at $`0`
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the input-exchange family capped at `0`,
-`K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for `0 ≤ c ≤ 1`, at a fixed neck length
-`L > 4`. Its domain is the capped surface `ℂ ∖ {1}`, with one input end at `1`, carrying `H_1`, and
-the output end recentred at `c`, carrying `H_∞`; the capped puncture `0` is an interior point of
-this domain. The one-parameter family of moduli spaces over `c` gives the left unit homotopy.
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder whose
+counts compare with continuation maps. The comparison runs along the input-exchange family capped at
+$`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c` for
+$`0 \le c \le 1`, at a fixed neck length $`L > 4`. Its domain is the capped surface
+$`\mathbb{C} \setminus \{1\}`, with one input end at $`1`, carrying $`H_1`, and the output end
+recentred at $`c`, carrying $`H_{\infty}`; the capped puncture $`0` is an interior point of this
+domain. The one-parameter family of moduli spaces over $`c` gives the left unit homotopy.
 
-This file proves the interior part of Gromov–Floer compactness for this family over a compact
-window `C ⊆ [0, 1]` of parameters, for a target which is a finite-dimensional manifold `M` with a
-nondegenerate two-form `ω`, such as a closed symplectic manifold, on the part of the domain that a
-sequence of solutions maps into a compact subset `K` of the source of a symplectic chart
-`φ : M ⊇ U → V`, such as a Darboux chart. The compact windows `D` of the domain may contain the
-capped puncture `0`, so that bubbling at the inserted plane is covered.
+This file proves the interior part of Gromov–Floer compactness for this family over a compact window
+$`C \subseteq [0, 1]` of parameters, for a target which is a finite-dimensional manifold $`M` with a
+nondegenerate two-form $`\omega`, such as a closed symplectic manifold, on the part of the domain
+that a sequence of solutions maps into a compact subset $`K` of the source of a symplectic chart
+$`\varphi : M \supseteq U \to V`, such as a Darboux chart. The compact windows $`D` of the domain
+may contain the capped puncture $`0`, so that bubbling at the inserted plane is covered.
 
 Two inputs combine.
 
-* **The energy bound.** For a solution `u` whose loops along the input end at `1` and along the
-  recentred output end converge to loops `x_1` and `x_∞`, with integrable energy and area
+* *The energy bound.* For a solution $`u` whose loops along the input end at $`1` and along the
+  recentred output end converge to loops $`x_1` and $`x_{\infty}`, with integrable energy and area
   densities, the energy identity of the family (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le`) bounds the Floer energy
-  over `S` by its topological part
-  `∫_S u^*ω + ∫₀¹ H_1(t, x_1(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt` plus `B_0 + (B_0 + B_1 + B_∞)`, for
-  `|H_q| ≤ B_q`, uniformly in `c`. Since the energy density of a solution is nonnegative where the
-  structures are tamed, and the capped puncture is a null set, this bounds the energy over every
-  part of the capped domain.
-* **Compactness in a symplectic chart.** The datum is `C³` jointly in the parameter `c`, the point
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le)}`abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le`)
+  bounds the Floer energy over $`S` by its topological part
+  $`\int_S u^*\omega + \int_0^1 H_1(t, x_1(t))\,dt - \int_0^1 H_{\infty}(t, x_{\infty}(t))\,dt` plus
+  $`B_0 + (B_0 + B_1 + B_{\infty})`, for $`|H_q| \le B_q`, uniformly in $`c`. Since the energy
+  density of a solution is nonnegative where the structures are tamed, and the capped puncture is a
+  null set, this bounds the energy over every part of the capped domain.
+* *Compactness in a symplectic chart.* The datum is $`C^3` jointly in the parameter $`c`, the point
   of the capped domain and the target point
-  (`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation`), hence so are its Hamiltonians read in
-  the chart (`TauCeti.Floer.contDiffOn_cappedExchangePerturbation_comp_symm`). The compactness
-  theorem over a compact parameter window in a symplectic chart (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`) then applies.
+  ({name}`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation`), hence so are its Hamiltonians read
+  in the chart ({forward}`TauCeti.Floer.contDiffOn_cappedExchangePerturbation_comp_symm`). The
+  compactness theorem over a compact parameter window in a symplectic chart (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+  then applies.
 
-The main result, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, is
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedExchange`. It takes
-any family `J_c(z, x)` of structures on the tangent spaces of `M` tamed by `ω` on the capped
-domain, read in the chart by a family `J'_c` that is `C²` jointly in `(c, z, y)`. It gives a
-threshold `δ > 0` such that every sequence of solutions for parameters `cₖ ∈ C`, with topological
-energy at most `A` and images of an open `Ω ⊆ D` in `K`, has a subsequence whose parameters
-converge to some `c₀ ∈ C` and which converges off a finite set `Z ⊆ Ω` of bubbling points, with
-`#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))`: the coordinate maps converge locally uniformly with
-locally bounded derivatives, and the maps converge pointwise in `M`.
+The main result, in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedExchange)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedExchange`.
+It takes any family $`J_c(z, x)` of structures on the tangent spaces of $`M` tamed by $`\omega` on
+the capped domain, read in the chart by a family $`J'_c` that is $`C^2` jointly in $`(c, z, y)`. It
+gives a threshold $`\delta > 0` such that every sequence of solutions for parameters $`c_k \in C`,
+with topological energy at most $`A` and images of an open $`\Omega \subseteq D` in $`K`, has a
+subsequence whose parameters converge to some $`c_0 \in C` and which converges off a finite set
+$`Z \subseteq \Omega` of bubbling points, with
+$`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_{\infty}))`: the coordinate maps converge locally
+uniformly with locally bounded derivatives, and the maps converge pointwise in $`M`.
 
-The regularity of the limit, the bubbles at the points of `Z`, breaking along the two ends, and
-covering `M` by several charts are not treated here.
+The regularity of the limit, the bubbles at the points of $`Z`, breaking along the two ends, and
+covering $`M` by several charts are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -85,11 +91,12 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [NormedAddCommGroup V]
   [NormedSpace ℝ V] {H : Puncture → ℝ → M → ℝ} {L : ℝ}
 
-/-- **The capped datum read in a chart is smooth.** For period-one Hamiltonians which are `C^n` on
-`ℝ × M`, a neck length `L > 4` and a `C^n` partial diffeomorphism `φ` from `M` to a normed space
-`V`, each component `K_c(z, φ⁻¹ y)(w)` of the input-exchange family capped at `0`, read in the
-chart, is `C^n` jointly in the parameter `c`, the real coordinates `z` of the capped domain
-`ℂ ∖ {1}` and the chart coordinate `y` in the target of `φ`. -/
+/-- *The capped datum read in a chart is smooth.* For period-one Hamiltonians which are $`C^n` on
+$`\mathbb{R} \times M`, a neck length $`L > 4` and a $`C^n` partial diffeomorphism {lean}`φ` from
+{lean}`M` to a normed space {lean}`V`, each component $`K_c(z, \varphi^{-1} y)(w)` of the
+input-exchange family capped at $`0`, read in the chart, is $`C^n` jointly in the parameter $`c`,
+the real coordinates $`z` of the capped domain $`\mathbb{C} \setminus \{1\}` and the chart
+coordinate $`y` in the target of {lean}`φ`. -/
 theorem contDiffOn_cappedExchangePerturbation_comp_symm {n : ℕ∞} {m : WithTop ℕ∞}
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (hL : 4 < L)
@@ -124,31 +131,35 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {H : Puncture → ℝ → M → ℝ} {L : ℝ}
 
-/-- **Solutions of the input-exchange family capped at `0` in a symplectic chart of a manifold
-converge off finitely many bubbling points.** Let `ω` be a nondegenerate two-form on `M`, let
-`H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, and fix a neck length `L > 4`. Let `φ` be
-a smooth partial diffeomorphism from `M` onto an open subset of `V` pulling the symplectic form
-`ω₀` back to `ω` on a compact set `K ⊆ φ.source`, such as a Darboux chart. Let `J_c(z, x)` be
-structures on the tangent spaces of `M`, tamed by `ω` for `c ∈ C` and `z` in the capped domain
-`ℂ ∖ {1}`, and let `J'_c(z, y)` be the same structures read in the chart,
-`dφ_x ∘ J_c(z, x) = J'_c(z, φ x) ∘ dφ_x` for `c ∈ C`, `z ∈ D` and `x ∈ K`, and `C²` jointly in
-`(c, z, y)` on an open set `W` containing `C × D × φ(K)`, where `C ⊆ [0, 1]` is a compact window of
-parameters and `D` is a compact subset of the capped domain, in real coordinates. There is a
-threshold `δ > 0` with the following property.
+/-- *Solutions of the input-exchange family capped at $`0` in a symplectic chart of a manifold
+converge off finitely many bubbling points.* Let {lean}`ω` be a nondegenerate two-form on {lean}`M`,
+let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, and fix a neck length $`L > 4`.
+Let {lean}`φ` be a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`
+pulling the symplectic form {lean}`ω₀` back to {lean}`ω` on a compact set {lean}`K ⊆ φ.source`, such
+as a Darboux chart. Let $`J_c(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` for $`c \in C` and $`z` in the capped domain $`\mathbb{C} \setminus \{1\}`, and let
+$`J'_c(z, y)` be the same structures read in the chart,
+$`d\varphi_x \circ J_c(z, x) = J'_c(z, \varphi(x)) \circ d\varphi_x` for $`c \in C`, $`z \in D` and
+$`x \in K`, and $`C^2` jointly in $`(c, z, y)` on an open set {lean}`W` containing
+$`C \times D \times \varphi(K)`, where $`C \subseteq [0, 1]` is a compact window of parameters and
+{lean}`D` is a compact subset of the capped domain, in real coordinates. There is a threshold
+$`\delta > 0` with the following property.
 
-Let `uₖ` be `C³` maps of the capped domain into `M` solving the Floer equation
-`(du - X_{K_{cₖ}})^{0,1} = 0` there for the structures `J_{cₖ}(z, u)` and the datum `K_{cₖ}` of the
-input-exchange family capped at `0` with neck length `L`, with `cₖ ∈ C`. Suppose that the loops of
-`uₖ` along the input end at `1` and along the output end recentred at `cₖ` converge pointwise to
-loops `x₁ₖ` and `x_∞ₖ`, that the energy and area densities of `uₖ` are integrable over
-`S = ℂ ∖ {0, 1}`, that the topological energy
-`∫_S uₖ^*ω + ∫₀¹ H_1(t, x₁ₖ(t)) dt - ∫₀¹ H_∞(t, x_∞ₖ(t)) dt` is at most `A`, and that
-`uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a subsequence `ψ`, a limit `c₀ ∈ C` of
-`c_{ψ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))`, and a map `v`,
-continuous on `Ω \ Z` with values in `K`, such that along `ψ` every disc about a point of `Z`
-eventually carries Floer energy at least `δ`, the differentials of the coordinate maps
-`φ ∘ u_{ψ n}` are uniformly bounded on every compact subset of `Ω \ Z`, the coordinate maps
-converge to `φ ∘ v` locally uniformly on `Ω \ Z`, and `u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+Let $`u_k` be $`C^3` maps of the capped domain into {lean}`M` solving the Floer equation
+$`(du - X_{K_{c_k}})^{0,1} = 0` there for the structures $`J_{c_k}(z, u)` and the datum $`K_{c_k}`
+of the input-exchange family capped at $`0` with neck length {lean}`L`, with $`c_k \in C`. Suppose
+that the loops of $`u_k` along the input end at $`1` and along the output end recentred at $`c_k`
+converge pointwise to loops $`x_{1k}` and $`x_{\infty k}`, that the energy and area densities of
+$`u_k` are integrable over $`S = \mathbb{C} \setminus \{0, 1\}`, that the topological energy
+$`\int_S u_k^*\omega + \int_0^1 H_1(t, x_{1k}(t))\,dt - \int_0^1 H_{\infty}(t, x_{\infty k}(t))\,dt`
+is at most $`A`, and that $`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there
+are a subsequence $`\psi`, a limit $`c_0 \in C` of $`c_{\psi n}`, a finite set $`Z \subseteq \Omega`
+with $`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_{\infty}))`, and a map $`v`, continuous on
+$`\Omega \setminus Z` with values in {lean}`K`, such that along $`\psi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the differentials of the coordinate maps
+$`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedExchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

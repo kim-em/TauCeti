@@ -8,59 +8,67 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CylindricalEnd
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
 import TauCeti.Analysis.ODE.PeriodicOrbitLimit.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the ends of a Floer pair of pants to nondegenerate orbits
 
-Let `K` be a Hamiltonian perturbation on the pair of pants `S = ℂ ∖ {0, 1}` with values in a
-symplectic vector space `(V, ω)`, equal to `H_q(t) dt` beyond some height `T₀` on each end `q`,
-and let `u` be a finite-energy solution of the Floer equation `(du - X_K)^{0,1} = 0` on `S` with
-image in a compact set `B`. By `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit`, the end
-loops `t ↦ u(φ_q(±s, t))` converge to a one-periodic orbit of `H_q` along some sequence `s_n → ∞`.
-This file shows that they converge as `s → ∞`, uniformly in `t`, to a single orbit when every
-one-periodic orbit of `H_q` in `B` is nondegenerate. This is the asymptotic condition
-`u(φ_q(±s, ·)) → y_q` under which the pairs of pants with ends at the orbits `y_q` are counted in
-the pair-of-pants product.
+Let $`K` be a Hamiltonian perturbation on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`
+with values in a symplectic vector space $`(V, \omega)`, equal to $`H_q(t) dt` beyond some height
+$`T_0` on each end $`q`, and let $`u` be a finite-energy solution of the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S` with image in a compact set $`B`. By
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit`, the end loops
+$`t \mapsto u(\varphi_q(\pm s, t))` converge to a one-periodic orbit of $`H_q` along some sequence
+$`s_n \to \infty`. This file shows that they converge as $`s \to \infty`, uniformly in $`t`, to a
+single orbit when every one-periodic orbit of $`H_q` in $`B` is nondegenerate. This is the
+asymptotic condition $`u(\varphi_q(\pm s, \cdot)) \to y_q` under which the pairs of pants with ends
+at the orbits $`y_q` are counted in the pair-of-pants product.
 
-**Convergence at nondegenerate ends.** Let `φ'_q` be the positive end chart
-`TauCeti.Floer.positiveEndChart`, in which `s → ∞` along every end. Suppose that the derivative of
-`u ∘ φ'_q` is bounded and the almost complex structures are uniformly tame on some half-cylinder
-`s > b`, and that every one-periodic orbit `y` of `H_q` in `B` is nondegenerate, that is, `y(0)` is
-a nondegenerate fixed point of the time-one map of the evolution of `H_q`. Then the loops
-`t ↦ u(φ_q(±s, t))` converge uniformly to a single one-periodic orbit of `H_q` as `s → ∞`
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer`).
+*Convergence at nondegenerate ends.* Let $`\varphi'_q` be the positive end chart
+{name}`TauCeti.Floer.positiveEndChart`, in which $`s \to \infty` along every end. Suppose that the
+derivative of $`u \circ \varphi'_q` is bounded and the almost complex structures are uniformly tame
+on some half-cylinder $`s > b`, and that every one-periodic orbit $`y` of $`H_q` in $`B` is
+nondegenerate, that is, $`y(0)` is a nondegenerate fixed point of the time-one map of the evolution
+of $`H_q`. Then the loops $`t \mapsto u(\varphi_q(\pm s, t))` converge uniformly to a single
+one-periodic orbit of $`H_q` as $`s \to \infty`
+({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer`).
 In the positive end chart the end is a finite-energy Floer half-cylinder for the Hamiltonian
-`H'_q(t, x) = ±H_q(±t, x)`. On the output end the orbits of `H'_∞` are the orbits of `H_∞` run
-backwards in time. Time reversal preserves isolation among periodic orbits, and isolation is what
-the convergence theorem `TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop` for loops with
-square-integrable defect uses.
+$`H'_q(t, x) = \pm H_q(\pm t, x)`. On the output end the orbits of $`H'_{\infty}` are the orbits of
+$`H_{\infty}` run backwards in time. Time reversal preserves isolation among periodic orbits, and
+isolation is what the convergence theorem
+{name}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop` for loops with square-integrable
+defect uses.
 
-**Cylindrical ends.** Suppose that on the end `q` beyond `T₀` the almost complex structure is
-cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a `C²` period-one family `J_q(t, x)`
-tamed by `ω` on `B`, and that `H_q` and `u` are `C³`. Then `u ∘ φ'_q` has bounded derivative on
-every half-cylinder `s ≥ b` with `b > max T₀ 0`
-(`TauCeti.SymplecticForm.exists_forall_norm_fderiv_comp_positiveEndChart_le`): in the positive end
-chart the structure is `J'_q(t, x) = J_q(±t, x)`, and bubbling cannot occur along a finite-energy
-cylindrical end (`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_floer`). The structures
-are then also uniformly tame on the end
-(`TauCeti.SymplecticForm.exists_forall_norm_fderiv_comp_positiveEndChart_le_and_tame`), so neither
-a derivative bound nor taming constants have to be assumed for the convergence
-(`exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical`).
+*Cylindrical ends.* Suppose that on the end $`q` beyond $`T_0` the almost complex structure is
+cylindrical, $`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`C^2` period-one
+family $`J_q(t, x)` tamed by $`\omega` on $`B`, and that $`H_q` and $`u` are $`C^3`. Then
+$`u \circ \varphi'_q` has bounded derivative on every half-cylinder $`s \ge b` with
+$`b > \max T_0 0`
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_comp_positiveEndChart_le`): in the
+positive end chart the structure is $`J'_q(t, x) = J_q(\pm t, x)`, and bubbling cannot occur along a
+finite-energy cylindrical end
+({name}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_floer`). The structures are then also
+uniformly tame on the end
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_comp_positiveEndChart_le_and_tame`), so
+neither a derivative bound nor taming constants have to be assumed for the convergence
+({forward (full := TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical)}`exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical`).
 
-**The energy identity.** Consequently the orbits in the energy identity
+*The energy identity.* Consequently the orbits in the energy identity
 
-`E(u) = A_{H_0}(y_0) + A_{H_1}(y_1) - A_{H_∞}(y_∞) - ∫_S R_K(u)`
+$`E(u) = A_{H_0}(y_0) + A_{H_1}(y_1) - A_{H_{\infty}}(y_{\infty}) - \int_S R_K(u)`
 
-of `TauCeti.SymplecticForm.exists_lintegral_floerEnergyDensity_eq_sum_hamiltonianAction` are the
-limits of the ends of `u`, not merely limits along sequences
-(`exists_lintegral_floerEnergyDensity_eq_sum_hamiltonianAction_of_isNondegenerateFixedPt`).
+of {name}`TauCeti.SymplecticForm.exists_lintegral_floerEnergyDensity_eq_sum_hamiltonianAction` are
+the limits of the ends of $`u`, not merely limits along sequences
+({forward (full := TauCeti.SymplecticForm.exists_lintegral_floerEnergyDensity_eq_sum_hamiltonianAction_of_isNondegenerateFixedPt)}`exists_lintegral_floerEnergyDensity_eq_sum_hamiltonianAction_of_isNondegenerateFixedPt`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   nondegenerate orbits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the asymptotics of the pair-of-pants product.
 -/
 
@@ -80,10 +88,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {T₀ : ℝ}
   {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} {B : Set V} {c M : ℝ}
 
-/-- An orbit of the positive end Hamiltonian `H'_q` which, read with the time `±t` of the end,
-starts at a nondegenerate fixed point of the time-one map of `H_q`, is isolated among the
-`1`-periodic orbits of `H'_q`: `H'_q` is `H_q` on the input ends and the reversed Hamiltonian
-`-H_q(-t)` on the output end. -/
+/-- An orbit of the positive end Hamiltonian $`H'_q` which, read with the time $`\pm t` of the end,
+starts at a nondegenerate fixed point of the time-one map of $`H_q`, is isolated among the
+$`1`-periodic orbits of $`H'_q`: $`H'_q` is $`H_q` on the input ends and the reversed Hamiltonian
+$`-H_q(-t)` on the output end. -/
 theorem exists_pos_forall_eq_of_isNondegenerateFixedPt_positiveEndHamiltonian
     {q : Puncture} {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension (H q)))
     {x : ℝ → V}
@@ -98,16 +106,17 @@ theorem exists_pos_forall_eq_of_isNondegenerateFixedPt_positiveEndHamiltonian
   · rw [positiveEndHamiltonian_of_endSign_eq_neg_one H h] at hx ⊢
     exact ω.exists_pos_forall_eq_of_isNondegenerateFixedPt_reverse hL hx hnd
 
-/-- **The ends of a Floer pair of pants converge to nondegenerate orbits.** Let `K` be equal to
-`H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C¹` Hamiltonians `H_q`, and let `u` be
-`C¹` on `S`, with image in a compact set `B`, solving the Floer equation `(du - X_K)^{0,1} = 0` on
-`S` with finite energy. Fix an end `q`, and suppose that on some half-cylinder `s > b` of the
-positive end chart `φ'_q` the derivative of `u ∘ φ'_q` is bounded and the almost complex structures
-are uniformly tame, `c ‖v‖² ≤ ω(v, J v)` and `‖J v‖ ≤ M ‖v‖`. Suppose moreover that the suspension
-of the Hamiltonian vector field of `H_q` is globally Lipschitz, so that its evolution is defined,
-and that every `1`-periodic orbit `y` of `H_q` in `B` is nondegenerate: `y(0)` is a nondegenerate
-fixed point of the time-one map. Then the loops `t ↦ u(φ_q(±s, t))` converge uniformly, as
-`s → ∞`, to a single `1`-periodic orbit of `H_q`. -/
+/-- *The ends of a Floer pair of pants converge to nondegenerate orbits.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^1` Hamiltonians $`H_q`,
+and let {lean}`u` be $`C^1` on $`S`, with image in a compact set {lean}`B`, solving the Floer
+equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`, and suppose that
+on some half-cylinder $`s > b` of the positive end chart $`\varphi'_q` the derivative of
+$`u \circ \varphi'_q` is bounded and the almost complex structures are uniformly tame,
+$`c \|v\|^2 \le \omega(v, J v)` and $`\|J v\| \le M \|v\|`. Suppose moreover that the suspension of
+the Hamiltonian vector field of $`H_q` is globally Lipschitz, so that its evolution is defined, and
+that every $`1`-periodic orbit $`y` of $`H_q` in {lean}`B` is nondegenerate: $`y(0)` is a
+nondegenerate fixed point of the time-one map. Then the loops $`t \mapsto u(\varphi_q(\pm s, t))`
+converge uniformly, as $`s \to \infty`, to a single $`1`-periodic orbit of $`H_q`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -174,17 +183,17 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer
   rw [funext (comp_endChart_eq_comp_positiveEndChart u q)]
   exact hux.comp _
 
-/-- **The energy identity with the limits of the ends.** Let `K` be `C¹` on `S` and equal to
-`H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C¹` Hamiltonians `H_q` whose suspended
-Hamiltonian vector fields are globally Lipschitz and whose `1`-periodic orbits in a compact set
-`B` are nondegenerate. Let `u` be `C²` on `S`, with image in `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` for uniformly tame almost complex structures, with integrable
-curvature term `R_K(u)` and finite energy over `S`, and suppose that on each end the derivative
-of `u ∘ φ'_q` is bounded on some half-cylinder. Then the end loops `t ↦ u(φ_q(±s, t))` converge
-uniformly, as `s → ∞`, to `1`-periodic orbits `y_q` of the `H_q`, their actions converge to the
-actions of the `y_q`, and
+/-- *The energy identity with the limits of the ends.* Let {lean}`K` be $`C^1` on $`S` and equal to
+$`H_q(t) dt` beyond {lean}`T₀` on each end $`q`, for $`1`-periodic $`C^1` Hamiltonians $`H_q` whose
+suspended Hamiltonian vector fields are globally Lipschitz and whose $`1`-periodic orbits in a
+compact set {lean}`B` are nondegenerate. Let {lean}`u` be $`C^2` on $`S`, with image in {lean}`B`,
+solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` for uniformly tame almost complex
+structures, with integrable curvature term $`R_K(u)` and finite energy over $`S`, and suppose that
+on each end the derivative of $`u \circ \varphi'_q` is bounded on some half-cylinder. Then the end
+loops $`t \mapsto u(\varphi_q(\pm s, t))` converge uniformly, as $`s \to \infty`, to $`1`-periodic
+orbits $`y_q` of the $`H_q`, their actions converge to the actions of the $`y_q`, and
 
-`E(u) = A_{H_0}(y_0) + A_{H_1}(y_1) - A_{H_∞}(y_∞) - ∫ R_K(u)`. -/
+$`E(u) = A_{H_0}(y_0) + A_{H_1}(y_1) - A_{H_\infty}(y_\infty) - \int R_K(u)`. -/
 theorem exists_lintegral_floerEnergyDensity_eq_sum_hamiltonianAction_of_isNondegenerateFixedPt
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -248,14 +257,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} {B : Set V} {W : Set (ℝ × V)}
   {Jq : ℝ → V → AlmostComplexStructure V}
 
-/-- **The ends of a finite-energy Floer pair of pants have bounded derivatives.** Let `K` be equal
-to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C³` Hamiltonians `H_q`, and let `u`
-be `C³` on `S`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` with finite energy. Fix an end `q`, and suppose that on it beyond `T₀`
-the almost complex structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a
-`1`-periodic family `J_q(t, x)` which is `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`. Then for every `b > max T₀ 0` the derivative of `u ∘ φ'_q` is bounded on the
-half-cylinder `s ≥ b`, where `φ'_q` is the positive end chart. -/
+/-- *The ends of a finite-energy Floer pair of pants have bounded derivatives.* Let {lean}`K` be
+equal to $`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^3` Hamiltonians
+$`H_q`, and let {lean}`u` be $`C^3` on $`S`, with image in a compact set {lean}`B`, solving the
+Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`, and suppose
+that on it beyond {lean}`T₀` the almost complex structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`1`-periodic family $`J_q(t, x)`
+which is $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`. Then for every {lean}`b > max T₀ 0` the derivative of $`u \circ \varphi'_q`
+is bounded on the half-cylinder $`s \ge b`, where $`\varphi'_q` is the positive end chart. -/
 theorem exists_forall_norm_fderiv_comp_positiveEndChart_le
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -286,14 +296,16 @@ theorem exists_forall_norm_fderiv_comp_positiveEndChart_le
     (contDiff_uncurry_positiveEndHamiltonian (hHs q)) (periodic_positiveEndHamiltonian (hH q))
     hW' hJq' hJqper' hB hBW' hJqt' hu' hper' huB' hfloer' hE' hb
 
-/-- **Bounds on a cylindrical end of a finite-energy Floer pair of pants.** Let `K` be equal to
-`H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C³` Hamiltonians `H_q`, and let `u` be
-`C³` on `S`, with image in a compact set `B`, solving the Floer equation `(du - X_K)^{0,1} = 0` on
-`S` with finite energy. Fix an end `q`, and suppose that on it beyond `T₀` the almost complex
-structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a `1`-periodic family
-`J_q(t, x)` which is `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on `ℝ × B`. Then on some
-half-cylinder `s > b` of the positive end chart `φ'_q` the derivative of `u ∘ φ'_q` is bounded and
-the almost complex structures are uniformly tame, `c ‖v‖² ≤ ω(v, J v)` and `‖J v‖ ≤ M ‖v‖`. -/
+/-- *Bounds on a cylindrical end of a finite-energy Floer pair of pants.* Let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^3` Hamiltonians $`H_q`,
+and let {lean}`u` be $`C^3` on $`S`, with image in a compact set {lean}`B`, solving the Floer
+equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`, and suppose that
+on it beyond {lean}`T₀` the almost complex structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`1`-periodic family $`J_q(t, x)`
+which is $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`. Then on some half-cylinder $`s > b` of the positive end chart $`\varphi'_q`
+the derivative of $`u \circ \varphi'_q` is bounded and the almost complex structures are uniformly
+tame, $`c \|v\|^2 \le \omega(v, J v)` and $`\|J v\| \le M \|v\|`. -/
 theorem exists_forall_norm_fderiv_comp_positiveEndChart_le_and_tame
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -333,16 +345,18 @@ theorem exists_forall_norm_fderiv_comp_positiveEndChart_le_and_tame
   · rw [eq_comp_positiveEndChart hJ (hbT z hz)]
     exact (hcM _ _ (huB' z hz) v).2
 
-/-- **The ends of a Floer pair of pants with cylindrical ends converge to nondegenerate orbits.**
-Let `K` be equal to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C³` Hamiltonians
-`H_q`, and let `u` be `C³` on `S`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` with finite energy. Fix an end `q`, and suppose that on it beyond `T₀`
-the almost complex structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a
-`1`-periodic family `J_q(t, x)` which is `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`. Suppose moreover that the suspension of the Hamiltonian vector field of `H_q` is globally
-Lipschitz and that every `1`-periodic orbit `y` of `H_q` in `B` is nondegenerate: `y(0)` is a
-nondegenerate fixed point of the time-one map. Then the loops `t ↦ u(φ_q(±s, t))` converge
-uniformly, as `s → ∞`, to a single `1`-periodic orbit of `H_q`. -/
+/-- *The ends of a Floer pair of pants with cylindrical ends converge to nondegenerate orbits.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^3`
+Hamiltonians $`H_q`, and let {lean}`u` be $`C^3` on $`S`, with image in a compact set {lean}`B`,
+solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`,
+and suppose that on it beyond {lean}`T₀` the almost complex structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`1`-periodic family $`J_q(t, x)`
+which is $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`. Suppose moreover that the suspension of the Hamiltonian vector field of
+$`H_q` is globally Lipschitz and that every $`1`-periodic orbit $`y` of $`H_q` in {lean}`B` is
+nondegenerate: $`y(0)` is a nondegenerate fixed point of the time-one map. Then the loops
+$`t \mapsto u(\varphi_q(\pm s, t))` converge uniformly, as $`s \to \infty`, to a single
+$`1`-periodic orbit of $`H_q`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_endChart_atTop_of_floer_of_cylindrical
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)

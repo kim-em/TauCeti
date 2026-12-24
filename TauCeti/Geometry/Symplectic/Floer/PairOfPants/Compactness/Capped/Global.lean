@@ -10,83 +10,94 @@ import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the capped comparison family on the whole plane chart
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes. The result is a sphere
-with three poles `0`, `1` and `∞`, carrying the one-parameter family of Hamiltonian data
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R` and of almost complex structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`, for `R ≥ 0`.
-Gromov–Floer compactness for this family in a closed manifold `M` is known on one compact window
-of the plane chart `ℂ ≅ ℝ × ℝ` at a time
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison` in
-the namespace `TauCeti.SmoothTwoForm.Compatible`), and separately near the pole `∞`, in the chart
-`y ↦ y⁻¹`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), each with its own subsequence and its own
-bubbling set. Over a compact window of parameters, the structures `J_R` are uniformly tame with
-respect to an embedding of `M` on the whole plane chart: they are tamed everywhere, continuous in
-the charts of `M` jointly in `(R, z)`, and equal to `J₀` outside a disc
-(`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison`, from
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le`). This file
-combines the two windows into one statement on the whole plane chart: a sequence of
-solutions for parameters in a compact window `C ⊆ [0, ∞)`, of symplectic area at most `A`, has a
-subsequence whose parameters converge in `C` and which converges on all of `ℝ × ℝ` off a finite set
-`Z` of bubbling points, with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` for a threshold `δ > 0` that depends
-only on the data. The poles `0` and `1` are ordinary points of the plane chart.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes. The result
+is a sphere with three poles $`0`, $`1` and $`\infty`, carrying the one-parameter family of
+Hamiltonian data $`K_R = \operatorname{cappedComparisonPerturbation}(H, R)` and of almost complex
+structures $`J_R` given by {name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex`
+applied to $`h_0`, $`J`, $`hJ` and $`R`, for $`R \ge 0`. Gromov–Floer compactness for this family in
+a closed manifold $`M` is known on one compact window of the plane chart
+$`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}` at a time
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`), and separately near the pole $`\infty`,
+in the chart $`y \mapsto y^{-1}`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), each with its own subsequence and
+its own bubbling set. Over a compact window of parameters, the structures $`J_R` are uniformly tame
+with respect to an embedding of $`M` on the whole plane chart: they are tamed everywhere, continuous
+in the charts of $`M` jointly in $`(R, z)`, and equal to $`J_0` outside a disc
+({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison`,
+from {name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le`). This
+file combines the two windows into one statement on the whole plane chart: a sequence of solutions
+for parameters in a compact window $`C \subseteq [0, \infty)`, of symplectic area at most $`A`, has
+a subsequence whose parameters converge in $`C` and which converges on all of
+$`\mathbb{R} \times \mathbb{R}` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_\infty)` for a threshold $`\delta > 0` that depends only
+on the data. The poles $`0` and $`1` are ordinary points of the plane chart.
 
 The plane is the union of two windows.
 
-* **A disc.** On the open disc `|z| < r + 1`, inside a compact window of the plane, the compactness
+* *A disc.* On the open disc $`|z| < r + 1`, inside a compact window of the plane, the compactness
   theorem of the family on compact windows applies.
-* **A neighbourhood of `∞`.** Over the compact window `C` the neck lengths are bounded, so beyond
-  some radius the datum `K_R` vanishes and `J_R` is the base structure `J₀`
-  (`TauCeti.Floer.cappedPerturbation_eq_zero_of_lt_norm`,
-  `TauCeti.SmoothTwoForm.Compatible.cappedAlmostComplex_eq_base_of_notMem_truncation`). On the
-  exterior `|z| > r` of a larger disc, the solutions are read through the inversion
-  `ι = TauCeti.Complex.realChart (·⁻¹)`, which carries the exterior onto the punctured disc
-  `0 < |y| < r⁻¹` of the chart at `∞`, and the compactness theorem in that chart applies. Its
-  threshold does not depend on the radius: the energy of a holomorphic map is conformally
-  invariant. The conclusions are carried back along `ι`: the area density of `u ∘ ι` at `y` is
-  the Jacobian determinant of `ι` at `y` times the area density of `u` at `ι y`
-  (`TauCeti.SmoothTwoForm.eval₂_mfderiv_comp_stdComplexLine`), so the area of `u ∘ ι` over a
-  region is the area of `u` over its image (`TauCeti.integral_image_realChart_inv`), and densities
-  bounded near `ι y` stay bounded near `y`, the Jacobian of `ι` being bounded on the exterior
-  (`concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv`,
-  in the namespace `TauCeti.SmoothTwoForm`).
+* *A neighbourhood of $`\infty`.* Over the compact window $`C` the neck lengths are bounded, so
+  beyond some radius the datum $`K_R` vanishes and $`J_R` is the base structure $`J_0`
+  ({name}`TauCeti.Floer.cappedPerturbation_eq_zero_of_lt_norm`,
+  {name}`TauCeti.SmoothTwoForm.Compatible.cappedAlmostComplex_eq_base_of_notMem_truncation`). On the
+  exterior $`|z| > r` of a larger disc, the solutions are read through the inversion
+  {forward_lean}`ι = TauCeti.Complex.realChart (·⁻¹)`, which carries the exterior onto the punctured
+  disc $`0 < |y| < r^{-1}` of the chart at $`\infty`, and the compactness theorem in that chart
+  applies. Its threshold does not depend on the radius: the energy of a holomorphic map is
+  conformally invariant. The conclusions are carried back along $`\iota`: the area density of
+  $`u \circ \iota` at $`y` is the Jacobian determinant of $`\iota` at $`y` times the area density of
+  $`u` at $`\iota y`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback")}`TauCeti.SmoothTwoForm.eval₂_mfderiv_comp_stdComplexLine`),
+  so the area of $`u \circ \iota` over a region is the area of $`u` over its image
+  ({name}`TauCeti.integral_image_realChart_inv`), and densities bounded near $`\iota y` stay bounded
+  near $`y`, the Jacobian of $`\iota` being bounded on the exterior
+  ({name (full := TauCeti.SmoothTwoForm.concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv)}`concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
 
 The diagonal argument over the two windows
-(`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`) runs
-for the Floer energy densities, whose integrals over the plane are at most
-`A + 2 (B₀ + B₁ + B_∞)` by the energy identity of the family
-(`IsNondegenerate.setIntegral_floerEnergyDensity_cappedComparisonPerturbation_le` in the namespace
-`TauCeti.SmoothTwoForm`).
+({name}`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`)
+runs for the Floer energy densities, whose integrals over the plane are at most
+$`A + 2 (B_0 + B_1 + B_{\infty})` by the energy identity of the family
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedComparisonPerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_cappedComparisonPerturbation_le`
+in the namespace {name}`TauCeti.SmoothTwoForm`).
 
-The pole `∞` itself is not a point of the plane chart. Near it the compactness theorem in the chart
-at `∞` applies to the expressions `y ↦ uₖ(y⁻¹)` filled at `y = 0` with the limits of the `uₖ` at
-`∞`, which are `C³` there by the removal of the singularity at infinity
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). The bubbles at the points of `Z` and
-the regularity of the limit are not treated here.
+The pole $`\infty` itself is not a point of the plane chart. Near it the compactness theorem in the
+chart at $`\infty` applies to the expressions $`y \mapsto u_k(y^{-1})` filled at $`y = 0` with the
+limits of the $`u_k` at $`\infty`, which are $`C^3` there by the removal of the singularity at
+infinity
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The bubbles at the points of $`Z`
+and the regularity of the limit are not treated here.
 
 ## Main results
 
-* `exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact` and
-  `exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison`, in the namespace
-  `TauCeti.SmoothTwoForm.Compatible`: the structures of the family are uniformly tame over every
-  compact set of pairs `(R, z)`, and over a compact window of parameters on the whole plane chart.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedComparison_univ`, in the namespace
-  `TauCeti.SmoothTwoForm.Compatible`: compactness off finitely many bubbling points on the whole
-  plane chart of the three-pole sphere for the capped comparison family in a closed manifold.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`: the structures of the family are
+  uniformly tame over every compact set of pairs $`(R, z)`, and over a compact window of parameters
+  on the whole plane chart.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedComparison_univ)}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedComparison_univ`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`: compactness off finitely many bubbling
+  points on the whole plane chart of the three-pole sphere for the capped comparison family in a
+  closed manifold.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 2.2
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 2.2
   (the energy depends only on the conformal structure of the domain) and Section 4.6 (bubbling
   off finitely many points on a noncompact domain).
 -/
@@ -108,9 +119,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [I.Boundaryless] in
-/-- Over a compact set `D` of pairs `(R, z)` of a parameter and a point of the plane chart, the
-pushforwards through `e` of the Hamiltonian vector fields of the two components of the comparison
-family are bounded. -/
+/-- Over a compact set {lean}`D` of pairs $`(R, z)` of a parameter and a point of the plane chart,
+the pushforwards through {lean}`e` of the Hamiltonian vector fields of the two components of the
+comparison family are bounded. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_cappedComparison_le
     (hω : σ.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -132,12 +143,12 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_cappedComparison_le
     (hLt q hq x).trans (le_max_right _ _)⟩⟩
 
 omit [I.Boundaryless] in
-/-- **Uniform tameness of the capped comparison family on compact sets of pairs.** For end
-structures `J q t` tamed by `σ`, of period one in `t` and jointly `C²` on `ℝ × M`, and a `C¹` map
-`e : M → F` into a normed space, the structures `J_R(z, ·)` of the capped comparison family are
-uniformly tame with respect to `e` over every compact set `D` of pairs `(R, z)` of a parameter and
-a point of the plane chart: there is `c > 0` with `c ‖d e v‖² ≤ σ(v, J_R(z, x) v)` for
-`(R, z) ∈ D`. -/
+/-- *Uniform tameness of the capped comparison family on compact sets of pairs.* For end structures
+$`J(q, t)` tamed by {lean}`σ`, of period one in $`t` and jointly $`C^2` on $`\mathbb{R} \times M`,
+and a $`C^1` map $`e : M \to F` into a normed space, the structures $`J_R(z, \cdot)` of the capped
+comparison family are uniformly tame with respect to {lean}`e` over every compact set {lean}`D` of
+pairs $`(R, z)` of a parameter and a point of the plane chart: there is $`c > 0` with
+$`c \|d e\, v\|^2 \le \sigma(v, J_R(z, x)\, v)` for $`(R, z) \in D`. -/
 theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)
@@ -157,12 +168,13 @@ theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact
   exact ⟨c, hc, fun q hq x v ↦ h q hq x (mem_univ x) v⟩
 
 omit [I.Boundaryless] in
-/-- **Uniform tameness of the capped comparison family on the plane.** Under the hypotheses of
-`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact`, over a compact window
-`C` of parameters the structures `J_R`, `R ∈ C`, are uniformly tame with respect to `e` on the whole
-plane: there is `c > 0` with `c ‖d e v‖² ≤ σ(v, J_R(w, x) v)` for every `R ∈ C` and `w ∈ ℂ`. This is
-the uniform tameness that the compactness theorem on the whole plane chart,
-`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedComparison_univ`, needs. -/
+/-- *Uniform tameness of the capped comparison family on the plane.* Under the hypotheses of
+{name}`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison_of_isCompact`, over a compact
+window {lean}`C` of parameters the structures $`J_R`, $`R \in C`, are uniformly tame with respect to
+{lean}`e` on the whole plane: there is $`c > 0` with $`c \|d e\, v\|^2 \le \sigma(v, J_R(w, x)\, v)`
+for every $`R \in C` and $`w \in \mathbb{C}`. This is the uniform tameness that the compactness
+theorem on the whole plane chart,
+{forward}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedComparison_univ`, needs. -/
 theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -195,7 +207,8 @@ theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison (h₀ : σ.Co
 
 omit [I.Boundaryless] [CompactSpace M] in
 /-- If the structures of the comparison family over a nonempty window of parameters are uniformly
-tame with respect to `e`, so is the base structure `J₀`, which they equal outside a disc. -/
+tame with respect to {lean}`e`, so is the base structure {lean}`J₀`, which they equal outside a
+disc. -/
 private theorem uniformly_tame_base_of_cappedComparison (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     {C : Set ℝ} (hC : IsCompact C) {R₁ : ℝ} (hR₁ : R₁ ∈ C) {c : ℝ}
@@ -214,9 +227,10 @@ private theorem uniformly_tame_base_of_cappedComparison (h₀ : σ.Compatible J�
   simpa only [IsNondegenerate.symplecticFormAt_apply,
     SmoothAlmostComplexStructure.almostComplexStructureAt_apply] using h
 
-/-- **The disc window.** On the open disc `|z| < r + 1` of the plane chart, every sequence of
+/-- *The disc window.* On the open disc $`|z| < r + 1` of the plane chart, every sequence of
 solutions of the comparison family has a subsequence converging off a set of bubbling points, at
-each of which at least `δ` of energy concentrates, with locally bounded energy densities off it. -/
+each of which at least $`\delta` of energy concentrates, with locally bounded energy densities off
+it. -/
 private theorem exists_pos_forall_subseq_ball_cappedComparison (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -279,10 +293,10 @@ private theorem exists_pos_forall_subseq_ball_cappedComparison (h₀ : σ.Compat
     _, hconv⟩
 
 open IsNondegenerate in
-/-- **The window at `∞`.** There is a radius `r` such that on the exterior `|z| > r` of the
+/-- *The window at $`\infty`.* There is a radius $`r` such that on the exterior $`|z| > r` of the
 plane chart, every sequence of solutions of the comparison family has a subsequence converging off
-a set of bubbling points, at each of which at least `δ` of energy concentrates, with locally
-bounded energy densities off it. The solutions are read in the chart at `∞`. -/
+a set of bubbling points, at each of which at least $`\delta` of energy concentrates, with locally
+bounded energy densities off it. The solutions are read in the chart at $`\infty`. -/
 private theorem exists_pos_forall_subseq_compl_closedBall_cappedComparison (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -373,25 +387,26 @@ private theorem exists_pos_forall_subseq_compl_closedBall_cappedComparison (h₀
       (fun k z hz ↦ hdens (hRC _) _ hz) hZ hconc hbd hconv
   exact ⟨φ, hφ, _, hconc', hbd', _, hconv'⟩
 
-/-- **Solutions of the capped comparison family in a closed manifold converge off finitely many
-bubbling points on the whole plane chart.** Let `σ` be a two-form on a closed manifold `M`
-compatible with a smooth almost complex structure `J₀`, let the end structures `J q t` be tamed by
-`σ`, of period one in `t` and jointly `C²` on `ℝ × M`, and let `H_q` be period-one `C³`
-Hamiltonians with `|H_q| ≤ B_q`. Take the data `K_R` and the structures `J_R` of the capped
-comparison family. Let `e : M → F` be an injective `C¹` map into a normed space, such as the
-Whitney embedding, and fix a compact window `C ⊆ [0, ∞)` of parameters. The structures `J_R`,
-`R ∈ C`, are then uniformly tame with respect to `e`
-(`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison`). There is a threshold `δ > 0` with
-the following property. Let `uₖ` be `C³` maps of the plane chart
-`ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)`, with `Rₖ ∈ C`, integrable
-symplectic area density and area `∫ uₖ^* σ ≤ A`. Then there are a subsequence `φ`,
-a limit `R₀ ∈ C` of the parameters `R_{φ n}`, a finite set `Z` with
-`#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` and a map `v`, continuous off `Z`, such that along `φ` every disc
-about a point of `Z` eventually carries Floer energy at least `δ`, the energy densities are
-eventually bounded near every point off `Z`, and the solutions converge to `v` off `Z`, locally
-uniformly after applying `e` and pointwise in `M`. The poles `0` and `1` are treated like any other
-point; the pole `∞` is not a point of the plane chart. -/
+/-- *Solutions of the capped comparison family in a closed manifold converge off finitely many
+bubbling points on the whole plane chart.* Let {lean}`σ` be a two-form on a closed manifold
+{lean}`M` compatible with a smooth almost complex structure {lean}`J₀`, let the end structures
+$`J(q, t)` be tamed by {lean}`σ`, of period one in $`t` and jointly $`C^2` on
+$`\mathbb{R} \times M`, and let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`. Take
+the data $`K_R` and the structures $`J_R` of the capped comparison family. Let $`e : M \to F` be an
+injective $`C^1` map into a normed space, such as the Whitney embedding, and fix a compact window
+$`C \subseteq [0, \infty)` of parameters. The structures $`J_R`, $`R \in C`, are then uniformly tame
+with respect to {lean}`e` ({name}`exists_pos_forall_mul_norm_mvfderiv_sq_le_cappedComparison`).
+There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps of the
+plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M`
+solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)`, with
+$`R_k \in C`, integrable symplectic area density and area $`\int u_k^* \sigma \le A`. Then there are
+a subsequence $`\varphi`, a limit $`R_0 \in C` of the parameters $`R_{\varphi n}`, a finite set $`Z`
+with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_\infty)` and a map $`v`, continuous off $`Z`, such
+that along $`\varphi` every disc about a point of $`Z` eventually carries Floer energy at least
+$`\delta`, the energy densities are eventually bounded near every point off $`Z`, and the solutions
+converge to $`v` off $`Z`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`.
+The poles $`0` and $`1` are treated like any other point; the pole $`\infty` is not a point of the
+plane chart. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedComparison_univ
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

@@ -11,69 +11,77 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section
 import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p.Convergence
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniformly bounded right inverses on `W^{1,p}` at the recentred output end
+# Uniformly bounded right inverses on $`W^{1,p}` at the recentred output end
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on `S = ℂ ∖ {0, 1}`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`, and its one-dimensional moduli spaces break off Floer cylinders at the
-output end recentred at `c`, in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)`. Let `u` solve the Floer equation
-there and converge along the recentred output end to an orbit `x`, and let `v` be a Floer cylinder
-breaking off there. Gluing the broken configuration starts from the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end
-(`TauCeti.Floer.preglueAffineEnd`). The Newton iteration that corrects `w_R` to a solution works on
-`W^{1,p}`, `p > 2`, and takes as its hypothesis a right inverse of the linearized operator
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not depend on `R` (in the
-namespace `TauCeti.SymplecticForm`,
-`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`).
+$`K_c = ` {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, on
+$`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and its one-dimensional moduli spaces break off
+Floer cylinders at the output end recentred at $`c`, in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`. Let $`u` solve the Floer equation there and
+converge along the recentred output end to an orbit $`x`, and let $`v` be a Floer cylinder breaking
+off there. Gluing the broken configuration starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end ({name}`TauCeti.Floer.preglueAffineEnd`). The Newton iteration that corrects $`w_R` to a
+solution works on $`W^{1,p}`, $`p > 2`, and takes as its hypothesis a right inverse of the
+linearized operator $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the cylindrical metric
+({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not depend on $`R` (in
+the namespace {name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`).
 
-This file proves that if the realizations `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then so does `D_{w_R}` for every large
-`R`, with a bound independent of `R`, for `2 ≤ p < ∞`
-(`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`, in the
-namespace `TauCeti.SymplecticForm`). It is the `W^{1,p}` counterpart of the right inverses on
-`W^{1,2}` there,
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, and the
-counterpart at the recentred output end of the right inverses on `W^{1,p}` at a fixed end of the
-pair of pants, `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`, both in
-the same namespace.
+This file proves that if the realizations $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses, then so does $`D_{w_R}`
+for every large $`R`, with a bound independent of $`R`, for $`2 \le p < \infty`
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`,
+in the namespace {name}`TauCeti.SymplecticForm`). It is the $`W^{1,p}` counterpart of the right
+inverses on $`W^{1,2}` there,
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`,
+and the counterpart at the recentred output end of the right inverses on $`W^{1,p}` at a fixed end
+of the pair of pants,
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`,
+both in the same namespace.
 
-* **The far-end transfer on `W^{1,p}`.** On the part `s ≥ 0` of the recentred end the conformal
-  factor `r √ρ` of the cylindrical metric read in the chart is at least `π`
-  (`TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`), and below
-  it the end cutoff at the height `2` moved by `(c, 0)` vanishes to first order. So for `p ≥ 2` the
-  `W^{1,p}` jet coefficient of the transfer with that cutoff is at most the jet coefficient of the
-  `W^{1,2}` transfer (`TauCeti.Floer.norm_areaTransferCoeff_translate_endCutoff_le`), and the
-  `W^{1,p}` transfer along the recentred end is a far-end transfer
-  (`TauCeti.Floer.recenteredFarEndTransferW1p`), the counterpart of
-  `TauCeti.Floer.recenteredFarEndTransfer` on `W^{1,2}`.
-* **The conformal factor far out.** The cylindrical weight and its translate by `(c, 0)` have a
-  ratio tending to `1` at infinity
-  (`TauCeti.Floer.tendsto_sqrt_cylindricalWeight_div_sqrt_cylindricalWeight_add`), so along the
-  recentred end the conformal factor `r √ρ` tends to `2π √2`, its limit along the standard output
-  end (`TauCeti.Floer.tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`).
-* **The coefficient fields.** The coefficient field along `w_R` is glued from those of `D_u` and of
-  the rotated operator of `D_v`, compared through the jet coefficient of the `W^{1,2}` transfer
-  along the recentred chart (in the namespace `TauCeti.SymplecticForm`,
-  `exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued`).
-  The `W^{1,p}` jet coefficient is that one times `(r √ρ) ^ (2 / p - 1)`, so through it the fields
-  are glued from that of `D_u` and `(2π √2) ^ (2 / p - 1)` times the rotated field of `D_v`
-  (`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`,
-  `TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`),
-  and the linear gluing estimate on `W^{1,p}` at the recentred output end applies
-  (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_recenteredEndGluing_w1p`). That
-  estimate is the linear gluing estimate for an `Lᵖ` scale (in the namespace
-  `TauCeti.ConformalBandChart.IsLpScale`,
-  `exists_forall_ge_exists_rightInverse_jetOperator_endGluing`) for the area scale of the recentred
-  chart and the far-end transfer on `W^{1,p}`.
+* *The far-end transfer on $`W^{1,p}`.* On the part $`s \ge 0` of the recentred end the conformal
+  factor $`r \sqrt{\rho}` of the cylindrical metric read in the chart is at least $`\pi`
+  ({name}`TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`), and
+  below it the end cutoff at the height $`2` moved by $`(c, 0)` vanishes to first order. So for
+  $`p \ge 2` the $`W^{1,p}` jet coefficient of the transfer with that cutoff is at most the jet
+  coefficient of the $`W^{1,2}` transfer
+  ({forward}`TauCeti.Floer.norm_areaTransferCoeff_translate_endCutoff_le`), and the $`W^{1,p}`
+  transfer along the recentred end is a far-end transfer
+  ({forward}`TauCeti.Floer.recenteredFarEndTransferW1p`), the counterpart of
+  {name}`TauCeti.Floer.recenteredFarEndTransfer` on $`W^{1,2}`.
+* *The conformal factor far out.* The cylindrical weight and its translate by $`(c, 0)` have a ratio
+  tending to $`1` at infinity
+  ({name}`TauCeti.Floer.tendsto_sqrt_cylindricalWeight_div_sqrt_cylindricalWeight_add`), so along
+  the recentred end the conformal factor $`r \sqrt{\rho}` tends to $`2\pi \sqrt{2}`, its limit along
+  the standard output end
+  ({name}`TauCeti.Floer.tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`).
+* *The coefficient fields.* The coefficient field along $`w_R` is glued from those of $`D_u` and of
+  the rotated operator of $`D_v`, compared through the jet coefficient of the $`W^{1,2}` transfer
+  along the recentred chart (in the namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued`).
+  The $`W^{1,p}` jet coefficient is that one times $`(r \sqrt{\rho})^{2 / p - 1}`, so through it the
+  fields are glued from that of $`D_u` and $`(2\pi \sqrt{2})^{2 / p - 1}` times the rotated field of
+  $`D_v` ({name}`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`,
+  {name}`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`),
+  and the linear gluing estimate on $`W^{1,p}` at the recentred output end applies
+  ({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_recenteredEndGluing_w1p`).
+  That estimate is the linear gluing estimate for an $`L^p` scale (in the namespace
+  {name}`TauCeti.ConformalBandChart.IsLpScale`,
+  {name (full := TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing)}`exists_forall_ge_exists_rightInverse_jetOperator_endGluing`)
+  for the area scale of the recentred chart and the far-end transfer on $`W^{1,p}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants and the family
   behind the commutativity of the product.
 -/
@@ -90,14 +98,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace Floer
 
-/-! ### The far-end transfer on `W^{1,p}` along the recentred output end -/
+/-! ### The far-end transfer on $`W^{1,p}` along the recentred output end -/
 
 section FarEndTransferW1p
 
 variable {p : ℝ≥0∞} {c : ℝ}
 
-/-- Below the height `1` of the output end chart moved by `(c, 0)`, the jet coefficient of the
-transfer with the end cutoff at the height `2` moved by `(c, 0)` vanishes. -/
+/-- Below the height $`1` of the output end chart moved by $`(c, 0)`, the jet coefficient of the
+transfer with the end cutoff at the height $`2` moved by $`(c, 0)` vanishes. -/
 theorem transferCoeff_translate_endCutoff_of_le_one {ζ : ℝ × ℝ} (hζ : ζ.1 ≤ 1) :
     ((positiveEndBandChart inf).translate (c, 0)).transferCoeff (V := V) cylindricalWeight
       (fun z ↦ endCutoff inf 2 (z - (c, 0))) ζ = 0 := by
@@ -109,10 +117,10 @@ theorem transferCoeff_translate_endCutoff_of_le_one {ζ : ℝ × ℝ} (hζ : ζ.
   · rw [positiveEndBandChart_chart]
     exact fderiv_endCutoff_positiveEndChart_eq_zero inf (Or.inl (by linarith))
 
-/-- For `p ≥ 2` and `|c| ≤ 1`, the `W^{1,p}` jet coefficient of the transfer along the output end
-chart moved by `(c, 0)`, with the end cutoff at the height `2` moved by `(c, 0)`, is at most the
-jet coefficient of the transfer: where the cutoff does not vanish, the conformal factor of the
-cylindrical metric read in the chart is at least `π`. -/
+/-- For $`p \ge 2` and $`|c| \le 1`, the $`W^{1,p}` jet coefficient of the transfer along the output
+end chart moved by $`(c, 0)`, with the end cutoff at the height $`2` moved by $`(c, 0)`, is at most
+the jet coefficient of the transfer: where the cutoff does not vanish, the conformal factor of the
+cylindrical metric read in the chart is at least $`\pi`. -/
 theorem norm_areaTransferCoeff_translate_endCutoff_le (hc : |c| ≤ 1) (hp : 2 ≤ p)
     (ζ : ℝ × ℝ) :
     ‖((positiveEndBandChart inf).translate (c, 0)).areaTransferCoeff (V := V) p
@@ -129,9 +137,9 @@ theorem norm_areaTransferCoeff_translate_endCutoff_le (hc : |c| ≤ 1) (hp : 2 �
   · rw [ConformalBandChart.areaTransferCoeff_def,
       transferCoeff_translate_endCutoff_of_le_one (by linarith), smul_zero]
 
-/-- For `p ≥ 2` and `0 ≤ c ≤ 1`, the `W^{1,p}` jet coefficient of the transfer along the output end
-chart moved by `(c, 0)`, with the end cutoff at the height `2` moved by `(c, 0)`, is essentially
-bounded. -/
+/-- For $`p \ge 2` and $`0 \le c \le 1`, the $`W^{1,p}` jet coefficient of the transfer along the
+output end chart moved by $`(c, 0)`, with the end cutoff at the height $`2` moved by $`(c, 0)`, is
+essentially bounded. -/
 theorem memLp_areaTransferCoeff_translate_endCutoff (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hp : 2 ≤ p) :
     MemLp (((positiveEndBandChart inf).translate (c, 0)).areaTransferCoeff (V := V) p
       cylindricalWeight fun z ↦ endCutoff inf 2 (z - (c, 0))) ∞ StripSobolev.stripMeasure := by
@@ -143,9 +151,9 @@ theorem memLp_areaTransferCoeff_translate_endCutoff (hc₀ : 0 ≤ c) (hc₁ : c
     (.of_forall fun ζ ↦ (norm_areaTransferCoeff_translate_endCutoff_le
       ((abs_of_nonneg hc₀).trans_le hc₁) hp ζ).trans (hτ ζ))
 
-/-- Beyond the height `3` of the output end chart moved by `(c, 0)`, the `W^{1,p}` jet coefficient
-of the transfer with the end cutoff at the height `2` moved by `(c, 0)` is that of the cutoff
-`1`. -/
+/-- Beyond the height $`3` of the output end chart moved by $`(c, 0)`, the $`W^{1,p}` jet
+coefficient of the transfer with the end cutoff at the height $`2` moved by $`(c, 0)` is that of the
+cutoff $`1`. -/
 theorem areaTransferCoeff_translate_endCutoff_of_three_le {ζ : ℝ × ℝ} (hζ : 3 ≤ ζ.1) :
     ((positiveEndBandChart inf).translate (c, 0)).areaTransferCoeff (V := V) p cylindricalWeight
         (fun z ↦ endCutoff inf 2 (z - (c, 0))) ζ =
@@ -156,12 +164,13 @@ theorem areaTransferCoeff_translate_endCutoff_of_three_le {ζ : ℝ × ℝ} (hζ
 
 variable [Fact (1 ≤ p)]
 
-/-- **The far-end transfer on `W^{1,p}` along the recentred output end.** For `0 ≤ c ≤ 1` and
-`2 ≤ p < ∞`, the `W^{1,p}` transfer `W^{1,p}(ℝ × S¹) → W^{1,p}_0(S)` for the cylindrical metric
-along the output end chart moved by `(c, 0)`, `ζ ↦ φ'_∞(ζ) + (c, 0)`, with the end cutoff of the
-output end at the height `2` moved by `(c, 0)`, which vanishes below the height `1` of the recentred
-end and is `1` beyond its height `3`. It is the counterpart on `W^{1,p}` of
-`TauCeti.Floer.recenteredFarEndTransfer`. -/
+/-- *The far-end transfer on $`W^{1,p}` along the recentred output end.* For $`0 \le c \le 1` and
+$`2 \le p < \infty`, the $`W^{1,p}` transfer $`W^{1,p}(\mathbb{R} \times S^1) \to W^{1,p}_0(S)` for
+the cylindrical metric along the output end chart moved by $`(c, 0)`,
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, with the end cutoff of the output end at the
+height $`2` moved by $`(c, 0)`, which vanishes below the height $`1` of the recentred end and is
+$`1` beyond its height $`3`. It is the counterpart on $`W^{1,p}` of
+{name}`TauCeti.Floer.recenteredFarEndTransfer`. -/
 noncomputable def recenteredFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hp : 2 ≤ p)
     (hpt : p ≠ ∞) :
     CylinderSobolev.W1p V p →L[ℝ]
@@ -172,9 +181,9 @@ noncomputable def recenteredFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1
     (fun _ hz hzc ↦ mem_thricePuncturedSphereReal_of_mem_tsupport_endCutoff_two_sub hc₀ hc₁ hz hzc)
     (memLp_areaTransferCoeff_translate_endCutoff hc₀ hc₁ hp)
 
-/-- As an `Lᵖ` jet, the far-end transfer on `W^{1,p}` along the recentred output end is the
-`W^{1,p}` transfer along the output end chart moved by `(c, 0)` with the end cutoff at the height
-`2` moved by `(c, 0)`. -/
+/-- As an $`L^p` jet, the far-end transfer on $`W^{1,p}` along the recentred output end is the
+$`W^{1,p}` transfer along the output end chart moved by $`(c, 0)` with the end cutoff at the height
+$`2` moved by $`(c, 0)`. -/
 @[simp]
 theorem coe_recenteredFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hp : 2 ≤ p) (hpt : p ≠ ∞)
     (x : CylinderSobolev.W1p V p) :
@@ -186,25 +195,28 @@ theorem coe_recenteredFarEndTransferW1p (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (hp 
 
 end FarEndTransferW1p
 
-/-! ### Gluing a cylinder operator into the recentred output end on `W^{1,p}` -/
+/-! ### Gluing a cylinder operator into the recentred output end on $`W^{1,p}` -/
 
-/-- **Gluing a cylinder operator into the recentred output end, on `W^{1,p}`.** Let `0 ≤ c ≤ 1`
-and `2 ≤ p < ∞`. Let `D` be a first-order operator on the pair of pants `S = ℂ ∖ {0, 1}`, realized
-from `W^{1,p}_0(S, V)` to `Lᵖ(S, W)` of the cylindrical metric through a coefficient field `M` on
-orthonormal jets, essentially bounded for the area measure, and let `D_N` be a first-order operator
-on the cylinder `ℝ × S¹`, realized from `W^{1,p}(ℝ × S¹, V)` to `Lᵖ` through an essentially bounded
-coefficient field `N`. Suppose that their ends match at the output end recentred at `c`: read along
-the chart `ζ ↦ φ'_∞(ζ) + (c, 0)` with the `W^{1,p}` jet coefficient of the transfer with the cutoff
-`1`, the coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to
-`G(t)` as `s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` have bounded linear right inverses
-`Q₁` and `Q₂`.
+/-- *Gluing a cylinder operator into the recentred output end, on $`W^{1,p}`.* Let $`0 \le c \le 1`
+and $`2 \le p < \infty`. Let $`D` be a first-order operator on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, realized from $`W^{1,p}_0(S, V)` to $`L^p(S, W)` of the
+cylindrical metric through a coefficient field {lean}`M` on orthonormal jets, essentially bounded
+for the area measure, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1`, realized from $`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p` through an
+essentially bounded coefficient field {lean}`N`. Suppose that their ends match at the output end
+recentred at {lean}`c`: read along the chart $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` with
+the $`W^{1,p}` jet coefficient of the transfer with the cutoff $`1`, the coefficient field of $`D`
+converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`,
+uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on `S` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` on the recentred end is below `R`, and, read along the recentred chart, is
-within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded linear
-right inverse `Lᵖ(S, W) → W^{1,p}_0(S, V)` of norm at most `C`. This is the counterpart at the
-recentred output end of `exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on $`S` whose coefficient field $`M'` is bounded by
+{lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` on the recentred end is below
+$`R`, and, read along the recentred chart, is within $`\delta` of the translate $`N(s - 2R, t)`
+where $`s \ge R`, almost everywhere, has a bounded linear right inverse
+$`L^p(S, W) \to W^{1,p}_0(S, V)` of norm at most $`C`. This is the counterpart at the recentred
+output end of {name}`exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_recenteredEndGluing_w1p
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W] {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞)
@@ -265,17 +277,18 @@ open Floer ContinuousLinearMap
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along the pair of pants pre-glued at a recentred
-output end.** Let `2 ≤ p < ∞`. Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, with the
-linearized operators `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` having bounded right inverses instead of their `W^{1,2}`
-realizations, there is a constant `C₁` such that for every large gluing parameter `R` the
-linearized operator `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end has a right inverse of
-norm at most `C₁`. For `p > 2` these are the right inverses that the Newton iteration of gluing at
-the output end of the input-exchange family takes as its hypothesis
-(`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`). -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along the pair of pants pre-glued at a recentred
+output end.* Let $`2 \le p < \infty`. Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, with
+the linearized operators $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the cylindrical metric and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` having bounded right inverses instead of their
+$`W^{1,2}` realizations, there is a constant $`C_1` such that for every large gluing parameter $`R`
+the linearized operator $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end has a right inverse of norm at most $`C_1`. For $`p > 2` these are the right inverses that the
+Newton iteration of gluing at the output end of the input-exchange family takes as its hypothesis
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`).
+-/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

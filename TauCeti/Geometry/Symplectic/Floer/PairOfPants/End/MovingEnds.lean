@@ -13,80 +13,89 @@ import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Closed
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Regularity
 import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic orbits at the ends of spheres with moving input ends
 
-A sphere with moving input ends has input ends with centres `c` and nonzero scales `a`, read
-through their end lifts `z ↦ c + a φ₀(z)`, and an output end at `∞`, read through `φ_∞`. This file
-proves that a finite-energy Floer solution defined along one of these ends, in a closed manifold
-`M`, breaks off a `1`-periodic orbit there, such as the limit of a compactness argument for a
-family of such spheres once it is known to be a `C¹` solution of finite energy off its bubbling
-points and the centres.
+A sphere with moving input ends has input ends with centres $`c` and nonzero scales $`a`, read
+through their end lifts $`z \mapsto c + a \varphi_0(z)`, and an output end at $`\infty`, read
+through $`\varphi_{\infty}`. This file proves that a finite-energy Floer solution defined along one
+of these ends, in a closed manifold $`M`, breaks off a $`1`-periodic orbit there, such as the limit
+of a compactness argument for a family of such spheres once it is known to be a $`C^1` solution of
+finite energy off its bubbling points and the centres.
 
-Let `v` be a `C¹` solution of the Floer equation on an open set `U` containing the part `s > T` of
-an end, of finite energy on `U`, for data cylindrical beyond `T₀` on that end and structures
-uniformly tame with respect to an injective immersion `e : M → F` on compact subsets of `U`. Read
-through its affine map `A(w) = c + a w` (`A = id` on the output end), `v` is a finite-energy
-solution on the end of `0`, respectively `∞`, of the pair of pants
-(`TauCeti.Floer.mapsTo_and_mdifferentiableAt_and_contMDiffOn_comp_realChart_add_mul`,
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul`,
-`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_add_mul`), and the end
-theorem there (`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold`) gives a `1`-periodic orbit `y` of
-the end Hamiltonian and `σ_n → ∞` along which the end loops of `v` converge to `y`, pointwise in
-`M` and uniformly after applying `e`. The structures are uniformly tame on the whole end because
-they are those of one compact circle of the end, by periodicity in `t`.
+Let $`v` be a $`C^1` solution of the Floer equation on an open set $`U` containing the part $`s > T`
+of an end, of finite energy on $`U`, for data cylindrical beyond $`T_0` on that end and structures
+uniformly tame with respect to an injective immersion $`e : M \to F` on compact subsets of $`U`.
+Read through its affine map $`A(w) = c + a w` ($`A = \operatorname{id}` on the output end), $`v` is
+a finite-energy solution on the end of $`0`, respectively $`\infty`, of the pair of pants
+({name}`TauCeti.Floer.mapsTo_and_mdifferentiableAt_and_contMDiffOn_comp_realChart_add_mul`,
+{name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul`,
+{name}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_add_mul`), and the end
+theorem there
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold`) gives a $`1`-periodic orbit
+$`y` of the end Hamiltonian and $`\sigma_n \to \infty` along which the end loops of $`v` converge to
+$`y`, pointwise in $`M` and uniformly after applying $`e`. The structures are uniformly tame on the
+whole end because they are those of one compact circle of the end, by periodicity in $`t`.
 
-If moreover the end Hamiltonian is `C⁴` with nondegenerate `1`-periodic orbits and the end
-structures are `C³` in the charts of `M`, the end loops of `v` converge to a single orbit along the
-whole end, with no bound on the derivative of `v` assumed. Read through `A` and the positive end
-chart, `v` is a `C¹` finite-energy Floer half-cylinder with cylindrical data; elliptic regularity
-(`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`) makes it `C³`, and a
-`C³` finite-energy half-cylinder with cylindrical data converges to an isolated orbit
-(`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated`); the
-orbits of the positive end Hamiltonian are isolated because those of the end Hamiltonian are
-nondegenerate. This applies to the limits of compactness arguments, which are only known to be `C¹`
-off their bubbling points. The same convergence along the input and output ends of a sphere with
-moving input ends is in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds.Closed`.
+If moreover the end Hamiltonian is $`C^4` with nondegenerate $`1`-periodic orbits and the end
+structures are $`C^3` in the charts of $`M`, the end loops of $`v` converge to a single orbit along
+the whole end, with no bound on the derivative of $`v` assumed. Read through $`A` and the positive
+end chart, $`v` is a $`C^1` finite-energy Floer half-cylinder with cylindrical data; elliptic
+regularity ({name}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`) makes
+it $`C^3`, and a $`C^3` finite-energy half-cylinder with cylindrical data converges to an isolated
+orbit
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated`);
+the orbits of the positive end Hamiltonian are isolated because those of the end Hamiltonian are
+nondegenerate. This applies to the limits of compactness arguments, which are only known to be
+$`C^1` off their bubbling points. The same convergence along the input and output ends of a sphere
+with moving input ends is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds.Closed`.
 
-**Floer half-cylinders along an end.** Read through `A` and the positive end chart `φ'_q`, a `Cⁿ`
-solution `u` on `U` of energy at most `E` is, beyond `T`, a `Cⁿ` Floer half-cylinder of period one
-in `t` for the end Hamiltonian `H'_q(t) dt` and the end structures, with energy at most `E` over
-every half-strip `[b, ∞) × [0, 1)`, `b > T`. This is the form in which the Floer cylinders that
-break off along the ends of a sequence of solutions are found
-(`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`), as for the associativity family in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`.
+*Floer half-cylinders along an end.* Read through $`A` and the positive end chart $`\varphi'_q`, a
+$`C^n` solution $`u` on $`U` of energy at most $`E` is, beyond $`T`, a $`C^n` Floer half-cylinder of
+period one in $`t` for the end Hamiltonian $`H'_q(t) dt` and the end structures, with energy at most
+$`E` over every half-strip $`[b, \infty) \times [0, 1)`, $`b > T`. This is the form in which the
+Floer cylinders that break off along the ends of a sequence of solutions are found
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`), as for the
+associativity family in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart`: a finite-energy
-  solution defined along the end of a puncture `q` read through an affine map `A(w) = c + a w`,
-  `a ≠ 0`, in a closed manifold breaks off a `1`-periodic orbit there. Both theorems below are
-  instances of it, and so is the output end recentred at `c` (`a = 1`, `q = ∞`).
-* `exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer` and
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer`: a finite-energy solution
-  defined along an input end, respectively the output end, of a sphere with moving input ends in a
-  closed manifold breaks off a `1`-periodic orbit there.
-* `exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`: under `C⁴`
-  and `C³` regularity of the end data and nondegeneracy of the orbits, the end loops of a solution
-  along an end read through an affine map converge along the whole end to a single `1`-periodic
-  orbit.
-* `contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart`: an
-  end of a solution read through an affine map and the positive end chart solves the Floer equation
-  of the end Hamiltonian, with no energy hypothesis.
-* `contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart`: an end of a
-  solution, read through an affine map and the positive end chart, solves the Floer equation of
-  the cylindrical end data, with energy at most that of the solution.
-* `contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`: an end of a
-  solution of finite energy, read through an affine map and the positive end chart, is a Floer
-  half-cylinder with cylindrical data and energy at most that of the solution.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart`:
+  a finite-energy solution defined along the end of a puncture $`q` read through an affine map
+  $`A(w) = c + a w`, $`a \ne 0`, in a closed manifold breaks off a $`1`-periodic orbit there. Both
+  theorems below are instances of it, and so is the output end recentred at $`c` ($`a = 1`,
+  $`q = \infty`).
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer`:
+  a finite-energy solution defined along an input end, respectively the output end, of a sphere with
+  moving input ends in a closed manifold breaks off a $`1`-periodic orbit there.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`:
+  under $`C^4` and $`C^3` regularity of the end data and nondegeneracy of the orbits, the end loops
+  of a solution along an end read through an affine map converge along the whole end to a single
+  $`1`-periodic orbit.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart`:
+  an end of a solution read through an affine map and the positive end chart solves the Floer
+  equation of the end Hamiltonian, with no energy hypothesis.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart`:
+  an end of a solution, read through an affine map and the positive end chart, solves the Floer
+  equation of the cylindrical end data, with energy at most that of the solution.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`:
+  an end of a solution of finite energy, read through an affine map and the positive end chart, is a
+  Floer half-cylinder with cylindrical data and energy at most that of the solution.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at the ends.
 -/
 
@@ -106,12 +115,12 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
-/-- The data of an end read through an affine map `A(w) = c + a w`, `a ≠ 0`, under the hypotheses of
-`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart`. The end structures
-`J_q(t, x)` are uniformly tame with respect to `e` for every `t`, being the structures on one
-compact circle of the end, by periodicity in `t`. On the part `s > T` of the end of `q`, the
-reading `v ∘ A` is `C¹` and solves the Floer equation for the datum read through `A`, with finite
-energy. -/
+/-- The data of an end read through an affine map $`A(w) = c + a w`, $`a \ne 0`, under the
+hypotheses of {forward}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart`.
+The end structures $`J_q(t, x)` are uniformly tame with respect to {lean}`e` for every $`t`, being
+the structures on one compact circle of the end, by periodicity in $`t`. On the part $`s > T` of the
+end of {lean}`q`, the reading $`v \circ A` is $`C^1` and solves the Floer equation for the datum
+read through $`A`, with finite energy. -/
 private theorem endData_realChart_add_mul (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0) {T : ℝ}
     (hKH : ∀ w x, T ≤ q.endSign * (q.endCoord w).re →
@@ -175,13 +184,15 @@ private theorem endData_realChart_add_mul (hω : ω.IsNondegenerate) {K : ℂ �
       (isOpen_endRegion q T).measurableSet hd]
     exact ne_top_of_le_ne_top hE (lintegral_mono_set hmaps.image_subset)
 
-/-- **An end read through an affine map breaks off an orbit.** Let `A(w) = c + a w`, `a ≠ 0`, let
-the datum `w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T` on the end of `q`, and let `A` send the
-part `s > T` of the positive end chart of `q` into an open set `U`. Let `v` be a `C¹` solution of
-the Floer equation for `K` and `J` on `U`, of finite energy there, with `J` uniformly tame with
-respect to `e` on compact subsets of `U`, and on the end read through `A` let `J` be a structure
-`J_q(t, x)` beyond `T`. Then there are a `1`-periodic orbit `y` of `H_q` and `σ_n → ∞` such that
-the loops `t ↦ v(A(φ_q(±σ_n, t)))` converge to `y`. -/
+/-- *An end read through an affine map breaks off an orbit.* Let $`A(w) = c + a w`, $`a \ne 0`, let
+the datum $`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T` on the end of
+{lean}`q`, and let $`A` send the part $`s > T` of the positive end chart of {lean}`q` into an open
+set {lean}`U`. Let {lean}`v` be a $`C^1` solution of the Floer equation for {lean}`K` and {lean}`J`
+on {lean}`U`, of finite energy there, with {lean}`J` uniformly tame with respect to {lean}`e` on
+compact subsets of {lean}`U`, and on the end read through $`A` let {lean}`J` be a structure
+$`J_q(t, x)` beyond {lean}`T`. Then there are a $`1`-periodic orbit $`y` of $`H_q` and
+$`\sigma_n \to \infty` such that the loops $`t \mapsto v(A(\varphi_q(\pm\sigma_n, t)))` converge to
+$`y`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0) {T : ℝ}
@@ -230,16 +241,18 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart
       hEU (a := T) fun ζ hζ ↦ positiveEndChart_mem_endRegion q hζ
   exact ⟨y, hy, σ, hσ, hconv, hpt⟩
 
-/-- **A finite-energy Floer solution breaks off an orbit along an input end of a sphere with moving
-input ends.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and let the datum `K` be
-`H(t) dt` beyond `T₀` on the input end with centre `c` and scale `a ≠ 0`, read through its end lift
-`z ↦ c + a φ₀(z)`, for a period-one `C¹` Hamiltonian `H`. Let `v` be a `C¹` solution of the Floer
-equation for `K` and the structures `J` on an open set `U` containing the part `s > T` of that end,
-of finite energy on `U`. Let `e : M → F` be an injective `C¹` immersion into a finite-dimensional
-normed space, such as the Whitney embedding, let `J` be uniformly tame with respect to `e` on every
-compact subset of `U`, and let `J` be a structure `J_in(t, x)` beyond `T₀` on the end. Then there
-are a `1`-periodic orbit `y` of `H` and `σ_n → ∞` such that the loops
-`t ↦ v(c + a φ₀(σ_n + i t))` converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer solution breaks off an orbit along an input end of a sphere with moving
+input ends.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, and let the
+datum {lean}`K` be $`H(t)\, dt` beyond {lean}`T₀` on the input end with centre {lean}`c` and scale
+$`a \ne 0`, read through its end lift $`z \mapsto c + a \varphi_0(z)`, for a period-one $`C^1`
+Hamiltonian $`H`. Let {lean}`v` be a $`C^1` solution of the Floer equation for {lean}`K` and the
+structures {lean}`J` on an open set {lean}`U` containing the part $`s > T` of that end, of finite
+energy on {lean}`U`. Let $`e : M \to F` be an injective $`C^1` immersion into a finite-dimensional
+normed space, such as the Whitney embedding, let {lean}`J` be uniformly tame with respect to
+{lean}`e` on every compact subset of {lean}`U`, and let {lean}`J` be a structure
+$`J_{\mathrm{in}}(t, x)` beyond {lean}`T₀` on the end. Then there are a $`1`-periodic orbit $`y` of
+$`H` and $`\sigma_n \to \infty` such that the loops $`t \mapsto v(c + a \varphi_0(\sigma_n + i t))`
+converge to $`y`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {c a : ℂ}
     (ha : a ≠ 0) {T₀ : ℝ} {Hin : ℝ → M → ℝ}
@@ -286,16 +299,18 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindri
   simp only [Puncture.endSign_zero, one_mul, realChart_add_mul_endChart_zero] at hconv hpt
   exact ⟨y, hy, σ, hσ, hconv, hpt⟩
 
-/-- **A finite-energy Floer solution breaks off an orbit along the output end of a sphere with
-moving input ends.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and let the datum
-`K` be `H(t) dt` beyond `T₀` on the output end, read through its end lift `φ_∞`, for a period-one
-`C¹` Hamiltonian `H`. Let `v` be a `C¹` solution of the Floer equation for `K` and the structures
-`J` on an open set `U` containing the part `s > T` of the output end, of finite energy on `U`. Let
-`e : M → F` be an injective `C¹` immersion into a finite-dimensional normed space, let `J` be
-uniformly tame with respect to `e` on every compact subset of `U`, and let `J` be a structure
-`J_out(t, x)` beyond `T₀` on the output end. Then there are a `1`-periodic orbit `y` of `H` and
-`σ_n → ∞` such that the loops `t ↦ v(φ_∞(-σ_n, t))` converge to `y`, pointwise in `M` and
-uniformly after applying `e`. -/
+/-- *A finite-energy Floer solution breaks off an orbit along the output end of a sphere with moving
+input ends.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, and let the
+datum {lean}`K` be $`H(t)\, dt` beyond {lean}`T₀` on the output end, read through its end lift
+$`\varphi_{\infty}`, for a period-one $`C^1` Hamiltonian $`H`. Let {lean}`v` be a $`C^1` solution of
+the Floer equation for {lean}`K` and the structures {lean}`J` on an open set {lean}`U` containing
+the part $`s > T` of the output end, of finite energy on {lean}`U`. Let $`e : M \to F` be an
+injective $`C^1` immersion into a finite-dimensional normed space, let {lean}`J` be uniformly tame
+with respect to {lean}`e` on every compact subset of {lean}`U`, and let {lean}`J` be a structure
+$`J_{\mathrm{out}}(t, x)` beyond {lean}`T₀` on the output end. Then there are a $`1`-periodic orbit
+$`y` of $`H` and $`\sigma_n \to \infty` such that the loops
+$`t \mapsto v(\varphi_{\infty}(-\sigma_n, t))` converge to $`y`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     {Hout : ℝ → M → ℝ}
@@ -344,14 +359,15 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer
 /-! ### Convergence along the whole end -/
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
-/-- **An end read through an affine map solves the Floer equation of the end.** Let
-`A(w) = c + a w`, `a ≠ 0`, let the datum `w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T` on the end
-of `q`, for a period-one Hamiltonian `H_q` differentiable in `x`, and let `A` send the part `s > T`
-of the positive end chart `φ'_q` of `q` into an open set `U`. Let `u` be a `Cⁿ` solution, `n ≥ 1`,
-of the Floer equation for `K` and `J` on `U`, and on the end read through `A` let `J` be a
-structure `J_q(t, x)` beyond `T`. Then `u ∘ A ∘ φ'_q` is `Cⁿ` on `s > T` and of period one in `t`,
-and solves there the Floer equation of the end Hamiltonian `H'_q(t) dt` and the structures
-`J_q(t)`. -/
+/-- *An end read through an affine map solves the Floer equation of the end.* Let $`A(w) = c + a w`,
+$`a \ne 0`, let the datum $`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T` on
+the end of {lean}`q`, for a period-one Hamiltonian $`H_q` differentiable in $`x`, and let $`A` send
+the part $`s > T` of the positive end chart $`\varphi'_q` of {lean}`q` into an open set {lean}`U`.
+Let {lean}`u` be a $`C^n` solution, $`n \ge 1`, of the Floer equation for {lean}`K` and {lean}`J` on
+{lean}`U`, and on the end read through $`A` let {lean}`J` be a structure $`J_q(t, x)` beyond
+{lean}`T`. Then $`u \circ A \circ \varphi'_q` is $`C^n` on $`s > T` and of period one in $`t`, and
+solves there the Floer equation of the end Hamiltonian $`H'_q(t) dt` and the structures $`J_q(t)`.
+-/
 theorem contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_positiveEndChart
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
     {T : ℝ}
@@ -398,14 +414,16 @@ theorem contMDiffOn_and_periodic_and_isComplexLinearMap_comp_realChart_add_mul_p
   rwa [hJz] at h
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
-/-- **An end read through an affine map solves the half-cylinder equation.** Let `A(w) = c + a w`,
-`a ≠ 0`, let the datum `w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T` on the end of `q`, for a
-period-one Hamiltonian `H_q` differentiable on `M` at every time, and let `A` send the part `s > T`
-of the positive end chart `φ'_q` of `q` into an open set `U`. Let `u` be a `Cⁿ` solution, `n ≥ 1`,
-of the Floer equation for `K` and `J` on `U`, and on the end read through `A` let `J` be a
-structure `J_q(t, x)` beyond `T`. Then `u ∘ A ∘ φ'_q` is `Cⁿ` on `s > T` and solves there the
-Floer equation for the end Hamiltonian `H'_q(t) dt` and the structures `J_q(t)`, and its energy
-over `(T, ∞) × [0, 1]` is at most the energy of `u` over `U`. No bound on that energy is assumed. -/
+/-- *An end read through an affine map solves the half-cylinder equation.* Let $`A(w) = c + a w`,
+$`a \ne 0`, let the datum $`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T` on
+the end of {lean}`q`, for a period-one Hamiltonian $`H_q` differentiable on {lean}`M` at every time,
+and let $`A` send the part $`s > T` of the positive end chart $`\varphi'_q` of {lean}`q` into an
+open set {lean}`U`. Let {lean}`u` be a $`C^n` solution, $`n \ge 1`, of the Floer equation for
+{lean}`K` and {lean}`J` on {lean}`U`, and on the end read through $`A` let {lean}`J` be a structure
+$`J_q(t, x)` beyond {lean}`T`. Then $`u \circ A \circ \varphi'_q` is $`C^n` on $`s > T` and solves
+there the Floer equation for the end Hamiltonian $`H'_q(t) dt` and the structures $`J_q(t)`, and its
+energy over $`(T, \infty) \times [0, 1]` is at most the energy of {lean}`u` over {lean}`U`. No bound
+on that energy is assumed. -/
 theorem contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
     {T : ℝ}
@@ -451,12 +469,14 @@ theorem contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndC
       (lintegral_mono_set hmaps.image_subset))
 
 omit [CompactSpace M] in
-/-- The end of `q` read through an affine map `A(w) = c + a w` and the positive end chart, under the
-hypotheses of `exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`.
-Beyond `T`, `u = v ∘ A ∘ φ'_q` is a `C³` Floer half-cylinder of period one in `t` for the end
-Hamiltonian `H'_q(t) dt` and the structures `J_q(t)`, of finite energy over `(T, ∞) × [0, 1]`, and
-the end structures are uniformly tame with respect to `e`. It is `C¹` by the regularity of `v`, and
-`C³` by elliptic regularity, since its data are `C³` in the charts of `M`. -/
+/-- The end of {lean}`q` read through an affine map $`A(w) = c + a w` and the positive end chart,
+under the hypotheses of
+{forward}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`. Beyond
+{lean}`T`, $`u = v \circ A \circ \varphi'_q` is a $`C^3` Floer half-cylinder of period one in $`t`
+for the end Hamiltonian $`H'_q(t) dt` and the structures $`J_q(t)`, of finite energy over
+$`(T, \infty) \times [0, 1]`, and the end structures are uniformly tame with respect to {lean}`e`.
+It is $`C^1` by the regularity of {lean}`v`, and $`C^3` by elliptic regularity, since its data are
+$`C^3` in the charts of {lean}`M`. -/
 private theorem halfCylinder_realChart_add_mul_positiveEndChart [I.Boundaryless]
     (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → M → ℝ} {q : Puncture}
     {c a : ℂ} (ha : a ≠ 0) {T : ℝ}
@@ -512,16 +532,18 @@ private theorem halfCylinder_realChart_add_mul_positiveEndChart [I.Boundaryless]
     fun _ _ t ↦ by simp only [comp_apply, positiveEndChart_add_one], fun z hz ↦ hufl z hz.1,
     ne_top_of_le_ne_top hE hlin⟩
 
-/-- **An end read through an affine map converges to a nondegenerate orbit along the whole end.**
-Let `ω` be a nondegenerate two-form on a closed boundaryless manifold `M`. Let `A(w) = c + a w`,
-`a ≠ 0`, let the datum `w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T` on the end of `q`, for a
-period-one `C⁴` Hamiltonian `H_q` all of whose `1`-periodic orbits are nondegenerate, and let `A`
-send the part `s > T` of the positive end chart of `q` into an open set `U`. Let `v` be a `C¹`
-solution of the Floer equation for `K` and `J` on `U`, of finite energy there, with `J` uniformly
-tame with respect to an injective `C¹` immersion `e : M → F` on compact subsets of `U`, and on the
-end read through `A` let `J` be a structure `J_q(t, x)` beyond `T`, `C³` in the charts of `M`. Then
-the loops `t ↦ v(A(φ_q(±s, t)))` converge, as `s → ∞`, to a single `1`-periodic orbit `y` of `H_q`,
-pointwise in `M` and uniformly after applying `e`. No bound on the derivative of `v` is assumed. -/
+/-- *An end read through an affine map converges to a nondegenerate orbit along the whole end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed boundaryless manifold {lean}`M`. Let
+$`A(w) = c + a w`, $`a \ne 0`, let the datum $`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt`
+beyond {lean}`T` on the end of {lean}`q`, for a period-one $`C^4` Hamiltonian $`H_q` all of whose
+$`1`-periodic orbits are nondegenerate, and let $`A` send the part $`s > T` of the positive end
+chart of {lean}`q` into an open set {lean}`U`. Let {lean}`v` be a $`C^1` solution of the Floer
+equation for {lean}`K` and {lean}`J` on {lean}`U`, of finite energy there, with {lean}`J` uniformly
+tame with respect to an injective $`C^1` immersion $`e : M \to F` on compact subsets of {lean}`U`,
+and on the end read through $`A` let {lean}`J` be a structure $`J_q(t, x)` beyond {lean}`T`, $`C^3`
+in the charts of {lean}`M`. Then the loops $`t \mapsto v(A(\varphi_q(\pm s, t)))` converge, as
+$`s \to \infty`, to a single $`1`-periodic orbit $`y` of $`H_q`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. No bound on the derivative of {lean}`v` is assumed. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop
     [I.Boundaryless] [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0) {T : ℝ}
@@ -580,15 +602,16 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart
 /-! ### Floer half-cylinders along an end -/
 
 omit [CompactSpace M] in
-/-- **An end read through an affine map is a Floer half-cylinder.** Let `A(w) = c + a w`, `a ≠ 0`,
-let the datum `w ↦ K(A w) ∘ (a ·)` be `H_q(t) dt` beyond `T` on the end of `q`, for a period-one
-`C²` Hamiltonian `H_q`, and let `A` send the part `s > T` of the positive end chart `φ'_q` of `q`
-into an open set `U`. Let `u` be a `Cⁿ` solution, `n ≥ 1`, of the Floer equation for `K` and `J` on
-`U`, of energy at most `E ≥ 0` there, and on the end read through `A` let `J` be a structure
-`J_q(t, x)` beyond `T`, tamed by `ω`. Then `u ∘ A ∘ φ'_q` is `Cⁿ` on `s > T` and of period one in
-`t`, and for every `b > T` it solves the Floer equation for the end Hamiltonian `H'_q(t) dt` and the
-structures `J_q(t)` on `s ≥ b`, with integrable energy density over the half-strip
-`[b, ∞) × [0, 1)` and energy at most `E` there. -/
+/-- *An end read through an affine map is a Floer half-cylinder.* Let $`A(w) = c + a w`, $`a \ne 0`,
+let the datum $`w \mapsto K(A w) \circ (a \cdot)` be $`H_q(t) dt` beyond {lean}`T` on the end of
+{lean}`q`, for a period-one $`C^2` Hamiltonian $`H_q`, and let $`A` send the part $`s > T` of the
+positive end chart $`\varphi'_q` of {lean}`q` into an open set {lean}`U`. Let {lean}`u` be a $`C^n`
+solution, $`n \ge 1`, of the Floer equation for {lean}`K` and {lean}`J` on {lean}`U`, of energy at
+most $`E \ge 0` there, and on the end read through $`A` let {lean}`J` be a structure $`J_q(t, x)`
+beyond {lean}`T`, tamed by {lean}`ω`. Then $`u \circ A \circ \varphi'_q` is $`C^n` on $`s > T` and
+of period one in $`t`, and for every $`b > T` it solves the Floer equation for the end Hamiltonian
+$`H'_q(t) dt` and the structures $`J_q(t)` on $`s \ge b`, with integrable energy density over the
+half-strip $`[b, \infty) \times [0, 1)` and energy at most {lean}`E` there. -/
 theorem contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart
     (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → M → ℝ} {q : Puncture}
     {c a : ℂ} (ha : a ≠ 0) {T : ℝ}

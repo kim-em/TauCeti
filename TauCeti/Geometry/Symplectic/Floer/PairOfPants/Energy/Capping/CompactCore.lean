@@ -7,57 +7,65 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the core-perturbed capping families at cap classes
 
-The capping families plumb the negative plane with Hamiltonian `H_q` into the input end `q ≠ ∞` of
-the pair of pants `S = ℂ ∖ {0, 1}` with Hamiltonians `H`, along a neck of length `L`, giving the
-datum `K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L`. Making their moduli
-spaces regular calls for perturbing `K_L` on the core of `S` by Hamiltonian one-forms
-`δ = δ_s ds + δ_t dt`, and their counts are indexed by cap classes of the asymptotic orbits. This
-file writes the energy identity, the energy cutoff and the action bound of the perturbed data
-`K_L + δ` at cap classes `κ₀`, `κ₁`, `κ` of the loops `γ₀`, `γ₁`, `γ` of a map `u` along the
-ends `0`, `1` and `∞`, as `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Capping.CapClass`
-does for `K_L` itself.
+The capping families plumb the negative plane with Hamiltonian $`H_q` into the input end
+$`q \ne \infty` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H`,
+along a neck of length $`L`, giving the datum $`K_L`, given by
+{name}`TauCeti.Floer.plumbedPerturbation` applied to {name}`Pi.single` $`(\infty, H_q)`, $`H`, $`q`
+and $`L`. Making their moduli spaces regular calls for perturbing $`K_L` on the core of $`S` by
+Hamiltonian one-forms $`\delta = \delta_s ds + \delta_t dt`, and their counts are indexed by cap
+classes of the asymptotic orbits. This file writes the energy identity, the energy cutoff and the
+action bound of the perturbed data $`K_L + \delta` at cap classes $`\kappa_0`, $`\kappa_1`,
+$`\kappa` of the loops $`\gamma_0`, $`\gamma_1`, $`\gamma` of a map $`u` along the ends $`0`, $`1`
+and $`\infty`, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Capping.CapClass` does for
+$`K_L` itself.
 
-Let `δ` vanish off a compact set `D` contained in an open set `U` on which the signed longitudinal
-coordinate of every end is at most `1`. Then `K_L + δ` is still `(update H q 0)_r(t) dt` beyond the
-height `L` of each end and smooth on `S × M`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.CompactCore`), so on a compact manifold
-with a closed nondegenerate two-form, for maps whose loops along the three ends converge in `C¹`
-through charts:
+Let $`\delta` vanish off a compact set $`D` contained in an open set $`U` on which the signed
+longitudinal coordinate of every end is at most $`1`. Then $`K_L + \delta` is still
+$`(\operatorname{update}(H, q, 0))_r(t)\, dt` beyond the height $`L` of each end and smooth on
+$`S \times M` ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.CompactCore`), so on a
+compact manifold with a closed nondegenerate two-form, for maps whose loops along the three ends
+converge in $`C^1` through charts:
 
-* **The energy identity.** `E(u) = A₀(γ₀, κ₀) + A₁(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) -
-  ∫_S R_{K_L + δ}(u)`, where `A_r` is the capped action `TauCeti.Floer.SphericalCapClass.action`
-  for the Hamiltonian `update H q 0 r`
-  (`integral_floerEnergyDensity_plumbedPerturbation_single_inf_add_eq_action_add_action_sub_action`,
-  in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
+* *The energy identity.*
+  $`E(u) = A_0(\gamma_0, \kappa_0) + A_1(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_v} \kappa) - \int_S R_{K_L + \delta}(u)`,
+  where $`A_r` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action` for the
+  Hamiltonian $`\operatorname{update}(H, q, 0, r)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_single_inf_add_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_add_eq_action_add_action_sub_action`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
-For a Floer solution `u` of `K_L + δ` with almost complex structures tamed by the form, with
-`|H_r| ≤ B_r` and `∫ |R_δ(u)| ≤ C`:
+For a Floer solution $`u` of $`K_L + \delta` with almost complex structures tamed by the form, with
+$`|H_r| \le B_r` and $`\int |R_{\delta}(u)| \le C`:
 
-* **The energy cutoff.** The energy of `u` over every region `Ω ⊆ S` is at most
-  `A₀(γ₀, κ₀) + A₁(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + B_q + B₀ + B₁ + B_∞ + C`
-  (`setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_single_inf_add`).
-* **The action bound.** `-(B_q + B₀ + B₁ + B_∞ + C) ≤ A₀(γ₀, κ₀) + A₁(γ₁, κ₁) - A_{H_∞}(γ, κ) +
-  a((κ₀ ⊔_u κ₁) -ᵥ κ)`
-  (`neg_add_sum_add_le_action_add_action_sub_action_of_plumbedPerturbation_single_inf_add`).
+* *The energy cutoff.* The energy of $`u` over every region $`\Omega \subseteq S` is at most
+  $`A_0(\gamma_0, \kappa_0) + A_1(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_v} \kappa) + B_q + B_0 + B_1 + B_{\infty} + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_single_inf_add)}`setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_single_inf_add`).
+* *The action bound.*
+  $`-(B_q + B_0 + B_1 + B_{\infty} + C) \le A_0(\gamma_0, \kappa_0) + A_1(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_v} \kappa)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_add_sum_add_le_action_add_action_sub_action_of_plumbedPerturbation_single_inf_add)}`neg_add_sum_add_le_action_add_action_sub_action_of_plumbedPerturbation_single_inf_add`).
 
-The constant `B_q + B₀ + B₁ + B_∞` does not depend on the neck length `L > 4`. For a jointly `C¹`
-family of perturbations `δ_p` with a common compact support, over a compact set of parameters, one
-constant `C ≥ 0` bounds `∫ |R_{δ_p}(u)|` for every parameter and every map into the compact target
-(`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`, in the namespace
-`TauCeti.SmoothTwoForm`), so both bounds hold uniformly over the family of perturbations and over
-the neck lengths: they are the support and compactness bounds that the counts of the perturbed
-capping families need.
+The constant $`B_q + B_0 + B_1 + B_{\infty}` does not depend on the neck length $`L > 4`. For a
+jointly $`C^1` family of perturbations $`\delta_p` with a common compact support, over a compact set
+of parameters, one constant $`C \ge 0` bounds $`\int |R_{\delta_p}(u)|` for every parameter and
+every map into the compact target
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), so both bounds hold uniformly over the family of
+perturbations and over the neck lengths: they are the support and compactness bounds that the counts
+of the perturbed capping families need.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product and the classes of capped orbits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -89,11 +97,12 @@ variable {E G V V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [T
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
 omit [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- The core-perturbed capping datum `K_L + δ`, as a one-form on `ℂ` with components `K_s + δ_s`
-and `K_t + δ_t`, satisfies the hypotheses of the cap-class energy theorems for data cylindrical
-beyond the height `L` on the ends: it is `C¹` on `S × M` and `(update H q 0)_r(t) dt` beyond the
-height `L` on each end `r`, the end Hamiltonians `update H q 0` are periodic and continuous, and
-the curvature of `K_L + δ` along `u` is integrable over `S`. -/
+/-- The core-perturbed capping datum $`K_L + \delta`, as a one-form on $`\mathbb{C}` with components
+$`K_s + \delta_s` and $`K_t + \delta_t`, satisfies the hypotheses of the cap-class energy theorems
+for data cylindrical beyond the height {lean}`L` on the ends: it is $`C^1` on $`S \times M` and
+$`(\operatorname{update}(H, q, 0))_r(t)\, dt` beyond the height {lean}`L` on each end $`r`, the end
+Hamiltonians {lean}`update H q 0` are periodic and continuous, and the curvature of $`K_L + \delta`
+along {lean}`u` is integrable over $`S`. -/
 private theorem plumbedPerturbation_single_inf_add_aux (hω : ω.IsNondegenerate) (hq : q ≠ inf)
     (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) (hL : 4 < L)
@@ -144,17 +153,18 @@ private theorem plumbedPerturbation_single_inf_add_aux (hω : ω.IsNondegenerate
     exact hω.integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf_add hq hH hHs hL hδs
       hδt hD hU hDU hcore hs ht hu
 
-/-- **The energy identity of a core-perturbed capping datum at cap classes.** Plumb the negative
-plane with Hamiltonian `H_q` into the input end `q ≠ ∞` of the pair of pants with period-one `C¹`
-Hamiltonians `H`, on a compact manifold with a closed nondegenerate two-form `ω`, along a neck of
-length `L > 4`, and add a `C¹` perturbation `δ` whose components vanish off a compact set `D`
-contained in an open set `U` on which the signed longitudinal coordinate of every end is at most
-`1`. Let `u` be a smooth map of `S` whose energy density for `K_L + δ` and symplectic area density
-are integrable over `S`, and whose loops along the ends `0`, `1` and `∞` converge, in `C¹` through
-charts, to loops `γ₀`, `γ₁` and `γ`. Then for cap classes `κ₀`, `κ₁`, `κ` of these loops the
-energy of `u` is the capped actions of the inputs, for the end Hamiltonians `update H q 0`, minus
-that of the output, plus the area of the class of `u` relative to the three cap classes, minus the
-integrated curvature of `K_L + δ`. -/
+/-- *The energy identity of a core-perturbed capping datum at cap classes.* Plumb the negative plane
+with Hamiltonian $`H_q` into the input end $`q \ne \infty` of the pair of pants with period-one
+$`C^1` Hamiltonians {lean}`H`, on a compact manifold with a closed nondegenerate two-form {lean}`ω`,
+along a neck of length $`L > 4`, and add a $`C^1` perturbation $`\delta` whose components vanish off
+a compact set {lean}`D` contained in an open set {lean}`U` on which the signed longitudinal
+coordinate of every end is at most $`1`. Let {lean}`u` be a smooth map of $`S` whose energy density
+for $`K_L + \delta` and symplectic area density are integrable over $`S`, and whose loops along the
+ends $`0`, $`1` and $`\infty` converge, in $`C^1` through charts, to loops {lean}`γ₀`, {lean}`γ₁`
+and {lean}`γ`. Then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these loops the energy of
+{lean}`u` is the capped actions of the inputs, for the end Hamiltonians {lean}`update H q 0`, minus
+that of the output, plus the area of the class of {lean}`u` relative to the three cap classes, minus
+the integrated curvature of $`K_L + \delta`. -/
 theorem
     integral_floerEnergyDensity_plumbedPerturbation_single_inf_add_eq_action_add_action_sub_action
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
@@ -238,16 +248,16 @@ theorem
     ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ
   rwa [update_of_ne hq.symm] at e
 
-/-- **The energy cutoff of a core-perturbed capping datum at cap classes.** Under the hypotheses
-of
-`integral_floerEnergyDensity_plumbedPerturbation_single_inf_add_eq_action_add_action_sub_action`,
-without integrability of the energy density, let `u` solve the Floer equation
-`(du - X_{K_L + δ})^{0,1} = 0` on `S` for almost complex structures `J z` on the tangent spaces
-`T_{u(z)} M` tamed by `ω`, let `|H_r| ≤ B_r`, and let the integral of `|R_δ(u)|` be at most
-`C ≥ 0`. Then the energy of `u` over every region `Ω ⊆ S` is at most the capped actions of the
-inputs, for the end Hamiltonians `update H q 0`, minus that of the output, plus the area of the
-class of `u` relative to the three cap classes, plus `B_q + B₀ + B₁ + B_∞ + C`, whatever the neck
-length `L > 4`. -/
+/-- *The energy cutoff of a core-perturbed capping datum at cap classes.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_add_eq_action_add_action_sub_action`,
+without integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_{K_L + \delta})^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the tangent
+spaces $`T_{u(z)} M` tamed by {lean}`ω`, let $`|H_r| \le B_r`, and let the integral of
+$`|R_{\delta}(u)|` be at most $`C \ge 0`. Then the energy of {lean}`u` over every region
+$`\Omega \subseteq S` is at most the capped actions of the inputs, for the end Hamiltonians
+{lean}`update H q 0`, minus that of the output, plus the area of the class of {lean}`u` relative to
+the three cap classes, plus $`B_q + B_0 + B_1 + B_{\infty} + C`, whatever the neck length $`L > 4`.
+-/
 theorem setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_single_inf_add
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
@@ -335,13 +345,13 @@ theorem setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_s
     ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ hRC hJ hfloer hΩ
   rwa [update_of_ne hq.symm] at e
 
-/-- **The action bound of a core-perturbed capping datum at cap classes.** Under the hypotheses of
-`setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_single_inf_add`, the capped
-actions of the inputs, for the end Hamiltonians `update H q 0`, minus that of the output, plus the
-area of the class of `u` relative to the three cap classes, is at least
-`-(B_q + B₀ + B₁ + B_∞ + C)`, whatever the neck length `L > 4`. This is the lower bound on the area
-of the classes of the perturbed capping family between given capped orbits behind the support of
-its counts. -/
+/-- *The action bound of a core-perturbed capping datum at cap classes.* Under the hypotheses of
+{name}`setIntegral_le_action_add_action_sub_action_add_of_plumbedPerturbation_single_inf_add`, the
+capped actions of the inputs, for the end Hamiltonians {lean}`update H q 0`, minus that of the
+output, plus the area of the class of {lean}`u` relative to the three cap classes, is at least
+$`-(B_q + B_0 + B_1 + B_{\infty} + C)`, whatever the neck length $`L > 4`. This is the lower bound
+on the area of the classes of the perturbed capping family between given capped orbits behind the
+support of its counts. -/
 theorem neg_add_sum_add_le_action_add_action_sub_action_of_plumbedPerturbation_single_inf_add
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))

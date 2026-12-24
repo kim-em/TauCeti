@@ -7,75 +7,82 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the input-exchange family from the limits of its end terms
 
-Graded commutativity of the pair-of-pants product is proved with the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, of perturbation data on
-`S = ℂ ∖ {0, 1}`, whose output end is the end at `∞` recentred at `c`. Let `u` be a map which is
-`C¹` on `S`, with values in a finite-dimensional manifold `M` carrying a nondegenerate two-form
-`ω`, such as a closed symplectic manifold, and solving the Floer equation `(du - X_{K_c})^{0,1} = 0`
-on `S` for almost complex structures tamed by `ω`. Write
+Graded commutativity of the pair-of-pants product is proved with the input-exchange family $`K_c` =
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, of
+perturbation data on $`S = \mathbb{C} \setminus \{0, 1\}`, whose output end is the end at $`\infty`
+recentred at $`c`. Let $`u` be a map which is $`C^1` on $`S`, with values in a finite-dimensional
+manifold $`M` carrying a nondegenerate two-form $`\omega`, such as a closed symplectic manifold, and
+solving the Floer equation $`(du - X_{K_c})^{0,1} = 0` on $`S` for almost complex structures tamed
+by $`\omega`. Write
 
-`b_q(R) = ∫₀¹ H_q(t, u(φ_q(R + i t))) dt`,  `b_∞(R) = ∫₀¹ H_∞(t, u(c + φ_∞(-R + i t))) dt`
+$`b_q(R) = \int_0^1 H_q(t, u(\varphi_q(R + i t)))\, dt`,
+$`b_\infty(R) = \int_0^1 H_\infty(t, u(c + \varphi_\infty(-R + i t)))\, dt`
 
-for the Hamiltonian terms along the boundary circles of the input ends `q ∈ {0, 1}` and of the
-recentred output end, and suppose that they converge to `h_q` as `R → ∞`, and that the symplectic
-area density of `u` is integrable over `S`.
+for the Hamiltonian terms along the boundary circles of the input ends $`q \in \{0, 1\}` and of the
+recentred output end, and suppose that they converge to $`h_q` as $`R \to \infty`, and that the
+symplectic area density of $`u` is integrable over $`S`.
 
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange` computes the energy of `u` over
-the truncations `T_R` of `S` with recentred output end, and over the whole of `S` under the extra
-hypothesis that the energy density is integrable. This file removes that hypothesis. The
-truncations exhaust `S`, so by monotone convergence the energy over `S` is the limit of the
-energies over `T_R`, and the truncated identity gives
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange` computes the energy of $`u`
+over the truncations $`T_R` of $`S` with recentred output end, and over the whole of $`S` under the
+extra hypothesis that the energy density is integrable. This file removes that hypothesis. The
+truncations exhaust $`S`, so by monotone convergence the energy over $`S` is the limit of the
+energies over $`T_R`, and the truncated identity gives
 
-`E(u) = ∫_S u^*ω + h₀ + h₁ - h_∞ - ∫_S R_{K_c}(u)`
+$`E(u) = \int_S u^*\omega + h_0 + h_1 - h_\infty - \int_S R_{K_c}(u)`
 
-(`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq`). For this
-the curvature term must be integrable over `S`. The diffeomorphism `Φ_c`
-(`TauCeti.Floer.exchangeMap`) maps `S` onto itself and pulls `K_c` back to the pair-of-pants datum,
-whose curvature along `u ∘ Φ_c` is integrable over `S`
-(`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`), so the
-curvature of `K_c` along `u` is integrable over `S` by change of variables
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_exchangePerturbation`). No bound on the
-Hamiltonians is needed. Hence the energy is finite and the energy density is integrable over `S`
-(`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation`). For bounded
-Hamiltonians the Hamiltonian terms converge as soon as the end loops of `u` converge pointwise, so
-the energy density of such a solution is integrable over `S`
-(`IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop` in
-`TauCeti.SmoothTwoForm`); this is the form in which the compactness theorems of the family use
-it. When `|H_q| ≤ B_q`, the integral of the absolute value of the curvature is at most
-`B₀ + B₁ + B_∞`
-(`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`), so
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq`).
+For this the curvature term must be integrable over $`S`. The diffeomorphism $`\Phi_c`
+({name}`TauCeti.Floer.exchangeMap`) maps $`S` onto itself and pulls $`K_c` back to the pair-of-pants
+datum, whose curvature along $`u \circ \Phi_c` is integrable over $`S`
+({name}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation`), so the
+curvature of $`K_c` along $`u` is integrable over $`S` by change of variables
+({forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_exchangePerturbation)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_exchangePerturbation`).
+No bound on the Hamiltonians is needed. Hence the energy is finite and the energy density is
+integrable over $`S`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation)}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation`).
+For bounded Hamiltonians the Hamiltonian terms converge as soon as the end loops of $`u` converge
+pointwise, so the energy density of such a solution is integrable over $`S`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop)}`IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop`
+in {name}`TauCeti.SmoothTwoForm`); this is the form in which the compactness theorems of the family
+use it. When $`|H_q| \le B_q`, the integral of the absolute value of the curvature is at most
+$`B_0 + B_1 + B_{\infty}`
+({name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`), so
 
-`E(u) ≤ ∫_S u^*ω + h₀ + h₁ - h_∞ + B₀ + B₁ + B_∞`
+$`E(u) \le \int_S u^*\omega + h_0 + h_1 - h_\infty + B_0 + B_1 + B_\infty`
 
-uniformly in `c ∈ [0, 1]`
-(`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_le`). This is the
-energy bound with which Gromov–Floer compactness applies to the solutions of the whole family. In
-the other direction, the nonnegativity of the energy over the truncations gives the lower bound
+uniformly in $`c \in [0, 1]`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_le)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_le`).
+This is the energy bound with which Gromov–Floer compactness applies to the solutions of the whole
+family. In the other direction, the nonnegativity of the energy over the truncations gives the lower
+bound
 
-`-(B₀ + B₁ + B_∞) ≤ ∫_S u^*ω + h₀ + h₁ - h_∞`
+$`-(B_0 + B_1 + B_\infty) \le \int_S u^*\omega + h_0 + h_1 - h_\infty`
 
-(`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_tendsto_exchangePerturbation`). It
-bounds the curvature term on each truncation, so it needs neither the integral of the curvature over
-`S` nor its integrability there. Once the area is expressed through the actions of capped
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_tendsto_exchangePerturbation)}`SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_tendsto_exchangePerturbation`).
+It bounds the curvature term on each truncation, so it needs neither the integral of the curvature
+over $`S` nor its integrability there. Once the area is expressed through the actions of capped
 orbits and the class of the solution, this is the lower bound on the valuation of the output
 monomials of the commutativity homotopy on a closed symplectic manifold.
 
 These are the manifold versions of the energy bounds
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`,
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le` and
-`TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation` for a
-symplectic vector space target, where the area and the Hamiltonian terms combine into actions.
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`,
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le` and
+{name}`TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation` for
+a symplectic vector space target, where the area and the Hamiltonian terms combine into actions.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product and its energy
   estimate.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations.
 -/
 
@@ -90,7 +97,7 @@ namespace TauCeti
 namespace Floer
 
 /-- The Hamiltonian terms along the boundary circles of the truncations with output end recentred
-at `c` converge to the signed sum of their limits on the three ends. -/
+at {lean}`c` converge to the signed sum of their limits on the three ends. -/
 private theorem tendsto_exchangeBoundary {M : Type*} {H : Puncture → ℝ → M → ℝ} {c : ℝ}
     {u : ℝ × ℝ → M} {h : Puncture → ℝ}
     (hh : ∀ q ≠ inf, Tendsto (fun R : ℝ ↦ ∫ t in (0 : ℝ)..1, H q t (u (Complex.equivRealProdCLM
@@ -122,9 +129,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **The curvature of the input-exchange family is integrable, for a manifold target.** Along a
-map `u` which is continuous on `S`, the curvature of the member `c ∈ [0, 1]` of the family of
-period-one `C¹` Hamiltonians on a manifold with a two-form is integrable over `S`. -/
+/-- *The curvature of the input-exchange family is integrable, for a manifold target.* Along a map
+{lean}`u` which is continuous on $`S`, the curvature of the member $`c \in [0, 1]` of the family of
+period-one $`C^1` Hamiltonians on a manifold with a two-form is integrable over $`S`. -/
 theorem integrableOn_hamiltonianCurvature_exchangePerturbation (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
@@ -147,8 +154,8 @@ variable [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
 variable {B : Puncture → ℝ} {u : ℝ × ℝ → M} {J : ∀ z, AlmostComplexStructure (TangentSpace I (u z))}
   {h : Puncture → ℝ}
 
-/-- Along a map which is `C¹` on `S`, the energy density of the member `c ∈ [0, 1]` of the family
-is integrable over each truncation with recentred output end. -/
+/-- Along a map which is $`C^1` on $`S`, the energy density of the member $`c \in [0, 1]` of the
+family is integrable over each truncation with recentred output end. -/
 private theorem
     IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_exchangeTruncation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -166,17 +173,18 @@ private theorem
     ((ω.integrableOn_hamiltonianCurvature_exchangePerturbation hH hHs hc₀ hc₁
       hu.continuousOn).mono_set (preimage_exchangeTruncation_subset c R))
 
-/-- **The energy along the input-exchange family, for a manifold target, from the limits of its
-end terms.** Let `K_c` be the member `c ∈ [0, 1]` of the input-exchange family of period-one
-`C¹` Hamiltonians `H_q` on a finite-dimensional manifold with a nondegenerate two-form,
-and let `u` be a map which is `C¹` on `S` and solves the Floer equation `(du - X_{K_c})^{0,1} = 0`
-on `S` for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the
-two-form. Suppose that its symplectic area density is integrable over `S`, and that the Hamiltonian
-terms `∫₀¹ H_q(t, u(φ_q(R + i t))) dt` along the circles of the input ends `q ∈ {0, 1}` and
-`∫₀¹ H_∞(t, u(c + φ_∞(-R + i t))) dt` along the circles of the recentred output end converge to
-`h_q` as `R → ∞`. Then the energy of `u` over `S` is
+/-- *The energy along the input-exchange family, for a manifold target, from the limits of its end
+terms.* Let $`K_c` be the member $`c \in [0, 1]` of the input-exchange family of period-one $`C^1`
+Hamiltonians $`H_q` on a finite-dimensional manifold with a nondegenerate two-form, and let
+{lean}`u` be a map which is $`C^1` on $`S` and solves the Floer equation $`(du - X_{K_c})^{0,1} = 0`
+on $`S` for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the
+two-form. Suppose that its symplectic area density is integrable over $`S`, and that the Hamiltonian
+terms $`\int_0^1 H_q(t, u(\varphi_q(R + i t)))\, dt` along the circles of the input ends
+$`q \in \{0, 1\}` and $`\int_0^1 H_\infty(t, u(c + \varphi_\infty(-R + i t)))\, dt` along the
+circles of the recentred output end converge to $`h_q` as $`R \to \infty`. Then the energy of
+{lean}`u` over $`S` is
 
-`E(u) = ∫_S u^*ω + h₀ + h₁ - h_∞ - ∫_S R_{K_c}(u)`.
+$`E(u) = \int_S u^*\omega + h_0 + h_1 - h_\infty - \int_S R_{K_c}(u)`.
 
 In particular the energy is finite. Neither the integrability of the energy density nor the
 convergence of the end loops is assumed. -/
@@ -238,11 +246,11 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq
     hω.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation hH hHs hc₀ hc₁ hu
       (by linarith), smoothTransition.one_of_one_le (by linarith), one_mul]
 
-/-- **The energy bound along the input-exchange family, for a manifold target, from the limits of
-its end terms.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq`, if
-`|H_q| ≤ B_q`, then the energy of `u` over `S` is at most
-`∫_S u^*ω + h₀ + h₁ - h_∞ + B₀ + B₁ + B_∞`, uniformly in `c ∈ [0, 1]`. -/
+/-- *The energy bound along the input-exchange family, for a manifold target, from the limits of
+its end terms.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq`, if
+$`|H_q| \le B_q`, then the energy of {lean}`u` over $`S` is at most
+$`\int_S u^*\omega + h_0 + h_1 - h_\infty + B_0 + B_1 + B_\infty`, uniformly in $`c \in [0, 1]`. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -278,11 +286,12 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_le
       z (u z)), abs_setIntegral_hamiltonianCurvature_exchangePerturbation_le ω hH hHs hB hc₀ hc₁ u
       thricePuncturedSphereReal]
 
-/-- **Finite energy along the input-exchange family, for a manifold target.** Under the
-hypotheses of `SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq`,
-the Floer energy density of `u` is integrable over `S`. So the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation` in terms of the
-asymptotic loops applies to `u` without an integrability hypothesis on its energy density. -/
+/-- *Finite energy along the input-exchange family, for a manifold target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_exchangePerturbation_eq`, the
+Floer energy density of {lean}`u` is integrable over $`S`. So the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation` in terms of
+the asymptotic loops applies to {lean}`u` without an integrability hypothesis on its energy density.
+-/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -326,13 +335,14 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation
     hhinf]
   exact ENNReal.ofReal_lt_top
 
-/-- **Finite energy along the input-exchange family from converging end loops, for a manifold
-target.** Let `u` be `C¹` on `S` and solve the Floer equation `(du - X_{K_c})^{0,1} = 0` on `S`
-for the member `c ∈ [0, 1]` of the family, for almost complex structures tamed by the two-form,
-with `|H_q| ≤ B_q`. If its symplectic area density is integrable over `S` and its loops along the
-circles of the input ends and of the recentred output end converge pointwise, then its Floer energy
-density is integrable over `S`. The Hamiltonian terms along the circles then converge, which is the
-hypothesis of `SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation`.
+/-- *Finite energy along the input-exchange family from converging end loops, for a manifold
+target.* Let {lean}`u` be $`C^1` on $`S` and solve the Floer equation $`(du - X_{K_c})^{0,1} = 0` on
+$`S` for the member $`c \in [0, 1]` of the family, for almost complex structures tamed by the
+two-form, with $`|H_q| \le B_q`. If its symplectic area density is integrable over $`S` and its
+loops along the circles of the input ends and of the recentred output end converge pointwise, then
+its Floer energy density is integrable over $`S`. The Hamiltonian terms along the circles then
+converge, which is the hypothesis of
+{name}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation`.
 -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -368,17 +378,17 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_
   · exact (eventually_exchangeMap_endChart c hq).mono fun R hR ↦ by simp only [comp_apply, hR]
   · exact (eventually_exchangeMap_endChart_inf c).mono fun R hR ↦ by simp only [comp_apply, hR]
 
-/-- **The topological energy along the input-exchange family is bounded below, for a manifold
-target, from the limits of its end terms.** Let `u` be `C¹` on `S` and solve the Floer equation
-`(du - X_{K_c})^{0,1} = 0` on `S` for the member `c ∈ [0, 1]` of the family, for almost complex
-structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form, with `|H_q| ≤ B_q`.
-If its symplectic area density is integrable over `S` and the Hamiltonian terms along the circles
-of the input ends and of the recentred output end converge to `h_q`, then
+/-- *The topological energy along the input-exchange family is bounded below, for a manifold target,
+from the limits of its end terms.* Let {lean}`u` be $`C^1` on $`S` and solve the Floer equation
+$`(du - X_{K_c})^{0,1} = 0` on $`S` for the member $`c \in [0, 1]` of the family, for almost complex
+structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form, with $`|H_q| \le B_q`.
+If its symplectic area density is integrable over $`S` and the Hamiltonian terms along the circles
+of the input ends and of the recentred output end converge to $`h_q`, then
 
-`-(B₀ + B₁ + B_∞) ≤ ∫_S u^*ω + h₀ + h₁ - h_∞`,
+$`-(B_0 + B_1 + B_\infty) \le \int_S u^*\omega + h_0 + h_1 - h_\infty`,
 
-uniformly in `c`. Neither the integrability of the energy density nor the convergence of the end
-loops is assumed. -/
+uniformly in {lean}`c`. Neither the integrability of the energy density nor the convergence of the
+end loops is assumed. -/
 theorem IsNondegenerate.neg_sum_le_integral_add_sum_of_tendsto_exchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))

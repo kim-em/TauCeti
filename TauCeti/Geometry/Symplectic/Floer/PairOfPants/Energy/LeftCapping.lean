@@ -14,125 +14,133 @@ import TauCeti.Geometry.Symplectic.Area.ThricePuncturedSphere
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The energy of the input-exchange family capped at `0`
+# The energy of the input-exchange family capped at $`0`
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the input-exchange family capped at `0`,
-`K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for `0 ≤ c ≤ 1`: the capping datum at `0`
-along a neck of length `L`, with the output end recentred at `c`. Its domain is the capped surface
-`ℂ ∖ {1}`, with one input end at `1`, carrying `H_1`, and the output end recentred at `c`, carrying
-`H_∞`. The one-parameter family of moduli spaces gives the left unit homotopy, whose kernel must be
-supported; that support comes from an energy bound uniform in `c`. This file proves the energy
-identity of every member of the family and that uniform bound, for a target which is a
-finite-dimensional manifold `M` with a nondegenerate two-form `ω`, such as a closed symplectic
-manifold.
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder whose
+counts compare with continuation maps. The comparison runs along the input-exchange family capped at
+$`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c` for
+$`0 \le c \le 1`: the capping datum at $`0` along a neck of length $`L`, with the output end
+recentred at $`c`. Its domain is the capped surface $`\mathbb{C} \setminus \{1\}`, with one input
+end at $`1`, carrying $`H_1`, and the output end recentred at $`c`, carrying $`H_{\infty}`. The
+one-parameter family of moduli spaces gives the left unit homotopy, whose kernel must be supported;
+that support comes from an energy bound uniform in $`c`. This file proves the energy identity of
+every member of the family and that uniform bound, for a target which is a finite-dimensional
+manifold $`M` with a nondegenerate two-form $`\omega`, such as a closed symplectic manifold.
 
-For a map `u` which is `C¹` on `S`, whose loops `t ↦ u(φ_1(R + i t))` along the input end and
-`t ↦ u(c + φ_∞(-R + i t))` along the recentred output end converge pointwise to loops `x_1` and
-`x_∞` as `R → ∞`, and whose energy and area densities are integrable,
+For a map $`u` which is $`C^1` on $`S`, whose loops $`t \mapsto u(\varphi_1(R + i t))` along the
+input end and $`t \mapsto u(c + \varphi_{\infty}(-R + i t))` along the recentred output end converge
+pointwise to loops $`x_1` and $`x_{\infty}` as $`R \to \infty`, and whose energy and area densities
+are integrable,
 
-`∫_S E = ∫_S u^*ω + ∫₀¹ H_1(t, x_1(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt - ∫_S R_{K_c}(u)`
+$`\int_S E = \int_S u^*\omega + \int_0^1 H_1(t, x_1(t))\, dt - \int_0^1 H_{\infty}(t, x_{\infty}(t))\, dt - \int_S R_{K_c}(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`). The
-puncture `0` of `S` is a null set, so the integrals over `S` are those over the capped domain; the
-capped puncture contributes no boundary term, since the datum vanishes on the pole disc of the
-plane. Neither a bound on the Hamiltonians nor the convergence of the loops is needed: it suffices
-that the Hamiltonian terms `∫₀¹ H_1(t, u(φ_1(R + i t))) dt` and
-`∫₀¹ H_∞(t, u(c + φ_∞(-R + i t))) dt` converge to some `h_1` and `h_∞`, which then replace the
-integrals along `x_1` and `x_∞`
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto`).
-Under that convergence, an energy density which is nonnegative on `S`, as for a solution of the
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`).
+The puncture $`0` of $`S` is a null set, so the integrals over $`S` are those over the capped
+domain; the capped puncture contributes no boundary term, since the datum vanishes on the pole disc
+of the plane. Neither a bound on the Hamiltonians nor the convergence of the loops is needed: it
+suffices that the Hamiltonian terms $`\int_0^1 H_1(t, u(\varphi_1(R + i t)))\, dt` and
+$`\int_0^1 H_{\infty}(t, u(c + \varphi_{\infty}(-R + i t)))\, dt` converge to some $`h_1` and
+$`h_{\infty}`, which then replace the integrals along $`x_1` and $`x_{\infty}`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto`).
+Under that convergence, an energy density which is nonnegative on $`S`, as for a solution of the
 Floer equation with tamed almost complex structures, is integrable
-(`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation`). For
-bounded Hamiltonians the Hamiltonian terms converge as soon as the end loops converge pointwise, so
-the energy density of such a solution is integrable whenever its area density is
-(`IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop`
-in the namespace `TauCeti.SmoothTwoForm`); this is the form in which the compactness theorems of
-the family use it. Along every map the integrated curvature is at most `B_0 + (B_0 + B_1 + B_∞)` for
-`|H_q| ≤ B_q`
-(`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`),
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation)}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation`).
+For bounded Hamiltonians the Hamiltonian terms converge as soon as the end loops converge pointwise,
+so the energy density of such a solution is integrable whenever its area density is
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop)}`IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop`
+in the namespace {name}`TauCeti.SmoothTwoForm`); this is the form in which the compactness theorems
+of the family use it. Along every map the integrated curvature is at most
+$`B_0 + (B_0 + B_1 + B_{\infty})` for $`|H_q| \le B_q`
+({name (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`),
 so the energy differs from the area plus the Hamiltonian terms by at most that constant, uniformly
-in `c` and `L`
-(`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le`).
+in $`c` and $`L`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le`).
 For a solution of the Floer equation with tamed almost complex structures the energy density is
-nonnegative, so a bound `A` on the area plus the Hamiltonian terms bounds the energy over every part
-of the domain by `A + (B_0 + (B_0 + B_1 + B_∞))`
-(`SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`).
+nonnegative, so a bound $`A` on the area plus the Hamiltonian terms bounds the energy over every
+part of the domain by $`A + (B_0 + (B_0 + B_1 + B_{\infty}))`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le)}`SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`).
 
-The proof reduces to the start `c = 0` of the family, the capping datum at `0`. Pulling back along
-the diffeomorphism `Φ_c` of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Recentring`
-carries `K_c` to `K_0`
-(`TauCeti.Floer.perturbationPullback_exchangeMap_cappedExchangePerturbation`), and transports
-the energy, area and curvature integrals. The datum `K_0` is `C¹` on `S × M` and
-cylindrical on all three ends of `S`: it is `H_1(t) dt` and `H_∞(t) dt` far out on the ends at `1`
-and `∞`, and it vanishes beyond the height `L` of the end at `0`, which lies in the pole disc of the
-plane (`TauCeti.Floer.cappedExchangePerturbation_zero_eq_smul_endAngularForm`). So the energy
+The proof reduces to the start $`c = 0` of the family, the capping datum at $`0`. Pulling back along
+the diffeomorphism $`\Phi_c` of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Recentring` carries $`K_c` to $`K_0`
+({forward}`TauCeti.Floer.perturbationPullback_exchangeMap_cappedExchangePerturbation`), and
+transports the energy, area and curvature integrals. The datum $`K_0` is $`C^1` on $`S \times M` and
+cylindrical on all three ends of $`S`: it is $`H_1(t) dt` and $`H_{\infty}(t) dt` far out on the
+ends at $`1` and $`\infty`, and it vanishes beyond the height $`L` of the end at $`0`, which lies in
+the pole disc of the plane
+({name}`TauCeti.Floer.cappedExchangePerturbation_zero_eq_smul_endAngularForm`). So the energy
 identity for data cylindrical on the ends
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`) applies to
-it, with the Hamiltonian `0` on the end at `0`; for a nonnegative energy density, so does the
-integrability theorem for such data
-(`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`), since
-the energy density of `u ∘ Φ_c` is that of `u` at `Φ_c` times the nonnegative Jacobian of `Φ_c`
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_exchangeMap`). Its curvature along `u` is
-integrable: it is continuous on `S`
-(`SmoothTwoForm.IsNondegenerate.continuousOn_hamiltonianCurvature_comp`) and vanishes on
-`ℂ ∖ {1}` outside a compact truncation of `S`
-(`SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`)
+applies to it, with the Hamiltonian $`0` on the end at $`0`; for a nonnegative energy density, so
+does the integrability theorem for such data
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`),
+since the energy density of $`u \circ \Phi_c` is that of $`u` at $`\Phi_c` times the nonnegative
+Jacobian of $`\Phi_c` ({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_exchangeMap`). Its
+curvature along $`u` is integrable: it is continuous on $`S`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.continuousOn_hamiltonianCurvature_comp)}`SmoothTwoForm.IsNondegenerate.continuousOn_hamiltonianCurvature_comp`)
+and vanishes on $`\mathbb{C} \setminus \{1\}` outside a compact truncation of $`S`
+({name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero)}`SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`).
 
 For a symplectic vector space target, the energy over the truncations is the change of action of
-their boundary loops. Write `ℓ_1(R)(t) = u(φ_1(R + i t))` for the loop of a map `u` along the
-circle `s = R` of the remaining input end, and `ℓ^c_∞(R)(t) = u(c + φ_∞(-R + i t))` for its loop
-along the circle `s = -R` of the output end recentred at `c`. These circles bound the capped
-truncation `TauCeti.ThricePuncturedSphere.cappedExchangeTruncation c R`, a compact subset of
-`ℂ ∖ {1}` which contains the capped puncture `0`. For a map `u` which is `C²` on `ℂ ∖ {1}`,
-period-one `C¹` Hamiltonians `H_q`, a neck length `L > 4` and `R ≥ L - 1`, the Floer energy of `u`
-for `K_c` over this truncation is
+their boundary loops. Write $`\mathcal{l}_1(R)(t) = u(\varphi_1(R + i t))` for the loop of a map
+$`u` along the circle $`s = R` of the remaining input end, and
+$`\mathcal{l}^c_{\infty}(R)(t) = u(c + \varphi_{\infty}(-R + i t))` for its loop along the circle
+$`s = -R` of the output end recentred at $`c`. These circles bound the capped truncation
+{forward_lean}`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation c R`, a compact subset of
+$`\mathbb{C} \setminus \{1\}` which contains the capped puncture $`0`. For a map $`u` which is
+$`C^2` on $`\mathbb{C} \setminus \{1\}`, period-one $`C^1` Hamiltonians $`H_q`, a neck length
+$`L > 4` and $`R \ge L - 1`, the Floer energy of $`u` for $`K_c` over this truncation is
 
-`∫ E = A_{H_1}(ℓ_1(R)) - A_{H_∞}(ℓ^c_∞(R)) - ∫_{ℂ ∖ {1}} R_{K_c}(u)`
+$`\int E = A_{H_1}(\ell_1(R)) - A_{H_{\infty}}(\ell^c_{\infty}(R)) - \int_{\mathbb{C} \setminus \{1\}} R_{K_c}(u)`
 
-(`SymplecticForm.integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation`),
-where `A_H` is the Hamiltonian action `TauCeti.SymplecticForm.hamiltonianAction`. The
-Hamiltonian `H_0` of the capped input contributes to the curvature but to no boundary term. If
-`|H_q| ≤ B_q`, the energy differs from the change of action by at most `B_0 + B_0 + B_1 + B_∞`,
-uniformly in `c`, `L` and `R` (in `SymplecticForm`,
-`abs_integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation_sub_le`).
-For a solution of the Floer equation with tame almost complex structures the energy is
-nonnegative, which gives the action bound
-`A_{H_∞}(ℓ^c_∞(R)) ≤ A_{H_1}(ℓ_1(R)) + B_0 + B_0 + B_1 + B_∞`
-(`SymplecticForm.hamiltonianAction_le_add_add_sum_of_cappedExchangePerturbation`) and its limit
-`a_∞ ≤ a_1 + B_0 + B_0 + B_1 + B_∞` for the limiting actions of the two ends
-(`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_cappedExchangePerturbation`).
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation)}`SymplecticForm.integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation`),
+where $`A_H` is the Hamiltonian action {name}`TauCeti.SymplecticForm.hamiltonianAction`. The
+Hamiltonian $`H_0` of the capped input contributes to the curvature but to no boundary term. If
+$`|H_q| \le B_q`, the energy differs from the change of action by at most
+$`B_0 + B_0 + B_1 + B_{\infty}`, uniformly in $`c`, $`L` and $`R` (in
+{forward_lean (ns := TauCeti.SmoothTwoForm.IsNondegenerate)}`SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation_sub_le)}`abs_integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation_sub_le`).
+For a solution of the Floer equation with tame almost complex structures the energy is nonnegative,
+which gives the action bound
+$`A_{H_{\infty}}(\mathcal{l}^c_{\infty}(R)) \le A_{H_1}(\mathcal{l}_1(R)) + B_0 + B_0 + B_1 + B_{\infty}`
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sum_of_cappedExchangePerturbation)}`SymplecticForm.hamiltonianAction_le_add_add_sum_of_cappedExchangePerturbation`)
+and its limit $`a_{\infty} \le a_1 + B_0 + B_0 + B_1 + B_{\infty}` for the limiting actions of the
+two ends
+({forward (full := TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_cappedExchangePerturbation)}`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_cappedExchangePerturbation`).
 
 This truncated identity is reduced to the energy identity of the input-exchange family
-(`SymplecticForm.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation`) for the
-Hamiltonians with `H_0` replaced by `0`. Away from the annulus where the negative plane is plumbed
-into the end at `0`, the two data agree: near the capped puncture both vanish, and elsewhere the
-capped datum is the input-exchange datum, whose component on the end at `0` is switched off where
-the signed longitudinal coordinate of that end is at most `1`. The annulus lies inside the
-truncation with recentred output end once `R ≥ L - 1`, so the energy plus the integrated curvature
-over that truncation is the same for both data
-(`SymplecticForm.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`), while
-outside that truncation the curvature of `K_c` vanishes on `ℂ ∖ {1}`
-(`SymplecticForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`) and that of the
-input-exchange datum vanishes on `S = ℂ ∖ {0, 1}`
-(`SymplecticForm.hamiltonianCurvature_exchangePerturbation_eq_zero`). The capped truncation adds
-to it the disc about `0` cut out by the circle `s = R` of the end at `0`, where the capped datum
-vanishes and the energy is the symplectic area. By Stokes' formula
-(`SymplecticForm.integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift`) this area
-cancels the loop area of the boundary loop of the disc, which is the action of that loop for the
-zero Hamiltonian.
+({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation)}`SymplecticForm.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation`)
+for the Hamiltonians with $`H_0` replaced by $`0`. Away from the annulus where the negative plane is
+plumbed into the end at $`0`, the two data agree: near the capped puncture both vanish, and
+elsewhere the capped datum is the input-exchange datum, whose component on the end at $`0` is
+switched off where the signed longitudinal coordinate of that end is at most $`1`. The annulus lies
+inside the truncation with recentred output end once $`R \ge L - 1`, so the energy plus the
+integrated curvature over that truncation is the same for both data
+({name (full := TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn)}`SymplecticForm.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`),
+while outside that truncation the curvature of $`K_c` vanishes on $`\mathbb{C} \setminus \{1\}`
+({name (full := TauCeti.SymplecticForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero)}`SymplecticForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`)
+and that of the input-exchange datum vanishes on $`S = \mathbb{C} \setminus \{0, 1\}`
+({name (full := TauCeti.SymplecticForm.hamiltonianCurvature_exchangePerturbation_eq_zero)}`SymplecticForm.hamiltonianCurvature_exchangePerturbation_eq_zero`).
+The capped truncation adds to it the disc about $`0` cut out by the circle $`s = R` of the end at
+$`0`, where the capped datum vanishes and the energy is the symplectic area. By Stokes' formula
+({name (full := TauCeti.SymplecticForm.integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift)}`SymplecticForm.integral_fderiv_apply_preimage_ball_eq_neg_loopArea_cylindricalEndLift`)
+this area cancels the loop area of the boundary loop of the disc, which is the action of that loop
+for the zero Hamiltonian.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants and its energy estimates.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations.
 -/
 
@@ -148,9 +156,10 @@ namespace Floer
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {L c : ℝ}
 
-/-- **The capped family is a pullback of its start.** For `L ≥ 2` and `0 ≤ c ≤ 1`, the pullback
-along the diffeomorphism `Φ_c` (`TauCeti.Floer.exchangeMap`) of the member `c` of the
-input-exchange family capped at `0` is its member `0`, the capping datum at `0`. -/
+/-- *The capped family is a pullback of its start.* For $`L \ge 2` and $`0 \le c \le 1`, the
+pullback along the diffeomorphism $`\Phi_c` ({name}`TauCeti.Floer.exchangeMap`) of the member
+{lean}`c` of the input-exchange family capped at $`0` is its member $`0`, the capping datum at $`0`.
+-/
 theorem perturbationPullback_exchangeMap_cappedExchangePerturbation (hL : 2 ≤ L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (v y : ℝ × ℝ) (x : M) :
     perturbationPullback (exchangeMap c)
@@ -185,9 +194,9 @@ theorem perturbationPullback_exchangeMap_cappedExchangePerturbation (hL : 2 ≤ 
       cappedExchangePerturbation_of_le_norm_sub hL le_rfl zero_le_one (by simpa using hw)]
     simp
 
-/-- Far out on the output end, `Φ_c` is the translation by `c`: for `R ≥ 1` the loops of `u ∘ Φ_c`
-along the circles `s = -R` of the end at `∞` are the loops of `u` along the circles of the output
-end recentred at `c`. -/
+/-- Far out on the output end, $`\Phi_c` is the translation by {lean}`c`: for $`R \ge 1` the loops
+of $`u \circ \Phi_c` along the circles $`s = -R` of the end at $`\infty` are the loops of {lean}`u`
+along the circles of the output end recentred at {lean}`c`. -/
 private theorem eventually_comp_exchangeMap_cylindricalEndLift_inf (u : ℝ × ℝ → M) :
     ∀ᶠ R : ℝ in atTop, ∀ t : ℝ, (u ∘ exchangeMap c) (Complex.equivRealProdCLM
       (inf.cylindricalEndLift (↑(-R) + ↑t * Complex.I))) =
@@ -195,9 +204,10 @@ private theorem eventually_comp_exchangeMap_cylindricalEndLift_inf (u : ℝ × �
   filter_upwards [eventually_ge_atTop 1] with R hR t
   rw [comp_apply, exchangeMap_cylindricalEndLift_inf c hR]
 
-/-- Along the ends of `S`, the Hamiltonian terms of `u ∘ Φ_c` for the end Hamiltonians of the
-capping datum at `0`, with `H_0` replaced by `0`, converge to `0`, `h_1` and `h_∞` when those of
-`u` along the input end at `1` and the recentred output end converge to `h_1` and `h_∞`. -/
+/-- Along the ends of $`S`, the Hamiltonian terms of $`u \circ \Phi_c` for the end Hamiltonians of
+the capping datum at $`0`, with $`H_0` replaced by $`0`, converge to $`0`, $`h_1` and $`h_{\infty}`
+when those of {lean}`u` along the input end at $`1` and the recentred output end converge to $`h_1`
+and $`h_{\infty}`. -/
 private theorem tendsto_endLoop_update_comp_exchangeMap {u : ℝ × ℝ → M} {h₁ hinf : ℝ}
     (hh₁ : Tendsto (fun R : ℝ ↦ ∫ t in (0 : ℝ)..1, H one t (u (Complex.equivRealProdCLM
       (one.cylindricalEndLift (↑R + ↑t * Complex.I))))) atTop (𝓝 h₁))
@@ -239,10 +249,10 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} [FiniteDimensional ℝ E]
 
-/-- **The curvature of the input-exchange family capped at `0` is integrable.** For period-one
-`C¹` Hamiltonians, `L > 4` and `0 ≤ c ≤ 1`, the curvature of the member `c` of the family along a
-map continuous on `S` is integrable over the plane: it is continuous on `S` and vanishes off a
-compact truncation of `S`, up to the null set `{1}`. -/
+/-- *The curvature of the input-exchange family capped at $`0` is integrable.* For period-one $`C^1`
+Hamiltonians, $`L > 4` and $`0 \le c \le 1`, the curvature of the member {lean}`c` of the family
+along a map continuous on $`S` is integrable over the plane: it is continuous on $`S` and vanishes
+off a compact truncation of $`S`, up to the null set $`\{1\}`. -/
 theorem IsNondegenerate.integrable_hamiltonianCurvature_cappedExchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c)
@@ -274,10 +284,10 @@ theorem IsNondegenerate.integrable_hamiltonianCurvature_cappedExchangePerturbati
   exact ω.hamiltonianCurvature_cappedExchangePerturbation_eq_zero hH hHs (by linarith) hc₀ hc₁
     (le_max_left _ _) (le_max_right _ _) (mem_thricePuncturedSphereReal_iff.1 hz).2 hzD (u z)
 
-/-- The energy identity of the capping datum at `0`, the start of the family, for a map `v` whose
-Hamiltonian terms along the circles of the input end at `1` and of the output end at `∞` converge
-to `h_1` and `h_∞`, and whose energy density is integrable or nonnegative on `S`. The energy
-density is then integrable. -/
+/-- The energy identity of the capping datum at $`0`, the start of the family, for a map {lean}`v`
+whose Hamiltonian terms along the circles of the input end at $`1` and of the output end at
+$`\infty` converge to $`h_1` and $`h_{\infty}`, and whose energy density is integrable or
+nonnegative on $`S`. The energy density is then integrable. -/
 private theorem IsNondegenerate.integrableOn_and_integral_floerEnergyDensity_zero
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L)
@@ -334,9 +344,9 @@ private theorem IsNondegenerate.integrableOn_and_integral_floerEnergyDensity_zer
   rw [h]
   ring
 
-/-- The energy identity of the member `c` along `u`, transported along `Φ_c` to the capping datum
-at `0` along `u ∘ Φ_c`, for a map `u` whose energy density is integrable or nonnegative on `S`. The
-energy density is then integrable. -/
+/-- The energy identity of the member {lean}`c` along {lean}`u`, transported along $`\Phi_c` to the
+capping datum at $`0` along $`u \circ \Phi_c`, for a map {lean}`u` whose energy density is
+integrable or nonnegative on $`S`. The energy density is then integrable. -/
 private theorem IsNondegenerate.integrableOn_and_integral_floerEnergyDensity_of_tendsto
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c)
@@ -396,19 +406,20 @@ private theorem IsNondegenerate.integrableOn_and_integral_floerEnergyDensity_of_
   exact mul_nonneg (det_fderiv_exchangeMap_nonneg hc w)
     (he _ (mem_image_of_mem _ hw))
 
-/-- **The energy identity of the input-exchange family capped at `0`, for a manifold target, from
-the limits of its end terms.** Let `K_c` be the member `c ∈ [0, 1]` of the family capped at `0`
-along a neck of length `L > 4`, for period-one `C¹` Hamiltonians `H_q` on a finite-dimensional
-manifold with a nondegenerate two-form, with components `K_s(z) = K_c(z)(1)` and
-`K_t(z) = K_c(z)(i)` in the global coordinate `z = s + i t` of `ℂ`. Let `u` be a map which is `C¹`
-on `S`, whose Hamiltonian terms `∫₀¹ H_1(t, u(φ_1(R + i t))) dt` along the circles of the input end
-at `1` and `∫₀¹ H_∞(t, u(c + φ_∞(-R + i t))) dt` along the circles of the recentred output end
-converge to `h_1` and `h_∞` as `R → ∞`, and whose Floer energy density for `K_c` and symplectic
-area density are integrable over `S`. Then
+/-- *The energy identity of the input-exchange family capped at $`0`, for a manifold target, from
+the limits of its end terms.* Let $`K_c` be the member $`c \in [0, 1]` of the family capped at $`0`
+along a neck of length $`L > 4`, for period-one $`C^1` Hamiltonians $`H_q` on a finite-dimensional
+manifold with a nondegenerate two-form, with components $`K_s(z) = K_c(z)(1)` and
+$`K_t(z) = K_c(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`. Let {lean}`u` be a
+map which is $`C^1` on $`S`, whose Hamiltonian terms $`\int_0^1 H_1(t, u(\varphi_1(R + i t)))\, dt`
+along the circles of the input end at $`1` and
+$`\int_0^1 H_{\infty}(t, u(c + \varphi_{\infty}(-R + i t)))\, dt` along the circles of the recentred
+output end converge to $`h_1` and $`h_{\infty}` as $`R \to \infty`, and whose Floer energy density
+for $`K_c` and symplectic area density are integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + h_1 - h_∞ - ∫_S R_{K_c}(u)`.
+$`\int_S E = \int_S u^*\omega + h_1 - h_{\infty} - \int_S R_{K_c}(u)`.
 
-The capped puncture `0` contributes no Hamiltonian term, and no bound on the Hamiltonians is
+The capped puncture $`0` contributes no Hamiltonian term, and no bound on the Hamiltonians is
 needed. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -441,12 +452,12 @@ theorem IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_o
   (hω.integrableOn_and_integral_floerEnergyDensity_of_tendsto hH hHs hL hc₀ hc₁ hu hh₁ hhinf
     (.inl hE) hA).2
 
-/-- **A nonnegative energy density along the input-exchange family capped at `0` is integrable,
-for a manifold target.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto`,
-with the integrability of the Floer energy density of `u` for `K_c` replaced by its nonnegativity
-on `S`, as for a solution of the Floer equation with tamed almost complex structures, the energy
-density is integrable over `S`. -/
+/-- *A nonnegative energy density along the input-exchange family capped at $`0` is integrable, for
+a manifold target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto`,
+with the integrability of the Floer energy density of {lean}`u` for $`K_c` replaced by its
+nonnegativity on $`S`, as for a solution of the Floer equation with tamed almost complex structures,
+the energy density is integrable over $`S`. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L) (hc₀ : 0 ≤ c)
@@ -471,9 +482,10 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbati
     (.inr he) hA).1
 
 omit [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] in
-/-- If the loops of `u` along the circles of the input end at `1` and of the output end recentred
-at `c` converge pointwise to `x₁` and `x_∞`, then the Hamiltonian terms of bounded Hamiltonians
-along these circles converge to their integrals along `x₁` and `x_∞`. -/
+/-- If the loops of {lean}`u` along the circles of the input end at $`1` and of the output end
+recentred at {lean}`c` converge pointwise to {lean}`x₁` and $`x_{\infty}`, then the Hamiltonian
+terms of bounded Hamiltonians along these circles converge to their integrals along {lean}`x₁` and
+$`x_{\infty}`. -/
 private theorem tendsto_intervalIntegral_endLoop_cappedExchangePerturbation
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
     (hB : ∀ q t x, |H q t x| ≤ B q) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {u : ℝ × ℝ → M}
@@ -501,18 +513,19 @@ private theorem tendsto_intervalIntegral_endLoop_cappedExchangePerturbation
   · filter_upwards [hev] with R hR
     simpa using intervalIntegral.integral_congr fun t _ ↦ congrArg (H inf t) (hR t)
 
-/-- **The energy identity of the input-exchange family capped at `0`, for a manifold target.** Let
-`K_c` be the member `c ∈ [0, 1]` of the family capped at `0` along a neck of length `L > 4`, for
-bounded period-one `C¹` Hamiltonians `H_q` on a finite-dimensional manifold with a nondegenerate
-two-form, with components `K_s(z) = K_c(z)(1)` and `K_t(z) = K_c(z)(i)` in the global coordinate
-`z = s + i t` of `ℂ`. Let `u` be a map which is `C¹` on `S`, whose loops `t ↦ u(φ_1(R + i t))`
-along the circles of the input end at `1` and `t ↦ u(c + φ_∞(-R + i t))` along the circles of the
-recentred output end converge pointwise to loops `x₁` and `x_∞` as `R → ∞`, and whose Floer energy
-density for `K_c` and symplectic area density are integrable over `S`. Then
+/-- *The energy identity of the input-exchange family capped at $`0`, for a manifold target.* Let
+$`K_c` be the member $`c \in [0, 1]` of the family capped at $`0` along a neck of length $`L > 4`,
+for bounded period-one $`C^1` Hamiltonians $`H_q` on a finite-dimensional manifold with a
+nondegenerate two-form, with components $`K_s(z) = K_c(z)(1)` and $`K_t(z) = K_c(z)(i)` in the
+global coordinate $`z = s + i t` of $`\mathbb{C}`. Let {lean}`u` be a map which is $`C^1` on $`S`,
+whose loops $`t \mapsto u(\varphi_1(R + i t))` along the circles of the input end at $`1` and
+$`t \mapsto u(c + \varphi_{\infty}(-R + i t))` along the circles of the recentred output end
+converge pointwise to loops {lean}`x₁` and $`x_{\infty}` as $`R \to \infty`, and whose Floer energy
+density for $`K_c` and symplectic area density are integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + ∫₀¹ H_1(t, x₁(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt - ∫_S R_{K_c}(u)`.
+$`\int_S E = \int_S u^*\omega + \int_0^1 H_1(t, x_1(t))\, dt - \int_0^1 H_{\infty}(t, x_{\infty}(t))\, dt - \int_S R_{K_c}(u)`.
 
-The capped puncture `0` contributes no Hamiltonian term. -/
+The capped puncture $`0` contributes no Hamiltonian term. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -547,14 +560,14 @@ theorem IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation
   exact hω.integral_floerEnergyDensity_cappedExchangePerturbation_of_tendsto hH hHs hL hc₀ hc₁ hu
     hh₁ hhinf hE hA
 
-/-- **Finite energy along the input-exchange family capped at `0` from converging end loops, for a
-manifold target.** Let `u` be `C¹` on `S` and solve the Floer equation `(du - X_{K_c})^{0,1} = 0`
-on `S` for the member `c ∈ [0, 1]` of the family, for almost complex structures tamed by the
-two-form, with `|H_q| ≤ B_q`. If its symplectic area density is integrable over `S` and its loops
-along the circles of the input end at `1` and of the recentred output end converge pointwise, then
-its Floer energy density is integrable over `S`. The Hamiltonian terms along the circles then
-converge, which is the hypothesis of
-`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation`. -/
+/-- *Finite energy along the input-exchange family capped at $`0` from converging end loops, for a
+manifold target.* Let {lean}`u` be $`C^1` on $`S` and solve the Floer equation
+$`(du - X_{K_c})^{0,1} = 0` on $`S` for the member $`c \in [0, 1]` of the family, for almost complex
+structures tamed by the two-form, with $`|H_q| \le B_q`. If its symplectic area density is
+integrable over $`S` and its loops along the circles of the input end at $`1` and of the recentred
+output end converge pointwise, then its Floer energy density is integrable over $`S`. The
+Hamiltonian terms along the circles then converge, which is the hypothesis of
+{name}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation`. -/
 theorem
     IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -585,12 +598,12 @@ theorem
   exact hω.integrableOn_floerEnergyDensity_cappedExchangePerturbation hH hHs hL hc₀ hc₁ hu hh₁
     hhinf (fun z hz ↦ floerEnergyDensity_nonneg hω (hJ z hz) (hfloer z hz)) hA
 
-/-- **The energy bound along the input-exchange family capped at `0`, for a manifold target.**
-Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, the Floer
-energy over `S` differs from its topological part, the symplectic area plus the Hamiltonian terms
-at the asymptotic orbits, by at most `B_0 + (B_0 + B_1 + B_∞)`, uniformly in `c` and in the neck
-length `L`. -/
+/-- *The energy bound along the input-exchange family capped at $`0`, for a manifold target.* Under
+the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, the
+Floer energy over $`S` differs from its topological part, the symplectic area plus the Hamiltonian
+terms at the asymptotic orbits, by at most $`B_0 + (B_0 + B_1 + B_{\infty})`, uniformly in {lean}`c`
+and in the neck length {lean}`L`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -622,15 +635,16 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbati
   exact ω.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le hH hHs hB hL hc₀ hc₁ u
     _
 
-/-- **A solution of bounded topological energy has bounded energy over every part of the capped
-domain, along the input-exchange family capped at `0`, for a manifold target.** Let `u` solve the
-Floer equation on `S` for the member `c ∈ [0, 1]` of the family, for almost complex structures
-tamed by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, with
-symplectic area plus the Hamiltonian terms at the asymptotic orbits at most `A`. Then over every
-set `Ω`, which may contain the capped puncture `0`, the energy is at most
-`A + (B_0 + (B_0 + B_1 + B_∞))`, uniformly in `c` and in the neck length `L`: the complement of `S`
-is a null set. This is the energy bound that compactness of the family consumes. -/
+/-- *A solution of bounded topological energy has bounded energy over every part of the capped
+domain, along the input-exchange family capped at $`0`, for a manifold target.* Let {lean}`u` solve
+the Floer equation on $`S` for the member $`c \in [0, 1]` of the family, for almost complex
+structures tamed by the two-form, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, with
+symplectic area plus the Hamiltonian terms at the asymptotic orbits at most {lean}`A`. Then over
+every set {lean}`Ω`, which may contain the capped puncture $`0`, the energy is at most
+$`A + (B_0 + (B_0 + B_1 + B_{\infty}))`, uniformly in {lean}`c` and in the neck length {lean}`L`:
+the complement of $`S` is a null set. This is the energy bound that compactness of the family
+consumes. -/
 theorem IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -685,10 +699,11 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ} {L c : ℝ}
 
-/-- For `L > 2`, `0 ≤ c ≤ 1` and `R ≥ L - 1`, the member `c` of the capped family vanishes on the
-disc of radius `exp (-2πR) / 2` about the capped puncture `0`, so the Floer energy there of a map
-`u` which is `C²` on `ℂ ∖ {1}` is its symplectic area. By Stokes' formula this is minus the loop
-area of the boundary loop `t ↦ u(φ_0(R + i t))` of the disc. -/
+/-- For $`L > 2`, $`0 \le c \le 1` and $`R \ge L - 1`, the member {lean}`c` of the capped family
+vanishes on the disc of radius $`\exp(-2\pi R) / 2` about the capped puncture $`0`, so the Floer
+energy there of a map {lean}`u` which is $`C^2` on $`\mathbb{C} \setminus \{1\}` is its symplectic
+area. By Stokes' formula this is minus the loop area of the boundary loop
+$`t \mapsto u(\varphi_0(R + i t))` of the disc. -/
 private theorem integral_floerEnergyDensity_cappedExchangePerturbation_ball (ω : SymplecticForm V)
     (hL : 2 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 2 u {z : ℝ × ℝ | Complex.equivRealProdCLM.symm z ≠ 1}) {R : ℝ}
@@ -729,16 +744,19 @@ private theorem integral_floerEnergyDensity_cappedExchangePerturbation_ball (ω 
       linarith [Real.exp_le_one_iff.2
         (by nlinarith [Real.pi_pos, (by linarith : (0 : ℝ) ≤ R)] : -(2 * π * R) ≤ 0)])
 
-/-- **The energy identity along the input-exchange family capped at `0`.** Let `K_c` be the member
-`c ∈ [0, 1]` of the input-exchange family capped at `0` along a neck of length `L > 4`, for
-period-one `C¹` Hamiltonians `H_q`, with components `K_s(z) = K_c(z)(1)` and `K_t(z) = K_c(z)(i)` in
-the global coordinate `z = s + i t` of `ℂ`, and let `u` be a map which is `C²` on the capped domain
-`ℂ ∖ {1}`. For `R ≥ L - 1`, the Floer energy of `u` over the capped truncation with recentred output
-end is the change of action between the loop `ℓ_1(t) = u(φ_1(R + i t))` along the boundary circle
-of the remaining input end and the loop `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` along the boundary circle
-of the recentred output end, minus the integrated curvature over the capped domain `ℂ ∖ {1}`:
+/-- *The energy identity along the input-exchange family capped at $`0`.* Let $`K_c` be the member
+$`c \in [0, 1]` of the input-exchange family capped at $`0` along a neck of length $`L > 4`, for
+period-one $`C^1` Hamiltonians $`H_q`, with components $`K_s(z) = K_c(z)(1)` and
+$`K_t(z) = K_c(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be
+a map which is $`C^2` on the capped domain $`\mathbb{C} \setminus \{1\}`. For $`R \ge L - 1`, the
+Floer energy of {lean}`u` over the capped truncation with recentred output end is the change of
+action between the loop $`\mathcal{l}_1(t) = u(\varphi_1(R + i t))` along the boundary circle of the
+remaining input end and the loop $`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))`
+along the boundary circle of the recentred output end, minus the integrated curvature over the
+capped domain $`\mathbb{C} \setminus \{1\}`:
 
-`∫ E = A_{H_1}(ℓ_1) - A_{H_∞}(ℓ^c_∞) - ∫_{ℂ ∖ {1}} R_{K_c}(u)`. -/
+$`\int E = A_{H_1}(\ell_1) - A_{H_{\infty}}(\ell^c_{\infty}) - \int_{\mathbb{C} \setminus \{1\}} R_{K_c}(u)`.
+-/
 theorem integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {u : ℝ × ℝ → V}
@@ -830,11 +848,12 @@ theorem integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTru
     Pi.zero_apply, intervalIntegral.integral_zero, add_zero] at h₂ ⊢
   linarith
 
-/-- **The energy and the actions along the input-exchange family capped at `0`.** If the end
-Hamiltonians are bounded, `|H_q| ≤ B_q`, then for every `c ∈ [0, 1]`, `L > 4` and `R ≥ L - 1` the
-Floer energy of `u` for the member `c` of the family over the capped truncation differs from the
-change of action `A_{H_1}(ℓ_1) - A_{H_∞}(ℓ^c_∞)` of its two boundary loops by at most
-`B_0 + (B_0 + B_1 + B_∞)`, uniformly in `c`, `L` and `R`. -/
+/-- *The energy and the actions along the input-exchange family capped at $`0`.* If the end
+Hamiltonians are bounded, $`|H_q| \le B_q`, then for every $`c \in [0, 1]`, $`L > 4` and
+$`R \ge L - 1` the Floer energy of {lean}`u` for the member {lean}`c` of the family over the capped
+truncation differs from the change of action
+$`A_{H_1}(\mathcal{l}_1) - A_{H_{\infty}}(\mathcal{l}^c_{\infty})` of its two boundary loops by at
+most $`B_0 + (B_0 + B_1 + B_{\infty})`, uniformly in {lean}`c`, {lean}`L` and {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchangeTruncation_sub_le
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -860,17 +879,18 @@ theorem abs_integral_floerEnergyDensity_cappedExchangePerturbation_cappedExchang
   exact (eNorm_integral_le_lintegral_eNorm _).trans ((setLIntegral_le_lintegral _ _).trans
     (lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le ω hH hHs hL hB hc₀ hc₁ u))
 
-/-- **The action bound along the input-exchange family capped at `0`.** Let `K_c` be the member
-`c ∈ [0, 1]` of the input-exchange family capped at `0` along a neck of length `L > 4`, for
-period-one `C¹` Hamiltonians `H_q` with `|H_q| ≤ B_q`, and let `u` be a map which is `C²` on the
-capped domain `ℂ ∖ {1}` and solves the Floer equation `(du - X_K)^{0,1} = 0` for `K_c` on the capped
-truncation, `R ≥ L - 1`, for almost complex structures `J(z)` tamed by `ω`. Then the action of the
-output loop `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` is at most the action of the input loop
-`ℓ_1(t) = u(φ_1(R + i t))` plus `B_0 + (B_0 + B_1 + B_∞)`:
+/-- *The action bound along the input-exchange family capped at $`0`.* Let $`K_c` be the member
+$`c \in [0, 1]` of the input-exchange family capped at $`0` along a neck of length $`L > 4`, for
+period-one $`C^1` Hamiltonians $`H_q` with $`|H_q| \le B_q`, and let {lean}`u` be a map which is
+$`C^2` on the capped domain $`\mathbb{C} \setminus \{1\}` and solves the Floer equation
+$`(du - X_K)^{0,1} = 0` for $`K_c` on the capped truncation, $`R \ge L - 1`, for almost complex
+structures $`J(z)` tamed by {lean}`ω`. Then the action of the output loop
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` is at most the action of the input
+loop $`\mathcal{l}_1(t) = u(\varphi_1(R + i t))` plus $`B_0 + (B_0 + B_1 + B_{\infty})`:
 
-`A_{H_∞}(ℓ^c_∞) ≤ A_{H_1}(ℓ_1) + B_0 + (B_0 + B_1 + B_∞)`,
+$`A_{H_{\infty}}(\mathcal{l}^c_{\infty}) \le A_{H_1}(\mathcal{l}_1) + B_0 + (B_0 + B_1 + B_{\infty})`,
 
-uniformly in `c` and `L`. -/
+uniformly in {lean}`c` and {lean}`L`. -/
 theorem hamiltonianAction_le_add_add_sum_of_cappedExchangePerturbation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {B : Puncture → ℝ}
     (hB : ∀ q t x, |H q t x| ≤ B q) (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {u : ℝ × ℝ → V}
@@ -898,16 +918,18 @@ theorem hamiltonianAction_le_add_add_sum_of_cappedExchangePerturbation (ω : Sym
       ω hH hHs hB hL hc₀ hc₁ hu hR)).2
   linarith
 
-/-- **The action bound for the limiting actions along the input-exchange family capped at `0`.**
-Let `u` be a map which is `C²` on the capped domain `ℂ ∖ {1}` and solves the Floer equation there
-for the member `c ∈ [0, 1]` of the input-exchange family capped at `0` along a neck of length
-`L > 4`, for bounded period-one `C¹` Hamiltonians `|H_q| ≤ B_q` and almost complex structures
-`J(z)` tamed by `ω`. If the actions of the input loop `ℓ_1(t) = u(φ_1(R + i t))` and of the output
-loop `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` converge to `a_1` and `a_∞` as `R → ∞`, then
+/-- *The action bound for the limiting actions along the input-exchange family capped at $`0`.* Let
+{lean}`u` be a map which is $`C^2` on the capped domain $`\mathbb{C} \setminus \{1\}` and solves the
+Floer equation there for the member $`c \in [0, 1]` of the input-exchange family capped at $`0`
+along a neck of length $`L > 4`, for bounded period-one $`C^1` Hamiltonians $`|H_q| \le B_q` and
+almost complex structures $`J(z)` tamed by {lean}`ω`. If the actions of the input loop
+$`\mathcal{l}_1(t) = u(\varphi_1(R + i t))` and of the output loop
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` converge to $`a_1` and
+$`a_{\infty}` as $`R \to \infty`, then
 
-`a_∞ ≤ a_1 + B_0 + (B_0 + B_1 + B_∞)`,
+$`a_{\infty} \le a_1 + B_0 + (B_0 + B_1 + B_{\infty})`,
 
-uniformly in `c` and `L`. -/
+uniformly in {lean}`c` and {lean}`L`. -/
 theorem le_add_add_sum_of_tendsto_hamiltonianAction_cappedExchangePerturbation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

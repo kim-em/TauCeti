@@ -9,51 +9,56 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Chart
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence along the whole ends of spheres with moving input ends
 
-A sphere with moving input ends has input ends with centres `c` and nonzero scales `a`, read
-through their end lifts `z ↦ c + a φ₀(z)`, and an output end at `∞`, read through `φ_∞`. In a
-closed manifold `M`, a finite-energy Floer solution defined along one of these ends breaks off a
-`1`-periodic orbit there along some sequence of heights `σ_n → ∞`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`). This file proves that when the
-`1`-periodic orbits of the end Hamiltonian are nondegenerate, the end loops converge to a single
-orbit along the whole end, as the height tends to `∞`, for a `C¹` solution, a `C⁴` end Hamiltonian
-and end structures `C³` in the charts of `M`. Such solutions are the limits of sequences of Floer
-solutions along a family of spheres with moving input ends, such as the associativity family, off
-their bubbling points and the centres; the theorem gives these limit configurations well-defined
-asymptotic orbits.
+A sphere with moving input ends has input ends with centres $`c` and nonzero scales $`a`, read
+through their end lifts $`z \mapsto c + a \varphi_0(z)`, and an output end at $`\infty`, read
+through $`\varphi_{\infty}`. In a closed manifold $`M`, a finite-energy Floer solution defined along
+one of these ends breaks off a $`1`-periodic orbit there along some sequence of heights
+$`\sigma_n \to \infty` ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`).
+This file proves that when the $`1`-periodic orbits of the end Hamiltonian are nondegenerate, the
+end loops converge to a single orbit along the whole end, as the height tends to $`\infty`, for a
+$`C^1` solution, a $`C^4` end Hamiltonian and end structures $`C^3` in the charts of $`M`. Such
+solutions are the limits of sequences of Floer solutions along a family of spheres with moving input
+ends, such as the associativity family, off their bubbling points and the centres; the theorem gives
+these limit configurations well-defined asymptotic orbits.
 
-Each end is the end of `0`, respectively `∞`, of the pair of pants read through an affine map
-`A(w) = c + a w` (`A = id` on the output end), so the whole-end theorem for an end read through an
-affine map (`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`) applies. On a sphere with moving
-input ends minus a finite set, the end structures are those of one circle of the end, so they are
-`C³` in the charts of `M` when the structures are
-(`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_realChart_add_mul_endChart`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`). Far out, each end lies in the plane
-minus the centres and the finite set
-(`TauCeti.Floer.exists_forall_realChart_add_mul_positiveEndChart_mem_sdiff`).
+Each end is the end of $`0`, respectively $`\infty`, of the pair of pants read through an affine map
+$`A(w) = c + a w` ($`A = \operatorname{id}` on the output end), so the whole-end theorem for an end
+read through an affine map
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`) applies. On a sphere with
+moving input ends minus a finite set, the end structures are those of one circle of the end, so they
+are $`C^3` in the charts of $`M` when the structures are
+({name}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_realChart_add_mul_endChart`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`). Far out, each end lies in
+the plane minus the centres and the finite set
+({name}`TauCeti.Floer.exists_forall_realChart_add_mul_positiveEndChart_mem_sdiff`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_atTop` and
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_atTop`: a finite-energy solution
-  defined along an input end, respectively the output end, of a sphere with moving input ends, in
-  a closed manifold, converges along the whole end to a nondegenerate orbit.
-* `exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds`: a finite-energy
-  solution on a sphere with moving input ends minus a finite set, such as the bubbling points of a
-  limit, converges along each of its ends to a nondegenerate orbit.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_atTop)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_atTop`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_atTop)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_atTop`:
+  a finite-energy solution defined along an input end, respectively the output end, of a sphere with
+  moving input ends, in a closed manifold, converges along the whole end to a nondegenerate orbit.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds`:
+  a finite-energy solution on a sphere with moving input ends minus a finite set, such as the
+  bubbling points of a limit, converges along each of its ends to a nondegenerate orbit.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   nondegenerate orbits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving input ends and the associativity of the pair-of-pants
   product.
 -/
@@ -73,17 +78,19 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {e : M → F}
 
-/-- **A finite-energy Floer solution converges along an input end of a sphere with moving input
-ends to a nondegenerate orbit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and
-let the datum `K` be `H(t) dt` beyond `T₀` on the input end with centre `c` and scale `a ≠ 0`, read
-through its end lift `z ↦ c + a φ₀(z)`, for a period-one `C⁴` Hamiltonian `H` all of whose
-`1`-periodic orbits are nondegenerate. Let `v` be a `C¹` solution of the Floer equation for `K` and
-the structures `J` on an open set `U` containing the part `s > T` of that end, of finite energy on
-`U`. Let `e : M → F` be an injective `C¹` immersion into a finite-dimensional normed space, let `J`
-be uniformly tame with respect to `e` on every compact subset of `U`, and let `J` be a structure
-`J_in(t, x)` beyond `T₀` on the end, `C³` in the charts of `M`. Then there is a `1`-periodic orbit
-`y` of `H` such that the loops `t ↦ v(c + a φ₀(s + i t))` converge to `y` as `s → ∞`, pointwise in
-`M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer solution converges along an input end of a sphere with moving input ends
+to a nondegenerate orbit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`,
+and let the datum {lean}`K` be $`H(t)\, dt` beyond {lean}`T₀` on the input end with centre {lean}`c`
+and scale $`a \ne 0`, read through its end lift $`z \mapsto c + a \varphi_0(z)`, for a period-one
+$`C^4` Hamiltonian $`H` all of whose $`1`-periodic orbits are nondegenerate. Let {lean}`v` be a
+$`C^1` solution of the Floer equation for {lean}`K` and the structures {lean}`J` on an open set
+{lean}`U` containing the part $`s > T` of that end, of finite energy on {lean}`U`. Let
+$`e : M \to F` be an injective $`C^1` immersion into a finite-dimensional normed space, let
+{lean}`J` be uniformly tame with respect to {lean}`e` on every compact subset of {lean}`U`, and let
+{lean}`J` be a structure $`J_{\mathrm{in}}(t, x)` beyond {lean}`T₀` on the end, $`C^3` in the charts
+of {lean}`M`. Then there is a $`1`-periodic orbit $`y` of $`H` such that the loops
+$`t \mapsto v(c + a \varphi_0(s + i t))` converge to $`y` as $`s \to \infty`, pointwise in {lean}`M`
+and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_atTop
     (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {c a : ℂ} (ha : a ≠ 0) {T₀ : ℝ}
     {Hin : ℝ → M → ℝ}
@@ -134,17 +141,18 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindri
   simp only [Puncture.endSign_zero, one_mul, realChart_add_mul_endChart_zero] at hconv hpt
   exact ⟨y, hy, hconv, hpt⟩
 
-/-- **A finite-energy Floer solution converges along the output end of a sphere with moving input
-ends to a nondegenerate orbit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and
-let the datum `K` be `H(t) dt` beyond `T₀` on the output end, read through its end lift `φ_∞`, for
-a period-one `C⁴` Hamiltonian `H` all of whose `1`-periodic orbits are nondegenerate. Let `v` be a
-`C¹` solution of the Floer equation for `K` and the structures `J` on an open set `U` containing
-the part `s > T` of the output end, of finite energy on `U`. Let `e : M → F` be an injective `C¹`
-immersion into a finite-dimensional normed space, let `J` be uniformly tame with respect to `e` on
-every compact subset of `U`, and let `J` be a structure `J_out(t, x)` beyond `T₀` on the output
-end, `C³` in the charts of `M`. Then there is a `1`-periodic orbit `y` of `H` such that the loops
-`t ↦ v(φ_∞(-s, t))` converge to `y` as `s → ∞`, pointwise in `M` and uniformly after applying
-`e`. -/
+/-- *A finite-energy Floer solution converges along the output end of a sphere with moving input
+ends to a nondegenerate orbit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, and let the datum {lean}`K` be $`H(t)\, dt` beyond {lean}`T₀` on the output end, read
+through its end lift $`\varphi_{\infty}`, for a period-one $`C^4` Hamiltonian $`H` all of whose
+$`1`-periodic orbits are nondegenerate. Let {lean}`v` be a $`C^1` solution of the Floer equation for
+{lean}`K` and the structures {lean}`J` on an open set {lean}`U` containing the part $`s > T` of the
+output end, of finite energy on {lean}`U`. Let $`e : M \to F` be an injective $`C^1` immersion into
+a finite-dimensional normed space, let {lean}`J` be uniformly tame with respect to {lean}`e` on
+every compact subset of {lean}`U`, and let {lean}`J` be a structure $`J_{\mathrm{out}}(t, x)` beyond
+{lean}`T₀` on the output end, $`C^3` in the charts of {lean}`M`. Then there is a $`1`-periodic orbit
+$`y` of $`H` such that the loops $`t \mapsto v(\varphi_{\infty}(-s, t))` converge to $`y` as
+$`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_atTop
     (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ} {Hout : ℝ → M → ℝ}
     (hKH : ∀ z x v, z.re ≤ -T₀ →
@@ -197,24 +205,27 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_atTop
   simp only [Puncture.endSign_inf, neg_one_mul, realChart_zero_add_one_mul] at hconv hpt
   exact ⟨y, hy, hconv, hpt⟩
 
-/-- **A finite-energy Floer solution on a sphere with moving input ends converges along each whole
-end to a nondegenerate orbit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and
-let `K` and `J(z, x)` be a perturbation datum and structures on a sphere with input ends of centres
-`c i` and nonzero scales `a i` and output end at `∞`, cylindrical on the ends: beyond `T₀` on the
-input end `i`, read through its end lift `z ↦ c i + a i φ₀(z)`, `K` is `H_i(t) dt` and `J` is
-`J_i(t, x)`, and beyond `T₀` on the output end, read through `φ_∞`, `K` is `H_∞(t) dt` and `J` is
-`J_∞(t, x)`, for `1`-periodic `C⁴` Hamiltonians `H_i` and `H_∞` all of whose `1`-periodic orbits are
-nondegenerate. Let `Z` be a finite set, and let `J` be `C³` in the charts of `M` over the plane
-minus the centres and `Z`. Suppose that `J` is uniformly tame
-with respect to `e` over every compact subset of the plane minus the centres and `Z`, for an
-injective `C¹` map `e : M → F` into a finite-dimensional normed space with injective differential.
-Let `u` be a `C¹` map on the plane minus the centres and `Z`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` there for the structures `J(z, u)`, with integrable energy density. Then at
-each input end `i` there is a `1`-periodic orbit `y_i` of the Hamiltonian vector field of `H_i`
-such that the loops `t ↦ u(c i + a i φ₀(s + i t))` converge to `y_i` as `s → ∞`, and at the output
-end there is a `1`-periodic orbit `y_∞` of the Hamiltonian vector field of `H_∞` such that the loops
-`t ↦ u(φ_∞(-s + i t))` converge to `y_∞` as `s → ∞`, in both cases pointwise in `M` and uniformly
-after applying `e`. -/
+/-- *A finite-energy Floer solution on a sphere with moving input ends converges along each whole
+end to a nondegenerate orbit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, and let {lean}`K` and $`J(z, x)` be a perturbation datum and structures on a sphere with
+input ends of centres $`c(i)` and nonzero scales $`a(i)` and output end at $`\infty`, cylindrical on
+the ends: beyond {lean}`T₀` on the input end $`i`, read through its end lift
+$`z \mapsto c i + a i \varphi_0(z)`, {lean}`K` is $`H_i(t) dt` and {lean}`J` is $`J_i(t, x)`, and
+beyond {lean}`T₀` on the output end, read through $`\varphi_{\infty}`, {lean}`K` is
+$`H_{\infty}(t) dt` and {lean}`J` is $`J_{\infty}(t, x)`, for $`1`-periodic $`C^4` Hamiltonians
+$`H_i` and $`H_{\infty}` all of whose $`1`-periodic orbits are nondegenerate. Let {lean}`Z` be a
+finite set, and let {lean}`J` be $`C^3` in the charts of {lean}`M` over the plane minus the centres
+and {lean}`Z`. Suppose that {lean}`J` is uniformly tame with respect to {lean}`e` over every compact
+subset of the plane minus the centres and {lean}`Z`, for an injective $`C^1` map $`e : M \to F` into
+a finite-dimensional normed space with injective differential. Let {lean}`u` be a $`C^1` map on the
+plane minus the centres and {lean}`Z`, solving the Floer equation $`(du - X_K)^{0,1} = 0` there for
+the structures $`J(z, u)`, with integrable energy density. Then at each input end $`i` there is a
+$`1`-periodic orbit $`y_i` of the Hamiltonian vector field of $`H_i` such that the loops
+$`t \mapsto u(c i + a i \varphi_0(s + i t))` converge to $`y_i` as $`s \to \infty`, and at the
+output end there is a $`1`-periodic orbit $`y_{\infty}` of the Hamiltonian vector field of
+$`H_{\infty}` such that the loops $`t \mapsto u(\varphi_{\infty}(-s + i t))` converge to
+$`y_{\infty}` as $`s \to \infty`, in both cases pointwise in {lean}`M` and uniformly after applying
+{lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds
     {ι : Type*} [Finite ι] (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} {c a : ι → ℂ}
     (ha : ∀ i, a i ≠ 0) {T₀ : ℝ} {H : ι → ℝ → M → ℝ} {Hout : ℝ → M → ℝ}

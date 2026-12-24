@@ -13,85 +13,94 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The estimate of the formal adjoint along the capped input-exchange family pre-glued at its output
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Far out on the output end, `K_c` is `H_∞(t) dt` in the chart
-`φ_c(ζ) = φ'_∞(ζ) + (c, 0)` recentred at `c` (`TauCeti.Floer.cappedEndChart c false`). Let `u`
-solve the Floer equation of `K_c`, converging along the recentred output end to an orbit `x`, and
-let `v` be a Floer cylinder breaking off there. Gluing the broken configuration starts from the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end
-(`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height `R - 1` of the recentred end and
-the translate of `v` beyond `R + 1`. The Newton iteration that corrects `w_R` to a solution needs a
-right inverse of the linearized operator along `w_R` whose norm does not depend on `R`, and for
-regular `u` and `v` it comes from an injectivity estimate for the formal adjoint `D^*_{w_R}`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of `R`.
+input-exchange family capped at $`0`, $`K_c` $`=` {name}`TauCeti.Floer.cappedExchangePerturbation`
+applied to $`H`, $`L` and $`c`, $`0 \le c \le 1`, on the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Far out on the output end, $`K_c` is
+$`H_{\infty}(t) dt` in the chart $`\varphi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)` recentred
+at $`c` ({forward_lean}`TauCeti.Floer.cappedEndChart c false`). Let $`u` solve the Floer equation of
+$`K_c`, converging along the recentred output end to an orbit $`x`, and let $`v` be a Floer cylinder
+breaking off there. Gluing the broken configuration starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to the height $`R - 1` of the
+recentred end and the translate of $`v` beyond $`R + 1`. The Newton iteration that corrects $`w_R`
+to a solution needs a right inverse of the linearized operator along $`w_R` whose norm does not
+depend on $`R`, and for regular $`u` and $`v` it comes from an injectivity estimate for the formal
+adjoint $`D^*_{w_R}` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant
+independent of $`R`.
 
-The energy of a covector field `η` is measured as in the semi-Fredholm estimate of the adjoint
+The energy of a covector field $`\eta` is measured as in the semi-Fredholm estimate of the adjoint
 along the capped family
-(`exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add` in the
-namespace `TauCeti.SymplecticForm`): on each end `e` of the capped surface the `W^{1,2}` energy
-beyond a height `T` of `η` read as a `(0, 1)`-form in the end chart
-`TauCeti.Floer.cappedEndChart c e` (`TauCeti.Floer.covectorPullback`), the positive end chart `φ'_1`
-on the input end and `φ_c` on the output end, and on the core `Σ_T` (`TauCeti.Floer.cappedCore c T`)
-the `W^{1,2}` energy of `η`. The
-adjoint is measured by `∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight `ρ` of the capped surface
-(`TauCeti.Floer.cappedCylindricalWeight`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Adjoint")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_add`
+in the namespace {name}`TauCeti.SymplecticForm`): on each end $`e` of the capped surface the
+$`W^{1,2}` energy beyond a height $`T` of $`\eta` read as a $`(0, 1)`-form in the end chart
+{forward_lean}`TauCeti.Floer.cappedEndChart c e` ({name}`TauCeti.Floer.covectorPullback`), the
+positive end chart $`\varphi'_1` on the input end and $`\varphi_c` on the output end, and on the
+core $`\Sigma_T` ({forward_lean}`TauCeti.Floer.cappedCore c T`) the $`W^{1,2}` energy of $`\eta`.
+The adjoint is measured by $`\int \rho^{-1} \|D^* \eta\|^2` for the cylindrical weight $`\rho` of
+the capped surface ({name}`TauCeti.Floer.cappedCylindricalWeight`).
 
-The injectivity estimate along `w_R` is patched together from two pieces, as at the output end of
+The injectivity estimate along $`w_R` is patched together from two pieces, as at the output end of
 the input-exchange family
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Adjoint`):
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Adjoint`):
 
-* **the near part**, where `w_R = u`, from the injectivity estimate for `D^*_u` on all of the capped
-  surface, which expresses that `u` is regular;
-* **the far part** of the recentred output end, where `w_R` is close to the translate of `v`, from
+* *the near part*, where $`w_R = u`, from the injectivity estimate for $`D^*_u` on all of the capped
+  surface, which expresses that $`u` is regular;
+* *the far part* of the recentred output end, where $`w_R` is close to the translate of $`v`, from
   the end estimate of
-  `eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueAffineEnd`
-  against the weight `|z - c|²`, which beyond the height `0` of the recentred end is at most `8 ρ⁻¹`
-  (`TauCeti.Floer.norm_sub_sq_le_inv_cappedCylindricalWeight`).
+  {name (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueAffineEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_cappedExchangePerturbation_preglueAffineEnd`
+  against the weight $`|z - c|^2`, which beyond the height $`0` of the recentred end is at most
+  $`8 \rho^{-1}` ({name}`TauCeti.Floer.norm_sub_sq_le_inv_cappedCylindricalWeight`).
 
-The covector field is cut as `η = f η + (1 - f) η` by the cutoff
-`f = TauCeti.Floer.cappedEndCutoff c false a b` (the cutoff `TauCeti.Floer.recenteredCutoff c a b`)
-of the longitudinal coordinate of the recentred end, rising from `0` to `1` on a neck `[a, b]`. The
-error `D^*(f η) - f D^* η` is the derivative of the cutoff times `η` read in `φ_c`; in
-`∫ ρ⁻¹ ‖·‖²` one factor of the Jacobian `4π² |z - c|²` of `φ_c` is absorbed by the change of
-variables, and the other by `ρ⁻¹ ≤ max (|z|², 1/4) ≤ 4 |z - c|²`, so a long neck absorbs the error
-(`TauCeti.SymplecticForm.lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le`, for any
-domain and weight). The energy, its splitting along the cutoff, the absorption at a long neck, the
-energy of the far piece and the transfer of the estimate of the near piece from `u` to `w_R` are
-the ones for an arbitrary family of end charts, core and weight in
-`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching` (`TauCeti.SymplecticForm.adjointEnergy`),
-for the two charts `TauCeti.Floer.cappedEndChart c e`, the core `Σ_T` containing the capped
-puncture `0` and the cylindrical weight of the capped surface.
+The covector field is cut as $`\eta = f \eta + (1 - f) \eta` by the cutoff
+{forward_lean}`f = TauCeti.Floer.cappedEndCutoff c false a b` (the cutoff
+{forward_lean}`TauCeti.Floer.recenteredCutoff c a b`) of the longitudinal coordinate of the
+recentred end, rising from $`0` to $`1` on a neck $`[a, b]`. The error $`D^*(f \eta) - f D^* \eta`
+is the derivative of the cutoff times $`\eta` read in $`\varphi_c`; in $`\int \rho^{-1} \|\cdot\|^2`
+one factor of the Jacobian $`4\pi^2 |z - c|^2` of $`\varphi_c` is absorbed by the change of
+variables, and the other by $`\rho^{-1} \le \max(|z|^2, 1/4) \le 4 |z - c|^2`, so a long neck
+absorbs the error
+({name}`TauCeti.SymplecticForm.lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le`, for
+any domain and weight). The energy, its splitting along the cutoff, the absorption at a long neck,
+the energy of the far piece and the transfer of the estimate of the near piece from $`u` to $`w_R`
+are the ones for an arbitrary family of end charts, core and weight in
+{module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`
+({name}`TauCeti.SymplecticForm.adjointEnergy`), for the two charts
+{forward_lean}`TauCeti.Floer.cappedEndChart c e`, the core $`\Sigma_T` containing the capped
+puncture $`0` and the cylindrical weight of the capped surface.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain`:
-  if `w` agrees with `u` near the part of the capped surface up to the height `b` of one end `e`,
-  `D^*_u` satisfies the injectivity estimate with constant `C₀`, `D^*_w` controls with constant
-  `C₁` the energy in the chart of `e` of covector fields supported beyond the height `r` of `e`,
-  and the neck `[a, b]` is long, then `D^*_w` satisfies the injectivity estimate with constant
-  `8 (C₀ + C₁)`.
-* `eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange`:
-  along the capped input-exchange family, for every large `R`, the injectivity estimates for
-  `D^*_u` and `D^*_v` give the injectivity estimate along `w_R` with the constant
-  `8 (C₀ + 512 π² Cv)`, which does not depend on `R`.
+* {forward (full := TauCeti.SymplecticForm.sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain)}`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain`:
+  if $`w` agrees with $`u` near the part of the capped surface up to the height $`b` of one end
+  $`e`, $`D^*_u` satisfies the injectivity estimate with constant $`C_0`, $`D^*_w` controls with
+  constant $`C_1` the energy in the chart of $`e` of covector fields supported beyond the height
+  $`r` of $`e`, and the neck $`[a, b]` is long, then $`D^*_w` satisfies the injectivity estimate
+  with constant $`8 (C_0 + C_1)`.
+* {forward (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange)}`eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange`:
+  along the capped input-exchange family, for every large $`R`, the injectivity estimates for
+  $`D^*_u` and $`D^*_v` give the injectivity estimate along $`w_R` with the constant
+  $`8 (C_0 + 512 \pi^2 C_v)`, which does not depend on $`R`.
 
-The target is a symplectic vector space. The Sobolev completion and the right inverse along `w_R`
+The target is a symplectic vector space. The Sobolev completion and the right inverse along $`w_R`
 are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the unit
   of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -109,15 +118,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The energy of a covector field on the capped surface -/
 
-/-- **Patching along the cutoff at a long neck of one end.** Let `(J, K_s, K_t)` be data on the
-capped surface with `J` `C¹` and `K_s`, `K_t` `C²` along a map `w` that is `C¹` there, and let
-`f = TauCeti.Floer.cappedEndCutoff c e a b` be the cutoff of the end `e` for `0 ≤ T < a < b` and
-`c ∈ [0, 1]`. If the neck is
-long, `8 (C₀ + C₁) M² ≤ (b - a)²` for the supremum `M` of the derivative of the smooth transition
-function, and the energies in the charts `TauCeti.Floer.cappedEndChart c e`, with the core `Σ_T`,
-of the pieces `f η` and `(1 - f) η` of a `C¹` covector field `η` with compact support in the capped
-surface are at most `C₁` and `C₀` times `∫ ρ⁻¹ ‖D^*_w ·‖²`, then
-`E(η) ≤ 8 (C₀ + C₁) ∫ ρ⁻¹ ‖D^*_w η‖²`. -/
+/-- *Patching along the cutoff at a long neck of one end.* Let $`(J, K_s, K_t)` be data on the
+capped surface with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along a map {lean}`w` that is $`C^1`
+there, and let {forward_lean}`f = TauCeti.Floer.cappedEndCutoff c e a b` be the cutoff of the end
+{lean}`e` for $`0 \le T < a < b` and $`c \in [0, 1]`. If the neck is long,
+$`8 (C_0 + C_1) M^2 \le (b - a)^2` for the supremum $`M` of the derivative of the smooth transition
+function, and the energies in the charts {lean}`TauCeti.Floer.cappedEndChart c e`, with the core
+$`\Sigma_T`, of the pieces $`f \eta` and $`(1 - f) \eta` of a $`C^1` covector field {lean}`η` with
+compact support in the capped surface are at most {lean}`C₁` and {lean}`C₀` times
+$`\int \rho^{-1} \|D^*_w \cdot\|^2`, then
+$`E(\eta) \le 8 (C_0 + C_1) \int \rho^{-1} \|D^*_w \eta\|^2`. -/
 private theorem adjointEnergy_cappedEndChart_le_mul_integral_floerLinearizationAdjoint_of_cutoff
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {w : ℝ × ℝ → V} (hJ : ∀ z ∈ cappedDomain, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -163,10 +173,10 @@ private theorem adjointEnergy_cappedEndChart_le_mul_integral_floerLinearizationA
     hfar hnear
 
 omit [FiniteDimensional ℝ V] in
-/-- **A far piece only sees its end.** A covector field supported beyond the height `T ≥ 0` of the
-end `e` of the capped surface, for `c ∈ [0, 1]`, vanishes on the core `Σ_T` and on the other end
-beyond the height `0`, so its energy is at most that of its pullback to the chart of `e` beyond the
-height `0`. -/
+/-- *A far piece only sees its end.* A covector field supported beyond the height $`T \ge 0` of the
+end {lean}`e` of the capped surface, for $`c \in [0, 1]`, vanishes on the core $`\Sigma_T` and on
+the other end beyond the height $`0`, so its energy is at most that of its pullback to the chart of
+{lean}`e` beyond the height $`0`. -/
 private theorem adjointEnergy_cappedEndChart_le_of_tsupport_subset {J : ℝ × ℝ → V → V →L[ℝ] V}
     {w : ℝ × ℝ → V} (hJ : ∀ z ∈ cappedDomain, ContDiffAt ℝ 1 (uncurry J) (z, w z))
     (hw : ∀ z ∈ cappedDomain, ContDiffAt ℝ 1 w z) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (e : Bool)
@@ -190,27 +200,32 @@ private theorem adjointEnergy_cappedEndChart_le_of_tsupport_subset {J : ℝ × �
 
 /-! ### The patched estimate -/
 
-/-- **Patching the estimate of the formal adjoint at a long neck of one end of the capped
-surface.** Let `(J, K_s, K_t)` be data on the capped surface `ℂ ∖ {1}` with `J` `C¹` and `K_s`,
-`K_t` `C²` along a map `w` that is `C¹` there, let `c ∈ [0, 1]`, let `e` be an end of the capped
-surface, the input end at `1` (`true`) or the output end recentred at `c` (`false`), and let `u` be
-a map that agrees with `w` near every point of the capped surface whose longitudinal coordinate
-`TauCeti.Floer.cappedEndCoord c e` on the end `e` is at most `b`. Suppose that
+/-- *Patching the estimate of the formal adjoint at a long neck of one end of the capped surface.*
+Let $`(J, K_s, K_t)` be data on the capped surface $`\mathbb{C} \setminus \{1\}` with {lean}`J`
+$`C^1` and $`K_s`, $`K_t` $`C^2` along a map {lean}`w` that is $`C^1` there, let $`c \in [0, 1]`,
+let {lean}`e` be an end of the capped surface, the input end at $`1` ({name}`true`) or the output
+end recentred at {lean}`c` ({name}`false`), and let {lean}`u` be a map that agrees with {lean}`w`
+near every point of the capped surface whose longitudinal coordinate
+{lean}`TauCeti.Floer.cappedEndCoord c e` on the end {lean}`e` is at most {lean}`b`. Suppose that
 
-* **along `u`** the formal adjoint satisfies the injectivity estimate
-  `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²` covector field `η` with compact support in the
-  capped surface, where `E_u(η)` is the energy of `η` read beyond the height `T` in the charts
-  `TauCeti.Floer.cappedEndChart c e` of the two ends, as the `(0, 1)`-forms
-  `η' = η (φ ·) ∘ (a' + b' J)` (`TauCeti.Floer.covectorPullback`), plus the energy of `η` on the
-  core `Σ_T`, and `ρ` is the cylindrical weight of the capped surface;
-* **along `w`, far out on the end `e`**, every such `η` supported beyond the height `r` of that end
-  satisfies `∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C₁ ∫ ρ⁻¹ ‖D^*_w η‖²`, with `η'`
-  read in the chart `TauCeti.Floer.cappedEndChart c e` of that end: the positive end chart `φ'_1`
-  on the input end, and the recentred chart `φ_c(ζ) = φ'_∞(ζ) + (c, 0)` on the output end.
+* *along {lean}`u`* the formal adjoint satisfies the injectivity estimate
+  $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2` for every $`C^2` covector field {lean}`η`
+  with compact support in the capped surface, where $`E_u(\eta)` is the energy of {lean}`η` read
+  beyond the height {lean}`T` in the charts {lean}`TauCeti.Floer.cappedEndChart c e` of the two
+  ends, as the $`(0, 1)`-forms $`\eta' = \eta (\varphi \cdot) \circ (a' + b' J)`
+  ({name}`TauCeti.Floer.covectorPullback`), plus the energy of {lean}`η` on the core $`\Sigma_T`,
+  and $`\rho` is the cylindrical weight of the capped surface;
+* *along {lean}`w`, far out on the end {lean}`e`*, every such {lean}`η` supported beyond the height
+  {lean}`r` of that end satisfies
+  $`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C_1 \int \rho^{-1} \|D^*_w \eta\|^2`,
+  with $`\eta'` read in the chart {lean}`TauCeti.Floer.cappedEndChart c e` of that end: the positive
+  end chart $`\varphi'_1` on the input end, and the recentred chart
+  $`\varphi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)` on the output end.
 
-If `0 ≤ T < a < b`, `r < a` and the neck `[a, b]` is long, `8 (C₀ + C₁) M² ≤ (b - a)²` for the
-supremum `M` of the derivative of the smooth transition function, then `D^*_w` satisfies the
-injectivity estimate `E_w(η) ≤ 8 (C₀ + C₁) ∫ ρ⁻¹ ‖D^*_w η‖²` on all of the capped surface. -/
+If $`0 \le T < a < b`, $`r < a` and the neck $`[a, b]` is long, $`8 (C_0 + C_1) M^2 \le (b - a)^2`
+for the supremum $`M` of the derivative of the smooth transition function, then $`D^*_w` satisfies
+the injectivity estimate $`E_w(\eta) \le 8 (C_0 + C_1) \int \rho^{-1} \|D^*_w \eta\|^2` on all of
+the capped surface. -/
 theorem sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_cappedDomain
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u w : ℝ × ℝ → V} (hJ : ∀ z ∈ cappedDomain, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -274,10 +289,10 @@ theorem sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoin
 
 /-! ### Along the capped input-exchange family -/
 
-/-- **From the weight `|z - c|²` to the weight `ρ⁻¹`.** For a covector field `η` with compact
-support beyond the height `r ≥ 0` of the output end recentred at `c ∈ [0, 1]`, a bound by
-`∫ |z - c|² ‖D^* η‖²` gives a bound by `8 ∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight `ρ` of the
-capped surface. -/
+/-- *From the weight $`|z - c|^2` to the weight $`\rho^{-1}`.* For a covector field {lean}`η` with
+compact support beyond the height $`r \ge 0` of the output end recentred at $`c \in [0, 1]`, a bound
+by $`\int |z - c|^2 \|D^* \eta\|^2` gives a bound by $`8 \int \rho^{-1} \|D^* \eta\|^2` for the
+cylindrical weight $`\rho` of the capped surface. -/
 private theorem mul_integral_norm_sub_sq_le_of_cappedDomain (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
     (hJ : ∀ z ∈ cappedDomain, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -297,32 +312,37 @@ private theorem mul_integral_norm_sub_sq_le_of_cappedDomain (ω : SymplecticForm
       (continuousOn_inv_cappedCylindricalWeight.mono fun _ ↦ mem_cappedDomain.1) hη subset_rfl hηc
       fun z hz ↦ (hηR hz).1) C
 
-/-- **The estimate of the formal adjoint along the capped input-exchange family pre-glued at its
-output end.** For `L > 4`, `0 ≤ c ≤ 1` and one-periodic jointly `C²` Hamiltonians `H`, let `J(z, y)`
-be structures, `C¹` on the capped surface `ℂ ∖ {1}` times `V`, which are `J_e(t)` at the points of
-the recentred output end chart `φ_c(ζ) = φ'_∞(ζ) + (c, 0)` beyond the height `2`, for a `C²` family
-`J_e`. Let `x` be a one-periodic orbit of the end Hamiltonian `H'_∞` of the positive output end, let
-`u` be `C¹` on the capped surface, `C²` and a solution of the Floer equation of the capped
-input-exchange datum `TauCeti.Floer.cappedExchangePerturbation H L c` at those points, and let `v`
-be a `C²` Floer cylinder for `J_e(t)` and `H'_∞(t) dt`, of period one in `t`. Suppose that `u ∘ φ_c`
-converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The estimate of the formal adjoint along the capped input-exchange family pre-glued at its
+output end.* For $`L > 4`, $`0 \le c \le 1` and one-periodic jointly $`C^2` Hamiltonians {lean}`H`,
+let $`J(z, y)` be structures, $`C^1` on the capped surface $`\mathbb{C} \setminus \{1\}` times
+{lean}`V`, which are $`J_e(t)` at the points of the recentred output end chart
+$`\varphi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)` beyond the height $`2`, for a $`C^2` family
+$`J_e`. Let {lean}`x` be a one-periodic orbit of the end Hamiltonian $`H'_{\infty}` of the positive
+output end, let {lean}`u` be $`C^1` on the capped surface, $`C^2` and a solution of the Floer
+equation of the capped input-exchange datum {lean}`TauCeti.Floer.cappedExchangePerturbation H L c`
+at those points, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and
+$`H'_{\infty}(t) dt`, of period one in $`t`. Suppose that $`u \circ \varphi_c` converges to
+{lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the capped surface, where `E_u(η)` is the energy of
-  `η` read beyond the height `T ≥ 0` in the charts `TauCeti.Floer.cappedEndChart c e` of the input
-  end and the recentred output end, as the `(0, 1)`-forms `η (φ ·) ∘ (a' + b' J)`, plus the energy
-  of `η` on the core `Σ_T`, and `ρ` is the cylindrical weight of the capped surface;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-  fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the capped surface, where
+  $`E_u(\eta)` is the energy of $`\eta` read beyond the height $`T \ge 0` in the charts
+  {forward_lean}`TauCeti.Floer.cappedEndChart c e` of the input end and the recentred output end, as
+  the $`(0, 1)`-forms $`\eta (\varphi \cdot) \circ (a' + b' J)`, plus the energy of $`\eta` on the
+  core $`\Sigma_T`, and $`\rho` is the cylindrical weight of the capped surface;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R`, the formal adjoint `D^*_{w_R}` of the linearized Floer
-operator of the capped input-exchange datum along the map `w_R = preglueAffineEnd c 1 ∞ x u v R`
-pre-glued at the recentred output end satisfies the injectivity estimate
+Then for every large gluing parameter $`R`, the formal adjoint $`D^*_{w_R}` of the linearized Floer
+operator of the capped input-exchange datum along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end satisfies the injectivity estimate
 
-`E_{w_R}(η) ≤ 8 (C₀ + 512 π² Cv) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 (C_0 + 512 \pi^2 C_v) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-for every `C²` covector field `η` with compact support in the capped surface. The constant does not
-depend on `R`. -/
+for every $`C^2` covector field $`\eta` with compact support in the capped surface. The constant
+does not depend on $`R`. -/
 theorem
 eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

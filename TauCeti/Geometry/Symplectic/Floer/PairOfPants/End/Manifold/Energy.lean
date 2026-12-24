@@ -10,46 +10,52 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy at the asymptotic orbits of a Floer pair of pants in a manifold
 
-Let `u` be a Floer solution on the pair of pants `S = ℂ ∖ {0, 1}` with image in a compact set
-`B`. Assume that the perturbation equals `H_q(t) dt` sufficiently far along each end `q`.
-The end convergence theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold` identify the limits of the boundary
-terms in the energy identity. When symplectic area and curvature are integrable
-on `S`, boundedness of continuous `H_q` on `[0, 1] × B` gives finite Floer energy beforehand
-(`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact`) and dominated
-convergence of the end-loop integrals
-(`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact`). Combined with
-`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm` and
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`, this makes
-the Floer energy density integrable on `S` and gives
+Let $`u` be a Floer solution on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with image in
+a compact set $`B`. Assume that the perturbation equals $`H_q(t) dt` sufficiently far along each end
+$`q`. The end convergence theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold` identify the limits of the
+boundary terms in the energy identity. When symplectic area and curvature are integrable on $`S`,
+boundedness of continuous $`H_q` on $`[0, 1] \times B` gives finite Floer energy beforehand
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_ne_top_of_isCompact`)
+and dominated convergence of the end-loop integrals
+({name}`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact`). Combined with
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`,
+this makes the Floer energy density integrable on $`S` and gives
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, y_q(t)) dt - ∫_S R_K(u)`
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, y_q(t))\, dt - \int_S R_K(u)`
 
-at the asymptotic (or contractible asymptotic) `1`-periodic orbits `y_q`, both for general
+at the asymptotic (or contractible asymptotic) $`1`-periodic orbits $`y_q`, both for general
 perturbations that are cylindrical on the ends
-(`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated`,
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm`,
-`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isolated`, and
-`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isCompact`) and for
-`TauCeti.Floer.pairOfPantsPerturbation`
-(`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isolated`,
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isCompact`,
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation`,
-`exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation_of_isCompact`, and
-`exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated)}`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm)}`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isolated)}`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isolated`,
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isCompact)}`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isCompact`)
+and for {name}`TauCeti.Floer.pairOfPantsPerturbation`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isolated)}`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isolated`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isCompact)}`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isCompact`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation_of_isCompact)}`exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation_of_isCompact`,
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation)}`exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   nondegenerate orbits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the asymptotics and the energy identity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations on punctured surfaces and their energy identities.
 -/
 
@@ -77,7 +83,8 @@ namespace IsNondegenerate
 
 omit [FiniteDimensional ℝ F] in
 /-- Shared finite-energy and energy-identity assembly for a Floer pair of pants in a compact set
-`B`, before and after pointwise end-loop convergence `u(φ_q(±s, t)) → y_q(t)` is obtained. -/
+{lean}`B`, before and after pointwise end-loop convergence $`u(\varphi_q(\pm s, t)) \to y_q(t)` is
+obtained. -/
 private theorem lintegral_ne_top_and_integral_of_tendsto
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -150,18 +157,21 @@ private theorem lintegral_ne_top_and_integral_of_tendsto
     simp only [hS]
     exact hω.integral_floerEnergyDensity_of_eq_smul_endAngularForm hK hKH hH hu hEint hA' hR' hh
 
-/-- **The pair-of-pants energy identity with isolated asymptotic orbits, for a manifold target.**
-Let `ω` be a nondegenerate two-form on a manifold `M`, `K` a `C¹` perturbation on `S × M` equal to
-`H_q(t) dt` beyond `T₀` on each end `q` for `1`-periodic `C¹` Hamiltonians `H_q`, and `u` a `C¹` map
-on `S` with image in a compact set `B ⊆ M`, solving `(du - X_K)^{0,1} = 0` on `S` with integrable
-symplectic area and curvature. Let `e : M → F` be `C¹`, injective on `B` with injective differential
-at the points of `B`, suppose that `c ‖d e v‖² ≤ ω(v, J z v)` on `S` with `c > 0`, that
-`(e ∘ u) ∘ φ'_q` has bounded derivative on some strip `(b, ∞) × [0, 1]` at each end `q`, and that
-every `1`-periodic orbit of `H_q` in `B` is isolated at `t = 0` among `1`-periodic orbits of `H_q`
-in `B`. Then `u` automatically has finite and integrable Floer energy on `S`, the end loops
-`t ↦ u(φ_q(±s, t))` converge as `s → ∞` to `1`-periodic orbits `y_q` of `H_q` in `B`, and
+/-- *The pair-of-pants energy identity with isolated asymptotic orbits, for a manifold target.* Let
+{lean}`ω` be a nondegenerate two-form on a manifold {lean}`M`, {lean}`K` a $`C^1` perturbation on
+$`S \times M` equal to $`H_q(t) dt` beyond {lean}`T₀` on each end $`q` for $`1`-periodic $`C^1`
+Hamiltonians $`H_q`, and {lean}`u` a $`C^1` map on $`S` with image in a compact set
+$`B \subseteq M`, solving $`(du - X_K)^{0,1} = 0` on $`S` with integrable symplectic area and
+curvature. Let $`e : M \to F` be $`C^1`, injective on {lean}`B` with injective differential at the
+points of {lean}`B`, suppose that $`c \|d e(v)\|^2 \le \omega(v, J(z) v)` on $`S` with $`c > 0`,
+that $`(e \circ u) \circ \varphi'_q` has bounded derivative on some strip
+$`(b, \infty) \times [0, 1]` at each end $`q`, and that every $`1`-periodic orbit of $`H_q` in
+{lean}`B` is isolated at $`t = 0` among $`1`-periodic orbits of $`H_q` in {lean}`B`. Then {lean}`u`
+automatically has finite and integrable Floer energy on $`S`, the end loops
+$`t \mapsto u(\varphi_q(\pm s, t))` converge as $`s \to \infty` to $`1`-periodic orbits $`y_q` of
+$`H_q` in {lean}`B`, and
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, y_q(t)) dt - ∫_S R_K(u)`. -/
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, y_q(t))\, dt - \int_S R_K(u)`. -/
 theorem
     exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated
     (hω : ω.IsNondegenerate)
@@ -228,11 +238,11 @@ theorem
   obtain ⟨hh, hEint, hid⟩ := hinter y hyp
   exact ⟨y, fun q ↦ ⟨hy q, hyB q, hyu q, hyp q, hh q⟩, hEint, hid⟩
 
-/-- **The pair-of-pants energy identity with nondegenerate asymptotic orbits, for a manifold
-target.** Specialization of
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated` on
-a Hausdorff boundaryless manifold with `H_q` of class `C²`, when every `1`-periodic orbit of `H_q`
-in `B` is nondegenerate. -/
+/-- *The pair-of-pants energy identity with nondegenerate asymptotic orbits, for a manifold target.*
+Specialization of
+{name}`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated`
+on a Hausdorff boundaryless manifold with $`H_q` of class $`C^2`, when every $`1`-periodic orbit of
+$`H_q` in {lean}`B` is nondegenerate. -/
 theorem exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm
     [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -289,10 +299,11 @@ theorem exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endA
     hK hKH hH (fun q ↦ (hHs q).of_le one_le_two) he hB he_inj hde hu huB J hc hJc hfloer hA hR hC
     fun q ↦ hω.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq (hHs q) (hnd q)
 
-/-- **The energy identity for `pairOfPantsPerturbation` with isolated asymptotic orbits in a
-compact set.** Specialization of
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated` to
-`TauCeti.Floer.pairOfPantsPerturbation H`, whose curvature is automatically integrable along `u`. -/
+/-- *The energy identity for {name}`pairOfPantsPerturbation` with isolated asymptotic orbits in a
+compact set.* Specialization of
+{name}`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated`
+to {lean}`TauCeti.Floer.pairOfPantsPerturbation H`, whose curvature is automatically integrable
+along {lean}`u`. -/
 theorem
     exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isolated
     (hω : ω.IsNondegenerate)
@@ -349,10 +360,11 @@ theorem
     hu huB J hc hJc hfloer hA
     (integrableOn_hamiltonianCurvature_pairOfPantsPerturbation ω hH hHs hu.continuousOn) hC hiso
 
-/-- **The energy identity for `pairOfPantsPerturbation` with nondegenerate asymptotic orbits in a
-compact set.** Specialization of
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm` to
-`TauCeti.Floer.pairOfPantsPerturbation H`, whose curvature is automatically integrable along `u`. -/
+/-- *The energy identity for {name}`pairOfPantsPerturbation` with nondegenerate asymptotic orbits in
+a compact set.* Specialization of
+{name}`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm` to
+{lean}`TauCeti.Floer.pairOfPantsPerturbation H`, whose curvature is automatically integrable along
+{lean}`u`. -/
 theorem
     exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isCompact
     [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
@@ -406,9 +418,10 @@ theorem
     hH (fun q ↦ (hHs q).of_le one_le_two) he hB he_inj hde hu huB J hc hJc hfloer hA hC fun q ↦
       hω.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq (hHs q) (hnd q)
 
-/-- **The energy identity for `pairOfPantsPerturbation` on a closed manifold.** Specialization of
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isCompact` when
-`M` is compact and `B = univ`. -/
+/-- *The energy identity for {name}`pairOfPantsPerturbation` on a closed manifold.* Specialization
+of
+{name}`exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation_of_isCompact`
+when {lean}`M` is compact and {forward_lean}`B = univ`. -/
 theorem exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPerturbation
     [CompactSpace M] [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
     (hH : ∀ q, Periodic (H q) 1)
@@ -461,14 +474,14 @@ theorem exists_mem_periodicSolutions_integral_floerEnergyDensity_pairOfPantsPert
       hfloer hA hC fun q y hy _ ↦ hnd q y hy
   exact ⟨y, fun q ↦ ⟨(hy q).1, (hy q).2.2⟩, hEint, hid⟩
 
-/-- **The pair-of-pants energy identity with isolated contractible asymptotic orbits.** Under the
+/-- *The pair-of-pants energy identity with isolated contractible asymptotic orbits.* Under the
 hypotheses of
-`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated`,
-if on each end `q` some loop `t ↦ u(φ_q(±s, t))` (`s > 0`) is contractible in `M` and every
-contractible `1`-periodic orbit of `H_q` in `B` is isolated at `t = 0` among contractible
-`1`-periodic orbits in `B`, then `u` has finite and integrable Floer energy on `S`, converges along
-each end `q` to a contractible `1`-periodic orbit `y_q` in `B`, and satisfies the energy identity at
-those orbits. -/
+{name}`exists_mem_periodicSolutions_integral_floerEnergyDensity_of_eq_smul_endAngularForm_of_isolated`,
+if on each end $`q` some loop $`t \mapsto u(\varphi_q(\pm s, t))` ($`s > 0`) is contractible in
+{lean}`M` and every contractible $`1`-periodic orbit of $`H_q` in {lean}`B` is isolated at $`t = 0`
+among contractible $`1`-periodic orbits in {lean}`B`, then {lean}`u` has finite and integrable Floer
+energy on $`S`, converges along each end $`q` to a contractible $`1`-periodic orbit $`y_q` in
+{lean}`B`, and satisfies the energy identity at those orbits. -/
 theorem exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isolated
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -536,11 +549,11 @@ theorem exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_
   obtain ⟨hh, hEint, hid⟩ := hinter y hyp
   exact ⟨y, fun q ↦ ⟨hy q, hyB q, hyu q, hyp q, hh q⟩, hEint, hid⟩
 
-/-- **The pair-of-pants energy identity with nondegenerate contractible asymptotic orbits.**
+/-- *The pair-of-pants energy identity with nondegenerate contractible asymptotic orbits.*
 Specialization of
-`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isolated` on a Hausdorff
-boundaryless manifold with `H_q` of class `C²`, assuming nondegeneracy only on
-`TauCeti.contractiblePeriodicSolutions`. -/
+{name}`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isolated` on a
+Hausdorff boundaryless manifold with $`H_q` of class $`C^2`, assuming nondegeneracy only on
+{name}`TauCeti.contractiblePeriodicSolutions`. -/
 theorem exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isCompact
     [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -602,10 +615,10 @@ theorem exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_
         (contractiblePeriodicSolutions_subset hy) (hnd q y hy hyB)).mono fun _ hp y' hy' _ ↦
           hp y' (contractiblePeriodicSolutions_subset hy')
 
-/-- **The energy identity for `pairOfPantsPerturbation` with contractible asymptotic orbits in a
-compact set.** Specialization of
-`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isCompact` to
-`TauCeti.Floer.pairOfPantsPerturbation H`. -/
+/-- *The energy identity for {name}`pairOfPantsPerturbation` with contractible asymptotic orbits in
+a compact set.* Specialization of
+{name}`exists_mem_contractiblePeriodicSolutions_integral_floerEnergyDensity_eq_of_isCompact` to
+{lean}`TauCeti.Floer.pairOfPantsPerturbation H`. -/
 theorem exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation_of_isCompact
     [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
     (hH : ∀ q, Periodic (H q) 1)
@@ -663,10 +676,10 @@ theorem exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbatio
     hu huB hnull J hc hJc hfloer hA
     (integrableOn_hamiltonianCurvature_pairOfPantsPerturbation ω hH hHs1 hu.continuousOn) hC hnd
 
-/-- **The energy identity for `pairOfPantsPerturbation` with contractible asymptotic orbits on a
-closed manifold.** Specialization of
-`exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation_of_isCompact` when `M` is
-compact and `B = univ`. -/
+/-- *The energy identity for {name}`pairOfPantsPerturbation` with contractible asymptotic orbits on
+a closed manifold.* Specialization of
+{name}`exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation_of_isCompact` when
+{lean}`M` is compact and {forward_lean}`B = univ`. -/
 theorem exists_mem_contractiblePeriodicSolutions_integral_pairOfPantsPerturbation
     [CompactSpace M] [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
     (hH : ∀ q, Periodic (H q) 1)

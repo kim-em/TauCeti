@@ -7,66 +7,71 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the linearized operator along the input-exchange family
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair of pants
-`S = ℂ ∖ {0, 1}`: the pair-of-pants datum far out on the two input ends, and on the output end the
-pair-of-pants datum translated by `c`, which is `H_∞(t) dt` in the end chart `c + φ'_∞` recentred
-at `c`. The realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of `K_c`
-along a map `u` that solves the Floer equation on the ends and converges there to nondegenerate
-orbits is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation`). This
+$`K_c` given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`,
+$`0 \le c \le 1`, on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`: the pair-of-pants datum
+far out on the two input ends, and on the output end the pair-of-pants datum translated by $`c`,
+which is $`H_{\infty}(t) dt` in the end chart $`c + \varphi'_{\infty}` recentred at $`c`. The
+realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of $`K_c` along a map
+$`u` that solves the Floer equation on the ends and converges there to nondegenerate orbits is
+Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation`). This
 file shows that its index depends only on the end data.
 
-* **The data over the core.** The index of `D_u` is the index of the operator of any Floer data on
-  `S` with the same end data: equal, beyond some height of the input ends and of the output end
-  recentred at `c`, to the same almost complex structures `J_q(t)` and to the pair-of-pants
-  perturbation of the same Hamiltonians, translated by `c` on the output end
-  (`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`, in the
-  namespace `TauCeti.SymplecticForm` like the other theorems of this file). In particular it does
-  not depend on the almost complex structures over the core
-  (`index_floerConformalSobolevOperator_exchangePerturbation_eq`).
-* **The map over the core.** A second map `u'` equal to `u` far out on the input ends and on the
+* *The data over the core.* The index of $`D_u` is the index of the operator of any Floer data on
+  $`S` with the same end data: equal, beyond some height of the input ends and of the output end
+  recentred at $`c`, to the same almost complex structures $`J_q(t)` and to the pair-of-pants
+  perturbation of the same Hamiltonians, translated by $`c` on the output end
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`,
+  in the namespace {name}`TauCeti.SymplecticForm` like the other theorems of this file). In
+  particular it does not depend on the almost complex structures over the core
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq)}`index_floerConformalSobolevOperator_exchangePerturbation_eq`).
+* *The map over the core.* A second map $`u'` equal to $`u` far out on the input ends and on the
   recentred output end gives the same index
-  (`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`).
-  The map `u'` need not solve the Floer equation over the core.
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`).
+  The map $`u'` need not solve the Floer equation over the core.
 
 These are the invariance of the index of operators with a recentred output end under the data over
-the core (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_data`) and
-under the map over the core
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_map`), applied at
-the member `c`, whose operator is Fredholm. On the part `s > 0` of the input ends the components
-of `K_c` are those of the pair-of-pants datum
-(`TauCeti.Floer.exchangePerturbation_components_eq_of_pos_fst_positiveEndCoord`), and beyond the
-height `1` of the output end those of its translate by `c` are
-(`TauCeti.Floer.exchangePerturbation_add_components_eq_of_one_lt_fst_positiveEndCoord`), so `K_c`
-has the end data of the member `c`. The almost complex structures are assumed `ω`-tame
+the core ({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_data`)
+and under the map over the core
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_recentered_map`), applied
+at the member $`c`, whose operator is Fredholm. On the part $`s > 0` of the input ends the
+components of $`K_c` are those of the pair-of-pants datum
+({name}`TauCeti.Floer.exchangePerturbation_components_eq_of_pos_fst_positiveEndCoord`), and beyond
+the height $`1` of the output end those of its translate by $`c` are
+({name}`TauCeti.Floer.exchangePerturbation_add_components_eq_of_one_lt_fst_positiveEndCoord`), so
+$`K_c` has the end data of the member $`c`. The almost complex structures are assumed $`\omega`-tame
 everywhere, as the invariance theorems require.
 
-The target is a finite-dimensional complex inner product space `F` with `ω = Im ⟪·, ·⟫`. The end
-data move with `c`, so the index is compared only between operators at the same member `c`, and
-its value is not computed here.
+The target is a finite-dimensional complex inner product space $`F` with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`. The end data move with $`c`, so the
+index is compared only between operators at the same member $`c`, and its value is not computed
+here.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`: the index at
-  the member `c` is the index of any Floer data with the same recentred end data.
-* `index_floerConformalSobolevOperator_exchangePerturbation_eq`: the index at the member `c` does
-  not depend on the almost complex structures over the core.
-* `index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`: the index at the member `c`
-  does not depend on the map over the core.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`:
+  the index at the member $`c` is the index of any Floer data with the same recentred end data.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq)}`index_floerConformalSobolevOperator_exchangePerturbation_eq`:
+  the index at the member $`c` does not depend on the almost complex structures over the core.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`:
+  the index at the member $`c` does not depend on the map over the core.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its graded
   commutativity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on the index of real Cauchy–Riemann operators on punctured Riemann surfaces.
 -/
 
@@ -81,16 +86,18 @@ open Floer
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The index along the input-exchange family is that of any data with the same ends.** Under
-the hypotheses of `isFredholm_floerConformalSobolevOperator_exchangePerturbation`, suppose also
-that `J` is `ω`-tame. Let `(J', K'_s, K'_t)` be Floer data on `S = ℂ ∖ {0, 1}` with `ω`-tame
-almost complex structures, `C¹` (with `C²` Hamiltonians) along the graph of `u` and `ω`-compatible
-along it, which beyond the height `R₁'` of the input ends and of the output end recentred at `c`
-are the end data of the member `c`: in the positive end charts `φ'_q` of the input ends and in the
-recentred chart `c + φ'_∞` of the output end the structures are `J_q(t)`, and the perturbation is
-the pair-of-pants perturbation of `H`, translated by `c` on the output end. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `(J, K_c)` has the index of
-the realization of the linearized Floer operator of `(J', K'_s, K'_t)`. -/
+/-- *The index along the input-exchange family is that of any data with the same ends.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_exchangePerturbation`, suppose also
+that {lean}`J` is {lean}`ω`-tame. Let $`(J', K'_s, K'_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}` with {lean}`ω`-tame almost complex structures, $`C^1` (with
+$`C^2` Hamiltonians) along the graph of {lean}`u` and {lean}`ω`-compatible along it, which beyond
+the height {lean}`R₁'` of the input ends and of the output end recentred at {lean}`c` are the end
+data of the member {lean}`c`: in the positive end charts $`\varphi'_q` of the input ends and in the
+recentred chart $`c + \varphi'_{\infty}` of the output end the structures are $`J_q(t)`, and the
+perturbation is the pair-of-pants perturbation of {lean}`H`, translated by {lean}`c` on the output
+end. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of
+$`(J, K_c)` has the index of the realization of the linearized Floer operator of
+$`(J', K'_s, K'_t)`. -/
 theorem index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)
@@ -179,14 +186,14 @@ theorem index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentere
     (ω.isFredholm_floerConformalSobolevOperator_exchangePerturbation hω hH hHs hc₀ hc₁ hX hx hxp
       hnd hJe hJex hJx hJeq hJeq_inf hJ hu hc hF hF_inf hux hux_inf hδ hδ_inf)).symm
 
-/-- **The index along the input-exchange family does not depend on the almost complex structures
-over the core.** Under the hypotheses of
-`isFredholm_floerConformalSobolevOperator_exchangePerturbation`, suppose also that `J` is
-`ω`-tame. Let `J'` be other `ω`-tame almost complex structures, `C¹` along `u` and `ω`-compatible
-along it, equal to the same structures `J_q(t)` beyond the height `R₁'` of the input ends and of
-the output end recentred at `c`. Then the realizations `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the
-linearized Floer operators of `(J, K_c)` and `(J', K_c)` at the same member `c` have the same
-index. -/
+/-- *The index along the input-exchange family does not depend on the almost complex structures over
+the core.* Under the hypotheses of
+{name}`isFredholm_floerConformalSobolevOperator_exchangePerturbation`, suppose also that {lean}`J`
+is {lean}`ω`-tame. Let {lean}`J'` be other {lean}`ω`-tame almost complex structures, $`C^1` along
+{lean}`u` and {lean}`ω`-compatible along it, equal to the same structures $`J_q(t)` beyond the
+height {lean}`R₁'` of the input ends and of the output end recentred at {lean}`c`. Then the
+realizations $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operators of $`(J, K_c)`
+and $`(J', K_c)` at the same member {lean}`c` have the same index. -/
 theorem index_floerConformalSobolevOperator_exchangePerturbation_eq
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)
@@ -262,13 +269,14 @@ theorem index_floerConformalSobolevOperator_exchangePerturbation_eq
     (fun z hz ↦ contDiffAt_uncurry_exchangePerturbation hH hHs₂ c hz (u z) Complex.I) hJt hJ't hu
     hc hc' hF hF_inf hux hux_inf hδ hδ_inf
 
-/-- **The index along the input-exchange family does not depend on the map over the core.** Under
-the hypotheses of `isFredholm_floerConformalSobolevOperator_exchangePerturbation`, suppose also
-that `J` is `ω`-tame. Let `u'` be a map equal to `u` on `S` beyond the height `R₀` of the input
-ends and of the output end recentred at `c`, with `u' - u` of class `C³` on `S`, along which `J` is
-`C¹` and compatible with `ω`. The map `u'` need not solve the Floer equation over the core. Then
-the realizations `D_{u'}` and `D_u` of the linearized Floer operator of `(J, K_c)` from
-`W^{1,2}_0(S, F)` to `L²(S, F)` have the same index. -/
+/-- *The index along the input-exchange family does not depend on the map over the core.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_exchangePerturbation`, suppose also
+that {lean}`J` is {lean}`ω`-tame. Let {lean}`u'` be a map equal to {lean}`u` on $`S` beyond the
+height {lean}`R₀` of the input ends and of the output end recentred at {lean}`c`, with $`u' - u` of
+class $`C^3` on $`S`, along which {lean}`J` is $`C^1` and compatible with {lean}`ω`. The map
+{lean}`u'` need not solve the Floer equation over the core. Then the realizations $`D_{u'}` and
+$`D_u` of the linearized Floer operator of $`(J, K_c)` from $`W^{1,2}_0(S, F)` to $`L^2(S, F)` have
+the same index. -/
 theorem index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)

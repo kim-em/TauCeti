@@ -7,48 +7,55 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel along the capped input-exchange family pre-glued at its output end
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Let `u` solve the Floer equation of `K_c`, converging exponentially along
-the output end recentred at `c` to an orbit `x`, and let `v` be a Floer cylinder breaking off there.
-Gluing the broken configuration starts from the map `w_R = preglueAffineEnd c 1 ∞ x u v R`
-pre-glued at the recentred output end (`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the
-height `R - 1` of the recentred end and the translate of `v` beyond `R + 1`.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+({name}`TauCeti.Floer.cappedExchangePerturbation`), $`0 \le c \le 1`, on the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Let $`u` solve the Floer equation of $`K_c`,
+converging exponentially along the output end recentred at $`c` to an orbit $`x`, and let $`v` be a
+Floer cylinder breaking off there. Gluing the broken configuration starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to the height $`R - 1` of the
+recentred end and the translate of $`v` beyond $`R + 1`.
 
-If `u` and `v` are regular in the sense that the formal adjoints `D^*_u` and `D^*_v` satisfy
-injectivity estimates, the formal adjoint along `w_R` satisfies an injectivity estimate whose
-constant does not depend on `R`
-(`eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange` in
-the namespace `TauCeti.SymplecticForm`). This file draws the consequence for the realization
-`D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized Floer operator of `K_c` along
-`w_R`, for the cylindrical weight of the capped surface: for every large `R` at which its
-coefficient field is essentially bounded, the orthogonal complement of its range is zero. So the
-cokernel of the linearized operator along the pre-glued map vanishes for long necks: the range of
-`D_{w_R}` is dense, and `D_{w_R}` is onto whenever its range is closed. This is the linear
-surjectivity on which gluing a Floer cylinder to the output of the capped family rests.
+If $`u` and $`v` are regular in the sense that the formal adjoints $`D^*_u` and $`D^*_v` satisfy
+injectivity estimates, the formal adjoint along $`w_R` satisfies an injectivity estimate whose
+constant does not depend on $`R`
+({name (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange)}`eventually_sum_setIntegral_le_floerLinearizationAdjoint_preglueAffineEnd_of_cappedExchange`
+in the namespace {name}`TauCeti.SymplecticForm`). This file draws the consequence for the
+realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`K_c` along $`w_R`, for the cylindrical weight of the capped surface:
+for every large $`R` at which its coefficient field is essentially bounded, the orthogonal
+complement of its range is zero. So the cokernel of the linearized operator along the pre-glued map
+vanishes for long necks: the range of $`D_{w_R}` is dense, and $`D_{w_R}` is onto whenever its range
+is closed. This is the linear surjectivity on which gluing a Floer cylinder to the output of the
+capped family rests.
 
 The proof applies the vanishing of the cokernel under an injectivity estimate on the capped surface,
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_capped_eq_bot`, to `w_R`,
-which is `C³` on the capped surface when `u`, `v` and the orbit `x` are
-(`TauCeti.Floer.contDiffOn_preglueAffineEnd_inf`).
+{name}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_capped_eq_bot`, to
+$`w_R`, which is $`C^3` on the capped surface when $`u`, $`v` and the orbit $`x` are
+({name}`TauCeti.Floer.contDiffOn_preglueAffineEnd_inf`).
 
-The target is a symplectic vector space. A bound on the norm of a right inverse of `D_{w_R}` that
-is uniform in `R`, which the Newton iteration needs, is not treated here; it is
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_...` with the suffix
-`..._preglueAffineEnd_of_cappedDomain`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient`.
+The target is a symplectic vector space. A bound on the norm of a right inverse of $`D_{w_R}` that
+is uniform in $`R`, which the Newton iteration needs, is not treated here; it is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain`,
+in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the unit
   of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
 -/
 
@@ -65,29 +72,35 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {c : ℝ}
 
-/-- **The cokernel along the capped input-exchange family pre-glued at its output end vanishes for
-long necks.** For `L > 4`, `0 ≤ c ≤ 1` and one-periodic jointly `C⁴` Hamiltonians `H`, let `J(z, y)`
-be structures, `C³` on the capped surface `ℂ ∖ {1}` times `V`, which are `J_e(t)` at the points of
-the recentred output end chart `φ_c(ζ) = φ'_∞(ζ) + (c, 0)` beyond the height `2`, for a `C²` family
-`J_e`. Let `x` be a one-periodic orbit of the end Hamiltonian `H'_∞` of the positive output end, let
-`u` be `C³` on the capped surface and a solution of the Floer equation of the capped input-exchange
-datum `TauCeti.Floer.cappedExchangePerturbation H L c` at the points of `φ_c` beyond the height `2`,
-and let `v` be a `C³` Floer cylinder for `J_e(t)` and `H'_∞(t) dt`, of period one in `t`. Suppose
-that `u ∘ φ_c` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as
-`s → -∞`, and that
+/-- *The cokernel along the capped input-exchange family pre-glued at its output end vanishes for
+long necks.* For $`L > 4`, $`0 \le c \le 1` and one-periodic jointly $`C^4` Hamiltonians {lean}`H`,
+let $`J(z, y)` be structures, $`C^3` on the capped surface $`\mathbb{C} \setminus \{1\}` times
+{lean}`V`, which are $`J_e(t)` at the points of the recentred output end chart
+$`\varphi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)` beyond the height $`2`, for a $`C^2` family
+$`J_e`. Let {lean}`x` be a one-periodic orbit of the end Hamiltonian $`H'_{\infty}` of the positive
+output end, let {lean}`u` be $`C^3` on the capped surface and a solution of the Floer equation of
+the capped input-exchange datum {lean}`TauCeti.Floer.cappedExchangePerturbation H L c` at the points
+of $`\varphi_c` beyond the height $`2`, and let {lean}`v` be a $`C^3` Floer cylinder for $`J_e(t)`
+and $`H'_{\infty}(t) dt`, of period one in $`t`. Suppose that $`u \circ \varphi_c` converges to
+{lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the capped surface, where `E_u(η)` is the energy of
-  `η` read beyond the height `T ≥ 0` in the charts `TauCeti.Floer.cappedEndChart c e` of the input
-  end and the recentred output end, as the `(0, 1)`-forms `η (φ ·) ∘ (a' + b' J)`, plus the energy
-  of `η` on the core `Σ_T`, and `ρ` is the cylindrical weight of the capped surface;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-  fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the capped surface, where
+  $`E_u(\eta)` is the energy of $`\eta` read beyond the height $`T \ge 0` in the charts
+  {forward_lean}`TauCeti.Floer.cappedEndChart c e` of the input end and the recentred output end, as
+  the $`(0, 1)`-forms $`\eta (\varphi \cdot) \circ (a' + b' J)`, plus the energy of $`\eta` on the
+  core $`\Sigma_T`, and $`\rho` is the cylindrical weight of the capped surface;
+* $`D^*_v` satisfies the injectivity estimate
+  $`\|\eta\|^2_{W^{1,2}} \le \mathit{Cv} \|D^*_v \eta\|^2_{L^2}` on $`C^2` covector fields of period
+  one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator along `w_R = preglueAffineEnd c 1 ∞ x u v R` on conformal jets is essentially bounded on
-the capped surface, the orthogonal complement of the range of the realization
-`D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` is zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator along $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` on conformal jets
+is essentially bounded on the capped surface, the orthogonal complement of the range of the
+realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` is
+zero. -/
 theorem
 eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_cappedExchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The part of the pair of pants beyond the circle `s = 0` of the end at `0`
+# The part of the pair of pants beyond the circle $`s = 0` of the end at $`0`
 
-The circle `s = 0` of the end at `0` of the pair of pants `S = ℂ ∖ {0, 1}` is the circle
-`‖w‖ = 1/2`. This file records, in the real coordinates of `S`, that the part of `S` beyond it is
-the punctured disc `0 < ‖w‖ < 1/2`
-(`TauCeti.Floer.thricePuncturedSphereReal_inter_pos_fst_positiveEndCoord_zero`).
+The circle $`s = 0` of the end at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` is
+the circle $`\|w\| = 1/2`. This file records, in the real coordinates of $`S`, that the part of $`S`
+beyond it is the punctured disc $`0 < \|w\| < 1/2`
+({forward}`TauCeti.Floer.thricePuncturedSphereReal_inter_pos_fst_positiveEndCoord_zero`).
 -/
 
 public section
@@ -22,8 +25,8 @@ open Set TauCeti.ThricePuncturedSphere TauCeti.ThricePuncturedSphere.Puncture
 
 namespace TauCeti.Floer
 
-/-- **The part of the pair of pants beyond the height `0` of the end at `0` is a punctured disc.**
-It is the punctured disc `0 < ‖w‖ < 1/2` bounded by the circle `s = 0` of that end. -/
+/-- *The part of the pair of pants beyond the height $`0` of the end at $`0` is a punctured disc.*
+It is the punctured disc $`0 < \|w\| < 1/2` bounded by the circle $`s = 0` of that end. -/
 theorem thricePuncturedSphereReal_inter_pos_fst_positiveEndCoord_zero :
     thricePuncturedSphereReal ∩ {z | 0 < (positiveEndCoord zero z).1} =
       Complex.equivRealProdCLM.symm ⁻¹' (Metric.ball 0 (1 / 2) \ {0}) := by

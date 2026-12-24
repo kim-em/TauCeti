@@ -8,46 +8,51 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Reflection
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator at the end of the input-exchange family
 
 Graded commutativity of the pair-of-pants product compares the product with the product of the
-exchanged inputs through the input-exchange family `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`0 ≤ c ≤ 1`, on the pair of pants `S = ℂ ∖ {0, 1}`. At `c = 1` the datum is the pullback
-`w ↦ -K'(1 - w)` of the pair-of-pants datum `K'` with exchanged Hamiltonians
-(`TauCeti.Floer.exchangePerturbation_one`) along the exchange `σ(w) = 1 - w` of the two inputs, so
-`u ↦ u ∘ σ` carries solutions for `K'` to solutions for `K_1`
-(`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_one_sub`). This file shows that it
-also carries their linearized operators to each other, so that the end `c = 1` of the family is the
-exchanged product at the level of Fredholm theory.
+exchanged inputs through the input-exchange family $`K_c` =
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, on the pair
+of pants $`S = \mathbb{C} \setminus \{0, 1\}`. At $`c = 1` the datum is the pullback
+$`w \mapsto -K'(1 - w)` of the pair-of-pants datum $`K'` with exchanged Hamiltonians
+({name}`TauCeti.Floer.exchangePerturbation_one`) along the exchange $`\sigma(w) = 1 - w` of the two
+inputs, so $`u \mapsto u \circ \sigma` carries solutions for $`K'` to solutions for $`K_1`
+({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_one_sub`). This file shows
+that it also carries their linearized operators to each other, so that the end $`c = 1` of the
+family is the exchanged product at the level of Fredholm theory.
 
-The exchange `σ`, in the real coordinates `z ↦ (1, 0) - z`, maps `S` onto itself
-(`TauCeti.Floer.const_sub_mem_thricePuncturedSphereReal_iff`) and preserves the cylindrical weight
-`ρ(w) = |w|⁻² + |w - 1|⁻²` (`TauCeti.Floer.cylindricalWeight_const_sub`). Hence, by the point
-reflection of the conformal Sobolev space
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_comp_const_sub`), for data `P'` with
-`P'(w) = -P(1 - w)`, whose components in real coordinates are minus the reflected components of
-`P` (`TauCeti.Floer.component_eq_neg_comp_one_sub`), the realization
-`D_{u ∘ σ} : W^{1,2}_0(S, V) → L²(S, V)` of the linearized operator of `(J ∘ σ, P')` is conjugate
-to minus that of `(J, P)` along `u`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_comp_one_sub`). For the end of the
+The exchange $`\sigma`, in the real coordinates $`z \mapsto (1, 0) - z`, maps $`S` onto itself
+({name}`TauCeti.Floer.const_sub_mem_thricePuncturedSphereReal_iff`) and preserves the cylindrical
+weight $`\rho(w) = |w|^{-2} + |w - 1|^{-2}` ({name}`TauCeti.Floer.cylindricalWeight_const_sub`).
+Hence, by the point reflection of the conformal Sobolev space
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_comp_const_sub`), for data $`P'` with
+$`P'(w) = -P(1 - w)`, whose components in real coordinates are minus the reflected components of
+$`P` ({forward}`TauCeti.Floer.component_eq_neg_comp_one_sub`), the realization
+$`D_{u \circ \sigma} : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized operator of
+$`(J \circ \sigma, P')` is conjugate to minus that of $`(J, P)` along $`u`
+({forward}`TauCeti.SymplecticForm.floerConformalSobolevOperator_comp_one_sub`). For the end of the
 input-exchange family:
 
-* `D_{u ∘ σ}` for `(J ∘ σ, K_1)` is Fredholm exactly when the pair-of-pants operator `D_u` for
-  `(J, K')` is
-  (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation_one_iff`);
+* $`D_{u \circ \sigma}` for $`(J \circ \sigma, K_1)` is Fredholm exactly when the pair-of-pants
+  operator $`D_u` for $`(J, K')` is
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_exchangePerturbation_one_iff`);
 * the two have the same index
-  (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_one`);
+  ({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_one`);
 * one is onto exactly when the other is
-  (`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_exchangePerturbation_one_iff`),
-  so `u ∘ σ` is a regular solution for `K_1` exactly when `u` is a regular pair of pants for `K'`.
+  ({forward}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_exchangePerturbation_one_iff`),
+  so $`u \circ \sigma` is a regular solution for $`K_1` exactly when $`u` is a regular pair of pants
+  for $`K'`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on graded commutativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1,
   on the linearized operator and its behaviour under reparametrizations of the domain.
 -/
 
@@ -59,9 +64,10 @@ open MeasureTheory Function TauCeti.ConformalSobolev TauCeti.ThricePuncturedSphe
 
 namespace TauCeti.Floer
 
-/-- **Data pulled back along the exchange, in real coordinates.** If `P'(w) = -P(1 - w)`, then for
-every direction `v` the component `z ↦ P'(z)(·)(v)` of `P'` in the real coordinates `ℝ × ℝ ≃ ℂ` is
-minus the component of `P` at the exchanged point `(1, 0) - z`. -/
+/-- *Data pulled back along the exchange, in real coordinates.* If $`P'(w) = -P(1 - w)`, then for
+every direction {lean}`v` the component $`z \mapsto P'(z)(\cdot)(v)` of {lean}`P'` in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` is minus the component of {lean}`P` at
+the exchanged point $`(1, 0) - z`. -/
 theorem component_eq_neg_comp_one_sub {X : Type*} {P P' : ℂ → X → ℂ →L[ℝ] ℝ}
     (hP : ∀ w x, P' w x = -P (1 - w) x) (v : ℂ) :
     (fun z x ↦ P' (Complex.equivRealProdCLM.symm z) x v) =
@@ -78,12 +84,13 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 variable (ω : SymplecticForm V)
 
-/-- **The linearized operator of the pair of pants under the exchange of the inputs.** Let data `P`
-and `P'` on `ℂ` satisfy `P'(w) = -P(1 - w)`, so that `P'` is the pullback of `P` along the exchange
-`σ(w) = 1 - w`. Then the realization `D_{u ∘ σ} : W^{1,2}_0(S, V) → L²(S, V)` of the linearized
-operator of `(J ∘ σ, P')` along `u ∘ σ`, for the cylindrical weight, is `(-R) ∘ D_u ∘ R⁻¹`, where
-`D_u` is that of `(J, P)` along `u` and `R` are the reflections along `σ` of `L²(S, V)` and of the
-Sobolev space. -/
+/-- *The linearized operator of the pair of pants under the exchange of the inputs.* Let data
+{lean}`P` and {lean}`P'` on $`\mathbb{C}` satisfy $`P'(w) = -P(1 - w)`, so that {lean}`P'` is the
+pullback of {lean}`P` along the exchange $`\sigma(w) = 1 - w`. Then the realization
+$`D_{u \circ \sigma} : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized operator of
+$`(J \circ \sigma, P')` along $`u \circ \sigma`, for the cylindrical weight, is
+$`(-R) \circ D_u \circ R^{-1}`, where $`D_u` is that of $`(J, P)` along {lean}`u` and $`R` are the
+reflections along $`\sigma` of $`L^2(S, V)` and of the Sobolev space. -/
 theorem floerConformalSobolevOperator_comp_one_sub {P P' : ℂ → V → ℂ →L[ℝ] ℝ}
     (hP : ∀ w x, P' w x = -P (1 - w) x) (J : ℝ × ℝ → V → V →L[ℝ] V) (u : ℝ × ℝ → V) :
     ω.floerConformalSobolevOperator thricePuncturedSphereReal cylindricalWeight
@@ -107,11 +114,11 @@ theorem floerConformalSobolevOperator_comp_one_sub {P P' : ℂ → V → ℂ →
 
 variable {H : Puncture → ℝ → V → ℝ}
 
-/-- **The end of the input-exchange family is Fredholm exactly when the exchanged product is.**
-For the datum `K_1 = TauCeti.Floer.exchangePerturbation H 1` at the end of the input-exchange
-family, almost complex structures `J ∘ σ` and the map `u ∘ σ`, where `σ(w) = 1 - w`, the
-realization of the linearized operator is Fredholm exactly when that of the pair-of-pants datum
-`K'` with exchanged Hamiltonians, for `J` along `u`, is. -/
+/-- *The end of the input-exchange family is Fredholm exactly when the exchanged product is.* For
+the datum {forward_lean}`K_1 = TauCeti.Floer.exchangePerturbation H 1` at the end of the
+input-exchange family, almost complex structures $`J \circ \sigma` and the map $`u \circ \sigma`,
+where $`\sigma(w) = 1 - w`, the realization of the linearized operator is Fredholm exactly when that
+of the pair-of-pants datum $`K'` with exchanged Hamiltonians, for {lean}`J` along {lean}`u`, is. -/
 theorem isFredholm_floerConformalSobolevOperator_exchangePerturbation_one_iff
     (hH : Periodic (H Puncture.inf) 1) (J : ℝ × ℝ → V → V →L[ℝ] V) (u : ℝ × ℝ → V) :
     (ω.floerConformalSobolevOperator thricePuncturedSphereReal cylindricalWeight
@@ -127,11 +134,12 @@ theorem isFredholm_floerConformalSobolevOperator_exchangePerturbation_one_iff
   rw [floerConformalSobolevOperator_comp_one_sub ω (exchangePerturbation_one hH),
     ContinuousLinearMap.isFredholm_equiv_comp, ContinuousLinearMap.isFredholm_comp_equiv]
 
-/-- **The index at the end of the input-exchange family is the exchanged pair-of-pants index.**
-For the datum `K_1 = TauCeti.Floer.exchangePerturbation H 1` at the end of the input-exchange
-family, almost complex structures `J ∘ σ` and the map `u ∘ σ`, where `σ(w) = 1 - w`, the
-realization of the linearized operator has the index of the pair-of-pants operator of the datum
-`K'` with exchanged Hamiltonians, for `J` along `u`. -/
+/-- *The index at the end of the input-exchange family is the exchanged pair-of-pants index.* For
+the datum {forward_lean}`K_1 = TauCeti.Floer.exchangePerturbation H 1` at the end of the
+input-exchange family, almost complex structures $`J \circ \sigma` and the map $`u \circ \sigma`,
+where $`\sigma(w) = 1 - w`, the realization of the linearized operator has the index of the
+pair-of-pants operator of the datum $`K'` with exchanged Hamiltonians, for {lean}`J` along
+{lean}`u`. -/
 theorem index_floerConformalSobolevOperator_exchangePerturbation_one
     (hH : Periodic (H Puncture.inf) 1) (J : ℝ × ℝ → V → V →L[ℝ] V) (u : ℝ × ℝ → V) :
     (ω.floerConformalSobolevOperator thricePuncturedSphereReal cylindricalWeight
@@ -147,11 +155,11 @@ theorem index_floerConformalSobolevOperator_exchangePerturbation_one
   rw [floerConformalSobolevOperator_comp_one_sub ω (exchangePerturbation_one hH),
     ContinuousLinearMap.index_equiv_comp, ContinuousLinearMap.index_comp_equiv]
 
-/-- **Regularity at the end of the input-exchange family is regularity of the exchanged product.**
-For the datum `K_1 = TauCeti.Floer.exchangePerturbation H 1` at the end of the input-exchange
-family, almost complex structures `J ∘ σ` and the map `u ∘ σ`, where `σ(w) = 1 - w`, the
-realization of the linearized operator is onto exactly when that of the pair-of-pants datum `K'`
-with exchanged Hamiltonians, for `J` along `u`, is. -/
+/-- *Regularity at the end of the input-exchange family is regularity of the exchanged product.* For
+the datum {forward_lean}`K_1 = TauCeti.Floer.exchangePerturbation H 1` at the end of the
+input-exchange family, almost complex structures $`J \circ \sigma` and the map $`u \circ \sigma`,
+where $`\sigma(w) = 1 - w`, the realization of the linearized operator is onto exactly when that of
+the pair-of-pants datum $`K'` with exchanged Hamiltonians, for {lean}`J` along {lean}`u`, is. -/
 theorem surjective_floerConformalSobolevOperator_exchangePerturbation_one_iff
     (hH : Periodic (H Puncture.inf) 1) (J : ℝ × ℝ → V → V →L[ℝ] V) (u : ℝ × ℝ → V) :
     Surjective (ω.floerConformalSobolevOperator thricePuncturedSphereReal cylindricalWeight

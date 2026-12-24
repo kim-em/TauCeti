@@ -8,31 +8,35 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Basic
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action
 
+set_option doc.verso true
+
 /-!
 # Compactness of pairs of pants with bounded end actions
 
-Let `K` be the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` of period-one
-`C³` Hamiltonians `H_q` with `|H_q| ≤ B_q` on the three ends of `S = ℂ ∖ {0, 1}`, with values in a
-symplectic vector space `(V, ω)`, and let `J(z, x)` be a `C²` family of `ω`-tame almost complex
-structures on `S × V`. A Floer solution `u` on `S` whose end loops have limiting actions `a_q`
-has energy at most `a_0 + a_1 - a_∞ + B_0 + B_1 + B_∞`
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_le`). So a sequence
-of such solutions whose action differences `a_0 + a_1 - a_∞` are bounded above has uniformly
-bounded energy, and the compactness theorem for Floer solutions of bounded energy
-(`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`) applies
-on every compact window of `S`.
+Let $`K` be the pair-of-pants perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation` of
+period-one $`C^3` Hamiltonians $`H_q` with $`|H_q| \le B_q` on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, with values in a symplectic vector space $`(V, \omega)`, and
+let $`J(z, x)` be a $`C^2` family of $`\omega`-tame almost complex structures on $`S \times V`. A
+Floer solution $`u` on $`S` whose end loops have limiting actions $`a_q` has energy at most
+$`a_0 + a_1 - a_{\infty} + B_0 + B_1 + B_{\infty}`
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_le`). So a
+sequence of such solutions whose action differences $`a_0 + a_1 - a_{\infty}` are bounded above has
+uniformly bounded energy, and the compactness theorem for Floer solutions of bounded energy
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on every compact window of $`S`.
 
-The main result fixes compact sets `D ⊆ S` and `K ⊆ V`, and gives a threshold `δ > 0`. For every
-open `Ω ⊆ D` and every sequence of solutions with image of `Ω` in `K` and action differences at
-most `A`, a subsequence converges locally uniformly on `Ω` off a finite set `Z` of bubbling points
-with `#Z * δ ≤ A + B_0 + B_1 + B_∞`, and every disc about a point of `Z` eventually carries energy
-at least `δ`. This is the interior part of Gromov–Floer compactness for the pair of pants: the
-regularity of the limit, the bubbles at the points of `Z`, and breaking along the three ends are
-not treated here.
+The main result fixes compact sets $`D \subseteq S` and $`K \subseteq V`, and gives a threshold
+$`\delta > 0`. For every open $`\Omega \subseteq D` and every sequence of solutions with image of
+$`\Omega` in $`K` and action differences at most $`A`, a subsequence converges locally uniformly on
+$`\Omega` off a finite set $`Z` of bubbling points with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`, and every disc about a point of $`Z` eventually
+carries energy at least $`\delta`. This is the interior part of Gromov–Floer compactness for the
+pair of pants: the regularity of the limit, the bubbles at the points of $`Z`, and breaking along
+the three ends are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -48,17 +52,19 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **Floer pairs of pants with bounded end actions converge off finitely many bubbling points.**
-Let `K` be the pair-of-pants perturbation of period-one `C³` Hamiltonians `H_q` with
-`|H_q| ≤ B_q`, and let `J(z, x)` be a `C²` family of `ω`-tame structures on `S × V`, where
-`S = ℂ ∖ {0, 1}` is read in real coordinates. Fix compact sets `D ⊆ S` and `K ⊆ V`. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions of
-`(du - X_K)^{0,1} = 0` on `S` for `J(z, u)`, with limiting end actions `aₖ(q)` satisfying
-`aₖ(0) + aₖ(1) - aₖ(∞) ≤ A`, and with `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a
-subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + B_0 + B_1 + B_∞`, and a continuous
-`v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries energy at
-least `δ`, the differentials are uniformly bounded on every compact subset of `Ω \ Z`, and
-`u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer pairs of pants with bounded end actions converge off finitely many bubbling points.* Let
+{lean}`K` be the pair-of-pants perturbation of period-one $`C^3` Hamiltonians $`H_q` with
+$`|H_q| \le B_q`, and let $`J(z, x)` be a $`C^2` family of {lean}`ω`-tame structures on
+$`S \times V`, where $`S = \mathbb{C} \setminus \{0, 1\}` is read in real coordinates. Fix compact
+sets $`D \subseteq S` and $`K \subseteq V`. There is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be $`C^3` solutions of $`(du - X_K)^{0,1} = 0` on $`S` for $`J(z, u)`, with
+limiting end actions $`a_k(q)` satisfying $`a_k(0) + a_k(1) - a_k(\infty) \le A`, and with
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence
+$`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`, and a continuous $`v : \Omega \setminus Z \to K`
+such that along $`\varphi` every disc about a point of $`Z` eventually carries energy at least
+$`\delta`, the differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+and $`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q)

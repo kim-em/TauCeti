@@ -16,101 +16,113 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the capping family
 
-The unit of the pair-of-pants product is the count of negative PSS planes, and its unit property
-is proved with the *capping family*: plumbing the negative plane with Hamiltonian `H_1` and end
-structure `J_1` into the input end at `1` of the pair of pants `S = ℂ ∖ {0, 1}` with Hamiltonians
-`H_0`, `H_1`, `H_∞` and end structures `J_0`, `J_1`, `J_∞`, along a neck of length `L`, gives the
-datum `K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` and structures `J_L`
-(`TauCeti.Floer.plumbedAlmostComplex`, over a compatible base structure `J₀` on both pieces) on
-the capped plane `ℂ ∖ {0}`, a cylinder with the remaining input at `0` and the output at `∞`.
+The unit of the pair-of-pants product is the count of negative PSS planes, and its unit property is
+proved with the _capping family_: plumbing the negative plane with Hamiltonian $`H_1` and end
+structure $`J_1` into the input end at $`1` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}` and end
+structures $`J_0`, $`J_1`, $`J_{\infty}`, along a neck of length $`L`, gives the datum
+$`K_L = \operatorname{plumbedPerturbation}(\operatorname{single}(\infty, H_1), H, 1, L)` and
+structures $`J_L` ({name}`TauCeti.Floer.plumbedAlmostComplex`, over a compatible base structure
+$`J_0` on both pieces) on the capped plane $`\mathbb{C} \setminus \{0\}`, a cylinder with the
+remaining input at $`0` and the output at $`\infty`.
 
-This file proves the interior part of Gromov–Floer compactness for this family over a compact
-window `C ⊆ (4, ∞)` of neck lengths, for a symplectic vector space target `(V, ω)`, on compact
-windows `D` of the capped plane, in real coordinates. The capped puncture `1` is an interior point
-of the capped plane, where `K_L` vanishes and `J_L` is `J₀`.
+This file proves the interior part of Gromov–Floer compactness for this family over a compact window
+$`C \subseteq (4, \infty)` of neck lengths, for a symplectic vector space target $`(V, \omega)`, on
+compact windows $`D` of the capped plane, in real coordinates. The capped puncture $`1` is an
+interior point of the capped plane, where $`K_L` vanishes and $`J_L` is $`J_0`.
 
 The inputs are:
 
 * the energy bound of the family
-  (`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`): for
-  `|H_r| ≤ B_r`, a solution whose loops in the coordinates of the end at `0` have limiting actions
-  `a₀` for `H_0` as `s → ∞` and `a_∞` for `H_∞` as `s → -∞` has Floer energy at most
-  `a₀ - a_∞ + B_1 + (B_0 + B_1 + B_∞)` over every compact window of the capped plane, for every
-  neck length `L > 4`;
-* the joint smoothness of `K_L` and `J_L` in `L`, the domain point and the target point
-  (`TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation_single_inf_family`,
-  `TauCeti.Floer.contMDiffAt_plumbedAlmostComplex_update_inf`), with `J_L` tamed by `ω`;
+  ({name}`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`):
+  for $`|H_r| \le B_r`, a solution whose loops in the coordinates of the end at $`0` have limiting
+  actions $`a_0` for $`H_0` as $`s \to \infty` and $`a_{\infty}` for $`H_{\infty}` as
+  $`s \to -\infty` has Floer energy at most $`a_0 - a_{\infty} + B_1 + (B_0 + B_1 + B_{\infty})`
+  over every compact window of the capped plane, for every neck length $`L > 4`;
+* the joint smoothness of $`K_L` and $`J_L` in $`L`, the domain point and the target point
+  ({name}`TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation_single_inf_family`,
+  {name}`TauCeti.Floer.contMDiffAt_plumbedAlmostComplex_update_inf`), with $`J_L` tamed by
+  $`\omega`;
 * compactness over a compact parameter window
-  (`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`).
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`).
 
-The main result, in the namespace `TauCeti.SymplecticForm`,
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_capping`) takes any family
-`J_L(z, x)` of structures that is `C²` jointly in `(L, z, x)` near `C × D × K` and tamed by `ω` on
-the capped plane for `L ∈ C`. It gives a threshold `δ > 0` such that every sequence of solutions
-for neck lengths `Lₖ ∈ C`, with action differences `a₀ - a_∞ ≤ A` and images of an open `Ω ⊆ D` in
-a compact `K ⊆ V`, has a subsequence whose neck lengths converge to some `L₀ ∈ C` and which
-converges locally uniformly on `Ω` off a finite set `Z` of bubbling points, with
-`#Z * δ ≤ A + B_1 + (B_0 + B_1 + B_∞)`.
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex`
+The main result, in the namespace {name}`TauCeti.SymplecticForm`,
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_capping)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_capping`)
+takes any family $`J_L(z, x)` of structures that is $`C^2` jointly in $`(L, z, x)` near
+$`C \times D \times K` and tamed by $`\omega` on the capped plane for $`L \in C`. It gives a
+threshold $`\delta > 0` such that every sequence of solutions for neck lengths $`L_k \in C`, with
+action differences $`a_0 - a_{\infty} \le A` and images of an open $`\Omega \subseteq D` in a
+compact $`K \subseteq V`, has a subsequence whose neck lengths converge to some $`L_0 \in C` and
+which converges locally uniformly on $`\Omega` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + B_1 + (B_0 + B_1 + B_{\infty})`.
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex`
 applies it to the structures of the capping family.
 
-**The long-neck end.** As `L → ∞` the capped plane breaks into the pair of pants and the inserted
-negative plane. Let `ψ_L` be the plumbing chart of the end at `1`, which carries the plane into the
-capped plane. Its pole `0` goes to the capped puncture `1`, and the point `1` of the plane is
-filled in as well, since the plane datum vanishes on the pole disc `‖w‖ ≤ 2 exp (2π)`. Outside the
-circle `s_∞ = -L/2` of the end of the plane, the pullback of `K_L` along `ψ_L` is the negative plane
-datum of `Hb 1` (`TauCeti.Floer.perturbationPullback_realChart_plumbedPerturbation_single_inf`).
-This region contains the pole, and it exhausts the plane as `L → ∞`. Since `ψ_L` is holomorphic,
-`u ∘ ψ_L` solves the Floer equation of the plane there
-(`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf`), and
-its energy over a region is the energy of `u` over the image
-(`SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`). Hence, for solutions
-with Floer energy at most `E` and any neck lengths `Lₖ` that are large enough for a compact window
-`D'` of the plane, the maps `uₖ ∘ ψ_{Lₖ}` converge on `D'` off finitely many bubbling points, the
-pole included (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_plane`).
+*The long-neck end.* As $`L \to \infty` the capped plane breaks into the pair of pants and the
+inserted negative plane. Let $`\psi_L` be the plumbing chart of the end at $`1`, which carries the
+plane into the capped plane. Its pole $`0` goes to the capped puncture $`1`, and the point $`1` of
+the plane is filled in as well, since the plane datum vanishes on the pole disc
+$`\|w\| \le 2 \exp (2\pi)`. Outside the circle $`s_{\infty} = -L/2` of the end of the plane, the
+pullback of $`K_L` along $`\psi_L` is the negative plane datum of $`\operatorname{Hb}(1)`
+({name}`TauCeti.Floer.perturbationPullback_realChart_plumbedPerturbation_single_inf`). This region
+contains the pole, and it exhausts the plane as $`L \to \infty`. Since $`\psi_L` is holomorphic,
+$`u \circ \psi_L` solves the Floer equation of the plane there
+({name (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf`),
+and its energy over a region is the energy of $`u` over the image
+({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf)}`SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`).
+Hence, for solutions with Floer energy at most $`E` and any neck lengths $`L_k` that are large
+enough for a compact window $`D'` of the plane, the maps $`u_k \circ \psi_{L_k}` converge on $`D'`
+off finitely many bubbling points, the pole included
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_plane`).
 Together with the convergence on a truncation of the pair of pants, which is the plumbed case
-`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_plumbedPerturbation`, this gives
-one subsequence converging on both pieces
-(`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_longNeck`).
+{name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_plumbedPerturbation`,
+this gives one subsequence converging on both pieces
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_longNeck`).
 
-The regularity of the limits, the bubbles at the points of `Z`, breaking at the two ends and the
+The regularity of the limits, the bubbles at the points of $`Z`, breaking at the two ends and the
 Floer cylinders that break off along the neck are not treated here.
 
-**Manifold targets.** For a target manifold `M` with a nondegenerate two-form `ω`, such as a
+*Manifold targets.* For a target manifold $`M` with a nondegenerate two-form $`\omega`, such as a
 closed symplectic manifold, the family is built from the structures
-`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex` on the tangent bundle. The limiting actions
-of loops are not defined on `M`; their role is played by the change of capped action. Read a
-solution `u` in the coordinates `(s, t)` of the end at `0`, with asymptotic loops `x₀` as `s → ∞`
-and `x_∞` as `s → -∞`. In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, its Floer energy
-over every measurable subset of the capped plane is at most
-`∫ (u ∘ φ_0)^*ω + ∫₀¹ H_0(t, x₀(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt + B_1 + (B_0 + B_1 + B_∞)`
-(`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`), whose first three terms are
-the capped action of the input minus that of the output, for caps related by `u`. The
-compactness theorem over a compact parameter window in a symplectic chart `φ : M ⊇ U → V`, such
-as a Darboux chart (`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`, in
-the same namespace), then applies to solutions whose images of `Ω` stay in a compact subset `K`
-of the chart source
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex`),
-with `#Z * δ` bounded by the change of capped action plus `B_1 + (B_0 + B_1 + B_∞)`. The
-Hamiltonians read in the chart are `C³` in `(L, z, y)` by the smoothness of the family; the
-structures read in the chart are supplied, as for fixed data, by any family `J'_L` with
-`dφ_x ∘ J_L(z, x) = J'_L(z, φ x) ∘ dφ_x` that is `C²` in `(L, z, y)` on an open set containing
-`C × D × φ(K)`. The limit is read in `M`: the coordinate maps converge locally uniformly off the
-bubbling points, and the maps themselves converge pointwise to a continuous limit with values in
-`K`. Covering `M` by several charts is not treated here.
+{name}`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex` on the tangent bundle. The limiting
+actions of loops are not defined on $`M`; their role is played by the change of capped action. Read
+a solution $`u` in the coordinates $`(s, t)` of the end at $`0`, with asymptotic loops $`x_0` as
+$`s \to \infty` and $`x_{\infty}` as $`s \to -\infty`. In the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, its Floer energy over every measurable subset of the
+capped plane is at most
+$`\int (u \circ \varphi_0)^*\omega + \int_0^1 H_0(t, x_0(t))\,dt - \int_0^1 H_{\infty}(t, x_{\infty}(t))\,dt + B_1 + (B_0 + B_1 + B_{\infty})`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`),
+whose first three terms are the capped action of the input minus that of the output, for caps
+related by $`u`. The compactness theorem over a compact parameter window in a symplectic chart
+$`\varphi : M \supseteq U \to V`, such as a Darboux chart
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`,
+in the same namespace), then applies to solutions whose images of $`\Omega` stay in a compact subset
+$`K` of the chart source
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex`),
+with $`\#Z \cdot \delta` bounded by the change of capped action plus
+$`B_1 + (B_0 + B_1 + B_{\infty})`. The Hamiltonians read in the chart are $`C^3` in $`(L, z, y)` by
+the smoothness of the family; the structures read in the chart are supplied, as for fixed data, by
+any family $`J'_L` with $`d\varphi_x \circ J_L(z, x) = J'_L(z, \varphi(x)) \circ d\varphi_x` that is
+$`C^2` in $`(L, z, y)` on an open set containing $`C \times D \times \varphi(K)`. The limit is read
+in $`M`: the coordinate maps converge locally uniformly off the bubbling points, and the maps
+themselves converge pointwise to a continuous limit with values in $`K`. Covering $`M` by several
+charts is not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -128,22 +140,27 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Hb : Puncture → ℝ → V → ℝ}
 
-/-- **Solutions of the capping family converge off finitely many bubbling points.** Let `Hb` be
-period-one `C³` Hamiltonians with `|Hb r| ≤ Bb r`. Fix compact sets `C ⊆ (4, ∞)` of neck lengths,
-`D` in the capped plane `ℂ ∖ {0}`, in real coordinates, and `K ⊆ V`. Let `J_L(z, x)` be a family of
-structures that is `C²` jointly in the neck length `L`, the point `z` and `x ∈ V` on an open set
-`W` containing `C × D × K`, and tamed by `ω` for `L ∈ C` and `z` in the capped plane. There is a
-threshold `δ > 0` with the following property.
-Let `uₖ` be `C³` maps on the capped plane solving the Floer equation `(du - X_{K_{Lₖ}})^{0,1} = 0`
-for the structures `J_{Lₖ}(z, u)` and the datum `K_{Lₖ}` obtained by plumbing the negative plane
-with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`,
-along a neck of length `Lₖ ∈ C`. Suppose that in the coordinates `(s, t)` of the end at `0` the
-actions for `Hb 0` of the loops of `uₖ` tend to `a₀ₖ` as `s → ∞` and their actions for `Hb ∞` tend
-to `a_∞ₖ` as `s → -∞`, with `a₀ₖ - a_∞ₖ ≤ A`, and that `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there
-are a subsequence `φ`, a limit `L₀ ∈ C` of `L_{φ n}`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ A + Bb 1 + ∑ r, Bb r`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc
-about a point of `Z` eventually carries Floer energy at least `δ`, the differentials are uniformly
-bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Solutions of the capping family converge off finitely many bubbling points.* Let {lean}`Hb` be
+period-one $`C^3` Hamiltonians with {lean}`∀ r t x, |Hb r t x| ≤ Bb r`. Fix compact sets
+$`C \subseteq (4, \infty)` of neck lengths, {lean}`D` in the capped plane
+$`\mathbb{C} \setminus \{0\}`, in real coordinates, and $`K \subseteq V`. Let $`J_L(z, x)` be a
+family of structures that is $`C^2` jointly in the neck length $`L`, the point $`z` and $`x \in V`
+on an open set {lean}`W` containing $`C \times D \times K`, and tamed by {lean}`ω` for $`L \in C`
+and $`z` in the capped plane. There is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be $`C^3` maps on the capped plane solving the Floer equation $`(du - X_{K_{L_k}})^{0,1} = 0`
+for the structures $`J_{L_k}(z, u)` and the datum $`K_{L_k}` obtained by plumbing the negative plane
+with Hamiltonian $`\operatorname{Hb}(1)` into the input end at $`1` of the pair of pants with
+Hamiltonians {lean}`Hb`, along a neck of length $`L_k \in C`. Suppose that in the coordinates
+$`(s, t)` of the end at $`0` the actions for $`\operatorname{Hb}(0)` of the loops of $`u_k` tend to
+$`a_{0k}` as $`s \to \infty` and their actions for $`\operatorname{Hb}(\infty)` tend to
+$`a_{\infty k}` as $`s \to -\infty`, with $`a_{0k} - a_{\infty k} \le A`, and that
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence
+$`\varphi`, a limit $`L_0 \in C` of $`L_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta`, the differentials are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_capping
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 3 (uncurry (Hb r))) {Bb : Puncture → ℝ}
@@ -229,14 +246,14 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_ca
     (fun z hz ↦ hJt _ (hLC k) z (hDS z hz) _) fun z hz ↦ hfl k z (hDS z hz)).trans ?_
   linarith [hA k]
 
-/-- **Solutions of the capping family converge off finitely many bubbling points**, for the
-structures of the capping family. Let `J₀` be `ω`-compatible and let `Jb r (t, x)` be period-one
-`C²` families of `ω`-tame structures on the three ends, and let the structures `J_L` be obtained by
-plumbing the negative plane with end structure `Jb 1` into the input end at `1` of the pair of
-pants with end structures `Jb`, along a neck of length `L`, over the base structure `J₀`. Then the
-conclusion of
-`SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_capping`
-holds for the solutions of the Floer equations of the capping family `(K_L, J_L)`. -/
+/-- *Solutions of the capping family converge off finitely many bubbling points*, for the structures
+of the capping family. Let {lean}`J₀` be {lean}`ω`-compatible and let $`\operatorname{Jb}(r)(t, x)`
+be period-one $`C^2` families of {lean}`ω`-tame structures on the three ends, and let the structures
+$`J_L` be obtained by plumbing the negative plane with end structure $`\operatorname{Jb}(1)` into
+the input end at $`1` of the pair of pants with end structures {lean}`Jb`, along a neck of length
+$`L`, over the base structure {lean}`J₀`. Then the conclusion of
+{name}`SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_capping`
+holds for the solutions of the Floer equations of the capping family $`(K_L, J_L)`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex
     (ω : SymplecticForm V) {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀)
     {Jb : Puncture → ℝ → V → AlmostComplexStructure V} (hJb : ∀ r t x, ω.Tames (Jb r t x))
@@ -301,21 +318,23 @@ open TauCeti.Complex (realChart equivRealProdCLM_symm_realChart realChart_inject
 open scoped NNReal Real
 open TauCeti.MeasureTheory
 
-/-- **The plane piece at the long-neck end of the capping family.** Let `Hb` be period-one `C³`
-Hamiltonians, and let `K_L` be the capping datum obtained by plumbing the negative plane with
-Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`, along a
-neck of length `L`; let `ψ_L` be the plumbing chart, from the plane into the capped plane
-`ℂ ∖ {0}`. Fix a compact window `D'` of the plane inside the disc `‖w‖ ≤ 2 exp (2πρ)`, a compact
-`K ⊆ V` and a `C²` family `J'` of structures on the plane, tamed by `ω` on `D' × K`. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions on the capped plane of
-the Floer equation of `K_{Lₖ}`, for structures `Jₖ`, with Floer energy at most `E` and neck lengths
-`Lₖ > 4` with `Lₖ ≥ 2ρ`, and let `Ω' ⊆ D'` be open, with `Jₖ ∘ ψ_{Lₖ} = J'` and
-`uₖ(ψ_{Lₖ}(Ω')) ⊆ K` there. Then the maps `uₖ ∘ ψ_{Lₖ}`, which solve the Floer equation of the
-negative plane datum of `Hb 1`, have a subsequence which converges locally uniformly on `Ω'` off a
-finite set `Z'` of bubbling points, with `#Z' * δ ≤ E`, every disc about a point of `Z'` eventually
-carrying energy at least `δ`, and differentials uniformly bounded on every compact subset of
-`Ω' \ Z'`. The window `D'` may contain the pole `0` of the plane and the point `1`, where the
-capping fills in the punctures of the inserted piece. -/
+/-- *The plane piece at the long-neck end of the capping family.* Let {lean}`Hb` be period-one
+$`C^3` Hamiltonians, and let $`K_L` be the capping datum obtained by plumbing the negative plane
+with Hamiltonian $`\operatorname{Hb}(1)` into the input end at $`1` of the pair of pants with
+Hamiltonians {lean}`Hb`, along a neck of length $`L`; let $`\psi_L` be the plumbing chart, from the
+plane into the capped plane $`\mathbb{C} \setminus \{0\}`. Fix a compact window {lean}`D'` of the
+plane inside the disc $`\|w\| \le 2 \exp(2\pi\rho)`, a compact $`K \subseteq V` and a $`C^2` family
+{lean}`J'` of structures on the plane, tamed by {lean}`ω` on $`D' \times K`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions on the capped plane of the
+Floer equation of $`K_{L_k}`, for structures $`J_k`, with Floer energy at most $`E` and neck lengths
+$`L_k > 4` with $`L_k \ge 2\rho`, and let $`\Omega' \subseteq D'` be open, with
+$`J_k \circ \psi_{L_k} = J'` and $`u_k(\psi_{L_k}(\Omega')) \subseteq K` there. Then the maps
+$`u_k \circ \psi_{L_k}`, which solve the Floer equation of the negative plane datum of
+$`\operatorname{Hb}(1)`, have a subsequence which converges locally uniformly on $`\Omega'` off a
+finite set $`Z'` of bubbling points, with $`\#Z' \cdot \delta \le E`, every disc about a point of
+$`Z'` eventually carrying energy at least $`\delta`, and differentials uniformly bounded on every
+compact subset of $`\Omega' \setminus Z'`. The window {lean}`D'` may contain the pole $`0` of the
+plane and the point $`1`, where the capping fills in the punctures of the inserted piece. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_plane
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 3 (uncurry (Hb r))) {ρ : ℝ}
@@ -396,15 +415,16 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_pl
     exact (ENNReal.ofReal_le_ofReal_iff E.coe_nonneg).1 (ofReal_integral_le_lintegral_ofReal.trans
       ((setLIntegral_le_lintegral _ _).trans ((hE k).trans_eq ENNReal.ofReal_coe_nnreal.symm)))
 
-/-- **Compactness at the long-neck end of the capping family.** In the setting of
-`SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_plane`, fix
-moreover a truncation `S_R` of the pair of pants and a `C²` family `J` of structures on it, tamed by
-`ω` on `S_R × K`. There is a threshold `δ > 0` with the following property. Let `uₖ` be as there,
-with also `Lₖ ≥ 2R + 2`, and let `Ω ⊆ S_R` be open with `Jₖ = J` and `uₖ(Ω) ⊆ K` there. Then
-along a single subsequence `uₖ` converges locally uniformly on `Ω` off a finite set `Z`, and
-`uₖ ∘ ψ_{Lₖ}` converges locally uniformly on `Ω'` off a finite set `Z'`, with `#Z * δ ≤ E` and
-`#Z' * δ ≤ E`. As the necks stretch, the capping family thus converges on the pair of pants and on
-the inserted plane, including its pole. -/
+/-- *Compactness at the long-neck end of the capping family.* In the setting of
+{name}`SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_plane`,
+fix moreover a truncation $`S_R` of the pair of pants and a $`C^2` family {lean}`J` of structures on
+it, tamed by {lean}`ω` on $`S_R \times K`. There is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be as there, with also $`L_k \ge 2R + 2`, and let $`\Omega \subseteq S_R` be
+open with $`J_k = J` and $`u_k(\Omega) \subseteq K` there. Then along a single subsequence $`u_k`
+converges locally uniformly on $`\Omega` off a finite set $`Z`, and $`u_k \circ \psi_{L_k}`
+converges locally uniformly on $`\Omega'` off a finite set $`Z'`, with $`\#Z \cdot \delta \le E` and
+$`\#Z' \cdot \delta \le E`. As the necks stretch, the capping family thus converges on the pair of
+pants and on the inserted plane, including its pole. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_capping_longNeck
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 3 (uncurry (Hb r))) (R : ℝ) {ρ : ℝ}
@@ -482,9 +502,10 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {Jb : Puncture → ℝ → SmoothAlmostComplexStructure I M}
 
 omit [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ V] in
-/-- The capping datum read in a chart `φ` of the target is `C³` jointly in the neck length
-`L > 4`, the point `z` of the capped plane and the chart coordinate `y`: it is the smooth datum on
-`ℝ × (ℂ × M)` composed with `(L, z, y) ↦ (L, (z, φ⁻¹ y))`. -/
+/-- The capping datum read in a chart {lean}`φ` of the target is $`C^3` jointly in the neck length
+$`L > 4`, the point $`z` of the capped plane and the chart coordinate $`y`: it is the smooth datum
+on $`\mathbb{R} \times (\mathbb{C} \times M)` composed with
+$`(L, z, y) \mapsto (L, (z, \varphi^{-1} y))`. -/
 private theorem contDiffOn_plumbedPerturbation_single_inf_symm (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) (w : ℂ) :
@@ -505,33 +526,39 @@ private theorem contDiffOn_plumbedPerturbation_single_inf_symm (hHb : ∀ r, Per
     ((hg (l, z, y) ⟨trivial, trivial, hy⟩).mono (prod_mono (subset_univ _)
       (prod_mono (subset_univ _) subset_rfl)))).clm_apply contMDiffWithinAt_const)
 
-/-- **Solutions of the capping family in a symplectic chart of a manifold converge off finitely
-many bubbling points.** Let `ω` be a nondegenerate two-form on `M`, let `Hb` be period-one `C³`
-Hamiltonians with `|Hb r| ≤ Bb r`, let `J₀` be `ω`-compatible and let `Jb r t` be `ω`-tame end
-structures. The structures `J_L` of the capping family plumb the negative plane with end structure
-`Jb 1` into the input end at `1` of the pair of pants with end structures `Jb`, along a neck of
-length `L`, over the base structure `J₀`. Let `φ` be a smooth partial diffeomorphism from `M` onto
-an open subset of `V` pulling the symplectic form `ω₀` back to `ω` on a compact set
-`K ⊆ φ.source`, such as a Darboux chart, and let `J'_L(z, y)` be the structures `J_L` read in the
-chart, `dφ_x ∘ J_L(z, x) = J'_L(z, φ x) ∘ dφ_x` for `L ∈ C`, `z ∈ D` and `x ∈ K`, and `C²` jointly
-in `(L, z, y)` on an open set `W` containing `C × D × φ(K)`, where `C ⊆ (4, ∞)` is a compact
-window of neck lengths and `D` is a compact subset of the capped plane `ℂ ∖ {0}`, in real
-coordinates. There is a threshold `δ > 0` with the following property.
+/-- *Solutions of the capping family in a symplectic chart of a manifold converge off finitely many
+bubbling points.* Let {lean}`ω` be a nondegenerate two-form on {lean}`M`, let {lean}`Hb` be
+period-one $`C^3` Hamiltonians with {lean}`∀ r t x, |Hb r t x| ≤ Bb r`, let {lean}`J₀` be
+{lean}`ω`-compatible and let $`\operatorname{Jb}(r, t)` be {lean}`ω`-tame end structures. The
+structures $`J_L` of the capping family plumb the negative plane with end structure
+$`\operatorname{Jb}(1)` into the input end at $`1` of the pair of pants with end structures
+{lean}`Jb`, along a neck of length $`L`, over the base structure {lean}`J₀`. Let {lean}`φ` be a
+smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V` pulling the symplectic
+form {lean}`ω₀` back to {lean}`ω` on a compact set {lean}`K ⊆ φ.source`, such as a Darboux chart,
+and let $`J'_L(z, y)` be the structures $`J_L` read in the chart,
+$`d\varphi_x \circ J_L(z, x) = J'_L(z, \varphi(x)) \circ d\varphi_x` for $`L \in C`, $`z \in D` and
+$`x \in K`, and $`C^2` jointly in $`(L, z, y)` on an open set {lean}`W` containing
+$`C \times D \times \varphi(K)`, where $`C \subseteq (4, \infty)` is a compact window of neck
+lengths and {lean}`D` is a compact subset of the capped plane $`\mathbb{C} \setminus \{0\}`, in real
+coordinates. There is a threshold $`\delta > 0` with the following property.
 
-Let `uₖ` be `C³` maps on the capped plane into `M` solving the Floer equation
-`(du - X_{K_{Lₖ}})^{0,1} = 0` there for the structures `J_{Lₖ}(z, u)` and the datum `K_{Lₖ}`
-obtained by plumbing the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the
-pair of pants with Hamiltonians `Hb`, with `Lₖ ∈ C`. Read `uₖ` in the coordinates `(s, t)` of the
-end at `0`, and suppose that its loops converge pointwise to `x₀ₖ` as `s → ∞` and to `x_infₖ` as
-`s → -∞`, that its area density in these coordinates is integrable over the strip `ℝ × [0, 1]`, that
-the change of capped action
-`∫ (uₖ ∘ φ_0)^*ω + ∫₀¹ Hb 0 (t, x₀ₖ(t)) dt - ∫₀¹ Hb ∞ (t, x_infₖ(t)) dt` is at most `A`, and that
-`uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a subsequence `ψ`, a limit `L₀ ∈ C` of `L_{ψ n}`,
-a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + Bb 1 + ∑ r, Bb r`, and a map `v`, continuous on `Ω \ Z`
-with values in `K`, such that along `ψ` every disc about a point of `Z` eventually carries Floer
-energy at least `δ`, the differentials of the coordinate maps `φ ∘ u_{ψ n}` are uniformly bounded
-on every compact subset of `Ω \ Z`, the coordinate maps converge to `φ ∘ v` locally uniformly on
-`Ω \ Z`, and `u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+Let $`u_k` be $`C^3` maps on the capped plane into {lean}`M` solving the Floer equation
+$`(du - X_{K_{L_k}})^{0,1} = 0` there for the structures $`J_{L_k}(z, u)` and the datum $`K_{L_k}`
+obtained by plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the input end
+at $`1` of the pair of pants with Hamiltonians {lean}`Hb`, with $`L_k \in C`. Read $`u_k` in the
+coordinates $`(s, t)` of the end at $`0`, and suppose that its loops converge pointwise to $`x_{0k}`
+as $`s \to \infty` and to $`x_{\mathrm{inf}\,k}` as $`s \to -\infty`, that its area density in these
+coordinates is integrable over the strip $`\mathbb{R} \times [0, 1]`, that the change of capped
+action
+$`\int (u_k \circ \varphi_0)^*\omega + \int_0^1 \operatorname{Hb}(0)(t, x_{0k}(t))\,dt - \int_0^1 \operatorname{Hb}(\infty)(t, x_{\mathrm{inf}\,k}(t))\,dt`
+is at most $`A`, and that $`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there
+are a subsequence $`\psi`, a limit $`L_0 \in C` of $`L_{\psi n}`, a finite set $`Z \subseteq \Omega`
+with $`\#Z \cdot \delta \le A + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`, and a map $`v`,
+continuous on $`\Omega \setminus Z` with values in {lean}`K`, such that along $`\psi` every disc
+about a point of $`Z` eventually carries Floer energy at least $`\delta`, the differentials of the
+coordinate maps $`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, the coordinate maps converge to $`\varphi \circ v` locally uniformly on
+$`\Omega \setminus Z`, and $`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappingAlmostComplex
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJb : ∀ r t, ω.Tames (Jb r t))
     (hHb : ∀ r, Periodic (Hb r) 1)

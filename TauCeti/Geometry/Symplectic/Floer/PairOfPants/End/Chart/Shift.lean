@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Shift
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations along the ends of the pair of pants in real coordinates
 
-The translation `TauCeti.ThricePuncturedSphere.Puncture.endShift q ℓ` by `ℓ ≥ 0` along the end `q`
-of the pair of pants `S = ℂ ∖ {0, 1}` moves points further out along that end. This file reads it
-in the real coordinates `ℝ × ℝ ≃ ℂ` of `TauCeti.Floer.thricePuncturedSphereReal`, for every family
-of data whose necks are moved along the ends.
+The translation {forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q ℓ` by
+$`\mathcal{l} \ge 0` along the end $`q` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`
+moves points further out along that end. This file reads it in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of
+{name}`TauCeti.Floer.thricePuncturedSphereReal`, for every family of data whose necks are moved
+along the ends.
 
 ## Main results
 
-* `TauCeti.ThricePuncturedSphere.Puncture.realChart_endShift_mem_thricePuncturedSphereReal`: a
-  point of positive signed longitudinal coordinate on `q`, translated along `q` by `ℓ ≥ 0`, lies
-  in `S`.
+* {forward}`TauCeti.ThricePuncturedSphere.Puncture.realChart_endShift_mem_thricePuncturedSphereReal`:
+  a point of positive signed longitudinal coordinate on $`q`, translated along $`q` by
+  $`\mathcal{l} \ge 0`, lies in $`S`.
 -/
 
 public section
@@ -30,8 +35,8 @@ open _root_.Complex (equivRealProdCLM)
 
 namespace TauCeti.ThricePuncturedSphere.Puncture
 
-/-- A point of positive signed longitudinal coordinate on the end `q`, translated along `q` by
-`ℓ ≥ 0`, lies in the pair of pants `S` in real coordinates. -/
+/-- A point of positive signed longitudinal coordinate on the end {lean}`q`, translated along
+{lean}`q` by $`\mathcal{l} \ge 0`, lies in the pair of pants $`S` in real coordinates. -/
 theorem realChart_endShift_mem_thricePuncturedSphereReal (q : Puncture) {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
     {w : ℝ × ℝ} (hw : 0 < q.endSign * (q.endCoord (equivRealProdCLM.symm w)).re) :
     realChart (q.endShift ℓ) w ∈ Floer.thricePuncturedSphereReal := by

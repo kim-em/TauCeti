@@ -8,76 +8,84 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Global
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The limit of solutions of the input-exchange family capped at `0` is a Floer solution
+# The limit of solutions of the input-exchange family capped at $`0` is a Floer solution
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants gives a cylinder whose counts compare with continuation
-maps. The comparison runs along the input-exchange family capped at `0`: the perturbations
-`K_c = TauCeti.Floer.cappedExchangePerturbation H L c`, `c ∈ [0, 1]`, at a fixed neck length
-`L > 4`, on the capped domain `S₁ = ℂ ∖ {1}`, with structures `J_c`. In a closed manifold `M`, a
-sequence of solutions `uₖ` for parameters `cₖ` in a compact window `C ⊆ [0, 1]`, of bounded
-topological energy, has a subsequence along which the parameters converge to some `c₀ ∈ C` and the
-solutions converge on `S₁` off a finite set `Z` of bubbling points, with energy densities
-eventually bounded near every point of `S₁ \ Z`: in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, this is
-`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Global`. This file proves
-that for smooth solutions the limit `v` is a solution for the limiting member of the family: `v`
-is `C¹` on `S₁ \ Z`, it solves `(dv - X_{K_{c₀}})^{0,1} = 0` for the structures `J_{c₀}(z, v)`
-there, and the solutions converge to it in `C¹`, in the sense that the derivatives of the
-coordinate expressions in every chart of `M` converge locally uniformly. In the same namespace,
-this is `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one`.
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants gives a cylinder whose counts compare with continuation maps.
+The comparison runs along the input-exchange family capped at $`0`: the perturbations
+$`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+({name}`TauCeti.Floer.cappedExchangePerturbation`), $`c \in [0, 1]`, at a fixed neck length
+$`L > 4`, on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}`, with structures $`J_c`. In a
+closed manifold $`M`, a sequence of solutions $`u_k` for parameters $`c_k` in a compact window
+$`C \subseteq [0, 1]`, of bounded topological energy, has a subsequence along which the parameters
+converge to some $`c_0 \in C` and the solutions converge on $`S_1` off a finite set $`Z` of bubbling
+points, with energy densities eventually bounded near every point of $`S_1 \setminus Z`: in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, this is
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Global`. This file
+proves that for smooth solutions the limit $`v` is a solution for the limiting member of the family:
+$`v` is $`C^1` on $`S_1 \setminus Z`, it solves $`(dv - X_{K_{c_0}})^{0,1} = 0` for the structures
+$`J_{c_0}(z, v)` there, and the solutions converge to it in $`C^1`, in the sense that the
+derivatives of the coordinate expressions in every chart of $`M` converge locally uniformly. In the
+same namespace, this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one`.
 
 The proof is that of the input-exchange family
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity`). The
-components of the perturbations are `C³` jointly in the parameter, the point of `S₁` and the
-target point (`TauCeti.Floer.contMDiffAt_uncurry_cappedExchangePerturbation_apply`), so their
-Hamiltonian vector fields are `C²` in every chart jointly in the parameter. The energy densities
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity`).
+The components of the perturbations are $`C^3` jointly in the parameter, the point of $`S_1` and the
+target point ({name}`TauCeti.Floer.contMDiffAt_uncurry_cappedExchangePerturbation_apply`), so their
+Hamiltonian vector fields are $`C^2` in every chart jointly in the parameter. The energy densities
 of the smooth solutions are therefore continuous, so their eventual local bounds are bounds on
-compact subsets of `S₁ \ Z` along the whole subsequence, and the elliptic `C¹` convergence theorem
-over converging parameters applies near every point of `S₁ \ Z`: both steps are, in the same
-namespace, `contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`.
-The point `0`, where the plane is inserted, is treated like any other point of `S₁`.
+compact subsets of $`S_1 \setminus Z` along the whole subsequence, and the elliptic $`C^1`
+convergence theorem over converging parameters applies near every point of $`S_1 \setminus Z`: both
+steps are, in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric)}`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`.
+The point $`0`, where the plane is inserted, is treated like any other point of $`S_1`.
 
 No energy is lost in the limit off the bubbling points. Along a further subsequence, the energy
-density of `v` for the limit datum `K_{c₀}` is integrable on `S₁ \ Z`, every point `z ∈ Z`
-carries a mass `m z ≥ δ`, the limit of the energies of the discs `B_ε(z)` minus the energy of `v`
-on the punctured disc, and the energy of `v` on `S₁ \ Z` plus the masses is at most the bound
-`A + (B_0 + (B_0 + B_1 + B_∞))` on the energy of every solution. In the same namespace, this is
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`.
-The bound on the energies over `S₁` is the energy identity of the family
-(`IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le` in the namespace
-`TauCeti.SmoothTwoForm`), since `S₁` is the pair of pants `S = ℂ ∖ {0, 1}` up to the null set
-`{0}`, and the masses come from the energy accounting over converging parameters, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`. So the
-limit is a member of the family of finite energy on `S₁` punctured at the bubbling points, as the
-breaking of the limit along the two ends and the removal of the singularities at the points of
-`Z` require.
+density of $`v` for the limit datum $`K_{c_0}` is integrable on $`S_1 \setminus Z`, every point
+$`z \in Z` carries a mass $`m z \ge \delta`, the limit of the energies of the discs
+$`B_{\varepsilon}(z)` minus the energy of $`v` on the punctured disc, and the energy of $`v` on
+$`S_1 \setminus Z` plus the masses is at most the bound $`A + (B_0 + (B_0 + B_1 + B_{\infty}))` on
+the energy of every solution. In the same namespace, this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`.
+The bound on the energies over $`S_1` is the energy identity of the family
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`
+in the namespace {name}`TauCeti.SmoothTwoForm`), since $`S_1` is the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` up to the null set $`\{0\}`, and the masses come from the
+energy accounting over converging parameters, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le)}`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`.
+So the limit is a member of the family of finite energy on $`S_1` punctured at the bubbling points,
+as the breaking of the limit along the two ends and the removal of the singularities at the points
+of $`Z` require.
 
-Every point of `Z` carries a bubble, a plane holomorphic for the structure frozen at the limit
+Every point of $`Z` carries a bubble, a plane holomorphic for the structure frozen at the limit
 parameter and the bubbling point, whose area is at most its mass
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Bubble`). The Floer
-cylinders breaking off along the two ends are not treated here.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Bubble`).
+The Floer cylinders breaking off along the two ends are not treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one`
-  (namespace `TauCeti.SmoothTwoForm.IsNondegenerate`): solutions of the input-exchange family
-  capped at `0` in a closed manifold converge in `C¹` off finitely many bubbling points to a
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one`
+  (namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`): solutions of the input-exchange family
+  capped at $`0` in a closed manifold converge in $`C^1` off finitely many bubbling points to a
   solution for the limit parameter.
-* `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`
-  (namespace `TauCeti.SmoothTwoForm.IsNondegenerate`): the energy of the limit and the masses of
-  the bubbling points are together at most the energy bound of the solutions.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`
+  (namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`): the energy of the limit and the masses
+  of the bubbling points are together at most the energy bound of the solutions.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Appendix B (elliptic regularity).
 -/
 
@@ -96,32 +104,37 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {L : ℝ} {e : M → F}
 
-/-- **Solutions of the input-exchange family capped at `0` in a closed manifold converge in `C¹`
-off finitely many bubbling points, to a solution for the limit parameter.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `H_q` be period-one `C³` Hamiltonians with
-`|H_q| ≤ B_q`, fix a neck length `L > 4`, and let `K_c` be the perturbations of the input-exchange
-family capped at `0`. Let `J_c(z, x)` be structures on the tangent spaces of `M` as in
-`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one`: tamed by `ω` for
-`c` in a compact window `C ⊆ [0, 1]` and `z` in the capped domain `S₁ = ℂ ∖ {1}` (in real
-coordinates), `C²` in every chart jointly in `(c, z, y)` on `W × (chart target)` for an open
-`W ⊇ C × S₁`, uniformly tame with respect to an injective `C¹` map `e : M → F` over every compact
-`D ⊆ S₁`, and cylindrical beyond `T₀` on the input ends and on the output end recentred at `c`.
-There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps from `S₁` to `M`
-solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` there for `J_{cₖ}(z, u)`, with
-`cₖ ∈ C`, whose loops along the input end at `1` and along the output end recentred at `cₖ`
-converge pointwise to loops `x₁ₖ` and `x_∞ₖ`, with integrable area densities over
-`S = ℂ ∖ {0, 1}` and topological energy at most `A`. Then there are a subsequence `φ`, a limit
-`c₀ ∈ C` of the parameters `c_{φ n}`, a finite set `Z ⊆ S₁` with
-`#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))` and a map `v` such that, along `φ`,
+/-- *Solutions of the input-exchange family capped at $`0` in a closed manifold converge in $`C^1`
+off finitely many bubbling points, to a solution for the limit parameter.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let $`H_q` be period-one $`C^3` Hamiltonians
+with $`|H_q| \le B_q`, fix a neck length $`L > 4`, and let $`K_c` be the perturbations of the
+input-exchange family capped at $`0`. Let $`J_c(z, x)` be structures on the tangent spaces of
+{lean}`M` as in
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one`: tamed by
+{lean}`ω` for $`c` in a compact window $`C \subseteq [0, 1]` and $`z` in the capped domain
+$`S_1 = \mathbb{C} \setminus \{1\}` (in real coordinates), $`C^2` in every chart jointly in
+$`(c, z, y)` on $`W \times (\text{chart target})` for an open $`W \supseteq C \times S_1`, uniformly
+tame with respect to an injective $`C^1` map $`e : M \to F` over every compact $`D \subseteq S_1`,
+and cylindrical beyond {lean}`T₀` on the input ends and on the output end recentred at $`c`. There
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps from $`S_1` to
+{lean}`M` solving the Floer equation $`(du - X_{K_{c_k}})^{0,1} = 0` there for $`J_{c_k}(z, u)`,
+with $`c_k \in C`, whose loops along the input end at $`1` and along the output end recentred at
+$`c_k` converge pointwise to loops $`x_{1k}` and $`x_{\infty k}`, with integrable area densities
+over $`S = \mathbb{C} \setminus \{0, 1\}` and topological energy at most $`A`. Then there are a
+subsequence $`\varphi`, a limit $`c_0 \in C` of the parameters $`c_{\varphi n}`, a finite set
+$`Z \subseteq S_1` with $`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_{\infty}))` and a map $`v`
+such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* the energy densities are uniformly bounded on every compact subset of `S₁ \ Z`;
-* `v` is `C¹` on `S₁ \ Z`, and the solutions converge to `v` on `S₁ \ Z`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `S₁ \ Z` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `(dv - X_{K_{c₀}})^{0,1} = 0` on `S₁ \ Z` for `J_{c₀}(z, v)`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* the energy densities are uniformly bounded on every compact subset of $`S_1 \setminus Z`;
+* $`v` is $`C^1` on $`S_1 \setminus Z`, and the solutions converge to $`v` on $`S_1 \setminus Z`,
+  locally uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`S_1 \setminus Z` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`(dv - X_{K_{c_0}})^{0,1} = 0` on $`S_1 \setminus Z` for
+  $`J_{c_0}(z, v)`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -216,31 +229,35 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExch
   exact ⟨φ, hφ, c₀, hc₀, hcφ, Z, v, hZ, hcard, hconc, hbd', hvC1, hconv, hpt,
     fun α ↦ hdconv α (mem_univ α), hvfl⟩
 
-/-- **The energy of the limit of the input-exchange family capped at `0`, and of its bubbling
-points.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one`, there is a
-threshold `δ > 0` with the following property. Let `uₖ` be smooth maps from the capped domain
-`S₁ = ℂ ∖ {1}` to `M` solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` there for
-`J_{cₖ}(z, u)`, with `cₖ ∈ C`, whose loops along the input end at `1` and along the output end
-recentred at `cₖ` converge pointwise to loops `x₁ₖ` and `x_∞ₖ`, with integrable area densities
-over `S = ℂ ∖ {0, 1}` and topological energy at most `A`. Then there are a subsequence
-`φ`, a limit `c₀ ∈ C` of the parameters `c_{φ n}`, a finite set `Z ⊆ S₁`, a map `v` and masses `m`
-such that, along `φ`,
+/-- *The energy of the limit of the input-exchange family capped at $`0`, and of its bubbling
+points.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_cappedExchange_ne_one`, there
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps from the capped
+domain $`S_1 = \mathbb{C} \setminus \{1\}` to {lean}`M` solving the Floer equation
+$`(du - X_{K_{c_k}})^{0,1} = 0` there for $`J_{c_k}(z, u)`, with $`c_k \in C`, whose loops along the
+input end at $`1` and along the output end recentred at $`c_k` converge pointwise to loops $`x_{1k}`
+and $`x_{\infty k}`, with integrable area densities over $`S = \mathbb{C} \setminus \{0, 1\}` and
+topological energy at most $`A`. Then there are a subsequence $`\varphi`, a limit $`c_0 \in C` of
+the parameters $`c_{\varphi n}`, a finite set $`Z \subseteq S_1`, a map $`v` and masses $`m` such
+that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* `v` is `C¹` on `S₁ \ Z`, and the solutions converge to `v` on `S₁ \ Z`, locally uniformly after
-  applying `e` and pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation `(dv - X_{K_{c₀}})^{0,1} = 0` on `S₁ \ Z` for `J_{c₀}(z, v)`;
-* the energy density of `v` is integrable over `S₁ \ Z`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `u_{φ n}`
-  over the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc;
-* the energy of `v` over `S₁ \ Z` and the masses together are at most
-  `A + (B_0 + (B_0 + B_1 + B_∞))`, the bound on the energy of each `uₖ` given by the energy
-  identity of the family.
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* $`v` is $`C^1` on $`S_1 \setminus Z`, and the solutions converge to $`v` on $`S_1 \setminus Z`,
+  locally uniformly after applying {lean}`e` and pointwise in {lean}`M`, and in $`C^1` in every
+  chart of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_{K_{c_0}})^{0,1} = 0` on $`S_1 \setminus Z` for
+  $`J_{c_0}(z, v)`;
+* the energy density of $`v` is integrable over $`S_1 \setminus Z`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  energy of $`u_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m z` plus the energy
+  of $`v` over the punctured disc;
+* the energy of $`v` over $`S_1 \setminus Z` and the masses together are at most
+  $`A + (B_0 + (B_0 + B_1 + B_{\infty}))`, the bound on the energy of each $`u_k` given by the
+  energy identity of the family.
 
-In particular the limit `v` is a member of the family of finite energy, at most
-`A + (B_0 + (B_0 + B_1 + B_∞)) - #Z * δ`, on the capped domain punctured at the bubbling points,
-which may include the point `0` where the plane is inserted. -/
+In particular the limit $`v` is a member of the family of finite energy, at most
+$`A + (B_0 + (B_0 + B_1 + B_{\infty})) - \#Z \cdot \delta`, on the capped domain punctured at the
+bubbling points, which may include the point $`0` where the plane is inserted. -/
 theorem
     exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)

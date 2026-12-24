@@ -7,44 +7,53 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Bubble
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pole of the inserted plane at the long-neck end of the capping families
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. The inserted plane is read through the plumbing chart
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, which carries the pole `0` of the
-plane to the capped puncture `c_q`. As `L → ∞` the image of a fixed disc about the pole shrinks to
-`c_q` at the rate `exp (-2πL)`.
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L` = {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` $`\infty`$`H_q`, $`H`, $`q` and $`L` on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. The inserted plane is read
+through the plumbing chart $`\psi_L` = {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` of
+$`q` and $`L`, which carries the pole $`0` of the plane to the capped puncture $`c_q`. As
+$`L \to \infty` the image of a fixed disc about the pole shrinks to $`c_q` at the rate
+$`\exp(-2\pi L)`.
 
-**The data near the pole.** On the closed pole disc `‖w‖ ≤ 2 exp (2π)` of the plane the negative
-plane datum vanishes (`TauCeti.Floer.negativePlanePerturbation_eq_zero_of_norm_le`), so there its
-Floer energy density is the symplectic area density and its Floer equation is the
-Cauchy–Riemann equation. The structures of the capping families are a fixed `J₀` there: for the
+*The data near the pole.* On the closed pole disc $`\|w\| \le 2 \exp (2\pi)` of the plane the
+negative plane datum vanishes ({name}`TauCeti.Floer.negativePlanePerturbation_eq_zero_of_norm_le`),
+so there its Floer energy density is the symplectic area density and its Floer equation is the
+Cauchy–Riemann equation. The structures of the capping families are a fixed $`J_0` there: for the
 capping structures this is
-`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex_eq_of_norm_sub_endCenter_le`, and for the
-negative plane structures
-`TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex_eq_of_norm_le`.
-So on the pole disc the readings `wₖ = uₖ ∘ ψ_{Lₖ}` of solutions `uₖ` of the capping families are
-`J₀`-holomorphic maps of bounded area.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Capping")}`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex_eq_of_norm_sub_endCenter_le`,
+and for the negative plane structures
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capping")}`TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex_eq_of_norm_le`.
+So on the pole disc the readings $`w_k = u_k \circ \psi_{L_k}` of solutions $`u_k` of the capping
+families are $`J_0`-holomorphic maps of bounded area.
 
-**Compactness at the pole.** In a closed manifold, the energy theorem for a compact window of the
-inserted plane (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`) and the
-bubbles on such a window (`exists_pos_forall_exists_rescale_capping_plane`, in the same namespace)
-apply to the closed pole disc, with the constant structure `J₀`, for every sequence of neck lengths
-`Lₖ > 4`. Read through the area density, they say: along a subsequence the `wₖ` converge in `C¹` on
-any open set `Ω` of the pole disc off a finite set `Z` of bubbling points to a `J₀`-holomorphic map
-of finite area; every point of `Z` carries a mass at least a threshold `δ` and a bubble, a smooth
-`J₀`-holomorphic plane whose area lies between a quantum fixed before the sequence and the mass,
-and the area of the limit together with the masses is at most the energy bound
-(`exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_capping_pole` and
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_pole`, in the same
-namespace). The threshold and the quanta depend only on the data, not on the neck lengths. In
-particular the pole `0` is either a point of `C¹` convergence or a bubbling point carrying a bubble.
+*Compactness at the pole.* In a closed manifold, the energy theorem for a compact window of the
+inserted plane (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`)
+and the bubbles on such a window
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_capping_plane)}`exists_pos_forall_exists_rescale_capping_plane`,
+in the same namespace) apply to the closed pole disc, with the constant structure $`J_0`, for every
+sequence of neck lengths $`L_k > 4`. Read through the area density, they say: along a subsequence
+the $`w_k` converge in $`C^1` on any open set $`\Omega` of the pole disc off a finite set $`Z` of
+bubbling points to a $`J_0`-holomorphic map of finite area; every point of $`Z` carries a mass at
+least a threshold $`\delta` and a bubble, a smooth $`J_0`-holomorphic plane whose area lies between
+a quantum fixed before the sequence and the mass, and the area of the limit together with the masses
+is at most the energy bound
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_capping_pole)}`exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_capping_pole`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_pole)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_pole`,
+in the same namespace). The threshold and the quanta depend only on the data, not on the neck
+lengths. In particular the pole $`0` is either a point of $`C^1` convergence or a bubbling point
+carrying a bubble.
 
 The sphere trees at the bubbling points and the Floer cylinders breaking off along the neck are not
 treated here.
@@ -52,9 +61,9 @@ treated here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates).
 -/
 
@@ -107,29 +116,32 @@ private theorem norm_mvfderiv_hamiltonianVectorField_negativePlanePerturbation_l
   rw [negativePlanePerturbation_eq_zero_of_mem_pole H hw v]
   exact norm_mvfderiv_hamiltonianVectorField_zero_le_zero ω e x
 
-/-- **Convergence in `C¹` and masses at the pole of the inserted plane of the capping families, in
-a closed manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M` taming a smooth
-almost complex structure `J₀`, let `e : M → F` be an injective `C¹` map, such as the Whitney
-embedding of `M`, let `Hb` be period-one `C³` Hamiltonians, and let `K_L` be the capping datum
-obtained by plumbing the negative plane with Hamiltonian `Hb q` into the input end `q ∈ {0, 1}` of
-the pair of pants with Hamiltonians `Hb`, along a neck of length `L`, with plumbing chart `ψ_L`.
-There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps on the capped
-cylinder `ℂ ∖ {c_q'}` of the other input `q'` solving the Floer equation of `K_{Lₖ}` there for
-structures `Jₖ`, with `Lₖ > 4` (for instance along the long-neck end `Lₖ → ∞`) and Floer energy at
-most `E₀`, and let `Ω` be an open set of the pole disc `‖w‖ < 2 exp (2π)` of the plane on which
-`Jₖ ∘ ψ_{Lₖ}` is `J₀`. Read the inserted plane near its pole, `wₖ = uₖ ∘ ψ_{Lₖ}`. Then there are
-a subsequence `φ`, a finite set `Z ⊆ Ω`, a map `v` and masses `m` such that, along `φ`,
+/-- *Convergence in $`C^1` and masses at the pole of the inserted plane of the capping families, in
+a closed manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` taming
+a smooth almost complex structure {lean}`J₀`, let $`e : M \to F` be an injective $`C^1` map, such as
+the Whitney embedding of {lean}`M`, let {lean}`Hb` be period-one $`C^3` Hamiltonians, and let $`K_L`
+be the capping datum obtained by plumbing the negative plane with Hamiltonian {lean}`Hb q` into the
+input end $`q \in \{0, 1\}` of the pair of pants with Hamiltonians {lean}`Hb`, along a neck of
+length $`L`, with plumbing chart $`\psi_L`. There is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be smooth maps on the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}` of the
+other input $`q'` solving the Floer equation of $`K_{L_k}` there for structures $`J_k`, with
+$`L_k > 4` (for instance along the long-neck end $`L_k \to \infty`) and Floer energy at most $`E_0`,
+and let $`\Omega` be an open set of the pole disc $`\|w\| < 2 \exp (2\pi)` of the plane on which
+$`J_k \circ \psi_{L_k}` is {lean}`J₀`. Read the inserted plane near its pole,
+$`w_k = u_k \circ \psi_{L_k}`. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq \Omega`, a map $`v` and masses $`m` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries area of `wₖ` at least `δ`;
-* `v` is `C¹` and `J₀`-holomorphic on `Ω \ Z`, with integrable area density there, and the `wₖ`
-  converge to `v` on `Ω \ Z`, locally uniformly after applying `e`, pointwise in `M`, and in `C¹`
-  in every chart of `M`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the area of `w_{φ n}` over
-  the disc `B_ε(z)` converges to `m z` plus the area of `v` over the punctured disc;
-* the area of `v` over `Ω \ Z` and the masses together are at most `E₀`.
+* every disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`;
+* $`v` is $`C^1` and {lean}`J₀`-holomorphic on $`\Omega \setminus Z`, with integrable area density
+  there, and the $`w_k` converge to $`v` on $`\Omega \setminus Z`, locally uniformly after applying
+  {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  area of $`w_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m(z)` plus the area of
+  $`v` over the punctured disc;
+* the area of $`v` over $`\Omega \setminus Z` and the masses together are at most $`E_0`.
 
-The pole is the point `0`, treated like any other point of `Ω`. The threshold does not depend on
-the neck lengths. -/
+The pole is the point $`0`, treated like any other point of $`\Omega`. The threshold does not depend
+on the neck lengths. -/
 theorem exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_capping_pole
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x))
@@ -235,15 +247,17 @@ theorem exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_cap
     exact hε.congr fun n ↦ setIntegral_congr_fun measurableSet_ball ((hdens _).mono hεD)
   · rwa [setIntegral_congr_fun hΩZ ((hdens v).mono (sdiff_subset.trans hΩD))] at hmE
 
-/-- **Bubbles at the pole of the inserted plane of the capping families, in a closed manifold.**
-In the setting of `exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_capping_pole`,
-there are a threshold `δ > 0` and quanta `κ z > 0` such that the conclusions of that theorem hold,
-and moreover every bubbling point `z ∈ Z` carries a bubble: there are a further subsequence `ψ`,
-centres `cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth `J₀`-holomorphic plane `b`, such that
-the rescaled readings `y ↦ w_{φ (ψ n)}(cₙ + εₙ y)` of the inserted plane converge to `b` locally
-uniformly through `e`, and the area `∫ ω(∂ₛb, ∂ₜb)` of `b` lies between `κ z` and the mass `m z`
-lost at `z`. In particular a bubble forms at the pole `0` itself when `0 ∈ Z`. The threshold and
-the quanta do not depend on the neck lengths. -/
+/-- *Bubbles at the pole of the inserted plane of the capping families, in a closed manifold.* In
+the setting of
+{name}`exists_pos_forall_tendsto_setIntegral_eval₂_ball_subseq_off_finset_capping_pole`, there are a
+threshold $`\delta > 0` and quanta $`\kappa z > 0` such that the conclusions of that theorem hold,
+and moreover every bubbling point $`z \in Z` carries a bubble: there are a further subsequence
+$`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth
+{lean}`J₀`-holomorphic plane $`b`, such that the rescaled readings
+$`y \mapsto w_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` of the inserted plane converge to $`b`
+locally uniformly through {lean}`e`, and the area $`\int \omega(\partial_s b, \partial_t b)` of $`b`
+lies between $`\kappa z` and the mass $`m(z)` lost at $`z`. In particular a bubble forms at the pole
+$`0` itself when $`0 \in Z`. The threshold and the quanta do not depend on the neck lengths. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_pole
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x))

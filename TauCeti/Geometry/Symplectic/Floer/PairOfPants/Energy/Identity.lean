@@ -15,59 +15,62 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the pair of pants
 
-Let `K` be a `C¹` Hamiltonian perturbation datum on the pair of pants `S = ℂ ∖ {0, 1}` which is
-`H_q(t) dt` beyond some height `T₀` on each of its three ends, for continuous period-one
-Hamiltonians `H_q`, and let `u` be a `C²` map from `S` to a symplectic vector space `(V, ω)`.
-Assume that on each end `q` the actions `A_{H_q}` of the loops `t ↦ u(φ_q(s, t))`
-(`TauCeti.SymplecticForm.hamiltonianAction`) converge to a limit `A_q` as the signed longitudinal
-coordinate `±s` tends to infinity. This file proves the energy identity of the pair-of-pants
-product,
+Let $`K` be a $`C^1` Hamiltonian perturbation datum on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` which is $`H_q(t) dt` beyond some height $`T_0` on each of its
+three ends, for continuous period-one Hamiltonians $`H_q`, and let $`u` be a $`C^2` map from $`S` to
+a symplectic vector space $`(V, \omega)`. Assume that on each end $`q` the actions $`A_{H_q}` of the
+loops $`t \mapsto u(\varphi_q(s, t))` ({name}`TauCeti.SymplecticForm.hamiltonianAction`) converge to
+a limit $`A_q` as the signed longitudinal coordinate $`\pm s` tends to infinity. This file proves
+the energy identity of the pair-of-pants product,
 
-`E(u) = A₀ + A₁ - A_∞ - ∫_S R_K(u)`,
+$`E(u) = A_0 + A_1 - A_{\infty} - \int_S R_K(u)`,
 
-where `E(u)` is the integral of the Floer energy density and `R_K` is the curvature of `K`. It
+where $`E(u)` is the integral of the Floer energy density and $`R_K` is the curvature of $`K`. It
 holds when the energy density and the curvature term are integrable, and also when the energy
-density is merely nonnegative, as it is for a solution of the Floer equation, and the curvature
-term is integrable; then the energy is finite. The two positive ends at `0` and `1` are the inputs
-and the negative end at `∞` is the output. The actions cap each loop by the cone over it, which
-fixes the area convention. Two caps of a loop differ by a sphere, and every sphere in `V` has area
-zero because the symplectic form of a vector space is exact, `ω = dλ`. So the actions do not
-depend on the caps, and the spherical correction `ω(A)` of a product coefficient vanishes.
+density is merely nonnegative, as it is for a solution of the Floer equation, and the curvature term
+is integrable; then the energy is finite. The two positive ends at $`0` and $`1` are the inputs and
+the negative end at $`\infty` is the output. The actions cap each loop by the cone over it, which
+fixes the area convention. Two caps of a loop differ by a sphere, and every sphere in $`V` has area
+zero because the symplectic form of a vector space is exact, $`\omega = d\lambda`. So the actions do
+not depend on the caps, and the spherical correction $`\omega(A)` of a product coefficient vanishes.
 
-Below the height `T₀`, `K` is only required to be `C¹`; beyond `T₀` it must equal `H_q(t) dt`.
-The identity therefore covers the pair-of-pants perturbation
-`TauCeti.Floer.pairOfPantsPerturbation`, the family obtained from it by inserting continuation
+Below the height $`T_0`, $`K` is only required to be $`C^1`; beyond $`T_0` it must equal
+$`H_q(t) dt`. The identity therefore covers the pair-of-pants perturbation
+{name}`TauCeti.Floer.pairOfPantsPerturbation`, the family obtained from it by inserting continuation
 necks on the ends, and its sums with compactly supported variations of the Hamiltonian term in the
-core of `S`, such as the variations used to achieve transversality.
+core of $`S`, such as the variations used to achieve transversality.
 
-The counterpart for a manifold target `(M, ω)`, where `ω` need not be exact and the symplectic
-area `∫ u^*ω` stays a separate term, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold`. Both files share the
-smooth truncation cutoff `TauCeti.Floer.truncationCutoff` from
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Cutoff`.
+The counterpart for a manifold target $`(M, \omega)`, where $`\omega` need not be exact and the
+symplectic area $`\int u^*\omega` stays a separate term, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold`. Both
+files share the smooth truncation cutoff {name}`TauCeti.Floer.truncationCutoff` from
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Cutoff`.
 
 ## Main results
 
-* `SymplecticForm.integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm`:
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm)}`SymplecticForm.integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm`:
   the energy identity for an integrable energy density, in terms of the limits of the end-loop
   actions.
-* `SymplecticForm.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`,
-  `SymplecticForm.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`: the energy identity
-  for a nonnegative energy density, which is then integrable.
-* `SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_eq_sum_hamiltonianAction`:
+* {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm)}`SymplecticForm.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`,
+  {forward (full := TauCeti.SymplecticForm.integrable_floerEnergyDensity_of_eq_smul_endAngularForm)}`SymplecticForm.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`:
+  the energy identity for a nonnegative energy density, which is then integrable.
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_eq_sum_hamiltonianAction)}`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_eq_sum_hamiltonianAction`:
   the energy identity for the pair-of-pants perturbation.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations on punctured surfaces.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8, on perturbation data on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8, on perturbation data on
   surfaces with strip-like ends and their energy.
 -/
 
@@ -100,22 +103,22 @@ section Parts
 
 variable {K : ℂ → V → ℂ →L[ℝ] ℝ} {u : ℝ × ℝ → V}
 
-/-- The `ds` component `K_s(u) + ½ ω(u, ∂_s u)` of the one-form `α = K(u) + λ(u)` on the pair of
-pants, in the global coordinate. -/
+/-- The $`ds` component $`K_s(u) + \frac{1}{2} \omega(u, \partial_s u)` of the one-form
+$`\alpha = K(u) + \lambda(u)` on the pair of pants, in the global coordinate. -/
 private noncomputable def primitiveS (ω : SymplecticForm V) (K : ℂ → V → ℂ →L[ℝ] ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : ℝ :=
   K (Complex.equivRealProdCLM.symm z) (u z) 1 +
     1 / 2 * ω (u z) (fderiv ℝ u z stdComplexLineReal)
 
-/-- The `dt` component `K_t(u) + ½ ω(u, ∂_t u)` of the one-form `α = K(u) + λ(u)` on the pair of
-pants, in the global coordinate. -/
+/-- The $`dt` component $`K_t(u) + \frac{1}{2} \omega(u, \partial_t u)` of the one-form
+$`\alpha = K(u) + \lambda(u)` on the pair of pants, in the global coordinate. -/
 private noncomputable def primitiveT (ω : SymplecticForm V) (K : ℂ → V → ℂ →L[ℝ] ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : ℝ :=
   K (Complex.equivRealProdCLM.symm z) (u z) Complex.I +
     1 / 2 * ω (u z) (fderiv ℝ u z stdComplexLineImag)
 
 omit [FiniteDimensional ℝ V] in
-/-- The perturbation evaluated along a `C¹` map is `C¹` on the thrice-punctured sphere. -/
+/-- The perturbation evaluated along a $`C^1` map is $`C^1` on the thrice-punctured sphere. -/
 private theorem contDiffAt_perturbation_comp
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -144,8 +147,8 @@ private theorem contDiffOn_primitiveT (ω : SymplecticForm V)
     (contDiffAt_const.mul (ω.toBilinForm.toContinuousBilinearMap.contDiffAt_bilinear_fderiv_apply
       hu' _))).contDiffWithinAt
 
-/-- On the thrice-punctured sphere, the energy density plus the curvature of the perturbation `K`
-is the exterior derivative of `α = K(u) + λ(u)`. -/
+/-- On the thrice-punctured sphere, the energy density plus the curvature of the perturbation
+{lean}`K` is the exterior derivative of $`\alpha = K(u) + \lambda(u)`. -/
 private theorem floerEnergyDensity_add_hamiltonianCurvature_eq_primitive (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -166,8 +169,8 @@ private theorem floerEnergyDensity_add_hamiltonianCurvature_eq_primitive (ω : S
     ((hK _ hz _ _).differentiableAt one_ne_zero)
     ((hK _ hz _ _).differentiableAt one_ne_zero)
 
-/-- The two-form `dχ ∧ α` for the cutoff `χ` at height `T` and the one-form `α = K(u) + λ(u)`,
-evaluated on `(∂_s, ∂_t)`. -/
+/-- The two-form $`d\chi \wedge \alpha` for the cutoff $`\chi` at height {lean}`T` and the one-form
+$`\alpha = K(u) + \lambda(u)`, evaluated on $`(\partial_s, \partial_t)`. -/
 private noncomputable def boundaryForm (ω : SymplecticForm V) (K : ℂ → V → ℂ →L[ℝ] ℝ)
     (u : ℝ × ℝ → V) (T : ℝ) (z : ℝ × ℝ) : ℝ :=
   fderiv ℝ (truncationCutoff T) z stdComplexLineReal * primitiveT ω K u z -
@@ -184,9 +187,9 @@ private theorem integrable_boundaryForm (ω : SymplecticForm V)
     (integrable_fderiv_truncationCutoff_mul_of_continuousOn T _
       (contDiffOn_primitiveS ω hK hu).continuousOn)
 
-/-- **Integration by parts against the cutoff.** The energy density plus the curvature, weighted by
-the cutoff at height `T`, integrates to minus the integral of `dχ ∧ α`, for the one-form
-`α = K(u) + λ(u)`. -/
+/-- *Integration by parts against the cutoff.* The energy density plus the curvature, weighted by
+the cutoff at height {lean}`T`, integrates to minus the integral of $`d\chi \wedge \alpha`, for the
+one-form $`\alpha = K(u) + \lambda(u)`. -/
 private theorem integral_truncationCutoff_mul_eq (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -231,9 +234,11 @@ section Ends
 variable {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {u : ℝ × ℝ → V} {T₀ : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- **The boundary term in end coordinates.** On the end `q`, for `T ≥ 0` with `K = H_q dt`
-beyond height `T₀ ≤ T`, the two-form `dχ ∧ α`, transported to the coordinates of the end with its
-Jacobian, is `-±β'(±s - T) (H_q(t, u_q) + ½ ω(u_q, ∂_t u_q))` for `u_q = u ∘ φ_q`. -/
+/-- *The boundary term in end coordinates.* On the end {lean}`q`, for $`T \ge 0` with $`K = H_q dt`
+beyond height $`T_0 \le T`, the two-form $`d\chi \wedge \alpha`, transported to the coordinates of
+the end with its Jacobian, is
+$`-\pm\beta'(\pm s - T) \left(H_q(t, u_q) + \frac{1}{2} \omega(u_q, \partial_t u_q)\right)` for
+$`u_q = u \circ \varphi_q`. -/
 private theorem abs_det_mul_wedge_endChart (ω : SymplecticForm V)
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -275,8 +280,9 @@ private theorem abs_det_mul_wedge_endChart (ω : SymplecticForm V)
   · rw [smoothTransition.deriv_of_nonpos (by linarith)]
     ring
 
-/-- On the end `q`, the integral over one period of `H_q(t, u_q) + ½ ω(u_q, ∂_t u_q)` is the
-action of the loop `t ↦ u_q(s, t)`, for `u_q = u ∘ φ_q`. -/
+/-- On the end {lean}`q`, the integral over one period of
+$`H_q(t, u_q) + \frac{1}{2} \omega(u_q, \partial_t u_q)` is the action of the loop
+$`t \mapsto u_q(s, t)`, for $`u_q = u \circ \varphi_q`. -/
 private theorem integral_Ico_eq_hamiltonianAction (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHc : ∀ q, Continuous (uncurry (H q)))
     (hu : ContDiffOn ℝ 2 u thricePuncturedSphereReal) {q : Puncture} {s : ℝ}
@@ -320,9 +326,10 @@ private theorem integral_Ico_eq_hamiltonianAction (ω : SymplecticForm V)
           hamiltonianAction_def, loopArea_def]
         ring
 
-/-- **The boundary term on one end.** For `T ≥ 2` with `K = H_q dt` beyond height `T₀ ≤ T`, the
-integral of `dχ ∧ α` over the end `q` is `-±∫ β'(±s - T) A_q(s) ds`, where `A_q(s)` is the action
-of the loop `t ↦ u(φ_q(s, t))`; the weighted actions are integrable. -/
+/-- *The boundary term on one end.* For $`T \ge 2` with $`K = H_q dt` beyond height $`T_0 \le T`,
+the integral of $`d\chi \wedge \alpha` over the end {lean}`q` is
+$`-\pm\int \beta'(\pm s - T) A_q(s) \, ds`, where $`A_q(s)` is the action of the loop
+$`t \mapsto u(\varphi_q(s, t))`; the weighted actions are integrable. -/
 private theorem integral_image_endChart_boundaryForm (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -364,10 +371,10 @@ private theorem boundaryForm_eq_zero (ω : SymplecticForm V) {T : ℝ} (hT : 2 �
     (hz : z ∉ ⋃ q, endChart q '' endStrip q) : boundaryForm ω K u T z = 0 := by
   simp [boundaryForm, fderiv_truncationCutoff_eq_zero (by linarith : 1 / 2 ≤ T) hz]
 
-/-- **The truncated energy identity.** For `T ≥ 2` with `K = H_q dt` beyond height `T₀ ≤ T`, the
-energy density plus the curvature, weighted by the cutoff at height `T`, integrates to the signed
-sum over the three ends of the actions `A_q(s)` of the loops `t ↦ u(φ_q(s, t))`, averaged against
-`β'(±s - T)`. -/
+/-- *The truncated energy identity.* For $`T \ge 2` with $`K = H_q dt` beyond height $`T_0 \le T`,
+the energy density plus the curvature, weighted by the cutoff at height {lean}`T`, integrates to the
+signed sum over the three ends of the actions $`A_q(s)` of the loops
+$`t \mapsto u(\varphi_q(s, t))`, averaged against $`\beta'(\pm s - T)`. -/
 private theorem integral_truncationCutoff_mul_eq_sum (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -396,7 +403,7 @@ section Limit
 
 variable {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {u : ℝ × ℝ → V} {T₀ : ℝ}
 
-/-- The energy density of a `C²` map is continuous on `S` for data which is `C¹` there. -/
+/-- The energy density of a $`C^2` map is continuous on $`S` for data which is $`C^1` there. -/
 private theorem continuousOn_floerEnergyDensity_thricePuncturedSphereReal (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -408,8 +415,8 @@ private theorem continuousOn_floerEnergyDensity_thricePuncturedSphereReal (ω : 
     (fun p hp ↦ (hK p.1 hp.1 p.2 1).contDiffWithinAt)
     (fun p hp ↦ (hK p.1 hp.1 p.2 Complex.I).contDiffWithinAt)
 
-/-- As the height tends to infinity, the actions on the ends averaged against `β'(±s - T)` tend to
-the limiting actions. -/
+/-- As the height tends to infinity, the actions on the ends averaged against $`\beta'(\pm s - T)`
+tend to the limiting actions. -/
 private theorem tendsto_sum_integral_deriv_smoothTransition_mul (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -431,17 +438,17 @@ private theorem tendsto_sum_integral_deriv_smoothTransition_mul (ω : Symplectic
     rw [abs_endSign, inv_one, one_mul] at h
     exact h.const_mul _
 
-/-- **The energy identity for perturbations that are cylindrical on the ends.** Let `K` be a
-perturbation datum on `S = ℂ ∖ {0, 1}` which is `C¹` jointly in the domain and target points, with
-components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t`, and
-which is `H_q(t) dt` beyond the height `T₀` on each end `q`, for continuous period-one
-Hamiltonians `H_q`. Let `u` be a `C²` map from `S` to a symplectic vector space whose Floer energy
-density and curvature term `R_K(u)` are integrable. Suppose that on each end `q` the actions of the
-loops `t ↦ u(φ_q(s, t))` tend to `A_q` as `±s → ∞`. Then the energy of `u` is
-`E = A₀ + A₁ - A_∞ - ∫ R_K(u)`.
+/-- *The energy identity for perturbations that are cylindrical on the ends.* Let {lean}`K` be a
+perturbation datum on $`S = \mathbb{C} \setminus \{0, 1\}` which is $`C^1` jointly in the domain and
+target points, with components $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate
+$`z = s + i t`, and which is $`H_q(t) dt` beyond the height {lean}`T₀` on each end $`q`, for
+continuous period-one Hamiltonians $`H_q`. Let {lean}`u` be a $`C^2` map from $`S` to a symplectic
+vector space whose Floer energy density and curvature term $`R_K(u)` are integrable. Suppose that on
+each end $`q` the actions of the loops $`t \mapsto u(\varphi_q(s, t))` tend to $`A_q` as
+$`\pm s \to \infty`. Then the energy of {lean}`u` is $`E = A_0 + A_1 - A_\infty - \int R_K(u)`.
 
-On the compact part of `S` below the height `T₀` the datum is only required to be `C¹`: this
-covers the pair-of-pants perturbation, its family with continuation necks, and its sums with
+On the compact part of $`S` below the height {lean}`T₀` the datum is only required to be $`C^1`:
+this covers the pair-of-pants perturbation, its family with continuation necks, and its sums with
 compactly supported variations. -/
 theorem integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm
     (ω : SymplecticForm V)
@@ -483,14 +490,14 @@ theorem integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngul
   rw [← heq, integral_add hE hR]
   ring
 
-/-- **The energy identity on the pair of pants.** Let `K` be the pair-of-pants perturbation of
-period-one `C¹` Hamiltonians `H_q` on the ends of `S = ℂ ∖ {0, 1}`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t`, and let `u` be a
-`C²` map from `S` to a symplectic vector space whose Floer energy density and curvature term
-`R_K(u)` are integrable. Suppose that on each end `q` the actions of the loops
-`t ↦ u(φ_q(s, t))` tend to `A_q` as `±s → ∞`. Then the energy of `u` is
-`E = A₀ + A₁ - A_∞ - ∫ R_K(u)`: the actions at the two positive (input) ends minus the action at
-the negative (output) end, minus the integrated curvature. -/
+/-- *The energy identity on the pair of pants.* Let $`K` be the pair-of-pants perturbation of
+period-one $`C^1` Hamiltonians $`H_q` on the ends of $`S = \mathbb{C} \setminus \{0, 1\}`, with
+components $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t`, and
+let {lean}`u` be a $`C^2` map from $`S` to a symplectic vector space whose Floer energy density and
+curvature term $`R_K(u)` are integrable. Suppose that on each end $`q` the actions of the loops
+$`t \mapsto u(\varphi_q(s, t))` tend to $`A_q` as $`\pm s \to \infty`. Then the energy of {lean}`u`
+is $`E = A_0 + A_1 - A_\infty - \int R_K(u)`: the actions at the two positive (input) ends minus the
+action at the negative (output) end, minus the integrated curvature. -/
 theorem integral_floerEnergyDensity_pairOfPantsPerturbation_eq_sum_hamiltonianAction
     (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -516,12 +523,12 @@ theorem integral_floerEnergyDensity_pairOfPantsPerturbation_eq_sum_hamiltonianAc
     (fun _ _ x hw ↦ pairOfPantsPerturbation_eq_smul_endAngularForm hw x) hH
     (fun q ↦ (hHs q).continuous) hu hE hR hA
 
-/-- **The energy identity for a nonnegative energy density.** Under the hypotheses of
-`integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm`, suppose that
-the Floer energy density of `u` is nonnegative on `S`, as it is for a solution of the Floer
-equation with tame almost complex structures. Then no integrability of the energy density is
-needed: the energy of `u`, as a Lebesgue integral, is `E = A₀ + A₁ - A_∞ - ∫ R_K(u)`, and in
-particular it is finite. -/
+/-- *The energy identity for a nonnegative energy density.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm`, suppose that
+the Floer energy density of {lean}`u` is nonnegative on $`S`, as it is for a solution of the Floer
+equation with tame almost complex structures. Then no integrability of the energy density is needed:
+the energy of {lean}`u`, as a Lebesgue integral, is $`E = A_0 + A_1 - A_\infty - \int R_K(u)`, and
+in particular it is finite. -/
 theorem lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))
@@ -577,10 +584,11 @@ theorem lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm (ω : Symplect
     (((tendsto_sum_integral_deriv_smoothTransition_mul ω hK hKH hH hHc hu hA).comp hT).sub
       ((tendsto_integral_truncationCutoff_mul hR).comp hT))
 
-/-- **A nonnegative energy density is integrable.** Under the hypotheses of
-`lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`, the Floer energy density of `u` is
-integrable, so `integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm`
-applies to it. -/
+/-- *A nonnegative energy density is integrable.* Under the hypotheses of
+{name}`lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`, the Floer energy density of
+{lean}`u` is integrable, so
+{name}`integral_floerEnergyDensity_eq_sum_hamiltonianAction_of_eq_smul_endAngularForm` applies to
+it. -/
 theorem integrable_floerEnergyDensity_of_eq_smul_endAngularForm (ω : SymplecticForm V)
     (hK : ∀ z ∈ thricePuncturedSphereReal, ∀ x v,
       ContDiffAt ℝ 1 (uncurry fun z x ↦ K (Complex.equivRealProdCLM.symm z) x v) (z, x))

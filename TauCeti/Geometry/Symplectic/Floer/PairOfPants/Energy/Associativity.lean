@@ -9,77 +9,85 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Asymptotic
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity along the associativity family
 
 The associativity of the pair-of-pants product on homology compares the two compositions
-`(x₁ x₂) x₃` and `x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-moving input ends: for `τ ≤ 0` and `τ ≥ 1` it is a plumbed four-punctured sphere whose neck carries
-a scaled intermediate Hamiltonian, and for `0 ≤ τ ≤ 1` it is the datum of the input ends alone.
-Finiteness of the counts below each energy level over that family, and compactness of its moduli
-spaces, need the energy identity of its maps with bounds uniform in `τ` and in the neck length.
-This file proves it for a manifold target.
+$`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)` through the one-parameter family of Floer data
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)`,
+$`\tau \in \mathbb{R}`, on spheres with three moving input ends: for $`\tau \le 0` and $`\tau \ge 1`
+it is a plumbed four-punctured sphere whose neck carries a scaled intermediate Hamiltonian, and for
+$`0 \le \tau \le 1` it is the datum of the input ends alone. Finiteness of the counts below each
+energy level over that family, and compactness of its moduli spaces, need the energy identity of its
+maps with bounds uniform in $`\tau` and in the neck length. This file proves it for a manifold
+target.
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold, let the Hamiltonians be
-bounded, period-one and `C¹`, `|H i| ≤ B i`, `|Hout| ≤ Bout`, `|G| ≤ BG`, `|G'| ≤ BG'`, and let
-`L > 4`. Write `c_i` and `a_i` for the centers and scales of the input ends at `τ`
-(`TauCeti.Floer.associativityCenter`, `TauCeti.Floer.associativityScale`, of plumbing factor
-`e^{-2πL} / 4`). For a map `u` which is `C¹` on the sphere minus its punctures, the plane minus the
-centers `c_i`, with integrable energy and area densities, and whose loops along the input ends
-`t ↦ u(c_i + a_i φ₀(R + i t))` and the output end `t ↦ u(φ_∞(-R + i t))` converge pointwise to
-loops `x i` and `xout` as `R → ∞`,
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold, let the Hamiltonians be
+bounded, period-one and $`C^1`, $`|H i| \le B i`, $`|\mathrm{Hout}| \le \mathrm{Bout}`,
+$`|G| \le \mathrm{BG}`, $`|G'| \le \mathrm{BG}'`, and let $`L > 4`. Write $`c_i` and $`a_i` for the
+centers and scales of the input ends at $`\tau` ({name}`TauCeti.Floer.associativityCenter`,
+{name}`TauCeti.Floer.associativityScale`, of plumbing factor $`e^{-2\pi L} / 4`). For a map $`u`
+which is $`C^1` on the sphere minus its punctures, the plane minus the centers $`c_i`, with
+integrable energy and area densities, and whose loops along the input ends
+$`t \mapsto u(c_i + a_i \varphi_0(R + i t))` and the output end
+$`t \mapsto u(\varphi_{\infty}(-R + i t))` converge pointwise to loops $`x_i` and $`\mathrm{xout}`
+as $`R \to \infty`,
 
-`∫ E = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt) - ∫ R_{K_τ}(u)`
+$`\int E = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}(t))\,dt\right) - \int R_{K_{\tau}}(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`), at every
-`τ`. Since the integrated curvature of the family is at most `∑ i, B i + Bout + 2 (BG + BG')`
-(`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_associativityPerturbation_le`), the
-energy differs from its topological part by at most that constant, uniformly in `τ` and `L`
-(`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`),
-and for a solution of the Floer equation with tame almost complex structures the topological part
-is at least its negative
-(`SmoothTwoForm.IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation`). For
-such a solution finite energy is a consequence, not a hypothesis: a nonnegative energy density is
-integrable as soon as the area density is, by the energy bounds on the truncations of the sphere
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`),
+at every $`\tau`. Since the integrated curvature of the family is at most
+$`\sum_i B_i + \mathrm{Bout} + 2(\mathrm{BG} + \mathrm{BG}')`
+({name}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_associativityPerturbation_le`),
+the energy differs from its topological part by at most that constant, uniformly in $`\tau` and $`L`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`),
+and for a solution of the Floer equation with tame almost complex structures the topological part is
+at least its negative
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation)}`SmoothTwoForm.IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation`).
+For such a solution finite energy is a consequence, not a hypothesis: a nonnegative energy density
+is integrable as soon as the area density is, by the energy bounds on the truncations of the sphere
 with moving input ends and of the plumbed sphere
-(`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation)}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`).
 
-On `[0, 1]` the identity is that of the sphere with moving input ends,
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`. Outside,
-it is that of the whole plumbed four-punctured sphere,
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`, read in the
-coordinates of moving input ends
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`): the
-input ends of the inserted pair of pants, pushed forward by the plumbing map, are the input ends
-of centers `c_q`, `ψ(1)` and scales `f`, `-f`, the remaining input of the receiving pair of pants
-is the end of center `c_r` and scale `2 b_r`, and the neck contributes no boundary term. For
-`τ ≥ 1` the inputs of the plumbed sphere of `x₁ (x₂ x₃)` are those of the configuration relabelled
-by `finRotate 3`, which does not change the sum over the inputs.
+On $`[0, 1]` the identity is that of the sphere with moving input ends,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`.
+Outside, it is that of the whole plumbed four-punctured sphere,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`,
+read in the coordinates of moving input ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`):
+the input ends of the inserted pair of pants, pushed forward by the plumbing map, are the input ends
+of centers $`c_q`, $`\psi(1)` and scales $`f`, $`-f`, the remaining input of the receiving pair of
+pants is the end of center $`c_r` and scale $`2 b_r`, and the neck contributes no boundary term. For
+$`\tau \ge 1` the inputs of the plumbed sphere of $`x_1 (x_2 x_3)` are those of the configuration
+relabelled by {lean}`finRotate 3`, which does not change the sum over the inputs.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`: the energy identity on
-  the whole sphere, at the asymptotic loops, for every member of the family.
-* `IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`: the energy
-  bound, uniform in `τ` and in the neck length.
-* `IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`: a nonnegative
-  energy density, such as that of a Floer solution for tame structures, is integrable as soon as
-  the area density is, for every member of the family.
-* `IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_isComplexLinearMap`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation)}`IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`:
+  the energy identity on the whole sphere, at the asymptotic loops, for every member of the family.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`:
+  the energy bound, uniform in $`\tau` and in the neck length.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`:
+  a nonnegative energy density, such as that of a Floer solution for tame structures, is integrable
+  as soon as the area density is, for every member of the family.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_isComplexLinearMap)}`IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_isComplexLinearMap`:
   in particular the energy density of a Floer solution for tame structures is integrable.
-* `IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation`: the lower bound on
-  the topological energy of a Floer solution, which needs no finite-energy hypothesis.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation)}`IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation`:
+  the lower bound on the topological energy of a Floer solution, which needs no finite-energy
+  hypothesis.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product and the energy estimates
   over its families.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
 -/
 
@@ -101,7 +109,7 @@ variable [FiniteDimensional ℝ E]
 
 variable {H : Fin 3 → ℝ → M → ℝ} {Hout G G' : ℝ → M → ℝ} {L : ℝ}
 
-/-- Before the associativity path, the family is the plumbed datum of `(x₁ x₂) x₃` with a scaled
+/-- Before the associativity path, the family is the plumbed datum of $`(x_1 x_2) x_3` with a scaled
 neck, whose energy identity is that of the plumbed sphere. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_of_neg
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -166,8 +174,8 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturb
     (associativityCenter_eq_plumbingMap_of_nonpos hτ.le)
     (associativityScale_eq_plumbingFactor_of_nonpos hτ.le) rfl hu hx hxout hE hA
 
-/-- After the associativity path, the family is the plumbed datum of `x₁ (x₂ x₃)` with a scaled
-neck, whose input ends are those of the configuration relabelled by `finRotate 3`. -/
+/-- After the associativity path, the family is the plumbed datum of $`x_1 (x_2 x_3)` with a scaled
+neck, whose input ends are those of the configuration relabelled by {lean}`finRotate 3`. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_of_one_lt
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -244,22 +252,23 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturb
   rw [Equiv.sum_comp (finRotate 3)
     (fun i ↦ ∫ t in (0 : ℝ)..1, (![Hb zero, Ha zero, Ha one] : Fin 3 → ℝ → M → ℝ) i t (x i t))]
 
-/-- **The energy identity along the associativity family, for a manifold target.** Let `K_τ` be
-the member at `τ` of the associativity family `associativityPerturbation H Hout G G' L τ`, for
-bounded period-one `C¹` Hamiltonians `H i`, `Hout`, `G` and `G'` on a finite-dimensional manifold
-with a nondegenerate two-form and a neck length `L > 4`, with components `K_s(z) = K_τ(z)(1)` and
-`K_t(z) = K_τ(z)(i)` in the global coordinate `z = s + i t` of `ℂ`. Let `c_i` and `a_i` be the
-centers and scales of the input ends of the configuration at `τ`, those of
-`associativityCenter` and `associativityScale` of plumbing factor `e^{-2πL} / 4`. Let `u` be `C¹`
-on the sphere minus its punctures, the points of the plane other than the centers `c_i`, with
-Floer energy density and symplectic area density integrable there. Suppose the loops
-`t ↦ u(c_i + a_i φ₀(R + i t))` along the circles of the input end `i` converge pointwise to loops
-`x i`, and the loops `t ↦ u(φ_∞(-R + i t))` along the circles of the output end converge pointwise
-to a loop `xout`, as `R → ∞`. Then
+/-- *The energy identity along the associativity family, for a manifold target.* Let $`K_{\tau}` be
+the member at {lean}`τ` of the associativity family
+{lean}`associativityPerturbation H Hout G G' L τ`, for bounded period-one $`C^1` Hamiltonians
+$`H_i`, {lean}`Hout`, {lean}`G` and {lean}`G'` on a finite-dimensional manifold with a nondegenerate
+two-form and a neck length $`L > 4`, with components $`K_s(z) = K_{\tau}(z)(1)` and
+$`K_t(z) = K_{\tau}(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`. Let $`c_i` and
+$`a_i` be the centers and scales of the input ends of the configuration at {lean}`τ`, those of
+{name}`associativityCenter` and {name}`associativityScale` of plumbing factor $`e^{-2\pi L} / 4`.
+Let {lean}`u` be $`C^1` on the sphere minus its punctures, the points of the plane other than the
+centers $`c_i`, with Floer energy density and symplectic area density integrable there. Suppose the
+loops $`t \mapsto u(c_i + a_i \varphi_0(R + i t))` along the circles of the input end $`i` converge
+pointwise to loops $`x_i`, and the loops $`t \mapsto u(\varphi_{\infty}(-R + i t))` along the
+circles of the output end converge pointwise to a loop {lean}`xout`, as $`R \to \infty`. Then
 
-`∫ E = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt) - ∫ R_{K_τ}(u)`,
+$`\int E = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}(t))\,dt\right) - \int R_{K_{\tau}}(u)`,
 
-the integrals over the sphere minus its punctures, at every `τ`. -/
+the integrals over the sphere minus its punctures, at every {lean}`τ`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -320,11 +329,11 @@ theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation
   · exact hω.integral_floerEnergyDensity_associativityPerturbation_of_one_lt hH hHs hHout hHouts
       hG' hG's hL hτ hB hBout hBG' hu hx hxout hE hA
 
-/-- **The energy bound along the associativity family, for a manifold target.** Under the
-hypotheses of `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`,
-the Floer energy differs from the symplectic area plus the Hamiltonian terms at the asymptotic
-loops by at most `∑ i, B i + Bout + 2 (BG + BG')`, uniformly in `τ` and in the neck length
-`L > 4`. -/
+/-- *The energy bound along the associativity family, for a manifold target.* Under the hypotheses
+of {name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`, the
+Floer energy differs from the symplectic area plus the Hamiltonian terms at the asymptotic loops by
+at most $`\sum_i B_i + \mathrm{Bout} + 2(\mathrm{BG} + \mathrm{BG}')`, uniformly in {lean}`τ` and in
+the neck length $`L > 4`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -371,7 +380,7 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbatio
   exact ω.abs_setIntegral_hamiltonianCurvature_associativityPerturbation_le hH hHs hHout hHouts hG
     hGs hG' hG's hL τ hB hBout hBG hBG' u _
 
-/-- Before the associativity path, the family is the plumbed datum of `(x₁ x₂) x₃` with a scaled
+/-- Before the associativity path, the family is the plumbed datum of $`(x_1 x_2) x_3` with a scaled
 neck, whose energy density is integrable when it is nonnegative. -/
 private theorem IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_neg
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -417,8 +426,8 @@ private theorem IsNondegenerate.integrableOn_floerEnergyDensity_associativityPer
     (fun t x ↦ by simpa [abs_mul] using mul_le_mul_of_nonneg_left (hBG t x) (abs_nonneg _))
     (associativityCenter_eq_plumbingMap_of_nonpos hτ.le) hu he hA
 
-/-- After the associativity path, the family is the plumbed datum of `x₁ (x₂ x₃)` with a scaled
-neck, whose input ends are those of the configuration relabelled by `finRotate 3`. -/
+/-- After the associativity path, the family is the plumbed datum of $`x_1 (x_2 x_3)` with a scaled
+neck, whose input ends are those of the configuration relabelled by {lean}`finRotate 3`. -/
 private theorem IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_one_lt
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -471,18 +480,19 @@ private theorem IsNondegenerate.integrableOn_floerEnergyDensity_associativityPer
     (fun t x ↦ by simpa [abs_mul] using mul_le_mul_of_nonneg_left (hBG' t x) (abs_nonneg _))
     (associativityCenter_comp_finRotate_of_one_le hτ.le) hu he hA
 
-/-- **A nonnegative energy density along the associativity family is integrable, for a manifold
-target.** Let `K_τ` be the member at `τ` of the associativity family
-`associativityPerturbation H Hout G G' L τ`, for bounded period-one `C¹` Hamiltonians `H i`,
-`Hout`, `G` and `G'` on a finite-dimensional manifold with a nondegenerate two-form and a neck
-length `L > 4`. Let `u` be `C¹` on the sphere minus its punctures, the points of the plane other
-than the centers of the input ends at `τ`, with integrable area density and nonnegative Floer
-energy density there, as for a solution of the Floer equation with tame almost complex
-structures. Then the energy density is integrable there, at every `τ`. No convergence of the loops
-along the ends is assumed. For `0 ≤ τ ≤ 1` this is the case of the sphere with moving input ends
-(`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation`), and otherwise
+/-- *A nonnegative energy density along the associativity family is integrable, for a manifold
+target.* Let $`K_{\tau}` be the member at {lean}`τ` of the associativity family
+{lean}`associativityPerturbation H Hout G G' L τ`, for bounded period-one $`C^1` Hamiltonians
+$`H_i`, {lean}`Hout`, {lean}`G` and {lean}`G'` on a finite-dimensional manifold with a nondegenerate
+two-form and a neck length $`L > 4`. Let {lean}`u` be $`C^1` on the sphere minus its punctures, the
+points of the plane other than the centers of the input ends at {lean}`τ`, with integrable area
+density and nonnegative Floer energy density there, as for a solution of the Floer equation with
+tame almost complex structures. Then the energy density is integrable there, at every {lean}`τ`. No
+convergence of the loops along the ends is assumed. For $`0 \le \tau \le 1` this is the case of the
+sphere with moving input ends
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation`), and otherwise
 that of the plumbed four-punctured sphere
-(`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_update`). -/
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_update`). -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -525,12 +535,13 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbatio
   · exact hω.integrableOn_floerEnergyDensity_associativityPerturbation_of_one_lt hH hHs hHout hHouts
       hG' hG's hL hτ hB hBout hBG' hu he hA
 
-/-- **The energy density of a solution along the associativity family is integrable, for a
-manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the sphere minus its
-punctures for the member `K` of the associativity family at `τ` and almost complex structures
-`J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form, with integrable area density,
-under the hypotheses of `IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`.
-Its energy density is nonnegative, hence integrable. -/
+/-- *The energy density of a solution along the associativity family is integrable, for a manifold
+target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the sphere minus its
+punctures for the member $`K` of the associativity family at {lean}`τ` and almost complex structures
+$`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form, with integrable area density,
+under the hypotheses of
+{name}`IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`. Its energy
+density is nonnegative, hence integrable. -/
 theorem
 IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_isComplexLinearMap
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -569,15 +580,16 @@ IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation_of_isC
   hω.integrableOn_floerEnergyDensity_associativityPerturbation hH hHs hHout hHouts hG hGs hG' hG's
     hL τ hB hBout hBG hBG' hu (fun z hz ↦ floerEnergyDensity_nonneg hω (hJ z hz) (hfloer z hz)) hA
 
-/-- **The topological energy of a solution along the associativity family is bounded below, for a
-manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the sphere minus its
-punctures for the member `K` of the associativity family at `τ` and almost complex structures
-`J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation` other than
-the integrability of the energy density, which follows
-(`IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`). Since its
+/-- *The topological energy of a solution along the associativity family is bounded below, for a
+manifold target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the sphere minus
+its punctures for the member $`K` of the associativity family at {lean}`τ` and almost complex
+structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form, under the hypotheses
+of {name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation` other
+than the integrability of the energy density, which follows
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`). Since its
 energy is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic loops is at
-least `-(∑ i, B i + Bout + 2 (BG + BG'))`, whatever `τ` and the neck length `L > 4`. -/
+least {lean}`-((∑ i, B i) + Bout + 2 * (BG + BG'))`, whatever {lean}`τ` and the neck length
+$`L > 4`. -/
 theorem IsNondegenerate.neg_sum_add_le_integral_add_of_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)

@@ -10,44 +10,50 @@ public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Heights
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
 import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heights of the levels along an end of the pair of pants
 
-Let `uₖ` be Floer solutions on the pair of pants `S = ℂ ∖ {0, 1}` in a closed manifold `M`, whose
-perturbations and almost complex structures are the cylindrical data `H_q(t) dt` and `J_q(t)`
-beyond a common height `T₀` of an end `q`, and which all converge along that end to the same
-orbit `x₁`. Read in the positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), in which
-`s → ∞` along the end, the ends `uₖ ∘ φ'_q` are Floer half-cylinders of the end Hamiltonian
-`H'_q` (`TauCeti.Floer.positiveEndHamiltonian`) beyond the height `T₁ = max T₀ 2`. When the
-`uₖ` break along the end, the levels of the limit are read at heights of the end tending to
+Let $`u_k` be Floer solutions on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` in a closed
+manifold $`M`, whose perturbations and almost complex structures are the cylindrical data
+$`H_q(t) dt` and $`J_q(t)` beyond a common height $`T_0` of an end $`q`, and which all converge
+along that end to the same orbit $`x_1`. Read in the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`), in which $`s \to \infty` along the end, the ends
+$`u_k \circ \varphi'_q` are Floer half-cylinders of the end Hamiltonian $`H'_q`
+({name}`TauCeti.Floer.positiveEndHamiltonian`) beyond the height $`T_1 = \max T_0 2`. When the
+$`u_k` break along the end, the levels of the limit are read at heights of the end tending to
 infinity. This file chooses those heights, so that along a subsequence:
 
-* every window of length `ℓ` at a height carries energy at least `δ`, and every window far out
-  along the end and away from all heights carries energy less than `δ`;
-* along every further subsequence, the limit `v` of the `uₖ` on `S` and the levels at the heights
-  fit together: if the loops of `v` along the end tend to an orbit `x₀`, then `x₀ = x₁` when there
-  is no height, and otherwise the lowest level starts at `x₀`, consecutive levels meet, and the
-  highest level ends at `x₁`
+* every window of length $`\mathcal{l}` at a height carries energy at least $`\delta`, and every
+  window far out along the end and away from all heights carries energy less than $`\delta`;
+* along every further subsequence, the limit $`v` of the $`u_k` on $`S` and the levels at the
+  heights fit together: if the loops of $`v` along the end tend to an orbit $`x_0`, then
+  $`x_0 = x_1` when there is no height, and otherwise the lowest level starts at $`x_0`, consecutive
+  levels meet, and the highest level ends at $`x_1`
 
-(`exists_pos_forall_exists_strictMono_heights_positiveEndChart`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). The constants `δ` and `ℓ` depend only on the end data,
-not on the height `T₀` or on the solutions.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_positiveEndChart)}`exists_pos_forall_exists_strictMono_heights_positiveEndChart`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The constants $`\delta` and
+$`\mathcal{l}` depend only on the end data, not on the height $`T_0` or on the solutions.
 
 Unlike the matching theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`, which assume that no
-energy at all is lost along the necks between the limit and the levels, nothing is assumed about
-the necks: the heights are chosen where the energy concentrates. This is the choice of heights of
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`
-applied to the readings `uₖ ∘ φ'_q` on `(T₁, ∞) × ℝ`, where they solve the Floer equation of the
-end (`TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`).
-Convergence is only used at `t = 0`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`, which
+assume that no energy at all is lost along the necks between the limit and the levels, nothing is
+assumed about the necks: the heights are chosen where the energy concentrates. This is the choice of
+heights of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`
+applied to the readings $`u_k \circ \varphi'_q` on $`(T_1, \infty) \times \mathbb{R}`, where they
+solve the Floer equation of the end
+({name}`TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`).
+Convergence is only used at $`t = 0`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants up to breaking at
   the ends.
 -/
@@ -67,28 +73,31 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {q : Puncture}
 
-/-- **The heights of the levels along an end of the pair of pants.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M`, let `H_q` be `C³` and of period one for the end `q` of
-`S = ℂ ∖ {0, 1}`, with every one-periodic orbit of the end Hamiltonian `H'_q` of the positive end
-chart `φ'_q` nondegenerate, and let `J_q(t)` be structures on the tangent spaces of `M`, of period
-one, tamed by `ω` and `C²` in the charts of `M`. Let `e : M → F` be an injective `C¹` map with
-injective differential into a finite-dimensional normed space. Then there are `δ > 0` and `ℓ > 0`
-with the following property.
+/-- *The heights of the levels along an end of the pair of pants.* Let {lean}`ω` be a nondegenerate
+two-form on a closed manifold {lean}`M`, let $`H_q` be $`C^3` and of period one for the end
+{lean}`q` of $`S = \mathbb{C} \setminus \{0, 1\}`, with every one-periodic orbit of the end
+Hamiltonian $`H'_q` of the positive end chart $`\varphi'_q` nondegenerate, and let $`J_q(t)` be
+structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the
+charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into
+a finite-dimensional normed space. Then there are $`\delta > 0` and $`\mathcal{l} > 0` with the
+following property.
 
-Let `uₖ` be `C³` solutions on `S` of the Floer equation of perturbations `Kₖ` for structures `Jₖ`,
-which beyond the height `T₀` of the end `q` are `H_q(t) dt` and `J_q(t)` in `φ'_q`. Let the
-energies of `uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over `(T₁, ∞) × [0, 1]`, `T₁ = max T₀ 2`, be at
-most `B < ∞`, and let every `e(uₖ(φ'_q(s, 0)))` converge to `e(x₁(0))` as `s → ∞`, for a
-one-periodic orbit `x₁` of `H'_q`. Then along a subsequence `φ` there are finitely many heights
-`σ i n`, `i < m`, in `(T₁, ∞)`, tending to infinity and drifting apart, such that every window
-`(σ i n, σ i n + ℓ)` of `u_(φ n) ∘ φ'_q` carries energy at least `δ`, and for some `D` every window
-`(s, s + ℓ)` with `s ≥ T₁ + D` and `s` more than `D` from every height carries energy less than
-`δ`. Moreover, along every further subsequence `χ`, let `e(u_(φ (χ n))(φ'_q(s, 0)))` converge to
-`e(v(φ'_q(s, 0)))` for all large `s`, and let `e(v(φ'_q(s, 0)))` converge to `e(x₀(0))` as
-`s → ∞`, for an orbit `x₀` of `H'_q`. If there is no height, then `x₀ = x₁`. Otherwise the level
-at the lowest height starts at `x₀`, the levels at consecutive heights meet, and the level at the
-highest height ends at `x₁`, in the sense of
-`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`. -/
+Let $`u_k` be $`C^3` solutions on $`S` of the Floer equation of perturbations $`K_k` for structures
+$`J_k`, which beyond the height $`T_0` of the end {lean}`q` are $`H_q(t) dt` and $`J_q(t)` in
+$`\varphi'_q`. Let the energies of $`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over
+$`(T_1, \infty) \times [0, 1]`, $`T_1 = \max T_0 2`, be at most $`B < \infty`, and let every
+$`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_1(0))` as $`s \to \infty`, for a one-periodic orbit
+$`x_1` of $`H'_q`. Then along a subsequence $`\varphi` there are finitely many heights
+$`\sigma i n`, $`i < m`, in $`(T_1, \infty)`, tending to infinity and drifting apart, such that
+every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n} \circ \varphi'_q` carries
+energy at least $`\delta`, and for some $`D` every window $`(s, s + \mathcal{l})` with
+$`s \ge T_1 + D` and $`s` more than $`D` from every height carries energy less than $`\delta`.
+Moreover, along every further subsequence $`\chi`, let $`e(u_{\varphi(\chi n)}(\varphi'_q(s, 0)))`
+converge to $`e(v(\varphi'_q(s, 0)))` for all large $`s`, and let $`e(v(\varphi'_q(s, 0)))` converge
+to $`e(x_0(0))` as $`s \to \infty`, for an orbit $`x_0` of $`H'_q`. If there is no height, then
+$`x_0 = x_1`. Otherwise the level at the lowest height starts at $`x_0`, the levels at consecutive
+heights meet, and the level at the highest height ends at $`x_1`, in the sense of
+{name}`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`. -/
 theorem exists_pos_forall_exists_strictMono_heights_positiveEndChart (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
     (hJq : ∀ α, ContDiffOn ℝ 2 (almostComplexInChartAt I α Jq) (univ ×ˢ (extChartAt I α).target))

@@ -8,58 +8,64 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck
 import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.BrokenLimit
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of levels along the necks of the comparison family
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`. Its one-parameter family of Floer data is
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R`, with the almost complex structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. For `R ≥ 2`,
-read in the positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`) of an end `q`, the band
-`2 ≤ s ≤ R + 1` is a neck of length `R - 1`, on which these data are the cylindrical data
-`H'_q(t) dt` and `J_q(±t)` of the end Hamiltonian `H'_q = TauCeti.Floer.positiveEndHamiltonian H q`
-(`isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`).
-As `R → ∞` the sphere breaks into the pair of pants, three PSS planes and the Floer cylinders that
-the necks carry between them. A single Floer cylinder read at chosen heights along a neck is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck`; this file finds the
-whole chain of them along every neck at once, with no energy concentrating elsewhere in the neck:
-every window of length `ℓ` away from the heights carries energy less than `δ`.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`. Its one-parameter family of Floer data is $`K_R`,
+the {name}`TauCeti.Floer.cappedComparisonPerturbation` of $`H` and $`R`, with the almost complex
+structures $`J_R`, the {name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` of
+$`h_0`, $`J`, $`hJ` and $`R`. For $`R \ge 2`, read in the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`) of an end $`q`, the band $`2 \le s \le R + 1` is a neck of
+length $`R - 1`, on which these data are the cylindrical data $`H'_q(t) dt` and $`J_q(\pm t)` of the
+end Hamiltonian $`H'_q`, the {name}`TauCeti.Floer.positiveEndHamiltonian` of $`H` and $`q`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck)}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). As $`R \to \infty` the sphere
+breaks into the pair of pants, three PSS planes and the Floer cylinders that the necks carry between
+them. A single Floer cylinder read at chosen heights along a neck is in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck`; this file finds
+the whole chain of them along every neck at once, with no energy concentrating elsewhere in the
+neck: every window of length $`\mathcal{l}` away from the heights carries energy less than
+$`\delta`.
 
-* `exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`: for solutions `uₖ` of the
-  family for parameters `Rₖ → ∞`, of symplectic area at most `A`, the readings `uₖ ∘ φ'_q` along
-  the neck of an end `q` converge along a subsequence to a chain of Floer cylinders of
-  `H'_q(t) dt` and `J_q(±t)`, with sphere bubbles allowed: heights in the neck at which the energy
-  concentrates, drifting apart and away from both ends of the neck, with no energy concentrating
-  elsewhere in the neck away from them; levels at these heights, of energy at most
-  `A + 2 (B₀ + B₁ + B_∞)`, joined at one-periodic orbits. The chain starts at the end orbit of
-  any limit of the solutions on the pair of pants, read far out along the end `q`, and ends at the
-  end orbit of any limit of the solutions on the PSS plane piece of the end, read in its
-  coordinates `z ↦ uₖ(φ'_q(z + (Rₖ + 3, 0)))`; without levels these two orbits agree.
-* `exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck`: one subsequence
-  carries the chains along the three necks, and so does every further subsequence, so that the
-  chains survive the further extractions of Gromov–Floer compactness on the pieces.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_cappedComparison_neck)}`exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`:
+  for solutions $`u_k` of the family for parameters $`R_k \to \infty`, of symplectic area at most
+  $`A`, the readings $`u_k \circ \varphi'_q` along the neck of an end $`q` converge along a
+  subsequence to a chain of Floer cylinders of $`H'_q(t) dt` and $`J_q(\pm t)`, with sphere bubbles
+  allowed: heights in the neck at which the energy concentrates, drifting apart and away from both
+  ends of the neck, with no energy concentrating elsewhere in the neck away from them; levels at
+  these heights, of energy at most $`A + 2 (B_0 + B_1 + B_{\infty})`, joined at one-periodic orbits.
+  The chain starts at the end orbit of any limit of the solutions on the pair of pants, read far out
+  along the end $`q`, and ends at the end orbit of any limit of the solutions on the PSS plane piece
+  of the end, read in its coordinates $`z \mapsto u_k(\varphi'_q(z + (R_k + 3, 0)))`; without levels
+  these two orbits agree.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck)}`exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck`:
+  one subsequence carries the chains along the three necks, and so does every further subsequence,
+  so that the chains survive the further extractions of Gromov–Floer compactness on the pieces.
 
 The chain along one neck is the theorem on long necks
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`) applied to the readings `uₖ ∘ φ'_q` on the open bands
-`2 < s < Rₖ + 1`, which solve the Floer equation of the end data with energy at most
-`A + 2 (B₀ + B₁ + B_∞)` there, the energy identity bound of the family. The top of the bands is
-the height `-2` of the PSS plane piece, whose coordinates are shifted by `Rₖ + 3`, so the limit
-read from the top of the bands is the plane limit shifted by `-2`, with the same end orbit. A
-chain along one neck persists along every further subsequence, with its heights read along it, so
-the three necks are extracted one after the other. The constants of each chain depend only on the
-data of its end, not on the parameters or the solutions. The bubbles at the bubbling points of the
-levels are not treated here.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioo)}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) applied to the readings
+$`u_k \circ \varphi'_q` on the open bands $`2 < s < R_k + 1`, which solve the Floer equation of the
+end data with energy at most $`A + 2 (B_0 + B_1 + B_{\infty})` there, the energy identity bound of
+the family. The top of the bands is the height $`-2` of the PSS plane piece, whose coordinates are
+shifted by $`R_k + 3`, so the limit read from the top of the bands is the plane limit shifted by
+$`-2`, with the same end orbit. A chain along one neck persists along every further subsequence,
+with its heights read along it, so the three necks are extracted one after the other. The constants
+of each chain depend only on the data of its end, not on the parameters or the solutions. The
+bubbles at the bubbling points of the levels are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -81,14 +87,14 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The open neck of a solution of the comparison family is a Floer band.** For `R ≥ 2`, let `u`
-be a `C¹` map of the plane chart of the three-pole sphere solving the Floer equation of the
-comparison family, with integrable symplectic area density and area at most `A`. Read at the
-height `0` of the positive end chart `φ'_q`, it solves on the open band `2 < s < R + 1` the Floer
-equation of `H'_q(t) dt` and `J_q(±t)`, with integrable energy density and energy at most
-`A + 2 (B₀ + B₁ + B_∞)` over `(2, R + 1) × [0, 1)`. This is the closed band of
-`isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck` at the height `0`,
-which differs from the open one by a null set. -/
+/-- *The open neck of a solution of the comparison family is a Floer band.* For $`R \ge 2`, let
+{lean}`u` be a $`C^1` map of the plane chart of the three-pole sphere solving the Floer equation of
+the comparison family, with integrable symplectic area density and area at most {lean}`A`. Read at
+the height $`0` of the positive end chart $`\varphi'_q`, it solves on the open band $`2 < s < R + 1`
+the Floer equation of $`H'_q(t) dt` and $`J_q(\pm t)`, with integrable energy density and energy at
+most $`A + 2 (B_0 + B_1 + B_{\infty})` over $`(2, R + 1) \times [0, 1)`. This is the closed band of
+{name}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_cappedComparison_neck` at the height
+$`0`, which differs from the open one by a null set. -/
 private theorem floerBand_cappedComparison_neck (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture) (hJp : Periodic (J q) 1)
     (hH : ∀ q, Periodic (H q) 1)
@@ -131,47 +137,54 @@ private theorem floerBand_cappedComparison_neck (hω : ω.IsNondegenerate) (h₀
   have h := hband.1 z ⟨hz.1.1.le, hz.1.2.le⟩
   rwa [h0 z] at h
 
-/-- **Solutions of the comparison family converge to a chain of levels along a neck.** Let `ω` be
-a nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible, let `J_q(t)` be
-`ω`-tame end structures, and let `H_q` be period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`. Fix an
-end `q`, whose end structures `J_q(t)` have period one and are `C³` on `ℝ × M` and whose
-Hamiltonian `H_q` is `C⁴`, such that all `1`-periodic orbits of the end Hamiltonian
-`H'_q = positiveEndHamiltonian H q` are nondegenerate. Let `e : M → F` be a `C¹` injective map
-with injective differential into a finite-dimensional normed space, such as a Whitney embedding.
-Then there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Solutions of the comparison family converge to a chain of levels along a neck.* Let {lean}`ω`
+be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be {lean}`ω`-compatible,
+let $`J_q(t)` be {lean}`ω`-tame end structures, and let $`H_q` be period-one $`C^1` Hamiltonians
+with $`|H_q| \le B_q`. Fix an end {lean}`q`, whose end structures $`J_q(t)` have period one and are
+$`C^3` on $`\mathbb{R} \times M` and whose Hamiltonian $`H_q` is $`C^4`, such that all $`1`-periodic
+orbits of the end Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are
+nondegenerate. Let $`e : M \to F` be a $`C^1` injective map with injective differential into a
+finite-dimensional normed space, such as a Whitney embedding. Then there are $`\delta > 0`,
+$`\mathcal{l} > 0` and $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving
-the Floer equation of the comparison family for parameters `Rₖ ≥ 2` with `Rₖ → ∞`, with
-integrable symplectic area density and area `∫ uₖ^* ω ≤ A`, and write `E₀ = A + 2 (B₀ + B₁ + B_∞)`.
-Then along a subsequence `φ` there are heights `σ i n`, `i < m`, in the neck `2 ≤ s ≤ R + 1` of the
-end `q`, such that:
+Let $`u_k` be smooth maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the
+three-pole sphere into {lean}`M` solving the Floer equation of the comparison family for parameters
+$`R_k \ge 2` with $`R_k \to \infty`, with integrable symplectic area density and area
+$`\int u_k^* \omega \le A`, and write $`E_0 = A + 2 (B_0 + B_1 + B_{\infty})`. Then along a
+subsequence $`\varphi` there are heights $`\sigma i n`, $`i < m`, in the neck $`2 \le s \le R + 1`
+of the end {lean}`q`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and move away from both ends of the
-  neck, `σ i n → ∞` and `R_(φ n) - σ i n → ∞`, with `2 < σ i n` and `σ i n + ℓ < R_(φ n) + 1`;
-* every window `(σ i n, σ i n + ℓ)` of `u_(φ n) ∘ φ'_q` carries energy at least `δ` for the datum
-  `H'_q(t) dt`, and for some `D` every window `(s, s + ℓ)` with `2 + D ≤ s`, `s + D ≤ R_(φ n) + 1`
-  and `s` more than `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and move away from
+  both ends of the neck, $`\sigma i n \to \infty` and $`R_{\varphi n} - \sigma i n \to \infty`, with
+  $`2 < \sigma i n` and $`\sigma i n + \mathcal{l} < R_{\varphi n} + 1`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n} \circ \varphi'_q`
+  carries energy at least $`\delta` for the datum $`H'_q(t) dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`2 + D \le s`, $`s + D \le R_{\varphi n} + 1` and $`s` more than
+  $`D` from every height carries energy less than $`\delta`;
 
-and there are orbits `γ 0, …, γ m`, finite sets `Z i` of the strip `ℝ × [0, 1)` with
-`#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, when `m > 0`, every `γ j` is a
-`1`-periodic orbit of `H'_q`, and, writing `G i` for the complement of the translates
-`Z i + (0, n)`:
+and there are orbits $`\gamma 0, \ldots, \gamma m`, finite sets $`Z(i)` of the strip
+$`\mathbb{R} \times [0, 1)` with $`\#(Z(i)) \cdot \kappa \le E_0`, and levels $`v(i)` of period one
+in $`t` such that, when $`m > 0`, every $`\gamma j` is a $`1`-periodic orbit of $`H'_q`, and,
+writing $`G(i)` for the complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `H'_q(t) dt` and `J_q(±t)`;
-* the readings `z ↦ u_(φ n)(φ'_q(z + (σ i n, 0)))` converge to `v i` on `G i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
+* $`v(i)` is $`C^1` on $`G(i)` and solves there the Floer equation of $`H'_q(t) dt` and
+  $`J_q(\pm t)`;
+* the readings $`z \mapsto u_{\varphi n}(\varphi'_q(z + (\sigma i n, 0)))` converge to $`v(i)` on
+  $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
 * the chain runs from the pair-of-pants limit to the plane limit: along every further subsequence
-  `χ`, let `e(u_(φ (χ n))(φ'_q(s, 0)))` converge to `e(g(φ'_q(s, 0)))` for all large `s`, with
-  `e(g(φ'_q(s, 0))) → e(x(0))` as `s → ∞`, and let
-  `e(u_(φ (χ n))(φ'_q((s, 0) + (R_(φ (χ n)) + 3, 0))))` converge to `e(w(s, 0))` for all `s` close
-  enough to `-∞`, with `e(w(s, 0)) → e(x'(0))` as `s → -∞`, for `1`-periodic orbits `x` and `x'`
-  of `H'_q`. Then, with levels, `γ 0 = x` and `γ m = x'`; without levels, `x = x'`.
+  $`\chi`, let $`e(u_{\varphi(\chi(n))}(\varphi'_q(s, 0)))` converge to $`e(g(\varphi'_q(s, 0)))`
+  for all large $`s`, with $`e(g(\varphi'_q(s, 0))) \to e(x(0))` as $`s \to \infty`, and let
+  $`e(u_{\varphi(\chi(n))}(\varphi'_q((s, 0) + (R_{\varphi(\chi(n))} + 3, 0))))` converge to
+  $`e(w(s, 0))` for all $`s` close enough to $`-\infty`, with $`e(w(s, 0)) \to e(x'(0))` as
+  $`s \to -\infty`, for $`1`-periodic orbits $`x` and $`x'` of $`H'_q`. Then, with levels,
+  $`\gamma 0 = x` and $`\gamma m = x'`; without levels, $`x = x'`.
 
 A level may be stationary, the energy concentrating at its height having gone into bubbles at the
-points of `Z i`. -/
+points of $`Z(i)`. -/
 theorem exists_pos_forall_exists_strictMono_levels_cappedComparison_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture) (hJp : Periodic (J q) 1)
@@ -295,10 +308,10 @@ theorem exists_pos_forall_exists_strictMono_levels_cappedComparison_neck
       simpa only [comp_apply, hpt] using hs) hx hx' hgx
     (hwx'.comp hshift)
 
-/-- The chain of levels along the neck of the end `q` of the solutions `u` of the comparison family
-for the parameters `R`, along the extraction `φ`, with the constants `δ`, `ℓ`, `κ` and the energy
-bound `E₀`, as in the conclusion of
-`exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`. -/
+/-- The chain of levels along the neck of the end {lean}`q` of the solutions {lean}`u` of the
+comparison family for the parameters {lean}`R`, along the extraction {lean}`φ`, with the constants
+{lean}`δ`, {lean}`ℓ`, {lean}`κ` and the energy bound {lean}`E₀`, as in the conclusion of
+{name}`exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`. -/
 private def IsNeckChain (ω : SmoothTwoForm I M) (H : Puncture → ℝ → M → ℝ)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (e : M → F) (q : Puncture)
     (δ ℓ κ E₀ : ℝ) (R : ℕ → ℝ) (u : ℕ → ℝ × ℝ → M) (φ : ℕ → ℕ) : Prop :=
@@ -353,8 +366,8 @@ private def IsNeckChain (ω : SmoothTwoForm I M) (H : Puncture → ℝ → M →
         (0 < m → γ 0 = x ∧ γ (Fin.last m) = x') ∧ (m = 0 → x = x')
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- A chain of levels along a neck persists along every further subsequence `ψ`, with the heights
-`σ i (ψ n)`. -/
+/-- A chain of levels along a neck persists along every further subsequence {lean}`ψ`, with the
+heights $`\sigma(i, \psi(n))`. -/
 private theorem IsNeckChain.comp {q : Puncture} {δ ℓ κ E₀ : ℝ} {R : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M}
     {φ : ℕ → ℕ} (h : IsNeckChain ω H J e q δ ℓ κ E₀ R u φ) {ψ : ℕ → ℕ} (hψ : StrictMono ψ) :
     IsNeckChain ω H J e q δ ℓ κ E₀ R u (φ ∘ ψ) := by
@@ -367,23 +380,25 @@ private theorem IsNeckChain.comp {q : Puncture} {δ ℓ κ E₀ : ℝ} {R : ℕ 
   obtain ⟨hZ, hcard, hvC1, hvper, hconv, hrest⟩ := hlev i
   exact ⟨hZ, hcard, hvC1, hvper, hconv.comp_tendsto hψ.tendsto_atTop, hrest⟩
 
-/-- **Solutions of the comparison family converge to chains of levels along the three necks at
-once.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible,
-let `J_q(t)` be `ω`-tame end structures of period one, `C³` on `ℝ × M`, and let `H_q` be period-one
-`C⁴` Hamiltonians with `|H_q| ≤ B_q`, such that at each end `q` all `1`-periodic orbits of the end
-Hamiltonian `H'_q = positiveEndHamiltonian H q` are nondegenerate. Let `e : M → F` be a `C¹`
-injective map with injective differential into a finite-dimensional normed space. Then there are
-constants `δ q > 0`, `ℓ q > 0` and `κ q > 0`, depending only on the data of the end `q`, with the
-following property.
+/-- *Solutions of the comparison family converge to chains of levels along the three necks at once.*
+Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be
+{lean}`ω`-compatible, let $`J_q(t)` be {lean}`ω`-tame end structures of period one, $`C^3` on
+$`\mathbb{R} \times M`, and let $`H_q` be period-one $`C^4` Hamiltonians with $`|H_q| \le B_q`, such
+that at each end $`q` all $`1`-periodic orbits of the end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are nondegenerate. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space. Then there
+are constants $`\delta q > 0`, $`\mathcal{l} q > 0` and $`\kappa q > 0`, depending only on the data
+of the end $`q`, with the following property.
 
-Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving
-the Floer equation of the comparison family for parameters `Rₖ ≥ 2` with `Rₖ → ∞`, with
-integrable symplectic area density and area `∫ uₖ^* ω ≤ A`. Then there is a subsequence `φ` such
-that along `φ ∘ ψ`, for every further subsequence `ψ`, the readings of the solutions along the neck
-of each end `q` converge to a chain of levels running from the pair-of-pants limit to the limit on
-the PSS plane piece of `q`, with the constants `δ q`, `ℓ q`, `κ q`, the energy bound
-`A + 2 (B₀ + B₁ + B_∞)` and every property listed in
-`exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`. -/
+Let $`u_k` be smooth maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the
+three-pole sphere into {lean}`M` solving the Floer equation of the comparison family for parameters
+$`R_k \ge 2` with $`R_k \to \infty`, with integrable symplectic area density and area
+$`\int u_k^* \omega \le A`. Then there is a subsequence $`\varphi` such that along
+$`\varphi \circ \psi`, for every further subsequence $`\psi`, the readings of the solutions along
+the neck of each end $`q` converge to a chain of levels running from the pair-of-pants limit to the
+limit on the PSS plane piece of $`q`, with the constants $`\delta q`, $`\mathcal{l} q`, $`\kappa q`,
+the energy bound $`A + 2 (B_0 + B_1 + B_{\infty})` and every property listed in
+{name}`exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

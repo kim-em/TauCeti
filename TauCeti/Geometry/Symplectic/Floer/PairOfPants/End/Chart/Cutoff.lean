@@ -13,87 +13,98 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth truncation and neck cutoffs on the pair of pants
 
-The energy identity on the pair of pants `S = ℂ ∖ {0, 1}`, for both symplectic vector space
-targets (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity`) and manifold targets
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold`), avoids Stokes' theorem
-on the non-rectangular core of `S` by testing the exterior derivative identity against the smooth
-cutoff
+The energy identity on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, for both symplectic
+vector space targets
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity`) and manifold
+targets ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold`),
+avoids Stokes' theorem on the non-rectangular core of $`S` by testing the exterior derivative
+identity against the smooth cutoff
 
-`χ_T(z) = ∏_q (1 - β(±s_q(z) - T))`,
+$`\chi_T(z) = \prod_q (1 - \beta(\pm s_q(z) - T))`,
 
-extended by `0` at the punctures `0` and `1` (`TauCeti.Floer.truncationCutoff`). Here `β` is the
-smooth transition function `Real.smoothTransition` and `±s_q(z)` is the signed longitudinal
-coordinate of `z` on the end `q`. For each `T : ℝ`, `χ_T` is smooth and compactly supported inside
-`S`. It vanishes off the compact truncation `S_{T + 1}` and takes values in `[0, 1]`.
-It increases with `T` and tends pointwise to `1` on `S` as `T → ∞`.
+extended by $`0` at the punctures $`0` and $`1` ({forward}`TauCeti.Floer.truncationCutoff`). Here
+$`\beta` is the smooth transition function {name}`Real.smoothTransition` and $`\pm s_q(z)` is the
+signed longitudinal coordinate of $`z` on the end $`q`. For each $`T : \mathbb{R}`, $`\chi_T` is
+smooth and compactly supported inside $`S`. It vanishes off the compact truncation $`S_{T + 1}` and
+takes values in $`[0, 1]`. It increases with $`T` and tends pointwise to $`1` on $`S` as
+$`T \to \infty`.
 
-Testing a directional derivative `fderiv ℝ F z v` of a `C¹` function `F` on `S` against `χ_T`
-integrates by parts on the plane to `-∫ dχ_T(v) F`
-(`TauCeti.Floer.integral_truncationCutoff_mul_fderiv`). For `T ≥ 1/2`, the derivative `dχ_T` is
-zero outside the union of the three end-strip images `endChart q '' endStrip q`
-(`TauCeti.Floer.fderiv_truncationCutoff_eq_zero`), and on each end `q` (for `T ≥ 0` and `±s ≥ 0`)
-the two-form `dχ_T ∧ (a ds + b dt)` pulled back along the end chart with its Jacobian becomes
-`-±β'(±s - T)` times `(a ds + b dt)(dφ_q(∂_t))`
-(`TauCeti.Floer.abs_det_mul_fderiv_truncationCutoff_wedge_endChart`). Letting `T → ∞`, integrals
-against `χ_T` converge by dominated convergence for integrable functions
-(`TauCeti.Floer.tendsto_integral_truncationCutoff_mul`), and along heights `n + c` (`n : ℕ`) by
-monotone convergence for almost-everywhere nonnegative functions `e` such that each truncated
-product `truncationCutoff (n + c) * e` is integrable
-(`TauCeti.Floer.tendsto_ofReal_integral_truncationCutoff_mul`).
+Testing a directional derivative $`\operatorname{fderiv}(\mathbb{R}, F, z, v)` of a $`C^1` function
+$`F` on $`S` against $`\chi_T` integrates by parts on the plane to $`-\int d\chi_T(v) F`
+({forward}`TauCeti.Floer.integral_truncationCutoff_mul_fderiv`). For $`T \ge 1/2`, the derivative
+$`d\chi_T` is zero outside the union of the three end-strip images
+{forward_lean (ns := TauCeti.Floer)}`endChart q '' endStrip q`
+({forward}`TauCeti.Floer.fderiv_truncationCutoff_eq_zero`), and on each end $`q` (for $`T \ge 0` and
+$`\pm s \ge 0`) the two-form $`d\chi_T \wedge (a\,ds + b\,dt)` pulled back along the end chart with
+its Jacobian becomes $`-\pm\beta'(\pm s - T)` times $`(a\,ds + b\,dt)(d\varphi_q(\partial_t))`
+({forward}`TauCeti.Floer.abs_det_mul_fderiv_truncationCutoff_wedge_endChart`). Letting
+$`T \to \infty`, integrals against $`\chi_T` converge by dominated convergence for integrable
+functions ({forward}`TauCeti.Floer.tendsto_integral_truncationCutoff_mul`), and along heights
+$`n + c` ($`n : \mathbb{N}`) by monotone convergence for almost-everywhere nonnegative functions
+$`e` such that each truncated product
+{forward_lean (ns := TauCeti.Floer)}`truncationCutoff (n + c) * e` is integrable
+({forward}`TauCeti.Floer.tendsto_ofReal_integral_truncationCutoff_mul`).
 
-Pre-gluing at an end `q` cuts covector fields along a neck `[a, b]` of that end with the cutoff
-`ψ((±s_q - a) / (b - a))` (`TauCeti.Floer.gluingCutoff`). Away from the center of the end it is
-smooth, has derivative zero off the image of the neck under the positive end chart, and is a
-function of `s` alone in that chart; the two pieces `f η` and `(1 - f) η` of a field `η` supported
-in a set avoiding the center are supported beyond the height `a` and up to the height `b`.
+Pre-gluing at an end $`q` cuts covector fields along a neck $`[a, b]` of that end with the cutoff
+$`\psi((\pm s_q - a) / (b - a))` ({forward}`TauCeti.Floer.gluingCutoff`). Away from the center of
+the end it is smooth, has derivative zero off the image of the neck under the positive end chart,
+and is a function of $`s` alone in that chart; the two pieces $`f \eta` and $`(1 - f) \eta` of a
+field $`\eta` supported in a set avoiding the center are supported beyond the height $`a` and up to
+the height $`b`.
 
 ## Main definitions
 
-* `TauCeti.Floer.truncationCutoffFactor`: the single-end factor used in plumbing and truncation.
-* `TauCeti.Floer.truncationCutoff`: the smooth cutoff `χ_T` truncating the pair of pants at height
-  `T` on each end.
-* `TauCeti.Floer.gluingCutoff`: the cutoff of one end rising on a neck `[a, b]`.
+* {forward}`TauCeti.Floer.truncationCutoffFactor`: the single-end factor used in plumbing and
+  truncation.
+* {forward}`TauCeti.Floer.truncationCutoff`: the smooth cutoff $`\chi_T` truncating the pair of
+  pants at height $`T` on each end.
+* {forward}`TauCeti.Floer.gluingCutoff`: the cutoff of one end rising on a neck $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.Floer.truncationCutoffFactor_eq_one_of_le`,
-  `TauCeti.Floer.truncationCutoffFactor_eq_zero_of_le`: evaluate a single factor on either
+* {forward}`TauCeti.Floer.truncationCutoffFactor_eq_one_of_le`,
+  {forward}`TauCeti.Floer.truncationCutoffFactor_eq_zero_of_le`: evaluate a single factor on either
   side of its transition interval. On the strict sides it is locally constant away from the
-  end center (`TauCeti.Floer.truncationCutoffFactor_eventuallyEq_one`,
-  `TauCeti.Floer.truncationCutoffFactor_eventuallyEq_zero`).
-* `TauCeti.Floer.hasCompactSupport_truncationCutoff`, `TauCeti.Floer.contDiff_truncationCutoff`,
-  `TauCeti.Floer.mem_thricePuncturedSphereReal_of_mem_tsupport_truncationCutoff`,
-  `TauCeti.Floer.truncationCutoff_mem_Icc`,
-  `TauCeti.Floer.tendsto_truncationCutoff`: regularity, support, bounds, and pointwise limit of
-  `χ_T`.
-* `TauCeti.Floer.truncationCutoff_eq_prod`, `TauCeti.Floer.truncationCutoff_eq_one_of_forall_le`,
-  and `TauCeti.Floer.truncationCutoff_endChart`: evaluation inside the sphere, on its compact
-  core, and in cylindrical coordinates; near a point below the height `T` on every end it is `1`
-  (`TauCeti.Floer.truncationCutoff_eventuallyEq_one_of_forall_lt`), and near a point of an end
-  beyond the height `0` it is `1 - β(s - T)` in the positive end chart
-  (`TauCeti.Floer.truncationCutoff_comp_positiveEndChart_eventuallyEq`).
-* `TauCeti.Floer.integrable_truncationCutoff_mul`,
-  `TauCeti.Floer.integrable_truncationCutoff_mul_fderiv`,
-  `TauCeti.Floer.integrable_fderiv_truncationCutoff_mul`,
-  `TauCeti.Floer.integral_truncationCutoff_mul_fderiv`: integrability and integration by parts
-  against `χ_T`.
-* `TauCeti.Floer.abs_det_mul_fderiv_truncationCutoff_wedge_endChart`,
-  `TauCeti.Floer.fderiv_truncationCutoff_eq_zero`: end-chart pullback of
+  end center ({forward}`TauCeti.Floer.truncationCutoffFactor_eventuallyEq_one`,
+  {forward}`TauCeti.Floer.truncationCutoffFactor_eventuallyEq_zero`).
+* {forward}`TauCeti.Floer.hasCompactSupport_truncationCutoff`,
+  {forward}`TauCeti.Floer.contDiff_truncationCutoff`,
+  {forward}`TauCeti.Floer.mem_thricePuncturedSphereReal_of_mem_tsupport_truncationCutoff`,
+  {forward}`TauCeti.Floer.truncationCutoff_mem_Icc`,
+  {forward}`TauCeti.Floer.tendsto_truncationCutoff`: regularity, support, bounds, and pointwise
+  limit of $`\chi_T`.
+* {forward}`TauCeti.Floer.truncationCutoff_eq_prod`,
+  {forward}`TauCeti.Floer.truncationCutoff_eq_one_of_forall_le`, and
+  {forward}`TauCeti.Floer.truncationCutoff_endChart`: evaluation inside the sphere, on its compact
+  core, and in cylindrical coordinates; near a point below the height $`T` on every end it is $`1`
+  ({forward}`TauCeti.Floer.truncationCutoff_eventuallyEq_one_of_forall_lt`), and near a point of an
+  end beyond the height $`0` it is $`1 - \beta(s - T)` in the positive end chart
+  ({forward}`TauCeti.Floer.truncationCutoff_comp_positiveEndChart_eventuallyEq`).
+* {forward}`TauCeti.Floer.integrable_truncationCutoff_mul`,
+  {forward}`TauCeti.Floer.integrable_truncationCutoff_mul_fderiv`,
+  {forward}`TauCeti.Floer.integrable_fderiv_truncationCutoff_mul`,
+  {forward}`TauCeti.Floer.integral_truncationCutoff_mul_fderiv`: integrability and integration by
+  parts against $`\chi_T`.
+* {forward}`TauCeti.Floer.abs_det_mul_fderiv_truncationCutoff_wedge_endChart`,
+  {forward}`TauCeti.Floer.fderiv_truncationCutoff_eq_zero`: end-chart pullback of
   boundary terms.
-* `TauCeti.Floer.tendsto_integral_truncationCutoff_mul`,
-  `TauCeti.Floer.norm_integral_truncationCutoff_mul_le`,
-  `TauCeti.Floer.tendsto_ofReal_integral_truncationCutoff_mul`: dominated convergence, `L¹` bound,
-  and monotone convergence for integrals weighted by `χ_T`.
-* `TauCeti.Floer.contDiffAt_gluingCutoff`,
-  `TauCeti.Floer.fderiv_gluingCutoff_eq_zero_of_notMem_image`,
-  `TauCeti.Floer.gluingCutoff_comp_positiveEndChart`,
-  `TauCeti.Floer.tsupport_gluingCutoff_smul_subset`,
-  `TauCeti.Floer.tsupport_one_sub_gluingCutoff_smul_subset`: regularity, derivative, end-chart
-  reading and support of the pieces for the cutoff along a neck.
+* {forward}`TauCeti.Floer.tendsto_integral_truncationCutoff_mul`,
+  {forward}`TauCeti.Floer.norm_integral_truncationCutoff_mul_le`,
+  {forward}`TauCeti.Floer.tendsto_ofReal_integral_truncationCutoff_mul`: dominated convergence,
+  $`L^1` bound, and monotone convergence for integrals weighted by $`\chi_T`.
+* {forward}`TauCeti.Floer.contDiffAt_gluingCutoff`,
+  {forward}`TauCeti.Floer.fderiv_gluingCutoff_eq_zero_of_notMem_image`,
+  {forward}`TauCeti.Floer.gluingCutoff_comp_positiveEndChart`,
+  {forward}`TauCeti.Floer.tsupport_gluingCutoff_smul_subset`,
+  {forward}`TauCeti.Floer.tsupport_one_sub_gluingCutoff_smul_subset`: regularity, derivative,
+  end-chart reading and support of the pieces for the cutoff along a neck.
 -/
 
 public section
@@ -104,8 +115,9 @@ open scoped Topology
 
 namespace TauCeti.Floer
 
-/-- The cutoff `1 - β(±s_r - R)` along the end `r`, in real coordinates: it is `1` where the signed
-longitudinal coordinate `±s_r` is at most `R` and `0` where it is at least `R + 1`. -/
+/-- The cutoff $`1 - \beta(\pm s_r - R)` along the end {lean}`r`, in real coordinates: it is $`1`
+where the signed longitudinal coordinate $`\pm s_r` is at most {lean}`R` and $`0` where it is at
+least $`R + 1`. -/
 noncomputable def truncationCutoffFactor (r : Puncture) (R : ℝ) (z : ℝ × ℝ) : ℝ :=
   1 - smoothTransition ((positiveEndCoord r z).1 - R)
 
@@ -113,17 +125,17 @@ noncomputable def truncationCutoffFactor (r : Puncture) (R : ℝ) (z : ℝ × �
 theorem truncationCutoffFactor_apply (r : Puncture) (R : ℝ) (z : ℝ × ℝ) :
     truncationCutoffFactor r R z = 1 - smoothTransition ((positiveEndCoord r z).1 - R) := (rfl)
 
-/-- The factor is one up to height `R`, including the boundary. -/
+/-- The factor is one up to height {lean}`R`, including the boundary. -/
 theorem truncationCutoffFactor_eq_one_of_le {r : Puncture} {R : ℝ} {z : ℝ × ℝ}
     (h : (positiveEndCoord r z).1 ≤ R) : truncationCutoffFactor r R z = 1 := by
   rw [truncationCutoffFactor_apply, smoothTransition.zero_of_nonpos (sub_nonpos.2 h), sub_zero]
 
-/-- The factor is zero from height `R + 1` onward, including the boundary. -/
+/-- The factor is zero from height $`R + 1` onward, including the boundary. -/
 theorem truncationCutoffFactor_eq_zero_of_le {r : Puncture} {R : ℝ} {z : ℝ × ℝ}
     (h : R + 1 ≤ (positiveEndCoord r z).1) : truncationCutoffFactor r R z = 0 := by
   rw [truncationCutoffFactor_apply, smoothTransition.one_of_one_le (by linarith), sub_self]
 
-/-- Near a point at which `±s_r < R`, the cutoff is `1`. -/
+/-- Near a point at which $`\pm s_r < R`, the cutoff is $`1`. -/
 theorem truncationCutoffFactor_eventuallyEq_one {r : Puncture} {R : ℝ} {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ r.endCenter)
     (h : (positiveEndCoord r z).1 < R) :
@@ -132,7 +144,7 @@ theorem truncationCutoffFactor_eventuallyEq_one {r : Puncture} {R : ℝ} {z : �
     (gt_mem_nhds h)] with z' hz'
   exact truncationCutoffFactor_eq_one_of_le hz'.le
 
-/-- Near a point at which `±s_r > R + 1`, the cutoff is `0`. -/
+/-- Near a point at which $`\pm s_r > R + 1`, the cutoff is $`0`. -/
 theorem truncationCutoffFactor_eventuallyEq_zero {r : Puncture} {R : ℝ} {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ r.endCenter)
     (h : R + 1 < (positiveEndCoord r z).1) :
@@ -148,8 +160,8 @@ theorem contDiffAt_truncationCutoffFactor {r : Puncture} {R : ℝ} {z : ℝ × �
   contDiffAt_const.sub (smoothTransition.contDiffAt.comp z
     ((contDiffAt_fst_positiveEndCoord r hz).sub contDiffAt_const))
 
-/-- The cutoff truncating the pair of pants at height `T` on each end: the product over the three
-ends of `1 - β(±s_q - T)`, and `0` at the punctures `0` and `1`. -/
+/-- The cutoff truncating the pair of pants at height {lean}`T` on each end: the product over the
+three ends of $`1 - \beta(\pm s_q - T)`, and $`0` at the punctures $`0` and $`1`. -/
 noncomputable def truncationCutoff (T : ℝ) (z : ℝ × ℝ) : ℝ :=
   if Complex.equivRealProdCLM.symm z = 0 ∨ Complex.equivRealProdCLM.symm z = 1 then 0
   else ∏ q, truncationCutoffFactor q T z
@@ -167,14 +179,14 @@ theorem truncationCutoff_eq_prod {T : ℝ} {z : ℝ × ℝ} (hz : z ∈ thricePu
 @[simp] theorem truncationCutoff_one_zero (T : ℝ) : truncationCutoff T (1, 0) = 0 := by
   simp [truncationCutoff, Complex.equivRealProdCLM_symm_apply]
 
-/-- Where every end height is at most `T`, the cutoff on the punctured sphere is one. -/
+/-- Where every end height is at most {lean}`T`, the cutoff on the punctured sphere is one. -/
 theorem truncationCutoff_eq_one_of_forall_le {T : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (hT : ∀ q, (positiveEndCoord q z).1 ≤ T) :
     truncationCutoff T z = 1 := by
   rw [truncationCutoff_eq_prod hz]
   exact Finset.prod_eq_one fun q _ ↦ truncationCutoffFactor_eq_one_of_le (hT q)
 
-/-- The cutoff at height `T` vanishes off the compact truncation `S_{T + 1}`. -/
+/-- The cutoff at height {lean}`T` vanishes off the compact truncation $`S_{T + 1}`. -/
 theorem truncationCutoff_eq_zero_of_notMem {T : ℝ} {z : ℝ × ℝ}
     (hz : z ∉ Complex.equivRealProdCLM.symm ⁻¹' ThricePuncturedSphere.truncation (T + 1)) :
     truncationCutoff T z = 0 := by
@@ -187,7 +199,7 @@ theorem truncationCutoff_eq_zero_of_notMem {T : ℝ} {z : ℝ × ℝ}
         ⟨mem_thricePuncturedSphereReal_iff.2 (not_or.1 h), h'⟩)
     exact Finset.prod_eq_zero (Finset.mem_univ q) (truncationCutoffFactor_eq_zero_of_le hq.le)
 
-/-- The cutoff vanishes near the punctures `0` and `1`. -/
+/-- The cutoff vanishes near the punctures $`0` and $`1`. -/
 private theorem truncationCutoff_eventuallyEq_zero (T : ℝ) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z = 0 ∨ Complex.equivRealProdCLM.symm z = 1) :
     truncationCutoff T =ᶠ[𝓝 z] 0 := by
@@ -196,7 +208,7 @@ private theorem truncationCutoff_eventuallyEq_zero (T : ℝ) {z : ℝ × ℝ}
   filter_upwards [(isCompact_preimage_truncation (T + 1)).isClosed.isOpen_compl.mem_nhds hz']
     with z' hz' using truncationCutoff_eq_zero_of_notMem hz'
 
-/-- The cutoff at height `T` has compact support. -/
+/-- The cutoff at height {lean}`T` has compact support. -/
 theorem hasCompactSupport_truncationCutoff (T : ℝ) : HasCompactSupport (truncationCutoff T) :=
   HasCompactSupport.intro (isCompact_preimage_truncation (T + 1))
     fun _ hz ↦ truncationCutoff_eq_zero_of_notMem hz
@@ -209,7 +221,7 @@ private theorem truncationCutoff_eventuallyEq_prod (T : ℝ) {z : ℝ × ℝ}
   filter_upwards [isOpen_thricePuncturedSphereReal.mem_nhds hz] with z' hz'
   exact truncationCutoff_eq_prod hz'
 
-/-- The cutoff at height `T` is smooth on the plane. -/
+/-- The cutoff at height {lean}`T` is smooth on the plane. -/
 theorem contDiff_truncationCutoff (T : ℝ) {n : ℕ∞} : ContDiff ℝ n (truncationCutoff T) := by
   refine contDiff_iff_contDiffAt.2 fun z ↦ ?_
   by_cases hz : Complex.equivRealProdCLM.symm z = 0 ∨ Complex.equivRealProdCLM.symm z = 1
@@ -226,7 +238,7 @@ theorem mem_thricePuncturedSphereReal_of_mem_tsupport_truncationCutoff {T : ℝ}
   rw [mem_thricePuncturedSphereReal_iff, not_and_or, not_not, not_not] at h
   exact (notMem_tsupport_iff_eventuallyEq.2 (truncationCutoff_eventuallyEq_zero T h)) hz
 
-/-- The cutoff takes values in `[0, 1]`. -/
+/-- The cutoff takes values in $`[0, 1]`. -/
 theorem truncationCutoff_mem_Icc (T : ℝ) (z : ℝ × ℝ) : truncationCutoff T z ∈ Icc 0 1 := by
   rw [truncationCutoff]
   split_ifs
@@ -235,14 +247,15 @@ theorem truncationCutoff_mem_Icc (T : ℝ) (z : ℝ × ℝ) : truncationCutoff T
       Finset.prod_le_one₀ (fun q _ ↦ sub_nonneg.2 (smoothTransition.le_one _))
         fun q _ ↦ sub_le_self _ (smoothTransition.nonneg _)⟩
 
-/-- As the height tends to infinity, the cutoff tends to `1` on the thrice-punctured sphere. -/
+/-- As the height tends to infinity, the cutoff tends to $`1` on the thrice-punctured sphere. -/
 theorem tendsto_truncationCutoff {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) :
     Tendsto (fun T ↦ truncationCutoff T z) atTop (𝓝 1) := by
   refine tendsto_const_nhds.congr' ?_
   filter_upwards [eventually_all.2 fun q ↦ eventually_ge_atTop ((positiveEndCoord q z).1)] with T hT
   exact (truncationCutoff_eq_one_of_forall_le hz hT).symm
 
-/-- Along the end `q`, where `±s ≥ 0`, the cutoff at height `T ≥ 0` is `1 - β(±s - T)`. -/
+/-- Along the end {lean}`q`, where $`\pm s \ge 0`, the cutoff at height $`T \ge 0` is
+$`1 - \beta(\pm s - T)`. -/
 theorem truncationCutoff_endChart {T : ℝ} (hT : 0 ≤ T) {q : Puncture} {ζ : ℝ × ℝ}
     (hζ : 0 ≤ q.endSign * ζ.1) :
     truncationCutoff T (endChart q ζ) = 1 - smoothTransition (q.endSign * ζ.1 - T) := by
@@ -253,7 +266,7 @@ theorem truncationCutoff_endChart {T : ℝ} (hT : 0 ≤ T) {q : Puncture} {ζ : 
       ((fst_positiveEndCoord_endChart_nonpos_of_ne hr hζ).trans hT)
   · simp
 
-/-- Below the height `T` on every end, the truncation cutoff is `1` near the point. -/
+/-- Below the height {lean}`T` on every end, the truncation cutoff is $`1` near the point. -/
 theorem truncationCutoff_eventuallyEq_one_of_forall_lt {T : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (h : ∀ q, (positiveEndCoord q z).1 < T) :
     truncationCutoff T =ᶠ[𝓝 z] fun _ ↦ 1 := by
@@ -263,8 +276,8 @@ theorem truncationCutoff_eventuallyEq_one_of_forall_lt {T : ℝ} {z : ℝ × ℝ
       (gt_mem_nhds (h q))] with w hw hwT
   exact truncationCutoff_eq_one_of_forall_le hw fun q ↦ (hwT q).le
 
-/-- Near a point of the end `q` beyond the height `0`, the truncation cutoff at a height `T ≥ 0`
-read in the positive end chart of `q` is `1 - β(s - T)`. -/
+/-- Near a point of the end {lean}`q` beyond the height $`0`, the truncation cutoff at a height
+$`T \ge 0` read in the positive end chart of {lean}`q` is $`1 - \beta(s - T)`. -/
 theorem truncationCutoff_comp_positiveEndChart_eventuallyEq {q : Puncture} {ζ : ℝ × ℝ}
     (hζ : 0 < ζ.1) {T : ℝ} (hT : 0 ≤ T) :
     truncationCutoff T ∘ positiveEndChart q =ᶠ[𝓝 ζ]
@@ -317,16 +330,17 @@ theorem integrable_fderiv_truncationCutoff_mul_of_continuousOn (T : ℝ) (v : �
   integrable_fderiv_truncationCutoff_mul T v (hF.locallyIntegrableOn
     isOpen_thricePuncturedSphereReal.measurableSet)
 
-/-- The cutoff times a directional derivative of a `C¹` function on the sphere is integrable. -/
+/-- The cutoff times a directional derivative of a $`C^1` function on the sphere is integrable. -/
 theorem integrable_truncationCutoff_mul_fderiv (T : ℝ) {F : ℝ × ℝ → ℝ}
     (hF : ContDiffOn ℝ 1 F thricePuncturedSphereReal) (v : ℝ × ℝ) :
     Integrable fun z ↦ truncationCutoff T z * fderiv ℝ F z v :=
   integrable_truncationCutoff_mul_of_continuousOn T ((hF.continuousOn_fderiv_of_isOpen
     isOpen_thricePuncturedSphereReal le_rfl).clm_apply continuousOn_const)
 
-/-- **Integration by parts against the cutoff.** For a function `F` which is `C¹` on the
-thrice-punctured sphere, the derivative of `F` in a direction `v`, weighted by the cutoff at
-height `T`, integrates to minus the integral of `F` against the derivative of the cutoff. -/
+/-- *Integration by parts against the cutoff.* For a function {lean}`F` which is $`C^1` on the
+thrice-punctured sphere, the derivative of {lean}`F` in a direction {lean}`v`, weighted by the
+cutoff at height {lean}`T`, integrates to minus the integral of {lean}`F` against the derivative of
+the cutoff. -/
 theorem integral_truncationCutoff_mul_fderiv (T : ℝ) {F : ℝ × ℝ → ℝ}
     (hF : ContDiffOn ℝ 1 F thricePuncturedSphereReal) (v : ℝ × ℝ) :
     ∫ z, truncationCutoff T z * fderiv ℝ F z v =
@@ -343,7 +357,7 @@ theorem integral_truncationCutoff_mul_fderiv (T : ℝ) {F : ℝ × ℝ → ℝ}
     (fun z hz ↦ (hF.differentiableOn one_ne_zero z (hχS hz)).differentiableAt
       (isOpen_thricePuncturedSphereReal.mem_nhds (hχS hz)))
 
-/-- The derivative vanishes at the punctures and where every end height is at most `T`. -/
+/-- The derivative vanishes at the punctures and where every end height is at most {lean}`T`. -/
 private theorem fderiv_truncationCutoff_eq_zero_of_forall_le {T : ℝ} {z : ℝ × ℝ}
     (hT : z ∈ thricePuncturedSphereReal → ∀ q, (positiveEndCoord q z).1 ≤ T) :
     fderiv ℝ (truncationCutoff T) z = 0 := by
@@ -355,8 +369,9 @@ private theorem fderiv_truncationCutoff_eq_zero_of_forall_le {T : ℝ} {z : ℝ 
     rw [(truncationCutoff_eventuallyEq_zero T hz).fderiv_eq]
     simp
 
-/-- Along the end `q`, where `±s ≥ 0`, the derivative of the cutoff at height `T ≥ 0`, composed with
-the Jacobian of the end chart, is `-β'(±s - T) (±1)` times the longitudinal coordinate. -/
+/-- Along the end {lean}`q`, where $`\pm s \ge 0`, the derivative of the cutoff at height
+$`T \ge 0`, composed with the Jacobian of the end chart, is $`-\beta'(\pm s - T) (\pm1)` times the
+longitudinal coordinate. -/
 private theorem fderiv_truncationCutoff_endChart_apply {T : ℝ} (hT : 0 ≤ T) {q : Puncture}
     {ζ : ℝ × ℝ} (hζ : 0 ≤ q.endSign * ζ.1) (v : ℝ × ℝ) :
     fderiv ℝ (truncationCutoff T) (endChart q ζ) (fderiv ℝ (endChart q) ζ v) =
@@ -386,10 +401,11 @@ private theorem fderiv_truncationCutoff_endChart_apply {T : ℝ} (hT : 0 ≤ T) 
     rw [hloc.fderiv_eq, ((hg.hasFDerivAt.comp ζ (hasFDerivAt_fst)).fderiv)] at h₁
     simpa [mul_comm] using h₁.symm
 
-/-- **A wedge with the derivative of the cutoff in end coordinates.** On the end `q`, where
-`±s ≥ 0`, the two-form `dχ ∧ (a ds + b dt)` for the cutoff `χ` at height `T ≥ 0` and constants
-`a`, `b`, transported to the coordinates of the end with its Jacobian, is `-±β'(±s - T)` times the
-value of `a ds + b dt` on the image `dφ_q(∂_t)` of the angular direction. -/
+/-- *A wedge with the derivative of the cutoff in end coordinates.* On the end {lean}`q`, where
+$`\pm s \ge 0`, the two-form $`d\chi \wedge (a\,ds + b\,dt)` for the cutoff $`\chi` at height
+$`T \ge 0` and constants {lean}`a`, {lean}`b`, transported to the coordinates of the end with its
+Jacobian, is $`-\pm\beta'(\pm s - T)` times the value of $`a\,ds + b\,dt` on the image
+$`d\varphi_q(\partial_t)` of the angular direction. -/
 theorem abs_det_mul_fderiv_truncationCutoff_wedge_endChart {T : ℝ} (hT : 0 ≤ T) {q : Puncture}
     {ζ : ℝ × ℝ} (hζ : 0 ≤ q.endSign * ζ.1) (a b : ℝ) :
     |(fderiv ℝ (endChart q) ζ).det| *
@@ -419,7 +435,7 @@ theorem abs_det_mul_fderiv_truncationCutoff_wedge_endChart {T : ℝ} (hT : 0 ≤
     mul_one]
   ring
 
-/-- Away from the three end strips, the derivative of the cutoff at height `T ≥ 1/2` vanishes. -/
+/-- Away from the three end strips, the derivative of the cutoff at height $`T \ge 1/2` vanishes. -/
 theorem fderiv_truncationCutoff_eq_zero {T : ℝ} (hT : 1 / 2 ≤ T) {z : ℝ × ℝ}
     (hz : z ∉ ⋃ q, endChart q '' endStrip q) : fderiv ℝ (truncationCutoff T) z = 0 := by
   refine fderiv_truncationCutoff_eq_zero_of_forall_le fun hzS q ↦ ?_
@@ -448,16 +464,17 @@ theorem tendsto_integral_truncationCutoff_mul {f : ℝ × ℝ → ℝ} (hf : Int
   rw [← hIntegral f]
   exact hlim.congr fun T ↦ hIntegral (fun z ↦ truncationCutoff T z * f z)
 
-/-- The integral of an integrable function against a cutoff is bounded in norm by its `L¹` norm. -/
+/-- The integral of an integrable function against a cutoff is bounded in norm by its $`L^1` norm.
+-/
 theorem norm_integral_truncationCutoff_mul_le {f : ℝ × ℝ → ℝ} (hf : Integrable f) (T : ℝ) :
     ‖∫ z, truncationCutoff T z * f z‖ ≤ ∫ z, ‖f z‖ :=
   norm_integral_le_of_norm_le hf.norm <| Eventually.of_forall fun z ↦ by
     rw [norm_mul, Real.norm_of_nonneg (truncationCutoff_mem_Icc T z).1]
     exact mul_le_of_le_one_left (norm_nonneg _) (truncationCutoff_mem_Icc T z).2
 
-/-- Monotone convergence of the truncated integrals at heights `n + c` of an almost-everywhere
-nonnegative function `e`, assuming each truncated product
-`fun z ↦ truncationCutoff (n + c) z * e z` is integrable. -/
+/-- Monotone convergence of the truncated integrals at heights $`n + c` of an almost-everywhere
+nonnegative function {lean}`e`, assuming each truncated product
+{lean}`fun (n : ℕ) (z : ℝ × ℝ) ↦ truncationCutoff (n + c) z * e z` is integrable. -/
 theorem tendsto_ofReal_integral_truncationCutoff_mul {e : ℝ × ℝ → ℝ} (c : ℝ)
     (he : ∀ᵐ z ∂volume, 0 ≤ e z)
     (hχe : ∀ n : ℕ, Integrable fun z ↦ truncationCutoff (n + c) z * e z) :
@@ -480,9 +497,9 @@ theorem tendsto_ofReal_integral_truncationCutoff_mul {e : ℝ × ℝ → ℝ} (c
 
 /-! ### The cutoff along a neck of one end -/
 
-/-- The cutoff `ψ((±s - a) / (b - a))` of the end `q` along the neck `[a, b]`, for the smooth
-transition function `ψ` and the signed longitudinal coordinate `±s` of the end: it is `0` where
-`±s ≤ a` and `1` where `±s ≥ b`. -/
+/-- The cutoff $`\psi((\pm s - a) / (b - a))` of the end {lean}`q` along the neck $`[a, b]`, for the
+smooth transition function $`\psi` and the signed longitudinal coordinate $`\pm s` of the end: it is
+$`0` where $`\pm s \le a` and $`1` where $`\pm s \ge b`. -/
 noncomputable def gluingCutoff (q : Puncture) (a b : ℝ) (z : ℝ × ℝ) : ℝ :=
   smoothTransition (((positiveEndCoord q z).1 - a) / (b - a))
 
@@ -490,7 +507,7 @@ theorem gluingCutoff_apply (q : Puncture) (a b : ℝ) (z : ℝ × ℝ) :
     gluingCutoff q a b z = smoothTransition (((positiveEndCoord q z).1 - a) / (b - a)) := (rfl)
 
 /-- Away from the center of the end, the derivative of the cutoff is that of the smooth transition
-function times the derivative of `±s / (b - a)`. -/
+function times the derivative of $`\pm s / (b - a)`. -/
 theorem hasFDerivAt_gluingCutoff (q : Puncture) (a b : ℝ) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter) :
     HasFDerivAt (gluingCutoff q a b)
@@ -529,8 +546,8 @@ theorem gluingCutoff_eq_one {q : Puncture} {a b : ℝ} (hab : a < b) {z : ℝ ×
     (h : b ≤ (positiveEndCoord q z).1) : gluingCutoff q a b z = 1 :=
   smoothTransition.one_of_one_le ((one_le_div (by linarith)).2 (by linarith))
 
-/-- Off the neck `a < ±s < b` of the end `q`, away from its center, the cutoff has derivative
-zero. -/
+/-- Off the neck $`a < \pm s < b` of the end {lean}`q`, away from its center, the cutoff has
+derivative zero. -/
 theorem fderiv_gluingCutoff_eq_zero {q : Puncture} {a b : ℝ} (hab : a < b) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter)
     (h : (positiveEndCoord q z).1 ∉ Ioo a b) : fderiv ℝ (gluingCutoff q a b) z = 0 := by
@@ -542,8 +559,8 @@ theorem fderiv_gluingCutoff_eq_zero {q : Puncture} {a b : ℝ} (hab : a < b) {z 
   · rw [smoothTransition.deriv_of_one_le
       ((one_le_div (sub_pos.2 hab)).2 (sub_le_sub_right h a)), zero_smul]
 
-/-- Off the image of the neck `[a, b] × [0, 1)` under the positive end chart of `q`, away from the
-center of the end, the cutoff has derivative zero. -/
+/-- Off the image of the neck $`[a, b] \times [0, 1)` under the positive end chart of {lean}`q`,
+away from the center of the end, the cutoff has derivative zero. -/
 theorem fderiv_gluingCutoff_eq_zero_of_notMem_image {q : Puncture} {a b : ℝ} (hab : a < b)
     {z : ℝ × ℝ} (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter)
     (hz' : z ∉ positiveEndChart q '' (Icc a b ×ˢ Ico 0 1)) :
@@ -552,15 +569,16 @@ theorem fderiv_gluingCutoff_eq_zero_of_notMem_image {q : Puncture} {a b : ℝ} (
     ⟨endBandCoord q z, ⟨by rw [endBandCoord_apply]; exact ⟨h.1.le, h.2.le⟩,
       (endBandCoord_mem q z).2⟩, positiveEndChart_endBandCoord q hz⟩
 
-/-- The cutoff read in the positive end chart of `q` is a function of `s` alone. -/
+/-- The cutoff read in the positive end chart of {lean}`q` is a function of $`s` alone. -/
 theorem gluingCutoff_comp_positiveEndChart (q : Puncture) (a b : ℝ) :
     gluingCutoff q a b ∘ positiveEndChart q =
       fun ζ ↦ smoothTransition ((ζ.1 - a) / (b - a)) := by
   funext ζ
   simp [gluingCutoff, fst_positiveEndCoord_positiveEndChart]
 
-/-- The piece `f η` of a field `η` supported in a set `S` avoiding the center of the end `q`, cut
-by the cutoff `f`, is supported in `S` beyond the height `a` of the end. -/
+/-- The piece $`f \eta` of a field {lean}`η` supported in a set {lean}`S` avoiding the center of the
+end {lean}`q`, cut by the cutoff $`f`, is supported in {lean}`S` beyond the height {lean}`a` of the
+end. -/
 theorem tsupport_gluingCutoff_smul_subset {M : Type*} [Zero M] [SMulWithZero ℝ M] {q : Puncture}
     {a b : ℝ} (hab : a < b) {S : Set (ℝ × ℝ)}
     (hS : ∀ z ∈ S, Complex.equivRealProdCLM.symm z ≠ q.endCenter) {η : ℝ × ℝ → M}
@@ -573,8 +591,9 @@ theorem tsupport_gluingCutoff_smul_subset {M : Type*} [Zero M] [SMulWithZero ℝ
     (Iio_mem_nhds h)] with y hy
   simp [gluingCutoff_eq_zero hab (le_of_lt hy)]
 
-/-- The piece `(1 - f) η` of a field `η` supported in a set `S` avoiding the center of the end `q`,
-cut by the cutoff `f`, is supported in `S` up to the height `b` of the end. -/
+/-- The piece $`(1 - f) \eta` of a field {lean}`η` supported in a set {lean}`S` avoiding the center
+of the end {lean}`q`, cut by the cutoff $`f`, is supported in {lean}`S` up to the height {lean}`b`
+of the end. -/
 theorem tsupport_one_sub_gluingCutoff_smul_subset {M : Type*} [Zero M] [SMulWithZero ℝ M]
     {q : Puncture} {a b : ℝ} (hab : a < b) {S : Set (ℝ × ℝ)}
     (hS : ∀ z ∈ S, Complex.equivRealProdCLM.symm z ≠ q.endCenter) {η : ℝ × ℝ → M}

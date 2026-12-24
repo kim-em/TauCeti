@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the input ends of the input-exchange family
 
 Graded commutativity of the pair-of-pants product runs through the input-exchange family of Floer
-data on `S = ℂ ∖ {0, 1}`: the perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`0 ≤ c ≤ 1`. Beyond the height `2` of an input end `q ∈ {0, 1}`, every member of the family is the
-cylindrical datum `H_q(t) dt` in the end coordinate of `q`, whatever `c`
-(`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`). Solutions of the family with bounded
-energy converge off finitely many bubbling points to a solution with an asymptotic orbit at each
-end (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.LimitOrbit`). Energy may
-also escape along an end, where a Floer cylinder breaks off. This file finds it along the input
-ends, by the breaking along the ends of `S` for perturbations which are `H_q(t) dt` beyond a common
-height (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking`), read in the end
-chart `φ_q` (`TauCeti.Floer.endChart`), which on an input end is the positive end chart.
+data on $`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`. Beyond the
+height $`2` of an input end $`q \in \{0, 1\}`, every member of the family is the cylindrical datum
+$`H_q(t) dt` in the end coordinate of $`q`, whatever $`c`
+({name}`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`). Solutions of the family with
+bounded energy converge off finitely many bubbling points to a solution with an asymptotic orbit at
+each end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.LimitOrbit`).
+Energy may also escape along an end, where a Floer cylinder breaks off. This file finds it along the
+input ends, by the breaking along the ends of $`S` for perturbations which are $`H_q(t) dt` beyond a
+common height ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking`),
+read in the end chart $`\varphi_q` ({name}`TauCeti.Floer.endChart`), which on an input end is the
+positive end chart.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_exchangePerturbation`:
-  for solutions of the input-exchange family with parameters `0 ≤ cₖ ≤ 1` and energy at most `E₀`,
-  and heights `Rₖ → ∞`, a subsequence of the translated readings `uₖ(φ_q(z + (Rₖ, 0)))` of an input
-  end `q` converges in `C¹`, off the translates of a finite set `Z` with `#Z * δ ≤ E₀`, to a Floer
-  cylinder of `H_q(t) dt` and `J_q(t)` of energy at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_exchangePerturbation`:
-  when moreover the one-periodic orbits of `H_q` are nondegenerate, the limit cylinder runs between
-  two orbits of `H_q`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_exchangePerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_exchangePerturbation`:
+  for solutions of the input-exchange family with parameters $`0 \le c_k \le 1` and energy at most
+  $`E_0`, and heights $`R_k \to \infty`, a subsequence of the translated readings
+  $`u_k(\varphi_q(z + (R_k, 0)))` of an input end $`q` converges in $`C^1`, off the translates of a
+  finite set $`Z` with $`\#Z \cdot \delta \le E_0`, to a Floer cylinder of $`H_q(t) dt` and
+  $`J_q(t)` of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_exchangePerturbation)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_exchangePerturbation`:
+  when moreover the one-periodic orbits of $`H_q` are nondegenerate, the limit cylinder runs between
+  two orbits of $`H_q`.
 
-The output end of the input-exchange family, recentred at `cₖ`, is not treated here, nor are the
-bubbles at the points of `Z` and the matching of the levels.
+The output end of the input-exchange family, recentred at $`c_k`, is not treated here, nor are the
+bubbles at the points of $`Z` and the matching of the levels.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
 -/
 
@@ -63,13 +70,13 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
   {q : Puncture} {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **The translated input ends of solutions of the input-exchange family in a closed manifold
-converge in `C¹` to a Floer cylinder of finite energy.** This is
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart`, read in the
-end chart of the input end `q`, for the perturbations
-`K_{cₖ} = TauCeti.Floer.exchangePerturbation H cₖ`, `0 ≤ cₖ ≤ 1`, which beyond the height `2` of the
-input end `q` are `H_q(t) dt` whatever `cₖ`: the threshold `δ` depends only on the end data, not on
-the parameters `cₖ`. -/
+/-- *The translated input ends of solutions of the input-exchange family in a closed manifold
+converge in $`C^1` to a Floer cylinder of finite energy.* This is
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart`, read in
+the end chart of the input end {lean}`q`, for the perturbations $`K_{c_k}` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c_k`, $`0 \le c_k \le 1`, which
+beyond the height $`2` of the input end {lean}`q` are $`H_q(t) dt` whatever $`c_k`: the threshold
+$`\delta` depends only on the end data, not on the parameters $`c_k`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_exchangePerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : Periodic (H q) 1)
@@ -129,13 +136,13 @@ theorem
         ((le_max_right _ _).trans hw) x)
     fun k s t x hs ↦ hJe k s t x ((le_max_left _ _).trans hs)⟩
 
-/-- **The translated input ends of solutions of the input-exchange family in a closed manifold
-converge to a Floer cylinder between two orbits.** This is
-`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart`, read in the end
-chart of the input end `q`, for the perturbations
-`K_{cₖ} = TauCeti.Floer.exchangePerturbation H cₖ`, `0 ≤ cₖ ≤ 1`, which beyond the height `2` of the
-input end `q` are `H_q(t) dt` whatever `cₖ`: the threshold `δ` depends only on the end data, not on
-the parameters `cₖ`. -/
+/-- *The translated input ends of solutions of the input-exchange family in a closed manifold
+converge to a Floer cylinder between two orbits.* This is
+{name}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart`, read in the
+end chart of the input end {lean}`q`, for the perturbations $`K_{c_k}` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c_k`, $`0 \le c_k \le 1`, which
+beyond the height $`2` of the input end {lean}`q` are $`H_q(t) dt` whatever $`c_k`: the threshold
+$`\delta` depends only on the end data, not on the parameters $`c_k`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_exchangePerturbation
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))

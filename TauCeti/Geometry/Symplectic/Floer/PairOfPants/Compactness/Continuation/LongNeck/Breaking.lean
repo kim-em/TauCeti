@@ -12,92 +12,103 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Reading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the ends at the long-neck end of the continuation family
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians. The
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the
-structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data `G`, `J₁` and a
-continuation cylinder on each end. In a closed manifold the limit on the pair of pants, with its
-orbits at the ends, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.LimitOrbit`, and
-the translated solutions converge on compact windows of the necks
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck`). Energy may
-also escape along the ends, on either side of the necks, where Floer cylinders of `G_q` or of
-`H_q` break off. This file finds them.
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` of $`G`, $`H` and $`L`, with necks at the
+positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the structures
+$`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex` built from
+h₀, J₁, J₂, hJ₁, hJ₂ and L. As every $`L_q \to \infty` the surface breaks into the pair of pants
+with the inner data $`G`, $`J_1` and a continuation cylinder on each end. In a closed manifold the
+limit on the pair of pants, with its orbits at the ends, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.LimitOrbit`,
+and the translated solutions converge on compact windows of the necks
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck`). Energy
+may also escape along the ends, on either side of the necks, where Floer cylinders of $`G_q` or of
+$`H_q` break off. This file finds them.
 
-Read the end `q` in its positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), in which its
-signed longitudinal coordinate is the first coordinate `s`. Between the collar and the neck,
-`2 ≤ s ≤ L_q`, the datum is the pair-of-pants datum of `G`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_mem_Icc`) and the
-structure is the inner end structure `J₁ q (±t)`; beyond the neck, `s ≥ max 2 (L_q + 1)`, the
-datum is the pair-of-pants datum of `H`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_le`) and the
-structure is the outer end structure `J₂ q (±t)`. Both structures come from
-`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_positiveEndChart`; on the
-inner side, `pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_innerEndStructure` gives
-`J₁ q (±t)` directly, for `J₁ q` of period one and with no condition on `J₂ q`, and beyond the neck
-`pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_outerEndStructure` gives `J₂ q (±t)`.
+Read the end $`q` in its positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`),
+in which its signed longitudinal coordinate is the first coordinate $`s`. Between the collar and the
+neck, $`2 \le s \le L_q`, the datum is the pair-of-pants datum of $`G`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_mem_Icc`)
+and the structure is the inner end structure $`J_1 q (\pm t)`; beyond the neck,
+$`s \ge \max 2 (L_q + 1)`, the datum is the pair-of-pants datum of $`H`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_le`) and the
+structure is the outer end structure $`J_2 q (\pm t)`. Both structures come from
+{name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_positiveEndChart`; on
+the inner side,
+{forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_innerEndStructure)}`pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_innerEndStructure`
+gives $`J_1 q (\pm t)` directly, for $`J_1 q` of period one and with no condition on $`J_2 q`, and
+beyond the neck
+{forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_outerEndStructure)}`pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_outerEndStructure`
+gives $`J_2 q (\pm t)`.
 
-* **The bands are Floer bands.** On such a band, read a solution `u` at a height `ρ`,
-  `w(z) = u(φ'_q(z + (ρ, 0)))`. Then `w` solves the Floer equation of the cylindrical datum
-  `H'_q(t) dt` of the positive end Hamiltonian `H'_q = TauCeti.Floer.positiveEndHamiltonian G q`
-  (respectively `H q`), by
-  `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add`
-  (`isComplexLinearMap_comp_positiveEndChart_add_pantsContinuation` on any set of heights), and its
-  energy over the band is the energy of `u` over the image of the band, by the change of variables
-  `TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image`. The energy identity of the family
-  bounds this by `A + ∑ q, (B_q + Δ_q)`, for solutions of topological energy at most `A` with
-  `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`, whatever the neck positions.
-* **The bands break off Floer cylinders.** When the readings are taken at heights `ρₖ` whose
+* *The bands are Floer bands.* On such a band, read a solution $`u` at a height $`\rho`,
+  $`w(z) = u(\varphi'_q(z + (\rho, 0)))`. Then $`w` solves the Floer equation of the cylindrical
+  datum $`H'_q(t) dt` of the positive end Hamiltonian $`H'_q` =
+  {name}`TauCeti.Floer.positiveEndHamiltonian` of $`G` and $`q` (respectively $`H(q)`), by
+  {name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add`
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_comp_positiveEndChart_add_pantsContinuation)}`isComplexLinearMap_comp_positiveEndChart_add_pantsContinuation`
+  on any set of heights), and its energy over the band is the energy of $`u` over the image of the
+  band, by the change of variables {name}`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image`.
+  The energy identity of the family bounds this by $`A + \sum_q (B_q + \Delta_q)`, for solutions of
+  topological energy at most $`A` with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`,
+  whatever the neck positions.
+* *The bands break off Floer cylinders.* When the readings are taken at heights $`\rho_k` whose
   distances to both ends of the bands tend to infinity, the theorem on long necks (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`) applies.
-  It asks for maps smooth on the whole cylinder, while the readings leave `S` below the height
-  `s = -ρₖ`; the smooth lower truncation (`TauCeti.smoothLowerTruncation`) of the height makes them
-  smooth without changing them above the height `2`, and so near every point once `k` is large.
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`)
+  applies. It asks for maps smooth on the whole cylinder, while the readings leave $`S` below the
+  height $`s = -\rho_k`; the smooth lower truncation
+  ({name (scope := "TauCeti.Analysis.SpecialFunctions.SmoothLowerTruncation")}`TauCeti.smoothLowerTruncation`)
+  of the height makes them smooth without changing them above the height $`2`, and so near every
+  point once $`k` is large.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.Compatible`:
+In the namespace {name}`TauCeti.SmoothTwoForm.Compatible`:
 
-* `isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_pantsContinuation`: at a point of
-  the end `q` with `2 ≤ s ≤ L_q`, the reading of a solution solves the Floer equation of
-  `G'_q(t) dt` and `J₁ q (±t)`;
-* `integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation`: on a band
-  `[a, b]`, `2 ≤ a`, where the datum of the family is the pair-of-pants datum of `Hb`, the energy
-  of the reading at height `ρ` for the datum `H'_q(t) dt` of `H'_q = positiveEndHamiltonian Hb q`
-  is at most `A + ∑ q, (B_q + Δ_q)`, on either side of the neck;
-* `isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band`: on the band
-  `2 - ρ ≤ s ≤ L_q - ρ` the reading at height `ρ` is a Floer band of the inner end data, with
-  energy at most `A + ∑ q, (B_q + Δ_q)`;
-* `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner`:
-  for heights `ρₖ → ∞` with `Lₖ q - ρₖ → ∞`, a subsequence of the readings converges locally
-  uniformly after applying a `C¹` embedding `e : M → F` into a normed space (in `C⁰`, not in
-  `C¹`), off the translates `Z + (0, n)` of a finite set `Z` with `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)`,
-  to a `C¹` Floer cylinder of `G'_q(t) dt` and `J₁ q (±t)` which runs between two orbits of `G'_q`;
-  only the inner structures `J₁ q` need period one.
-* `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer`:
-  the same for heights `ρₖ → ∞` with `ρₖ - Lₖ q → ∞`, with a `C¹` Floer cylinder of
-  `H'_q(t) dt` and `J₂ q (±t)` running between two orbits of `H'_q`.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_pantsContinuation)}`isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_pantsContinuation`:
+  at a point of the end $`q` with $`2 \le s \le L_q`, the reading of a solution solves the Floer
+  equation of $`G'_q(t) dt` and $`J_1 q (\pm t)`;
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation)}`integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation`:
+  on a band $`[a, b]`, $`2 \le a`, where the datum of the family is the pair-of-pants datum of
+  $`Hb`, the energy of the reading at height $`\rho` for the datum $`H'_q(t) dt` of
+  $`H'_q = \operatorname{positiveEndHamiltonian}(Hb, q)` is at most $`A + \sum_q (B_q + \Delta_q)`,
+  on either side of the neck;
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band)}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band`:
+  on the band $`2 - \rho \le s \le L_q - \rho` the reading at height $`\rho` is a Floer band of the
+  inner end data, with energy at most $`A + \sum_q (B_q + \Delta_q)`;
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner`:
+  for heights $`\rho_k \to \infty` with $`L_k q - \rho_k \to \infty`, a subsequence of the readings
+  converges locally uniformly after applying a $`C^1` embedding $`e : M \to F` into a normed space
+  (in $`C^0`, not in $`C^1`), off the translates $`Z + (0, n)` of a finite set $`Z` with
+  $`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)`, to a $`C^1` Floer cylinder of $`G'_q(t) dt`
+  and $`J_1 q (\pm t)` which runs between two orbits of $`G'_q`; only the inner structures $`J_1 q`
+  need period one.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer`:
+  the same for heights $`\rho_k \to \infty` with $`\rho_k - L_k q \to \infty`, with a $`C^1` Floer
+  cylinder of $`H'_q(t) dt` and $`J_2 q (\pm t)` running between two orbits of $`H'_q`.
 
 The limit may be stationary, when no energy is caught at the chosen heights. Matching its orbits
 with the end orbits of the pair-of-pants limit and of the continuation cylinders on the necks,
 choosing the heights so that no energy is lost between the levels, and the bubbles at the points of
-`Z` are not treated here.
+$`Z` are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 10.9 (gluing and the limits of glued domains).
 -/
 
@@ -111,9 +122,9 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {G H : Puncture → ℝ → M → ℝ} {L : Puncture → ℝ}
 
-/-- In real coordinates, read in the positive end chart `φ'_q` of the end `q` at a point `ζ` with
-`0 < ζ.1 ≤ L_q`, the components of the datum with continuation necks are those of the
-pair-of-pants datum of the inner Hamiltonians. -/
+/-- In real coordinates, read in the positive end chart $`\varphi'_q` of the end {lean}`q` at a
+point {lean}`ζ` with $`0 < \zeta_1 \le L_q`, the components of the datum with continuation necks are
+those of the pair-of-pants datum of the inner Hamiltonians. -/
 theorem pairOfPantsContinuationPerturbation_components_positiveEndChart_eq_of_pos_of_le
     {q : Puncture} {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) (hζL : ζ.1 ≤ L q) (v : ℂ) :
     (fun x ↦ pairOfPantsContinuationPerturbation G H L
@@ -124,9 +135,9 @@ theorem pairOfPantsContinuationPerturbation_components_positiveEndChart_eq_of_po
     rw [pairOfPantsContinuationPerturbation_eq_pairOfPantsPerturbation_of_pos_of_le
       (by rw [hre]; exact hζ) (by rw [hre]; exact hζL) x]
 
-/-- In real coordinates, read in the positive end chart `φ'_q` of the end `q` at a point `ζ` with
-`2 ≤ ζ.1` and `L_q + 1 ≤ ζ.1`, beyond the collar and the neck, the datum with continuation necks is
-the pair-of-pants datum of the outer Hamiltonians. -/
+/-- In real coordinates, read in the positive end chart $`\varphi'_q` of the end {lean}`q` at a
+point {lean}`ζ` with {lean}`2 ≤ ζ.1` and $`L_q + 1 \le \zeta_1`, beyond the collar and the neck, the
+datum with continuation necks is the pair-of-pants datum of the outer Hamiltonians. -/
 theorem pairOfPantsContinuationPerturbation_positiveEndChart_eq_pairOfPantsPerturbation_of_le
     {q : Puncture} {ζ : ℝ × ℝ} (hζ : 2 ≤ ζ.1) (hζL : L q + 1 ≤ ζ.1) (x : M) :
     pairOfPantsContinuationPerturbation G H L (equivRealProdCLM.symm (positiveEndChart q ζ)) x =
@@ -146,8 +157,9 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] {G H : Puncture → ℝ → M → ℝ} {σ : SmoothTwoForm I M}
   {J₀ : SmoothAlmostComplexStructure I M}
 
-/-- On a band `[a, b]` of heights of the end `q`, with `2 ≤ a`, the reading `z ↦ φ'_q(z + (ρ, 0))`
-at the height `ρ` maps the band `a - ρ ≤ s ≤ b - ρ` back onto `[a, b]`, inside `S`. -/
+/-- On a band $`[a, b]` of heights of the end {lean}`q`, with $`2 \le a`, the reading
+$`z \mapsto \varphi'_q(z + (\rho, 0))` at the height {lean}`ρ` maps the band
+$`a - \rho \le s \le b - \rho` back onto $`[a, b]`, inside $`S`. -/
 private theorem mem_Icc_and_positiveEndChart_add_mem {q : Puncture} {ρ a b : ℝ} (ha : 2 ≤ a)
     {z : ℝ × ℝ} (hz : z.1 ∈ Icc (a - ρ) (b - ρ)) :
     (z + (ρ, 0)).1 ∈ Icc a b ∧ positiveEndChart q (z + (ρ, 0)) ∈ thricePuncturedSphereReal := by
@@ -155,14 +167,14 @@ private theorem mem_Icc_and_positiveEndChart_add_mem {q : Puncture} {ρ a b : �
   exact ⟨⟨by linarith [hz.1], by linarith [hz.2]⟩,
     positiveEndChart_mem_thricePuncturedSphereReal (by rw [Prod.fst_add]; linarith [hz.1])⟩
 
-/-- **The Floer equation on a band of an end of the continuation family.** Let `u` be a `C¹`
-solution on `S` of the Floer equation of the continuation family at the neck positions `L`, for the
-structures of the family. Let `B` be a set of heights `s ≥ 2` of the end `q` on which, in the
-positive end chart `φ'_q`, the datum of the family is the pair-of-pants datum of period-one `C¹`
-Hamiltonians `Hb` and the structure is the end structure `Jb(±t)`. Then the reading
-`w(z) = u(φ'_q(z + (ρ, 0)))` solves at every `z` with `z.1 + ρ ∈ B` the Floer equation of the
-cylindrical datum `H'_q(t) dt` of `H'_q = positiveEndHamiltonian Hb q` and the structures
-`Jb(±t)`. -/
+/-- *The Floer equation on a band of an end of the continuation family.* Let {lean}`u` be a $`C^1`
+solution on $`S` of the Floer equation of the continuation family at the neck positions {lean}`L`,
+for the structures of the family. Let {lean}`B` be a set of heights $`s \ge 2` of the end {lean}`q`
+on which, in the positive end chart $`\varphi'_q`, the datum of the family is the pair-of-pants
+datum of period-one $`C^1` Hamiltonians {lean}`Hb` and the structure is the end structure
+$`Jb(\pm t)`. Then the reading $`w(z) = u(\varphi'_q(z + (\rho, 0)))` solves at every {lean}`z` with
+{lean}`z.1 + ρ ∈ B` the Floer equation of the cylindrical datum $`H'_q(t) dt` of
+$`H'_q = \operatorname{positiveEndHamiltonian}(Hb, q)` and the structures $`Jb(\pm t)`. -/
 theorem isComplexLinearMap_comp_positiveEndChart_add_pantsContinuation
     (h₀ : σ.Compatible J₀) {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)} {q : Puncture}
@@ -210,10 +222,10 @@ theorem isComplexLinearMap_comp_positiveEndChart_add_pantsContinuation
   simpa only [Prod.snd_add, add_zero] using h'
 
 omit [FiniteDimensional ℝ E] in
-/-- On a band `[a, b]` of heights of the end `q`, with `2 ≤ a`, where the datum of the continuation
-family is the pair-of-pants datum of `Hb`, its pullback along the reading
-`z ↦ φ'_q(z + (ρ, 0))` is the cylindrical datum `H'_q(t) dt`: the energy densities of the reading
-for the two data agree on the band `a - ρ ≤ s ≤ b - ρ`. -/
+/-- On a band $`[a, b]` of heights of the end {lean}`q`, with $`2 \le a`, where the datum of the
+continuation family is the pair-of-pants datum of {lean}`Hb`, its pullback along the reading
+$`z \mapsto \varphi'_q(z + (\rho, 0))` is the cylindrical datum $`H'_q(t) dt`: the energy densities
+of the reading for the two data agree on the band $`a - \rho \le s \le b - \rho`. -/
 private theorem floerEnergyDensity_comp_positiveEndChart_add_eq_perturbationPullback
     (σ : SmoothTwoForm I M) {q : Puncture} {Hb : Puncture → ℝ → M → ℝ} (hHb : Periodic (Hb q) 1)
     {L : Puncture → ℝ} {ρ a b : ℝ} (ha : 2 ≤ a)
@@ -256,14 +268,15 @@ private theorem floerEnergyDensity_comp_positiveEndChart_add_eq_perturbationPull
       perturbationPullback_positiveEndChart_stdComplexLineImag_of_le hKH hHb h2 y, Prod.snd_add,
       add_zero]
 
-/-- **The energy on a band of an end of the continuation family.** Let `u` be a `C¹` solution of the
-continuation family at the neck positions `L`, for the structures of the family, with converging
-end loops, integrable symplectic area density and topological energy at most `A`. Let `[a, b]` with
-`2 ≤ a` be a band of heights of the end `q` on which, in the positive end chart `φ'_q`, the datum of
-the family is the pair-of-pants datum of period-one `C¹` Hamiltonians `Hb`. Then the energy density
-of the reading `w(z) = u(φ'_q(z + (ρ, 0)))` for the cylindrical datum `H'_q(t) dt` of
-`H'_q = positiveEndHamiltonian Hb q` is integrable over `[a - ρ, b - ρ] × [0, 1)`, with integral at
-most `A + ∑ q, (B_q + Δ_q)`. -/
+/-- *The energy on a band of an end of the continuation family.* Let {lean}`u` be a $`C^1` solution
+of the continuation family at the neck positions {lean}`L`, for the structures of the family, with
+converging end loops, integrable symplectic area density and topological energy at most {lean}`A`.
+Let $`[a, b]` with $`2 \le a` be a band of heights of the end {lean}`q` on which, in the positive
+end chart $`\varphi'_q`, the datum of the family is the pair-of-pants datum of period-one $`C^1`
+Hamiltonians {lean}`Hb`. Then the energy density of the reading
+$`w(z) = u(\varphi'_q(z + (\rho, 0)))` for the cylindrical datum $`H'_q(t) dt` of
+$`H'_q = \operatorname{positiveEndHamiltonian}(Hb, q)` is integrable over
+$`[a - \rho, b - \rho] \times [0, 1)`, with integral at most $`A + \sum_q (B_q + \Delta_q)`. -/
 theorem integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation
     (h₀ : σ.Compatible J₀) {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)}
@@ -332,9 +345,10 @@ theorem integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuat
   exact setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le h₀ J₁ J₂ hJ₁ hJ₂
     hG hH hGs hHs hGB hHB hΔ hu hx harea hfl htop (by rintro _ ⟨w, hw, rfl⟩; exact hS w hw.1)
 
-/-- **Between the collar and the neck the structure is the inner end structure.** Read in the
-positive end chart `φ'_q` of the end `q`, at a point `ζ` with `2 ≤ ζ.1 ≤ L_q`, the structure of the
-continuation family is the inner end structure `J₁ q (±t)`, for `J₁ q` of period one. -/
+/-- *Between the collar and the neck the structure is the inner end structure.* Read in the positive
+end chart $`\varphi'_q` of the end {lean}`q`, at a point {lean}`ζ` with $`2 \le \zeta_1 \le L_q`,
+the structure of the continuation family is the inner end structure $`J_1 q (\pm t)`, for
+{lean}`J₁ q` of period one. -/
 theorem pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_innerEndStructure
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) {q : Puncture}
@@ -354,10 +368,10 @@ theorem pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_innerEndStructu
   rw [hw, apply_im_endCoord_cylindricalEndLift hJ₁p]
   simp [hz, Complex.equivRealProdCLM_symm_apply]
 
-/-- **Beyond the neck the structure is the outer end structure.** Read in the positive end chart
-`φ'_q` of the end `q`, at a point `ζ` with `2 ≤ ζ.1` and `L_q + 1 ≤ ζ.1`, beyond the collar and the
-neck, the structure of the continuation family is the outer end structure `J₂ q (±t)`, for `J₁ q`
-and `J₂ q` of period one. -/
+/-- *Beyond the neck the structure is the outer end structure.* Read in the positive end chart
+$`\varphi'_q` of the end {lean}`q`, at a point {lean}`ζ` with {lean}`2 ≤ ζ.1` and
+$`L_q + 1 \le \zeta_1`, beyond the collar and the neck, the structure of the continuation family is
+the outer end structure $`J_2 q (\pm t)`, for {lean}`J₁ q` and {lean}`J₂ q` of period one. -/
 theorem pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_outerEndStructure
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) {q : Puncture}
@@ -369,13 +383,14 @@ theorem pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_outerEndStructu
   rw [h₀.pairOfPantsContinuationAlmostComplex_positiveEndChart J₁ J₂ hJ₁ hJ₂ hJ₁p hJ₂p L hζ hζS,
     continuationAlmostComplex_of_one_le h₀ _ _ _ _ (by dsimp only; linarith)]
 
-/-- **Between the collar and the neck the ends of the continuation family solve the Floer equation
-of the inner end data.** Let `J₁ q` have period one and let `G_q` be a period-one inner Hamiltonian,
-differentiable in the target point. Let `u` solve the Floer equation of the continuation family for
-the neck positions `L` at the point `φ'_q(z + (ρ, 0))` of the end `q`, with `2 ≤ z.1 + ρ ≤ L_q`.
-Then the reading `w(z) = u(φ'_q(z + (ρ, 0)))` solves at `z` the Floer equation
-`∂ₛw + J₁ q (±t)(w) (∂ₜw - X_{G'_q(t)}(w)) = 0` of the inner end Hamiltonian
-`G'_q = positiveEndHamiltonian G q`. -/
+/-- *Between the collar and the neck the ends of the continuation family solve the Floer equation of
+the inner end data.* Let {lean}`J₁ q` have period one and let $`G_q` be a period-one inner
+Hamiltonian, differentiable in the target point. Let {lean}`u` solve the Floer equation of the
+continuation family for the neck positions {lean}`L` at the point $`\varphi'_q(z + (\rho, 0))` of
+the end {lean}`q`, with $`2 \le z_1 + \rho \le L_q`. Then the reading
+$`w(z) = u(\varphi'_q(z + (\rho, 0)))` solves at {lean}`z` the Floer equation
+$`\partial_s w + J_1 q (\pm t)(w) (\partial_t w - X_{G'_q(t)}(w)) = 0` of the inner end Hamiltonian
+$`G'_q = \operatorname{positiveEndHamiltonian}(G, q)`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_pantsContinuation
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) {q : Puncture}
@@ -411,18 +426,19 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_pantsConti
     (K := pairOfPantsPerturbation G) (T₀ := 2)
     (fun w x hw ↦ pairOfPantsPerturbation_eq_smul_endAngularForm hw x) hG hGd ρ h2 hu hfl
 
-/-- **Between the pair of pants and the necks, the ends of the continuation family are Floer
-bands of the inner data.** Let `σ` be a two-form on a manifold `M` compatible with `J₀`, let the
-inner and outer end structures `J₁ q t`, `J₂ q t` be tamed by `σ`, with `J₁ q` of period one for
-the end `q`, and let `G_q`, `H_q` be period-one `C¹` Hamiltonians with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`. Let `u` be a `C¹` solution on `S` of the continuation family for the neck
-positions `L`, with converging end loops, integrable symplectic area density and topological energy
-at most `A`. Read it on the end `q` at a height `ρ` of its positive end chart,
-`w(z) = u(φ'_q(z + (ρ, 0)))`. Then on the band `2 - ρ ≤ s ≤ L_q - ρ`, between the collar and the
-neck, `w` solves the Floer equation `∂ₛw + J₁ q (±t)(w) (∂ₜw - X_{G'_q(t)}(w)) = 0` of the inner end
-Hamiltonian `G'_q = positiveEndHamiltonian G q`, and its energy density for these data is
-integrable over the rectangle `[2 - ρ, L_q - ρ] × [0, 1)`, with energy at most
-`A + ∑ q, (B_q + Δ_q)` there. -/
+/-- *Between the pair of pants and the necks, the ends of the continuation family are Floer bands of
+the inner data.* Let {lean}`σ` be a two-form on a manifold {lean}`M` compatible with {lean}`J₀`, let
+the inner and outer end structures $`J_1 q t`, $`J_2 q t` be tamed by {lean}`σ`, with {lean}`J₁ q`
+of period one for the end {lean}`q`, and let $`G_q`, $`H_q` be period-one $`C^1` Hamiltonians with
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`. Let {lean}`u` be a $`C^1` solution on $`S`
+of the continuation family for the neck positions {lean}`L`, with converging end loops, integrable
+symplectic area density and topological energy at most {lean}`A`. Read it on the end {lean}`q` at a
+height {lean}`ρ` of its positive end chart, $`w(z) = u(\varphi'_q(z + (\rho, 0)))`. Then on the band
+$`2 - \rho \le s \le L_q - \rho`, between the collar and the neck, $`w` solves the Floer equation
+$`\partial_s w + J_1 q (\pm t)(w) (\partial_t w - X_{G'_q(t)}(w)) = 0` of the inner end Hamiltonian
+$`G'_q = \operatorname{positiveEndHamiltonian}(G, q)`, and its energy density for these data is
+integrable over the rectangle $`[2 - \rho, L_q - \rho] \times [0, 1)`, with energy at most
+$`A + \sum_q (B_q + \Delta_q)` there. -/
 theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band
     (h₀ : σ.Compatible J₀) {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)} (q : Puncture)
@@ -479,18 +495,19 @@ theorem isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation
     ((hu.contMDiffAt (isOpen_thricePuncturedSphereReal.mem_nhds hS)).mdifferentiableAt
       one_ne_zero) (hfl _ _)
 
-/-- A fixed height `c` lies at relative heights `c - ρₖ → -∞` below readings at heights
-`ρₖ → ∞`. -/
+/-- A fixed height {lean}`c` lies at relative heights $`c - \rho_k \to -\infty` below readings at
+heights $`\rho_k \to \infty`. -/
 private theorem tendsto_const_sub_atBot {ρ : ℕ → ℝ} (hρ : Tendsto ρ atTop atTop) (c : ℝ) :
     Tendsto (fun k ↦ c - ρ k) atTop atBot :=
   tendsto_atBot_add_const_left _ c (tendsto_neg_atTop_atBot.comp hρ)
 
 variable [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
 
-/-- **Bands of the ends of solutions of the continuation family break off Floer cylinders.** The
-common form of the two theorems below: on bands `[aₖ, bₖ]` of heights of the end `q`, with
-`3 ≤ aₖ`, on which the datum of the family is the pair-of-pants datum of `Hb` and the structure is
-`Jb(±t)`, read at heights `ρₖ` with `aₖ - ρₖ → -∞` and `bₖ - ρₖ → ∞`. -/
+/-- *Bands of the ends of solutions of the continuation family break off Floer cylinders.* The
+common form of the two theorems below: on bands $`[a_k, b_k]` of heights of the end {lean}`q`, with
+$`3 \le a_k`, on which the datum of the family is the pair-of-pants datum of {lean}`Hb` and the
+structure is $`Jb(\pm t)`, read at heights $`\rho_k` with $`a_k - \rho_k \to -\infty` and
+$`b_k - \rho_k \to \infty`. -/
 private theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_pantsContinuation
     [FiniteDimensional ℝ F] (h₀ : σ.Compatible J₀)
     {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
@@ -612,29 +629,33 @@ private theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_pa
     tendstoLocallyUniformlyOn_comp_positiveEndChart_add_of_eventuallyEq hρ hev hφ hconv, hvfl,
     hvint, hvE, hminus, hplus⟩
 
-/-- **Floer cylinders of the inner Hamiltonians break off between the pair of pants and the necks
-at the long-neck end of the continuation family.** Let `σ` be a two-form on a closed manifold `M`
-compatible with a smooth almost complex structure `J₀`, let the inner and outer end structures
-`J₁ q t`, `J₂ q t` be tamed by `σ`, and let `G_q`, `H_q` be period-one `C¹` Hamiltonians with
-`|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`. Fix an end `q`, whose inner end structures
-`J₁ q t` have period one and are jointly `C³` on `ℝ × M`, with `G_q` of class `C⁴`, such that
-all `1`-periodic orbits of the end Hamiltonian `G'_q = positiveEndHamiltonian G q` are
-nondegenerate. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, such as a Whitney embedding. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be smooth maps on `S` solving the Floer equation of the continuation
-family at neck positions `Lₖ`, for the structures of the family, with converging end loops,
-integrable symplectic area density and topological energy at most `A`, and read them along the end
-`q` at heights `ρₖ` of its positive end chart, `wₖ(z) = uₖ(φ'_q(z + (ρₖ, 0)))`, with `ρₖ → ∞` and
-`Lₖ q - ρₖ → ∞`. Then there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with
-`#Z * δ ≤ A + ∑ q, (B_q + Δ_q)` and a map `v` of period one in `t` such that, writing `U` for the
-complement `{y | (y.1, Int.fract y.2) ∉ Z}` of the translates `Z + (0, n)` of `Z`,
+/-- *Floer cylinders of the inner Hamiltonians break off between the pair of pants and the necks at
+the long-neck end of the continuation family.* Let {lean}`σ` be a two-form on a closed manifold
+{lean}`M` compatible with a smooth almost complex structure {lean}`J₀`, let the inner and outer end
+structures $`J_1 q t`, $`J_2 q t` be tamed by {lean}`σ`, and let $`G_q`, $`H_q` be period-one $`C^1`
+Hamiltonians with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`. Fix an end {lean}`q`,
+whose inner end structures $`J_1 q t` have period one and are jointly $`C^3` on
+$`\mathbb{R} \times M`, with $`G_q` of class $`C^4`, such that all $`1`-periodic orbits of the end
+Hamiltonian $`G'_q = \operatorname{positiveEndHamiltonian}(G, q)` are nondegenerate. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, such as a Whitney embedding. There is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be smooth maps on $`S` solving the Floer equation of the continuation family at
+neck positions $`L_k`, for the structures of the family, with converging end loops, integrable
+symplectic area density and topological energy at most $`A`, and read them along the end {lean}`q`
+at heights $`\rho_k` of its positive end chart, $`w_k(z) = u_k(\varphi'_q(z + (\rho_k, 0)))`, with
+$`\rho_k \to \infty` and $`L_k q - \rho_k \to \infty`. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)` and a map $`v` of period one in $`t` such that,
+writing $`U` for the complement $`\{y \mid (y_1, \operatorname{fract}(y_2)) \notin Z\}` of the
+translates $`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `U` and solves there the Floer equation of `G'_q(t) dt` and `J₁ q (±t)`;
-* along `φ` the `wₖ` converge to `v` on `U`, locally uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, with energy at most
-  `A + ∑ q, (B_q + Δ_q)`;
-* there are `1`-periodic orbits `x₋` and `x₊` of `G'_q` such that the loops `t ↦ v(s, t)` converge
-  to `x₋` as `s → -∞` and to `x₊` as `s → ∞`, pointwise in `M` and uniformly after applying `e`. -/
+* $`v` is $`C^1` on $`U` and solves there the Floer equation of $`G'_q(t) dt` and $`J_1 q (\pm t)`;
+* along $`\varphi` the $`w_k` converge to $`v` on $`U`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, with energy
+  at most $`A + \sum_q (B_q + \Delta_q)`;
+* there are $`1`-periodic orbits $`x_-` and $`x_+` of $`G'_q` such that the loops
+  $`t \mapsto v(s, t)` converge to $`x_-` as $`s \to -\infty` and to $`x_+` as $`s \to \infty`,
+  pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner
     [FiniteDimensional ℝ F] (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -716,21 +737,23 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pan
   · exact h₀.pairOfPantsContinuationAlmostComplex_positiveEndChart_eq_innerEndStructure J₁ J₂ hJ₁
       hJ₂ hJ₁p (by linarith [hζ.1]) hζ.2 hζS
 
-/-- **Floer cylinders of the outer Hamiltonians break off beyond the necks of the continuation
-family.** With the data and hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner`,
-but with both end structures `J₁ q`, `J₂ q` of period one, the outer one `J₂ q` jointly `C³` on
-`ℝ × M`, `H_q` of class `C⁴` and the `1`-periodic orbits of `H'_q = positiveEndHamiltonian H q`
-nondegenerate, there is a threshold `δ > 0` with the following property. Read solutions `uₖ` of
-the continuation family at neck positions `Lₖ`, with converging end loops, integrable symplectic
-area density and topological energy at most `A`, along the end `q` at heights `ρₖ` of its positive
-end chart with `ρₖ → ∞` and `ρₖ - Lₖ q → ∞`, beyond the necks. Then a subsequence of the readings
-`wₖ(z) = uₖ(φ'_q(z + (ρₖ, 0)))` converges, off the translates `Z + (0, n)` of a finite set `Z` of
-the strip `ℝ × [0, 1)` with `#Z * δ ≤ A + ∑ q, (B_q + Δ_q)`, and locally uniformly after applying
-`e`, to a map `v` of period one in `t` which is `C¹` there and solves the Floer equation of
-`H'_q(t) dt` and `J₂ q (±t)`, whose energy is at most `A + ∑ q, (B_q + Δ_q)`, and which runs from a
-`1`-periodic orbit of `H'_q` at `s → -∞` to one at `s → ∞`. The neck positions need not tend to
-infinity. -/
+/-- *Floer cylinders of the outer Hamiltonians break off beyond the necks of the continuation
+family.* With the data and hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner`,
+but with both end structures {lean}`J₁ q`, {lean}`J₂ q` of period one, the outer one {lean}`J₂ q`
+jointly $`C^3` on $`\mathbb{R} \times M`, $`H_q` of class $`C^4` and the $`1`-periodic orbits of
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` nondegenerate, there is a threshold
+$`\delta > 0` with the following property. Read solutions $`u_k` of the continuation family at neck
+positions $`L_k`, with converging end loops, integrable symplectic area density and topological
+energy at most $`A`, along the end {lean}`q` at heights $`\rho_k` of its positive end chart with
+$`\rho_k \to \infty` and $`\rho_k - L_k q \to \infty`, beyond the necks. Then a subsequence of the
+readings $`w_k(z) = u_k(\varphi'_q(z + (\rho_k, 0)))` converges, off the translates $`Z + (0, n)` of
+a finite set $`Z` of the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le A + \sum_q (B_q + \Delta_q)`, and locally uniformly after applying {lean}`e`,
+to a map $`v` of period one in $`t` which is $`C^1` there and solves the Floer equation of
+$`H'_q(t) dt` and $`J_2 q (\pm t)`, whose energy is at most $`A + \sum_q (B_q + \Delta_q)`, and
+which runs from a $`1`-periodic orbit of $`H'_q` at $`s \to -\infty` to one at $`s \to \infty`. The
+neck positions need not tend to infinity. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer
     [FiniteDimensional ℝ F] (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)

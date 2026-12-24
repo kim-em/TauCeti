@@ -10,64 +10,74 @@ public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
 import TauCeti.Topology.MetricSpace.SeparatedBalls
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point at the long-neck end of the capping families
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. As `L → ∞` the capped cylinder breaks into the pair of
-pants and the inserted plane. Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as
-a closed symplectic manifold. Smooth solutions `uₖ` of bounded energy `E` for neck lengths `Lₖ`
-which grow with the windows have a subsequence such that `uₖ` converges in `C¹` on an open window
-`Ω` of a truncation `S_R` of the pair of pants off a finite set `Z`, and `uₖ ∘ ψ_{Lₖ}`, read through
-the plumbing charts `ψ_{Lₖ}`, on an open window `Ω'` of the inserted plane off a finite set `Z'`,
-to Floer solutions `v` and `v'` of the two pieces; every `z ∈ Z` carries a mass `m z ≥ δ`, the
-energy lost there, with `∫_{Ω \ Z} ρ(v) + ∑ m z ≤ E`, and likewise every `z ∈ Z'` a mass `m' z` (in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, the energy theorems of the two pieces
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants` and
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`, applied
-along one subsequence; for `R + ρ < Lₖ` the energies of both pieces and all the masses are together
-at most `E`, by
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck`).
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L`, which is
+{forward_lean (ns := TauCeti.Floer)}`plumbedPerturbation (Pi.single .inf (H q)) H q L`, on the
+capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. As
+$`L \to \infty` the capped cylinder breaks into the pair of pants and the inserted plane. Let
+$`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold. Smooth solutions $`u_k` of bounded energy $`E` for neck lengths $`L_k` which grow with the
+windows have a subsequence such that $`u_k` converges in $`C^1` on an open window $`\Omega` of a
+truncation $`S_R` of the pair of pants off a finite set $`Z`, and $`u_k \circ \psi_{L_k}`, read
+through the plumbing charts $`\psi_{L_k}`, on an open window $`\Omega'` of the inserted plane off a
+finite set $`Z'`, to Floer solutions $`v` and $`v'` of the two pieces; every $`z \in Z` carries a
+mass $`m z \ge \delta`, the energy lost there, with
+$`\int_{\Omega \setminus Z} \rho(v) + \sum m(z) \le E`, and likewise every $`z \in Z'` a mass
+$`m'(z)` (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, the energy theorems of the
+two pieces
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`,
+applied along one subsequence; for $`R + \rho < L_k` the energies of both pieces and all the masses
+are together at most $`E`, by
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck`).
 
-This file proves that, when the frozen structures `J(z, ·)` and `J'(z, ·)` of the two pieces are
-smooth almost complex structures over the windows, each bubbling point of either piece carries a
-bubble, whose area is at most the energy lost there
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`, in the same
-namespace): along a further subsequence, the solutions on the pair of pants, rescaled at points
-`cₙ → z` by factors `εₙ → 0`, converge to a smooth plane `w : ℝ × ℝ → M`, holomorphic for
-`J(z, ·)`, whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a quantum `κ z > 0`, fixed with the data before
-the sequence, and the mass `m z`; on the inserted plane the same holds for the maps
-`uₖ ∘ ψ_{Lₖ}`, the structure `J'(z, ·)`, a quantum `κ' z` and the mass `m' z`.
+This file proves that, when the frozen structures $`J(z, \cdot)` and $`J'(z, \cdot)` of the two
+pieces are smooth almost complex structures over the windows, each bubbling point of either piece
+carries a bubble, whose area is at most the energy lost there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`,
+in the same namespace): along a further subsequence, the solutions on the pair of pants, rescaled at
+points $`c_n \to z` by factors $`\varepsilon_n \to 0`, converge to a smooth plane
+$`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for $`J(z, \cdot)`, whose area
+$`\int \omega(\partial_s w, \partial_t w)` lies between a quantum $`\kappa z > 0`, fixed with the
+data before the sequence, and the mass $`m(z)`; on the inserted plane the same holds for the maps
+$`u_k \circ \psi_{L_k}`, the structure $`J'(z, \cdot)`, a quantum $`\kappa' z` and the mass
+$`m'(z)`.
 
 On each piece the solutions read on the window solve a Floer equation whose data do not depend on
-`Lₖ` (`TauCeti.SmoothTwoForm.perturbedMFDeriv_plumbedPerturbation_of_mem_truncation` and
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf`).
+$`L_k` ({name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_plumbedPerturbation_of_mem_truncation` and
+{name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf`).
 So the bubble at an energy concentration point, of area at most the mass lost there
-(`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), applies on each compact window, where the
-structures are uniformly tame and the Hamiltonian vector fields bounded, and the quantum at `z`
-depends only on the frozen structure there.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), applies on each compact window,
+where the structures are uniformly tame and the Hamiltonian vector fields bounded, and the quantum
+at $`z` depends only on the frozen structure there.
 
-When `ω` is closed and `M` Hausdorff, each bubble extends, by the removal of its singularity at
-infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure, whose
-class in `π₂(M)` has symplectic area between the quantum and the mass lost at its bubbling point
-(`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_capping_longNeck`, in the same
-namespace, from
-`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le` in
-`TauCeti.SmoothTwoForm`).
-Iterating the spheres to sphere trees and the Floer cylinders breaking off along the neck are not
-treated here.
+When $`\omega` is closed and $`M` Hausdorff, each bubble extends, by the removal of its singularity
+at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure,
+whose class in $`\pi_2(M)` has symplectic area between the quantum and the mass lost at its bubbling
+point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_capping_longNeck)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_capping_longNeck`,
+in the same namespace, from
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`
+in {name}`TauCeti.SmoothTwoForm`). Iterating the spheres to sphere trees and the Floer cylinders
+breaking off along the neck are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
 -/
@@ -89,10 +99,10 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {q : Puncture} {Hb : Puncture → ℝ → M → ℝ}
   {e : M → F}
 
-/-- The bubbles on a compact window `D` of the pair-of-pants piece: quanta `κ z > 0`, fixed with
-the data, such that every point `z` of an open `Ω ⊆ D` at which energy of the pair-of-pants datum
-concentrates along solutions of the capping datum carries a bubble holomorphic for `J(z, ·)`, of
-area between `κ z` and the mass `m` lost at `z`. -/
+/-- The bubbles on a compact window {lean}`D` of the pair-of-pants piece: quanta $`\kappa z > 0`,
+fixed with the data, such that every point $`z` of an open $`\Omega \subseteq D` at which energy of
+the pair-of-pants datum concentrates along solutions of the capping datum carries a bubble
+holomorphic for $`J(z, \cdot)`, of area between $`\kappa z` and the mass $`m` lost at $`z`. -/
 private theorem exists_pos_forall_exists_rescale_capping_pants (hω : ω.IsNondegenerate)
     (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r))) {R : ℝ}
@@ -191,10 +201,11 @@ private theorem exists_pos_forall_exists_rescale_capping_pants (hω : ω.IsNonde
       hflΩ hconc (hint.mono_set hr₀S) hm
   exact ⟨ψ, c', ε, w, hψ, hε, hc', hε0, hwconv, hw, hhol, hκw, hwle⟩
 
-/-- The bubbles on a compact window `D'` of the plane piece: quanta `κ z > 0`, fixed with the
-data, such that every point `z` of an open `Ω' ⊆ D'` at which energy of the negative plane datum
-concentrates along the maps `uₖ ∘ ψ_{Lₖ}`, for solutions `uₖ` of the capping datum, carries a
-bubble holomorphic for `J'(z, ·)`, of area between `κ z` and the mass `m` lost at `z`. -/
+/-- The bubbles on a compact window {lean}`D'` of the plane piece: quanta $`\kappa z > 0`, fixed
+with the data, such that every point $`z` of an open $`\Omega' \subseteq D'` at which energy of the
+negative plane datum concentrates along the maps $`u_k \circ \psi_{L_k}`, for solutions $`u_k` of
+the capping datum, carries a bubble holomorphic for $`J'(z, \cdot)`, of area between $`\kappa z` and
+the mass $`m` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_capping_plane (hω : ω.IsNondegenerate)
     (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r))) {ρ : ℝ}
@@ -309,27 +320,32 @@ theorem exists_pos_forall_exists_rescale_capping_plane (hω : ω.IsNondegenerate
       hflΩ' hconc (hint.mono_set hr₀S) hm
   exact ⟨ψ, c', ε, w, hψ, hε, hc', hε0, hwconv, hw, hhol, hκw, hwle⟩
 
-/-- **Gromov–Floer compactness at the long-neck end of a capping family in a closed manifold, with
-a bubble at every bubbling point.** Under the hypotheses of the energy theorems for the limits on
-the two pieces at this end
-(`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants` and
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`), with a
-compact window `D` of the truncation `S_R` of the pair of pants and a compact window `D'` of the
-inserted plane, let moreover every frozen structure `J(z, ·)`, `z ∈ D`, and `J'(w, ·)`,
-`w ∈ D'`, be a smooth almost complex structure. There are a threshold `δ > 0` and quanta `κ z > 0`
-and `κ' z > 0` with the following property. Let `uₖ` be smooth maps on the capped cylinder solving
-the Floer equation of the capping datum `K_{Lₖ}` there for structures `Jₖ`, with Floer energy at
-most `E` and neck lengths `Lₖ > 4`, `Lₖ ≥ R + 2` and `Lₖ ≥ 2ρ`, and let `Ω ⊆ D` and `Ω' ⊆ D'` be
-open, with `Jₖ = J` on `Ω` and `Jₖ ∘ ψ_{Lₖ} = J'` on `Ω'`. Then the subsequence `φ`, the bubbling
-points `Z ⊆ Ω` and `Z' ⊆ Ω'`, the `C¹` limits `v` and `v'` and the masses `m` and `m'` of those
+/-- *Gromov–Floer compactness at the long-neck end of a capping family in a closed manifold, with a
+bubble at every bubbling point.* Under the hypotheses of the energy theorems for the limits on the
+two pieces at this end
+({name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants` and
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`),
+with a compact window {lean}`D` of the truncation $`S_R` of the pair of pants and a compact window
+{lean}`D'` of the inserted plane, let moreover every frozen structure $`J(z, \cdot)`, $`z \in D`,
+and $`J'(w, \cdot)`, $`w \in D'`, be a smooth almost complex structure. There are a threshold
+$`\delta > 0` and quanta $`\kappa z > 0` and $`\kappa' z > 0` with the following property. Let
+$`u_k` be smooth maps on the capped cylinder solving the Floer equation of the capping datum
+$`K_{L_k}` there for structures $`J_k`, with Floer energy at most {lean}`E` and neck lengths
+$`L_k > 4`, $`L_k \ge R + 2` and $`L_k \ge 2\rho`, and let $`\Omega \subseteq D` and
+$`\Omega' \subseteq D'` be open, with $`J_k = J` on $`\Omega` and $`J_k \circ \psi_{L_k} = J'` on
+$`\Omega'`. Then the subsequence $`\varphi`, the bubbling points $`Z \subseteq \Omega` and
+$`Z' \subseteq \Omega'`, the $`C^1` limits $`v` and $`v'` and the masses $`m` and $`m'` of those
 theorems, along one subsequence for both pieces, can be chosen so that, besides their conclusions:
 
-* every `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres `cₙ → z`, scales
-  `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the frozen structure `J(z, ·)`,
-  such that the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w` locally uniformly
-  through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and the mass `m z`;
-* every `z ∈ Z'` carries a bubble in the same way for the maps `uₖ ∘ ψ_{Lₖ}` on the inserted plane,
-  holomorphic for `J'(z, ·)`, with area between `κ' z` and the mass `m' z`. -/
+* every $`z \in Z` carries a bubble: there are a further subsequence $`\psi`, centres $`c_n \to z`,
+  scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane $`w`, holomorphic for
+  the frozen structure $`J(z, \cdot)`, such that the rescaled maps
+  $`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly
+  through {lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+  $`\kappa z` and the mass $`m(z)`;
+* every $`z \in Z'` carries a bubble in the same way for the maps $`u_k \circ \psi_{L_k}` on the
+  inserted plane, holomorphic for $`J'(z, \cdot)`, with area between $`\kappa' z` and the mass
+  $`m'(z)`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r))) {R ρ : ℝ}
@@ -505,21 +521,22 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping
       (Jk := fun n ↦ Jk (φ (φ' n))) hΩ' hΩ'D (hZΩ' hz) hδ₂ (fun n ↦ hL4 _) (fun n ↦ hLρ _)
       (fun n ↦ hu _) (fun n ↦ hfl _) (fun n ↦ hJΩ' _) (fun n ↦ hE _) (hconc' z hz) hint' (hm' z hz)⟩
 
-/-- **Gromov–Floer compactness at the long-neck end of a capping family in a closed manifold, with
-a pseudoholomorphic sphere at every bubbling point.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`, and if moreover
-`ω` is closed and `M` Hausdorff, the conclusions of that theorem hold with each bubble replaced by
-a sphere:
+/-- *Gromov–Floer compactness at the long-neck end of a capping family in a closed manifold, with a
+pseudoholomorphic sphere at every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`, and if
+moreover {lean}`ω` is closed and {lean}`M` Hausdorff, the conclusions of that theorem hold with each
+bubble replaced by a sphere:
 
-* every `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for a smooth
-  almost complex structure `J₀` equal to the frozen structure `J(z, ·)` of the pair of pants, to
-  which the solutions rescaled at points `cₙ → z` by factors `εₙ → 0` converge locally uniformly
-  through `e` on the plane, read in the real coordinates `y = (Re ζ, Im ζ)`; the symplectic area
-  `ω(B)` of its class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum `κ z` and the mass `m z`
-  lost at `z`;
-* every `z ∈ Z'` carries such a sphere for the maps `uₖ ∘ ψ_{Lₖ}` on the inserted plane,
-  pseudoholomorphic for a smooth structure equal to `J'(z, ·)`, whose class has area between
-  `κ' z` and `m' z`.
+* every $`z \in Z` carries a smooth map $`b` of the Riemann sphere, pseudoholomorphic for a smooth
+  almost complex structure $`J_0` equal to the frozen structure $`J(z, \cdot)` of the pair of pants,
+  to which the solutions rescaled at points $`c_n \to z` by factors $`\varepsilon_n \to 0` converge
+  locally uniformly through {lean}`e` on the plane, read in the real coordinates
+  $`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the symplectic area $`\omega(B)` of its
+  class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa z` and the mass
+  $`m(z)` lost at $`z`;
+* every $`z \in Z'` carries such a sphere for the maps $`u_k \circ \psi_{L_k}` on the inserted
+  plane, pseudoholomorphic for a smooth structure equal to $`J'(z, \cdot)`, whose class has area
+  between $`\kappa' z` and $`m'(z)`.
 
 In particular every sphere bubbling off at this end has a class of positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_capping_longNeck

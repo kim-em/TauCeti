@@ -11,71 +11,79 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
 import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Shift
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point at the long-neck end of the pair-of-pants continuation family
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞`, in a closed manifold `M`, smooth solutions of bounded topological energy
-converge, along one subsequence, in `C¹` off finite sets of bubbling points: on a window `Ω` of the
-truncation `S_T` of the pair of pants to a Floer solution `v` of the pair-of-pants data of `G`,
-and, read through the translations `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q
-(L_k q - c)` which move the neck of `q` to a fixed position `c`, on a window `Ω'_q` of each neck to
-a Floer solution `v'_q` of the data with every neck at `c`. Every bubbling point carries a mass,
-and the energies of the four limits and all the masses together are at most
-`A + ∑ q, (B_q + Δ_q)`
-(`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Energy`).
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+applied to h₀, J₁, J₂, hJ₁, hJ₂ and L. As every $`L_q \to \infty`, in a closed manifold $`M`, smooth
+solutions of bounded topological energy converge, along one subsequence, in $`C^1` off finite sets
+of bubbling points: on a window $`\Omega` of the truncation $`S_T` of the pair of pants to a Floer
+solution $`v` of the pair-of-pants data of $`G`, and, read through the translations $`\chi_{q,k}` =
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to $`q` and $`L_k q - c` which move
+the neck of $`q` to a fixed position $`c`, on a window $`\Omega'_q` of each neck to a Floer solution
+$`v'_q` of the data with every neck at $`c`. Every bubbling point carries a mass, and the energies
+of the four limits and all the masses together are at most $`A + \sum_q (B_q + \Delta_q)`
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck)}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`,
+in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Energy`).
 
-This file proves that, along that same subsequence, every bubbling point of each of the four
-pieces carries a bubble
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`, in the
-namespace `TauCeti.SmoothTwoForm.Compatible`): along a further subsequence, the solutions of the
-piece, rescaled at points `cₙ → z` by factors `εₙ → 0`, converge to a smooth plane
-`w : ℝ × ℝ → M`, holomorphic for the structure of the limit datum frozen at `z` (the pair-of-pants
-structure of `J₁` on the pair of pants, and the structure of the family with every neck at `c` on
-the necks), whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a quantum `ν z > 0`, fixed with the data and
-the windows before the sequence, and the mass lost at `z`.
+This file proves that, along that same subsequence, every bubbling point of each of the four pieces
+carries a bubble
+({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`): along a further subsequence, the
+solutions of the piece, rescaled at points $`c_n \to z` by factors $`\varepsilon_n \to 0`, converge
+to a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for the structure of the
+limit datum frozen at $`z` (the pair-of-pants structure of $`J_1` on the pair of pants, and the
+structure of the family with every neck at $`c` on the necks), whose area
+$`\int \omega(\partial_s w, \partial_t w)` lies between a quantum $`\nu z > 0`, fixed with the data
+and the windows before the sequence, and the mass lost at $`z`.
 
 The four pieces need one common subsequence, the one along which the masses are defined, so the
 bubbles are taken at those masses, piece by piece, by the bubble at a mass point
-(`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). On each compact window the structures of the limit datum
-are uniformly tame and its Hamiltonian vector fields bounded, by the hypotheses of the energy
-theorem, and each frozen structure is a smooth almost complex structure, a structure of the
-continuation family at a fixed point of the pair of pants. On the truncation `S_T`, where the
-solutions solve the equation of the pair-of-pants data of `G` once every neck is at `T` or beyond,
-that structure is the one of the family with every neck at `T`.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). On each compact window the
+structures of the limit datum are uniformly tame and its Hamiltonian vector fields bounded, by the
+hypotheses of the energy theorem, and each frozen structure is a smooth almost complex structure, a
+structure of the continuation family at a fixed point of the pair of pants. On the truncation
+$`S_T`, where the solutions solve the equation of the pair-of-pants data of $`G` once every neck is
+at $`T` or beyond, that structure is the one of the family with every neck at $`T`.
 
-When `σ` is closed and `M` Hausdorff, each bubble extends, by the removal of its singularity at
-infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure, whose
-class in `π₂(M)` has symplectic area between the quantum and the mass lost at its bubbling point
-(`exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck`, in the same
-namespace, from
-`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le` in
-`TauCeti.SmoothTwoForm`).
+When $`\sigma` is closed and $`M` Hausdorff, each bubble extends, by the removal of its singularity
+at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure,
+whose class in $`\pi_2(M)` has symplectic area between the quantum and the mass lost at its bubbling
+point
+({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck`,
+in the same namespace, from
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`
+in {name}`TauCeti.SmoothTwoForm`).
 
 ## Main results
 
-* `exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`, in the
-  namespace `TauCeti.SmoothTwoForm.Compatible`: the conclusions of the energy theorem at the
-  long-neck end, and a bubble at every bubbling point of the pair of pants and of the three necks.
-* `exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck`, in the same
-  namespace: for closed `σ`, a pseudoholomorphic sphere at every such bubbling point, whose class
-  has area between the quantum and the mass.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`: the conclusions of the energy theorem
+  at the long-neck end, and a bubble at every bubbling point of the pair of pants and of the three
+  necks.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck`,
+  in the same namespace: for closed $`\sigma`, a pseudoholomorphic sphere at every such bubbling
+  point, whose class has area between the quantum and the mass.
 
 Iterating the spheres to sphere trees, and the Floer cylinders of the inner Hamiltonians that break
 off between the truncation and the translated windows, are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
 -/
@@ -98,13 +106,14 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {G H : Puncture → ℝ → M → ℝ} {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
   {e : M → F}
 
-/-- **Bubbles for the structures of the continuation family with fixed neck positions.** Let `U` be
-a window of `S` on which the structures of the family with every neck at `c₀` are uniformly tame,
-and let `K_s`, `K_t` be data whose Hamiltonian vector fields are `C¹` in every chart over `U` and
-bounded. Then there are quanta `ν z > 0` such that energy concentrating at a point `z₀` of an open
-`Ω ⊆ U` along smooth solutions of the Floer equation of `K_s`, `K_t` for those structures, where
-`z₀` carries a mass `m`, produces a bubble at `z₀` holomorphic for the structure of the family
-with every neck at `c₀` frozen at `z₀`, of area between `ν z₀` and `m`. -/
+/-- *Bubbles for the structures of the continuation family with fixed neck positions.* Let {lean}`U`
+be a window of $`S` on which the structures of the family with every neck at {lean}`c₀` are
+uniformly tame, and let $`K_s`, $`K_t` be data whose Hamiltonian vector fields are $`C^1` in every
+chart over {lean}`U` and bounded. Then there are quanta $`\nu z > 0` such that energy concentrating
+at a point $`z_0` of an open $`\Omega \subseteq U` along smooth solutions of the Floer equation of
+$`K_s`, $`K_t` for those structures, where $`z_0` carries a mass $`m`, produces a bubble at $`z_0`
+holomorphic for the structure of the family with every neck at {lean}`c₀` frozen at $`z_0`, of area
+between $`\nu z_0` and $`m`. -/
 private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_continuationAlmostComplex
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -195,13 +204,13 @@ private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_continuati
       (fun n y hy ↦ by rw [hJf y (hUS (hΩU hy))]; exact hfl n y _ hy) hconc hv hm
   exact ⟨ψ, c', ε, w, hψ, hε, hc', hε0, hconv, hw, fun y ↦ by rw [hhol y, hJf z₀ hz₀], hνw, hwle⟩
 
-/-- **Bubbles on the pair of pants at the long-neck end.** On a window `D₀` of the truncation
-`S_T` on which the pair-of-pants structures of `J₁` are uniformly tame and the Hamiltonian vector
-fields of the pair-of-pants perturbation of `G` bounded, there are quanta `ν z > 0` such that
-energy concentrating at a point `z₀` of an open `Ω ⊆ D₀` along solutions of the continuation
-family for neck positions `Lₖ` with `T ≤ Lₖ q` on every end, where `z₀` carries a mass `m`,
-produces a bubble at `z₀` holomorphic for the pair-of-pants structure of `J₁` frozen at `z₀`, of
-area between `ν z₀` and `m`. -/
+/-- *Bubbles on the pair of pants at the long-neck end.* On a window {lean}`D₀` of the truncation
+$`S_T` on which the pair-of-pants structures of {lean}`J₁` are uniformly tame and the Hamiltonian
+vector fields of the pair-of-pants perturbation of {lean}`G` bounded, there are quanta $`\nu z > 0`
+such that energy concentrating at a point $`z_0` of an open $`\Omega \subseteq D_0` along solutions
+of the continuation family for neck positions $`L_k` with $`T \le L_k q` on every end, where $`z_0`
+carries a mass $`m`, produces a bubble at $`z_0` holomorphic for the pair-of-pants structure of
+{lean}`J₁` frozen at $`z_0`, of area between $`\nu z_0` and $`m`. -/
 private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_pants (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -304,14 +313,15 @@ private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_pants (h�
   refine ⟨ψ, c', ε, w, hψ, hε, hc', hε0, hconv, hw, fun y ↦ ?_, hνw, hwle⟩
   rw [hhol y, hJT (fun _ ↦ le_rfl) (hΩD hz₀Ω) hz₀]
 
-/-- **Bubbles on a neck at the long-neck end.** For an end `q`, a position `c` of the necks and a
-window `D` of points whose signed longitudinal coordinate on `q` is at least `2`, on which the
-structures of the family with every neck at `c` are uniformly tame and the Hamiltonian vector fields
-of the datum with every neck at `c` bounded, there are quanta `ν z > 0` such that energy
-concentrating at a point `z₀` of an open `Ω ⊆ D` along the translations `uₖ ∘ χ_{q,k}` of
-solutions of the continuation family for neck positions `Lₖ` with `c ≤ Lₖ q`, where `z₀` carries
-a mass `m`, produces a bubble at `z₀` holomorphic for the structure of the family with every neck
-at `c` frozen at `z₀`, of area between `ν z₀` and `m`. -/
+/-- *Bubbles on a neck at the long-neck end.* For an end {lean}`q`, a position {lean}`c` of the
+necks and a window {lean}`D` of points whose signed longitudinal coordinate on {lean}`q` is at least
+$`2`, on which the structures of the family with every neck at {lean}`c` are uniformly tame and the
+Hamiltonian vector fields of the datum with every neck at {lean}`c` bounded, there are quanta
+$`\nu z > 0` such that energy concentrating at a point $`z_0` of an open $`\Omega \subseteq D` along
+the translations $`u_k \circ \chi_{q,k}` of solutions of the continuation family for neck positions
+$`L_k` with $`c \le L_k q`, where $`z_0` carries a mass $`m`, produces a bubble at $`z_0`
+holomorphic for the structure of the family with every neck at {lean}`c` frozen at $`z_0`, of area
+between $`\nu z_0` and $`m`. -/
 private theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_neck (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -471,27 +481,29 @@ include h₀ J₁ J₂ hJ₁ hJ₂ hJ₁p hJ₂p hJ₁s hJ₂s hG hH hGs hHs hGB
   hκ hJcT hLsT hLtT hJc hLs hLt
 
 
-/-- **A bubble at every bubbling point at the long-neck end of the pair-of-pants continuation
-family.** Under the hypotheses of
-`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`, with a compact
-window `D₀` of the truncation `S_T` of the pair of pants and, for a position `c` of the necks,
-compact windows `D_q` of points whose signed longitudinal coordinate on the end `q` is at least
-`2`, there are a threshold `δ > 0`, quanta `ν z > 0` for the pair of pants and quanta `ν'_q z > 0`
-for the neck of each end `q` with the following property. Let `uₖ` be smooth solutions of the
-continuation family for neck positions `Lₖ` with `T ≤ Lₖ q`, `c ≤ Lₖ q` and `T < Lₖ q - c + 2` on
-every end, with topological energy at most `A`, and let `Ω ⊆ D₀` and `Ω'_q ⊆ D_q` be open. Then
-there are a subsequence `φ`, finite sets `Z ⊆ Ω` and `Z'_q ⊆ Ω'_q` of bubbling points, limits `v`
-and `v'_q` and masses `m` and `m'_q` for which all the conclusions of that theorem hold, and
-moreover:
+/-- *A bubble at every bubbling point at the long-neck end of the pair-of-pants continuation
+family.* Under the hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_pantsContinuation_longNeck`, with a
+compact window {lean}`D₀` of the truncation $`S_T` of the pair of pants and, for a position
+{lean}`c` of the necks, compact windows $`D_q` of points whose signed longitudinal coordinate on the
+end $`q` is at least $`2`, there are a threshold $`\delta > 0`, quanta $`\nu z > 0` for the pair of
+pants and quanta $`\nu'_q z > 0` for the neck of each end $`q` with the following property. Let
+$`u_k` be smooth solutions of the continuation family for neck positions $`L_k` with $`T \le L_k q`,
+$`c \le L_k q` and $`T < L_k q - c + 2` on every end, with topological energy at most $`A`, and let
+$`\Omega \subseteq D_0` and $`\Omega'_q \subseteq D_q` be open. Then there are a subsequence
+$`\varphi`, finite sets $`Z \subseteq \Omega` and $`Z'_q \subseteq \Omega'_q` of bubbling points,
+limits $`v` and $`v'_q` and masses $`m` and $`m'_q` for which all the conclusions of that theorem
+hold, and moreover:
 
-* every `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres `cₙ → z`, scales
-  `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the pair-of-pants structure of
-  `J₁` frozen at `z`, such that the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w`
-  locally uniformly through `e`, and the area `∫ σ(∂ₛw, ∂ₜw)` of `w` lies between `ν z` and the
-  mass `m z`;
-* for each end `q`, every `z ∈ Z'_q` carries a bubble in the same sense for the translated maps
-  `u_{φ n} ∘ χ_{q, φ n}`, holomorphic for the structure of the family with every neck at `c` frozen
-  at `z`, of area between `ν'_q z` and the mass `m'_q z`. -/
+* every $`z \in Z` carries a bubble: there are a further subsequence $`\psi`, centres $`c_n \to z`,
+  scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane $`w`, holomorphic for
+  the pair-of-pants structure of {lean}`J₁` frozen at $`z`, such that the rescaled maps
+  $`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly
+  through {lean}`e`, and the area $`\int \sigma(\partial_s w, \partial_t w)` of $`w` lies between
+  $`\nu z` and the mass $`m z`;
+* for each end $`q`, every $`z \in Z'_q` carries a bubble in the same sense for the translated maps
+  $`u_{\varphi n} \circ \chi_{q, \varphi n}`, holomorphic for the structure of the family with every
+  neck at {lean}`c` frozen at $`z`, of area between $`\nu'_q z` and the mass $`m'_q z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck :
     ∃ δ > 0, ∃ (ν : ℝ × ℝ → ℝ) (ν' : Puncture → ℝ × ℝ → ℝ), (∀ z, 0 < ν z) ∧
       (∀ q z, 0 < ν' q z) ∧ ∀ ⦃Ω : Set (ℝ × ℝ)⦄ ⦃Ω' : Puncture → Set (ℝ × ℝ)⦄ ⦃L : ℕ → Puncture → ℝ⦄
@@ -665,20 +677,21 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_
     exact hbub' q hzS (hΩ' q) (hΩ'D q) (hZ' hz) hδ hr (fun k ↦ hLc (φ k) q) (fun k ↦ hu (φ k))
       (fun k ↦ hfl (φ k)) (hconc' z hz) (hvint'.mono_set hrZ) (hm' z hz)
 
-/-- **A pseudoholomorphic sphere at every bubbling point at the long-neck end of the pair-of-pants
-continuation family.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`, and if moreover
-`σ` is closed and `M` Hausdorff, the conclusions of that theorem hold with each bubble replaced by a
-sphere:
+/-- *A pseudoholomorphic sphere at every bubbling point at the long-neck end of the pair-of-pants
+continuation family.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`, and if
+moreover {lean}`σ` is closed and {lean}`M` Hausdorff, the conclusions of that theorem hold with each
+bubble replaced by a sphere:
 
-* every `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for the
-  pair-of-pants structure of `J₁` frozen at `z`, to which the solutions rescaled at points
-  `cₙ → z` by factors `εₙ → 0` converge locally uniformly through `e` on the plane, read in the
-  real coordinates `y = (Re ζ, Im ζ)`; the symplectic area `σ(B)` of its class `B = b_*[S²]` in
-  `π₂(M, b ∞)` lies between the quantum `ν z` and the mass `m z` lost at `z`;
-* for each end `q`, every `z ∈ Z'_q` carries such a sphere for the translated maps
-  `u_{φ n} ∘ χ_{q, φ n}`, pseudoholomorphic for the structure of the family with every neck at `c`
-  frozen at `z`, whose class has area between `ν'_q z` and `m'_q z`.
+* every $`z \in Z` carries a smooth map $`b` of the Riemann sphere, pseudoholomorphic for the
+  pair-of-pants structure of {lean}`J₁` frozen at $`z`, to which the solutions rescaled at points
+  $`c_n \to z` by factors $`\varepsilon_n \to 0` converge locally uniformly through {lean}`e` on the
+  plane, read in the real coordinates $`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the
+  symplectic area $`\sigma(B)` of its class $`B = b_*[S^2]` in $`\pi_2(M, b \infty)` lies between
+  the quantum $`\nu z` and the mass $`m z` lost at $`z`;
+* for each end $`q`, every $`z \in Z'_q` carries such a sphere for the translated maps
+  $`u_{\varphi n} \circ \chi_{q, \varphi n}`, pseudoholomorphic for the structure of the family with
+  every neck at {lean}`c` frozen at $`z`, whose class has area between $`\nu'_q z` and $`m'_q z`.
 
 In particular every sphere bubbling off at this end has a class of positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_pantsContinuation_longNeck [T2Space M]

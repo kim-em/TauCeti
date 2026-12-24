@@ -12,65 +12,72 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Manifold.ContMDiff.Pi
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the capping family at its capped asymptotic orbits
 
 The unit of the pair-of-pants product is the count of negative PSS planes, and its unit property is
-proved with the *capping families*: the negative plane with Hamiltonian `H_q` is plumbed into the
-input end `q ≠ ∞` of the pair of pants `S = ℂ ∖ {0, 1}` with Hamiltonians `H`, along a neck of
-length `L`, giving the perturbation
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.Perturbation`. Its solutions are cylinders
-from the remaining input to the output. The family `L ↦ K_L` joins the product with the
-unit, at the long-neck end, to cylinders counted like a continuation map. The support of the counts
-of this family, and the compactness of its moduli spaces below an action level, rest on an action
-bound and an energy cutoff uniform in `L`. This file writes the energy identity of `K_L` through the
-asymptotic capped actions of the asymptotic orbits (`TauCeti.Floer.asymptoticCappedAction`), as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` does for the pair-of-pants datum,
-and deduces these bounds.
+proved with the _capping families_: the negative plane with Hamiltonian $`H_q` is plumbed into the
+input end $`q \ne \infty` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+Hamiltonians $`H`, along a neck of length $`L`, giving the perturbation
+$`K_L = \operatorname{plumbedPerturbation}(\operatorname{Pi.single}(\infty, H_q), H, q, L)`
+({name}`TauCeti.Floer.plumbedPerturbation`) of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.Perturbation`. Its solutions are
+cylinders from the remaining input to the output. The family $`L \mapsto K_L` joins the product with
+the unit, at the long-neck end, to cylinders counted like a continuation map. The support of the
+counts of this family, and the compactness of its moduli spaces below an action level, rest on an
+action bound and an energy cutoff uniform in $`L`. This file writes the energy identity of $`K_L`
+through the asymptotic capped actions of the asymptotic orbits
+({name}`TauCeti.Floer.asymptoticCappedAction`), as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` does for the
+pair-of-pants datum, and deduces these bounds.
 
-For `L > 2` the capped datum is cylindrical on all three ends of `S`
-(`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`): beyond the height `L` it
-is `H_r(t) dt` on the ends `r ≠ q` and it vanishes on the capped end `q`, the image of the pole disc
-of the plane. So it is the datum of the end Hamiltonians `update H q 0`, and the capped end
-contributes no Hamiltonian term: no convergence of the loops of `u` along it is needed. Let `u` be
-a map of `S` into a finite-dimensional manifold `M` with a nondegenerate two-form `ω`, such as a
-closed symplectic manifold, whose loops along the circles of the ends `r ≠ q` converge to loops
-`x_r`. Let `D₀` and `D₁` be discs of the input loops of `u` at height `0` sharing their seam, and
-cap the output by the disc `TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` glued from them along `u`.
-Write `A_r` for the asymptotic capped action of `x_r` for the Hamiltonian `update H q 0 r`, capped
-by `D₀`, `D₁` or the glued disc followed by `u` along the end `r`. The term `A_q` of the capped end
-is the area of `D_q` plus that of `u` beyond the height `0` of the end `q`: the area of the sphere
-glued from `D_q` and the disc that `u` bounds near the capped puncture, when `u` extends across
-it.
+For $`L > 2` the capped datum is cylindrical on all three ends of $`S`
+({name}`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`): beyond the height
+$`L` it is $`H_r(t) dt` on the ends $`r \ne q` and it vanishes on the capped end $`q`, the image of
+the pole disc of the plane. So it is the datum of the end Hamiltonians
+$`\operatorname{update}(H, q, 0)`, and the capped end contributes no Hamiltonian term: no
+convergence of the loops of $`u` along it is needed. Let $`u` be a map of $`S` into a
+finite-dimensional manifold $`M` with a nondegenerate two-form $`\omega`, such as a closed
+symplectic manifold, whose loops along the circles of the ends $`r \ne q` converge to loops $`x_r`.
+Let $`D_0` and $`D_1` be discs of the input loops of $`u` at height $`0` sharing their seam, and cap
+the output by the disc {forward_lean}`TauCeti.Floer.pairOfPantsGluedDisc D₀ D₁ u` glued from them
+along $`u`. Write $`A_r` for the asymptotic capped action of $`x_r` for the Hamiltonian
+$`\operatorname{update}(H, q, 0)(r)`, capped by $`D_0`, $`D_1` or the glued disc followed by $`u`
+along the end $`r`. The term $`A_q` of the capped end is the area of $`D_q` plus that of $`u` beyond
+the height $`0` of the end $`q`: the area of the sphere glued from $`D_q` and the disc that $`u`
+bounds near the capped puncture, when $`u` extends across it.
 
-* **The energy identity.** For `L > 4`, if the energy density and the area density of `u` are
-  integrable over `S`, then `∫_S E = A_0 + A_1 - A_∞ - ∫_S R_{K_L}(u)`
-  (`integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptoticCappedAction`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
-* **The action bound.** For a solution `u` of the Floer equation for `K_L` with almost complex
-  structures tamed by `ω`, and `|H_r| ≤ B_r`,
-  `-(B_q + B₀ + B₁ + B_∞) ≤ A_0 + A_1 - A_∞`
-  (`neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPerturbation_single_inf`,
+* *The energy identity.* For $`L > 4`, if the energy density and the area density of $`u` are
+  integrable over $`S`, then $`\int_S E = A_0 + A_1 - A_{\infty} - \int_S R_{K_L}(u)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptoticCappedAction)}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptoticCappedAction`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
+* *The action bound.* For a solution $`u` of the Floer equation for $`K_L` with almost complex
+  structures tamed by $`\omega`, and $`|H_r| \le B_r`,
+  $`-(B_q + B_0 + B_1 + B_{\infty}) \le A_0 + A_1 - A_{\infty}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPerturbation_single_inf)}`neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPerturbation_single_inf`,
   in the same namespace).
-* **The energy cutoff.** For such a solution the energy over every `Ω ⊆ S` is at most
-  `A_0 + A_1 - A_∞ + B_q + B₀ + B₁ + B_∞`
-  (`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le_asymptoticCappedAction_add`,
+* *The energy cutoff.* For such a solution the energy over every $`\Omega \subseteq S` is at most
+  $`A_0 + A_1 - A_{\infty} + B_q + B_0 + B_1 + B_{\infty}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le_asymptoticCappedAction_add)}`setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le_asymptoticCappedAction_add`,
   in the same namespace).
 
-The constant `B_q + B₀ + B₁ + B_∞` bounds the integrated curvature of `K_L` along every map over
-every region
-(`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_le`,
-from the bound `TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`
-for plumbed data), so both bounds hold for every neck length `L > 4` with the same constant. Along
-a map continuous on `S` the curvature is integrable over `S`
-(`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf`). For
-almost complex structures tamed by `ω` on a compact manifold, the energy density of a `C¹` Floer
-solution of `K_L` whose symplectic area density is integrable over `S` and whose loops along the
-three ends converge is integrable over `S`
-(`integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`).
+The constant $`B_q + B_0 + B_1 + B_{\infty}` bounds the integrated curvature of $`K_L` along every
+map over every region
+({forward}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_le`,
+from the bound
+{name}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le` for
+plumbed data), so both bounds hold for every neck length $`L > 4` with the same constant. Along a
+map continuous on $`S` the curvature is integrable over $`S`
+({forward}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf`).
+For almost complex structures tamed by $`\omega` on a compact manifold, the energy density of a
+$`C^1` Floer solution of $`K_L` whose symplectic area density is integrable over $`S` and whose
+loops along the three ends converge is integrable over $`S`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto)}`integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
 The caps of the asymptotic orbits here are half-infinite: the cap classes of the orbits that they
 determine are not constructed in this file.
@@ -78,11 +85,11 @@ determine are not constructed in this file.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -100,11 +107,12 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The curvature of the capping family is integrable.** Plumb the negative plane with
-Hamiltonian `H_q` into the input end `q ≠ ∞` of the pair of pants with period-one `C¹` Hamiltonians
-`H` on a manifold with a two-form `ω`, along a neck of length `L > 4`. Along every map continuous on
-`S = ℂ ∖ {0, 1}`, the curvature of the capped datum is integrable over `S`: it is integrable over
-the plumbed four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, which is `S` up to the point `ψ(1)`. -/
+/-- *The curvature of the capping family is integrable.* Plumb the negative plane with Hamiltonian
+$`H_q` into the input end $`q \ne \infty` of the pair of pants with period-one $`C^1` Hamiltonians
+{lean}`H` on a manifold with a two-form {lean}`ω`, along a neck of length $`L > 4`. Along every map
+continuous on $`S = \mathbb{C} \setminus \{0, 1\}`, the curvature of the capped datum is integrable
+over $`S`: it is integrable over the plumbed four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, which is $`S` up to the point $`\psi(1)`. -/
 theorem integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) (hL : 4 < L)
@@ -126,12 +134,12 @@ theorem integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf (ω : S
   refine ⟨fun hz ↦ ⟨hz, fun hzeq ↦ hzψ ?_⟩, fun hz ↦ hz.1⟩
   rw [mem_singleton_iff, ← hzeq, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The integrated curvature of the capping family over any region.** Plumb the negative plane
-with Hamiltonian `H_q` into the input end `q ≠ ∞` of the pair of pants with period-one `C¹`
-Hamiltonians `H` on a manifold with a two-form `ω`, along a neck of length `L > 4`. If
-`|H_r| ≤ B_r`, then for every map `u` into the manifold and every set `s` of the plane the integral
-of the curvature of the capped datum along `u` over `s` is at most `B_q + B₀ + B₁ + B_∞` in absolute
-value, which does not depend on `L`. -/
+/-- *The integrated curvature of the capping family over any region.* Plumb the negative plane with
+Hamiltonian $`H_q` into the input end $`q \ne \infty` of the pair of pants with period-one $`C^1`
+Hamiltonians {lean}`H` on a manifold with a two-form {lean}`ω`, along a neck of length $`L > 4`. If
+$`|H_r| \le B_r`, then for every map {lean}`u` into the manifold and every set {lean}`s` of the
+plane the integral of the curvature of the capped datum along {lean}`u` over {lean}`s` is at most
+$`B_q + B_0 + B_1 + B_{\infty}` in absolute value, which does not depend on {lean}`L`. -/
 theorem abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_le
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
@@ -154,9 +162,10 @@ theorem abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_le
 namespace IsNondegenerate
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- Along the ends of `S`, the Hamiltonian terms `∫₀¹ (update H q 0)_r(t, u(φ_r(±R + i t))) dt` of
-the capped datum converge to those at the loops `x_r`: on the capped end `q` they vanish, and on
-the other ends the loops converge. -/
+/-- Along the ends of $`S`, the Hamiltonian terms
+$`\int_0^1 \operatorname{update}(H, q, 0)_r(t, u(\varphi_r(\pm R + i t)))\, dt` of the capped datum
+converge to those at the loops $`x_r`: on the capped end {lean}`q` they vanish, and on the other
+ends the loops converge. -/
 private theorem tendsto_intervalIntegral_update_zero
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
     (hB : ∀ r t x, |H r t x| ≤ B r) {u : ℝ × ℝ → M}
@@ -174,18 +183,20 @@ private theorem tendsto_intervalIntegral_update_zero
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The energy identity of the capping family at its capped asymptotic orbits.** Plumb the
-negative plane with Hamiltonian `H_q` into the input end `q ≠ ∞` of the pair of pants with bounded
-period-one `C¹` Hamiltonians `H`, on a finite-dimensional manifold with a nondegenerate two-form,
-along a neck of length `L > 4`. Let `u` be a map which is `C¹` on `S`, whose loops
-`t ↦ u(φ_r(±R + i t))` along the circles of the ends `r ≠ q` converge pointwise to loops `x_r` as
-`R → ∞`, and whose Floer energy density for the capped datum and symplectic area density are
-integrable over `S`. Let `D₀` and `D₁` be `C¹` maps of the plane which end at `s = 1` at the loops
-of `u` along the input ends `0` and `1` at height `0` and share their seam. Then the energy of `u`
-is the asymptotic capped actions of the inputs, for the end Hamiltonians `update H q 0`, capped by
-`D₀` and `D₁` followed by `u` along their ends, minus that of the output `x_∞`, capped by the disc
-glued from `D₀` and `D₁` along `u` followed by `u` along the output end, minus the integrated
-curvature. The Hamiltonian of the capped end is `0`, so its loop `x_q` does not enter. -/
+/-- *The energy identity of the capping family at its capped asymptotic orbits.* Plumb the negative
+plane with Hamiltonian $`H_q` into the input end $`q \ne \infty` of the pair of pants with bounded
+period-one $`C^1` Hamiltonians {lean}`H`, on a finite-dimensional manifold with a nondegenerate
+two-form, along a neck of length $`L > 4`. Let {lean}`u` be a map which is $`C^1` on $`S`, whose
+loops $`t \mapsto u(\varphi_r(\pm R + i t))` along the circles of the ends $`r \ne q` converge
+pointwise to loops $`x_r` as $`R \to \infty`, and whose Floer energy density for the capped datum
+and symplectic area density are integrable over $`S`. Let {lean}`D₀` and {lean}`D₁` be $`C^1` maps
+of the plane which end at $`s = 1` at the loops of {lean}`u` along the input ends $`0` and $`1` at
+height $`0` and share their seam. Then the energy of {lean}`u` is the asymptotic capped actions of
+the inputs, for the end Hamiltonians {lean}`update H q 0`, capped by {lean}`D₀` and {lean}`D₁`
+followed by {lean}`u` along their ends, minus that of the output $`x_{\infty}`, capped by the disc
+glued from {lean}`D₀` and {lean}`D₁` along {lean}`u` followed by {lean}`u` along the output end,
+minus the integrated curvature. The Hamiltonian of the capped end is $`0`, so its loop $`x_q` does
+not enter. -/
 theorem integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptoticCappedAction
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
@@ -233,15 +244,15 @@ theorem integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptotic
       hu.continuousOn)
   rwa [update_of_ne hq.symm] at h
 
-/-- **The action bound of the capping family at its capped asymptotic orbits.** Under the
-hypotheses of
-`integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptoticCappedAction`,
-without integrability of the energy density, let `u` solve the Floer equation
-`(du - X_{K_L})^{0,1} = 0` on `S` for almost complex structures `J z` on the tangent spaces
-`T_{u(z)} M` tamed by the two-form. Since the energy is nonnegative and the integrated curvature is
-at most `B_q + B₀ + B₁ + B_∞` in absolute value, the asymptotic capped actions of the inputs, for
-the end Hamiltonians `update H q 0`, minus that of the output, capped by the disc glued from the
-input caps along `u`, is at least `-(B_q + B₀ + B₁ + B_∞)`, whatever the neck length `L > 4`. -/
+/-- *The action bound of the capping family at its capped asymptotic orbits.* Under the hypotheses
+of {name}`integral_floerEnergyDensity_plumbedPerturbation_single_inf_eq_asymptoticCappedAction`,
+without integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_{K_L})^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the tangent spaces
+$`T_{u(z)} M` tamed by the two-form. Since the energy is nonnegative and the integrated curvature is
+at most $`B_q + B_0 + B_1 + B_{\infty}` in absolute value, the asymptotic capped actions of the
+inputs, for the end Hamiltonians {lean}`update H q 0`, minus that of the output, capped by the disc
+glued from the input caps along {lean}`u`, is at least $`-(B_q + B_0 + B_1 + B_{\infty})`, whatever
+the neck length $`L > 4`. -/
 theorem neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPerturbation_single_inf
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
@@ -284,13 +295,14 @@ theorem neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPertu
       hB hL u _)).1 hJ hfloer
   rwa [update_of_ne hq.symm] at h
 
-/-- **The energy cutoff of the capping family at its capped asymptotic orbits.** Under the
-hypotheses of
-`neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPerturbation_single_inf`,
-the energy of the Floer solution `u` over every region `Ω ⊆ S` is at most the asymptotic capped
-actions of the inputs, for the end Hamiltonians `update H q 0`, minus that of the output, capped by
-the disc glued from the input caps along `u`, plus `B_q + B₀ + B₁ + B_∞`, whatever the neck length
-`L > 4`. So an upper bound on the capped actions bounds the energy uniformly over the family. -/
+/-- *The energy cutoff of the capping family at its capped asymptotic orbits.* Under the hypotheses
+of
+{name}`neg_add_sum_le_asymptoticCappedAction_of_isComplexLinearMap_plumbedPerturbation_single_inf`,
+the energy of the Floer solution {lean}`u` over every region $`\Omega \subseteq S` is at most the
+asymptotic capped actions of the inputs, for the end Hamiltonians {lean}`update H q 0`, minus that
+of the output, capped by the disc glued from the input caps along {lean}`u`, plus
+$`B_q + B_0 + B_1 + B_{\infty}`, whatever the neck length $`L > 4`. So an upper bound on the capped
+actions bounds the energy uniformly over the family. -/
 theorem
     setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le_asymptoticCappedAction_add
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
@@ -340,14 +352,16 @@ theorem
         hB hL u _)).1 hJ hfloer hΩ
   rwa [update_of_ne hq.symm] at h
 
-/-- **The energy density of the capping family is integrable.** Plumb the negative plane with
-Hamiltonian `H_q` into the input end `q ≠ ∞` of the pair of pants with period-one `C¹` Hamiltonians
-`H`, on a compact manifold with a nondegenerate two-form `ω`, along a neck of length `L > 4`. Let
-`u` be a `C¹` solution of the Floer equation `(du - X_{K_L})^{0,1} = 0` on `S`, for almost complex
-structures tamed by `ω`, whose symplectic area density is integrable over `S` and whose loops along
-the three ends converge. Then its energy density is integrable over `S`
-(`integrableOn_floerEnergyDensity_of_isComplexLinearMap`): the capped datum is `C¹` on `S × M` and
-`(update H q 0)_r(t) dt` beyond the height `L` of each end `r`. -/
+/-- *The energy density of the capping family is integrable.* Plumb the negative plane with
+Hamiltonian $`H_q` into the input end $`q \ne \infty` of the pair of pants with period-one $`C^1`
+Hamiltonians {lean}`H`, on a compact manifold with a nondegenerate two-form {lean}`ω`, along a neck
+of length $`L > 4`. Let {lean}`u` be a $`C^1` solution of the Floer equation
+$`(du - X_{K_L})^{0,1} = 0` on $`S`, for almost complex structures tamed by {lean}`ω`, whose
+symplectic area density is integrable over $`S` and whose loops along the three ends converge. Then
+its energy density is integrable over $`S`
+({name}`integrableOn_floerEnergyDensity_of_isComplexLinearMap`): the capped datum is $`C^1` on
+$`S \times M` and $`\operatorname{update}(H, q, 0)_r(t)\, dt` beyond the height {lean}`L` of each
+end $`r`. -/
 theorem integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf_of_tendsto
     [CompactSpace M] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) (hL : 4 < L)

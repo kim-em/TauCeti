@@ -9,79 +9,87 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associat
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Levels
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chains of levels breaking off along the ends of the associativity family
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_{L,τ} = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-input ends at the moving punctures `c τ i = associativityCenter f τ i`, of scales
-`a τ i = associativityScale f τ i`, for the plumbing factor `f = e^{-2πL} / 4`, and output end at
-`∞`. Solutions `uₖ` of the family with neck lengths `Lₖ > 2`, parameters `τₖ` and bounded energy
-lose energy along an end when a chain of Floer cylinders breaks off there. The first broken level
-along each end is found in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`. This file
-selects the heights of all levels along an end, at which the energy concentrates: every window
-there carries energy at least a fixed `δ > 0`, while every window far out along the end and away
-from all heights carries energy less than `δ`. It shows that along a subsequence the translated
-ends converge to the whole chain, joined at orbits, from the end orbit of any limit of the ends to
-the common end orbit of the solutions, sphere bubbles being allowed. The chain is found along a
-subsequence `φ` and persists along `φ ∘ ψ` for every further subsequence `ψ`, at the heights
-`σ i (ψ n)`, so one subsequence carries the chains along all four ends at once.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{L,\tau}`, given by
+{name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`\operatorname{Hout}`, $`G`,
+$`G'`, $`L` and $`\tau`, $`\tau \in \mathbb{R}`, on spheres with three input ends at the moving
+punctures $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a(\tau, i) = \operatorname{associativityScale}(f, \tau, i)`, for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and output end at $`\infty`. Solutions $`u_k` of the family with neck
+lengths $`L_k > 2`, parameters $`\tau_k` and bounded energy lose energy along an end when a chain of
+Floer cylinders breaks off there. The first broken level along each end is found in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`. This
+file selects the heights of all levels along an end, at which the energy concentrates: every window
+there carries energy at least a fixed $`\delta > 0`, while every window far out along the end and
+away from all heights carries energy less than $`\delta`. It shows that along a subsequence the
+translated ends converge to the whole chain, joined at orbits, from the end orbit of any limit of
+the ends to the common end orbit of the solutions, sphere bubbles being allowed. The chain is found
+along a subsequence $`\varphi` and persists along $`\varphi \circ \psi` for every further
+subsequence $`\psi`, at the heights $`\sigma(i, \psi(n))`, so one subsequence carries the chains
+along all four ends at once.
 
-* **The input ends.** Read through the end lift `z ↦ c τ i + a τ i φ₀(z)` of the input end `i`,
-  every member of the family with `L > 2` is `H_i(t) dt` beyond the height `2`, and the part
-  `s > 0` of the end avoids the punctures (`inputEnd_associativityPerturbation`). The end lift
-  moves with `(Lₖ, τₖ)`, but in its coordinates the data do not, so the chain of levels along ends
-  read through affine maps
-  (`exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart`) applies
-  to the solutions on the plane minus the punctures of `(Lₖ, τₖ)`
-  (`exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation`).
-* **The output end.** Read in the positive end chart `ζ ↦ φ_∞(-ζ)` of the output end, every member
-  with `L > 2` is `Hout(t) dt` beyond the height `2`, and that part of the end avoids the
-  punctures (`outputEnd_associativityPerturbation`). So the same theorem applies, with the
-  identity `w ↦ 0 + 1 w`, whose end data are the reversed Hamiltonian `-Hout(-t)` and the
-  structures `J_∞(-t)`
-  (`exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation`).
-* **All four ends.** Extracting along the input ends `0`, `1` and `2` in turn, then along the
-  output end, one subsequence `φ` carries along `φ ∘ ψ`, for every further subsequence `ψ`, the
-  chains along all four ends, each with the constants of its end
-  (`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`).
+* *The input ends.* Read through the end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)` of the
+  input end $`i`, every member of the family with $`L > 2` is $`H_i(t) dt` beyond the height $`2`,
+  and the part $`s > 0` of the end avoids the punctures
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.inputEnd_associativityPerturbation)}`inputEnd_associativityPerturbation`).
+  The end lift moves with $`(L_k, \tau_k)`, but in its coordinates the data do not, so the chain of
+  levels along ends read through affine maps
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart`)
+  applies to the solutions on the plane minus the punctures of $`(L_k, \tau_k)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation`).
+* *The output end.* Read in the positive end chart $`\zeta \mapsto \varphi_{\infty}(-\zeta)` of the
+  output end, every member with $`L > 2` is $`\operatorname{Hout}(t)\, dt` beyond the height $`2`,
+  and that part of the end avoids the punctures
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.outputEnd_associativityPerturbation)}`outputEnd_associativityPerturbation`).
+  So the same theorem applies, with the identity $`w \mapsto 0 + 1 w`, whose end data are the
+  reversed Hamiltonian $`-\operatorname{Hout}(-t)` and the structures $`J_{\infty}(-t)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation`).
+* *All four ends.* Extracting along the input ends $`0`, $`1` and $`2` in turn, then along the
+  output end, one subsequence $`\varphi` carries along $`\varphi \circ \psi`, for every further
+  subsequence $`\psi`, the chains along all four ends, each with the constants of its end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`).
 
-In each case the constants `δ`, `ℓ` and `κ` depend only on the end data, not on the neck lengths,
-the parameters, the solutions or the height beyond which the structures are cylindrical. The levels
-along the output end are Floer cylinders of `-Hout(-t) dt` and `J_∞(-t)` between orbits of
-`-Hout(-t)`; reflected back, `w ↦ v(-w)` is a Floer cylinder of `Hout` and `J_∞(t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`), and the orbits of
-`-Hout(-t)`, run backwards, are those of `Hout`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+In each case the constants $`\delta`, $`\mathcal{l}` and $`\kappa` depend only on the end data, not
+on the neck lengths, the parameters, the solutions or the height beyond which the structures are
+cylindrical. The levels along the output end are Floer cylinders of $`-\operatorname{Hout}(-t)\, dt`
+and $`J_{\infty}(-t)` between orbits of $`-\operatorname{Hout}(-t)`; reflected back,
+$`w \mapsto v(-w)` is a Floer cylinder of $`\operatorname{Hout}` and $`J_{\infty}(t)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`),
+and the orbits of $`-\operatorname{Hout}(-t)`, run backwards, are those of $`\operatorname{Hout}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 
 The comparison of the chains with the limit of the solutions on the sphere minus the punctures,
 whose end orbits start the chains
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`), the
-sphere bubbles at the bubbling points and the long-neck ends `L → ∞` of the family are not treated
-here. Nor is the energy accounting between the levels: the theorems bound single windows by the
-fixed threshold `δ`, and do not show that the total energy between the heights vanishes in the
-limit.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`),
+the sphere bubbles at the bubbling points and the long-neck ends $`L \to \infty` of the family are
+not treated here. Nor is the energy accounting between the levels: the theorems bound single windows
+by the fixed threshold $`\delta`, and do not show that the total energy between the heights vanishes
+in the limit.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation`: the
-  chain of levels along the input end `i`.
-* `exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation`: the
-  chain of levels along the output end.
-* `exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`: the chains of
-  levels along all four ends, along one subsequence.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation`:
+  the chain of levels along the input end $`i`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation`:
+  the chain of levels along the output end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`:
+  the chains of levels along all four ends, along one subsequence.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -108,44 +116,50 @@ section Input
 
 variable {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Solutions of the associativity family converge to a chain of levels along an input end.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_i` be `C⁴` and of period one,
-with every one-periodic orbit of `H_i` nondegenerate, let `J_i(t)` be structures on the tangent
-spaces of `M`, of period one, tamed by `ω` and `C³` in the charts of `M`, and let `e : M → F` be an
-injective `C¹` map with injective differential into a finite-dimensional normed space. Then there
-are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Solutions of the associativity family converge to a chain of levels along an input end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_i` be $`C^4` and of
+period one, with every one-periodic orbit of $`H_i` nondegenerate, let $`J_i(t)` be structures on
+the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^3` in the charts of
+{lean}`M`, and let $`e : M \to F` be an injective $`C^1` map with injective differential into a
+finite-dimensional normed space. Then there are $`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0`
+with the following property.
 
-Let `uₖ` be smooth solutions on the plane minus the punctures `c τₖ j` of `(Lₖ, τₖ)` of the Floer
-equation of `K_{Lₖ,τₖ} = TauCeti.Floer.associativityPerturbation H Hout G G' Lₖ τₖ` for
-structures `Jₖ`, with `Lₖ > 2`, equal to `J_i(t)` beyond the height `T₀` of the end lift
-`ψₖ(z) = c τₖ i + a τₖ i φ₀(z)` of the input end `i`, with energy over the plane minus the
-punctures at most `E₀ ≥ 0`, and let every `e(uₖ(ψₖ(s, 0)))` converge to `e(x₁(0))` as `s → ∞`,
-for a one-periodic orbit `x₁` of `H_i`. Then there is a subsequence `φ` such that along `φ ∘ ψ`,
-for every further subsequence `ψ` (written `φ` below), there are heights `σ i n`, `i < m`, such
-that:
+Let $`u_k` be smooth solutions on the plane minus the punctures $`c \tau_k j` of $`(L_k, \tau_k)` of
+the Floer equation of $`K_{L_k,\tau_k}`, given by {name}`TauCeti.Floer.associativityPerturbation`
+applied to $`H`, $`\operatorname{Hout}`, $`G`, $`G'`, $`L_k` and $`\tau_k` for structures $`J_k`,
+with $`L_k > 2`, equal to $`J_i(t)` beyond the height $`T_0` of the end lift
+$`\psi_k(z) = c \tau_k i + a \tau_k i \varphi_0(z)` of the input end {lean}`i`, with energy over the
+plane minus the punctures at most $`E_0 \ge 0`, and let every $`e(u_k(\psi_k(s, 0)))` converge to
+$`e(x_1(0))` as $`s \to \infty`, for a one-periodic orbit $`x_1` of $`H_i`. Then there is a
+subsequence $`\varphi` such that along $`\varphi \circ \psi`, for every further subsequence $`\psi`
+(written $`\varphi` below), there are heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `max T₀ 2 + 1`;
-* every window `(σ i n, σ i n + ℓ)` of `u_(φ n) ∘ ψ_(φ n)` carries energy at least `δ` for the
-  datum `H_i(t) dt`, and for some `D` every window `(s, s + ℓ)` with `s ≥ max T₀ 2 + 1 + D` and
-  `s` more than `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`\max T_0 2 + 1`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n} \circ \psi_{\varphi n}`
+  carries energy at least $`\delta` for the datum $`H_i(t) dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`s \ge \max T_0 2 + 1 + D` and $`s` more than $`D` from every height
+  carries energy less than $`\delta`;
 
-and there are one-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `H_i`, finite sets `Z i` of the strip
-`ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing `G i`
-for the complement of the translates `Z i + (0, n)`:
+and there are one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of $`H_i`, finite
+sets $`Z(i)` of the strip $`\mathbb{R} \times [0, 1)` with $`\#(Z(i)) \cdot \kappa \le E_0`, and
+levels $`v(i)` of period one in $`t` such that, writing {lean}`G i` for the complement of the
+translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `H_i(t) dt` and `J_i(t)`;
-* the translated ends `z ↦ u_(φ n)(ψ_(φ n)(z + (σ i n, 0)))` converge to `v i` on `G i`, locally
-  uniformly after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
-* the chain starts at the end orbit of any limit of the ends: along every further subsequence `χ`,
-  if `e(u_(φ (χ n))(ψ_(φ (χ n))(s, 0)))` converges to `e(g(s, 0))` for all large `s`, and
-  `e(g(s, 0))` converges to `e(x(0))` as `s → ∞` for a one-periodic orbit `x` of `H_i`, then
-  `γ 0 = x`.
+* $`v(i)` is $`C^1` on {lean}`G i` and solves there the Floer equation of $`H_i(t) dt` and
+  $`J_i(t)`;
+* the translated ends $`z \mapsto u_{\varphi n}(\psi_{\varphi n}(z + (\sigma i n, 0)))` converge to
+  $`v(i)` on {lean}`G i`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
+* the chain starts at the end orbit of any limit of the ends: along every further subsequence
+  $`\chi`, if $`e(u_{\varphi(\chi(n))}(\psi_{\varphi(\chi(n))}(s, 0)))` converges to $`e(g(s, 0))`
+  for all large $`s`, and $`e(g(s, 0))` converges to $`e(x(0))` as $`s \to \infty` for a
+  one-periodic orbit $`x` of $`H_i`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. -/
+With no heights, $`\gamma 0 = x_1`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation
     (hω : ω.IsNondegenerate) {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H i)))
@@ -267,44 +281,51 @@ section Output
 
 variable {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Solutions of the associativity family converge to a chain of levels along the output end.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `Hout` be `C⁴` and of period one,
-with every one-periodic orbit of the reversed Hamiltonian `-Hout(-t)` nondegenerate, let `J_∞(t)`
-be structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C³` in the charts of
-`M`, and let `e : M → F` be an injective `C¹` map with injective differential into a
-finite-dimensional normed space. Then there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following
-property.
+/-- *Solutions of the associativity family converge to a chain of levels along the output end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Hout` be $`C^4` and
+of period one, with every one-periodic orbit of the reversed Hamiltonian $`-\operatorname{Hout}(-t)`
+nondegenerate, let $`J_{\infty}(t)` be structures on the tangent spaces of {lean}`M`, of period one,
+tamed by {lean}`ω` and $`C^3` in the charts of {lean}`M`, and let $`e : M \to F` be an injective
+$`C^1` map with injective differential into a finite-dimensional normed space. Then there are
+$`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth solutions on the plane minus the punctures `c τₖ j` of the Floer equation of
-`K_{Lₖ,τₖ} = TauCeti.Floer.associativityPerturbation H Hout G G' Lₖ τₖ` for structures `Jₖ`, with
-`Lₖ > 2`, equal to `J_∞(t)` beyond the height `T₀` of the output end read through
-`(s, t) ↦ φ_∞(-s, t)`, with energy over the plane minus the punctures at most `E₀ ≥ 0`, and let
-every `e(uₖ(φ_∞(-s, 0)))` converge to `e(x₁(0))` as `s → ∞`, for a one-periodic orbit `x₁` of
-`-Hout(-t)`. Write `Uₖ(ζ) = uₖ(φ_∞(-ζ))` for the output ends. Then there is a subsequence `φ` such
-that along `φ ∘ ψ`, for every further subsequence `ψ` (written `φ` below), there are heights
-`σ i n`, `i < m`, such that:
+Let $`u_k` be smooth solutions on the plane minus the punctures $`c \tau_k j` of the Floer equation
+of $`K_{L_k,\tau_k}`, given by {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`,
+$`\operatorname{Hout}`, $`G`, $`G'`, $`L_k` and $`\tau_k` for structures $`J_k`, with $`L_k > 2`,
+equal to $`J_{\infty}(t)` beyond the height $`T_0` of the output end read through
+$`(s, t) \mapsto \varphi_{\infty}(-s, t)`, with energy over the plane minus the punctures at most
+$`E_0 \ge 0`, and let every $`e(u_k(\varphi_{\infty}(-s, 0)))` converge to $`e(x_1(0))` as
+$`s \to \infty`, for a one-periodic orbit $`x_1` of $`-\operatorname{Hout}(-t)`. Write
+$`U_k(\zeta) = u_k(\varphi_{\infty}(-\zeta))` for the output ends. Then there is a subsequence
+$`\varphi` such that along $`\varphi \circ \psi`, for every further subsequence $`\psi` (written
+$`\varphi` below), there are heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `max T₀ 2 + 1`;
-* every window `(σ i n, σ i n + ℓ)` of `U_(φ n)` carries energy at least `δ` for the datum
-  `-Hout(-t) dt`, and for some `D` every window `(s, s + ℓ)` with `s ≥ max T₀ 2 + 1 + D` and `s`
-  more than `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`\max T_0 2 + 1`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`U_{\varphi n}` carries energy at least
+  $`\delta` for the datum $`-\operatorname{Hout}(-t)\, dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`s \ge \max T_0 2 + 1 + D` and $`s` more than $`D` from every height
+  carries energy less than $`\delta`;
 
-and there are one-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `-Hout(-t)`, finite sets `Z i` of the
-strip `ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing
-`G i` for the complement of the translates `Z i + (0, n)`:
+and there are one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of
+$`-\operatorname{Hout}(-t)`, finite sets $`Z(i)` of the strip $`\mathbb{R} \times [0, 1)` with
+$`\#(Z(i)) \cdot \kappa \le E_0`, and levels $`v(i)` of period one in $`t` such that, writing
+$`G(i)` for the complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `-Hout(-t) dt` and `J_∞(-t)`;
-* the translated ends `z ↦ U_(φ n)(z + (σ i n, 0))` converge to `v i` on `G i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
-* the chain starts at the end orbit of any limit of the ends: along every further subsequence `χ`,
-  if `e(U_(φ (χ n))(s, 0))` converges to `e(g(s, 0))` for all large `s`, and `e(g(s, 0))` converges
-  to `e(x(0))` as `s → ∞` for a one-periodic orbit `x` of `-Hout(-t)`, then `γ 0 = x`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves there the Floer equation of
+  $`-\operatorname{Hout}(-t)\, dt` and $`J_{\infty}(-t)`;
+* the translated ends $`z \mapsto U_{\varphi n}(z + (\sigma i n, 0))` converge to $`v(i)` on
+  $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
+* the chain starts at the end orbit of any limit of the ends: along every further subsequence
+  $`\chi`, if $`e(U_{\varphi(\chi(n))}(s, 0))` converges to $`e(g(s, 0))` for all large $`s`, and
+  $`e(g(s, 0))` converges to $`e(x(0))` as $`s \to \infty` for a one-periodic orbit $`x` of
+  $`-\operatorname{Hout}(-t)`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. -/
+With no heights, $`\gamma 0 = x_1`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation
     (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry Hout))
@@ -420,31 +441,35 @@ section Assembly
 variable {Jin : Fin 3 → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
   {Jout : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Solutions of the associativity family converge to chains of levels along all four ends at
-once.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let the Hamiltonians `H_i`
-of the input ends and `Hout` of the output end be `C⁴` and of period one, with every one-periodic
-orbit of every `H_i` and of the reversed Hamiltonian `-Hout(-t)` nondegenerate, let the end
-structures `J_i(t)` and `J_∞(t)` be of period one, tamed by `ω` and `C³` in the charts of `M`, and
-let `e : M → F` be an injective `C¹` map with injective differential into a finite-dimensional
-normed space. Then there are constants `δ_i, ℓ_i, κ_i > 0` for the input end `i` and
-`δ', ℓ', κ' > 0` for the output end, depending only on the end data, with the following property.
+/-- *Solutions of the associativity family converge to chains of levels along all four ends at
+once.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let the
+Hamiltonians $`H_i` of the input ends and {lean}`Hout` of the output end be $`C^4` and of period
+one, with every one-periodic orbit of every $`H_i` and of the reversed Hamiltonian
+$`-\operatorname{Hout}(-t)` nondegenerate, let the end structures $`J_i(t)` and $`J_{\infty}(t)` be
+of period one, tamed by {lean}`ω` and $`C^3` in the charts of {lean}`M`, and let $`e : M \to F` be
+an injective $`C^1` map with injective differential into a finite-dimensional normed space. Then
+there are constants $`\delta_i, \mathcal{l}_i, \kappa_i > 0` for the input end $`i` and
+$`\delta', \mathcal{l}', \kappa' > 0` for the output end, depending only on the end data, with the
+following property.
 
-Let `uₖ` be smooth solutions on the plane minus the punctures `c τₖ j` of the Floer equation of
-`K_{Lₖ,τₖ} = TauCeti.Floer.associativityPerturbation H Hout G G' Lₖ τₖ` for structures `Jₖ`, with
-`Lₖ > 2` and energy over the plane minus the punctures at most `E₀ ≥ 0`, which beyond the height
-`T₀` are `J_i(t)` on the end lift `z ↦ c τₖ i + a τₖ i φ₀(z)` of every input end `i` and `J_∞(t)`
-on the output end read through `(s, t) ↦ φ_∞(-s, t)`. Let their ends converge at `t = 0`, after
-applying `e`, to one-periodic orbits: to an orbit `x_i` of `H_i` along the input end `i`, and to an
-orbit `x_∞` of `-Hout(-t)` along the output end. Then there is one subsequence `φ` such that along
-`φ ∘ ψ`, for every further subsequence `ψ`, the conclusions of
-`exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation` at every
-input end and of
-`exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation` at the
+Let $`u_k` be smooth solutions on the plane minus the punctures $`c \tau_k j` of the Floer equation
+of $`K_{L_k,\tau_k}`, given by {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`,
+$`\operatorname{Hout}`, $`G`, $`G'`, $`L_k` and $`\tau_k` for structures $`J_k`, with $`L_k > 2` and
+energy over the plane minus the punctures at most $`E_0 \ge 0`, which beyond the height $`T_0` are
+$`J_i(t)` on the end lift $`z \mapsto c \tau_k i + a \tau_k i \varphi_0(z)` of every input end $`i`
+and $`J_{\infty}(t)` on the output end read through $`(s, t) \mapsto \varphi_{\infty}(-s, t)`. Let
+their ends converge at $`t = 0`, after applying {lean}`e`, to one-periodic orbits: to an orbit
+$`x_i` of $`H_i` along the input end $`i`, and to an orbit $`x_{\infty}` of
+$`-\operatorname{Hout}(-t)` along the output end. Then there is one subsequence $`\varphi` such that
+along $`\varphi \circ \psi`, for every further subsequence $`\psi`, the conclusions of
+{name}`exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation` at
+every input end and of
+{name}`exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation` at the
 output end hold with the constants of each end: along each end the solutions break into a chain of
 levels, Floer cylinders of the end data between one-periodic orbits ending at the end orbit of the
-solutions, at heights above `max T₀ 2 + 1` drifting apart and escaping along the end, at which
-windows carry energy at least the `δ` of that end while windows far from all heights carry less,
-each chain starting at the end orbit of any limit along that end. -/
+solutions, at heights above $`\max T_0 2 + 1` drifting apart and escaping along the end, at which
+windows carry energy at least the $`\delta` of that end while windows far from all heights carry
+less, each chain starting at the end orbit of any limit along that end. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H i)))

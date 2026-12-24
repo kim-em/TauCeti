@@ -8,61 +8,70 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.SemiFredholm
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized operator along the input-exchange family on `W^{1,2}`
+# The linearized operator along the input-exchange family on $`W^{1,2}`
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair of pants
-`S = ℂ ∖ {0, 1}`, on a finite-dimensional symplectic vector space `(V, ω)`. Each member is the
-pair-of-pants datum far out on the two input ends, and on the output end it is the pair-of-pants
-datum translated by `c`: it is `H_∞(t) dt` in the end chart `c + φ'_∞` recentred at `c`. This file
-realizes the linearized operator `D_u` of such data on the Sobolev space `W^{1,2}_0(S, V)` of the
-cylindrical metric, `TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical
-weight `ρ = TauCeti.Floer.cylindricalWeight`, and proves that it has finite-dimensional kernel and
-closed range, as `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm` does for data
-that are the pair-of-pants datum far out on every end.
+$`K_c = ` {name}`TauCeti.Floer.exchangePerturbation` $`H` $`c`, $`0 \le c \le 1`, on the pair of
+pants $`S = \mathbb{C} \setminus \{0, 1\}`, on a finite-dimensional symplectic vector space
+$`(V, \omega)`. Each member is the pair-of-pants datum far out on the two input ends, and on the
+output end it is the pair-of-pants datum translated by $`c`: it is $`H_{\infty}(t) dt` in the end
+chart $`c + \varphi'_{\infty}` recentred at $`c`. This file realizes the linearized operator $`D_u`
+of such data on the Sobolev space $`W^{1,2}_0(S, V)` of the cylindrical metric,
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{forward_lean}`ρ = TauCeti.Floer.cylindricalWeight`, and proves that it has finite-dimensional
+kernel and closed range, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm` does for data that are
+the pair-of-pants datum far out on every end.
 
-* **The coefficients on the recentred output end.** The coefficient field of `D_u` on the conformal
-  jets of `ρ` is `(a, b, c') ↦ b + J c' + ρ^(-1/2) C a`, where `C` is the zeroth-order part of
-  `D_u`. At a point `z = φ'_∞(ζ) + c` of the recentred output end, the zeroth-order part of the
-  data is that of their translate by `c` at `φ'_∞(ζ)`, where the translated data are the
-  pair-of-pants data. So the chart identity of the pair of pants bounds
-  `2π |φ'_∞(ζ)| ‖C(z)‖` by the coefficients of the end datum `H'_∞(t) dt` along `u` read in the
-  recentred chart. Since `ρ(z)^(-1/2) ≤ |z| ≤ 2 |φ'_∞(ζ)|` for `|c| ≤ 1`
-  (`TauCeti.Floer.inv_two_mul_norm_le_sqrt_cylindricalWeight_add`), the coefficient field on
+* *The coefficients on the recentred output end.* The coefficient field of $`D_u` on the conformal
+  jets of $`\rho` is $`(a, b, c') \mapsto b + J c' + \rho^{-1/2} C a`, where $`C` is the
+  zeroth-order part of $`D_u`. At a point $`z = \varphi'_{\infty}(\zeta) + c` of the recentred
+  output end, the zeroth-order part of the data is that of their translate by $`c` at
+  $`\varphi'_{\infty}(\zeta)`, where the translated data are the pair-of-pants data. So the chart
+  identity of the pair of pants bounds $`2\pi |\varphi'_{\infty}(\zeta)| \|C(z)\|` by the
+  coefficients of the end datum $`H'_{\infty}(t) dt` along $`u` read in the recentred chart. Since
+  $`\rho(z)^{-1/2} \le |z| \le 2 |\varphi'_{\infty}(\zeta)|` for $`|c| \le 1`
+  ({name}`TauCeti.Floer.inv_two_mul_norm_le_sqrt_cylindricalWeight_add`), the coefficient field on
   conformal jets is bounded there
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_inf_add_le`).
-* **Boundedness.** Far out on the output end the standard end chart and the recentred one cover
-  the same points: a point beyond the height `T + 1` of `φ'_∞` lies beyond the height `T` of
-  `c + φ'_∞`. With the bounds on the input ends and continuity on a compact truncation, the
-  coefficient field is essentially bounded on `S`
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_recentered`), so the realization is the
-  linearized operator on the jets of test sections.
-* **Peetre's estimate.** With the semi-Fredholm estimate for data with a recentred output end
-  (`exists_forall_le_mul_integral_floerLinearization_add_of_recentered` in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.SemiFredholm`), this gives Peetre's
-  estimate `‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x` of test sections, for a compact
-  `K ⊆ S`
-  (`exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_recentered`), and Peetre's
-  argument gives finite-dimensional kernel
-  (`finiteDimensional_ker_floerConformalSobolevOperator_of_recentered`) and closed range
-  (`isClosed_range_floerConformalSobolevOperator_of_recentered`).
-* **The input-exchange family.** Every member `K_c` of the family is such a datum, so its
-  linearized operator has finite-dimensional kernel
-  (`finiteDimensional_ker_floerConformalSobolevOperator_exchangePerturbation`) and closed range
-  (`isClosed_range_floerConformalSobolevOperator_exchangePerturbation`). The end structures it
-  asks to be compatible with `ω` are so whenever `J` is compatible with `ω` on `S`
-  (`compatible_of_eq_on_recentered_ends`).
+  ({forward}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_inf_add_le`).
+* *Boundedness.* Far out on the output end the standard end chart and the recentred one cover the
+  same points: a point beyond the height $`T + 1` of $`\varphi'_{\infty}` lies beyond the height
+  $`T` of $`c + \varphi'_{\infty}`. With the bounds on the input ends and continuity on a compact
+  truncation, the coefficient field is essentially bounded on $`S`
+  ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_recentered`), so the realization
+  is the linearized operator on the jets of test sections.
+* *Peetre's estimate.* With the semi-Fredholm estimate for data with a recentred output end
+  ({name (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_recentered)}`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.SemiFredholm`), this gives
+  Peetre's estimate $`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets $`x` of
+  test sections, for a compact $`K \subseteq S`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_recentered)}`exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_recentered`),
+  and Peetre's argument gives finite-dimensional kernel
+  ({forward (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_recentered)}`finiteDimensional_ker_floerConformalSobolevOperator_of_recentered`)
+  and closed range
+  ({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_recentered)}`isClosed_range_floerConformalSobolevOperator_of_recentered`).
+* *The input-exchange family.* Every member $`K_c` of the family is such a datum, so its linearized
+  operator has finite-dimensional kernel
+  ({forward (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_exchangePerturbation)}`finiteDimensional_ker_floerConformalSobolevOperator_exchangePerturbation`)
+  and closed range
+  ({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_exchangePerturbation)}`isClosed_range_floerConformalSobolevOperator_exchangePerturbation`).
+  The end structures it asks to be compatible with $`\omega` are so whenever $`J` is compatible with
+  $`\omega` on $`S`
+  ({forward (full := TauCeti.SymplecticForm.compatible_of_eq_on_recentered_ends)}`compatible_of_eq_on_recentered_ends`).
 
 The finiteness of the cokernel and the Fredholm index are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its graded
   commutativity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate and Sobolev spaces on punctured Riemann surfaces
   with cylindrical ends.
 -/
@@ -79,14 +88,17 @@ open Floer ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The coefficient field on conformal jets on a recentred output end.** Let `|c| ≤ 1`, and let
-`z = φ'_∞(ζ) + c`, with `ζ = (s, t)` and `s ≥ 2`, be a point of the output end of
-`S = ℂ ∖ {0, 1}` read in the end chart `c + φ'_∞` recentred at `c`. Suppose that at `z` the
-structures are `J(z, ·) = J_∞(t)`, the perturbation `(K_s, K_t)` is the pair-of-pants perturbation
-of period-one Hamiltonians `H_q` translated by `c`, with `H_∞(t)` `C²`, and `u` solves the Floer
-equation. If `B` bounds the coefficient field on jets of the end datum `H'_∞(t) dt`, with the
-structures `J_∞(t)`, along `u` read in the recentred chart at `ζ`, then the coefficient field on
-the conformal jets of the cylindrical weight is at most `1 + B + (1 + B) B / π` at `z`. -/
+/-- *The coefficient field on conformal jets on a recentred output end.* Let $`|c| \le 1`, and let
+$`z = \varphi'_{\infty}(\zeta) + c`, with $`\zeta = (s, t)` and $`s \ge 2`, be a point of the output
+end of $`S = \mathbb{C} \setminus \{0, 1\}` read in the end chart $`c + \varphi'_{\infty}` recentred
+at {lean}`c`. Suppose that at $`z` the structures are $`J(z, \cdot) = J_{\infty}(t)`, the
+perturbation $`(K_s, K_t)` is the pair-of-pants perturbation of period-one Hamiltonians $`H_q`
+translated by {lean}`c`, with $`H_{\infty}(t)` $`C^2`, and {lean}`u` solves the Floer equation. If
+{lean}`B` bounds the coefficient field on jets of the end datum $`H'_{\infty}(t) dt`, with the
+structures $`J_{\infty}(t)`, along {lean}`u` read in the recentred chart at {lean}`ζ`, then the
+coefficient field on the conformal jets of the cylindrical weight is at most
+$`1 + B + (1 + B) B / \pi` at $`z`.
+-/
 theorem norm_floerConformalJetCoeff_positiveEndChart_inf_add_le (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ t, ContDiff ℝ 2 (H inf t))
     {c : ℝ} (hc : |c| ≤ 1) {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -147,13 +159,15 @@ theorem norm_floerConformalJetCoeff_positiveEndChart_inf_add_le (ω : Symplectic
       (inv_two_mul_norm_le_sqrt_cylindricalWeight_add hc (by linarith))).trans_eq
         (by rw [endCenter_inf, sub_zero]; field_simp)) (inv_nonneg.2 pi_pos.le)).trans_eq (by ring)
 
-/-- **The coefficient field on the recentred output end.** Let `|c| ≤ 1`, and far out on the output
-end, beyond the height `T` of the end chart `c + φ'_∞` recentred at `c`, let the data be
-cylindrical, `J(φ'_∞(s, t) + c) = J_∞(t)`, with the pair-of-pants perturbation of jointly `C²`
-period-one Hamiltonians `H_q` translated by `c`, and let `u` be `C¹` there and solve the Floer
-equation. If `B` bounds the coefficient field on jets of the end datum along `u` read in the
-recentred chart over the band `t ∈ [0, 1]` beyond `T`, then the coefficient field on conformal jets
-is at most `1 + B + (1 + B) B / π` beyond the height `T + 1` of the standard end chart `φ'_∞`. -/
+/-- *The coefficient field on the recentred output end.* Let $`|c| \le 1`, and far out on the output
+end, beyond the height {lean}`T` of the end chart $`c + \varphi'_{\infty}` recentred at {lean}`c`,
+let the data be cylindrical, $`J(\varphi'_{\infty}(s, t) + c) = J_{\infty}(t)`, with the
+pair-of-pants perturbation of jointly $`C^2` period-one Hamiltonians $`H_q` translated by {lean}`c`,
+and let {lean}`u` be $`C^1` there and solve the Floer equation. If {lean}`B` bounds the coefficient
+field on jets of the end datum along {lean}`u` read in the recentred chart over the band
+$`t \in [0, 1]` beyond {lean}`T`, then the coefficient field on conformal jets is at most
+$`1 + B + (1 + B) B / \pi` beyond the height $`T + 1` of the standard end chart
+$`\varphi'_{\infty}`. -/
 theorem norm_floerConformalJetCoeff_positiveEndChart_inf_le_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc : |c| ≤ 1)
@@ -191,20 +205,21 @@ theorem norm_floerConformalJetCoeff_positiveEndChart_inf_le_of_recentered
     (hK _ hR).1 (hK _ hR).2
     ((hu _ hz).differentiableAt one_ne_zero) (hF _ hR) (hB ζ' hζ'1.le (Ico_subset_Icc_self hζ'2))
 
-/-- **The coefficients of the linearized operator with a recentred output end are bounded on the
-jets of `W^{1,2}`.** Let `H_q` be jointly `C²` period-one Hamiltonians on the three ends of
-`S = ℂ ∖ {0, 1}`, let `|c| ≤ 1`, and let `(J, K_s, K_t)` be Floer data on `S`, with `J` `C¹` and
-`K_s`, `K_t` `C²` along `u`, which far out on each end, beyond a height `R₁`, are cylindrical: on
-the input ends `q = 0, 1` they are `C¹` families `J_q(t)` and the pair-of-pants perturbation of `H`
-in the positive end charts `φ'_q`, and on the output end they are a `C¹` family `J_∞(t)` and the
-pair-of-pants perturbation translated by `c`, in the recentred end chart `c + φ'_∞`. Let `u` be
-`C¹` on `S`, solve the Floer equation beyond `R₁` on each end, and have loops, read in these end
-charts, converging uniformly on `[0, 1]` to loops `x_q` continuous on `[0, 1]`, while the slice
-defects tend uniformly to zero. Then the coefficient field of the linearized Floer operator on the
-jets of the cylindrical weight is essentially bounded on `S`, so that
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u` from `W^{1,2}_0(S, V)` to
-`L²(S, V)`. The members of the input-exchange family `TauCeti.Floer.exchangePerturbation` are such
-data. -/
+/-- *The coefficients of the linearized operator with a recentred output end are bounded on the jets
+of $`W^{1,2}`.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, let $`|c| \le 1`, and let $`(J, K_s, K_t)` be Floer data on
+$`S`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along {lean}`u`, which far out on each end,
+beyond a height {lean}`R₁`, are cylindrical: on the input ends $`q = 0, 1` they are $`C^1` families
+$`J_q(t)` and the pair-of-pants perturbation of {lean}`H` in the positive end charts $`\varphi'_q`,
+and on the output end they are a $`C^1` family $`J_{\infty}(t)` and the pair-of-pants perturbation
+translated by {lean}`c`, in the recentred end chart $`c + \varphi'_{\infty}`. Let {lean}`u` be
+$`C^1` on $`S`, solve the Floer equation beyond {lean}`R₁` on each end, and have loops, read in
+these end charts, converging uniformly on $`[0, 1]` to loops $`x_q` continuous on $`[0, 1]`, while
+the slice defects tend uniformly to zero. Then the coefficient field of the linearized Floer
+operator on the jets of the cylindrical weight is essentially bounded on $`S`, so that
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u` from $`W^{1,2}_0(S, V)`
+to $`L^2(S, V)`. The members of the input-exchange family {name}`TauCeti.Floer.exchangePerturbation`
+are such data. -/
 theorem memLp_floerConformalJetCoeff_of_recentered (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc : |c| ≤ 1) {x : Puncture → ℝ → V}
@@ -294,15 +309,15 @@ theorem memLp_floerConformalJetCoeff_of_recentered (ω : SymplecticForm V)
   gcongr
   linarith [pi_pos]
 
-/-- **Peetre's estimate for data with a recentred output end.** Under the hypotheses of the
-semi-Fredholm estimate `exists_forall_le_mul_integral_floerLinearization_add_of_recentered`
-(Floer data `(J, K_s, K_t)` that are cylindrical far out on the ends and equal there to the
-pair-of-pants data on the input ends and to their translate by `c ∈ [0, 1]` on the output end, and
-a map `u` that solves the Floer equation there and whose ends converge to nondegenerate one-periodic
-orbits of the end Hamiltonians), there are a compact set `K ⊆ S` and `C` such that the jet
-`x ∈ W^{1,2}_0(S, V)` of every test section `ξ` satisfies `‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` for
-the realization `D_u = TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized
-Floer operator. -/
+/-- *Peetre's estimate for data with a recentred output end.* Under the hypotheses of the
+semi-Fredholm estimate {name}`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`
+(Floer data $`(J, K_s, K_t)` that are cylindrical far out on the ends and equal there to the
+pair-of-pants data on the input ends and to their translate by $`c \in [0, 1]` on the output end,
+and a map {lean}`u` that solves the Floer equation there and whose ends converge to nondegenerate
+one-periodic orbits of the end Hamiltonians), there are a compact set $`K \subseteq S` and $`C` such
+that the jet $`x \in W^{1,2}_0(S, V)` of every test section $`\xi` satisfies
+$`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` for the realization $`D_u` =
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer operator. -/
 theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -370,11 +385,11 @@ theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_rece
   exact ⟨_, isCompact_preimage_truncation _, preimage_truncation_subset_thricePuncturedSphereReal _,
     C', hC'⟩
 
-/-- **The linearized operator with a recentred output end has finite-dimensional kernel on
-`W^{1,2}`.** Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`, the realization
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator for the cylindrical metric has
-finite-dimensional kernel. -/
+/-- *The linearized operator with a recentred output end has finite-dimensional kernel on
+$`W^{1,2}`.* Under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`, the realization
+$`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator for the cylindrical metric
+has finite-dimensional kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -431,11 +446,11 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_of_recentered
       hux_inf hδ hδ_inf
   exact finiteDimensional_ker_of_estimate isWeight_cylindricalWeight hK hKS _ hest
 
-/-- **The linearized operator with a recentred output end has closed range on `W^{1,2}`.** Under
-the hypotheses of the semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`, the realization
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator for the cylindrical metric has
-closed range. -/
+/-- *The linearized operator with a recentred output end has closed range on $`W^{1,2}`.* Under the
+hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_add_of_recentered`, the realization
+$`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator for the cylindrical metric
+has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_of_recentered
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -493,13 +508,13 @@ theorem isClosed_range_floerConformalSobolevOperator_of_recentered
       hux_inf hδ hδ_inf
   exact isClosed_range_of_estimate isWeight_cylindricalWeight hK hKS _ hest
 
-/-- **Peetre's estimate along the input-exchange family.** Let `K_c` be the member `c ∈ [0, 1]` of
-the input-exchange family `TauCeti.Floer.exchangePerturbation H c`, under the hypotheses of its
-semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add`. Then there are a
-compact set `K ⊆ S` and `C` such that the jet `x ∈ W^{1,2}_0(S, V)` of every test section `ξ`
-satisfies `‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` for the realization of the linearized Floer operator
-of `(J, K_c)`. -/
+/-- *Peetre's estimate along the input-exchange family.* Let $`K_c` be the member $`c \in [0, 1]` of
+the input-exchange family {lean}`TauCeti.Floer.exchangePerturbation H c`, under the hypotheses of
+its semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add`. Then there are a
+compact set $`K \subseteq S` and $`C` such that the jet $`x \in W^{1,2}_0(S, V)` of every test
+section $`\xi` satisfies $`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` for the
+realization of the linearized Floer operator of $`(J, K_c)`. -/
 theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_exchangePerturbation_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -569,11 +584,11 @@ theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_exchangePer
     (fun q hq z hz hzR ↦ hF q hq z hz (hR₁.trans hzR)) (fun z hz ↦ hF_inf z (hR₁.trans hz)) hux
     hux_inf hδ hδ_inf
 
-/-- **The linearized operator along the input-exchange family has finite-dimensional kernel on
-`W^{1,2}`.** Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add` along the member
-`c ∈ [0, 1]` of the input-exchange family, the realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` of
-the linearized Floer operator of `(J, K_c)` for the cylindrical metric has finite-dimensional
+/-- *The linearized operator along the input-exchange family has finite-dimensional kernel on
+$`W^{1,2}`.* Under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add` along the member
+$`c \in [0, 1]` of the input-exchange family, the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)`
+of the linearized Floer operator of $`(J, K_c)` for the cylindrical metric has finite-dimensional
 kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_exchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -629,11 +644,11 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_exchangePerturbation
   exact finiteDimensional_ker_of_estimate isWeight_cylindricalWeight hK hKS _ hest
 
 omit [FiniteDimensional ℝ V] in
-/-- **The end structures of a structure compatible on `S` are compatible.** Let `J` be compatible
-with `ω` on `S`, equal beyond the height `R₁` of each input end `q` to the structures `J_e,q(t)`,
-and beyond the height `R₁` of the output end recentred at `c`, `|c| ≤ 1`, to `J_e,∞(t)`. Then
-every end structure `J_e,q(t)` is compatible with `ω` at every point, being a value of `J` on
-`S`. -/
+/-- *The end structures of a structure compatible on $`S` are compatible.* Let {lean}`J` be
+compatible with {lean}`ω` on $`S`, equal beyond the height {lean}`R₁` of each input end {lean}`q` to
+the structures $`J_e,q(t)`, and beyond the height {lean}`R₁` of the output end recentred at
+{lean}`c`, $`|c| \le 1`, to $`J_e,\infty(t)`. Then every end structure $`J_e,q(t)` is compatible
+with {lean}`ω` at every point, being a value of {lean}`J` on $`S`. -/
 theorem compatible_of_eq_on_recentered_ends (ω : SymplecticForm V) {c : ℝ} (hc : |c| ≤ 1)
     {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Je : Puncture → ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
@@ -649,11 +664,11 @@ theorem compatible_of_eq_on_recentered_ends (ω : SymplecticForm V) {c : ℝ} (h
       (z := (max R₁ 1, t)) (zero_lt_one.trans_le (le_max_right R₁ 1))) y
     rwa [hJeq q hq (max R₁ 1, t) (le_max_left _ _)] at h
 
-/-- **The linearized operator along the input-exchange family has closed range on `W^{1,2}`.**
-Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add` along the member
-`c ∈ [0, 1]` of the input-exchange family, the realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` of
-the linearized Floer operator of `(J, K_c)` for the cylindrical metric has closed range. -/
+/-- *The linearized operator along the input-exchange family has closed range on $`W^{1,2}`.* Under
+the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_exchangePerturbation_add` along the member
+$`c \in [0, 1]` of the input-exchange family, the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)`
+of the linearized Floer operator of $`(J, K_c)` for the cylindrical metric has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_exchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

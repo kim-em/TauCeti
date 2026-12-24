@@ -7,45 +7,49 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Bubble
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long-neck end of the capping families in a closed weakly exact manifold
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` along a neck of length `L` gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder. As
-`L → ∞` the capped cylinder breaks into the pair of pants and the inserted plane.
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` along a neck of length $`L` gives the datum $`K_L`, the value
+of {name}`TauCeti.Floer.plumbedPerturbation` at {name}`Pi.single` $`\infty` $`H_q`, $`H`, $`q` and
+$`L` on the capped cylinder. As $`L \to \infty` the capped cylinder breaks into the pair of pants
+and the inserted plane.
 
-In a closed manifold, smooth solutions of bounded Floer energy for neck lengths `Lₖ → ∞` have a
-subsequence converging in `C¹` off finite sets `Z` and `Z'` of bubbling points, on a window of a
-truncation of the pair of pants and, read through the plumbing charts `ψ_{Lₖ}`, on a window of the
-inserted plane, and every bubbling point carries a bubble: a plane holomorphic for the frozen
-structure there, whose area lies between a positive quantum and the mass lost there (in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`). When the
-two-form is weakly exact (`TauCeti.IsWeaklyExact`), as the symplectic form of a closed
-symplectically aspherical manifold is, such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so `Z` and `Z'`
-are empty. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+In a closed manifold, smooth solutions of bounded Floer energy for neck lengths $`L_k \to \infty`
+have a subsequence converging in $`C^1` off finite sets $`Z` and $`Z'` of bubbling points, on a
+window of a truncation of the pair of pants and, read through the plumbing charts $`\psi_{L_k}`, on
+a window of the inserted plane, and every bubbling point carries a bubble: a plane holomorphic for
+the frozen structure there, whose area lies between a positive quantum and the mass lost there (in
+the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`).
+When the two-form is weakly exact ({name}`TauCeti.IsWeaklyExact`), as the symplectic form of a
+closed symplectically aspherical manifold is, such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so $`Z`
+and $`Z'` are empty. This file draws the consequence, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling at the long-neck end**
-  (`exists_tendstoLocallyUniformlyOn_comp_subseq_capping_longNeck_of_isWeaklyExact`). Along one
-  subsequence, the solutions converge in `C¹` on the whole window of the pair of pants to a Floer
-  solution `v` of the pair-of-pants datum, and the solutions read through the plumbing charts
-  converge in `C¹` on the whole window of the plane to a Floer solution `v'` of the negative plane
-  datum; each limit has integrable energy density over its window and energy at most the energy
-  bound.
+* *Compactness without bubbling at the long-neck end*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_capping_longNeck_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_capping_longNeck_of_isWeaklyExact`).
+  Along one subsequence, the solutions converge in $`C^1` on the whole window of the pair of pants
+  to a Floer solution $`v` of the pair-of-pants datum, and the solutions read through the plumbing
+  charts converge in $`C^1` on the whole window of the plane to a Floer solution $`v'` of the
+  negative plane datum; each limit has integrable energy density over its window and energy at most
+  the energy bound.
 
 The Floer cylinders that break off along the neck are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
 -/
 
@@ -66,23 +70,25 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {q : Puncture} {Hb : Puncture → ℝ → M → ℝ}
   {e : M → F}
 
-/-- **Compactness without bubbling at the long-neck end of a capping family in a closed weakly
-exact manifold.** Let `ω` be a nondegenerate weakly exact two-form on a closed manifold `M`, under
-the hypotheses of the compactness theorem with bubbles at this end,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`: a compact window
-`D` of the truncation `S_R` of the pair of pants and a compact window `D'` of the inserted plane,
-on which the structures `J` and `J'` are uniformly tame, the Hamiltonian vector fields bounded, and
-every frozen structure a smooth almost complex structure. Let `uₖ` be smooth maps on the capped
-cylinder solving the Floer equation of the capping datum `K_{Lₖ}` for structures `Jₖ`, with Floer
-energy at most `E₀` and neck lengths `Lₖ > 4`, `Lₖ ≥ R + 2` and `Lₖ ≥ 2ρ`, and let `Ω ⊆ D` and
-`Ω' ⊆ D'` be open, with `Jₖ = J` on `Ω` and `Jₖ ∘ ψ_{Lₖ} = J'` on `Ω'`. Then no bubbling occurs:
-there are a subsequence `φ` and maps `v`, `v'` such that, along `φ`,
+/-- *Compactness without bubbling at the long-neck end of a capping family in a closed weakly exact
+manifold.* Let {lean}`ω` be a nondegenerate weakly exact two-form on a closed manifold {lean}`M`,
+under the hypotheses of the compactness theorem with bubbles at this end,
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_capping_longNeck`: a compact
+window {lean}`D` of the truncation $`S_R` of the pair of pants and a compact window {lean}`D'` of
+the inserted plane, on which the structures {lean}`J` and {lean}`J'` are uniformly tame, the
+Hamiltonian vector fields bounded, and every frozen structure a smooth almost complex structure. Let
+$`u_k` be smooth maps on the capped cylinder solving the Floer equation of the capping datum
+$`K_{L_k}` for structures $`J_k`, with Floer energy at most {lean}`E₀` and neck lengths $`L_k > 4`,
+$`L_k \ge R + 2` and $`L_k \ge 2\rho`, and let $`\Omega \subseteq D` and $`\Omega' \subseteq D'` be
+open, with $`J_k = J` on {lean}`Ω` and $`J_k \circ \psi_{L_k} = J'` on {lean}`Ω'`. Then no bubbling
+occurs: there are a subsequence $`\varphi` and maps $`v`, $`v'` such that, along $`\varphi`,
 
-* `v` is `C¹` on `Ω`, the solutions converge to `v` on `Ω` locally uniformly after applying `e`,
-  pointwise, and in `C¹` in every chart of `M`, and `v` solves the Floer equation of the
-  pair-of-pants datum for `J` on `Ω`, with integrable energy density and energy at most `E₀`;
-* the same holds on `Ω'` for the maps `uₖ ∘ ψ_{Lₖ}`, the limit `v'`, the negative plane datum of
-  `H_q` and the structures `J'`. -/
+* $`v` is $`C^1` on {lean}`Ω`, the solutions converge to $`v` on {lean}`Ω` locally uniformly after
+  applying {lean}`e`, pointwise, and in $`C^1` in every chart of {lean}`M`, and $`v` solves the
+  Floer equation of the pair-of-pants datum for {lean}`J` on {lean}`Ω`, with integrable energy
+  density and energy at most {lean}`E₀`;
+* the same holds on {lean}`Ω'` for the maps $`u_k \circ \psi_{L_k}`, the limit $`v'`, the negative
+  plane datum of $`H_q` and the structures {lean}`J'`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_capping_longNeck_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)

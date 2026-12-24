@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Index
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Cylinder
 
+set_option doc.verso true
+
 /-!
 # Gluing a cylinder operator into the input end of an operator on the capped surface
 
@@ -31,11 +33,11 @@ cylinder from `W^{1,2}(ℝ × S¹, V)` to `L²` through an essentially bounded c
 chart of the capped surface (`TauCeti.ConformalBandChart.transferCoeff` for
 `TauCeti.Floer.cappedBandChart`), the coefficient field of `D` converges to `G(t)` as the height
 `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`. A first-order operator
-`D'` on the capped surface is *glued along the neck `R`* when its coefficient field is close to
+`D'` on the capped surface is _glued along the neck `R`_ when its coefficient field is close to
 `M` below the height `R` of the end at `1` and, read along `φ'_1`, to the translated cylinder
 field `N(s - 2R, t)` beyond it.
 
-* **The far-end transfer.** Sections of the cylinder are moved to the capped surface by the
+* *The far-end transfer.* Sections of the cylinder are moved to the capped surface by the
   transfer along `φ'_1` with the end cutoff of the end at `1` at the height `1`
   (`TauCeti.Floer.endCutoff`), which vanishes below the height `0` and is `1` beyond the height
   `2` (`TauCeti.Floer.cappedFarEndTransfer`). Its jet coefficient is bounded, uniformly in the
@@ -44,17 +46,17 @@ field `N(s - 2R, t)` beyond it.
   for the end cutoffs `β` (`TauCeti.Floer.exists_endCutoff_bound`). Beyond the height `2` it is
   the jet coefficient of the transfer with the cutoff `1`
   (`TauCeti.Floer.transferCoeff_cappedBandChart_endCutoff_of_add_one_le`).
-* **Right inverses.** If the pieces, or their stabilized operators, have bounded right inverses,
+* *Right inverses.* If the pieces, or their stabilized operators, have bounded right inverses,
   then so do the glued operators, with a bound independent of `R`
   (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`,
   `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`).
-* **The kernel.** If `D` and `D_N` have bounded right inverses and finite-dimensional kernels, then
+* *The kernel.* If `D` and `D_N` have bounded right inverses and finite-dimensional kernels, then
   for every long neck and every right inverse `Q` of a glued operator `D'` of bounded norm, the
   pregluing of the kernels of `D` and `D_N` followed by the projection `p ↦ p - Q (D' p)` is a
   bijection `ker D × ker D_N ≃ ker D'`
   (`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`, in the
   namespace `TauCeti.Floer`).
-* **The index.** If `D` and `D_N` are Fredholm, every operator glued along a long neck is Fredholm
+* *The index.* If `D` and `D_N` are Fredholm, every operator glued along a long neck is Fredholm
   with `ind D' = ind D + ind D_N`
   (`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq`). Here
   the chart leaves every compact subset of the capped surface as `s → +∞`
@@ -78,17 +80,17 @@ PSS plane (`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOpera
   right inverses bounded independently of the neck length.
 * `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`: the same
   without stabilizers, for pieces with right inverses.
-* `TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`
-  : the kernel of an operator glued from onto pieces along a long neck is glued from their kernels.
+* `TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`:
+  the kernel of an operator glued from onto pieces along a long neck is glued from their kernels.
 * `TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq`: an operator
   glued from Fredholm pieces along a long neck is Fredholm, of index `ind D + ind D_N`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator) and Chapter 10 (uniformly bounded right inverses of glued
   Cauchy–Riemann operators).
 -/
@@ -113,25 +115,30 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
   [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
 
-/-- **Gluing a stabilized cylinder operator into the input end of a stabilized operator on the
-capped surface.** Let `D` be a first-order operator on the capped surface `ℂ ∖ {1}`, realized from
-`W^{1,2}_0(ℂ ∖ {1}, V)` to `L²(ℂ ∖ {1}, W)` through an essentially bounded coefficient field `M` on
-the conformal jets of the cylindrical weight `ρ` of the capped surface, and let `D_N` be a
-first-order operator on the cylinder `ℝ × S¹` with an essentially bounded coefficient field `N`.
-Suppose that their ends match at the end at `1`: read along the positive end chart `φ'_1` with the
-jet coefficient of the transfer, the coefficient field of `D` converges to `G(t)` as `s → +∞`, and
-`N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`. Let `ι₁ : S₁ → L²(ℂ ∖ {1})` and
-`ι₂ : S₂ → L²` be bounded linear maps, the sections `ι₂ σ₂` vanishing for `s < -T`, and suppose
-that the stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ` and `(ξ, σ) ↦ D_N ξ + ι₂ σ` have bounded linear
-right inverses `Q₁` and `Q₂`.
+/-- *Gluing a stabilized cylinder operator into the input end of a stabilized operator on the capped
+surface.* Let $`D` be a first-order operator on the capped surface $`\mathbb{C} \setminus \{1\}`,
+realized from $`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to $`L^2(\mathbb{C} \setminus \{1\}, W)`
+through an essentially bounded coefficient field {lean}`M` on the conformal jets of the cylindrical
+weight $`\rho` of the capped surface, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`. Suppose that their
+ends match at the end at $`1`: read along the positive end chart $`\varphi'_1` with the jet
+coefficient of the transfer, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`,
+and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let
+$`\iota_1 : S_1 \to L^2(\mathbb{C} \setminus \{1\})` and $`\iota_2 : S_2 \to L^2` be bounded linear
+maps, the sections $`\iota_2 \sigma_2` vanishing for $`s < -T`, and suppose that the stabilized
+operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀` and every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height `s` of the end at `1` is below `R`, and, read along `φ'_1`, is
-within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the stabilized
-operator `(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with the glued stabilizer
-`j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)` (`TauCeti.ConformalBandChart.endGluedStabilizer`) has
-a bounded linear right inverse of norm at most `C`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0` and every first-order operator $`D'` on the capped surface whose coefficient field
+$`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` of the end at
+$`1` is below $`R`, and, read along $`\varphi'_1`, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued stabilizer
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`) has a bounded linear right inverse of norm
+at most $`C`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
     {N : ℝ × ℝ → V × V × V →L[ℝ] W} (hN : MemLp N ∞ stripMeasure)
@@ -174,24 +181,25 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing
       (hτ 1 le_rfl) (fun _ hζ ↦ transferCoeff_cappedBandChart_endCutoff_of_add_one_le hζ) hM hN
       (by simpa only [cappedBandChart_chart] using hMG) hNG hι₂ hQ₁ hQ₂ B
 
-/-- **Gluing a cylinder operator into the input end of an operator on the capped surface.** Let `D`
-be a first-order operator on the capped surface `ℂ ∖ {1}`, realized from `W^{1,2}_0(ℂ ∖ {1}, V)` to
-`L²(ℂ ∖ {1}, W)` through an essentially bounded coefficient field `M` on the conformal jets of the
-cylindrical weight of the capped surface, and let `D_N` be a first-order operator on the cylinder
-`ℝ × S¹` with an essentially bounded coefficient field `N`. Suppose that their ends match at the
-end at `1`: read along the positive end chart `φ'_1` with the jet coefficient of the transfer, the
-coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` have bounded linear right inverses `Q₁` and
-`Q₂`.
+/-- *Gluing a cylinder operator into the input end of an operator on the capped surface.* Let $`D`
+be a first-order operator on the capped surface $`\mathbb{C} \setminus \{1\}`, realized from
+$`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to $`L^2(\mathbb{C} \setminus \{1\}, W)` through an
+essentially bounded coefficient field {lean}`M` on the conformal jets of the cylindrical weight of
+the capped surface, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`. Suppose that their
+ends match at the end at $`1`: read along the positive end chart $`\varphi'_1` with the jet
+coefficient of the transfer, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`,
+and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and
+$`D_N` have bounded linear right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height `s` of the end at `1` is below `R`, and, read along `φ'_1`, is
-within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded linear
-right inverse of norm at most `C`. So the operators obtained by gluing the cylinder into the input
-end of the capped surface along a neck of length `2R` have right inverses bounded independently of
-`R`. This is the case of zero stabilizers in
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on the capped surface whose coefficient field $`M'`
+is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` of the end at $`1`
+is below $`R`, and, read along $`\varphi'_1`, is within $`\delta` of the translate $`N(s - 2R, t)`
+where $`s \ge R`, almost everywhere, has a bounded linear right inverse of norm at most $`C`. So the
+operators obtained by gluing the cylinder into the input end of the capped surface along a neck of
+length $`2R` have right inverses bounded independently of $`R`. This is the case of zero stabilizers
+in {name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_cappedEndGluing`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
     {N : ℝ × ℝ → V × V × V →L[ℝ] W} (hN : MemLp N ∞ stripMeasure)
@@ -230,16 +238,18 @@ theorem exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing
       (hτ 1 le_rfl) (fun _ hζ ↦ transferCoeff_cappedBandChart_endCutoff_of_add_one_le hζ) hM hN
       (by simpa only [cappedBandChart_chart] using hMG) hNG hQ₁ hQ₂ B
 
-/-- **The gluing isomorphism of the kernels at the input end of the capped surface.** Let `D` and
-`D_N` be as in `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`,
-onto with right inverses `Q₁` and `Q₂` and with finite-dimensional kernels, as for regular pieces.
-Then for every bound `B` and every bound `C` there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀`, every operator `D'` glued along the neck `R` as there, with coefficient field bounded by
-`B`, and every right inverse `Q` of `D'` with `‖Q‖ ≤ C`, the map sending
-`(ξ₁, ξ₂) ∈ ker D × ker D_N` to `p - Q (D' p)`, for the pregluing
-`p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` (`TauCeti.ConformalBandChart.endPreglue` along the far-end
-transfer `TauCeti.Floer.cappedFarEndTransfer`, with the zero stabilizers on `Unit`), is a bijection
-onto `ker D'`. -/
+/-- *The gluing isomorphism of the kernels at the input end of the capped surface.* Let $`D` and
+$`D_N` be as in
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedEndGluing`, onto with
+right inverses {lean}`Q₁` and {lean}`Q₂` and with finite-dimensional kernels, as for regular pieces.
+Then for every bound {lean}`B` and every bound {lean}`C` there are $`\delta > 0` and $`R_0` such
+that for every $`R \ge R_0`, every operator $`D'` glued along the neck $`R` as there, with
+coefficient field bounded by {lean}`B`, and every right inverse $`Q` of $`D'` with $`\|Q\| \le C`,
+the map sending $`(\xi_1, \xi_2) \in \ker D \times \ker D_N` to $`p - Q(D'(p))`, for the pregluing
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+({name}`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
+{name}`TauCeti.Floer.cappedFarEndTransfer`, with the zero stabilizers on {name}`Unit`), is a
+bijection onto $`\ker D'`. -/
 theorem exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
     {N : ℝ × ℝ → V × V × V →L[ℝ] W} (hN : MemLp N ∞ stripMeasure)
@@ -294,20 +304,23 @@ theorem exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappe
       (fun ζ _ ↦ one_le_cappedBandChart_scale_mul_sqrt ζ) hM hN
       (by simpa only [cappedBandChart_chart] using hMG) hNG hQ₁ hQ₂ B C
 
-/-- **Index additivity for a cylinder glued into the input end of the capped surface.** Let `D` be
-a first-order operator on the capped surface `ℂ ∖ {1}`, from `W^{1,2}_0(ℂ ∖ {1}, V)` to
-`L²(ℂ ∖ {1}, W)`, with an essentially bounded coefficient field `M` on the conformal jets of the
-cylindrical weight of the capped surface, and `D_N` a first-order operator on the cylinder
-`ℝ × S¹`, from `W^{1,2}` to `L²`, with an essentially bounded coefficient field `N`, whose ends
-match at the end at `1`: read along the positive end chart `φ'_1` with the jet coefficient of the
-transfer, the coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to
-`G(t)` as `s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` are Fredholm.
+/-- *Index additivity for a cylinder glued into the input end of the capped surface.* Let $`D` be a
+first-order operator on the capped surface $`\mathbb{C} \setminus \{1\}`, from
+$`W^{1,2}_0(\mathbb{C} \setminus \{1\}, V)` to $`L^2(\mathbb{C} \setminus \{1\}, W)`, with an
+essentially bounded coefficient field {lean}`M` on the conformal jets of the cylindrical weight of
+the capped surface, and $`D_N` a first-order operator on the cylinder $`\mathbb{R} \times S^1`, from
+$`W^{1,2}` to $`L^2`, with an essentially bounded coefficient field {lean}`N`, whose ends match at
+the end at $`1`: read along the positive end chart $`\varphi'_1` with the jet coefficient of the
+transfer, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)`
+converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` are
+Fredholm.
 
-Then for every bound `B` there are `δ > 0` and `R₀` such that for every `R ≥ R₀` and every
-first-order operator `D'` on the capped surface whose coefficient field `M'` is bounded by `B`, is
-within `δ` of `M` where the height of the end at `1` is below `R`, and, read along `φ'_1`, is
-within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, `D'` is Fredholm and
-`ind D' = ind D + ind D_N`. -/
+Then for every bound {lean}`B` there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0`
+and every first-order operator $`D'` on the capped surface whose coefficient field $`M'` is bounded
+by {lean}`B`, is within $`\delta` of {lean}`M` where the height of the end at $`1` is below $`R`,
+and, read along $`\varphi'_1`, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, $`D'` is Fredholm and
+$`\operatorname{ind}(D') = \operatorname{ind}(D) + \operatorname{ind}(D_N)`. -/
 theorem exists_forall_ge_isFredholm_and_index_jetOperator_cappedEndGluing_eq [CompleteSpace V]
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict cappedDomain))
     {N : ℝ × ℝ → V × V × V →L[ℝ] W} (hN : MemLp N ∞ stripMeasure)

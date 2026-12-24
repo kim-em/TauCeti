@@ -10,75 +10,80 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Order.Interval.Set.Prod
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness along the ends of pairs of pants
 
-Let `K` be a Hamiltonian perturbation on the pair of pants `S = ℂ ∖ {0, 1}` with values in a
-symplectic vector space `(V, ω)`, equal to `H_q(t) dt` beyond a height `T₀` on each end `q`,
-for period-one Hamiltonians `H_q`, such as the pair-of-pants perturbation
-`TauCeti.Floer.pairOfPantsPerturbation` with `T₀ = 2`. Let `J(z, x)` be a family of almost
-complex structures on `S × V` which is cylindrical on the end `q` beyond `T₀`:
-`J(φ_q(±s, t), x) = J_q(t, x)` for `s ≥ T₀`, for a `C²` family `J_q` of `ω`-tame structures. The
-compactness theorem for pairs of pants, in the namespace `TauCeti.SymplecticForm`,
-(`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation`)
-applies on a fixed compact window of `S`. Breaking along the end `q` concerns windows that move
-off to the puncture instead: a sequence of solutions `uₖ` is read along the end at heights `Rₖ`,
+Let $`K` be a Hamiltonian perturbation on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`
+with values in a symplectic vector space $`(V, \omega)`, equal to $`H_q(t) dt` beyond a height
+$`T_0` on each end $`q`, for period-one Hamiltonians $`H_q`, such as the pair-of-pants perturbation
+{name}`TauCeti.Floer.pairOfPantsPerturbation` with $`T_0 = 2`. Let $`J(z, x)` be a family of almost
+complex structures on $`S \times V` which is cylindrical on the end $`q` beyond $`T_0`:
+$`J(\varphi_q(\pm s, t), x) = J_q(t, x)` for $`s \ge T_0`, for a $`C^2` family $`J_q` of
+$`\omega`-tame structures. The compactness theorem for pairs of pants, in the namespace
+{name}`TauCeti.SymplecticForm`,
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold")}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_pairOfPantsPerturbation`)
+applies on a fixed compact window of $`S`. Breaking along the end $`q` concerns windows that move
+off to the puncture instead: a sequence of solutions $`u_k` is read along the end at heights $`R_k`,
 through the translated ends
 
-`vₖ(s, t) = uₖ(φ'_q(s + Rₖ, t))`,
+$`v_k(s, t) = u_k(\varphi'_q(s + R_k, t))`,
 
-where `φ'_q` is the positive end chart `TauCeti.Floer.positiveEndChart`, in which `s → ∞` along
-every end. When `Rₖ → ∞` the limits of the `vₖ` are the Floer cylinders that break off at the
-end `q`.
+where $`\varphi'_q` is the positive end chart {name}`TauCeti.Floer.positiveEndChart`, in which
+$`s \to \infty` along every end. When $`R_k \to \infty` the limits of the $`v_k` are the Floer
+cylinders that break off at the end $`q`.
 
-This file proves that the `vₖ` converge off finitely many bubbling points, uniformly in the
+This file proves that the $`v_k` converge off finitely many bubbling points, uniformly in the
 heights, from two facts about the translated ends proved in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit`.
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit`.
 
-* **One equation for all heights.** Beyond `T₀` the end `q` is a half-cylinder whose Floer datum
-  is the cylindrical datum `H'_q(t) dt`, `J'_q(t, x)` of the positive end, with
-  `H'_q(t, x) = ±H_q(±t, x)` (`TauCeti.Floer.positiveEndHamiltonian`) and
-  `J'_q(t, x) = J_q(±t, x)`. It does not depend on `s`, so every translated end `vₖ` solves the
-  same Floer equation, whatever the height
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add`).
-* **Energy.** The energy of a translated end over a window of angular width one is the energy of
-  `uₖ` over the image of the translated window in `S`, so it is at most the energy of `uₖ`
-  (`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le`).
-* **Compactness.** The compactness theorem for Floer solutions of bounded energy
-  (`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`)
-  therefore applies to the `vₖ` on a fixed window, with a threshold `δ` that does not depend on
-  the heights. The main result, in the namespace `TauCeti.SymplecticForm`,
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_positiveEndChart`) fixes
-  a compact window `D ⊆ (max T₀ 0, ∞) × (t₀, t₀ + 1)` of the positive end chart and a compact set
-  `B ⊆ V`, and gives `δ > 0` such that for every open `Ω ⊆ D`, all heights `Rₖ ≥ 0` and every
-  sequence of solutions with energy at most `E` and `vₖ(Ω) ⊆ B`, a subsequence of the `vₖ`
-  converges locally uniformly on `Ω` off a finite set `Z` with `#Z * δ ≤ E`.
+* *One equation for all heights.* Beyond $`T_0` the end $`q` is a half-cylinder whose Floer datum is
+  the cylindrical datum $`H'_q(t) dt`, $`J'_q(t, x)` of the positive end, with
+  $`H'_q(t, x) = \pm H_q(\pm t, x)` ({name}`TauCeti.Floer.positiveEndHamiltonian`) and
+  $`J'_q(t, x) = J_q(\pm t, x)`. It does not depend on $`s`, so every translated end $`v_k` solves
+  the same Floer equation, whatever the height
+  ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add`).
+* *Energy.* The energy of a translated end over a window of angular width one is the energy of
+  $`u_k` over the image of the translated window in $`S`, so it is at most the energy of $`u_k`
+  ({name}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_add_le`).
+* *Compactness.* The compactness theorem for Floer solutions of bounded energy
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`)
+  therefore applies to the $`v_k` on a fixed window, with a threshold $`\delta` that does not depend
+  on the heights. The main result, in the namespace {name}`TauCeti.SymplecticForm`,
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_positiveEndChart`)
+  fixes a compact window $`D \subseteq (\max T_0 0, \infty) \times (t_0, t_0 + 1)` of the positive
+  end chart and a compact set $`B \subseteq V`, and gives $`\delta > 0` such that for every open
+  $`\Omega \subseteq D`, all heights $`R_k \ge 0` and every sequence of solutions with energy at
+  most $`E` and $`v_k(\Omega) \subseteq B`, a subsequence of the $`v_k` converges locally uniformly
+  on $`\Omega` off a finite set $`Z` with $`\#Z \cdot \delta \le E`.
 
-* **The limit solves the cylindrical Floer equation.** For smooth solutions the convergence holds
-  in `C¹`
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_positiveEndChart`):
-  the derivatives of the `v_{φ n}` converge to that of `v` locally uniformly on `Ω \ Z`, `v` is a
-  `C¹` solution there of the Floer equation of the positive end, for the cylindrical datum
-  `H'_q(t) dt` and the structures `J'_q(t, x)`, and its energy over `Ω \ Z` is at most `E`. This is
-  the `C¹` compactness theorem for fixed data
-  (`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`)
+* *The limit solves the cylindrical Floer equation.* For smooth solutions the convergence holds in
+  $`C^1`
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_positiveEndChart`):
+  the derivatives of the $`v_{\varphi n}` converge to that of $`v` locally uniformly on
+  $`\Omega \setminus Z`, $`v` is a $`C^1` solution there of the Floer equation of the positive end,
+  for the cylindrical datum $`H'_q(t) dt` and the structures $`J'_q(t, x)`, and its energy over
+  $`\Omega \setminus Z` is at most $`E`. This is the $`C^1` compactness theorem for fixed data
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`)
   applied to the translated ends.
 
-For the pair-of-pants perturbation with `|H_q| ≤ B_q`, the energy bound
-`E = a(0) + a(1) - a(∞) + B_0 + B_1 + B_∞` in terms of the limiting end actions is
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_le`. The window has
-angular width less than one so that the positive end chart is injective on it; two such windows
-cover any compact part of the half-cylinder. The bubbles at the points of `Z`, and the assembly of
+For the pair-of-pants perturbation with $`|H_q| \le B_q`, the energy bound
+$`E = a(0) + a(1) - a(\infty) + B_0 + B_1 + B_{\infty}` in terms of the limiting end actions is
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_le`. The window
+has angular width less than one so that the positive end chart is injective on it; two such windows
+cover any compact part of the half-cylinder. The bubbles at the points of $`Z`, and the assembly of
 the levels into a broken configuration, are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -93,8 +98,8 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- The structures `J_q(±t, x)` of the positive end are `C²` in `((s, t), x)` when `J_q` is `C²`
-in `(t, x)`. -/
+/-- The structures $`J_q(\pm t, x)` of the positive end are $`C^2` in $`((s, t), x)` when $`J_q` is
+$`C^2` in $`(t, x)`. -/
 private theorem contDiff_toContinuousLinearMap_endSign_mul_snd
     {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 2 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -104,8 +109,9 @@ private theorem contDiff_toContinuousLinearMap_endSign_mul_snd
   hJq.comp ((contDiff_const.mul (contDiff_snd.comp contDiff_fst)).prodMk contDiff_snd)
 
 omit [FiniteDimensional ℝ V] in
-/-- A translated end `v(z) = u(φ'_q(z + (R, 0)))`, on a window `Ω` whose translate lies in a band
-`(max T₀ 0, ∞) × (t₀, t₀ + 1)` of the positive end, is `Cⁿ` on `Ω` when `u` is `Cⁿ` on `S`. -/
+/-- A translated end $`v(z) = u(\varphi'_q(z + (R, 0)))`, on a window {lean}`Ω` whose translate lies
+in a band $`(\max T_0 0, \infty) \times (t_0, t_0 + 1)` of the positive end, is $`C^n` on {lean}`Ω`
+when {lean}`u` is $`C^n` on $`S`. -/
 private theorem contDiffOn_comp_positiveEndChart_add {n : WithTop ℕ∞} {q : Puncture}
     {Ω : Set (ℝ × ℝ)} {u : ℝ × ℝ → V} {R T₀ t₀ : ℝ}
     (hΩT : ∀ z ∈ Ω, z + (R, 0) ∈ Ioi (max T₀ 0) ×ˢ Ioo t₀ (t₀ + 1))
@@ -115,10 +121,10 @@ private theorem contDiffOn_comp_positiveEndChart_add {n : WithTop ℕ∞} {q : P
     fun z hz ↦ positiveEndChart_mem_thricePuncturedSphereReal
       ((le_max_right _ _).trans_lt (hΩT z hz).1)
 
-/-- A translated end `v(z) = u(φ'_q(z + (R, 0)))` of a Floer solution on `S`, on an open window `Ω`
-whose translate lies in a band `(max T₀ 0, ∞) × (t₀, t₀ + 1)` of the positive end, solves the
-cylindrical Floer equation of the positive end on `Ω`, with integrable energy density and energy
-over `Ω` at most the energy `E` of `u`. -/
+/-- A translated end $`v(z) = u(\varphi'_q(z + (R, 0)))` of a Floer solution on $`S`, on an open
+window {lean}`Ω` whose translate lies in a band $`(\max T_0 0, \infty) \times (t_0, t_0 + 1)` of the
+positive end, solves the cylindrical Floer equation of the positive end on {lean}`Ω`, with
+integrable energy density and energy over {lean}`Ω` at most the energy {lean}`E` of {lean}`u`. -/
 private theorem isComplexLinearMap_and_integral_le_comp_positiveEndChart_add
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -163,19 +169,22 @@ private theorem isComplexLinearMap_and_integral_le_comp_positiveEndChart_add
       contDiffOn_const (hKt.of_le (by norm_num)).contDiffOn).aestronglyMeasurable
         hΩ.measurableSet) hf0 subset_rfl hE0 hlin⟩
 
-/-- **The translated ends of Floer solutions on `S` converge off finitely many bubbling points.**
-Let `K` be equal to `H_r(t) dt` beyond `T₀` on each end `r`, for period-one Hamiltonians
-`H_r` which are differentiable on `V`, and `C³` on the end `q`. Let `J(z, x)` be structures on
-`S × V`, `S = ℂ ∖ {0, 1}` read in real coordinates, which on the end `q` beyond `T₀` are
-`J(φ_q(±s, t), x) = J_q(t, x)` for a `C²` family `J_q` of `ω`-tame structures. Fix compact sets
-`D ⊆ (max T₀ 0, ∞) × (t₀, t₀ + 1)` and `B ⊆ V`. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` solutions of `(du - X_K)^{0,1} = 0` on `S`
-for `J(z, u)` with energy at most `E ≥ 0`, let `Rₖ ≥ 0` be heights, and let the translated ends
-`vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` map an open `Ω ⊆ D` into `B`. Then there are a subsequence `φ`,
-a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous `v : Ω \ Z → B` such that along `φ`
-every disc about a point of `Z` eventually carries energy at least `δ` for the cylindrical datum
-`H'_q dt`, the differentials of the `vₖ` are uniformly bounded on every compact subset of
-`Ω \ Z`, and `v_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *The translated ends of Floer solutions on $`S` converge off finitely many bubbling points.* Let
+{lean}`K` be equal to $`H_r(t) dt` beyond {lean}`T₀` on each end $`r`, for period-one Hamiltonians
+$`H_r` which are differentiable on {lean}`V`, and $`C^3` on the end {lean}`q`. Let $`J(z, x)` be
+structures on $`S \times V`, $`S = \mathbb{C} \setminus \{0, 1\}` read in real coordinates, which on
+the end {lean}`q` beyond {lean}`T₀` are $`J(\varphi_q(\pm s, t), x) = J_q(t, x)` for a $`C^2` family
+$`J_q` of {lean}`ω`-tame structures. Fix compact sets
+$`D \subseteq (\max T_0 0, \infty) \times (t_0, t_0 + 1)` and $`B \subseteq V`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of $`(du - X_K)^{0,1} = 0`
+on $`S` for $`J(z, u)` with energy at most $`E \ge 0`, let $`R_k \ge 0` be heights, and let the
+translated ends $`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` map an open $`\Omega \subseteq D` into
+{lean}`B`. Then there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E`, and a continuous $`v : \Omega \setminus Z \to B` such that along
+$`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta` for the
+cylindrical datum $`H'_q dt`, the differentials of the $`v_k` are uniformly bounded on every compact
+subset of $`\Omega \setminus Z`, and $`v_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_positiveEndChart
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -228,17 +237,19 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_posit
     hHq hJqt hJ hΩ (hΩT k) (hu k) (hfl k) hE0 (hE k)
   exact hconv hΩ hΩD hvC (fun k ↦ (h k).1) huK (fun k ↦ (h k).2.1) fun k ↦ (h k).2.2
 
-/-- **The translated ends of smooth Floer solutions on `S` converge in `C¹` off finitely many
-bubbling points to a solution of the cylindrical Floer equation of the end.** Under the
-hypotheses of `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_positiveEndChart`,
-there is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions of
-`(du - X_K)^{0,1} = 0` on `S` for `J(z, u)` with energy at most `E ≥ 0`, let `Rₖ ≥ 0` be heights,
-and let the translated ends `vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` map an open `Ω ⊆ D` into `B`. Then
-there are a subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a map `v : Ω \ Z → B`
-such that along `φ` every disc about a point of `Z` eventually carries energy at least `δ` for the
-cylindrical datum `H'_q dt`, `v_{φ n} → v` and `dv_{φ n} → dv` locally uniformly on `Ω \ Z`, `v` is
-a `C¹` solution on `Ω \ Z` of the Floer equation of the positive end, for the datum `H'_q dt` and
-the structures `J_q(±t)`, and the energy of `v` over `Ω \ Z` is finite and at most `E`. -/
+/-- *The translated ends of smooth Floer solutions on $`S` converge in $`C^1` off finitely many
+bubbling points to a solution of the cylindrical Floer equation of the end.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_positiveEndChart`, there
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions of
+$`(du - X_K)^{0,1} = 0` on $`S` for $`J(z, u)` with energy at most $`E \ge 0`, let $`R_k \ge 0` be
+heights, and let the translated ends $`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` map an open
+$`\Omega \subseteq D` into {lean}`B`. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a map $`v : \Omega \setminus Z \to B` such
+that along $`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta`
+for the cylindrical datum $`H'_q dt`, $`v_{\varphi n} \to v` and $`dv_{\varphi n} \to dv` locally
+uniformly on $`\Omega \setminus Z`, $`v` is a $`C^1` solution on $`\Omega \setminus Z` of the Floer
+equation of the positive end, for the datum $`H'_q dt` and the structures $`J_q(\pm t)`, and the
+energy of $`v` over $`\Omega \setminus Z` is finite and at most $`E`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_positiveEndChart
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →

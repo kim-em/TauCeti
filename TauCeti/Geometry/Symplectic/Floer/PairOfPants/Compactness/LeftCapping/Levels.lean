@@ -9,80 +9,90 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Leve
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Breaking
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chains of levels breaking off along the ends of the left capping family
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input end at `0` of the pair of pants gives a cylinder whose counts compare with
-continuation maps. The comparison runs along the input-exchange family capped at `0`: the data
-`K_{L,c} = TauCeti.Floer.cappedExchangePerturbation H L c`, `0 ≤ c ≤ 1`, on the capped domain
-`S₁ = ℂ ∖ {1}`, whose two ends are the input end at `1` and the output end recentred at `c`.
-Solutions `uₖ` of the family with neck lengths `Lₖ`, parameters `cₖ` and bounded energy lose energy
-along an end when a chain of Floer cylinders breaks off there. The first broken level along each
-end is found in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Breaking`.
-This file selects the heights of all levels along an end, at which the energy concentrates: every
-window there carries energy at least a fixed `δ > 0`, while every window far out along the end and
-away from all heights carries energy less than `δ`. It shows that along a subsequence the
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input end at $`0` of the pair of pants gives a cylinder whose counts compare with continuation
+maps. The comparison runs along the input-exchange family capped at $`0`: the data $`K_{L,c}`, given
+by {name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c`,
+$`0 \le c \le 1`, on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}`, whose two ends are the
+input end at $`1` and the output end recentred at $`c`. Solutions $`u_k` of the family with neck
+lengths $`L_k`, parameters $`c_k` and bounded energy lose energy along an end when a chain of Floer
+cylinders breaks off there. The first broken level along each end is found in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Breaking`. This file
+selects the heights of all levels along an end, at which the energy concentrates: every window there
+carries energy at least a fixed $`\delta > 0`, while every window far out along the end and away
+from all heights carries energy less than $`\delta`. It shows that along a subsequence the
 translated ends converge to the whole chain, joined at orbits, from the end orbit of any limit of
-the ends to the common end orbit of the solutions, sphere bubbles being allowed. The chain is
-found along a subsequence `φ` and persists along `φ ∘ ψ` for every further subsequence `ψ`, at the
-heights `σ i (ψ n)`, so one subsequence carries the chains along both ends at once.
+the ends to the common end orbit of the solutions, sphere bubbles being allowed. The chain is found
+along a subsequence $`\varphi` and persists along $`\varphi \circ \psi` for every further
+subsequence $`\psi`, at the heights $`\sigma(i, \psi(n))`, so one subsequence carries the chains
+along both ends at once.
 
-* **The input end at `1`.** Beyond the height `2` of the input end at `1`, every member of the
-  family is `H_1(t) dt` in the end chart `φ_1`, whatever `Lₖ ≥ 0` and `0 ≤ cₖ ≤ 1`
-  (`TauCeti.Floer.cappedExchangePerturbation_zero_add_one_mul_comp_eq_smul_endAngularForm_one`),
-  and this chart maps into `S₁` (`TauCeti.Floer.equivRealProdCLM_symm_endChart_ne_endCenter`). The
-  end at `1` is the end of sign `+1`, so `φ_1` is its positive end chart, read through the identity
-  `w ↦ 0 + 1 w`. So the chain of levels along ends read through affine maps
-  (`exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart`) applies
-  to the solutions on `S₁`
-  (`exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange`).
-* **The output end recentred at `cₖ`.** Read the output end through its end chart moved by `cₖ`,
-  `(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, in which `s → ∞` along the end. Beyond the height `2`, every
-  member of the family with `Lₖ ≥ 2`, read through the translation `w ↦ cₖ + 1 w`, is `H_∞(t) dt`
-  on the output end
-  (`cappedExchangePerturbation_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_inf_mem`).
-  So the same theorem applies in the positive end chart `ζ ↦ φ_∞(-ζ)` of the output end, whose end
-  data are the reversed Hamiltonian `-H_∞(-t)` and the structures `J_∞(-t)`
-  (`exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange`).
-* **Both ends.** Extracting along the input end, then along the output end, one subsequence `φ`
-  carries along `φ ∘ ψ`, for every further subsequence `ψ`, the chains along both ends, each with
-  the constants of its end (`exists_pos_forall_exists_strictMono_forall_levels_cappedExchange`).
+* *The input end at $`1`.* Beyond the height $`2` of the input end at $`1`, every member of the
+  family is $`H_1(t) dt` in the end chart $`\varphi_1`, whatever $`L_k \ge 0` and $`0 \le c_k \le 1`
+  ({name}`TauCeti.Floer.cappedExchangePerturbation_zero_add_one_mul_comp_eq_smul_endAngularForm_one`),
+  and this chart maps into $`S_1`
+  ({name}`TauCeti.Floer.equivRealProdCLM_symm_endChart_ne_endCenter`). The end at $`1` is the end of
+  sign $`+1`, so $`\varphi_1` is its positive end chart, read through the identity
+  $`w \mapsto 0 + 1 w`. So the chain of levels along ends read through affine maps
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart`)
+  applies to the solutions on $`S_1`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange)}`exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange`).
+* *The output end recentred at $`c_k`.* Read the output end through its end chart moved by $`c_k`,
+  $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, in which $`s \to \infty` along the end.
+  Beyond the height $`2`, every member of the family with $`L_k \ge 2`, read through the translation
+  $`w \mapsto c_k + 1 w`, is $`H_{\infty}(t) dt` on the output end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.cappedExchangePerturbation_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_inf_mem)}`cappedExchangePerturbation_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_inf_mem`).
+  So the same theorem applies in the positive end chart $`\zeta \mapsto \varphi_{\infty}(-\zeta)` of
+  the output end, whose end data are the reversed Hamiltonian $`-H_{\infty}(-t)` and the structures
+  $`J_{\infty}(-t)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange)}`exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange`).
+* *Both ends.* Extracting along the input end, then along the output end, one subsequence $`\varphi`
+  carries along $`\varphi \circ \psi`, for every further subsequence $`\psi`, the chains along both
+  ends, each with the constants of its end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_cappedExchange)}`exists_pos_forall_exists_strictMono_forall_levels_cappedExchange`).
 
-In each case the constants `δ`, `ℓ` and `κ` depend only on the end data, not on the neck lengths,
-the parameters, the solutions or the height beyond which the structures are cylindrical. The levels
-along the output end are Floer cylinders of `-H_∞(-t) dt` and `J_∞(-t)` between orbits of
-`-H_∞(-t)`; reflected back, `w ↦ v(-w)` is a Floer cylinder of `H_∞` and `J_∞(t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`), and the orbits of
-`-H_∞(-t)`, run backwards, are those of `H_∞`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+In each case the constants $`\delta`, $`\mathcal{l}` and $`\kappa` depend only on the end data, not
+on the neck lengths, the parameters, the solutions or the height beyond which the structures are
+cylindrical. The levels along the output end are Floer cylinders of $`-H_{\infty}(-t) dt` and
+$`J_{\infty}(-t)` between orbits of $`-H_{\infty}(-t)`; reflected back, $`w \mapsto v(-w)` is a
+Floer cylinder of $`H_{\infty}` and $`J_{\infty}(t)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`),
+and the orbits of $`-H_{\infty}(-t)`, run backwards, are those of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 
-No upper bound on the neck lengths is needed: the neck lies in the capped part, away from both
-ends. The comparison of the chains with the limit on `S₁` of the solutions, whose end orbits start
-the chains (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.LimitOrbit`),
-the sphere bubbles at the bubbling points and, when `Lₖ → ∞`, the breaking along the neck itself
-are not treated here. Nor is the energy accounting between the levels: the theorems bound single
-windows by the fixed threshold `δ`, and do not show that the total energy between the heights
-vanishes in the limit.
+No upper bound on the neck lengths is needed: the neck lies in the capped part, away from both ends.
+The comparison of the chains with the limit on $`S_1` of the solutions, whose end orbits start the
+chains
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.LimitOrbit`),
+the sphere bubbles at the bubbling points and, when $`L_k \to \infty`, the breaking along the neck
+itself are not treated here. Nor is the energy accounting between the levels: the theorems bound
+single windows by the fixed threshold $`\delta`, and do not show that the total energy between the
+heights vanishes in the limit.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange`: the chain of
-  levels along the input end at `1`.
-* `exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange`: the chain of
-  levels along the recentred output end.
-* `exists_pos_forall_exists_strictMono_forall_levels_cappedExchange`: the chains of levels along
-  both ends, along one subsequence.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange)}`exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange`:
+  the chain of levels along the input end at $`1`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange)}`exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange`:
+  the chain of levels along the recentred output end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_cappedExchange)}`exists_pos_forall_exists_strictMono_forall_levels_cappedExchange`:
+  the chains of levels along both ends, along one subsequence.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -103,48 +113,54 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F}
 
-/-! ### The input end at `1` -/
+/-! ### The input end at $`1` -/
 
 section Input
 
 variable {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Solutions of the left capping family converge to a chain of levels along the input end.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_1` be `C⁴` and of period one,
-with every one-periodic orbit of `H_1` nondegenerate, let `J_1(t)` be structures on the tangent
-spaces of `M`, of period one, tamed by `ω` and `C³` in the charts of `M`, and let `e : M → F` be an
-injective `C¹` map with injective differential into a finite-dimensional normed space. Then there
-are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Solutions of the left capping family converge to a chain of levels along the input end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_1` be $`C^4` and of
+period one, with every one-periodic orbit of $`H_1` nondegenerate, let $`J_1(t)` be structures on
+the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^3` in the charts of
+{lean}`M`, and let $`e : M \to F` be an injective $`C^1` map with injective differential into a
+finite-dimensional normed space. Then there are $`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0`
+with the following property.
 
-Let `uₖ` be smooth solutions on the capped domain `S₁ = ℂ ∖ {1}` of the Floer equation of
-`K_{Lₖ,cₖ} = TauCeti.Floer.cappedExchangePerturbation H Lₖ cₖ` for structures `Jₖ`, with `Lₖ ≥ 0`
-and `0 ≤ cₖ ≤ 1`, equal to `J_1(t)` beyond the height `T₀` of the end chart `φ_1` of the input end
-at `1`, with energy over `S₁` at most `E₀ ≥ 0`, and let every `e(uₖ(φ_1(s, 0)))` converge to
-`e(x₁(0))` as `s → ∞`, for a one-periodic orbit `x₁` of `H_1`. Then there is a subsequence `φ` such
-that along `φ ∘ ψ`, for every further subsequence `ψ` (written `φ` below), there are heights
-`σ i n`, `i < m`, such that:
+Let $`u_k` be smooth solutions on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` of the Floer
+equation of $`K_{L_k,c_k}`, given by {name}`TauCeti.Floer.cappedExchangePerturbation` applied to
+$`H`, $`L_k` and $`c_k` for structures $`J_k`, with $`L_k \ge 0` and $`0 \le c_k \le 1`, equal to
+$`J_1(t)` beyond the height $`T_0` of the end chart $`\varphi_1` of the input end at $`1`, with
+energy over $`S_1` at most $`E_0 \ge 0`, and let every $`e(u_k(\varphi_1(s, 0)))` converge to
+$`e(x_1(0))` as $`s \to \infty`, for a one-periodic orbit $`x_1` of $`H_1`. Then there is a
+subsequence $`\varphi` such that along $`\varphi \circ \psi`, for every further subsequence $`\psi`
+(written $`\varphi` below), there are heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `max T₀ 2 + 1`;
-* every window `(σ i n, σ i n + ℓ)` of `u_(φ n) ∘ φ_1` carries energy at least `δ` for the datum
-  `H_1(t) dt`, and for some `D` every window `(s, s + ℓ)` with `s ≥ max T₀ 2 + 1 + D` and `s` more
-  than `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`\max T_0 2 + 1`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n} \circ \varphi_1` carries
+  energy at least $`\delta` for the datum $`H_1(t) dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`s \ge \max T_0 2 + 1 + D` and $`s` more than $`D` from every height
+  carries energy less than $`\delta`;
 
-and there are one-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `H_1`, finite sets `Z i` of the strip
-`ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing `G i`
-for the complement of the translates `Z i + (0, n)`:
+and there are one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of $`H_1`, finite
+sets $`Z(i)` of the strip $`\mathbb{R} \times [0, 1)` with $`\#(Z(i)) \cdot \kappa \le E_0`, and
+levels $`v(i)` of period one in $`t` such that, writing $`G(i)` for the complement of the translates
+$`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `H_1(t) dt` and `J_1(t)`;
-* the translated ends `z ↦ u_(φ n)(φ_1(z + (σ i n, 0)))` converge to `v i` on `G i`, locally
-  uniformly after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
-* the chain starts at the end orbit of any limit of the ends: along every further subsequence `χ`,
-  if `e(u_(φ (χ n))(φ_1(s, 0)))` converges to `e(g(s, 0))` for all large `s`, and `e(g(s, 0))`
-  converges to `e(x(0))` as `s → ∞` for a one-periodic orbit `x` of `H_1`, then `γ 0 = x`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves there the Floer equation of $`H_1(t) dt` and $`J_1(t)`;
+* the translated ends $`z \mapsto u_{\varphi n}(\varphi_1(z + (\sigma i n, 0)))` converge to $`v(i)`
+  on $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
+* the chain starts at the end orbit of any limit of the ends: along every further subsequence
+  $`\chi`, if $`e(u_{\varphi(\chi(n))}(\varphi_1(s, 0)))` converges to $`e(g(s, 0))` for all large
+  $`s`, and $`e(g(s, 0))` converges to $`e(x(0))` as $`s \to \infty` for a one-periodic orbit $`x`
+  of $`H_1`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. -/
+With no heights, $`\gamma 0 = x_1`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H one) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H one)))
@@ -246,44 +262,52 @@ section Output
 
 variable {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Solutions of the left capping family converge to a chain of levels along the recentred
-output end.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_∞` be `C⁴` and of
-period one, with every one-periodic orbit of the reversed Hamiltonian `-H_∞(-t)` nondegenerate, let
-`J_∞(t)` be structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C³` in the
-charts of `M`, and let `e : M → F` be an injective `C¹` map with injective differential into a
-finite-dimensional normed space. Then there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following
+/-- *Solutions of the left capping family converge to a chain of levels along the recentred output
+end.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_{\infty}` be
+$`C^4` and of period one, with every one-periodic orbit of the reversed Hamiltonian
+$`-H_{\infty}(-t)` nondegenerate, let $`J_{\infty}(t)` be structures on the tangent spaces of
+{lean}`M`, of period one, tamed by {lean}`ω` and $`C^3` in the charts of {lean}`M`, and let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space. Then there are $`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0` with the following
 property.
 
-Let `uₖ` be smooth solutions on the capped domain `S₁ = ℂ ∖ {1}` of the Floer equation of
-`K_{Lₖ,cₖ} = TauCeti.Floer.cappedExchangePerturbation H Lₖ cₖ` for structures `Jₖ`, with `Lₖ ≥ 2`
-and `0 ≤ cₖ ≤ 1`, equal to `J_∞(t)` beyond the height `T₀` of the output end read through
-`(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, with energy over `S₁` at most `E₀ ≥ 0`, and let every
-`e(uₖ(φ_∞(-s, 0) + (cₖ, 0)))` converge to `e(x₁(0))` as `s → ∞`, for a one-periodic orbit `x₁` of
-`-H_∞(-t)`. Write `Uₖ(ζ) = uₖ(φ_∞(-ζ) + (cₖ, 0))` for the recentred output ends. Then there is a
-subsequence `φ` such that along `φ ∘ ψ`, for every further subsequence `ψ` (written `φ` below),
-there are heights `σ i n`, `i < m`, such that:
+Let $`u_k` be smooth solutions on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` of the Floer
+equation of $`K_{L_k,c_k}`, given by {name}`TauCeti.Floer.cappedExchangePerturbation` applied to
+$`H`, $`L_k` and $`c_k` for structures $`J_k`, with $`L_k \ge 2` and $`0 \le c_k \le 1`, equal to
+$`J_{\infty}(t)` beyond the height $`T_0` of the output end read through
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, with energy over $`S_1` at most $`E_0 \ge 0`,
+and let every $`e(u_k(\varphi_{\infty}(-s, 0) + (c_k, 0)))` converge to $`e(x_1(0))` as
+$`s \to \infty`, for a one-periodic orbit $`x_1` of $`-H_{\infty}(-t)`. Write
+$`U_k(\zeta) = u_k(\varphi_{\infty}(-\zeta) + (c_k, 0))` for the recentred output ends. Then there
+is a subsequence $`\varphi` such that along $`\varphi \circ \psi`, for every further subsequence
+$`\psi` (written $`\varphi` below), there are heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `max T₀ 2 + 1`;
-* every window `(σ i n, σ i n + ℓ)` of `U_(φ n)` carries energy at least `δ` for the datum
-  `-H_∞(-t) dt`, and for some `D` every window `(s, s + ℓ)` with `s ≥ max T₀ 2 + 1 + D` and `s`
-  more than `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`\max T_0 2 + 1`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`U_{\varphi n}` carries energy at least
+  $`\delta` for the datum $`-H_{\infty}(-t) dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`s \ge \max T_0 2 + 1 + D` and $`s` more than $`D` from every height
+  carries energy less than $`\delta`;
 
-and there are one-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `-H_∞(-t)`, finite sets `Z i` of the
-strip `ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing
-`G i` for the complement of the translates `Z i + (0, n)`:
+and there are one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of
+$`-H_{\infty}(-t)`, finite sets $`Z(i)` of the strip $`\mathbb{R} \times [0, 1)` with
+$`\#(Z(i)) \cdot \kappa \le E_0`, and levels $`v(i)` of period one in $`t` such that, writing
+$`G(i)` for the complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `-H_∞(-t) dt` and `J_∞(-t)`;
-* the translated ends `z ↦ U_(φ n)(z + (σ i n, 0))` converge to `v i` on `G i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
-* the chain starts at the end orbit of any limit of the ends: along every further subsequence `χ`,
-  if `e(U_(φ (χ n))(s, 0))` converges to `e(g(s, 0))` for all large `s`, and `e(g(s, 0))` converges
-  to `e(x(0))` as `s → ∞` for a one-periodic orbit `x` of `-H_∞(-t)`, then `γ 0 = x`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves there the Floer equation of $`-H_{\infty}(-t) dt` and
+  $`J_{\infty}(-t)`;
+* the translated ends $`z \mapsto U_{\varphi n}(z + (\sigma i n, 0))` converge to $`v(i)` on
+  $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
+* the chain starts at the end orbit of any limit of the ends: along every further subsequence
+  $`\chi`, if $`e(U_{\varphi(\chi(n))}(s, 0))` converges to $`e(g(s, 0))` for all large $`s`, and
+  $`e(g(s, 0))` converges to $`e(x(0))` as $`s \to \infty` for a one-periodic orbit $`x` of
+  $`-H_{\infty}(-t)`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. -/
+With no heights, $`\gamma 0 = x_1`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H inf)))
@@ -389,30 +413,33 @@ section Assembly
 
 variable {Jq : Puncture → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Solutions of the left capping family converge to chains of levels along both ends at once.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let the Hamiltonians `H_1` and `H_∞`
-be `C⁴` and of period one, with every one-periodic orbit of `H_1` and of the reversed Hamiltonian
-`-H_∞(-t)` nondegenerate, let the end structures `J_1(t)` and `J_∞(t)` be of period one, tamed by
-`ω` and `C³` in the charts of `M`, and let `e : M → F` be an injective `C¹` map with injective
-differential into a finite-dimensional normed space. Then there are constants `δ, ℓ, κ > 0` for the
-input end at `1` and `δ', ℓ', κ' > 0` for the output end, depending only on the end data, with the
-following property.
+/-- *Solutions of the left capping family converge to chains of levels along both ends at once.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let the Hamiltonians $`H_1`
+and $`H_{\infty}` be $`C^4` and of period one, with every one-periodic orbit of $`H_1` and of the
+reversed Hamiltonian $`-H_{\infty}(-t)` nondegenerate, let the end structures $`J_1(t)` and
+$`J_{\infty}(t)` be of period one, tamed by {lean}`ω` and $`C^3` in the charts of {lean}`M`, and let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space. Then there are constants $`\delta, \mathcal{l}, \kappa > 0` for the input end at $`1`
+and $`\delta', \mathcal{l}', \kappa' > 0` for the output end, depending only on the end data, with
+the following property.
 
-Let `uₖ` be smooth solutions on the capped domain `S₁ = ℂ ∖ {1}` of the Floer equation of
-`K_{Lₖ,cₖ} = TauCeti.Floer.cappedExchangePerturbation H Lₖ cₖ` for structures `Jₖ`, with `Lₖ ≥ 2`,
-`0 ≤ cₖ ≤ 1` and energy over `S₁` at most `E₀ ≥ 0`, which beyond the height `T₀` are `J_1(t)` in
-the end chart `φ_1` of the input end and `J_∞(t)` in the recentred chart
-`(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)` of the output end. Let their ends converge at `t = 0`, after
-applying `e`, to one-periodic orbits: to an orbit `x_1` of `H_1` along the input end, and to an
-orbit `x_∞` of `-H_∞(-t)` along the recentred output end. Then there is one subsequence `φ` such
-that along `φ ∘ ψ`, for every further subsequence `ψ`, the conclusions of
-`exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange` at the input end
-and of `exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange` at the output
-end hold with the constants of each end: along each end the solutions break into a chain of
-levels, Floer cylinders of the end data between one-periodic orbits ending at the end orbit of the
-solutions, at heights above `max T₀ 2 + 1` drifting apart and escaping along the end, at which
-windows carry energy at least the `δ` of that end while windows far from all heights carry less,
-each chain starting at the end orbit of any limit along that end. -/
+Let $`u_k` be smooth solutions on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` of the Floer
+equation of $`K_{L_k,c_k}`, given by {name}`TauCeti.Floer.cappedExchangePerturbation` applied to
+$`H`, $`L_k` and $`c_k` for structures $`J_k`, with $`L_k \ge 2`, $`0 \le c_k \le 1` and energy over
+$`S_1` at most $`E_0 \ge 0`, which beyond the height $`T_0` are $`J_1(t)` in the end chart
+$`\varphi_1` of the input end and $`J_{\infty}(t)` in the recentred chart
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)` of the output end. Let their ends converge at
+$`t = 0`, after applying {lean}`e`, to one-periodic orbits: to an orbit $`x_1` of $`H_1` along the
+input end, and to an orbit $`x_{\infty}` of $`-H_{\infty}(-t)` along the recentred output end. Then
+there is one subsequence $`\varphi` such that along $`\varphi \circ \psi`, for every further
+subsequence $`\psi`, the conclusions of
+{name}`exists_pos_forall_exists_strictMono_forall_levels_endChart_one_cappedExchange` at the input
+end and of {name}`exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_cappedExchange` at
+the output end hold with the constants of each end: along each end the solutions break into a chain
+of levels, Floer cylinders of the end data between one-periodic orbits ending at the end orbit of
+the solutions, at heights above $`\max T_0 2 + 1` drifting apart and escaping along the end, at
+which windows carry energy at least the $`\delta` of that end while windows far from all heights
+carry less, each chain starting at the end orbit of any limit along that end. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_cappedExchange (hω : ω.IsNondegenerate)
     (hH : ∀ q ≠ zero, Periodic (H q) 1)
     (hHs : ∀ q ≠ zero, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))

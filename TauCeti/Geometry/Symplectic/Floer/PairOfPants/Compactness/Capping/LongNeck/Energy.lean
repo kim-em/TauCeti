@@ -9,88 +9,95 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.
 import TauCeti.Geometry.Symplectic.Floer.Compactness.EnergyDensity
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the limits at the long-neck end of the capping families
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. As `L → ∞` the capped cylinder breaks into the pair of
-pants and the inserted plane. In a closed manifold `M`, smooth solutions `uₖ` of bounded energy for
-neck lengths `Lₖ` which grow with the windows have a subsequence which converges in `C¹` off
-finitely many bubbling points on a compact window of the pair of pants and, read through the
-plumbing charts `ψ_{Lₖ}`, on a compact window of the inserted plane, to Floer solutions of the two
-pieces (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_longNeck`, of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Regularity`).
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L` given by {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` $`\infty` $`H_q`, $`H`, $`q` and $`L` on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. As $`L \to \infty` the capped
+cylinder breaks into the pair of pants and the inserted plane. In a closed manifold $`M`, smooth
+solutions $`u_k` of bounded energy for neck lengths $`L_k` which grow with the windows have a
+subsequence which converges in $`C^1` off finitely many bubbling points on a compact window of the
+pair of pants and, read through the plumbing charts $`\psi_{L_k}`, on a compact window of the
+inserted plane, to Floer solutions of the two pieces (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_longNeck`,
+of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Regularity`).
 
 This file proves that no energy is created in these limits. Along a further subsequence, on each
-window `Ω` of either piece,
+window $`\Omega` of either piece,
 
-* the energy density of the limit is integrable on `Ω \ Z`, off the bubbling points `Z`;
-* every bubbling point `z ∈ Z` carries a mass `m z` at least the bubbling threshold `δ`: for every
-  small `ε > 0` the energy over the disc `B_ε(z)` converges to `m z` plus the energy of the limit
-  over the punctured disc;
-* the energy of the limit over `Ω \ Z` and the masses together are at most the energy bound `E` of
-  the solutions.
+* the energy density of the limit is integrable on $`\Omega \setminus Z`, off the bubbling points
+  $`Z`;
+* every bubbling point $`z \in Z` carries a mass $`m(z)` at least the bubbling threshold $`\delta`:
+  for every small $`\varepsilon > 0` the energy over the disc $`B_{\varepsilon}(z)` converges to
+  $`m(z)` plus the energy of the limit over the punctured disc;
+* the energy of the limit over $`\Omega \setminus Z` and the masses together are at most the energy
+  bound $`E` of the solutions.
 
 On each piece the solutions read on the window solve a Floer equation whose data do not depend on
-`Lₖ`, and their energy over the window is at most `E`
-(`integrableOn_and_setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le` and
-`integrableOn_and_setIntegral_floerEnergyDensity_comp_realChart_plumbingMap_le`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck`). So the energy
-densities converge locally uniformly off the bubbling points, by the `C¹` convergence
-(`tendstoLocallyUniformlyOn_floerEnergyDensity_of_contMDiffAt`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), and the general accounting of masses for nonnegative
-densities applies
-(`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`).
+$`L_k`, and their energy over the window is at most $`E`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le)}`integrableOn_and_setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_comp_realChart_plumbingMap_le)}`integrableOn_and_setIntegral_floerEnergyDensity_comp_realChart_plumbingMap_le`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck`). So the energy
+densities converge locally uniformly off the bubbling points, by the $`C^1` convergence
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoLocallyUniformlyOn_floerEnergyDensity_of_contMDiffAt)}`tendstoLocallyUniformlyOn_floerEnergyDensity_of_contMDiffAt`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), and the general accounting of
+masses for nonnegative densities applies
+({name}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`).
 Finite energy of a limit off its bubbling points is what the removal of its punctures and the
 convergence of its ends to periodic orbits require, and the masses bound the energy of the bubbles.
 
 Along a single subsequence for both pieces, no energy is created by the two pieces together: the
-energies of the two limits off their bubbling points and all the masses together are at most `E`.
-For `R + ρ < Lₖ`, the truncation `S_R` of the pair of pants and the image under `ψ_{Lₖ}` of the
-disc `‖w‖ ≤ 2 exp (2πρ)` of the plane are disjoint in the capped cylinder
-(`TauCeti.ThricePuncturedSphere.Puncture.disjoint_truncation_image_plumbingMap_closedBall`), so the
-energies of a solution over the two windows are together at most `E`
-(`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`, in the
-namespace `TauCeti.SmoothTwoForm`), and the energy accounting for finitely many sequences of
-densities with a joint bound applies
-(`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`). This
-is the energy bookkeeping of the broken configuration at the long-neck end.
+energies of the two limits off their bubbling points and all the masses together are at most $`E`.
+For $`R + \rho < L_k`, the truncation $`S_R` of the pair of pants and the image under $`\psi_{L_k}`
+of the disc $`\|w\| \le 2 \exp(2\pi\rho)` of the plane are disjoint in the capped cylinder
+({name}`TauCeti.ThricePuncturedSphere.Puncture.disjoint_truncation_image_plumbingMap_closedBall`),
+so the energies of a solution over the two windows are together at most $`E`
+({forward (full := TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le)}`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), and the energy accounting for finitely many
+sequences of densities with a joint bound applies
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`).
+This is the energy bookkeeping of the broken configuration at the long-neck end.
 
 The bubbles at the bubbling points are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Bubble`. The Floer
-cylinders that break off along the neck are not treated here.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Bubble`.
+The Floer cylinders that break off along the neck are not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`:
-  the energy of a solution over a window of the pair of pants and its energy read through `ψ_L`
+* {forward (full := TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le)}`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`:
+  the energy of a solution over a window of the pair of pants and its energy read through $`\psi_L`
   over a window of the inserted plane are together at most its energy over the capped cylinder.
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants`:
   on a compact window of the pair of pants, the limit has finite energy off its bubbling points,
-  which carry masses at least `δ`, and its energy and the masses together are at most `E`.
-* `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`:
+  which carry masses at least $`\delta`, and its energy and the masses together are at most $`E`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`:
   the same on a compact window of the inserted plane.
-* `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck`:
   both along a single subsequence, with the energies of the two limits and all the masses together
-  at most `E`.
+  at most $`E`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points, and the energy of the limit and of the bubbles).
 -/
 
@@ -112,16 +119,18 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The two pieces of a capping datum together carry at most the energy.** Let `u` be `C¹` on
-the capped cylinder with Floer energy at most `E` for the capping datum `K_L`, with `L > 4`,
-`L ≥ R + 2`, `L ≥ 2ρ` and `R + ρ < L`. Let `Ω` be a measurable subset of the truncation `S_R` of
-the pair of pants, and `Ω'` a measurable subset of the disc `‖w‖ ≤ 2 exp (2πρ)` of the inserted
-plane. Then the energy of `u` over `Ω` for the pair-of-pants datum and the energy of `u ∘ ψ_L`
-over `Ω'` for the negative plane datum are together at most `E`. On `Ω` the first energy density
-is that of `u` for `K_L`, the second energy is that of `u` over `ψ_L(Ω')` for `K_L`
-(`integral_floerEnergyDensity_image_plumbingMap_single_inf`), and the windows `Ω` and `ψ_L(Ω')`
-are disjoint
-(`TauCeti.ThricePuncturedSphere.Puncture.disjoint_truncation_image_plumbingMap_closedBall`). -/
+/-- *The two pieces of a capping datum together carry at most the energy.* Let {lean}`u` be $`C^1`
+on the capped cylinder with Floer energy at most {lean}`E` for the capping datum $`K_L`, with
+$`L > 4`, $`L \ge R + 2`, $`L \ge 2\rho` and $`R + \rho < L`. Let {lean}`Ω` be a measurable subset
+of the truncation $`S_R` of the pair of pants, and {lean}`Ω'` a measurable subset of the disc
+$`\|w\| \le 2 \exp(2\pi\rho)` of the inserted plane. Then the energy of {lean}`u` over {lean}`Ω` for
+the pair-of-pants datum and the energy of $`u \circ \psi_L` over {lean}`Ω'` for the negative plane
+datum are together at most {lean}`E`. On {lean}`Ω` the first energy density is that of {lean}`u` for
+$`K_L`, the second energy is that of {lean}`u` over $`\psi_L(\Omega')` for $`K_L`
+({name}`integral_floerEnergyDensity_image_plumbingMap_single_inf`), and the windows {lean}`Ω` and
+$`\psi_L(\Omega')` are disjoint
+({name}`TauCeti.ThricePuncturedSphere.Puncture.disjoint_truncation_image_plumbingMap_closedBall`).
+-/
 theorem setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) {R ρ L : ℝ}
@@ -177,10 +186,11 @@ theorem setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMa
 namespace IsNondegenerate
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- On a measurable subset `Ω` of a compact window `D` of the truncation `S_R`, with `L ≥ R + 2`,
-a solution of the capping datum `K_L` for structures equal to `J` on `Ω` and tamed there solves
-the Floer equation of the pair-of-pants datum, so its energy density for that datum is nonnegative
-on `Ω`; it is integrable over `Ω`, with integral at most the energy `E` of the solution. -/
+/-- On a measurable subset {lean}`Ω` of a compact window {lean}`D` of the truncation $`S_R`, with
+$`L \ge R + 2`, a solution of the capping datum $`K_L` for structures equal to {lean}`J` on
+{lean}`Ω` and tamed there solves the Floer equation of the pair-of-pants datum, so its energy
+density for that datum is nonnegative on {lean}`Ω`; it is integrable over {lean}`Ω`, with integral
+at most the energy {lean}`E` of the solution. -/
 private theorem nonneg_and_integrableOn_and_setIntegral_le_capping_pants
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) {R L : ℝ}
@@ -222,11 +232,12 @@ private theorem nonneg_and_integrableOn_and_setIntegral_le_capping_pants
       hfl z (Or.inr (truncation_subset R (hDT (hΩD hz))))
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- On a measurable subset `Ω'` of a compact window `D'` of the inserted plane inside the disc
-`‖w‖ ≤ 2 exp (2πρ)`, with `L > 4` and `L ≥ 2ρ`, a solution `u` of the capping datum `K_L` for
-structures equal to `J'` on `ψ_L(Ω')` and tamed there gives a solution `u ∘ ψ_L` of the Floer
-equation of the negative plane datum, so its energy density for that datum is nonnegative on `Ω'`;
-it is integrable over `Ω'`, with integral at most the energy `E` of `u`. -/
+/-- On a measurable subset {lean}`Ω'` of a compact window {lean}`D'` of the inserted plane inside
+the disc $`\|w\| \le 2 \exp(2\pi\rho)`, with $`L > 4` and $`L \ge 2\rho`, a solution {lean}`u` of
+the capping datum $`K_L` for structures equal to {lean}`J'` on $`\psi_L(\Omega')` and tamed there
+gives a solution $`u \circ \psi_L` of the Floer equation of the negative plane datum, so its energy
+density for that datum is nonnegative on {lean}`Ω'`; it is integrable over {lean}`Ω'`, with integral
+at most the energy {lean}`E` of {lean}`u`. -/
 private theorem nonneg_and_integrableOn_and_setIntegral_le_capping_plane
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) {ρ L : ℝ} (hL : 4 < L)
@@ -278,23 +289,27 @@ private theorem nonneg_and_integrableOn_and_setIntegral_le_capping_plane
     (hwL w (hΩ'D hw)) ((hu.contMDiffAt ((isOpen_setOf_eq_endCenter_or_ne_zero_and_ne_one
       q).mem_nhds hψP)).mdifferentiableAt one_ne_zero) (hJΩ' w hw ▸ hfl _ hψP)
 
-/-- **The energy of the pair-of-pants piece at the long-neck end of a capping family.** Under the
-hypotheses of `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_pants`,
-with a compact window `D` of the truncation `S_R` of the pair of pants and structures `J` which are
-`C²` read in the chart at every point of `M` over `S = ℂ ∖ {0, 1}`, there is a threshold `δ > 0`
-with the following property. Let `uₖ` be smooth maps on the capped cylinder solving the Floer
-equation of the capping datum `K_{Lₖ}` there for structures `Jₖ`, with Floer energy at most `E` and
-neck lengths `Lₖ ≥ R + 2`, and let `Ω ⊆ D` be open, with `Jₖ = J` there. Then there are a
-subsequence, a finite set `Z ⊆ Ω` and masses `m` such that, along the subsequence,
+/-- *The energy of the pair-of-pants piece at the long-neck end of a capping family.* Under the
+hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_pants`, with a
+compact window {lean}`D` of the truncation $`S_R` of the pair of pants and structures {lean}`J`
+which are $`C^2` read in the chart at every point of {lean}`M` over
+$`S = \mathbb{C} \setminus \{0, 1\}`, there is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be smooth maps on the capped cylinder solving the Floer equation of the capping
+datum $`K_{L_k}` there for structures $`J_k`, with Floer energy at most {lean}`E` and neck lengths
+$`L_k \ge R + 2`, and let $`\Omega \subseteq D` be open, with $`J_k = J` there. Then there are a
+subsequence, a finite set $`Z \subseteq \Omega` and masses $`m` such that, along the subsequence,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* the solutions converge on `Ω \ Z` to a map `v` which is `C¹` there, locally uniformly after
-  applying `e`, pointwise in `M` and in `C¹` in every chart of `M`, and `v` solves the Floer
-  equation of the pair-of-pants datum of `Hb` on `Ω \ Z` for `J`;
-* the energy density of `v` for the pair-of-pants datum is integrable on `Ω \ Z`;
-* every `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of the solutions over
-  the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc;
-* the energy of `v` over `Ω \ Z` and the masses together are at most `E`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* the solutions converge on $`\Omega \setminus Z` to a map $`v` which is $`C^1` there, locally
+  uniformly after applying {lean}`e`, pointwise in {lean}`M` and in $`C^1` in every chart of
+  {lean}`M`, and $`v` solves the Floer equation of the pair-of-pants datum of {lean}`Hb` on
+  $`\Omega \setminus Z` for {lean}`J`;
+* the energy density of $`v` for the pair-of-pants datum is integrable on $`\Omega \setminus Z`;
+* every $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the energy
+  of the solutions over the disc $`B_{\varepsilon}(z)` converges to $`m(z)` plus the energy of $`v`
+  over the punctured disc;
+* the energy of $`v` over $`\Omega \setminus Z` and the masses together are at most {lean}`E`. -/
 theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r))) {R : ℝ}
@@ -393,23 +408,26 @@ theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset
     fun y hy ↦ (hpt y hy).comp hψ.tendsto_atTop,
     fun α ↦ (hdconv α).comp_tendsto hψ.tendsto_atTop, hvfl, hint_v, hδm, hm, hmE⟩
 
-/-- **The energy of the plane piece at the long-neck end of a capping family.** Under the
-hypotheses of `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_plane`,
-with a compact window `D'` of the inserted plane inside the disc `‖w‖ ≤ 2 exp (2πρ)`, contained in
-an open set `U'` on which structures `J'` are `C²` read in the chart at every point of `M`, there
-is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps on the capped cylinder
-solving the Floer equation of the capping datum `K_{Lₖ}` there for structures `Jₖ`, with Floer
-energy at most `E` and neck lengths `Lₖ > 4` with `Lₖ ≥ 2ρ`, and let `Ω' ⊆ D'` be open, with
-`Jₖ ∘ ψ_{Lₖ} = J'` there, for the plumbing charts `ψ_{Lₖ}` of the end `q`. Then there are a
-subsequence, a finite set `Z' ⊆ Ω'` and masses `m'` such that, along the subsequence, the maps
-`uₖ ∘ ψ_{Lₖ}` concentrate energy at least `δ` at every point of `Z'` and converge on `Ω' \ Z'` to
-a map `v'` which is `C¹` there, locally uniformly after applying `e`, pointwise in `M` and in `C¹`
-in every chart of `M`, and `v'` solves the Floer equation of the negative plane datum of `Hb q` on
-`Ω' \ Z'` for `J'`. Moreover the energy density of `v'` for the negative plane datum is integrable
-on `Ω' \ Z'`; every `z ∈ Z'` carries a mass `m' z ≥ δ`: for every small `ε > 0` the energies of
-the `uₖ ∘ ψ_{Lₖ}` over the disc `B_ε(z)` converge to `m' z` plus the energy of `v'` over the
-punctured disc; and the energy of `v'` over `Ω' \ Z'` and the masses together are at most `E`. The
-window `D'` may contain the pole `0` of the plane. -/
+/-- *The energy of the plane piece at the long-neck end of a capping family.* Under the hypotheses
+of {name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_capping_plane`, with
+a compact window {lean}`D'` of the inserted plane inside the disc $`\|w\| \le 2 \exp(2\pi\rho)`,
+contained in an open set {lean}`U'` on which structures {lean}`J'` are $`C^2` read in the chart at
+every point of {lean}`M`, there is a threshold $`\delta > 0` with the following property. Let $`u_k`
+be smooth maps on the capped cylinder solving the Floer equation of the capping datum $`K_{L_k}`
+there for structures $`J_k`, with Floer energy at most {lean}`E` and neck lengths $`L_k > 4` with
+$`L_k \ge 2\rho`, and let $`\Omega' \subseteq D'` be open, with $`J_k \circ \psi_{L_k} = J'` there,
+for the plumbing charts $`\psi_{L_k}` of the end {lean}`q`. Then there are a subsequence, a finite
+set $`Z' \subseteq \Omega'` and masses $`m'` such that, along the subsequence, the maps
+$`u_k \circ \psi_{L_k}` concentrate energy at least $`\delta` at every point of $`Z'` and converge
+on $`\Omega' \setminus Z'` to a map $`v'` which is $`C^1` there, locally uniformly after applying
+{lean}`e`, pointwise in {lean}`M` and in $`C^1` in every chart of {lean}`M`, and $`v'` solves the
+Floer equation of the negative plane datum of {lean}`Hb q` on $`\Omega' \setminus Z'` for
+{lean}`J'`. Moreover the energy density of $`v'` for the negative plane datum is integrable on
+$`\Omega' \setminus Z'`; every $`z \in Z'` carries a mass $`m' z \ge \delta`: for every small
+$`\varepsilon > 0` the energies of the $`u_k \circ \psi_{L_k}` over the disc $`B_{\varepsilon}(z)`
+converge to $`m'(z)` plus the energy of $`v'` over the punctured disc; and the energy of $`v'` over
+$`\Omega' \setminus Z'` and the masses together are at most {lean}`E`. The window {lean}`D'` may
+contain the pole $`0` of the plane. -/
 theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r))) {ρ : ℝ}
@@ -521,33 +539,40 @@ theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset
     fun y hy ↦ (hpt y hy).comp hψ.tendsto_atTop,
     fun α ↦ (hdconv α).comp_tendsto hψ.tendsto_atTop, hvfl, hint_v, hδm, hm, hmE⟩
 
-/-- **No energy is created at the long-neck end of a capping family.** Combine the settings of
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants`, with a
-compact window `D` of the truncation `S_R` of the pair of pants, and of
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`, with a
-compact window `D'` of the inserted plane inside the disc `‖w‖ ≤ 2 exp (2πρ)`. There is a threshold
-`δ > 0` with the following property. Let `uₖ`, `Ω` and `Ω'` be as there, with moreover
-`R + ρ < Lₖ`. Then along a single subsequence
+/-- *No energy is created at the long-neck end of a capping family.* Combine the settings of
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_pants`, with
+a compact window {lean}`D` of the truncation $`S_R` of the pair of pants, and of
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_plane`, with
+a compact window {lean}`D'` of the inserted plane inside the disc $`\|w\| \le 2 \exp(2\pi\rho)`.
+There is a threshold $`\delta > 0` with the following property. Let $`u_k`, $`\Omega` and $`\Omega'`
+be as there, with moreover $`R + \rho < L_k`. Then along a single subsequence
 
-* `uₖ` converges on `Ω` off a finite set `Z` to a map `v`, which is `C¹` on `Ω \ Z`, solves the
-  Floer equation of the pair-of-pants datum of `Hb` there for `J` and has integrable energy density
-  there, and every `z ∈ Z` carries a mass `m z ≥ δ`;
-* `uₖ ∘ ψ_{Lₖ}` converges on `Ω'` off a finite set `Z'` to a map `v'`, which is `C¹` on
-  `Ω' \ Z'`, solves the Floer equation of the negative plane datum of `Hb q` there for `J'` and has
-  integrable energy density there, and every `z ∈ Z'` carries a mass `m' z ≥ δ`;
-* the energies of `v` off `Z` and of `v'` off `Z'`, together with all the masses, are at most `E`:
-  `∫_{Ω \ Z} f + ∑_{z ∈ Z} m z + ∫_{Ω' \ Z'} f' + ∑_{z ∈ Z'} m' z ≤ E`, where `f` is the energy
-  density of `v` for the pair-of-pants datum and `f'` that of `v'` for the negative plane datum.
+* $`u_k` converges on $`\Omega` off a finite set $`Z` to a map $`v`, which is $`C^1` on
+  $`\Omega \setminus Z`, solves the Floer equation of the pair-of-pants datum of {lean}`Hb` there
+  for {lean}`J` and has integrable energy density there, and every $`z \in Z` carries a mass
+  $`m z \ge \delta`;
+* $`u_k \circ \psi_{L_k}` converges on $`\Omega'` off a finite set $`Z'` to a map $`v'`, which is
+  $`C^1` on $`\Omega' \setminus Z'`, solves the Floer equation of the negative plane datum of
+  {lean}`Hb q` there for {lean}`J'` and has integrable energy density there, and every $`z \in Z'`
+  carries a mass $`m' z \ge \delta`;
+* the energies of $`v` off $`Z` and of $`v'` off $`Z'`, together with all the masses, are at most
+  {lean}`E`:
+  $`\int_{\Omega \setminus Z} f + \sum_{z \in Z} m(z) + \int_{\Omega' \setminus Z'} f' + \sum_{z \in Z'} m'(z) \le E`,
+  where $`f` is the energy density of $`v` for the pair-of-pants datum and $`f'` that of $`v'` for
+  the negative plane datum.
 
-The convergence is locally uniform after applying `e`, pointwise in `M` and in `C¹` in every chart
-of `M`, and for every small `ε > 0` the energy over the disc `B_ε(z)` about a bubbling point
-converges to its mass plus the energy of the limit over the punctured disc. For `R + ρ < Lₖ` the
-window `Ω` and the image `ψ_{Lₖ}(Ω')` are disjoint in the capped cylinder, so the energies of a
-solution over the two windows are together at most `E`
-(`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`), and
-the energy accounting for finitely many sequences of densities with a joint bound applies
-(`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`), in
-its `_of_concentration` form. In particular `#Z * δ + #Z' * δ ≤ E`. -/
+The convergence is locally uniform after applying {lean}`e`, pointwise in {lean}`M` and in $`C^1` in
+every chart of {lean}`M`, and for every small $`\varepsilon > 0` the energy over the disc
+$`B_{\varepsilon}(z)` about a bubbling point converges to its mass plus the energy of the limit over
+the punctured disc. For $`R + \rho < L_k` the window $`\Omega` and the image $`\psi_{L_k}(\Omega')`
+are disjoint in the capped cylinder, so the energies of a solution over the two windows are together
+at most {lean}`E`
+({name}`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`),
+and the energy accounting for finitely many sequences of densities with a joint bound applies
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`),
+in its concentration form
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration`).
+In particular $`\#Z \cdot \delta + \#Z' \cdot \delta \le E`. -/
 theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_capping_longNeck
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r))) {R ρ : ℝ}

@@ -7,58 +7,64 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Chart
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic orbits of finite-energy Floer pairs of pants for the pair-of-pants data
 
-Let `σ` be a two-form on a compact manifold `M` compatible with a smooth almost complex structure
-`J₀`, let `J q t` be period-one `σ`-tame end structures and `H_q` period-one Hamiltonians. The
-pair-of-pants data on `S = ℂ ∖ {0, 1}` are the perturbation
-`TauCeti.Floer.pairOfPantsPerturbation H` and the structure
-`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ`; beyond the height `2` on each
-end `q` they are `H_q(t) dt` and the end structure `J q t`. This file shows that a `C¹`
-finite-energy Floer solution of these data off finitely many points has asymptotic orbits at its
-ends, whatever family of Floer data it arises as a limit of.
+Let $`\sigma` be a two-form on a compact manifold $`M` compatible with a smooth almost complex
+structure $`J_0`, let $`J(q, t)` be period-one $`\sigma`-tame end structures and $`H_q` period-one
+Hamiltonians. The pair-of-pants data on $`S = \mathbb{C} \setminus \{0, 1\}` are the perturbation
+{forward_lean}`TauCeti.Floer.pairOfPantsPerturbation H` and the structure
+{name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` applied to h₀, J and hJ; beyond
+the height $`2` on each end $`q` they are $`H_q(t) dt` and the end structure $`J(q, t)`. This file
+shows that a $`C^1` finite-energy Floer solution of these data off finitely many points has
+asymptotic orbits at its ends, whatever family of Floer data it arises as a limit of.
 
-* **Orbits along a sequence of heights.** At each end `q` there are an orbit `y_q` of `H_q` and
-  heights `s_n → ∞` such that the end loops `t ↦ v(φ_q(±s_n, t))` converge to `y_q`, from
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset` in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`.
-* **Convergence along the whole ends.** For `C⁴` Hamiltonians, `C³` end structures and
-  nondegenerate orbits of `H_q`, the end loops converge, as `s → ∞`, to a single orbit along the
-  whole end `q`, from
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset` in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed`. For `C³` end structures the
-  pair-of-pants structure is `C³` in the charts of `M`
-  (`TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`).
+* *Orbits along a sequence of heights.* At each end $`q` there are an orbit $`y_q` of $`H_q` and
+  heights $`s_n \to \infty` such that the end loops $`t \mapsto v(\varphi_q(\pm s_n, t))` converge
+  to $`y_q`, from
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`.
+* *Convergence along the whole ends.* For $`C^4` Hamiltonians, $`C^3` end structures and
+  nondegenerate orbits of $`H_q`, the end loops converge, as $`s \to \infty`, to a single orbit
+  along the whole end $`q`, from
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed`. For $`C^3` end structures
+  the pair-of-pants structure is $`C^3` in the charts of $`M`
+  ({name}`TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`).
 
-Both statements are first proved, one end `q` at a time, for the pair-of-pants perturbation and any
-structures `J` on `S` which, read in the positive end chart of `q` beyond the height `2`, are end
-structures `J_q(±t)` and are uniformly tame over compact subsets of `S`; for the first this is
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate` of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`. Such structures arise as
-limits of the structures of families of Floer data that agree with `J` on growing truncations of
-`S`. The statements for the pair-of-pants structure are the special case of its extension off `S`.
+Both statements are first proved, one end $`q` at a time, for the pair-of-pants perturbation and any
+structures $`J` on $`S` which, read in the positive end chart of $`q` beyond the height $`2`, are
+end structures $`J_q(\pm t)` and are uniformly tame over compact subsets of $`S`; for the first this
+is
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate` of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`. Such structures arise as
+limits of the structures of families of Floer data that agree with $`J` on growing truncations of
+$`S`. The statements for the pair-of-pants structure are the special case of its extension off $`S`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for structures cylindrical at an end:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for structures cylindrical at an
+end:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation`:
   for nondegenerate orbits, a finite-energy Floer pair of pants off finitely many points converges
   to a single orbit along the whole end.
 
-In the namespace `TauCeti.SmoothTwoForm.Compatible`, for the pair-of-pants structure:
+In the namespace {name}`TauCeti.SmoothTwoForm.Compatible`, for the pair-of-pants structure:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants`: a finite-energy
-  Floer pair of pants off finitely many points breaks off an orbit at each end.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants`: for
-  nondegenerate orbits, it converges to a single orbit along each whole end.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants`:
+  a finite-energy Floer pair of pants off finitely many points breaks off an orbit at each end.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants`:
+  for nondegenerate orbits, it converges to a single orbit along each whole end.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
 -/
@@ -78,14 +84,15 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {H : Puncture → ℝ → M → ℝ} {ω : SmoothTwoForm I M} {e : M → F}
 
-/-- **A finite-energy Floer pair of pants for structures cylindrical at an end converges along the
-whole end.** Under the hypotheses of
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`, with
-`J` the end structure `J_r(±t)` beyond the height `2` in the positive end chart of `r`, on a
-closed boundaryless manifold `M`, with `C⁴` period-one Hamiltonians `H`, structures `J` that are
-`C³` in the chart at every point of `M` over `S`, and every `1`-periodic orbit of `H r`
-nondegenerate, the loops `t ↦ v(φ_r(±s, t))` converge, as `s → ∞`, to a single `1`-periodic orbit
-of `H r`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer pair of pants for structures cylindrical at an end converges along the
+whole end.* Under the hypotheses of
+{name}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`,
+with {lean}`J` the end structure $`J_r(\pm t)` beyond the height $`2` in the positive end chart of
+{lean}`r`, on a closed boundaryless manifold {lean}`M`, with $`C^4` period-one Hamiltonians
+{lean}`H`, structures {lean}`J` that are $`C^3` in the chart at every point of {lean}`M` over $`S`,
+and every $`1`-periodic orbit of {lean}`H r` nondegenerate, the loops
+$`t \mapsto v(\varphi_r(\pm s, t))` converge, as $`s \to \infty`, to a single $`1`-periodic orbit of
+{lean}`H r`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem
     exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation
     [I.Boundaryless] (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -152,9 +159,9 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {e : M → F}
 
 omit [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- The pair-of-pants structure, extended off `S`, is the end structure `J q (±t)` beyond the height
-`2` in the positive end chart of each end `q`, and it is uniformly tame with respect to `e` over
-every compact subset of `S` when the pair-of-pants structure is. -/
+/-- The pair-of-pants structure, extended off $`S`, is the end structure $`J q (\pm t)` beyond the
+height $`2` in the positive end chart of each end $`q`, and it is uniformly tame with respect to
+{lean}`e` over every compact subset of $`S` when the pair-of-pants structure is. -/
 private theorem exists_eq_pairOfPantsAlmostComplex_and_positiveEndChart (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -187,18 +194,20 @@ private theorem exists_eq_pairOfPantsAlmostComplex_and_positiveEndChart (h₀ : 
   have := hJe q ζ.1 (q.endSign * ζ.2) x hζ
   rwa [endChart_eq_positiveEndChart, endSign_mul_endSign_mul] at this
 
-/-- **A finite-energy Floer pair of pants breaks off a periodic orbit at each end.** Let `σ` be a
-two-form on a compact manifold `M` compatible with a smooth almost complex structure `J₀`, let
-the end structures `J q t` be tamed by `σ`, of period one in `t` and jointly `C²` on `ℝ × M`, and
-at an end `q` let `H_q` be a period-one `C¹` Hamiltonian. Let `e : M → F` be an injective `C¹` map
-into a finite-dimensional normed space with injective differential, and over each compact subset of
-`S = ℂ ∖ {0, 1}` let the pair-of-pants structure of `J` be uniformly tame with respect to `e`. Let
-`Z` be a finite set and `v` a `C¹` map on `S \ Z` solving there the Floer equation of the
-pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation H` for the pair-of-pants
-structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ`, with integrable
-energy density. Then there are a `1`-periodic orbit `y` of the Hamiltonian vector field of `H_q`
-and heights `s_n → ∞` such that the loops `t ↦ v(φ_q(±s_n, t))` converge to `y`, pointwise in `M`
-and uniformly after applying `e`. -/
+/-- *A finite-energy Floer pair of pants breaks off a periodic orbit at each end.* Let {lean}`σ` be
+a two-form on a compact manifold {lean}`M` compatible with a smooth almost complex structure
+{lean}`J₀`, let the end structures $`J(q, t)` be tamed by {lean}`σ`, of period one in $`t` and
+jointly $`C^2` on $`\mathbb{R} \times M`, and at an end {lean}`q` let $`H_q` be a period-one $`C^1`
+Hamiltonian. Let $`e : M \to F` be an injective $`C^1` map into a finite-dimensional normed space
+with injective differential, and over each compact subset of $`S = \mathbb{C} \setminus \{0, 1\}`
+let the pair-of-pants structure of {lean}`J` be uniformly tame with respect to {lean}`e`. Let
+{lean}`Z` be a finite set and {lean}`v` a $`C^1` map on $`S \setminus Z` solving there the Floer
+equation of the pair-of-pants perturbation {lean}`TauCeti.Floer.pairOfPantsPerturbation H` for the
+pair-of-pants structure {lean}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ`,
+with integrable energy density. Then there are a $`1`-periodic orbit $`y` of the Hamiltonian vector
+field of $`H_q` and heights $`s_n \to \infty` such that the loops
+$`t \mapsto v(\varphi_q(\pm s_n, t))` converge to $`y`, pointwise in {lean}`M` and uniformly after
+applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)
@@ -238,12 +247,13 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPa
   exact hω.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation
     q hH hHs hJe he he_inj hde hJ'c hv (fun y hy ↦ by rw [hJ' y hy.1]; exact hfloer y hy) hE
 
-/-- **A finite-energy Floer pair of pants converges along each whole end.** Under the hypotheses of
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants`, on a closed
-boundaryless manifold `M`, with end structures `J q t` jointly `C³` on `ℝ × M`, Hamiltonians `H_q`
-of class `C⁴`, and an end `q` at which every `1`-periodic orbit of `H_q` is
-nondegenerate, the loops `t ↦ v(φ_q(±s, t))` converge, as `s → ∞`, to a single `1`-periodic orbit
-`y` of the Hamiltonian vector field of `H_q`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer pair of pants converges along each whole end.* Under the hypotheses of
+{name}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPants`, on a closed
+boundaryless manifold {lean}`M`, with end structures $`J(q, t)` jointly $`C^3` on
+$`\mathbb{R} \times M`, Hamiltonians $`H_q` of class $`C^4`, and an end {lean}`q` at which every
+$`1`-periodic orbit of $`H_q` is nondegenerate, the loops $`t \mapsto v(\varphi_q(\pm s, t))`
+converge, as $`s \to \infty`, to a single $`1`-periodic orbit $`y` of the Hamiltonian vector field
+of $`H_q`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPants
     [I.Boundaryless] (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

@@ -8,71 +8,80 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Exchange
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the input-exchange family
 
 Graded commutativity of the pair-of-pants product compares the product with the product of the
-exchanged inputs through the input-exchange family of Floer data on `S = ℂ ∖ {0, 1}`: the
-perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`, whose output end is the end at `∞`
-recentred at `c`, together with almost complex structures `J_c`, for `c` in the parameter
-interval `[0, 1]`. The member `c = 0` is the pair-of-pants problem, and the member `c = 1` is the
-problem with exchanged inputs pulled back along `w ↦ 1 - w`. This file proves the interior part of
-Gromov–Floer compactness for the solutions of the whole family, for a symplectic vector space
-target `(V, ω)`, and for a manifold target on the part of the domain mapped into a symplectic
-chart.
+exchanged inputs through the input-exchange family of Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c` =
+{forward_lean}`TauCeti.Floer.exchangePerturbation H c`, whose output end is the end at $`\infty`
+recentred at $`c`, together with almost complex structures $`J_c`, for $`c` in the parameter
+interval $`[0, 1]`. The member $`c = 0` is the pair-of-pants problem, and the member $`c = 1` is the
+problem with exchanged inputs pulled back along $`w \mapsto 1 - w`. This file proves the interior
+part of Gromov–Floer compactness for the solutions of the whole family, for a symplectic vector
+space target $`(V, \omega)`, and for a manifold target on the part of the domain mapped into a
+symplectic chart.
 
 The input is the energy bound of the family
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le`): for period-one
-Hamiltonians with `|H_q| ≤ B_q` and every `c ∈ [0, 1]`, a Floer solution for `(K_c, J_c)` on `S`
-whose input loops and recentred output loops have limiting actions `a_q` has energy at most
-`a_0 + a_1 - a_∞ + B_0 + B_1 + B_∞`. The data `K_c` are smooth jointly in `c`, in the domain point
-of `S` and in the target point (`TauCeti.Floer.contDiffAt_exchangePerturbation_apply`). Hence
-compactness over a compact parameter window
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-applies on every compact window `D` of `S`.
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le`): for
+period-one Hamiltonians with $`|H_q| \le B_q` and every $`c \in [0, 1]`, a Floer solution for
+$`(K_c, J_c)` on $`S` whose input loops and recentred output loops have limiting actions $`a_q` has
+energy at most $`a_0 + a_1 - a_{\infty} + B_0 + B_1 + B_{\infty}`. The data $`K_c` are smooth
+jointly in $`c`, in the domain point of $`S` and in the target point
+({name}`TauCeti.Floer.contDiffAt_exchangePerturbation_apply`). Hence compactness over a compact
+parameter window
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on every compact window $`D` of $`S`.
 
-* `SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange`
-  is the statement for any family `J_c(z, x)` of `ω`-tame structures which is `C²` jointly in
-  `(c, z, x)` near the parameter window.
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchangeAlmostComplex`,
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange)}`SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange`
+  is the statement for any family $`J_c(z, x)` of $`\omega`-tame structures which is $`C^2` jointly
+  in $`(c, z, x)` near the parameter window.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchangeAlmostComplex)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchangeAlmostComplex`,
   in the same namespace, applies it to the almost complex structures
-  `TauCeti.Floer.exchangeAlmostComplex` of the family, built from an `ω`-compatible base structure
-  and period-one `C²` end structures (`TauCeti.Floer.contDiffAt_exchangeAlmostComplex`).
+  {name}`TauCeti.Floer.exchangeAlmostComplex` of the family, built from an $`\omega`-compatible base
+  structure and period-one $`C^2` end structures
+  ({name}`TauCeti.Floer.contDiffAt_exchangeAlmostComplex`).
 
-Both give a threshold `δ > 0` such that every sequence of solutions for parameters `cₖ` in a
-compact window `C ⊆ [0, 1]`, with action differences `aₖ(0) + aₖ(1) - aₖ(∞) ≤ A` and images of
-an open `Ω ⊆ D` in a compact `K ⊆ V`, has a subsequence whose parameters converge to some `c₀ ∈ C`
-and which converges locally uniformly on `Ω` off a finite set `Z` of bubbling points, with
-`#Z * δ ≤ A + B₀ + B₁ + B_∞`. The regularity of the limit, the bubbles at the points of `Z`, and
-breaking along the three ends are not treated here.
+Both give a threshold $`\delta > 0` such that every sequence of solutions for parameters $`c_k` in a
+compact window $`C \subseteq [0, 1]`, with action differences $`a_k(0) + a_k(1) - a_k(\infty) \le A`
+and images of an open $`\Omega \subseteq D` in a compact $`K \subseteq V`, has a subsequence whose
+parameters converge to some $`c_0 \in C` and which converges locally uniformly on $`\Omega` off a
+finite set $`Z` of bubbling points, with $`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`. The
+regularity of the limit, the bubbles at the points of $`Z`, and breaking along the three ends are
+not treated here.
 
-**Manifold targets.** For a target manifold `M` with a nondegenerate two-form `ω`, such as a
+*Manifold targets.* For a target manifold $`M` with a nondegenerate two-form $`\omega`, such as a
 closed symplectic manifold, the energy bound of the family (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`abs_integral_floerEnergyDensity_exchangePerturbation_sub_le`) says that, uniformly in `c ∈ [0, 1]`,
-the Floer energy over `S` exceeds the topological energy `∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt`,
-the symplectic area plus the Hamiltonian terms at the asymptotic orbits `x_q`, by at most
-`B₀ + B₁ + B_∞`. The data `K_c` are smooth jointly in `c`, the domain point and the target point
-of `M` (`TauCeti.Floer.contMDiffAt_exchangePerturbation`), so the Hamiltonians read in a symplectic
-chart `φ : M ⊇ U → V`, such as a Darboux chart, are `C³` in `(c, z, y)`. The compactness theorem
-over a compact parameter window in a symplectic chart (in the same namespace,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`) then applies to
-solutions with topological energy at most `A` whose images of `Ω` stay in a compact subset `K` of
-the chart source (in the same namespace,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange`). The structures
-`J_c(z, x)` on the tangent spaces of `M` are any family tamed by `ω` on `S`, read in the chart by a
-family `J'_c(z, y)` with `dφ_x ∘ J_c(z, x) = J'_c(z, φ x) ∘ dφ_x` that is `C²` in `(c, z, y)`. The
-limit is read in `M`: the coordinate maps converge locally uniformly off the bubbling points, and
-the maps themselves converge pointwise. Solutions in a closed manifold with arbitrary images,
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_exchangePerturbation_sub_le)}`abs_integral_floerEnergyDensity_exchangePerturbation_sub_le`)
+says that, uniformly in $`c \in [0, 1]`, the Floer energy over $`S` exceeds the topological energy
+$`\int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt`, the symplectic area plus the
+Hamiltonian terms at the asymptotic orbits $`x_q`, by at most $`B_0 + B_1 + B_{\infty}`. The data
+$`K_c` are smooth jointly in $`c`, the domain point and the target point of $`M`
+({name}`TauCeti.Floer.contMDiffAt_exchangePerturbation`), so the Hamiltonians read in a symplectic
+chart $`\varphi : M \supseteq U \to V`, such as a Darboux chart, are $`C^3` in $`(c, z, y)`. The
+compactness theorem over a compact parameter window in a symplectic chart (in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+then applies to solutions with topological energy at most $`A` whose images of $`\Omega` stay in a
+compact subset $`K` of the chart source (in the same namespace,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange`).
+The structures $`J_c(z, x)` on the tangent spaces of $`M` are any family tamed by $`\omega` on $`S`,
+read in the chart by a family $`J'_c(z, y)` with
+$`d\varphi_x \circ J_c(z, x) = J'_c(z, \varphi(x)) \circ d\varphi_x` that is $`C^2` in $`(c, z, y)`.
+The limit is read in $`M`: the coordinate maps converge locally uniformly off the bubbling points,
+and the maps themselves converge pointwise. Solutions in a closed manifold with arbitrary images,
 covered by several charts, are treated in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Closed`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Closed`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -89,19 +98,23 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **Solutions of the input-exchange family converge off finitely many bubbling points.** Let
-`K_c` be the input-exchange family of period-one `C³` Hamiltonians `H_q` with `|H_q| ≤ B_q`, and
-let `J_c(z, x)` be almost complex structures which are `C²` jointly in `(c, z, x)` on `U × S × V`,
-for an open set `U ⊆ ℝ` of parameters and `S = ℂ ∖ {0, 1}` read in real coordinates. Fix compact
-sets `C ⊆ U ∩ [0, 1]`, `D ⊆ S` and `K ⊆ V`, with `J_c(z, x)` tamed by `ω` for `c ∈ C` and
-`z ∈ S`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions of
-`(du - X_{K_{cₖ}})^{0,1} = 0` on `S` for `J_{cₖ}(z, u)`, with `cₖ ∈ C`, limiting actions `aₖ(q)` of
-the input loops `uₖ(φ_q(R + i t))` and of the recentred output loops `uₖ(cₖ + φ_∞(-R + i t))`
-satisfying `aₖ(0) + aₖ(1) - aₖ(∞) ≤ A`, and `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a
-subsequence `φ`, a limit `c₀ ∈ C` of `c_{φ n}`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ A + B_0 + B_1 + B_∞`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc
-about a point of `Z` eventually carries energy at least `δ`, the differentials are uniformly
-bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Solutions of the input-exchange family converge off finitely many bubbling points.* Let $`K_c`
+be the input-exchange family of period-one $`C^3` Hamiltonians $`H_q` with $`|H_q| \le B_q`, and let
+$`J_c(z, x)` be almost complex structures which are $`C^2` jointly in $`(c, z, x)` on
+$`U \times S \times V`, for an open set $`U \subseteq \mathbb{R}` of parameters and
+$`S = \mathbb{C} \setminus \{0, 1\}` read in real coordinates. Fix compact sets
+$`C \subseteq U \cap [0, 1]`, $`D \subseteq S` and $`K \subseteq V`, with $`J_c(z, x)` tamed by
+{lean}`ω` for $`c \in C` and $`z \in S`. There is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be $`C^3` solutions of $`(du - X_{K_{c_k}})^{0,1} = 0` on $`S` for
+$`J_{c_k}(z, u)`, with $`c_k \in C`, limiting actions $`a_k(q)` of the input loops
+$`u_k(\varphi_q(R + i t))` and of the recentred output loops
+$`u_k(c_k + \varphi_{\infty}(-R + i t))` satisfying $`a_k(0) + a_k(1) - a_k(\infty) \le A`, and
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence
+$`\varphi`, a limit $`c_0 \in C` of $`c_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`, and a continuous $`v : \Omega \setminus Z \to K`
+such that along $`\varphi` every disc about a point of $`Z` eventually carries energy at least
+$`\delta`, the differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+and $`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q)
@@ -175,17 +188,19 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_ex
   exact hconv hΩ hΩD hcC (fun k ↦ (hu k).mono hΩS) (fun k z hz ↦ hfl k z (hΩS hz)) huK
     (fun k ↦ (hE k).1) fun k ↦ (hE k).2
 
-/-- **Solutions of the input-exchange family converge off finitely many bubbling points**, for the
-almost complex structures `TauCeti.Floer.exchangeAlmostComplex` of the family. Let `H_q` be
-period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible, and let `J_q(t, x)`
-be period-one `C²` families of `ω`-tame structures on the three ends. Fix compact sets
-`C ⊆ [0, 1]`, `D ⊆ S = ℂ ∖ {0, 1}` (in real coordinates) and `K ⊆ V`. There is a threshold
-`δ > 0` such that every sequence of `C³` solutions `uₖ` on `S` of the Floer equation for the
-members `cₖ ∈ C` of the family, with limiting end actions satisfying
-`aₖ(0) + aₖ(1) - aₖ(∞) ≤ A` and `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`, has a subsequence with
-parameters converging in `C`, converging locally uniformly on `Ω` off a finite set `Z` of bubbling
-points with `#Z * δ ≤ A + B_0 + B_1 + B_∞`, as in
-`SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange`. -/
+/-- *Solutions of the input-exchange family converge off finitely many bubbling points*, for the
+almost complex structures {name}`TauCeti.Floer.exchangeAlmostComplex` of the family. Let $`H_q` be
+period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible, and
+let $`J_q(t, x)` be period-one $`C^2` families of {lean}`ω`-tame structures on the three ends. Fix
+compact sets $`C \subseteq [0, 1]`, $`D \subseteq S = \mathbb{C} \setminus \{0, 1\}` (in real
+coordinates) and $`K \subseteq V`. There is a threshold $`\delta > 0` such that every sequence of
+$`C^3` solutions $`u_k` on $`S` of the Floer equation for the members $`c_k \in C` of the family,
+with limiting end actions satisfying $`a_k(0) + a_k(1) - a_k(\infty) \le A` and
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`, has a subsequence with parameters
+converging in {lean}`C`, converging locally uniformly on $`\Omega` off a finite set $`Z` of bubbling
+points with $`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`, as in
+{name}`SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange`.
+-/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchangeAlmostComplex
     (ω : SymplecticForm V) {J₀ : AlmostComplexStructure V}
     {J : Puncture → ℝ → V → AlmostComplexStructure V} (h₀ : ω.Compatible J₀)
@@ -247,27 +262,31 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {H : Puncture → ℝ → M → ℝ}
 
-/-- **Solutions of the input-exchange family in a symplectic chart of a manifold converge off
-finitely many bubbling points.** Let `ω` be a nondegenerate two-form on `M` and let `H_q` be
-period-one `C³` Hamiltonians on `M` with `|H_q| ≤ B_q`. Let `φ` be a smooth partial
-diffeomorphism from `M` onto an open subset of `V` pulling the symplectic form `ω₀` back to `ω` on
-a compact set `K ⊆ φ.source`, such as a Darboux chart. Let `J_c(z, x)` be structures on the
-tangent spaces of `M`, tamed by `ω` for `c` in a compact window `C ⊆ [0, 1]` of parameters and
-`z ∈ S = ℂ ∖ {0, 1}` (in real coordinates), and let `J'_c(z, y)` be these structures read in the
-chart, `dφ_x ∘ J_c(z, x) = J'_c(z, φ x) ∘ dφ_x` for `c ∈ C`, `z ∈ D` and `x ∈ K`, which are `C²`
-jointly in `(c, z, y)` on an open set `W` containing `C × D × φ(K)`, for a compact `D ⊆ S`.
-There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³` maps from `S` to `M`
-solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` for the structures `J_{cₖ}(z, u)`, with
-`cₖ ∈ C`, whose input loops `uₖ(φ_q(R + i t))` and recentred output loops
-`uₖ(cₖ + φ_∞(-R + i t))` converge pointwise to loops `xₖ q` as `R → ∞`, whose Floer energy and
-symplectic area densities are integrable over `S`, whose topological energy
-`∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`, and with `uₖ(Ω) ⊆ K` for an open
-`Ω ⊆ D`. Then there are a subsequence `ψ`, a limit `c₀ ∈ C` of `c_{ψ n}`, a finite set `Z ⊆ Ω`
-with `#Z * δ ≤ A + B₀ + B₁ + B_∞`, and a map `v`, continuous on `Ω \ Z` with values in `K`, such
-that along `ψ` every disc about a point of `Z` eventually carries Floer energy at least `δ`, the
-differentials of the coordinate maps `φ ∘ u_{ψ n}` are uniformly bounded on every compact subset
-of `Ω \ Z`, the coordinate maps converge to `φ ∘ v` locally uniformly on `Ω \ Z`, and
-`u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+/-- *Solutions of the input-exchange family in a symplectic chart of a manifold converge off
+finitely many bubbling points.* Let {lean}`ω` be a nondegenerate two-form on {lean}`M` and let
+$`H_q` be period-one $`C^3` Hamiltonians on {lean}`M` with $`|H_q| \le B_q`. Let {lean}`φ` be a
+smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V` pulling the symplectic
+form {lean}`ω₀` back to {lean}`ω` on a compact set {lean}`K ⊆ φ.source`, such as a Darboux chart.
+Let $`J_c(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` for $`c` in a
+compact window $`C \subseteq [0, 1]` of parameters and $`z \in S = \mathbb{C} \setminus \{0, 1\}`
+(in real coordinates), and let $`J'_c(z, y)` be these structures read in the chart,
+$`d\varphi_x \circ J_c(z, x) = J'_c(z, \varphi(x)) \circ d\varphi_x` for $`c \in C`, $`z \in D` and
+$`x \in K`, which are $`C^2` jointly in $`(c, z, y)` on an open set {lean}`W` containing
+$`C \times D \times \varphi(K)`, for a compact $`D \subseteq S`. There is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be $`C^3` maps from $`S` to {lean}`M` solving the Floer
+equation $`(du - X_{K_{c_k}})^{0,1} = 0` for the structures $`J_{c_k}(z, u)`, with $`c_k \in C`,
+whose input loops $`u_k(\varphi_q(R + i t))` and recentred output loops
+$`u_k(c_k + \varphi_{\infty}(-R + i t))` converge pointwise to loops $`x_k q` as $`R \to \infty`,
+whose Floer energy and symplectic area densities are integrable over $`S`, whose topological energy
+$`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q, t))\,dt` is at most $`A`, and with
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence $`\psi`,
+a limit $`c_0 \in C` of $`c_{\psi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`, and a map $`v`, continuous on
+$`\Omega \setminus Z` with values in {lean}`K`, such that along $`\psi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the differentials of the coordinate maps
+$`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_exchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

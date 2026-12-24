@@ -15,78 +15,87 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Recentring
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear gluing along the pair of pants pre-glued at a recentred output end
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on `S = ℂ ∖ {0, 1}`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Far out on the output end, `K_c` is `H_∞(t) dt` in the end chart
-`φ_c(ζ) = φ'_∞(ζ) + (c, 0)` recentred at `c`. Let `u` solve the Floer equation there and converge
-along the recentred output end to an orbit `x`, and let `v` be a Floer cylinder breaking off there.
-Gluing the broken configuration starts from the map `w_R = preglueAffineEnd c 1 ∞ x u v R`
-pre-glued at the recentred output end (`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the
-height `R - 1` of the recentred end and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton
-iteration that corrects `w_R` to a solution needs a right inverse of the linearized operator
-`D_{w_R} : W^{1,2}_0(S) → L²(S)` of the cylindrical weight whose norm does not depend on `R`.
+$`K_c` $`=` {name}`TauCeti.Floer.exchangePerturbation` $`H` $`c`, that is
+$`K_c = \operatorname{exchangePerturbation}(H, c)`, $`0 \le c \le 1`, on
+$`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Far out on the output end, $`K_c` is
+$`H_{\infty}(t) dt` in the end chart $`\varphi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)`
+recentred at $`c`. Let $`u` solve the Floer equation there and converge along the recentred output
+end to an orbit $`x`, and let $`v` be a Floer cylinder breaking off there. Gluing the broken
+configuration starts from the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+pre-glued at the recentred output end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to
+the height $`R - 1` of the recentred end and the translate $`v(s - 2R, t)` beyond $`R + 1`. The
+Newton iteration that corrects $`w_R` to a solution needs a right inverse of the linearized operator
+$`D_{w_R} : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight whose norm does not depend on $`R`.
 
-This file proves that if `D_u` and the linearized operator `D_v` of the end datum along `v` have
-bounded right inverses, then so does `D_{w_R}` for every large `R`, with a bound independent of `R`
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd` in the
-namespace `TauCeti.SymplecticForm`). It also proves that the Fredholm index is additive: if `D_u`
-and `D_v` are Fredholm, then so is `D_{w_R}` for every large `R`, and
-`ind D_{w_R} = ind D_u + ind D_v`
-(`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd` in the same
-namespace). When `D_u` and `D_v` have bounded right inverses and finite-dimensional kernels,
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-(`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueAffineEnd` in
-the same namespace), the kernel count that the nonlinear gluing at this end needs. These are the
+This file proves that if $`D_u` and the linearized operator $`D_v` of the end datum along $`v` have
+bounded right inverses, then so does $`D_{w_R}` for every large $`R`, with a bound independent of
+$`R`
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`
+in the namespace {name}`TauCeti.SymplecticForm`). It also proves that the Fredholm index is
+additive: if $`D_u` and $`D_v` are Fredholm, then so is $`D_{w_R}` for every large $`R`, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
+({forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd`
+in the same namespace). When $`D_u` and $`D_v` have bounded right inverses and finite-dimensional
+kernels, $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueAffineEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueAffineEnd`
+in the same namespace), the kernel count that the nonlinear gluing at this end needs. These are the
 counterparts for a recentred output end of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
-`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd` and
-`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, in the same
-namespace. They are derived from the gluing estimates behind them,
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued` in the same namespace, and
-the linear gluing estimate and index additivity for a cylinder glued into an end with a band chart,
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing` and
-`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`.
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
+{name (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`
+and
+{name (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`,
+in the same namespace. They are derived from the gluing estimates behind them,
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`
+in the same namespace, and the linear gluing estimate and index additivity for a cylinder glued into
+an end with a band chart,
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing` and
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`.
 
-* **The recentred band chart.** The recentred end chart is the conformal band chart of the
-  standard output end moved by `(c, 0)` (`TauCeti.ConformalBandChart.translate`). The linear gluing
+* *The recentred band chart.* The recentred end chart is the conformal band chart of the standard
+  output end moved by $`(c, 0)` ({name}`TauCeti.ConformalBandChart.translate`). The linear gluing
   estimate and the index additivity for a cylinder glued into an end with a band chart apply to it,
-  with the transfer along it cut off below the height `1` of the recentred end
-  (`TauCeti.Floer.recenteredFarEndTransfer`). The index additivity also needs that the chart leaves
-  every compact set
-  (`TauCeti.Floer.exists_forall_le_fst_positiveEndBandChart_translate_chart_notMem`), since
-  `‖φ'_∞(s, t)‖ = 2 e^{2πs}`, and that its conformal scale times the square root of the weight is
-  at least `1` far out; it is at least `π` for `s ≥ 0`
-  (`TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`). The
-  kernel of the linearized operator along `w_R` is identified in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Kernel`.
-* **Reading the data in the standard chart.** The cut-off translation `ψ = Φ_c`
-  (`TauCeti.Floer.exchangeMap`) maps `S` to itself, is the identity near the punctures `0`, `1` and
-  the translation by `(c, 0)` far out on the output end. The data, `u` and the pre-glued map read
-  through `ψ` are therefore pair-of-pants data, a solution far out on the standard output end and
-  the pre-glued pair of pants of `u ∘ ψ` there, to which the gluing estimates of the pre-glued pair
-  of pants apply
-  (`TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`).
-* **The weight.** The weight `ρ` enters the coefficient field on conformal jets only through the
-  factor `ρ^(-1/2)` of its zeroth-order part, and the jet coefficient of the transfer only through
-  the factor `√ρ` of the value of a jet, so the coefficient field read along a chart does not depend
-  on the weight
-  (`firstOrderJetCoeff_smul_comp_transferCoeff_of_mul_sqrt_eq` in the namespace
-  `TauCeti.ConformalBandChart`). Read in the recentred chart, the data are thus exactly the data
-  read through `ψ` in the standard chart. Off the chart, translating the data changes their
-  coefficient field only through the ratio of the weights
-  (`norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_comp_add_le` in the namespace
-  `TauCeti.SymplecticForm`), which tends to `1` far out
-  (`TauCeti.Floer.tendsto_sqrt_cylindricalWeight_div_sqrt_cylindricalWeight_add`).
+  with the transfer along it cut off below the height $`1` of the recentred end
+  ({forward}`TauCeti.Floer.recenteredFarEndTransfer`). The index additivity also needs that the
+  chart leaves every compact set
+  ({forward}`TauCeti.Floer.exists_forall_le_fst_positiveEndBandChart_translate_chart_notMem`), since
+  $`\|\varphi'_{\infty}(s, t)\| = 2 e^{2\pi s}`, and that its conformal scale times the square root
+  of the weight is at least $`1` far out; it is at least $`\pi` for $`s \ge 0`
+  ({name}`TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`). The
+  kernel of the linearized operator along $`w_R` is identified in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Kernel`.
+* *Reading the data in the standard chart.* The cut-off translation $`\psi = \Phi_c`
+  ({name}`TauCeti.Floer.exchangeMap`) maps $`S` to itself, is the identity near the punctures $`0`,
+  $`1` and the translation by $`(c, 0)` far out on the output end. The data, $`u` and the pre-glued
+  map read through $`\psi` are therefore pair-of-pants data, a solution far out on the standard
+  output end and the pre-glued pair of pants of $`u \circ \psi` there, to which the gluing estimates
+  of the pre-glued pair of pants apply
+  ({name}`TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`).
+* *The weight.* The weight $`\rho` enters the coefficient field on conformal jets only through the
+  factor $`\rho^{-1/2}` of its zeroth-order part, and the jet coefficient of the transfer only
+  through the factor $`\sqrt{\rho}` of the value of a jet, so the coefficient field read along a
+  chart does not depend on the weight
+  ({name (full := TauCeti.ConformalBandChart.firstOrderJetCoeff_smul_comp_transferCoeff_of_mul_sqrt_eq)}`firstOrderJetCoeff_smul_comp_transferCoeff_of_mul_sqrt_eq`
+  in the namespace {name}`TauCeti.ConformalBandChart`). Read in the recentred chart, the data are
+  thus exactly the data read through $`\psi` in the standard chart. Off the chart, translating the
+  data changes their coefficient field only through the ratio of the weights
+  ({name (full := TauCeti.SymplecticForm.norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_comp_add_le)}`norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_comp_add_le`
+  in the namespace {name}`TauCeti.SymplecticForm`), which tends to $`1` far out
+  ({name}`TauCeti.Floer.tendsto_sqrt_cylindricalWeight_div_sqrt_cylindricalWeight_add`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants and the family
   behind the commutativity of the product.
 -/
@@ -106,8 +115,8 @@ namespace Floer
 
 /-! ### The cylindrical weight far out -/
 
-/-- Far out on the output end, the cylindrical weight and its translate by `(c, 0)` have a ratio
-within `ε` of `1`. -/
+/-- Far out on the output end, the cylindrical weight and its translate by $`(c, 0)` have a ratio
+within {lean}`ε` of $`1`. -/
 private theorem exists_forall_abs_one_sub_sqrt_cylindricalWeight_div_le (c : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ T : ℝ, ∀ z : ℝ × ℝ, Complex.equivRealProdCLM.symm z ≠ 0 → T < (positiveEndCoord inf z).1 →
@@ -127,8 +136,8 @@ private theorem exists_forall_abs_one_sub_sqrt_cylindricalWeight_div_le (c : ℝ
   rw [Real.dist_eq, abs_sub_comm] at hz
   exact hz.le
 
-/-- An almost everywhere statement on `S` holds almost everywhere on `S` at the translates
-`z - (c, 0)` that lie in `S`. -/
+/-- An almost everywhere statement on $`S` holds almost everywhere on $`S` at the translates
+$`z - (c, 0)` that lie in $`S`. -/
 private theorem ae_restrict_sub_of_ae_restrict {P : ℝ × ℝ → Prop} (c : ℝ)
     (h : ∀ᵐ z ∂volume.restrict thricePuncturedSphereReal, P z) :
     ∀ᵐ z ∂volume.restrict thricePuncturedSphereReal,
@@ -144,8 +153,9 @@ section Data
 
 variable [FiniteDimensional ℝ V]
 
-/-- Data and a map read through the cut-off translation `ψ = Φ_c`, `|c| ≤ 1`, have a coefficient
-field on conformal jets continuous on `S` when the data are smooth on `S` and the map is `C¹`. -/
+/-- Data and a map read through the cut-off translation $`\psi = \Phi_c`, $`|c| \le 1`, have a
+coefficient field on conformal jets continuous on $`S` when the data are smooth on $`S` and the map
+is $`C^1`. -/
 private theorem continuousOn_floerConformalJetCoeff_comp_exchangeMap (ω : SymplecticForm V)
     {c : ℝ} (hc : |c| ≤ 1) {J : ℝ × ℝ → V → V →L[ℝ] V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ∀ y, ContDiffAt ℝ 1 (uncurry J) (z, y))
@@ -165,10 +175,10 @@ private theorem continuousOn_floerConformalJetCoeff_comp_exchangeMap (ω : Sympl
     (fun z hz ↦ contDiffAt_comp_exchangeMap_prod (hKt _ (hψS z hz) _))
     (hu.comp (contDiff_exchangeMap c).contDiffOn hψS)
 
-/-- Off the disc `|z| ≤ 8`, where the cut-off translation `ψ = Φ_c`, `0 ≤ c ≤ 1`, is the translation
-by `(c, 0)`, the point `z + (c, 0)` lies in `S`, and wherever the ratio `√ρ(z + (c, 0)) / √ρ(z)` is
-within `1` of `1` the coefficient field of the data read through `ψ` at `z` is at most twice that
-of the data at `z + (c, 0)`. -/
+/-- Off the disc $`|z| \le 8`, where the cut-off translation $`\psi = \Phi_c`, $`0 \le c \le 1`, is
+the translation by $`(c, 0)`, the point $`z + (c, 0)` lies in $`S`, and wherever the ratio
+$`\sqrt{\rho}(z + (c, 0)) / \sqrt{\rho}(z)` is within $`1` of $`1` the coefficient field of the data
+read through $`\psi` at {lean}`z` is at most twice that of the data at $`z + (c, 0)`. -/
 private theorem norm_floerConformalJetCoeff_comp_exchangeMap_le_two_mul (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {z : ℝ × ℝ} (h8 : 8 < ‖Complex.equivRealProdCLM.symm z‖)
@@ -190,12 +200,13 @@ private theorem norm_floerConformalJetCoeff_comp_exchangeMap_le_two_mul (ω : Sy
   exact ω.norm_floerConformalJetCoeff_comp_add_le_two_mul cylindricalWeight J Ks Kt u rfl
     (Real.sqrt_pos.2 (isWeight_cylindricalWeight.pos _ hzc)) hr
 
-/-- **Data read through the cut-off translation have an essentially bounded coefficient field.**
-If the coefficient field on conformal jets of data `(J, K_s, K_t)` smooth on `S` along a map `u`
-which is `C¹` on `S` is essentially bounded on `S`, then so is that of the data and the map read
-through the cut-off translation `ψ = Φ_c`, `0 ≤ c ≤ 1`: near the punctures `0`, `1` they are the
-data and the map themselves, over a compact part of `S` the field is continuous, and far out on the
-output end they are the translates by `(c, 0)`, whose field is at most twice the original one. -/
+/-- *Data read through the cut-off translation have an essentially bounded coefficient field.* If
+the coefficient field on conformal jets of data $`(J, K_s, K_t)` smooth on $`S` along a map
+{lean}`u` which is $`C^1` on $`S` is essentially bounded on $`S`, then so is that of the data and
+the map read through the cut-off translation $`\psi = \Phi_c`, $`0 \le c \le 1`: near the punctures
+$`0`, $`1` they are the data and the map themselves, over a compact part of $`S` the field is
+continuous, and far out on the output end they are the translates by $`(c, 0)`, whose field is at
+most twice the original one. -/
 private theorem memLp_floerConformalJetCoeff_comp_exchangeMap (ω : SymplecticForm V) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {J : ℝ × ℝ → V → V →L[ℝ] V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ∀ y, ContDiffAt ℝ 1 (uncurry J) (z, y))
@@ -255,12 +266,13 @@ private theorem memLp_floerConformalJetCoeff_comp_exchangeMap (ω : SymplecticFo
     h8 hr.le
   exact le_max_of_le_right (h.trans (by linarith [hzM' hzc']))
 
-/-- **Reading the data in the recentred chart is reading them through `ψ` in the standard chart.**
-Let `ζ.1 > 1`, so that the cut-off translation `ψ = Φ_c` is the translation by `(c, 0)` near
-`φ'_∞(ζ)`, and let `w` agree near `φ'_∞(ζ)` with `y ↦ u(y + (c, 0))`. Then the coefficient field on
-conformal jets of the data read through `ψ` along `w`, read in the standard output end chart with
-the cutoff `1`, is the coefficient field of the data along `u` read in the output end chart moved by
-`(c, 0)`: the weight does not matter once read along a chart. -/
+/-- *Reading the data in the recentred chart is reading them through $`\psi` in the standard chart.*
+Let {lean}`ζ.1 > 1`, so that the cut-off translation $`\psi = \Phi_c` is the translation by
+$`(c, 0)` near $`\varphi'_{\infty}(\zeta)`, and let {lean}`w` agree near $`\varphi'_{\infty}(\zeta)`
+with $`y \mapsto u(y + (c, 0))`. Then the coefficient field on conformal jets of the data read
+through $`\psi` along {lean}`w`, read in the standard output end chart with the cutoff $`1`, is the
+coefficient field of the data along {lean}`u` read in the output end chart moved by $`(c, 0)`: the
+weight does not matter once read along a chart. -/
 private theorem floerConformalJetCoeff_comp_exchangeMap_comp_transferCoeff (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u w : ℝ × ℝ → V} {c : ℝ}
     {ζ : ℝ × ℝ} (hζ : 1 < ζ.1) (hw : w =ᶠ[𝓝 (positiveEndChart inf ζ)] fun y ↦ u (y + (c, 0)))
@@ -290,11 +302,13 @@ private theorem floerConformalJetCoeff_comp_exchangeMap_comp_transferCoeff (ω :
 
 end Data
 
-/-- **Far out on the output end, the pre-glued pair of pants of a map read through `ψ` is the
-translate of the map pre-glued at the recentred output end.** Beyond the height `1` of the output
-end, where the cut-off translation `ψ = Φ_c` is the translation by `(c, 0)`, the pre-glued pair of
-pants `preglueEnd ∞ x (u ∘ ψ) v R` agrees with `y ↦ w_R(y + (c, 0))` for the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the output end recentred at `c`. -/
+/-- *Far out on the output end, the pre-glued pair of pants of a map read through $`\psi` is the
+translate of the map pre-glued at the recentred output end.* Beyond the height $`1` of the output
+end, where the cut-off translation $`\psi = \Phi_c` is the translation by $`(c, 0)`, the pre-glued
+pair of pants $`\operatorname{preglueEnd}(\infty, x, u \circ \psi, v, R)` agrees with
+$`y \mapsto w_R(y + (c, 0))` for the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the output end
+recentred at {lean}`c`. -/
 private theorem preglueEnd_comp_exchangeMap_eventuallyEq {c R : ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V}
     {y : ℝ × ℝ} (hy : 1 < (positiveEndCoord inf y).1) :
     preglueEnd inf x (u ∘ exchangeMap c) v R =ᶠ[𝓝 y]
@@ -324,8 +338,8 @@ private theorem preglueEnd_comp_exchangeMap_eventuallyEq {c R : ℝ} {x : ℝ �
 
 /-! ### The transfer along the recentred output end -/
 
-/-- The end cutoff of the output end at the height `2`, moved by `(c, 0)` with `0 ≤ c ≤ 1`, is
-supported in `S` away from the moved center `(c, 0)`. -/
+/-- The end cutoff of the output end at the height $`2`, moved by $`(c, 0)` with $`0 \le c \le 1`,
+is supported in $`S` away from the moved center $`(c, 0)`. -/
 theorem mem_thricePuncturedSphereReal_of_mem_tsupport_endCutoff_two_sub {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℝ × ℝ}
     (hz : z ∈ tsupport fun z ↦ endCutoff inf 2 (z - (c, 0)))
@@ -342,9 +356,9 @@ theorem mem_thricePuncturedSphereReal_of_mem_tsupport_endCutoff_two_sub {c : ℝ
   exact (mem_thricePuncturedSphereReal_and_pos_of_one_lt (abs_le.2 ⟨by linarith, hc₁⟩)
     (by linarith [sub_one_lt_fst_positiveEndCoord_of_mem_tsupport inf hw hc])).1
 
-/-- The band coordinates of the output end chart moved by `(c, 0)` read every `C²` section of the
-cylinder of period one in the angular coordinate as a map that is `C²` away from the moved
-center `(c, 0)`. -/
+/-- The band coordinates of the output end chart moved by $`(c, 0)` read every $`C^2` section of the
+cylinder of period one in the angular coordinate as a map that is $`C^2` away from the moved
+center $`(c, 0)`. -/
 theorem contDiffAt_comp_positiveEndBandChart_translate_bandCoord {c : ℝ} {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 2 ξ) (hξp : ∀ s t, ξ (s, t + 1) = ξ (s, t)) {z : ℝ × ℝ}
     (hz : z ≠ ((positiveEndBandChart inf).translate (c, 0)).center) :
@@ -355,8 +369,8 @@ theorem contDiffAt_comp_positiveEndBandChart_translate_bandCoord {c : ℝ} {ξ :
     (.of_forall fun y ↦ ?_)
   simp only [comp_apply, ConformalBandChart.translate_bandCoord, positiveEndBandChart_bandCoord]
 
-/-- Beyond the height `3` of the output end chart moved by `(c, 0)`, the jet coefficient of the
-transfer with the end cutoff at the height `2` moved by `(c, 0)` is that of the cutoff `1`. -/
+/-- Beyond the height $`3` of the output end chart moved by $`(c, 0)`, the jet coefficient of the
+transfer with the end cutoff at the height $`2` moved by $`(c, 0)` is that of the cutoff $`1`. -/
 theorem transferCoeff_translate_endCutoff_of_three_le {c : ℝ} {ζ : ℝ × ℝ} (hζ : 3 ≤ ζ.1) :
     ((positiveEndBandChart inf).translate (c, 0)).transferCoeff (V := V) cylindricalWeight
         (fun z ↦ endCutoff inf 2 (z - (c, 0))) ζ =
@@ -370,9 +384,9 @@ theorem transferCoeff_translate_endCutoff_of_three_le {c : ℝ} {ζ : ℝ × ℝ
   · rw [positiveEndBandChart_chart]
     exact fderiv_endCutoff_positiveEndChart_eq_zero inf (Or.inr (by linarith))
 
-/-- **The transfer along the recentred output end is bounded.** The jet coefficient of the transfer
-along the output end chart moved by `(c, 0)`, `0 ≤ c ≤ 1`, for the cylindrical weight and the end
-cutoff at the height `2` moved by `(c, 0)`, is bounded. -/
+/-- *The transfer along the recentred output end is bounded.* The jet coefficient of the transfer
+along the output end chart moved by $`(c, 0)`, $`0 \le c \le 1`, for the cylindrical weight and the
+end cutoff at the height $`2` moved by $`(c, 0)`, is bounded. -/
 theorem exists_forall_norm_transferCoeff_translate_endCutoff_le {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) :
     ∃ τ : ℝ, ∀ ζ, ‖((positiveEndBandChart inf).translate (c, 0)).transferCoeff (V := V)
@@ -413,9 +427,9 @@ theorem exists_forall_norm_transferCoeff_translate_endCutoff_le {c : ℝ} (hc₀
     gcongr
   linarith
 
-/-- The jet coefficient of the transfer along the output end chart moved by `(c, 0)`,
-`0 ≤ c ≤ 1`, for the cylindrical weight and the end cutoff at the height `2` moved by `(c, 0)`, is
-essentially bounded. -/
+/-- The jet coefficient of the transfer along the output end chart moved by $`(c, 0)`,
+$`0 \le c \le 1`, for the cylindrical weight and the end cutoff at the height $`2` moved by
+$`(c, 0)`, is essentially bounded. -/
 theorem memLp_transferCoeff_translate_endCutoff {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     MemLp (((positiveEndBandChart inf).translate (c, 0)).transferCoeff (V := V) cylindricalWeight
       fun z ↦ endCutoff inf 2 (z - (c, 0))) ∞ StripSobolev.stripMeasure := by
@@ -429,14 +443,15 @@ theorem memLp_transferCoeff_translate_endCutoff {c : ℝ} (hc₀ : 0 ≤ c) (hc�
         mem_thricePuncturedSphereReal_of_mem_tsupport_endCutoff_two_sub hc₀ hc₁ hz
           hzc)).aestronglyMeasurable) τ (.of_forall hτ)
 
-/-- **The far-end transfer along the recentred output end.** For `0 ≤ c ≤ 1`, the transfer
-`W^{1,2}(ℝ × S¹) → W^{1,2}_0(S)` for the cylindrical weight along the output end chart moved by
-`(c, 0)`, `ζ ↦ φ'_∞(ζ) + (c, 0)`, with the end cutoff of the output end at the height `2` moved by
-`(c, 0)`, which vanishes below the height `1` of the recentred end and is `1` beyond its height
-`3` (`TauCeti.Floer.transferCoeff_translate_endCutoff_of_three_le`). It is the counterpart for the
-recentred output end of the far-end transfer `TauCeti.Floer.farEndTransfer` of an end of the pair of
-pants: sections of the cylinder are moved by it into the recentred output end when a Floer cylinder
-is glued there. -/
+/-- *The far-end transfer along the recentred output end.* For $`0 \le c \le 1`, the transfer
+$`W^{1,2}(\mathbb{R} \times S^1) \to W^{1,2}_0(S)` for the cylindrical weight along the output end
+chart moved by $`(c, 0)`, $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, with the end cutoff of
+the output end at the height $`2` moved by $`(c, 0)`, which vanishes below the height $`1` of the
+recentred end and is $`1` beyond its height $`3`
+({name}`TauCeti.Floer.transferCoeff_translate_endCutoff_of_three_le`). It is the counterpart for the
+recentred output end of the far-end transfer {name}`TauCeti.Floer.farEndTransfer` of an end of the
+pair of pants: sections of the cylinder are moved by it into the recentred output end when a Floer
+cylinder is glued there. -/
 noncomputable def recenteredFarEndTransfer {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V thricePuncturedSphereReal cylindricalWeight :=
   ((positiveEndBandChart inf).translate (c, 0)).transferH1
@@ -445,8 +460,8 @@ noncomputable def recenteredFarEndTransfer {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : 
     (fun _ hz hzc ↦ mem_thricePuncturedSphereReal_of_mem_tsupport_endCutoff_two_sub hc₀ hc₁ hz hzc)
     (memLp_transferCoeff_translate_endCutoff hc₀ hc₁)
 
-/-- As an `L²` jet, the far-end transfer along the recentred output end is the transfer along the
-output end chart moved by `(c, 0)` with the end cutoff at the height `2` moved by `(c, 0)`. -/
+/-- As an $`L^2` jet, the far-end transfer along the recentred output end is the transfer along the
+output end chart moved by $`(c, 0)` with the end cutoff at the height $`2` moved by $`(c, 0)`. -/
 @[simp]
 theorem coe_recenteredFarEndTransfer {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     (x : CylinderSobolev.H1 V) :
@@ -456,8 +471,8 @@ theorem coe_recenteredFarEndTransfer {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 
         (fun z ↦ endCutoff inf 2 (z - (c, 0))) (x : Lp (V × V × V) 2 StripSobolev.stripMeasure) :=
   ConformalBandChart.coe_transferH1 _ _ _ _ _ x
 
-/-- **The band chart of the recentred output end leaves every compact set** of the plane as
-`s → +∞`, since `|φ'_∞(s, t)| = 2 e^{2πs}`. -/
+/-- *The band chart of the recentred output end leaves every compact set* of the plane as
+$`s \to +\infty`, since $`|\varphi'_{\infty}(s, t)| = 2 e^{2\pi s}`. -/
 theorem exists_forall_le_fst_positiveEndBandChart_translate_chart_notMem (c : ℝ)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) :
     ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → ((positiveEndBandChart inf).translate (c, 0)).chart ζ ∉ K := by
@@ -472,11 +487,12 @@ open Floer ContinuousLinearMap
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Comparing a map with its reading through `ψ`.** Let `z' = z - (c, 0)` be a point near which
-the cut-off translation `ψ = Φ_c` is the translation by `(c, 0)`, and let `w'` agree near `z'` with
-`y ↦ w(y + (c, 0))`. Then the coefficient field on conformal jets at `z'` of the data read through
-`ψ` along `w'` and that at `z` of the data along `w` differ by at most `|1 - √ρ(z') / √ρ(z)|` times
-the norm of the former: only the weight is read at a different point. -/
+/-- *Comparing a map with its reading through $`\psi`.* Let $`z' = z - (c, 0)` be a point near which
+the cut-off translation $`\psi = \Phi_c` is the translation by $`(c, 0)`, and let {lean}`w'` agree
+near $`z'` with $`y \mapsto w(y + (c, 0))`. Then the coefficient field on conformal jets at $`z'` of
+the data read through $`\psi` along {lean}`w'` and that at {lean}`z` of the data along {lean}`w`
+differ by at most $`|1 - \sqrt{\rho}(z') / \sqrt{\rho}(z)|` times the norm of the former: only the
+weight is read at a different point. -/
 private theorem norm_floerConformalJetCoeff_comp_exchangeMap_sub_le (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {w w' : ℝ × ℝ → V} {c : ℝ}
     {z : ℝ × ℝ} (hψ : exchangeMap c =ᶠ[𝓝 (z - (c, 0))] (· + (c, 0)))
@@ -496,16 +512,17 @@ private theorem norm_floerConformalJetCoeff_comp_exchangeMap_sub_le (ω : Symple
   simp only [neg_add_cancel_right] at h
   exact h
 
-/-- **Comparing the pre-glued map with its reading through `ψ`, almost everywhere.** Let `R` be
-beyond `max T 1 + 2`, where `T` is a height of the output end beyond which the weights at `z'`
-and `z' + (c, 0)` have a ratio within `η ≤ 1/2` of `1`. Suppose that, read through the cut-off
-translation `ψ = Φ_c`, the coefficient field along the pre-glued pair of pants
-`preglueEnd ∞ x (u ∘ ψ) v R` is essentially bounded by `B`, the one along `u ∘ ψ` by `B'`, and the
-two are within `δ / 3` of each other below the height `R`, with `η B, η B' ≤ δ / 3`, and that
-the coefficient field along `u` is essentially bounded by `B_u`. Then the coefficient field along
-the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end is
-essentially bounded by `max B_u (2 B)`, and within `δ` of the one along `u` below the height `R`
-of the recentred end. -/
+/-- *Comparing the pre-glued map with its reading through $`\psi`, almost everywhere.* Let {lean}`R`
+be beyond {lean}`max T 1 + 2`, where {lean}`T` is a height of the output end beyond which the
+weights at $`z'` and $`z' + (c, 0)` have a ratio within $`\eta \le 1/2` of $`1`. Suppose that, read
+through the cut-off translation $`\psi = \Phi_c`, the coefficient field along the pre-glued pair of
+pants $`\operatorname{preglueEnd}(\infty, x, u \circ \psi, v, R)` is essentially bounded by
+{lean}`B`, the one along $`u \circ \psi` by {lean}`B'`, and the two are within $`\delta / 3` of each
+other below the height {lean}`R`, with $`\eta B, \eta B' \le \delta / 3`, and that the coefficient
+field along {lean}`u` is essentially bounded by $`B_u`. Then the coefficient field along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end is essentially bounded by $`\max B_u (2 B)`, and within {lean}`δ` of the one along {lean}`u`
+below the height {lean}`R` of the recentred end. -/
 private theorem ae_norm_floerConformalJetCoeff_preglueAffineEnd_le (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {c : ℝ} {x : ℝ → V}
     {u v : ℝ × ℝ → V} {R T η B Bu B' δ : ℝ} (hR : max T 1 + 2 ≤ R) (hη : 0 < η)
@@ -580,13 +597,14 @@ private theorem ae_norm_floerConformalJetCoeff_preglueAffineEnd_le (ω : Symplec
       norm_sub_le_norm_sub_add_norm_sub X' Y'
         (ω.floerConformalJetCoeff cylindricalWeight J Ks Kt u z)]
 
-/-- **The comparison for every long neck.** If, read through the cut-off translation `ψ = Φ_c`, the
-coefficient field along `u ∘ ψ` is essentially bounded by `B'`, and for every `δ > 0` and every
-large `R` the coefficient field along the pre-glued pair of pants `preglueEnd ∞ x (u ∘ ψ) v R` is
-essentially bounded by `B` and within `δ` of the one along `u ∘ ψ` below the height `R`, then for
-every `δ > 0` and every large `R` the conclusions of
-`ae_norm_floerConformalJetCoeff_preglueAffineEnd_le` hold for the map pre-glued at the recentred
-output end. -/
+/-- *The comparison for every long neck.* If, read through the cut-off translation $`\psi = \Phi_c`,
+the coefficient field along $`u \circ \psi` is essentially bounded by {lean}`B'`, and for every
+$`\delta > 0` and every large $`R` the coefficient field along the pre-glued pair of pants
+$`\operatorname{preglueEnd}(\infty, x, u \circ \psi, v, R)` is essentially bounded by {lean}`B` and
+within {lean}`δ` of the one along $`u \circ \psi` below the height $`R`, then for every
+$`\delta > 0` and every large $`R` the conclusions of
+{name}`ae_norm_floerConformalJetCoeff_preglueAffineEnd_le` hold for the map pre-glued at the
+recentred output end. -/
 private theorem eventually_ae_norm_floerConformalJetCoeff_preglueAffineEnd_le
     (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {c : ℝ}
     {x : ℝ → V} {u v : ℝ × ℝ → V} {B Bu B' : ℝ}
@@ -633,7 +651,7 @@ private theorem eventually_ae_norm_floerConformalJetCoeff_preglueAffineEnd_le
     hδ.le hT hBu hR.1 hB' hR.2
 
 /-- The coefficient field on conformal jets along the map pre-glued at the recentred output end is
-continuous on `S`, so it is essentially bounded once it is bounded almost everywhere. -/
+continuous on $`S`, so it is essentially bounded once it is bounded almost everywhere. -/
 private theorem memLp_floerConformalJetCoeff_preglueAffineEnd_of_ae_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ∀ y, ContDiffAt ℝ 1 (uncurry J) (z, y))
@@ -654,8 +672,8 @@ private theorem memLp_floerConformalJetCoeff_preglueAffineEnd_of_ae_le (ω : Sym
       isOpen_thricePuncturedSphereReal hu)).aestronglyMeasurable
         isOpen_thricePuncturedSphereReal.measurableSet) _ hB
 
-/-- **The data read in the recentred chart converge to the end model** if the data read through
-`ψ = Φ_c`, `0 ≤ c ≤ 1`, converge to it in the standard chart. -/
+/-- *The data read in the recentred chart converge to the end model* if the data read through
+$`\psi = \Phi_c`, $`0 \le c \le 1`, converge to it in the standard chart. -/
 private theorem tendstoUniformlyOn_floerConformalJetCoeff_comp_transferCoeff_translate
     (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     {u : ℝ × ℝ → V} {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {G : ℝ → V × V × V →L[ℝ] V}
@@ -678,11 +696,12 @@ private theorem tendstoUniformlyOn_floerConformalJetCoeff_comp_transferCoeff_tra
         (positiveEndChart_inf_add_mem_thricePuncturedSphereReal
           (abs_le.2 ⟨by linarith, hc₁⟩) (by linarith))))
 
-/-- **Far out on the recentred end, the pre-glued map is the pre-glued pair of pants read through
-`ψ`.** For `R ≥ 2`, if beyond the height `R` of the standard output end the coefficient field along
-`preglueEnd ∞ x (u ∘ ψ) v R` of the data read through `ψ = Φ_c`, read in the standard chart, is
-within `δ` of `N(s - 2R, t)`, then so is the coefficient field along the map
-`preglueAffineEnd c 1 ∞ x u v R` read in the recentred chart. -/
+/-- *Far out on the recentred end, the pre-glued map is the pre-glued pair of pants read through
+$`\psi`.* For $`R \ge 2`, if beyond the height {lean}`R` of the standard output end the coefficient
+field along $`\operatorname{preglueEnd}(\infty, x, u \circ \psi, v, R)` of the data read through
+$`\psi = \Phi_c`, read in the standard chart, is within {lean}`δ` of $`N(s - 2R, t)`, then so is the
+coefficient field along the map $`\operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` read in
+the recentred chart. -/
 private theorem ae_norm_floerConformalJetCoeff_preglueAffineEnd_comp_transferCoeff_sub_le
     (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {x : ℝ → V} {u v : ℝ × ℝ → V}
@@ -708,13 +727,13 @@ private theorem ae_norm_floerConformalJetCoeff_preglueAffineEnd_comp_transferCoe
         (abs_le.2 ⟨by linarith, hc₁⟩) (by linarith)))]
   exact hζ hRζ
 
-/-- **The data read through `ψ` satisfy the gluing hypotheses at the standard output end.** Under
+/-- *The data read through $`\psi` satisfy the gluing hypotheses at the standard output end.* Under
 the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, without its
-right inverses, the data, `u` and the pre-glued pair of pants read through the cut-off translation
-`ψ = Φ_c` satisfy the conclusions of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued` at the output end, and the
-coefficient field along `u ∘ ψ` is essentially bounded. -/
+{forward}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`,
+without its right inverses, the data, {lean}`u` and the pre-glued pair of pants read through the
+cut-off translation $`\psi = \Phi_c` satisfy the conclusions of
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued` at the output end, and
+the coefficient field along $`u \circ \psi` is essentially bounded. -/
 private theorem exists_forall_pos_eventually_floerConformalJetCoeff_comp_exchangeMap_glued
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -856,16 +875,18 @@ private theorem exists_forall_pos_eventually_floerConformalJetCoeff_comp_exchang
         exact hs t ht)
       hvx' hdvx' hM'
 
-/-- **The coefficient field along the map pre-glued at the recentred output end is glued.** Under
-the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, without its
-right inverses, the coefficient fields of `D_u` and of the rotated operator `N` of `D_v` satisfy
-the hypotheses of the linear gluing estimates along the band chart of the recentred output end,
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing` and
-`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`: `N` is
-essentially bounded, the two fields converge to the same end model, and for every `δ > 0` and every
-large `R` the coefficient field along `w_R = preglueAffineEnd c 1 ∞ x u v R` is glued from them
-along the neck `R`, with a bound independent of `R`. -/
+/-- *The coefficient field along the map pre-glued at the recentred output end is glued.* Under the
+hypotheses of
+{forward}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`,
+without its right inverses, the coefficient fields of $`D_u` and of the rotated operator $`N` of
+$`D_v` satisfy the hypotheses of the linear gluing estimates along the band chart of the recentred
+output end,
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing` and
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`:
+$`N` is essentially bounded, the two fields converge to the same end model, and for every
+$`\delta > 0` and every large $`R` the coefficient field along
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` is glued from them along the neck
+$`R`, with a bound independent of $`R`. -/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -991,21 +1012,24 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glu
       (ω.floerJetCoeff (fun p y ↦ (Je p.2 y).toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0)
         (fun p ↦ positiveEndHamiltonian H inf p.2) v ζ)) hR2 hgR.2.2.2
 
-/-- **Uniformly bounded right inverses along the pair of pants pre-glued at a recentred output
-end.** Let `0 ≤ c ≤ 1`, and let `u` be a map of the pair of pants `S = ℂ ∖ {0, 1}`, `C¹` on `S`,
-whose linearized coefficient field on conformal jets for the cylindrical weight is essentially
-bounded on `S`, and which beyond the height `T₀ ≥ 2` of the output end recentred at `c`, in the
-chart `ζ ↦ φ'_∞(ζ) + (c, 0)`, solves the Floer equation for structures `J_∞(t)` and the translate by
-`(c, 0)` of the pair-of-pants perturbation of period-one `C²` Hamiltonians `H_q`. Let `v` be a `C¹`
-Floer cylinder of the end datum `H'_∞(t) dt`, of period one in `t`, with bounded coefficients.
-Suppose that `u` read in the recentred chart converges to an orbit `x` in `C¹` at the exponential
-rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`. If the linearized operators
-`D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight and `D_v : W^{1,2}(ℝ × S¹) → L²` have
-bounded right inverses, then there is a constant `C₁` such that for every large gluing parameter
-`R` the linearized operator along the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the
-recentred output end has a right inverse of norm at most `C₁`. The perturbation of the member `c`
-of the input-exchange family has such components far out on the output end
-(`TauCeti.Floer.exchangePerturbation_add_components_eq_of_one_lt_fst_positiveEndCoord`). -/
+/-- *Uniformly bounded right inverses along the pair of pants pre-glued at a recentred output end.*
+Let $`0 \le c \le 1`, and let {lean}`u` be a map of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, $`C^1` on $`S`, whose linearized coefficient field on
+conformal jets for the cylindrical weight is essentially bounded on $`S`, and which beyond the
+height $`T_0 \ge 2` of the output end recentred at {lean}`c`, in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, solves the Floer equation for structures
+$`J_{\infty}(t)` and the translate by $`(c, 0)` of the pair-of-pants perturbation of period-one
+$`C^2` Hamiltonians $`H_q`. Let {lean}`v` be a $`C^1` Floer cylinder of the end datum
+$`H'_{\infty}(t) dt`, of period one in $`t`, with bounded coefficients. Suppose that {lean}`u` read
+in the recentred chart converges to an orbit {lean}`x` in $`C^1` at the exponential rate
+$`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`. If the linearized operators
+$`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses, then there is a
+constant $`C_1` such that for every large gluing parameter $`R` the linearized operator along the
+map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred
+output end has a right inverse of norm at most $`C_1`. The perturbation of the member {lean}`c` of
+the input-exchange family has such components far out on the output end
+({name}`TauCeti.Floer.exchangePerturbation_add_components_eq_of_one_lt_fst_positiveEndCoord`). -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -1085,15 +1109,17 @@ theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preg
   obtain ⟨Q, hQ, hQn⟩ := hglue R hR _ hM' hMB hcore hend
   exact ⟨Q, by rwa [floerConformalSobolevOperator_def], hQn⟩
 
-/-- **The index along the pair of pants pre-glued at a recentred output end is additive.** Under
-the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, with the
-linearized operators `D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight and
-`D_v : W^{1,2}(ℝ × S¹) → L²` Fredholm instead of having bounded right inverses, for every large
-gluing parameter `R` the linearized operator `D_{w_R}` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end is Fredholm, and
-`ind D_{w_R} = ind D_u + ind D_v`. This is the counterpart for a recentred output end of
-`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`. -/
+/-- *The index along the pair of pants pre-glued at a recentred output end is additive.* Under the
+hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, with
+the linearized operators $`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` Fredholm instead of having bounded right inverses,
+for every large gluing parameter $`R` the linearized operator $`D_{w_R}` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. This is the
+counterpart for a recentred output end of
+{name}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -1183,16 +1209,15 @@ theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAff
   simp only [floerConformalSobolevOperator_def, floerSobolevOperator_def]
   exact ⟨hF, hind⟩
 
-/-- **The kernel along the pair of pants pre-glued at a recentred output end.** Under the
-hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`, suppose
-moreover that the kernels of `D_u` and `D_v` are finite-dimensional, as they are along regular
-Floer pairs of pants and cylinders between nondegenerate orbits. Then for every large gluing
-parameter `R` the kernel of the linearized operator `D_{w_R}` along the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end is
-finite-dimensional, and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`. This is the counterpart for
-a recentred output end of
-`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`. -/
+/-- *The kernel along the pair of pants pre-glued at a recentred output end.* Under the hypotheses
+of {name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd`,
+suppose moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along
+regular Floer pairs of pants and cylinders between nondegenerate orbits. Then for every large gluing
+parameter $`R` the kernel of the linearized operator $`D_{w_R}` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end is finite-dimensional, and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. This is the
+counterpart for a recentred output end of
+{name}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

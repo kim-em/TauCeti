@@ -13,100 +13,111 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling
 import TauCeti.Topology.Separation.Basic
 import TauCeti.Topology.Separation.Hausdorff
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of the associativity family is a Floer solution
 
 The associativity of the pair-of-pants product on homology compares the two compositions
-`(x₁ x₂) x₃` and `x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-input ends at the moving punctures `c τ i = associativityCenter f τ i`, for the plumbing factor
-`f = e^{-2πL} / 4`, and output end at `∞`. In a closed manifold `M`, a sequence of solutions for
-parameters `τₖ` in a compact window `C`, of bounded topological energy, has a subsequence whose
-parameters converge to some `τ₀ ∈ C` and which converges on the plane minus the punctures of `τ₀`
-off a finite set `Z` of bubbling points
-(`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_associativityPerturbation`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves that for smooth solutions
-the limit `v` is a solution of the limit datum: `v` is `C¹` off `Z` and the punctures of `τ₀`, it
-solves the Floer equation for `K_{τ₀}` and `J_{τ₀}` there, and the solutions converge to it in
-`C¹`, in the sense that the derivatives of the coordinate expressions in every chart of `M`
-converge locally uniformly. In the same namespace, this is
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation`. The
-limit is thus a solution of the Floer problem at `τ₀` off finitely many points, the configuration
-from which the bubbles at the points of `Z` and the cylinders breaking off along the ends are
-analysed.
+$`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{\tau}`,
+the datum {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`\mathrm{Hout}`, $`G`,
+$`G'`, $`L` and $`\tau`, $`\tau \in \mathbb{R}`, on spheres with three input ends at the moving
+punctures $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`, for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and output end at $`\infty`. In a closed manifold $`M`, a sequence of
+solutions for parameters $`\tau_k` in a compact window $`C`, of bounded topological energy, has a
+subsequence whose parameters converge to some $`\tau_0 \in C` and which converges on the plane minus
+the punctures of $`\tau_0` off a finite set $`Z` of bubbling points
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_associativityPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_associativityPerturbation`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves that for smooth
+solutions the limit $`v` is a solution of the limit datum: $`v` is $`C^1` off $`Z` and the punctures
+of $`\tau_0`, it solves the Floer equation for $`K_{\tau_0}` and $`J_{\tau_0}` there, and the
+solutions converge to it in $`C^1`, in the sense that the derivatives of the coordinate expressions
+in every chart of $`M` converge locally uniformly. In the same namespace, this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation`.
+The limit is thus a solution of the Floer problem at $`\tau_0` off finitely many points, the
+configuration from which the bubbles at the points of $`Z` and the cylinders breaking off along the
+ends are analysed.
 
-The domain of the solution `uₖ` is the plane minus the punctures of `τₖ`, which moves with `k`,
-and no domain of the sequence need contain the domain of the limit. The punctures converge, so
-every point off the punctures of `τ₀` has a neighbourhood which eventually lies in the domains of
-the sequence (`TauCeti.exists_mem_nhds_eventually_subset_setOf_forall_ne`). The elliptic `C¹`
-convergence theorem for Floer solutions on varying domains over converging parameters
-(`contMDiffOn_and_isComplexLinearMap_of_eventually_subset`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`) then applies, with the energy densities eventually
-bounded near every point off `Z` and the punctures of `τ₀` given by the compactness theorem. The
-smoothness of the family off the punctures, jointly in the parameter, the domain point and the
-target point (`TauCeti.Floer.contMDiffAt_uncurry_associativityPerturbation_apply`), makes the
-Hamiltonian vector fields `C²` in every chart.
+The domain of the solution $`u_k` is the plane minus the punctures of $`\tau_k`, which moves with
+$`k`, and no domain of the sequence need contain the domain of the limit. The punctures converge, so
+every point off the punctures of $`\tau_0` has a neighbourhood which eventually lies in the domains
+of the sequence ({name}`TauCeti.exists_mem_nhds_eventually_subset_setOf_forall_ne`). The elliptic
+$`C^1` convergence theorem for Floer solutions on varying domains over converging parameters
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset)}`contMDiffOn_and_isComplexLinearMap_of_eventually_subset`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) then applies, with the energy
+densities eventually bounded near every point off $`Z` and the punctures of $`\tau_0` given by the
+compactness theorem. The smoothness of the family off the punctures, jointly in the parameter, the
+domain point and the target point
+({name}`TauCeti.Floer.contMDiffAt_uncurry_associativityPerturbation_apply`), makes the Hamiltonian
+vector fields $`C^2` in every chart.
 
-**The energy of the limit.** No energy is created in the limit: along a further subsequence every
-bubbling point `z` carries a mass `m z ≥ δ`, the limit of the energies of small discs about `z`
-minus the energy of `v` on the punctured disc, and the energy of `v` off `Z` and the punctures of
-`τ₀`, together with the masses, is at most the bound `A + ∑ i, B i + Bout + 2 (BG + BG')` that the
-energy identity of the family gives every solution. In the same namespace, this is
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`. The
-domains of the sequence differ from that of the limit by finitely many points, a null set, so the
-energy accounting on varying domains
-(`exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset`, in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.MovingDomain`) applies. So the limit is a solution
-of the limit datum of finite energy, as the convergence of its ends to periodic orbits and the
-removal of its punctures require.
+*The energy of the limit.* No energy is created in the limit: along a further subsequence every
+bubbling point $`z` carries a mass $`m z \ge \delta`, the limit of the energies of small discs about
+$`z` minus the energy of $`v` on the punctured disc, and the energy of $`v` off $`Z` and the
+punctures of $`\tau_0`, together with the masses, is at most the bound
+$`A + \sum_i B_i + \mathrm{Bout} + 2 (BG + BG')` that the energy identity of the family gives every
+solution. In the same namespace, this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`.
+The domains of the sequence differ from that of the limit by finitely many points, a null set, so
+the energy accounting on varying domains
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset)}`exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.MovingDomain`) applies. So the limit is a
+solution of the limit datum of finite energy, as the convergence of its ends to periodic orbits and
+the removal of its punctures require.
 
-**The asymptotic orbits of the limit.** The limit breaks off a `1`-periodic orbit at each of its
-four ends: at the input end `i` there are an orbit `y` of `H i` and `σ_n → ∞` such that the loops
-`t ↦ v(c τ₀ i + a τ₀ i φ₀(σ_n + i t))` converge to `y`, and at the output end an orbit of `Hout`
-along the loops `t ↦ v(φ_∞(-σ_n + i t))`, pointwise in `M` and uniformly after an injective
-immersion `e : M → F`. In the same namespace these are
-`exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation` and
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation`. Their
-hypotheses on `v` are the conclusions of the energy theorem above: `v` is `C¹` and solves the limit
-Floer equation off `Z` and the punctures of `τ₀`, with integrable energy density there; on the
-structures they ask only for the structure `J_{τ₀}` of the limit, tame on compact sets off `Z` and
-the punctures and cylindrical on the end. Far out on each end the family is `H_i(t) dt`,
-respectively `Hout(t) dt`, the end avoids `Z` and the punctures, and the structures are those of
-one compact circle of the end, so the end theorems for spheres with moving input ends
-(`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer`,
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`) apply.
+*The asymptotic orbits of the limit.* The limit breaks off a $`1`-periodic orbit at each of its four
+ends: at the input end $`i` there are an orbit $`y` of $`H_i` and $`\sigma_n \to \infty` such that
+the loops $`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(\sigma_n + i t))` converge to $`y`, and at
+the output end an orbit of $`\mathrm{Hout}` along the loops
+$`t \mapsto v(\varphi_{\infty}(-\sigma_n + i t))`, pointwise in $`M` and uniformly after an
+injective immersion $`e : M \to F`. In the same namespace these are
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation`.
+Their hypotheses on $`v` are the conclusions of the energy theorem above: $`v` is $`C^1` and solves
+the limit Floer equation off $`Z` and the punctures of $`\tau_0`, with integrable energy density
+there; on the structures they ask only for the structure $`J_{\tau_0}` of the limit, tame on compact
+sets off $`Z` and the punctures and cylindrical on the end. Far out on each end the family is
+$`H_i(t) dt`, respectively $`\mathrm{Hout}(t)\, dt`, the end avoids $`Z` and the punctures, and the
+structures are those of one compact circle of the end, so the end theorems for spheres with moving
+input ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_cylindricalEndLift_of_floer`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_of_floer`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`) apply.
 
-The bubbles at the points of `Z` are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Bubble`, and the
-convergence of the end loops of the limit along the whole end, for nondegenerate end orbits, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`. The Floer
-cylinders that break off along the ends between the solutions and the limit and the long-neck ends
-`L → ∞` are not treated here.
+The bubbles at the points of $`Z` are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Bubble`,
+and the convergence of the end loops of the limit along the whole end, for nondegenerate end orbits,
+is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`.
+The Floer cylinders that break off along the ends between the solutions and the limit and the
+long-neck ends $`L \to \infty` are not treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: solutions along the associativity family in a
-  closed manifold converge in `C¹` off finitely many bubbling points to a Floer solution of the
-  limit datum.
-* `exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`, in
-  the same namespace: the energy of the limit is finite, and with the masses of the bubbling points
-  it is at most the energy bound of the solutions.
-* `exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation` and
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation`, in the
-  same namespace: the limit breaks off a `1`-periodic orbit at each input end and at the output
-  end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: solutions along the associativity
+  family in a closed manifold converge in $`C^1` off finitely many bubbling points to a Floer
+  solution of the limit datum.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`,
+  in the same namespace: the energy of the limit is finite, and with the masses of the bubbling
+  points it is at most the energy bound of the solutions.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation`,
+  in the same namespace: the limit breaks off a $`1`-periodic orbit at each input end and at the
+  output end.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Appendix B (elliptic regularity).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at the ends.
 -/
 
@@ -127,35 +138,41 @@ variable {E E' M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Fin 3 → ℝ → M → ℝ} {Hout G G' : ℝ → M → ℝ}
   {L : ℝ} {e : M → F}
 
-/-- **Solutions along the associativity family in a closed manifold converge in `C¹` off finitely
-many bubbling points, to a solution of the limit datum.** Let `ω` be a nondegenerate two-form on a
-closed manifold `M`, let `H i`, `Hout`, `G` and `G'` be period-one `C³` Hamiltonians with
-`|H i| ≤ B i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and `|G'| ≤ BG'`, and let `L > 4`. Let `J_τ(z, x)` be
-structures on the tangent spaces of `M` for `τ` in a compact window `C` of parameters and `z` off
-the input punctures `c τ i` of the configuration at `τ`, under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_associativityPerturbation`: tamed by `ω`
-there, `C²` jointly in `(τ, z, y)` read in the chart at every point of `M`, uniformly tame with
-respect to an injective `C¹` map `e : M → F` into a normed space, such as the Whitney embedding,
-over compact sets of such pairs `(τ, z)`, and cylindrical beyond `T₀` on the ends with end
-structures independent of `τ`. There is a threshold `δ > 0` with the following property. Let `uₖ`
-be smooth maps from the plane minus the punctures of the configuration at `τₖ ∈ C` into `M`
-solving the Floer equation for `K_{τₖ}` and `J_{τₖ}` there, with integrable area density, whose
-loops along the input ends converge pointwise to loops `xₖ i` and along the output end to a loop
-`xoutₖ`, and whose topological energy
-`∫ uₖ^*ω + ∑ i, ∫₀¹ H_i(t, xₖ i t) dt - ∫₀¹ Hout(t, xoutₖ t) dt` is at most `A`; finite energy is
-not assumed. Then there are a
-subsequence `φ`, a limit `τ₀ ∈ C` of the parameters `τ_{φ n}`, a finite set `Z` off the punctures
-of `τ₀` with `#Z * δ ≤ A + (∑ i, B i + Bout + 2 (BG + BG'))` and a map `v` such that, along `φ`,
-writing `S₀` for the plane minus the punctures of `τ₀`,
+/-- *Solutions along the associativity family in a closed manifold converge in $`C^1` off finitely
+many bubbling points, to a solution of the limit datum.* Let {lean}`ω` be a nondegenerate two-form
+on a closed manifold {lean}`M`, let $`H_i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be period-one
+$`C^3` Hamiltonians with $`|H i| \le B i`, {lean}`∀ t x, |Hout t x| ≤ Bout`,
+{lean}`∀ t x, |G t x| ≤ BG` and {lean}`∀ t x, |G' t x| ≤ BG'`, and let $`L > 4`. Let
+$`J_{\tau}(z, x)` be structures on the tangent spaces of {lean}`M` for $`\tau` in a compact window
+{lean}`C` of parameters and $`z` off the input punctures $`c \tau i` of the configuration at
+$`\tau`, under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_associativityPerturbation`: tamed by
+{lean}`ω` there, $`C^2` jointly in $`(\tau, z, y)` read in the chart at every point of {lean}`M`,
+uniformly tame with respect to an injective $`C^1` map $`e : M \to F` into a normed space, such as
+the Whitney embedding, over compact sets of such pairs $`(\tau, z)`, and cylindrical beyond
+{lean}`T₀` on the ends with end structures independent of $`\tau`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth maps from the plane minus the
+punctures of the configuration at $`\tau_k \in C` into {lean}`M` solving the Floer equation for
+$`K_{\tau_k}` and $`J_{\tau_k}` there, with integrable area density, whose loops along the input
+ends converge pointwise to loops $`x_k i` and along the output end to a loop $`\mathrm{xout}_k`, and
+whose topological energy
+$`\int u_k^*\omega + \sum_i \int_0^1 H_i(t, x_k(i, t))\, dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}_k(t))\, dt`
+is at most $`A`; finite energy is not assumed. Then there are a subsequence $`\varphi`, a limit
+$`\tau_0 \in C` of the parameters $`\tau_{\varphi n}`, a finite set $`Z` off the punctures of
+$`\tau_0` with $`\#Z \cdot \delta \le A + (\sum_i B_i + \mathrm{Bout} + 2 (BG + BG'))` and a map
+$`v` such that, along $`\varphi`, writing $`S_0` for the plane minus the punctures of $`\tau_0`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* the energy densities are eventually bounded near every point of `S₀ \ Z`;
-* `v` is `C¹` on `S₀ \ Z`, and the solutions converge to `v` on `S₀ \ Z`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `S₀ \ Z` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `(dv - X_{K_{τ₀}})^{0,1} = 0` on `S₀ \ Z` for `J_{τ₀}(z, v)`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* the energy densities are eventually bounded near every point of $`S_0 \setminus Z`;
+* $`v` is $`C^1` on $`S_0 \setminus Z`, and the solutions converge to $`v` on $`S_0 \setminus Z`,
+  locally uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`S_0 \setminus Z` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`(dv - X_{K_{\tau_0}})^{0,1} = 0` on $`S_0 \setminus Z` for
+  $`J_{\tau_0}(z, v)`.
+-/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -293,32 +310,34 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativ
   exact ⟨φ, hφ, τ₀, hτ₀, hτφ, Z, v, hZ, hcard, hconc, hbd, hvC1, hconv, hpt,
     fun α ↦ hdconv α (mem_univ α), hvfl⟩
 
-/-- **The energy of the limit of the associativity family, and of its bubbling points.** Under the
+/-- *The energy of the limit of the associativity family, and of its bubbling points.* Under the
 hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation`, there
-is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps from the plane minus
-the punctures of the configuration at `τₖ ∈ C` into `M`, solving the Floer equation for `K_{τₖ}`
-and `J_{τₖ}` there, with integrable area density, whose loops along the ends converge pointwise
-and whose topological energy is at most `A`, as in that theorem. Writing `Sₖ` for the
-plane minus the punctures of `τₖ`, there are a subsequence `φ`, a limit `τ₀ ∈ C` of the parameters
-`τ_{φ n}`, a finite set `Z ⊆ S₀` off the punctures of `τ₀`, a map `v` and masses `m` such that,
-along `φ`,
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_associativityPerturbation`,
+there is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps from the
+plane minus the punctures of the configuration at $`\tau_k \in C` into {lean}`M`, solving the Floer
+equation for $`K_{\tau_k}` and $`J_{\tau_k}` there, with integrable area density, whose loops along
+the ends converge pointwise and whose topological energy is at most $`A`, as in that theorem.
+Writing $`S_k` for the plane minus the punctures of $`\tau_k`, there are a subsequence $`\varphi`, a
+limit $`\tau_0 \in C` of the parameters $`\tau_{\varphi n}`, a finite set $`Z \subseteq S_0` off the
+punctures of $`\tau_0`, a map $`v` and masses $`m` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* `v` is `C¹` on `S₀ \ Z`, and the solutions converge to `v` on `S₀ \ Z`, locally uniformly after
-  applying `e` and pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation `(dv - X_{K_{τ₀}})^{0,1} = 0` on `S₀ \ Z` for `J_{τ₀}(z, v)`;
-* the energy density of `v` for `K_{τ₀}` is integrable over `S₀ \ Z`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `u_{φ n}`
-  over the disc `B_ε(z)` minus the punctures of `τ_{φ n}` converges to `m z` plus the energy of
-  `v` over the punctured disc;
-* the energy of `v` over `S₀ \ Z` and the masses together are at most
-  `A + ∑ i, B i + Bout + 2 (BG + BG')`, the bound on the energy of the solutions given by the
-  energy identity of the family
-  (`abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`).
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* $`v` is $`C^1` on $`S_0 \setminus Z`, and the solutions converge to $`v` on $`S_0 \setminus Z`,
+  locally uniformly after applying {lean}`e` and pointwise in {lean}`M`, and in $`C^1` in every
+  chart of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_{K_{\tau_0}})^{0,1} = 0` on $`S_0 \setminus Z` for
+  $`J_{\tau_0}(z, v)`;
+* the energy density of $`v` for $`K_{\tau_0}` is integrable over $`S_0 \setminus Z`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  energy of $`u_{\varphi n}` over the disc $`B_{\varepsilon}(z)` minus the punctures of
+  $`\tau_{\varphi n}` converges to $`m z` plus the energy of $`v` over the punctured disc;
+* the energy of $`v` over $`S_0 \setminus Z` and the masses together are at most
+  $`A + \sum_i B_i + \mathrm{Bout} + 2 (BG + BG')`, the bound on the energy of the solutions given
+  by the energy identity of the family
+  ({name}`abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`).
 
 So no energy is created in the limit: the limit is a solution of the limit datum of finite energy
-on `S₀ \ Z`. -/
+on $`S_0 \setminus Z`. -/
 theorem exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -491,19 +510,21 @@ theorem exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associa
     fun α ↦ (hdconv α).comp_tendsto hψ.tendsto_atTop, hvfl, hint_v, hδm, hm, hmE⟩
 
 omit [I.Boundaryless] in
-/-- **The limit of the associativity family breaks off an orbit at each input end.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `L > 2`, let `τ₀ ∈ ℝ`, and let `H i` be a
-period-one `C¹` Hamiltonian for the input end `i`. Let `Z` be a finite set, and let the structures
-`J(z, x)` be uniformly tame with respect to an injective `C¹` immersion `e : M → F` into a
-finite-dimensional normed space over every compact set of points `z` off `Z` and the input
-punctures of the configuration at `τ₀`, and a structure `J_i(t, x)` beyond `T₀` on the input end
-`i`, read through its end lift `z ↦ c τ₀ i + a τ₀ i φ₀(z)`. Let `v` be `C¹` off `Z` and the
-punctures, and solve the Floer equation for `K_{τ₀}` and `J(z, v)` there, with integrable energy
-density there: this is the limit of a sequence of solutions along the family given by
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`, with
-`J = J_{τ₀}`. Then there are a `1`-periodic orbit `y` of `H i` and `σ_n → ∞` such that the loops
-`t ↦ v(c τ₀ i + a τ₀ i φ₀(σ_n + i t))` converge to `y`, pointwise in `M` and uniformly after
-applying `e`. -/
+/-- *The limit of the associativity family breaks off an orbit at each input end.* Let {lean}`ω` be
+a nondegenerate two-form on a closed manifold {lean}`M`, let $`L > 2`, let $`\tau_0 \in \mathbb{R}`,
+and let {lean}`H i` be a period-one $`C^1` Hamiltonian for the input end {lean}`i`. Let {lean}`Z` be
+a finite set, and let the structures $`J(z, x)` be uniformly tame with respect to an injective
+$`C^1` immersion $`e : M \to F` into a finite-dimensional normed space over every compact set of
+points $`z` off {lean}`Z` and the input punctures of the configuration at {lean}`τ₀`, and a
+structure $`J_i(t, x)` beyond {lean}`T₀` on the input end {lean}`i`, read through its end lift
+$`z \mapsto c \tau_0 i + a \tau_0 i \varphi_0(z)`. Let {lean}`v` be $`C^1` off {lean}`Z` and the
+punctures, and solve the Floer equation for $`K_{\tau_0}` and $`J(z, v)` there, with integrable
+energy density there: this is the limit of a sequence of solutions along the family given by
+{name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`,
+with $`J = J_{\tau_0}`. Then there are a $`1`-periodic orbit $`y` of {lean}`H i` and
+$`\sigma_n \to \infty` such that the loops
+$`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(\sigma_n + i t))` converge to $`y`, pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPerturbation
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hL : 2 < L) {τ₀ : ℝ} (i : Fin 3)
     (hH : Periodic (H i) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i)))
@@ -583,18 +604,20 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_realChart_associativityPer
     linarith
 
 omit [I.Boundaryless] in
-/-- **The limit of the associativity family breaks off an orbit at its output end.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `Hout` be a period-one `C¹` Hamiltonian, let
-`L > 2` and let `τ₀ ∈ ℝ`. Let `Z` be a finite set, and let the structures `J(z, x)` be uniformly
-tame with respect to an injective `C¹` immersion `e : M → F` into a finite-dimensional normed space
-over every compact set of points `z` off `Z` and the input punctures of the configuration at `τ₀`,
-and a structure `J_∞(t, x)` beyond `T₀` on the output end, read through `φ_∞`. Let `v` be `C¹` off
-`Z` and the punctures, and solve the Floer equation for `K_{τ₀}` and `J(z, v)` there, with
-integrable energy density there: this is the limit of a sequence of solutions along the family
-given by
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`, with
-`J = J_{τ₀}`. Then there are a `1`-periodic orbit `y` of `Hout` and `σ_n → ∞` such that the loops
-`t ↦ v(φ_∞(-σ_n + i t))` converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *The limit of the associativity family breaks off an orbit at its output end.* Let {lean}`ω` be
+a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Hout` be a period-one $`C^1`
+Hamiltonian, let $`L > 2` and let $`\tau_0 \in \mathbb{R}`. Let {lean}`Z` be a finite set, and let
+the structures $`J(z, x)` be uniformly tame with respect to an injective $`C^1` immersion
+$`e : M \to F` into a finite-dimensional normed space over every compact set of points $`z` off
+{lean}`Z` and the input punctures of the configuration at {lean}`τ₀`, and a structure
+$`J_{\infty}(t, x)` beyond {lean}`T₀` on the output end, read through $`\varphi_{\infty}`. Let
+{lean}`v` be $`C^1` off {lean}`Z` and the punctures, and solve the Floer equation for $`K_{\tau_0}`
+and $`J(z, v)` there, with integrable energy density there: this is the limit of a sequence of
+solutions along the family given by
+{name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`,
+with $`J = J_{\tau_0}`. Then there are a $`1`-periodic orbit $`y` of {lean}`Hout` and
+$`\sigma_n \to \infty` such that the loops $`t \mapsto v(\varphi_{\infty}(-\sigma_n + i t))`
+converge to $`y`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_associativityPerturbation
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hHout : Periodic Hout 1)
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry Hout)) (hL : 2 < L) {τ₀ : ℝ}

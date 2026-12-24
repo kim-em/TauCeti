@@ -8,54 +8,62 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Topology.Order.Monotone.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy pairs of pants have limiting end actions
 
-Let `K` be the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` of period-one
-Hamiltonians `H_q` on the three ends of `S = ℂ ∖ {0, 1}`, with values in a symplectic vector space
-`(V, ω)`, and let `u` be a `C²` solution of the Floer equation `(du - X_K)^{0,1} = 0` on `S` for
-almost complex structures `J(z)` tamed by `ω`. Write `A_q(R)` for the Hamiltonian action
-`A_{H_q}` (`TauCeti.SymplecticForm.hamiltonianAction`) of the end loop
-`ℓ_q(R)(t) = u(φ_q(±R + i t))` on the circle `±s = R` of the end `q`, where `φ_q` is the end lift
-`Puncture.cylindricalEndLift`, the sign is `+` on the input ends `0` and `1`, and `-` on the
-output end `∞`.
+Let $`K` be the pair-of-pants perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation` of
+period-one Hamiltonians $`H_q` on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, with
+values in a symplectic vector space $`(V, \omega)`, and let $`u` be a $`C^2` solution of the Floer
+equation $`(du - X_K)^{0,1} = 0` on $`S` for almost complex structures $`J(z)` tamed by $`\omega`.
+Write $`A_q(R)` for the Hamiltonian action $`A_{H_q}`
+({name}`TauCeti.SymplecticForm.hamiltonianAction`) of the end loop
+$`\mathcal{l}_q(R)(t) = u(\varphi_q(\pm R + i t))` on the circle $`\pm s = R` of the end $`q`, where
+$`\varphi_q` is the end lift
+{name (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift)}`Puncture.cylindricalEndLift`,
+the sign is $`+` on the input ends $`0` and $`1`, and $`-` on the output end $`\infty`.
 
-The energy identities of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action` express the
-energy of `u` through the limits of the actions `A_q(R)` as `R → ∞`, and take the existence of
-these limits as a hypothesis. This file shows that the limits exist as soon as the energy is
-finite, so that the energy identity `E(u) = a_0 + a_1 - a_∞ - ∫_S R_K(u)` holds for every
-finite-energy solution.
+The energy identities of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action` express the
+energy of $`u` through the limits of the actions $`A_q(R)` as $`R \to \infty`, and take the
+existence of these limits as a hypothesis. This file shows that the limits exist as soon as the
+energy is finite, so that the energy identity $`E(u) = a_0 + a_1 - a_{\infty} - \int_S R_K(u)` holds
+for every finite-energy solution.
 
-On the part `±s ≥ 2` of the end `q` the perturbation is the cylindrical datum `H_q(t) dt`, so in
-the end coordinates the energy over a rectangle `[c, d] × [0, 1]` is the change of action
-(`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub`), and the energy
-density is nonnegative. Hence the action of the end loops increases with the end coordinate `s`,
-and `±A_q(R)` increases with `R`. The truncated energy identity bounds the signed sum
-`∑ q, ±A_q(R)` by the total energy plus the integrated curvature, so each `A_q(R)` is monotone
-and bounded, and converges. Conversely, convergent end actions give finite energy by the energy
-identity. Thus a Floer solution on the pair of pants has finite energy exactly when its end
+On the part $`\pm s \ge 2` of the end $`q` the perturbation is the cylindrical datum $`H_q(t) dt`,
+so in the end coordinates the energy over a rectangle $`[c, d] \times [0, 1]` is the change of
+action ({name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub`), and
+the energy density is nonnegative. Hence the action of the end loops increases with the end
+coordinate $`s`, and $`\pm A_q(R)` increases with $`R`. The truncated energy identity bounds the
+signed sum $`\sum_q \pm A_q(R)` by the total energy plus the integrated curvature, so each $`A_q(R)`
+is monotone and bounded, and converges. Conversely, convergent end actions give finite energy by the
+energy identity. Thus a Floer solution on the pair of pants has finite energy exactly when its end
 actions converge, and then each end action approaches its limit monotonically: from below on the
 input ends and from above on the output end.
 
 ## Main results
 
-* `SymplecticForm.monotoneOn_hamiltonianAction_endChart`: on the part `±s ≥ 2` of an end, the
-  action of the end loops of a Floer solution increases with the end coordinate `s`; this only
-  needs the solution near that part of the end
-  (`SymplecticForm.monotoneOn_endSign_mul_hamiltonianAction` for the signed form).
-* `SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_ne_top_iff`: a Floer
-  solution has finite energy exactly when the actions of its end loops converge.
-* `SymplecticForm.sum_endSign_mul_hamiltonianAction_le`: for `R ≥ 2`, the signed sum of the end
-  actions of a finite-energy Floer solution is at most its energy plus the integrated curvature.
-* `SymplecticForm.endSign_mul_hamiltonianAction_le_of_tendsto`: for `R ≥ 2`, the action of an end
-  loop is at most its limit on the input ends and at least its limit on the output end.
+* {forward (full := TauCeti.SymplecticForm.monotoneOn_hamiltonianAction_endChart)}`SymplecticForm.monotoneOn_hamiltonianAction_endChart`:
+  on the part $`\pm s \ge 2` of an end, the action of the end loops of a Floer solution increases
+  with the end coordinate $`s`; this only needs the solution near that part of the end
+  ({forward (full := TauCeti.SymplecticForm.monotoneOn_endSign_mul_hamiltonianAction)}`SymplecticForm.monotoneOn_endSign_mul_hamiltonianAction`
+  for the signed form).
+* {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_ne_top_iff)}`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_ne_top_iff`:
+  a Floer solution has finite energy exactly when the actions of its end loops converge.
+* {forward (full := TauCeti.SymplecticForm.sum_endSign_mul_hamiltonianAction_le)}`SymplecticForm.sum_endSign_mul_hamiltonianAction_le`:
+  for $`R \ge 2`, the signed sum of the end actions of a finite-energy Floer solution is at most its
+  energy plus the integrated curvature.
+* {forward (full := TauCeti.SymplecticForm.endSign_mul_hamiltonianAction_le_of_tendsto)}`SymplecticForm.endSign_mul_hamiltonianAction_le_of_tendsto`:
+  for $`R \ge 2`, the action of an end loop is at most its limit on the input ends and at least its
+  limit on the output end.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1 and the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1 and the
   chapter on Floer homology, on the action functional and the energy identity.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for the pair-of-pants product.
 -/
 
@@ -74,8 +82,9 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- On the part `±s ≥ 2` of the end `q`, the energy density of a Floer solution, read in the end
-coordinates, is the energy density of the cylindrical datum `H_q(t) dt`, and it is nonnegative. -/
+/-- On the part $`\pm s \ge 2` of the end {lean}`q`, the energy density of a Floer solution, read in
+the end coordinates, is the energy density of the cylindrical datum $`H_q(t) dt`, and it is
+nonnegative. -/
 private theorem floerEnergyDensity_endChart_nonneg (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {J : AlmostComplexStructure V} {q : Puncture} {ζ : ℝ × ℝ}
@@ -122,11 +131,12 @@ private theorem floerEnergyDensity_endChart_nonneg (ω : SymplecticForm V)
   rw [heq, hpb]
   exact mul_nonneg (det_fderiv_endChart_nonneg q ζ) (ω.floerEnergyDensity_nonneg hJ hfloer)
 
-/-- **The end actions increase along the ends.** Let `u` be `C²` on an open set `U` containing
-the part `±s ≥ 2` of the end `q`, for instance on `S = ℂ ∖ {0, 1}`, and solve the Floer equation
-`(du - X_K)^{0,1} = 0` for the pair-of-pants perturbation `K` and almost complex structures `J(z)`
-tamed by `ω`, at the points of that part. Then on that part the action of the end loop
-`t ↦ u(φ_q(s + i t))` is a monotone function of `s`. -/
+/-- *The end actions increase along the ends.* Let {lean}`u` be $`C^2` on an open set {lean}`U`
+containing the part $`\pm s \ge 2` of the end {lean}`q`, for instance on
+$`S = \mathbb{C} \setminus \{0, 1\}`, and solve the Floer equation $`(du - X_K)^{0,1} = 0` for the
+pair-of-pants perturbation $`K` and almost complex structures $`J(z)` tamed by {lean}`ω`, at the
+points of that part. Then on that part the action of the end loop $`t \mapsto u(\varphi_q(s + i t))`
+is a monotone function of $`s`. -/
 theorem monotoneOn_hamiltonianAction_endChart (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {q : Puncture}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
@@ -154,10 +164,11 @@ theorem monotoneOn_hamiltonianAction_endChart (ω : SymplecticForm V)
       (hJ ζ (hmem hζ.1)) (hfloer ζ (hmem hζ.1))
   linarith
 
-/-- **The signed end actions increase with the height.** Under the hypotheses of
-`SymplecticForm.monotoneOn_hamiltonianAction_endChart`, in the parametrization `R ↦ ±R` of the end
-`q` by its signed longitudinal coordinate, the signed action `±A_{H_q}(ℓ_q(R))` of the end loop
-`ℓ_q(R)(t) = u(φ_q(±R + i t))` increases with `R ≥ 2`. -/
+/-- *The signed end actions increase with the height.* Under the hypotheses of
+{name}`SymplecticForm.monotoneOn_hamiltonianAction_endChart`, in the parametrization
+$`R \mapsto \pm R` of the end {lean}`q` by its signed longitudinal coordinate, the signed action
+$`\pm A_{H_q}(\mathcal{l}_q(R))` of the end loop $`\mathcal{l}_q(R)(t) = u(\varphi_q(\pm R + i t))`
+increases with $`R \ge 2`. -/
 theorem monotoneOn_endSign_mul_hamiltonianAction (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {q : Puncture}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
@@ -182,11 +193,12 @@ theorem monotoneOn_endSign_mul_hamiltonianAction (ω : SymplecticForm V)
     exact hle (by rw [mem_ofPred_eq, h]; linarith) (by rw [mem_ofPred_eq, h]; linarith)
       (neg_le_neg hR)
 
-/-- **The end actions are bounded by the energy.** Let `u` be `C²` on `S = ℂ ∖ {0, 1}` and solve
-the Floer equation `(du - X_K)^{0,1} = 0` for the pair-of-pants perturbation `K` and almost complex
-structures `J(z)` tamed by `ω`. If the energy of `u` is finite, then for every `R ≥ 2` the signed
-sum `∑ q, ±A_q(R)` of the actions of the end loops `ℓ_q(t) = u(φ_q(±R + i t))` is at most the
-energy of `u` plus the integrated curvature `∫_S R_K(u)`. -/
+/-- *The end actions are bounded by the energy.* Let {lean}`u` be $`C^2` on
+$`S = \mathbb{C} \setminus \{0, 1\}` and solve the Floer equation $`(du - X_K)^{0,1} = 0` for the
+pair-of-pants perturbation $`K` and almost complex structures $`J(z)` tamed by {lean}`ω`. If the
+energy of {lean}`u` is finite, then for every $`R \ge 2` the signed sum $`\sum_q \pm A_q(R)` of the
+actions of the end loops $`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` is at most the energy of
+{lean}`u` plus the integrated curvature $`\int_S R_K(u)`. -/
 theorem sum_endSign_mul_hamiltonianAction_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hu : ContDiffOn ℝ 2 u thricePuncturedSphereReal) {J : ℝ × ℝ → AlmostComplexStructure V}
@@ -243,13 +255,14 @@ theorem sum_endSign_mul_hamiltonianAction_le (ω : SymplecticForm V)
     exact ENNReal.toReal_mono hE (lintegral_mono_set hTS)
   linarith
 
-/-- **Finite energy is equivalent to convergence of the end actions.** Let `K` be the
-pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` on the three ends of
-`S = ℂ ∖ {0, 1}`, and let `u` be a map which is `C²` on `S` and solves the Floer equation
-`(du - X_K)^{0,1} = 0` there for almost complex structures `J(z)` tamed by `ω`. Then the energy
-of `u` is finite if and only if, on every end `q`, the actions of the loops
-`ℓ_q(t) = u(φ_q(±R + i t))` along the circles `±s = R` converge as `R → ∞`. In that case the
-energy is given by `SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_eq`. -/
+/-- *Finite energy is equivalent to convergence of the end actions.* Let $`K` be the pair-of-pants
+perturbation of period-one $`C^1` Hamiltonians $`H_q` on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, and let {lean}`u` be a map which is $`C^2` on $`S` and solves
+the Floer equation $`(du - X_K)^{0,1} = 0` there for almost complex structures $`J(z)` tamed by
+{lean}`ω`. Then the energy of {lean}`u` is finite if and only if, on every end $`q`, the actions of
+the loops $`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` along the circles $`\pm s = R` converge as
+$`R \to \infty`. In that case the energy is given by
+{name}`SymplecticForm.lintegral_floerEnergyDensity_pairOfPantsPerturbation_eq`. -/
 theorem lintegral_floerEnergyDensity_pairOfPantsPerturbation_ne_top_iff (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hu : ContDiffOn ℝ 2 u thricePuncturedSphereReal) {J : ℝ × ℝ → AlmostComplexStructure V}
@@ -298,13 +311,15 @@ theorem lintegral_floerEnergyDensity_pairOfPantsPerturbation_ne_top_iff (ω : Sy
   refine ⟨fun q ↦ q.endSign * b q, fun q ↦ ((hb q).const_mul q.endSign).congr fun R ↦ ?_⟩
   rw [← mul_assoc, endSign_mul_self, one_mul]
 
-/-- **The end actions approach their limits monotonically.** Let `u` be `C²` on an open set `U`
-containing the part `±s ≥ 2` of the end `q`, for instance on `S = ℂ ∖ {0, 1}`, and solve the Floer
-equation `(du - X_K)^{0,1} = 0` for the pair-of-pants perturbation `K` and almost complex
-structures `J(z)` tamed by `ω`, at the points of that part.
-If the actions of the loops `ℓ_q(t) = u(φ_q(±R + i t))` of the end `q` tend to `a` as `R → ∞`, then
-`±A_{H_q}(ℓ_q) ≤ ±a` for every `R ≥ 2`: the actions of the input loops are at most their limits,
-and the action of the output loop is at least its limit. -/
+/-- *The end actions approach their limits monotonically.* Let {lean}`u` be $`C^2` on an open set
+{lean}`U` containing the part $`\pm s \ge 2` of the end {lean}`q`, for instance on
+$`S = \mathbb{C} \setminus \{0, 1\}`, and solve the Floer equation $`(du - X_K)^{0,1} = 0` for the
+pair-of-pants perturbation $`K` and almost complex structures $`J(z)` tamed by {lean}`ω`, at the
+points of that part. If the actions of the loops $`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` of
+the end {lean}`q` tend to {lean}`a` as $`R \to \infty`, then $`\pm A_{H_q}(\mathcal{l}_q) \le \pm a`
+for every $`R \ge 2`: the actions of the input loops are at most their limits, and the action of the
+output loop is at least its limit.
+-/
 theorem endSign_mul_hamiltonianAction_le_of_tendsto (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {q : Puncture}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)

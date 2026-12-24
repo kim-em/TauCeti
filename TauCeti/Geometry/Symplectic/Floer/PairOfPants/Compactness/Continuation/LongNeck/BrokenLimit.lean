@@ -12,64 +12,72 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation family converges to a broken configuration at its long-neck end
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians. The
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the
-structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data `G`, `J₁`, a
-continuation cylinder at each neck, and chains of Floer cylinders on either side of the necks.
-These broken configurations form the long-neck face of the one-dimensional moduli spaces of the
-family.
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+applied to $`h_0`, $`J_1`, $`J_2`, $`hJ_1`, $`hJ_2` and $`L`. As every $`L_q \to \infty` the surface
+breaks into the pair of pants with the inner data $`G`, $`J_1`, a continuation cylinder at each
+neck, and chains of Floer cylinders on either side of the necks. These broken configurations form
+the long-neck face of the one-dimensional moduli spaces of the family.
 
-This file assembles that broken configuration in a closed manifold `M` with a smooth atlas. The
+This file assembles that broken configuration in a closed manifold $`M` with a smooth atlas. The
 main result is
-`exists_pos_forall_exists_strictMono_levels_and_tendsto_pantsContinuation_longNeck`, in the
-namespace `TauCeti.SmoothTwoForm.Compatible`. Let `uₖ` be smooth solutions of the family for
-neck positions `Lₖ q → ∞` on every end, of topological energy at most `A`, asymptotic along each
-end `q` to an orbit `x₁ q` of the outer end Hamiltonian `H'_q`, where `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`. Along one subsequence, with the energy bound `E₀ = A + ∑ q, (B_q + Δ_q)`:
+{forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_strictMono_levels_and_tendsto_pantsContinuation_longNeck)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_pantsContinuation_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`. Let $`u_k` be smooth solutions of the
+family for neck positions $`L_k q \to \infty` on every end, of topological energy at most $`A`,
+asymptotic along each end $`q` to an orbit $`x_1 q` of the outer end Hamiltonian $`H'_q`, where
+$`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`. Along one subsequence, with the energy
+bound $`E_0 = A + \sum_q (B_q + \Delta_q)`:
 
-* **The pair of pants.** The solutions converge on `S`, off a finite set `Z` of bubbling points, to
-  a `C¹` solution `v` of the Floer equation of the pair-of-pants data of `G` and `J₁`
-  (`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants`).
-* **The continuation cylinders.** At each end `q`, the solutions read at the neck position,
-  `z ↦ uₖ(φ'_q(z + (Lₖ q, 0)))`, converge off the translates of a finite set `Z_q` of the strip to
-  a `C¹` continuation cylinder `c_q` from the end data `G'_q` of `G` to the end data `H'_q` of `H`
-  (`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`).
-* **The chains.** Between the pair of pants and each neck, the readings `uₖ ∘ φ'_q` converge to a
-  chain of Floer cylinders of the inner data `G'_q`, `J₁ q (±t)`; beyond each neck, the readings at
-  the neck position converge to a chain of Floer cylinders of the outer data `H'_q`, `J₂ q (±t)`,
-  sphere bubbles being allowed at their bubbling points, with no energy concentrating elsewhere
-  (`exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck`).
-* **The matching.** The loops of `v` along the end `q` converge to an orbit `y_q` of `G'_q`, and
-  those of `c_q` to an orbit `y'_q` of `G'_q` as `s → -∞`. The inner chain runs from `y_q` to
-  `y'_q`, and `y_q = y'_q` if it has no level. The outer chain starts at the orbit to which the
-  loops of `c_q` converge as `s → ∞`, and ends at `x₁ q`.
+* *The pair of pants.* The solutions converge on $`S`, off a finite set $`Z` of bubbling points, to
+  a $`C^1` solution $`v` of the Floer equation of the pair-of-pants data of $`G` and $`J_1`
+  ({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants`).
+* *The continuation cylinders.* At each end $`q`, the solutions read at the neck position,
+  $`z \mapsto u_k(\varphi'_q(z + (L_k q, 0)))`, converge off the translates of a finite set $`Z_q`
+  of the strip to a $`C^1` continuation cylinder $`c_q` from the end data $`G'_q` of $`G` to the end
+  data $`H'_q` of $`H`
+  ({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`).
+* *The chains.* Between the pair of pants and each neck, the readings $`u_k \circ \varphi'_q`
+  converge to a chain of Floer cylinders of the inner data $`G'_q`, $`J_1 q (\pm t)`; beyond each
+  neck, the readings at the neck position converge to a chain of Floer cylinders of the outer data
+  $`H'_q`, $`J_2 q (\pm t)`, sphere bubbles being allowed at their bubbling points, with no energy
+  concentrating elsewhere
+  ({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck)}`exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck`).
+* *The matching.* The loops of $`v` along the end $`q` converge to an orbit $`y_q` of $`G'_q`, and
+  those of $`c_q` to an orbit $`y'_q` of $`G'_q` as $`s \to -\infty`. The inner chain runs from
+  $`y_q` to $`y'_q`, and $`y_q = y'_q` if it has no level. The outer chain starts at the orbit to
+  which the loops of $`c_q` converge as $`s \to \infty`, and ends at $`x_1 q`.
 
 The chain theorem says that the end orbits of its chains are those of every limit of the solutions
-on the pair of pants and at the neck positions; `v` and `c_q` are such limits, since the solutions
+on the pair of pants and at the neck positions; $`v` and $`c_q` are such limits, since the solutions
 converge to them off finite sets, which the ends of the pair of pants and of the strip leave far
 out. The chains survive every further subsequence, so they are extracted first; the continuation
 cylinders persist along further subsequences too, so one extraction serves the three ends
-(`TauCeti.extraction_forall_mem_finset`), and the limit on the pair of pants is extracted last.
+({name}`TauCeti.extraction_forall_mem_finset`), and the limit on the pair of pants is extracted
+last.
 
-Nondegeneracy enters in two forms: the orbits of `G_q` for the end orbits of the limit on the pair
-of pants, and the orbits of `G'_q` and `H'_q` for the continuation cylinders and the levels. They
-differ only on the output end, where the orbits of `G'_∞` are those of `G_∞` run backwards. The
-bubble trees at the bubbling points of the pieces and of the levels are not treated here.
+Nondegeneracy enters in two forms: the orbits of $`G_q` for the end orbits of the limit on the pair
+of pants, and the orbits of $`G'_q` and $`H'_q` for the continuation cylinders and the levels. They
+differ only on the output end, where the orbits of $`G'_{\infty}` are those of $`G_{\infty}` run
+backwards. The bubble trees at the bubbling points of the pieces and of the levels are not treated
+here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps and
   the compactness of its moduli spaces.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and compactness up to
   breaking.
 -/
@@ -92,10 +100,11 @@ section Helpers
 
 variable [IsManifold I (⊤ : ℕ∞) M] {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
 
-/-- The limit of the solutions `u` of the continuation family at the neck positions `L`, read at
-the neck position of the end `q`, with the threshold `δ` and the energy bound `E₀`, as in the
-conclusion of
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`. -/
+/-- The limit of the solutions {lean}`u` of the continuation family at the neck positions {lean}`L`,
+read at the neck position of the end {lean}`q`, with the threshold {lean}`δ` and the energy bound
+{lean}`E₀`, as in the conclusion of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`.
+-/
 private def IsNeckLimit (σ : SmoothTwoForm I M) (G H : Puncture → ℝ → M → ℝ)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M) (h₀ : σ.Compatible J₀)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) (e : M → F) (q : Puncture)
@@ -128,7 +137,7 @@ private def IsNeckLimit (σ : SmoothTwoForm I M) (G H : Puncture → ℝ → M �
         ∀ t, Tendsto (fun s ↦ c (s, t)) atTop (𝓝 (x t))
 
 omit [NormedSpace ℝ F] in
-/-- The limit at the neck position persists along every further subsequence `ψ`. -/
+/-- The limit at the neck position persists along every further subsequence {lean}`ψ`. -/
 private theorem IsNeckLimit.comp {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {h₀ : σ.Compatible J₀} {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)}
     {q : Puncture} {δ E₀ : ℝ} {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M}
@@ -140,11 +149,12 @@ private theorem IsNeckLimit.comp {J₁ J₂ : Puncture → ℝ → SmoothAlmostC
 
 variable [I.Boundaryless] [CompactSpace M]
 
-/-- **The continuation cylinders at the three necks, along one subsequence.** Under the hypotheses
-of `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck` at
-every end, there are thresholds `δc q > 0` such that every sequence of solutions of the continuation
-family at neck positions `Lₖ q → ∞`, of topological energy at most `A`, has one subsequence along
-which the readings at the neck positions of all three ends converge to continuation cylinders. -/
+/-- *The continuation cylinders at the three necks, along one subsequence.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`
+at every end, there are thresholds $`\delta_c q > 0` such that every sequence of solutions of the
+continuation family at neck positions $`L_k q \to \infty`, of topological energy at most $`A`, has
+one subsequence along which the readings at the neck positions of all three ends converge to
+continuation cylinders. -/
 private theorem exists_pos_forall_exists_strictMono_forall_isNeckLimit [FiniteDimensional ℝ F]
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
@@ -262,45 +272,51 @@ variable [IsManifold I (⊤ : ℕ∞) M] {σ : SmoothTwoForm I M} {J₀ : Smooth
 
 include h₀ hJ₁ hJ₂ hJ₁p hJ₂p hJ₁s hJ₂s hG hH hGs hHs hnd hndG hndH hGB hHB hΔ he he_inj hde hJc hK
 
-/-- **The continuation family converges to a broken configuration at its long-neck end.** Let `σ`
-be a two-form on a closed manifold `M` compatible with a smooth almost complex structure `J₀`, let
-the inner and outer end structures `J₁ q t`, `J₂ q t` be tamed by `σ`, of period one and jointly
-`C³` on `ℝ × M`, and let `G_q`, `H_q` be period-one `C⁴` Hamiltonians with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`, such that all one-periodic orbits of every `G_q` and of the end Hamiltonians
-`G'_q = positiveEndHamiltonian G q` and `H'_q = positiveEndHamiltonian H q` are nondegenerate. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, and let the pair-of-pants data of `G` and `J₁` be tamed and bounded through `e` over compact
-parts of `S`, as in
-`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants`.
-Then there are thresholds `δ > 0` and `δc q > 0`, and constants `δ' q`, `ℓ q`, `κ q > 0` of the
-inner chains and `δ'' q`, `ℓ' q`, `κ' q > 0` of the outer chains, with the following property.
+/-- *The continuation family converges to a broken configuration at its long-neck end.* Let
+{lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth almost complex
+structure {lean}`J₀`, let the inner and outer end structures $`J_1 q t`, $`J_2 q t` be tamed by
+{lean}`σ`, of period one and jointly $`C^3` on $`\mathbb{R} \times M`, and let $`G_q`, $`H_q` be
+period-one $`C^4` Hamiltonians with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`, such
+that all one-periodic orbits of every $`G_q` and of the end Hamiltonians
+$`G'_q = \operatorname{positiveEndHamiltonian}(G, q)` and
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are nondegenerate. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space, and let the
+pair-of-pants data of {lean}`G` and {lean}`J₁` be tamed and bounded through {lean}`e` over compact
+parts of $`S`, as in
+{name}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_pantsContinuation_pairOfPants`.
+Then there are thresholds $`\delta > 0` and $`\delta_c q > 0`, and constants $`\delta' q`,
+$`\mathcal{l} q`, $`\kappa q > 0` of the inner chains and $`\delta'' q`, $`\mathcal{l}' q`,
+$`\kappa' q > 0` of the outer chains, with the following property.
 
-Let `uₖ` be smooth maps on `S` solving the Floer equation of the continuation family at neck
-positions `Lₖ` with `Lₖ q → ∞` for every end `q`, for the structures of the family, with converging
-end loops, integrable symplectic area density and topological energy at most `A`, and let every
-`e(uₖ(φ'_q(s, 0)))` converge to `e(x₁ q 0)` as `s → ∞`, for one-periodic orbits `x₁ q` of `H'_q`.
-Let `E₀ = A + ∑ q, (B_q + Δ_q)`. Then along a subsequence `φ`:
+Let $`u_k` be smooth maps on $`S` solving the Floer equation of the continuation family at neck
+positions $`L_k` with $`L_k q \to \infty` for every end $`q`, for the structures of the family, with
+converging end loops, integrable symplectic area density and topological energy at most $`A`, and
+let every $`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_1 q 0)` as $`s \to \infty`, for one-periodic
+orbits $`x_1 q` of $`H'_q`. Let $`E_0 = A + \sum_q (B_q + \Delta_q)`. Then along a subsequence
+$`\varphi`:
 
-* the solutions converge on `S`, off a finite set `Z ⊆ S` with `#Z * δ ≤ E₀` at whose points energy
-  at least `δ` concentrates, to a `C¹` solution `v` of the pair-of-pants data of `G` and `J₁` of
-  energy at most `E₀`, locally uniformly after applying `e` and pointwise in `M`;
-* at each end `q`, the readings `z ↦ u_(φ n)(φ'_q(z + (L_(φ n) q, 0)))` at the neck position
-  converge, off the translates by `(0, 1)` of a finite set `Z_q` of the strip with
-  `#Z_q * δc q ≤ E₀`, locally uniformly after applying `e`, to a `C¹` continuation cylinder `c_q`
-  from `G'_q` to `H'_q` for the structures `J^c_q(s, ±t)`, of period one, whose energy plus
-  `#Z_q * δc q` is at most `E₀`;
-* the loops `t ↦ v(φ'_q(s, t))` converge to a one-periodic orbit `y_q` of `G'_q` as `s → ∞`, and the
-  loops `t ↦ c_q(s, t)` to a one-periodic orbit `y'_q` of `G'_q` as `s → -∞`, pointwise in `M` and
-  uniformly after applying `e`;
-* between the pair of pants and the neck of each end `q`, the readings `u_(φ n) ∘ φ'_q` converge to
-  a chain of levels with the properties of
-  `exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`, which runs from `y_q` to
-  `y'_q`: its orbits `γ 0, …, γ m` satisfy `γ 0 = y_q` and `γ m = y'_q` when `m > 0`, and
-  `y_q = y'_q` when there is no level;
-* beyond the neck of each end `q`, the readings at the neck position converge to a chain of levels
-  with the properties of `exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer`, whose
-  orbits `γ 0, …, γ m` are orbits of `H'_q` with `γ m = x₁ q`, and the loops `t ↦ c_q(s, t)`
-  converge to its first orbit `γ 0` as `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+* the solutions converge on $`S`, off a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E_0`
+  at whose points energy at least $`\delta` concentrates, to a $`C^1` solution $`v` of the
+  pair-of-pants data of {lean}`G` and {lean}`J₁` of energy at most $`E_0`, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`;
+* at each end $`q`, the readings $`z \mapsto u_{\varphi n}(\varphi'_q(z + (L_{\varphi n} q, 0)))` at
+  the neck position converge, off the translates by $`(0, 1)` of a finite set $`Z_q` of the strip
+  with $`\#Z_q \cdot \delta_c q \le E_0`, locally uniformly after applying {lean}`e`, to a $`C^1`
+  continuation cylinder $`c_q` from $`G'_q` to $`H'_q` for the structures $`J^c_q(s, \pm t)`, of
+  period one, whose energy plus $`\#Z_q \cdot \delta_c q` is at most $`E_0`;
+* the loops $`t \mapsto v(\varphi'_q(s, t))` converge to a one-periodic orbit $`y_q` of $`G'_q` as
+  $`s \to \infty`, and the loops $`t \mapsto c_q(s, t)` to a one-periodic orbit $`y'_q` of $`G'_q`
+  as $`s \to -\infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`;
+* between the pair of pants and the neck of each end $`q`, the readings
+  $`u_{\varphi n} \circ \varphi'_q` converge to a chain of levels with the properties of
+  {name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`, which runs from $`y_q`
+  to $`y'_q`: its orbits $`\gamma 0, \ldots, \gamma m` satisfy $`\gamma 0 = y_q` and
+  $`\gamma m = y'_q` when $`m > 0`, and $`y_q = y'_q` when there is no level;
+* beyond the neck of each end $`q`, the readings at the neck position converge to a chain of levels
+  with the properties of {name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer`,
+  whose orbits $`\gamma 0, \ldots, \gamma m` are orbits of $`H'_q` with $`\gamma m = x_1 q`, and the
+  loops $`t \mapsto c_q(s, t)` converge to its first orbit $`\gamma 0` as $`s \to \infty`, pointwise
+  in {lean}`M` and uniformly after applying {lean}`e`.
 -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_pantsContinuation_longNeck :
     ∃ δ > 0, ∃ δc δ' ℓ κ δ'' ℓ' κ' : Puncture → ℝ,

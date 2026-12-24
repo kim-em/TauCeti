@@ -10,68 +10,73 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Asymptotic.PairOfPants
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity of a pair of pants at cap classes of its asymptotic orbits
 
-Let `u` be a solution of a Floer equation on the pair of pants `S = ℂ ∖ {0, 1}` with values in a
-closed symplectic manifold `(M, ω)`, for a perturbation datum `K` equal to `H_q(t) dt` far out on
-each end `q`, whose loops along the input ends `0`, `1` and the output end `∞` converge to loops
-`γ₀`, `γ₁` and `γ`. The pair-of-pants product counts `u` with the class `A` of `u` relative to cap
-classes `κ₀`, `κ₁`, `κ` of these three loops: the difference between `κ` and the cap class glued
-from `κ₀` and `κ₁` along the seamed pair of pants of `u`
-(`TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom`). This file proves the energy identity
-in these terms:
+Let $`u` be a solution of a Floer equation on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`
+with values in a closed symplectic manifold $`(M, \omega)`, for a perturbation datum $`K` equal to
+$`H_q(t) dt` far out on each end $`q`, whose loops along the input ends $`0`, $`1` and the output
+end $`\infty` converge to loops $`\gamma_0`, $`\gamma_1` and $`\gamma`. The pair-of-pants product
+counts $`u` with the class $`A` of $`u` relative to cap classes $`\kappa_0`, $`\kappa_1`, $`\kappa`
+of these three loops: the difference between $`\kappa` and the cap class glued from $`\kappa_0` and
+$`\kappa_1` along the seamed pair of pants of $`u`
+({name}`TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom`). This file proves the energy
+identity in these terms:
 
-`E(u) = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) - ∫_S R_K(u)`
+$`E(u) = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) - \int_S R_K(u)`
 
-(`integral_floerEnergyDensity_eq_action_add_action_sub_action` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), where `A_H(γ, κ)` is the capped action
-`TauCeti.Floer.SphericalCapClass.action`, `R_K` is the curvature of `K` and `ω(A)` is the area
-`TauCeti.Floer.PeriodGroup.area` of the class `(κ₀ ⊔_u κ₁) -ᵥ κ` of the period group. The
-variant `integral_floerEnergyDensity_eq_action_add_action_sub_action_of_tendsto` asks, instead of
-the continuity of the Hamiltonians `H_q`, only for the convergence of the Hamiltonian terms along
-the circles of the ends to those at the asymptotic loops.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_eq_action_add_action_sub_action`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), where $`A_H(\gamma, \kappa)` is the
+capped action {name}`TauCeti.Floer.SphericalCapClass.action`, $`R_K` is the curvature of $`K` and
+$`\omega(A)` is the area {name}`TauCeti.Floer.PeriodGroup.area` of the class
+$`(\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa` of the period group. The variant
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action_of_tendsto)}`integral_floerEnergyDensity_eq_action_add_action_sub_action_of_tendsto`
+asks, instead of the continuity of the Hamiltonians $`H_q`, only for the convergence of the
+Hamiltonian terms along the circles of the ends to those at the asymptotic loops.
 
-**Orientations.** The torsor `TauCeti.Floer.SphericalCapClass` orients caps from the loop to their
-centre, so that recapping by a class `B` lowers the capped action by the area of `B`
-(`TauCeti.Floer.SphericalCapClass.action_vadd`). In this orientation the class
-`(κ₀ ⊔_u κ₁) -ᵥ κ`, which enters the identity with a plus sign, is the class `A = κ + u - κ₀ - κ₁`
-of `u` for caps oriented from their centre to the loop, as for the orbit cap classes
-`TauCeti.Floer.OrbitCapClass`, in which recapping raises the action. The right-hand side does not
-change when one of `κ₀`, `κ₁`, `κ` is recapped, and for the glued class `κ = κ₀ ⊔_u κ₁` the area
-term vanishes.
+*Orientations.* The torsor {name}`TauCeti.Floer.SphericalCapClass` orients caps from the loop to
+their centre, so that recapping by a class $`B` lowers the capped action by the area of $`B`
+({name}`TauCeti.Floer.SphericalCapClass.action_vadd`). In this orientation the class
+$`(\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa`, which enters the identity with a plus sign,
+is the class $`A = \kappa + u - \kappa_0 - \kappa_1` of $`u` for caps oriented from their centre to
+the loop, as for the orbit cap classes {name}`TauCeti.Floer.OrbitCapClass`, in which recapping
+raises the action. The right-hand side does not change when one of $`\kappa_0`, $`\kappa_1`,
+$`\kappa` is recapped, and for the glued class $`\kappa = \kappa_0 \sqcup_u \kappa_1` the area term
+vanishes.
 
-**The action bound and the energy cutoff.** When `u` solves the Floer equation for almost complex
-structures tamed by `ω`, its energy density is nonnegative, so it is integrable by the energy
-identity, and if `∫_S R_K(u) ≥ -C`:
-- the energy of `u` over every region `Ω ⊆ S` is at most
-  `A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) + C`
-  (`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add`): bounding the actions
-  and the area of the class bounds the energy;
-- this combination is at least `-C`
-  (`neg_le_action_add_action_sub_action_of_isComplexLinearMap`), the lower bound on the area of
-  the classes of Floer pairs of pants between given capped orbits behind the support of the
-  coefficients of the pair-of-pants product.
+*The action bound and the energy cutoff.* When $`u` solves the Floer equation for almost complex
+structures tamed by $`\omega`, its energy density is nonnegative, so it is integrable by the energy
+identity, and if $`\int_S R_K(u) \ge -C`:
+- the energy of $`u` over every region $`\Omega \subseteq S` is at most
+  $`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add)}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add`):
+  bounding the actions and the area of the class bounds the energy;
+- this combination is at least $`-C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_action_add_action_sub_action_of_isComplexLinearMap)}`neg_le_action_add_action_sub_action_of_isComplexLinearMap`),
+  the lower bound on the area of the classes of Floer pairs of pants between given capped orbits
+  behind the support of the coefficients of the pair-of-pants product.
 
-**The proof.** The energy identity over `S`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`)
-expresses the energy through the symplectic area `∫_S u^* ω`, the Hamiltonian terms
-`∫₀¹ H_q(t, γ_q(t)) dt` at the asymptotic loops, which are the limits of the Hamiltonian terms
-along the circles of the ends by dominated convergence
-(`TauCeti.Floer.tendsto_intervalIntegral_endChart_puncture_rec`), and the curvature. The glued
-cap class has the areas of `κ₀` and `κ₁` plus the symplectic area of `u`
-(`TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom_eq_add_setIntegral`, the limit
-over the truncations of `S` of
-`TauCeti.Floer.SphericalCapClass.tendsto_setIntegral_truncation_area_pantsGlue_pairOfPantsHom`,
-which needs no integrability of `u^* ω`), and two cap
-classes of `γ` differ in area by the area of their difference
-(`TauCeti.Floer.SphericalCapClass.area_sub_area`).
+*The proof.* The energy identity over $`S`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`)
+expresses the energy through the symplectic area $`\int_S u^* \omega`, the Hamiltonian terms
+$`\int_0^1 H_q(t, \gamma_q(t))\, dt` at the asymptotic loops, which are the limits of the
+Hamiltonian terms along the circles of the ends by dominated convergence
+({name}`TauCeti.Floer.tendsto_intervalIntegral_endChart_puncture_rec`), and the curvature. The glued
+cap class has the areas of $`\kappa_0` and $`\kappa_1` plus the symplectic area of $`u`
+({forward}`TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom_eq_add_setIntegral`, the
+limit over the truncations of $`S` of
+{name}`TauCeti.Floer.SphericalCapClass.tendsto_setIntegral_truncation_area_pantsGlue_pairOfPantsHom`,
+which needs no integrability of $`u^* \omega`), and two cap classes of $`\gamma` differ in area by
+the area of their difference ({name}`TauCeti.Floer.SphericalCapClass.area_sub_area`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the classes and energies of pairs of pants relative to caps of their asymptotic orbits.
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Spectral invariants with bulk, quasi-morphisms and
   Lagrangian Floer theory*, arXiv:1105.5123, Lemma 11.10, on the energy of pairs of pants.
@@ -104,13 +109,15 @@ variable {E H V V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [T
   {Φ₁ : PartialDiffeomorph I 𝓘(ℝ, V₁) M V₁ ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ₁ : ℝ → V₁}
   {y y₀ y₁ : M} {γ : Path y y} {γ₀ : Path y₀ y₀} {γ₁ : Path y₁ y₁}
 
-/-- **The area of the cap class glued along a pair of pants, through the area of `u`.** Under the
-hypotheses of
-`TauCeti.Floer.SphericalCapClass.tendsto_setIntegral_truncation_area_pantsGlue_pairOfPantsHom`, if
-the pullback `u^* σ` is integrable over the pair of pants `S`, then gluing cap classes `κ₀` of
-`γ₀` and `κ₁` of `γ₁` along the seamed pair of pants of `u` gives a cap class of `γ` whose area is
-`area κ₀ + area κ₁ + ∫_S u^* σ`: the integrals of `u^* σ` over the truncations of `S` converge both
-to the integral over `S` and to the area of the glued cap class minus those of `κ₀` and `κ₁`. -/
+/-- *The area of the cap class glued along a pair of pants, through the area of {lean}`u`.* Under
+the hypotheses of
+{name}`TauCeti.Floer.SphericalCapClass.tendsto_setIntegral_truncation_area_pantsGlue_pairOfPantsHom`,
+if the pullback $`u^* \sigma` is integrable over the pair of pants $`S`, then gluing cap classes
+{lean}`κ₀` of {lean}`γ₀` and {lean}`κ₁` of {lean}`γ₁` along the seamed pair of pants of {lean}`u`
+gives a cap class of {lean}`γ` whose area is
+$`\operatorname{area}(\kappa_0) + \operatorname{area}(\kappa_1) + \int_S u^* \sigma`: the integrals
+of $`u^* \sigma` over the truncations of $`S` converge both to the integral over $`S` and to the
+area of the glued cap class minus those of {lean}`κ₀` and {lean}`κ₁`. -/
 theorem area_pantsGlue_pairOfPantsHom_eq_add_setIntegral
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u thricePuncturedSphereReal)
     (hA : IntegrableOn (fun z ↦ σ (u z)
@@ -176,8 +183,9 @@ variable {E G V V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [T
   {u : ℝ × ℝ → M}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- If the symplectic area density of `u` is integrable over `S`, then its `eval₂` form on the
-standard complex line is integrable over the plane, since the complement of `S` is null. -/
+/-- If the symplectic area density of {lean}`u` is integrable over $`S`, then its
+{name}`TauCeti.SmoothBundleForm.eval₂` form on the standard complex line is integrable over the
+plane, since the complement of $`S` is null. -/
 private theorem integrable_eval₂_mfderiv_stdComplexLine
     (hA : IntegrableOn (fun z ↦ ω.val (u z)
       ![mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (0, 1)])
@@ -195,14 +203,14 @@ variable {hσ : IsSmoothForm I 1 ω.val} {hdσ : mextDeriv ω.val = 0}
     (TopCat.of M) →+ ℤ}
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
-/-- **The energy identity of a pair of pants at cap classes of its asymptotic orbits, from the
-limits of its Hamiltonian terms.** This is
-`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action`
-with the continuity of the Hamiltonians `H_q` replaced by what its proof uses of it: the
-convergence of the Hamiltonian terms `∫₀¹ H_q(t, u(φ_q(±s, t))) dt` along the circles of the ends
-to those `∫₀¹ H_q(t, γ_q(t)) dt` at the asymptotic loops, as `s → ∞`. For continuous `H_q` on the
-compact manifold `M`, these limits follow from
-`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact`. -/
+/-- *The energy identity of a pair of pants at cap classes of its asymptotic orbits, from the limits
+of its Hamiltonian terms.* This is
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action`
+with the continuity of the Hamiltonians $`H_q` replaced by what its proof uses of it: the
+convergence of the Hamiltonian terms $`\int_0^1 H_q(t, u(\varphi_q(\pm s, t)))\, dt` along the
+circles of the ends to those $`\int_0^1 H_q(t, \gamma_q(t))\, dt` at the asymptotic loops, as
+$`s \to \infty`. For continuous $`H_q` on the compact manifold {lean}`M`, these limits follow from
+{name}`TauCeti.Floer.tendsto_intervalIntegral_endChart_of_isCompact`. -/
 theorem integral_floerEnergyDensity_eq_action_add_action_sub_action_of_tendsto
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -302,23 +310,26 @@ theorem integral_floerEnergyDensity_eq_action_add_action_sub_action_of_tendsto
   simp only [Puncture.endSign_zero, Puncture.endSign_one, Puncture.endSign_inf]
   ring
 
-/-- **The energy identity of a pair of pants at cap classes of its asymptotic orbits.** Let `ω` be
-a closed nondegenerate two-form on a compact manifold `M`, and `a` a homomorphism on `H₂(M; ℤ)`
-which is the integral of `ω` on spherical classes based at the base points of the loops `γ₀`,
-`γ₁` and `γ` below. Let `K` be a perturbation datum on `S` which is
-`C¹` on `S × M` and equal to `H_q(t) dt` beyond the height `T₀` on each end `q`, for continuous
-period-one Hamiltonians `H_q`. Let `u` be a smooth map of `S` whose energy density, symplectic
-area density and curvature term are integrable over `S`, and whose loops along the input ends `0`,
-`1` and the output end converge, in `C¹` through charts as for a Floer solution at nondegenerate
-orbits, to loops `γ₀`, `γ₁` and `γ`. Then for cap classes `κ₀`, `κ₁`, `κ` of these loops
+/-- *The energy identity of a pair of pants at cap classes of its asymptotic orbits.* Let {lean}`ω`
+be a closed nondegenerate two-form on a compact manifold {lean}`M`, and {lean}`a` a homomorphism on
+$`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω` on spherical classes based at the base
+points of the loops {lean}`γ₀`, {lean}`γ₁` and {lean}`γ` below. Let {lean}`K` be a perturbation
+datum on $`S` which is $`C^1` on $`S \times M` and equal to $`H_q(t) dt` beyond the height
+{lean}`T₀` on each end $`q`, for continuous period-one Hamiltonians $`H_q`. Let {lean}`u` be a
+smooth map of $`S` whose energy density, symplectic area density and curvature term are integrable
+over $`S`, and whose loops along the input ends $`0`, $`1` and the output end converge, in $`C^1`
+through charts as for a Floer solution at nondegenerate orbits, to loops {lean}`γ₀`, {lean}`γ₁` and
+{lean}`γ`. Then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these loops
 
-`∫_S E = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) - ∫_S R_K(u)`,
+$`\int_S E = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa) - \int_S R_K(u)`,
 
-where `A_H` is the capped action `TauCeti.Floer.SphericalCapClass.action`, `κ₀ ⊔_u κ₁` the cap
-class of `γ` glued from `κ₀` and `κ₁` along the seamed pair of pants of `u`, and
-`a((κ₀ ⊔_u κ₁) -ᵥ κ)` the area `TauCeti.Floer.PeriodGroup.area` of the class of `u` relative to the
-three cap classes. The smooth based caps `h₀₁`, `h₀`, `h₁` of the loops of `u` at height `0`
-enter the gluing, and `hc₀`, `hc₁`, `h` those of the asymptotic loops define their actions. -/
+where $`A_H` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action`,
+$`\kappa_0 \sqcup_u \kappa_1` the cap class of {lean}`γ` glued from {lean}`κ₀` and {lean}`κ₁` along
+the seamed pair of pants of {lean}`u`, and $`a((\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa)`
+the area {name}`TauCeti.Floer.PeriodGroup.area` of the class of {lean}`u` relative to the three cap
+classes. The smooth based caps {lean}`h₀₁`, {lean}`h₀`, {lean}`h₁` of the loops of {lean}`u` at
+height $`0` enter the gluing, and {lean}`hc₀`, {lean}`hc₁`, {lean}`h` those of the asymptotic loops
+define their actions. -/
 theorem integral_floerEnergyDensity_eq_action_add_action_sub_action (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
       (fun p : ℂ × M ↦ K p.1 p.2) ((w : ℂ), x))
@@ -391,13 +402,14 @@ theorem integral_floerEnergyDensity_eq_action_add_action_sub_action (hω : ω.Is
     (by simpa only [Puncture.endSign_inf, neg_one_mul] using hh .inf) ha₀ ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h
     κ₀ κ₁ κ
 
-/-- **The energy cutoff of a Floer pair of pants at cap classes of its asymptotic orbits.** Under
-the hypotheses of `integral_floerEnergyDensity_eq_action_add_action_sub_action`, without
-integrability of the energy density, let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on `S`
-for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by `ω`, with
-integrated curvature at least `-C`. Then the energy of `u` over every region `Ω ⊆ S` is at most
-`A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + C`: bounding the
-actions and the area of the class of `u` bounds its energy. -/
+/-- *The energy cutoff of a Floer pair of pants at cap classes of its asymptotic orbits.* Under the
+hypotheses of {name}`integral_floerEnergyDensity_eq_action_add_action_sub_action`, without
+integrability of the energy density, let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0`
+on $`S` for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by
+{lean}`ω`, with integrated curvature at least $`-C`. Then the energy of {lean}`u` over every region
+$`\Omega \subseteq S` is at most
+$`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa) + C`:
+bounding the actions and the area of the class of {lean}`u` bounds its energy. -/
 theorem setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -478,11 +490,11 @@ theorem setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add
     ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ] at hmono
   linarith
 
-/-- **The capped actions of a Floer pair of pants are bounded below.** Under the hypotheses of
-`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add`, the capped actions of the
-inputs minus that of the output plus the area of the class of `u` are at least `-C`:
+/-- *The capped actions of a Floer pair of pants are bounded below.* Under the hypotheses of
+{name}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add`, the capped actions of
+the inputs minus that of the output plus the area of the class of {lean}`u` are at least $`-C`:
 
-`-C ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`.
+$`-C \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa)`.
 
 This is the lower bound on the area of the classes of Floer pairs of pants between given capped
 orbits behind the support of the coefficients of the pair-of-pants product. -/

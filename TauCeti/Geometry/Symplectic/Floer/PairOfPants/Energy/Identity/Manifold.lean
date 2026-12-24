@@ -13,62 +13,66 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the pair of pants for a manifold target
 
-Let `M` be a finite-dimensional manifold with a nondegenerate two-form `ω`, such as a closed
-symplectic manifold, let `K` be a `C¹` Hamiltonian perturbation datum on `S × M` (where
-`S = ℂ ∖ {0, 1}` is the pair of pants) which is `H_q(t) dt` beyond some height `T₀` on each of its
-three ends, for period-one Hamiltonians `H_q`, and let `u` be a `C¹` map from `S` to `M`. As `ω`
-need not be exact, the symplectic area `∫ u^*ω` stays a separate term: if on each end `q` the
-integrals `∫₀¹ H_q(t, u(φ_q(s, t))) dt` tend to `h_q` as the signed longitudinal coordinate
-`±s → ∞`, then
+Let $`M` be a finite-dimensional manifold with a nondegenerate two-form $`\omega`, such as a closed
+symplectic manifold, let $`K` be a $`C^1` Hamiltonian perturbation datum on $`S \times M` (where
+$`S = \mathbb{C} \setminus \{0, 1\}` is the pair of pants) which is $`H_q(t) dt` beyond some height
+$`T_0` on each of its three ends, for period-one Hamiltonians $`H_q`, and let $`u` be a $`C^1` map
+from $`S` to $`M`. As $`\omega` need not be exact, the symplectic area $`\int u^*\omega` stays a
+separate term: if on each end $`q` the integrals $`\int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt` tend to
+$`h_q` as the signed longitudinal coordinate $`\pm s \to \infty`, then
 
-`E(u) = ∫ u^*ω + h₀ + h₁ - h_∞ - ∫_S R_K(u)`,
+$`E(u) = \int u^*\omega + h_0 + h_1 - h_\infty - \int_S R_K(u)`,
 
-where `E(u)` is the integral of the Floer energy density and `R_K` is the curvature of `K`. It
+where $`E(u)` is the integral of the Floer energy density and $`R_K` is the curvature of $`K`. It
 holds when the energy density, the area density, and the curvature term are integrable, and also
 when the energy density is merely nonnegative, as it is for a solution of the Floer equation with
 tamed almost complex structures, and the area density and curvature term are integrable; then the
 energy is finite and the energy density is integrable. Without assuming convergence of the end
-integrals, uniform bounds `|∫₀¹ H_q(t, u(φ_q(s, t))) dt| ≤ C_q` beyond `max 2 T₀` still yield the
-upper bound `E(u) ≤ ∫ ‖u^*ω‖ + ∑_q C_q + ∫ ‖R_K(u)‖`.
+integrals, uniform bounds $`\left|\int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt\right| \le C_q` beyond
+$`\max 2 T_0` still yield the upper bound
+$`E(u) \le \int \|u^*\omega\| + \sum_q C_q + \int \|R_K(u)\|`.
 
-Below the height `T₀`, `K` is only required to be `C¹`; beyond `T₀` it must equal `H_q(t) dt`.
-The identity therefore covers the pair-of-pants perturbation
-`TauCeti.Floer.pairOfPantsPerturbation`, the family obtained from it by inserting continuation
+Below the height $`T_0`, $`K` is only required to be $`C^1`; beyond $`T_0` it must equal
+$`H_q(t) dt`. The identity therefore covers the pair-of-pants perturbation
+{name}`TauCeti.Floer.pairOfPantsPerturbation`, the family obtained from it by inserting continuation
 necks on the ends, and its sums with compactly supported variations of the Hamiltonian term in the
-core of `S`, such as the variations used to achieve transversality.
+core of $`S`, such as the variations used to achieve transversality.
 
-The symplectic vector space counterpart, where `ω = dλ` is exact and the area combines with the
-end Hamiltonian integrals into Hamiltonian actions, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity`. Both files share the smooth
-truncation cutoff `TauCeti.Floer.truncationCutoff` from
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Cutoff`.
+The symplectic vector space counterpart, where $`\omega = d\lambda` is exact and the area combines
+with the end Hamiltonian integrals into Hamiltonian actions, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity`. Both files share
+the smooth truncation cutoff {name}`TauCeti.Floer.truncationCutoff` from
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Cutoff`.
 
 ## Main results
 
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`: the
-  energy identity for a manifold target and an integrable energy density, in terms of the area
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`:
+  the energy identity for a manifold target and an integrable energy density, in terms of the area
   and the limits of the end-loop integrals of the Hamiltonians.
-* `SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`,
-  `SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`: the
-  energy identity for a manifold target and a nonnegative energy density, which is then
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`:
+  the energy identity for a manifold target and a nonnegative energy density, which is then
   integrable.
-* `SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_of_isComplexLinearMap`: the
-  energy density of a Floer solution for tamed structures is integrable over `S`.
-* `SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_le_of_eq_smul_endAngularForm`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_of_isComplexLinearMap)}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_of_isComplexLinearMap`:
+  the energy density of a Floer solution for tamed structures is integrable over $`S`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_le_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_le_of_eq_smul_endAngularForm`:
   an upper bound on a nonnegative energy density from uniform bounds on the end-loop integrals,
   without asymptotic convergence.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations on punctured surfaces.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8, on perturbation data on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8, on perturbation data on
   surfaces with strip-like ends and their energy.
 -/
 
@@ -89,8 +93,8 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 section Parts
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- A datum which is `C¹` on `S × M`, evaluated along a map which is `C¹` on `S`, is `C¹` on
-`S`. -/
+/-- A datum which is $`C^1` on $`S \times M`, evaluated along a map which is $`C^1` on $`S`, is
+$`C^1` on $`S`. -/
 private theorem contDiffOn_perturbation_comp
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
       (fun p : ℂ × M ↦ K p.1 p.2) ((w : ℂ), x))
@@ -101,8 +105,8 @@ private theorem contDiffOn_perturbation_comp
     (contMDiffOn_thricePuncturedSphereReal_prod_univ_of_forall_contMDiffAt hK v).comp
       (contMDiffOn_id.prodMk hu) fun _ hz ↦ ⟨hz, mem_univ _⟩
 
-/-- On `S`, the energy density plus the curvature is the symplectic area density plus the
-exterior derivative `∂_s(K_t(u)) - ∂_t(K_s(u))` of the one-form `K(u)`. -/
+/-- On $`S`, the energy density plus the curvature is the symplectic area density plus the
+exterior derivative $`\partial_s(K_t(u)) - \partial_t(K_s(u))` of the one-form $`K(u)`. -/
 private theorem IsNondegenerate.floerEnergyDensity_add_hamiltonianCurvature_eq
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -130,8 +134,8 @@ private theorem IsNondegenerate.floerEnergyDensity_add_hamiltonianCurvature_eq
     (hKz Complex.I)]
   ring
 
-/-- The two-form `dχ ∧ K(u)` for the cutoff `χ` at height `T` and the one-form `K(u)`, evaluated
-on `(∂_s, ∂_t)`. -/
+/-- The two-form $`d\chi \wedge K(u)` for the cutoff $`\chi` at height {lean}`T` and the one-form
+$`K(u)`, evaluated on $`(\partial_s, \partial_t)`. -/
 private noncomputable def boundaryForm (K : ℂ → M → ℂ →L[ℝ] ℝ) (u : ℝ × ℝ → M) (T : ℝ)
     (z : ℝ × ℝ) : ℝ :=
   fderiv ℝ (truncationCutoff T) z stdComplexLineReal *
@@ -151,8 +155,8 @@ private theorem integrable_boundaryForm
       (contDiffOn_perturbation_comp hK hu 1).continuousOn)
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- The exterior derivative of `K(u)`, weighted by the cutoff at height `T`, integrates to minus
-the integral of `dχ ∧ K(u)`. -/
+/-- The exterior derivative of $`K(u)`, weighted by the cutoff at height {lean}`T`, integrates to
+minus the integral of $`d\chi \wedge K(u)`. -/
 private theorem integral_truncationCutoff_mul_exteriorDeriv_eq
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
       (fun p : ℂ × M ↦ K p.1 p.2) ((w : ℂ), x))
@@ -172,9 +176,9 @@ private theorem integral_truncationCutoff_mul_exteriorDeriv_eq
     (integrable_fderiv_truncationCutoff_mul_of_continuousOn T _ hS.continuousOn)]
   ring
 
-/-- **Integration by parts against the cutoff, for a manifold target.** The energy density,
-weighted by the cutoff at height `T`, is integrable, and its integral is the weighted symplectic
-area, minus the integral of `dχ ∧ K(u)`, minus the weighted curvature. -/
+/-- *Integration by parts against the cutoff, for a manifold target.* The energy density, weighted
+by the cutoff at height {lean}`T`, is integrable, and its integral is the weighted symplectic area,
+minus the integral of $`d\chi \wedge K(u)`, minus the weighted curvature. -/
 private theorem IsNondegenerate.integral_truncationCutoff_mul_floerEnergyDensity_eq
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -245,9 +249,10 @@ end Parts
 section Ends
 
 omit [TopologicalSpace M] in
-/-- **The boundary term in end coordinates, for a manifold target.** On the end `q`, for `T ≥ 0`
-with `K = H_q dt` beyond height `T₀ ≤ T`, the two-form `dχ ∧ K(u)`, transported to the
-coordinates of the end with its Jacobian, is `-±β'(±s - T) H_q(t, u(φ_q(s, t)))`. -/
+/-- *The boundary term in end coordinates, for a manifold target.* On the end {lean}`q`, for
+$`T \ge 0` with $`K = H_q dt` beyond height $`T_0 \le T`, the two-form $`d\chi \wedge K(u)`,
+transported to the coordinates of the end with its Jacobian, is
+$`-\pm\beta'(\pm s - T) H_q(t, u(\varphi_q(s, t)))`. -/
 private theorem abs_det_mul_boundaryForm_endChart
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -269,8 +274,8 @@ private theorem abs_det_mul_boundaryForm_endChart
     ring
 
 omit [TopologicalSpace M] in
-/-- On the end `q`, the integral of `H_q(t, u(φ_q(s, t)))` over `[-1/2, 1/2)` is its integral over
-the period `[0, 1]`. -/
+/-- On the end {lean}`q`, the integral of $`H_q(t, u(\varphi_q(s, t)))` over $`[-1/2, 1/2)` is its
+integral over the period $`[0, 1]`. -/
 private theorem integral_Ico_eq_intervalIntegral (hH : ∀ q, Periodic (H q) 1) (q : Puncture)
     (s : ℝ) :
     ∫ t in Ico (-1 / 2 : ℝ) (1 / 2), H q t (u (endChart q (s, t))) =
@@ -281,9 +286,11 @@ private theorem integral_Ico_eq_intervalIntegral (hH : ∀ q, Periodic (H q) 1) 
     hper.intervalIntegral_neg_div_two_eq]
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- **The boundary term on one end, for a manifold target.** For `T ≥ 2` with `K = H_q dt` beyond
-height `T₀ ≤ T`, the integral of `dχ ∧ K(u)` over the end `q` is `-±∫ β'(±s - T) h_q(s) ds`,
-where `h_q(s) = ∫₀¹ H_q(t, u(φ_q(s, t))) dt`; the weighted integrals `h_q` are integrable. -/
+/-- *The boundary term on one end, for a manifold target.* For $`T \ge 2` with $`K = H_q dt` beyond
+height $`T_0 \le T`, the integral of $`d\chi \wedge K(u)` over the end {lean}`q` is
+$`-\pm\int \beta'(\pm s - T) h_q(s)\, ds`, where
+$`h_q(s) = \int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt`; the weighted integrals $`h_q` are integrable.
+-/
 private theorem integral_image_endChart_boundaryForm
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
       (fun p : ℂ × M ↦ K p.1 p.2) ((w : ℂ), x))
@@ -314,11 +321,11 @@ private theorem integral_image_endChart_boundaryForm
       have : q.endSign * s ≤ 1 / 2 := not_lt.1 hs
       simp [smoothTransition.deriv_of_nonpos (by linarith : q.endSign * s - T ≤ 0)]
 
-/-- **The truncated energy identity, for a manifold target.** For `T ≥ 2` with `K = H_q dt`
-beyond height `T₀ ≤ T`, the energy density weighted by the cutoff at height `T` integrates to the
+/-- *The truncated energy identity, for a manifold target.* For $`T \ge 2` with $`K = H_q dt` beyond
+height $`T_0 \le T`, the energy density weighted by the cutoff at height {lean}`T` integrates to the
 weighted symplectic area, plus the signed sum over the three ends of the integrals
-`h_q(s) = ∫₀¹ H_q(t, u(φ_q(s, t))) dt` averaged against `β'(±s - T)`, minus the weighted
-curvature. -/
+$`h_q(s) = \int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt` averaged against $`\beta'(\pm s - T)`, minus
+the weighted curvature. -/
 private theorem IsNondegenerate.integral_truncationCutoff_mul_floerEnergyDensity_eq_sum
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -360,7 +367,7 @@ variable [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
 
 omit [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] in
 /-- As the height tends to infinity, the integrals of the end Hamiltonians averaged against
-`β'(±s - T)` tend to their limits along the ends. -/
+$`\beta'(\pm s - T)` tend to their limits along the ends. -/
 private theorem tendsto_sum_integral_deriv_smoothTransition_mul
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
       (fun p : ℂ × M ↦ K p.1 p.2) ((w : ℂ), x))
@@ -381,16 +388,19 @@ private theorem tendsto_sum_integral_deriv_smoothTransition_mul
     rw [abs_endSign, inv_one, one_mul] at hlim
     exact hlim.const_mul _
 
-/-- **The energy identity for perturbations that are cylindrical on the ends, for a manifold
-target.** Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a
-closed symplectic manifold. Let `K` be a perturbation datum on `S = ℂ ∖ {0, 1}` which is `C¹` on
-`S × M`, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate
-`z = s + i t`, and which is `H_q(t) dt` beyond the height `T₀` on each end `q`, for period-one
-Hamiltonians `H_q`. Let `u` be a map which is `C¹` on `S`, whose Floer energy density, symplectic
-area density and curvature term `R_K(u)` are integrable. If on each end `q` the integrals
-`∫₀¹ H_q(t, u(φ_q(s, t))) dt` tend to `h_q` as `±s → ∞`, then
-`∫ E = ∫ u^*ω + h₀ + h₁ - h_∞ - ∫ R_K(u)`. Below the height `T₀` the datum is only required to be
-`C¹`, as for the pair of pants with continuation necks or with compactly supported variations. -/
+/-- *The energy identity for perturbations that are cylindrical on the ends, for a manifold target.*
+Let {lean}`ω` be a nondegenerate two-form on a finite-dimensional manifold {lean}`M`, such as a
+closed symplectic manifold. Let {lean}`K` be a perturbation datum on
+$`S = \mathbb{C} \setminus \{0, 1\}` which is $`C^1` on $`S \times M`, with components
+$`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t`, and which is
+$`H_q(t) dt` beyond the height {lean}`T₀` on each end $`q`, for period-one Hamiltonians $`H_q`. Let
+{lean}`u` be a map which is $`C^1` on $`S`, whose Floer energy density, symplectic area density and
+curvature term $`R_K(u)` are integrable. If on each end $`q` the integrals
+$`\int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt` tend to $`h_q` as $`\pm s \to \infty`, then
+$`\int E = \int u^*\omega + h_0 + h_1 - h_\infty - \int R_K(u)`. Below the height {lean}`T₀` the
+datum is only required to be $`C^1`, as for the pair of pants with continuation necks or with
+compactly supported variations.
+-/
 theorem IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -430,13 +440,13 @@ theorem IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm
   exact (hω.integral_truncationCutoff_mul_floerEnergyDensity_eq_sum hK hKH hH hu hR
     (le_of_max_le_left hT) (le_of_max_le_right hT)).symm
 
-/-- **The energy identity for a nonnegative energy density, for a manifold target.** Under the
+/-- *The energy identity for a nonnegative energy density, for a manifold target.* Under the
 hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`, suppose
-that the Floer energy density of `u` is nonnegative on `S`, as it is for a solution of the Floer
-equation with tamed almost complex structures. Then no integrability of the energy density is
-needed: the energy of `u`, as a Lebesgue integral, is
-`E = ∫ u^*ω + h₀ + h₁ - h_∞ - ∫ R_K(u)`, and in particular it is finite. -/
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`, suppose
+that the Floer energy density of {lean}`u` is nonnegative on $`S`, as it is for a solution of the
+Floer equation with tamed almost complex structures. Then no integrability of the energy density is
+needed: the energy of {lean}`u`, as a Lebesgue integral, is
+$`E = \int u^*\omega + h_0 + h_1 - h_\infty - \int R_K(u)`, and in particular it is finite. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -481,11 +491,11 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularFor
       ((tendsto_sum_integral_deriv_smoothTransition_mul hK hKH hH hu hh).comp hT)).sub
       ((tendsto_integral_truncationCutoff_mul hR).comp hT))
 
-/-- **A nonnegative energy density is integrable, for a manifold target.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`, the
-Floer energy density of `u` is integrable, so
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm` applies to
-it. -/
+/-- *A nonnegative energy density is integrable, for a manifold target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm`, the
+Floer energy density of {lean}`u` is integrable, so
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm` applies
+to it. -/
 theorem IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -529,12 +539,12 @@ theorem IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm
     hω.lintegral_floerEnergyDensity_eq_of_eq_smul_endAngularForm hK hKH hH hu he hA hR hh]
   exact ENNReal.ofReal_lt_top
 
-/-- **The energy density of a Floer solution for tamed structures is integrable over `S`, for a
-manifold target.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`, with the
-area density and curvature term integrable over `S`, let `u` solve the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` for structures `J z` tamed by `ω`. Then its energy density, which is
-nonnegative, is integrable over `S`. -/
+/-- *The energy density of a Floer solution for tamed structures is integrable over $`S`, for a
+manifold target.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_of_eq_smul_endAngularForm`, with
+the area density and curvature term integrable over $`S`, let {lean}`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S` for structures $`J(z)` tamed by {lean}`ω`. Then its energy density,
+which is nonnegative, is integrable over $`S`. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_of_isComplexLinearMap
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -567,12 +577,13 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_of_isComplexLinearMap
   exact (hω.integrable_floerEnergyDensity_of_eq_smul_endAngularForm hK hKH hH hu
     (fun z hz ↦ floerEnergyDensity_nonneg hω (hJ z hz) (hfloer z hz)) hA hR hh).integrableOn
 
-/-- **An upper bound on a nonnegative energy density, without asymptotic convergence.** For `ω`
-nondegenerate on a finite-dimensional manifold `M`, `K` of class `C¹` on `S × M` equal to
-`H_q(t) dt` beyond `T₀` on each end `q` for `1`-periodic Hamiltonians `H_q`, and `u` of class `C¹`
-on `S` with nonnegative Floer energy density and integrable area density and curvature, if
-`|∫₀¹ H_q(t, u(φ_q(s, t))) dt| ≤ C q` for `±s ≥ max 2 T₀`, then the Lebesgue integral of the Floer
-energy density is at most `∫ ‖u^*ω‖ + ∑_q C_q + ∫ ‖R_K(u)‖`. -/
+/-- *An upper bound on a nonnegative energy density, without asymptotic convergence.* For {lean}`ω`
+nondegenerate on a finite-dimensional manifold {lean}`M`, {lean}`K` of class $`C^1` on $`S \times M`
+equal to $`H_q(t) dt` beyond {lean}`T₀` on each end $`q` for $`1`-periodic Hamiltonians $`H_q`, and
+{lean}`u` of class $`C^1` on $`S` with nonnegative Floer energy density and integrable area density
+and curvature, if $`\left|\int_0^1 H_q(t, u(\varphi_q(s, t)))\, dt\right| \le C(q)` for
+$`\pm s \ge \max 2 T_0`, then the Lebesgue integral of the Floer energy density is at most
+$`\int \|u^*\omega\| + \sum_q C_q + \int \|R_K(u)\|`. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_le_of_eq_smul_endAngularForm
     (hω : ω.IsNondegenerate)
     (hK : ∀ (w : ThricePuncturedSphere) x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1

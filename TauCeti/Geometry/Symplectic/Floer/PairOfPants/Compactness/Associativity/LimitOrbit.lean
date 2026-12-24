@@ -8,76 +8,86 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds.Closed
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of the associativity family breaks off a periodic orbit at each end
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-input ends at the moving punctures `c τ i = associativityCenter f τ i`, of scales
-`a τ i = associativityScale f τ i`, for the plumbing factor `f = e^{-2πL} / 4`, and output end at
-`∞`. In a closed manifold `M`, a sequence of smooth solutions for parameters in a compact window, of
-bounded topological energy, has a subsequence whose parameters converge to some `τ₀` and which
-converges in `C¹` off a finite set `Z` of bubbling points and the punctures of `τ₀`, to a solution
-`v` of the limit datum `K_{τ₀}` of finite energy
-(`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves that `v` breaks off a
-`1`-periodic orbit at each of its four ends: an orbit of `H i` at the input end `i`, along the
-loops `t ↦ v(c τ₀ i + a τ₀ i φ₀(s_n + i t))`, and an orbit of `Hout` at the output end, along the
-loops `t ↦ v(φ_∞(-s_n + i t))`, for heights `s_n → ∞`. These are the orbits at which the broken
-configurations at the ends of the limit start.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)`
+({name}`TauCeti.Floer.associativityPerturbation`), $`\tau \in \mathbb{R}`, on spheres with three
+input ends at the moving punctures $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`,
+of scales $`a(\tau, i) = \operatorname{associativityScale}(f, \tau, i)`, for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and output end at $`\infty`. In a closed manifold $`M`, a sequence of smooth
+solutions for parameters in a compact window, of bounded topological energy, has a subsequence whose
+parameters converge to some $`\tau_0` and which converges in $`C^1` off a finite set $`Z` of
+bubbling points and the punctures of $`\tau_0`, to a solution $`v` of the limit datum $`K_{\tau_0}`
+of finite energy
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves that $`v` breaks
+off a $`1`-periodic orbit at each of its four ends: an orbit of $`H_i` at the input end $`i`, along
+the loops $`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(s_n + i t))`, and an orbit of
+$`\mathrm{Hout}` at the output end, along the loops $`t \mapsto v(\varphi_{\infty}(-s_n + i t))`,
+for heights $`s_n \to \infty`. These are the orbits at which the broken configurations at the ends
+of the limit start.
 
-For every `τ` and `L > 2`, the family is the continuation datum `β(s - 1) H_i(t) dt` on the part
-`s > 0` of the input end `i` and `β(-s - 1) Hout(t) dt` on the part `s ≤ -1` of the output end
-(`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_of_pos`,
-`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_inf_of_le`), which is `H_i(t) dt`,
-respectively `Hout(t) dt`, beyond the height `2`. So a finite-energy Floer solution of `K_τ` on the
-plane minus the punctures of `τ` and a finite set is a finite-energy Floer solution on a sphere
-with moving input ends whose data are cylindrical on the ends, and it breaks off an orbit at each
-end (`exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_movingEnds`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). The structures need only be uniformly tame over the
-compact subsets of the plane minus the punctures and cylindrical on the ends.
+For every $`\tau` and $`L > 2`, the family is the continuation datum $`\beta(s - 1) H_i(t) dt` on
+the part $`s > 0` of the input end $`i` and $`\beta(-s - 1) \mathrm{Hout}(t) dt` on the part
+$`s \le -1` of the output end
+({name}`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_of_pos`,
+{name}`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_inf_of_le`), which is
+$`H_i(t) dt`, respectively $`\mathrm{Hout}(t) dt`, beyond the height $`2`. So a finite-energy Floer
+solution of $`K_{\tau}` on the plane minus the punctures of $`\tau` and a finite set is a
+finite-energy Floer solution on a sphere with moving input ends whose data are cylindrical on the
+ends, and it breaks off an orbit at each end
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_movingEnds)}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_movingEnds`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The structures need only be
+uniformly tame over the compact subsets of the plane minus the punctures and cylindrical on the
+ends.
 
-**Convergence along the whole end.** When the `1`-periodic orbits of the end Hamiltonians `H i` and
-`Hout` are nondegenerate, the end loops of `v` converge to a single orbit along the whole end, not
-only along a sequence of heights: the loops `t ↦ v(c τ₀ i + a τ₀ i φ₀(s + i t))` converge as
-`s → ∞` to an orbit of `H i`, and the loops `t ↦ v(φ_∞(-s + i t))` to an orbit of `Hout`. For
-this the data are taken one degree smoother: the Hamiltonians `C⁴` and the structures `C³` in the
-charts of `M`. Then the whole-end theorem for spheres with moving input ends
-(`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds.Closed`) applies.
+*Convergence along the whole end.* When the $`1`-periodic orbits of the end Hamiltonians $`H_i` and
+$`\mathrm{Hout}` are nondegenerate, the end loops of $`v` converge to a single orbit along the whole
+end, not only along a sequence of heights: the loops
+$`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(s + i t))` converge as $`s \to \infty` to an orbit
+of $`H_i`, and the loops $`t \mapsto v(\varphi_{\infty}(-s + i t))` to an orbit of $`\mathrm{Hout}`.
+For this the data are taken one degree smoother: the Hamiltonians $`C^4` and the structures $`C^3`
+in the charts of $`M`. Then the whole-end theorem for spheres with moving input ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_movingEnds`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds.Closed`) applies.
 
-The bubbles at the points of `Z` are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Bubble`, and the
-convergence of the ends of the sequence to the Floer cylinders breaking off there in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`. The long-neck
-ends `L → ∞` are not treated here.
+The bubbles at the points of $`Z` are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Bubble`,
+and the convergence of the ends of the sequence to the Floer cylinders breaking off there in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Breaking`.
+The long-neck ends $`L \to \infty` are not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_of_floer_associativityPerturbation`: a
-  finite-energy Floer solution of a member of the associativity family off finitely many points
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_associativityPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_associativityPerturbation`:
+  a finite-energy Floer solution of a member of the associativity family off finitely many points
   breaks off a periodic orbit at each end.
-* `exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associativityPerturbation`: the
-  conclusions of the energy theorem for limits of the associativity family, together with the
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associativityPerturbation)}`exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associativityPerturbation`:
+  the conclusions of the energy theorem for limits of the associativity family, together with the
   periodic orbits that the limit breaks off at its ends.
-* `exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_associativityPerturbation`: a
-  finite-energy Floer solution of a member of the associativity family off finitely many points,
-  for `C⁴` end Hamiltonians with nondegenerate orbits and structures `C³` in the charts, converges
-  along each whole end to a nondegenerate orbit.
-* `exists_pos_forall_mem_periodicSolutions_tendstoUniformly_atTop_subseq_associativityPerturbation`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_associativityPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_associativityPerturbation`:
+  a finite-energy Floer solution of a member of the associativity family off finitely many points,
+  for $`C^4` end Hamiltonians with nondegenerate orbits and structures $`C^3` in the charts,
+  converges along each whole end to a nondegenerate orbit.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mem_periodicSolutions_tendstoUniformly_atTop_subseq_associativityPerturbation)}`exists_pos_forall_mem_periodicSolutions_tendstoUniformly_atTop_subseq_associativityPerturbation`:
   the conclusions of the energy theorem for limits of the associativity family, together with the
   convergence of the limit along each whole end to a nondegenerate orbit.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits, and their convergence at nondegenerate orbits.
 -/
@@ -100,9 +110,9 @@ variable {E E' M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   {Hout G G' : ℝ → M → ℝ} {L : ℝ} {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- Structures uniformly tame over the compact sets of parameters in `C` and domain points off the
-punctures are, at a parameter `τ₀ ∈ C`, uniformly tame over the compact subsets of the plane minus
-the punctures of `τ₀`. -/
+/-- Structures uniformly tame over the compact sets of parameters in {lean}`C` and domain points off
+the punctures are, at a parameter $`\tau_0 \in C`, uniformly tame over the compact subsets of the
+plane minus the punctures of {lean}`τ₀`. -/
 private theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_of_mem (hω : ω.IsNondegenerate)
     {C : Set ℝ} {J : ℝ → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJc : ∀ Q : Set (ℝ × (ℝ × ℝ)), IsCompact Q →
@@ -123,20 +133,22 @@ private theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_of_mem (hω : ω.IsNon
   exact ⟨κ, hκ, fun z hz ↦ hκQ (τ₀, z) ⟨rfl, hz⟩⟩
 
 omit [I.Boundaryless] in
-/-- **A Floer solution of the associativity family breaks off an orbit at each end.** Let `ω` be
-a nondegenerate two-form on a closed manifold `M`, let `L > 2` and `τ ∈ ℝ`, and let `J(z, x)` be
-structures on the sphere with input ends at the punctures `c i = associativityCenter f τ i`, of
-scales `a i = associativityScale f τ i` for `f = e^{-2πL} / 4`, which are uniformly tame with
-respect to `e` over every compact subset of the plane minus the punctures and cylindrical on the
-ends: `J_i(t, x)` beyond `T₀` on the input end `i`, read through its end lift
-`z ↦ c i + a i φ₀(z)`, and `J_∞(t, x)` beyond `T₀` on the output end. Let `e : M → F` be an
-injective `C¹` map into a finite-dimensional normed space with injective differential, `Z` a
-finite set, and `v` a `C¹` map on the plane minus the punctures and `Z`, solving the Floer equation
-for `K_τ = associativityPerturbation H Hout G G' L τ` and `J(z, v)` there, with integrable energy
-density. Then `v` breaks off a `1`-periodic orbit of `H i` along the loops
-`t ↦ v(c i + a i φ₀(s_n + i t))` at each input end `i`, and a `1`-periodic orbit of `Hout` along
-the loops `t ↦ v(φ_∞(-s_n + i t))` at the output end, for heights `s_n → ∞`, pointwise in `M` and
-uniformly after applying `e`. -/
+/-- *A Floer solution of the associativity family breaks off an orbit at each end.* Let {lean}`ω` be
+a nondegenerate two-form on a closed manifold {lean}`M`, let $`L > 2` and $`\tau \in \mathbb{R}`,
+and let $`J(z, x)` be structures on the sphere with input ends at the punctures
+$`c(i) = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a(i) = \operatorname{associativityScale}(f, \tau, i)` for $`f = e^{-2\pi L} / 4`, which are
+uniformly tame with respect to {lean}`e` over every compact subset of the plane minus the punctures
+and cylindrical on the ends: $`J_i(t, x)` beyond {lean}`T₀` on the input end $`i`, read through its
+end lift $`z \mapsto c i + a i \varphi_0(z)`, and $`J_{\infty}(t, x)` beyond {lean}`T₀` on the
+output end. Let $`e : M \to F` be an injective $`C^1` map into a finite-dimensional normed space
+with injective differential, {lean}`Z` a finite set, and {lean}`v` a $`C^1` map on the plane minus
+the punctures and {lean}`Z`, solving the Floer equation for $`K_{\tau} =`
+{lean}`associativityPerturbation H Hout G G' L τ` and $`J(z, v)` there, with integrable energy
+density. Then {lean}`v` breaks off a $`1`-periodic orbit of $`H_i` along the loops
+$`t \mapsto v(c i + a i \varphi_0(s_n + i t))` at each input end $`i`, and a $`1`-periodic orbit of
+{lean}`Hout` along the loops $`t \mapsto v(\varphi_{\infty}(-s_n + i t))` at the output end, for
+heights $`s_n \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_of_floer_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -196,22 +208,24 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_of_floer_associativityPert
     hHouts (fun i s t x hs ↦ hJe i s t x ((le_max_left _ _).trans hs))
     (fun s t x hs ↦ hJe' s t x ((le_max_left _ _).trans hs)) hJc he he_inj hde hv hfloer hE
 
-/-- **A Floer solution of the associativity family converges along each whole end to a
-nondegenerate orbit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `L > 2`
-and `τ ∈ ℝ`, and let the Hamiltonians `H i` and `Hout` be period-one and `C⁴`, with all
-`1`-periodic orbits of `H i` and of `Hout` nondegenerate. Let `Z` be a finite set, and let `J(z, x)`
-be structures `C³` in the charts of `M` over the plane minus `Z` and the punctures
-`c i = associativityCenter f τ i`, `f = e^{-2πL} / 4`, uniformly tame with respect to `e` over every
-compact subset of it, and cylindrical on the ends: `J_i(t, x)` beyond `T₀` on the input end `i`,
-read through its end lift `z ↦ c i + a i φ₀(z)` with `a i = associativityScale f τ i`, and
-`J_∞(t, x)` beyond `T₀` on the output end. Let `e : M → F` be an injective `C¹` map into a
-finite-dimensional normed space with injective differential, and `v` a `C¹` map on the plane minus
-the punctures and `Z`, solving the Floer equation for
-`K_τ = associativityPerturbation H Hout G G' L τ` and `J(z, v)` there, with integrable energy
-density. Then at each input end `i` the loops
-`t ↦ v(c i + a i φ₀(s + i t))` converge as `s → ∞` to a `1`-periodic orbit of `H i`, and at the
-output end the loops `t ↦ v(φ_∞(-s + i t))` converge as `s → ∞` to a `1`-periodic orbit of `Hout`,
-pointwise in `M` and uniformly after applying `e`. -/
+/-- *A Floer solution of the associativity family converges along each whole end to a nondegenerate
+orbit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`L > 2` and
+$`\tau \in \mathbb{R}`, and let the Hamiltonians $`H_i` and {lean}`Hout` be period-one and $`C^4`,
+with all $`1`-periodic orbits of $`H_i` and of {lean}`Hout` nondegenerate. Let {lean}`Z` be a finite
+set, and let $`J(z, x)` be structures $`C^3` in the charts of {lean}`M` over the plane minus
+{lean}`Z` and the punctures $`c(i) = \operatorname{associativityCenter}(f, \tau, i)`,
+$`f = e^{-2\pi L} / 4`, uniformly tame with respect to {lean}`e` over every compact subset of it,
+and cylindrical on the ends: $`J_i(t, x)` beyond {lean}`T₀` on the input end $`i`, read through its
+end lift $`z \mapsto c i + a i \varphi_0(z)` with
+$`a(i) = \operatorname{associativityScale}(f, \tau, i)`, and $`J_{\infty}(t, x)` beyond {lean}`T₀`
+on the output end. Let $`e : M \to F` be an injective $`C^1` map into a finite-dimensional normed
+space with injective differential, and {lean}`v` a $`C^1` map on the plane minus the punctures and
+{lean}`Z`, solving the Floer equation for $`K_{\tau} =`
+{lean}`associativityPerturbation H Hout G G' L τ` and $`J(z, v)` there, with integrable energy
+density. Then at each input end $`i` the loops $`t \mapsto v(c i + a i \varphi_0(s + i t))` converge
+as $`s \to \infty` to a $`1`-periodic orbit of $`H_i`, and at the output end the loops
+$`t \mapsto v(\varphi_{\infty}(-s + i t))` converge as $`s \to \infty` to a $`1`-periodic orbit of
+{lean}`Hout`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -278,15 +292,17 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_associativi
     hHs hHout hHouts hnd hndout hJ (fun i s t x hs ↦ hJe i s t x ((le_max_left _ _).trans hs))
     (fun s t x hs ↦ hJe' s t x ((le_max_left _ _).trans hs)) hJc he he_inj hde hv hfloer hE
 
-/-- **The limit of the associativity family breaks off a periodic orbit at each end.** Under the
+/-- *The limit of the associativity family breaks off a periodic orbit at each end.* Under the
 hypotheses of the energy theorem for the associativity family in a closed manifold
-(`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`),
-and for `e` with injective differential into a finite-dimensional normed space, there is a threshold
-`δ > 0` such that every sequence of solutions as there has a subsequence with all the conclusions
-of that theorem, whose limit `v` at the limit parameter `τ₀` also breaks off a `1`-periodic orbit
-of `H i` at each input end `i` and of `Hout` at the output end: there are heights `s_n → ∞` such
-that the loops `t ↦ v(c τ₀ i + a τ₀ i φ₀(s_n + i t))`, respectively `t ↦ v(φ_∞(-s_n + i t))`,
-converge to the orbit, pointwise in `M` and uniformly after applying `e`. -/
+({name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`),
+and for {lean}`e` with injective differential into a finite-dimensional normed space, there is a
+threshold $`\delta > 0` such that every sequence of solutions as there has a subsequence with all
+the conclusions of that theorem, whose limit $`v` at the limit parameter $`\tau_0` also breaks off a
+$`1`-periodic orbit of $`H_i` at each input end $`i` and of {lean}`Hout` at the output end: there
+are heights $`s_n \to \infty` such that the loops
+$`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(s_n + i t))`, respectively
+$`t \mapsto v(\varphi_{\infty}(-s_n + i t))`, converge to the orbit, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -432,18 +448,20 @@ theorem exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associat
     (fun D hD hDS ↦ exists_pos_forall_mul_norm_mvfderiv_sq_le_of_mem hω hJc hτ₀ hD hDS) he he_inj
     hde hv hvfl hvint
 
-/-- **The limit of the associativity family converges along each whole end to a nondegenerate
-orbit.** Under the hypotheses of
-`exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associativityPerturbation`, with
-the Hamiltonians `H i` and `Hout` of class `C⁴`, the structures `C³` in the charts of `M`
-jointly in the parameter and the domain point, and every `1`-periodic orbit of every `H i` and of
-`Hout` nondegenerate, there is a threshold `δ > 0` such that every sequence of solutions as there
-has a subsequence with all the conclusions of the energy theorem for the family
-(`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`),
-whose limit `v` at the limit parameter `τ₀` converges along each whole end to a single orbit: the
-loops `t ↦ v(c τ₀ i + a τ₀ i φ₀(s + i t))` converge as `s → ∞` to a `1`-periodic orbit of `H i` at
-each input end `i`, and the loops `t ↦ v(φ_∞(-s + i t))` to a `1`-periodic orbit of `Hout` at the
-output end, pointwise in `M` and uniformly after applying `e`. So the limit configuration has
+/-- *The limit of the associativity family converges along each whole end to a nondegenerate orbit.*
+Under the hypotheses of
+{name}`exists_pos_forall_mem_periodicSolutions_tendstoUniformly_subseq_associativityPerturbation`,
+with the Hamiltonians $`H_i` and {lean}`Hout` of class $`C^4`, the structures $`C^3` in the charts
+of {lean}`M` jointly in the parameter and the domain point, and every $`1`-periodic orbit of every
+$`H_i` and of {lean}`Hout` nondegenerate, there is a threshold $`\delta > 0` such that every
+sequence of solutions as there has a subsequence with all the conclusions of the energy theorem for
+the family
+({name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`),
+whose limit $`v` at the limit parameter $`\tau_0` converges along each whole end to a single orbit:
+the loops $`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(s + i t))` converge as $`s \to \infty` to
+a $`1`-periodic orbit of $`H_i` at each input end $`i`, and the loops
+$`t \mapsto v(\varphi_{\infty}(-s + i t))` to a $`1`-periodic orbit of {lean}`Hout` at the output
+end, pointwise in {lean}`M` and uniformly after applying {lean}`e`. So the limit configuration has
 well-defined asymptotic orbits at its four ends, as the broken configurations of Gromov–Floer
 compactness require. -/
 theorem

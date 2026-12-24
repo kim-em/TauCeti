@@ -7,59 +7,68 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the ends of the pair-of-pants continuation family
 
-Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and
-the homotopy that proves it counts solutions `u` on `S = ℂ ∖ {0, 1}` of the Floer equation of the
-perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with continuation
-necks at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`. Along a
-subsequence, a bounded-energy sequence `uₖ` of such solutions, over a compact window of neck
-positions, converges off finitely many bubbling points to a limit `v` on `S`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Regularity`), and at
-heights `Rₖ → ∞` of an end `q`, read in the positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart`), the translated ends converge to a level `g`, a Floer cylinder
-of the end datum `H'_q(t) dt` (`TauCeti.Floer.positiveEndHamiltonian`) between two orbits
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Breaking`). For the limit
-configuration to be a broken solution, the levels must be joined at orbits. This file proves the
-matching conditions at the end `q`, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-assuming that every one-periodic orbit of `H'_q` is nondegenerate.
+Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
+homotopy that proves it counts solutions $`u` on $`S = \mathbb{C} \setminus \{0, 1\}` of the Floer
+equation of the perturbations $`K_L` given by
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with
+continuation necks at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones
+$`H_q`. Along a subsequence, a bounded-energy sequence $`u_k` of such solutions, over a compact
+window of neck positions, converges off finitely many bubbling points to a limit $`v` on $`S`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Regularity`),
+and at heights $`R_k \to \infty` of an end $`q`, read in the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`), the translated ends converge to a level $`g`, a Floer
+cylinder of the end datum $`H'_q(t) dt` ({name}`TauCeti.Floer.positiveEndHamiltonian`) between two
+orbits
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Breaking`).
+For the limit configuration to be a broken solution, the levels must be joined at orbits. This file
+proves the matching conditions at the end $`q`, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming that every one-periodic orbit of $`H'_q` is
+nondegenerate.
 
-* **The first level starts at the end orbit of the limit.** If no energy is lost along the neck
-  between the pair of pants and the level, over `φ'_q((ρ, Rₖ - ρ) × [0, 1])` for large `ρ`, and the
-  loops `t ↦ v(φ'_q(s, t))` converge to an orbit `x` as `s → ∞`, then the loops of `g` converge to
-  `x` as `s → -∞`
-  (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`);
-  conversely, if the loops of `g` converge to `x` as `s → -∞`, then so do the loops of `v` along
-  the end as `s → ∞`
-  (`tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_pantsContinuation`).
-* **The last level ends at the end orbit of the solutions.** If every `uₖ` converges along the end
-  to the same orbit `x`, and no energy is lost beyond the level, over `φ'_q((Rₖ + ρ, ∞) × [0, 1])`
-  for large `ρ`, then the loops of `g` converge to `x` as `s → ∞`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_pantsContinuation`).
-* **Without breaking the limit keeps the end orbit.** If every `uₖ` converges along the end to the
-  same orbit `x`, and no energy is lost along the whole end, over `φ'_q((ρ, ∞) × [0, 1])` for large
-  `ρ`, then the loops of `v` converge to `x` along the end
-  (`tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_pantsContinuation`).
+* *The first level starts at the end orbit of the limit.* If no energy is lost along the neck
+  between the pair of pants and the level, over $`\varphi'_q((\rho, R_k - \rho) \times [0, 1])` for
+  large $`\rho`, and the loops $`t \mapsto v(\varphi'_q(s, t))` converge to an orbit $`x` as
+  $`s \to \infty`, then the loops of $`g` converge to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`);
+  conversely, if the loops of $`g` converge to $`x` as $`s \to -\infty`, then so do the loops of
+  $`v` along the end as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_pantsContinuation)}`tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_pantsContinuation`).
+* *The last level ends at the end orbit of the solutions.* If every $`u_k` converges along the end
+  to the same orbit $`x`, and no energy is lost beyond the level, over
+  $`\varphi'_q((R_k + \rho, \infty) \times [0, 1])` for large $`\rho`, then the loops of $`g`
+  converge to $`x` as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_pantsContinuation)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_pantsContinuation`).
+* *Without breaking the limit keeps the end orbit.* If every $`u_k` converges along the end to the
+  same orbit $`x`, and no energy is lost along the whole end, over
+  $`\varphi'_q((\rho, \infty) \times [0, 1])` for large $`\rho`, then the loops of $`v` converge to
+  $`x` along the end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_pantsContinuation)}`tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_pantsContinuation`).
 
 The neck positions may differ from one solution to the next, as long as their positions on the end
-`q` are bounded above by some `Λ`; no condition is imposed on the inner Hamiltonians or on the neck
-positions of the other ends. Beyond the height `max 2 (Λ + 1)` of the end, past its collar and
-every neck, the datum `K_{L_k}` is the cylindrical datum `H_q(t) dt`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_max_le`), so beyond
-`max T₀ (max 2 (Λ + 1))`, where the structures are also cylindrical, the solutions are Floer
-half-cylinders of the end data, and the matching conditions for pairs of pants with cylindrical
-ends, `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`, apply. Convergence
-is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to `v` and to `g` is only assumed pointwise at heights far enough out.
+$`q` are bounded above by some $`\Lambda`; no condition is imposed on the inner Hamiltonians or on
+the neck positions of the other ends. Beyond the height $`\max 2 (\Lambda + 1)` of the end, past its
+collar and every neck, the datum $`K_{L_k}` is the cylindrical datum $`H_q(t) dt`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_max_le`), so
+beyond $`\max T_0 (\max 2 (\Lambda + 1))`, where the structures are also cylindrical, the solutions
+are Floer half-cylinders of the end data, and the matching conditions for pairs of pants with
+cylindrical ends, {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`,
+apply. Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion
+$`e : M \to F` into a finite-dimensional normed space, such as a Whitney embedding, and the
+convergence of the solutions to $`v` and to $`g` is only assumed pointwise at heights far enough
+out.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
 -/
 
@@ -82,24 +91,27 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### The first level of the end -/
 
-/-- **The first level along an end of the pair-of-pants continuation family starts at the end
-orbit of the limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let the outer
-Hamiltonian `H_q` be `C³` and of period one for the end `q` of `S = ℂ ∖ {0, 1}`, with every
-one-periodic orbit of the end Hamiltonian `H'_q` of the positive end chart `φ'_q` nondegenerate,
-and let `J_q(t)` be structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in
-the charts of `M`. Let `e : M → F` be an injective `C¹` map with injective differential into a
+/-- *The first level along an end of the pair-of-pants continuation family starts at the end orbit
+of the limit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let the
+outer Hamiltonian $`H_q` be $`C^3` and of period one for the end {lean}`q` of
+$`S = \mathbb{C} \setminus \{0, 1\}`, with every one-periodic orbit of the end Hamiltonian $`H'_q`
+of the positive end chart $`\varphi'_q` nondegenerate, and let $`J_q(t)` be structures on the
+tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of
+{lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into a
 finite-dimensional normed space.
 
-Let `L_k` be neck positions whose positions on the end `q` are at most `Λ`, and let `uₖ` be `C³`
-solutions on `S` of the Floer equation of the pair-of-pants perturbation `K_{L_k}` with
-continuation necks at `L_k` from any inner Hamiltonians `G` to `H`, for structures `Jₖ` which
-beyond the height `T₀` are `J_q(t)` in `φ'_q`. Let `Rₖ → ∞`, and suppose that no energy is lost
-along the necks between the heights `ρ` and `Rₖ - ρ` of the end: for every `δ > 0` there is `ρ`
-such that the energy of `uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is
-eventually less than `δ`. Let `e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s`, and
-`e(uₖ(φ'_q(s + Rₖ, t))) → e(g(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. If the
-loops of `v` along the end converge uniformly to `e ∘ x` as `s → ∞`, then the loops of the level
-`g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`L_k` be neck positions whose positions on the end {lean}`q` are at most {lean}`Λ`, and let
+$`u_k` be $`C^3` solutions on $`S` of the Floer equation of the pair-of-pants perturbation
+$`K_{L_k}` with continuation necks at $`L_k` from any inner Hamiltonians {lean}`G` to {lean}`H`, for
+structures $`J_k` which beyond the height {lean}`T₀` are $`J_q(t)` in $`\varphi'_q`. Let
+$`R_k \to \infty`, and suppose that no energy is lost along the necks between the heights $`\rho`
+and $`R_k - \rho` of the end: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over $`(\rho, R_k - \rho) \times [0, 1]` is
+eventually less than $`\delta`. Let $`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all
+large $`s`, and $`e(u_k(\varphi'_q(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to
+$`-\infty`, for $`t \in [0, 1]`. If the loops of {lean}`v` along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`, then the loops of the level {lean}`g` converge uniformly to
+$`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation
     (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -142,11 +154,12 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsCon
       ((le_max_right T₀ _).trans hw) x)
     (fun k s t x hs ↦ hJe k s t x ((le_max_left _ _).trans hs)) hu hfl hR hE hv hg hvx
 
-/-- **The limit along an end of the pair-of-pants continuation family ends at the start of the
-first level.** Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`, if the loops of
-the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops `t ↦ v(φ'_q(s, t))` of the
-limit along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along an end of the pair-of-pants continuation family ends at the start of the first
+level.* Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`, if the
+loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops
+$`t \mapsto v(\varphi'_q(s, t))` of the limit along the end converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_pantsContinuation
     (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -190,16 +203,18 @@ theorem tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_pantsCon
 
 /-! ### The end orbit of the solutions -/
 
-/-- **The last level along an end of the pair-of-pants continuation family ends at the end orbit
-of the solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`, let `uₖ` be
-`C³` solutions on `S` of the Floer equation of `K_{L_k}`, with neck positions `L_{k,q} ≤ Λ` on the
-end `q`, whose structures are `J_q(t)` beyond the height `T₀` of the end `q`, and whose loops
-`t ↦ uₖ(φ'_q(s, t))` along the end all converge uniformly to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and
-suppose that no energy is lost beyond the heights `Rₖ`: for every `δ > 0` there is `ρ` such that
-the energy of `uₖ ∘ φ'_q` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(φ'_q(s + Rₖ, t))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of the
-level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along an end of the pair-of-pants continuation family ends at the end orbit of
+the solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`, let
+$`u_k` be $`C^3` solutions on $`S` of the Floer equation of $`K_{L_k}`, with neck positions
+$`L_{k,q} \le \Lambda` on the end {lean}`q`, whose structures are $`J_q(t)` beyond the height
+{lean}`T₀` of the end {lean}`q`, and whose loops $`t \mapsto u_k(\varphi'_q(s, t))` along the end
+all converge uniformly to $`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and suppose that
+no energy is lost beyond the heights $`R_k`: for every $`\delta > 0` there is $`\rho` such that the
+energy of $`u_k \circ \varphi'_q` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than
+$`\delta`. If $`e(u_k(\varphi'_q(s + R_k, t))) \to e(g(s, t))` for all large $`s` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_pantsContinuation
     (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -237,16 +252,18 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_pantsContinuation
       ((le_max_right T₀ _).trans hw) x)
     (fun k s t x hs ↦ hJe k s t x ((le_max_left _ _).trans hs)) hu hfl hux hR hE hg
 
-/-- **Without breaking along an end, the limit of the pair-of-pants continuation family keeps the
-end orbit.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`, let `uₖ` be
-`C³` solutions on `S` of the Floer equation of `K_{L_k}`, with neck positions `L_{k,q} ≤ Λ` on the
-end `q`, whose structures are `J_q(t)` beyond the height `T₀` of the end `q`, and whose loops
-`t ↦ uₖ(φ'_q(s, t))` along the end all converge uniformly to `e ∘ x` as `s → ∞`. Suppose that no
-energy is lost along the end: for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_q`
-over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If `e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for
-all large `s` and `t ∈ [0, 1]`, then the loops `t ↦ v(φ'_q(s, t))` of the limit along the end
-converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along an end, the limit of the pair-of-pants continuation family keeps the end
+orbit.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_pantsContinuation`, let
+$`u_k` be $`C^3` solutions on $`S` of the Floer equation of $`K_{L_k}`, with neck positions
+$`L_{k,q} \le \Lambda` on the end {lean}`q`, whose structures are $`J_q(t)` beyond the height
+{lean}`T₀` of the end {lean}`q`, and whose loops $`t \mapsto u_k(\varphi'_q(s, t))` along the end
+all converge uniformly to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost along the
+end: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_q` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all large $`s` and $`t \in [0, 1]`, then
+the loops $`t \mapsto v(\varphi'_q(s, t))` of the limit along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_pantsContinuation
     (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

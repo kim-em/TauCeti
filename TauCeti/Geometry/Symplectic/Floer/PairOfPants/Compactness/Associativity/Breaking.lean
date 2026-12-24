@@ -20,12 +20,12 @@ set_option doc.verso true
 # Solutions of the associativity family break off Floer cylinders along their ends
 
 The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, $`\tau \in \mathbb{R}`, on spheres
-with three input ends at the moving punctures
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{\tau}` =
+{name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`\mathrm{Hout}`, $`G`, $`G'`, $`L`
+and $`\tau`, $`\tau \in \mathbb{R}`, on spheres with three input ends at the moving punctures
 $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`, of scales
 $`a(\tau, i) = \operatorname{associativityScale}(f, \tau, i)`, for the plumbing factor
-`f = e^{-2πL} / 4`, and output end at $`\infty`. In a closed manifold $`M`, a sequence $`u_k` of
+$`f = e^{-2\pi L} / 4`, and output end at $`\infty`. In a closed manifold $`M`, a sequence $`u_k` of
 solutions for parameters $`\tau_k` of bounded energy converges off finitely many bubbling points to
 a solution of the limit datum, which breaks off a periodic orbit at each of its four ends
 ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`).
@@ -52,20 +52,21 @@ Energy may also escape along the ends, where Floer cylinders break off. This fil
   ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_associativityPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_associativityPerturbation`),
   which runs between two orbits of $`H_i` when they are nondegenerate
   ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_realChart_associativityPerturbation)}`exists_pos_forall_exists_mem_periodicSolutions_realChart_associativityPerturbation`).
-* *The output end.* The family is `Hout(t) dt` beyond the height $`2` of the output end, read
-  through $`\varphi_{\infty}`
+* *The output end.* The family is $`\mathrm{Hout}(t)\,dt` beyond the height $`2` of the output end,
+  read through $`\varphi_{\infty}`
   ({name}`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_inf_of_le_neg_two`), and the
   punctures lie in the disc of radius $`2 e^{2\pi}`, which the part $`s > 1` of the output end
   avoids
   ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.outputEnd_associativityPerturbation)}`outputEnd_associativityPerturbation`,
   beyond a height $`\max T_0 2`). Read in the positive end chart
   $`\zeta \mapsto \varphi_{\infty}(-\zeta)` of the output end, in which it is a positive end, each
-  $`u_k` is a Floer half-cylinder of the reversed Hamiltonian `-Hout(-t)` and of the structures
-  $`J_{\infty}(-t)`, so the breaking along ends read through affine maps applies again, with the
-  identity $`w \mapsto 0 + 1 w`. The translated ends $`u_k(\varphi_{\infty}(-(z + (R_k, 0))))`
-  converge to a Floer cylinder of `-Hout(-t)` and $`J_{\infty}(-t)`
+  $`u_k` is a Floer half-cylinder of the reversed Hamiltonian $`-\mathrm{Hout}(-t)` and of the
+  structures $`J_{\infty}(-t)`, so the breaking along ends read through affine maps applies again,
+  with the identity $`w \mapsto 0 + 1 w`. The translated ends
+  $`u_k(\varphi_{\infty}(-(z + (R_k, 0))))` converge to a Floer cylinder of $`-\mathrm{Hout}(-t)`
+  and $`J_{\infty}(-t)`
   ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endChart_associativityPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endChart_associativityPerturbation`),
-  which runs between two orbits of `-Hout(-t)` when they are nondegenerate
+  which runs between two orbits of $`-\mathrm{Hout}(-t)` when they are nondegenerate
   ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_endChart_associativityPerturbation)}`exists_pos_forall_exists_mem_periodicSolutions_endChart_associativityPerturbation`).
 
 All results are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, and are instances of
@@ -73,9 +74,9 @@ the breaking of Floer half-cylinders,
 {module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`. The energy bound is the Floer
 energy of the solutions over the sphere minus the punctures, which the energy identity of the family
 bounds by their topological energy
-(`IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le` in the namespace
-{name}`TauCeti.SmoothTwoForm`). Only the end Hamiltonian and the end structures need to be regular;
-nothing is assumed of the structures between the ends beyond the Floer equation.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Associativity")}`TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`
+in the namespace {name}`TauCeti.SmoothTwoForm`). Only the end Hamiltonian and the end structures
+need to be regular; nothing is assumed of the structures between the ends beyond the Floer equation.
 
 These are the first levels of the broken limits along the four ends. That consecutive levels meet is
 {module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`; the selection
@@ -160,8 +161,8 @@ map into a normed space, such as the Whitney embedding. There is a threshold $`\
 following property. Let $`\tau_k \in C` be parameters, $`u_k` smooth solutions of the Floer equation
 for $`K_{\tau_k}` and $`J_{\tau_k}` on the plane minus the punctures of $`\tau_k`, with energy at
 most $`E_0 \ge 0` there, and $`R_k \to \infty` heights. Then there are a subsequence $`\varphi`, a
-finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with `#Z * δ ≤ E₀`, and a map $`v` of
-period one in $`t` such that, along $`\varphi`, for the translated input ends
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t` such that, along $`\varphi`, for the translated input ends
 $`v_k(z) = u_k(c \tau_k i + a \tau_k i \varphi_0(z + (R_k, 0)))` and writing {lean}`G` for the
 complement of the translates $`Z + (0, n)` of $`Z`,
 
@@ -170,10 +171,11 @@ complement of the translates $`Z + (0, n)` of $`Z`,
 * $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
   uniformly after applying {lean}`e` and pointwise in {lean}`M`;
 * the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
-  expressions `extChartAt I α ∘ v_{φ n}` converge to the derivative of
-  $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
   {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
-* $`v` solves the Floer equation `∂ₛv + J_i(t, v) (∂ₜv - X_{H_i}(v)) = 0` on {lean}`G`;
+* $`v` solves the Floer equation $`\partial_s v + J_i(t, v) (\partial_t v - X_{H_i}(v)) = 0` on
+  {lean}`G`;
 * the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_associativityPerturbation
     [I.Boundaryless] [CompactSpace M] (hω : ω.IsNondegenerate) {i : Fin 3}
@@ -265,8 +267,8 @@ orbit of $`H_i` be nondegenerate. There is a threshold $`\delta > 0` with the fo
 Let $`\tau_k \in C` be parameters, $`u_k` smooth solutions of the Floer equation for $`K_{\tau_k}`
 and $`J_{\tau_k}` on the plane minus the punctures of $`\tau_k`, with energy at most $`E_0 \ge 0`
 there, and $`R_k \to \infty` heights. Then there are a subsequence $`\varphi`, a finite set $`Z` in
-the strip $`\mathbb{R} \times [0, 1)` with `#Z * δ ≤ E₀`, and a map $`v` of period one in $`t`,
-$`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the Floer equation for
+the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one
+in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the Floer equation for
 $`H_i(t) dt` and $`J_i(t)`, whose energy density is integrable over the strip with integral at most
 $`E_0`, such that the translated input ends
 $`u_{\varphi n}(c \tau_{\varphi n} i + a \tau_{\varphi n} i \varphi_0(z + (R_{\varphi n}, 0)))`
@@ -352,8 +354,8 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_realChart_associativityPe
 omit [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] in
 /-- *The output end of the associativity family beyond {lean}`max T₀ 2`.* Let $`L > 2` and
 $`\tau \in \mathbb{R}`. Read through the identity $`w \mapsto 0 + 1 w`, the datum $`K_{\tau}` is
-`Hout(t) dt` beyond the height {lean}`max T₀ 2` of the end $`\infty`; structures {lean}`J` that are
-$`J_{\infty}(t)` beyond {lean}`T₀` on the output end, read through
+$`\mathrm{Hout}(t)\,dt` beyond the height {lean}`max T₀ 2` of the end $`\infty`; structures
+{lean}`J` that are $`J_{\infty}(t)` beyond {lean}`T₀` on the output end, read through
 $`(s, t) \mapsto \varphi_{\infty}(-s, t)`, are the end structures $`J_{\infty}(-t)`, with the time
 reversed, in the positive end chart of $`\infty`; and the part $`s > \max T_0 2` of that chart
 avoids the punctures of {lean}`τ`. -/
@@ -404,20 +406,20 @@ equation for $`K_{\tau_k}` and $`J_{\tau_k}` on the plane minus the punctures of
 energy at most $`E_0 \ge 0` there, and $`R_k \to \infty` heights. Read the output end in the
 positive end chart $`\zeta \mapsto \varphi_{\infty}(-\zeta)`, in which it is a positive end, through
 the translates $`v_k(z) = u_k(\varphi_{\infty}(-(z + (R_k, 0))))`. Then there are a subsequence
-$`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with `#Z * δ ≤ E₀`, and a map
-$`v` of period one in $`t` such that, along $`\varphi`, writing {lean}`G` for the complement of the
-translates $`Z + (0, n)` of $`Z`,
+$`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t` such that, along $`\varphi`,
+writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
 * every disc about a point of $`Z` eventually carries energy at least $`\delta` for the reversed
-  datum `-Hout(-t) dt`;
+  datum $`-\mathrm{Hout}(-t)\,dt`;
 * $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
   uniformly after applying {lean}`e` and pointwise in {lean}`M`;
 * the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
-  expressions `extChartAt I α ∘ v_{φ n}` converge to the derivative of
-  $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
   {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
-* $`v` solves the Floer equation for the reversed Hamiltonian `-Hout(-t)` and the structures
-  $`J_{\infty}(-t)` on {lean}`G`;
+* $`v` solves the Floer equation for the reversed Hamiltonian $`-\mathrm{Hout}(-t)` and the
+  structures $`J_{\infty}(-t)` on {lean}`G`;
 * the energy density of $`v` is integrable over the strip, with integral at most $`E_0`.
 
 Reflected back, $`w \mapsto v(-w)` is a Floer cylinder of {lean}`Hout` and $`J_{\infty}(t)`
@@ -501,19 +503,19 @@ cylinder between two orbits.* Under the hypotheses of
 {name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endChart_associativityPerturbation`, let
 moreover {lean}`Hout` be $`C^4`, the end structures $`J_{\infty}(t)` be $`C^3` in the charts of
 {lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
-one-periodic orbit of the reversed Hamiltonian `-Hout(-t)` be nondegenerate. There is a threshold
-$`\delta > 0` with the following property. Let $`\tau_k \in C` be parameters, $`u_k` smooth
-solutions of the Floer equation for $`K_{\tau_k}` and $`J_{\tau_k}` on the plane minus the punctures
-of $`\tau_k`, with energy at most $`E_0 \ge 0` there, and $`R_k \to \infty` heights. Then there are
-a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
-`#Z * δ ≤ E₀`, and a map $`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z`
-and solving there the Floer equation for `-Hout(-t)` and $`J_{\infty}(-t)`, whose energy density is
-integrable over the strip with integral at most $`E_0`, such that the translated output ends
-$`u_{\varphi n}(\varphi_{\infty}(-(z + (R_{\varphi n}, 0))))` converge to $`v` off the translates of
-$`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after
-applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of `-Hout(-t)` as
-$`s \to -\infty` and to a one-periodic orbit $`x_+` of `-Hout(-t)` as $`s \to \infty`. Run
-backwards, these are orbits of {lean}`Hout`
+one-periodic orbit of the reversed Hamiltonian $`-\mathrm{Hout}(-t)` be nondegenerate. There is a
+threshold $`\delta > 0` with the following property. Let $`\tau_k \in C` be parameters, $`u_k`
+smooth solutions of the Floer equation for $`K_{\tau_k}` and $`J_{\tau_k}` on the plane minus the
+punctures of $`\tau_k`, with energy at most $`E_0 \ge 0` there, and $`R_k \to \infty` heights. Then
+there are a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`, $`C^1` off the translates
+$`Z + (0, n)` of $`Z` and solving there the Floer equation for $`-\mathrm{Hout}(-t)` and
+$`J_{\infty}(-t)`, whose energy density is integrable over the strip with integral at most $`E_0`,
+such that the translated output ends $`u_{\varphi n}(\varphi_{\infty}(-(z + (R_{\varphi n}, 0))))`
+converge to $`v` off the translates of $`Z`, locally uniformly after applying {lean}`e`, and the
+loops of $`v` converge uniformly after applying {lean}`e`, and pointwise in {lean}`M`, to a
+one-periodic orbit $`x_-` of $`-\mathrm{Hout}(-t)` as $`s \to -\infty` and to a one-periodic orbit
+$`x_+` of $`-\mathrm{Hout}(-t)` as $`s \to \infty`. Run backwards, these are orbits of {lean}`Hout`
 ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_endChart_associativityPerturbation

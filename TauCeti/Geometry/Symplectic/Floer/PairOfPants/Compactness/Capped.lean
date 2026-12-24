@@ -12,144 +12,161 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capped
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Capped
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Capped
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the capped comparison family
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes. The result is a sphere
-with three poles `0`, `1` and `∞`, carrying the one-parameter family of Hamiltonian data
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R` and of almost complex structures
-`J_R = TauCeti.Floer.cappedComparisonAlmostComplex h₀ J hJ R`, for `R ≥ 0`. At `R = 0` the
-problem is the unperturbed one for the domain-independent compatible structure `J₀`; as `R → ∞`
-three necks of length `R - 1` grow along the ends.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes. The result
+is a sphere with three poles $`0`, $`1` and $`\infty`, carrying the one-parameter family of
+Hamiltonian data $`K_R` = {name}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H`
+and $`R`, and of almost complex structures
+$`J_R` = {name}`TauCeti.Floer.cappedComparisonAlmostComplex` applied to h₀, $`J`, hJ and $`R`, for
+$`R \ge 0`. At $`R = 0` the problem is the unperturbed one for the domain-independent compatible
+structure $`J_0`; as $`R \to \infty` three necks of length $`R - 1` grow along the ends.
 
-This file proves the interior part of Gromov–Floer compactness for this family over a compact
-window of parameters `C ⊆ [0, ∞)`, for a symplectic vector space target `(V, ω)`, in the plane
-chart `ℂ ≅ ℝ × ℝ` of the complement of the pole `∞`. The datum `K_R` vanishes and `J_R` is `J₀`
-near the poles `0` and `1`, so these are ordinary points of the chart, at which a solution is
-`J₀`-holomorphic.
+This file proves the interior part of Gromov–Floer compactness for this family over a compact window
+of parameters $`C \subseteq [0, \infty)`, for a symplectic vector space target $`(V, \omega)`, in
+the plane chart $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}` of the complement of the pole
+$`\infty`. The datum $`K_R` vanishes and $`J_R` is $`J_0` near the poles $`0` and $`1`, so these are
+ordinary points of the chart, at which a solution is $`J_0`-holomorphic.
 
 The input is the energy identity of the family
-(`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le`):
-for `|H_q| ≤ B_q` and every `R ≥ 0`, the Floer energy of a map differs from its symplectic area
-`∫ ω(∂ₛu, ∂ₜu)` by at most `2 (B₀ + B₁ + B_∞)`. For maps extending to the sphere in a class `A`,
-the area is `ω(A)`. So solutions whose areas are bounded by `A`, for instance the solutions in a
-fixed class, have Floer energy at most `A + 2 (B₀ + B₁ + B_∞)` for every member of the family.
-The data `K_R` and `J_R` are smooth jointly in `R` and in the domain and target points
-(`TauCeti.Floer.contMDiff_cappedComparisonPerturbation`,
-`TauCeti.Floer.contMDiff_cappedComparisonAlmostComplex`), and `J_R` is tamed by `ω`
+({name}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le`):
+for $`|H_q| \le B_q` and every $`R \ge 0`, the Floer energy of a map differs from its symplectic
+area $`\int \omega(\partial_s u, \partial_t u)` by at most $`2 (B_0 + B_1 + B_{\infty})`. For maps
+extending to the sphere in a class $`A`, the area is $`\omega(A)`. So solutions whose areas are
+bounded by $`A`, for instance the solutions in a fixed class, have Floer energy at most
+$`A + 2 (B_0 + B_1 + B_{\infty})` for every member of the family. The data $`K_R` and $`J_R` are
+smooth jointly in $`R` and in the domain and target points
+({name}`TauCeti.Floer.contMDiff_cappedComparisonPerturbation`,
+{name}`TauCeti.Floer.contMDiff_cappedComparisonAlmostComplex`), and $`J_R` is tamed by $`\omega`
 everywhere. Compactness over a compact parameter window
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-then applies on every compact window `D` of the plane chart.
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+then applies on every compact window $`D` of the plane chart.
 
-The main result, in the namespace `TauCeti.SymplecticForm`,
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison`)
-gives a threshold `δ > 0` such that every sequence of solutions for parameters `Rₖ ∈ C`, with
-areas at most `A` and images of an open `Ω ⊆ D` in a compact `K ⊆ V`, has a subsequence whose
-parameters converge to some `R₀ ∈ C` and which converges locally uniformly on `Ω` off a finite set
-`Z` of bubbling points, with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`.
+The main result, in the namespace {name}`TauCeti.SymplecticForm`,
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison`)
+gives a threshold $`\delta > 0` such that every sequence of solutions for parameters $`R_k \in C`,
+with areas at most $`A` and images of an open $`\Omega \subseteq D` in a compact $`K \subseteq V`,
+has a subsequence whose parameters converge to some $`R_0 \in C` and which converges locally
+uniformly on $`\Omega` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`.
 
-**The pole `∞`.** The plane chart misses the pole `∞`, which is covered by the chart `y ↦ y⁻¹`.
-Outside a disc whose radius depends only on a bound for the neck lengths over `C`, the datum `K_R`
-vanishes and `J_R` is `J₀` (`TauCeti.Floer.cappedPerturbation_eq_zero_of_lt_norm`,
-`TauCeti.Floer.cappedAlmostComplex_eq_base_of_lt_norm`; uniformly over `C`,
-`TauCeti.SymplecticForm.exists_pos_forall_cappedComparison_eq_of_lt_norm`), so the solutions
-are `J₀`-holomorphic there and their area outside the disc is at most their energy
-(`exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison`). The compactness
-theorem at infinity of `TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity` then applies
-(`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_inv`): there are
-a radius `ρ > 0` and a threshold `δ > 0` such that, for every sequence of solutions as above whose
-expressions `wₖ(y) = uₖ(y⁻¹)` in the chart at `∞` are `C³` on an open `Ω ⊆ {‖y‖ < ρ}` with values
-in a compact `K`, a subsequence of the `wₖ` converges locally uniformly on `Ω` off a finite set
-`Z` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, the pole `0` of this chart included. Together with the
-plane chart this covers the whole three-pole sphere.
+*The pole $`\infty`.* The plane chart misses the pole $`\infty`, which is covered by the chart
+$`y \mapsto y^{-1}`. Outside a disc whose radius depends only on a bound for the neck lengths over
+$`C`, the datum $`K_R` vanishes and $`J_R` is $`J_0`
+({name}`TauCeti.Floer.cappedPerturbation_eq_zero_of_lt_norm`,
+{name}`TauCeti.Floer.cappedAlmostComplex_eq_base_of_lt_norm`; uniformly over $`C`,
+{name}`TauCeti.SymplecticForm.exists_pos_forall_cappedComparison_eq_of_lt_norm`), so the solutions
+are $`J_0`-holomorphic there and their area outside the disc is at most their energy
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison)}`exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison`).
+The compactness theorem at infinity of
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity` then applies
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_inv`):
+there are a radius $`\rho > 0` and a threshold $`\delta > 0` such that, for every sequence of
+solutions as above whose expressions $`w_k(y) = u_k(y^{-1})` in the chart at $`\infty` are $`C^3` on
+an open $`\Omega \subseteq \{\|y\| < \rho\}` with values in a compact $`K`, a subsequence of the
+$`w_k` converges locally uniformly on $`\Omega` off a finite set $`Z` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, the pole $`0` of this chart included.
+Together with the plane chart this covers the whole three-pole sphere.
 
-The `C³` regularity of `wₖ` at the pole is the removal of the singularity of `uₖ` at `∞`. When the
-inner product of `V` is the metric `⟪v, w⟫ = ω(v, J₀ w)` of `J₀` and the solutions take values in
-`K` outside the disc of radius `ρ⁻¹`, it is a consequence rather than a hypothesis
-(`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_update_inv`):
-each `uₖ` has a limit `qₖ ∈ K` at `∞`, the expression `wₖ` filled with `qₖ` at the pole is smooth
-on the disc `‖y‖ < ρ`, and these filled maps have a subsequence converging as above. The regularity
-of the limit and the bubbles at the points of `Z` are not treated here. Interior compactness at
-the long-neck end `R → ∞`, on the pair of pants and the caps of the PSS planes, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck`.
+The $`C^3` regularity of $`w_k` at the pole is the removal of the singularity of $`u_k` at
+$`\infty`. When the inner product of $`V` is the metric $`\langle v, w \rangle = \omega(v, J_0 w)`
+of $`J_0` and the solutions take values in $`K` outside the disc of radius $`\rho^{-1}`, it is a
+consequence rather than a hypothesis
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_update_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_update_inv`):
+each $`u_k` has a limit $`q_k \in K` at $`\infty`, the expression $`w_k` filled with $`q_k` at the
+pole is smooth on the disc $`\|y\| < \rho`, and these filled maps have a subsequence converging as
+above. The regularity of the limit and the bubbles at the points of $`Z` are not treated here.
+Interior compactness at the long-neck end $`R \to \infty`, on the pair of pants and the caps of the
+PSS planes, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck`.
 
-**Manifold targets.** For a target manifold `M` with a nondegenerate two-form `ω`, such as a
+*Manifold targets.* For a target manifold $`M` with a nondegenerate two-form $`\omega`, such as a
 closed symplectic manifold, the family is built from the structures
-`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R` on the tangent bundle,
-and the energy identity of the family (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le`) gives the same energy bound
-in terms of the symplectic area `∫ u^* ω`. The compactness theorem over a compact parameter window
-in a symplectic chart `φ : M ⊇ U → V`, such as a Darboux chart (in the same namespace,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`), then applies to
-solutions whose images of `Ω` stay in a compact subset `K` of the chart source (in the same
-namespace,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison`). The
-Hamiltonians read in the chart, `K_R(z, φ⁻¹ y)`, are `C³` in `(R, z, y)` by the smoothness of the
-family; the structures read in the chart are supplied, as for fixed data, by any family `J'_R`
-with `dφ_x ∘ J_R(z, x) = J'_R(z, φ x) ∘ dφ_x` that is `C²` in `(R, z, y)` on an open set
-containing `C × D × φ(K)`. The limit is read in `M`: the coordinate maps converge locally
-uniformly off the bubbling points, and the maps themselves converge pointwise to a continuous
-limit with values in `K`.
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to h₀, J, hJ and R on
+the tangent bundle, and the energy identity of the family (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le)}`abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le`)
+gives the same energy bound in terms of the symplectic area $`\int u^* \omega`. The compactness
+theorem over a compact parameter window in a symplectic chart $`\varphi : M \supseteq U \to V`, such
+as a Darboux chart (in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`),
+then applies to solutions whose images of $`\Omega` stay in a compact subset $`K` of the chart
+source (in the same namespace,
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison`).
+The Hamiltonians read in the chart, $`K_R(z, \varphi^{-1} y)`, are $`C^3` in $`(R, z, y)` by the
+smoothness of the family; the structures read in the chart are supplied, as for fixed data, by any
+family $`J'_R` with $`d\varphi_x \circ J_R(z, x) = J'_R(z, \varphi(x)) \circ d\varphi_x` that is
+$`C^2` in $`(R, z, y)` on an open set containing $`C \times D \times \varphi(K)`. The limit is read
+in $`M`: the coordinate maps converge locally uniformly off the bubbling points, and the maps
+themselves converge pointwise to a continuous limit with values in $`K`.
 
-**Closed manifolds.** When `M` is closed, no chart condition is needed. Sizes in `M` are measured
-through an injective differentiable map `e : M → F`, such as the Whitney embedding, and the
+*Closed manifolds.* When $`M` is closed, no chart condition is needed. Sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F`, such as the Whitney embedding, and the
 compactness theorem in a closed manifold over a compact parameter window (in the namespace
-`TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`)
-applies to the family: the Hamiltonian vector fields of `K_R`, read in the charts of `M`, are `C²`
-jointly in `(R, z)` and the chart coordinate (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`contDiffOn_hamiltonianVectorFieldInChartAt_cappedComparisonPerturbation`), and the
-structures read in the charts are assumed `C²`, as for a single datum. The result (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`)
-gives, for every sequence of solutions with parameters in a compact window `C ⊆ [0, ∞)` and areas
-at most `A`, on every open `Ω` of a compact window of the plane chart, a subsequence whose
-parameters converge in `C` and which converges off a finite set `Z` of bubbling points with
-`#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, locally uniformly after applying `e` and pointwise in `M`, with
-no condition on where the solutions take their values. For the structures of the family built
-from period-one `C²` end structures this regularity holds over the whole plane chart, the poles
-`0` and `1` included, since the family is smooth jointly in the parameter, the domain point and
-the target point (`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappedComparisonAlmostComplex`).
-The same conclusion therefore holds with no regularity hypothesis on the structures (in the
-namespace `TauCeti.SmoothTwoForm.Compatible`,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`).
-Near the pole `∞` the data are standard (in the namespace `TauCeti.SmoothTwoForm.Compatible`,
-`exists_pos_forall_cappedComparison_eq_of_lt_norm`), and the compactness theorem at infinity in
-a closed manifold (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv`) gives
-the same conclusion in the chart `y ↦ y⁻¹`, the pole included
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). Together the two charts cover the whole
-three-pole sphere, for every member of the family with parameter in `C`. For `C¹` solutions the
-`C³` regularity at the pole is a consequence rather than a hypothesis, by the removal of the
+{name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`)
+applies to the family: the Hamiltonian vector fields of $`K_R`, read in the charts of $`M`, are
+$`C^2` jointly in $`(R, z)` and the chart coordinate (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_cappedComparisonPerturbation)}`contDiffOn_hamiltonianVectorFieldInChartAt_cappedComparisonPerturbation`),
+and the structures read in the charts are assumed $`C^2`, as for a single datum. The result (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`)
+gives, for every sequence of solutions with parameters in a compact window
+$`C \subseteq [0, \infty)` and areas at most $`A`, on every open $`\Omega` of a compact window of
+the plane chart, a subsequence whose parameters converge in $`C` and which converges off a finite
+set $`Z` of bubbling points with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, locally
+uniformly after applying $`e` and pointwise in $`M`, with no condition on where the solutions take
+their values. For the structures of the family built from period-one $`C^2` end structures this
+regularity holds over the whole plane chart, the poles $`0` and $`1` included, since the family is
+smooth jointly in the parameter, the domain point and the target point
+({name}`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappedComparisonAlmostComplex`). The same
+conclusion therefore holds with no regularity hypothesis on the structures (in the namespace
+{name}`TauCeti.SmoothTwoForm.Compatible`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`).
+Near the pole $`\infty` the data are standard (in the namespace
+{name}`TauCeti.SmoothTwoForm.Compatible`,
+{forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_cappedComparison_eq_of_lt_norm)}`exists_pos_forall_cappedComparison_eq_of_lt_norm`),
+and the compactness theorem at infinity in a closed manifold (in the namespace
+{name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv`)
+gives the same conclusion in the chart $`y \mapsto y^{-1}`, the pole included
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Together the two charts cover the
+whole three-pole sphere, for every member of the family with parameter in $`C`. For $`C^1` solutions
+the $`C^3` regularity at the pole is a consequence rather than a hypothesis, by the removal of the
 singularity at infinity in a closed manifold
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`): each solution has a limit at `∞`, and
-its expression in the chart at `∞`, filled with that limit at the pole, is `C³` there. Outside the
-disc of radius `T` every solution is `J₀`-holomorphic with area at most `A + 2 (B₀ + B₁ + B_∞)`
-(`exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison`, in the same
-namespace), which is what both statements at the pole use. That theorem applies, over a compact
-window, the statement for any measurable set on which the data are standard
-(`isComplexLinearMap_and_setIntegral_le_cappedComparison_of_eq`, in the same namespace), whose
-holomorphy at a single point where the data are standard is
-`isComplexLinearMap_perturbedMFDeriv_zero_of_cappedComparison_eq`, in the namespace
-`TauCeti.SmoothTwoForm.Compatible`. When the
-neck length at `R` is at most `L`, the data are standard outside the disc of radius
-`2 exp (2π (L + 3))` (in the namespace `TauCeti.SmoothTwoForm.Compatible`,
-`cappedComparison_eq_of_lt_norm`); with `L = R` for `R ≥ 0`, this is what the pole at the long-neck
-end `R → ∞` uses, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Pole`. The bubbles at the
-points of `Z` and the regularity of the limit are not treated.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`): each solution has a limit at
+$`\infty`, and its expression in the chart at $`\infty`, filled with that limit at the pole, is
+$`C^3` there. Outside the disc of radius $`T` every solution is $`J_0`-holomorphic with area at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison)}`exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison`,
+in the same namespace), which is what both statements at the pole use. That theorem applies, over a
+compact window, the statement for any measurable set on which the data are standard
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_and_setIntegral_le_cappedComparison_of_eq)}`isComplexLinearMap_and_setIntegral_le_cappedComparison_of_eq`,
+in the same namespace), whose holomorphy at a single point where the data are standard is
+{forward (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_perturbedMFDeriv_zero_of_cappedComparison_eq)}`isComplexLinearMap_perturbedMFDeriv_zero_of_cappedComparison_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`. When the neck length at $`R` is at most
+$`L`, the data are standard outside the disc of radius $`2 \exp (2\pi (L + 3))` (in the namespace
+{name}`TauCeti.SmoothTwoForm.Compatible`,
+{forward (full := TauCeti.SmoothTwoForm.Compatible.cappedComparison_eq_of_lt_norm)}`cappedComparison_eq_of_lt_norm`);
+with $`L = R` for $`R \ge 0`, this is what the pole at the long-neck end $`R \to \infty` uses, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Pole`. The
+bubbles at the points of $`Z` and the regularity of the limit are not treated.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -167,18 +184,23 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Puncture → ℝ → V → ℝ} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → V → AlmostComplexStructure V}
 
-/-- **Solutions of the capped comparison family converge off finitely many bubbling points.** Let
-`H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible, and let
-`J_q(t, x)` be period-one `C²` families of `ω`-tame structures on the three ends. Fix a compact
-window `C ⊆ [0, ∞)` of parameters and compact sets `D ⊆ ℝ × ℝ` and `K ⊆ V`. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be `C³` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the
-three-pole sphere solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures
-`J_{Rₖ}(z, u)` of the comparison family, with `Rₖ ∈ C`, integrable symplectic area density, area
-`∫ ω(∂ₛuₖ, ∂ₜuₖ) ≤ A`, and `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a subsequence `φ`, a
-limit `R₀ ∈ C` of `R_{φ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, and a
-continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries
-Floer energy at least `δ`, the differentials are uniformly bounded on every compact subset of
-`Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Solutions of the capped comparison family converge off finitely many bubbling points.* Let
+$`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be
+{lean}`ω`-compatible, and let $`J_q(t, x)` be period-one $`C^2` families of {lean}`ω`-tame
+structures on the three ends. Fix a compact window $`C \subseteq [0, \infty)` of parameters and
+compact sets $`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere solving the Floer equation
+$`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison family, with
+$`R_k \in C`, integrable symplectic area density, area
+$`\int \omega(\partial_s u_k, \partial_t u_k) \le A`, and $`u_k(\Omega) \subseteq K` for an open
+$`\Omega \subseteq D`. Then there are a subsequence $`\varphi`, a limit $`R_0 \in C` of
+$`R_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta`, the differentials are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -237,14 +259,16 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_ca
   exact hconv hΩ hΩD hRC (fun k ↦ (hu k).contDiffOn) (fun k z _ ↦ hfl k z) huK
     (fun k ↦ (hint k).integrableOn) hE
 
-/-- **Solutions of the capped comparison family near the pole `∞`.** Let `H_q` be period-one `C¹`
-Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible and let `J_q(t, x)` be `ω`-tame end
-structures. Fix a compact window `C ⊆ [0, ∞)` of parameters. There is a radius `T > 0` with the
-following property. Let `u` be a `C¹` map of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere
-solving the Floer equation `(du - X_{K_R})^{0,1} = 0` for the structures `J_R(z, u)` of the
-comparison family, with `R ∈ C`, integrable symplectic area density and area
-`∫ ω(∂ₛu, ∂ₜu) ≤ A`. Then outside the disc of radius `T`, in complex coordinates, `u` is
-`J₀`-holomorphic, and its area there is at most `A + 2 (B₀ + B₁ + B_∞)`. -/
+/-- *Solutions of the capped comparison family near the pole $`\infty`.* Let $`H_q` be period-one
+$`C^1` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible and let
+$`J_q(t, x)` be {lean}`ω`-tame end structures. Fix a compact window $`C \subseteq [0, \infty)` of
+parameters. There is a radius $`T > 0` with the following property. Let $`u` be a $`C^1` map of the
+plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere solving the
+Floer equation $`(du - X_{K_R})^{0,1} = 0` for the structures $`J_R(z, u)` of the comparison family,
+with $`R \in C`, integrable symplectic area density and area
+$`\int \omega(\partial_s u, \partial_t u) \le A`. Then outside the disc of radius $`T`, in complex
+coordinates, $`u` is {lean}`J₀`-holomorphic, and its area there is at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -300,19 +324,23 @@ theorem exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison
       (hC₀ hR) hu hfl hA harea S
 
 open TauCeti.Complex (realChart) in
-/-- **Solutions of the capped comparison family converge near the pole `∞`.** Let `H_q` be
-period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible and let `J_q(t, x)` be
-`ω`-tame end structures. Fix a compact window `C ⊆ [0, ∞)` of parameters and a compact `K ⊆ V`.
-There are a radius `ρ > 0` and a threshold `δ > 0` with the following property. Let `uₖ` be `C¹`
-maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the comparison family, with
-`Rₖ ∈ C`, integrable symplectic area density and area `∫ ω(∂ₛuₖ, ∂ₜuₖ) ≤ A`. Let `wₖ` be their
-expressions in the chart `y ↦ y⁻¹` at the pole `∞`: `C³` maps on an open set `Ω` of the disc
-`‖y‖ < ρ`, with `wₖ(y) = uₖ(y⁻¹)` for `y ≠ 0` and `wₖ(Ω) ⊆ K`. Then there are a subsequence `φ`,
-a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, and a continuous `v : Ω \ Z → K`
-such that along `φ` every disc about a point of `Z` eventually carries area of `wₖ` at least `δ`,
-the differentials of the `wₖ` are uniformly bounded on every compact subset of `Ω \ Z`, and
-`w_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Solutions of the capped comparison family converge near the pole $`\infty`.* Let $`H_q` be
+period-one $`C^1` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible and let
+$`J_q(t, x)` be {lean}`ω`-tame end structures. Fix a compact window $`C \subseteq [0, \infty)` of
+parameters and a compact $`K \subseteq V`. There are a radius $`\rho > 0` and a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^1` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere solving the Floer equation
+$`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison family, with
+$`R_k \in C`, integrable symplectic area density and area
+$`\int \omega(\partial_s u_k, \partial_t u_k) \le A`. Let $`w_k` be their expressions in the chart
+$`y \mapsto y^{-1}` at the pole $`\infty`: $`C^3` maps on an open set $`\Omega` of the disc
+$`\|y\| < \rho`, with $`w_k(y) = u_k(y^{-1})` for $`y \ne 0` and $`w_k(\Omega) \subseteq K`. Then
+there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries area of $`w_k` at least $`\delta`, the differentials of the $`w_k` are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and $`w_{\varphi n} \to v` locally
+uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_inv
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -354,21 +382,26 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComp
     (fun k ↦ (hA k).integrableOn) (fun k ↦ (h k).2) hw hwu hwK
 
 open TauCeti.Complex (realChart) in
-/-- **Solutions of the capped comparison family converge near the pole `∞`, the singularity
-removed.** Let the inner product of `V` be the metric `⟪v, w⟫ = ω(v, J₀ w)` of the compatible
-structure `J₀`, let `H_q` be period-one `C¹` Hamiltonians with `|H_q| ≤ B_q` and let `J_q(t, x)`
-be `ω`-tame end structures. Fix a compact window `C ⊆ [0, ∞)` of parameters and a compact
-`K ⊆ V`. There are a radius `ρ > 0` and a threshold `δ > 0` with the following property. Let `uₖ`
-be `C¹` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the comparison family, with
-`Rₖ ∈ C`, integrable symplectic area density, area `∫ ω(∂ₛuₖ, ∂ₜuₖ) ≤ A`, and values in `K`
-outside the disc of radius `ρ⁻¹`. Then each `uₖ` has a limit `qₖ ∈ K` at the pole `∞`, and its
-expression `wₖ(y) = uₖ(y⁻¹)` in the chart at `∞`, filled with `qₖ` at `0`, is smooth on the disc
-`‖y‖ < ρ`. For every open set `Ω` of that disc there are a subsequence `φ`, a finite set `Z ⊆ Ω`
-with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, and a continuous `v : Ω \ Z → K` such that along `φ` every
-disc about a point of `Z` eventually carries area of `wₖ` at least `δ`, the differentials of the
-`wₖ` are uniformly bounded on every compact subset of `Ω \ Z`, and `w_{φ n} → v` locally
-uniformly on `Ω \ Z`. -/
+/-- *Solutions of the capped comparison family converge near the pole $`\infty`, the singularity
+removed.* Let the inner product of {lean}`V` be the metric
+$`\langle v, w \rangle = \omega(v, J_0 w)` of the compatible structure {lean}`J₀`, let $`H_q` be
+period-one $`C^1` Hamiltonians with $`|H_q| \le B_q` and let $`J_q(t, x)` be {lean}`ω`-tame end
+structures. Fix a compact window $`C \subseteq [0, \infty)` of parameters and a compact
+$`K \subseteq V`. There are a radius $`\rho > 0` and a threshold $`\delta > 0` with the following
+property. Let $`u_k` be $`C^1` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere solving the Floer equation
+$`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison family, with
+$`R_k \in C`, integrable symplectic area density, area
+$`\int \omega(\partial_s u_k, \partial_t u_k) \le A`, and values in {lean}`K` outside the disc of
+radius $`\rho^{-1}`. Then each $`u_k` has a limit $`q_k \in K` at the pole $`\infty`, and its
+expression $`w_k(y) = u_k(y^{-1})` in the chart at $`\infty`, filled with $`q_k` at $`0`, is smooth
+on the disc $`\|y\| < \rho`. For every open set $`\Omega` of that disc there are a subsequence
+$`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries area of $`w_k` at least $`\delta`, the differentials of the $`w_k` are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and $`w_{\varphi n} \to v` locally
+uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_update_inv
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w)
     (hJ : ∀ q t x, ω.Tames (J q t x)) (hH : ∀ q, Periodic (H q) 1)
@@ -423,12 +456,12 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I (⊤ : ℕ∞) M]
   {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M} {H : Puncture → ℝ → M → ℝ}
 
-/-- **The data of the capped comparison family are standard beyond a radius controlled by the
-neck length.** If the neck length at the parameter `R` is at most `L`, then outside the disc of
-radius `2 exp (2π (L + 3))` the perturbation `K_R` vanishes and the structure `J_R` is the base
-structure `J₀`. Unlike `exists_pos_forall_cappedComparison_eq_of_lt_norm`, no compact window of
-parameters is fixed: for `R ≥ 0` one may take `L = R` (`comparisonNeckLength_le_max`), so this
-applies along the long-neck end `R → ∞`. -/
+/-- *The data of the capped comparison family are standard beyond a radius controlled by the neck
+length.* If the neck length at the parameter {lean}`R` is at most {lean}`L`, then outside the disc
+of radius $`2 \exp (2\pi (L + 3))` the perturbation $`K_R` vanishes and the structure $`J_R` is the
+base structure {lean}`J₀`. Unlike {forward}`exists_pos_forall_cappedComparison_eq_of_lt_norm`, no
+compact window of parameters is fixed: for $`R \ge 0` one may take $`L = R`
+({name}`comparisonNeckLength_le_max`), so this applies along the long-neck end $`R \to \infty`. -/
 theorem cappedComparison_eq_of_lt_norm (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     {R L : ℝ} (hL : comparisonNeckLength R ≤ L) {w : ℂ}
@@ -440,9 +473,9 @@ theorem cappedComparison_eq_of_lt_norm (h₀ : σ.Compatible J₀)
     h₀.cappedAlmostComplex_eq_base_of_notMem_truncation J hJ _
       (notMem_truncation_of_lt_norm (by linarith) hw)⟩
 
-/-- Over a compact window `C` of parameters, the data of the capped comparison family in a manifold
-are standard outside a disc: beyond some radius `T`, for every `R ∈ C`, the perturbation `K_R`
-vanishes and the structure `J_R` is the base structure `J₀`. -/
+/-- Over a compact window {lean}`C` of parameters, the data of the capped comparison family in a
+manifold are standard outside a disc: beyond some radius $`T`, for every $`R \in C`, the
+perturbation $`K_R` vanishes and the structure $`J_R` is the base structure {lean}`J₀`. -/
 theorem exists_pos_forall_cappedComparison_eq_of_lt_norm (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     {C : Set ℝ} (hC : IsCompact C) :
@@ -454,11 +487,12 @@ theorem exists_pos_forall_cappedComparison_eq_of_lt_norm (h₀ : σ.Compatible J
   exact ⟨2 * Real.exp (2 * Real.pi * (L₀ + 3)), by positivity, fun R hR w hw ↦
     h₀.cappedComparison_eq_of_lt_norm J hJ ((le_abs_self _).trans (by simpa using hL₀ R hR)) hw⟩
 
-/-- **Solutions of the capped comparison family are `J₀`-holomorphic where its data are
-standard.** At a point `z` of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere where the datum
-`K_R` vanishes and the structure `J_R` is the base structure `J₀`, a solution `u` of the Floer
-equation `(du - X_{K_R})^{0,1} = 0` for the structures `J_R(z, u)` of the comparison family solves
-the Cauchy–Riemann equation `∂ₜu = J₀(u) ∂ₛu` at `z`. -/
+/-- *Solutions of the capped comparison family are {lean}`J₀`-holomorphic where its data are
+standard.* At a point {lean}`z` of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`
+of the three-pole sphere where the datum $`K_R` vanishes and the structure $`J_R` is the base
+structure {lean}`J₀`, a solution {lean}`u` of the Floer equation $`(du - X_{K_R})^{0,1} = 0` for the
+structures $`J_R(z, u)` of the comparison family solves the Cauchy–Riemann equation
+$`\partial_t u = J_0(u) \partial_s u` at {lean}`z`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_zero_of_cappedComparison_eq (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     {R : ℝ} {u : ℝ × ℝ → M} {z : ℝ × ℝ}
@@ -490,10 +524,11 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {H : Puncture → ℝ → M → ℝ}
   {J₀ : SmoothAlmostComplexStructure I M} {J : Puncture → ℝ → SmoothAlmostComplexStructure I M}
 
-/-- **The Hamiltonian vector fields of the capped comparison family are `C²` in every chart.** For
-period-one `C³` Hamiltonians `H_q`, the Hamiltonian vector field of each component
-`(R, z) ↦ K_R(z)(w)` of the family, read in the real coordinates `(R, z) ∈ ℝ × (ℝ × ℝ)` and in the
-chart of `M` at `α`, is `C²` on the whole parameter space times the chart target. -/
+/-- *The Hamiltonian vector fields of the capped comparison family are $`C^2` in every chart.* For
+period-one $`C^3` Hamiltonians $`H_q`, the Hamiltonian vector field of each component
+$`(R, z) \mapsto K_R(z)(w)` of the family, read in the real coordinates
+$`(R, z) \in \mathbb{R} \times (\mathbb{R} \times \mathbb{R})` and in the chart of {lean}`M` at
+{lean}`α`, is $`C^2` on the whole parameter space times the chart target. -/
 theorem contDiffOn_hamiltonianVectorFieldInChartAt_cappedComparisonPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q))) (w : ℂ) (α : M) :
@@ -504,25 +539,29 @@ theorem contDiffOn_hamiltonianVectorFieldInChartAt_cappedComparisonPerturbation
     (fun _ _ _ ↦ (contMDiff_cappedComparisonPerturbation_apply (n := 3) hH hHs w
       ).contMDiffAt) α
 
-/-- **Solutions of the capped comparison family in a symplectic chart of a manifold converge off
-finitely many bubbling points.** Let `ω` be a nondegenerate two-form on `M`, let `H_q` be
-period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible and let `J_q(t)` be
-`ω`-tame end structures. Let `φ` be a smooth partial diffeomorphism from `M` onto an open subset
-of `V` pulling the symplectic form `ω₀` back to `ω` on a compact set `K ⊆ φ.source`, such as a
-Darboux chart, and let `J'_R(z, y)` be the structures `J_R` of the comparison family read in the
-chart, `dφ_x ∘ J_R(z, x) = J'_R(z, φ x) ∘ dφ_x` for `R ∈ C`, `z ∈ D` and `x ∈ K`, and `C²` jointly
-in `(R, z, y)` on an open set `W` containing `C × D × φ(K)`, where `C ⊆ [0, ∞)` is a compact
-window of parameters and `D ⊆ ℝ × ℝ` is compact. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` maps
-of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the comparison family, with
-`Rₖ ∈ C`, integrable symplectic area density, area `∫ u^* ω ≤ A`, and
-`uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a subsequence `ψ`, a limit `R₀ ∈ C` of
-`R_{ψ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, and a map `v`, continuous on
-`Ω \ Z` with values in `K`, such that along `ψ` every disc about a point of `Z` eventually carries
-Floer energy at least `δ`, the differentials of the coordinate maps `φ ∘ u_{ψ n}` are uniformly
-bounded on every compact subset of `Ω \ Z`, the coordinate maps converge to `φ ∘ v` locally
-uniformly on `Ω \ Z`, and `u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+/-- *Solutions of the capped comparison family in a symplectic chart of a manifold converge off
+finitely many bubbling points.* Let {lean}`ω` be a nondegenerate two-form on {lean}`M`, let $`H_q`
+be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible and
+let $`J_q(t)` be {lean}`ω`-tame end structures. Let {lean}`φ` be a smooth partial diffeomorphism
+from {lean}`M` onto an open subset of {lean}`V` pulling the symplectic form {lean}`ω₀` back to
+{lean}`ω` on a compact set {lean}`K ⊆ φ.source`, such as a Darboux chart, and let $`J'_R(z, y)` be
+the structures $`J_R` of the comparison family read in the chart,
+$`d\varphi_x \circ J_R(z, x) = J'_R(z, \varphi(x)) \circ d\varphi_x` for $`R \in C`, $`z \in D` and
+$`x \in K`, and $`C^2` jointly in $`(R, z, y)` on an open set {lean}`W` containing
+$`C \times D \times \varphi(K)`, where $`C \subseteq [0, \infty)` is a compact window of parameters
+and $`D \subseteq \mathbb{R} \times \mathbb{R}` is compact. There is a threshold $`\delta > 0` with
+the following property. Let $`u_k` be $`C^3` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison
+family, with $`R_k \in C`, integrable symplectic area density, area $`\int u^* \omega \le A`, and
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence $`\psi`,
+a limit $`R_0 \in C` of $`R_{\psi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, and a map $`v`, continuous on
+$`\Omega \setminus Z` with values in {lean}`K`, such that along $`\psi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the differentials of the coordinate maps
+$`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1)
@@ -613,14 +652,16 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_ca
   exact hconv hΩ hΩD hRC (fun k ↦ (hu k).contMDiffOn) (fun k z _ ↦ hfl k z) huK
     (fun k ↦ (hint k).integrableOn) hE
 
-/-- **Solutions of the capped comparison family where its data are standard.** Let `ω` be a
-nondegenerate two-form on `M`, let `H_q` be period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`, let
-`J₀` be `ω`-compatible and let `J_q(t)` be `ω`-tame end structures. Let `R ≥ 0`, and let `S` be a
-measurable set of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere on which the datum `K_R`
-vanishes and the structure `J_R` is the base structure `J₀`. Let `u` be a `C¹` map of the plane
-chart into `M` solving the Floer equation `(du - X_{K_R})^{0,1} = 0` for the structures `J_R(z, u)`
-of the comparison family, with integrable symplectic area density and area `∫ u^* ω ≤ A`. Then `u`
-is `J₀`-holomorphic on `S`, and its area over `S` is at most `A + 2 (B₀ + B₁ + B_∞)`. -/
+/-- *Solutions of the capped comparison family where its data are standard.* Let {lean}`ω` be a
+nondegenerate two-form on {lean}`M`, let $`H_q` be period-one $`C^1` Hamiltonians with
+$`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible and let $`J_q(t)` be {lean}`ω`-tame end
+structures. Let $`R \ge 0`, and let {lean}`S` be a measurable set of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere on which the datum $`K_R`
+vanishes and the structure $`J_R` is the base structure {lean}`J₀`. Let {lean}`u` be a $`C^1` map of
+the plane chart into {lean}`M` solving the Floer equation $`(du - X_{K_R})^{0,1} = 0` for the
+structures $`J_R(z, u)` of the comparison family, with integrable symplectic area density and area
+$`\int u^* \omega \le A`. Then {lean}`u` is {lean}`J₀`-holomorphic on {lean}`S`, and its area over
+{lean}`S` is at most $`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem isComplexLinearMap_and_setIntegral_le_cappedComparison_of_eq
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1)
@@ -669,15 +710,16 @@ theorem isComplexLinearMap_and_setIntegral_le_cappedComparison_of_eq
         (fun z ↦ h₀.tames_almostComplexStructureAt_cappedComparisonAlmostComplex J hJ R _ _) hfl
         hA harea S)
 
-/-- **Solutions of the capped comparison family in a manifold near the pole `∞`.** Let `ω` be a
-nondegenerate two-form on `M`, let `H_q` be period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`, let
-`J₀` be `ω`-compatible and let `J_q(t)` be `ω`-tame end structures. Fix a compact window
-`C ⊆ [0, ∞)` of parameters. There is a radius `T > 0` with the following property. Let `u` be a
-`C¹` map of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer
-equation `(du - X_{K_R})^{0,1} = 0` for the structures `J_R(z, u)` of the comparison family, with
-`R ∈ C`, integrable symplectic area density and area `∫ u^* ω ≤ A`. Then
-outside the disc of radius `T`, in complex coordinates, `u` is `J₀`-holomorphic, and its area
-there is at most `A + 2 (B₀ + B₁ + B_∞)`. -/
+/-- *Solutions of the capped comparison family in a manifold near the pole $`\infty`.* Let {lean}`ω`
+be a nondegenerate two-form on {lean}`M`, let $`H_q` be period-one $`C^1` Hamiltonians with
+$`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible and let $`J_q(t)` be {lean}`ω`-tame end
+structures. Fix a compact window $`C \subseteq [0, \infty)` of parameters. There is a radius
+$`T > 0` with the following property. Let $`u` be a $`C^1` map of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_R})^{0,1} = 0` for the structures $`J_R(z, u)` of the comparison family,
+with $`R \in C`, integrable symplectic area density and area $`\int u^* \omega \le A`. Then outside
+the disc of radius $`T`, in complex coordinates, $`u` is {lean}`J₀`-holomorphic, and its area there
+is at most $`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem exists_pos_forall_isComplexLinearMap_and_setIntegral_le_cappedComparison
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1)
@@ -715,28 +757,33 @@ section Closed
 
 variable [I.Boundaryless] [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Solutions of the capped comparison family in a closed manifold converge off finitely many
-bubbling points.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed
-symplectic manifold, let `H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be
-`ω`-compatible and let `J_q(t)` be `ω`-tame end structures. Let the structures `J_R(z, x)` of the
-comparison family, read in the chart at every point of `M`, be `C²` jointly in `(R, z)` and the
-chart coordinate, for `(R, z)` in an open set `W`. Let `e : M → F` be injective and differentiable,
-such as the Whitney embedding of `M`, fix a compact window `C ⊆ [0, ∞)` of parameters and a compact
-`D ⊆ ℝ × ℝ` with `C × D ⊆ W`, and over `C × D` let the structures be uniformly tame with respect
-to `e`, `c ‖d e v‖² ≤ ω(v, J_R v)` with `c > 0`, and let the pushforwards through `e` of the
-Hamiltonian vector fields of the two components of `K_R` be at most `L`. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be `C³` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the
-three-pole sphere into `M` solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the
-structures `J_{Rₖ}(z, u)` of the comparison family, with `Rₖ ∈ C`, integrable symplectic area
-density and area `∫ u^* ω ≤ A`, and let
-`Ω ⊆ D` be open. Then there are a subsequence `φ`, a limit `R₀ ∈ C` of `R_{φ n}`, and a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` such that, along `φ`, every disc about a point of
-`Z` eventually carries Floer energy at least `δ`, the energy densities are uniformly bounded on
-every compact subset of `Ω \ Z`, and the solutions converge on `Ω \ Z` to a continuous map `v`,
-locally uniformly after applying `e` and pointwise in `M`.
+/-- *Solutions of the capped comparison family in a closed manifold converge off finitely many
+bubbling points.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, such as
+a closed symplectic manifold, let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`,
+let {lean}`J₀` be {lean}`ω`-compatible and let $`J_q(t)` be {lean}`ω`-tame end structures. Let the
+structures $`J_R(z, x)` of the comparison family, read in the chart at every point of {lean}`M`, be
+$`C^2` jointly in $`(R, z)` and the chart coordinate, for $`(R, z)` in an open set {lean}`W`. Let
+$`e : M \to F` be injective and differentiable, such as the Whitney embedding of {lean}`M`, fix a
+compact window $`C \subseteq [0, \infty)` of parameters and a compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` with $`C \times D \subseteq W`, and over $`C \times D`
+let the structures be uniformly tame with respect to {lean}`e`,
+$`c \, \|de(v)\|^2 \le \omega(v, J_R v)` with $`c > 0`, and let the pushforwards through {lean}`e`
+of the Hamiltonian vector fields of the two components of $`K_R` be at most {lean}`L`. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison
+family, with $`R_k \in C`, integrable symplectic area density and area $`\int u^* \omega \le A`, and
+let $`\Omega \subseteq D` be open. Then there are a subsequence $`\varphi`, a limit $`R_0 \in C` of
+$`R_{\varphi n}`, and a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` such that, along $`\varphi`, every disc about
+a point of $`Z` eventually carries Floer energy at least $`\delta`, the energy densities are
+uniformly bounded on every compact subset of $`\Omega \setminus Z`, and the solutions converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`.
 
-Unlike `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison`,
-no condition is put on where the solutions take their values. -/
+Unlike
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison`, no
+condition is put on where the solutions take their values. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1)
@@ -812,24 +859,27 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_fins
         (fun z ↦ hJt _ _ _) (hfl k) (hA k) (harea k) Ω
 
 open TauCeti.Complex (realChart) in
-/-- **Solutions of the capped comparison family in a closed manifold converge near the pole `∞`.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q` be period-one `C¹`
-Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible and let `J_q(t)` be `ω`-tame end
-structures. Let `e : M → F` be injective and differentiable, with `J₀` uniformly tame with respect
-to `e`, `c ‖d e v‖² ≤ ω(v, J₀ v)` with `c > 0`, and fix a compact window `C ⊆ [0, ∞)` of
-parameters. There are a radius `ρ > 0` and a threshold `δ > 0` with the following property. Let
-`uₖ` be `C¹` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer
-equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the comparison family,
-with `Rₖ ∈ C`, integrable symplectic area density and area `∫ u^* ω ≤ A`. Let
-`wₖ` be their expressions in the chart `y ↦ y⁻¹` at the pole `∞`: `C³` maps on an open set `Ω` of
-the disc `‖y‖ < ρ`, with `wₖ(y) = uₖ(y⁻¹)` for `y ≠ 0`. Then there are a subsequence `φ` and a
-finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` such that, along `φ`, every disc about a
-point of `Z` eventually carries area of `wₖ` at least `δ`, the area densities of the `wₖ` are
-uniformly bounded on every compact subset of `Ω \ Z`, and the `wₖ` converge on `Ω \ Z` to a
-continuous map `v`, locally uniformly after applying `e` and pointwise in `M`.
+/-- *Solutions of the capped comparison family in a closed manifold converge near the pole
+$`\infty`.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_q` be
+period-one $`C^1` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible and let
+$`J_q(t)` be {lean}`ω`-tame end structures. Let $`e : M \to F` be injective and differentiable, with
+{lean}`J₀` uniformly tame with respect to {lean}`e`, $`c \, \|de(v)\|^2 \le \omega(v, J_0 v)` with
+$`c > 0`, and fix a compact window $`C \subseteq [0, \infty)` of parameters. There are a radius
+$`\rho > 0` and a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^1` maps of
+the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into
+{lean}`M` solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures
+$`J_{R_k}(z, u)` of the comparison family, with $`R_k \in C`, integrable symplectic area density and
+area $`\int u^* \omega \le A`. Let $`w_k` be their expressions in the chart $`y \mapsto y^{-1}` at
+the pole $`\infty`: $`C^3` maps on an open set $`\Omega` of the disc $`\|y\| < \rho`, with
+$`w_k(y) = u_k(y^{-1})` for $`y \ne 0`. Then there are a subsequence $`\varphi` and a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` such that, along
+$`\varphi`, every disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`,
+the area densities of the $`w_k` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and the $`w_k` converge on $`\Omega \setminus Z` to a continuous map $`v`,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`.
 
 Together with
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`
 in the plane chart, this covers the whole three-pole sphere. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_inv
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
@@ -883,22 +933,25 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappe
     (fun k ↦ (hA k).integrableOn) (fun k ↦ (h k).2) hw hwu
 
 open TauCeti.Complex (realChart) in
-/-- **Solutions of the capped comparison family in a closed manifold converge near the pole `∞`,
-the singularity removed.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q`
-be period-one `C¹` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible and let `J_q(t)` be
-`ω`-tame end structures. Let `e : M → F` be injective and differentiable, with `J₀` uniformly tame
-with respect to `e`, `c ‖d e v‖² ≤ ω(v, J₀ v)` with `c > 0`, and fix a compact window
-`C ⊆ [0, ∞)` of parameters. There are a radius `ρ > 0` and a threshold `δ > 0` with the following
-property. Let `uₖ` be `C¹` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M`
-solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the
-comparison family, with `Rₖ ∈ C`, integrable symplectic area density and
-area `∫ u^* ω ≤ A`. Then each `uₖ` has a limit `qₖ ∈ M` at the pole `∞`, and its expression
-`wₖ(y) = uₖ(y⁻¹)` in the chart at `∞`, filled with `qₖ` at `0`, is `C³` on the disc `‖y‖ < ρ`. For
-every open set `Ω` of that disc there are a subsequence `φ` and a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` such that, along `φ`, every disc about a point of `Z` eventually
-carries area of `wₖ` at least `δ`, the area densities of the `wₖ` are uniformly bounded on every
-compact subset of `Ω \ Z`, and the `wₖ` converge on `Ω \ Z` to a continuous map `v`, locally
-uniformly after applying `e` and pointwise in `M`. -/
+/-- *Solutions of the capped comparison family in a closed manifold converge near the pole
+$`\infty`, the singularity removed.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let $`H_q` be period-one $`C^1` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be
+{lean}`ω`-compatible and let $`J_q(t)` be {lean}`ω`-tame end structures. Let $`e : M \to F` be
+injective and differentiable, with {lean}`J₀` uniformly tame with respect to {lean}`e`,
+$`c \, \|de(v)\|^2 \le \omega(v, J_0 v)` with $`c > 0`, and fix a compact window
+$`C \subseteq [0, \infty)` of parameters. There are a radius $`\rho > 0` and a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^1` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison
+family, with $`R_k \in C`, integrable symplectic area density and area $`\int u^* \omega \le A`.
+Then each $`u_k` has a limit $`q_k \in M` at the pole $`\infty`, and its expression
+$`w_k(y) = u_k(y^{-1})` in the chart at $`\infty`, filled with $`q_k` at $`0`, is $`C^3` on the disc
+$`\|y\| < \rho`. For every open set $`\Omega` of that disc there are a subsequence $`\varphi` and a
+finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` such
+that, along $`\varphi`, every disc about a point of $`Z` eventually carries area of $`w_k` at least
+$`\delta`, the area densities of the $`w_k` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and the $`w_k` converge on $`\Omega \setminus Z` to a continuous map $`v`,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_update_inv
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
@@ -968,10 +1021,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The structures of the capped comparison family are `C²` in every chart.** For end structures
-`J q t` of period one in `t` and jointly `C²` on `ℝ × M`, the structures `J_R(z, ·)` of the family,
-read in the real coordinates `(R, z) ∈ ℝ × (ℝ × ℝ)` and in the chart of `M` at `α`, are `C²` on the
-whole parameter space times the chart target. -/
+/-- *The structures of the capped comparison family are $`C^2` in every chart.* For end structures
+$`J(q, t)` of period one in $`t` and jointly $`C^2` on $`\mathbb{R} \times M`, the structures
+$`J_R(z, \cdot)` of the family, read in the real coordinates
+$`(R, z) \in \mathbb{R} \times (\mathbb{R} \times \mathbb{R})` and in the chart of {lean}`M` at
+{lean}`α`, are $`C^2` on the whole parameter space times the chart target. -/
 theorem contDiffOn_almostComplexInChartAt_cappedComparisonAlmostComplex (h₀ : σ.Compatible J₀)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -991,21 +1045,24 @@ theorem contDiffOn_almostComplexInChartAt_cappedComparisonAlmostComplex (h₀ : 
       ((equivRealProdCLM.symm.contDiff.comp contDiff_snd).contMDiff.comp contMDiff_fst)
       contMDiff_snd).contMDiffAt) α
 
-/-- **Solutions of the capped comparison family in a closed manifold converge off finitely many
-bubbling points, for the structures of the family.** Let `σ` be a two-form on a closed manifold
-`M` compatible with a smooth almost complex structure `J₀`, and let the end structures `J q t` be
-tamed by `σ`, of period one in `t` and jointly `C²` on `ℝ × M`. Take the structures
-`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` of the comparison family, and
+/-- *Solutions of the capped comparison family in a closed manifold converge off finitely many
+bubbling points, for the structures of the family.* Let {lean}`σ` be a two-form on a closed manifold
+{lean}`M` compatible with a smooth almost complex structure {lean}`J₀`, and let the end structures
+$`J(q, t)` be tamed by {lean}`σ`, of period one in $`t` and jointly $`C^2` on
+$`\mathbb{R} \times M`. Take the structures
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` of the comparison family, and
 otherwise the hypotheses of
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison` in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for a compact window `C ⊆ [0, ∞)` of
-parameters and a compact window `D` of the plane chart `ℝ × ℝ ≅ ℂ`: the structures of the family,
-read in the charts of `M`, are `C²` jointly in the parameter, the domain point and the chart
-coordinate, over the whole plane including the poles `0` and `1`, so only the uniform tameness
-with respect to `e` and the bound on the Hamiltonian vector fields remain as hypotheses. Then there
-is a threshold `δ > 0` such that every sequence of solutions for parameters in `C` with symplectic
-area at most `A` has a subsequence whose parameters converge in `C` and which converges on an open
-`Ω ⊆ D` off a finite set `Z` of bubbling points, with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`. -/
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for a compact window
+$`C \subseteq [0, \infty)` of parameters and a compact window {lean}`D` of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`: the structures of the family, read in the charts
+of {lean}`M`, are $`C^2` jointly in the parameter, the domain point and the chart coordinate, over
+the whole plane including the poles $`0` and $`1`, so only the uniform tameness with respect to
+{lean}`e` and the bound on the Hamiltonian vector fields remain as hypotheses. Then there is a
+threshold $`\delta > 0` such that every sequence of solutions for parameters in {lean}`C` with
+symplectic area at most $`A` has a subsequence whose parameters converge in {lean}`C` and which
+converges on an open $`\Omega \subseteq D` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

@@ -8,47 +8,52 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.APriori
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.ThinNeck
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin necks near a pair of pants broken at its recentred output end
 
-Along the input-exchange family of the pair-of-pants product, and on the capped surface `ℂ ∖ {1}`
-of the left unit, a Floer cylinder breaks off at the output end of the pair of pants
-`S = ℂ ∖ {0, 1}` recentred at `c`, `|c| ≤ 1`, read in the chart `ψ_c(ζ) = φ'_∞(ζ) + (c, 0)`, in
-the real coordinates `ℝ × ℝ ≃ ℂ`. Let maps `w_k`, `C³` on `S`, converge to a configuration broken
-there: `w_k → u` in `C¹`, locally uniformly on `S`, and the translates `w_k(ψ_c(s + 2R_k, t))`, for
-gluing parameters `R_k → ∞`, converge to a Floer cylinder `v` from `x` to `x₊` in `C¹`, locally
-uniformly. Suppose that the readings `w_k ∘ ψ_c` and `w_k ∘ φ'_r`, for the ends `r` of a set `E`
-that do not break, solve the Floer equations of the end data beyond a height `R₁` with values in a
-compact set `K` on which every one-periodic orbit of the end Hamiltonians is nondegenerate, and that
-no energy is lost at these ends: the actions of the loops converge to those of the asymptotic
-orbits.
+Along the input-exchange family of the pair-of-pants product, and on the capped surface
+$`\mathbb{C} \setminus \{1\}` of the left unit, a Floer cylinder breaks off at the output end of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` recentred at $`c`, $`|c| \le 1`, read in the
+chart $`\psi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Let maps $`w_k`, $`C^3` on $`S`, converge to a
+configuration broken there: $`w_k \to u` in $`C^1`, locally uniformly on $`S`, and the translates
+$`w_k(\psi_c(s + 2R_k, t))`, for gluing parameters $`R_k \to \infty`, converge to a Floer cylinder
+$`v` from $`x` to $`x_+` in $`C^1`, locally uniformly. Suppose that the readings $`w_k \circ \psi_c`
+and $`w_k \circ \varphi'_r`, for the ends $`r` of a set $`E` that do not break, solve the Floer
+equations of the end data beyond a height $`R_1` with values in a compact set $`K` on which every
+one-periodic orbit of the end Hamiltonians is nondegenerate, and that no energy is lost at these
+ends: the actions of the loops converge to those of the asymptotic orbits.
 
-This file proves that one choice of constants `C`, `κ > 0` and `ρ ≥ 0` then gives, for all large
-`k`, the bounds `C e^{-κ (R_k - |s - R_k|)}` on the neck of the recentred output end,
-`C e^{-κ (s - 2 R_k)}` beyond it, and `C e^{-κ s}` on the ends of `E`
-(in the namespace `TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_le_of_tendsto`).
+This file proves that one choice of constants $`C`, $`\kappa > 0` and $`\rho \ge 0` then gives, for
+all large $`k`, the bounds $`C e^{-\kappa (R_k - |s - R_k|)}` on the neck of the recentred output
+end, $`C e^{-\kappa (s - 2 R_k)}` beyond it, and $`C e^{-\kappa s}` on the ends of $`E` (in the
+namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_le_of_tendsto)}`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_le_of_tendsto`).
 These are the conclusions of
-`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin)}`exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
 with its hypotheses on the necks and ends derived from the convergence rather than assumed, as for
 the pair of pants in
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`.
-For the input-exchange family `E` consists of the two input ends; on the capped surface, whose end
-at `0` is filled in, `E = {1}`.
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto)}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`.
+For the input-exchange family $`E` consists of the two input ends; on the capped surface, whose end
+at $`0` is filled in, $`E = \{1\}`.
 
 The neck and the end beyond it of the recentred output end are thin by
-`eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end` for the chart `ψ_c`, which
-maps the half-plane `s > 0` into `S` when `|c| ≤ 1`
-(`TauCeti.Floer.positiveEndChart_inf_add_mem_thricePuncturedSphereReal`), and the ends of `E` by
-`eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le`.
+{name (full := TauCeti.SymplecticForm.eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end)}`eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end`
+for the chart $`\psi_c`, which maps the half-plane $`s > 0` into $`S` when $`|c| \le 1`
+({name}`TauCeti.Floer.positiveEndChart_inf_add_mem_thricePuncturedSphereReal`), and the ends of $`E`
+by
+{name (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le)}`eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the behaviour of necks under breaking and on the
   surjectivity of the gluing map.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -65,29 +70,33 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {W : Set (ℝ × V)} {K : Set V}
 
-/-- **Uniform neck and end bounds near a pair of pants broken at its recentred output end.** Let
-`H_r`, `J_r`, `K` be as in
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`
-for `r = ∞` and for every end `r` of a set `E` of ends of `S = ℂ ∖ {0, 1}`, and let `|c| ≤ 1`.
-Read the output end recentred at `c` in the chart `ψ_c(ζ) = φ'_∞(ζ) + (c, 0)`. Let `x`, `x₊` be
-one-periodic orbits of `H_∞` in `K` and `y_r` one of `H_r` in `K` for every `r ∈ E`. Let `u` be a
-`C¹` map on `S` whose readings in `ψ_c` and in the `φ'_r`, `r ∈ E`, converge to `x` and to the
-`y_r` at `t = 0` and in action, and `v` a `C¹` map whose loops have actions tending to `A_H(x)` as
-`s → -∞` and to `A_H(x₊)` as `s → ∞`, with `v(s, 0) → x₊(0)`. Let `w_k` be maps `C³` on `S` whose
-readings in `ψ_c` and in the `φ'_r`, `r ∈ E`, lie in `K` beyond the height `R₁` and solve the Floer
-equations of the end data there, with actions tending to `A_H(x₊)` along the recentred output end
-and to `A_H(y_r)` along every `r ∈ E`, and `R_k → ∞`, such that `w_k → u` in `C¹` locally
-uniformly on `S` and the translates `w_k(ψ_c(s + 2R_k, t))` converge to `v` in `C¹` locally
-uniformly.
+/-- *Uniform neck and end bounds near a pair of pants broken at its recentred output end.* Let
+$`H_r`, $`J_r`, {lean}`K` be as in
+{name}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`
+for $`r = \infty` and for every end $`r` of a set {lean}`E` of ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, and let $`|c| \le 1`. Read the output end recentred at
+{lean}`c` in the chart $`\psi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)`. Let {lean}`x`, $`x_+`
+be one-periodic orbits of $`H_{\infty}` in {lean}`K` and $`y_r` one of $`H_r` in {lean}`K` for every
+$`r \in E`. Let {lean}`u` be a $`C^1` map on $`S` whose readings in $`\psi_c` and in the
+$`\varphi'_r`, $`r \in E`, converge to {lean}`x` and to the $`y_r` at $`t = 0` and in action, and
+{lean}`v` a $`C^1` map whose loops have actions tending to $`A_H(x)` as $`s \to -\infty` and to
+$`A_H(x_+)` as $`s \to \infty`, with $`v(s, 0) \to x_+(0)`. Let $`w_k` be maps $`C^3` on $`S` whose
+readings in $`\psi_c` and in the $`\varphi'_r`, $`r \in E`, lie in {lean}`K` beyond the height
+{lean}`R₁` and solve the Floer equations of the end data there, with actions tending to $`A_H(x_+)`
+along the recentred output end and to $`A_H(y_r)` along every $`r \in E`, and $`R_k \to \infty`,
+such that $`w_k \to u` in $`C^1` locally uniformly on $`S` and the translates
+$`w_k(\psi_c(s + 2R_k, t))` converge to {lean}`v` in $`C^1` locally uniformly.
 
-Then one choice of `C`, `κ > 0` and `ρ ≥ 0` gives, for all large `k` and `t ∈ [0, 1]`, the bounds
-`C e^{-κ (R_k - |s - R_k|)}` to the stationary cylinder over `x` on the neck `|s - R_k| ≤ R_k - ρ`
-of the recentred output end, `C e^{-κ (s - 2 R_k)}` to that over `x₊` for `s ≥ 2 R_k + ρ` on that
-end, and `C e^{-κ s}` to that over `y_r` for `s ≥ ρ` on every end `r ∈ E`.
+Then one choice of $`C`, $`\kappa > 0` and $`\rho \ge 0` gives, for all large $`k` and
+$`t \in [0, 1]`, the bounds $`C e^{-\kappa (R_k - |s - R_k|)}` to the stationary cylinder over
+{lean}`x` on the neck $`|s - R_k| \le R_k - \rho` of the recentred output end,
+$`C e^{-\kappa (s - 2 R_k)}` to that over $`x_+` for $`s \ge 2 R_k + \rho` on that end, and
+$`C e^{-\kappa s}` to that over $`y_r` for $`s \ge \rho` on every end $`r \in E`.
 
-Nothing is assumed on the ends outside `E`. For members of the input-exchange family `E` consists
-of the two input ends; for maps on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`),
-whose end at `0` is filled in, `E = {1}`. -/
+Nothing is assumed on the ends outside {lean}`E`. For members of the input-exchange family {lean}`E`
+consists of the two input ends; for maps on the capped surface $`\mathbb{C} \setminus \{1\}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Domain")}`TauCeti.Floer.cappedDomain`),
+whose end at $`0` is filled in, $`E = \{1\}`. -/
 theorem exists_pos_eventually_norm_positiveEndChart_inf_add_sub_add_norm_fderiv_sub_le_of_tendsto
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {H : Puncture → ℝ → V → ℝ}
     {J : Puncture → ℝ → V → AlmostComplexStructure V} {E : Set Puncture}

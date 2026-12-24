@@ -19,106 +19,114 @@ import TauCeti.Topology.MetricSpace.Pseudo.Basic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Family.EndStructure
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Path
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a pair of pants in terms of the Conley–Zehnder indices of its ends
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`). Put period-one Hamiltonians
-`H_q` on the three ends `q` of the pair of pants `S = ℂ ∖ {0, 1}`, and let `y_q` be nondegenerate
-one-periodic orbits of the end Hamiltonians `H'_q` read in the positive end charts `φ'_q`
-(`TauCeti.Floer.positiveEndHamiltonian`). This file proves that the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator along a pair of pants `u` whose
-data are, far out on the ends, a `C¹` family `J_q(t)` of structures of the end coordinate and the
-pair-of-pants perturbation of `H`, and whose ends are the orbits `y_q`, is Fredholm of index
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`). Put period-one Hamiltonians $`H_q` on the three ends $`q`
+of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, and let $`y_q` be nondegenerate
+one-periodic orbits of the end Hamiltonians $`H'_q` read in the positive end charts $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndHamiltonian`). This file proves that the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator along a pair of pants $`u`
+whose data are, far out on the ends, a $`C^1` family $`J_q(t)` of structures of the end coordinate
+and the pair-of-pants perturbation of $`H`, and whose ends are the orbits $`y_q`, is Fredholm of
+index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`
 
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`, in the
-namespace `TauCeti.SymplecticForm`), for the Conley–Zehnder indices
-`TauCeti.SymplecticForm.orbitConleyZehnderIndex` of the end orbits. On the output end the end
-Hamiltonian `H'_∞(t, y) = -H_∞(-t, y)` is reversed, and
-`TauCeti.SymplecticForm.orbitConleyZehnderIndex_positiveEndHamiltonian` reads the index of its
-orbit as minus that of the orbit `t ↦ y_∞(-t)` of `H_∞`. The quadratic model ends are treated in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Index`.
+({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`,
+in the namespace {name}`TauCeti.SymplecticForm`), for the Conley–Zehnder indices
+{name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex` of the end orbits. On the output end the end
+Hamiltonian $`H'_{\infty}(t, y) = -H_{\infty}(-t, y)` is reversed, and
+{name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_positiveEndHamiltonian` reads the index of its
+orbit as minus that of the orbit $`t \mapsto y_{\infty}(-t)` of $`H_{\infty}`. The quadratic model
+ends are treated in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Index`.
 
-**Changing one end.** The core step changes the Hamiltonian at one end `q` from `G_q` to `H_q`
-(`TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq`).
-Let `u` be a pair of pants whose ends are the orbits `x_p` of the end Hamiltonians of `G`, and `y`
-an orbit of `H'_q`. The interpolating cylinder `v(s, t) = x_q(t) + β(s) (y(t) - x_q(t))`
-(`TauCeti.loopInterpolation`) from `x_q` to `y` need not solve any equation: the linearized
-operator `D_v` of the continuation datum from `G'_q` to `H'_q` along it is Fredholm, of index
-`CZ(H'_q, y) - CZ(G'_q, x_q)`, and its coefficients are bounded (`TauCeti.SymplecticForm.`
-`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`). Gluing `v` into
-the end `q` of `u` along a long neck adds the indices
-(`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`), and far
-out on the ends the datum with a continuation neck is the pair-of-pants datum of `H`, so the index
-along the glued map `w` is that of the pair-of-pants operator of `H`
-(`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data`).
-The ends of `w` are again orbits: `y` on the end `q` and `x_p` on the others.
+*Changing one end.* The core step changes the Hamiltonian at one end $`q` from $`G_q` to $`H_q`
+({forward}`TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq`).
+Let $`u` be a pair of pants whose ends are the orbits $`x_p` of the end Hamiltonians of $`G`, and
+$`y` an orbit of $`H'_q`. The interpolating cylinder $`v(s, t) = x_q(t) + \beta(s) (y(t) - x_q(t))`
+({name}`TauCeti.loopInterpolation`) from $`x_q` to $`y` need not solve any equation: the linearized
+operator $`D_v` of the continuation datum from $`G'_q` to $`H'_q` along it is Fredholm, of index
+$`\operatorname{CZ}(H'_q, y) - \operatorname{CZ}(G'_q, x_q)`, and its coefficients are bounded (in
+the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation)}`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`).
+Gluing $`v` into the end $`q` of $`u` along a long neck adds the indices
+({name (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`),
+and far out on the ends the datum with a continuation neck is the pair-of-pants datum of $`H`, so
+the index along the glued map $`w` is that of the pair-of-pants operator of $`H`
+({name (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data)}`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data`).
+The ends of $`w` are again orbits: $`y` on the end $`q` and $`x_p` on the others.
 
-**The formula.** The formula is first proved for the complex structure `i` on the ends. Starting
-from the quadratic model with the slopes `c_q = -π`, along the constant map `0`, whose operator is
+*The formula.* The formula is first proved for the complex structure $`i` on the ends. Starting from
+the quadratic model with the slopes $`c_q = -\pi`, along the constant map $`0`, whose operator is
 bijective
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`) and
-whose end orbits have Conley–Zehnder indices `n`, `n` and `-n`, the Hamiltonians are changed end
-by end. This gives a map `w` with the ends `y_q` along which the index is the formula.
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`)
+and whose end orbits have Conley–Zehnder indices $`n`, $`n` and $`-n`, the Hamiltonians are changed
+end by end. This gives a map $`w` with the ends $`y_q` along which the index is the formula.
 
-**Asymptotic ends.** A Floer pair of pants converges to its orbits only asymptotically. Let `u` be
-`C¹` on `S`, solve the Floer equation far out on the ends, and have loops `u ∘ φ'_q` converging
-uniformly to the orbits `y_q`, with slice defects tending uniformly to zero. Then `D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`) with the same index
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto`,
-in the namespace `TauCeti.SymplecticForm`). After changing the data over the core to the
-pair-of-pants datum of `H` with the structure `i`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`), compare `u`
-with the map `w` of the formula, whose ends are exactly the orbits beyond a height. Far out on each
-end the coefficient fields of both operators are close to the end model at `y_q`
-(`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`, in the namespace
-`TauCeti.SymplecticForm`), so they come together off compact subsets of `S`, and `D_u - D_w` is a
-compact operator
-(`TauCeti.SymplecticForm.isCompactOperator_floerConformalSobolevOperator_sub_of_tendsto_zero`).
-Hence `D_u` has the index of `D_w`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_tendsto_zero`). A map whose
+*Asymptotic ends.* A Floer pair of pants converges to its orbits only asymptotically. Let $`u` be
+$`C^1` on $`S`, solve the Floer equation far out on the ends, and have loops $`u \circ \varphi'_q`
+converging uniformly to the orbits $`y_q`, with slice defects tending uniformly to zero. Then $`D_u`
+is Fredholm ({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`)
+with the same index
+({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto`,
+in the namespace {name}`TauCeti.SymplecticForm`). After changing the data over the core to the
+pair-of-pants datum of $`H` with the structure $`i`
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`), compare
+$`u` with the map $`w` of the formula, whose ends are exactly the orbits beyond a height. Far out on
+each end the coefficient fields of both operators are close to the end model at $`y_q`
+({name (full := TauCeti.SymplecticForm.eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt)}`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`,
+in the namespace {name}`TauCeti.SymplecticForm`), so they come together off compact subsets of $`S`,
+and $`D_u - D_w` is a compact operator
+({name}`TauCeti.SymplecticForm.isCompactOperator_floerConformalSobolevOperator_sub_of_tendsto_zero`).
+Hence $`D_u` has the index of $`D_w`
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_tendsto_zero`). A map whose
 ends are exactly the orbits beyond a height is a special case. So are Floer pairs of pants, which at
-nondegenerate ends converge in `C¹` at an exponential rate (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical` and
-`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`).
+nondegenerate ends converge in $`C^1` at an exponential rate (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay")}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`
+and
+{forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`).
 
-**Other structures on the ends.** On the ends the structures may be any `C¹` family `J_q(t)`,
-provided that the structures `J` tame `ω` and are compatible with `ω` along `u`. They are joined
-to `i` by the path of structures whose Cayley coordinates run along a segment
-(`TauCeti.Floer.pathAlmostComplex`), which stays compatible with `ω` along `u`, and along such a
-path of end structures the Fredholm property and the index are constant
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family`, in the namespace
-`TauCeti.SymplecticForm`).
+*Other structures on the ends.* On the ends the structures may be any $`C^1` family $`J_q(t)`,
+provided that the structures $`J` tame $`\omega` and are compatible with $`\omega` along $`u`. They
+are joined to $`i` by the path of structures whose Cayley coordinates run along a segment
+({name}`TauCeti.Floer.pathAlmostComplex`), which stays compatible with $`\omega` along $`u`, and
+along such a path of end structures the Fredholm property and the index are constant
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
-For ends converging to the orbits only asymptotically, the structures on the ends are `i` here.
+For ends converging to the orbits only asymptotically, the structures on the ends are $`i` here.
 For ends converging exponentially and compatible structures on the ends, the index is computed in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.ConleyZehnder.EndStructure`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.ConleyZehnder.EndStructure`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq`:
+* {forward}`TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq`:
   changing the Hamiltonian at one end changes the index by a difference of Conley–Zehnder indices.
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`, in the
-  namespace `TauCeti.SymplecticForm`: the index formula.
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto`
-  (in the namespace `TauCeti.SymplecticForm`): the index formula for pairs of pants whose ends
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the index formula.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto`
+  (in the namespace {name}`TauCeti.SymplecticForm`): the index formula for pairs of pants whose ends
   converge to the orbits.
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`,
-  in the namespace `TauCeti.SymplecticForm`: the index formula for ends converging exponentially
-  to the orbits.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp)}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the index formula for ends converging
+  exponentially to the orbits.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the index of the pair-of-pants operator and the gluing of cylinders into its
   ends.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Chapter 10, on the index of glued Cauchy–Riemann operators.
 -/
 
@@ -141,12 +149,12 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 attribute [local instance] InnerProductSpace.complexToReal
 
-/-- **The ends of a map whose ends are orbits.** Let `(K_s, K_t)` be the pair-of-pants
-perturbation of `H` beyond the height `T ≥ 2` of every end, and let `u` be `C¹` on `S` with
-`u ∘ φ'_q` a one-periodic orbit `x_q` of the end Hamiltonian `H'_q` beyond `T`. Then, with the
-complex structure `i` on the ends, `u` solves the Floer equation beyond `T + 1`, and its loops
-converge to the orbits with slice defects tending to zero: the end hypotheses of the Fredholm
-theory of the pair-of-pants operator. -/
+/-- *The ends of a map whose ends are orbits.* Let $`(K_s, K_t)` be the pair-of-pants perturbation
+of {lean}`H` beyond the height $`T \ge 2` of every end, and let {lean}`u` be $`C^1` on $`S` with
+$`u \circ \varphi'_q` a one-periodic orbit $`x_q` of the end Hamiltonian $`H'_q` beyond {lean}`T`.
+Then, with the complex structure $`i` on the ends, {lean}`u` solves the Floer equation beyond
+$`T + 1`, and its loops converge to the orbits with slice defects tending to zero: the end
+hypotheses of the Fredholm theory of the pair-of-pants operator. -/
 private theorem pairOfPants_end_of_comp_positiveEndChart_eq {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q)))
     {x : Puncture → ℝ → F}
@@ -173,12 +181,13 @@ private theorem pairOfPants_end_of_comp_positiveEndChart_eq {H : Puncture → �
     (fun z hz ↦ (hu.differentiableOn one_ne_zero z hz).differentiableAt
       (isOpen_thricePuncturedSphereReal.mem_nhds hz)) hux
 
-/-- **The pair-of-pants operator along a map converging to orbits.** For period-one, jointly `C³`
-Hamiltonians `H` whose end Hamiltonians have globally Lipschitz vector fields, and a map `u`, `C¹`
-on `S`, that solves the Floer equation of the pair-of-pants datum of `H` with the structure `i`
-beyond a height `T` of every end and converges there to nondegenerate one-periodic orbits `x_q` of
-`H'_q`, with slice defects tending to zero, the realization of the linearized Floer operator of
-this datum along `u` is Fredholm, and its coefficients are essentially bounded. -/
+/-- *The pair-of-pants operator along a map converging to orbits.* For period-one, jointly $`C^3`
+Hamiltonians {lean}`H` whose end Hamiltonians have globally Lipschitz vector fields, and a map
+{lean}`u`, $`C^1` on $`S`, that solves the Floer equation of the pair-of-pants datum of {lean}`H`
+with the structure $`i` beyond a height {lean}`T` of every end and converges there to nondegenerate
+one-periodic orbits $`x_q` of $`H'_q`, with slice defects tending to zero, the realization of the
+linearized Floer operator of this datum along {lean}`u` is Fredholm, and its coefficients are
+essentially bounded. -/
 private theorem isFredholm_and_memLp_of_pairOfPants_end {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
     (hX : ∀ q, LipschitzWith (Λ q) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -233,11 +242,12 @@ private theorem isFredholm_and_memLp_of_pairOfPants_end {H : Puncture → ℝ �
     (fun z hz ↦ contDiffAt_uncurry_pairOfPantsPerturbation hH hHs₂ hz (u z) 1)
     (fun z hz ↦ contDiffAt_uncurry_pairOfPantsPerturbation hH hHs₂ hz (u z) I) hu hF hux hδ⟩
 
-/-- **The pair-of-pants operator along a map whose ends are orbits.** For period-one, jointly `C³`
-Hamiltonians `H` whose end Hamiltonians have globally Lipschitz vector fields, and a map `u`, `C¹`
-on `S`, with `u ∘ φ'_q` a nondegenerate one-periodic orbit `x_q` of `H'_q` beyond a height `T ≥ 2`
-of every end, the realization of the linearized Floer operator of the pair-of-pants datum of `H`
-with the structure `i` along `u` is Fredholm, and its coefficients are essentially bounded. -/
+/-- *The pair-of-pants operator along a map whose ends are orbits.* For period-one, jointly $`C^3`
+Hamiltonians {lean}`H` whose end Hamiltonians have globally Lipschitz vector fields, and a map
+{lean}`u`, $`C^1` on $`S`, with $`u \circ \varphi'_q` a nondegenerate one-periodic orbit $`x_q` of
+$`H'_q` beyond a height $`T \ge 2` of every end, the realization of the linearized Floer operator of
+the pair-of-pants datum of {lean}`H` with the structure $`i` along {lean}`u` is Fredholm, and its
+coefficients are essentially bounded. -/
 private theorem isFredholm_and_memLp_of_comp_positiveEndChart_eq {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
     (hX : ∀ q, LipschitzWith (Λ q) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -266,9 +276,10 @@ private theorem isFredholm_and_memLp_of_comp_positiveEndChart_eq {H : Puncture �
   exact isFredholm_and_memLp_of_pairOfPants_end hH hHs hX hx hxp hnd
     (fun z hz ↦ hu.contDiffAt (isOpen_thricePuncturedSphereReal.mem_nhds hz)) hF hux' hδ
 
-/-- **The end data after changing one end.** If `G` and `H` agree off the end `q`, the orbits
-`x_p` of the end Hamiltonians `G'_p`, with `x_q` replaced by an orbit `y` of `H'_q`, are orbits of
-the end Hamiltonians `H'_p`, nondegenerate when the `x_p` and `y` are. -/
+/-- *The end data after changing one end.* If {lean}`G` and {lean}`H` agree off the end {lean}`q`,
+the orbits $`x_p` of the end Hamiltonians $`G'_p`, with $`x_q` replaced by an orbit {lean}`y` of
+$`H'_q`, are orbits of the end Hamiltonians $`H'_p`, nondegenerate when the $`x_p` and {lean}`y`
+are. -/
 private theorem update_endData {G H : Puncture → ℝ → F → ℝ} {q : Puncture}
     (hGH : ∀ p ≠ q, G p = H p) {ΛG ΛH : Puncture → ℝ≥0}
     (hXG : ∀ p, LipschitzWith (ΛG p) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -306,12 +317,12 @@ private theorem update_endData {G H : Puncture → ℝ → F → ℝ} {q : Punct
       (positiveEndHamiltonian_congr (hGH p hpq)).symm (hXH p) (hXG p)]
     exact hndx p
 
-/-- **Continuation necks far out.** Along a map `w`, `C¹` on `S`, whose ends are nondegenerate
-orbits `x_q` of the end Hamiltonians `H'_q` beyond a height `T ≥ 2`, the realization of the
-linearized Floer operator of the pair-of-pants datum with continuation necks
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation`) from `G` to `H` with the structure `i` has
-the index of the operator of the pair-of-pants datum of `H`: far out on the ends the two data
-agree. -/
+/-- *Continuation necks far out.* Along a map {lean}`w`, $`C^1` on $`S`, whose ends are
+nondegenerate orbits $`x_q` of the end Hamiltonians $`H'_q` beyond a height $`T \ge 2`, the
+realization of the linearized Floer operator of the pair-of-pants datum with continuation necks
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`) from {lean}`G` to {lean}`H` with the
+structure $`i` has the index of the operator of the pair-of-pants datum of {lean}`H`: far out on the
+ends the two data agree. -/
 private theorem index_pairOfPantsContinuationPerturbation_eq_of_comp_positiveEndChart_eq
     {G H : Puncture → ℝ → F → ℝ} (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q)))
@@ -362,10 +373,11 @@ private theorem index_pairOfPantsContinuationPerturbation_eq_of_comp_positiveEnd
     (fun _ _ ↦ hi) hF hwx' hδ
 
 omit [FiniteDimensional ℂ F] in
-/-- **The ends of a pair of pants glued to an interpolating cylinder.** Let `u ∘ φ'_p` be the loop
-`x_p` beyond the height `T > 0` of every end `p`, and glue into the end `q` of `u`, along the neck
-`R ≥ T + 1`, the interpolating cylinder from `x_q` to a loop `y` of period one. Beyond the height
-`2R + 1` of every end, the glued map is `y` on the end `q` and `x_p` on the other ends. -/
+/-- *The ends of a pair of pants glued to an interpolating cylinder.* Let $`u \circ \varphi'_p` be
+the loop $`x_p` beyond the height $`T > 0` of every end {lean}`p`, and glue into the end {lean}`q`
+of {lean}`u`, along the neck $`R \ge T + 1`, the interpolating cylinder from $`x_q` to a loop
+{lean}`y` of period one. Beyond the height $`2R + 1` of every end, the glued map is {lean}`y` on the
+end {lean}`q` and $`x_p` on the other ends. -/
 private theorem preglueEnd_loopInterpolation_positiveEndChart {x : Puncture → ℝ → F} {y : ℝ → F}
     {q : Puncture} (hxq : Periodic (x q) 1) (hyp : Periodic y 1) {u : ℝ × ℝ → F} {T R : ℝ}
     (hT : 0 < T) (hux : ∀ p (ζ : ℝ × ℝ), T ≤ ζ.1 → u (positiveEndChart p ζ) = x p ζ.2)
@@ -380,20 +392,21 @@ private theorem preglueEnd_loopInterpolation_positiveEndChart {x : Puncture → 
         (by linarith)) (by rw [fst_positiveEndCoord_positiveEndChart]; linarith)
         (by linarith)).eq_of_nhds, hux p ζ (by linarith), update_of_ne hpq]
 
-/-- **Changing the Hamiltonian at one end of a pair of pants.** Let `F` be a finite-dimensional
-complex inner product space with `ω = Im ⟪·, ·⟫`, and let `G` and `H` be period-one, jointly `C³`
-Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, with globally Lipschitz end vector fields,
-which agree on every end other than `q`. Let `x_p` be nondegenerate one-periodic orbits of the end
-Hamiltonians `G'_p` and `y` a nondegenerate one-periodic orbit of `H'_q`. Let `u` be `C³` on
-`S` with `u ∘ φ'_p = x_p` beyond a height `T ≥ 2` of every end `p`. Then there is a map `w`, `C³`
-on `S`, whose ends are the orbits `x_p` on the ends `p ≠ q` and `y` on the end `q`, along
-which the realization of the linearized Floer operator of the pair-of-pants datum of `H` with the
-structure `i` is Fredholm, of index
+/-- *Changing the Hamiltonian at one end of a pair of pants.* Let {lean}`F` be a finite-dimensional
+complex inner product space with $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+{lean}`G` and {lean}`H` be period-one, jointly $`C^3` Hamiltonians on the three ends of
+$`S = \mathbb{C} \setminus \{0, 1\}`, with globally Lipschitz end vector fields, which agree on
+every end other than {lean}`q`. Let $`x_p` be nondegenerate one-periodic orbits of the end
+Hamiltonians $`G'_p` and {lean}`y` a nondegenerate one-periodic orbit of $`H'_q`. Let {lean}`u` be
+$`C^3` on $`S` with $`u \circ \varphi'_p = x_p` beyond a height $`T \ge 2` of every end $`p`. Then
+there is a map $`w`, $`C^3` on $`S`, whose ends are the orbits $`x_p` on the ends $`p \ne q` and
+{lean}`y` on the end {lean}`q`, along which the realization of the linearized Floer operator of the
+pair-of-pants datum of {lean}`H` with the structure $`i` is Fredholm, of index
 
-`ind D_w(H) = ind D_u(G) + CZ(H'_q, y) - CZ(G'_q, x_q)`.
+$`\operatorname{ind} D_w(H) = \operatorname{ind} D_u(G) + \operatorname{CZ}(H'_q, y) - \operatorname{CZ}(G'_q, x_q)`.
 
-The map `w` glues the interpolating cylinder from `x_q` to `y` into the end `q` of `u`, along a
-long neck. -/
+The map $`w` glues the interpolating cylinder from $`x_q` to {lean}`y` into the end {lean}`q` of
+{lean}`u`, along a long neck. -/
 theorem exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq
     {G H : Puncture → ℝ → F → ℝ} {q : Puncture} (hGH : ∀ p ≠ q, G p = H p)
     (hG : ∀ p, Periodic (G p) 1) (hH : ∀ p, Periodic (H p) 1)
@@ -483,10 +496,10 @@ theorem exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq
 
 /-! ### The index formula -/
 
-/-- **The end data of Hamiltonians chosen end by end.** Let `H` be end data with nondegenerate
-orbits `y_q`, and take on the ends in `s` the Hamiltonians `H_q` with the orbits `y_q`, and on the
-other ends the quadratic Hamiltonians `(c_q / 2) ‖y‖²`, `c_q ∉ 2πℤ`, with the constant orbits `0`.
-These are again end data with nondegenerate orbits. -/
+/-- *The end data of Hamiltonians chosen end by end.* Let {lean}`H` be end data with nondegenerate
+orbits $`y_q`, and take on the ends in {lean}`s` the Hamiltonians $`H_q` with the orbits $`y_q`, and
+on the other ends the quadratic Hamiltonians $`(c_q / 2) \|y\|^2`, $`c_q \notin 2\pi\mathbb{Z}`,
+with the constant orbits $`0`. These are again end data with nondegenerate orbits. -/
 private theorem piecewise_endData {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k)
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
@@ -549,12 +562,13 @@ private theorem piecewise_endData {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ),
         c p), Finset.piecewise_eq_of_notMem _ _ _ hp]
     exact isNondegenerateFixedPt_zero_positiveEndHamiltonian_div_two_mul_norm_sq hc' p
 
-/-- **Changing the Hamiltonians end by end.** Starting from the quadratic model, with slopes
-`c_q ∈ (-2π, 0)`, along the constant map `0`, change the Hamiltonians on the ends in `s` to `H_q`.
-There is a map `w`, `C³` on `S`, whose ends are the orbits `y_q` on the ends in `s` and `0` on the
-other ends, along which the realization of the linearized Floer operator of the new
-Hamiltonians with the structure `i` is Fredholm, of index `∑_{q ∈ s} (CZ(H'_q, y_q) - ±n)`, where
-`±n` is the Conley–Zehnder index of the model orbit at `q`. -/
+/-- *Changing the Hamiltonians end by end.* Starting from the quadratic model, with slopes
+$`c_q \in (-2\pi, 0)`, along the constant map $`0`, change the Hamiltonians on the ends in {lean}`s`
+to $`H_q`. There is a map $`w`, $`C^3` on $`S`, whose ends are the orbits $`y_q` on the ends in
+{lean}`s` and $`0` on the other ends, along which the realization of the linearized Floer operator
+of the new Hamiltonians with the structure $`i` is Fredholm, of index
+$`\sum_{q \in s} (\operatorname{CZ}(H'_q, y_q) - \pm n)`, where $`\pm n` is the Conley–Zehnder index
+of the model orbit at $`q`. -/
 private theorem exists_isFredholm_and_index_piecewise {c : Puncture → ℝ}
     (hc₀ : ∀ q, -(2 * π) < c q) (hc : ∀ q, c q < 0) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
@@ -634,14 +648,15 @@ private theorem exists_isFredholm_and_index_piecewise {c : Puncture → ℝ}
         ⟨hc₀ q, hc q⟩]
     ring
 
-/-- **Changing the data far from the ends.** Let `u` be `C¹` on `S`, solve the Floer equation of
-the pair-of-pants datum of `H` with the structure `i` beyond a height `T` of every end, and converge
-there to nondegenerate orbits `y_q` with slice defects tending to zero, and let the operator of
-this datum along `u` be Fredholm. Let `(J, K_s, K_t)` be data agreeing with the structure `i` and
-the pair-of-pants perturbation of `H` beyond the height `R` of every end, `ω`-tame, `C¹` along `u`
-and compatible with `ω` along `u` over the core, with `(K_s, K_t)` `C²` along `u`. Then the
-realization of the linearized Floer operator of `(J, K_s, K_t)` along `u` is Fredholm, with the
-index of the operator of the pair-of-pants datum of `H` with the structure `i`. -/
+/-- *Changing the data far from the ends.* Let {lean}`u` be $`C^1` on $`S`, solve the Floer equation
+of the pair-of-pants datum of {lean}`H` with the structure $`i` beyond a height {lean}`T` of every
+end, and converge there to nondegenerate orbits $`y_q` with slice defects tending to zero, and let
+the operator of this datum along {lean}`u` be Fredholm. Let $`(J, K_s, K_t)` be data agreeing with
+the structure $`i` and the pair-of-pants perturbation of {lean}`H` beyond the height {lean}`R` of
+every end, $`\omega`-tame, $`C^1` along {lean}`u` and compatible with $`\omega` along {lean}`u` over
+the core, with $`(K_s, K_t)` $`C^2` along {lean}`u`. Then the realization of the linearized Floer
+operator of $`(J, K_s, K_t)` along {lean}`u` is Fredholm, with the index of the operator of the
+pair-of-pants datum of {lean}`H` with the structure $`i`. -/
 private theorem isFredholm_and_index_eq_of_pairOfPants_end {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
     (hX : ∀ q, LipschitzWith (Λ q) ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension
@@ -728,12 +743,13 @@ private theorem isFredholm_and_index_eq_of_pairOfPants_end {H : Puncture → ℝ
 
 /-! ### Pairs of pants whose ends converge to the orbits -/
 
-/-- **Along a map with asymptotic ends the coefficients approach the end models.** Let `v` be `C¹`
-on `S`, solve the Floer equation of the pair-of-pants datum of `H` with the structure `i` beyond the
-height `R` of every end, and have loops converging uniformly to continuous loops `y_q`, with slice
-defects tending uniformly to zero. Then far out, uniformly over the three ends and the angles
-`t ∈ [0, 1]`, the coefficient field of the linearized operator of this datum along `v`, read
-through the jet coefficient of the transfer, is within `ε` of the end model at `y_q`. -/
+/-- *Along a map with asymptotic ends the coefficients approach the end models.* Let {lean}`v` be
+$`C^1` on $`S`, solve the Floer equation of the pair-of-pants datum of {lean}`H` with the structure
+$`i` beyond the height {lean}`R` of every end, and have loops converging uniformly to continuous
+loops $`y_q`, with slice defects tending uniformly to zero. Then far out, uniformly over the three
+ends and the angles $`t \in [0, 1]`, the coefficient field of the linearized operator of this datum
+along {lean}`v`, read through the jet coefficient of the transfer, is within {lean}`ε` of the end
+model at $`y_q`. -/
 private theorem eventually_forall_puncture_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {y : Puncture → ℝ → F}
@@ -780,15 +796,17 @@ private theorem eventually_forall_puncture_norm_floerConformalJetCoeff_comp_tran
     (fun ζ hζ ↦ hFv q _ (hmem q ζ hζ).1 (hmem q ζ hζ).2) (β := fun _ ↦ 1)
     (fun _ _ ↦ ⟨rfl, fderiv_const_apply _⟩) (hyc q) (hvx q) (hδv q) hε
 
-/-- **Two maps with the same asymptotic ends have close coefficients far out.** Let `u` and `w` be
-`C¹` on `S`, solve the Floer equation of the pair-of-pants datum of `H` with the structure `i`
-beyond the height `R` of every end, and have loops converging uniformly to the same continuous
-loops `y_q`, with slice defects tending uniformly to zero. Then for every `ε > 0` the coefficient
-fields of the linearized operators of this datum along `u` and along `w` are within `ε` of each
-other off a compact subset of `S`: far out on each end both are close to the end model at `y_q`
-(`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`, in the namespace
-`TauCeti.SymplecticForm`), read through the jet coefficient of the transfer, which loses at most a
-factor `2` (`TauCeti.ConformalBandChart.norm_le_two_mul_norm_comp_transferCoeff_one`). -/
+/-- *Two maps with the same asymptotic ends have close coefficients far out.* Let {lean}`u` and
+{lean}`w` be $`C^1` on $`S`, solve the Floer equation of the pair-of-pants datum of {lean}`H` with
+the structure $`i` beyond the height {lean}`R` of every end, and have loops converging uniformly to
+the same continuous loops $`y_q`, with slice defects tending uniformly to zero. Then for every
+$`\varepsilon > 0` the coefficient fields of the linearized operators of this datum along {lean}`u`
+and along {lean}`w` are within {lean}`ε` of each other off a compact subset of $`S`: far out on each
+end both are close to the end model at $`y_q`
+({name}`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`, in the namespace
+{name}`TauCeti.SymplecticForm`), read through the jet coefficient of the transfer, which loses at
+most a factor $`2` ({name}`TauCeti.ConformalBandChart.norm_le_two_mul_norm_comp_transferCoeff_one`).
+-/
 private theorem exists_isCompact_forall_norm_floerConformalJetCoeff_sub_le
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {y : Puncture → ℝ → F}
@@ -863,12 +881,13 @@ private theorem exists_isCompact_forall_norm_floerConformalJetCoeff_sub_le
     linarith [norm_sub_le_norm_sub_add_norm_sub A E B, norm_sub_rev E B]
   exact htri _ _ _ h₁ h₂
 
-/-- **The index along a map with asymptotic ends, for the pair-of-pants datum.** Let `u` be `C¹`
-on `S`, solve the Floer equation of the pair-of-pants datum of `H` with the structure `i` beyond the
-height `R` of every end, and have loops converging uniformly to the nondegenerate orbits `y_q`, with
-slice defects tending uniformly to zero. Then the realization of the linearized operator of this
-datum along `u` is Fredholm, of index `∑ CZ(H'_q, y_q) - n`: it differs by a compact operator from
-the operator along a map of the formula whose ends are exactly the orbits beyond a height. -/
+/-- *The index along a map with asymptotic ends, for the pair-of-pants datum.* Let {lean}`u` be
+$`C^1` on $`S`, solve the Floer equation of the pair-of-pants datum of {lean}`H` with the structure
+$`i` beyond the height {lean}`R` of every end, and have loops converging uniformly to the
+nondegenerate orbits $`y_q`, with slice defects tending uniformly to zero. Then the realization of
+the linearized operator of this datum along {lean}`u` is Fredholm, of index
+$`\sum \operatorname{CZ}(H'_q, y_q) - n`: it differs by a compact operator from the operator along a
+map of the formula whose ends are exactly the orbits beyond a height. -/
 private theorem isFredholm_and_index_pairOfPants_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
@@ -949,27 +968,29 @@ private theorem isFredholm_and_index_pairOfPants_eq_sum_orbitConleyZehnderIndex_
     hindw, Finset.sum_sub_distrib, ← Finset.sum_mul]
   simp [Puncture.sum_univ]
 
-/-- **The index of a pair of pants whose ends converge to the orbits.** Let `F` be a
-finite-dimensional complex inner product space of complex dimension `n`, with the symplectic form
-`ω = Im ⟪·, ·⟫`, and let `H_q` be period-one, jointly `C³` Hamiltonians on the three ends `q` of
-the pair of pants `S = ℂ ∖ {0, 1}`, whose end Hamiltonians `H'_q`, read in the positive end charts,
-have globally Lipschitz vector fields and nondegenerate one-periodic orbits `y_q`. Let
-`(J, K_s, K_t)` be data on `S` that agree beyond the height `R` of every end with the
-pair-of-pants data of `H`: there `J` is the complex structure `i` and `(K_s, K_t)` is the
-pair-of-pants perturbation of `H`. Let `J` tame `ω`, be `C¹` along `u` and compatible with `ω`
-along `u` over the core, let `u` be `C¹` on `S` and `(K_s, K_t)` be `C²` along `u`. Suppose that
-`u` solves the Floer equation beyond the height `R` of every end, and that its loops `u ∘ φ'_q`
-converge uniformly to `y_q`, with slice defects `∂t (u ∘ φ'_q) - X_{H'_q}(u ∘ φ'_q)` tending
-uniformly to zero: `u` is a Floer pair of pants far out on the ends, asymptotic to the orbits
-`y_q`. Then the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of
-`(J, K_s, K_t)` along `u` is Fredholm, of index
+/-- *The index of a pair of pants whose ends converge to the orbits.* Let {lean}`F` be a
+finite-dimensional complex inner product space of complex dimension $`n`, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be period-one, jointly
+$`C^3` Hamiltonians on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, whose end Hamiltonians $`H'_q`, read in the positive end
+charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits $`y_q`. Let
+$`(J, K_s, K_t)` be data on $`S` that agree beyond the height {lean}`R` of every end with the
+pair-of-pants data of {lean}`H`: there {lean}`J` is the complex structure $`i` and $`(K_s, K_t)` is
+the pair-of-pants perturbation of {lean}`H`. Let {lean}`J` tame $`\omega`, be $`C^1` along {lean}`u`
+and compatible with $`\omega` along {lean}`u` over the core, let {lean}`u` be $`C^1` on $`S` and
+$`(K_s, K_t)` be $`C^2` along {lean}`u`. Suppose that {lean}`u` solves the Floer equation beyond the
+height {lean}`R` of every end, and that its loops $`u \circ \varphi'_q` converge uniformly to
+$`y_q`, with slice defects $`\partial t (u \circ \varphi'_q) - X_{H'_q}(u \circ \varphi'_q)` tending
+uniformly to zero: {lean}`u` is a Floer pair of pants far out on the ends, asymptotic to the orbits
+$`y_q`. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator
+of $`(J, K_s, K_t)` along {lean}`u` is Fredholm, of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`.
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`.
 
-This extends the case of the structure `i` on the ends of
-`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`, in the
-namespace `TauCeti.SymplecticForm`, from maps whose ends are exactly the orbits beyond a height to
-maps whose ends only converge to them. -/
+This extends the case of the structure $`i` on the ends of
+{forward}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`, in
+the namespace {name}`TauCeti.SymplecticForm`, from maps whose ends are exactly the orbits beyond a
+height to maps whose ends only converge to them. -/
 theorem
     isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -1038,10 +1059,11 @@ theorem
     hux hδ hFred
   exact ⟨hFJ, by rw [hindJ]; exact hind⟩
 
-/-- **Exponential convergence on an end gives the end hypotheses.** If the loops of `u ∘ φ'_q`
-converge to an orbit `y` of the end Hamiltonian `H'_q`, and the derivatives of `u ∘ φ'_q` to that
-of the stationary cylinder over `y`, at an exponential rate on `t ∈ [0, 1]`, then the loops
-converge uniformly and the slice defects of `u ∘ φ'_q` tend uniformly to zero. -/
+/-- *Exponential convergence on an end gives the end hypotheses.* If the loops of
+$`u \circ \varphi'_q` converge to an orbit {lean}`y` of the end Hamiltonian $`H'_q`, and the
+derivatives of $`u \circ \varphi'_q` to that of the stationary cylinder over {lean}`y`, at an
+exponential rate on $`t \in [0, 1]`, then the loops converge uniformly and the slice defects of
+$`u \circ \varphi'_q` tend uniformly to zero. -/
 theorem tendstoUniformlyOn_and_sliceDefect_of_norm_sub_le_exp {H : Puncture → ℝ → F → ℝ}
     {q : Puncture} (hHs : ContDiff ℝ 2 (uncurry (H q))) {y : ℝ → F}
     (hy : ∀ t, HasDerivAt y
@@ -1070,27 +1092,30 @@ theorem tendstoUniformlyOn_and_sliceDefect_of_norm_sub_le_exp {H : Puncture → 
       exact hs t ht)).congr_right fun t _ ↦ ContinuousLinearMap.ext fun p ↦ ?_)⟩
   simp [(hy t).hasFDerivAt.fderiv]
 
-/-- **The index of a pair of pants converging to its orbits.** Let `F` be a finite-dimensional
-complex inner product space of complex dimension `n`, with the symplectic form `ω = Im ⟪·, ·⟫`,
-and let `H_q` be period-one, jointly `C³` Hamiltonians on the three ends `q` of the pair of pants
-`S = ℂ ∖ {0, 1}`, whose end Hamiltonians `H'_q`, read in the positive end charts, have globally
-Lipschitz vector fields and nondegenerate one-periodic orbits `y_q`. Let `(J, K_s, K_t)` be data
-on `S` that agree beyond the height `R` of every end with the structure `i` and the pair-of-pants
-perturbation of `H`, with `J` tame, `C¹` along `u` and compatible with `ω` along `u` over the core,
-and `(K_s, K_t)` `C²` along `u`. Let `u` be `C¹` on `S` and solve the Floer equation beyond the
-height `R` of every end, where `u ∘ φ'_q` converges to `y_q` in `C¹` at an exponential rate:
-`‖u(φ'_q(s, t)) - y_q(t)‖` and the distance from `d(u ∘ φ'_q)(s, t)` to the derivative
-`(σ, τ) ↦ τ X_{H'_q(t)}(y_q(t))` of the stationary cylinder are at most `C_q e^{-κ_q s}` on
-`t ∈ [0, 1]` for all large `s`. Then the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the
-linearized Floer operator of `(J, K_s, K_t)` along `u` is Fredholm, of index
+/-- *The index of a pair of pants converging to its orbits.* Let {lean}`F` be a finite-dimensional
+complex inner product space of complex dimension $`n`, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be period-one, jointly
+$`C^3` Hamiltonians on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, whose end Hamiltonians $`H'_q`, read in the positive end
+charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits $`y_q`. Let
+$`(J, K_s, K_t)` be data on $`S` that agree beyond the height {lean}`R` of every end with the
+structure $`i` and the pair-of-pants perturbation of {lean}`H`, with {lean}`J` tame, $`C^1` along
+{lean}`u` and compatible with $`\omega` along {lean}`u` over the core, and $`(K_s, K_t)` $`C^2`
+along {lean}`u`. Let {lean}`u` be $`C^1` on $`S` and solve the Floer equation beyond the height
+{lean}`R` of every end, where $`u \circ \varphi'_q` converges to $`y_q` in $`C^1` at an exponential
+rate: $`\|u(\varphi'_q(s, t)) - y_q(t)\|` and the distance from $`d(u \circ \varphi'_q)(s, t)` to
+the derivative $`(\sigma, \tau) \mapsto \tau X_{H'_q(t)}(y_q(t))` of the stationary cylinder are at
+most $`C_q e^{-\kappa_q s}` on $`t \in [0, 1]` for all large $`s`. Then the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of $`(J, K_s, K_t)` along
+{lean}`u` is Fredholm, of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`.
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`.
 
 Floer pairs of pants converge to nondegenerate orbits in this way (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`). This is a
-special case of
-`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto`,
+{name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay")}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`).
+This is a special case of
+{name}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_tendsto`,
 in the same namespace: exponential convergence makes the loops converge uniformly, with slice
 defects tending uniformly to zero. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_exp
@@ -1147,12 +1172,12 @@ theorem isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZeh
 
 /-! ### Pairs of pants whose ends are the orbits -/
 
-/-- **The index formula with the structure `i` on the ends.** The case of the index formula
-`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub` below in
-which the structures on the ends are the complex structure `i`, where `J` need only be compatible
-with `ω` along `u` over the core. It is a special case of the formula for ends converging to the
-orbits: far out on the ends such a map solves the Floer equation, and its loops converge to the
-orbits with slice defects tending to zero. -/
+/-- *The index formula with the structure $`i` on the ends.* The case of the index formula
+{forward}`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`
+below in which the structures on the ends are the complex structure $`i`, where {lean}`J` need only
+be compatible with $`\omega` along {lean}`u` over the core. It is a special case of the formula for
+ends converging to the orbits: far out on the ends such a map solves the Floer equation, and its
+loops converge to the orbits with slice defects tending to zero. -/
 private theorem isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_ofComplexModule
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}
@@ -1203,26 +1228,30 @@ private theorem isFredholm_and_index_eq_sum_orbitConleyZehnderIndex_sub_of_ofCom
     hux hδ hFred
   exact ⟨hFJ, by rw [hindJ]; exact hind⟩
 
-/-- **The index of a pair of pants is given by the Conley–Zehnder indices of its ends.** Let `F`
-be a finite-dimensional complex inner product space of complex dimension `n`, with the symplectic
-form `ω = Im ⟪·, ·⟫`, and let `H_q` be period-one, jointly `C³` Hamiltonians on the three ends `q`
-of the pair of pants `S = ℂ ∖ {0, 1}`, whose end Hamiltonians `H'_q`, read in the positive end
-charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits `y_q`. Let
-`(J, K_s, K_t, u)` be data on `S` that agree beyond the height `R` of every end `q` with the
-pair-of-pants data of `H` along the orbits: there `J` is a `C¹` family `J_q(t)` of structures of
-the end coordinate, `(K_s, K_t)` is the pair-of-pants perturbation of `H`, and `u ∘ φ'_q = y_q`.
-Let `J` tame `ω`, be `C¹` along `u` and compatible with `ω` along `u`, let `u` be `C¹` on `S` and
-`(K_s, K_t)` be `C²` along `u`. Then the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the
-linearized Floer operator of `(J, K_s, K_t)` along `u` is Fredholm, of index
+/-- *The index of a pair of pants is given by the Conley–Zehnder indices of its ends.* Let {lean}`F`
+be a finite-dimensional complex inner product space of complex dimension $`n`, with the symplectic
+form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be period-one,
+jointly $`C^3` Hamiltonians on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, whose end Hamiltonians $`H'_q`, read in the positive end
+charts, have globally Lipschitz vector fields and nondegenerate one-periodic orbits $`y_q`. Let
+$`(J, K_s, K_t, u)` be data on $`S` that agree beyond the height {lean}`R` of every end $`q` with
+the pair-of-pants data of {lean}`H` along the orbits: there {lean}`J` is a $`C^1` family $`J_q(t)`
+of structures of the end coordinate, $`(K_s, K_t)` is the pair-of-pants perturbation of {lean}`H`,
+and $`u \circ \varphi'_q = y_q`. Let {lean}`J` tame $`\omega`, be $`C^1` along {lean}`u` and
+compatible with $`\omega` along {lean}`u`, let {lean}`u` be $`C^1` on $`S` and $`(K_s, K_t)` be
+$`C^2` along {lean}`u`. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the
+linearized Floer operator of $`(J, K_s, K_t)` along {lean}`u` is Fredholm, of index
 
-`ind D_u = CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n`.
+$`\operatorname{ind} D_u = \operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`.
 
-The structures on the ends need not be the complex structure `i`: only their values along the
-orbits enter the operator there, and the index does not depend on them. On the output end `∞` the
-end Hamiltonian `H'_∞(t, x) = -H_∞(-t, x)` is reversed, and the Conley–Zehnder index of its orbit
-is minus that of the orbit `y_∞(-t)` of `H_∞`
-(`TauCeti.SymplecticForm.orbitConleyZehnderIndex_positiveEndHamiltonian`). Read in the own time
-of each end, the index is thus `CZ(H_0, y_0) + CZ(H_1, y_1) - CZ(H_∞, t ↦ y_∞(-t)) - n`. -/
+The structures on the ends need not be the complex structure $`i`: only their values along the
+orbits enter the operator there, and the index does not depend on them. On the output end $`\infty`
+the end Hamiltonian $`H'_{\infty}(t, x) = -H_{\infty}(-t, x)` is reversed, and the Conley–Zehnder
+index of its orbit is minus that of the orbit $`y_{\infty}(-t)` of $`H_{\infty}`
+({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_positiveEndHamiltonian`). Read in the own
+time of each end, the index is thus
+$`\operatorname{CZ}(H_0, y_0) + \operatorname{CZ}(H_1, y_1) - \operatorname{CZ}(H_\infty, t \mapsto y_\infty(-t)) - n`.
+-/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub
     {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {Λ : Puncture → ℝ≥0}

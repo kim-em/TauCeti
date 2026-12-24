@@ -10,113 +10,124 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-gluing a Floer cylinder to an end of a pair of pants
 
-Let `u` be a map on the pair of pants `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and
-let `q` be one of its three ends. In the positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart q`) the end is the half-cylinder `s > 0`, and a Floer pair of
-pants is there a Floer half-cylinder `U = u ∘ φ'_q` for the cylindrical datum `H'_q(t) dt`
-(`TauCeti.Floer.positiveEndHamiltonian`), converging to an orbit `x` as `s → ∞`. The boundary of
-the one-dimensional moduli spaces of pairs of pants consists of pairs of pants broken at an end:
-a pair of pants `u` together with a Floer cylinder `v`, read in the same coordinates, whose loops
-converge to the same orbit `x` as `s → -∞`. On the input ends `0`, `1` the positive end chart is
-the end chart itself and `v` is a Floer cylinder for `H_q` whose output is the input `x` of `u`; on
-the output end `∞` it is `(s, t) ↦ φ_∞(-s, -t)`, and `(s, t) ↦ v(-s, -t)` is a Floer cylinder for
-`H_∞` whose input is the output of `u`.
+Let $`u` be a map on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`q` be one of its three ends. In the
+positive end chart $`\varphi'_q` ({forward_lean}`TauCeti.Floer.positiveEndChart q`) the end is the
+half-cylinder $`s > 0`, and a Floer pair of pants is there a Floer half-cylinder
+$`U = u \circ \varphi'_q` for the cylindrical datum $`H'_q(t) dt`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), converging to an orbit $`x` as $`s \to \infty`. The
+boundary of the one-dimensional moduli spaces of pairs of pants consists of pairs of pants broken at
+an end: a pair of pants $`u` together with a Floer cylinder $`v`, read in the same coordinates,
+whose loops converge to the same orbit $`x` as $`s \to -\infty`. On the input ends $`0`, $`1` the
+positive end chart is the end chart itself and $`v` is a Floer cylinder for $`H_q` whose output is
+the input $`x` of $`u`; on the output end $`\infty` it is
+$`(s, t) \mapsto \varphi_{\infty}(-s, -t)`, and $`(s, t) \mapsto v(-s, -t)` is a Floer cylinder for
+$`H_{\infty}` whose input is the output of $`u`.
 
-The first step of gluing such a pair is the *pre-glued pair of pants*
-(`TauCeti.Floer.preglueEnd q x u v R`), the pre-glued map `TauCeti.Floer.preglueEndChart` of
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart` for the positive end chart
-(`TauCeti.Floer.isEndChart_positiveEndChart`). Away from the end `q`, and on the end up to the
-height `R - 1`, it is `u`; further out on the end it is the pre-glued map
-`TauCeti.Floer.preglue x U v R` of `TauCeti.Geometry.Symplectic.Floer.Pregluing`, moved out along
-the end by `R`. Explicitly, in the positive end coordinates `(s, t)` of a point of the end, the
-end coordinate of `TauCeti.ThricePuncturedSphere.Puncture.endCoord` read with the sign of the end,
-its value is `preglue x U v R (s - R, t)`. It interpolates through the orbit `x` on the neck
-`R - 1 ≤ s ≤ R + 1` and is the translate `v(s - 2R, t)` beyond `R + 1`, so its end `q` is the
-other end of the cylinder `v`.
+The first step of gluing such a pair is the _pre-glued pair of pants_
+({forward}`TauCeti.Floer.preglueEnd` of $`q`, $`x`, $`u`, $`v`, $`R`), the pre-glued map
+{name}`TauCeti.Floer.preglueEndChart` of
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart` for the positive end chart
+({forward}`TauCeti.Floer.isEndChart_positiveEndChart`). Away from the end $`q`, and on the end up to
+the height $`R - 1`, it is $`u`; further out on the end it is the pre-glued map
+$`\operatorname{preglue}(x, U, v, R)` of {module}`TauCeti.Geometry.Symplectic.Floer.Pregluing`,
+moved out along the end by $`R`. Explicitly, in the positive end coordinates $`(s, t)` of a point of
+the end, the end coordinate of {name}`TauCeti.ThricePuncturedSphere.Puncture.endCoord` read with the
+sign of the end, its value is $`\operatorname{preglue}(x, U, v, R, (s - R, t))`. It interpolates
+through the orbit $`x` on the neck $`R - 1 \le s \le R + 1` and is the translate $`v(s - 2R, t)`
+beyond $`R + 1`, so its end $`q` is the other end of the cylinder $`v`.
 
-* **Away from the neck it is `u`.** Where the signed longitudinal coordinate of the end `q` is at
-  most `R - 1`, the pre-glued pair of pants is `u` (`TauCeti.Floer.preglueEnd_of_le`), and near
-  such points with coordinate less than `R - 1`, other than the center
-  `TauCeti.ThricePuncturedSphere.Puncture.endCenter` of the end coordinate, it agrees with `u`
-  (`TauCeti.Floer.preglueEnd_eventuallyEq_of_lt`). So it has the same perturbed
-  derivative `du - X_K` there, for any perturbation `K`, by
-  `TauCeti.SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq`: if `u` solves the Floer
+* *Away from the neck it is $`u`.* Where the signed longitudinal coordinate of the end $`q` is at
+  most $`R - 1`, the pre-glued pair of pants is $`u` ({forward}`TauCeti.Floer.preglueEnd_of_le`),
+  and near such points with coordinate less than $`R - 1`, other than the center
+  {name}`TauCeti.ThricePuncturedSphere.Puncture.endCenter` of the end coordinate, it agrees with
+  $`u` ({forward}`TauCeti.Floer.preglueEnd_eventuallyEq_of_lt`). So it has the same perturbed
+  derivative $`du - X_K` there, for any perturbation $`K`, by
+  {name}`TauCeti.SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq`: if $`u` solves the Floer
   equation, so does the pre-glued pair of pants at these points.
-* **In the end chart it is the translated pre-glued cylinder.** If the orbit `x` and the cylinder
-  `v` have period one in `t`, then on the end the angular coordinate is determined only up to an
-  integer, which periodicity absorbs, and for `R ≥ 1` the pre-glued pair of pants read in the
-  positive end chart is `y ↦ preglue x U v R (y - (R, 0))` on the whole plane
-  (`TauCeti.Floer.preglueEnd_comp_positiveEndChart`). Beyond the height `R + 1` it is
-  `v(s - 2R, t)` (`TauCeti.Floer.preglueEnd_positiveEndChart_of_add_one_le`). In the signed end
-  coordinates `(s, t)` themselves no periodicity is needed: for `R ≥ 0` it is `v(s - 2R, t)` where
-  `s ≥ R + 1` (`TauCeti.Floer.preglueEnd_of_add_one_le`), and near every point other than the
-  center of the end where `s > R + 1` (`TauCeti.Floer.preglueEnd_eventuallyEq_of_add_one_lt`).
-* **It is smooth.** For `R ≥ 1` the pre-glued pair of pants of `Cⁿ` data is `Cⁿ` on `S`
-  (`TauCeti.Floer.contDiffOn_preglueEnd`): near each point it is the translated pre-glued
+* *In the end chart it is the translated pre-glued cylinder.* If the orbit $`x` and the cylinder
+  $`v` have period one in $`t`, then on the end the angular coordinate is determined only up to an
+  integer, which periodicity absorbs, and for $`R \ge 1` the pre-glued pair of pants read in the
+  positive end chart is $`y \mapsto \operatorname{preglue}(x, U, v, R, y - (R, 0))` on the whole
+  plane ({forward}`TauCeti.Floer.preglueEnd_comp_positiveEndChart`). Beyond the height $`R + 1` it
+  is $`v(s - 2R, t)` ({forward}`TauCeti.Floer.preglueEnd_positiveEndChart_of_add_one_le`). In the
+  signed end coordinates $`(s, t)` themselves no periodicity is needed: for $`R \ge 0` it is
+  $`v(s - 2R, t)` where $`s \ge R + 1` ({forward}`TauCeti.Floer.preglueEnd_of_add_one_le`), and near
+  every point other than the center of the end where $`s > R + 1`
+  ({forward}`TauCeti.Floer.preglueEnd_eventuallyEq_of_add_one_lt`).
+* *It is smooth.* For $`R \ge 1` the pre-glued pair of pants of $`C^n` data is $`C^n` on $`S`
+  ({forward}`TauCeti.Floer.contDiffOn_preglueEnd`): near each point it is the translated pre-glued
   cylinder composed with a local inverse of the end chart.
-* **Its ends.** For `R > 1`, on an end `p ≠ q` it agrees with `u` near every point of positive
-  longitudinal coordinate (`TauCeti.Floer.preglueEnd_eventuallyEq_of_ne`,
-  `TauCeti.Floer.preglueEnd_comp_positiveEndChart_eventuallyEq_of_ne`), and in the positive end
-  chart of `q` it agrees with the translate `v(· - (2R, 0))` near every point beyond the height
-  `R + 1` (`TauCeti.Floer.preglueEnd_comp_positiveEndChart_eventuallyEq`). So its end loops
-  converge to those of `u` on the ends `p ≠ q` and to those of `v` as `s → ∞` on the end `q`
-  (`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart`), with the same behaviour of the
-  slice defects (`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart`), and if
-  `u` solves the Floer equation of a pair-of-pants datum far out on the ends `p ≠ q` and `v` the
-  equation of the end `q`, then it solves the Floer equation far out on every end
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd`), since a map whose end
-  solves the equation of the end in the positive end chart solves that of the pair of pants
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_iff`). The
-  statements on the end `q` alone, which assume nothing of `u` beyond regularity, are
-  `TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart_self`,
-  `TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self` and
-  `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd_self`; they also serve
-  surfaces with other ends, such as the capped surface `ℂ ∖ {1}`.
-* **The pre-gluing error is exponentially small.** If `U` converges to `x` in `C¹` at an
-  exponential rate `κ` and solves the cylindrical Floer equation beyond a height `T`, and `v`
-  converges to `x` at the same rate at `-∞` and solves the Floer equation, then for every large
-  `R` the Floer operator of the pre-glued pair of pants in the end chart is at most `C' e^{-κ R}`
-  beyond the height `T`
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le`). If `v` solves
-  the Floer equation only below a height `T'`, the bound holds on the neck `T < s < 2R + T'`
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_Iio`). Both
-  are cases of the bound at the heights `s > T` with `s - 2R` in a set `S` on which `v` solves the
-  Floer equation
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_eqOn`). The
-  error is measured in the cylindrical coordinates of the end, in which the gluing estimates are
+* *Its ends.* For $`R > 1`, on an end $`p \ne q` it agrees with $`u` near every point of positive
+  longitudinal coordinate ({forward}`TauCeti.Floer.preglueEnd_eventuallyEq_of_ne`,
+  {forward}`TauCeti.Floer.preglueEnd_comp_positiveEndChart_eventuallyEq_of_ne`), and in the positive
+  end chart of $`q` it agrees with the translate $`v(\cdot - (2R, 0))` near every point beyond the
+  height $`R + 1` ({forward}`TauCeti.Floer.preglueEnd_comp_positiveEndChart_eventuallyEq`). So its
+  end loops converge to those of $`u` on the ends $`p \ne q` and to those of $`v` as $`s \to \infty`
+  on the end $`q` ({forward}`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart`), with
+  the same behaviour of the slice defects
+  ({forward}`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart`), and if $`u`
+  solves the Floer equation of a pair-of-pants datum far out on the ends $`p \ne q` and $`v` the
+  equation of the end $`q`, then it solves the Floer equation far out on every end
+  ({forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd`), since a map
+  whose end solves the equation of the end in the positive end chart solves that of the pair of
+  pants
+  ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_iff`). The
+  statements on the end $`q` alone, which assume nothing of $`u` beyond regularity, are
+  {forward}`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart_self`,
+  {forward}`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self` and
+  {forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd_self`; they also
+  serve surfaces with other ends, such as the capped surface $`\mathbb{C} \setminus \{1\}`.
+* *The pre-gluing error is exponentially small.* If $`U` converges to $`x` in $`C^1` at an
+  exponential rate $`\kappa` and solves the cylindrical Floer equation beyond a height $`T`, and
+  $`v` converges to $`x` at the same rate at $`-\infty` and solves the Floer equation, then for
+  every large $`R` the Floer operator of the pre-glued pair of pants in the end chart is at most
+  $`C' e^{-\kappa R}` beyond the height $`T`
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le`). If
+  $`v` solves the Floer equation only below a height $`T'`, the bound holds on the neck
+  $`T < s < 2R + T'`
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_Iio`).
+  Both are cases of the bound at the heights $`s > T` with $`s - 2R` in a set $`S` on which $`v`
+  solves the Floer equation
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_eqOn`).
+  The error is measured in the cylindrical coordinates of the end, in which the gluing estimates are
   made.
-* **The pre-gluing error of a Floer pair of pants.** If `u` solves the Floer equation
-  `(du - X_K)^{0,1} = 0` on all of `S`, for a perturbation `K` equal to `H_q(t) dt` beyond a height
-  `T₀ > 0` on each end and an almost complex structure which is `J_q(t, ·)` there, then `U` solves
-  the cylindrical Floer equation beyond `T₀`, and the bound holds on `(T₀, ∞) × [0, 1]` with the
-  equation of `u` on `S` as hypothesis
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_floer`).
+* *The pre-gluing error of a Floer pair of pants.* If $`u` solves the Floer equation
+  $`(du - X_K)^{0,1} = 0` on all of $`S`, for a perturbation $`K` equal to $`H_q(t) dt` beyond a
+  height $`T_0 > 0` on each end and an almost complex structure which is $`J_q(t, \cdot)` there,
+  then $`U` solves the cylindrical Floer equation beyond $`T_0`, and the bound holds on
+  $`(T_0, \infty) \times [0, 1]` with the equation of $`u` on $`S` as hypothesis
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_floer`).
 
-The hypotheses on `U` are what the asymptotic analysis of the ends supplies for a finite-energy
-Floer pair of pants whose almost complex structure is cylindrical on the end `q` and whose end
-orbit is nondegenerate: `U` is a Floer half-cylinder for `H'_q`
-(`TauCeti.SymplecticForm.floer_comp_positiveEndChart_of_cylindrical`), converging exponentially in
-`C¹` (`TauCeti.SymplecticForm.`
-`exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cylindrical`).
-The Sobolev setting is in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Cokernel` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Surjective`; a right inverse of the
-linearized operator bounded uniformly in `R` and the Newton iteration that corrects the pre-glued
-pair of pants to a solution are not treated here.
+The hypotheses on $`U` are what the asymptotic analysis of the ends supplies for a finite-energy
+Floer pair of pants whose almost complex structure is cylindrical on the end $`q` and whose end
+orbit is nondegenerate: $`U` is a Floer half-cylinder for $`H'_q`
+({name}`TauCeti.SymplecticForm.floer_comp_positiveEndChart_of_cylindrical`), converging
+exponentially in $`C^1`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay")}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cylindrical`).
+The Sobolev setting is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Cokernel` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Surjective`; a right
+inverse of the linearized operator bounded uniformly in $`R` and the Newton iteration that corrects
+the pre-glued pair of pants to a solution are not treated here.
 
 ## Main definitions
 
-* `TauCeti.Floer.preglueEnd q x u v R`: the pre-glued pair of pants of `u` and of the Floer
-  cylinder `v` at the end `q`, with gluing parameter `R`.
+* {forward}`TauCeti.Floer.preglueEnd` of $`q`, $`x`, $`u`, $`v`, $`R`: the pre-glued pair of pants
+  of $`u` and of the Floer cylinder $`v` at the end $`q`, with gluing parameter $`R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction and its error estimate.
 -/
 
@@ -131,8 +142,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace Floer
 
-/-- The positive end chart of an end `q` is a cylindrical end chart, with the signed end
-coordinates of `q` as end coordinates. -/
+/-- The positive end chart of an end {lean}`q` is a cylindrical end chart, with the signed end
+coordinates of {lean}`q` as end coordinates. -/
 theorem isEndChart_positiveEndChart (q : Puncture) :
     IsEndChart (positiveEndChart q) fun z ↦
       (q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm z)).re,
@@ -142,13 +153,14 @@ theorem isEndChart_positiveEndChart (q : Puncture) :
   exists_endCoord_chart := exists_endCoord_positiveEndChart q
   chart_add_one := positiveEndChart_add_one q
 
-/-- **The pre-glued pair of pants** of a map `u` on the pair of pants and a map `v` at the end
-`q`, through the loop `x`, with gluing parameter `R`: the pre-glued map
-`TauCeti.Floer.preglueEndChart` of the positive end chart `φ'_q`. At a point whose signed end
-coordinates `(s, t)` on the end `q` have `s > 0` it is the pre-glued map `preglue x (u ∘ φ'_q) v R`
-at `(s - R, t)`; elsewhere it is `u`. It is `u` where `s ≤ R - 1`
-(`TauCeti.Floer.preglueEnd_of_le`), and `v(s - 2R, t)` where `s ≥ R + 1` when `R ≥ 0`
-(`TauCeti.Floer.preglueEnd_of_add_one_le`). -/
+/-- *The pre-glued pair of pants* of a map {lean}`u` on the pair of pants and a map {lean}`v` at the
+end {lean}`q`, through the loop {lean}`x`, with gluing parameter {lean}`R`: the pre-glued map
+{name}`TauCeti.Floer.preglueEndChart` of the positive end chart $`\varphi'_q`. At a point whose
+signed end coordinates $`(s, t)` on the end {lean}`q` have $`s > 0` it is the pre-glued map
+$`\operatorname{preglue}(x, u \circ \varphi'_q, v, R)` at $`(s - R, t)`; elsewhere it is {lean}`u`.
+It is {lean}`u` where $`s \le R - 1` ({forward}`TauCeti.Floer.preglueEnd_of_le`), and
+$`v(s - 2R, t)` where $`s \ge R + 1` when $`R \ge 0`
+({forward}`TauCeti.Floer.preglueEnd_of_add_one_le`). -/
 noncomputable def preglueEnd (q : Puncture) (x : ℝ → V) (u v : ℝ × ℝ → V) (R : ℝ)
     (z : ℝ × ℝ) : V :=
   preglueEndChart (positiveEndChart q)
@@ -164,7 +176,8 @@ theorem preglueEnd_def (q : Puncture) (x : ℝ → V) (u v : ℝ × ℝ → V) (
       else u z := by
   rw [preglueEnd, preglueEndChart_def]
 
-/-- The pair of pants `0` pre-glued at an end to the cylinder `0` through the orbit `0` is `0`. -/
+/-- The pair of pants $`0` pre-glued at an end to the cylinder $`0` through the orbit $`0` is $`0`.
+-/
 @[simp]
 theorem preglueEnd_zero (q : Puncture) (R : ℝ) :
     preglueEnd q (fun _ ↦ (0 : V)) (fun _ ↦ 0) (fun _ ↦ 0) R = fun _ ↦ 0 := by
@@ -184,14 +197,15 @@ theorem preglueEnd_eq_preglueEndChart (q : Puncture) (x : ℝ → V) (u v : ℝ 
 
 variable {q : Puncture} {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} {z : ℝ × ℝ}
 
-/-- **Away from the neck the pre-glued pair of pants is `u`.** At a point whose signed
-longitudinal coordinate on the end `q` is at most `R - 1`, the pre-glued pair of pants is `u`. -/
+/-- *Away from the neck the pre-glued pair of pants is {lean}`u`.* At a point whose signed
+longitudinal coordinate on the end {lean}`q` is at most $`R - 1`, the pre-glued pair of pants is
+{lean}`u`. -/
 theorem preglueEnd_of_le (h : (positiveEndCoord q z).1 ≤ R - 1) : preglueEnd q x u v R z = u z :=
   preglueEndChart_of_le (isEndChart_positiveEndChart q) (by rwa [fst_positiveEndCoord] at h)
 
-/-- **Beyond the neck the pre-glued pair of pants is the translated cylinder.** For `R ≥ 0`, at a
-point whose signed end coordinates `(s, t)` on the end `q` have `s ≥ R + 1`, the pre-glued pair of
-pants is `v(s - 2R, t)`. -/
+/-- *Beyond the neck the pre-glued pair of pants is the translated cylinder.* For $`R \ge 0`, at a
+point whose signed end coordinates $`(s, t)` on the end {lean}`q` have $`s \ge R + 1`, the pre-glued
+pair of pants is $`v(s - 2R, t)`. -/
 theorem preglueEnd_of_add_one_le (hR : 0 ≤ R)
     (h : R + 1 ≤ q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm z)).re) :
     preglueEnd q x u v R z =
@@ -200,17 +214,17 @@ theorem preglueEnd_of_add_one_le (hR : 0 ≤ R)
   rw [preglueEnd_def, ite_eq_left (by linarith), preglue_of_one_le (by dsimp only; linarith),
     Prod.mk_sub_mk, sub_zero, sub_sub, ← two_mul]
 
-/-- Near a point other than the center of the end `q` whose signed longitudinal coordinate on `q`
-is less than `R - 1`, such as a point of `S` away from the neck, the pre-glued pair of pants agrees
-with `u`. -/
+/-- Near a point other than the center of the end {lean}`q` whose signed longitudinal coordinate on
+{lean}`q` is less than $`R - 1`, such as a point of $`S` away from the neck, the pre-glued pair of
+pants agrees with {lean}`u`. -/
 theorem preglueEnd_eventuallyEq_of_lt (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter)
     (h : (positiveEndCoord q z).1 < R - 1) : preglueEnd q x u v R =ᶠ[𝓝 z] u :=
   ((continuousAt_fst_positiveEndCoord q hz).eventually_lt continuousAt_const h).mono
     fun _ hw ↦ preglueEnd_of_le hw.le
 
-/-- Near a point other than the center of the end `q` whose signed longitudinal coordinate on `q`
-is greater than `R + 1`, the pre-glued pair of pants agrees with the translated cylinder
-`v(s - 2R, t)`, for `R ≥ 0`. -/
+/-- Near a point other than the center of the end {lean}`q` whose signed longitudinal coordinate on
+{lean}`q` is greater than $`R + 1`, the pre-glued pair of pants agrees with the translated cylinder
+$`v(s - 2R, t)`, for $`R \ge 0`. -/
 theorem preglueEnd_eventuallyEq_of_add_one_lt (hR : 0 ≤ R)
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter)
     (h : R + 1 < q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm z)).re) :
@@ -221,8 +235,8 @@ theorem preglueEnd_eventuallyEq_of_add_one_lt (hR : 0 ≤ R)
   simp only [fst_positiveEndCoord] at hc
   exact (continuousAt_const.eventually_lt hc h).mono fun _ hw ↦ preglueEnd_of_add_one_le hR hw.le
 
-/-- At a point other than the center of the end `q`, the pre-glued pair of pants only depends on
-the value of `u` at that point. -/
+/-- At a point other than the center of the end {lean}`q`, the pre-glued pair of pants only depends
+on the value of {lean}`u` at that point. -/
 theorem preglueEnd_apply_eq_of_apply_eq {u' : ℝ × ℝ → V}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter) (h : u z = u' z) :
     preglueEnd q x u v R z = preglueEnd q x u' v R z := by
@@ -234,8 +248,8 @@ theorem preglueEnd_apply_eq_of_apply_eq {u' : ℝ × ℝ → V}
       positiveEndChart_endSign_mul_endCoord hz, h]
   · exact h
 
-/-- Near a point other than the center of the end `q`, the pre-glued pair of pants only depends on
-the germ of `u`. -/
+/-- Near a point other than the center of the end {lean}`q`, the pre-glued pair of pants only
+depends on the germ of {lean}`u`. -/
 theorem preglueEnd_eventuallyEq_of_eventuallyEq {u' : ℝ × ℝ → V}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter) (h : u =ᶠ[𝓝 z] u') :
     preglueEnd q x u v R =ᶠ[𝓝 z] preglueEnd q x u' v R := by
@@ -243,35 +257,36 @@ theorem preglueEnd_eventuallyEq_of_eventuallyEq {u' : ℝ × ℝ → V}
     with w hw hwc
   exact preglueEnd_apply_eq_of_apply_eq hwc hw
 
-/-- **The pre-glued pair of pants on the end.** At the image under the positive end chart of a
-point `(s, t)` with `s > 0`, the pre-glued pair of pants is the pre-glued map at `(s - R, t)`,
-when the loop `x` and the map `v` have period one in `t`. -/
+/-- *The pre-glued pair of pants on the end.* At the image under the positive end chart of a
+point $`(s, t)` with $`s > 0`, the pre-glued pair of pants is the pre-glued map at $`(s - R, t)`,
+when the loop {lean}`x` and the map {lean}`v` have period one in {lean}`t`. -/
 theorem preglueEnd_positiveEndChart (hx : Periodic x 1) (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     {s : ℝ} (hs : 0 < s) (t : ℝ) :
     preglueEnd q x u v R (positiveEndChart q (s, t)) =
       preglue x (u ∘ positiveEndChart q) v R (s - R, t) :=
   preglueEndChart_chart (isEndChart_positiveEndChart q) hx hv hs t
 
-/-- **The pre-glued pair of pants in the end chart.** If the loop `x` and the map `v` have period
-one in `t` and `R ≥ 1`, the pre-glued pair of pants read in the positive end chart of `q` is the
-pre-glued map of `u ∘ φ'_q` and `v`, translated by `R`. -/
+/-- *The pre-glued pair of pants in the end chart.* If the loop {lean}`x` and the map {lean}`v` have
+period one in $`t` and $`R \ge 1`, the pre-glued pair of pants read in the positive end chart of
+{lean}`q` is the pre-glued map of $`u \circ \varphi'_q` and {lean}`v`, translated by {lean}`R`. -/
 theorem preglueEnd_comp_positiveEndChart (hx : Periodic x 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R) :
     preglueEnd q x u v R ∘ positiveEndChart q =
       fun y ↦ preglue x (u ∘ positiveEndChart q) v R (y - (R, 0)) :=
   preglueEndChart_comp_chart (isEndChart_positiveEndChart q) hx hv hR
 
-/-- **Far out on the end the pre-glued pair of pants is the cylinder.** If the loop `x` and the
-map `v` have period one in `t` and `R ≥ 0`, then at the image under the positive end chart of a
-point `(s, t)` with `s ≥ R + 1` the pre-glued pair of pants is `v(s - 2R, t)`. -/
+/-- *Far out on the end the pre-glued pair of pants is the cylinder.* If the loop {lean}`x` and the
+map {lean}`v` have period one in {lean}`t` and $`R \ge 0`, then at the image under the positive end
+chart of a point $`(s, t)` with $`s \ge R + 1` the pre-glued pair of pants is $`v(s - 2R, t)`. -/
 theorem preglueEnd_positiveEndChart_of_add_one_le (hx : Periodic x 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 0 ≤ R) {s : ℝ} (hs : R + 1 ≤ s) (t : ℝ) :
     preglueEnd q x u v R (positiveEndChart q (s, t)) = v (s - 2 * R, t) :=
   preglueEndChart_chart_of_add_one_le (isEndChart_positiveEndChart q) hx hv hR hs t
 
-/-- **The pre-glued pair of pants is smooth at a point of the end chart.** If the loop `x` is `Cⁿ`,
-`x` and the map `v` have period one in `t`, and `R ≥ 1`, then the pre-glued pair of pants is `Cⁿ`
-at `φ'_q(y)` whenever `u` is `Cⁿ` there and `v` is `Cⁿ` at `y - (2R, 0)`. -/
+/-- *The pre-glued pair of pants is smooth at a point of the end chart.* If the loop {lean}`x` is
+$`C^n`, {lean}`x` and the map {lean}`v` have period one in $`t`, and $`R \ge 1`, then the pre-glued
+pair of pants is $`C^n` at $`\varphi'_q(y)` whenever {lean}`u` is $`C^n` there and {lean}`v` is
+$`C^n` at $`y - (2R, 0)`. -/
 theorem contDiffAt_preglueEnd_positiveEndChart {n : ℕ∞} (hx : ContDiff ℝ n x)
     (hxper : Periodic x 1) (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R)
     {y : ℝ × ℝ} (hu : ContDiffAt ℝ n u (positiveEndChart q y))
@@ -281,8 +296,9 @@ theorem contDiffAt_preglueEnd_positiveEndChart {n : ℕ∞} (hx : ContDiff ℝ n
     (contDiff_positiveEndChart q _).contDiffAt (det_fderiv_positiveEndChart_pos q y).ne' hx hxper
     (hu.comp y (contDiff_positiveEndChart q _).contDiffAt) hv hvper hR
 
-/-- **The pre-glued pair of pants is smooth.** If `u` is `Cⁿ` on `S`, the loop `x` and the map `v`
-are `Cⁿ` and of period one in `t`, and `R ≥ 1`, the pre-glued pair of pants is `Cⁿ` on `S`. -/
+/-- *The pre-glued pair of pants is smooth.* If {lean}`u` is $`C^n` on $`S`, the loop {lean}`x` and
+the map {lean}`v` are $`C^n` and of period one in $`t`, and $`R \ge 1`, the pre-glued pair of pants
+is $`C^n` on $`S`. -/
 theorem contDiffOn_preglueEnd {n : ℕ∞} (hx : ContDiff ℝ n x) (hxper : Periodic x 1)
     (hu : ContDiffOn ℝ n u thricePuncturedSphereReal) (hv : ContDiff ℝ n v)
     (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R) :
@@ -297,9 +313,10 @@ theorem contDiffOn_preglueEnd {n : ℕ∞} (hx : ContDiff ℝ n x) (hxper : Peri
     (hu.contDiffAt (isOpen_thricePuncturedSphereReal.mem_nhds hz)) hv.contDiffAt
     ).contDiffWithinAt
 
-/-- **The pre-glued pair of pants is smooth on the end chart.** If `u` is `Cⁿ` on `S`, the loop `x`
-and the map `v` are `Cⁿ` and of period one in `t`, and `R ≥ 1`, the pre-glued pair of pants read in
-the positive end chart of `q` is `Cⁿ` on the half-plane `s > 0`. -/
+/-- *The pre-glued pair of pants is smooth on the end chart.* If {lean}`u` is $`C^n` on $`S`, the
+loop {lean}`x` and the map {lean}`v` are $`C^n` and of period one in $`t`, and $`R \ge 1`, the
+pre-glued pair of pants read in the positive end chart of {lean}`q` is $`C^n` on the half-plane
+$`s > 0`. -/
 theorem contDiffOn_preglueEnd_comp_positiveEndChart {n : ℕ∞} (hx : ContDiff ℝ n x)
     (hxper : Periodic x 1) (hu : ContDiffOn ℝ n u thricePuncturedSphereReal) (hv : ContDiff ℝ n v)
     (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 1 ≤ R) :
@@ -308,17 +325,18 @@ theorem contDiffOn_preglueEnd_comp_positiveEndChart {n : ℕ∞} (hx : ContDiff 
     (contDiffAt_positiveEndChart_of_contDiffOn hu hζ) hv.contDiffAt).comp ζ
     (contDiff_positiveEndChart q _).contDiffAt).contDiffWithinAt
 
-/-- **On the other ends the pre-glued pair of pants is `u`.** For `R > 1`, near a point of `S`
-with positive signed longitudinal coordinate on an end `p` other than the glued end `q`, the
-pre-glued pair of pants agrees with `u`. -/
+/-- *On the other ends the pre-glued pair of pants is {lean}`u`.* For $`R > 1`, near a point of $`S`
+with positive signed longitudinal coordinate on an end {lean}`p` other than the glued end {lean}`q`,
+the pre-glued pair of pants agrees with {lean}`u`. -/
 theorem preglueEnd_eventuallyEq_of_ne {p : Puncture} (hpq : p ≠ q)
     (hz : z ∈ thricePuncturedSphereReal) (hp : 0 < (positiveEndCoord p z).1) (hR : 1 < R) :
     preglueEnd q x u v R =ᶠ[𝓝 z] u :=
   preglueEnd_eventuallyEq_of_lt (ne_endCenter hz q)
     ((fst_positiveEndCoord_nonpos_of_ne hpq hp).trans_lt (by linarith))
 
-/-- For `R > 1`, the pre-glued pair of pants read in the positive end chart of an end `p` other
-than the glued end `q` agrees with `u ∘ φ'_p` near every point `ζ` with `ζ.1 > 0`. -/
+/-- For $`R > 1`, the pre-glued pair of pants read in the positive end chart of an end {lean}`p`
+other than the glued end {lean}`q` agrees with $`u \circ \varphi'_p` near every point {lean}`ζ` with
+{lean}`ζ.1 > 0`. -/
 theorem preglueEnd_comp_positiveEndChart_eventuallyEq_of_ne {p : Puncture} (hpq : p ≠ q)
     {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) (hR : 1 < R) :
     preglueEnd q x u v R ∘ positiveEndChart p =ᶠ[𝓝 ζ] u ∘ positiveEndChart p :=
@@ -326,19 +344,20 @@ theorem preglueEnd_comp_positiveEndChart_eventuallyEq_of_ne {p : Puncture} (hpq 
     (by rwa [fst_positiveEndCoord_positiveEndChart]) hR).comp_tendsto
     ((contDiff_positiveEndChart p 0).continuous.tendsto ζ)
 
-/-- **Far out on the glued end the pre-glued pair of pants is the translated cylinder.** If the
-loop `x` and the map `v` have period one in `t` and `R ≥ 0`, the pre-glued pair of pants read in
-the positive end chart of `q` agrees with `y ↦ v(y - (2R, 0))` near every point `ζ` with
-`ζ.1 > R + 1`. -/
+/-- *Far out on the glued end the pre-glued pair of pants is the translated cylinder.* If the loop
+{lean}`x` and the map {lean}`v` have period one in $`t` and $`R \ge 0`, the pre-glued pair of pants
+read in the positive end chart of {lean}`q` agrees with $`y \mapsto v(y - (2R, 0))` near every point
+{lean}`ζ` with {lean}`ζ.1 > R + 1`. -/
 theorem preglueEnd_comp_positiveEndChart_eventuallyEq (hx : Periodic x 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hR : 0 ≤ R) {ζ : ℝ × ℝ} (hζ : R + 1 < ζ.1) :
     preglueEnd q x u v R ∘ positiveEndChart q =ᶠ[𝓝 ζ] fun y ↦ v (y - (2 * R, 0)) :=
   preglueEndChart_comp_chart_eventuallyEq (isEndChart_positiveEndChart q) hx hv hR hζ
 
-/-- **The loops of the pre-glued pair of pants on the glued end.** If the loops of `v` converge
-uniformly to `y` as `s → ∞`, with `v` and the loop `x` of period one in `t`, then for `R ≥ 0` the
-loops of the pre-glued pair of pants `w_R = preglueEnd q x u v R` in the positive end chart of `q`
-converge uniformly to `y`: beyond the height `R + 1` they are the loops of `v` at `s - 2R`. -/
+/-- *The loops of the pre-glued pair of pants on the glued end.* If the loops of {lean}`v` converge
+uniformly to {lean}`y` as $`s \to \infty`, with {lean}`v` and the loop {lean}`x` of period one in
+$`t`, then for $`R \ge 0` the loops of the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` in the positive end chart of {lean}`q` converge
+uniformly to {lean}`y`: beyond the height $`R + 1` they are the loops of {lean}`v` at $`s - 2R`. -/
 theorem tendstoUniformlyOn_preglueEnd_positiveEndChart_self {q : Puncture} {x : ℝ → V}
     (hxp : Periodic x 1) {y : ℝ → V} {u v : ℝ × ℝ → V}
     (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
@@ -349,11 +368,12 @@ theorem tendstoUniformlyOn_preglueEnd_positiveEndChart_self {q : Puncture} {x : 
   filter_upwards [eventually_ge_atTop (R + 1)] with s hs t _
   exact (preglueEnd_positiveEndChart_of_add_one_le hxp hvp hR hs t).symm
 
-/-- **The end loops of the pre-glued pair of pants.** Let the loops of `v` converge uniformly to
-`y` as `s → ∞`, with `v` and the loop `x_q` of period one in `t`, and, if `p ≠ q`, let the loops of
-`u` in the positive end chart of the end `p` converge uniformly to a loop `x_p`. Then for `R > 1`
-the loops of the pre-glued pair of pants `w_R = preglueEnd q x_q u v R` in the positive end chart
-of `p` converge uniformly to `x_p` if `p ≠ q` and to `y` if `p = q`. -/
+/-- *The end loops of the pre-glued pair of pants.* Let the loops of {lean}`v` converge uniformly to
+{lean}`y` as $`s \to \infty`, with {lean}`v` and the loop $`x_q` of period one in $`t`, and, if
+$`p \ne q`, let the loops of {lean}`u` in the positive end chart of the end {lean}`p` converge
+uniformly to a loop $`x_p`. Then for $`R > 1` the loops of the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x_q, u, v, R)` in the positive end chart of {lean}`p` converge
+uniformly to $`x_p` if $`p \ne q` and to {lean}`y` if $`p = q`. -/
 theorem tendstoUniformlyOn_preglueEnd_positiveEndChart {q : Puncture} {x : Puncture → ℝ → V}
     (hxp : Periodic (x q) 1) {y : ℝ → V} {u v : ℝ × ℝ → V}
     (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {p : Puncture}
@@ -372,11 +392,12 @@ theorem tendstoUniformlyOn_preglueEnd_positiveEndChart {q : Puncture} {x : Punct
     exact ((preglueEnd_comp_positiveEndChart_eventuallyEq_of_ne (x := x q) (v := v) hpq
       (ζ := (s, t)) hs hR).eq_of_nhds).symm
 
-/-- **The slice defects of the pre-glued pair of pants on the glued end.** For a family `X` of
-vector fields, if the slice defects of `v` for `X` tend uniformly to zero as `s → ∞`, with `v` and
-the loop `x` of period one in `t`, then for `R ≥ 0` so do the slice defects of `w_R ∘ φ'_q` for
-`X`, where `w_R = preglueEnd q x u v R`: beyond the height `R + 1` they are those of `v` at
-`s - 2R`. -/
+/-- *The slice defects of the pre-glued pair of pants on the glued end.* For a family {lean}`X` of
+vector fields, if the slice defects of {lean}`v` for {lean}`X` tend uniformly to zero as
+$`s \to \infty`, with {lean}`v` and the loop {lean}`x` of period one in $`t`, then for $`R \ge 0` so
+do the slice defects of $`w_R \circ \varphi'_q` for {lean}`X`, where
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`: beyond the height $`R + 1` they are those of
+{lean}`v` at $`s - 2R`. -/
 theorem tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self {q : Puncture}
     {x : ℝ → V} (hxp : Periodic x 1) {u v : ℝ × ℝ → V} (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     (X : ℝ → V → V)
@@ -390,11 +411,12 @@ theorem tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self {q : Pun
     (ζ := (s, t)) hs
   simp only [heq.sliceDefect_eq, sliceDefect_comp_sub_fst, Prod.mk_sub_mk, sub_zero]
 
-/-- **The slice defects of the pre-glued pair of pants.** For families `X_p` of vector fields on
-the ends, let the slice defects of `v` for `X_q` tend uniformly to zero as `s → ∞`, with `v` and
-the loop `x` of period one in `t`, and, if `p ≠ q`, let those of `u ∘ φ'_p` for `X_p` tend
-uniformly to zero. Then for `R > 1` the slice defects of `w_R ∘ φ'_p` for `X_p`, where
-`w_R = preglueEnd q x u v R`, tend uniformly to zero. -/
+/-- *The slice defects of the pre-glued pair of pants.* For families $`X_p` of vector fields on the
+ends, let the slice defects of {lean}`v` for $`X_q` tend uniformly to zero as $`s \to \infty`, with
+{lean}`v` and the loop {lean}`x` of period one in $`t`, and, if $`p \ne q`, let those of
+$`u \circ \varphi'_p` for $`X_p` tend uniformly to zero. Then for $`R > 1` the slice defects of
+$`w_R \circ \varphi'_p` for $`X_p`, where $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, tend
+uniformly to zero. -/
 theorem tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart {q : Puncture} {x : ℝ → V}
     (hxp : Periodic x 1) {u v : ℝ × ℝ → V} (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     (X : Puncture → ℝ → V → V) {p : Puncture}
@@ -416,10 +438,11 @@ theorem tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart {q : Puncture
 
 variable {T₀ : ℝ}
 
-/-- **Pre-gluing through a common stationary piece, below the neck.** Suppose that `u ∘ φ'_q`
-is the loop `x` beyond the height `T₀` of the end `q`, and that `v` is `x` for `s ≤ 0`. For
-`R ≥ T₀ + 1`, the pre-glued pair of pants `preglueEnd q x u v R` is `u` at every point whose
-signed longitudinal coordinate on `q` is at most `2R`: on the neck both pieces are `x`. -/
+/-- *Pre-gluing through a common stationary piece, below the neck.* Suppose that
+$`u \circ \varphi'_q` is the loop {lean}`x` beyond the height {lean}`T₀` of the end {lean}`q`, and
+that {lean}`v` is {lean}`x` for $`s \le 0`. For $`R \ge T_0 + 1`, the pre-glued pair of pants
+{lean}`preglueEnd q x u v R` is {lean}`u` at every point whose signed longitudinal coordinate on
+{lean}`q` is at most $`2R`: on the neck both pieces are {lean}`x`. -/
 theorem preglueEnd_eq_of_fst_positiveEndCoord_le (hT₀ : 0 ≤ T₀)
     (hux : ∀ ζ : ℝ × ℝ, T₀ ≤ ζ.1 → u (positiveEndChart q ζ) = x ζ.2)
     (hvx : ∀ ζ : ℝ × ℝ, ζ.1 ≤ 0 → v ζ = x ζ.2) (hR : T₀ + 1 ≤ R) {z : ℝ × ℝ}
@@ -428,10 +451,11 @@ theorem preglueEnd_eq_of_fst_positiveEndCoord_le (hT₀ : 0 ≤ T₀)
   preglueEndChart_of_le_two_mul (isEndChart_positiveEndChart q) hT₀ hux hvx hR
     (by rwa [fst_positiveEndCoord] at h)
 
-/-- **Pre-gluing through a common stationary piece, beyond the height `T₀`.** Suppose `T₀ > 0`,
-that `u ∘ φ'_q` is the loop `x` beyond the height `T₀` of the end `q`, and that `v` has period one
-in `t` and is `x` for `s ≤ 0`. For `R ≥ T₀ + 1`, the pre-glued pair of pants read in the positive
-end chart of `q` is the translate `v(s - 2R, t)` at every point `(s, t)` with `s ≥ T₀`. -/
+/-- *Pre-gluing through a common stationary piece, beyond the height {lean}`T₀`.* Suppose
+$`T_0 > 0`, that $`u \circ \varphi'_q` is the loop {lean}`x` beyond the height {lean}`T₀` of the end
+{lean}`q`, and that {lean}`v` has period one in $`t` and is {lean}`x` for $`s \le 0`. For
+$`R \ge T_0 + 1`, the pre-glued pair of pants read in the positive end chart of {lean}`q` is the
+translate $`v(s - 2R, t)` at every point $`(s, t)` with $`s \ge T_0`. -/
 theorem preglueEnd_positiveEndChart_of_le (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
     (hT₀ : 0 < T₀) (hux : ∀ ζ : ℝ × ℝ, T₀ ≤ ζ.1 → u (positiveEndChart q ζ) = x ζ.2)
     (hvx : ∀ ζ : ℝ × ℝ, ζ.1 ≤ 0 → v ζ = x ζ.2) (hR : T₀ + 1 ≤ R) {ζ : ℝ × ℝ} (hζ : T₀ ≤ ζ.1) :
@@ -446,15 +470,17 @@ open Floer
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The pre-gluing error at an end of a pair of pants, on the heights where `v` solves the
-Floer equation.** Let `H` be a `C²` Hamiltonian and `J_t(y)` a continuous family of endomorphisms,
-the cylindrical data of the end `q` in its positive end chart `φ'_q`, and let `x` be an orbit of
-`X_{H_t}` of period one. Suppose that `U = u ∘ φ'_q` converges to `x` in `C¹` at the exponential
-rate `κ > 0` as `s → ∞` and solves the Floer equation of the datum `H_t dt` beyond the height `T`,
-and that `v`, of period one in `t`, converges to `x` in `C¹` at the rate `κ` as `s → -∞` and solves
-the Floer equation on `S × [0, 1]`. Then for every large gluing parameter `R`, the Floer operator
-of the pre-glued pair of pants, read in the positive end chart, is at most `C' e^{-κ R}` at every
-point `(s, t)` of `(T, ∞) × [0, 1]` with `s - 2R ∈ S`. -/
+/-- *The pre-gluing error at an end of a pair of pants, on the heights where {lean}`v` solves the
+Floer equation.* Let {lean}`H` be a $`C^2` Hamiltonian and $`J_t(y)` a continuous family of
+endomorphisms, the cylindrical data of the end {lean}`q` in its positive end chart $`\varphi'_q`,
+and let {lean}`x` be an orbit of $`X_{H_t}` of period one. Suppose that $`U = u \circ \varphi'_q`
+converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty` and solves
+the Floer equation of the datum $`H_t dt` beyond the height {lean}`T`, and that {lean}`v`, of period
+one in $`t`, converges to {lean}`x` in $`C^1` at the rate {lean}`κ` as $`s \to -\infty` and solves
+the Floer equation on $`S \times [0, 1]`. Then for every large gluing parameter $`R`, the Floer
+operator of the pre-glued pair of pants, read in the positive end chart, is at most
+$`C' e^{-\kappa R}` at every point $`(s, t)` of $`(T, \infty) \times [0, 1]` with $`s - 2R \in S`.
+-/
 theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_eqOn (ω : SymplecticForm V)
     (q : Puncture) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V}
     {C κ T : ℝ} (hH : ContDiff ℝ 2 (uncurry H)) (hJ : Continuous (uncurry J))
@@ -485,14 +511,16 @@ theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_eqOn (ω : Sy
   ω.exists_eventually_norm_floerOperator_preglueEndChart_comp_le_of_eqOn
     (isEndChart_positiveEndChart q) hH hJ hx hxper hκ hud hu hdu huF hvd hv hdv hvper hvF
 
-/-- **The pre-gluing error at an end of a pair of pants is exponentially small.** Let `H` be a
-`C²` Hamiltonian and `J_t(y)` a continuous family of endomorphisms, the cylindrical data of the
-end `q` in its positive end chart `φ'_q`, and let `x` be an orbit of `X_{H_t}` of period one.
-Suppose that `U = u ∘ φ'_q` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`
-and solves the Floer equation of the datum `H_t dt` beyond the height `T`, and that `v`, of period
-one in `t`, converges to `x` in `C¹` at the rate `κ` as `s → -∞` and solves the Floer equation on
-`ℝ × [0, 1]`. Then for every large gluing parameter `R`, the Floer operator of the pre-glued pair
-of pants, read in the positive end chart, is at most `C' e^{-κ R}` on `(T, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error at an end of a pair of pants is exponentially small.* Let {lean}`H` be a
+$`C^2` Hamiltonian and $`J_t(y)` a continuous family of endomorphisms, the cylindrical data of the
+end {lean}`q` in its positive end chart $`\varphi'_q`, and let {lean}`x` be an orbit of $`X_{H_t}`
+of period one. Suppose that $`U = u \circ \varphi'_q` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty` and solves the Floer equation of the datum
+$`H_t dt` beyond the height {lean}`T`, and that {lean}`v`, of period one in $`t`, converges to
+{lean}`x` in $`C^1` at the rate {lean}`κ` as $`s \to -\infty` and solves the Floer equation on
+$`\mathbb{R} \times [0, 1]`. Then for every large gluing parameter $`R`, the Floer operator of the
+pre-glued pair of pants, read in the positive end chart, is at most $`C' e^{-\kappa R}` on
+$`(T, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le (ω : SymplecticForm V)
     (q : Puncture) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V}
     {C κ T : ℝ} (hH : ContDiff ℝ 2 (uncurry H)) (hJ : Continuous (uncurry J))
@@ -522,12 +550,13 @@ theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le (ω : Symplectic
   ω.exists_eventually_norm_floerOperator_preglueEndChart_comp_le
     (isEndChart_positiveEndChart q) hH hJ hx hxper hκ hud hu hdu huF hvd hv hdv hvper hvF
 
-/-- **The pre-gluing error on the neck at an end of a pair of pants is exponentially small.** Under
-the hypotheses of `TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le`,
-suppose that `v` solves the Floer equation only below the height `T'`, as the end of a pair of
-pants does. Then for every large gluing parameter `R`, the Floer operator of the pre-glued pair of
-pants, read in the positive end chart, is at most `C' e^{-κ R}` on the neck
-`(T, 2R + T') × [0, 1]`. -/
+/-- *The pre-gluing error on the neck at an end of a pair of pants is exponentially small.* Under
+the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le`, suppose that
+{lean}`v` solves the Floer equation only below the height {lean}`T'`, as the end of a pair of pants
+does. Then for every large gluing parameter $`R`, the Floer operator of the pre-glued pair of pants,
+read in the positive end chart, is at most $`C' e^{-\kappa R}` on the neck
+$`(T, 2R + T') \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_Iio (ω : SymplecticForm V)
     (q : Puncture) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V}
     {C κ T T' : ℝ} (hH : ContDiff ℝ 2 (uncurry H)) (hJ : Continuous (uncurry J))
@@ -560,16 +589,17 @@ theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_Iio (ω : Sym
   rw [mem_Iio]
   linarith [hz.1.2]
 
-/-- **The pre-gluing error of a Floer pair of pants.** Let `K` be a perturbation equal to
-`H_q(t) dt` beyond `T₀ > 0` on each end `q`, for one-periodic `C²` Hamiltonians `H_q`, and let `u`
-be differentiable on `S` and solve the Floer equation `(du - X_K)^{0,1} = 0` there for an almost
-complex structure `J(z, y)` depending on the point `z` of `S` and the target point `y`, which is
-`J_q(t, y)` on the part `s ≥ T₀` of the positive end chart of `q`, with `J_q` continuous. Let `x` be
-a one-periodic orbit of the end Hamiltonian `H'_q` of the positive end
-(`TauCeti.Floer.positiveEndHamiltonian`), and `v` a Floer cylinder for `J_q`, `H'_q`, of period
-one in `t`. If `u ∘ φ'_q` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`,
-and `v` as `s → -∞`, then for every large `R` the Floer operator of the pre-glued pair of pants,
-read in the positive end chart, is at most `C' e^{-κR}` on `(T₀, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error of a Floer pair of pants.* Let {lean}`K` be a perturbation equal to
+$`H_q(t) dt` beyond $`T_0 > 0` on each end {lean}`q`, for one-periodic $`C^2` Hamiltonians $`H_q`,
+and let {lean}`u` be differentiable on $`S` and solve the Floer equation $`(du - X_K)^{0,1} = 0`
+there for an almost complex structure $`J(z, y)` depending on the point $`z` of $`S` and the target
+point $`y`, which is $`J_q(t, y)` on the part $`s \ge T_0` of the positive end chart of {lean}`q`,
+with $`J_q` continuous. Let {lean}`x` be a one-periodic orbit of the end Hamiltonian $`H'_q` of the
+positive end ({name}`TauCeti.Floer.positiveEndHamiltonian`), and {lean}`v` a Floer cylinder for
+$`J_q`, $`H'_q`, of period one in $`t`. If $`u \circ \varphi'_q` converges to {lean}`x` in $`C^1` at
+the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, then for
+every large $`R` the Floer operator of the pre-glued pair of pants, read in the positive end chart,
+is at most $`C' e^{-\kappa R}` on $`(T_0, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_floer
     (ω : SymplecticForm V) {q : Puncture} {x : ℝ → V} {u v : ℝ × ℝ → V}
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ}
@@ -624,14 +654,16 @@ theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_floer
   exact floerOperator_comp_positiveEndChart_eq_zero (ω := ω) hKH hH hHd hζ.1.le (hJq ζ hζ.1.le)
     ((hu _ hS).differentiableAt (isOpen_thricePuncturedSphereReal.mem_nhds hS)) (hfloer _ hS)
 
-/-- **The pre-glued pair of pants solves the Floer equation far out on the glued end.** Let
-`(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}` which beyond the height `R₁` of the end `q` are
-the structures `J_q(t)`, read in the positive end chart, and the pair-of-pants perturbation of
-period-one Hamiltonians `H` differentiable in the target point. Let `u` be `C¹` on `S`, and let `v`
-be a `C¹` Floer cylinder for `J_q(t)` and `H'_q(t) dt`, of period one in `t`, like the `C¹` loop
-`x`. Then for `R > 1` the pre-glued pair of pants `w_R = preglueEnd q x u v R` solves the Floer
-equation at every point of `S` whose signed longitudinal coordinate on `q` is at least
-`max R₁ (R + 2)`, where it is the translate `v(s - 2R, t)`. No equation is assumed for `u`. -/
+/-- *The pre-glued pair of pants solves the Floer equation far out on the glued end.* Let
+$`(J, K_s, K_t)` be Floer data on $`S = \mathbb{C} \setminus \{0, 1\}` which beyond the height
+{lean}`R₁` of the end {lean}`q` are the structures $`J_q(t)`, read in the positive end chart, and
+the pair-of-pants perturbation of period-one Hamiltonians {lean}`H` differentiable in the target
+point. Let {lean}`u` be $`C^1` on $`S`, and let {lean}`v` be a $`C^1` Floer cylinder for $`J_q(t)`
+and $`H'_q(t) dt`, of period one in $`t`, like the $`C^1` loop {lean}`x`. Then for $`R > 1` the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` solves the Floer equation
+at every point of $`S` whose signed longitudinal coordinate on {lean}`q` is at least
+{lean}`max R₁ (R + 2)`, where it is the translate $`v(s - 2R, t)`. No equation is assumed for
+{lean}`u`. -/
 theorem isComplexLinearMap_perturbedFDeriv_preglueEnd_self (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHd : ∀ q t, Differentiable ℝ (H q t)) {q : Puncture}
@@ -680,15 +712,17 @@ theorem isComplexLinearMap_perturbedFDeriv_preglueEnd_self (ω : SymplecticForm 
     pairOfPantsPerturbation H (Complex.equivRealProdCLM.symm z) x 1) (Kt' := fun z x ↦
     pairOfPantsPerturbation H (Complex.equivRealProdCLM.symm z) x Complex.I) _ hKs hKt]
 
-/-- **The pre-glued pair of pants solves the Floer equation far out on every end.** Let
-`(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}` which beyond the height `R₁` of the end `q` are
-the structures `J_q(t)`, read in the positive end chart, and the pair-of-pants perturbation of
-period-one Hamiltonians `H` differentiable in the target point. Let `u` be `C¹` on `S` and solve
-the Floer equation beyond the height `R₁` on the ends other than `q`, and let `v` be a `C¹` Floer
-cylinder for `J_q(t)` and `H'_q(t) dt`, of period one in `t`, like the `C¹` loop `x`. Then for
-`R > 1` the pre-glued pair of pants `w_R = preglueEnd q x u v R` solves the Floer equation at every
-point of `S` whose signed longitudinal coordinate on some end is at least `max R₁ (R + 2)`: on the
-ends `p ≠ q` it is `u` there, and on the end `q` the translate `v(s - 2R, t)`. -/
+/-- *The pre-glued pair of pants solves the Floer equation far out on every end.* Let
+$`(J, K_s, K_t)` be Floer data on $`S = \mathbb{C} \setminus \{0, 1\}` which beyond the height
+{lean}`R₁` of the end {lean}`q` are the structures $`J_q(t)`, read in the positive end chart, and
+the pair-of-pants perturbation of period-one Hamiltonians {lean}`H` differentiable in the target
+point. Let {lean}`u` be $`C^1` on $`S` and solve the Floer equation beyond the height {lean}`R₁` on
+the ends other than {lean}`q`, and let {lean}`v` be a $`C^1` Floer cylinder for $`J_q(t)` and
+$`H'_q(t) dt`, of period one in $`t`, like the $`C^1` loop {lean}`x`. Then for $`R > 1` the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` solves the Floer equation
+at every point of $`S` whose signed longitudinal coordinate on some end is at least
+{lean}`max R₁ (R + 2)`: on the ends $`p \ne q` it is {lean}`u` there, and on the end {lean}`q` the
+translate $`v(s - 2R, t)`. -/
 theorem isComplexLinearMap_perturbedFDeriv_preglueEnd (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHd : ∀ q t, Differentiable ℝ (H q t)) {q : Puncture}

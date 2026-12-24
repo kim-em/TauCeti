@@ -9,58 +9,67 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Basic
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.AssociativityPath
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of spheres with moving input ends
 
-The associativity of the pair-of-pants product compares the two broken products through a family
-of four-punctured spheres: the inputs sit at moving punctures `c i` of `ℂ`, with scales `a i`, and
-the output at `∞`. Its Hamiltonian datum is
-`K = TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, and along the associativity path the
-configuration is `(c, a) = (associativityCenter f τ, associativityScale f τ)` for a parameter
-`τ ∈ ℝ` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.AssociativityPath`). This file
+The associativity of the pair-of-pants product compares the two broken products through a family of
+four-punctured spheres: the inputs sit at moving punctures $`c(i)` of $`\mathbb{C}`, with scales
+$`a(i)`, and the output at $`\infty`. Its Hamiltonian datum is
+$`K = \operatorname{puncturedSpherePerturbation}(c, a, H, Hout)`, and along the associativity path
+the configuration is
+$`(c, a) = (\operatorname{associativityCenter}(f, \tau), \operatorname{associativityScale}(f, \tau))`
+for a parameter $`\tau \in \mathbb{R}`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.AssociativityPath`). This file
 proves the interior part of Gromov–Floer compactness for such families over a compact window of
-parameters, for a symplectic vector space target `(V, ω)`, in the plane chart `ℝ × ℝ ≅ ℂ`.
+parameters, for a symplectic vector space target $`(V, \omega)`, in the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`.
 
-The input is the energy bound on the truncations `Σ_R` of the sphere
-(`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`):
-for `|H i| ≤ B i` and `|Hout| ≤ Bout`, the Floer energy over `Σ_R` differs from its topological
-part, the symplectic area over `Σ_R` plus `β(R - 1)` times the Hamiltonian terms of the boundary
-circles, by at most `∑ i, B i + Bout`, whatever the configuration. For a solution of the Floer
-equation on `Σ_R` with tame almost complex structures the energy density is nonnegative, so the
-energy over any part of `Σ_R` is at most the topological part plus `∑ i, B i + Bout`
-(`SymplecticForm.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`). The datum is
-smooth jointly in the configuration and in the domain and target points away from the centers
-(`TauCeti.Floer.contDiffAt_puncturedSpherePerturbation_comp`), so for a smooth family of
-configurations compactness over a compact parameter window
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-applies on every compact window `D` lying in `Σ_R` for all parameters of the window.
+The input is the energy bound on the truncations $`\Sigma_R` of the sphere
+({name (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`):
+for $`|H i| \le B i` and $`|Hout| \le Bout`, the Floer energy over $`\Sigma_R` differs from its
+topological part, the symplectic area over $`\Sigma_R` plus $`\beta(R - 1)` times the Hamiltonian
+terms of the boundary circles, by at most $`\sum_i B(i) + Bout`, whatever the configuration. For a
+solution of the Floer equation on $`\Sigma_R` with tame almost complex structures the energy density
+is nonnegative, so the energy over any part of $`\Sigma_R` is at most the topological part plus
+$`\sum_i B(i) + Bout`
+({name (full := TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le)}`SymplecticForm.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`).
+The datum is smooth jointly in the configuration and in the domain and target points away from the
+centers ({name}`TauCeti.Floer.contDiffAt_puncturedSpherePerturbation_comp`), so for a smooth family
+of configurations compactness over a compact parameter window
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on every compact window $`D` lying in $`\Sigma_R` for all parameters of the window.
 
-The almost complex structures `J_p(z, x)` are any family, jointly `C²` near the window and tamed
-by `ω` on `Σ_R`; the moving centers are not points of the domain, so no condition is imposed
-there.
+The almost complex structures $`J_p(z, x)` are any family, jointly $`C^2` near the window and tamed
+by $`\omega` on $`\Sigma_R`; the moving centers are not points of the domain, so no condition is
+imposed there.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_puncturedSphere`: for a
-  `C³` family of configurations `p ↦ (c p, a p)` over a real inner product space of parameters, a
-  sequence of solutions with parameters in a compact window and topological energy on `Σ_R` at
-  most `A` has a subsequence whose parameters converge and which converges locally uniformly off a
-  finite set `Z` of bubbling points, with `#Z * δ ≤ A + ∑ i, B i + Bout`.
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_associativity`: the case
-  of the associativity path, for `0 < f` and `3 f ≤ 1`, with the parameter `τ ∈ ℝ`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_puncturedSphere)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_puncturedSphere`:
+  for a $`C^3` family of configurations $`p \mapsto (c p, a p)` over a real inner product space of
+  parameters, a sequence of solutions with parameters in a compact window and topological energy on
+  $`\Sigma_R` at most $`A` has a subsequence whose parameters converge and which converges locally
+  uniformly off a finite set $`Z` of bubbling points, with
+  $`\#Z \cdot \delta \le A + \sum_i B(i) + Bout`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_associativity)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_associativity`:
+  the case of the associativity path, for $`0 < f` and $`3 f \le 1`, with the parameter
+  $`\tau \in \mathbb{R}`.
 
-The regularity of the limit, the bubbles at the points of `Z`, the breaking of Floer cylinders
+The regularity of the limit, the bubbles at the points of $`Z`, the breaking of Floer cylinders
 along the ends, and the collision of two inputs at the ends of the family are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through families of
   four-punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -77,26 +86,30 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Hout : ℝ → V → ℝ}
 
-/-- **Solutions on spheres with moving input ends converge off finitely many bubbling points.**
-Let `p ↦ (c p, a p)` be a `C³` family of configurations of input ends, over a real inner product
-space `P` of parameters, and let `J_p(z, x)` be almost complex structures, jointly `C²` on an open
-set `W ⊆ P × ((ℝ × ℝ) × V)` containing `C × D × K`, where `C ⊆ P`, `D ⊆ ℝ × ℝ` and `K ⊆ V` are
-compact, and tamed by `ω` at the points of the truncation `Σ_R` of `(c p, a p)` for `p ∈ C`. Let
-the input ends carry period-one `C³` Hamiltonians `H i` with `|H i| ≤ B i`, and the output end a
-period-one `C³` Hamiltonian `Hout` with `|Hout| ≤ Bout`.
-Suppose that for every `p ∈ C` the scales `a p i` are nonzero, the discs `‖w - c p i‖ < ‖a p i‖ / 2`
-are pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, and the window `D` lies in the
-truncation `Σ_R` of the configuration `(c p, a p)`, for some `R ≥ 1`.
+/-- *Solutions on spheres with moving input ends converge off finitely many bubbling points.* Let
+$`p \mapsto (c p, a p)` be a $`C^3` family of configurations of input ends, over a real inner
+product space {lean}`P` of parameters, and let $`J_p(z, x)` be almost complex structures, jointly
+$`C^2` on an open set $`W \subseteq P \times ((\mathbb{R} \times \mathbb{R}) \times V)` containing
+$`C \times D \times K`, where $`C \subseteq P`, $`D \subseteq \mathbb{R} \times \mathbb{R}` and
+$`K \subseteq V` are compact, and tamed by {lean}`ω` at the points of the truncation $`\Sigma_R` of
+$`(c(p), a(p))` for $`p \in C`. Let the input ends carry period-one $`C^3` Hamiltonians $`H(i)` with
+$`|H i| \le B i`, and the output end a period-one $`C^3` Hamiltonian {lean}`Hout` with
+$`|Hout| \le Bout`. Suppose that for every $`p \in C` the scales $`a(p)(i)` are nonzero, the discs
+$`\|w - c p i\| < \|a p i\| / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, and the window {lean}`D` lies in the truncation $`\Sigma_R` of the
+configuration $`(c(p), a(p))`, for some $`R \ge 1`.
 
-There is a threshold `δ > 0` with the following property. Let `uₖ` be maps of the plane chart
-`ℝ × ℝ ≅ ℂ`, `C³` off the centers `c pₖ i`, solving the Floer equation `(du - X_{K_{pₖ}})^{0,1} = 0`
-for `J_{pₖ}(z, u)` on `Σ_R`, with `pₖ ∈ C`, with `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`, and whose
-topological energy on `Σ_R`, the symplectic area plus `β(R - 1)` times the Hamiltonian terms of the
-boundary circles, is at most `A`. Then there are a subsequence `φ`, a limit `p₀ ∈ C` of `p_{φ n}`, a
-finite set `Z ⊆ Ω` with `#Z * δ ≤ A + ∑ i, B i + Bout`, and a continuous `v : Ω \ Z → K` such that
-along `φ` every disc about a point of `Z` eventually carries Floer energy at least `δ`, the
-differentials are uniformly bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally
-uniformly on `Ω \ Z`. -/
+There is a threshold $`\delta > 0` with the following property. Let $`u_k` be maps of the plane
+chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`, $`C^3` off the centers $`c p_k i`, solving
+the Floer equation $`(du - X_{K_{p_k}})^{0,1} = 0` for $`J_{p_k}(z, u)` on $`\Sigma_R`, with
+$`p_k \in C`, with $`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`, and whose
+topological energy on $`\Sigma_R`, the symplectic area plus $`\beta(R - 1)` times the Hamiltonian
+terms of the boundary circles, is at most $`A`. Then there are a subsequence $`\varphi`, a limit
+$`p_0 \in C` of $`p_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + \sum_i B(i) + Bout`, and a continuous $`v : \Omega \setminus Z \to K`
+such that along $`\varphi` every disc about a point of $`Z` eventually carries Floer energy at least
+$`\delta`, the differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+and $`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_puncturedSphere
     (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
     {ι : Type*} [Fintype ι] {H : ι → ℝ → V → ℝ} {c a : P → ι → ℂ}
@@ -188,13 +201,14 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_pu
     ((hu k).of_le (by norm_num)) hR (fun z hz ↦ hJt _ (hpC k) z hz _) (hfl k) (hΩT k)).trans ?_
   linarith [htop k]
 
-/-- **Solutions along the associativity path converge off finitely many bubbling points.** This is
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_puncturedSphere` for the
-configurations `τ ↦ (associativityCenter f τ, associativityScale f τ)` joining the two broken
-products, for a plumbing factor `0 < f` with `3 f ≤ 1` and a compact window `C ⊆ ℝ` of
-parameters. Along this path the scales never vanish and the input discs stay disjoint inside the
-disc `‖w‖ ≤ 2 exp (2π)`, so the only remaining condition on the window `D` is that it lies in the
-truncation `Σ_R` of every configuration of the window. -/
+/-- *Solutions along the associativity path converge off finitely many bubbling points.* This is
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_puncturedSphere` for
+the configurations {lean}`fun τ ↦ (associativityCenter f τ, associativityScale f τ)` joining the two
+broken products, for a plumbing factor $`0 < f` with $`3 f \le 1` and a compact window
+$`C \subseteq \mathbb{R}` of parameters. Along this path the scales never vanish and the input discs
+stay disjoint inside the disc $`\|w\| \le 2 \exp (2\pi)`, so the only remaining condition on the
+window {lean}`D` is that it lies in the truncation $`\Sigma_R` of every configuration of the window.
+-/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_associativity
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {f : ℝ} (hf : 0 < f) (hf₃ : 3 * f ≤ 1)
     {J : ℝ → ℝ × ℝ → V → AlmostComplexStructure V} {W : Set (ℝ × ((ℝ × ℝ) × V))}

@@ -11,68 +11,74 @@ import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.BrokenLimit
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of levels on both sides of the necks of the continuation family
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians. The
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the
-structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-As every `L_q → ∞` the surface breaks into the pair of pants with the inner data `G`, `J₁`, a
-continuation cylinder at each neck, and Floer cylinders on either side of the necks: of the inner
-data between the pair of pants and the neck, and of the outer data between the neck and the
-asymptotic orbit of the end. Read the end `q` in its positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart`). The continuation cylinder at the neck is the limit of the
-readings `z ↦ uₖ(φ'_q(z + (Lₖ q, 0)))` at the neck position
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`), and
-a single Floer cylinder read at chosen heights on either side of the neck is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Breaking`. This
-file finds the whole chains of them, with no energy lost between consecutive levels, in the
-namespace `TauCeti.SmoothTwoForm.Compatible`:
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+built from $`h_0`, $`J_1`, $`J_2`, $`hJ_1`, $`hJ_2` and $`L`. As every $`L_q \to \infty` the surface
+breaks into the pair of pants with the inner data $`G`, $`J_1`, a continuation cylinder at each
+neck, and Floer cylinders on either side of the necks: of the inner data between the pair of pants
+and the neck, and of the outer data between the neck and the asymptotic orbit of the end. Read the
+end $`q` in its positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`). The
+continuation cylinder at the neck is the limit of the readings
+$`z \mapsto u_k(\varphi'_q(z + (L_k q, 0)))` at the neck position
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Neck")}`TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`),
+and a single Floer cylinder read at chosen heights on either side of the neck is in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Breaking`.
+This file finds the whole chains of them, with no energy lost between consecutive levels, in the
+namespace {name}`TauCeti.SmoothTwoForm.Compatible`:
 
-* `exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`: for neck positions
-  `Lₖ q → ∞`, the readings `uₖ ∘ φ'_q` on the bands `2 < s < Lₖ q`, between the collar and the
-  neck, converge along a subsequence to a chain of Floer cylinders of the inner end data
-  `G'_q(t) dt` and `J₁ q (±t)`, with sphere bubbles allowed: heights at which the energy
-  concentrates, drifting apart and away from both ends of the bands, with no energy concentrating
-  elsewhere on the bands away from them, and levels at these heights joined at one-periodic
-  orbits. The chain starts at the end orbit of any limit of the solutions on the pair of pants,
-  read far out along the end, and ends at the orbit at `s → -∞` of any limit of the readings at the
-  neck position, such as the continuation cylinder; without levels these two orbits agree.
-* `exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer`: for neck positions
-  `Lₖ q ≥ 1`, the readings at the neck position on the half-cylinder `s ≥ 1`, beyond the neck,
-  converge along a subsequence to a chain of Floer cylinders of the outer end data `H'_q(t) dt` and
-  `J₂ q (±t)`, which starts at the orbit at `s → ∞` of any limit of these readings, such as the
-  continuation cylinder, and ends at the common asymptotic orbit of the solutions along the end.
-* `exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck`: one subsequence
-  carries both chains along the three necks, and so does every further subsequence, so that the
-  chains survive the further extractions of Gromov–Floer compactness on the pieces.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner)}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`:
+  for neck positions $`L_k q \to \infty`, the readings $`u_k \circ \varphi'_q` on the bands
+  $`2 < s < L_k q`, between the collar and the neck, converge along a subsequence to a chain of
+  Floer cylinders of the inner end data $`G'_q(t) dt` and $`J_1 q (\pm t)`, with sphere bubbles
+  allowed: heights at which the energy concentrates, drifting apart and away from both ends of the
+  bands, with no energy concentrating elsewhere on the bands away from them, and levels at these
+  heights joined at one-periodic orbits. The chain starts at the end orbit of any limit of the
+  solutions on the pair of pants, read far out along the end, and ends at the orbit at
+  $`s \to -\infty` of any limit of the readings at the neck position, such as the continuation
+  cylinder; without levels these two orbits agree.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer)}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer`:
+  for neck positions $`L_k q \ge 1`, the readings at the neck position on the half-cylinder
+  $`s \ge 1`, beyond the neck, converge along a subsequence to a chain of Floer cylinders of the
+  outer end data $`H'_q(t) dt` and $`J_2 q (\pm t)`, which starts at the orbit at $`s \to \infty` of
+  any limit of these readings, such as the continuation cylinder, and ends at the common asymptotic
+  orbit of the solutions along the end.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck)}`exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck`:
+  one subsequence carries both chains along the three necks, and so does every further subsequence,
+  so that the chains survive the further extractions of Gromov–Floer compactness on the pieces.
 
 The inner chain is the theorem on long necks
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`) applied to the readings `uₖ ∘ φ'_q` on the open bands
-`2 < s < Lₖ q`, which are Floer bands of the inner end data with energy at most
-`A + ∑ q, (B_q + Δ_q)`, the energy identity bound of the family
-(`isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band`). The top of
-these bands is the neck position, so the limit read from the top of the bands is the limit of the
-readings at the neck position. The outer chain is the theorem on half-cylinders
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`) applied to the readings at the neck
-position. Beyond the height `1` they are Floer half-cylinders of the outer end data; their energy
-over the half-cylinder is the limit of their energies over the bands `1 ≤ s ≤ n`, each bounded by
-the energy identity of the family
-(`integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation`), and the energy
-density of a Floer solution is nonnegative. The constants of each chain are chosen before the
-neck positions, the solutions and the energy bound `A`, and do not depend on them. The bubbles at
-the bubbling points of the levels are not treated here.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioo)}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) applied to the readings
+$`u_k \circ \varphi'_q` on the open bands $`2 < s < L_k q`, which are Floer bands of the inner end
+data with energy at most $`A + \sum_q (B_q + \Delta_q)`, the energy identity bound of the family
+({name (full := TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band)}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band`).
+The top of these bands is the neck position, so the limit read from the top of the bands is the
+limit of the readings at the neck position. The outer chain is the theorem on half-cylinders
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi)}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`)
+applied to the readings at the neck position. Beyond the height $`1` they are Floer half-cylinders
+of the outer end data; their energy over the half-cylinder is the limit of their energies over the
+bands $`1 \le s \le n`, each bounded by the energy identity of the family
+({name (full := TauCeti.SmoothTwoForm.Compatible.integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation)}`integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation`),
+and the energy density of a Floer solution is nonnegative. The constants of each chain are chosen
+before the neck positions, the solutions and the energy bound $`A`, and do not depend on them. The
+bubbles at the bubbling points of the levels are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and Floer breaking.
 -/
 
@@ -93,14 +99,15 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### Between the pair of pants and the necks -/
 
-/-- **Between the collar and the neck, the end of a solution of the continuation family is a Floer
-band.** Let `u` be a `C¹` solution on `S` of the continuation family at the neck positions `L`,
-with converging end loops, integrable symplectic area density and topological energy at most `A`.
-Read in the positive end chart `φ'_q`, it solves on the open band `2 < s < L_q` the Floer equation
-of the inner end data `G'_q(t) dt` and `J₁ q (±t)`, with integrable energy density and energy at
-most `A + ∑ q, (B_q + Δ_q)` over `(2, L_q) × [0, 1)`. This is the closed band of
-`isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band` at the height `0`,
-which differs from the open one by a null set. -/
+/-- *Between the collar and the neck, the end of a solution of the continuation family is a Floer
+band.* Let {lean}`u` be a $`C^1` solution on $`S` of the continuation family at the neck positions
+{lean}`L`, with converging end loops, integrable symplectic area density and topological energy at
+most {lean}`A`. Read in the positive end chart $`\varphi'_q`, it solves on the open band
+$`2 < s < L_q` the Floer equation of the inner end data $`G'_q(t) dt` and $`J_1 q (\pm t)`, with
+integrable energy density and energy at most $`A + \sum_q (B_q + \Delta_q)` over
+$`(2, L_q) \times [0, 1)`. This is the closed band of
+{name}`isComplexLinearMap_and_integrableOn_and_setIntegral_le_pantsContinuation_band` at the height
+$`0`, which differs from the open one by a null set. -/
 private theorem floerBand_pantsContinuation_inner (h₀ : σ.Compatible J₀)
     {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)} (q : Puncture)
@@ -155,15 +162,16 @@ private theorem floerBand_pantsContinuation_inner (h₀ : σ.Compatible J₀)
 
 /-! ### Beyond the necks -/
 
-/-- **Beyond the neck, the end of a solution of the continuation family is a Floer half-cylinder.**
-Let `u` be a `C¹` solution on `S` of the continuation family at the neck positions `L`, with
-converging end loops, integrable symplectic area density and topological energy at most `A`, and
-let `L_q ≥ 1`. Then the reading `w(z) = u(φ'_q(z + (L_q, 0)))` at the neck position solves on the
-half-cylinder `s ≥ 1` the Floer equation of the outer end data `H'_q(t) dt` and `J₂ q (±t)`, with
-integrable energy density and energy at most `A + ∑ q, (B_q + Δ_q)` over `[1, ∞) × [0, 1)`. The
-energy identity of the family bounds the energy over every band `[1, n] × [0, 1)`
-(`integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation`), and the energy
-density of a Floer solution is nonnegative, so the bound passes to the half-cylinder. -/
+/-- *Beyond the neck, the end of a solution of the continuation family is a Floer half-cylinder.*
+Let {lean}`u` be a $`C^1` solution on $`S` of the continuation family at the neck positions
+{lean}`L`, with converging end loops, integrable symplectic area density and topological energy at
+most {lean}`A`, and let $`L_q \ge 1`. Then the reading $`w(z) = u(\varphi'_q(z + (L_q, 0)))` at the
+neck position solves on the half-cylinder $`s \ge 1` the Floer equation of the outer end data
+$`H'_q(t) dt` and $`J_2 q (\pm t)`, with integrable energy density and energy at most
+$`A + \sum_q (B_q + \Delta_q)` over $`[1, \infty) \times [0, 1)`. The energy identity of the family
+bounds the energy over every band $`[1, n] \times [0, 1)`
+({name}`integrableOn_and_setIntegral_le_comp_positiveEndChart_add_pantsContinuation`), and the
+energy density of a Floer solution is nonnegative, so the bound passes to the half-cylinder. -/
 private theorem floerHalfCylinder_pantsContinuation_outer (h₀ : σ.Compatible J₀)
     {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)} (q : Puncture)
@@ -229,48 +237,57 @@ private theorem floerHalfCylinder_pantsContinuation_outer (h₀ : σ.Compatible 
 
 variable [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
 
-/-- **Floer cylinders of the inner data break off in a chain between the pair of pants and the
-neck of the continuation family.** Let `σ` be a two-form on a closed manifold `M` compatible with a
-smooth almost complex structure `J₀`, let the inner and outer end structures `J₁ q t`, `J₂ q t` be
-tamed by `σ`, and let `G_q`, `H_q` be period-one `C¹` Hamiltonians with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ Δ_q`. Fix an end `q`, whose inner end structures `J₁ q t` have period one and are
-jointly `C³` on `ℝ × M`, with `G_q` of class `C⁴`, such that all `1`-periodic orbits of the inner
-end Hamiltonian `G'_q = positiveEndHamiltonian G q` are nondegenerate. Let `e : M → F` be a `C¹`
-injective map with injective differential into a finite-dimensional normed space, such as a
-Whitney embedding. Then there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Floer cylinders of the inner data break off in a chain between the pair of pants and the neck
+of the continuation family.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible
+with a smooth almost complex structure {lean}`J₀`, let the inner and outer end structures
+$`J_1 q t`, $`J_2 q t` be tamed by {lean}`σ`, and let $`G_q`, $`H_q` be period-one $`C^1`
+Hamiltonians with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le \Delta_q`. Fix an end {lean}`q`,
+whose inner end structures $`J_1 q t` have period one and are jointly $`C^3` on
+$`\mathbb{R} \times M`, with $`G_q` of class $`C^4`, such that all $`1`-periodic orbits of the inner
+end Hamiltonian $`G'_q = \operatorname{positiveEndHamiltonian}(G, q)` are nondegenerate. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, such as a Whitney embedding. Then there are $`\delta > 0`, $`\mathcal{l} > 0` and
+$`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth maps on `S` solving the Floer equation of the continuation family at neck
-positions `Lₖ` with `Lₖ q → ∞`, for the structures of the family, with converging end loops,
-integrable symplectic area density and topological energy at most `A`, and write
-`E₀ = A + ∑ q, (B_q + Δ_q)`. Then along a subsequence `φ` there are heights `τ i n`, `i < m`, on the
-band `2 < s < L_(φ n) q` of the end `q` between the collar and the neck, such that:
+Let $`u_k` be smooth maps on $`S` solving the Floer equation of the continuation family at neck
+positions $`L_k` with $`L_k q \to \infty`, for the structures of the family, with converging end
+loops, integrable symplectic area density and topological energy at most $`A`, and write
+$`E_0 = A + \sum_q (B_q + \Delta_q)`. Then along a subsequence $`\varphi` there are heights
+$`\tau i n`, $`i < m`, on the band $`2 < s < L_{\varphi n} q` of the end {lean}`q` between the
+collar and the neck, such that:
 
-* the heights drift apart, `τ j n - τ i n → ∞` for `i < j`, and move away from both ends of the
-  band, `τ i n → ∞` and `L_(φ n) q - τ i n → ∞`, with `2 < τ i n` and `τ i n + ℓ < L_(φ n) q`;
-* every window `(τ i n, τ i n + ℓ)` of `u_(φ n) ∘ φ'_q` carries energy at least `δ` for the datum
-  `G'_q(t) dt`, and for some `D` every window `(s, s + ℓ)` with `2 + D ≤ s`, `s + D ≤ L_(φ n) q`
-  and `s` more than `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\tau j n - \tau i n \to \infty` for $`i < j`, and move away from both
+  ends of the band, $`\tau i n \to \infty` and $`L_{\varphi n} q - \tau i n \to \infty`, with
+  $`2 < \tau i n` and $`\tau i n + \mathcal{l} < L_{\varphi n} q`;
+* every window $`(\tau i n, \tau i n + \mathcal{l})` of $`u_{\varphi n} \circ \varphi'_q` carries
+  energy at least $`\delta` for the datum $`G'_q(t) dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`2 + D \le s`, $`s + D \le L_{\varphi n} q` and $`s` more than $`D`
+  from every height carries energy less than $`\delta`;
 
-and there are orbits `γ 0, …, γ m`, finite sets `Z i` of the strip `ℝ × [0, 1)` with
-`#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, when `m > 0`, every `γ j` is a
-`1`-periodic orbit of `G'_q`, and, writing `U i` for the complement of the translates
-`Z i + (0, n)`:
+and there are orbits $`\gamma 0, \ldots, \gamma m`, finite sets $`Z i` of the strip
+$`\mathbb{R} \times [0, 1)` with $`\#(Z i) \cdot \kappa \le E_0`, and levels $`v i` of period one in
+$`t` such that, when $`m > 0`, every $`\gamma j` is a $`1`-periodic orbit of $`G'_q`, and, writing
+$`U i` for the complement of the translates $`Z i + (0, n)`:
 
-* `v i` is `C¹` on `U i` and solves there the Floer equation of `G'_q(t) dt` and `J₁ q (±t)`;
-* the readings `z ↦ u_(φ n)(φ'_q(z + (τ i n, 0)))` converge to `v i` on `U i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
+* $`v i` is $`C^1` on $`U i` and solves there the Floer equation of $`G'_q(t) dt` and
+  $`J_1 q (\pm t)`;
+* the readings $`z \mapsto u_{\varphi n}(\varphi'_q(z + (\tau i n, 0)))` converge to $`v i` on
+  $`U i`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v i` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
 * the chain runs from the pair-of-pants limit to the neck limit: along every further subsequence
-  `χ`, let `e(u_(φ (χ n))(φ'_q(s, 0)))` converge to `e(g(φ'_q(s, 0)))` for all large `s`, with
-  `e(g(φ'_q(s, 0))) → e(y(0))` as `s → ∞`, and let the readings at the neck position
-  `e(u_(φ (χ n))(φ'_q((s, 0) + (L_(φ (χ n)) q, 0))))` converge to `e(w(s, 0))` for all `s` close
-  enough to `-∞`, with `e(w(s, 0)) → e(y'(0))` as `s → -∞`, for `1`-periodic orbits `y` and `y'`
-  of `G'_q`. Then, with levels, `γ 0 = y` and `γ m = y'`; without levels, `y = y'`.
+  $`\chi`, let $`e(u_{\varphi (\chi n)}(\varphi'_q(s, 0)))` converge to $`e(g(\varphi'_q(s, 0)))`
+  for all large $`s`, with $`e(g(\varphi'_q(s, 0))) \to e(y(0))` as $`s \to \infty`, and let the
+  readings at the neck position
+  $`e(u_{\varphi (\chi n)}(\varphi'_q((s, 0) + (L_{\varphi (\chi n)} q, 0))))` converge to
+  $`e(w(s, 0))` for all $`s` close enough to $`-\infty`, with $`e(w(s, 0)) \to e(y'(0))` as
+  $`s \to -\infty`, for $`1`-periodic orbits $`y` and $`y'` of $`G'_q`. Then, with levels,
+  $`\gamma 0 = y` and $`\gamma m = y'`; without levels, $`y = y'`.
 
 A level may be stationary, the energy concentrating at its height having gone into bubbles at the
-points of `Z i`. -/
+points of $`Z i`. -/
 theorem exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner
     [FiniteDimensional ℝ F] (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -388,44 +405,48 @@ theorem exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner
       (g' := w) hg (hw.mono fun s hs ↦ ?_) hy hy' hgy hwy'⟩
   simpa only [comp_apply, Prod.mk_add_mk, add_zero] using hs
 
-/-- **Floer cylinders of the outer data break off in a chain beyond the neck of the continuation
-family.** With the data and hypotheses of
-`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`, but with both end structures
-`J₁ q`, `J₂ q` of period one, the outer one `J₂ q` jointly `C³` on `ℝ × M`, `H_q` of class `C⁴`
-and the `1`-periodic orbits of the outer end Hamiltonian `H'_q = positiveEndHamiltonian H q`
-nondegenerate, there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Floer cylinders of the outer data break off in a chain beyond the neck of the continuation
+family.* With the data and hypotheses of
+{name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`, but with both end
+structures {lean}`J₁ q`, {lean}`J₂ q` of period one, the outer one {lean}`J₂ q` jointly $`C^3` on
+$`\mathbb{R} \times M`, $`H_q` of class $`C^4` and the $`1`-periodic orbits of the outer end
+Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` nondegenerate, there are
+$`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth maps on `S` solving the Floer equation of the continuation family at neck
-positions `Lₖ` with `Lₖ q ≥ 1`, for the structures of the family, with converging end loops,
-integrable symplectic area density and topological energy at most `A`, and write
-`E₀ = A + ∑ q, (B_q + Δ_q)`. Let every `e(uₖ(φ'_q(s, 0)))` converge to `e(x₁(0))` as `s → ∞`, for a
-`1`-periodic orbit `x₁` of `H'_q`. Read the solutions at the neck position,
-`wₖ(z) = uₖ(φ'_q(z + (Lₖ q, 0)))`. Then along a subsequence `φ` there are heights `τ i n`, `i < m`,
-on the half-cylinder `s > 1` beyond the neck, such that:
+Let $`u_k` be smooth maps on $`S` solving the Floer equation of the continuation family at neck
+positions $`L_k` with $`L_k q \ge 1`, for the structures of the family, with converging end loops,
+integrable symplectic area density and topological energy at most $`A`, and write
+$`E_0 = A + \sum_q (B_q + \Delta_q)`. Let every $`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_1(0))`
+as $`s \to \infty`, for a $`1`-periodic orbit $`x_1` of $`H'_q`. Read the solutions at the neck
+position, $`w_k(z) = u_k(\varphi'_q(z + (L_k q, 0)))`. Then along a subsequence $`\varphi` there are
+heights $`\tau i n`, $`i < m`, on the half-cylinder $`s > 1` beyond the neck, such that:
 
-* the heights drift apart, `τ j n - τ i n → ∞` for `i < j`, and escape along the end, `τ i n → ∞`,
-  all of them above `1`;
-* every window `(τ i n, τ i n + ℓ)` of `w_(φ n)` carries energy at least `δ` for the datum
-  `H'_q(t) dt`, and for some `D` every window `(s, s + ℓ)` with `s ≥ 1 + D` and `s` more than `D`
-  from every height carries energy less than `δ`;
+* the heights drift apart, $`\tau j n - \tau i n \to \infty` for $`i < j`, and escape along the end,
+  $`\tau i n \to \infty`, all of them above $`1`;
+* every window $`(\tau i n, \tau i n + \mathcal{l})` of $`w_{\varphi n}` carries energy at least
+  $`\delta` for the datum $`H'_q(t) dt`, and for some $`D` every window $`(s, s + \mathcal{l})` with
+  $`s \ge 1 + D` and $`s` more than $`D` from every height carries energy less than $`\delta`;
 
-and there are `1`-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `H'_q`, finite sets `Z i` of the strip
-`ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing `U i`
-for the complement of the translates `Z i + (0, n)`:
+and there are $`1`-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of $`H'_q`, finite
+sets $`Z i` of the strip $`\mathbb{R} \times [0, 1)` with $`\#(Z i) \cdot \kappa \le E_0`, and
+levels $`v i` of period one in $`t` such that, writing $`U i` for the complement of the translates
+$`Z i + (0, n)`:
 
-* `v i` is `C¹` on `U i` and solves there the Floer equation of `H'_q(t) dt` and `J₂ q (±t)`;
-* the readings `z ↦ u_(φ n)(φ'_q(z + (τ i n, 0) + (L_(φ n) q, 0)))` converge to `v i` on `U i`,
-  locally uniformly after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
-* the chain starts at the neck limit: along every further subsequence `χ`, if the readings
-  `e(w_(φ (χ n))(s, 0))` at the neck position converge to `e(g(s, 0))` for all large `s`, and
-  `e(g(s, 0))` converges to `e(y(0))` as `s → ∞` for a `1`-periodic orbit `y` of `H'_q`, then
-  `γ 0 = y`.
+* $`v i` is $`C^1` on $`U i` and solves there the Floer equation of $`H'_q(t) dt` and
+  $`J_2 q (\pm t)`;
+* the readings $`z \mapsto u_{\varphi n}(\varphi'_q(z + (\tau i n, 0) + (L_{\varphi n} q, 0)))`
+  converge to $`v i` on $`U i`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v i` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
+* the chain starts at the neck limit: along every further subsequence $`\chi`, if the readings
+  $`e(w_{\varphi (\chi n)}(s, 0))` at the neck position converge to $`e(g(s, 0))` for all large
+  $`s`, and $`e(g(s, 0))` converges to $`e(y(0))` as $`s \to \infty` for a $`1`-periodic orbit $`y`
+  of $`H'_q`, then $`\gamma 0 = y`.
 
-With no heights, `γ 0 = x₁`. A level may be stationary, the energy concentrating at its height
-having gone into bubbles at the points of `Z i`. -/
+With no heights, $`\gamma 0 = x_1`. A level may be stationary, the energy concentrating at its
+height having gone into bubbles at the points of $`Z i`. -/
 theorem exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer
     [FiniteDimensional ℝ F] (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -542,12 +563,13 @@ theorem exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer
 
 /-! ### Both sides of the three necks along one subsequence -/
 
-/-- The chain of levels of the inner data between the pair of pants and the neck of the end `q`,
-for the solutions `u` of the continuation family at the neck positions `L`, along the extraction
-`φ`, with the constants `δ`, `ℓ`, `κ` and the energy bound `E₀`. Its body is the conclusion of
-`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner` after the extraction, with
-`L` and `u` read along `φ`, so a proof of that conclusion is a proof of this predicate by unfolding
-the definition, and conversely. -/
+/-- The chain of levels of the inner data between the pair of pants and the neck of the end
+{lean}`q`, for the solutions {lean}`u` of the continuation family at the neck positions {lean}`L`,
+along the extraction {lean}`φ`, with the constants {lean}`δ`, {lean}`ℓ`, {lean}`κ` and the energy
+bound {lean}`E₀`. Its body is the conclusion of
+{name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner` after the extraction,
+with {lean}`L` and {lean}`u` read along {lean}`φ`, so a proof of that conclusion is a proof of this
+predicate by unfolding the definition, and conversely. -/
 private def IsInnerChain (σ : SmoothTwoForm I M) (G : Puncture → ℝ → M → ℝ)
     (J₁ : Puncture → ℝ → SmoothAlmostComplexStructure I M) (e : M → F) (q : Puncture)
     (δ ℓ κ E₀ : ℝ) (L : ℕ → Puncture → ℝ) (u : ℕ → ℝ × ℝ → M) (φ : ℕ → ℕ) : Prop :=
@@ -603,7 +625,7 @@ private def IsInnerChain (σ : SmoothTwoForm I M) (G : Puncture → ℝ → M �
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
 /-- A chain of levels between the pair of pants and a neck persists along every further
-subsequence `ψ`, with the heights `τ i (ψ n)`. -/
+subsequence {lean}`ψ`, with the heights $`\tau i (\psi n)`. -/
 private theorem IsInnerChain.comp {J₁ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {q : Puncture} {δ ℓ κ E₀ : ℝ} {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} {φ : ℕ → ℕ}
     (h : IsInnerChain σ G J₁ e q δ ℓ κ E₀ L u φ) {ψ : ℕ → ℕ} (hψ : StrictMono ψ) :
@@ -618,21 +640,23 @@ private theorem IsInnerChain.comp {J₁ : Puncture → ℝ → SmoothAlmostCompl
   exact ⟨hZ, hcard, hvC1, hvper, hconv.comp_tendsto hψ.tendsto_atTop, hrest⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- A chain of levels of the solutions reindexed by `ψ`, along the extraction `φ`, is a chain of
-levels of the original solutions along `ψ ∘ φ`. The predicate reads `L` and `u` only at the indices
-`φ n`, and `(fun k ↦ L (ψ k)) (φ n)` and `L ((ψ ∘ φ) n)` both reduce to `L (ψ (φ n))`, so the two
-sides unfold to the same proposition. -/
+/-- A chain of levels of the solutions reindexed by {lean}`ψ`, along the extraction {lean}`φ`, is a
+chain of levels of the original solutions along $`\psi \circ \varphi`. The predicate reads {lean}`L`
+and {lean}`u` only at the indices $`\varphi n`, and $`(k \mapsto L (\psi k)) (\varphi n)` and
+$`L ((\psi \circ \varphi) n)` both reduce to $`L (\psi (\varphi n))`, so the two sides unfold to the
+same proposition. -/
 private theorem isInnerChain_comp_iff {J₁ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {q : Puncture} {δ ℓ κ E₀ : ℝ} {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} {ψ φ : ℕ → ℕ} :
     IsInnerChain σ G J₁ e q δ ℓ κ E₀ (fun k ↦ L (ψ k)) (fun k ↦ u (ψ k)) φ ↔
       IsInnerChain σ G J₁ e q δ ℓ κ E₀ L u (ψ ∘ φ) :=
   Iff.rfl
 
-/-- The chain of levels of the outer data beyond the neck of the end `q`, ending at the orbit
-`x₁`, for the solutions `u` of the continuation family at the neck positions `L`, along the
-extraction `φ`, with the constants `δ`, `ℓ`, `κ` and the energy bound `E₀`. Its body is the
-conclusion of `exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer` after the
-extraction, with `L` and `u` read along `φ`, so a proof of that conclusion is a proof of this
+/-- The chain of levels of the outer data beyond the neck of the end {lean}`q`, ending at the orbit
+{lean}`x₁`, for the solutions {lean}`u` of the continuation family at the neck positions {lean}`L`,
+along the extraction {lean}`φ`, with the constants {lean}`δ`, {lean}`ℓ`, {lean}`κ` and the energy
+bound {lean}`E₀`. Its body is the conclusion of
+{name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer` after the extraction,
+with {lean}`L` and {lean}`u` read along {lean}`φ`, so a proof of that conclusion is a proof of this
 predicate by unfolding the definition, and conversely. -/
 private def IsOuterChain (σ : SmoothTwoForm I M) (H : Puncture → ℝ → M → ℝ)
     (J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M) (e : M → F) (q : Puncture)
@@ -683,8 +707,8 @@ private def IsOuterChain (σ : SmoothTwoForm I M) (H : Puncture → ℝ → M �
         Tendsto (fun s ↦ e (g (s, 0))) atTop (𝓝 (e (y 0))) → γ 0 = y
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- A chain of levels beyond a neck persists along every further subsequence `ψ`, with the
-heights `τ i (ψ n)`. -/
+/-- A chain of levels beyond a neck persists along every further subsequence {lean}`ψ`, with the
+heights $`\tau i (\psi n)`. -/
 private theorem IsOuterChain.comp {J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {q : Puncture} {δ ℓ κ E₀ : ℝ} {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} {x₁ : ℝ → M}
     {φ : ℕ → ℕ} (h : IsOuterChain σ H J₂ e q δ ℓ κ E₀ L u x₁ φ) {ψ : ℕ → ℕ} (hψ : StrictMono ψ) :
@@ -698,10 +722,11 @@ private theorem IsOuterChain.comp {J₂ : Puncture → ℝ → SmoothAlmostCompl
   exact ⟨hZ, hcard, hvC1, hvper, hconv.comp_tendsto hψ.tendsto_atTop, hrest⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- A chain of levels beyond a neck of the solutions reindexed by `ψ`, along the extraction `φ`, is
-a chain of levels of the original solutions along `ψ ∘ φ`. The predicate reads `L` and `u` only at
-the indices `φ n`, and `(fun k ↦ L (ψ k)) (φ n)` and `L ((ψ ∘ φ) n)` both reduce to
-`L (ψ (φ n))`, so the two sides unfold to the same proposition. -/
+/-- A chain of levels beyond a neck of the solutions reindexed by {lean}`ψ`, along the extraction
+{lean}`φ`, is a chain of levels of the original solutions along $`\psi \circ \varphi`. The predicate
+reads {lean}`L` and {lean}`u` only at the indices $`\varphi n`, and
+$`(k \mapsto L (\psi k)) (\varphi n)` and $`L ((\psi \circ \varphi) n)` both reduce to
+$`L (\psi (\varphi n))`, so the two sides unfold to the same proposition. -/
 private theorem isOuterChain_comp_iff {J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {q : Puncture} {δ ℓ κ E₀ : ℝ} {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} {x₁ : ℝ → M}
     {ψ φ : ℕ → ℕ} :
@@ -709,34 +734,36 @@ private theorem isOuterChain_comp_iff {J₂ : Puncture → ℝ → SmoothAlmostC
       IsOuterChain σ H J₂ e q δ ℓ κ E₀ L u x₁ (ψ ∘ φ) :=
   Iff.rfl
 
-/-- **Solutions of the continuation family converge to chains of levels on both sides of the three
-necks at once.** Let `σ` be a two-form on a closed manifold `M` compatible with a smooth almost
-complex structure `J₀`, let the inner and outer end structures `J₁ q t`, `J₂ q t` be tamed by `σ`,
-of period one and jointly `C³` on `ℝ × M`, and let `G_q`, `H_q` be period-one `C⁴` Hamiltonians with
-`|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ Δ_q`, such that at each end `q` all `1`-periodic orbits of
-the end Hamiltonians `G'_q = positiveEndHamiltonian G q` and `H'_q = positiveEndHamiltonian H q`
-are nondegenerate. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space. Then there are constants `δ q, ℓ q, κ q > 0` for the inner side
-and `δ' q, ℓ' q, κ' q > 0` for the outer side of each neck, chosen before, and independent of, the
-neck positions, the solutions and `A`, with the following property.
+/-- *Solutions of the continuation family converge to chains of levels on both sides of the three
+necks at once.* Let {lean}`σ` be a two-form on a closed manifold {lean}`M` compatible with a smooth
+almost complex structure {lean}`J₀`, let the inner and outer end structures $`J_1 q t`, $`J_2 q t`
+be tamed by {lean}`σ`, of period one and jointly $`C^3` on $`\mathbb{R} \times M`, and let $`G_q`,
+$`H_q` be period-one $`C^4` Hamiltonians with $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le \Delta_q`, such that at each end $`q` all $`1`-periodic orbits of the end
+Hamiltonians $`G'_q = \operatorname{positiveEndHamiltonian}(G, q)` and
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are nondegenerate. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space. Then there
+are constants $`\delta q, \mathcal{l} q, \kappa q > 0` for the inner side and
+$`\delta' q, \mathcal{l}' q, \kappa' q > 0` for the outer side of each neck, chosen before, and
+independent of, the neck positions, the solutions and $`A`, with the following property.
 
-Let `uₖ` be smooth maps on `S` solving the Floer equation of the continuation family at neck
-positions `Lₖ` with `Lₖ q → ∞` for every end `q`, for the structures of the family, with converging
-end loops, integrable symplectic area density and topological energy at most `A`, and let every
-`e(uₖ(φ'_q(s, 0)))` converge to `e(x₁ q 0)` as `s → ∞`, for `1`-periodic orbits `x₁ q` of `H'_q`.
-Then there is a subsequence `φ` such that along `φ ∘ ψ`, for every further subsequence `ψ`, at every
-end `q`:
+Let $`u_k` be smooth maps on $`S` solving the Floer equation of the continuation family at neck
+positions $`L_k` with $`L_k q \to \infty` for every end $`q`, for the structures of the family, with
+converging end loops, integrable symplectic area density and topological energy at most $`A`, and
+let every $`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_1 q 0)` as $`s \to \infty`, for
+$`1`-periodic orbits $`x_1 q` of $`H'_q`. Then there is a subsequence $`\varphi` such that along
+$`\varphi \circ \psi`, for every further subsequence $`\psi`, at every end $`q`:
 
-* the readings `u ∘ φ'_q` on the bands `2 < s < L q` converge to a chain of levels of the inner
-  data, running from the pair-of-pants limit to the limit at the neck position, with the
-  constants `δ q`, `ℓ q`, `κ q` and every property listed in
-  `exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`;
-* the readings `z ↦ u(φ'_q(z + (L q, 0)))` at the neck position on the half-cylinder `s > 1`
-  converge to a chain of levels of the outer data, running from the limit at the neck position to
-  `x₁ q`, with the constants `δ' q`, `ℓ' q`, `κ' q` and every property listed in
-  `exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer`.
+* the readings $`u \circ \varphi'_q` on the bands $`2 < s < L q` converge to a chain of levels of
+  the inner data, running from the pair-of-pants limit to the limit at the neck position, with the
+  constants $`\delta q`, $`\mathcal{l} q`, $`\kappa q` and every property listed in
+  {name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_inner`;
+* the readings $`z \mapsto u(\varphi'_q(z + (L q, 0)))` at the neck position on the half-cylinder
+  $`s > 1` converge to a chain of levels of the outer data, running from the limit at the neck
+  position to $`x_1 q`, with the constants $`\delta' q`, $`\mathcal{l}' q`, $`\kappa' q` and every
+  property listed in {name}`exists_pos_forall_exists_strictMono_levels_pantsContinuation_outer`.
 
-The energy bound of all the levels is `A + ∑ q, (B_q + Δ_q)`. -/
+The energy bound of all the levels is $`A + \sum_q (B_q + \Delta_q)`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_pantsContinuation_neck
     [FiniteDimensional ℝ F] (h₀ : σ.Compatible J₀)
     (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)

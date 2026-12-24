@@ -9,73 +9,78 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.Closed
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactness of the input-exchange family capped at `0` on the whole capped domain
+# Compactness of the input-exchange family capped at $`0` on the whole capped domain
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the input-exchange family capped at `0`: the
-perturbations `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`, `c ∈ [0, 1]`, at a fixed
-neck length `L > 4`, on the capped domain `S₁ = ℂ ∖ {1}`, where `0` is an ordinary point. Its
-solutions have one input end, at `1`, and one output end, the end at `∞` recentred at `c`.
-Gromov–Floer compactness for this family is known on one compact window of `S₁` at a time
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves it on the whole capped domain,
-in a closed manifold `M`: a sequence of solutions for parameters in a compact window
-`C ⊆ [0, 1]`, of topological energy at most `A`, has a subsequence whose parameters converge in
-`C` and which converges on all of `S₁` off a finite set `Z` of bubbling points, with
-`#Z * δ ≤ A + (B₀ + (B₀ + B₁ + B_∞))` for a threshold `δ > 0` that depends only on the data. The
-bubbling set may contain the point `0`, where the plane is inserted.
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder whose
+counts compare with continuation maps. The comparison runs along the input-exchange family capped at
+$`0`: the perturbations $`K_c` $`=` {name}`TauCeti.Floer.cappedExchangePerturbation` applied to
+$`H`, $`L` and $`c`, $`c \in [0, 1]`, at a fixed neck length $`L > 4`, on the capped domain
+$`S_1 = \mathbb{C} \setminus \{1\}`, where $`0` is an ordinary point. Its solutions have one input
+end, at $`1`, and one output end, the end at $`\infty` recentred at $`c`. Gromov–Floer compactness
+for this family is known on one compact window of $`S_1` at a time
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves it on the whole
+capped domain, in a closed manifold $`M`: a sequence of solutions for parameters in a compact window
+$`C \subseteq [0, 1]`, of topological energy at most $`A`, has a subsequence whose parameters
+converge in $`C` and which converges on all of $`S_1` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_\infty))` for a threshold $`\delta > 0` that
+depends only on the data. The bubbling set may contain the point $`0`, where the plane is inserted.
 
-The domain `S₁` is the union of two windows, the pair of pants `S` and the disc `|w| < 1/4`
+The domain $`S_1` is the union of two windows, the pair of pants $`S` and the disc $`|w| < 1/4`
 about the capped puncture.
 
-* **On `S`.** The family is cylindrical on the three ends of `S`, with data independent of `c`,
-  once the Hamiltonian of the capped end is set to `0`: beyond the height `L` of an input end it
-  is `H_1(t) dt` on the end at `1` and `0` on the end at `0`
-  (`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`), and beyond the height `2`
-  of the output end its translate `w ↦ K_c(w + c)` is `H_∞(t) dt`
-  (`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm`). The whole-domain
+* *On $`S`.* The family is cylindrical on the three ends of $`S`, with data independent of $`c`,
+  once the Hamiltonian of the capped end is set to $`0`: beyond the height $`L` of an input end it
+  is $`H_1(t) dt` on the end at $`1` and $`0` on the end at $`0`
+  ({name}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`), and beyond the height
+  $`2` of the output end its translate $`w \mapsto K_c(w + c)` is $`H_{\infty}(t) dt`
+  ({name}`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm`). The whole-domain
   compactness theorem for families with a recentred output end,
-  `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered` in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, applies with the centre `a(c) = c`. The
-  components of `K_c` are `C³` jointly in the parameter, the point of `S₁` and the target point
-  (`TauCeti.Floer.contMDiffAt_uncurry_cappedExchangePerturbation_apply`), so their Hamiltonian
-  vector fields are `C²` in every chart and bounded over compact parts of `C × S₁`.
-* **On the disc.** The disc lies in a compact window of `S₁`, where the compactness theorem of the
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, applies with the centre
+  $`a(c) = c`. The components of $`K_c` are $`C^3` jointly in the parameter, the point of $`S_1` and
+  the target point ({name}`TauCeti.Floer.contMDiffAt_uncurry_cappedExchangePerturbation_apply`), so
+  their Hamiltonian vector fields are $`C^2` in every chart and bounded over compact parts of
+  $`C \times S_1`.
+* *On the disc.* The disc lies in a compact window of $`S_1`, where the compactness theorem of the
   family on compact windows applies.
 
-The energy over every part of `S₁` is at most the topological energy plus
-`B₀ + (B₀ + B₁ + B_∞)`
-(`IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`), and the
-diagonal argument over the two windows
-(`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`) runs
-for the energy densities of the solutions on `S₁`, whose integrals over `S₁` are those over `S`
-since the point `0` is a null set. On the disc, the bounds on compact sets off the bubbling points
-are bounds near each of their points
-(`TauCeti.forall_exists_mem_nhds_eventually_forall_le_of_isCompact`).
+The energy over every part of $`S_1` is at most the topological energy plus
+$`B_0 + (B_0 + B_1 + B_{\infty})`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`),
+and the diagonal argument over the two windows
+({name}`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`)
+runs for the energy densities of the solutions on $`S_1`, whose integrals over $`S_1` are those over
+$`S` since the point $`0` is a null set. On the disc, the bounds on compact sets off the bubbling
+points are bounds near each of their points
+({name}`TauCeti.forall_exists_mem_nhds_eventually_forall_le_of_isCompact`).
 
-The structures `J_c` are taken cylindrical beyond some height `T₀` on each end of `S`: in the end
-chart of an input end and in the end chart recentred at `c` of the output end, with end structures
-independent of `c`. On the capped end this forces `J_c` to be constant near `0`, as the
-structures of the family are near the pole of the inserted plane. The bubbles at the points of
-`Z`, the regularity of the limit and the Floer cylinders breaking off along the two ends are not
+The structures $`J_c` are taken cylindrical beyond some height $`T_0` on each end of $`S`: in the
+end chart of an input end and in the end chart recentred at $`c` of the output end, with end
+structures independent of $`c`. On the capped end this forces $`J_c` to be constant near $`0`, as
+the structures of the family are near the pole of the inserted plane. The bubbles at the points of
+$`Z`, the regularity of the limit and the Floer cylinders breaking off along the two ends are not
 treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: compactness off finitely many bubbling points
-  on the whole capped domain `ℂ ∖ {1}` for the input-exchange family capped at `0` in a closed
-  manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: compactness off finitely many
+  bubbling points on the whole capped domain $`\mathbb{C} \setminus \{1\}` for the input-exchange
+  family capped at $`0` in a closed manifold.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
 -/
 
@@ -89,9 +94,10 @@ namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
 open Floer
 
-/-- **The two windows of the capped domain.** The capped domain `S₁ = ℂ ∖ {1}` is the union of
-the pair of pants `S = ℂ ∖ {0, 1}` and the open disc `|w| < 1/4` about the capped puncture, the
-closed disc `|w| ≤ 1/4` is a compact part of `S₁`, and `S₁` lies in `S` up to a null set. -/
+/-- *The two windows of the capped domain.* The capped domain $`S_1 = \mathbb{C} \setminus \{1\}` is
+the union of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` and the open disc $`|w| < 1/4`
+about the capped puncture, the closed disc $`|w| \le 1/4` is a compact part of $`S_1`, and $`S_1`
+lies in $`S` up to a null set. -/
 private theorem thricePuncturedSphereReal_union_ball_and_ae_le :
     thricePuncturedSphereReal ∪ equivRealProdCLM.symm ⁻¹' ball 0 (1 / 4) =
       {z | equivRealProdCLM.symm z ≠ 1} ∧
@@ -121,8 +127,8 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {L : ℝ} {e : M → F}
 
 omit [I.Boundaryless] in
-/-- Over a compact set of pairs `(c, z)` of a parameter and a point of the capped domain, the
-pushforwards through `e` of the Hamiltonian vector fields of the components of the family are
+/-- Over a compact set of pairs $`(c, z)` of a parameter and a point of the capped domain, the
+pushforwards through {lean}`e` of the Hamiltonian vector fields of the components of the family are
 bounded. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_cappedExchange_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -146,9 +152,10 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_cappedExchange_le
   exact ⟨max Ls Lt, fun q hq x ↦ ⟨(hLs q hq x).trans (le_max_left _ _),
     (hLt q hq x).trans (le_max_right _ _)⟩⟩
 
-/-- **On the pair of pants.** With the Hamiltonian of the capped end set to `0`, the family is
-cylindrical on the three ends of `S = ℂ ∖ {0, 1}`, its output end recentred at the parameter, so
-the whole-domain compactness theorem for families with a recentred output end applies on `S`. -/
+/-- *On the pair of pants.* With the Hamiltonian of the capped end set to $`0`, the family is
+cylindrical on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, its output end recentred at
+the parameter, so the whole-domain compactness theorem for families with a recentred output end
+applies on $`S`. -/
 private theorem exists_pos_forall_subseq_off_finset_thricePuncturedSphereReal_cappedExchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q))) (hL : 4 < L)
@@ -231,30 +238,33 @@ private theorem exists_pos_forall_subseq_off_finset_thricePuncturedSphereReal_ca
     (fun c hc q hq s t x hs ↦ hJe c hc q hq s t x ((le_max_left _ _).trans hs))
     (fun c hc s t x hs ↦ hJe' c hc s t x ((le_max_left _ _).trans hs)) he he_inj
 
-/-- **Solutions of the input-exchange family capped at `0` in a closed manifold converge off
-finitely many bubbling points on the whole capped domain.** Let `ω` be a nondegenerate two-form on
-a closed manifold `M`, let `H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, fix a neck
-length `L > 4`, and let `K_c` be the perturbations of the input-exchange family capped at `0`. Let
-`J_c(z, x)` be structures on the tangent spaces of `M`, tamed by `ω` for `c` in a compact window
-`C ⊆ [0, 1]` of parameters and `z` in the capped domain `S₁ = ℂ ∖ {1}` (in real coordinates),
-which read in the chart at every point of `M` are `C²` jointly in `(c, z, y)` on
-`W × (chart target)` for an open `W ⊇ C × S₁`, and which beyond `T₀` are structures `J_q(t, x)`
-independent of `c` in the end coordinates of each input end `q` of `S = ℂ ∖ {0, 1}` and of the
-output end recentred at `c`. Let `e : M → F` be an injective `C¹` map into a normed space, such as
-the Whitney embedding, and over every compact `D ⊆ S₁` let the structures `J_c`, `c ∈ C`, be
-uniformly tame with respect to `e`. There is a threshold `δ > 0` with the following property. Let
-`uₖ` be `C³` maps from `S₁` to `M` solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` there
-for the structures `J_{cₖ}(z, u)`, with `cₖ ∈ C`, whose loops along the input end at `1` and along
-the output end recentred at `cₖ` converge pointwise to loops `x₁ₖ` and `x_∞ₖ`, whose symplectic
-area densities are integrable over `S`, and whose topological energy
-`∫_S uₖ^*ω + ∫₀¹ H_1(t, x₁ₖ(t)) dt - ∫₀¹ H_∞(t, x_∞ₖ(t)) dt` is at most `A`; their Floer energy
-densities are then integrable over `S`. Then there are a
-subsequence `φ`, a limit `c₀ ∈ C` of the parameters `c_{φ n}`, a finite set `Z ⊆ S₁` with
-`#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))` and a map `v : S₁ \ Z → M`, continuous, such that along
-`φ` every disc about a point of `Z` eventually carries energy at least `δ`, the energy densities
-are eventually bounded near every point of `S₁ \ Z`, and the solutions converge to `v` on
-`S₁ \ Z`, locally uniformly after applying `e` and pointwise in `M`. The point `0`, where the
-plane is inserted, is treated like any other point of `S₁`. -/
+/-- *Solutions of the input-exchange family capped at $`0` in a closed manifold converge off
+finitely many bubbling points on the whole capped domain.* Let {lean}`ω` be a nondegenerate two-form
+on a closed manifold {lean}`M`, let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`,
+fix a neck length $`L > 4`, and let $`K_c` be the perturbations of the input-exchange family capped
+at $`0`. Let $`J_c(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` for
+$`c` in a compact window $`C \subseteq [0, 1]` of parameters and $`z` in the capped domain
+$`S_1 = \mathbb{C} \setminus \{1\}` (in real coordinates), which read in the chart at every point of
+{lean}`M` are $`C^2` jointly in $`(c, z, y)` on $`W \times (\text{chart target})` for an open
+$`W \supseteq C \times S_1`, and which beyond {lean}`T₀` are structures $`J_q(t, x)` independent of
+$`c` in the end coordinates of each input end $`q` of $`S = \mathbb{C} \setminus \{0, 1\}` and of
+the output end recentred at $`c`. Let $`e : M \to F` be an injective $`C^1` map into a normed space,
+such as the Whitney embedding, and over every compact $`D \subseteq S_1` let the structures $`J_c`,
+$`c \in C`, be uniformly tame with respect to {lean}`e`. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` maps from $`S_1` to {lean}`M` solving the Floer equation
+$`(du - X_{K_{c_k}})^{0,1} = 0` there for the structures $`J_{c_k}(z, u)`, with $`c_k \in C`, whose
+loops along the input end at $`1` and along the output end recentred at $`c_k` converge pointwise to
+loops $`x_{1k}` and $`x_{\infty k}`, whose symplectic area densities are integrable over $`S`, and
+whose topological energy
+$`\int_S u_k^*\omega + \int_0^1 H_1(t, x_{1k}(t))\,dt - \int_0^1 H_\infty(t, x_{\infty k}(t))\,dt`
+is at most $`A`; their Floer energy densities are then integrable over $`S`. Then there are a
+subsequence $`\varphi`, a limit $`c_0 \in C` of the parameters $`c_{\varphi n}`, a finite set
+$`Z \subseteq S_1` with $`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_\infty))` and a map
+$`v : S_1 \setminus Z \to M`, continuous, such that along $`\varphi` every disc about a point of
+$`Z` eventually carries energy at least $`\delta`, the energy densities are eventually bounded near
+every point of $`S_1 \setminus Z`, and the solutions converge to $`v` on $`S_1 \setminus Z`, locally
+uniformly after applying {lean}`e` and pointwise in {lean}`M`. The point $`0`, where the plane is
+inserted, is treated like any other point of $`S_1`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_cappedExchange_ne_one
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

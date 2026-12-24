@@ -8,69 +8,74 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Index
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index is constant along the input-exchange family
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on the pair of pants
-`S = ℂ ∖ {0, 1}`: the pair-of-pants datum far out on the two input ends, and on the output end the
-pair-of-pants datum translated by `c`, which is `H_∞(t) dt` in the end chart `c + φ'_∞` recentred
-at `c`. At each member the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized
-operator is Fredholm, and its index only depends on the end data of that member
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Index`). Since the end data move with
-`c`, this file compares different members: the index along a member of the family is the index of
-the pair of pants it is translated from
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate`).
-At `c = 1` the member is the reflection of the pair of pants with exchanged inputs
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_one`), so this
-links the indices of the two pairs of pants whose products graded commutativity compares.
+$`K_c`, given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`,
+$`0 \le c \le 1`, on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`: the pair-of-pants datum
+far out on the two input ends, and on the output end the pair-of-pants datum translated by $`c`,
+which is $`H_{\infty}(t) dt` in the end chart $`c + \varphi'_{\infty}` recentred at $`c`. At each
+member the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator is
+Fredholm, and its index only depends on the end data of that member
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Index`). Since the end data move
+with $`c`, this file compares different members: the index along a member of the family is the index
+of the pair of pants it is translated from
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate`).
+At $`c = 1` the member is the reflection of the pair of pants with exchanged inputs
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Reflection")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_one`),
+so this links the indices of the two pairs of pants whose products graded commutativity compares.
 
-The comparison is a deformation in `c`.
+The comparison is a deformation in $`c`.
 
-* **Cut-off translations.** The map `ψ_c = Φ_{-c}`, for the diffeomorphisms `Φ_c` that transport
-  the energy identity to the members of the family (`TauCeti.Floer.exchangeMap`), is the identity
-  on the disc `|z| ≤ 3`, near the input ends, and the translation by `-c` off the disc `|z| < 8`,
-  far out on the output end. It is smooth jointly in `c` and the point
-  (`TauCeti.Floer.contDiff_uncurry_exchangeMap`), and for `|c| ≤ 1` it maps `S` to itself. Data
-  `(J, K_s, K_t)` and a map `u` of a pair of pants, read through `ψ_c`, therefore have the end data
-  of the member `c`, with the same orbits; so their linearized operator is Fredholm.
-* **Continuity.** These operators depend continuously on `c ∈ [0, 1]` in operator norm, which by
+* *Cut-off translations.* The map $`\psi_c = \Phi_{-c}`, for the diffeomorphisms $`\Phi_c` that
+  transport the energy identity to the members of the family ({name}`TauCeti.Floer.exchangeMap`), is
+  the identity on the disc $`|z| \le 3`, near the input ends, and the translation by $`-c` off the
+  disc $`|z| < 8`, far out on the output end. It is smooth jointly in $`c` and the point
+  ({name}`TauCeti.Floer.contDiff_uncurry_exchangeMap`), and for $`|c| \le 1` it maps $`S` to itself.
+  Data $`(J, K_s, K_t)` and a map $`u` of a pair of pants, read through $`\psi_c`, therefore have
+  the end data of the member $`c`, with the same orbits; so their linearized operator is Fredholm.
+* *Continuity.* These operators depend continuously on $`c \in [0, 1]` in operator norm, which by
   the local constancy of the index of a continuous Fredholm family
-  (`ContinuousOn.index_eq_of_isPreconnected`) gives them all the index of the pair of pants at
-  `c = 0`. Over a compact annulus their coefficient fields are jointly continuous in `c` and the
-  point, and near the input ends they do not move. Far out on the output end the fields are those
-  of the translates of the pair of pants, and these are, uniformly in `|c| ≤ 1`, close to the field
+  ({name}`ContinuousOn.index_eq_of_isPreconnected`) gives them all the index of the pair of pants at
+  $`c = 0`. Over a compact annulus their coefficient fields are jointly continuous in $`c` and the
+  point, and near the input ends they do not move. Far out on the output end the fields are those of
+  the translates of the pair of pants, and these are, uniformly in $`|c| \le 1`, close to the field
   of the pair of pants itself
-  (`TauCeti.SymplecticForm.exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`): the
+  ({name}`TauCeti.SymplecticForm.exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`): the
   compact set off which the fields are close grows as the tolerance shrinks
-  (`TauCeti.tendsto_eLpNorm_top_sub_of_forall_exists_isCompact`).
-* **Changing the data and the map over the core.** At the member `c`, any data with the same end
-  data and any map equal far out to the translate of the pair of pants give the same index
-  (`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data` and
-  `index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`, in the namespace
-  `TauCeti.SymplecticForm`).
+  ({name}`TauCeti.tendsto_eLpNorm_top_sub_of_forall_exists_isCompact`).
+* *Changing the data and the map over the core.* At the member $`c`, any data with the same end data
+  and any map equal far out to the translate of the pair of pants give the same index
+  ({name (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`
+  and
+  {name (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map)}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
 
-The facts about `ψ_c` used here hold for arbitrary Floer data, and those about the coefficient
+The facts about $`\psi_c` used here hold for arbitrary Floer data, and those about the coefficient
 fields and the continuity of the operators for an arbitrary conformal weight on an arbitrary domain
-(`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp`); the
-input-exchange family capped at `0` uses them as well
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Translation`). The index is not
-computed here.
+({forward}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp`);
+the input-exchange family capped at $`0` uses them as well
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Translation`). The
+index is not computed here.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate`:
-  the linearized operator of a member `c` of the input-exchange family, along a map equal far out
-  to the translate by `c` of a pair of pants, has the index of the linearized operator of the pair
+* {forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate`:
+  the linearized operator of a member $`c` of the input-exchange family, along a map equal far out
+  to the translate by $`c` of a pair of pants, has the index of the linearized operator of the pair
   of pants.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its graded
   commutativity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix A, on the stability of the Fredholm index under continuous deformations.
 -/
 
@@ -84,7 +89,8 @@ open scoped ENNReal NNReal Topology Manifold
 
 namespace TauCeti.Floer
 
-/-- For `|c| ≤ 1` the map `Φ_{-c}` maps the pair of pants `S = ℂ ∖ {0, 1}` to itself. -/
+/-- For $`|c| \le 1` the map $`\Phi_{-c}` maps the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` to itself. -/
 private theorem exchangeMap_neg_mem {c : ℝ} (hc : |c| ≤ 1) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) : exchangeMap (-c) z ∈ thricePuncturedSphereReal :=
   (exchangeMap_mem_thricePuncturedSphereReal_iff (by rwa [abs_neg]) z).2 hz
@@ -93,8 +99,8 @@ section EndData
 
 variable {α M : Type*} {R₁ R : ℝ}
 
-/-- Far out on an input end, a family equal to `J_q(t)` in the end chart still is when read
-through `Φ_{-c}`. -/
+/-- Far out on an input end, a family equal to $`J_q(t)` in the end chart still is when read
+through $`\Phi_{-c}`. -/
 private theorem comp_exchangeMap_neg_positiveEndChart_eq {J : ℝ × ℝ → α}
     {Je : Puncture → ℝ → α} (hJeq : ∀ q (ζ : ℝ × ℝ), R₁ ≤ ζ.1 → J (positiveEndChart q ζ) = Je q ζ.2)
     (hR₁ : R₁ ≤ R) (hR : 1 < R) (c : ℝ) (q : Puncture) (hq : q ≠ inf) (ζ : ℝ × ℝ)
@@ -102,8 +108,8 @@ private theorem comp_exchangeMap_neg_positiveEndChart_eq {J : ℝ × ℝ → α}
   rw [exchangeMap_eq_self_of_pos hq (by rw [fst_positiveEndCoord_positiveEndChart]; linarith)]
   exact hJeq q ζ (hR₁.trans hζ)
 
-/-- Far out on the output end recentred at `c`, a family equal to `J_∞(t)` in the standard end
-chart reads as `J_∞(t)` through `Φ_{-c}`. -/
+/-- Far out on the output end recentred at {lean}`c`, a family equal to $`J_{\infty}(t)` in the
+standard end chart reads as $`J_{\infty}(t)` through $`\Phi_{-c}`. -/
 private theorem comp_exchangeMap_neg_positiveEndChart_inf_add_eq {J : ℝ × ℝ → α}
     {Je : Puncture → ℝ → α} (hJeq : ∀ q (ζ : ℝ × ℝ), R₁ ≤ ζ.1 → J (positiveEndChart q ζ) = Je q ζ.2)
     (hR₁ : R₁ ≤ R) {c : ℝ} (hc : |c| ≤ 1) (hR : 1 < R) (ζ : ℝ × ℝ) (hζ : R ≤ ζ.1) :
@@ -111,8 +117,8 @@ private theorem comp_exchangeMap_neg_positiveEndChart_inf_add_eq {J : ℝ × ℝ
   rw [exchangeMap_neg_add_eq hc (by rw [fst_positiveEndCoord_positiveEndChart]; linarith)]
   exact hJeq inf ζ (hR₁.trans hζ)
 
-/-- Far out on an input end, data equal to the pair-of-pants perturbation of `H` still are when
-read through `Φ_{-c}`. -/
+/-- Far out on an input end, data equal to the pair-of-pants perturbation of {lean}`H` still are
+when read through $`\Phi_{-c}`. -/
 private theorem comp_exchangeMap_neg_eq_pairOfPantsPerturbation {H : Puncture → ℝ → M → ℝ}
     {Ks Kt : ℝ × ℝ → M → ℝ}
     (hK : ∀ q, ∀ z ∈ thricePuncturedSphereReal, R₁ ≤ (positiveEndCoord q z).1 →
@@ -127,8 +133,8 @@ private theorem comp_exchangeMap_neg_eq_pairOfPantsPerturbation {H : Puncture �
   rw [exchangeMap_eq_self_of_pos hq (by linarith)]
   exact hK q z hz (hR₁.trans hzR)
 
-/-- Far out on the output end recentred at `c`, data equal to the pair-of-pants perturbation of
-`H` read through `Φ_{-c}` are that perturbation at the point of the standard chart. -/
+/-- Far out on the output end recentred at {lean}`c`, data equal to the pair-of-pants perturbation
+of {lean}`H` read through $`\Phi_{-c}` are that perturbation at the point of the standard chart. -/
 private theorem comp_exchangeMap_neg_add_eq_pairOfPantsPerturbation {H : Puncture → ℝ → M → ℝ}
     {Ks Kt : ℝ × ℝ → M → ℝ}
     (hK : ∀ q, ∀ z ∈ thricePuncturedSphereReal, R₁ ≤ (positiveEndCoord q z).1 →
@@ -160,8 +166,8 @@ theorem tendstoUniformlyOn_comp_exchangeMap {q : Puncture} (hq : q ≠ inf) (c :
       (by rw [fst_positiveEndCoord_positiveEndChart]; exact hs)).eq_of_nhds
     simp only [h, id_eq])
 
-/-- Along the output end recentred at `c`, the loops of a map read through the cut-off translation
-are eventually those of the map along the standard chart. -/
+/-- Along the output end recentred at {lean}`c`, the loops of a map read through the cut-off
+translation are eventually those of the map along the standard chart. -/
 theorem tendstoUniformlyOn_comp_exchangeMap_inf {c : ℝ} (hc : |c| ≤ 1) {u : ℝ × ℝ → V}
     {x : ℝ → V}
     (hux : TendstoUniformlyOn (fun s t ↦ u (positiveEndChart inf (s, t))) x atTop (Icc 0 1)) :
@@ -187,7 +193,7 @@ theorem tendstoUniformlyOn_sliceDefect_comp_exchangeMap [NormedSpace ℝ V] {q :
           (by rw [fst_positiveEndCoord_positiveEndChart]; exact hζ)).eq_of_nhds
         simp only [comp_apply, h, id_eq]))
 
-/-- Along the output end recentred at `c`, the slice defects of a map read through the cut-off
+/-- Along the output end recentred at {lean}`c`, the slice defects of a map read through the cut-off
 translation are eventually those of the map along the standard chart. -/
 theorem tendstoUniformlyOn_sliceDefect_comp_exchangeMap_inf [NormedSpace ℝ V] {c : ℝ}
     (hc : |c| ≤ 1) {X : ℝ → V → V} {u : ℝ × ℝ → V}
@@ -228,9 +234,9 @@ theorem isComplexLinearMap_comp_exchangeMap (ω : SymplecticForm V) {q : Punctur
     h.eq_of_nhds, id_eq, hJ]
   exact hF
 
-/-- Far out on the output end recentred at `c`, a map read through the cut-off translation solves
-the Floer equation of data equal there to the translates by `c` of data for which the map itself
-solves it in the standard chart. -/
+/-- Far out on the output end recentred at {lean}`c`, a map read through the cut-off translation
+solves the Floer equation of data equal there to the translates by {lean}`c` of data for which the
+map itself solves it in the standard chart. -/
 theorem isComplexLinearMap_comp_exchangeMap_inf (ω : SymplecticForm V) {c : ℝ}
     (hc : |c| ≤ 1) {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V} {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1)
@@ -256,7 +262,7 @@ theorem isComplexLinearMap_comp_exchangeMap_inf (ω : SymplecticForm V) {c : ℝ
   rw [hJ]
   exact hF
 
-/-- On the disc `|z| < 3`, data and a map read through the cut-off translation have the coefficient
+/-- On the disc $`|z| < 3`, data and a map read through the cut-off translation have the coefficient
 field of the data and the map themselves. -/
 private theorem floerConformalJetCoeff_comp_exchangeMap_of_norm_lt (ω : SymplecticForm V)
     (ρ : ℝ × ℝ → ℝ) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (c : ℝ)
@@ -267,8 +273,8 @@ private theorem floerConformalJetCoeff_comp_exchangeMap_of_norm_lt (ω : Symplec
   have h := exchangeMap_eventuallyEq_id (c := -c) hz
   ω.floerConformalJetCoeff_comp_congr_of_eventuallyEq ρ J Ks Kt h.eq_of_nhds (h.fun_comp u)
 
-/-- Off the disc `|z| ≤ 8`, data and a map read through the cut-off translation have the
-coefficient field of their translates by `c`. -/
+/-- Off the disc $`|z| \le 8`, data and a map read through the cut-off translation have the
+coefficient field of their translates by {lean}`c`. -/
 private theorem floerConformalJetCoeff_comp_exchangeMap_of_lt_norm (ω : SymplecticForm V)
     (ρ : ℝ × ℝ → ℝ) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (c : ℝ)
     {z : ℝ × ℝ} (hz : 8 < ‖Complex.equivRealProdCLM.symm z‖) :
@@ -279,9 +285,10 @@ private theorem floerConformalJetCoeff_comp_exchangeMap_of_lt_norm (ω : Symplec
   have h := exchangeMap_neg_eventuallyEq_sub c hz
   ω.floerConformalJetCoeff_comp_congr_of_eventuallyEq ρ J Ks Kt h.eq_of_nhds (h.fun_comp u)
 
-/-- The coefficient fields of data and a map read through the cut-off translations `ψ_c` are
-jointly continuous in `c` and the point, for a conformal weight `ρ` on a domain `U`, at every
-point `z` of `U` with `ψ_{c₀}(z) ∈ U`, when the data are regular along the map on `U`. -/
+/-- The coefficient fields of data and a map read through the cut-off translations $`\psi_c` are
+jointly continuous in $`c` and the point, for a conformal weight {lean}`ρ` on a domain {lean}`U`, at
+every point {lean}`z` of {lean}`U` with $`\psi_{c_0}(z) \in U`, when the data are regular along the
+map on {lean}`U`. -/
 theorem continuousAt_floerConformalJetCoeff_comp_exchangeMap (ω : SymplecticForm V)
     {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} (hρ : ConformalSobolev.IsWeight U ρ)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
@@ -312,12 +319,12 @@ theorem continuousAt_floerConformalJetCoeff_comp_exchangeMap (ω : SymplecticFor
     (u := fun c z ↦ u (exchangeMap (-c) z)) (p := (c₀, z)) hJf hKsf hKtf huf
     (hρ.continuousOn.continuousAt (hρ.isOpen.mem_nhds hz)) (hρ.pos z hz)
 
-/-- Off the annulus `3 ≤ |z| ≤ r`, for `r = 2 exp (2π max T 1)`, the coefficient fields of data and
-a map read through two cut-off translations `ψ_c` and `ψ_{c₀}`, with `|c|, |c₀| ≤ 1`, for a weight
-`ρ`, are within `ε` of each other, provided that beyond the height `T` of the output end the fields
-of all the translates by `|c| ≤ 1` are within `ε / 2` of the field of the data: near the input
-ends both are the field of the data, and far out on the output end both are fields of
-translates. -/
+/-- Off the annulus $`3 \le |z| \le r`, for $`r = 2 \exp(2\pi \max(T, 1))`, the coefficient fields
+of data and a map read through two cut-off translations $`\psi_c` and $`\psi_{c_0}`, with
+$`|c|, |c_0| \le 1`, for a weight {lean}`ρ`, are within {lean}`ε` of each other, provided that
+beyond the height {lean}`T` of the output end the fields of all the translates by $`|c| \le 1` are
+within $`\varepsilon / 2` of the field of the data: near the input ends both are the field of the
+data, and far out on the output end both are fields of translates. -/
 theorem norm_floerConformalJetCoeff_comp_exchangeMap_sub_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {ρ : ℝ × ℝ → ℝ} {T ε : ℝ} (hε : 0 < ε)
@@ -377,16 +384,16 @@ theorem norm_floerConformalJetCoeff_comp_exchangeMap_sub_le (ω : SymplecticForm
       (fun z y ↦ (J (z - (c₀, 0)) y).toLinearMap.toContinuousLinearMap) (fun z ↦ Ks (z - (c₀, 0)))
       (fun z ↦ Kt (z - (c₀, 0))) (fun z ↦ u (z - (c₀, 0))) z)]
 
-/-- **The operators read through the cut-off translations form a continuous family.** Let `ρ` be
-a conformal weight on a domain `U` containing every point `|z| ≥ 3` and mapped to itself by `ψ_c`
-for `|c| ≤ 1`, and let the data be regular along the map on `U`. Suppose that for `0 ≤ c ≤ 1` the
-coefficient field on conformal jets of the data and the map read through `ψ_c` is essentially
-bounded, and that for every `ε > 0` there is a height of the output end beyond which the fields of
-all the translates by `|c| ≤ 1` are within `ε` of the field of the data. Then the linearized
-operators of the data and the map read through `ψ_c` depend continuously on `c ∈ [0, 1]` in
-operator norm: over a compact annulus `3 ≤ |z| ≤ r` the fields are jointly continuous in `c` and
-the point, and off it they are close
-(`norm_floerConformalJetCoeff_comp_exchangeMap_sub_le`). -/
+/-- *The operators read through the cut-off translations form a continuous family.* Let {lean}`ρ` be
+a conformal weight on a domain {lean}`U` containing every point $`|z| \ge 3` and mapped to itself by
+$`\psi_c` for $`|c| \le 1`, and let the data be regular along the map on {lean}`U`. Suppose that for
+$`0 \le c \le 1` the coefficient field on conformal jets of the data and the map read through
+$`\psi_c` is essentially bounded, and that for every $`\varepsilon > 0` there is a height of the
+output end beyond which the fields of all the translates by $`|c| \le 1` are within $`\varepsilon`
+of the field of the data. Then the linearized operators of the data and the map read through
+$`\psi_c` depend continuously on $`c \in [0, 1]` in operator norm: over a compact annulus
+$`3 \le |z| \le r` the fields are jointly continuous in $`c` and the point, and off it they are
+close ({name}`norm_floerConformalJetCoeff_comp_exchangeMap_sub_le`). -/
 theorem continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp
     (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} (hρ : ConformalSobolev.IsWeight U ρ)
     (hU : ∀ z : ℝ × ℝ, 3 ≤ ‖Complex.equivRealProdCLM.symm z‖ → z ∈ U)
@@ -443,14 +450,14 @@ theorem continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The cut-off translates of a pair of pants lie along the input-exchange family.** Let
-`(J, K_s, K_t)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}` which far out on each end are
-the structures `J_q(t)` and the pair-of-pants perturbation of `H`, and let `u` be a map solving
-the Floer equation there and converging to nondegenerate orbits `x_q`, with the data regular and
-compatible along `u`. For `0 ≤ c ≤ 1`, the data and the map read through the cut-off translation
-`ψ_c` have the end data of the member `c` of the input-exchange family, with the output end
-recentred at `c`; so their linearized operator is Fredholm and its coefficient field on conformal
-jets is essentially bounded. -/
+/-- *The cut-off translates of a pair of pants lie along the input-exchange family.* Let
+$`(J, K_s, K_t)` be Floer data on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` which far
+out on each end are the structures $`J_q(t)` and the pair-of-pants perturbation of {lean}`H`, and
+let {lean}`u` be a map solving the Floer equation there and converging to nondegenerate orbits
+$`x_q`, with the data regular and compatible along {lean}`u`. For $`0 \le c \le 1`, the data and the
+map read through the cut-off translation $`\psi_c` have the end data of the member {lean}`c` of the
+input-exchange family, with the output end recentred at {lean}`c`; so their linearized operator is
+Fredholm and its coefficient field on conformal jets is essentially bounded. -/
 private theorem isFredholm_and_memLp_comp_exchangeMap (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)
@@ -551,12 +558,12 @@ private theorem isFredholm_and_memLp_comp_exchangeMap (ω : SymplecticForm F)
       (tendstoUniformlyOn_comp_exchangeMap_inf hcabs (hux inf)) hδ'
       (tendstoUniformlyOn_sliceDefect_comp_exchangeMap_inf hcabs (hδ inf))⟩
 
-/-- **The cut-off translates of a pair of pants form a continuous family.** Under the hypotheses of
-`isFredholm_and_memLp_comp_exchangeMap`, the linearized operators of the data and map read
-through the cut-off translations `ψ_c` depend continuously on `c ∈ [0, 1]` in operator norm
-(`continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp`): far out on the output end
-their coefficient fields are, uniformly in `c`, close to the coefficient field of the pair of pants
-(`exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`). -/
+/-- *The cut-off translates of a pair of pants form a continuous family.* Under the hypotheses of
+{name}`isFredholm_and_memLp_comp_exchangeMap`, the linearized operators of the data and map read
+through the cut-off translations $`\psi_c` depend continuously on $`c \in [0, 1]` in operator norm
+({name}`continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp`): far out on the
+output end their coefficient fields are, uniformly in $`c`, close to the coefficient field of the
+pair of pants ({name}`exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`). -/
 private theorem continuousOn_floerConformalSobolevOperator_comp_exchangeMap (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {L : Puncture → ℝ≥0}
@@ -616,11 +623,11 @@ private theorem continuousOn_floerConformalSobolevOperator_comp_exchangeMap (ω 
     (fun ζ hζ ↦ (hu _ (hS hζ)).differentiableAt one_ne_zero) (fun ζ hζ ↦ hF inf _ (hS hζ) (hR hζ))
     (continuous_iff_continuousAt.2 fun t ↦ (hx inf t).continuousAt) (hxp inf) (hux inf) (hδ inf) hε
 
-/-- **The index is constant along the cut-off translates of a pair of pants.** Under the hypotheses
-of `isFredholm_and_memLp_comp_exchangeMap`, for `0 ≤ c ≤ 1` the linearized operator of the data
-and map read through the cut-off translation `ψ_c` has the index of the linearized operator of
-the pair of pants itself: the family is continuous and Fredholm over `[0, 1]`, and `ψ_0` is the
-identity. -/
+/-- *The index is constant along the cut-off translates of a pair of pants.* Under the hypotheses of
+{name}`isFredholm_and_memLp_comp_exchangeMap`, for $`0 \le c \le 1` the linearized operator of the
+data and map read through the cut-off translation $`\psi_c` has the index of the linearized operator
+of the pair of pants itself: the family is continuous and Fredholm over $`[0, 1]`, and $`\psi_0` is
+the identity. -/
 private theorem index_floerConformalSobolevOperator_comp_exchangeMap (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {L : Puncture → ℝ≥0}
@@ -671,31 +678,34 @@ private theorem index_floerConformalSobolevOperator_comp_exchangeMap (ω : Sympl
     ⟨le_rfl, zero_le_one⟩
   simpa only [neg_zero, exchangeMap_zero, id] using h
 
-/-- **The index is constant along the input-exchange family.** Let `F` be a finite-dimensional
-complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_q` be jointly `C³`
-period-one Hamiltonians on the three ends of the pair of pants `S = ℂ ∖ {0, 1}`, with
-nondegenerate one-periodic orbits `x_q` of the end Hamiltonians, and let `0 ≤ c ≤ 1`.
+/-- *The index is constant along the input-exchange family.* Let {lean}`F` be a finite-dimensional
+complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the three ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, with
+nondegenerate one-periodic orbits $`x_q` of the end Hamiltonians, and let $`0 \le c \le 1`.
 
-* Let `(J₀, K_s, K_t)` be Floer data of the pair of pants: `ω`-tame structures which, like `K_s`
-  and `K_t`, are far out on each end the structures `J_q(t)` and the pair-of-pants perturbation of
-  `H`; let `u₀` be a `C³` map on `S` solving their Floer equation far out and converging there to
-  the orbits `x_q`, with the data regular and `ω`-compatible along `u₀`.
-* Let `J₁` be `ω`-tame structures, `C¹` and `ω`-compatible on `S`, equal far out to `J_q(t)` on
-  the input ends and on the output end recentred at `c`, and let `u₁` be a `C³` map on `S` equal
-  far out to `u₀` on the input ends and to its translate `z ↦ u₀(z - c)` on the output end.
+* Let $`(J_0, K_s, K_t)` be Floer data of the pair of pants: {lean}`ω`-tame structures which, like
+  $`K_s` and $`K_t`, are far out on each end the structures $`J_q(t)` and the pair-of-pants
+  perturbation of {lean}`H`; let {lean}`u₀` be a $`C^3` map on $`S` solving their Floer equation far
+  out and converging there to the orbits $`x_q`, with the data regular and {lean}`ω`-compatible
+  along {lean}`u₀`.
+* Let {lean}`J₁` be {lean}`ω`-tame structures, $`C^1` and {lean}`ω`-compatible on $`S`, equal far
+  out to $`J_q(t)` on the input ends and on the output end recentred at {lean}`c`, and let
+  {lean}`u₁` be a $`C^3` map on $`S` equal far out to {lean}`u₀` on the input ends and to its
+  translate $`z \mapsto u_0(z - c)` on the output end.
 
-Then the realization `D_{u₁} : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of
-`(J₁, K_c)`, for the member `K_c = TauCeti.Floer.exchangePerturbation H c` of the input-exchange
-family, has the index of the realization `D_{u₀}` of the linearized Floer operator of the pair of
-pants.
+Then the realization $`D_{u_1} : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of
+$`(J_1, K_c)`, for the member $`K_c`, given by {name}`TauCeti.Floer.exchangePerturbation` applied to
+$`H` and $`c` of the input-exchange family, has the index of the realization $`D_{u_0}` of the
+linearized Floer operator of the pair of pants.
 
-Reading the pair of pants through translations `ψ_c` of the domain by `-c`, cut off to the
+Reading the pair of pants through translations $`\psi_c` of the domain by $`-c`, cut off to the
 identity near the input ends, gives a family of data and maps with the end data of the members of
-the input-exchange family. Their linearized operators are Fredholm and depend continuously on `c`
-in operator norm, so they all have the index of the pair of pants; at each member the data and the
-map over the core do not change the index
-(`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`,
-`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`). -/
+the input-exchange family. Their linearized operators are Fredholm and depend continuously on
+{lean}`c` in operator norm, so they all have the index of the pair of pants; at each member the data
+and the map over the core do not change the index
+({name}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_recentered_data`,
+{name}`index_floerConformalSobolevOperator_exchangePerturbation_eq_of_map`). -/
 theorem index_floerConformalSobolevOperator_exchangePerturbation_eq_of_translate
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)

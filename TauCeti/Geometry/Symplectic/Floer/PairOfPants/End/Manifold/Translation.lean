@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits at translated ends of the pair of pants, off finitely many points
 
-Domains built from the pair of pants `S = ℂ ∖ {0, 1}`, such as the capped domains of the
-cap-gluing families of the unit, carry ends of `S` translated by some `o`, and the limits of
-Floer solutions on them are defined only off a finite set `Z` of bubbling points. This file
-extends `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`, the breaking
-of an orbit along an end of `S` for a map on an open set, to such translated ends:
+Domains built from the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, such as the capped
+domains of the cap-gluing families of the unit, carry ends of $`S` translated by some $`o`, and the
+limits of Floer solutions on them are defined only off a finite set $`Z` of bubbling points. This
+file extends
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`,
+the breaking of an orbit along an end of $`S` for a map on an open set, to such translated ends:
 
-* `TauCeti.Floer.exists_isOpen_forall_add_mem_sdiff`: if an open set `V` contains the end `q`
-  translated by `o` beyond some height, then for a finite set `Z` an open set of points beyond any
-  given height of the end `q`, whose translates by `o` lie in `V \ Z`, contains the part `s > a`
-  of the end for some height `a`;
-* `exists_pos_forall_le_of_endChart_add`: structures `J(z, x)` that are uniformly tame on the
-  compact subsets of a set `D₀`, and equal to end structures `J_q(t, x)` on the end `q` translated
-  by `o` beyond a height `T₀`, have uniformly tame end structures as soon as one circle of the
-  translated end beyond `T₀` lies in `D₀`;
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer`: a finite-energy `C¹`
-  Floer solution `v` on `V \ Z`, for a datum that, translated by `o`, is `H_q(t) dt` on the end
-  `q`, breaks off a one-periodic orbit of `H_q` along the translated end: the loops
-  `t ↦ v(φ_q(±σ_n, t) + o)` converge to it for some heights `σ_n → ∞`.
+* {forward}`TauCeti.Floer.exists_isOpen_forall_add_mem_sdiff`: if an open set $`V` contains the end
+  $`q` translated by $`o` beyond some height, then for a finite set $`Z` an open set of points
+  beyond any given height of the end $`q`, whose translates by $`o` lie in $`V \setminus Z`,
+  contains the part $`s > a` of the end for some height $`a`;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_le_of_endChart_add)}`exists_pos_forall_le_of_endChart_add`:
+  structures $`J(z, x)` that are uniformly tame on the compact subsets of a set $`D_0`, and equal to
+  end structures $`J_q(t, x)` on the end $`q` translated by $`o` beyond a height $`T_0`, have
+  uniformly tame end structures as soon as one circle of the translated end beyond $`T_0` lies in
+  $`D_0`;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer`:
+  a finite-energy $`C^1` Floer solution $`v` on $`V \setminus Z`, for a datum that, translated by
+  $`o`, is $`H_q(t) dt` on the end $`q`, breaks off a one-periodic orbit of $`H_q` along the
+  translated end: the loops $`t \mapsto v(\varphi_q(\pm\sigma_n, t) + o)` converge to it for some
+  heights $`\sigma_n \to \infty`.
 
-The case `o = 0` covers maps defined off finitely many points of an untranslated end.
+The case $`o = 0` covers maps defined off finitely many points of an untranslated end.
 
-**Proof.** The finite set `Z` lies below some height of the translated end, which gives the open
-region. The end structures are the structures on one circle of the end, a compact set since the
-end chart has period one in the angular coordinate. Translating the map and the datum by `-o`
-preserves the Floer equation (`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_add_right`) and the
-energy (`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`), so the theorem for
-maps on an open set applies.
+*Proof.* The finite set $`Z` lies below some height of the translated end, which gives the open
+region. The end structures are the structures on one circle of the end, a compact set since the end
+chart has period one in the angular coordinate. Translating the map and the datum by $`-o` preserves
+the Floer equation ({name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_add_right`) and the energy
+({name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`), so the theorem for maps
+on an open set applies.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
 -/
@@ -58,10 +64,11 @@ namespace Floer
 
 /-! ### Translated ends off finitely many points -/
 
-/-- **The translated end region off finitely many points.** Let `V` be open and contain the end
-`q` translated by `o` beyond a height `a₀`. For a finite set `Z` and a height `T`, there are a
-height `a` and an open set `U` of points `z` beyond the height `T` of the end `q` with `z + o` in
-`V \ Z`, containing the image `φ'_q(ζ)` of every `ζ` with `ζ.1 > a`. -/
+/-- *The translated end region off finitely many points.* Let {lean}`V` be open and contain the end
+{lean}`q` translated by {lean}`o` beyond a height {lean}`a₀`. For a finite set {lean}`Z` and a
+height {lean}`T`, there are a height $`a` and an open set $`U` of points $`z` beyond the height
+{lean}`T` of the end {lean}`q` with $`z + o` in {lean}`V \ Z`, containing the image
+$`\varphi'_q(\zeta)` of every $`\zeta` with $`\zeta_1 > a`. -/
 theorem exists_isOpen_forall_add_mem_sdiff (q : Puncture) (o : ℝ × ℝ)
     {V : Set (ℝ × ℝ)} (hV : IsOpen V) {a₀ : ℝ}
     (hVa : ∀ ζ : ℝ × ℝ, a₀ < ζ.1 → positiveEndChart q ζ + o ∈ V) (Z : Finset (ℝ × ℝ)) (T : ℝ) :
@@ -102,10 +109,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 /-! ### Orbits at translated ends -/
 
-/-- **Structures cylindrical on a translated end are uniformly tame there.** Let `J(z, x)` be
-uniformly tame with respect to `e` on every compact subset of a set `D₀`, and equal to end
-structures `J_q(t, x)` on the end `q` translated by `o` beyond the height `T₀`. If the circle of
-that end at a height `s₀ ≥ T₀` lies in `D₀`, the end structures are uniformly tame. -/
+/-- *Structures cylindrical on a translated end are uniformly tame there.* Let $`J(z, x)` be
+uniformly tame with respect to {lean}`e` on every compact subset of a set {lean}`D₀`, and equal to
+end structures $`J_q(t, x)` on the end {lean}`q` translated by {lean}`o` beyond the height
+{lean}`T₀`. If the circle of that end at a height $`s_0 \ge T_0` lies in {lean}`D₀`, the end
+structures are uniformly tame. -/
 theorem exists_pos_forall_le_of_endChart_add (hω : ω.IsNondegenerate)
     {D₀ : Set (ℝ × ℝ)} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJc : ∀ D, IsCompact D → D ⊆ D₀ → ∃ κ > 0, ∀ z ∈ D, ∀ x w,
@@ -129,14 +137,15 @@ theorem exists_pos_forall_le_of_endChart_add (hω : ω.IsNondegenerate)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **A finite-energy Floer solution off finitely many points breaks off an orbit along a
-translated end.** Let `V` be open and contain the end `q` of the pair of pants translated by `o`
-beyond some height, let `Z` be finite, and let `v` be a `C¹` solution of the Floer equation on
-`V \ Z` with image in a compact set `B`, of finite energy there, for a perturbation `K` which,
-translated by `o`, is `H_q(t) dt` beyond `T₀` on the end `q`, and for structures `J(z, v)` equal
-there to end structures `J_q(t, x)` uniformly tame with respect to a `C¹` map `e`, injective on `B`
-with injective differential at the points of `B`. Then `v` breaks off a one-periodic orbit of
-`H_q` in `B` along the translated end. -/
+/-- *A finite-energy Floer solution off finitely many points breaks off an orbit along a translated
+end.* Let {lean}`V` be open and contain the end {lean}`q` of the pair of pants translated by
+{lean}`o` beyond some height, let {lean}`Z` be finite, and let {lean}`v` be a $`C^1` solution of the
+Floer equation on {lean}`V \ Z` with image in a compact set {lean}`B`, of finite energy there, for a
+perturbation {lean}`K` which, translated by {lean}`o`, is $`H_q(t) dt` beyond {lean}`T₀` on the end
+{lean}`q`, and for structures $`J(z, v)` equal there to end structures $`J_q(t, x)` uniformly tame
+with respect to a $`C^1` map {lean}`e`, injective on {lean}`B` with injective differential at the
+points of {lean}`B`. Then {lean}`v` breaks off a one-periodic orbit of $`H_q` in {lean}`B` along the
+translated end. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer
     (hω : ω.IsNondegenerate) (q : Puncture) (o : ℝ × ℝ) {K : ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →

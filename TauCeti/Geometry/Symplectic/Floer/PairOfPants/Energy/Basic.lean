@@ -11,49 +11,55 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature and energy of the pair-of-pants perturbation on its ends
 
-The energy of a solution of the perturbed Cauchy–Riemann equation `(du - X_K)^{0,1} = 0` is its
-symplectic area, plus the boundary integral of `K(u)`, minus the integral of the curvature
-`R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}` (`TauCeti.SymplecticForm.integral_floerEnergyDensity`).
-An energy bound for the pair-of-pants product therefore needs a bound on `∫ sup_x |R_K|` which
-does not depend on how far out the ends are cut off.
+The energy of a solution of the perturbed Cauchy–Riemann equation $`(du - X_K)^{0,1} = 0` is its
+symplectic area, plus the boundary integral of $`K(u)`, minus the integral of the curvature
+$`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}`
+({name}`TauCeti.SymplecticForm.integral_floerEnergyDensity`). An energy bound for the pair-of-pants
+product therefore needs a bound on $`\int \sup_x |R_K|` which does not depend on how far out the
+ends are cut off.
 
-This file computes the curvature of the perturbation `TauCeti.Floer.pairOfPantsPerturbation` in
-the end coordinates `z = (s, t)` of each end `q`. The curvature formula holds for Hamiltonians on
-any manifold with a two-form, and the integrated bounds are stated for a symplectic vector space.
-There the perturbation is the continuation datum `β(±s - 1) H_q(t) dt`, where `β` is the smooth
-transition function, so its curvature is `±β'(±s - 1) H_q(t)`. It is supported in the collar
-`1 ≤ ±s ≤ 2`, and since `β' ≥ 0` has total integral `1`, the integrated curvature over any part of
-the end is bounded by `∫ h`, for any bound `|H_q(t, x)| ≤ h(t)`, whatever the length of that part.
-The perturbation vanishes off the three ends
-(`TauCeti.Floer.exists_cylindricalEndLift_of_pairOfPantsPerturbation_ne_zero`), so the collars of
-the three ends carry all of its curvature.
+This file computes the curvature of the perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation`
+in the end coordinates $`z = (s, t)` of each end $`q`. The curvature formula holds for Hamiltonians
+on any manifold with a two-form, and the integrated bounds are stated for a symplectic vector space.
+There the perturbation is the continuation datum $`\beta(\pm s - 1) H_q(t) dt`, where $`\beta` is
+the smooth transition function, so its curvature is $`\pm\beta'(\pm s - 1) H_q(t)`. It is supported
+in the collar $`1 \le \pm s \le 2`, and since $`\beta' \ge 0` has total integral $`1`, the
+integrated curvature over any part of the end is bounded by $`\int h`, for any bound
+$`|H_q(t, x)| \le h(t)`, whatever the length of that part. The perturbation vanishes off the three
+ends ({name}`TauCeti.Floer.exists_cylindricalEndLift_of_pairOfPantsPerturbation_ne_zero`), so the
+collars of the three ends carry all of its curvature.
 
-The components `K_s` and `K_t` of the perturbation in end coordinates are
-`TauCeti.Floer.pairOfPantsEndComponent H q 1` and `TauCeti.Floer.pairOfPantsEndComponent H q I`.
+The components $`K_s` and $`K_t` of the perturbation in end coordinates are
+{forward_lean}`TauCeti.Floer.pairOfPantsEndComponent H q 1` and
+{forward_lean}`TauCeti.Floer.pairOfPantsEndComponent H q I`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_pairOfPantsEndComponent`: the curvature on the end
-  is `±β'(±s - 1) H_q(t)`, for a manifold target; the vector-space case is
-  `TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsEndComponent`.
-* `TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsEndComponent_eq_zero`: it vanishes
-  outside the collar `1 ≤ ±s ≤ 2`.
-* `TauCeti.SymplecticForm.integral_abs_hamiltonianCurvature_pairOfPantsEndComponent_le`: the
-  integrated curvature along any map over a rectangle `[a₁, b₁] × [a₂, b₂]` in the end is at most
-  `∫_{a₂}^{b₂} h`, uniformly in `a₁` and `b₁`.
-* `TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsEndComponent_sub_le`:
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pairOfPantsEndComponent`: the curvature on
+  the end is $`\pm\beta'(\pm s - 1) H_q(t)`, for a manifold target; the vector-space case is
+  {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsEndComponent`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_pairOfPantsEndComponent_eq_zero`: it
+  vanishes outside the collar $`1 \le \pm s \le 2`.
+* {forward}`TauCeti.SymplecticForm.integral_abs_hamiltonianCurvature_pairOfPantsEndComponent_le`:
+  the integrated curvature along any map over a rectangle $`[a_1, b_1] \times [a_2, b_2]` in the end
+  is at most $`\int_{a_2}^{b_2} h`, uniformly in $`a_1` and $`b_1`.
+* {forward}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_pairOfPantsEndComponent_sub_le`:
   consequently the Floer energy over such a rectangle differs from the symplectic area plus the
-  Hamiltonian boundary terms `∫ β(±s - 1) H_q(t, u(s, t)) dt` at its two ends by at most `∫ h`.
+  Hamiltonian boundary terms $`\int \beta(\pm s - 1) H_q(t, u(s, t)) \, dt` at its two ends by at
+  most $`\int h`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on perturbation data for the pair-of-pants product and its energy estimate.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
 -/
 
@@ -72,8 +78,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : Puncture → ℝ → M → ℝ} {q : Puncture}
 
-/-- **The curvature on an end, for a manifold target.** On the part `±s > 0` of the end `q`, the
-curvature of the pair-of-pants perturbation in end coordinates is `±β'(±s - 1) H_q(t)`. -/
+/-- *The curvature on an end, for a manifold target.* On the part $`\pm s > 0` of the end {lean}`q`,
+the curvature of the pair-of-pants perturbation in end coordinates is
+$`\pm\beta'(\pm s - 1) H_q(t)`. -/
 theorem hamiltonianCurvature_pairOfPantsEndComponent (ω : SmoothTwoForm I M)
     (hH : Periodic (H q) 1) {z : ℝ × ℝ} (hz : 0 < q.endSign * z.1) {x : M}
     (hHx : DifferentiableAt ℝ (fun t ↦ H q t x) z.2) :
@@ -98,8 +105,8 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ} {q : Puncture}
 
-/-- **The curvature on an end.** On the part `±s > 0` of the end `q`, the curvature of the
-pair-of-pants perturbation in end coordinates is `±β'(±s - 1) H_q(t)`. -/
+/-- *The curvature on an end.* On the part $`\pm s > 0` of the end {lean}`q`, the curvature of the
+pair-of-pants perturbation in end coordinates is $`\pm\beta'(\pm s - 1) H_q(t)`. -/
 theorem hamiltonianCurvature_pairOfPantsEndComponent (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) {z : ℝ × ℝ} (hz : 0 < q.endSign * z.1) {x : V}
     (hHx : DifferentiableAt ℝ (fun t ↦ H q t x) z.2) :
@@ -108,8 +115,8 @@ theorem hamiltonianCurvature_pairOfPantsEndComponent (ω : SymplecticForm V)
   rw [← hamiltonianCurvature_constSmooth]
   exact ω.constSmooth.hamiltonianCurvature_pairOfPantsEndComponent hH hz hHx
 
-/-- **The curvature is supported in the collar.** On the parts `0 < ±s < 1` and `±s > 2` of the
-end `q`, the curvature of the pair-of-pants perturbation in end coordinates vanishes. -/
+/-- *The curvature is supported in the collar.* On the parts $`0 < \pm s < 1` and $`\pm s > 2` of
+the end {lean}`q`, the curvature of the pair-of-pants perturbation in end coordinates vanishes. -/
 theorem hamiltonianCurvature_pairOfPantsEndComponent_eq_zero (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) {z : ℝ × ℝ} (hz : 0 < q.endSign * z.1)
     (hz' : q.endSign * z.1 < 1 ∨ 2 < q.endSign * z.1) (x : V) :
@@ -131,10 +138,11 @@ theorem hamiltonianCurvature_pairOfPantsEndComponent_eq_zero (ω : SymplecticFor
   rw [ω.hamiltonianCurvature_congr_of_eventuallyEq hs ht']
   exact ω.hamiltonianCurvature_cylindrical (fun t x ↦ c * H q t x) z x
 
-/-- **Uniform curvature bound on an end.** Let `h` bound the Hamiltonian `H_q` of the end `q` on
-`[a₂, b₂]`, uniformly on the target. Over any rectangle `[a₁, b₁] × [a₂, b₂]` in the part
-`±s > 0` of the end, the integrated curvature of the pair-of-pants perturbation along any map `u`
-is at most `∫_{a₂}^{b₂} h`, independently of `a₁` and `b₁`. -/
+/-- *Uniform curvature bound on an end.* Let {lean}`h` bound the Hamiltonian $`H_q` of the end
+{lean}`q` on $`[a_2, b_2]`, uniformly on the target. Over any rectangle
+$`[a_1, b_1] \times [a_2, b_2]` in the part $`\pm s > 0` of the end, the integrated curvature of the
+pair-of-pants perturbation along any map {lean}`u` is at most $`\int_{a_2}^{b_2} h`, independently
+of $`a_1` and $`b_1`. -/
 theorem integral_abs_hamiltonianCurvature_pairOfPantsEndComponent_le (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) {a b : ℝ × ℝ}
     (hHd : ∀ t ∈ Icc a.2 b.2, ∀ x, DifferentiableAt ℝ (fun t ↦ H q t x) t) (u : ℝ × ℝ → V)
@@ -184,12 +192,12 @@ theorem integral_abs_hamiltonianCurvature_pairOfPantsEndComponent_le (ω : Sympl
         exact setIntegral_le_integral hβ'i (.of_forall hβ'0)
     _ = ∫ t in Icc a.2 b.2, h t := one_mul _
 
-/-- **Uniform energy estimate on an end.** Let `H_q` be `C¹` and let `h` bound it on `[a₂, b₂]`,
-uniformly on the target. For a map `u` which is `C¹` near a rectangle `[a₁, b₁] × [a₂, b₂]` in the
-part `±s > 0` of the end `q`, the Floer energy of `u` over the rectangle for the pair-of-pants
-perturbation differs from its symplectic area plus the Hamiltonian boundary terms
-`∫ β(±s - 1) H_q(t, u(s, t)) dt` at `s = b₁` and `s = a₁` by at most `∫_{a₂}^{b₂} h`,
-independently of `a₁` and `b₁`. -/
+/-- *Uniform energy estimate on an end.* Let $`H_q` be $`C^1` and let {lean}`h` bound it on
+$`[a_2, b_2]`, uniformly on the target. For a map {lean}`u` which is $`C^1` near a rectangle
+$`[a_1, b_1] \times [a_2, b_2]` in the part $`\pm s > 0` of the end {lean}`q`, the Floer energy of
+{lean}`u` over the rectangle for the pair-of-pants perturbation differs from its symplectic area
+plus the Hamiltonian boundary terms $`\int \beta(\pm s - 1) H_q(t, u(s, t)) \, dt` at $`s = b_1` and
+$`s = a_1` by at most $`\int_{a_2}^{b_2} h`, independently of $`a_1` and $`b_1`. -/
 theorem abs_integral_floerEnergyDensity_pairOfPantsEndComponent_sub_le (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) (hHs : ContDiff ℝ 1 (uncurry (H q))) {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hUq : U ⊆ {z | 0 < q.endSign * z.1}) {u : ℝ × ℝ → V}

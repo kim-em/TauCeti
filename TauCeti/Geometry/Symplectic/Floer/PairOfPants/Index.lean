@@ -10,71 +10,76 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Quadratic
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of pairs of pants with the quadratic model ends
 
-Let `F` be a finite-dimensional complex inner product space, a symplectic vector space for
-`ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) with the compatible complex structure `i`. Put
-on the three ends `q` of the pair of pants `S = ℂ ∖ {0, 1}` the quadratic Hamiltonians
-`(c_q / 2) ‖y‖²`. For `c_q ∉ 2πℤ` the origin is a nondegenerate one-periodic orbit of each, and the
-constant map `0` solves the Floer equation of the pair-of-pants perturbation
-`TauCeti.Floer.pairOfPantsPerturbation` of these Hamiltonians. This file computes the index of the
-realization `D : W^{1,2}_0(S, F) → L²(S, F)` of its linearized operator
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
-`TauCeti.Floer.cylindricalWeight`), and of every operator of a pair of pants that agrees with this
-model far out on the three ends. These are the reference values of the index of the pair-of-pants
-operator: along a pair of pants asymptotic to other orbits the index differs from them by the
-indices of cylinder operators glued into the ends.
+Let $`F` be a finite-dimensional complex inner product space, a symplectic vector space for
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`)
+with the compatible complex structure $`i`. Put on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` the quadratic Hamiltonians $`(c_q / 2) \|y\|^2`. For
+$`c_q \notin 2\pi\mathbb{Z}` the origin is a nondegenerate one-periodic orbit of each, and the
+constant map $`0` solves the Floer equation of the pair-of-pants perturbation
+{name}`TauCeti.Floer.pairOfPantsPerturbation` of these Hamiltonians. This file computes the index of
+the realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)` of its linearized operator
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{name}`TauCeti.Floer.cylindricalWeight`), and of every operator of a pair of pants that agrees with
+this model far out on the three ends. These are the reference values of the index of the
+pair-of-pants operator: along a pair of pants asymptotic to other orbits the index differs from them
+by the indices of cylinder operators glued into the ends.
 
-* **The model operator is bijective.** It is injective when `c_q ≥ -2π` on the input ends at `0`
-  and `1` and `c_q ≤ 0` on the output end at `∞`
-  (`injective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`, in the namespace
-  `TauCeti.SymplecticForm`), and onto when `c_q ≤ 0` on the input ends, `c_q ≥ -2π` on the output
-  end and no `c_q` lies in `2πℤ`
-  (`surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`, in the same
-  namespace). So for `-2π < c_q < 0` at all three ends it is bijective
-  (`TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`)
-  and has index `0`
-  (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`).
-* **Operators with the model ends.** Let `c_q ∉ 2πℤ`, and let `(J, K_s, K_t, u)` be data on `S`
-  that agree with the model beyond the height `R` of every end, measured by the longitudinal
-  positive end coordinate (`TauCeti.Floer.positiveEndCoord`): there `J = i`, `u = 0`, and
-  `(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²`. If `J`
-  tames `ω`, is `C¹` along `u` and compatible with `ω` along `u` over the core, `u` is `C³` and
-  `(K_s, K_t)` is `C²` along `u`, then the realization of the linearized operator of
-  `(J, K_s, K_t)` along `u` is Fredholm, with the index of the model operator
-  (`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`,
-  in the namespace `TauCeti.SymplecticForm`). Neither `u` nor the data need solve or match
-  anything over the core. For `-2π < c_q < 0` at all three ends this index is `0`
-  (`index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq`).
+* *The model operator is bijective.* It is injective when $`c_q \ge -2\pi` on the input ends at $`0`
+  and $`1` and $`c_q \le 0` on the output end at $`\infty`
+  ({name (full := TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq)}`injective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`), and onto when $`c_q \le 0` on the input ends,
+  $`c_q \ge -2\pi` on the output end and no $`c_q` lies in $`2\pi\mathbb{Z}`
+  ({name (full := TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq)}`surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`,
+  in the same namespace). So for $`-2\pi < c_q < 0` at all three ends it is bijective
+  ({forward}`TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`)
+  and has index $`0`
+  ({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`).
+* *Operators with the model ends.* Let $`c_q \notin 2\pi\mathbb{Z}`, and let $`(J, K_s, K_t, u)` be
+  data on $`S` that agree with the model beyond the height $`R` of every end, measured by the
+  longitudinal positive end coordinate ({name}`TauCeti.Floer.positiveEndCoord`): there $`J = i`,
+  $`u = 0`, and $`(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians
+  $`(c_q / 2) \|y\|^2`. If $`J` tames $`\omega`, is $`C^1` along $`u` and compatible with $`\omega`
+  along $`u` over the core, $`u` is $`C^3` and $`(K_s, K_t)` is $`C^2` along $`u`, then the
+  realization of the linearized operator of $`(J, K_s, K_t)` along $`u` is Fredholm, with the index
+  of the model operator
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`). Neither $`u` nor the data need solve or match
+  anything over the core. For $`-2\pi < c_q < 0` at all three ends this index is $`0`
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq)}`index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq`).
 
 The second statement transports the model along the invariance of the index of the pair-of-pants
-operator over the core, applied twice: first to the map, from `0` to `u` with the model data
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_map`), then to the
-data along `u`, from the model data to `(J, K_s, K_t)`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`). On the ends
-`u` vanishes near every point, so it inherits there the Floer equation of the model and its
+operator over the core, applied twice: first to the map, from $`0` to $`u` with the model data
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_map`), then to
+the data along $`u`, from the model data to $`(J, K_s, K_t)`
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`). On the
+ends $`u` vanishes near every point, so it inherits there the Floer equation of the model and its
 convergence to the constant orbits.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`:
-  for `-2π < c_q < 0` the model operator is bijective.
-* `TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`: for
-  `-2π < c_q < 0` the model operator has index `0`.
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`,
-  in the namespace `TauCeti.SymplecticForm`: every operator of a pair of pants whose data agree
-  with the model on the ends is Fredholm, with the index of the model operator.
-* `index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq`,
-  in the namespace `TauCeti.SymplecticForm`: for `-2π < c_q < 0` that index is `0`.
+* {forward}`TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`:
+  for $`-2\pi < c_q < 0` the model operator is bijective.
+* {forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`:
+  for $`-2\pi < c_q < 0` the model operator has index $`0`.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: every operator of a pair of pants whose data
+  agree with the model on the ends is Fredholm, with the index of the model operator.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq)}`index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: for $`-2\pi < c_q < 0` that index is $`0`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   pair-of-pants product and its Fredholm theory.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the index of the pair-of-pants operator.
 -/
 
@@ -95,11 +100,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 /-! ### The model operator -/
 
-/-- **The quadratic model pair of pants is bijective.** Let `F` be a finite-dimensional complex
-inner product space with the symplectic form `Im ⟪·, ·⟫` and the complex structure `i`, and let
-`-2π < c_q < 0` at the three ends `q`. Along the constant map `0`, the realization
-`D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of the pair-of-pants perturbation of
-the Hamiltonians `(c_q / 2) ‖y‖²` is bijective. -/
+/-- *The quadratic model pair of pants is bijective.* Let {lean}`F` be a finite-dimensional complex
+inner product space with the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle` and
+the complex structure $`i`, and let $`-2\pi < c_q < 0` at the three ends $`q`. Along the constant
+map $`0`, the realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the
+pair-of-pants perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2` is bijective. -/
 theorem bijective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc₀ : ∀ q, -(2 * π) < c q) (hc : ∀ q, c q < 0) :
     Bijective ((imInnerSymplecticForm F).floerConformalSobolevOperator thricePuncturedSphereReal
@@ -116,10 +121,10 @@ theorem bijective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
       (hc one).le (hc₀ inf).le fun q ↦ ne_mul_intCast_of_mem_Ioo two_pi_pos (m := -1)
         ⟨by simpa using hc₀ q, by simpa using hc q⟩⟩
 
-/-- **The quadratic model pair of pants has index zero.** For `-2π < c_q < 0` at the three ends
-`q`, the realization `D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of the
-pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²` along the constant map `0` has
-index `0`. -/
+/-- *The quadratic model pair of pants has index zero.* For $`-2\pi < c_q < 0` at the three ends
+$`q`, the realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the
+pair-of-pants perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2` along the constant map $`0` has
+index $`0`. -/
 theorem index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc₀ : ∀ q, -(2 * π) < c q) (hc : ∀ q, c q < 0) :
     ((imInnerSymplecticForm F).floerConformalSobolevOperator thricePuncturedSphereReal
@@ -136,8 +141,8 @@ theorem index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
 /-! ### Maps vanishing on the ends -/
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- A map vanishing on `S` beyond the height `R` of the end `q` converges along the end, uniformly
-in the angular coordinate, to the constant orbit `0`. -/
+/-- A map vanishing on $`S` beyond the height {lean}`R` of the end {lean}`q` converges along the
+end, uniformly in the angular coordinate, to the constant orbit $`0`. -/
 private theorem tendstoUniformlyOn_comp_positiveEndChart_zero {u : ℝ × ℝ → F} {R : ℝ}
     {q : Puncture}
     (hur : ∀ z ∈ thricePuncturedSphereReal, R ≤ (positiveEndCoord q z).1 → u z = 0) :
@@ -146,9 +151,9 @@ private theorem tendstoUniformlyOn_comp_positiveEndChart_zero {u : ℝ × ℝ �
   filter_upwards [eventually_gt_atTop (max R 0)] with s hs t _
   exact ((comp_positiveEndChart_eventuallyEq_zero_of_max_lt hur (ζ := (s, t)) hs).eq_of_nhds).symm
 
-/-- The slice defect of a map vanishing on `S` beyond the height `R` of the end `q`, for the end
-Hamiltonian of the quadratic model, tends to `0` along the end, uniformly in the angular
-coordinate. -/
+/-- The slice defect of a map vanishing on $`S` beyond the height {lean}`R` of the end {lean}`q`,
+for the end Hamiltonian of the quadratic model, tends to $`0` along the end, uniformly in the
+angular coordinate. -/
 private theorem tendstoUniformlyOn_sliceDefect_zero (c : Puncture → ℝ) {u : ℝ × ℝ → F} {R : ℝ}
     {q : Puncture}
     (hur : ∀ z ∈ thricePuncturedSphereReal, R ≤ (positiveEndCoord q z).1 → u z = 0) :
@@ -163,9 +168,9 @@ private theorem tendstoUniformlyOn_sliceDefect_zero (c : Puncture → ℝ) {u : 
 
 /-! ### Operators with the model ends -/
 
-/-- The model data along a map `u` vanishing beyond the height `R` of every end: the realization
-of the linearized operator of the quadratic model along `u` is Fredholm, with the index of the
-model operator along `0`. -/
+/-- The model data along a map {lean}`u` vanishing beyond the height {lean}`R` of every end: the
+realization of the linearized operator of the quadratic model along {lean}`u` is Fredholm, with the
+index of the model operator along $`0`. -/
 private theorem isFredholm_and_index_eq_of_pairOfPants_map_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k) {R : ℝ} {u : ℝ × ℝ → F}
     (hu : ∀ z ∈ thricePuncturedSphereReal, ContDiffAt ℝ 3 u z)
@@ -235,9 +240,9 @@ private theorem isFredholm_and_index_eq_of_pairOfPants_map_div_two_mul_norm_sq
     (fun q ↦ tendstoUniformlyOn_sliceDefect_zero c (u := fun _ ↦ 0) (R := 0) (q := q)
       fun _ _ _ ↦ rfl) hF₀⟩
 
-/-- The data along `u`: if the realization of the linearized operator of the quadratic model along
-`u` is Fredholm, then so is that of data `(J, K_s, K_t)` agreeing with the model on the ends, with
-the same index. -/
+/-- The data along {lean}`u`: if the realization of the linearized operator of the quadratic model
+along {lean}`u` is Fredholm, then so is that of data $`(J, K_s, K_t)` agreeing with the model on the
+ends, with the same index. -/
 private theorem isFredholm_and_index_eq_of_pairOfPants_data_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {R : ℝ} {u : ℝ × ℝ → F} {Ks Kt : ℝ × ℝ → F → ℝ}
@@ -316,15 +321,17 @@ private theorem isFredholm_and_index_eq_of_pairOfPants_data_div_two_mul_norm_sq
     (fun q ↦ tendstoUniformlyOn_comp_positiveEndChart_zero (hur q))
     (fun q ↦ tendstoUniformlyOn_sliceDefect_zero c (hur q)) hFu⟩
 
-/-- **Pairs of pants with the quadratic model ends have the index of the model.** Let `F` be a
-finite-dimensional complex inner product space with the symplectic form `ω = Im ⟪·, ·⟫`, and let
-no `c_q` lie in `2πℤ`. Let `(J, K_s, K_t, u)` be data on the pair of pants `S` that agree with the
-quadratic model beyond the height `R` of every end `q`: there `J` is the complex structure `i`,
-`u = 0`, and `(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²`.
-Let `J` tame `ω`, be `C¹` along `u` and compatible with `ω` along `u` over the core, where every
-end coordinate is below `R`, let `u` be `C³` and `(K_s, K_t)` be `C²` along `u`. Then the
-realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `(J, K_s, K_t)`
-along `u` is Fredholm, of the index of the model operator along the constant map `0`. -/
+/-- *Pairs of pants with the quadratic model ends have the index of the model.* Let {lean}`F` be a
+finite-dimensional complex inner product space with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let no $`c_q` lie in
+$`2\pi\mathbb{Z}`. Let $`(J, K_s, K_t, u)` be data on the pair of pants $`S` that agree with the
+quadratic model beyond the height {lean}`R` of every end $`q`: there {lean}`J` is the complex
+structure $`i`, $`u = 0`, and $`(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians
+$`(c_q / 2) \|y\|^2`. Let {lean}`J` tame $`\omega`, be $`C^1` along {lean}`u` and compatible with
+$`\omega` along {lean}`u` over the core, where every end coordinate is below {lean}`R`, let
+{lean}`u` be $`C^3` and $`(K_s, K_t)` be $`C^2` along {lean}`u`. Then the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of $`(J, K_s, K_t)` along
+{lean}`u` is Fredholm, of the index of the model operator along the constant map $`0`. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {R : ℝ} {u : ℝ × ℝ → F} {Ks Kt : ℝ × ℝ → F → ℝ}
@@ -376,17 +383,18 @@ theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div
     hJeq hJc' hu hur hKs hKt hK hFu
   exact ⟨hF, hdata.trans hmap⟩
 
-/-- **Pairs of pants with the quadratic model ends have index zero.** Let `F` be a
-finite-dimensional complex inner product space with the symplectic form `ω = Im ⟪·, ·⟫`, and let
-`-2π < c_q < 0` at the three ends `q`. Let `(J, K_s, K_t, u)` be data on the pair of pants `S`
-that agree with the quadratic model beyond the height `R` of every end: there `J` is the complex
-structure `i`, `u = 0`, and `(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians
-`(c_q / 2) ‖y‖²`. Let `J` tame `ω`, be `C¹` along `u` and compatible with `ω` along `u` over the
-core, let `u` be `C³` and `(K_s, K_t)` be `C²` along `u`. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `(J, K_s, K_t)` along `u`,
-which is Fredholm
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`), has
-index `0`. -/
+/-- *Pairs of pants with the quadratic model ends have index zero.* Let {lean}`F` be a
+finite-dimensional complex inner product space with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`-2\pi < c_q < 0` at the three
+ends $`q`. Let $`(J, K_s, K_t, u)` be data on the pair of pants $`S` that agree with the quadratic
+model beyond the height {lean}`R` of every end: there {lean}`J` is the complex structure $`i`,
+$`u = 0`, and $`(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians
+$`(c_q / 2) \|y\|^2`. Let {lean}`J` tame $`\omega`, be $`C^1` along {lean}`u` and compatible with
+$`\omega` along {lean}`u` over the core, let {lean}`u` be $`C^3` and $`(K_s, K_t)` be $`C^2` along
+{lean}`u`. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer
+operator of $`(J, K_s, K_t)` along {lean}`u`, which is Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`),
+has index $`0`. -/
 theorem index_floerConformalSobolevOperator_eq_zero_of_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc₀ : ∀ q, -(2 * π) < c q) (hc : ∀ q, c q < 0)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {R : ℝ} {u : ℝ × ℝ → F} {Ks Kt : ℝ × ℝ → F → ℝ}

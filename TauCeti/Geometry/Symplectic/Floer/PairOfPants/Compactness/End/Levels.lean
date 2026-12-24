@@ -9,69 +9,76 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Brea
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.BrokenLimit
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain of levels breaking off along an end of the pair of pants
 
-Let `uₖ` be Floer solutions of bounded energy on the pair of pants `S = ℂ ∖ {0, 1}` in a closed
-manifold `M`, whose perturbations and almost complex structures are the cylindrical data
-`H_q(t) dt` and `J_q(t)` beyond a common height `T₀` of an end `q`, and which all converge along
-that end to the same orbit `x₁`. Read in the positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart`), in which `s → ∞` along the end, the ends `uₖ ∘ φ'_q` are Floer
-half-cylinders of the end Hamiltonian `H'_q` (`TauCeti.Floer.positiveEndHamiltonian`). When the
-`uₖ` lose energy along the end, a chain of Floer cylinders breaks off there. This file proves that,
-along a subsequence, the ends converge to such a chain, with sphere bubbles allowed
-(`exists_pos_forall_exists_strictMono_levels_positiveEndChart`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`):
+Let $`u_k` be Floer solutions of bounded energy on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` in a closed manifold $`M`, whose perturbations and almost
+complex structures are the cylindrical data $`H_q(t) dt` and $`J_q(t)` beyond a common height $`T_0`
+of an end $`q`, and which all converge along that end to the same orbit $`x_1`. Read in the positive
+end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), in which $`s \to \infty` along the
+end, the ends $`u_k \circ \varphi'_q` are Floer half-cylinders of the end Hamiltonian $`H'_q`
+({name}`TauCeti.Floer.positiveEndHamiltonian`). When the $`u_k` lose energy along the end, a chain
+of Floer cylinders breaks off there. This file proves that, along a subsequence, the ends converge
+to such a chain, with sphere bubbles allowed
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_positiveEndChart)}`exists_pos_forall_exists_strictMono_levels_positiveEndChart`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`):
 
-* there are finitely many heights `σ i n`, all beyond the height where the ends are Floer
+* there are finitely many heights $`\sigma i n`, all beyond the height where the ends are Floer
   half-cylinders, escaping along the end and drifting apart, at which the energy concentrates,
   while every window far out along the end and away from all heights carries little energy;
-* the translated ends `z ↦ u_(φ n)(φ'_q(z + (σ i n, 0)))` converge, off the translates of a finite
-  set of bubbling points of the strip, to a level `v i`, a Floer cylinder of `H'_q(t) dt` and
-  `J_q(t)` of finite energy;
-* the levels run between orbits `γ 0, γ 1, …, γ m = x₁` of `H'_q`, the level `v i` from `γ i` to
-  `γ (i + 1)`, and the chain starts at the end orbit of the limit on `S`: if, along a further
-  subsequence, the `uₖ` converge at `t = 0` far out along the end to a map `v` whose loops along
-  the end converge to an orbit `x`, then `γ 0 = x`.
+* the translated ends $`z \mapsto u_{\varphi n}(\varphi'_q(z + (\sigma i n, 0)))` converge, off the
+  translates of a finite set of bubbling points of the strip, to a level $`v i`, a Floer cylinder of
+  $`H'_q(t) dt` and $`J_q(t)` of finite energy;
+* the levels run between orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of $`H'_q`, the level
+  $`v i` from $`\gamma i` to $`\gamma (i + 1)`, and the chain starts at the end orbit of the limit
+  on $`S`: if, along a further subsequence, the $`u_k` converge at $`t = 0` far out along the end to
+  a map $`v` whose loops along the end converge to an orbit $`x`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`, so a limit on `S` whose loops along the end converge to an orbit
-converges to the same orbit `x₁` as the solutions.
-A limit `v` of the solutions pointwise on `S` off finitely many points, whose loops in the end chart
-`φ_q` converge to an orbit of `H_q`, is such a limit
-(`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`), so its loops in `φ'_q`
-converge to `γ 0` (`tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq`). The end
-structures `J_q(t)` are those of the structures along one circle of the end, so they are as regular
-as the structures, tamed and of period one (`contDiffOn_and_tames_and_periodic_of_comp`), as the
-chain of levels requires of them.
+With no heights, $`\gamma 0 = x_1`, so a limit on $`S` whose loops along the end converge to an
+orbit converges to the same orbit $`x_1` as the solutions. A limit $`v` of the solutions pointwise
+on $`S` off finitely many points, whose loops in the end chart $`\varphi_q` converge to an orbit of
+$`H_q`, is such a limit
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart)}`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`),
+so its loops in $`\varphi'_q` converge to $`\gamma 0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq)}`tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq`).
+The end structures $`J_q(t)` are those of the structures along one circle of the end, so they are as
+regular as the structures, tamed and of period one
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_and_tames_and_periodic_of_comp)}`contDiffOn_and_tames_and_periodic_of_comp`),
+as the chain of levels requires of them.
 
 The same holds along ends which move with the solutions, read through affine maps
-`Aₖ(w) = cₖ + aₖ w` as the input ends of the associativity family and the recentred output end of
-the input-exchange family are
-(`exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart`): the
-readings `uₖ ∘ Aₖ ∘ φ'_q` are then Floer half-cylinders of the same end data. In that case the
-chain starts at the end orbit of any limit `g` of the readings themselves far out along the end,
-and the chain found along a subsequence `φ` persists along `φ ∘ ψ` for every further subsequence
-`ψ`, at the heights `σ i (ψ n)`, so that chains along several ends can be extracted one after the
-other.
+$`A_k(w) = c_k + a_k w` as the input ends of the associativity family and the recentred output end
+of the input-exchange family are
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart`):
+the readings $`u_k \circ A_k \circ \varphi'_q` are then Floer half-cylinders of the same end data.
+In that case the chain starts at the end orbit of any limit $`g` of the readings themselves far out
+along the end, and the chain found along a subsequence $`\varphi` persists along
+$`\varphi \circ \psi` for every further subsequence $`\psi`, at the heights $`\sigma i (\psi n)`, so
+that chains along several ends can be extracted one after the other.
 
 Both are the multi-level breaking limit of Floer half-cylinders
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`)
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`)
 applied to the readings of the ends, which solve the Floer equation of the end data beyond a fixed
 height with energy at most that of the solutions (in the same namespace,
-`contMDiffOn_and_floer_and_setIntegral_le_comp_positiveEndChart` and
-`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`).
-The constants `δ`, `ℓ` and `κ` depend only on the end data, not on the solutions, their
-perturbations or the height `T₀`. The sphere bubbles at the bubbling points of the levels and the
-assembly of the three ends with the limit on `S` are not treated here.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_comp_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_comp_positiveEndChart`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`).
+The constants $`\delta`, $`\mathcal{l}` and $`\kappa` depend only on the end data, not on the
+solutions, their perturbations or the height $`T_0`. The sphere bubbles at the bubbling points of
+the levels and the assembly of the three ends with the limit on $`S` are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants up to breaking at
   the ends.
 -/
@@ -91,43 +98,48 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {q : Puncture}
 
-/-- **Floer solutions on the pair of pants converge to a chain of levels along an end.** Let `ω`
-be a nondegenerate two-form on a closed manifold `M`, let `H_q` be `C⁴` and of period one for the
-end `q` of `S = ℂ ∖ {0, 1}`, with every one-periodic orbit of the end Hamiltonian `H'_q` of the
-positive end chart `φ'_q` nondegenerate, and let `J_q(t)` be structures on the tangent spaces of
-`M`, of period one, tamed by `ω` and `C³` in the charts of `M`. Let `e : M → F` be an injective
-`C¹` map with injective differential into a finite-dimensional normed space. Then there are
-`δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Floer solutions on the pair of pants converge to a chain of levels along an end.* Let {lean}`ω`
+be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_q` be $`C^4` and of period one
+for the end {lean}`q` of $`S = \mathbb{C} \setminus \{0, 1\}`, with every one-periodic orbit of the
+end Hamiltonian $`H'_q` of the positive end chart $`\varphi'_q` nondegenerate, and let $`J_q(t)` be
+structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^3` in the
+charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into
+a finite-dimensional normed space. Then there are $`\delta > 0`, $`\mathcal{l} > 0` and
+$`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth solutions on `S` of the Floer equation of perturbations `Kₖ` for structures
-`Jₖ`, which beyond the height `T₀` of the end `q` are `H_q(t) dt` and `J_q(t)` in `φ'_q`, with
-energy over `S` at most `E₀ ≥ 0`, and let every `e(uₖ(φ'_q(s, 0)))` converge to `e(x₁(0))` as
-`s → ∞`, for a one-periodic orbit `x₁` of `H'_q`. Write `T₁ = max T₀ 2 + 1`. Then along a
-subsequence `φ` there are heights `σ i n`, `i < m`, such that:
+Let $`u_k` be smooth solutions on $`S` of the Floer equation of perturbations $`K_k` for structures
+$`J_k`, which beyond the height $`T_0` of the end {lean}`q` are $`H_q(t) dt` and $`J_q(t)` in
+$`\varphi'_q`, with energy over $`S` at most $`E_0 \ge 0`, and let every $`e(u_k(\varphi'_q(s, 0)))`
+converge to $`e(x_1(0))` as $`s \to \infty`, for a one-periodic orbit $`x_1` of $`H'_q`. Write
+$`T_1 = \max T_0 2 + 1`. Then along a subsequence $`\varphi` there are heights $`\sigma i n`,
+$`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `T₁`;
-* every window `(σ i n, σ i n + ℓ)` of `u_(φ n) ∘ φ'_q` carries energy at least `δ` for the datum
-  `H'_q(t) dt`, and for some `D` every window `(s, s + ℓ)` with `s ≥ T₁ + D` and `s` more than `D`
-  from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`T_1`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n} \circ \varphi'_q`
+  carries energy at least $`\delta` for the datum $`H'_q(t) dt`, and for some $`D` every window
+  $`(s, s + \mathcal{l})` with $`s \ge T_1 + D` and $`s` more than $`D` from every height carries
+  energy less than $`\delta`;
 
-and there are one-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `H'_q`, finite sets `Z i` of the strip
-`ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing
-`G i` for the complement of the translates `Z i + (0, n)`:
+and there are one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of $`H'_q`, finite
+sets $`Z i` of the strip $`\mathbb{R} \times [0, 1)` with $`\#(Z i) \cdot \kappa \le E_0`, and
+levels $`v i` of period one in $`t` such that, writing $`G i` for the complement of the translates
+$`Z i + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `H'_q(t) dt` and `J_q(t)`;
-* the translated ends `z ↦ u_(φ n)(φ'_q(z + (σ i n, 0)))` converge to `v i` on `G i`, locally
-  uniformly after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
-* the chain starts at the end orbit of the limit on `S`: along every further subsequence `χ`, if
-  `e(u_(φ (χ n))(φ'_q(s, 0)))` converges to `e(v(φ'_q(s, 0)))` for all large `s`, and
-  `e(v(φ'_q(s, 0)))` converges to `e(x(0))` as `s → ∞` for a one-periodic orbit `x` of `H'_q`,
-  then `γ 0 = x`.
+* $`v i` is $`C^1` on $`G i` and solves there the Floer equation of $`H'_q(t) dt` and $`J_q(t)`;
+* the translated ends $`z \mapsto u_{\varphi n}(\varphi'_q(z + (\sigma i n, 0)))` converge to $`v i`
+  on $`G i`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v i` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
+* the chain starts at the end orbit of the limit on $`S`: along every further subsequence $`\chi`,
+  if $`e(u_{\varphi(\chi n)}(\varphi'_q(s, 0)))` converges to $`e(v(\varphi'_q(s, 0)))` for all
+  large $`s`, and $`e(v(\varphi'_q(s, 0)))` converges to $`e(x(0))` as $`s \to \infty` for a
+  one-periodic orbit $`x` of $`H'_q`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. A level may be stationary, the energy concentrating at its height
-having gone into bubbles at the points of `Z i`. -/
+With no heights, $`\gamma 0 = x_1`. A level may be stationary, the energy concentrating at its
+height having gone into bubbles at the points of $`Z i`. -/
 theorem exists_pos_forall_exists_strictMono_levels_positiveEndChart (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))
     (hJq : ∀ α, ContDiffOn ℝ 3 (almostComplexInChartAt I α Jq) (univ ×ˢ (extChartAt I α).target))
@@ -214,13 +226,14 @@ theorem exists_pos_forall_exists_strictMono_levels_positiveEndChart (hω : ω.Is
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- **The chain along an end starts at the end orbit of the limit on `S`.** Let solutions `uₙ`
-converge pointwise to `v` on `S` off a finite set `Z`, and let the loops of `v` in the end chart
-`φ_q` converge to a one-periodic orbit `y` of `H_q`, pointwise in `M` and uniformly after applying a
-continuous `e`. Let `γ₀` be equal to every one-periodic orbit `x` of `H'_q` that is the end orbit
-of a limit `g` of the `uₙ` at the points `φ'_q(s, 0)` far out along the end, measured through `e`,
-as the first orbit of the chain of levels along `q` is. Then the loops `t ↦ v(φ'_q(s, t))` converge
-to `γ₀`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *The chain along an end starts at the end orbit of the limit on $`S`.* Let solutions $`u_n`
+converge pointwise to {lean}`v` on $`S` off a finite set {lean}`Z`, and let the loops of {lean}`v`
+in the end chart $`\varphi_q` converge to a one-periodic orbit {lean}`y` of $`H_q`, pointwise in
+{lean}`M` and uniformly after applying a continuous {lean}`e`. Let {lean}`γ₀` be equal to every
+one-periodic orbit $`x` of $`H'_q` that is the end orbit of a limit $`g` of the $`u_n` at the points
+$`\varphi'_q(s, 0)` far out along the end, measured through {lean}`e`, as the first orbit of the
+chain of levels along {lean}`q` is. Then the loops $`t \mapsto v(\varphi'_q(s, t))` converge to
+{lean}`γ₀`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq
     (he : Continuous e) (q : Puncture) {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M}
     {Z : Finset (ℝ × ℝ)}
@@ -243,12 +256,13 @@ theorem tendstoUniformly_and_tendsto_positiveEndChart_of_forall_eq
   exact ⟨hvu, hvp⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **Structures read along a loop.** Let `J_p(z, x)` be structures on the tangent spaces of `M`,
-over parameters `p ∈ C` and points `z ∈ D`, which are `C³` in the charts of `M` jointly in `(p, z)`
-on a set `W ⊇ C × D` and tamed by `ω` over `D`. If the structures `J_q(t)` are those of `J_{p₁}`,
-for a `p₁ ∈ C`, along a `C³` loop `c` of period one in `D`, then they are `C³` in the charts of `M`,
-tamed by `ω`, and of period one. The end structures of the pair-of-pants and capping families are
-those along one circle of their end, as the chains of levels along the ends require. -/
+/-- *Structures read along a loop.* Let $`J_p(z, x)` be structures on the tangent spaces of
+{lean}`M`, over parameters $`p \in C` and points $`z \in D`, which are $`C^3` in the charts of
+{lean}`M` jointly in $`(p, z)` on a set $`W \supseteq C \times D` and tamed by {lean}`ω` over
+{lean}`D`. If the structures $`J_q(t)` are those of $`J_{p_1}`, for a $`p_1 \in C`, along a $`C^3`
+loop {lean}`c` of period one in {lean}`D`, then they are $`C^3` in the charts of {lean}`M`, tamed by
+{lean}`ω`, and of period one. The end structures of the pair-of-pants and capping families are those
+along one circle of their end, as the chains of levels along the ends require. -/
 theorem contDiffOn_and_tames_and_periodic_of_comp (hω : ω.IsNondegenerate) {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -274,10 +288,10 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 
 /-! ### Ends read through affine maps
 
-The chain of levels along an end read through an affine map, from the readings of solutions
-along such ends
-(`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). -/
+The chain of levels along an end read through an affine map, from the readings of solutions along
+such ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). -/
 
 namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
@@ -290,29 +304,33 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {q : Puncture}
 
-/-- **Floer solutions converge to a chain of levels along an end read through affine maps.**
-Under the hypotheses of `exists_pos_forall_exists_strictMono_levels_positiveEndChart` on the end
-data, there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property. Let
-`Aₖ(w) = cₖ + aₖ w`, `aₖ ≠ 0`, be affine maps of `ℂ`, and `Kₖ` data such that
-`w ↦ Kₖ(Aₖ w) ∘ (aₖ ·)` is `H_q(t) dt` beyond the height `T` of the end `q`. Let `Uₖ` be open sets,
-`Uₖ` containing the image under `Aₖ` of the part `s > T` of the positive end chart `φ'_q`, and let
-`uₖ` be smooth maps on `Uₖ` solving the Floer equation of `Kₖ` there for structures `Jₖ`, which
-beyond `T` are the end structures `J_q(t)` in the chart `Aₖ ∘ φ'_q`, with energy over `Uₖ` at most
-`E₀ ≥ 0`. Let every `e(uₖ(Aₖ(φ'_q(s, 0))))` converge to `e(x₁(0))` as `s → ∞`, for a one-periodic
-orbit `x₁` of `H'_q`. Then there is a subsequence `φ` such that along `φ ∘ ψ`, for every further
-subsequence `ψ`, there are heights `σ i n`, `i < m`, all above `T + 1`, escaping along the end and
-drifting apart, such that every window `(σ i n, σ i n + ℓ)` of the readings
-`u_(φ (ψ n)) ∘ A_(φ (ψ n)) ∘ φ'_q` carries energy at least `δ` for the datum `H'_q(t) dt` and,
-for some `D`, every window `(s, s + ℓ)` with `s ≥ T + 1 + D` and `s` more than `D` from every
-height carries energy less than `δ`. There are moreover one-periodic orbits
-`γ 0, γ 1, …, γ m = x₁` of `H'_q`, finite sets `Z i` of the strip with `#(Z i) * κ ≤ E₀`, and levels
-`v i`, `C¹` Floer cylinders of `H'_q(t) dt` and `J_q(t)` off the translates of `Z i` of energy at
-most `E₀`, running from `γ i` to `γ (i + 1)`, to which the translated readings
-`z ↦ u_(φ (ψ n))(A_(φ (ψ n))(φ'_q(z + (σ i n, 0))))` converge off the translates of `Z i`, locally
-uniformly after applying `e`. The chain starts at the end orbit of the limit of the readings: along
-every further subsequence `χ`, if the readings converge at `t = 0`, far out along the end, to a map
-`g` whose loops at `t = 0` converge to a one-periodic orbit `x` of `H'_q` as `s → ∞`, measured
-through `e`, then `γ 0 = x`. -/
+/-- *Floer solutions converge to a chain of levels along an end read through affine maps.* Under the
+hypotheses of {name}`exists_pos_forall_exists_strictMono_levels_positiveEndChart` on the end data,
+there are $`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0` with the following property. Let
+$`A_k(w) = c_k + a_k w`, $`a_k \ne 0`, be affine maps of $`\mathbb{C}`, and $`K_k` data such that
+$`w \mapsto K_k(A_k w) \circ (a_k \cdot)` is $`H_q(t) dt` beyond the height $`T` of the end
+{lean}`q`. Let $`U_k` be open sets, $`U_k` containing the image under $`A_k` of the part $`s > T` of
+the positive end chart $`\varphi'_q`, and let $`u_k` be smooth maps on $`U_k` solving the Floer
+equation of $`K_k` there for structures $`J_k`, which beyond $`T` are the end structures $`J_q(t)`
+in the chart $`A_k \circ \varphi'_q`, with energy over $`U_k` at most $`E_0 \ge 0`. Let every
+$`e(u_k(A_k(\varphi'_q(s, 0))))` converge to $`e(x_1(0))` as $`s \to \infty`, for a one-periodic
+orbit $`x_1` of $`H'_q`. Then there is a subsequence $`\varphi` such that along
+$`\varphi \circ \psi`, for every further subsequence $`\psi`, there are heights $`\sigma i n`,
+$`i < m`, all above $`T + 1`, escaping along the end and drifting apart, such that every window
+$`(\sigma i n, \sigma i n + \mathcal{l})` of the readings
+$`u_{\varphi(\psi n)} \circ A_{\varphi(\psi n)} \circ \varphi'_q` carries energy at least $`\delta`
+for the datum $`H'_q(t) dt` and, for some $`D`, every window $`(s, s + \mathcal{l})` with
+$`s \ge T + 1 + D` and $`s` more than $`D` from every height carries energy less than $`\delta`.
+There are moreover one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of $`H'_q`,
+finite sets $`Z i` of the strip with $`\#(Z i) \cdot \kappa \le E_0`, and levels $`v i`, $`C^1`
+Floer cylinders of $`H'_q(t) dt` and $`J_q(t)` off the translates of $`Z i` of energy at most
+$`E_0`, running from $`\gamma i` to $`\gamma (i + 1)`, to which the translated readings
+$`z \mapsto u_{\varphi(\psi n)}(A_{\varphi(\psi n)}(\varphi'_q(z + (\sigma i n, 0))))` converge off
+the translates of $`Z i`, locally uniformly after applying {lean}`e`. The chain starts at the end
+orbit of the limit of the readings: along every further subsequence $`\chi`, if the readings
+converge at $`t = 0`, far out along the end, to a map $`g` whose loops at $`t = 0` converge to a
+one-periodic orbit $`x` of $`H'_q` as $`s \to \infty`, measured through {lean}`e`, then
+$`\gamma 0 = x`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_realChart_add_mul_positiveEndChart
     (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))

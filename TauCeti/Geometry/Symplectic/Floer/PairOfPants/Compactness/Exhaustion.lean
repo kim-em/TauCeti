@@ -15,69 +15,75 @@ import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer pairs of pants on exhausting truncations converge off finitely many bubbling points
 
-At a long-neck end of a family of Floer pairs of pants, such as the continuation family, the
-capping families or the capped comparison family as their necks stretch, the solutions are Floer
-pairs of pants of fixed data on larger and larger truncations `S_T` of the pair of pants
-`S = ℂ ∖ {0, 1}` (`TauCeti.ThricePuncturedSphere.truncation`). Compactness on exhausting domains
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`)
-then gives convergence on the whole of `S` off a set of bubbling points meeting every compact subset
-of `S` in finitely many points, but its energy thresholds depend on the compact set, so it does not
-bound the number of bubbling points. This file shows that the set of bubbling points is finite,
-for data that are cylindrical on the three ends.
+At a long-neck end of a family of Floer pairs of pants, such as the continuation family, the capping
+families or the capped comparison family as their necks stretch, the solutions are Floer pairs of
+pants of fixed data on larger and larger truncations $`S_T` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` ({name}`TauCeti.ThricePuncturedSphere.truncation`). Compactness
+on exhausting domains
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Exhaustion.Closed")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`)
+then gives convergence on the whole of $`S` off a set of bubbling points meeting every compact
+subset of $`S` in finitely many points, but its energy thresholds depend on the compact set, so it
+does not bound the number of bubbling points. This file shows that the set of bubbling points is
+finite, for data that are cylindrical on the three ends.
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, `H_q` period-one `C³` Hamiltonians and
-`J` structures over `S`, `C²` read in the charts of `M` and tamed by `ω`, which beyond the height
-`2` of each end `q`, read in its positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), are
-the end structures `J_q(±t)`, smooth almost complex structures on `M` tamed by `ω`, of period one in
-`t` and jointly `C²`. Let `e : M → F` be an injective `C¹` map, such as the Whitney embedding. There
-is a threshold `δ > 0` depending only on these data such that for heights `Tₖ → ∞` and `C³` maps
-`uₖ` of `S` which on `S_{Tₖ}` solve the Floer equation of the pair-of-pants datum
-`TauCeti.Floer.pairOfPantsPerturbation H` for `J`, with energy at most `E₀` there, a subsequence
-converges on `S` off a finite set `Z` with `#Z * δ ≤ E₀`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation`
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, $`H_q` period-one $`C^3`
+Hamiltonians and $`J` structures over $`S`, $`C^2` read in the charts of $`M` and tamed by
+$`\omega`, which beyond the height $`2` of each end $`q`, read in its positive end chart
+$`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), are the end structures $`J_q(\pm t)`, smooth
+almost complex structures on $`M` tamed by $`\omega`, of period one in $`t` and jointly $`C^2`. Let
+$`e : M \to F` be an injective $`C^1` map, such as the Whitney embedding. There is a threshold
+$`\delta > 0` depending only on these data such that for heights $`T_k \to \infty` and $`C^3` maps
+$`u_k` of $`S` which on $`S_{T_k}` solve the Floer equation of the pair-of-pants datum
+{forward_lean}`TauCeti.Floer.pairOfPantsPerturbation H` for $`J`, with energy at most $`E_0` there,
+a subsequence converges on $`S` off a finite set $`Z` with $`\#Z \cdot \delta \le E_0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
 The proof follows the whole-domain theorem for a fixed pair of pants
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global`). The pair of pants is covered
-by the countably many windows `TauCeti.Floer.longNeckWindow`, each in some truncation `S_T`, whose
-thresholds are bounded below, and the windows are glued by the diagonal argument
-(`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`).
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global`). The pair of
+pants is covered by the countably many windows {name}`TauCeti.Floer.longNeckWindow`, each in some
+truncation $`S_T`, whose thresholds are bounded below, and the windows are glued by the diagonal
+argument ({name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`).
 
-* **The core.** The points of `S` whose signed longitudinal coordinate on every end is below `4`
-  lie in the truncation `S_4`, where the compactness theorem in a closed manifold
-  (`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in the
-  namespace `TauCeti.SmoothTwoForm`) applies once `Tₖ ≥ 4`.
-* **The ends.** On each end `q`, the images of the end windows `endWindow 2 b` under
-  `y ↦ φ'_q(y + (m, 0))`. Each lies in some truncation `S_T`; once `Tₖ ≥ T`, the translated ends
-  `z ↦ uₖ(φ'_q(z + (m, 0)))` solve the cylindrical Floer equation of the end `q` on the window,
-  whose threshold of compactness
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic`
-  in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`) does not depend on `m`.
+* *The core.* The points of $`S` whose signed longitudinal coordinate on every end is below $`4` lie
+  in the truncation $`S_4`, where the compactness theorem in a closed manifold
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+  in the namespace {name}`TauCeti.SmoothTwoForm`) applies once $`T_k \ge 4`.
+* *The ends.* On each end $`q`, the images of the end windows $`\operatorname{endWindow}(2, b)`
+  under $`y \mapsto \varphi'_q(y + (m, 0))`. Each lies in some truncation $`S_T`; once $`T_k \ge T`,
+  the translated ends $`z \mapsto u_k(\varphi'_q(z + (m, 0)))` solve the cylindrical Floer equation
+  of the end $`q` on the window, whose threshold of compactness
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) does not depend on $`m`.
 
-Each window needs `Tₖ` large, which `Tₖ → ∞` gives along every subsequence after discarding
-finitely many terms. The energy measures of the diagonal argument are those of the pair-of-pants
-datum on the truncations `S_{Tₖ}`, of total at most `E₀`.
+Each window needs $`T_k` large, which $`T_k \to \infty` gives along every subsequence after
+discarding finitely many terms. The energy measures of the diagonal argument are those of the
+pair-of-pants datum on the truncations $`S_{T_k}`, of total at most $`E_0`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation`:
-  Floer pairs of pants on truncations `S_{Tₖ}` with `Tₖ → ∞` and energy at most `E₀` have a
-  subsequence converging on the whole pair of pants off a finite set `Z` of bubbling points with
-  `#Z * δ ≤ E₀`, for a threshold `δ > 0` depending only on the data.
-* `exists_pos_forall_subseq_off_finset_pairOfPants_of_eventuallyEq`: the same, for maps which need
-  not be `C³` on the whole pair of pants but agree near every point of `S_{Tₖ}` with maps which are.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation`:
+  Floer pairs of pants on truncations $`S_{T_k}` with $`T_k \to \infty` and energy at most $`E_0`
+  have a subsequence converging on the whole pair of pants off a finite set $`Z` of bubbling points
+  with $`\#Z \cdot \delta \le E_0`, for a threshold $`\delta > 0` depending only on the data.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_subseq_off_finset_pairOfPants_of_eventuallyEq)}`exists_pos_forall_subseq_off_finset_pairOfPants_of_eventuallyEq`:
+  the same, for maps which need not be $`C^3` on the whole pair of pants but agree near every point
+  of $`S_{T_k}` with maps which are.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
 -/
 
@@ -99,9 +105,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
 variable (ω H J) in
-/-- A Floer pair of pants on the truncation `S_T`: a `C³` map `u` of `S` solving the Floer equation
-of the pair-of-pants datum of `H` for the structures `J` on `S_T`, with integrable energy density
-on `S_T` and energy at most `E₀` there. -/
+/-- A Floer pair of pants on the truncation $`S_T`: a $`C^3` map {lean}`u` of $`S` solving the Floer
+equation of the pair-of-pants datum of {lean}`H` for the structures {lean}`J` on $`S_T`, with
+integrable energy density on $`S_T` and energy at most {lean}`E₀` there. -/
 private structure IsTruncatedPantsSolution (T E₀ : ℝ) (u : ℝ × ℝ → M) : Prop where
   contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u thricePuncturedSphereReal
   isComplexLinearMap : ∀ z ∈ equivRealProdCLM.symm ⁻¹' truncation T,
@@ -118,9 +124,9 @@ private structure IsTruncatedPantsSolution (T E₀ : ℝ) (u : ℝ × ℝ → M)
     (fun z x ↦ pairOfPantsPerturbation H (equivRealProdCLM.symm z) x Complex.I) u z ≤ E₀
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The energy of a Floer pair of pants on a truncation.** A Floer pair of pants on `S_T` of
-energy at most `E₀` has nonnegative energy density on `S_T`, `E₀ ≥ 0`, and energy at most `E₀`
-over every part of `S_T`. -/
+/-- *The energy of a Floer pair of pants on a truncation.* A Floer pair of pants on $`S_T` of energy
+at most {lean}`E₀` has nonnegative energy density on $`S_T`, $`E_0 \ge 0`, and energy at most
+{lean}`E₀` over every part of $`S_T`. -/
 private theorem floerEnergyDensity_nonneg_and_setLIntegral_le (hω : ω.IsNondegenerate)
     (hJt : ∀ z ∈ thricePuncturedSphereReal, ∀ x, (hω.symplecticFormAt x).Tames (J z x))
     {T E₀ : ℝ} {u : ℝ × ℝ → M} (hs : IsTruncatedPantsSolution ω H J T E₀ u) :
@@ -142,9 +148,10 @@ private theorem floerEnergyDensity_nonneg_and_setLIntegral_le (hω : ω.IsNondeg
   exact ENNReal.ofReal_le_ofReal hs.setIntegral_le
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **Concentration on `S` is concentration on the truncations.** Along heights `Tₖ → ∞`, every
-point of `S` has a neighbourhood lying in `S_{Tₖ}` for all large `k`, so a measure concentrating at
-a point of `S` with density `fₖ` on `S` concentrates there with density `fₖ` on `S_{Tₖ}`. -/
+/-- *Concentration on $`S` is concentration on the truncations.* Along heights $`T_k \to \infty`,
+every point of $`S` has a neighbourhood lying in $`S_{T_k}` for all large $`k`, so a measure
+concentrating at a point of $`S` with density $`f_k` on $`S` concentrates there with density $`f_k`
+on $`S_{T_k}`. -/
 private theorem eventually_le_withDensity_truncation {T : ℕ → ℝ} (hT : Tendsto T atTop atTop)
     {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) {f : ℕ → ℝ × ℝ → ℝ≥0∞} {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) {c : ℝ≥0∞}
@@ -174,11 +181,12 @@ private theorem eventually_le_withDensity_truncation {T : ℕ → ℝ} (hT : Ten
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
 variable (ω H e) in
-/-- Compactness on a window `Ω` with threshold `δ`, for maps `uₖ` on truncations `S_{Tₖ}` along a
-subsequence `ψ`: there is a further subsequence `φ` along which the maps read through `e` converge
-locally uniformly on `Ω` off a set `Z`, the energy measure on the truncations of every
-neighbourhood of a point of `Z` is eventually at least `δ`, and the energy densities are eventually
-bounded near every point of `Ω \ Z`. -/
+/-- Compactness on a window {lean}`Ω` with threshold {lean}`δ`, for maps $`u_k` on truncations
+$`S_{T_k}` along a subsequence {lean}`ψ`: there is a further subsequence $`\varphi` along which the
+maps read through {lean}`e` converge locally uniformly on {lean}`Ω` off a set $`Z`, the energy
+measure on the truncations of every neighbourhood of a point of $`Z` is eventually at least
+{lean}`δ`, and the energy densities are eventually bounded near every point of
+$`\Omega \setminus Z`. -/
 private abbrev ConvergesOnWindow (δ : ℝ) (T : ℕ → ℝ) (u : ℕ → ℝ × ℝ → M) (ψ : ℕ → ℕ)
     (Ω : Set (ℝ × ℝ)) : Prop :=
   ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Z : Set (ℝ × ℝ),
@@ -195,10 +203,11 @@ private abbrev ConvergesOnWindow (δ : ℝ) (T : ℕ → ℝ) (u : ℕ → ℝ �
     ∃ v : ℝ × ℝ → F, TendstoLocallyUniformlyOn (fun n ↦ e ∘ u (ψ (φ n))) v atTop (Ω \ Z)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The translated ends solve the equation of the end.** At a point `φ'_q(z + (m, 0))` of the
-end `q` beyond the height `2` and inside the truncation `S_T`, a Floer pair of pants on `S_T`
-solves the pair-of-pants equation for `J`, which is the end structure `J_q(±t)` there. So the
-translated end `z ↦ u(φ'_q(z + (m, 0)))` solves the cylindrical Floer equation of the end at `z`. -/
+/-- *The translated ends solve the equation of the end.* At a point $`\varphi'_q(z + (m, 0))` of the
+end {lean}`q` beyond the height $`2` and inside the truncation $`S_T`, a Floer pair of pants on
+$`S_T` solves the pair-of-pants equation for {lean}`J`, which is the end structure $`J_q(\pm t)`
+there. So the translated end $`z \mapsto u(\varphi'_q(z + (m, 0)))` solves the cylindrical Floer
+equation of the end at {lean}`z`. -/
 private theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_of_truncation
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -223,12 +232,12 @@ private theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_of
       (by norm_num)) h
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The translated ends of a Floer pair of pants on a truncation.** Let `u` be a Floer pair of
-pants on `S_T'` of energy at most `E₀`, and let the window `φ'_q(endWindow 2 b + (m, 0))` of the
-end `q` lie in a truncation `S_T` with `T ≤ T'`. Then the translated end
-`z ↦ u(φ'_q(z + (m, 0)))` is a `C³` solution on `endWindow 2 b` of the cylindrical Floer equation
-of the end `q` for the structures `J_q(±t)`, with integrable energy density and energy at most
-`E₀`. -/
+/-- *The translated ends of a Floer pair of pants on a truncation.* Let {lean}`u` be a Floer pair of
+pants on $`S_T'` of energy at most {lean}`E₀`, and let the window
+$`\varphi'_q(\operatorname{endWindow}(2, b) + (m, 0))` of the end {lean}`q` lie in a truncation
+$`S_T` with $`T \le T'`. Then the translated end $`z \mapsto u(\varphi'_q(z + (m, 0)))` is a $`C^3`
+solution on {lean}`endWindow 2 b` of the cylindrical Floer equation of the end {lean}`q` for the
+structures $`J_q(\pm t)`, with integrable energy density and energy at most {lean}`E₀`. -/
 private theorem contMDiffOn_and_isComplexLinearMap_and_integral_le_window_some
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -296,14 +305,14 @@ private theorem contMDiffOn_and_isComplexLinearMap_and_integral_le_window_some
     (fun z hz ↦ floerEnergyDensity_nonneg hω (hω.tames_iff.1 (hJq q _) _) (hfl' z hz)) hE.2.1 hlin
   exact ⟨hwC, hfl', hint', hE'⟩
 
-/-- **The windows of an end, with one threshold.** For each end `q` and each `b`, there is a
-threshold `δ > 0` such that, for Floer pairs of pants on truncations `S_{Tₖ}` with `Tₖ → ∞` and
-energy at most `E₀`, every subsequence has, on each window `φ'_q(endWindow 2 b + (m, 0))` of the
-end, a further subsequence along which the solutions read through `e` converge off a set at each
-point of which the energy measure on the truncations of every neighbourhood is eventually at least
-`δ`, with the energy densities eventually bounded near every other point of the window. The
-threshold does not depend on `m`: the translated ends eventually solve the equation of the end
-there. -/
+/-- *The windows of an end, with one threshold.* For each end {lean}`q` and each {lean}`b`, there is
+a threshold $`\delta > 0` such that, for Floer pairs of pants on truncations $`S_{T_k}` with
+$`T_k \to \infty` and energy at most $`E_0`, every subsequence has, on each window
+$`\varphi'_q(\operatorname{endWindow}(2, b) + (m, 0))` of the end, a further subsequence along which
+the solutions read through {lean}`e` converge off a set at each point of which the energy measure on
+the truncations of every neighbourhood is eventually at least $`\delta`, with the energy densities
+eventually bounded near every other point of the window. The threshold does not depend on $`m`: the
+translated ends eventually solve the equation of the end there. -/
 private theorem exists_pos_forall_subseq_window_some (hω : ω.IsNondegenerate)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -351,12 +360,12 @@ private theorem exists_pos_forall_subseq_window_some (hω : ω.IsNondegenerate)
   exact ⟨fun n ↦ φ₀ n + N₀, hφ, _, fun z hz ↦ eventually_le_withDensity_truncation hT
     (hψ.tendsto_atTop.comp hφ.tendsto_atTop) (hconc' z hz).1 (hconc' z hz).2, hbd', v', hv'⟩
 
-/-- **The core window, with one threshold.** There is a threshold `δ > 0` such that, for Floer
-pairs of pants on truncations `S_{Tₖ}` with `Tₖ → ∞` and energy at most `E₀`, every subsequence
-has, on the core window of `S`, a further subsequence along which the solutions read through `e`
-converge off a set at each point of which the energy measure on the truncations of every
-neighbourhood is eventually at least `δ`, with the energy densities eventually bounded near every
-other point of the core. -/
+/-- *The core window, with one threshold.* There is a threshold $`\delta > 0` such that, for Floer
+pairs of pants on truncations $`S_{T_k}` with $`T_k \to \infty` and energy at most $`E_0`, every
+subsequence has, on the core window of $`S`, a further subsequence along which the solutions read
+through {lean}`e` converge off a set at each point of which the energy measure on the truncations of
+every neighbourhood is eventually at least $`\delta`, with the energy densities eventually bounded
+near every other point of the core. -/
 private theorem exists_pos_forall_subseq_window_none (hω : ω.IsNondegenerate)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -417,12 +426,12 @@ private theorem exists_pos_forall_subseq_window_none (hω : ω.IsNondegenerate)
       ((isOpen_longNeckWindow none).sdiff Z.finite_toSet.isClosed)
       (fun K hK hKO ↦ (hbd K hK hKO).imp fun _ hA ↦ .of_forall hA) y hy
 
-/-- **All the windows, with one threshold.** There is a threshold `δ > 0` such that, for Floer
-pairs of pants on truncations `S_{Tₖ}` with `Tₖ → ∞` and energy at most `E₀`, every subsequence
-has, on each window of `S`, a further subsequence along which the solutions read through `e`
-converge off a set at each point of which the energy measure on the truncations of every
-neighbourhood is eventually at least `δ`, with the energy densities eventually bounded near every
-other point of the window. -/
+/-- *All the windows, with one threshold.* There is a threshold $`\delta > 0` such that, for Floer
+pairs of pants on truncations $`S_{T_k}` with $`T_k \to \infty` and energy at most $`E_0`, every
+subsequence has, on each window of $`S`, a further subsequence along which the solutions read
+through {lean}`e` converge off a set at each point of which the energy measure on the truncations of
+every neighbourhood is eventually at least $`\delta`, with the energy densities eventually bounded
+near every other point of the window. -/
 private theorem exists_pos_forall_subseq_window (hω : ω.IsNondegenerate)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -457,27 +466,29 @@ private theorem exists_pos_forall_subseq_window (hω : ω.IsNondegenerate)
     exact ⟨φ, hφ, Z, fun z hz N hN ↦ (hc z hz N hN).mono fun _ hn ↦
       (ENNReal.ofReal_le_ofReal (hi₀ (some (q, b)))).trans hn, hb, v, hv⟩
 
-/-- **Floer pairs of pants on exhausting truncations converge off finitely many bubbling points.**
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q` be period-one `C³`
-Hamiltonians, and let `J` be structures on the tangent spaces of `M` over the pair of pants `S`,
-`C²` read in the chart at every point of `M` and tamed by `ω`, which beyond the height `2` of each
-end `q`, read in its positive end chart `φ'_q`, are the end structures `J_q(±t)`: smooth almost
-complex structures on `M` tamed by `ω`, of period one in `t` and jointly `C²` on `ℝ × M`. Let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There is a
-threshold `δ > 0` with the following property. Let `Tₖ → ∞`, and let `uₖ` be `C³` maps from `S` to
-`M` which on the truncation `S_{Tₖ}` solve the Floer equation of the pair-of-pants datum of `H` for
-`J`, with integrable energy density and energy at most `E₀` there. Then there are a subsequence
-`φ`, a finite set `Z ⊆ S` with `#Z * δ ≤ E₀` and a map `v`, continuous on `S \ Z`, such that along
-`φ`
+/-- *Floer pairs of pants on exhausting truncations converge off finitely many bubbling points.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_q` be period-one
+$`C^3` Hamiltonians, and let {lean}`J` be structures on the tangent spaces of {lean}`M` over the
+pair of pants $`S`, $`C^2` read in the chart at every point of {lean}`M` and tamed by {lean}`ω`,
+which beyond the height $`2` of each end $`q`, read in its positive end chart $`\varphi'_q`, are the
+end structures $`J_q(\pm t)`: smooth almost complex structures on {lean}`M` tamed by {lean}`ω`, of
+period one in $`t` and jointly $`C^2` on $`\mathbb{R} \times M`. Let $`e : M \to F` be an injective
+$`C^1` map into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0`
+with the following property. Let $`T_k \to \infty`, and let $`u_k` be $`C^3` maps from $`S` to
+{lean}`M` which on the truncation $`S_{T_k}` solve the Floer equation of the pair-of-pants datum of
+{lean}`H` for {lean}`J`, with integrable energy density and energy at most $`E_0` there. Then there
+are a subsequence $`\varphi`, a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E_0` and a
+map $`v`, continuous on $`S \setminus Z`, such that along $`\varphi`
 
-* every disc about a point of `Z` eventually carries energy at least `δ` in `S_{T_{φ n}}`;
-* the energy densities are eventually bounded near every point of `S \ Z`;
-* the solutions converge to `v` on `S \ Z`, locally uniformly after applying `e` and pointwise in
-  `M`.
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` in
+  $`S_{T_{\varphi(n)}}`;
+* the energy densities are eventually bounded near every point of $`S \setminus Z`;
+* the solutions converge to $`v` on $`S \setminus Z`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`.
 
 No condition is put on the images of the solutions, and outside the truncations only regularity is
 required: neither the Floer equation nor an energy bound. The energy that escapes along the ends is
-not seen by `v`. -/
+not seen by $`v`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPants_of_truncation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -558,10 +569,11 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairO
   exact TauCeti.MeasureTheory.le_setIntegral_of_ofReal_le_withDensity measurableSet_ball
     (hTm _) ((hint _).mono_set inter_subset_right) (fun y hy ↦ (hE _).1 y hy.2) hn
 
-/-- **Floer pairs of pants on exhausting truncations, through maps agreeing with them near the
-truncations.** The theorem for Floer pairs of pants on exhausting truncations, for maps `uₖ` which
-need not be `C³` on the whole pair of pants `S` but agree near every point of the truncation
-`S_{Tₖ}` with maps `u'ₖ` which are. The conclusions are those of that theorem, for the `uₖ`. -/
+/-- *Floer pairs of pants on exhausting truncations, through maps agreeing with them near the
+truncations.* The theorem for Floer pairs of pants on exhausting truncations, for maps $`u_k` which
+need not be $`C^3` on the whole pair of pants $`S` but agree near every point of the truncation
+$`S_{T_k}` with maps $`u'_k` which are. The conclusions are those of that theorem, for the $`u_k`.
+-/
 theorem exists_pos_forall_subseq_off_finset_pairOfPants_of_eventuallyEq
     (hω : ω.IsNondegenerate) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H r)))

@@ -7,58 +7,65 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of core-perturbed pairs of pants with continuation necks at cap classes
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by the family of pairs of
-pants with continuation necks, `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` on
-`S = ℂ ∖ {0, 1}`, which interpolates on each end `q` from the inner Hamiltonian `G_q` to the outer
-Hamiltonian `H_q` across a neck at the signed longitudinal coordinate `L_q`. Its moduli spaces are
-made regular by Hamiltonian one-forms `δ = δ_s ds + δ_t dt` supported in a compact set `Y` of the
-core of `S`, on which `K_L` vanishes, so the solutions counted solve
-`(du - X_{K_L + δ})^{0,1} = 0`. Their counts are indexed by the class
-`A(u) = (κ₀ ⊔_u κ₁) -ᵥ κ` of `u` relative to cap classes `κ₀`, `κ₁`, `κ` of its asymptotic loops
-`γ₀`, `γ₁`, `γ`, and are supported when the areas of these classes are bounded below; compactness
-below an area level rests on an energy cutoff. This file proves both for the perturbed family, in
-a compact manifold `M` with a closed nondegenerate two-form `ω`, with the hypotheses on the ends of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation.CapClass`.
+pants with continuation necks, $`K_L =` {name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`
+$`G` $`H` $`L` on $`S = \mathbb{C} \setminus \{0, 1\}`, which interpolates on each end $`q` from the
+inner Hamiltonian $`G_q` to the outer Hamiltonian $`H_q` across a neck at the signed longitudinal
+coordinate $`L_q`. Its moduli spaces are made regular by Hamiltonian one-forms
+$`\delta = \delta_s ds + \delta_t dt` supported in a compact set $`Y` of the core of $`S`, on which
+$`K_L` vanishes, so the solutions counted solve $`(du - X_{K_L + \delta})^{0,1} = 0`. Their counts
+are indexed by the class $`A(u) = (\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa` of $`u`
+relative to cap classes $`\kappa_0`, $`\kappa_1`, $`\kappa` of its asymptotic loops $`\gamma_0`,
+$`\gamma_1`, $`\gamma`, and are supported when the areas of these classes are bounded below;
+compactness below an area level rests on an energy cutoff. This file proves both for the perturbed
+family, in a compact manifold $`M` with a closed nondegenerate two-form $`\omega`, with the
+hypotheses on the ends of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation.CapClass`.
 
-Let `|G_q|, |H_q| ≤ B_q`, `|H_q - G_q| ≤ D_q`, and suppose that the integral of the curvature
-`|R_δ(u)|` along `u` is at most `C ≥ 0`. Then for a Floer solution `u` of `K_L + δ` with almost
-complex structures tamed by `ω`, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+Let $`|G_q|, |H_q| \le B_q`, $`|H_q - G_q| \le D_q`, and suppose that the integral of the curvature
+$`|R_{\delta}(u)|` along $`u` is at most $`C \ge 0`. Then for a Floer solution $`u` of
+$`K_L + \delta` with almost complex structures tamed by $`\omega`, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* **the energy cutoff**: the energy of `u` over every region `Ω ⊆ S` is at most
-  `A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A(u)) + ∑ q, (B_q + D_q) + C`
-  (`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_le_action_add`), where
-  `A_H` is the capped action `TauCeti.Floer.SphericalCapClass.action`;
-* **the action bound**:
-  `-(∑ q, (B_q + D_q) + C) ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A(u))`
-  (`neg_sum_add_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation_add`).
+* *the energy cutoff*: the energy of $`u` over every region $`\Omega \subseteq S` is at most
+  $`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + \omega(A(u)) + \sum_q (B_q + D_q) + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_le_action_add)}`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_le_action_add`),
+  where $`A_H` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action`;
+* *the action bound*:
+  $`-\left(\sum_q (B_q + D_q) + C\right) \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + \omega(A(u))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation_add)}`neg_sum_add_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation_add`).
   Fixing cap classes of the asymptotic orbits, this bounds below the areas of the classes of all
   solutions between them.
 
-The constant does not depend on the neck positions. For a jointly `C¹` family of perturbations
-`δ_p` with a common compact support and `p` in a compact parameter set, one `C` bounds the
-integrated curvature of every `δ_p` along every map into the compact manifold `M`
-(`exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`, in the same namespace), so both
-bounds hold with one constant for the whole family of perturbations and all neck positions.
+The constant does not depend on the neck positions. For a jointly $`C^1` family of perturbations
+$`\delta_p` with a common compact support and $`p` in a compact parameter set, one $`C` bounds the
+integrated curvature of every $`\delta_p` along every map into the compact manifold $`M`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`,
+in the same namespace), so both bounds hold with one constant for the whole family of perturbations
+and all neck positions.
 
-The perturbed datum is `H_q(t) dt` beyond the height `2 + ∑ q, |L_q|` on each end
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm`) and smooth on
-`S × M` (`TauCeti.Floer.contMDiffAt_pairOfPantsContinuationPerturbation_add`), so the cap-class
-bounds of a general Floer pair of pants
-(`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add`) apply to it, with the
-curvature allowance of
-`abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`, in the namespace
-`TauCeti.SmoothTwoForm`.
+The perturbed datum is $`H_q(t) dt` beyond the height $`2 + \sum_q |L_q|` on each end
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm`) and smooth on
+$`S \times M` ({name}`TauCeti.Floer.contMDiffAt_pairOfPantsContinuationPerturbation_add`), so the
+cap-class bounds of a general Floer pair of pants
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add)}`setIntegral_floerEnergyDensity_le_action_add_action_sub_action_add`)
+apply to it, with the curvature allowance of
+{name (full := TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le)}`abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`,
+in the namespace {name}`TauCeti.SmoothTwoForm`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes and energies of pairs of pants relative to caps of their asymptotic orbits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -89,19 +96,20 @@ variable {E F V V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [T
     (TopCat.of M) →+ ℤ}
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
-/-- **The energy cutoff of a core-perturbed pair of pants with continuation necks at cap
-classes.** Let `K_L` be the pair-of-pants perturbation with continuation necks at the positions
-`L_q` from period-one `C¹` inner Hamiltonians `G_q` to outer Hamiltonians `H_q` on a compact
-manifold with a closed nondegenerate two-form `ω`, with `|G_q|, |H_q| ≤ B_q` and
-`|H_q - G_q| ≤ D_q`. Let `δ = δ_s ds + δ_t dt` be a `C¹` perturbation vanishing off a compact set
-`Y`, which lies in an open set `U` on which the signed longitudinal coordinate of every end is at
-most `1`. Let `u` be a smooth map of `S` with integrable symplectic area density, whose loops along
-the ends `0`, `1` and `∞` converge, in `C¹` through charts, to loops `γ₀`, `γ₁` and `γ`, and which
-solves `(du - X_{K_L + δ})^{0,1} = 0` for almost complex structures tamed by `ω`. If the integral
-of `|R_δ(u)|` is at most `C ≥ 0`, then for cap classes `κ₀`, `κ₁`, `κ` of these loops the energy
-of `u` over every region `Ω ⊆ S` is at most
+/-- *The energy cutoff of a core-perturbed pair of pants with continuation necks at cap classes.*
+Let $`K_L` be the pair-of-pants perturbation with continuation necks at the positions $`L_q` from
+period-one $`C^1` inner Hamiltonians $`G_q` to outer Hamiltonians $`H_q` on a compact manifold with
+a closed nondegenerate two-form {lean}`ω`, with $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`.
+Let $`\delta = \delta_s ds + \delta_t dt` be a $`C^1` perturbation vanishing off a compact set
+{lean}`Y`, which lies in an open set {lean}`U` on which the signed longitudinal coordinate of every
+end is at most $`1`. Let {lean}`u` be a smooth map of $`S` with integrable symplectic area density,
+whose loops along the ends $`0`, $`1` and $`\infty` converge, in $`C^1` through charts, to loops
+{lean}`γ₀`, {lean}`γ₁` and {lean}`γ`, and which solves $`(du - X_{K_L + \delta})^{0,1} = 0` for
+almost complex structures tamed by {lean}`ω`. If the integral of $`|R_{\delta}(u)|` is at most
+$`C \ge 0`, then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these loops the energy of
+{lean}`u` over every region $`\Omega \subseteq S` is at most
 
-`A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + ∑ q, (B_q + D_q) + C`,
+$`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa) + \sum_q (B_q + D_q) + C`,
 
 whatever the neck positions. -/
 theorem setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_le_action_add
@@ -208,14 +216,14 @@ theorem setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_l
     hH (fun q ↦ (hHs q).continuous) hu hA hR hγ₀ hγ₁ hγ hξ₀ hξp₀ hξΦ₀ hsrc₀ hconv₀ hξ₁ hξp₁ hξΦ₁
     hsrc₁ hconv₁ hξ hξp hξΦ hsrc hconv ha₀ ha₁ ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ hRC hJ hfloer hΩ
 
-/-- **The action bound of a core-perturbed pair of pants with continuation necks at cap
-classes.** Under the hypotheses of
-`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_le_action_add`, the capped
-actions of the inputs, for the outer Hamiltonians, minus that of the output, plus the area of the
-class of `u` relative to the three cap classes, is at least `-(∑ q, (B_q + D_q) + C)`, whatever the
-neck positions:
+/-- *The action bound of a core-perturbed pair of pants with continuation necks at cap classes.*
+Under the hypotheses of
+{name}`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_add_le_action_add`, the
+capped actions of the inputs, for the outer Hamiltonians, minus that of the output, plus the area of
+the class of {lean}`u` relative to the three cap classes, is at least
+$`-\left(\sum_q (B_q + D_q) + C\right)`, whatever the neck positions:
 
-`-(∑ q, (B_q + D_q) + C) ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`.
+$`-\left(\sum_q (B_q + D_q) + C\right) \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) \mathbin{-_{v}} \kappa)`.
 
 For fixed cap classes of the asymptotic orbits this bounds below the area of the class of every
 solution between them: the lower support bound of the counts of the perturbed family. -/

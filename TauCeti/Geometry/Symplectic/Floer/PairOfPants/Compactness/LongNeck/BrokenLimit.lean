@@ -12,61 +12,68 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of the comparison family converge to a broken configuration at the long-neck end
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`. Its one-parameter family of Floer data is
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R`, with the almost complex structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. For `R ≥ 2`
-there are necks of length `R - 1` along the three ends, and as `R → ∞` the sphere breaks into the
-pair of pants, three PSS planes and the Floer cylinders that the necks carry between them.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`. Its one-parameter family of Floer data is $`K_R` =
+{name}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H` and $`R`, with the almost complex
+structures $`J_R` = {name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied
+to $`h_0`, $`J`, $`hJ` and $`R`. For $`R \ge 2` there are necks of length $`R - 1` along the three
+ends, and as $`R \to \infty` the sphere breaks into the pair of pants, three PSS planes and the
+Floer cylinders that the necks carry between them.
 
-This file assembles that broken configuration in a closed manifold `M`
-(`exists_pos_forall_exists_strictMono_levels_and_tendsto_cappedComparison_longNeck`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). Let `uₖ` be smooth solutions of the family for
-parameters `2 ≤ Rₖ → ∞`, of symplectic area at most `A`, where `|H_q| ≤ B_q`. Along one
-subsequence, with the energy bound `E₀ = A + 2 (B₀ + B₁ + B_∞)`:
+This file assembles that broken configuration in a closed manifold $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_cappedComparison_longNeck)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_cappedComparison_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Let $`u_k` be smooth solutions of
+the family for parameters $`2 \le R_k \to \infty`, of symplectic area at most $`A`, where
+$`|H_q| \le B_q`. Along one subsequence, with the energy bound
+$`E_0 = A + 2 (B_0 + B_1 + B_{\infty})`:
 
-* **The pair of pants.** The solutions converge on `S`, off a finite set `Z` of bubbling points, to
-  a `C¹` solution `v` of the Floer equation of the pair-of-pants data
-  (`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_cappedComparison_pairOfPants`).
-* **The PSS planes.** At each end `q`, the solutions read in the positive end chart `φ'_q`
-  translated by `Rₖ + 3` converge, off the translates of a finite set `Z_q` of the strip, to a
-  `C¹` solution `w_q` of the negative PSS plane data of the end Hamiltonian
-  `H'_q = TauCeti.Floer.positiveEndHamiltonian H q`
-  (`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`).
-* **The necks.** Along the neck of each end `q`, the readings `uₖ ∘ φ'_q` converge to a chain of
-  Floer cylinders of `H'_q(t) dt` and `J_q(±t)`, sphere bubbles being allowed at their bubbling
-  points, with no energy concentrating elsewhere in the neck
-  (`exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck`).
-* **The matching.** The loops of `v` along the end `q`, read in `φ'_q`, converge to a
-  one-periodic orbit `x_q` of `H'_q`, and those of `w_q` towards the neck to an orbit `x'_q`. The
-  chain along the neck runs from `x_q` to `x'_q`, and if it has no level then `x_q = x'_q`.
+* *The pair of pants.* The solutions converge on $`S`, off a finite set $`Z` of bubbling points, to
+  a $`C^1` solution $`v` of the Floer equation of the pair-of-pants data
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_cappedComparison_pairOfPants)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_cappedComparison_pairOfPants`).
+* *The PSS planes.* At each end $`q`, the solutions read in the positive end chart $`\varphi'_q`
+  translated by $`R_k + 3` converge, off the translates of a finite set $`Z_q` of the strip, to a
+  $`C^1` solution $`w_q` of the negative PSS plane data of the end Hamiltonian $`H'_q` =
+  {name}`TauCeti.Floer.positiveEndHamiltonian` applied to $`H` and $`q`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane)}`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`).
+* *The necks.* Along the neck of each end $`q`, the readings $`u_k \circ \varphi'_q` converge to a
+  chain of Floer cylinders of $`H'_q(t) dt` and $`J_q(\pm t)`, sphere bubbles being allowed at their
+  bubbling points, with no energy concentrating elsewhere in the neck
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck)}`exists_pos_forall_exists_strictMono_forall_levels_cappedComparison_neck`).
+* *The matching.* The loops of $`v` along the end $`q`, read in $`\varphi'_q`, converge to a
+  one-periodic orbit $`x_q` of $`H'_q`, and those of $`w_q` towards the neck to an orbit $`x'_q`.
+  The chain along the neck runs from $`x_q` to $`x'_q`, and if it has no level then $`x_q = x'_q`.
 
 The chain theorem says that its first and last orbits are the end orbits of every limit of the
-solutions on the pair of pants and on the PSS plane piece; `v` and `w_q` are such limits, since the
-solutions converge to them pointwise off finite sets, which the end leaves far out
-(`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`). The chains along the
-necks survive every further subsequence, so they are extracted first; the limits on the three PSS
-plane pieces persist along further subsequences too, so one extraction serves the three ends
-(`TauCeti.extraction_forall_mem_finset`), and the limit on the pair of pants is extracted last.
+solutions on the pair of pants and on the PSS plane piece; $`v` and $`w_q` are such limits, since
+the solutions converge to them pointwise off finite sets, which the end leaves far out
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart)}`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`).
+The chains along the necks survive every further subsequence, so they are extracted first; the
+limits on the three PSS plane pieces persist along further subsequences too, so one extraction
+serves the three ends ({name}`TauCeti.extraction_forall_mem_finset`), and the limit on the pair of
+pants is extracted last.
 
 Nondegeneracy enters in two forms, as in the pair-of-pants broken limit
-(`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`): the
-orbits of `H_q` for the end orbits of the limit on the pair of pants, and the orbits of `H'_q` for
-the planes and the levels. They differ only on the output end, where the orbits of `H'_∞` are
-those of `H_∞` run backwards. The bubble trees at the bubbling points, the pole of the output plane
-and the energy carried by the necks between the pieces and the levels are not treated here.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`):
+the orbits of $`H_q` for the end orbits of the limit on the pair of pants, and the orbits of $`H'_q`
+for the planes and the levels. They differ only on the output end, where the orbits of
+$`H'_{\infty}` are those of $`H_{\infty}` run backwards. The bubble trees at the bubbling points,
+the pole of the output plane and the energy carried by the necks between the pieces and the levels
+are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -87,10 +94,10 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {J : Puncture → ℝ → SmoothAlmostComplexStructure I M}
   {e : M → F}
 
-/-- The limit of the solutions `u` of the comparison family for the parameters `R` on the PSS plane
-piece of the end `q`, read in the positive end chart translated by `R + 3`, with the threshold `δ`
-and the energy bound `E₀`, as in the conclusion of
-`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`. -/
+/-- The limit of the solutions {lean}`u` of the comparison family for the parameters {lean}`R` on
+the PSS plane piece of the end {lean}`q`, read in the positive end chart translated by $`R + 3`,
+with the threshold {lean}`δ` and the energy bound {lean}`E₀`, as in the conclusion of
+{name}`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`. -/
 private def IsPlaneLimit (ω : SmoothTwoForm I M) (H : Puncture → ℝ → M → ℝ)
     (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (e : M → F) (q : Puncture) (δ E₀ : ℝ) (R : ℕ → ℝ)
@@ -126,7 +133,7 @@ private def IsPlaneLimit (ω : SmoothTwoForm I M) (H : Puncture → ℝ → M �
         ∀ t, Tendsto (fun s ↦ w (s, t)) atBot (𝓝 (x t))
 
 omit [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- The limit on a PSS plane piece persists along every further subsequence `ψ`. -/
+/-- The limit on a PSS plane piece persists along every further subsequence {lean}`ψ`. -/
 private theorem IsPlaneLimit.comp {h₀ : ω.Compatible J₀} {hJ : ∀ q t, ω.Tames (J q t)}
     {q : Puncture} {δ E₀ : ℝ} {R : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M}
     (h : IsPlaneLimit ω H J h₀ hJ e q δ E₀ R u) {ψ : ℕ → ℕ} (hψ : StrictMono ψ) :
@@ -137,10 +144,10 @@ private theorem IsPlaneLimit.comp {h₀ : ω.Compatible J₀} {hJ : ∀ q t, ω.
     hint, hE, hx⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- If the readings `z ↦ uₙ(φ'_q(z + (Rₙ + 3, 0)))` of maps `uₙ` on the PSS plane piece of the end
-`q` converge pointwise to `w` off the translates by `(0, 1)` of a finite set `Z` of the strip, then
-far towards the neck, at the points `(s, 0)` for `s → -∞`, they converge to `w` after applying a
-continuous `e`. -/
+/-- If the readings $`z \mapsto u_n(\varphi'_q(z + (R_n + 3, 0)))` of maps $`u_n` on the PSS plane
+piece of the end {lean}`q` converge pointwise to {lean}`w` off the translates by $`(0, 1)` of a
+finite set {lean}`Z` of the strip, then far towards the neck, at the points $`(s, 0)` for
+$`s \to -\infty`, they converge to {lean}`w` after applying a continuous {lean}`e`. -/
 private theorem eventually_tendsto_positiveEndChart_add_atBot (he : Continuous e) {q : Puncture}
     {R : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} {w : ℝ × ℝ → M} {Z : Finset (ℝ × ℝ)}
     (hpt : ∀ z ∈ {y : ℝ × ℝ | (y.1, Int.fract y.2) ∉ Z},
@@ -153,35 +160,39 @@ private theorem eventually_tendsto_positiveEndChart_add_atBot (he : Continuous e
   filter_upwards [hoff] with s hs
   exact (he.tendsto _).comp (hpt (s, 0) (by simpa using hs))
 
-/-- **Solutions of the comparison family converge to a broken configuration at the long-neck
-end.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible,
-let `J_q(t)` be `ω`-tame end structures of period one, `C³` on `ℝ × M`, and let `H_q` be
-period-one `C⁴` Hamiltonians with `|H_q| ≤ B_q`, such that all one-periodic orbits of every `H_q`
-and of every end Hamiltonian `H'_q = positiveEndHamiltonian H q` are nondegenerate. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, and let the pair-of-pants data be tamed and bounded through `e` over compact parts of `S`,
-as in `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_cappedComparison_pairOfPants`.
-Then there are thresholds `δ > 0` and `δP q > 0`, and constants `δ' q`, `ℓ q`, `κ q > 0` of the
-necks, with the following property.
+/-- *Solutions of the comparison family converge to a broken configuration at the long-neck end.*
+Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be
+{lean}`ω`-compatible, let $`J_q(t)` be {lean}`ω`-tame end structures of period one, $`C^3` on
+$`\mathbb{R} \times M`, and let $`H_q` be period-one $`C^4` Hamiltonians with $`|H_q| \le B_q`, such
+that all one-periodic orbits of every $`H_q` and of every end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` are nondegenerate. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space, and let the
+pair-of-pants data be tamed and bounded through {lean}`e` over compact parts of $`S`, as in
+{name}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_cappedComparison_pairOfPants`.
+Then there are thresholds $`\delta > 0` and $`\delta P(q) > 0`, and constants $`\delta' q`,
+$`\mathcal{l} q`, $`\kappa q > 0` of the necks, with the following property.
 
-Let `uₖ` be smooth maps of the plane chart of the three-pole sphere into `M` solving the Floer
-equation of the comparison family for parameters `Rₖ ≥ 2` with `Rₖ → ∞`, with integrable symplectic
-area density and area `∫ uₖ^* ω ≤ A`, and let `E₀ = A + 2 (B₀ + B₁ + B_∞)`. Then along a
-subsequence `φ`:
+Let $`u_k` be smooth maps of the plane chart of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family for parameters $`R_k \ge 2` with $`R_k \to \infty`, with
+integrable symplectic area density and area $`\int u_k^* \omega \le A`, and let
+$`E_0 = A + 2 (B_0 + B_1 + B_{\infty})`. Then along a subsequence $`\varphi`:
 
-* the solutions converge on `S`, off a finite set `Z ⊆ S` with `#Z * δ ≤ E₀` at whose points energy
-  at least `δ` concentrates, to a `C¹` solution `v` of the pair-of-pants data of energy at most
-  `E₀`, locally uniformly after applying `e` and pointwise in `M`;
-* at each end `q`, the solutions read in `z ↦ φ'_q(z + (R_(φ n) + 3, 0))` converge, off the
-  translates by `(0, 1)` of a finite set `Z_q` of the strip with `#Z_q * δP q ≤ E₀`, to a `C¹`
-  solution `w_q` of the PSS plane data of `H'_q`, of period one and of energy at most `E₀`;
-* the loops `t ↦ v(φ'_q(s, t))` converge to a one-periodic orbit `x_q` of `H'_q` as `s → ∞`, and
-  the loops `t ↦ w_q(s, t)` to a one-periodic orbit `x'_q` as `s → -∞`, pointwise in `M` and
-  uniformly after applying `e`;
-* along the neck of each end `q`, the readings `u_(φ n) ∘ φ'_q` converge to a chain of levels with
-  the properties of `exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`, which runs
-  from `x_q` to `x'_q`: its orbits `γ 0, …, γ m` satisfy `γ 0 = x_q` and `γ m = x'_q` when
-  `m > 0`, and `x_q = x'_q` when there is no level. -/
+* the solutions converge on $`S`, off a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E_0`
+  at whose points energy at least $`\delta` concentrates, to a $`C^1` solution $`v` of the
+  pair-of-pants data of energy at most $`E_0`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`;
+* at each end $`q`, the solutions read in $`z \mapsto \varphi'_q(z + (R_{\varphi n} + 3, 0))`
+  converge, off the translates by $`(0, 1)` of a finite set $`Z_q` of the strip with
+  $`\#Z_q \cdot \delta P(q) \le E_0`, to a $`C^1` solution $`w_q` of the PSS plane data of $`H'_q`,
+  of period one and of energy at most $`E_0`;
+* the loops $`t \mapsto v(\varphi'_q(s, t))` converge to a one-periodic orbit $`x_q` of $`H'_q` as
+  $`s \to \infty`, and the loops $`t \mapsto w_q(s, t)` to a one-periodic orbit $`x'_q` as
+  $`s \to -\infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`;
+* along the neck of each end $`q`, the readings $`u_{\varphi n} \circ \varphi'_q` converge to a
+  chain of levels with the properties of
+  {name}`exists_pos_forall_exists_strictMono_levels_cappedComparison_neck`, which runs from $`x_q`
+  to $`x'_q`: its orbits $`\gamma 0, \ldots, \gamma m` satisfy $`\gamma 0 = x_q` and
+  $`\gamma m = x'_q` when $`m > 0`, and $`x_q = x'_q` when there is no level. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_cappedComparison_longNeck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

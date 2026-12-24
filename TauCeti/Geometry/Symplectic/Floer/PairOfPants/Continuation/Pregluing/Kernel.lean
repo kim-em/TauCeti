@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel along a pair of pants glued to a continuation cylinder
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by gluing continuation
-cylinders to the ends of the pair of pants `S = ℂ ∖ {0, 1}`. Let `u` be a pair of pants whose end
-`q` carries the Hamiltonian `G_q`, and `v` a continuation cylinder from `G'_q` to `H'_q`, both
-converging to the same orbit `x` of `G'_q`, and let `w_R = preglueEnd q x u v R`
-(`TauCeti.Floer.preglueEnd`) be the pre-glued pair of pants, for the pair-of-pants perturbation
-with its continuation neck on `q` at `2R`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation`). The expected tangent space of the glued
-solutions near `w_R` is the kernel of the linearized operator
-`D_{w_R} : W^{1,2}_0(S, V) → L²(S, V)` of the cylindrical weight. When `D_u` and `D_v` have
-bounded right inverses, so do the operators `D_{w_R}` for long necks, with norms bounded
-independently of `R`, and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-(`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`,
-`eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd`, in the namespace
-`TauCeti.SymplecticForm`). This file identifies the kernel itself, in the same namespace.
+cylinders to the ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. Let $`u` be a pair
+of pants whose end $`q` carries the Hamiltonian $`G_q`, and $`v` a continuation cylinder from
+$`G'_q` to $`H'_q`, both converging to the same orbit $`x` of $`G'_q`, and let
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`) be the
+pre-glued pair of pants, for the pair-of-pants perturbation with its continuation neck on $`q` at
+$`2R` ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`). The expected tangent space of the
+glued solutions near $`w_R` is the kernel of the linearized operator
+$`D_{w_R} : W^{1,2}_0(S, V) \to L^2(S, V)` of the cylindrical weight. When $`D_u` and $`D_v` have
+bounded right inverses, so do the operators $`D_{w_R}` for long necks, with norms bounded
+independently of $`R`, and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+({name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_continuationNecks_preglueEnd)}`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`,
+{name (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd`,
+in the namespace {name}`TauCeti.SymplecticForm`). This file identifies the kernel itself, in the
+same namespace.
 
-Pregluing `ξ₁ ∈ ker D_u` and `ξ₂ ∈ ker D_v` gives `ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
-(`TauCeti.ConformalBandChart.endPreglue` along `TauCeti.Floer.farEndTransfer`, with the zero
-stabilizers), the continuation section translated along the neck, cut off and transferred to the
-end `q`. Its projection `p ↦ p - Q (D_{w_R} p)` to the kernel along the range of a right inverse
-`Q` of `D_{w_R}` is a linear bijection from `ker D_u × ker D_v` onto `ker D_{w_R}`, for every bound
-`C₁`, every large `R` and every right inverse of norm at most `C₁`
-(`eventually_forall_projKerOfRightInverse_endPreglue_bijective_continuationNecks_preglueEnd`).
+Pregluing $`\xi_1 \in \ker D_u` and $`\xi_2 \in \ker D_v` gives
+$`\xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+({name}`TauCeti.ConformalBandChart.endPreglue` along {name}`TauCeti.Floer.farEndTransfer`, with the
+zero stabilizers), the continuation section translated along the neck, cut off and transferred to
+the end $`q`. Its projection $`p \mapsto p - Q (D_{w_R} p)` to the kernel along the range of a right
+inverse $`Q` of $`D_{w_R}` is a linear bijection from $`\ker D_u \times \ker D_v` onto
+$`\ker D_{w_R}`, for every bound $`C_1`, every large $`R` and every right inverse of norm at most
+$`C_1`
+({forward (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_continuationNecks_preglueEnd)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_continuationNecks_preglueEnd`).
 This is the gluing isomorphism of the kernels for glued coefficient fields
-(`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`), whose hypotheses the
-coefficient fields of `D_u`, of `D_v` read in the end chart and of `D_{w_R}` satisfy by
-`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`.
+({name (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`),
+whose hypotheses the coefficient fields of $`D_u`, of $`D_v` read in the end chart and of $`D_{w_R}`
+satisfy by
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_continuationNecks_preglueEnd_glued`.
 In particular, for a rigid regular pair of pants and a rigid regular continuation cylinder, with
-`D_u` and `D_v` onto and `ker D_u = 0 = ker D_v`, the operator `D_{w_R}` is onto with zero kernel
-for every large `R`.
+$`D_u` and $`D_v` onto and $`\ker D_u = 0 = \ker D_v`, the operator $`D_{w_R}` is onto with zero
+kernel for every large $`R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of the pair of pants and the
   compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the kernel of the linearized operator along a pre-glued curve.
 -/
 
@@ -61,16 +68,17 @@ open Floer ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The kernel along a pair of pants glued to a continuation cylinder is glued from the kernels
-of the pieces.** Under the hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd`, for every bound `C₁`,
-every large gluing parameter `R` and every right inverse `Q` of the linearized operator `D_{w_R}` of
-the pair-of-pants perturbation with its neck on `q` at `2R`, along the pre-glued pair of pants
-`w_R = preglueEnd q x u v R`, with `‖Q‖ ≤ C₁`, the map sending `(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to
-`p - Q (D_{w_R} p)`, where `p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the end
-`q` (`TauCeti.ConformalBandChart.endPreglue`), is a bijection onto `ker D_{w_R}`. Right inverses of
-norm bounded independently of `R` exist
-(`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`). -/
+/-- *The kernel along a pair of pants glued to a continuation cylinder is glued from the kernels of
+the pieces.* Under the hypotheses of
+{name}`eventually_finiteDimensional_and_finrank_ker_continuationNecks_preglueEnd`, for every bound
+{lean}`C₁`, every large gluing parameter $`R` and every right inverse $`Q` of the linearized
+operator $`D_{w_R}` of the pair-of-pants perturbation with its neck on {lean}`q` at $`2R`, along the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, with $`\|Q\| \le C_1`,
+the map sending $`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to $`p - Q (D_{w_R} p)`, where
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))` is their pregluing at the
+end {lean}`q` ({name}`TauCeti.ConformalBandChart.endPreglue`), is a bijection onto $`\ker D_{w_R}`.
+Right inverses of norm bounded independently of $`R` exist
+({name}`exists_eventually_exists_rightInverse_continuationNecks_preglueEnd`). -/
 theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_continuationNecks_preglueEnd
     (ω : SymplecticForm V) {G H : Puncture → ℝ → V → ℝ} (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContDiff ℝ 2 (uncurry (G q)))

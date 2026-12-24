@@ -7,72 +7,78 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair-of-pants continuation family breaks off Floer cylinders along its ends
 
-Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and
-the homotopy that proves it counts solutions `u` on `S = ℂ ∖ {0, 1}` of the Floer equation of the
-perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with continuation
-necks at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`. Over a
-compact window of neck positions, bounded-energy sequences of such solutions converge off finitely
-many bubbling points to a solution with an asymptotic orbit of the outer Hamiltonian at each end
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LimitOrbit`). Energy may
-also escape along an end, where a Floer cylinder breaks off. This file finds it, along each of the
-three ends, for neck positions bounded above on that end. The long-neck end of the family, where
-the neck positions go to infinity, is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Breaking`.
+Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
+homotopy that proves it counts solutions $`u` on $`S = \mathbb{C} \setminus \{0, 1\}` of the Floer
+equation of the perturbations $`K_L`, given by
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with
+continuation necks at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones
+$`H_q`. Over a compact window of neck positions, bounded-energy sequences of such solutions converge
+off finitely many bubbling points to a solution with an asymptotic orbit of the outer Hamiltonian at
+each end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LimitOrbit`).
+Energy may also escape along an end, where a Floer cylinder breaks off. This file finds it, along
+each of the three ends, for neck positions bounded above on that end. The long-neck end of the
+family, where the neck positions go to infinity, is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Breaking`.
 
-Read the end `q` in its positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), in which
-`s → ∞` along the end, both on the input ends `0` and `1` and on the output end `∞`. Beyond the
-collar and the neck, where `s ≥ max 2 (L_q + 1)`, the datum `K_L` is the cylindrical datum
-`H_q(t) dt` of the outer Hamiltonian, whatever the neck positions of the other ends
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm`). So if the neck
-positions `L_{k,q}` of the end `q` are all at most `Λ`, every member `K_{L_k}` is `H_q(t) dt`
-beyond the single height `max 2 (Λ + 1)`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_max_le`). If
-moreover the structures are end structures `J'_q(t)` in the positive end chart beyond the height
-`T₀`, the breaking along the ends of solutions on `S`,
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking`, applies beyond
-`max T₀ (max 2 (Λ + 1))`: the readings `u ∘ φ'_q` are there Floer half-cylinders of the datum
-`H'_q(t) dt` of the positive end (`TauCeti.Floer.positiveEndHamiltonian`, which is `H_q` on an
-input end and the reversed Hamiltonian `-H_∞(-t)` on the output end) and of the structures
-`J'_q(t)`, with energy at most that of `u`. The threshold `δ` depends only on the end data, not on
-the neck positions, the bound `Λ`, the height `T₀` or the structures over the rest of `S`.
+Read the end $`q` in its positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`),
+in which $`s \to \infty` along the end, both on the input ends $`0` and $`1` and on the output end
+$`\infty`. Beyond the collar and the neck, where $`s \ge \max 2 (L_q + 1)`, the datum $`K_L` is the
+cylindrical datum $`H_q(t) dt` of the outer Hamiltonian, whatever the neck positions of the other
+ends ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm`). So if the
+neck positions $`L_{k,q}` of the end $`q` are all at most $`\Lambda`, every member $`K_{L_k}` is
+$`H_q(t) dt` beyond the single height $`\max 2 (\Lambda + 1)`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_max_le`). If
+moreover the structures are end structures $`J'_q(t)` in the positive end chart beyond the height
+$`T_0`, the breaking along the ends of solutions on $`S`,
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking`, applies beyond
+$`\max T_0 (\max 2 (\Lambda + 1))`: the readings $`u \circ \varphi'_q` are there Floer
+half-cylinders of the datum $`H'_q(t) dt` of the positive end
+({name}`TauCeti.Floer.positiveEndHamiltonian`, which is $`H_q` on an input end and the reversed
+Hamiltonian $`-H_{\infty}(-t)` on the output end) and of the structures $`J'_q(t)`, with energy at
+most that of $`u`. The threshold $`\delta` depends only on the end data, not on the neck positions,
+the bound $`\Lambda`, the height $`T_0` or the structures over the rest of $`S`.
 
-No condition is imposed on the inner Hamiltonians `G`, or on the neck positions of the other ends,
-and the neck positions of the end `q` need not be bounded below: for `L_q ≤ 0` the datum on that
-end is already the pair-of-pants datum of `H`.
+No condition is imposed on the inner Hamiltonians $`G`, or on the neck positions of the other ends,
+and the neck positions of the end $`q` need not be bounded below: for $`L_q \le 0` the datum on that
+end is already the pair-of-pants datum of $`H`.
 
 ## Main results
 
-Both in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+Both in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
 * The convergence of the translated ends,
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pantsContinuation`: for
-  smooth solutions on `S` of the Floer equation of `K_{L_k}`, with neck positions `L_{k,q} ≤ Λ` on
-  the end `q` and energy at most `E₀`, and heights `Rₖ → ∞`, a subsequence of the translated
-  readings `uₖ(φ'_q(z + (Rₖ, 0)))` converges in `C¹`, off the translates `Z + (0, n)` of a finite
-  set `Z` of the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer cylinder of `H'_q(t) dt` and `J'_q(t)`
-  of energy at most `E₀`.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pantsContinuation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pantsContinuation`:
+  for smooth solutions on $`S` of the Floer equation of $`K_{L_k}`, with neck positions
+  $`L_{k,q} \le \Lambda` on the end $`q` and energy at most $`E_0`, and heights $`R_k \to \infty`, a
+  subsequence of the translated readings $`u_k(\varphi'_q(z + (R_k, 0)))` converges in $`C^1`, off
+  the translates $`Z + (0, n)` of a finite set $`Z` of the strip with $`\#Z \cdot \delta \le E_0`,
+  to a $`C^1` Floer cylinder of $`H'_q(t) dt` and $`J'_q(t)` of energy at most $`E_0`.
 * The orbits at both ends of the limit cylinder,
-  `exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_pantsContinuation`: when
-  moreover the one-periodic orbits of `H'_q` are nondegenerate, the limit cylinder runs from an
-  orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_pantsContinuation)}`exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_pantsContinuation`:
+  when moreover the one-periodic orbits of $`H'_q` are nondegenerate, the limit cylinder runs from
+  an orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
 
-These are the levels of the broken limits along the three ends. How they are joined to the limit
-on `S` and to the end orbits of the solutions is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Matching`; the selection of
-the heights of all levels with no loss of energy and the bubbles at the points of `Z` are not
-treated here.
+These are the levels of the broken limits along the three ends. How they are joined to the limit on
+$`S` and to the end orbits of the solutions is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.Matching`;
+the selection of the heights of all levels with no loss of energy and the bubbles at the points of
+$`Z` are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -94,34 +100,39 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 variable [I.Boundaryless] [CompactSpace M]
 
-/-- **The translated ends of the pair-of-pants continuation family converge in `C¹` to a Floer
-cylinder of finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let the
-outer Hamiltonian `H_q` be of period one and `C³` for the end `q`, let `J'_q(t)` be end structures
-on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the charts of `M`, and let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There is
-a threshold `δ > 0` with the following property. Let `L_k` be neck positions whose positions on the
-end `q` are at most `Λ`, let `uₖ` be smooth maps on `S = ℂ ∖ {0, 1}` solving there the Floer
-equation of the pair-of-pants perturbation `K_{L_k}` with continuation necks at `L_k` from any
-inner Hamiltonians `G` to `H`, for structures `Jₖ` which beyond the height `T₀` are the end
-structures `J'_q(t)` in the positive end chart `φ'_q`, with energy over `S` at most `E₀ ≥ 0`. Let
-`Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)`
-with `#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`, for the translated ends
-`vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` and writing `G'` for the complement of the translates `Z + (0, n)`
-of `Z`,
+/-- *The translated ends of the pair-of-pants continuation family converge in $`C^1` to a Floer
+cylinder of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let the outer Hamiltonian $`H_q` be of period one and $`C^3` for the end {lean}`q`, let
+$`J'_q(t)` be end structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω`
+and $`C^2` in the charts of {lean}`M`, and let $`e : M \to F` be an injective $`C^1` map into a
+normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the following
+property. Let $`L_k` be neck positions whose positions on the end {lean}`q` are at most $`\Lambda`,
+let $`u_k` be smooth maps on $`S = \mathbb{C} \setminus \{0, 1\}` solving there the Floer equation
+of the pair-of-pants perturbation $`K_{L_k}` with continuation necks at $`L_k` from any inner
+Hamiltonians {lean}`G` to {lean}`H`, for structures $`J_k` which beyond the height $`T_0` are the
+end structures $`J'_q(t)` in the positive end chart $`\varphi'_q`, with energy over $`S` at most
+$`E_0 \ge 0`. Let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a finite
+set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v`
+of period one in $`t` such that, along $`\varphi`, for the translated ends
+$`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` and writing $`G'` for the complement of the translates
+$`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H'_q(t) dt` of the positive end;
-* `v` is `C¹` on `G'`, and the translated ends converge to `v` on `G'`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G'` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J'_q(t, v) (∂ₜv - X_{H'_q(t)}(v)) = 0` on `G'`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`.
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H'_q(t) dt` of the positive end;
+* $`v` is $`C^1` on $`G'`, and the translated ends converge to $`v` on $`G'`, locally uniformly
+  after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`G'` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J'_q(t, v) (\partial_t v - X_{H'_q(t)}(v)) = 0` on
+  $`G'`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`.
 
-On an input end `H'_q` is `H_q`; on the output end it is the reversed Hamiltonian `-H_∞(-t)`, and
-reflected back, `w ↦ v(-w)` is a Floer cylinder of `H_∞`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`). -/
+On an input end $`H'_q` is $`H_q`; on the output end it is the reversed Hamiltonian
+$`-H_{\infty}(-t)`, and reflected back, $`w \mapsto v(-w)` is a Floer cylinder of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`).
+-/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pantsContinuation
     (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -181,25 +192,28 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pant
       ((le_max_right T₀ _).trans hw) x)
     (fun k s t x hs ↦ hJe k s t x ((le_max_left _ _).trans hs)) hR hu hfl hE0 hE
 
-/-- **The translated ends of the pair-of-pants continuation family converge to a Floer cylinder
-between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pantsContinuation`, let
-moreover `H_q` be `C⁴`, the end structures `J'_q(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-Hamiltonian `H'_q` of the positive end be nondegenerate. There is a threshold `δ > 0` with the
-following property. Let `L_k` be neck positions whose positions on the end `q` are at most `Λ`, let
-`uₖ` be smooth solutions on `S = ℂ ∖ {0, 1}` of the Floer equation of `K_{L_k}` for structures `Jₖ`,
-equal to `J'_q(t)` beyond `T₀` in the positive end chart, with energy over `S` at most `E₀ ≥ 0`,
-and let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z` in the strip
-`ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`, `C¹` off the translates
-`Z + (0, n)` of `Z` and solving there the Floer equation of `H'_q(t) dt` and `J'_q(t)`, whose energy
-density is integrable over the strip with integral at most `E₀`, such that the translated ends
-`u_{φ n}(φ'_q(z + (R_{φ n}, 0)))` converge to `v` off the translates of `Z`, locally uniformly after
-applying `e`, and the loops of `v` converge uniformly after applying `e`, and pointwise in `M`, to a
-one-periodic orbit `x₋` of `H'_q` as `s → -∞` and to a one-periodic orbit `x₊` of `H'_q` as
-`s → ∞`. On the output end these are orbits of the reversed Hamiltonian `-H_∞(-t)`, which run
-backwards are orbits of `H_∞`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`). -/
+/-- *The translated ends of the pair-of-pants continuation family converge to a Floer cylinder
+between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_pantsContinuation`, let
+moreover $`H_q` be $`C^4`, the end structures $`J'_q(t)` be $`C^3` in the charts of {lean}`M`,
+{lean}`e` have injective differential into a finite-dimensional space, and let every one-periodic
+orbit of the Hamiltonian $`H'_q` of the positive end be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`L_k` be neck positions whose positions on the end
+{lean}`q` are at most $`\Lambda`, let $`u_k` be smooth solutions on
+$`S = \mathbb{C} \setminus \{0, 1\}` of the Floer equation of $`K_{L_k}` for structures $`J_k`,
+equal to $`J'_q(t)` beyond $`T_0` in the positive end chart, with energy over $`S` at most
+$`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the
+Floer equation of $`H'_q(t) dt` and $`J'_q(t)`, whose energy density is integrable over the strip
+with integral at most $`E_0`, such that the translated ends
+$`u_{\varphi n}(\varphi'_q(z + (R_{\varphi n}, 0)))` converge to $`v` off the translates of $`Z`,
+locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after applying
+{lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of $`H'_q` as $`s \to -\infty`
+and to a one-periodic orbit $`x_+` of $`H'_q` as $`s \to \infty`. On the output end these are orbits
+of the reversed Hamiltonian $`-H_{\infty}(-t)`, which run backwards are orbits of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+-/
 theorem exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_pantsContinuation
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))

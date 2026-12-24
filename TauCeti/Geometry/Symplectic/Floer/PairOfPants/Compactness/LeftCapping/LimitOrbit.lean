@@ -10,80 +10,85 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold.Transla
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The limit of the input-exchange family capped at `0` converges to a periodic orbit at each end
+# The limit of the input-exchange family capped at $`0` converges to a periodic orbit at each end
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants gives a cylinder whose counts compare with continuation
-maps. The comparison runs along the input-exchange family capped at `0`: the perturbations
-`K_c = TauCeti.Floer.cappedExchangePerturbation H L c`, `c ∈ [0, 1]`, on the capped domain
-`S₁ = ℂ ∖ {1}`. These domains have two ends: the input end at `1`, beyond whose height `L` the
-datum is `H_1(t) dt` (`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`), and the
-output end recentred at `c`, beyond whose height `2` the datum translated by `c` is `H_∞(t) dt`
-(`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm`).
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants gives a cylinder whose counts compare with continuation maps.
+The comparison runs along the input-exchange family capped at $`0`: the perturbations $`K_c` =
+{name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c`, $`c \in [0, 1]`, on
+the capped domain $`S_1 = \mathbb{C} \setminus \{1\}`. These domains have two ends: the input end at
+$`1`, beyond whose height $`L` the datum is $`H_1(t) dt`
+({name}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`), and the output end
+recentred at $`c`, beyond whose height $`2` the datum translated by $`c` is $`H_{\infty}(t) dt`
+({name}`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm`).
 
-In a closed manifold, a sequence of solutions of the family over a compact window of parameters,
-of bounded topological energy, has a subsequence along which the parameters converge to some `c₀`
-and the solutions converge in `C¹` off a finite set `Z` of bubbling points to a solution `v` of the
-limit datum `K_{c₀}`, of finite energy on `S₁ \ Z`
-(`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate` like the theorems of this file). This file
-shows that such a limit breaks off a one-periodic orbit at each of its two ends.
+In a closed manifold, a sequence of solutions of the family over a compact window of parameters, of
+bounded topological energy, has a subsequence along which the parameters converge to some $`c_0` and
+the solutions converge in $`C^1` off a finite set $`Z` of bubbling points to a solution $`v` of the
+limit datum $`K_{c_0}`, of finite energy on $`S_1 \setminus Z`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate` like the theorems of this file). This
+file shows that such a limit breaks off a one-periodic orbit at each of its two ends.
 
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_one_of_floer_cappedExchange`:
-  a `C¹` solution `v` of the Floer equation for `K_c`, `0 ≤ c ≤ 1`, `L > 2`, on `S₁ \ Z` with `Z`
-  finite and finite energy there, for structures uniformly tame on compact subsets of `S₁` and
-  equal to end structures `J_1(t, x)` beyond a height `T₀` of the input end at `1`, has a
-  one-periodic orbit `y` of `H_1` and heights `σ_n → ∞` such that the end loops
-  `t ↦ v(φ_1(σ_n, t))` converge to `y`, pointwise in `M` and uniformly after an injective
-  immersion `e : M → F`.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_of_floer_cappedExchange`:
-  the same at the output end recentred at `c`, for end structures `J_∞(t, x)` there: there are a
-  one-periodic orbit `y` of `H_∞` and heights `σ_n → ∞` such that the loops
-  `t ↦ v(c + φ_∞(-σ_n, t))` converge to `y`.
-* Along the subsequence of the energy theorem, its limit `v` has, in addition to all the
-  conclusions of that theorem, such an orbit at the input end at `1` and at the output end
-  recentred at the limit parameter `c₀`, in
-  `exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_off_finset_cappedExchange_ne_one`
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_one_of_floer_cappedExchange)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_one_of_floer_cappedExchange`:
+  a $`C^1` solution $`v` of the Floer equation for $`K_c`, $`0 \le c \le 1`, $`L > 2`, on
+  $`S_1 \setminus Z` with $`Z` finite and finite energy there, for structures uniformly tame on
+  compact subsets of $`S_1` and equal to end structures $`J_1(t, x)` beyond a height $`T_0` of the
+  input end at $`1`, has a one-periodic orbit $`y` of $`H_1` and heights $`\sigma_n \to \infty` such
+  that the end loops $`t \mapsto v(\varphi_1(\sigma_n, t))` converge to $`y`, pointwise in $`M` and
+  uniformly after an injective immersion $`e : M \to F`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_of_floer_cappedExchange)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_of_floer_cappedExchange`:
+  the same at the output end recentred at $`c`, for end structures $`J_{\infty}(t, x)` there: there
+  are a one-periodic orbit $`y` of $`H_{\infty}` and heights $`\sigma_n \to \infty` such that the
+  loops $`t \mapsto v(c + \varphi_{\infty}(-\sigma_n, t))` converge to $`y`.
+* Along the subsequence of the energy theorem, its limit $`v` has, in addition to all the
+  conclusions of that theorem, such an orbit at the input end at $`1` and at the output end
+  recentred at the limit parameter $`c_0`, in
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_off_finset_cappedExchange_ne_one`
 
-**Proof.** Both ends are ends of the pair of pants translated by some `o`: by `0` at the input
-end at `1` and by `c` at the output end. The structures there are the end structures on one circle
-of the end, a compact subset of `S₁`, so they are uniformly tame
-(`exists_pos_forall_le_of_endChart_add`). The breaking of an orbit along a translated end of a
-finite-energy solution off finitely many points
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold.Translation`) then applies.
+*Proof.* Both ends are ends of the pair of pants translated by some $`o`: by $`0` at the input end
+at $`1` and by $`c` at the output end. The structures there are the end structures on one circle of
+the end, a compact subset of $`S_1`, so they are uniformly tame
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_le_of_endChart_add)}`exists_pos_forall_le_of_endChart_add`).
+The breaking of an orbit along a translated end of a finite-energy solution off finitely many points
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_add_of_floer`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold.Translation`) then applies.
 
-**Convergence along the whole ends.** If the end Hamiltonians are `C⁴` with nondegenerate
-`1`-periodic orbits and the end structures are `C³` in the charts of `M`, the end loops of `v`
-converge along each whole end to a single orbit, which is then the asymptotic orbit of the limit
-at that end. Each end is an end read through an affine map (`w ↦ w` at the input end,
-`w ↦ c + w` at the output end), and the whole-end theorem for such ends applies
-(`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`): elliptic regularity makes the `C¹`
-limit `C³` on the end, where its finite energy bounds its derivative.
+*Convergence along the whole ends.* If the end Hamiltonians are $`C^4` with nondegenerate
+$`1`-periodic orbits and the end structures are $`C^3` in the charts of $`M`, the end loops of $`v`
+converge along each whole end to a single orbit, which is then the asymptotic orbit of the limit at
+that end. Each end is an end read through an affine map ($`w \mapsto w` at the input end,
+$`w \mapsto c + w` at the output end), and the whole-end theorem for such ends applies
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`): elliptic regularity
+makes the $`C^1` limit $`C^3` on the end, where its finite energy bounds its derivative.
 
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_one_atTop_cappedExchange` and
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_cappedExchange`: the
-  limit converges to a single orbit along the whole input end at `1` and along the whole output
-  end recentred at `c`.
-* `exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_cappedExchange_ne_one`:
-  along the subsequence of the energy theorem, for structures `C³` in the charts of `M` jointly in
-  the parameter and the point, the limit converges along both whole ends. The end structures are
-  then `C³` too, since they are the structures on one circle of each end
-  (`contDiffOn_and_tames_and_periodic_cappedExchange`, which also gives that they are tamed and
-  of period one).
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_one_atTop_cappedExchange)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_one_atTop_cappedExchange`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_cappedExchange)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_cappedExchange`:
+  the limit converges to a single orbit along the whole input end at $`1` and along the whole output
+  end recentred at $`c`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_cappedExchange_ne_one)}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_off_finset_cappedExchange_ne_one`:
+  along the subsequence of the energy theorem, for structures $`C^3` in the charts of $`M` jointly
+  in the parameter and the point, the limit converges along both whole ends. The end structures are
+  then $`C^3` too, since they are the structures on one circle of each end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_and_tames_and_periodic_cappedExchange)}`contDiffOn_and_tames_and_periodic_cappedExchange`,
+  which also gives that they are tamed and of period one).
 
 The Floer cylinders breaking off between the solutions and their limit along the ends, and the
-bubbles at the points of `Z`, are not treated here.
+bubbles at the points of $`Z`, are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
 -/
@@ -106,17 +111,19 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### The two ends of the capped family -/
 
-/-- **A finite-energy solution of the capped input-exchange datum off finitely many points breaks
-off an orbit at the input end at `1`.** Let `ω` be a nondegenerate two-form on a closed manifold
-`M`, and let `K_c` be the member `c ∈ [0, 1]` of the input-exchange family capped at `0`, with
-neck length `L > 2`, on the capped domain `S₁ = ℂ ∖ {1}` (in real coordinates). Let `Z` be a finite
-set, and let `v` be `C¹` on `S₁ \ Z`, solving the Floer equation `(dv - X_{K_c})^{0,1} = 0` there
-for structures `J(z, v)`, with finite energy over `S₁ \ Z`. Suppose that the structures `J(z, x)`
-are uniformly tame with respect to an injective `C¹` immersion `e : M → F` over every compact
-subset of `S₁`, and that on the input end at `1` they are end structures `J_1(t, x)` beyond a
-height `T₀`. If `H_1` is `1`-periodic and `C¹`, then there are a `1`-periodic orbit `y` of the
-Hamiltonian vector field of `H_1` and `σ_n → ∞` such that the loops `t ↦ v(φ_1(σ_n, t))` converge
-to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy solution of the capped input-exchange datum off finitely many points breaks off
+an orbit at the input end at $`1`.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, and let $`K_c` be the member $`c \in [0, 1]` of the input-exchange family capped at $`0`,
+with neck length $`L > 2`, on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` (in real
+coordinates). Let {lean}`Z` be a finite set, and let {lean}`v` be $`C^1` on $`S_1 \setminus Z`,
+solving the Floer equation $`(dv - X_{K_c})^{0,1} = 0` there for structures $`J(z, v)`, with finite
+energy over $`S_1 \setminus Z`. Suppose that the structures $`J(z, x)` are uniformly tame with
+respect to an injective $`C^1` immersion $`e : M \to F` over every compact subset of $`S_1`, and
+that on the input end at $`1` they are end structures $`J_1(t, x)` beyond a height {lean}`T₀`. If
+$`H_1` is $`1`-periodic and $`C^1`, then there are a $`1`-periodic orbit $`y` of the Hamiltonian
+vector field of $`H_1` and $`\sigma_n \to \infty` such that the loops
+$`t \mapsto v(\varphi_1(\sigma_n, t))` converge to $`y`, pointwise in {lean}`M` and uniformly after
+applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_one_of_floer_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H one) 1)
     (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (H one))) (hL : 2 < L) {c : ℝ}
@@ -174,17 +181,19 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_one_of_floer_capp
   simp only [endSign_one, one_mul, add_zero] at h
   exact ⟨y, hy, h⟩
 
-/-- **A finite-energy solution of the capped input-exchange datum off finitely many points breaks
-off an orbit at the output end.** Let `ω` be a nondegenerate two-form on a closed manifold `M`,
-and let `K_c` be the member `c ∈ [0, 1]` of the input-exchange family capped at `0`, with neck
-length `L ≥ 2`, on the capped domain `S₁ = ℂ ∖ {1}` (in real coordinates). Let `Z` be a finite set,
-and let `v` be `C¹` on `S₁ \ Z`, solving the Floer equation `(dv - X_{K_c})^{0,1} = 0` there for
-structures `J(z, v)`, with finite energy over `S₁ \ Z`. Suppose that the structures `J(z, x)` are
-uniformly tame with respect to an injective `C¹` immersion `e : M → F` over every compact subset
-of `S₁`, and that on the output end recentred at `c` they are end structures `J_∞(t, x)` beyond a
-height `T₀`. If `H_∞` is `1`-periodic and `C¹`, then there are a `1`-periodic orbit `y` of the
-Hamiltonian vector field of `H_∞` and `σ_n → ∞` such that the loops `t ↦ v(c + φ_∞(-σ_n, t))`
-converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy solution of the capped input-exchange datum off finitely many points breaks off
+an orbit at the output end.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, and let $`K_c` be the member $`c \in [0, 1]` of the input-exchange family capped at $`0`,
+with neck length $`L \ge 2`, on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` (in real
+coordinates). Let {lean}`Z` be a finite set, and let {lean}`v` be $`C^1` on $`S_1 \setminus Z`,
+solving the Floer equation $`(dv - X_{K_c})^{0,1} = 0` there for structures $`J(z, v)`, with finite
+energy over $`S_1 \setminus Z`. Suppose that the structures $`J(z, x)` are uniformly tame with
+respect to an injective $`C^1` immersion $`e : M \to F` over every compact subset of $`S_1`, and
+that on the output end recentred at {lean}`c` they are end structures $`J_{\infty}(t, x)` beyond a
+height {lean}`T₀`. If $`H_{\infty}` is $`1`-periodic and $`C^1`, then there are a $`1`-periodic
+orbit $`y` of the Hamiltonian vector field of $`H_{\infty}` and $`\sigma_n \to \infty` such that the
+loops $`t \mapsto v(c + \varphi_{\infty}(-\sigma_n, t))` converge to $`y`, pointwise in {lean}`M`
+and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_of_floer_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (H inf))) (hL : 2 ≤ L) {c : ℝ}
@@ -240,12 +249,13 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_of_floer_
   exact ⟨y, hy, h⟩
 
 omit [CompactSpace M] in
-/-- The end structures `J_1(t)` and `J_∞(t)` of a family `J_c` of structures over a window
-`C ⊆ [0, 1]` of parameters of the left capping family, equal beyond `T₀` to `J_1(t)` in the end
-chart of the input end at `1` and to `J_∞(t)` in the chart of the output end recentred at `c`, are
-those of `J_{c₁}`, for any `c₁ ∈ C`, along one circle of each end. So they are `C³` in the charts
-of `M`, both read over the strip and over the line, when the family is `C³` jointly in `(c, z)`
-near `C × S₁`, they are tamed by `ω` when the family is on `S₁`, and they have period one. -/
+/-- The end structures $`J_1(t)` and $`J_{\infty}(t)` of a family $`J_c` of structures over a window
+$`C \subseteq [0, 1]` of parameters of the left capping family, equal beyond {lean}`T₀` to $`J_1(t)`
+in the end chart of the input end at $`1` and to $`J_{\infty}(t)` in the chart of the output end
+recentred at $`c`, are those of $`J_{c_1}`, for any $`c_1 \in C`, along one circle of each end. So
+they are $`C^3` in the charts of {lean}`M`, both read over the strip and over the line, when the
+family is $`C^3` jointly in $`(c, z)` near $`C \times S_1`, they are tamed by {lean}`ω` when the
+family is on $`S_1`, and they have period one. -/
 theorem contDiffOn_and_tames_and_periodic_cappedExchange (hω : ω.IsNondegenerate)
     {J : ℝ → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {W : Set (ℝ × (ℝ × ℝ))} {C : Set ℝ} (hC₀₁ : C ⊆ Icc 0 1)
@@ -288,23 +298,26 @@ theorem contDiffOn_and_tames_and_periodic_cappedExchange (hω : ω.IsNondegenera
 
 variable [I.Boundaryless]
 
-/-- **The limit of the input-exchange family capped at `0` breaks off an orbit at each end.**
-Under the hypotheses of
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`,
-and for an immersion `e`, there is a threshold `δ > 0` with the following property. Let `uₖ` be
-smooth maps from the capped domain `S₁ = ℂ ∖ {1}` to `M` solving the Floer equation
-`(du - X_{K_{cₖ}})^{0,1} = 0` there for `J_{cₖ}(z, u)`, with `cₖ ∈ C`, whose loops along the input
-end at `1` and along the output end recentred at `cₖ` converge pointwise to loops `x₁ₖ` and
-`x_∞ₖ`, with integrable area densities over `S = ℂ ∖ {0, 1}` and topological energy at most `A`.
-Then there are a subsequence `φ`, a limit `c₀ ∈ C` of the parameters `c_{φ n}`, a finite set
-`Z ⊆ S₁`, a map `v` and masses `m` with all the properties stated by that energy theorem, and
-moreover:
+/-- *The limit of the input-exchange family capped at $`0` breaks off an orbit at each end.* Under
+the hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`,
+and for an immersion {lean}`e`, there is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be smooth maps from the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` to {lean}`M`
+solving the Floer equation $`(du - X_{K_{c_k}})^{0,1} = 0` there for $`J_{c_k}(z, u)`, with
+$`c_k \in C`, whose loops along the input end at $`1` and along the output end recentred at $`c_k`
+converge pointwise to loops $`x_{1k}` and $`x_{\infty k}`, with integrable area densities over
+$`S = \mathbb{C} \setminus \{0, 1\}` and topological energy at most $`A`. Then there are a
+subsequence $`\varphi`, a limit $`c_0 \in C` of the parameters $`c_{\varphi n}`, a finite set
+$`Z \subseteq S_1`, a map $`v` and masses $`m` with all the properties stated by that energy
+theorem, and moreover:
 
-* there are a `1`-periodic orbit `y₁` of `H_1` and heights `σ_n → ∞` such that the loops
-  `t ↦ v(φ_1(σ_n, t))` converge to `y₁`, pointwise in `M` and uniformly after applying `e`;
-* there are a `1`-periodic orbit `y_∞` of `H_∞` and heights `σ_n → ∞` such that the loops
-  `t ↦ v(c₀ + φ_∞(-σ_n, t))` of the output end recentred at `c₀` converge to `y_∞`, pointwise in
-  `M` and uniformly after applying `e`. -/
+* there are a $`1`-periodic orbit $`y_1` of $`H_1` and heights $`\sigma_n \to \infty` such that the
+  loops $`t \mapsto v(\varphi_1(\sigma_n, t))` converge to $`y_1`, pointwise in {lean}`M` and
+  uniformly after applying {lean}`e`;
+* there are a $`1`-periodic orbit $`y_{\infty}` of $`H_{\infty}` and heights $`\sigma_n \to \infty`
+  such that the loops $`t \mapsto v(c_0 + \varphi_{\infty}(-\sigma_n, t))` of the output end
+  recentred at $`c_0` converge to $`y_{\infty}`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`. -/
 theorem
     exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_off_finset_cappedExchange_ne_one
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -418,18 +431,20 @@ theorem
 
 /-! ### Convergence along the whole ends -/
 
-/-- **A finite-energy solution of the capped input-exchange datum off finitely many points
-converges to an orbit along the whole input end at `1`.** Let `ω` be a nondegenerate two-form on a
-closed boundaryless manifold `M`, and let `K_c` be the member `c ∈ [0, 1]` of the input-exchange
-family capped at `0`, with neck length `L > 2`, on the capped domain `S₁ = ℂ ∖ {1}` (in real
-coordinates). Let `Z` be a finite set, and let `v` be `C¹` on `S₁ \ Z`, solving the Floer equation
-`(dv - X_{K_c})^{0,1} = 0` there for structures `J(z, v)`, with finite energy over `S₁ \ Z`. Suppose
-that the structures `J(z, x)` are uniformly tame with respect to an injective `C¹` immersion
-`e : M → F` over every compact subset of `S₁`, and that on the input end at `1` they are end
-structures `J_1(t, x)` beyond a height `T₀`, `C³` in the charts of `M`. If `H_1` is `1`-periodic and
-`C⁴` and all its `1`-periodic orbits are nondegenerate, then the loops `t ↦ v(φ_1(s, t))` converge,
-as `s → ∞`, to a single `1`-periodic orbit `y` of `H_1`, pointwise in `M` and uniformly after
-applying `e`. -/
+/-- *A finite-energy solution of the capped input-exchange datum off finitely many points converges
+to an orbit along the whole input end at $`1`.* Let {lean}`ω` be a nondegenerate two-form on a
+closed boundaryless manifold {lean}`M`, and let $`K_c` be the member $`c \in [0, 1]` of the
+input-exchange family capped at $`0`, with neck length $`L > 2`, on the capped domain
+$`S_1 = \mathbb{C} \setminus \{1\}` (in real coordinates). Let {lean}`Z` be a finite set, and let
+{lean}`v` be $`C^1` on $`S_1 \setminus Z`, solving the Floer equation $`(dv - X_{K_c})^{0,1} = 0`
+there for structures $`J(z, v)`, with finite energy over $`S_1 \setminus Z`. Suppose that the
+structures $`J(z, x)` are uniformly tame with respect to an injective $`C^1` immersion
+$`e : M \to F` over every compact subset of $`S_1`, and that on the input end at $`1` they are end
+structures $`J_1(t, x)` beyond a height {lean}`T₀`, $`C^3` in the charts of {lean}`M`. If $`H_1` is
+$`1`-periodic and $`C^4` and all its $`1`-periodic orbits are nondegenerate, then the loops
+$`t \mapsto v(\varphi_1(s, t))` converge, as $`s \to \infty`, to a single $`1`-periodic orbit $`y`
+of $`H_1`, pointwise in {lean}`M` and uniformly after applying {lean}`e`.
+-/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_one_atTop_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H one) 1)
     (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 4 (uncurry (H one)))
@@ -487,18 +502,20 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_one_atTop_cappedE
   simp only [endSign_one, one_mul] at hconv hpt
   exact ⟨y, hy, hconv, hpt⟩
 
-/-- **A finite-energy solution of the capped input-exchange datum off finitely many points
-converges to an orbit along the whole output end.** Let `ω` be a nondegenerate two-form on a
-closed boundaryless manifold `M`, and let `K_c` be the member `c ∈ [0, 1]` of the input-exchange
-family capped at `0`, with neck length `L ≥ 2`, on the capped domain `S₁ = ℂ ∖ {1}` (in real
-coordinates). Let `Z` be a finite set, and let `v` be `C¹` on `S₁ \ Z`, solving the Floer equation
-`(dv - X_{K_c})^{0,1} = 0` there for structures `J(z, v)`, with finite energy over `S₁ \ Z`. Suppose
-that the structures `J(z, x)` are uniformly tame with respect to an injective `C¹` immersion
-`e : M → F` over every compact subset of `S₁`, and that on the output end recentred at `c` they are
-end structures `J_∞(t, x)` beyond a height `T₀`, `C³` in the charts of `M`. If `H_∞` is
-`1`-periodic and `C⁴` and all its `1`-periodic orbits are nondegenerate, then the loops
-`t ↦ v(c + φ_∞(-s, t))` converge, as `s → ∞`, to a single `1`-periodic orbit `y` of `H_∞`,
-pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy solution of the capped input-exchange datum off finitely many points converges
+to an orbit along the whole output end.* Let {lean}`ω` be a nondegenerate two-form on a closed
+boundaryless manifold {lean}`M`, and let $`K_c` be the member $`c \in [0, 1]` of the input-exchange
+family capped at $`0`, with neck length $`L \ge 2`, on the capped domain
+$`S_1 = \mathbb{C} \setminus \{1\}` (in real coordinates). Let {lean}`Z` be a finite set, and let
+{lean}`v` be $`C^1` on $`S_1 \setminus Z`, solving the Floer equation $`(dv - X_{K_c})^{0,1} = 0`
+there for structures $`J(z, v)`, with finite energy over $`S_1 \setminus Z`. Suppose that the
+structures $`J(z, x)` are uniformly tame with respect to an injective $`C^1` immersion
+$`e : M \to F` over every compact subset of $`S_1`, and that on the output end recentred at
+{lean}`c` they are end structures $`J_{\infty}(t, x)` beyond a height {lean}`T₀`, $`C^3` in the
+charts of {lean}`M`. If $`H_{\infty}` is $`1`-periodic and $`C^4` and all its $`1`-periodic orbits
+are nondegenerate, then the loops $`t \mapsto v(c + \varphi_{\infty}(-s, t))` converge, as
+$`s \to \infty`, to a single $`1`-periodic orbit $`y` of $`H_{\infty}`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 4 (uncurry (H inf)))
@@ -559,24 +576,27 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_cap
   simp only [endSign_inf, neg_one_mul, realChart_ofReal_add_one_mul] at hconv hpt
   exact ⟨y, hy, hconv, hpt⟩
 
-/-- **The limit of the input-exchange family capped at `0` converges to an orbit along each whole
-end.** Under the hypotheses of
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`,
-with the structures `C³` in the charts of `M` jointly in `(c, z)`, the end Hamiltonians `H_1` and
-`H_∞` `C⁴` with all their `1`-periodic orbits nondegenerate, and for an immersion `e`, there is a
-threshold `δ > 0` with the following property. Let `uₖ` be smooth maps from the capped domain
-`S₁ = ℂ ∖ {1}` to `M` solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` there for
-`J_{cₖ}(z, u)`, with `cₖ ∈ C`, whose loops along the input end at `1` and along the output end
-recentred at `cₖ` converge pointwise to loops `x₁ₖ` and `x_∞ₖ`, with integrable area densities
-over `S = ℂ ∖ {0, 1}` and topological energy at most `A`. Then there are a subsequence `φ`, a limit
-`c₀ ∈ C` of the parameters `c_{φ n}`, a finite set `Z ⊆ S₁`, a map `v` and masses `m` with all the
-properties stated by that energy theorem, and moreover:
+/-- *The limit of the input-exchange family capped at $`0` converges to an orbit along each whole
+end.* Under the hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_cappedExchange_ne_one`,
+with the structures $`C^3` in the charts of {lean}`M` jointly in $`(c, z)`, the end Hamiltonians
+$`H_1` and $`H_{\infty}` $`C^4` with all their $`1`-periodic orbits nondegenerate, and for an
+immersion {lean}`e`, there is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth maps from the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` to {lean}`M` solving the
+Floer equation $`(du - X_{K_{c_k}})^{0,1} = 0` there for $`J_{c_k}(z, u)`, with $`c_k \in C`, whose
+loops along the input end at $`1` and along the output end recentred at $`c_k` converge pointwise to
+loops $`x_{1k}` and $`x_{\infty k}`, with integrable area densities over
+$`S = \mathbb{C} \setminus \{0, 1\}` and topological energy at most $`A`. Then there are a
+subsequence $`\varphi`, a limit $`c_0 \in C` of the parameters $`c_{\varphi n}`, a finite set
+$`Z \subseteq S_1`, a map $`v` and masses $`m` with all the properties stated by that energy
+theorem, and moreover:
 
-* there is a `1`-periodic orbit `y₁` of `H_1` such that the loops `t ↦ v(φ_1(s, t))` converge to
-  `y₁` as `s → ∞`, pointwise in `M` and uniformly after applying `e`;
-* there is a `1`-periodic orbit `y_∞` of `H_∞` such that the loops `t ↦ v(c₀ + φ_∞(-s, t))` of the
-  output end recentred at `c₀` converge to `y_∞` as `s → ∞`, pointwise in `M` and uniformly after
-  applying `e`.
+* there is a $`1`-periodic orbit $`y_1` of $`H_1` such that the loops
+  $`t \mapsto v(\varphi_1(s, t))` converge to $`y_1` as $`s \to \infty`, pointwise in {lean}`M` and
+  uniformly after applying {lean}`e`;
+* there is a $`1`-periodic orbit $`y_{\infty}` of $`H_{\infty}` such that the loops
+  $`t \mapsto v(c_0 + \varphi_{\infty}(-s, t))` of the output end recentred at $`c_0` converge to
+  $`y_{\infty}` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`.
 
 So the limit has well-defined asymptotic orbits at both of its ends. -/
 theorem

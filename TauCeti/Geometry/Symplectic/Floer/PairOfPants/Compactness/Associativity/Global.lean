@@ -15,22 +15,24 @@ set_option doc.verso true
 # Compactness of the associativity family on the whole domain
 
 The associativity of the pair-of-pants product on homology compares the two compositions
-$`(x_1 x_2) x_3` and `x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, $`\tau \in \mathbb{R}`, on spheres
-with three input ends at the moving punctures
+$`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_\tau` given
+by {name}`TauCeti.Floer.associativityPerturbation` applied to $`H, \mathrm{Hout}, G, G', L, \tau`,
+$`\tau \in \mathbb{R}`, on spheres with three input ends at the moving punctures
 $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`, with scales
 $`a(\tau, i) = \operatorname{associativityScale}(f, \tau, i)`, for the plumbing factor
-`f = e^{-2πL} / 4`, and output end at $`\infty`. Gromov–Floer compactness for this family is known
-on one compact window of the domain at a time
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_associativity…` in
+$`f = e^{-2\pi L} / 4`, and output end at $`\infty`. Gromov–Floer compactness for this family is
+known on one compact window of the domain at a time (the window-by-window compactness theorem for
+the associativity family in
 {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.Closed`).
 This file proves it on the whole domain, in a closed manifold $`M`: for a neck length $`L > 4` and a
 compact window $`C` of parameters, a sequence of solutions for parameters $`\tau_k \in C`, of
 topological energy at most $`A`, has a subsequence whose parameters converge to some $`\tau_0 \in C`
 and which converges on the plane minus the input punctures of $`\tau_0` off a finite set $`Z` of
-bubbling points, with `#Z * δ ≤ A + (∑ i, B i + Bout + 2 (BG + BG'))` for a threshold $`\delta > 0`
-that depends only on the data. This is the finiteness of the bubbling set that the sphere trees at
-the bubbling points and the breaking along the ends of the associativity homotopy start from.
+bubbling points, with
+$`\#Z \cdot \delta \le A + \left(\sum_i B(i) + \mathrm{Bout} + 2 (\mathrm{BG} + \mathrm{BG'})\right)`
+for a threshold $`\delta > 0` that depends only on the data. This is the finiteness of the bubbling
+set that the sphere trees at the bubbling points and the breaking along the ends of the
+associativity homotopy start from.
 
 It is the case of the associativity family of the whole-domain theorem for spheres with moving input
 ends,
@@ -44,8 +46,8 @@ follows.
   the input discs $`\|w - c \tau i\| < \|a \tau i\| / 2` pairwise disjoint
   ({name}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
 * *The ends.* For $`L > 2` the family is $`H_i(t) dt` beyond the height $`2` of every input end,
-  read through its end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)`, and `Hout(t) dt` beyond
-  the height $`2` of the output end
+  read through its end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)`, and
+  $`\mathrm{Hout}(t)\, dt` beyond the height $`2` of the output end
   ({name}`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_of_pos`,
   {name}`TauCeti.Floer.associativityPerturbation_cylindricalEndLift_inf_of_le`).
 * *Smoothness.* For $`L > 4` the components of the family are $`C^3` jointly in $`\tau`, the domain
@@ -54,7 +56,7 @@ follows.
   vector fields are $`C^2` in every chart and bounded over compact parts of the set of pairs
   $`(\tau, z)` with $`z` off the punctures of $`\tau`.
 * *The energy.* The Floer energy over the sphere minus its punctures exceeds the topological energy
-  by at most `∑ i, B i + Bout + 2 (BG + BG')`
+  by at most $`\sum_i B(i) + \mathrm{Bout} + 2 (\mathrm{BG} + \mathrm{BG'})`
   ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_associativityPerturbation_sub_le`
   in the namespace {name}`TauCeti.SmoothTwoForm`).
 
@@ -133,31 +135,34 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_associativityPerturba
 
 /-- *Solutions along the associativity family in a closed manifold converge off finitely many
 bubbling points on the whole domain.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
-{lean}`M`, let `H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be period-one $`C^3` Hamiltonians with
-$`|H i| \le B i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and `|G'| ≤ BG'`, and let $`L > 4`. Let
-$`J_{\tau}(z, x)` be structures on the tangent spaces of {lean}`M`, for $`\tau` in a compact window
-{lean}`C` of parameters and $`z` off the input punctures $`c \tau i` of the configuration at
-$`\tau`, tamed by {lean}`ω` there, which read in the chart at every point of {lean}`M` are $`C^2`
-jointly in $`(\tau, z, y)` on `W × (chart target)` for an open {lean}`W` containing these pairs
-$`(\tau, z)`, and which beyond {lean}`T₀` are structures $`J_i(t, x)` independent of $`\tau` on the
-input end $`i`, read through its end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)`, and
-$`J_{\infty}(t, x)` on the output end, read through $`\varphi_{\infty}`. Let $`e : M \to F` be an
-injective $`C^1` map into a normed space, such as the Whitney embedding, and over every compact set
-of such pairs $`(\tau, z)` let the structures be uniformly tame with respect to {lean}`e`. There is
-a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps from the plane
-minus the punctures of the configuration at $`\tau_k \in C` into {lean}`M` solving the Floer
-equation for $`K_{\tau_k}` and $`J_{\tau_k}` there, with integrable area density, whose loops along
-the input ends converge pointwise to loops $`x_k i` and along the output end to a loop `xoutₖ`, and
-whose topological energy `∫ uₖ^*ω + ∑ i, ∫₀¹ H_i(t, xₖ i t) dt - ∫₀¹ Hout(t, xoutₖ t) dt` is at most
-$`A`. Finite energy is not assumed: the energy densities are nonnegative, hence integrable
+{lean}`M`, let $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be period-one $`C^3` Hamiltonians
+with $`|H i| \le B i`, $`|\mathrm{Hout}| \le \mathrm{Bout}`, $`|G| \le \mathrm{BG}` and
+$`|G'| \le \mathrm{BG'}`, and let $`L > 4`. Let $`J_{\tau}(z, x)` be structures on the tangent
+spaces of {lean}`M`, for $`\tau` in a compact window {lean}`C` of parameters and $`z` off the input
+punctures $`c \tau i` of the configuration at $`\tau`, tamed by {lean}`ω` there, which read in the
+chart at every point of {lean}`M` are $`C^2` jointly in $`(\tau, z, y)` on
+$`W \times (\text{chart target})` for an open {lean}`W` containing these pairs $`(\tau, z)`, and
+which beyond {lean}`T₀` are structures $`J_i(t, x)` independent of $`\tau` on the input end $`i`,
+read through its end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)`, and $`J_{\infty}(t, x)` on
+the output end, read through $`\varphi_{\infty}`. Let $`e : M \to F` be an injective $`C^1` map into
+a normed space, such as the Whitney embedding, and over every compact set of such pairs $`(\tau, z)`
+let the structures be uniformly tame with respect to {lean}`e`. There is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be $`C^3` maps from the plane minus the punctures of the
+configuration at $`\tau_k \in C` into {lean}`M` solving the Floer equation for $`K_{\tau_k}` and
+$`J_{\tau_k}` there, with integrable area density, whose loops along the input ends converge
+pointwise to loops $`x_k i` and along the output end to a loop $`\mathrm{xout}_k`, and whose
+topological energy
+$`\int u_k^*\omega + \sum_i \int_0^1 H_i(t, x_k(i, t))\, dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}_k(t))\, dt`
+is at most $`A`. Finite energy is not assumed: the energy densities are nonnegative, hence
+integrable
 ({name}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_associativityPerturbation`).
 Then there are a subsequence $`\varphi`, a limit $`\tau_0 \in C` of the parameters
 $`\tau_{\varphi n}`, a finite set $`Z` off the punctures of $`\tau_0` with
-`#Z * δ ≤ A + (∑ i, B i + Bout + 2 (BG + BG'))` and a map $`v`, continuous off $`Z` and the
-punctures of $`\tau_0`, such that along $`\varphi` every disc about a point of $`Z` eventually
-carries energy at least $`\delta`, the energy densities are eventually bounded near every other
-point off the punctures of $`\tau_0`, and the solutions converge to $`v` there, locally uniformly
-after applying {lean}`e` and pointwise in {lean}`M`. -/
+$`\#Z \cdot \delta \le A + \left(\sum_i B(i) + \mathrm{Bout} + 2 (\mathrm{BG} + \mathrm{BG'})\right)`
+and a map $`v`, continuous off $`Z` and the punctures of $`\tau_0`, such that along $`\varphi` every
+disc about a point of $`Z` eventually carries energy at least $`\delta`, the energy densities are
+eventually bounded near every other point off the punctures of $`\tau_0`, and the solutions converge
+to $`v` there, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_associativityPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H i))) (hHout : Periodic Hout 1)

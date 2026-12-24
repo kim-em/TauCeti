@@ -11,37 +11,42 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 import TauCeti.Analysis.Calculus.ContDiff.TendstoAt
 import TauCeti.Geometry.Manifold.ContMDiff.HalfCylinder
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Readings of maps and structures along the ends of the pair of pants
 
-Read a map `u` on the pair of pants `S = ℂ ∖ {0, 1}` along the end `q` in its positive end chart
-`φ'_q` (`TauCeti.Floer.positiveEndChart`) at a height `ρ`, `w(z) = u(φ'_q(z + (ρ, 0)))`. The
-reading is defined on the half-plane `s > -ρ`, where it lies in `S`. Compactness theorems for
-Floer cylinders, such as the theorem on long necks, ask for maps on the whole cylinder and for
-structures `t ↦ J(t)` read in charts and uniformly tame. This file supplies these facts for the
-readings and for the structures `t ↦ J(±t)` of the positive end of `q`.
+Read a map $`u` on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` along the end $`q` in its
+positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`) at a height $`\rho`,
+$`w(z) = u(\varphi'_q(z + (\rho, 0)))`. The reading is defined on the half-plane $`s > -\rho`, where
+it lies in $`S`. Compactness theorems for Floer cylinders, such as the theorem on long necks, ask
+for maps on the whole cylinder and for structures $`t \mapsto J(t)` read in charts and uniformly
+tame. This file supplies these facts for the readings and for the structures $`t \mapsto J(\pm t)`
+of the positive end of $`q`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add`:
-  the energy density of the reading of a `C¹` map, for the cylindrical datum `H'_q(t) dt` of the
-  positive end Hamiltonian, is integrable over every band above the height `-ρ`; the same holds for
-  any datum `K_t(s, t) dt` of class `C¹`, such as a continuation homotopy on a neck
-  (`IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add_of_contMDiff`).
-* `TauCeti.Floer.exists_contMDiff_eventuallyEq_comp_positiveEndChart_add`: the reading of a map
-  smooth on `S` agrees above the height `2 - ρ` with a map smooth on the whole cylinder, the
-  extension of the reading from the half-cylinder `s > -ρ`
-  (`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioi_prod`).
-* `TauCeti.Floer.tendstoLocallyUniformlyOn_comp_positiveEndChart_add_of_eventuallyEq`: for heights
-  `ρₖ → ∞`, readings and such smoothings have the same locally uniform limits.
-* `TauCeti.Floer.eventually_forall_norm_comp_positiveEndChart_sub_add_norm_sub_le`: if maps on
-  `S` converge in `C¹` locally uniformly, then their readings in the positive end chart of an end
-  converge in `C¹` uniformly on every compact window `[T₀, T] × [0, 1]` with `T₀ > 0`.
-* `IsNondegenerate.contDiffOn_almostComplexInChartAt_and_exists_pos_forall_mul_norm_le`, in the
-  namespace `TauCeti.SmoothTwoForm`: the structures `t ↦ J(±t)` of the end `q`, for `C³`
-  structures `J` of period one tamed by a nondegenerate two-form on a closed manifold, read `C³`
-  in charts and are uniformly tame.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add`:
+  the energy density of the reading of a $`C^1` map, for the cylindrical datum $`H'_q(t) dt` of the
+  positive end Hamiltonian, is integrable over every band above the height $`-\rho`; the same holds
+  for any datum $`K_t(s, t) dt` of class $`C^1`, such as a continuation homotopy on a neck
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add_of_contMDiff)}`IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add_of_contMDiff`).
+* {forward}`TauCeti.Floer.exists_contMDiff_eventuallyEq_comp_positiveEndChart_add`: the reading of a
+  map smooth on $`S` agrees above the height $`2 - \rho` with a map smooth on the whole cylinder,
+  the extension of the reading from the half-cylinder $`s > -\rho`
+  ({name}`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioi_prod`).
+* {forward}`TauCeti.Floer.tendstoLocallyUniformlyOn_comp_positiveEndChart_add_of_eventuallyEq`: for
+  heights $`\rho_k \to \infty`, readings and such smoothings have the same locally uniform limits.
+* {forward}`TauCeti.Floer.eventually_forall_norm_comp_positiveEndChart_sub_add_norm_sub_le`: if maps
+  on $`S` converge in $`C^1` locally uniformly, then their readings in the positive end chart of an
+  end converge in $`C^1` uniformly on every compact window $`[T_0, T] \times [0, 1]` with
+  $`T_0 > 0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_almostComplexInChartAt_and_exists_pos_forall_mul_norm_le)}`IsNondegenerate.contDiffOn_almostComplexInChartAt_and_exists_pos_forall_mul_norm_le`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`: the structures $`t \mapsto J(\pm t)` of the end
+  $`q`, for $`C^3` structures $`J` of period one tamed by a nondegenerate two-form on a closed
+  manifold, read $`C^3` in charts and are uniformly tame.
 -/
 
 public section
@@ -57,11 +62,11 @@ namespace Floer
 variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]
   {I : ModelWithCorners ℝ E X} [TopologicalSpace M] [ChartedSpace X M]
 
-/-- **Smoothing a reading of an end.** The reading `z ↦ u(φ'_q(z + (ρ, 0)))` of a map `u` smooth on
-`S` agrees, near every point at a height above `2 - ρ`, with a map smooth on the whole cylinder
-and of period one in `t`: the reading is smooth on the half-cylinder `s > -ρ`, where it lies in
-`S`, so it extends from there
-(`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioi_prod`). -/
+/-- *Smoothing a reading of an end.* The reading $`z \mapsto u(\varphi'_q(z + (\rho, 0)))` of a map
+{lean}`u` smooth on $`S` agrees, near every point at a height above $`2 - \rho`, with a map smooth
+on the whole cylinder and of period one in $`t`: the reading is smooth on the half-cylinder
+$`s > -\rho`, where it lies in $`S`, so it extends from there
+({name}`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioi_prod`). -/
 theorem exists_contMDiff_eventuallyEq_comp_positiveEndChart_add {q : Puncture}
     {u : ℝ × ℝ → M} (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I (⊤ : ℕ∞) u thricePuncturedSphereReal)
     (ρ : ℝ) :
@@ -78,10 +83,11 @@ theorem exists_contMDiff_eventuallyEq_comp_positiveEndChart_add {q : Puncture}
   exact ⟨w, hw, hwper, fun z hz ↦ eventuallyEq_nhds_of_forall_lt_fst h (by linarith)⟩
 
 omit [TopologicalSpace M] in
-/-- **Readings and their smoothings have the same locally uniform limits.** If maps `w k` agree near
-every point at a height above `2 - ρ k` with the readings `z ↦ u k (φ'_q(z + (ρ k, 0)))`, and
-`ρ k → ∞`, then along every subsequence along which the `w k` converge locally uniformly after `e`
-on a set, so do the readings. -/
+/-- *Readings and their smoothings have the same locally uniform limits.* If maps $`w k` agree near
+every point at a height above $`2 - \rho k` with the readings
+$`z \mapsto u k (\varphi'_q(z + (\rho k, 0)))`, and $`\rho k \to \infty`, then along every
+subsequence along which the $`w k` converge locally uniformly after {lean}`e` on a set, so do the
+readings. -/
 theorem tendstoLocallyUniformlyOn_comp_positiveEndChart_add_of_eventuallyEq
     [NormedAddCommGroup F] {e : M → F} {q : Puncture} {u w : ℕ → ℝ × ℝ → M} {ρ : ℕ → ℝ}
     (hρ : Tendsto ρ atTop atTop)
@@ -105,9 +111,9 @@ section Normed
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **`C¹` convergence read in an end chart.** If `w_k → u` in `C¹` locally uniformly on `S`, then
-read in the positive end chart of an end, `w_k ∘ φ'_r → u ∘ φ'_r` in `C¹` uniformly on every window
-`[T₀, T] × [0, 1]`, `T₀ > 0`. -/
+/-- *$`C^1` convergence read in an end chart.* If $`w_k \to u` in $`C^1` locally uniformly on $`S`,
+then read in the positive end chart of an end, $`w_k \circ \varphi'_r \to u \circ \varphi'_r` in
+$`C^1` uniformly on every window $`[T_0, T] \times [0, 1]`, $`T_0 > 0`. -/
 theorem eventually_forall_norm_comp_positiveEndChart_sub_add_norm_sub_le (r : Puncture) {ι : Type*}
     {l : Filter ι} {w : ι → ℝ × ℝ → V} {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 1 u thricePuncturedSphereReal)
@@ -136,9 +142,10 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace X] {I : ModelWithCorners ℝ E X} [TopologicalSpace M] [ChartedSpace X M]
   [IsManifold I (⊤ : ℕ∞) M] {σ : SmoothTwoForm I M}
 
-/-- The energy density of the reading `z ↦ u(φ'_q(z + (ρ, 0)))` of a map `u` of class `C¹` on `S`,
-for a datum `K_t(s, t) dt` with `K_t` of class `C¹` on `(ℝ × ℝ) × M`, is integrable over every band
-`[a', b'] × [0, 1)` of heights above `-ρ`, where the reading lies in `S`. -/
+/-- The energy density of the reading $`z \mapsto u(\varphi'_q(z + (\rho, 0)))` of a map {lean}`u`
+of class $`C^1` on $`S`, for a datum $`K_t(s, t) dt` with $`K_t` of class $`C^1` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, is integrable over every band $`[a', b'] \times [0, 1)`
+of heights above $`-\rho`, where the reading lies in $`S`. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add_of_contMDiff
     (hω : σ.IsNondegenerate) {q : Puncture} {Kt : ℝ × ℝ → M → ℝ}
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Kt)) {u : ℝ × ℝ → M}
@@ -169,9 +176,10 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_ad
   rw [Set.mem_ofPred_eq]
   linarith [hz.1.1]
 
-/-- The energy density of the reading `z ↦ u(φ'_q(z + (ρ, 0)))` of a map `u` of class `C¹` on `S`,
-for the cylindrical datum `H'_q(t) dt` of a `C¹` Hamiltonian, is integrable over every band
-`[a', b'] × [0, 1)` of heights above `-ρ`, where the reading lies in `S`. -/
+/-- The energy density of the reading $`z \mapsto u(\varphi'_q(z + (\rho, 0)))` of a map {lean}`u`
+of class $`C^1` on $`S`, for the cylindrical datum $`H'_q(t) dt` of a $`C^1` Hamiltonian, is
+integrable over every band $`[a', b'] \times [0, 1)` of heights above $`-\rho`, where the reading
+lies in $`S`. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_add
     (hω : σ.IsNondegenerate) {q : Puncture} {Hb : Puncture → ℝ → M → ℝ}
     (hHbs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb q))) {u : ℝ × ℝ → M}
@@ -185,9 +193,9 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_comp_positiveEndChart_ad
 
 variable [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
 
-/-- The structures `t ↦ Jb(±t)` of the positive end of `q`, for `C³` structures `Jb` of period one
-tamed by `σ`, read `C³` in the charts of the closed manifold `M`, and they are uniformly tame with
-respect to a `C¹` map `e : M → F`. -/
+/-- The structures $`t \mapsto Jb(\pm t)` of the positive end of {lean}`q`, for $`C^3` structures
+{lean}`Jb` of period one tamed by {lean}`σ`, read $`C^3` in the charts of the closed manifold
+{lean}`M`, and they are uniformly tame with respect to a $`C^1` map $`e : M \to F`. -/
 theorem IsNondegenerate.contDiffOn_almostComplexInChartAt_and_exists_pos_forall_mul_norm_le
     (hω : σ.IsNondegenerate) (q : Puncture) {Jb : ℝ → SmoothAlmostComplexStructure I M}
     (hJb : ∀ t, σ.Tames (Jb t)) (hJbp : Periodic Jb 1)

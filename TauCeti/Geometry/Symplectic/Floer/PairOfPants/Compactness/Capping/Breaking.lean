@@ -11,72 +11,80 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the ends of the capping family in a closed manifold
 
 The unit property of the pair-of-pants product is proved with the capping family: plumbing the
-negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` on the capped plane
-`S₀ = ℂ ∖ {0}`, a cylinder with the input end at `0` and the output end at `∞`. Beyond the height
-`2` of each of these two ends, `K_L` is the cylindrical datum `H_q(t) dt` for every neck length
-`L ≥ 0` (`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`): the neck lies in the
-end at `1`. Solutions of the family with bounded energy converge off finitely many bubbling points,
+negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L` = {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` at $`\infty` of $`H_1`, to $`H`, $`1` and $`L` on the capped plane
+$`S_0 = \mathbb{C} \setminus \{0\}`, a cylinder with the input end at $`0` and the output end at
+$`\infty`. Beyond the height $`2` of each of these two ends, $`K_L` is the cylindrical datum
+$`H_q(t) dt` for every neck length $`L \ge 0`
+({name}`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`): the neck lies in the end
+at $`1`. Solutions of the family with bounded energy converge off finitely many bubbling points,
 over a compact window of neck lengths, to a solution with an asymptotic orbit at each end
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LimitOrbit`), and at the
-long-neck end `L → ∞` to a pair of pants
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.LimitOrbit`) and a
-plane (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Plane`). In
-both cases energy may also escape along either end, where Floer cylinders of `H_0` or of `H_∞`
-break off. This file finds them, with no bound on the neck lengths.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LimitOrbit`),
+and at the long-neck end $`L \to \infty` to a pair of pants
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.LimitOrbit`)
+and a plane
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Plane`).
+In both cases energy may also escape along either end, where Floer cylinders of $`H_0` or of
+$`H_{\infty}` break off. This file finds them, with no bound on the neck lengths.
 
-Read the end `q ∈ {0, ∞}` in its positive end chart `φ'_q(s, t) = φ_q(±s, ±t)`
-(`TauCeti.Floer.positiveEndChart`), in which `s → ∞` along the end. Unlike on the pair of
-pants, where the chart meets the other input puncture, the whole image of the chart lies in the
-domain: it takes values in `ℂ ∖ {0}`, which is the domain of the solutions. So the reading
-`wₖ = uₖ ∘ φ'_q` of a smooth solution `uₖ` is smooth on the whole cylinder, of period one in `t`.
-Beyond the height `max T₀ 2`, where `T₀` is a height beyond which the structures are the end
-structures `J_q(t)`, the reading solves the Floer equation of the cylindrical datum `H'_q(t) dt` of
-the positive end, `H'_q(t) = ±H_q(±t)` (`TauCeti.Floer.positiveEndHamiltonian`), for the
-structures `J_q(±t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart`), and its energy
-over the half-strip beyond that height is at most the energy of `uₖ` (in the namespace
-`TauCeti.SmoothTwoForm`,
-`setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen`).
+Read the end $`q \in \{0, \infty\}` in its positive end chart
+$`\varphi'_q(s, t) = \varphi_q(\pm s, \pm t)` ({name}`TauCeti.Floer.positiveEndChart`), in which
+$`s \to \infty` along the end. Unlike on the pair of pants, where the chart meets the other input
+puncture, the whole image of the chart lies in the domain: it takes values in
+$`\mathbb{C} \setminus \{0\}`, which is the domain of the solutions. So the reading
+$`w_k = u_k \circ \varphi'_q` of a smooth solution $`u_k` is smooth on the whole cylinder, of period
+one in $`t`. Beyond the height $`\max T_0 2`, where $`T_0` is a height beyond which the structures
+are the end structures $`J_q(t)`, the reading solves the Floer equation of the cylindrical datum
+$`H'_q(t) dt` of the positive end, $`H'_q(t) = \pm H_q(\pm t)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), for the structures $`J_q(\pm t)`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart`), and its
+energy over the half-strip beyond that height is at most the energy of $`u_k` (in the namespace
+{name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen)}`setLIntegral_floerEnergyDensity_comp_positiveEndChart_le_of_subset_of_isOpen`).
 These are the hypotheses of the breaking of Floer half-cylinders,
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`, which then applies to the readings,
-with a threshold `δ` that depends only on the end data, not on the neck lengths.
+{module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`, which then applies to the
+readings, with a threshold $`\delta` that depends only on the end data, not on the neck lengths.
 
 ## Main results
 
-Both in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+Both in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart_capping`:
-  for smooth solutions of the capping family with neck lengths `Lₖ ≥ 0` and energy at most `E₀`,
-  and heights `Rₖ → ∞`, a subsequence of the translated readings
-  `uₖ(φ'_q(z + (Rₖ, 0)))` converges in `C¹`, off the translates `Z + (0, n)` of a finite set `Z` of
-  the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer cylinder of `H'_q(t) dt` and `J_q(±t)` of energy
-  at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart_capping`: when
-  moreover the one-periodic orbits of `H'_q` are nondegenerate, the limit cylinder runs from an
-  orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart_capping)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart_capping`:
+  for smooth solutions of the capping family with neck lengths $`L_k \ge 0` and energy at most
+  $`E_0`, and heights $`R_k \to \infty`, a subsequence of the translated readings
+  $`u_k(\varphi'_q(z + (R_k, 0)))` converges in $`C^1`, off the translates $`Z + (0, n)` of a finite
+  set $`Z` of the strip with $`\#Z \cdot \delta \le E_0`, to a $`C^1` Floer cylinder of
+  $`H'_q(t) dt` and $`J_q(\pm t)` of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart_capping)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart_capping`:
+  when moreover the one-periodic orbits of $`H'_q` are nondegenerate, the limit cylinder runs from
+  an orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
 
-These are the first levels of the broken limit along the two ends, both over compact windows of
-neck lengths and at the long-neck end. The Floer cylinders breaking off along the neck itself at the
-long-neck end are those of the plumbed datum, with `Pi.single ∞ H_1` as inserted Hamiltonians
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck`,
+These are the first levels of the broken limit along the two ends, both over compact windows of neck
+lengths and at the long-neck end. The Floer cylinders breaking off along the neck itself at the
+long-neck end are those of the plumbed datum, with {name}`Pi.single` at $`\infty` of $`H_1` as
+inserted Hamiltonians
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck`,
 in the same namespace). The selection of the heights of all levels with no loss of energy and the
-bubbles at the points of `Z` are not treated here.
+bubbles at the points of $`Z` are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -97,13 +105,14 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **An end of a solution of the capping family is a Floer half-cylinder.** Let `u` be a `C¹`
-solution on the capped plane `ℂ ∖ {0}` of the Floer equation of the capping datum `K_L`,
-`L ≥ 0`, for structures `J` which on the end `q ≠ 1` beyond `T₀` are end structures `J_q(t)`
-tamed by `ω`, with energy at most `E₀ ≥ 0`. Then its reading `u ∘ φ'_q` in the positive end chart
-solves the Floer equation of the cylindrical datum `H'_q(t) dt` and the structures `J_q(±t)` beyond
-the height `max T₀ 2`, and its energy density is integrable over the half-strip
-`[max T₀ 2 + 1, ∞) × [0, 1)`, with integral at most `E₀`. -/
+/-- *An end of a solution of the capping family is a Floer half-cylinder.* Let {lean}`u` be a $`C^1`
+solution on the capped plane $`\mathbb{C} \setminus \{0\}` of the Floer equation of the capping
+datum $`K_L`, $`L \ge 0`, for structures {lean}`J` which on the end $`q \ne 1` beyond {lean}`T₀` are
+end structures $`J_q(t)` tamed by {lean}`ω`, with energy at most $`E_0 \ge 0`. Then its reading
+$`u \circ \varphi'_q` in the positive end chart solves the Floer equation of the cylindrical datum
+$`H'_q(t) dt` and the structures $`J_q(\pm t)` beyond the height {lean}`max T₀ 2`, and its energy
+density is integrable over the half-strip $`[\max T_0 2 + 1, \infty) \times [0, 1)`, with integral
+at most {lean}`E₀`. -/
 private theorem floer_and_integrableOn_and_setIntegral_le_comp_positiveEndChart_capping
     (hω : ω.IsNondegenerate) {q : Puncture} (hq : q ≠ one) (hH : Periodic (Hb q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb q)))
@@ -184,13 +193,14 @@ private theorem floer_and_integrableOn_and_setIntegral_le_comp_positiveEndChart_
       hsub).trans hle⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The ends of a family of solutions of the capping family are Floer half-cylinders.** For
-smooth solutions `uₖ` of the Floer equations of the capping data `K_{Lₖ}`, `Lₖ ≥ 0`, for
-structures `Jₖ` which on the end `q ≠ 1` beyond `T₀` are end structures `J_q(t)` tamed by `ω`,
-with energy at most `E₀ ≥ 0`, the readings `uₖ ∘ φ'_q` in the positive end chart are smooth, of
-period one in `t`, solve the Floer equation of `H'_q(t) dt` and `J_q(±t)` beyond the height
-`max T₀ 2 + 1`, and have integrable energy density over the half-strip beyond that height, with
-integral at most `E₀`. These are the hypotheses of the breaking of Floer half-cylinders. -/
+/-- *The ends of a family of solutions of the capping family are Floer half-cylinders.* For smooth
+solutions $`u_k` of the Floer equations of the capping data $`K_{L_k}`, $`L_k \ge 0`, for structures
+$`J_k` which on the end $`q \ne 1` beyond {lean}`T₀` are end structures $`J_q(t)` tamed by
+{lean}`ω`, with energy at most $`E_0 \ge 0`, the readings $`u_k \circ \varphi'_q` in the positive
+end chart are smooth, of period one in $`t`, solve the Floer equation of $`H'_q(t) dt` and
+$`J_q(\pm t)` beyond the height {lean}`max T₀ 2 + 1`, and have integrable energy density over the
+half-strip beyond that height, with integral at most {lean}`E₀`. These are the hypotheses of the
+breaking of Floer half-cylinders. -/
 private theorem halfCylinder_comp_positiveEndChart_capping
     (hω : ω.IsNondegenerate) {q : Puncture} (hq : q ≠ one) (hH : Periodic (Hb q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb q)))
@@ -231,31 +241,35 @@ private theorem halfCylinder_comp_positiveEndChart_capping
     fun k s t ↦ by simp only [comp_apply, positiveEndChart_add_one],
     fun k z hz ↦ (hend k).1 z (by linarith), fun k ↦ (hend k).2.1, fun k ↦ (hend k).2.2⟩
 
-/-- **The translated ends of solutions of the capping family in a closed manifold converge in `C¹`
-to a Floer cylinder of finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold
-`M`, let `Hb` be period-one Hamiltonians, `Hb q` being `C³`, and let `K_L` be the datum obtained by
-plumbing the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants
-with Hamiltonians `Hb`, along a neck of length `L`, on the capped plane `S₀ = ℂ ∖ {0}`. Let `q ≠ 1`
-be one of its two ends, the input end at `0` or the output end at `∞`, and `J_q(t)` end structures
-on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the charts of `M`. Let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be smooth maps on `S₀` solving the Floer
-equation of `K_{Lₖ}` there for structures `Jₖ`, with `Lₖ ≥ 0`, where beyond the height `T₀` of
-the end `q` the structures `Jₖ` are the end structures `J_q(t)`, and with energy over `S₀` at most
-`E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z` in the strip
-`ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`, for the
-translated ends `vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` in the positive end chart and writing `G` for the
-complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated ends of solutions of the capping family in a closed manifold converge in $`C^1`
+to a Floer cylinder of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed
+manifold {lean}`M`, let {lean}`Hb` be period-one Hamiltonians, {lean}`Hb q` being $`C^3`, and let
+$`K_L` be the datum obtained by plumbing the negative plane with Hamiltonian {lean}`Hb one` into the
+input end at $`1` of the pair of pants with Hamiltonians {lean}`Hb`, along a neck of length $`L`, on
+the capped plane $`S_0 = \mathbb{C} \setminus \{0\}`. Let $`q \ne 1` be one of its two ends, the
+input end at $`0` or the output end at $`\infty`, and $`J_q(t)` end structures on the tangent spaces
+of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`. Let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding. There
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps on $`S_0`
+solving the Floer equation of $`K_{L_k}` there for structures $`J_k`, with $`L_k \ge 0`, where
+beyond the height $`T_0` of the end {lean}`q` the structures $`J_k` are the end structures
+$`J_q(t)`, and with energy over $`S_0` at most $`E_0 \ge 0`. Let $`R_k \to \infty` be heights. Then
+there are a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t` such that, along $`\varphi`, for
+the translated ends $`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` in the positive end chart and writing
+{lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H'_q(t) dt` of the positive end;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J_q(±t, v) (∂ₜv - X_{H'_q(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H'_q(t) dt` of the positive end;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J_q(\pm t, v) (\partial_t v - X_{H'_q(t)}(v)) = 0`
+  on {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart_capping
     (hω : ω.IsNondegenerate) {q : Puncture} (hq : q ≠ one) (hH : Periodic (Hb q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q)))
@@ -317,22 +331,24 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positi
     (hHs.of_le (by norm_num)) hJqt hL hJe hu hfl hE0 hE
   exact h1 hR (sub_one_lt _) (fun k ↦ (hs k).contMDiffOn) hp hfl' hint hle
 
-/-- **The translated ends of solutions of the capping family in a closed manifold converge to a
-Floer cylinder between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart_capping`, let
-moreover `Hb q` be `C⁴`, the end structures `J_q(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-Hamiltonian `H'_q(t) = ±Hb q (±t)` of the positive end be nondegenerate. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be smooth solutions on the capped plane `S₀` of the
-Floer equation of `K_{Lₖ}` for structures `Jₖ`, with `Lₖ ≥ 0`, equal to `J_q(t)` beyond the
-height `T₀` of the end `q`, and with energy over `S₀` at most `E₀ ≥ 0`, and let `Rₖ → ∞` be heights.
-Then there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`,
-and a map `v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z` and solving there
-the Floer equation of `H'_q(t) dt` and `J_q(±t)`, whose energy density is integrable over the strip
-with integral at most `E₀`, such that the translated ends `u_{φ n}(φ'_q(z + (R_{φ n}, 0)))`
-converge to `v` off the translates of `Z`, locally uniformly after applying `e`, and the loops of
-`v` converge uniformly after applying `e`, and pointwise in `M`, to a one-periodic orbit `x₋` of
-`H'_q` as `s → -∞` and to a one-periodic orbit `x₊` of `H'_q` as `s → ∞`. -/
+/-- *The translated ends of solutions of the capping family in a closed manifold converge to a Floer
+cylinder between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_positiveEndChart_capping`,
+let moreover {lean}`Hb q` be $`C^4`, the end structures $`J_q(t)` be $`C^3` in the charts of
+{lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
+one-periodic orbit of the Hamiltonian $`H'_q(t) = \pm \operatorname{Hb}(q)(\pm t)` of the positive
+end be nondegenerate. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth solutions on the capped plane $`S_0` of the Floer equation of $`K_{L_k}` for structures
+$`J_k`, with $`L_k \ge 0`, equal to $`J_q(t)` beyond the height $`T_0` of the end {lean}`q`, and
+with energy over $`S_0` at most $`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`, $`C^1` off the translates
+$`Z + (0, n)` of $`Z` and solving there the Floer equation of $`H'_q(t) dt` and $`J_q(\pm t)`, whose
+energy density is integrable over the strip with integral at most $`E_0`, such that the translated
+ends $`u_{\varphi n}(\varphi'_q(z + (R_{\varphi n}, 0)))` converge to $`v` off the translates of
+$`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after
+applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of $`H'_q` as
+$`s \to -\infty` and to a one-periodic orbit $`x_+` of $`H'_q` as $`s \to \infty`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart_capping
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) {q : Puncture} (hq : q ≠ one)
     (hH : Periodic (Hb q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (Hb q)))

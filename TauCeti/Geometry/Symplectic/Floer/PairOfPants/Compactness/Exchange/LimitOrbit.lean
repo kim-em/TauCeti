@@ -9,75 +9,86 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of the input-exchange family converges to an orbit at each end
 
 Graded commutativity of the pair-of-pants product runs through the input-exchange family of Floer
-data on `S = ℂ ∖ {0, 1}`: the perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`0 ≤ c ≤ 1`, which are `H_q(t) dt` far out on the input ends `q = 0, 1`, read through their end
-lifts `φ_q`, and `H_∞(t) dt` far out on the output end recentred at `c`, read through
-`z ↦ c + φ_∞(z)`. In a closed manifold `M`, a sequence of solutions of bounded topological energy
-has a subsequence whose parameters converge to some `c₀` and which converges in `C¹` off a finite
-set `Z` of bubbling points to a solution `v` of the Floer equation for `K_{c₀}` on `S \ Z`, of
-finite energy there (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity`).
+data on $`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c = `
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, which are
+$`H_q(t) dt` far out on the input ends $`q = 0, 1`, read through their end lifts $`\varphi_q`, and
+$`H_{\infty}(t) dt` far out on the output end recentred at $`c`, read through
+$`z \mapsto c + \varphi_{\infty}(z)`. In a closed manifold $`M`, a sequence of solutions of bounded
+topological energy has a subsequence whose parameters converge to some $`c_0` and which converges in
+$`C^1` off a finite set $`Z` of bubbling points to a solution $`v` of the Floer equation for
+$`K_{c_0}` on $`S \setminus Z`, of finite energy there (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`,
+in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity`).
 
-This file proves that such a limit breaks off a `1`-periodic orbit at each of its three ends.
+This file proves that such a limit breaks off a $`1`-periodic orbit at each of its three ends.
 
-* **The input ends.** Beyond the height `2` of an input end `q`, every member of the family is
-  `H_q(t) dt` in the end coordinate of `q`
-  (`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`), and far out the end avoids `Z`
-  (`exists_isOpen_subset_sdiff_forall_lt`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`). Read through the identity
-  `w ↦ 0 + 1 w`, it is an end read through an affine map, as the output end is below.
-* **The output end.** It moves with the parameter: for the limit parameter `c₀` it is the end of
-  `∞` read through the translation `w ↦ c₀ + w`, along which the member `c₀` is `H_∞(t) dt`
-  beyond the height `2`
-  (`TauCeti.Floer.exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). Far out
-  it avoids `0`, `1` and `Z` (`TauCeti.Floer.exists_forall_positiveEndChart_inf_add_mem_sdiff`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output`).
+* *The input ends.* Beyond the height $`2` of an input end $`q`, every member of the family is
+  $`H_q(t) dt` in the end coordinate of $`q`
+  ({name}`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`), and far out the end avoids
+  $`Z`
+  ({name (full := TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt)}`exists_isOpen_subset_sdiff_forall_lt`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`). Read through the
+  identity $`w \mapsto 0 + 1 w`, it is an end read through an affine map, as the output end is
+  below.
+* *The output end.* It moves with the parameter: for the limit parameter $`c_0` it is the end of
+  $`\infty` read through the translation $`w \mapsto c_0 + w`, along which the member $`c_0` is
+  $`H_{\infty}(t) dt` beyond the height $`2`
+  ({name}`TauCeti.Floer.exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). Far out it
+  avoids $`0`, $`1` and $`Z`
+  ({name}`TauCeti.Floer.exists_forall_positiveEndChart_inf_add_mem_sdiff`, in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output`).
 
 At each end, the end theorem for an end read through an affine map applies
-(`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`).
 
-In each case there are an orbit `y` of the end Hamiltonian and heights `σ_n → ∞` along which the end
-loops of `v` converge to `y`, pointwise in `M` and uniformly after an injective immersion
-`e : M → F` into a finite-dimensional normed space, such as the Whitney embedding. These are
-candidate asymptotic orbits of the limit configuration, reached along a sequence of heights.
+In each case there are an orbit $`y` of the end Hamiltonian and heights $`\sigma_n \to \infty` along
+which the end loops of $`v` converge to $`y`, pointwise in $`M` and uniformly after an injective
+immersion $`e : M \to F` into a finite-dimensional normed space, such as the Whitney embedding.
+These are candidate asymptotic orbits of the limit configuration, reached along a sequence of
+heights.
 
-If the end Hamiltonians are `C⁴` with nondegenerate `1`-periodic orbits and the end structures are
-`C³` in the charts of `M`, the end loops of `v` converge along each whole end to a single orbit,
-which is then the asymptotic orbit of the limit at that end. Each end is an end read through an
-affine map (`w ↦ w` on the input ends, `w ↦ c₀ + w` on the output end), and the whole-end theorem
-for such ends applies
-(`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`): elliptic regularity makes the
-`C¹` limit `C³` on the end, where its finite energy bounds its derivative.
+If the end Hamiltonians are $`C^4` with nondegenerate $`1`-periodic orbits and the end structures
+are $`C^3` in the charts of $`M`, the end loops of $`v` converge along each whole end to a single
+orbit, which is then the asymptotic orbit of the limit at that end. Each end is an end read through
+an affine map ($`w \mapsto w` on the input ends, $`w \mapsto c_0 + w` on the output end), and the
+whole-end theorem for such ends applies
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop)}`exists_mem_periodicSolutions_tendstoUniformly_realChart_add_mul_endChart_atTop`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds`): elliptic regularity
+makes the $`C^1` limit $`C^3` on the end, where its finite energy bounds its derivative.
 
-The bubbles at the points of `Z` and the Floer cylinders that break off along the ends between the
+The bubbles at the points of $`Z` and the Floer cylinders that break off along the ends between the
 solutions and their limit are not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_exchangePerturbation`: the limit breaks
-  off an orbit of `H_q` at each input end `q`.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_exchangePerturbation`: the
-  limit breaks off an orbit of `H_∞` at the output end recentred at the limit parameter.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation` and
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation`: for
-  nondegenerate end Hamiltonians and smooth enough end data, the limit converges to a single orbit
-  along each whole input end and along the whole output end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_exchangePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_exchangePerturbation`:
+  the limit breaks off an orbit of $`H_q` at each input end $`q`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_exchangePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_exchangePerturbation`:
+  the limit breaks off an orbit of $`H_{\infty}` at the output end recentred at the limit parameter.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation`:
+  for nondegenerate end Hamiltonians and smooth enough end data, the limit converges to a single
+  orbit along each whole input end and along the whole output end.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at the ends.
 -/
 
@@ -98,9 +109,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- An input end `q` of the exchange family, read through the identity `w ↦ 0 + 1 w` as an end read
-through an affine map: beyond some `T`, the datum `K_{c₀}` is `H_q(t) dt`, the end lies in `S \ Z`,
-and the structures are the end structures `J_q(t)`. -/
+/-- An input end {lean}`q` of the exchange family, read through the identity $`w \mapsto 0 + 1 w` as
+an end read through an affine map: beyond some $`T`, the datum $`K_{c_0}` is $`H_q(t) dt`, the end
+lies in $`S \setminus Z`, and the structures are the end structures $`J_q(t)`. -/
 private theorem exists_inputEnd_exchangePerturbation {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1)
     {q : Puncture} (hq : q ≠ .inf) (Z : Finset (ℝ × ℝ))
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ}
@@ -127,10 +138,10 @@ private theorem exists_inputEnd_exchangePerturbation {c₀ : ℝ} (hc₀ : 0 ≤
     rwa [realChart_zero_add_one_mul]
 
 omit [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- The output end of the exchange family recentred at `c₀`, read through the translation
-`w ↦ c₀ + 1 w` as an end read through an affine map: beyond some `T`, the datum `K_{c₀}` is
-`H_∞(t) dt`, the end lies in `S \ Z`, and the structures are the end structures `J_∞(-t)`, with
-the time reversed by the positive end chart. -/
+/-- The output end of the exchange family recentred at {lean}`c₀`, read through the translation
+$`w \mapsto c_0 + 1 w` as an end read through an affine map: beyond some $`T`, the datum $`K_{c_0}`
+is $`H_{\infty}(t) dt`, the end lies in $`S \setminus Z`, and the structures are the end structures
+$`J_{\infty}(-t)`, with the time reversed by the positive end chart. -/
 private theorem exists_outputEnd_exchangePerturbation {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1)
     (Z : Finset (ℝ × ℝ))
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ}
@@ -155,17 +166,20 @@ private theorem exists_outputEnd_exchangePerturbation {c₀ : ℝ} (hc₀ : 0 �
   · rw [realChart_ofReal_add_one_mul_positiveEndChart_inf, Prod.neg_mk]
     exact hJe s (-t) x (((le_max_left T₀ 2).trans (le_max_left _ T₁)).trans hs)
 
-/-- **The limit of the input-exchange family breaks off an orbit at each input end.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `0 ≤ c₀ ≤ 1`, let `q` be an input end and let
-`H_q` be a period-one `C¹` Hamiltonian. Let `Z` be a finite set, and let the structures `J(z, x)` be
-uniformly tame with respect to an injective `C¹` immersion `e : M → F` into a finite-dimensional
-normed space over every compact subset of `S = ℂ ∖ {0, 1}` (in real coordinates), and a structure
-`J_q(t, x)` beyond `T₀` on the end `q`. Let `v` be `C¹` on `S \ Z` and solve the Floer equation for
-`K_{c₀} = TauCeti.Floer.exchangePerturbation H c₀` and `J(z, v)` there, with integrable energy
-density there: this is the limit of a sequence of solutions along the family given by
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`, with
-`J = J_{c₀}`. Then there are a `1`-periodic orbit `y` of `H_q` and `σ_n → ∞` such that the loops
-`t ↦ v(φ_q(σ_n + i t))` converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *The limit of the input-exchange family breaks off an orbit at each input end.* Let {lean}`ω` be
+a nondegenerate two-form on a closed manifold {lean}`M`, let $`0 \le c_0 \le 1`, let {lean}`q` be an
+input end and let $`H_q` be a period-one $`C^1` Hamiltonian. Let {lean}`Z` be a finite set, and let
+the structures $`J(z, x)` be uniformly tame with respect to an injective $`C^1` immersion
+$`e : M \to F` into a finite-dimensional normed space over every compact subset of
+$`S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates), and a structure $`J_q(t, x)` beyond
+{lean}`T₀` on the end {lean}`q`. Let {lean}`v` be $`C^1` on $`S \setminus Z` and solve the Floer
+equation for $`K_{c_0} = ` {lean}`TauCeti.Floer.exchangePerturbation H c₀` and $`J(z, v)` there,
+with integrable energy density there: this is the limit of a sequence of solutions along the family
+given by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`,
+with $`J = J_{c_0}`. Then there are a $`1`-periodic orbit $`y` of $`H_q` and $`\sigma_n \to \infty`
+such that the loops $`t \mapsto v(\varphi_q(\sigma_n + i t))` converge to $`y`, pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_exchangePerturbation
     (hω : ω.IsNondegenerate) {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1) {q : Puncture}
     (hq : q ≠ .inf) (hH : Periodic (H q) 1)
@@ -200,19 +214,21 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_exchangePerturbat
   simp only [endSign_eq_one hq, one_mul] at hconv hpt
   exact ⟨y, hy, σ, hσ, hconv, hpt⟩
 
-/-- **The limit of the input-exchange family breaks off an orbit at its output end.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `0 ≤ c₀ ≤ 1` and let `H_∞` be a period-one
-`C¹` Hamiltonian. Let `Z` be a finite set, and let the structures `J(z, x)` be uniformly tame with
-respect to an injective `C¹` immersion `e : M → F` into a finite-dimensional normed space over every
-compact subset of `S = ℂ ∖ {0, 1}` (in real coordinates), and a structure `J_∞(t, x)` beyond `T₀`
-on the output end recentred at `c₀`, read through `z ↦ c₀ + φ_∞(z)`. Let `v` be `C¹` on `S \ Z`
-and solve the Floer equation for `K_{c₀} = TauCeti.Floer.exchangePerturbation H c₀` and `J(z, v)`
-there, with integrable energy density there: this is the limit of a sequence of solutions along
-the family given by
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`, with
-`J = J_{c₀}`. Then there are a `1`-periodic orbit `y` of `H_∞` and `σ_n → ∞` such that the loops
-`t ↦ v(c₀ + φ_∞(-σ_n + i t))` converge to `y`, pointwise in `M` and uniformly after applying
-`e`. -/
+/-- *The limit of the input-exchange family breaks off an orbit at its output end.* Let {lean}`ω` be
+a nondegenerate two-form on a closed manifold {lean}`M`, let $`0 \le c_0 \le 1` and let
+$`H_{\infty}` be a period-one $`C^1` Hamiltonian. Let {lean}`Z` be a finite set, and let the
+structures $`J(z, x)` be uniformly tame with respect to an injective $`C^1` immersion $`e : M \to F`
+into a finite-dimensional normed space over every compact subset of
+$`S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates), and a structure $`J_{\infty}(t, x)`
+beyond {lean}`T₀` on the output end recentred at {lean}`c₀`, read through
+$`z \mapsto c_0 + \varphi_{\infty}(z)`. Let {lean}`v` be $`C^1` on $`S \setminus Z` and solve the
+Floer equation for $`K_{c_0} = ` {lean}`TauCeti.Floer.exchangePerturbation H c₀` and $`J(z, v)`
+there, with integrable energy density there: this is the limit of a sequence of solutions along the
+family given by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`,
+with $`J = J_{c_0}`. Then there are a $`1`-periodic orbit $`y` of $`H_{\infty}` and
+$`\sigma_n \to \infty` such that the loops $`t \mapsto v(c_0 + \varphi_{\infty}(-\sigma_n + i t))`
+converge to $`y`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_exchangePerturbation
     (hω : ω.IsNondegenerate) {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1)
     (hH : Periodic (H .inf) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H .inf)))
@@ -247,18 +263,21 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_exchangeP
 
 /-! ### Convergence along the whole ends -/
 
-/-- **The limit of the input-exchange family converges to an orbit along each whole input end.**
-Let `ω` be a nondegenerate two-form on a closed boundaryless manifold `M`, let `0 ≤ c₀ ≤ 1`, let `q`
-be an input end and let `H_q` be a period-one `C⁴` Hamiltonian all of whose `1`-periodic orbits are
-nondegenerate. Let `Z` be a finite set, and let the structures `J(z, x)` be uniformly tame with
-respect to an injective `C¹` immersion `e : M → F` into a finite-dimensional normed space over
-every compact subset of `S = ℂ ∖ {0, 1}` (in real coordinates), and a structure `J_q(t, x)` beyond
-`T₀` on the end `q`, `C³` in the charts of `M`. Let `v` be `C¹` on `S \ Z` and solve the Floer
-equation for `K_{c₀} = TauCeti.Floer.exchangePerturbation H c₀` and `J(z, v)` there, with
-integrable energy density there: this is the limit of a sequence of solutions along the family given
-by `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`, with
-`J = J_{c₀}`. Then the loops `t ↦ v(φ_q(s + i t))` converge, as `s → ∞`, to a single `1`-periodic
-orbit `y` of `H_q`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *The limit of the input-exchange family converges to an orbit along each whole input end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed boundaryless manifold {lean}`M`, let
+$`0 \le c_0 \le 1`, let {lean}`q` be an input end and let $`H_q` be a period-one $`C^4` Hamiltonian
+all of whose $`1`-periodic orbits are nondegenerate. Let {lean}`Z` be a finite set, and let the
+structures $`J(z, x)` be uniformly tame with respect to an injective $`C^1` immersion $`e : M \to F`
+into a finite-dimensional normed space over every compact subset of
+$`S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates), and a structure $`J_q(t, x)` beyond
+{lean}`T₀` on the end {lean}`q`, $`C^3` in the charts of {lean}`M`. Let {lean}`v` be $`C^1` on
+$`S \setminus Z` and solve the Floer equation for $`K_{c_0} = `
+{lean}`TauCeti.Floer.exchangePerturbation H c₀` and $`J(z, v)` there, with integrable energy density
+there: this is the limit of a sequence of solutions along the family given by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`,
+with $`J = J_{c_0}`. Then the loops $`t \mapsto v(\varphi_q(s + i t))` converge, as $`s \to \infty`,
+to a single $`1`-periodic orbit $`y` of $`H_q`, pointwise in {lean}`M` and uniformly after applying
+{lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation
     [I.Boundaryless] (hω : ω.IsNondegenerate) {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1)
     {q : Puncture} (hq : q ≠ .inf) (hH : Periodic (H q) 1)
@@ -297,19 +316,21 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePer
   simp only [endSign_eq_one hq, one_mul] at hconv hpt
   exact ⟨y, hy, hconv, hpt⟩
 
-/-- **The limit of the input-exchange family converges to an orbit along its whole output end.**
-Let `ω` be a nondegenerate two-form on a closed boundaryless manifold `M`, let `0 ≤ c₀ ≤ 1` and let
-`H_∞` be a period-one `C⁴` Hamiltonian all of whose `1`-periodic orbits are nondegenerate. Let `Z`
-be a finite set, and let the structures `J(z, x)` be uniformly tame with respect to an injective
-`C¹` immersion `e : M → F` into a finite-dimensional normed space over every compact subset of
-`S = ℂ ∖ {0, 1}` (in real coordinates), and a structure `J_∞(t, x)` beyond `T₀` on the output end
-recentred at `c₀`, read through `z ↦ c₀ + φ_∞(z)`, `C³` in the charts of `M`. Let `v` be `C¹` on
-`S \ Z` and solve the Floer equation for `K_{c₀} = TauCeti.Floer.exchangePerturbation H c₀` and
-`J(z, v)` there, with integrable energy density there: this is the limit of a sequence of solutions
-along the family given by
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`, with
-`J = J_{c₀}`. Then the loops `t ↦ v(c₀ + φ_∞(-s + i t))` converge, as `s → ∞`, to a single
-`1`-periodic orbit `y` of `H_∞`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *The limit of the input-exchange family converges to an orbit along its whole output end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed boundaryless manifold {lean}`M`, let
+$`0 \le c_0 \le 1` and let $`H_{\infty}` be a period-one $`C^4` Hamiltonian all of whose
+$`1`-periodic orbits are nondegenerate. Let {lean}`Z` be a finite set, and let the structures
+$`J(z, x)` be uniformly tame with respect to an injective $`C^1` immersion $`e : M \to F` into a
+finite-dimensional normed space over every compact subset of $`S = \mathbb{C} \setminus \{0, 1\}`
+(in real coordinates), and a structure $`J_{\infty}(t, x)` beyond {lean}`T₀` on the output end
+recentred at {lean}`c₀`, read through $`z \mapsto c_0 + \varphi_{\infty}(z)`, $`C^3` in the charts
+of {lean}`M`. Let {lean}`v` be $`C^1` on $`S \setminus Z` and solve the Floer equation for
+$`K_{c_0} = ` {lean}`TauCeti.Floer.exchangePerturbation H c₀` and $`J(z, v)` there, with integrable
+energy density there: this is the limit of a sequence of solutions along the family given by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`,
+with $`J = J_{c_0}`. Then the loops $`t \mapsto v(c_0 + \varphi_{\infty}(-s + i t))` converge, as
+$`s \to \infty`, to a single $`1`-periodic orbit $`y` of $`H_{\infty}`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation
     [I.Boundaryless] (hω : ω.IsNondegenerate) {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1)
     (hH : Periodic (H .inf) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H .inf)))

@@ -7,46 +7,52 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Core perturbations of the input-exchange family capped at `0`
+# Core perturbations of the input-exchange family capped at $`0`
 
-The left unit homotopy of the pair-of-pants product counts the members of the input-exchange
-family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for `0 ≤ c ≤ 1`, on
-`S = ℂ ∖ {0, 1}`. Making their moduli spaces regular calls for perturbing `K_c` by Hamiltonian
-one-forms `δ = δ_s ds + δ_t dt` supported in the core of `S`, as for the pair of pants itself
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore`) and for the capping families
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.CompactCore`). This file shows that such
-perturbations keep the properties of `K_c` on which the energy estimates of the family rest.
+The left unit homotopy of the pair-of-pants product counts the members of the input-exchange family
+capped at $`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and
+$`c` for $`0 \le c \le 1`, on $`S = \mathbb{C} \setminus \{0, 1\}`. Making their moduli spaces
+regular calls for perturbing $`K_c` by Hamiltonian one-forms $`\delta = \delta_s ds + \delta_t dt`
+supported in the core of $`S`, as for the pair of pants itself
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore`) and for the capping
+families ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.CompactCore`).
+This file shows that such perturbations keep the properties of $`K_c` on which the energy estimates
+of the family rest.
 
-* **The family vanishes on the core.** Within distance `2 exp (2π)` of `c`, where the signed
-  longitudinal coordinate of every end is at most `1`, the member `K_c` vanishes
-  (`TauCeti.Floer.cappedExchangePerturbation_symm_eq_zero_of_forall_le`): there it is the plumbing
-  of the negative plane into the input part of the pair-of-pants datum. For `0 ≤ c ≤ 1` this
-  covers the core points of the disc `|w| < 3` for every member.
-* **The perturbed family is smooth.** `K_c + δ` is `C^n` on `S × M` when the Hamiltonians and `δ`
-  are (`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation_add`).
-* **The curvature splits.** Let `δ` vanish off a closed set `D` contained in an open set `U` of the
-  disc `|w| < 3` on which the signed longitudinal coordinate of every end is at most `1`. Since
-  `K_c` vanishes on `U`, the curvature of `K_c + δ` is that of `K_c` plus that of `δ`, with no
-  Poisson-bracket cross term. So along every map `u` the integral of `|R_{K_c + δ}(u)|` is at most
-  `B_0 + (B_0 + B_1 + B_∞)` plus that of `δ` when `|H_q| ≤ B_q`, whatever `c ∈ [0, 1]` and the neck
-  length `L > 4`
-  (`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le`), and
-  when that of `δ` is at most `C`, the integral of the curvature over every set is at most
-  `B_0 + (B_0 + B_1 + B_∞) + C` in absolute value
-  (`SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_le`). For a
-  jointly `C¹` family `δ_p` with a common compact support, over a compact parameter set,
-  `SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`
-  bounds the integral of `|R_{δ_p}(u)|` uniformly in the parameter.
+* *The family vanishes on the core.* Within distance $`2 \exp (2\pi)` of $`c`, where the signed
+  longitudinal coordinate of every end is at most $`1`, the member $`K_c` vanishes
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_symm_eq_zero_of_forall_le`): there it is the
+  plumbing of the negative plane into the input part of the pair-of-pants datum. For
+  $`0 \le c \le 1` this covers the core points of the disc $`|w| < 3` for every member.
+* *The perturbed family is smooth.* $`K_c + \delta` is $`C^n` on $`S \times M` when the Hamiltonians
+  and $`\delta` are ({forward}`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation_add`).
+* *The curvature splits.* Let $`\delta` vanish off a closed set $`D` contained in an open set $`U`
+  of the disc $`|w| < 3` on which the signed longitudinal coordinate of every end is at most $`1`.
+  Since $`K_c` vanishes on $`U`, the curvature of $`K_c + \delta` is that of $`K_c` plus that of
+  $`\delta`, with no Poisson-bracket cross term. So along every map $`u` the integral of
+  $`|R_{K_c + \delta}(u)|` is at most $`B_0 + (B_0 + B_1 + B_{\infty})` plus that of $`\delta` when
+  $`|H_q| \le B_q`, whatever $`c \in [0, 1]` and the neck length $`L > 4`
+  ({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le`),
+  and when that of $`\delta` is at most $`C`, the integral of the curvature over every set is at
+  most $`B_0 + (B_0 + B_1 + B_{\infty}) + C` in absolute value
+  ({forward (full := TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_le)}`SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_le`).
+  For a jointly $`C^1` family $`\delta_p` with a common compact support, over a compact parameter
+  set,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`
+  bounds the integral of $`|R_{\delta_p}(u)|` uniformly in the parameter.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 8.1, on localized Hamiltonian variations and the
   curvature of the inhomogeneous equation.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
 -/
 
@@ -60,11 +66,11 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {L c : ℝ}
 
-/-- **The capped family vanishes on the core.** For `L ≥ 2`, at a point `z`, in real coordinates,
-within distance `2 exp (2π)` of `c` and whose signed longitudinal coordinate is at most `1` on every
-end, each component of the member `c` of the input-exchange family capped at `0` is the zero
-function of the target point: there the member is the plumbing of the negative plane into the input
-part of the pair-of-pants datum, which vanishes on the core. -/
+/-- *The capped family vanishes on the core.* For $`L \ge 2`, at a point {lean}`z`, in real
+coordinates, within distance $`2 \exp (2\pi)` of {lean}`c` and whose signed longitudinal coordinate
+is at most $`1` on every end, each component of the member {lean}`c` of the input-exchange family
+capped at $`0` is the zero function of the target point: there the member is the plumbing of the
+negative plane into the input part of the pair-of-pants datum, which vanishes on the core. -/
 theorem cappedExchangePerturbation_symm_eq_zero_of_forall_le (hL : 2 ≤ L) {z : ℝ × ℝ}
     (hzc : ‖Complex.equivRealProdCLM.symm z - c‖ ≤ 2 * Real.exp (2 * π))
     (hz : ∀ r : Puncture, (positiveEndCoord r z).1 ≤ 1) (v : ℂ) :
@@ -75,10 +81,11 @@ theorem cappedExchangePerturbation_symm_eq_zero_of_forall_le (hL : 2 ≤ L) {z :
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **A core-perturbed member of the capped family is smooth.** For a neck length `L > 4`,
-period-one Hamiltonians which are `C^n` on `ℝ × M` and a perturbation `δ = δ_s ds + δ_t dt` whose
-components are `C^n` on `(ℝ × ℝ) × M`, the member `c` of the input-exchange family capped at `0`
-plus `δ`, as a one-form on `ℂ`, is `C^n` on `S × M`. -/
+/-- *A core-perturbed member of the capped family is smooth.* For a neck length $`L > 4`, period-one
+Hamiltonians which are $`C^n` on $`\mathbb{R} \times M` and a perturbation
+$`\delta = \delta_s ds + \delta_t dt` whose components are $`C^n` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, the member {lean}`c` of the input-exchange family capped
+at $`0` plus $`\delta`, as a one-form on $`\mathbb{C}`, is $`C^n` on $`S \times M`. -/
 theorem contMDiffAt_cappedExchangePerturbation_add {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (hL : 4 < L) (c : ℝ)
     {δs δt : ℝ × ℝ → M → ℝ} (hδs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) n (uncurry δs))
@@ -106,12 +113,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ} {L c : ℝ}
   {δs δt : ℝ × ℝ → M → ℝ} {D U : Set (ℝ × ℝ)}
 
-/-- **The curvature allowance of a core-perturbed member of the capped family.** Let `K_c` be the
-member `c ∈ [0, 1]` of the input-exchange family capped at `0` along a neck of length `L > 4`, for
-period-one `C¹` Hamiltonians `H_q` with `|H_q| ≤ B_q`, and add a perturbation `δ` whose components
-vanish off a closed set `D` contained in an open set `U` of the disc `|w| < 3` on which the signed
-longitudinal coordinate of every end is at most `1`. Then along every map `u`, the integral of
-`|R_{K_c + δ}(u)|` is at most `B_0 + (B_0 + B_1 + B_∞)` plus the integral of `|R_δ(u)|`. -/
+/-- *The curvature allowance of a core-perturbed member of the capped family.* Let $`K_c` be the
+member $`c \in [0, 1]` of the input-exchange family capped at $`0` along a neck of length $`L > 4`,
+for period-one $`C^1` Hamiltonians $`H_q` with $`|H_q| \le B_q`, and add a perturbation $`\delta`
+whose components vanish off a closed set {lean}`D` contained in an open set {lean}`U` of the disc
+$`|w| < 3` on which the signed longitudinal coordinate of every end is at most $`1`. Then along
+every map {lean}`u`, the integral of $`|R_{K_c + \delta}(u)|` is at most
+$`B_0 + (B_0 + B_1 + B_{\infty})` plus the integral of $`|R_{\delta}(u)|`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -142,11 +150,12 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le
     (ω.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le hH hHs hL hB hc₀ hc₁ u)
     le_rfl
 
-/-- **The integrated curvature of a core-perturbed member of the capped family is bounded.** Under
-the hypotheses of
-`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le`, if the
-integral of `|R_δ(u)|` is at most `C ≥ 0`, then over every set `Ω` the integral of the curvature of
-`K_c + δ` along `u` is at most `B_0 + (B_0 + B_1 + B_∞) + C` in absolute value. -/
+/-- *The integrated curvature of a core-perturbed member of the capped family is bounded.* Under the
+hypotheses of
+{name}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_add_le`, if the
+integral of $`|R_{\delta}(u)|` is at most $`C \ge 0`, then over every set {lean}`Ω` the integral of
+the curvature of $`K_c + \delta` along {lean}`u` is at most $`B_0 + (B_0 + B_1 + B_{\infty}) + C` in
+absolute value. -/
 theorem abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))

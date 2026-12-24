@@ -8,74 +8,84 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the input-exchange family with core perturbations at cap classes
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on `S = ℂ ∖ {0, 1}`. Its moduli
-spaces are made regular by perturbing the datum on the core of `S`, where it is free
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Transversality`): the counted maps solve
-`(du - X_{K_c + δ_p})^{0,1} = 0` for Hamiltonian one-forms `δ_p = δ_{s,p} ds + δ_{t,p} dt`, for
-parameters `p` in a compact set `A`, supported in a common compact set `D`. The counts are
-indexed by the class `(κ₀ ⊔_u κ₁) -ᵥ κ` of `u` relative to cap classes of its asymptotic orbits,
-and the support of the commutativity homotopy needs a lower bound on the areas of these classes,
-and the compactness of its moduli spaces an energy cutoff, with one constant for the whole family.
-This file proves both, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore.CapClass` does for the pair of
-pants and `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass` for the
-unperturbed family.
+$`K_c` = {forward_lean}`TauCeti.Floer.exchangePerturbation H c`, $`0 \le c \le 1`, on
+$`S = \mathbb{C} \setminus \{0, 1\}`. Its moduli spaces are made regular by perturbing the datum on
+the core of $`S`, where it is free
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Transversality`): the
+counted maps solve $`(du - X_{K_c + \delta_p})^{0,1} = 0` for Hamiltonian one-forms
+$`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt`, for parameters $`p` in a compact set $`A`,
+supported in a common compact set $`D`. The counts are indexed by the class
+$`(\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa` of $`u` relative to cap classes of its
+asymptotic orbits, and the support of the commutativity homotopy needs a lower bound on the areas of
+these classes, and the compactness of its moduli spaces an energy cutoff, with one constant for the
+whole family. This file proves both, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore.CapClass` does
+for the pair of pants and
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CapClass` for the unperturbed
+family.
 
-The support `D` lies in an open set `U` of the disc `|w| < 3` on which the signed longitudinal
-coordinate of every end is at most `1`. On the disc `|w| ≤ 3` every member `K_c` is the
-pair-of-pants datum (`TauCeti.Floer.exchangePerturbation_of_norm_le`), so every member vanishes on
-`U`, and the diffeomorphism `Φ_c` (`TauCeti.Floer.exchangeMap`), which carries the pair-of-pants
-datum to `K_c`, is the identity near `U`.
+The support $`D` lies in an open set $`U` of the disc $`|w| < 3` on which the signed longitudinal
+coordinate of every end is at most $`1`. On the disc $`|w| \le 3` every member $`K_c` is the
+pair-of-pants datum ({name}`TauCeti.Floer.exchangePerturbation_of_norm_le`), so every member
+vanishes on $`U`, and the diffeomorphism $`\Phi_c` ({name}`TauCeti.Floer.exchangeMap`), which
+carries the pair-of-pants datum to $`K_c`, is the identity near $`U`.
 
-* **The datum.** The pullback of `K_c + δ` along `Φ_c` is the pair-of-pants datum plus `δ`
-  (`TauCeti.Floer.perturbationPullback_exchangeMap_exchangePerturbation_add`): near the disc
-  `|w| < 3` the map `Φ_c` is the identity, and off it `Φ_c` sends no point into `D`, since it
-  fixes the points of `D` and is injective.
-* **The curvature**, in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.CompactCore`.
-  Since `K_c` vanishes near `D`, the curvature of `K_c + δ` is that of `K_c` plus that of `δ`, and
-  its integral along any map is at most `B₀ + B₁ + B_∞` plus that of `δ`
-  when `|H_q| ≤ B_q`
-  (`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`). For a
-  compact family `δ_p` on a compact manifold this is at most `B₀ + B₁ + B_∞ + C` for one constant
-  `C ≥ 0`, uniformly in `p ∈ A` and `c ∈ [0, 1]`
-  (`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`, in
-  the namespace `TauCeti.SmoothTwoForm`).
-* **The energy identity at cap classes.** For a smooth map `u` of `S` into a closed symplectic
-  manifold whose loops along the input ends and the output end recentred at `c` converge in `C¹`
+* *The datum.* The pullback of $`K_c + \delta` along $`\Phi_c` is the pair-of-pants datum plus
+  $`\delta` ({forward}`TauCeti.Floer.perturbationPullback_exchangeMap_exchangePerturbation_add`):
+  near the disc $`|w| < 3` the map $`\Phi_c` is the identity, and off it $`\Phi_c` sends no point
+  into $`D`, since it fixes the points of $`D` and is injective.
+* *The curvature*, in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.CompactCore`.
+  Since $`K_c` vanishes near $`D`, the curvature of $`K_c + \delta` is that of $`K_c` plus that of
+  $`\delta`, and its integral along any map is at most $`B_0 + B_1 + B_{\infty}` plus that of
+  $`\delta` when $`|H_q| \le B_q`
+  ({name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`).
+  For a compact family $`\delta_p` on a compact manifold this is at most
+  $`B_0 + B_1 + B_{\infty} + C` for one constant $`C \ge 0`, uniformly in $`p \in A` and
+  $`c \in [0, 1]`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le)}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
+* *The energy identity at cap classes.* For a smooth map $`u` of $`S` into a closed symplectic
+  manifold whose loops along the input ends and the output end recentred at $`c` converge in $`C^1`
   through charts, and with integrable energy and area densities,
-  `E(u) = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) - ∫_S R_{K_c + δ}(u)` for the
-  class `A = (κ₀ ⊔_u κ₁) -ᵥ κ` of `u`
-  (`integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_action_sub_action`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, like the results below). It is the cap-class
-  identity of the pair of pants for `u ∘ Φ_c` and the pair-of-pants datum plus `δ`
-  (`integral_floerEnergyDensity_eq_action_add_action_sub_action`), transported along `Φ_c`.
-* **The energy cutoff and the action bound.** Let `u` solve the Floer equation of `K_c + δ` for
-  almost complex structures tamed by `ω`, with integrated curvature at least `-C`. Its energy
+  $`E(u) = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) - \int_S R_{K_c + \delta}(u)`
+  for the class $`A = (\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa` of $`u`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_action_sub_action`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, like the results below). It is the
+  cap-class identity of the pair of pants for $`u \circ \Phi_c` and the pair-of-pants datum plus
+  $`\delta`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_eq_action_add_action_sub_action`),
+  transported along $`\Phi_c`.
+* *The energy cutoff and the action bound.* Let $`u` solve the Floer equation of $`K_c + \delta` for
+  almost complex structures tamed by $`\omega`, with integrated curvature at least $`-C`. Its energy
   density is then integrable
-  (`integrableOn_floerEnergyDensity_exchangePerturbation_add_of_isComplexLinearMap`), its energy
-  over every region of `S` is at most
-  `A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + ω(A) + C`
-  (`setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_action_sub_action_add`),
-  and this combination is at least `-C`
-  (`neg_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_add`). With the
-  uniform curvature bound, `C` may be taken to be `B₀ + B₁ + B_∞ + C'` for one `C'` serving every
-  parameter of the family, every member `c` and every solution.
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_add_of_isComplexLinearMap)}`integrableOn_floerEnergyDensity_exchangePerturbation_add_of_isComplexLinearMap`),
+  its energy over every region of $`S` is at most
+  $`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + \omega(A) + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_action_sub_action_add)}`setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_action_sub_action_add`),
+  and this combination is at least $`-C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_add)}`neg_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_add`).
+  With the uniform curvature bound, $`C` may be taken to be $`B_0 + B_1 + B_{\infty} + C'` for one
+  $`C'` serving every parameter of the family, every member $`c` and every solution.
 
-The map `Φ_c` is not holomorphic, so `u ∘ Φ_c` need not solve a Floer equation; the bounds come
-from the nonnegativity of the energy density of `u` itself, and the integrability of the energy
-density of `u ∘ Φ_c` from that of `u` through the change of variables along `Φ_c`.
+The map $`\Phi_c` is not holomorphic, so $`u \circ \Phi_c` need not solve a Floer equation; the
+bounds come from the nonnegativity of the energy density of $`u` itself, and the integrability of
+the energy density of $`u \circ \Phi_c` from that of $`u` through the change of variables along
+$`\Phi_c`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product and its energy
   estimate.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -91,10 +101,10 @@ namespace Floer
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {c : ℝ}
 
-/-- **The pullback of a core-perturbed member of the input-exchange family.** For `0 ≤ c ≤ 1` and
-a perturbation `δ = δ_s ds + δ_t dt` vanishing off a set `D` of the disc `|w| < 3`, the pullback
-along `Φ_c` (`TauCeti.Floer.exchangeMap`) of the member `c` of the input-exchange family plus `δ`
-is the pair-of-pants datum plus `δ`. -/
+/-- *The pullback of a core-perturbed member of the input-exchange family.* For $`0 \le c \le 1` and
+a perturbation $`\delta = \delta_s ds + \delta_t dt` vanishing off a set {lean}`D` of the disc
+$`|w| < 3`, the pullback along $`\Phi_c` ({name}`TauCeti.Floer.exchangeMap`) of the member {lean}`c`
+of the input-exchange family plus $`\delta` is the pair-of-pants datum plus $`\delta`. -/
 theorem perturbationPullback_exchangeMap_exchangePerturbation_add (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {δs δt : ℝ × ℝ → M → ℝ} {D : Set (ℝ × ℝ)}
     (hD : ∀ z ∈ D, ‖Complex.equivRealProdCLM.symm z‖ < 3)
@@ -144,9 +154,10 @@ variable {E G V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Top
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M]
   [T2Space M] in
-/-- The core-perturbed member `K_c + δ` and the pair-of-pants datum plus `δ` as one-forms `K₁` and
-`K₀` on `ℂ`: their components in the real coordinates of `S`, the smoothness of both, the pullback
-of `K₁` along `Φ_c`, which is `K₀`, and the ends of `K₀`, where it is `H_q(t) dt`. -/
+/-- The core-perturbed member $`K_c + \delta` and the pair-of-pants datum plus $`\delta` as
+one-forms $`K_1` and $`K_0` on $`\mathbb{C}`: their components in the real coordinates of $`S`, the
+smoothness of both, the pullback of $`K_1` along $`\Phi_c`, which is $`K_0`, and the ends of $`K_0`,
+where it is $`H_q(t) dt`. -/
 private theorem exists_exchangePerturbation_add_data (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (hδs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δs))
@@ -201,23 +212,25 @@ private theorem exists_exchangePerturbation_add_data (hH : ∀ q, Periodic (H q)
   simp only [Complex.equivRealProdCLM_symm_apply_re, Complex.equivRealProdCLM_symm_apply_im]
   ring
 
-/-- **The energy identity of the core-perturbed input-exchange family at cap classes.** Let `ω`
-be a closed nondegenerate two-form on a compact manifold `M`, and `a` a homomorphism on
-`H₂(M; ℤ)` which is the integral of `ω` on spherical classes based at the base points of the
-loops `γ₀`, `γ₁` and `γ` below. Let `K_c` be the member `c ∈ [0, 1]` of the input-exchange family
-of `C¹` period-one Hamiltonians `H_q`, and let `δ = δ_s ds + δ_t dt` be a `C¹` perturbation
-vanishing off a compact set `D`, contained in an open set `U` of the disc `|w| < 3` on which the
-signed longitudinal coordinate of every end is at most `1`. Let `u` be a smooth map of `S` whose
-energy density for `K_c + δ` and symplectic area density are integrable over `S`, and whose loops
-along the input ends `0`, `1` and along the output end recentred at `c` converge, in `C¹` through
-charts as for a Floer solution at nondegenerate orbits, to loops `γ₀`, `γ₁` and `γ`. Then for cap
-classes `κ₀`, `κ₁`, `κ` of these loops
+/-- *The energy identity of the core-perturbed input-exchange family at cap classes.* Let {lean}`ω`
+be a closed nondegenerate two-form on a compact manifold {lean}`M`, and {lean}`a` a homomorphism on
+$`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω` on spherical classes based at the base
+points of the loops {lean}`γ₀`, {lean}`γ₁` and {lean}`γ` below. Let $`K_c` be the member
+$`c \in [0, 1]` of the input-exchange family of $`C^1` period-one Hamiltonians $`H_q`, and let
+$`\delta = \delta_s ds + \delta_t dt` be a $`C^1` perturbation vanishing off a compact set
+{lean}`D`, contained in an open set {lean}`U` of the disc $`|w| < 3` on which the signed
+longitudinal coordinate of every end is at most $`1`. Let {lean}`u` be a smooth map of $`S` whose
+energy density for $`K_c + \delta` and symplectic area density are integrable over $`S`, and whose
+loops along the input ends $`0`, $`1` and along the output end recentred at {lean}`c` converge, in
+$`C^1` through charts as for a Floer solution at nondegenerate orbits, to loops {lean}`γ₀`,
+{lean}`γ₁` and {lean}`γ`. Then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these loops
 
-`∫_S E = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a(A) - ∫_S R_{K_c + δ}(u)`
+$`\int_S E = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a(A) - \int_S R_{K_c + \delta}(u)`
 
-for the class `A = (κ₀ ⊔_u κ₁) -ᵥ κ` of `u`, where `κ₀ ⊔_u κ₁` is the cap class of `γ` glued from
-`κ₀` and `κ₁` along the seamed pair of pants of `u ∘ Φ_c`, as in
-`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action`. -/
+for the class $`A = (\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa` of {lean}`u`, where
+$`\kappa_0 \sqcup_u \kappa_1` is the cap class of {lean}`γ` glued from {lean}`κ₀` and {lean}`κ₁`
+along the seamed pair of pants of $`u \circ \Phi_c`, as in
+{name}`integral_floerEnergyDensity_exchangePerturbation_eq_action_add_action_sub_action`. -/
 theorem integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_action_sub_action
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
@@ -342,12 +355,13 @@ theorem integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_actio
   exact key
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Finite energy along the core-perturbed input-exchange family.** Let `δ` be a `C¹`
-perturbation vanishing off a compact set `D`, contained in an open set `U` of the disc `|w| < 3`
-on which the signed longitudinal coordinate of every end is at most `1`, and let `0 ≤ c ≤ 1`. A
-solution `u` of `(du - X_{K_c + δ})^{0,1} = 0` on `S` for almost complex structures tamed by `ω`,
-with integrable symplectic area density and whose loops converge along the input ends and the
-output end recentred at `c`, jointly in the height and the angle, has integrable energy density.
+/-- *Finite energy along the core-perturbed input-exchange family.* Let $`\delta` be a $`C^1`
+perturbation vanishing off a compact set {lean}`D`, contained in an open set {lean}`U` of the disc
+$`|w| < 3` on which the signed longitudinal coordinate of every end is at most $`1`, and let
+$`0 \le c \le 1`. A solution {lean}`u` of $`(du - X_{K_c + \delta})^{0,1} = 0` on $`S` for almost
+complex structures tamed by {lean}`ω`, with integrable symplectic area density and whose loops
+converge along the input ends and the output end recentred at {lean}`c`, jointly in the height and
+the angle, has integrable energy density.
 -/
 theorem integrableOn_floerEnergyDensity_exchangePerturbation_add_of_isComplexLinearMap
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -414,18 +428,20 @@ theorem integrableOn_floerEnergyDensity_exchangePerturbation_add_of_isComplexLin
   exact (integrableOn_image_exchangeMap_iff hc isOpen_thricePuncturedSphereReal.measurableSet
     hcomp).2 hEv
 
-/-- **The energy cutoff of the core-perturbed input-exchange family at cap classes.** Under the
+/-- *The energy cutoff of the core-perturbed input-exchange family at cap classes.* Under the
 hypotheses of
-`integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_action_sub_action`, without
-the integrability of the energy density, let `u` solve the Floer equation
-`(du - X_{K_c + δ})^{0,1} = 0` on `S` for almost complex structures `J z` tamed by `ω`, with
-integrated curvature at least `-C`. Then the energy of `u` over every region `Ω ⊆ S` is at most
+{name}`integral_floerEnergyDensity_exchangePerturbation_add_eq_action_add_action_sub_action`,
+without the integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_{K_c + \delta})^{0,1} = 0` on $`S` for almost complex structures $`J(z)` tamed by
+{lean}`ω`, with integrated curvature at least $`-C`. Then the energy of {lean}`u` over every region
+$`\Omega \subseteq S` is at most
 
-`A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + C`.
+$`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa) + C`.
 
-By `IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`, in
-the namespace `TauCeti.SmoothTwoForm`, `C = B₀ + B₁ + B_∞ + C'` serves for one constant `C'`, every
-parameter of a compact family of perturbations, every `c ∈ [0, 1]` and every solution. -/
+By {name}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_exchangePerturbation_add_le`,
+in the namespace {name}`TauCeti.SmoothTwoForm`, $`C = B_0 + B_1 + B_{\infty} + C'` serves for one
+constant $`C'`, every parameter of a compact family of perturbations, every $`c \in [0, 1]` and
+every solution. -/
 theorem setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_action_sub_action_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
@@ -526,16 +542,16 @@ theorem setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_ac
     (Eventually.of_forall fun _ hz ↦ hΩ hz)
   linarith
 
-/-- **The capped actions of the core-perturbed input-exchange family are bounded below.** Under the
+/-- *The capped actions of the core-perturbed input-exchange family are bounded below.* Under the
 hypotheses of
-`setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_action_sub_action_add`,
+{name}`setIntegral_floerEnergyDensity_exchangePerturbation_add_le_action_add_action_sub_action_add`,
 
-`-C ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ)`.
+$`-C \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_{\infty}}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{\mathrm{v}} \kappa)`.
 
 For fixed cap classes of the asymptotic orbits this bounds below the area of the class of every
-solution between them; with `C = B₀ + B₁ + B_∞ + C'` as there, one bound serves the whole family
-of perturbations and every member of the input-exchange family: the lower support bound of the
-coefficients of the perturbed commutativity homotopy. -/
+solution between them; with $`C = B_0 + B_1 + B_{\infty} + C'` as there, one bound serves the whole
+family of perturbations and every member of the input-exchange family: the lower support bound of
+the coefficients of the perturbed commutativity homotopy. -/
 theorem neg_le_action_add_action_sub_action_of_isComplexLinearMap_exchangePerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)

@@ -11,6 +11,9 @@ import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Topology.Separation.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy bounds and asymptotic loops on spheres with moving input ends
@@ -18,72 +21,79 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 Uniform energy bounds over the family of four-punctured spheres with moving inputs are needed to
 count the curves comparing the two products in the associativity proof.
 
-Assume the input and output Hamiltonians are jointly `C¹` in time and the target point and are
+Assume the input and output Hamiltonians are jointly $`C^1` in time and the target point and are
 period one in time. The finite-truncation identity in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds.Truncation` expresses the
-energy on `Σ_R` as the area plus the boundary Hamiltonian terms minus the integrated curvature.
-Assume the input scales are nonzero and the discs of radii `‖a i‖ / 2` about the centers `c i`
-are pairwise disjoint and contained in the disc of radius `2 exp (2π)` about zero. If the
-absolute values of the period-one Hamiltonians are bounded by `B i` and `Bout`, the integrated
-curvature has absolute value at most `∑ i, B i + Bout`, uniformly in the radius and configuration.
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds.Truncation` expresses the
+energy on $`\Sigma_R` as the area plus the boundary Hamiltonian terms minus the integrated
+curvature. Assume the input scales are nonzero and the discs of radii $`\|a i\| / 2` about the
+centers $`c_i` are pairwise disjoint and contained in the disc of radius $`2 \exp (2\pi)` about
+zero. If the absolute values of the period-one Hamiltonians are bounded by $`B_i` and
+$`\mathrm{Bout}`, the integrated curvature has absolute value at most $`\sum_i B_i + \mathrm{Bout}`,
+uniformly in the radius and configuration.
 
-Over the whole sphere minus its punctures, the plane minus the centers `c i`, the identity holds at
-the asymptotic loops. If `u` is `C¹` there with integrable energy and area densities, and its loops
-along the circles of the input end `i` and of the output end converge pointwise to loops `x i` and
-`xout` as `R → ∞`, then
+Over the whole sphere minus its punctures, the plane minus the centers $`c_i`, the identity holds at
+the asymptotic loops. If $`u` is $`C^1` there with integrable energy and area densities, and its
+loops along the circles of the input end $`i` and of the output end converge pointwise to loops
+$`x_i` and $`\mathrm{xout}` as $`R \to \infty`, then
 
-`∫ E = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt) - ∫ R_K(u)`.
+$`\int E = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}(t))\,dt\right) - \int R_K(u)`.
 
 The truncations exhaust the sphere minus its punctures
-(`TauCeti.ThricePuncturedSphere.iUnion_puncturedSphereTruncation`), so the three integrals over
-`Σ_R` converge to the integrals over the whole sphere, the curvature being integrable there by its
-bound on the plane, and the Hamiltonian terms converge by dominated convergence. The resulting
-energy bound and lower bound on the topological energy of a Floer solution are again uniform in the
-configuration of the input ends.
+({name}`TauCeti.ThricePuncturedSphere.iUnion_puncturedSphereTruncation`), so the three integrals
+over $`\Sigma_R` converge to the integrals over the whole sphere, the curvature being integrable
+there by its bound on the plane, and the Hamiltonian terms converge by dominated convergence. The
+resulting energy bound and lower bound on the topological energy of a Floer solution are again
+uniform in the configuration of the input ends.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`:
-  the resulting energy bound, uniform in `R` and in the configuration.
-* `IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation_truncation`: for a
-  solution of the Floer equation with tame almost complex structures, the area plus the Hamiltonian
-  boundary terms is at least `-(∑ i, B i + Bout)`.
-* `IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`: for such a
-  solution, the energy over any part of `Σ_R` is at most the topological energy on `Σ_R` plus
-  `∑ i, B i + Bout`; this is the energy bound that compactness of the family consumes.
-* `IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`:
-  the form used by compactness, for a solution `C¹` off the centers with topological energy on
-  `Σ_R` at most `A`: over any part of `Σ_R` the density is integrable with energy at most
-  `A + (∑ i, B i + Bout)`.
-* `integrableOn_hamiltonianCurvature_puncturedSpherePerturbation`: for bounded Hamiltonians, the
-  curvature is integrable over the whole sphere minus its punctures along any map continuous there.
-* `IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`: the energy identity on
-  the whole sphere minus its punctures, with the Hamiltonian terms at the asymptotic loops.
-* `IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation`: a nonnegative
-  energy density, such as that of a Floer solution for tame structures, is integrable over the
-  sphere minus its punctures as soon as the area density is, with no assumption on the ends.
-* `IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_sub_le` and
-  `IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation`: the resulting
-  energy bound, and the lower bound on the topological energy of a Floer solution, which needs no
-  finite-energy hypothesis.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`:
+  the resulting energy bound, uniform in $`R` and in the configuration.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation_truncation)}`IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation_truncation`:
+  for a solution of the Floer equation with tame almost complex structures, the area plus the
+  Hamiltonian boundary terms is at least $`-(\sum_i B_i + \mathrm{Bout})`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`:
+  for such a solution, the energy over any part of $`\Sigma_R` is at most the topological energy on
+  $`\Sigma_R` plus $`\sum_i B_i + \mathrm{Bout}`; this is the energy bound that compactness of the
+  family consumes.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le)}`IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`:
+  the form used by compactness, for a solution $`C^1` off the centers with topological energy on
+  $`\Sigma_R` at most $`A`: over any part of $`\Sigma_R` the density is integrable with energy at
+  most $`A + (\sum_i B_i + \mathrm{Bout})`.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_puncturedSpherePerturbation)}`integrableOn_hamiltonianCurvature_puncturedSpherePerturbation`:
+  for bounded Hamiltonians, the curvature is integrable over the whole sphere minus its punctures
+  along any map continuous there.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation)}`IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`:
+  the energy identity on the whole sphere minus its punctures, with the Hamiltonian terms at the
+  asymptotic loops.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation`:
+  a nonnegative energy density, such as that of a Floer solution for tame structures, is integrable
+  over the sphere minus its punctures as soon as the area density is, with no assumption on the
+  ends.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_sub_le`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation)}`IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation`:
+  the resulting energy bound, and the lower bound on the topological energy of a Floer solution,
+  which needs no finite-energy hypothesis.
 
-In the namespace `TauCeti.SymplecticForm`, for a symplectic vector space target:
+In the namespace {name}`TauCeti.SymplecticForm`, for a symplectic vector space target:
 
-* `abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`: the energy
-  bound on `Σ_R`, uniform in `R` and in the configuration.
-* `setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`: for a solution of the Floer
-  equation with tame almost complex structures, the energy over any part of `Σ_R` is at most the
-  area plus the Hamiltonian boundary terms plus `∑ i, B i + Bout`.
+* {forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le)}`abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`:
+  the energy bound on $`\Sigma_R`, uniform in $`R` and in the configuration.
+* {forward (full := TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le)}`setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`:
+  for a solution of the Floer equation with tame almost complex structures, the energy over any part
+  of $`\Sigma_R` is at most the area plus the Hamiltonian boundary terms plus
+  $`\sum_i B_i + \mathrm{Bout}`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for operations on punctured spheres.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 8–10, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 8–10, on
   families of punctured surfaces with cylindrical ends and consistent perturbation data over them.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations on punctured surfaces.
 -/
 
@@ -97,7 +107,7 @@ namespace TauCeti.ThricePuncturedSphere
 
 variable {ι : Type*} {c a : ι → ℂ}
 
-/-- Scaling the radii `‖a i‖ / 2` by `exp (-2π)` preserves the upper bounds on the sum of two
+/-- Scaling the radii $`\|a i\| / 2` by $`\exp (-2\pi)` preserves the upper bounds on the sum of two
 radii and on the distance of each center from zero plus its radius. -/
 private theorem separation_norm_mul_exp_neg_two_pi_div_two
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -121,12 +131,14 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M}
 
-/-- **The energy bound on the truncated sphere with moving input ends, for a manifold target.**
-Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`,
-if the Hamiltonians are bounded, `|H i| ≤ B i` and `|Hout| ≤ Bout`, then the Floer energy over the
-truncation `Σ_R` differs from the symplectic area plus the Hamiltonian boundary terms by at most
-`∑ i, B i + Bout`, uniformly in `R` and in the configuration of the input ends. -/
+/-- *The energy bound on the truncated sphere with moving input ends, for a manifold target.* Under
+the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation`,
+if the Hamiltonians are bounded, $`|H i| \le B i` and {lean}`∀ t x, |Hout t x| ≤ Bout`, then the
+Floer energy over the truncation $`\Sigma_R` differs from the symplectic area plus the Hamiltonian
+boundary terms by at most {lean}`∑ i, B i + Bout`, uniformly in {lean}`R` and in the configuration
+of the input ends.
+-/
 theorem
     IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -159,13 +171,14 @@ theorem
     hsep' hout' hB hBout u _
 
 
-/-- **The topological energy of a solution on a sphere with moving input ends is bounded below,
-for a manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the truncation
-`Σ_R` for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form,
-under the hypotheses of
-`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`.
-Since its energy is nonnegative, its symplectic area over `Σ_R` plus the Hamiltonian terms of the
-boundary circles is at least `-(∑ i, B i + Bout)`, whatever the configuration of the input ends. -/
+/-- *The topological energy of a solution on a sphere with moving input ends is bounded below, for a
+manifold target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the truncation
+$`\Sigma_R` for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the
+two-form, under the hypotheses of
+{name}`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`.
+Since its energy is nonnegative, its symplectic area over $`\Sigma_R` plus the Hamiltonian terms of
+the boundary circles is at least {lean}`-(∑ i, B i + Bout)`, whatever the configuration of the input
+ends. -/
 theorem IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation_truncation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -202,14 +215,14 @@ theorem IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbati
       hHouts ha hsep hout hB hBout hVo hTV hu hR)).2
   linarith
 
-/-- **The energy of a solution over part of the truncated sphere with moving input ends is
-bounded by its topological energy, for a manifold target.** Let `u` solve the Floer equation
-`(du - X_K)^{0,1} = 0` on the truncation `Σ_R` for almost complex structures `J z` on the tangent
-spaces `T_{u(z)} M` tamed by the two-form, under the hypotheses of
-`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`.
-Then the Floer energy of `u` over every subset `S ⊆ Σ_R` is at most its symplectic area over
-`Σ_R` plus the Hamiltonian terms of the boundary circles, plus `∑ i, B i + Bout`, whatever the
-configuration of the input ends. -/
+/-- *The energy of a solution over part of the truncated sphere with moving input ends is bounded by
+its topological energy, for a manifold target.* Let {lean}`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` on the truncation $`\Sigma_R` for almost complex structures $`J(z)` on the
+tangent spaces $`T_{u(z)} M` tamed by the two-form, under the hypotheses of
+{name}`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`.
+Then the Floer energy of {lean}`u` over every subset $`S \subseteq \Sigma_R` is at most its
+symplectic area over $`\Sigma_R` plus the Hamiltonian terms of the boundary circles, plus
+{lean}`∑ i, B i + Bout`, whatever the configuration of the input ends. -/
 theorem IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -256,14 +269,14 @@ theorem IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbati
       hHouts ha hsep hout hB hBout hVo hTV hu hR)).2
   linarith
 
-/-- **A solution of bounded topological energy has bounded energy over every part of the truncated
-sphere with moving input ends, for a manifold target.** Let `u` be `C¹` off the centers of the
-input ends and solve the Floer equation on the truncation `Σ_R`, `R ≥ 1`, for almost complex
-structures tamed by the two-form, under the hypotheses of
-`IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`, with symplectic
-area over `Σ_R` plus the Hamiltonian terms of the boundary circles at most `A`. Then over every
-subset `S ⊆ Σ_R` the energy density is integrable and the energy is at most
-`A + (∑ i, B i + Bout)`. -/
+/-- *A solution of bounded topological energy has bounded energy over every part of the truncated
+sphere with moving input ends, for a manifold target.* Let {lean}`u` be $`C^1` off the centers of
+the input ends and solve the Floer equation on the truncation $`\Sigma_R`, $`R \ge 1`, for almost
+complex structures tamed by the two-form, under the hypotheses of
+{name}`IsNondegenerate.setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le`, with
+symplectic area over $`\Sigma_R` plus the Hamiltonian terms of the boundary circles at most
+{lean}`A`. Then over every subset $`S \subseteq \Sigma_R` the energy density is integrable and the
+energy is at most {lean}`A + (∑ i, B i + Bout)`. -/
 theorem
     IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
@@ -311,11 +324,12 @@ theorem
       hout hB hBout hVo hTV hu hR hJ hfloer hST).trans (add_le_add hA le_rfl)⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **The curvature is integrable over the whole sphere with moving input ends.** For bounded
-period-one `C¹` Hamiltonians `H i` and `Hout` on a manifold, nonzero scales, and discs
-`‖w - c i‖ < ‖a i‖ / 2` pairwise disjoint and in the disc `‖w‖ ≤ 2 exp (2π)`, the curvature of the
-datum `puncturedSpherePerturbation c a H Hout` is integrable over the sphere minus its punctures,
-the points of the plane other than the centers `c i`, along every map `u` continuous there. -/
+/-- *The curvature is integrable over the whole sphere with moving input ends.* For bounded
+period-one $`C^1` Hamiltonians $`H_i` and {lean}`Hout` on a manifold, nonzero scales, and discs
+$`\|w - c i\| < \|a i\| / 2` pairwise disjoint and in the disc $`\|w\| \le 2 \exp (2\pi)`, the
+curvature of the datum {lean}`puncturedSpherePerturbation c a H Hout` is integrable over the sphere
+minus its punctures, the points of the plane other than the centers $`c_i`, along every map
+{lean}`u` continuous there. -/
 theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation (ω : SmoothTwoForm I M)
     (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -347,9 +361,9 @@ theorem integrableOn_hamiltonianCurvature_puncturedSpherePerturbation (ω : Smoo
   simp [ENNReal.sum_lt_top]
 
 omit [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] in
-/-- The Hamiltonian terms of the energy identity on the truncation `Σ_R`, along the boundary
-circles of the ends, converge to the Hamiltonian terms at the asymptotic loops as `R → ∞`, by
-dominated convergence. -/
+/-- The Hamiltonian terms of the energy identity on the truncation $`\Sigma_R`, along the boundary
+circles of the ends, converge to the Hamiltonian terms at the asymptotic loops as $`R \to \infty`,
+by dominated convergence. -/
 private theorem tendsto_smoothTransition_mul_sum_sub_intervalIntegral
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i)))
     (hHouts : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -403,19 +417,20 @@ private theorem tendsto_smoothTransition_mul_sum_sub_intervalIntegral
       (smoothTransition.one_of_one_le (by linarith)).symm
   simpa only [one_mul] using hβ.mul ((tendsto_finsetSum _ fun i _ ↦ hin i).sub hinf)
 
-/-- **The energy identity on the whole sphere with moving input ends, for a manifold target.**
-Let `K` be the datum `puncturedSpherePerturbation c a H Hout` of input ends with centers `c i`,
-nonzero scales `a i` and bounded period-one `C¹` Hamiltonians `H i` on a finite-dimensional
-manifold with a nondegenerate two-form, and of the output end at `∞` with the bounded period-one
-`C¹` Hamiltonian `Hout`, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global
-coordinate `z = s + i t` of `ℂ`. Suppose the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint
-and lie in the disc `‖w‖ ≤ 2 exp (2π)`. Let `u` be `C¹` on the sphere minus its punctures, the
-points `z` of the plane other than the centers, with Floer energy density and symplectic area
-density integrable there. Suppose the loops `t ↦ u(c i + a i φ₀(R + i t))` along the circles of the
-input end `i` converge pointwise to loops `x i`, and the loops `t ↦ u(φ_∞(-R + i t))` along the
-circles of the output end converge pointwise to a loop `xout`, as `R → ∞`. Then
+/-- *The energy identity on the whole sphere with moving input ends, for a manifold target.* Let
+$`K` be the datum {lean}`puncturedSpherePerturbation c a H Hout` of input ends with centers $`c_i`,
+nonzero scales $`a_i` and bounded period-one $`C^1` Hamiltonians $`H_i` on a finite-dimensional
+manifold with a nondegenerate two-form, and of the output end at $`\infty` with the bounded
+period-one $`C^1` Hamiltonian {lean}`Hout`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`. Suppose the discs
+$`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`.
+Let {lean}`u` be $`C^1` on the sphere minus its punctures, the points $`z` of the plane other than
+the centers, with Floer energy density and symplectic area density integrable there. Suppose the
+loops $`t \mapsto u(c i + a i \varphi_0(R + i t))` along the circles of the input end $`i` converge
+pointwise to loops $`x_i`, and the loops $`t \mapsto u(\varphi_{\infty}(-R + i t))` along the
+circles of the output end converge pointwise to a loop {lean}`xout`, as $`R \to \infty`. Then
 
-`∫ E = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt) - ∫ R_K(u)`,
+$`\int E = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \mathrm{Hout}(t, \mathrm{xout}(t))\,dt\right) - \int R_K(u)`,
 
 the integrals over the sphere minus its punctures, the curvature term being integrable. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation
@@ -476,11 +491,11 @@ theorem IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation
   exact hω.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation hH hHs hHout hHouts ha
     hsep hout (isOpen_forall_ne Complex.equivRealProdCLM.symm.continuous) (hTsub R) hu hR
 
-/-- **The energy bound on the whole sphere with moving input ends, for a manifold target.** Under
-the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`, the Floer
-energy differs from the symplectic area plus the Hamiltonian terms at the asymptotic loops by at
-most `∑ i, B i + Bout`, uniformly in the configuration of the input ends. -/
+/-- *The energy bound on the whole sphere with moving input ends, for a manifold target.* Under the
+hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`, the
+Floer energy differs from the symplectic area plus the Hamiltonian terms at the asymptotic loops by
+at most {lean}`∑ i, B i + Bout`, uniformly in the configuration of the input ends. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -520,17 +535,17 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbat
   exact ω.abs_setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_le hH hHs hHout hHouts ha
     hsep' hout' hB hBout u _
 
-/-- **A nonnegative energy density on a sphere with moving input ends is integrable, for a
-manifold target.** Let the input ends have nonzero scales `a i`, with the discs
-`‖w - c i‖ < ‖a i‖ / 2` pairwise disjoint and in the disc `‖w‖ ≤ 2 exp (2π)`, and let the
-period-one `C¹` Hamiltonians be bounded, `|H i| ≤ B i` and `|Hout| ≤ Bout`. Let `u` be `C¹` on the
-sphere minus its punctures, the points of the plane other than the centers `c i`, with integrable
-area density and nonnegative Floer energy density there, as for a solution of the Floer equation
-with tame almost complex structures. Then the energy density is integrable there: by the energy
-bound on the truncations `Σ_R`
-(`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`),
-its integrals over them are at most `∫ |u^*ω| + 2 (∑ i, B i + Bout)`. No convergence of the loops
-along the ends is assumed. -/
+/-- *A nonnegative energy density on a sphere with moving input ends is integrable, for a manifold
+target.* Let the input ends have nonzero scales $`a_i`, with the discs $`\|w - c i\| < \|a i\| / 2`
+pairwise disjoint and in the disc $`\|w\| \le 2 \exp (2\pi)`, and let the period-one $`C^1`
+Hamiltonians be bounded, $`|H i| \le B i` and {lean}`∀ t x, |Hout t x| ≤ Bout`. Let {lean}`u` be
+$`C^1` on the sphere minus its punctures, the points of the plane other than the centers $`c_i`,
+with integrable area density and nonnegative Floer energy density there, as for a solution of the
+Floer equation with tame almost complex structures. Then the energy density is integrable there: by
+the energy bound on the truncations $`\Sigma_R`
+({name}`IsNondegenerate.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`),
+its integrals over them are at most $`\int |u^*\omega| + 2 (\sum_i B_i + \mathrm{Bout})`. No
+convergence of the loops along the ends is assumed. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -596,15 +611,15 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbat
     filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop R] with n hn
     exact preimage_mono (puncturedSphereTruncation_mono (by linarith)) hR
 
-/-- **The topological energy of a solution on the whole sphere with moving input ends is bounded
-below, for a manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the
-sphere minus its punctures for almost complex structures `J z` on the tangent spaces `T_{u(z)} M`
+/-- *The topological energy of a solution on the whole sphere with moving input ends is bounded
+below, for a manifold target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the
+sphere minus its punctures for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M`
 tamed by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation` other than
-the integrability of the energy density, which follows
-(`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation`). Since its energy
-is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic loops is at least
-`-(∑ i, B i + Bout)`, whatever the configuration of the input ends. -/
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation` other
+than the integrability of the energy density, which follows
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_puncturedSpherePerturbation`). Since its
+energy is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic loops is at
+least {lean}`-(∑ i, B i + Bout)`, whatever the configuration of the input ends. -/
 theorem IsNondegenerate.neg_sum_add_le_integral_add_of_puncturedSpherePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -657,14 +672,16 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ}
 
-/-- **The energy bound on the truncated sphere with moving input ends, for a symplectic vector
-space target.** Let the input ends have centers `c i`, nonzero scales `a i` and period-one `C¹`
-Hamiltonians `H i` with `|H i| ≤ B i`, such that the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise
-disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, and let the output end have a period-one `C¹`
-Hamiltonian `Hout` with `|Hout| ≤ Bout`. For a map `u` which is `C¹` on an open set containing the
-truncation `Σ_R`, `R ≥ 1`, the Floer energy over `Σ_R` differs from the symplectic area
-`∫ ω(∂ₛu, ∂ₜu)` plus `β(R - 1)` times the Hamiltonian terms of the boundary circles by at most
-`∑ i, B i + Bout`, uniformly in `R` and in the configuration of the input ends. -/
+/-- *The energy bound on the truncated sphere with moving input ends, for a symplectic vector space
+target.* Let the input ends have centers $`c_i`, nonzero scales $`a_i` and period-one $`C^1`
+Hamiltonians $`H_i` with $`|H i| \le B i`, such that the discs $`\|w - c i\| < \|a i\| / 2` are
+pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, and let the output end have a
+period-one $`C^1` Hamiltonian {lean}`Hout` with {lean}`∀ t x, |Hout t x| ≤ Bout`. For a map
+{lean}`u` which is $`C^1` on an open set containing the truncation $`\Sigma_R`, $`R \ge 1`, the
+Floer energy over $`\Sigma_R` differs from the symplectic area
+$`\int \omega(\partial_s u, \partial_t u)` plus $`\beta(R - 1)` times the Hamiltonian terms of the
+boundary circles by at most {lean}`∑ i, B i + Bout`, uniformly in {lean}`R` and in the configuration
+of the input ends. -/
 theorem abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -693,13 +710,14 @@ theorem abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_s
   simp only [floerEnergyDensity_constSmooth, eval₂_constSmooth_mfderiv_stdComplexLine] at h
   exact h
 
-/-- **The energy of a solution on part of the truncated sphere with moving input ends.** Under the
+/-- *The energy of a solution on part of the truncated sphere with moving input ends.* Under the
 hypotheses of
-`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`, let
-`u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the truncation `Σ_R` for almost complex
-structures `J z` tamed by `ω`. Then the Floer energy of `u` over any measurable `Ω ⊆ Σ_R` is at
-most its topological energy on `Σ_R`, the symplectic area plus `β(R - 1)` times the Hamiltonian
-terms of the boundary circles, plus `∑ i, B i + Bout`. -/
+{name}`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_le`,
+let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the truncation $`\Sigma_R` for
+almost complex structures $`J(z)` tamed by {lean}`ω`. Then the Floer energy of {lean}`u` over any
+measurable $`\Omega \subseteq \Sigma_R` is at most its topological energy on $`\Sigma_R`, the
+symplectic area plus $`\beta(R - 1)` times the Hamiltonian terms of the boundary circles, plus
+{lean}`∑ i, B i + Bout`. -/
 theorem setIntegral_floerEnergyDensity_puncturedSpherePerturbation_le (ω : SymplecticForm V)
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)

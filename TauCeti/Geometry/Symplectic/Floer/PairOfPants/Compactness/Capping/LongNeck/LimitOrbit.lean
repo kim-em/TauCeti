@@ -11,91 +11,96 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair of pants at the long-neck end of the capping families: energy and end orbits
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. As `L → ∞` the capped cylinder breaks into the pair of
-pants and the inserted plane. In a closed manifold `M`, when the structures agree on the truncations
-with one structure `J` on `S` that is cylindrical on the three ends, two compactness statements for
-the pair-of-pants piece are known:
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L =` {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` $`\infty` $`H_q`, $`H`, $`q` and $`L` on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. As $`L \to \infty` the capped
+cylinder breaks into the pair of pants and the inserted plane. In a closed manifold $`M`, when the
+structures agree on the truncations with one structure $`J` on $`S` that is cylindrical on the three
+ends, two compactness statements for the pair-of-pants piece are known:
 
-* a subsequence converges in `C⁰` on `S` off a *finite* set `Z` of bubbling points, with
-  `#Z * δ ≤ E₀` for a threshold `δ > 0` depending only on the data (the theorem
-  `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping_pairOfPants` in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Finite`);
-* for smooth solutions, a subsequence converges in `C¹` off a set of bubbling points that is only
-  known to meet each compact subset of `S` in finitely many points, to a Floer pair of pants whose
-  energy is at most the energy bound `E₀` of the solutions
-  (`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Global`).
+* a subsequence converges in $`C^0` on $`S` off a _finite_ set $`Z` of bubbling points, with
+  $`\#Z \cdot \delta \le E_0` for a threshold $`\delta > 0` depending only on the data (the theorem
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping_pairOfPants)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping_pairOfPants`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Finite`);
+* for smooth solutions, a subsequence converges in $`C^1` off a set of bubbling points that is only
+  known to meet each compact subset of $`S` in finitely many points, to a Floer pair of pants whose
+  energy is at most the energy bound $`E_0` of the solutions
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Global`).
 
 This file puts the two together along one subsequence, and deduces that the limit breaks off a
-periodic orbit of `H_r` at each of the three ends `r` of `S`, the end `q` at which the neck was
+periodic orbit of $`H_r` at each of the three ends $`r` of $`S`, the end $`q` at which the neck was
 inserted included.
 
-* **One subsequence.** Apply the finite theorem, then the `C¹` theorem to the subsequence it gives.
-  The second set `Z'` of bubbling points lies in the finite set `Z` of the first: near a point of
-  `S \ Z` the energy densities of the pair-of-pants data are eventually bounded, while at a point of
-  `Z'` energy of the pair-of-pants data concentrates on the interiors of the truncations
-  `S_{(Lₖ - 2)/2}`, which eventually contain every small disc about the point; energy that
+* *One subsequence.* Apply the finite theorem, then the $`C^1` theorem to the subsequence it gives.
+  The second set $`Z'` of bubbling points lies in the finite set $`Z` of the first: near a point of
+  $`S \setminus Z` the energy densities of the pair-of-pants data are eventually bounded, while at a
+  point of $`Z'` energy of the pair-of-pants data concentrates on the interiors of the truncations
+  $`S_{(L_k - 2)/2}`, which eventually contain every small disc about the point; energy that
   concentrates at a point of measure zero forces the densities to blow up there
-  (`TauCeti.not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn`). So the limit is a `C¹`
-  Floer pair of pants off the finite set `Z`, of energy on `S \ Z` at most `E₀`. This is
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`.
-* **The orbits at the ends.** The pair-of-pants datum is `H_r(t) dt` beyond the height `2` on each
-  end `r` (`TauCeti.Floer.pairOfPantsPerturbation_eq_smul_endAngularForm`), where `J` is the end
-  structure `J_r(t)`. A `C¹` finite-energy Floer solution of such data off finitely many points
-  breaks off a periodic orbit at each end (the theorem
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset` in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`): there are an orbit `y_r` of `H_r`
-  and heights `s_n → ∞` such that the end loops `t ↦ v(φ_r(±s_n, t))` converge to `y_r`; for the
-  pair-of-pants data this is
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`, in
-  the same file. For the limit at the
-  long-neck end this is
-  `exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants`.
-* **Convergence along the whole ends.** For `C⁴` Hamiltonians, structures `J` that are `C³` in the
-  charts of `M` and nondegenerate orbits, the `C¹` limit is `C³` off `Z` by elliptic regularity, and
-  the end loops converge, as `s → ∞`, to a single orbit along each whole end (the theorem
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset` in the same
-  namespace, in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed`, and for the
-  pair-of-pants data
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation`).
+  ({name}`TauCeti.not_forall_eventually_le_setIntegral_ball_of_eventually_eqOn`). So the limit is a
+  $`C^1` Floer pair of pants off the finite set $`Z`, of energy on $`S \setminus Z` at most $`E_0`.
+  This is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`.
+* *The orbits at the ends.* The pair-of-pants datum is $`H_r(t) dt` beyond the height $`2` on each
+  end $`r` ({name}`TauCeti.Floer.pairOfPantsPerturbation_eq_smul_endAngularForm`), where $`J` is the
+  end structure $`J_r(t)`. A $`C^1` finite-energy Floer solution of such data off finitely many
+  points breaks off a periodic orbit at each end (the theorem
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`): there are an orbit $`y_r`
+  of $`H_r` and heights $`s_n \to \infty` such that the end loops
+  $`t \mapsto v(\varphi_r(\pm s_n, t))` converge to $`y_r`; for the pair-of-pants data this is
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`,
+  in the same file. For the limit at the long-neck end this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants)}`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants`.
+* *Convergence along the whole ends.* For $`C^4` Hamiltonians, structures $`J` that are $`C^3` in
+  the charts of $`M` and nondegenerate orbits, the $`C^1` limit is $`C^3` off $`Z` by elliptic
+  regularity, and the end loops converge, as $`s \to \infty`, to a single orbit along each whole end
+  (the theorem
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`
+  in the same namespace, in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed`, and
+  for the pair-of-pants data
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation`).
   For the limit at the long-neck end this is
-  `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`.
 
 These are the asymptotic orbits of the pair-of-pants level of the limit configuration. Nothing here
 links them to the orbits at which the Floer cylinders that break off along the neck begin; those
-cylinders, the orbit at the end of the inserted plane and the bubbles at the points of `Z` are not
+cylinders, the orbit at the end of the inserted plane and the bubbles at the points of $`Z` are not
 treated here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for the limit on the pair of pants at the
-long-neck end of a capping family:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for the limit on the pair of pants
+at the long-neck end of a capping family:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`: `C¹`
-  convergence off finitely many bubbling points to a Floer pair of pants of finite energy.
-* `exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants`: the
-  limit breaks off an orbit at each end.
-* `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`: for
-  nondegenerate orbits, the limit converges to a single orbit along each whole end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`:
+  $`C^1` convergence off finitely many bubbling points to a Floer pair of pants of finite energy.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants)}`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants`:
+  the limit breaks off an orbit at each end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_capping_pairOfPants`:
+  for nondegenerate orbits, the limit converges to a single orbit along each whole end.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -109,10 +114,11 @@ namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
 open Floer
 
-/-- **No energy concentrates on the truncations where the densities are bounded.** Let `Lₖ → ∞`,
-and let the functions `gₖ` be eventually bounded above on a neighbourhood of a point `z` of
-`S = ℂ ∖ {0, 1}`. Then for no `δ > 0` does every disc about `z` eventually carry an integral of
-`gₖ` at least `δ` over its part in the interior of the truncation `S_{(Lₖ - 2)/2}`. -/
+/-- *No energy concentrates on the truncations where the densities are bounded.* Let
+$`L_k \to \infty`, and let the functions $`g_k` be eventually bounded above on a neighbourhood of a
+point {lean}`z` of $`S = \mathbb{C} \setminus \{0, 1\}`. Then for no $`\delta > 0` does every disc
+about {lean}`z` eventually carry an integral of $`g_k` at least {lean}`δ` over its part in the
+interior of the truncation $`S_{(L_k - 2)/2}`. -/
 private theorem not_forall_eventually_le_setIntegral_ball_inter_truncation {L : ℕ → ℝ}
     (hL : Tendsto L atTop atTop) {g : ℕ → ℝ × ℝ → ℝ} {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) {N : Set (ℝ × ℝ)} (hN : N ∈ 𝓝 z) {A : ℝ}
@@ -145,33 +151,38 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {q : Puncture} {Hb : Puncture → ℝ → M → ℝ}
   {e : M → F}
 
-/-- **At the long-neck end of a capping family, the limit on the whole pair of pants is a `C¹`
-Floer pair of pants of finite energy off finitely many bubbling points.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `Hb` be period-one `C³` Hamiltonians, and let
-`K_L` be the capping datum obtained by plumbing the negative plane with Hamiltonian `Hb q` into the
-input end `q ∈ {0, 1}` of the pair of pants with Hamiltonians `Hb`, along a neck of length `L`. Let
-`J` be structures on the tangent spaces of `M` over the pair of pants `S`, `C²` read in the chart at
-every point of `M` and tamed by `ω`, which beyond the height `2` of each end `r`, read in its
-positive end chart `φ'_r`, are the end structures `J_r(±t)`: smooth almost complex structures on `M`
-tamed by `ω`, of period one in `t` and jointly `C²` on `ℝ × M`. Let `e : M → F` be an injective `C¹`
-map into a normed space, such as the Whitney embedding, and over each compact subset of `S` let `J`
-be uniformly tame with respect to `e` and the pushforwards through `e` of the Hamiltonian vector
-fields of the two components of the pair-of-pants datum of `Hb` be bounded. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be smooth maps on the capped cylinder `ℂ ∖ {c_q'}` of
-the other input `q'` solving the Floer equation of `K_{Lₖ}` there for structures `Jₖ`, with
-`Lₖ > 4`, `Lₖ → ∞` and Floer energy at most `E₀`, and with `Jₖ = J` on the truncation
-`S_{(Lₖ - 2)/2}`. Then there are a subsequence `φ`, a finite set `Z ⊆ S` with `#Z * δ ≤ E₀` and a
-map `v` such that along `φ`
+/-- *At the long-neck end of a capping family, the limit on the whole pair of pants is a $`C^1`
+Floer pair of pants of finite energy off finitely many bubbling points.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Hb` be period-one $`C^3`
+Hamiltonians, and let $`K_L` be the capping datum obtained by plumbing the negative plane with
+Hamiltonian {lean}`Hb q` into the input end $`q \in \{0, 1\}` of the pair of pants with Hamiltonians
+{lean}`Hb`, along a neck of length $`L`. Let {lean}`J` be structures on the tangent spaces of
+{lean}`M` over the pair of pants $`S`, $`C^2` read in the chart at every point of {lean}`M` and
+tamed by {lean}`ω`, which beyond the height $`2` of each end $`r`, read in its positive end chart
+$`\varphi'_r`, are the end structures $`J_r(\pm t)`: smooth almost complex structures on {lean}`M`
+tamed by {lean}`ω`, of period one in $`t` and jointly $`C^2` on $`\mathbb{R} \times M`. Let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding, and
+over each compact subset of $`S` let {lean}`J` be uniformly tame with respect to {lean}`e` and the
+pushforwards through {lean}`e` of the Hamiltonian vector fields of the two components of the
+pair-of-pants datum of {lean}`Hb` be bounded. There is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be smooth maps on the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}` of the
+other input $`q'` solving the Floer equation of $`K_{L_k}` there for structures $`J_k`, with
+$`L_k > 4`, $`L_k \to \infty` and Floer energy at most $`E_0`, and with $`J_k = J` on the truncation
+$`S_{(L_k - 2)/2}`. Then there are a subsequence $`\varphi`, a finite set $`Z \subseteq S` with
+$`\#Z \cdot \delta \le E_0` and a map $`v` such that along $`\varphi`
 
-* every disc about a point of `Z` eventually carries Floer energy of the solutions at least `δ`;
-* the energy densities of the pair-of-pants datum of `Hb` along the solutions are eventually bounded
-  near every point of `S \ Z`;
-* `v` is `C¹` on `S \ Z`, and the solutions converge to `v` there, locally uniformly after applying
-  `e`, pointwise in `M`, and in `C¹`: in the chart at every `α ∈ M`, the derivatives of the
-  coordinate expressions converge locally uniformly where `v` lies in the source of the chart;
-* `v` solves on `S \ Z` the Floer equation of the pair-of-pants datum of `Hb` for `J`;
-* the energy density of `v` for these data is integrable on `S \ Z`, with energy there at most
-  `E₀`. -/
+* every disc about a point of $`Z` eventually carries Floer energy of the solutions at least
+  $`\delta`;
+* the energy densities of the pair-of-pants datum of {lean}`Hb` along the solutions are eventually
+  bounded near every point of $`S \setminus Z`;
+* $`v` is $`C^1` on $`S \setminus Z`, and the solutions converge to $`v` there, locally uniformly
+  after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1`: in the chart at every
+  $`\alpha \in M`, the derivatives of the coordinate expressions converge locally uniformly where
+  $`v` lies in the source of the chart;
+* $`v` solves on $`S \setminus Z` the Floer equation of the pair-of-pants datum of {lean}`Hb` for
+  {lean}`J`;
+* the energy density of $`v` for these data is integrable on $`S \setminus Z`, with energy there at
+  most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -288,15 +299,16 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pa
     (setIntegral_mono_set hvint (ae_restrict_of_forall_mem hS'm hv0)
       hsub.eventuallySubset).trans hvE⟩
 
-/-- **At the long-neck end of a capping family, the limit on the whole pair of pants breaks off a
-periodic orbit at each end.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`, and for `e`
-with injective differential into a finite-dimensional normed space, there is a threshold `δ > 0`
-such that every sequence of solutions as there has a subsequence with all the conclusions of that
-theorem, whose limit `v` on `S \ Z` also breaks off a `1`-periodic orbit of `Hb r` at each of the
-three ends `r` of `S`: there are heights `s_n → ∞` such that the loops `t ↦ v(φ_r(±s_n, t))`
-converge to the orbit, pointwise in `M` and uniformly after applying `e`. At the end `q` this is an
-orbit of the Hamiltonian `Hb q` of the neck along which the inserted plane breaks off. -/
+/-- *At the long-neck end of a capping family, the limit on the whole pair of pants breaks off a
+periodic orbit at each end.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`, and for
+{lean}`e` with injective differential into a finite-dimensional normed space, there is a threshold
+$`\delta > 0` such that every sequence of solutions as there has a subsequence with all the
+conclusions of that theorem, whose limit $`v` on $`S \setminus Z` also breaks off a $`1`-periodic
+orbit of {lean}`Hb` $`r` at each of the three ends $`r` of $`S`: there are heights $`s_n \to \infty`
+such that the loops $`t \mapsto v(\varphi_r(\pm s_n, t))` converge to the orbit, pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. At the end {lean}`q` this is an orbit of the
+Hamiltonian {lean}`Hb q` of the neck along which the inserted plane breaks off. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_capping_pairOfPants
     [FiniteDimensional ℝ F]
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -393,16 +405,17 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_cappi
           (Jq := fun t ↦ (Jq r t).almostComplexStructureAt) (hJend r) hs t) x) he
         he_inj hde hJc hvC1 hvfl hvint⟩
 
-/-- **At the long-neck end of a capping family, the limit on the whole pair of pants converges to an
-orbit along each whole end.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`, with
-structures `J` that are `C³` read in the chart at every point of `M` over `S`, Hamiltonians `Hb r`
-of class `C⁴`, every `1`-periodic orbit of every `Hb r` nondegenerate, and `e` with injective
-differential into a finite-dimensional normed space, there is a threshold `δ > 0` such that every
-sequence of solutions as there has a subsequence with all the conclusions of that theorem, whose
-limit `v` on `S \ Z` also converges along each whole end to a single orbit: for every end `r` there
-is a `1`-periodic orbit `y` of the Hamiltonian vector field of `Hb r` such that the loops
-`t ↦ v(φ_r(±s, t))` converge to `y` as `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+/-- *At the long-neck end of a capping family, the limit on the whole pair of pants converges to an
+orbit along each whole end.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_capping_pairOfPants`, with
+structures {lean}`J` that are $`C^3` read in the chart at every point of {lean}`M` over $`S`,
+Hamiltonians {lean}`Hb` $`r` of class $`C^4`, every $`1`-periodic orbit of every {lean}`Hb` $`r`
+nondegenerate, and {lean}`e` with injective differential into a finite-dimensional normed space,
+there is a threshold $`\delta > 0` such that every sequence of solutions as there has a subsequence
+with all the conclusions of that theorem, whose limit $`v` on $`S \setminus Z` also converges along
+each whole end to a single orbit: for every end $`r` there is a $`1`-periodic orbit $`y` of the
+Hamiltonian vector field of {lean}`Hb` $`r` such that the loops $`t \mapsto v(\varphi_r(\pm s, t))`
+converge to $`y` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`.
 
 So the pair-of-pants level of the limit configuration at the long-neck end has well-defined
 asymptotic orbits at its three ends, independent of any sequence of heights. -/

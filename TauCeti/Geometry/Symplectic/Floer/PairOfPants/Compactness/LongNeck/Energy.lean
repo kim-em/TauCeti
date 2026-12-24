@@ -10,65 +10,74 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Geometry.Symplectic.Floer.Compactness.EnergyDensity
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the limits at the long-neck end of the capped comparison family
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`, with the data `K_R = TauCeti.Floer.cappedComparisonPerturbation H R`
-and the structures `J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`.
-As `R → ∞` the necks of length `R - 1` along the three ends stretch, and the sphere breaks into the
-pair of pants and three PSS planes. In a closed manifold `M`, solutions of bounded symplectic area
-converge in `C¹` off finitely many bubbling points, on a window `Ω` of the truncation `S_T` of the
-pair of pants to a Floer solution `v` of the pair-of-pants data, and, read through the translations
-`χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` by the neck lengths, on a
-window `Ω'_q` of the cap of each PSS plane to a Floer solution `v'_q` of the data with no neck
-(`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck`,
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Regularity`).
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`, with the data
+$`K_R` given by {name}`TauCeti.Floer.cappedComparisonPerturbation` at $`H` and $`R`, and the
+structures $`J_R` given by {name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex`
+at $`h_0`, $`J`, $`hJ` and $`R`. As $`R \to \infty`
+the necks of length $`R - 1` along the three ends stretch, and the sphere breaks into the pair of
+pants and three PSS planes. In a closed manifold $`M`, solutions of bounded symplectic area converge
+in $`C^1` off finitely many bubbling points, on a window $`\Omega` of the truncation $`S_T` of the
+pair of pants to a Floer solution $`v` of the pair-of-pants data, and, read through the translations
+$`\chi_{q,k}` by the neck lengths, given by {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift`
+at $`q` and $`R_k - 1`, on a
+window $`\Omega'_q` of the cap of each PSS plane to a Floer solution $`v'_q` of the data with no
+neck
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Regularity`).
 
 This file proves that no energy is created at the long-neck end: along a further subsequence, the
 four limits have finite energy, every bubbling point of each piece carries a mass at least the
-bubbling threshold `δ`, and the energies of the four limits off their bubbling points and all the
-masses together are at most `A + 2 (B₀ + B₁ + B_∞)`, the bound that the energy identity of the
-family gives every solution of symplectic area at most `A`
-(`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). Finite energy is the hypothesis under
-which the punctures of the limits and their breaking along the necks are analysed, and the joint
-bound is the energy bookkeeping of the broken configuration.
+bubbling threshold $`\delta`, and the energies of the four limits off their bubbling points and all
+the masses together are at most $`A + 2 (B_0 + B_1 + B_{\infty})`, the bound that the energy
+identity of the family gives every solution of symplectic area at most $`A`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck)}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Finite energy is the hypothesis
+under which the punctures of the limits and their breaking along the necks are analysed, and the
+joint bound is the energy bookkeeping of the broken configuration.
 
 The joint bound needs the four windows to be disjoint in the domain of each solution. For
-`T < Rₖ + 1` they are, up to the poles fixed by the translations: a point `w ≠ c_q` of `Ω'_q` has
-signed longitudinal coordinate at least `2` on the end `q`, so `χ_{q,k}(w)` has signed longitudinal
-coordinate at least `Rₖ + 1 > T` on it
-(`TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_endShift`), hence lies outside
-`S_T`, and has nonpositive signed longitudinal coordinate on every other end
-(`TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_nonpos`). The energy of
-`uₖ ∘ χ_{q,k}` over `Ω'_q` is the energy of `uₖ` over `χ_{q,k}(Ω'_q)`
-(`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endShift`, and for integrability
-`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_image_endShift_iff`), and the energy
+$`T < R_k + 1` they are, up to the poles fixed by the translations: a point $`w \ne c_q` of
+$`\Omega'_q` has signed longitudinal coordinate at least $`2` on the end $`q`, so $`\chi_{q,k}(w)`
+has signed longitudinal coordinate at least $`R_k + 1 > T` on it
+({name}`TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_endShift`), hence lies
+outside $`S_T`, and has nonpositive signed longitudinal coordinate on every other end
+({name}`TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_nonpos`). The energy of
+$`u_k \circ \chi_{q,k}` over $`\Omega'_q` is the energy of $`u_k` over $`\chi_{q,k}(\Omega'_q)`
+({name}`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endShift`, and for integrability
+{name}`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_image_endShift_iff`), and the energy
 accounting for finitely many sequences of densities with a joint bound
-(`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`)
-applies, in its `_of_concentration` form giving masses at least `δ` at the bubbling points.
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`)
+applies, in its form
+{name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le_of_concentration`
+giving masses at least $`\delta` at the bubbling points.
 
 ## Main results
 
-* `exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: the limits at the long-neck end have finite
-  energy, with masses at the bubbling points, and no energy is created by the four pieces
-  together.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck)}`exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the limits at the long-neck end
+  have finite energy, with masses at the bubbling points, and no energy is created by the four
+  pieces together.
 
 Every bubbling point of each piece carries a bubble of area at most its mass, by
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Bubble`. The cylindrical ends of
-the PSS planes below their caps, the Floer cylinders that break off along the three necks and the
-pole `∞` are not treated here.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Bubble`. The
+cylindrical ends of the PSS planes below their caps, the Floer cylinders that break off along the
+three necks and the pole $`\infty` are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points and Theorem 4.6.1, the convergence of the energy densities)
   and Section 12.1 (the PSS isomorphism).
 -/
@@ -93,17 +102,19 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The pieces of a solution at the long-neck end carry at most its energy.** For `R ≥ 2` and
-`T < R + 1`, let `u` be a solution of the Floer equation of the capped comparison family at `R`,
-`C¹` with integrable symplectic area density, of symplectic area `∫ u^* ω ≤ A`. Let
-`Ω ⊆ S_T` be measurable, and for each end `q` let `Ω'_q` be measurable, made of points that are the
-center `c_q` of the end `q`, its pole for an input end, or have signed longitudinal coordinate at
-least `2` on it. Then the energy of `u` over `Ω` for the pair-of-pants perturbation and the
-energies over `Ω'_q` of the maps `u ∘ χ_q` translated by
-`χ_q = TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)`, for the datum
-`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, are together at most
-`A + 2 (B₀ + B₁ + B_∞)`. Off the poles, the windows `Ω` and `χ_q(Ω'_q)` are disjoint: `χ_q(Ω'_q)`
-lies on the part `±s ≥ R + 1` of the end `q`. -/
+/-- *The pieces of a solution at the long-neck end carry at most its energy.* For $`R \ge 2` and
+$`T < R + 1`, let {lean}`u` be a solution of the Floer equation of the capped comparison family at
+{lean}`R`, $`C^1` with integrable symplectic area density, of symplectic area
+$`\int u^* \omega \le A`. Let $`\Omega \subseteq S_T` be measurable, and for each end $`q` let
+$`\Omega'_q` be measurable, made of points that are the center $`c_q` of the end $`q`, its pole for
+an input end, or have signed longitudinal coordinate at least $`2` on it. Then the energy of
+{lean}`u` over {lean}`Ω` for the pair-of-pants perturbation and the energies over $`\Omega'_q` of
+the maps $`u \circ \chi_q` translated by
+$`\chi_q`, given by {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` at $`q` and
+$`R - 1`, for the datum
+{lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, are together at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`. Off the poles, the windows {lean}`Ω` and $`\chi_q(\Omega'_q)` are
+disjoint: $`\chi_q(\Omega'_q)` lies on the part $`\pm s \ge R + 1` of the end $`q`. -/
 theorem setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (hH : ∀ q, Periodic (H q) 1)
@@ -185,37 +196,41 @@ theorem setIntegral_floerEnergyDensity_add_sum_setIntegral_comp_endShift_le
     (fun z ↦ h₀.tames_almostComplexStructureAt_cappedComparisonAlmostComplex J hJ _ _ _)
     hfl hA harea _)
 
-/-- **No energy is created at the long-neck end of the capped comparison family.** Under the
+/-- *No energy is created at the long-neck end of the capped comparison family.* Under the
 hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck`,
-with a compact window `D₀` of the truncation `S_T` of the pair of pants and compact windows `D_q`
-of the plane for the three PSS planes, there is a threshold `δ > 0` with the following property.
-Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving
-the Floer equation of the comparison family at parameters `Rₖ ≥ 2` with `T < Rₖ + 1`, with
-integrable symplectic area density and area `∫ uₖ^* ω ≤ A`. Let `Ω ⊆ D₀`
-be open, and for each end `q` let `Ω'_q ⊆ D_q` be open, made of points that are the center `c_q`
-of the end `q`, its pole for an input end, or have signed longitudinal coordinate at least `2` on
-it. Then along a single subsequence `φ`:
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck`,
+with a compact window {lean}`D₀` of the truncation $`S_T` of the pair of pants and compact windows
+$`D_q` of the plane for the three PSS planes, there is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family at parameters $`R_k \ge 2` with $`T < R_k + 1`, with
+integrable symplectic area density and area $`\int u_k^* \omega \le A`. Let $`\Omega \subseteq D_0`
+be open, and for each end $`q` let $`\Omega'_q \subseteq D_q` be open, made of points that are the
+center $`c_q` of the end $`q`, its pole for an input end, or have signed longitudinal coordinate at
+least $`2` on it. Then along a single subsequence $`\varphi`:
 
-* the maps `u_{φ n}` converge in `C¹` on `Ω` off a finite set `Z` to a map `v`, which solves there
-  the Floer equation of the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation H`
-  for the capped structure with neck length `T`; every disc about a point of `Z` eventually carries
-  energy at least `δ`, the energy density of `v` is integrable on `Ω \ Z`, and every `z ∈ Z`
-  carries a mass `m z ≥ δ`: for small `ε > 0` the energy of `u_{φ n}` over `B_ε(z)` converges to
-  `m z` plus the energy of `v` over the punctured disc;
-* for each end `q`, the translated maps `u_{φ n} ∘ χ_{q, φ n}`, for the translations
-  `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)`, converge in `C¹` on
-  `Ω'_q` off a finite set `Z'_q` to a map `v'_q`, which solves there the Floer equation of the
-  datum `TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, for the capped structure with no
-  neck; with concentration of energy `δ` at the points of `Z'_q`, energy density of `v'_q`
-  integrable on `Ω'_q \ Z'_q`, and masses `m'_q z ≥ δ` at the points of `Z'_q` in the same sense;
-* the energies of `v` off `Z` and of the `v'_q` off `Z'_q`, together with all the masses, are at
-  most `A + 2 (B₀ + B₁ + B_∞)`.
+* the maps $`u_{\varphi n}` converge in $`C^1` on $`\Omega` off a finite set $`Z` to a map $`v`,
+  which solves there the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation H` for the capped structure with neck length
+  {lean}`T`; every disc about a point of $`Z` eventually carries energy at least $`\delta`, the
+  energy density of $`v` is integrable on $`\Omega \setminus Z`, and every $`z \in Z` carries a mass
+  $`m z \ge \delta`: for small $`\varepsilon > 0` the energy of $`u_{\varphi n}` over
+  $`B_{\varepsilon}(z)` converges to $`m z` plus the energy of $`v` over the punctured disc;
+* for each end $`q`, the translated maps $`u_{\varphi n} \circ \chi_{q, \varphi n}`, for the
+  translations $`\chi_{q,k}` given by {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` at
+  $`q` and $`R_k - 1`, converge in
+  $`C^1` on $`\Omega'_q` off a finite set $`Z'_q` to a map $`v'_q`, which solves there the Floer
+  equation of the datum {lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, for the capped
+  structure with no neck; with concentration of energy $`\delta` at the points of $`Z'_q`, energy
+  density of $`v'_q` integrable on $`\Omega'_q \setminus Z'_q`, and masses $`m'_q z \ge \delta` at
+  the points of $`Z'_q` in the same sense;
+* the energies of $`v` off $`Z` and of the $`v'_q` off $`Z'_q`, together with all the masses, are at
+  most $`A + 2 (B_0 + B_1 + B_{\infty})`.
 
-Convergence in `C¹` means: locally uniformly after applying `e`, pointwise in `M`, and with the
-derivatives of the coordinate expressions in the chart at every `α ∈ M` converging locally
-uniformly where the limit lies in the source of the chart. In particular `#Z * δ` and every
-`#Z'_q * δ` are at most `A + 2 (B₀ + B₁ + B_∞)`. -/
+Convergence in $`C^1` means: locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and
+with the derivatives of the coordinate expressions in the chart at every $`\alpha \in M` converging
+locally uniformly where the limit lies in the source of the chart. In particular $`\#Z \cdot \delta`
+and every $`\#Z'_q \cdot \delta` are at most $`A + 2 (B_0 + B_1 + B_{\infty})`. -/
 theorem
     exists_pos_forall_tendsto_setIntegral_ball_and_sum_le_cappedComparison_longNeck
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))

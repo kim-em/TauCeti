@@ -8,56 +8,61 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Bubble
 import TauCeti.Geometry.Symplectic.Floer.Rescaling.WeaklyExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of families of Floer pairs of pants in a closed weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. Let `K_p` and `J_p(z, x)` be Floer data on the pair of pants
-`S = ℂ ∖ {0, 1}`, read in real coordinates, depending on a parameter `p` in a compact window `C`,
-cylindrical on the three ends, the output end being recentred at a point `a(p)`, as in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Bubble`. These are the data of the
-pair-of-pants product and of the families behind its identities.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold. Let $`K_p` and $`J_p(z, x)` be Floer data on the pair
+of pants $`S = \mathbb{C} \setminus \{0, 1\}`, read in real coordinates, depending on a parameter
+$`p` in a compact window $`C`, cylindrical on the three ends, the output end being recentred at a
+point $`a(p)`, as in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Bubble`.
+These are the data of the pair-of-pants product and of the families behind its identities.
 
-In general, smooth solutions `uₖ` of `(du - X_{K_{pₖ}})^{0,1} = 0` with Floer energy at most `E`
-have a subsequence converging in `C¹` off a finite set `Z` of bubbling points, and every point of
-`Z` carries a bubble: a plane holomorphic for the structure frozen at the limit parameter and the
-bubbling point, whose area lies between a positive quantum and the mass lost there (in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`). In a
-weakly exact manifold such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so `Z` is
+In general, smooth solutions $`u_k` of $`(du - X_{K_{p_k}})^{0,1} = 0` with Floer energy at most
+$`E` have a subsequence converging in $`C^1` off a finite set $`Z` of bubbling points, and every
+point of $`Z` carries a bubble: a plane holomorphic for the structure frozen at the limit parameter
+and the bubbling point, whose area lies between a positive quantum and the mass lost there (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`).
+In a weakly exact manifold such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so $`Z` is
 empty and no sphere bubbles off. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling**
-  (`exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyExact`, and its case of
-  data cylindrical in the fixed end charts,
-  `exists_tendstoLocallyUniformlyOn_comp_subseq_of_cylindrical_of_isWeaklyExact`). Along a
-  subsequence the parameters converge to some `p₀ ∈ C`, the energy densities are bounded on
-  compact subsets of `S`, and the solutions converge in `C¹` on compact subsets of the whole pair of
-  pants to a `C¹` Floer pair of pants `v` of the limit data `K_{p₀}`, `J_{p₀}`, with energy at most
-  `E`.
+* *Compactness without bubbling*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyExact`,
+  and its case of data cylindrical in the fixed end charts,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_of_cylindrical_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_of_cylindrical_of_isWeaklyExact`).
+  Along a subsequence the parameters converge to some $`p_0 \in C`, the energy densities are bounded
+  on compact subsets of $`S`, and the solutions converge in $`C^1` on compact subsets of the whole
+  pair of pants to a $`C^1` Floer pair of pants $`v` of the limit data $`K_{p_0}`, $`J_{p_0}`, with
+  energy at most $`E`.
 
-* **No energy concentration** (`eq_empty_of_concentration_of_isWeaklyExact`). Along smooth
-  solutions of the Floer equation of the pair-of-pants perturbation on open sets exhausting `S`,
-  with bounded energy over them, energy concentrates at no point of `S`: on a small disc about the
-  point, eventually inside the open sets, concentration would produce a bubble of positive area,
-  which `not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`, in
-  `TauCeti.Geometry.Symplectic.Floer.Rescaling.WeaklyExact`, rules out.
+* *No energy concentration*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eq_empty_of_concentration_of_isWeaklyExact)}`eq_empty_of_concentration_of_isWeaklyExact`).
+  Along smooth solutions of the Floer equation of the pair-of-pants perturbation on open sets
+  exhausting $`S`, with bounded energy over them, energy concentrates at no point of $`S`: on a
+  small disc about the point, eventually inside the open sets, concentration would produce a bubble
+  of positive area, which
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact)}`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.WeaklyExact`, rules out.
 
-The energy may still escape along the three ends, where Floer cylinders break off; that breaking
-is not treated here. The same statement for Floer cylinders is, in the same namespace,
-`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`.
+The energy may still escape along the three ends, where Floer cylinders break off; that breaking is
+not treated here. The same statement for Floer cylinders is, in the same namespace,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.WeaklyExact")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates).
 -/
 
@@ -76,28 +81,31 @@ variable {E G M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [NormedSpace ℝ F] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Compactness of families of Floer pairs of pants in a closed weakly exact manifold.** Let `ω`
-be a nondegenerate two-form on a closed manifold `M` that is weakly exact, and let `K_p`,
-`J_p(z, x)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}`, read in real coordinates, under
-the hypotheses of the compactness theorem with bubbles
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`): `C²` in
-the charts of `M` on an open set `W ⊇ C × S` for a compact window `C` of parameters, tamed by `ω`
-on `W`, uniformly tame and with bounded Hamiltonian vector fields over compact subsets of `W`,
-cylindrical on the input ends and, recentred at `a(p)`, on the output end, with every frozen
-structure `J_p(z, ·)`, `p ∈ C`, `z ∈ S`, a smooth almost complex structure; and `e : M → F` is an
-injective `C¹` map into a normed space, such as the Whitney embedding. Let `uₖ` be smooth solutions
-of `(du - X_{K_{pₖ}})^{0,1} = 0` on `S` for `J_{pₖ}(z, u)` and parameters `pₖ ∈ C`, with integrable
-energy density and Floer energy at most `E` over `S`. Then no bubbling occurs: there are a
-subsequence `φ`, a limit parameter `p₀ ∈ C` of the `p_{φ n}` and a map `v` such that, along `φ`,
+/-- *Compactness of families of Floer pairs of pants in a closed weakly exact manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, and let
+$`K_p`, $`J_p(z, x)` be Floer data on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, read
+in real coordinates, under the hypotheses of the compactness theorem with bubbles
+({name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_recentered`):
+$`C^2` in the charts of {lean}`M` on an open set $`W \supseteq C \times S` for a compact window
+{lean}`C` of parameters, tamed by {lean}`ω` on {lean}`W`, uniformly tame and with bounded
+Hamiltonian vector fields over compact subsets of {lean}`W`, cylindrical on the input ends and,
+recentred at $`a(p)`, on the output end, with every frozen structure $`J_p(z, \cdot)`, $`p \in C`,
+$`z \in S`, a smooth almost complex structure; and $`e : M \to F` is an injective $`C^1` map into a
+normed space, such as the Whitney embedding. Let $`u_k` be smooth solutions of
+$`(du - X_{K_{p_k}})^{0,1} = 0` on $`S` for $`J_{p_k}(z, u)` and parameters $`p_k \in C`, with
+integrable energy density and Floer energy at most {lean}`E` over $`S`. Then no bubbling occurs:
+there are a subsequence $`\varphi`, a limit parameter $`p_0 \in C` of the $`p_{\varphi n}` and a map
+$`v` such that, along $`\varphi`,
 
-* the energy densities are uniformly bounded on every compact subset of `S`;
-* `v` is `C¹` on `S`, and the solutions converge to `v` on `S`, locally uniformly after applying
-  `e`, and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `S` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation for `K_{p₀}`, `J_{p₀}` on `S`, with integrable energy density and
-  energy at most `E`. -/
+* the energy densities are uniformly bounded on every compact subset of $`S`;
+* $`v` is $`C^1` on $`S`, and the solutions converge to $`v` on $`S`, locally uniformly after
+  applying {lean}`e`, and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`S` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation for $`K_{p_0}`, $`J_{p_0}` on $`S`, with integrable energy density
+  and energy at most {lean}`E`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -184,15 +192,15 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyEx
   simp only [Finset.coe_empty, sdiff_empty, Finset.sum_empty, add_zero] at hvE
   exact ⟨φ, hφ, p₀, hp₀, hpφ, v, hbd, hv, hconv, hpt, hdconv, hvfl, hint_v, hvE⟩
 
-/-- **Compactness of families of Floer pairs of pants cylindrical in the fixed end charts, in a
-closed weakly exact manifold.** The case of an output end that is not recentred (`a = 0`) of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyExact`: for families
+/-- *Compactness of families of Floer pairs of pants cylindrical in the fixed end charts, in a
+closed weakly exact manifold.* The case of an output end that is not recentred ($`a = 0`) of
+{name}`exists_tendstoLocallyUniformlyOn_comp_subseq_of_recentered_of_isWeaklyExact`: for families
 cylindrical on all three ends in the fixed end charts, with end data independent of the parameter,
 such as the continuation family with bounded neck positions or data that do not depend on the
-parameter at all, smooth solutions for parameters in the compact window `C` with Floer energy at
-most `E` converge, along a subsequence with converging parameters `p_{φ n} → p₀ ∈ C`, in `C¹` on
-compact subsets of the whole pair of pants to a Floer pair of pants of the limit datum, with energy
-at most `E`. -/
+parameter at all, smooth solutions for parameters in the compact window {lean}`C` with Floer energy
+at most {lean}`E` converge, along a subsequence with converging parameters
+$`p_{\varphi n} \to p_0 \in C`, in $`C^1` on compact subsets of the whole pair of pants to a Floer
+pair of pants of the limit datum, with energy at most {lean}`E`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_of_cylindrical_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -263,11 +271,12 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_of_cylindrical_of_isWeaklyE
 
 /-! ### No energy concentration -/
 
-/-- A set `Z` of points of the pair of pants `S` at each of which energy concentrates, along smooth
-Floer solutions `wₙ` of the pair-of-pants perturbation of `H` on open sets `Uₙ ⊆ S` exhausting
-`S`, with energy at most `E₀` over `Uₙ`, is empty in a closed weakly exact manifold: on a small disc
-about a point of `Z`, which lies in `Uₙ` for all large `n`, energy concentration is ruled out by
-`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`. -/
+/-- A set {lean}`Z` of points of the pair of pants $`S` at each of which energy concentrates, along
+smooth Floer solutions $`w_n` of the pair-of-pants perturbation of {lean}`H` on open sets
+$`U_n \subseteq S` exhausting $`S`, with energy at most {lean}`E₀` over $`U_n`, is empty in a closed
+weakly exact manifold: on a small disc about a point of {lean}`Z`, which lies in $`U_n` for all
+large $`n`, energy concentration is ruled out by
+{name}`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`. -/
 theorem eq_empty_of_concentration_of_isWeaklyExact (hω : ω.IsNondegenerate)
     (hωW : IsWeaklyExact ω.val) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H r)))

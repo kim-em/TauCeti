@@ -9,64 +9,69 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.Limit
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the input-exchange family on the whole pair of pants
 
 Graded commutativity of the pair-of-pants product compares the product with the product of the
-exchanged inputs through the input-exchange family of Floer data on `S = ℂ ∖ {0, 1}`: the
-perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`, `c ∈ [0, 1]`, whose output end is
-the end at `∞` recentred at `c`. Gromov–Floer compactness for this family is known on one compact
-window of `S` at a time
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_exchange` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves it on the whole domain, in a
-closed manifold `M`: a sequence of solutions for parameters in a compact window `C ⊆ [0, 1]`, of
-topological energy at most `A`, has a subsequence whose parameters converge in `C` and which
-converges on all of `S` off a finite set `Z` of bubbling points, with
-`#Z * δ ≤ A + B₀ + B₁ + B_∞` for a threshold `δ > 0` that depends only on the data. This is the
-finiteness of the bubbling set that the sphere trees at the bubbling points and the
-breaking along the ends of the commutativity homotopy start from.
+exchanged inputs through the input-exchange family of Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c`, given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`c \in [0, 1]`, whose output
+end is the end at $`\infty` recentred at $`c`. Gromov–Floer compactness for this family is known on
+one compact window of $`S` at a time
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_exchange)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_exchange`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves it on the whole
+domain, in a closed manifold $`M`: a sequence of solutions for parameters in a compact window
+$`C \subseteq [0, 1]`, of topological energy at most $`A`, has a subsequence whose parameters
+converge in $`C` and which converges on all of $`S` off a finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_\infty` for a threshold $`\delta > 0` that depends only on
+the data. This is the finiteness of the bubbling set that the sphere trees at the bubbling points
+and the breaking along the ends of the commutativity homotopy start from.
 
-The family is cylindrical on its ends with data independent of `c`, but its output end moves
-with `c`: beyond the height `2` of the input end `q`, `K_c` is `H_q(t) dt`
-(`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`), and beyond the height `2` of the
-output end `w ↦ K_c(w + c)` is `H_∞(t) dt`
-(`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm`). These are the hypotheses of
-the whole-domain compactness theorem for families whose output end is recentred at a point
-depending continuously on the parameter,
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, with the centre `a(c) = c`. Its remaining
-hypotheses are checked as for the compact windows: the components of the perturbations are `C³`
-jointly in the parameter, the domain point and the target point
-(`TauCeti.Floer.contMDiffAt_uncurry_exchangePerturbation_apply`), so their Hamiltonian vector
-fields are `C²` in every chart and bounded over compact parts of `C × S`, and the Floer energy
-over `S` exceeds the topological energy by at most `B₀ + B₁ + B_∞`
-(`IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le`). That bound needs the
-energy density to be integrable over `S`, which holds for every solution whose end loops converge
-and whose symplectic area density is integrable
-(`IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop`), so the
-solutions are not assumed to have finite energy.
+The family is cylindrical on its ends with data independent of $`c`, but its output end moves with
+$`c`: beyond the height $`2` of the input end $`q`, $`K_c` is $`H_q(t) dt`
+({name}`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`), and beyond the height $`2` of
+the output end $`w \mapsto K_c(w + c)` is $`H_{\infty}(t) dt`
+({name}`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm`). These are the hypotheses of
+the whole-domain compactness theorem for families whose output end is recentred at a point depending
+continuously on the parameter,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, with the centre $`a(c) = c`. Its
+remaining hypotheses are checked as for the compact windows: the components of the perturbations are
+$`C^3` jointly in the parameter, the domain point and the target point
+({name}`TauCeti.Floer.contMDiffAt_uncurry_exchangePerturbation_apply`), so their Hamiltonian vector
+fields are $`C^2` in every chart and bounded over compact parts of $`C \times S`, and the Floer
+energy over $`S` exceeds the topological energy by at most $`B_0 + B_1 + B_{\infty}`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le`).
+That bound needs the energy density to be integrable over $`S`, which holds for every solution whose
+end loops converge and whose symplectic area density is integrable
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop)}`IsNondegenerate.integrableOn_floerEnergyDensity_exchangePerturbation_of_tendsto_endLoop`),
+so the solutions are not assumed to have finite energy.
 
-The structures `J_c` are taken cylindrical beyond some height `T₀` on each end, in the end chart
-of an input end and in the end chart recentred at `c` of the output end, with end structures
-independent of `c`. For smooth solutions the limit is a `C¹` solution for the limit parameter, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity`. The bubbles at the
-points of `Z` and the Floer cylinders breaking off along the three ends are not treated here.
+The structures $`J_c` are taken cylindrical beyond some height $`T_0` on each end, in the end chart
+of an input end and in the end chart recentred at $`c` of the output end, with end structures
+independent of $`c`. For smooth solutions the limit is a $`C^1` solution for the limit parameter, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Regularity`.
+The bubbles at the points of $`Z` and the Floer cylinders breaking off along the three ends are not
+treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_exchange_thricePuncturedSphereReal`, in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: whole-domain compactness off finitely many
-  bubbling points for the input-exchange family in a closed manifold.
-* `exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le`, in the same namespace: the
-  Hamiltonian vector fields of the family are bounded over compact sets of parameters and points
-  of `S`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_exchange_thricePuncturedSphereReal)}`exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_exchange_thricePuncturedSphereReal`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: whole-domain compactness off
+  finitely many bubbling points for the input-exchange family in a closed manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le)}`exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le`,
+  in the same namespace: the Hamiltonian vector fields of the family are bounded over compact sets
+  of parameters and points of $`S`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
 -/
 
@@ -85,10 +90,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [I.Boundaryless] in
-/-- Over a compact set of pairs `(c, z)` of a parameter and a point of `S = ℂ ∖ {0, 1}` (in real
-coordinates), the pushforwards through a `C¹` map `e` into a normed space of the Hamiltonian vector
-fields of both components of the input-exchange family are bounded by one constant, uniformly in
-the point of the closed manifold `M`. -/
+/-- Over a compact set of pairs $`(c, z)` of a parameter and a point of
+$`S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates), the pushforwards through a $`C^1` map
+{lean}`e` into a normed space of the Hamiltonian vector fields of both components of the
+input-exchange family are bounded by one constant, uniformly in the point of the closed manifold
+{lean}`M`. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -107,28 +113,30 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le
   exact ⟨max Ls Lt, fun q hq x ↦ ⟨(hLs q hq x).trans (le_max_left _ _),
     (hLt q hq x).trans (le_max_right _ _)⟩⟩
 
-/-- **Solutions of the input-exchange family in a closed manifold converge off finitely many
-bubbling points on the whole pair of pants.** Let `ω` be a nondegenerate two-form on a closed
-manifold `M`, let `H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, and let `K_c` be the
-perturbations of the input-exchange family. Let `J_c(z, x)` be structures on the tangent spaces of
-`M`, tamed by `ω` for `c` in a compact window `C ⊆ [0, 1]` of parameters and `z ∈ S = ℂ ∖ {0, 1}`
-(in real coordinates), which read in the chart at every point of `M` are `C²` jointly in
-`(c, z, y)` on `W × (chart target)` for an open `W ⊇ C × S`, and which beyond `T₀` are structures
-`J_q(t, x)` independent of `c` in the end coordinates of each input end `q` and of the output end
-recentred at `c`. Let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney
-embedding, and over every compact `D ⊆ S` let the structures `J_c`, `c ∈ C`, be uniformly tame
-with respect to `e`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³`
-maps from `S` to `M` solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` for the structures
-`J_{cₖ}(z, u)`, with `cₖ ∈ C`, whose input loops `uₖ(φ_q(R + i t))` and recentred output loops
-`uₖ(cₖ + φ_∞(-R + i t))` converge pointwise to loops `xₖ q` as `R → ∞`, whose symplectic area
-densities are integrable over `S`, and whose topological energy
-`∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`; their Floer energy densities are then
-integrable over `S`. Then there are a subsequence `φ`, a limit
-`c₀ ∈ C` of the parameters `c_{φ n}`, a finite set `Z ⊆ S` with `#Z * δ ≤ A + B₀ + B₁ + B_∞` and a
-map `v : S \ Z → M`, continuous, such that along `φ` every disc about a point of `Z` eventually
-carries energy at least `δ`, the energy densities are eventually bounded near every point of
-`S \ Z`, and the solutions converge to `v` on `S \ Z`, locally uniformly after applying `e` and
-pointwise in `M`. -/
+/-- *Solutions of the input-exchange family in a closed manifold converge off finitely many bubbling
+points on the whole pair of pants.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, and let $`K_c` be the
+perturbations of the input-exchange family. Let $`J_c(z, x)` be structures on the tangent spaces of
+{lean}`M`, tamed by {lean}`ω` for $`c` in a compact window $`C \subseteq [0, 1]` of parameters and
+$`z \in S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates), which read in the chart at every
+point of {lean}`M` are $`C^2` jointly in $`(c, z, y)` on $`W \times (\text{chart target})` for an
+open $`W \supseteq C \times S`, and which beyond {lean}`T₀` are structures $`J_q(t, x)` independent
+of $`c` in the end coordinates of each input end $`q` and of the output end recentred at $`c`. Let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding, and
+over every compact $`D \subseteq S` let the structures $`J_c`, $`c \in C`, be uniformly tame with
+respect to {lean}`e`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+$`C^3` maps from $`S` to {lean}`M` solving the Floer equation $`(du - X_{K_{c_k}})^{0,1} = 0` for
+the structures $`J_{c_k}(z, u)`, with $`c_k \in C`, whose input loops $`u_k(\varphi_q(R + i t))` and
+recentred output loops $`u_k(c_k + \varphi_{\infty}(-R + i t))` converge pointwise to loops $`x_k q`
+as $`R \to \infty`, whose symplectic area densities are integrable over $`S`, and whose topological
+energy $`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q, t))\,dt` is at most $`A`; their Floer
+energy densities are then integrable over $`S`. Then there are a subsequence $`\varphi`, a limit
+$`c_0 \in C` of the parameters $`c_{\varphi n}`, a finite set $`Z \subseteq S` with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_\infty` and a map $`v : S \setminus Z \to M`, continuous,
+such that along $`\varphi` every disc about a point of $`Z` eventually carries energy at least
+$`\delta`, the energy densities are eventually bounded near every point of $`S \setminus Z`, and the
+solutions converge to $`v` on $`S \setminus Z`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_off_finset_exchange_thricePuncturedSphereReal
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

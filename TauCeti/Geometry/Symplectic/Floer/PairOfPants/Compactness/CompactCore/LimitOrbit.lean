@@ -7,87 +7,93 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.CompactCore.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of pairs of pants with core perturbations breaks off an orbit at each end
 
 Transversality for the pair-of-pants product perturbs the canonical datum
-`K = TauCeti.Floer.pairOfPantsPerturbation H` on `S = ℂ ∖ {0, 1}` by Hamiltonian one-forms
-`δ_p = δ_{s,p} ds + δ_{t,p} dt`, depending on a parameter `p` of a finite-dimensional space `P`,
-supported in a compact set `D` of the core, where every signed longitudinal end coordinate is at
-most `1`. In a closed manifold `M`, a sequence of smooth solutions of
-`(du - X_{K + δ_{pₖ}})^{0,1} = 0` for parameters in a compact window `A`, of bounded topological
-energy, has a subsequence whose parameters converge to some `p₀ ∈ A` and which converges in `C¹` off
-a finite set `Z` of bubbling points to a solution `v` for `K + δ_{p₀}` of finite energy on `S \ Z`
-(`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` on $`S = \mathbb{C} \setminus \{0, 1\}`
+by Hamiltonian one-forms $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt`, depending on a parameter
+$`p` of a finite-dimensional space $`P`, supported in a compact set $`D` of the core, where every
+signed longitudinal end coordinate is at most $`1`. In a closed manifold $`M`, a sequence of smooth
+solutions of $`(du - X_{K + \delta_{p_k}})^{0,1} = 0` for parameters in a compact window $`A`, of
+bounded topological energy, has a subsequence whose parameters converge to some $`p_0 \in A` and
+which converges in $`C^1` off a finite set $`Z` of bubbling points to a solution $`v` for
+$`K + \delta_{p_0}` of finite energy on $`S \setminus Z`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
-This file proves that such solutions break off a `1`-periodic orbit of `H_q` at each end `q`.
+This file proves that such solutions break off a $`1`-periodic orbit of $`H_q` at each end $`q`.
 
-* **One solution.** A core perturbation vanishes beyond the height `2` of an end `q` whose
-  longitudinal coordinate is at most `1` on its support, so there `K + δ` is still `H_q(t) dt`
-  (`TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`).
-  A finite-energy solution for `K + δ` on `S` minus a finite set, for structures cylindrical on the
-  end `q` and uniformly tame there, therefore breaks off an orbit of `H_q` along a sequence of
-  heights, by the theorem for a datum equal to `H_q(t) dt` on the end
-  (`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset`). In the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate` this is
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add`.
-* **The limit of a sequence.** The limit `v` has finite energy on `S \ Z`, and the structures
-  `J_{p₀}`, uniformly tame on compact subsets of `S` and cylindrical on each end, have uniformly
-  tame end structures (`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart`). So `v` breaks off
-  an orbit at each of the three ends; in the same namespace this is
-  `exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add`,
+* *One solution.* A core perturbation vanishes beyond the height $`2` of an end $`q` whose
+  longitudinal coordinate is at most $`1` on its support, so there $`K + \delta` is still
+  $`H_q(t) dt` ({name}`TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`). A
+  finite-energy solution for $`K + \delta` on $`S` minus a finite set, for structures cylindrical on
+  the end $`q` and uniformly tame there, therefore breaks off an orbit of $`H_q` along a sequence of
+  heights, by the theorem for a datum equal to $`H_q(t) dt` on the end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset`).
+  In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate` this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add`.
+* *The limit of a sequence.* The limit $`v` has finite energy on $`S \setminus Z`, and the
+  structures $`J_{p_0}`, uniformly tame on compact subsets of $`S` and cylindrical on each end, have
+  uniformly tame end structures
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart`).
+  So $`v` breaks off an orbit at each of the three ends; in the same namespace this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add)}`exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add`,
   whose conclusion is that of the energy theorem together with the orbits at the three ends.
 
-The orbits are reached along a sequence of heights `s_n → ∞`. When the data are one degree more
-regular and every `1`-periodic orbit of every end Hamiltonian is nondegenerate, the solutions
-converge along each whole end, so these orbits are the asymptotic orbits of the limit
-configuration, independent of the sequence of heights.
+The orbits are reached along a sequence of heights $`s_n \to \infty`. When the data are one degree
+more regular and every $`1`-periodic orbit of every end Hamiltonian is nondegenerate, the solutions
+converge along each whole end, so these orbits are the asymptotic orbits of the limit configuration,
+independent of the sequence of heights.
 
-* **One solution along the whole end.** In a closed manifold, if the Hamiltonians `H_r` and the
-  core perturbation are `C⁴`, the structures are `C³` in the charts of `M` over `S \ Z`, and the
-  `1`-periodic orbits of `H_q` are nondegenerate, then the end loops `t ↦ u(φ_q(±s, t))`
-  converge to a single orbit as `s → ∞`. The Hamiltonian vector fields of `K + δ` are then `C³`
-  in the charts
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`), so the
-  `C¹` solution is `C³` off `Z` by elliptic regularity, and the theorem for a datum equal to
-  `H_q(t) dt` on the end applies
-  (`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`). In the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate` this is
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`.
-* **The limit of a sequence along the whole end.** For `C⁴` Hamiltonians and core perturbations,
-  structures `C³` jointly in the parameter and the domain point, and nondegenerate end
-  Hamiltonians, the limit `v` converges along each of the three whole ends; in the same namespace
-  this is `exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`.
+* *One solution along the whole end.* In a closed manifold, if the Hamiltonians $`H_r` and the core
+  perturbation are $`C^4`, the structures are $`C^3` in the charts of $`M` over $`S \setminus Z`,
+  and the $`1`-periodic orbits of $`H_q` are nondegenerate, then the end loops
+  $`t \mapsto u(\varphi_q(\pm s, t))` converge to a single orbit as $`s \to \infty`. The Hamiltonian
+  vector fields of $`K + \delta` are then $`C^3` in the charts
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`), so the
+  $`C^1` solution is $`C^3` off $`Z` by elliptic regularity, and the theorem for a datum equal to
+  $`H_q(t) dt` on the end applies
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`).
+  In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate` this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`.
+* *The limit of a sequence along the whole end.* For $`C^4` Hamiltonians and core perturbations,
+  structures $`C^3` jointly in the parameter and the domain point, and nondegenerate end
+  Hamiltonians, the limit $`v` converges along each of the three whole ends; in the same namespace
+  this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add)}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`.
 
 The Floer cylinders breaking off between the solutions and their limit along the ends, and the
-bubbles at the points of `Z`, are not treated here.
+bubbles at the points of $`Z`, are not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add`:
-  a finite-energy solution for a core-perturbed pair-of-pants datum on `S` minus a finite set
-  breaks off an orbit at an end `q` on which the structures are cylindrical and uniformly tame.
-* `exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add`:
+  a finite-energy solution for a core-perturbed pair-of-pants datum on $`S` minus a finite set
+  breaks off an orbit at an end $`q` on which the structures are cylindrical and uniformly tame.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add)}`exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add`:
   the limit of pairs of pants with core perturbations in a closed manifold breaks off an orbit at
   each end.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`:
-  in a closed manifold, such a solution converges along the whole end `q` to a single orbit when
-  the data are `C⁴` and the orbits of `H_q` are nondegenerate.
-* `exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`: under
-  the same conditions the limit converges to an orbit along each whole end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`:
+  in a closed manifold, such a solution converges along the whole end $`q` to a single orbit when
+  the data are $`C^4` and the orbits of $`H_q` are nondegenerate.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add)}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add`:
+  under the same conditions the limit converges to an orbit along each whole end.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 8.1
   (Hamiltonian perturbations of the inhomogeneous equation).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
 -/
 
@@ -110,18 +116,19 @@ section Solution
 
 variable [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M}
 
-/-- **A finite-energy pair of pants with a core perturbation breaks off an orbit at the end `q`.**
-Let `ω` be a nondegenerate two-form on a manifold `M`, let `K` be the pair-of-pants perturbation of
-Hamiltonians `H_r`, and let `δ = δ_s ds + δ_t dt` vanish off a set `D` on which the signed
-longitudinal coordinate of the end `q` is at most `1`. Let `Z` be a finite set and let `u` be `C¹`
-on `S \ Z`, with image in a compact set `B`, solving `(du - X_{K + δ})^{0,1} = 0` on `S \ Z` for
-structures `J(z, u)`, with finite energy over `S \ Z`. Let `e : M → F` be a `C¹` map into a
-finite-dimensional normed space, injective on `B` and with injective differential at the points of
-`B`. If `H_q` is `1`-periodic and `C¹`, and beyond `T₀` on the end `q` the structures are end
-structures `J_q(t, x)`, uniformly tame with respect to `e` on `B`, then there are a `1`-periodic
-orbit `y` of the Hamiltonian vector field of `H_q` in `B` and `s_n → ∞` such that the loops
-`t ↦ u(φ_q(±s_n, t))`, with the sign of the end, converge to `y`, pointwise in `M` and uniformly
-after applying `e`. -/
+/-- *A finite-energy pair of pants with a core perturbation breaks off an orbit at the end
+{lean}`q`.* Let {lean}`ω` be a nondegenerate two-form on a manifold {lean}`M`, let $`K` be the
+pair-of-pants perturbation of Hamiltonians $`H_r`, and let $`\delta = \delta_s ds + \delta_t dt`
+vanish off a set {lean}`D` on which the signed longitudinal coordinate of the end {lean}`q` is at
+most $`1`. Let {lean}`Z` be a finite set and let {lean}`u` be $`C^1` on $`S \setminus Z`, with image
+in a compact set {lean}`B`, solving $`(du - X_{K + \delta})^{0,1} = 0` on $`S \setminus Z` for
+structures $`J(z, u)`, with finite energy over $`S \setminus Z`. Let $`e : M \to F` be a $`C^1` map
+into a finite-dimensional normed space, injective on {lean}`B` and with injective differential at
+the points of {lean}`B`. If $`H_q` is $`1`-periodic and $`C^1`, and beyond {lean}`T₀` on the end
+{lean}`q` the structures are end structures $`J_q(t, x)`, uniformly tame with respect to {lean}`e`
+on {lean}`B`, then there are a $`1`-periodic orbit $`y` of the Hamiltonian vector field of $`H_q` in
+{lean}`B` and $`s_n \to \infty` such that the loops $`t \mapsto u(\varphi_q(\pm s_n, t))`, with the
+sign of the end, converge to $`y`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (q : Puncture) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (H q))) {δs δt : ℝ × ℝ → M → ℝ}
@@ -163,24 +170,27 @@ end Solution
 variable [IsManifold I (⊤ : ℕ∞) M] [I.Boundaryless] [CompactSpace M] {ω : SmoothTwoForm I M}
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] {B : Puncture → ℝ}
 
-/-- **The limit of pairs of pants with core perturbations breaks off an orbit at each end.** Under
-the hypotheses of
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`,
-for a closed manifold `M`, the pair-of-pants perturbation `K` of period-one `C³` Hamiltonians `H_q`
-with `|H_q| ≤ B_q`, core perturbations `δ_p` supported for `p` in a compact window `A` in a common
-compact set `D` of the core, structures `J_p` cylindrical beyond `T₀` on each end, and an injective
-immersion `e : M → F` into a finite-dimensional normed space, such as the Whitney embedding, there
-are a constant `c ≥ 0` and a threshold `δ > 0` with the following property. Let `uₖ` be smooth
-solutions of `(du - X_{K + δ_{pₖ}})^{0,1} = 0` on `S = ℂ ∖ {0, 1}` for `J_{pₖ}(z, u)`, with
-`pₖ ∈ A`, whose end loops converge pointwise to loops `xₖ q`, with integrable symplectic area
-density and topological energy at most `E`. Then there are a subsequence `φ`, a limit `p₀ ∈ A` of
-the parameters `p_{φ n}`, a finite set `Z ⊆ S`, a map `v` and masses `m` with the properties of that
-theorem: concentration of energy at least `δ` at the points of `Z`, `C¹` convergence on `S \ Z` to a
-solution `v` for `K + δ_{p₀}`, `J_{p₀}` of integrable energy, masses `m z ≥ δ` at the points of `Z`,
-and the energy of `v` plus the masses at most `E + B₀ + B₁ + B_∞ + c`. Moreover `v` breaks off a
-periodic orbit at each end: for every end `q` there are a `1`-periodic orbit `y` of the Hamiltonian
-vector field of `H_q` and `s_n → ∞` such that the loops `t ↦ v(φ_q(±s_n, t))` converge to `y`,
-pointwise in `M` and uniformly after applying `e`. -/
+/-- *The limit of pairs of pants with core perturbations breaks off an orbit at each end.* Under the
+hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`,
+for a closed manifold {lean}`M`, the pair-of-pants perturbation $`K` of period-one $`C^3`
+Hamiltonians $`H_q` with $`|H_q| \le B_q`, core perturbations $`\delta_p` supported for $`p` in a
+compact window {lean}`A` in a common compact set {lean}`D` of the core, structures $`J_p`
+cylindrical beyond {lean}`T₀` on each end, and an injective immersion $`e : M \to F` into a
+finite-dimensional normed space, such as the Whitney embedding, there are a constant $`c \ge 0` and
+a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions of
+$`(du - X_{K + \delta_{p_k}})^{0,1} = 0` on $`S = \mathbb{C} \setminus \{0, 1\}` for
+$`J_{p_k}(z, u)`, with $`p_k \in A`, whose end loops converge pointwise to loops $`x_k q`, with
+integrable symplectic area density and topological energy at most {lean}`E`. Then there are a
+subsequence $`\varphi`, a limit $`p_0 \in A` of the parameters $`p_{\varphi n}`, a finite set
+$`Z \subseteq S`, a map $`v` and masses $`m` with the properties of that theorem: concentration of
+energy at least $`\delta` at the points of $`Z`, $`C^1` convergence on $`S \setminus Z` to a
+solution $`v` for $`K + \delta_{p_0}`, $`J_{p_0}` of integrable energy, masses $`m z \ge \delta` at
+the points of $`Z`, and the energy of $`v` plus the masses at most
+$`E + B_0 + B_1 + B_{\infty} + c`. Moreover $`v` breaks off a periodic orbit at each end: for every
+end $`q` there are a $`1`-periodic orbit $`y` of the Hamiltonian vector field of $`H_q` and
+$`s_n \to \infty` such that the loops $`t \mapsto v(\varphi_q(\pm s_n, t))` converge to $`y`,
+pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem
     exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -287,19 +297,20 @@ theorem
 
 /-! ### Convergence along the whole ends -/
 
-/-- **A finite-energy pair of pants with a core perturbation converges along the whole end `q`.**
-Let `ω` be a nondegenerate two-form on a closed boundaryless manifold `M`, let `K` be the
-pair-of-pants perturbation of period-one `C⁴` Hamiltonians `H_r`, and let
-`δ = δ_s ds + δ_t dt` be `C⁴` jointly in the real coordinates `z` of `S = ℂ ∖ {0, 1}` and the target
-point, vanishing off a set `D` on which the signed longitudinal coordinate of the end `q` is at
-most `1`. Let every `1`-periodic orbit of `H_q` be nondegenerate. Let `Z` be a finite set, let the
-structures `J(z, x)` be `C³` in the charts of `M` over `S \ Z`, and beyond `T₀` on the end `q` let
-them be end structures `J_q(t, x)`, `C²` in the charts and uniformly tame with respect to an
-injective `C¹` immersion `e : M → F` into a finite-dimensional normed space. Let `u` be `C¹` on
-`S \ Z`, solving `(du - X_{K + δ})^{0,1} = 0` for `J(z, u)` there, with finite energy over `S \ Z`.
-Then the loops `t ↦ u(φ_q(±s, t))`, with the sign of the end, converge as `s → ∞` to a single
-`1`-periodic orbit `y` of the Hamiltonian vector field of `H_q`, pointwise in `M` and uniformly
-after applying `e`. -/
+/-- *A finite-energy pair of pants with a core perturbation converges along the whole end
+{lean}`q`.* Let {lean}`ω` be a nondegenerate two-form on a closed boundaryless manifold {lean}`M`,
+let $`K` be the pair-of-pants perturbation of period-one $`C^4` Hamiltonians $`H_r`, and let
+$`\delta = \delta_s ds + \delta_t dt` be $`C^4` jointly in the real coordinates $`z` of
+$`S = \mathbb{C} \setminus \{0, 1\}` and the target point, vanishing off a set {lean}`D` on which
+the signed longitudinal coordinate of the end {lean}`q` is at most $`1`. Let every $`1`-periodic
+orbit of $`H_q` be nondegenerate. Let {lean}`Z` be a finite set, let the structures $`J(z, x)` be
+$`C^3` in the charts of {lean}`M` over $`S \setminus Z`, and beyond {lean}`T₀` on the end {lean}`q`
+let them be end structures $`J_q(t, x)`, $`C^2` in the charts and uniformly tame with respect to an
+injective $`C^1` immersion $`e : M \to F` into a finite-dimensional normed space. Let {lean}`u` be
+$`C^1` on $`S \setminus Z`, solving $`(du - X_{K + \delta})^{0,1} = 0` for $`J(z, u)` there, with
+finite energy over $`S \setminus Z`. Then the loops $`t \mapsto u(\varphi_q(\pm s, t))`, with the
+sign of the end, converge as $`s \to \infty` to a single $`1`-periodic orbit $`y` of the Hamiltonian
+vector field of $`H_q`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (q : Puncture) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H r)))
@@ -358,21 +369,23 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_pairOfPants
     (fun s t x hs' ↦ hJe s t x ((le_max_left T₀ 2).trans hs')) hJq he he_inj hde hc hJc hnd hJ
     hXs hXt hu hfloer hE
 
-/-- **The limit of pairs of pants with core perturbations converges to an orbit along each whole
-end.** Under the hypotheses of
-`exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add`, with
-the Hamiltonians `H_q` and the core perturbations `δ_p` of class `C⁴`, the structures `J_p` of
-class `C³` in the charts of `M` jointly in `(p, z)`, and every `1`-periodic orbit of every end
-Hamiltonian `H_q` nondegenerate, there are a constant `c ≥ 0` and a threshold `δ > 0` with the
-following property. Let `uₖ` be smooth solutions of `(du - X_{K + δ_{pₖ}})^{0,1} = 0` on
-`S = ℂ ∖ {0, 1}` for `J_{pₖ}(z, u)`, with `pₖ ∈ A`, whose end loops converge pointwise to loops
-`xₖ q`, with integrable symplectic area density and topological energy at most `E`. Then there are
-a subsequence `φ`, a limit `p₀ ∈ A` of the parameters `p_{φ n}`, a finite set `Z ⊆ S`, a map `v`
-and masses `m` with the properties of
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`,
-and `v` converges along each whole end to a single orbit: for every end `q` there is a
-`1`-periodic orbit `y` of the Hamiltonian vector field of `H_q` such that the loops
-`t ↦ v(φ_q(±s, t))` converge to `y` as `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+/-- *The limit of pairs of pants with core perturbations converges to an orbit along each whole
+end.* Under the hypotheses of
+{name}`exists_pos_forall_tendsto_exists_mem_periodicSolutions_endChart_pairOfPantsPerturbation_add`,
+with the Hamiltonians $`H_q` and the core perturbations $`\delta_p` of class $`C^4`, the structures
+$`J_p` of class $`C^3` in the charts of {lean}`M` jointly in $`(p, z)`, and every $`1`-periodic
+orbit of every end Hamiltonian $`H_q` nondegenerate, there are a constant $`c \ge 0` and a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth solutions of
+$`(du - X_{K + \delta_{p_k}})^{0,1} = 0` on $`S = \mathbb{C} \setminus \{0, 1\}` for
+$`J_{p_k}(z, u)`, with $`p_k \in A`, whose end loops converge pointwise to loops $`x_k q`, with
+integrable symplectic area density and topological energy at most {lean}`E`. Then there are a
+subsequence $`\varphi`, a limit $`p_0 \in A` of the parameters $`p_{\varphi n}`, a finite set
+$`Z \subseteq S`, a map $`v` and masses $`m` with the properties of
+{name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_pairOfPantsPerturbation_add`,
+and $`v` converges along each whole end to a single orbit: for every end $`q` there is a
+$`1`-periodic orbit $`y` of the Hamiltonian vector field of $`H_q` such that the loops
+$`t \mapsto v(\varphi_q(\pm s, t))` converge to $`y` as $`s \to \infty`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`.
 
 So the limit configuration has well-defined asymptotic orbits at its three ends, as the broken
 configurations of Gromov–Floer compactness for the universal moduli space of the transversality

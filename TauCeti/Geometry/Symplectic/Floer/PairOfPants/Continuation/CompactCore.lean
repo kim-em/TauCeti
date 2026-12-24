@@ -7,55 +7,61 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Core perturbations of pairs of pants with continuation necks
 
-The pair-of-pants perturbation with continuation necks
-`K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` on `S = ℂ ∖ {0, 1}` interpolates,
-on each end `q`, from the inner Hamiltonian `G_q` to the outer Hamiltonian `H_q` across a neck at
-the signed longitudinal coordinate `L_q`. Like the pair-of-pants datum, it vanishes on the core of
-`S`, where the signed longitudinal coordinate of every end is at most `1`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_zero_of_forall_le`). Making the moduli
-spaces of this family regular perturbs it by Hamiltonian one-forms `δ = δ_s ds + δ_t dt` supported
-in a compact set `Y` of the core. This file shows that such a perturbation keeps what the energy
-estimates of the family use.
+The pair-of-pants perturbation with continuation necks $`K_L`, the datum
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, on
+$`S = \mathbb{C} \setminus \{0, 1\}` interpolates, on each end $`q`, from the inner Hamiltonian
+$`G_q` to the outer Hamiltonian $`H_q` across a neck at the signed longitudinal coordinate $`L_q`.
+Like the pair-of-pants datum, it vanishes on the core of $`S`, where the signed longitudinal
+coordinate of every end is at most $`1`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_zero_of_forall_le`). Making the moduli
+spaces of this family regular perturbs it by Hamiltonian one-forms
+$`\delta = \delta_s ds + \delta_t dt` supported in a compact set $`Y` of the core. This file shows
+that such a perturbation keeps what the energy estimates of the family use.
 
-In the namespace `TauCeti.Floer`:
+In the namespace TauCeti.Floer:
 
-* **The ends.** Beyond the height `2 + ∑ q, |L_q|` on each end `q`, the perturbed datum `K_L + δ` is
-  still `H_q(t) dt` (`pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm`), and it is
-  `C^n` on `S × M` when the Hamiltonians and `δ` are
-  (`contMDiffAt_pairOfPantsContinuationPerturbation_add`).
+* *The ends.* Beyond the height $`2 + \sum_q |L_q|` on each end $`q`, the perturbed datum
+  $`K_L + \delta` is still $`H_q(t) dt`
+  ({forward (full := TauCeti.Floer.pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm)}`pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm`),
+  and it is $`C^n` on $`S \times M` when the Hamiltonians and $`\delta` are
+  ({forward (full := TauCeti.Floer.contMDiffAt_pairOfPantsContinuationPerturbation_add)}`contMDiffAt_pairOfPantsContinuationPerturbation_add`).
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* **The curvature.** The domain supports of `K_L` and `δ` are disjoint, so the curvature of the sum
-  is the sum of the curvatures, with no Poisson-bracket term. With `|G_q|, |H_q| ≤ B_q` and
-  `|H_q - G_q| ≤ D_q`, the integral of `|R_{K_L + δ}(u)|` along any map `u` is at most
-  `∑ q, (B_q + D_q)` plus the integral of `|R_δ(u)|`, for all neck positions
-  (`lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`).
-  So if the integral of `|R_δ(u)|` is at most `C`, the integral of `R_{K_L + δ}(u)` over any set
-  has absolute value at most `∑ q, (B_q + D_q) + C`
-  (`abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`).
-  For a jointly `C¹` family of perturbations `δ_p` supported in a common compact set, with `p` in a
-  compact parameter set and `u` mapping that set into a compact window of the target, one such `C`
-  serves every member of the family and every map
-  (`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`), so the bound is
-  uniform over the family as well as over the neck positions.
-* **Integrability.** For a nondegenerate two-form on a finite-dimensional manifold and a `C¹`
-  perturbation with compact support, the curvature of `K_L + δ` is integrable over `S` along every
-  map continuous on `S`
-  (`IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add`).
+* *The curvature.* The domain supports of $`K_L` and $`\delta` are disjoint, so the curvature of the
+  sum is the sum of the curvatures, with no Poisson-bracket term. With $`|G_q|, |H_q| \le B_q` and
+  $`|H_q - G_q| \le D_q`, the integral of $`|R_{K_L + \delta}(u)|` along any map $`u` is at most
+  $`\sum_q (B_q + D_q)` plus the integral of $`|R_{\delta}(u)|`, for all neck positions
+  ({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le)}`lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`).
+  So if the integral of $`|R_{\delta}(u)|` is at most $`C`, the integral of $`R_{K_L + \delta}(u)`
+  over any set has absolute value at most $`\sum_q (B_q + D_q) + C`
+  ({forward (full := TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le)}`abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`).
+  For a jointly $`C^1` family of perturbations $`\delta_p` supported in a common compact set, with
+  $`p` in a compact parameter set and $`u` mapping that set into a compact window of the target, one
+  such $`C` serves every member of the family and every map
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`),
+  so the bound is uniform over the family as well as over the neck positions.
+* *Integrability.* For a nondegenerate two-form on a finite-dimensional manifold and a $`C^1`
+  perturbation with compact support, the curvature of $`K_L + \delta` is integrable over $`S` along
+  every map continuous on $`S`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add)}`IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add`).
 
 These are the inputs of the action bound and the energy cutoff of the perturbed family at cap
-classes (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation.CompactCore`).
+classes
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation.CompactCore`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, for
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, for
   localized Hamiltonian perturbations and their curvature.
 -/
 
@@ -69,10 +75,10 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {G H : Puncture → ℝ → M → ℝ} {L : Puncture → ℝ}
 
-/-- **A core perturbation leaves the ends of the continuation family untouched.** If
-`δ = δ_s ds + δ_t dt` vanishes off a set `Y` on which the signed longitudinal coordinate of the end
-`q` is at most `1`, then beyond the height `2 + ∑ r, |L_r|` on the end `q`, past every neck, the
-perturbed datum `K_L + δ` is still `H_q(t) dt`. -/
+/-- *A core perturbation leaves the ends of the continuation family untouched.* If
+$`\delta = \delta_s ds + \delta_t dt` vanishes off a set {lean}`Y` on which the signed longitudinal
+coordinate of the end {lean}`q` is at most $`1`, then beyond the height $`2 + \sum_r |L_r|` on the
+end {lean}`q`, past every neck, the perturbed datum $`K_L + \delta` is still $`H_q(t) dt`. -/
 theorem pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm {δs δt : ℝ × ℝ → M → ℝ}
     {Y : Set (ℝ × ℝ)} {q : Puncture} (hcore : ∀ z ∈ Y, (positiveEndCoord q z).1 ≤ 1)
     (hs : ∀ z ∉ Y, δs z = 0) (ht : ∀ z ∉ Y, δt z = 0) {w : ℂ}
@@ -88,9 +94,10 @@ theorem pairOfPantsContinuationPerturbation_add_eq_smul_endAngularForm {δs δt 
   simp only [congrFun (hs _ hwY) x, congrFun (ht _ hwY) x, Pi.zero_apply, zero_smul, add_zero,
     pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_le hw]
 
-/-- **A core-perturbed continuation datum is smooth.** For inner and outer Hamiltonians of period
-one which are `C^n` on `ℝ × M` and a perturbation `δ = δ_s ds + δ_t dt` whose components are `C^n`
-on `(ℝ × ℝ) × M`, the datum `K_L + δ`, as a one-form on `ℂ`, is `C^n` on `S × M`. -/
+/-- *A core-perturbed continuation datum is smooth.* For inner and outer Hamiltonians of period one
+which are $`C^n` on $`\mathbb{R} \times M` and a perturbation $`\delta = \delta_s ds + \delta_t dt`
+whose components are $`C^n` on $`(\mathbb{R} \times \mathbb{R}) \times M`, the datum
+$`K_L + \delta`, as a one-form on $`\mathbb{C}`, is $`C^n` on $`S \times M`. -/
 theorem contMDiffAt_pairOfPantsContinuationPerturbation_add {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [TopologicalSpace M]
     [ChartedSpace F M] {n : ℕ∞} (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
@@ -110,8 +117,8 @@ theorem contMDiffAt_pairOfPantsContinuationPerturbation_add {E F : Type*} [Norme
     (((hδs.comp he).contMDiffAt.smul contMDiffAt_const).add
       ((hδt.comp he).contMDiffAt.smul contMDiffAt_const))
 
-/-- The components of the continuation datum vanish on a set `U` on which the signed
-longitudinal coordinate of every end is at most `1`. -/
+/-- The components of the continuation datum vanish on a set {lean}`U` on which the signed
+longitudinal coordinate of every end is at most $`1`. -/
 private theorem pairOfPantsContinuationPerturbation_components_eq_zero (L : Puncture → ℝ)
     {U : Set (ℝ × ℝ)} (hcore : ∀ z ∈ U, ∀ q : Puncture, (positiveEndCoord q z).1 ≤ 1) (v : ℂ)
     (z : ℝ × ℝ) (hz : z ∈ U) :
@@ -132,11 +139,12 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {ω : SmoothTwoForm I M} {G H : Puncture → ℝ → M → ℝ} {B D : Puncture → ℝ}
   {δs δt : ℝ × ℝ → M → ℝ} {Y U : Set (ℝ × ℝ)}
 
-/-- **Adding a core perturbation adds its curvature allowance to that of the continuation
-family.** Let the open set `U` lie in the core of `S`, where the signed longitudinal coordinate of
-every end is at most `1`, and contain the closed support `Y` of both components of `δ`. With
-`|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`, along every map `u` and for all neck positions, the
-integral of `|R_{K_L + δ}(u)|` is at most `∑ q, (B_q + D_q)` plus the integral of `|R_δ(u)|`. -/
+/-- *Adding a core perturbation adds its curvature allowance to that of the continuation family.*
+Let the open set {lean}`U` lie in the core of $`S`, where the signed longitudinal coordinate of
+every end is at most $`1`, and contain the closed support {lean}`Y` of both components of $`\delta`.
+With $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`, along every map {lean}`u` and for all neck
+positions, the integral of $`|R_{K_L + \delta}(u)|` is at most $`\sum_q (B_q + D_q)` plus the
+integral of $`|R_{\delta}(u)|`. -/
 theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le
     (ω : SmoothTwoForm I M) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -161,10 +169,11 @@ theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation
     (ω.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le hG hH hGs hHs
       hGB hHB hD L u) le_rfl
 
-/-- **The integrated curvature of a core-perturbed continuation datum.** Under the hypotheses of
-`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`, if
-the integral of `|R_δ(u)|` is at most `C ≥ 0`, then the integral of `R_{K_L + δ}(u)` over any set
-has absolute value at most `∑ q, (B_q + D_q) + C`, for all neck positions. -/
+/-- *The integrated curvature of a core-perturbed continuation datum.* Under the hypotheses of
+{name}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`,
+if the integral of $`|R_{\delta}(u)|` is at most $`C \ge 0`, then the integral of
+$`R_{K_L + \delta}(u)` over any set has absolute value at most $`\sum_q (B_q + D_q) + C`, for all
+neck positions. -/
 theorem abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le
     (ω : SmoothTwoForm I M) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -196,12 +205,12 @@ theorem abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation
     ((ω.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le hG hH hGs
       hHs hGB hHB hD L hY hU hYU hcore hs ht u).trans (add_le_add le_rfl hC)))
 
-/-- **The curvature of a core-perturbed continuation datum is integrable.** For a nondegenerate
+/-- *The curvature of a core-perturbed continuation datum is integrable.* For a nondegenerate
 two-form on a finite-dimensional manifold, the curvature of the pair-of-pants perturbation with
-continuation necks plus a `C¹` perturbation supported in a compact set `Y` of the core is integrable
-over `S` along every map continuous on `S`, for all neck positions. As in
-`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`, the
-open set `U` lies in the core and contains `Y`. -/
+continuation necks plus a $`C^1` perturbation supported in a compact set {lean}`Y` of the core is
+integrable over $`S` along every map continuous on $`S`, for all neck positions. As in
+{name}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_le`,
+the open set {lean}`U` lies in the core and contains {lean}`Y`. -/
 theorem IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add
     [FiniteDimensional ℝ E] (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1)
     (hH : ∀ q, Periodic (H q) 1) (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))

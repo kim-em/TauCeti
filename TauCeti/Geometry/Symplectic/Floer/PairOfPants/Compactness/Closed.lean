@@ -14,96 +14,104 @@ import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer pairs of pants in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `K` be the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` of
-period-one `C³` Hamiltonians `H_q` with `|H_q| ≤ B_q` on the three ends of `S = ℂ ∖ {0, 1}`. This
-file proves the interior part of Gromov–Floer compactness for solutions `u : S → M` of
-`(du - X_K)^{0,1} = 0`, on every compact window of the domain and along every end, with no
-condition on where the solutions take their values. The theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold` assume instead that the images
-stay in a compact subset of one symplectic chart.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the pair-of-pants perturbation
+{name}`TauCeti.Floer.pairOfPantsPerturbation` of period-one $`C^3` Hamiltonians $`H_q` with
+$`|H_q| \le B_q` on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`. This file proves the
+interior part of Gromov–Floer compactness for solutions $`u : S \to M` of $`(du - X_K)^{0,1} = 0`,
+on every compact window of the domain and along every end, with no condition on where the solutions
+take their values. The theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold` assume instead that the
+images stay in a compact subset of one symplectic chart.
 
 The general compactness theorem in a closed manifold,
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in the
-namespace `TauCeti.SmoothTwoForm` (`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`), applies
-once its hypotheses are checked for the pair of pants.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm`
+({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`), applies once its hypotheses are
+checked for the pair of pants.
 
-* **The data in the charts of `M`.** The Hamiltonian vector fields of the perturbation, read in the
-  chart at any point of `M`, are `C²` on `S` times the chart target
-  (`IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation` in the
-  namespace `TauCeti.SmoothTwoForm`), since the family `z ↦ K_z(v)` is `C³` jointly in `z ∈ S`
-  and the target point (`TauCeti.Floer.contMDiffAt_uncurry_pairOfPantsPerturbation`). The
-  almost complex structures read in the charts are assumed `C²`.
-* **The energy bound.** The energy of a solution over any part of `S` is at most its topological
-  energy `∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt` plus `B₀ + B₁ + B_∞`
-  (`IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le` in the namespace
-  `TauCeti.SmoothTwoForm`). The energy density of a solution with converging end loops and
-  integrable area density is integrable
-  (`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation`, same namespace), so
-  finite energy is a conclusion here, not a hypothesis.
-* **Along the ends.** A translated end `vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` solves the cylindrical Floer
-  equation of the positive end `q`, with energy at most that of `uₖ`
-  (`contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_positiveEndChart_add` in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), so the same theorem applies to the
-  translated ends on a fixed window, with a threshold that does not depend on the heights `Rₖ`.
-  When `Rₖ → ∞`, the limits are where the Floer cylinders breaking off at the end `q` are found.
+* *The data in the charts of $`M`.* The Hamiltonian vector fields of the perturbation, read in the
+  chart at any point of $`M`, are $`C^2` on $`S` times the chart target
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation)}`IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt_pairOfPantsPerturbation`
+  in the namespace {name}`TauCeti.SmoothTwoForm`), since the family $`z \mapsto K_z(v)` is $`C^3`
+  jointly in $`z \in S` and the target point
+  ({name}`TauCeti.Floer.contMDiffAt_uncurry_pairOfPantsPerturbation`). The almost complex structures
+  read in the charts are assumed $`C^2`.
+* *The energy bound.* The energy of a solution over any part of $`S` is at most its topological
+  energy $`\int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\, dt` plus $`B_0 + B_1 + B_{\infty}`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`
+  in the namespace {name}`TauCeti.SmoothTwoForm`). The energy density of a solution with converging
+  end loops and integrable area density is integrable
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation`,
+  same namespace), so finite energy is a conclusion here, not a hypothesis.
+* *Along the ends.* A translated end $`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` solves the
+  cylindrical Floer equation of the positive end $`q`, with energy at most that of $`u_k`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_positiveEndChart_add)}`contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_positiveEndChart_add`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), so the same theorem applies to
+  the translated ends on a fixed window, with a threshold that does not depend on the heights
+  $`R_k`. When $`R_k \to \infty`, the limits are where the Floer cylinders breaking off at the end
+  $`q` are found.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in `M` are measured through an
-injective differentiable map `e : M → F` into a normed space, such as the Whitney embedding of a
-closed manifold, with the structures uniformly tame with respect to `e` and the pushforwards
-through `e` of the Hamiltonian vector fields bounded.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F` into a normed space, such as the Whitney
+embedding of a closed manifold, with the structures uniformly tame with respect to $`e` and the
+pushforwards through $`e` of the Hamiltonian vector fields bounded.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPantsPerturbation`: on
-  a compact window `D ⊆ S`, a sequence of Floer pairs of pants of topological energy at most `A`
-  has a subsequence converging off a finite set `Z` of bubbling points, with
-  `#Z * δ ≤ A + B₀ + B₁ + B_∞` for a threshold `δ > 0` depending only on the data and `D`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart`: the
-  same for the translated ends of Floer pairs of pants of energy at most `E`, on a compact window
-  of the positive end chart, with `#Z * δ ≤ E`. The threshold depends only on the data of the end,
-  so the perturbations and structures may change along the sequence away from that end. It is
-  derived from
-  `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_positiveEndHamiltonian`,
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPantsPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPantsPerturbation`:
+  on a compact window $`D \subseteq S`, a sequence of Floer pairs of pants of topological energy at
+  most $`A` has a subsequence converging off a finite set $`Z` of bubbling points, with
+  $`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}` for a threshold $`\delta > 0` depending only on
+  the data and $`D`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart`:
+  the same for the translated ends of Floer pairs of pants of energy at most $`E`, on a compact
+  window of the positive end chart, with $`\#Z \cdot \delta \le E`. The threshold depends only on
+  the data of the end, so the perturbations and structures may change along the sequence away from
+  that end. It is derived from
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_positiveEndHamiltonian)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_positiveEndHamiltonian`,
   the same statement for solutions of the cylindrical equation of the end on the window itself,
   which also applies to translated ends of solutions that solve the equation of the end only along
-  the translated windows.
-  For end structures `J_q(t)` and an end Hamiltonian `H_q` of period one in `t`, its uniformity
-  hypotheses hold by compactness of `M`, and
-  `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic`
+  the translated windows. For end structures $`J_q(t)` and an end Hamiltonian $`H_q` of period one
+  in $`t`, its uniformity hypotheses hold by compactness of $`M`, and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic`
   is the statement without them.
-* `exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_le`: on a compact
-  part of `S`, the bounds on the pushforwards of the Hamiltonian vector fields of the perturbation
-  that the first theorem takes hold for every `C¹` map `e` and `C¹` Hamiltonians `H_q`, since each
-  component of the perturbation is `C¹` jointly on `S × M`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_le)}`exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_le`:
+  on a compact part of $`S`, the bounds on the pushforwards of the Hamiltonian vector fields of the
+  perturbation that the first theorem takes hold for every $`C^1` map $`e` and $`C^1` Hamiltonians
+  $`H_q`, since each component of the perturbation is $`C^1` jointly on $`S \times M`.
 
-In the namespace `TauCeti.SmoothTwoForm`, the conclusions of the end theorem are read back on the
-domain through `g(y) = φ'_q(y + (m, 0))`:
-`eventually_ofReal_le_withDensity_image_positiveEndChart_add` moves the concentration of energy at
-the bubbling points to their images under `g`, and
-`exists_mem_nhds_forall_floerEnergyDensity_le_image_positiveEndChart_add` moves the bounds on the
-energy densities to bounds near every other point of the image of the window, through the Jacobian
-of `g`.
-In the namespace `TauCeti.Floer`, every point at least `T + 2` out along an end lies in the image
-of an end window under some such `g` (`exists_mem_image_positiveEndChart_add`), and locally uniform
-convergence of the readings `fₙ ∘ g` on a window off a finite set gives locally uniform convergence
-of the `fₙ` on its image under `g` (`exists_tendstoLocallyUniformlyOn_image_positiveEndChart_add`).
+In the namespace {name}`TauCeti.SmoothTwoForm`, the conclusions of the end theorem are read back on
+the domain through $`g(y) = \varphi'_q(y + (m, 0))`:
+{forward (full := TauCeti.SmoothTwoForm.eventually_ofReal_le_withDensity_image_positiveEndChart_add)}`eventually_ofReal_le_withDensity_image_positiveEndChart_add`
+moves the concentration of energy at the bubbling points to their images under $`g`, and
+{forward (full := TauCeti.SmoothTwoForm.exists_mem_nhds_forall_floerEnergyDensity_le_image_positiveEndChart_add)}`exists_mem_nhds_forall_floerEnergyDensity_le_image_positiveEndChart_add`
+moves the bounds on the energy densities to bounds near every other point of the image of the
+window, through the Jacobian of $`g`. In the namespace TauCeti.Floer, every point at least $`T + 2`
+out along an end lies in the image of an end window under some such $`g`
+({forward (full := TauCeti.Floer.exists_mem_image_positiveEndChart_add)}`exists_mem_image_positiveEndChart_add`),
+and locally uniform convergence of the readings $`f_n \circ g` on a window off a finite set gives
+locally uniform convergence of the $`f_n` on its image under $`g`
+({forward (full := TauCeti.Floer.exists_tendstoLocallyUniformlyOn_image_positiveEndChart_add)}`exists_tendstoLocallyUniformlyOn_image_positiveEndChart_add`).
 
-The regularity of the limits, the bubbles at the points of `Z` and the assembly of the limits at the
-ends into a broken configuration are not treated here.
+The regularity of the limits, the bubbles at the points of $`Z` and the assembly of the limits at
+the ends into a broken configuration are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
 -/
 
@@ -121,23 +129,27 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Solutions of the Floer equation of an end in a closed manifold converge off finitely many
-bubbling points.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q` be a
-Hamiltonian which is `C³` on `ℝ × M`, and let `J_q(t, x)` be structures on the tangent spaces of
-`M`, tamed by `ω` and `C²` read in the chart at every point of `M`. Let `e : M → F` be injective and
-differentiable, with the structures `J_q` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_q v)` with `c > 0`, and the pushforwards through `e` of the Hamiltonian
-vector fields of the end Hamiltonians `H'_q(t)` at most `L`. Fix a compact window `D ⊆ ℝ × ℝ` of
-the positive end chart. There is a threshold `δ > 0` with the following property. Let `vₖ` be `C³`
-solutions on an open `Ω ⊆ D` of the cylindrical Floer equation `(dv - X_{H'_q} dt)^{0,1} = 0` of
-the positive end `q`, for the structures `J_q(±t, v)`, with integrable energy density and energy
-at most `E` over `Ω`. Then there are a subsequence `φ` and a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`
-such that, along `φ`, every disc about a point of `Z` eventually carries energy at least `δ`, the
-energy densities are uniformly bounded on every compact subset of `Ω \ Z`, and the `vₖ` converge on
-`Ω \ Z` to a continuous map `v`, locally uniformly after applying `e` and pointwise in `M`. The
-threshold depends only on the data of the end and on `D`, so it serves every sequence of
-translated ends `vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))` of solutions of Floer equations that agree with the
-equation of the end along the translated windows, whatever the solutions are elsewhere. -/
+/-- *Solutions of the Floer equation of an end in a closed manifold converge off finitely many
+bubbling points.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+$`H_q` be a Hamiltonian which is $`C^3` on $`\mathbb{R} \times M`, and let $`J_q(t, x)` be
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^2` read in the chart at
+every point of {lean}`M`. Let $`e : M \to F` be injective and differentiable, with the structures
+$`J_q` uniformly tame with respect to {lean}`e`, $`c \, \|d e\, v\|^2 \le \omega(v, J_q v)` with
+$`c > 0`, and the pushforwards through {lean}`e` of the Hamiltonian vector fields of the end
+Hamiltonians $`H'_q(t)` at most {lean}`L`. Fix a compact window
+$`D \subseteq \mathbb{R} \times \mathbb{R}` of the positive end chart. There is a threshold
+$`\delta > 0` with the following property. Let $`v_k` be $`C^3` solutions on an open
+$`\Omega \subseteq D` of the cylindrical Floer equation $`(dv - X_{H'_q} dt)^{0,1} = 0` of the
+positive end {lean}`q`, for the structures $`J_q(\pm t, v)`, with integrable energy density and
+energy at most {lean}`E` over $`\Omega`. Then there are a subsequence $`\varphi` and a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E` such that, along $`\varphi`, every disc about a
+point of $`Z` eventually carries energy at least $`\delta`, the energy densities are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and the $`v_k` converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. The threshold depends only on the data of the end and on {lean}`D`, so it
+serves every sequence of translated ends $`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))` of solutions of
+Floer equations that agree with the equation of the end along the translated windows, whatever the
+solutions are elsewhere. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_positiveEndHamiltonian
     (hω : ω.IsNondegenerate) {q : Puncture}
     (hHq : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -186,15 +198,16 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_posit
       ((norm_nonneg _).trans (hL 0 x)))
     fun w _ x ↦ hL w.2 x
 
-/-- **Solutions of the Floer equation of an end in a closed manifold converge off finitely many
-bubbling points, for periodic end data.** The case of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_positiveEndHamiltonian` in
-which the end structures `J_q(t)` are smooth almost complex structures on `M`, tamed by `ω`, of
-period one in `t` and jointly `C²` on `ℝ × M`, the Hamiltonian `H_q` has period one, and `e` is
-`C¹`. By compactness of `M` and periodicity in `t`, the structures are then `C²` read in the
-charts, uniformly tame with respect to `e`, and the pushforwards through `e` of the Hamiltonian
-vector fields of the end Hamiltonians `H'_q(t)` are bounded, so the threshold `δ > 0` depends only
-on the data of the end and on the compact window `D`. -/
+/-- *Solutions of the Floer equation of an end in a closed manifold converge off finitely many
+bubbling points, for periodic end data.* The case of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_positiveEndHamiltonian` in
+which the end structures $`J_q(t)` are smooth almost complex structures on {lean}`M`, tamed by
+{lean}`ω`, of period one in $`t` and jointly $`C^2` on $`\mathbb{R} \times M`, the Hamiltonian
+$`H_q` has period one, and {lean}`e` is $`C^1`. By compactness of {lean}`M` and periodicity in $`t`,
+the structures are then $`C^2` read in the charts, uniformly tame with respect to {lean}`e`, and the
+pushforwards through {lean}`e` of the Hamiltonian vector fields of the end Hamiltonians $`H'_q(t)`
+are bounded, so the threshold $`\delta > 0` depends only on the data of the end and on the compact
+window {lean}`D`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_endHamiltonian_of_periodic
     (hω : ω.IsNondegenerate) {q : Puncture} (hH : Periodic (H q) 1)
@@ -240,13 +253,13 @@ theorem
     hHq hJq hJt (he.mdifferentiable one_ne_zero) he_inj hc (fun t x ↦ hJc t x (mem_univ x)) hL hD
 
 omit [I.Boundaryless] in
-/-- **The Hamiltonian vector fields of the perturbation are bounded on compact parts of `S`.** Let
-`M` be compact and let `H_q` be period-one `C¹` Hamiltonians. On a compact part `D` of
-`S = ℂ ∖ {0, 1}`, the pushforwards through a `C¹` map `e : M → F` of the Hamiltonian vector fields
-of a component `K(v)` of the pair-of-pants perturbation are bounded, uniformly in the target point.
-These are the bounds that
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPantsPerturbation` takes
-on its window. -/
+/-- *The Hamiltonian vector fields of the perturbation are bounded on compact parts of $`S`.* Let
+{lean}`M` be compact and let $`H_q` be period-one $`C^1` Hamiltonians. On a compact part {lean}`D`
+of $`S = \mathbb{C} \setminus \{0, 1\}`, the pushforwards through a $`C^1` map $`e : M \to F` of the
+Hamiltonian vector fields of a component $`K(v)` of the pair-of-pants perturbation are bounded,
+uniformly in the target point. These are the bounds that
+{forward}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPantsPerturbation`
+takes on its window. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_pairOfPantsPerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -269,22 +282,27 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **Floer pairs of pants in a closed manifold converge off finitely many bubbling points.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M`, let `K` be the pair-of-pants perturbation
-of period-one `C³` Hamiltonians `H_q` with `|H_q| ≤ B_q`, and let `J(z, x)` be structures on the
-tangent spaces of `M`, tamed by `ω` over `S = ℂ ∖ {0, 1}` (read in real coordinates), which are `C²`
-read in the chart at every point of `M`. Let `e : M → F` be injective and differentiable, let
-`D ⊆ S` be compact, and over `D` let the structures be uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and let the pushforwards through `e` of the Hamiltonian
-vector fields of the two components of `K` be at most `L`. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C³` solutions of `(du - X_K)^{0,1} = 0` on `S` for `J(z, u)`,
-whose end loops `t ↦ uₖ(φ_q(±R + i t))` converge pointwise to loops `xₖ(q)` as `R → ∞`, with
-integrable area density and topological energy `∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ(q)(t)) dt ≤ A`,
-and let `Ω ⊆ D` be open; finiteness of their energy is not assumed. Then there are a
-subsequence `φ` and a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + B₀ + B₁ + B_∞` such that, along `φ`,
-every disc about a point of `Z` eventually carries energy at least `δ`, the energy densities are
-uniformly bounded on every compact subset of `Ω \ Z`, and the solutions converge on `Ω \ Z` to a
-continuous map `v`, locally uniformly after applying `e` and pointwise in `M`. -/
+/-- *Floer pairs of pants in a closed manifold converge off finitely many bubbling points.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`K` be the pair-of-pants
+perturbation of period-one $`C^3` Hamiltonians $`H_q` with $`|H_q| \le B_q`, and let $`J(z, x)` be
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` over
+$`S = \mathbb{C} \setminus \{0, 1\}` (read in real coordinates), which are $`C^2` read in the chart
+at every point of {lean}`M`. Let $`e : M \to F` be injective and differentiable, let
+$`D \subseteq S` be compact, and over {lean}`D` let the structures be uniformly tame with respect to
+{lean}`e`, $`c \, \|d e\, v\|^2 \le \omega(v, J v)` with $`c > 0`, and let the pushforwards through
+{lean}`e` of the Hamiltonian vector fields of the two components of $`K` be at most {lean}`L`. There
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of
+$`(du - X_K)^{0,1} = 0` on $`S` for $`J(z, u)`, whose end loops
+$`t \mapsto u_k(\varphi_q(\pm R + i t))` converge pointwise to loops $`x_k(q)` as $`R \to \infty`,
+with integrable area density and topological energy
+$`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k(q)(t))\, dt \le A`, and let
+$`\Omega \subseteq D` be open; finiteness of their energy is not assumed. Then there are a
+subsequence $`\varphi` and a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}` such that, along $`\varphi`, every disc about a
+point of $`Z` eventually carries energy at least $`\delta`, the energy densities are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and the solutions converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairOfPantsPerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -351,27 +369,30 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pairO
     (fun q ↦ (hHs q).of_le (by norm_num)) hB ((hu k).of_le (by norm_num)) (hx k) (hA k)
     (J := fun z ↦ J z (u k z)) (fun z hz ↦ hJt z hz _) (hfl k) hΩS]
 
-/-- **The translated ends of Floer pairs of pants in a closed manifold converge off finitely many
-bubbling points.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q` be a
-period-one Hamiltonian which is `C³` on `ℝ × M`, and let `J_q(t, x)` be structures on the tangent
-spaces of `M`, tamed by `ω` and `C²` read in the chart at every point of `M`. Let `e : M → F` be
-injective and differentiable, with the structures `J_q` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_q v)` with `c > 0`, and the pushforwards through `e` of the Hamiltonian
-vector fields of the end Hamiltonians `H'_q(t)` at most `L`. Fix a compact window
-`D ⊆ (max T₀ 0, ∞) × (t₀, t₀ + 1)` of the positive end chart. There is a threshold `δ > 0` with
-the following property. Let `Kₖ` be perturbations on `ℂ` equal to `H_q(t) dt` beyond
-`T₀` on the end `q`, and `Jₖ(z, x)` structures on the tangent spaces of `M`, `z` read in real
-coordinates, with `Jₖ(φ_q(±s, t), x) = J_q(t, x)` on the end `q` beyond `T₀`. Let `uₖ` be `C³`
-solutions of `(du - X_{Kₖ})^{0,1} = 0` for `Jₖ(z, u)` with energy at most `E ≥ 0` on open sets
-`Uₖ` containing the part `s > max T₀ 0` of the positive end chart, such as Floer pairs of pants on
-`S = Uₖ`, let `Rₖ ≥ 0` be heights, and let `Ω ⊆ D` be open. Then there are a subsequence `φ` and a
-finite set `Z ⊆ Ω` with `#Z * δ ≤ E` such that, along `φ`, for the translated ends
-`vₖ(z) = uₖ(φ'_q(z + (Rₖ, 0)))`, every disc about a point of `Z` eventually carries energy at least
-`δ` for the cylindrical datum `H'_q dt`, the energy densities are uniformly bounded on every
-compact subset of `Ω \ Z`, and the translated ends converge on `Ω \ Z` to a continuous map `v`,
-locally uniformly after applying `e` and pointwise in `M`. The threshold depends only on the end
-data, so the perturbations and structures may vary along the sequence away from the end `q`, as
-they do along a family. -/
+/-- *The translated ends of Floer pairs of pants in a closed manifold converge off finitely many
+bubbling points.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+$`H_q` be a period-one Hamiltonian which is $`C^3` on $`\mathbb{R} \times M`, and let $`J_q(t, x)`
+be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^2` read in the chart at
+every point of {lean}`M`. Let $`e : M \to F` be injective and differentiable, with the structures
+$`J_q` uniformly tame with respect to {lean}`e`, $`c \, \|d e\, v\|^2 \le \omega(v, J_q v)` with
+$`c > 0`, and the pushforwards through {lean}`e` of the Hamiltonian vector fields of the end
+Hamiltonians $`H'_q(t)` at most {lean}`L`. Fix a compact window
+$`D \subseteq (\max T_0 0, \infty) \times (t_0, t_0 + 1)` of the positive end chart. There is a
+threshold $`\delta > 0` with the following property. Let $`K_k` be perturbations on $`\mathbb{C}`
+equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, and $`J_k(z, x)` structures on the
+tangent spaces of {lean}`M`, $`z` read in real coordinates, with
+$`J_k(\varphi_q(\pm s, t), x) = J_q(t, x)` on the end {lean}`q` beyond {lean}`T₀`. Let $`u_k` be
+$`C^3` solutions of $`(du - X_{K_k})^{0,1} = 0` for $`J_k(z, u)` with energy at most $`E \ge 0` on
+open sets $`U_k` containing the part $`s > \max T_0 0` of the positive end chart, such as Floer
+pairs of pants on $`S = U_k`, let $`R_k \ge 0` be heights, and let $`\Omega \subseteq D` be open.
+Then there are a subsequence $`\varphi` and a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E` such that, along $`\varphi`, for the translated ends
+$`v_k(z) = u_k(\varphi'_q(z + (R_k, 0)))`, every disc about a point of $`Z` eventually carries
+energy at least $`\delta` for the cylindrical datum $`H'_q dt`, the energy densities are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and the translated ends converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. The threshold depends only on the end data, so the perturbations and
+structures may vary along the sequence away from the end {lean}`q`, as they do along a family. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart
     (hω : ω.IsNondegenerate) {T₀ : ℝ} {q : Puncture} (hH : Periodic (H q) 1)
     (hHq : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -430,8 +451,8 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 
 namespace TauCeti.Floer
 
-/-- A point at least `T + 2` out along the end `q` lies in the image of an end window under
-`y ↦ φ'_q(y + (m, 0))` for some `m ∈ ℕ`. -/
+/-- A point at least $`T + 2` out along the end {lean}`q` lies in the image of an end window under
+$`y \mapsto \varphi'_q(y + (m, 0))` for some $`m \in \mathbb{N}`. -/
 theorem exists_mem_image_positiveEndChart_add {q : Puncture} {z : ℝ × ℝ}
     (hz : equivRealProdCLM.symm z ≠ q.endCenter) {T : ℝ}
     (hT : T + 2 ≤ (positiveEndCoord q z).1) :
@@ -445,10 +466,11 @@ theorem exists_mem_image_positiveEndChart_add {q : Puncture} {z : ℝ × ℝ}
   have hper : Periodic (fun t ↦ positiveEndChart q (s, t)) 1 := positiveEndChart_add_one q s
   exact ⟨m, b, (s - m, t - k), hy, by simpa [hzc] using hper.sub_int_mul_eq k (x := t)⟩
 
-/-- **Convergence on a window of an end, read on the domain.** Let `g(y) = φ'_q(y + (m, 0))` be the
-translated positive end chart of the end `q`, and let `Ω` be an open window whose translate by
-`(m, 0)` lies in a band of angular width one beyond `0`. If the readings `fₙ ∘ g` converge locally
-uniformly on `Ω \ Z`, then the `fₙ` converge locally uniformly on `g(Ω) \ g(Z)`. -/
+/-- *Convergence on a window of an end, read on the domain.* Let $`g(y) = \varphi'_q(y + (m, 0))` be
+the translated positive end chart of the end {lean}`q`, and let {lean}`Ω` be an open window whose
+translate by $`(m, 0)` lies in a band of angular width one beyond $`0`. If the readings
+$`f_n \circ g` converge locally uniformly on {lean}`Ω \ Z`, then the $`f_n` converge locally
+uniformly on $`g(\Omega) \setminus g(Z)`. -/
 theorem exists_tendstoLocallyUniformlyOn_image_positiveEndChart_add {α : Type*}
     [UniformSpace α] {q : Puncture} {m : ℕ} {T t₀ : ℝ} {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)
     (hΩT : ∀ z ∈ Ω, z + ((m : ℝ), 0) ∈ Ioi (max T 0) ×ˢ Ioo t₀ (t₀ + 1)) {Z : Finset (ℝ × ℝ)}
@@ -476,14 +498,15 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
 
-/-- **Energy concentration on a window of an end, read on the domain.** Let `Kₖ` be perturbations
-equal to `H_q(t) dt` beyond `T₀` on the end `q`, let `g(y) = φ'_q(y + (m, 0))` be the translated
-positive end chart of the end `q`, and let `Ω` be an open window whose translate by `(m, 0)` lies
-beyond `max T 0`, for `T ≥ T₀`, in a band of angular width one. Let `uₖ` be differentiable on open
-sets `Uₖ` containing the part `s > max T 0` of the positive end chart, such as `S`. If the energy
-`δ` of the end readings `uₖ ∘ g` concentrates in every disc about a point of `Z ⊆ Ω`, then every
-neighbourhood of a point of `g(Z)` eventually carries energy at least `δ` for the energy measure
-of `uₖ` on `Uₖ`. -/
+/-- *Energy concentration on a window of an end, read on the domain.* Let $`K_k` be perturbations
+equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, let $`g(y) = \varphi'_q(y + (m, 0))`
+be the translated positive end chart of the end {lean}`q`, and let {lean}`Ω` be an open window whose
+translate by $`(m, 0)` lies beyond {lean}`max T 0`, for $`T \ge T_0`, in a band of angular width
+one. Let $`u_k` be differentiable on open sets $`U_k` containing the part
+{forward_lean}`s > max T 0` of the positive end chart, such as $`S`. If the energy {lean}`δ` of the
+end readings $`u_k \circ g` concentrates in every disc about a point of $`Z \subseteq \Omega`, then
+every neighbourhood of a point of $`g(Z)` eventually carries energy at least {lean}`δ` for the
+energy measure of $`u_k` on $`U_k`. -/
 theorem eventually_ofReal_le_withDensity_image_positiveEndChart_add
     {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ} {q : Puncture}
     (hKH : ∀ k w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -525,15 +548,16 @@ theorem eventually_ofReal_le_withDensity_image_positiveEndChart_add
   exact (ENNReal.ofReal_le_ofReal hn).trans
     TauCeti.MeasureTheory.ofReal_integral_le_lintegral_ofReal
 
-/-- **Bounds on the energy densities on a window of an end, read on the domain.** Let `Kₖ` be
-perturbations equal to `H_q(t) dt` beyond `T₀` on the end `q`, let `g(y) = φ'_q(y + (m, 0))` be the
-translated positive end chart of the end `q`, and let `Ω` be an open window whose translate by
-`(m, 0)` lies beyond `max T 0`, for `T ≥ T₀`, in a band of angular width one. Let `uₖ` be
-differentiable on open sets `Uₖ` containing the part `s > max T 0` of the positive end chart, such
-as `S`. If along `φ` the energy densities of the end readings `uₖ ∘ g` are uniformly bounded on
-every compact subset of `Ω \ Z`, then the energy densities of the `uₖ` are uniformly bounded near
-every point of `g(Ω) \ g(Z)`, since the energy density of `uₖ ∘ g` is that of `uₖ` times the
-Jacobian of `g`. -/
+/-- *Bounds on the energy densities on a window of an end, read on the domain.* Let $`K_k` be
+perturbations equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, let
+$`g(y) = \varphi'_q(y + (m, 0))` be the translated positive end chart of the end {lean}`q`, and let
+{lean}`Ω` be an open window whose translate by $`(m, 0)` lies beyond {lean}`max T 0`, for
+$`T \ge T_0`, in a band of angular width one. Let $`u_k` be differentiable on open sets $`U_k`
+containing the part {forward_lean}`s > max T 0` of the positive end chart, such as $`S`. If along
+{lean}`φ` the energy densities of the end readings $`u_k \circ g` are uniformly bounded on every
+compact subset of {lean}`Ω \ Z`, then the energy densities of the $`u_k` are uniformly bounded near
+every point of $`g(\Omega) \setminus g(Z)`, since the energy density of $`u_k \circ g` is that of
+$`u_k` times the Jacobian of $`g`. -/
 theorem exists_mem_nhds_forall_floerEnergyDensity_le_image_positiveEndChart_add
     {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ} {q : Puncture}
     (hKH : ∀ k w x, T₀ ≤ q.endSign * (q.endCoord w).re →

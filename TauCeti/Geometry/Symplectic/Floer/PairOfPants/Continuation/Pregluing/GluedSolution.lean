@@ -7,52 +7,58 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The glued pairs of pants with a continuation neck are transversal and locally unique
 
-Pair-of-pants products for two choices of end Hamiltonians are compared through the
-one-dimensional moduli spaces of pairs of pants with continuation necks, at whose ends a
-continuation cylinder breaks off an end of a pair of pants. Let `u` be a Floer pair of pants on
-`S = ℂ ∖ {0, 1}` for the perturbation with continuation necks with no continuation on the end `q`,
-with its end `q` converging exponentially to a one-periodic orbit `x` of the end Hamiltonian
-`G'_q`, and let `v` be a continuation cylinder from `G'_q` to `H'_q` converging to `x` as
-`s → -∞`, as in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing`.
-For a gluing parameter `R` the pre-glued pair of pants `w_R = preglueEnd q x u v R` is an
-approximate solution of the datum `K_R` with its continuation neck on `q` at `2R`, a datum that
-depends on `R`. Suppose that for every large `R` the linearized operator
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of `K_R` along `w_R`, `2 < p < ∞`, has a right inverse of
-norm at most `C₁`. Then the Newton iteration corrects `w_R` to a solution of the Floer equation of
-`K_R`, a classical one for data of class `C^ℓ`
-(`exists_eventually_exists_floerOperator_eq_zero_continuationNecks_preglueEnd`, in the namespace
-`TauCeti.SymplecticForm`). This file proves the two other properties of these glued solutions that
-the gluing theorem needs, each uniformly in `R`, in the namespace `TauCeti.SymplecticForm`:
+Pair-of-pants products for two choices of end Hamiltonians are compared through the one-dimensional
+moduli spaces of pairs of pants with continuation necks, at whose ends a continuation cylinder
+breaks off an end of a pair of pants. Let $`u` be a Floer pair of pants on
+$`S = \mathbb{C} \setminus \{0, 1\}` for the perturbation with continuation necks with no
+continuation on the end $`q`, with its end $`q` converging exponentially to a one-periodic orbit
+$`x` of the end Hamiltonian $`G'_q`, and let $`v` be a continuation cylinder from $`G'_q` to $`H'_q`
+converging to $`x` as $`s \to -\infty`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Gluing`. For a gluing
+parameter $`R` the pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` is an
+approximate solution of the datum $`K_R` with its continuation neck on $`q` at $`2R`, a datum that
+depends on $`R`. Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of $`K_R` along $`w_R`, $`2 < p < \infty`, has a
+right inverse of norm at most $`C_1`. Then the Newton iteration corrects $`w_R` to a solution of the
+Floer equation of $`K_R`, a classical one for data of class $`C^{\mathcal{l}}`
+({name (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_continuationNecks_preglueEnd)}`exists_eventually_exists_floerOperator_eq_zero_continuationNecks_preglueEnd`,
+in the namespace {name}`TauCeti.SymplecticForm`). This file proves the two other properties of these
+glued solutions that the gluing theorem needs, each uniformly in $`R`, in the namespace
+{name}`TauCeti.SymplecticForm`:
 
-* **Transversality.** There is `r > 0`, independent of `R`, such that the derivative of the
-  conformal Floer section of `K_R` around `w_R` has a right inverse of norm at most `2 C₁` at every
-  `y` with `‖y‖ ≤ r`, and the glued correction lies in that ball
-  (`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_continuationNecks_preglueEnd`).
-* **Local surjectivity.** There is `r > 0`, independent of `R`, such that for every large `R` some
-  right inverse `Q` of `D_{w_R}` of norm at most `C₁` parametrizes the solutions `w_R + ξ` with
-  `‖ξ‖ ≤ r` by their kernel components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`: a solution is determined
-  by its kernel component, and every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component
-  of one
-  (`exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq`).
+* *Transversality.* There is $`r > 0`, independent of $`R`, such that the derivative of the
+  conformal Floer section of $`K_R` around $`w_R` has a right inverse of norm at most $`2 C_1` at
+  every $`y` with $`\|y\| \le r`, and the glued correction lies in that ball
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_continuationNecks_preglueEnd)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_continuationNecks_preglueEnd`).
+* *Local surjectivity.* There is $`r > 0`, independent of $`R`, such that for every large $`R` some
+  right inverse $`Q` of $`D_{w_R}` of norm at most $`C_1` parametrizes the solutions $`w_R + \xi`
+  with $`\|\xi\| \le r` by their kernel components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`: a
+  solution is determined by its kernel component, and every $`k \in \ker D_{w_R}` with
+  $`\|k\| \le r / 2` is the kernel component of one
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq`).
 
-These are the statements of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution`
-for the moving neck. Both are instances of the versions there for data depending on the gluing
-parameter, which take the pre-gluing error as a hypothesis, applied to the error estimate of the
-datum with a continuation neck
-(`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le`,
-in the namespace `TauCeti.SymplecticForm`). The uniform right inverses on `W^{1,p}_0(S)` are a
-hypothesis here, as in the Newton step.
+These are the statements of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution` for the moving neck.
+Both are instances of the versions there for data depending on the gluing parameter, which take the
+pre-gluing error as a hypothesis, applied to the error estimate of the datum with a continuation
+neck
+({name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le`,
+in the namespace {name}`TauCeti.SymplecticForm`). The uniform right inverses on $`W^{1,p}_0(S)` are
+a hypothesis here, as in the Newton step.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of the pair of pants and the
   compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -69,20 +75,21 @@ open Floer Real
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {G H : Puncture → ℝ → V → ℝ} {q : Puncture} {L : Puncture → ℝ}
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
-/-- **The glued pairs of pants with a continuation neck are transversal.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_continuationNecks_preglueEnd_add`, in the
-namespace `TauCeti.SymplecticForm`, there are `C'` and `r > 0` such that for every large gluing
-parameter `R` the following hold, for the conformal Floer section `S_R` around the pre-glued pair
-of pants `w_R = preglueEnd q x u v R` (`TauCeti.SymplecticForm.floerConformalSection`) of the datum
-`K_R` with its continuation neck on `q` at `2R`:
+/-- *The glued pairs of pants with a continuation neck are transversal.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_continuationNecks_preglueEnd_add`, in the
+namespace {name}`TauCeti.SymplecticForm`, there are $`C'` and $`r > 0` such that for every large
+gluing parameter $`R` the following hold, for the conformal Floer section $`S_R` around the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`
+({name}`TauCeti.SymplecticForm.floerConformalSection`) of the datum $`K_R` with its continuation
+neck on {lean}`q` at $`2R`:
 
-* at every `y ∈ W^{1,p}_0(S)` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right
-  inverse of norm at most `2 C₁`, so it is onto;
-* some `ξ ∈ W^{1,p}_0(S)` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a solution of the
-  Floer equation of `K_R` in jet form.
+* at every $`y \in W^{1,p}_0(S)` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear
+  right inverse of norm at most $`2 C_1`, so it is onto;
+* some $`\xi \in W^{1,p}_0(S)` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a solution of the Floer equation of $`K_R` in jet form.
 
-So the glued solution is a transversal zero, and so is every zero within `r` of `w_R`; the radius
-`r` and the bound on the right inverses do not depend on `R`. -/
+So the glued solution is a transversal zero, and so is every zero within $`r` of $`w_R`; the radius
+$`r` and the bound on the right inverses do not depend on $`R`. -/
 theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_continuationNecks_preglueEnd
     (ω : SymplecticForm V) (hG : Periodic (G q) 1) (hH : Periodic (H q) 1)
     (hGs : ContDiff ℝ 2 (uncurry (G q))) (hHs : ContDiff ℝ 2 (uncurry (H q)))
@@ -190,23 +197,26 @@ theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_continuation
     (exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_continuationNecks_preglueEnd_le
       ω hG hH hGs hHs hJe hJeq hx hxp hu huF hv hvp hvF hκ hux hdux hvx hdvx p) hQ
 
-/-- **Near the pair of pants pre-glued to a continuation cylinder, the solutions form a graph over
-the kernel.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_continuationNecks_preglueEnd_add`, in the
-namespace `TauCeti.SymplecticForm`, there is `r > 0` such that for every large gluing parameter `R`
-the linearized operator `D_{w_R}` of the datum `K_R` with its continuation neck on `q` at `2R`,
-along the pre-glued pair of pants `w_R = preglueEnd q x u v R`, has a right inverse `Q` of norm at
-most `C₁` for which the solutions `w_R + ξ` of the Floer equation of `K_R` in jet form with
-`‖ξ‖ ≤ r` are parametrized by their kernel components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`:
+/-- *Near the pair of pants pre-glued to a continuation cylinder, the solutions form a graph over
+the kernel.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_continuationNecks_preglueEnd_add`, in the
+namespace {name}`TauCeti.SymplecticForm`, there is $`r > 0` such that for every large gluing
+parameter $`R` the linearized operator $`D_{w_R}` of the datum $`K_R` with its continuation neck on
+{lean}`q` at $`2R`, along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, has a right inverse $`Q` of norm at most
+{lean}`C₁` for which the solutions $`w_R + \xi` of the Floer equation of $`K_R` in jet form with
+$`\|\xi\| \le r` are parametrized by their kernel components
+$`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`:
 
-* two such solutions `w_R + ξ` and `w_R + η` satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, so a solution is determined by its
-  kernel component;
-* every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component of such a solution.
+* two such solutions $`w_R + \xi` and $`w_R + \eta` satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, so a solution is
+  determined by its kernel component;
+* every $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of such a solution.
 
-The radius `r` does not depend on `R`. So every solution within `r` of `w_R` whose kernel component
-has norm at most `r / 2` is reached from the solution with kernel component `0` by moving its kernel
-component in `ker D_{w_R}`: this is the local form of the surjectivity of the gluing map. -/
+The radius $`r` does not depend on $`R`. So every solution within $`r` of $`w_R` whose kernel
+component has norm at most $`r / 2` is reached from the solution with kernel component $`0` by
+moving its kernel component in $`\ker D_{w_R}`: this is the local form of the surjectivity of the
+gluing map. -/
 theorem exists_pos_eventually_exists_rightInverse_ae_continuationNecks_preglueEnd_add_sub_apply_eq
     (ω : SymplecticForm V) (hG : Periodic (G q) 1) (hH : Periodic (H q) 1)
     (hGs : ContDiff ℝ 2 (uncurry (G q))) (hHs : ContDiff ℝ 2 (uncurry (H q)))

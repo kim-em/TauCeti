@@ -11,123 +11,136 @@ public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Regularit
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness on the PSS plane pieces at the long-neck end in a closed manifold
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`. Its one-parameter family of Floer data is
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R` with the almost complex structures
-`J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`. For `R ≥ 2`
-there are necks of length `R - 1` along the three ends, and as `R → ∞` the sphere breaks into the
-pair of pants and three PSS planes. In a closed manifold,
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed` proves interior
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`. Its one-parameter family of Floer data is $`K_R`
+given by {name}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H` and $`R` with the almost
+complex structures $`J_R` given by
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to $`h_0`, $`J`,
+$`hJ` and $`R`. For $`R \ge 2` there are necks of length $`R - 1` along the three ends, and as
+$`R \to \infty` the sphere breaks into the pair of pants and three PSS planes. In a closed manifold,
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed` proves interior
 compactness at this end on the truncations of the pair of pants and on the caps of the PSS planes,
-read through the translations by the neck length. On the cylindrical end of each PSS plane below
-its cap these translated data still depend on `R`, and that file does not cover it. This file
-covers the PSS plane pieces including their cylindrical ends, in coordinates in which the limit
-data do not depend on `R`.
+read through the translations by the neck length. On the cylindrical end of each PSS plane below its
+cap these translated data still depend on $`R`, and that file does not cover it. This file covers
+the PSS plane pieces including their cylindrical ends, in coordinates in which the limit data do not
+depend on $`R`.
 
-Read the end `q` in its positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), translated
-by `R + 3`, the neck length `R - 1` plus `4`: `ψ_R(z) = φ'_q(z + (R + 3, 0))`. At the points
-`z = (s, t)` with `s + R - 1 ≥ -2`, which for large `R` exhaust the plane of end coordinates:
+Read the end $`q` in its positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`),
+translated by $`R + 3`, the neck length $`R - 1` plus $`4`:
+$`\psi_R(z) = \varphi'_q(z + (R + 3, 0))`. At the points $`z = (s, t)` with $`s + R - 1 \ge -2`,
+which for large $`R` exhaust the plane of end coordinates:
 
-* **The data.** The comparison datum `K_R` pulls back along `ψ_R` to the perturbation
-  `β(-s - 1) H'_q(t) dt` of the negative PSS plane with Hamiltonian
-  `H'_q = TauCeti.Floer.positiveEndHamiltonian H q` in its end coordinates
-  (`TauCeti.Floer.PSSPlane.endComponent`), by
-  `TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`. The structure
-  `J_R` at `ψ_R(z)` is the negative plane structure
-  `TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex` of the end family
-  `t ↦ J_q(±t)` at the point with coordinates `z` of the end at `∞`
-  (`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex_positiveEndChart_add`). Neither
-  depends on `R`.
-* **The Floer equation.** Since `ψ_R` is holomorphic, `u ∘ ψ_R` solves the Floer equation of
-  these plane data wherever `u` solves that of the comparison family
-  (`isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison` in the
-  namespace `TauCeti.SmoothTwoForm`).
-* **The energy.** The energy density of `u ∘ ψ_R` is the Jacobian of `ψ_R` times that of `u`
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_positiveEndChart_add_cappedComparison`), so
-  on a band `ℝ × [t₀, t₀ + 1)`, where `ψ_R` is injective, the energy of `u ∘ ψ_R` over a region is
-  the energy of `u` over its image
-  (`integral_floerEnergyDensity_image_positiveEndChart_add_cappedComparison` in the namespace
-  `TauCeti.SmoothTwoForm`). The energy identity of the family bounds it by `A + 2 (B₀ + B₁ + B_∞)`
-  for solutions of symplectic area at most `A` and `|H_q| ≤ B_q`, uniformly in `R`.
+* *The data.* The comparison datum $`K_R` pulls back along $`\psi_R` to the perturbation
+  $`\beta(-s - 1) H'_q(t) dt` of the negative PSS plane with Hamiltonian $`H'_q` given by
+  {name}`TauCeti.Floer.positiveEndHamiltonian` applied to $`H` and $`q` in its end coordinates
+  ({name}`TauCeti.Floer.PSSPlane.endComponent`), by
+  {name}`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`. The structure
+  $`J_R` at $`\psi_R(z)` is the negative plane structure
+  {name}`TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex` of the end family
+  $`t \mapsto J_q(\pm t)` at the point with coordinates $`z` of the end at $`\infty`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex_positiveEndChart_add`).
+  Neither depends on $`R`.
+* *The Floer equation.* Since $`\psi_R` is holomorphic, $`u \circ \psi_R` solves the Floer equation
+  of these plane data wherever $`u` solves that of the comparison family
+  ({forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison)}`isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison`
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
+* *The energy.* The energy density of $`u \circ \psi_R` is the Jacobian of $`\psi_R` times that of
+  $`u`
+  ({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_positiveEndChart_add_cappedComparison`),
+  so on a band $`\mathbb{R} \times [t_0, t_0 + 1)`, where $`\psi_R` is injective, the energy of
+  $`u \circ \psi_R` over a region is the energy of $`u` over its image
+  ({forward (full := TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_positiveEndChart_add_cappedComparison)}`integral_floerEnergyDensity_image_positiveEndChart_add_cappedComparison`
+  in the namespace {name}`TauCeti.SmoothTwoForm`). The energy identity of the family bounds it by
+  $`A + 2 (B_0 + B_1 + B_{\infty})` for solutions of symplectic area at most $`A` and
+  $`|H_q| \le B_q`, uniformly in $`R`.
 
 Compactness in a closed manifold
-(`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in the
-namespace `TauCeti.SmoothTwoForm`) applies to the fixed plane data on every compact window `D` of
-the end coordinates, since the plane datum and the plane structure are smooth on the whole plane
-of end coordinates
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_negative_endComponent` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). With the three facts above it applies to the
-translated solutions, with a threshold depending only on `D` and the data
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_plane` in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). The parameters `Rₖ` need not tend to
-infinity, but every point of a window must satisfy `s + Rₖ - 1 ≥ -2`; as `Rₖ → ∞` this holds on
-any fixed window after discarding finitely many terms. This is the closed-manifold counterpart of
-`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane` in the
-namespace `TauCeti.SymplecticForm`, for a vector space target.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm`) applies to the fixed plane data on every compact
+window $`D` of the end coordinates, since the plane datum and the plane structure are smooth on the
+whole plane of end coordinates
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_negative_endComponent)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_negative_endComponent`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). With the three facts above it
+applies to the translated solutions, with a threshold depending only on $`D` and the data
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_plane`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The parameters $`R_k` need not tend
+to infinity, but every point of a window must satisfy $`s + R_k - 1 \ge -2`; as $`R_k \to \infty`
+this holds on any fixed window after discarding finitely many terms. This is the closed-manifold
+counterpart of
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane`
+in the namespace {name}`TauCeti.SymplecticForm`, for a vector space target.
 
-**The whole cylinder of end coordinates.** In end coordinates the plane datum is `H'_q(t) dt` with
-the end structures `J_q(±t)` for `s ≤ -2`, and zero with the base structure `J₀` for `s ≥ -1`, where
-`‖φ_∞(z)‖ = 2 exp (-2π s) ≤ 2 exp (2π)` lies in the pole disc. So it is of period one in `t` and
-independent of `s` near both ends of the cylinder, and compactness on the cylinder for such data
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_translates_of_ends_Ici` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`) gives a single threshold for all the unit discs
-of the cylinder. The translated solutions solve the plane equation on the half-cylinders
-`s ≥ -1 - Rₖ`, which exhaust the cylinder as `Rₖ → ∞`, and their energy over the half-strips
-`[-1 - Rₖ, ∞) × [0, 1)` is at most `A + 2 (B₀ + B₁ + B_∞)`. Hence, as the necks stretch, a
-subsequence of the translated solutions converges on the whole cylinder of end coordinates off the
-translates `Z + (0, n)` of a finite set `Z` in the strip, with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane`
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, from the statement for the fixed plane
-data, `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent`
+*The whole cylinder of end coordinates.* In end coordinates the plane datum is $`H'_q(t) dt` with
+the end structures $`J_q(\pm t)` for $`s \le -2`, and zero with the base structure $`J_0` for
+$`s \ge -1`, where $`\|\varphi_{\infty}(z)\| = 2 \exp (-2\pi s) \le 2 \exp (2\pi)` lies in the pole
+disc. So it is of period one in $`t` and independent of $`s` near both ends of the cylinder, and
+compactness on the cylinder for such data
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_translates_of_ends_Ici)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_translates_of_ends_Ici`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) gives a single threshold for all the
+unit discs of the cylinder. The translated solutions solve the plane equation on the half-cylinders
+$`s \ge -1 - R_k`, which exhaust the cylinder as $`R_k \to \infty`, and their energy over the
+half-strips $`[-1 - R_k, \infty) \times [0, 1)` is at most $`A + 2 (B_0 + B_1 + B_{\infty})`. Hence,
+as the necks stretch, a subsequence of the translated solutions converges on the whole cylinder of
+end coordinates off the translates $`Z + (0, n)` of a finite set $`Z` in the strip, with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, from the statement for the fixed
+plane data,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent`
 in the same namespace).
 
-**Regularity and energy of the limit.** For smooth solutions the limit `v` on the whole cylinder of
-end coordinates is `C¹` off the translates of `Z`, the translated solutions converge to it in `C¹`
-there, and it solves there the Floer equation of the plane data, which do not depend on `R`. Its
-energy density is integrable over the strip `ℝ × [0, 1)`, every point of `Z` carries a mass at
-least `δ`, and the energy of `v` and the masses together are at most `A + 2 (B₀ + B₁ + B_∞)`
-(`exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, from the statement for the fixed plane data,
-`exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent` in the same
-namespace, an application of the theorem on half-cylinders
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Ici`).
+*Regularity and energy of the limit.* For smooth solutions the limit $`v` on the whole cylinder of
+end coordinates is $`C^1` off the translates of $`Z`, the translated solutions converge to it in
+$`C^1` there, and it solves there the Floer equation of the plane data, which do not depend on $`R`.
+Its energy density is integrable over the strip $`\mathbb{R} \times [0, 1)`, every point of $`Z`
+carries a mass at least $`\delta`, and the energy of $`v` and the masses together are at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane)}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, from the statement for the fixed
+plane data,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent)}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent`
+in the same namespace, an application of the theorem on half-cylinders
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Ici)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Ici`).
 So the limit on the whole PSS plane piece is a solution of finite energy off finitely many bubbling
 points up to the period.
 
-**The orbit at the end of the limit.** Towards the neck, `s → -∞`, the plane data are the
-cylindrical datum `Hq(t) dt` with the end structures `Jq(t)`, and the bubbling points lie in a
+*The orbit at the end of the limit.* Towards the neck, $`s \to -\infty`, the plane data are the
+cylindrical datum $`Hq(t)\, dt` with the end structures $`Jq(t)`, and the bubbling points lie in a
 bounded part of the strip. A finite-energy limit of this kind converges along its whole end to a
-`1`-periodic orbit when the orbits of the end Hamiltonian are nondegenerate
-(`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). So, for a `C⁴` Hamiltonian `Hq` with
-nondegenerate orbits and structures `C³` on `ℝ × M`, the limit for the fixed plane data converges
-to an orbit of `Hq` as `s → -∞`, uniformly in `t`
-(`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent` in the same
-namespace). Along the subsequence of the comparison family, the limit on the PSS plane piece of
-the end `q` therefore converges to an orbit of `H'_q`
-(`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane` in the same
-namespace): this orbit is the asymptotic orbit of the PSS plane of the broken configuration at the
-end `q`.
+$`1`-periodic orbit when the orbits of the end Hamiltonian are nondegenerate
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). So, for a $`C^4` Hamiltonian $`Hq`
+with nondegenerate orbits and structures $`C^3` on $`\mathbb{R} \times M`, the limit for the fixed
+plane data converges to an orbit of $`Hq` as $`s \to -\infty`, uniformly in $`t`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent`
+in the same namespace). Along the subsequence of the comparison family, the limit on the PSS plane
+piece of the end $`q` therefore converges to an orbit of $`H'_q`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane)}`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`
+in the same namespace): this orbit is the asymptotic orbit of the PSS plane of the broken
+configuration at the end $`q`.
 
 The pole of each plane is not a point of its end coordinates. The poles of the planes at the input
-ends `0` and `1` lie in the caps treated in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`. The pole `∞` of the
-output plane, the bubbles at the bubbling points, and the Floer cylinders breaking off along the
-necks between the end orbits of the pair-of-pants limit and those of the plane limits are not
-treated here; the Floer cylinders on the necks are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck`.
+ends $`0` and $`1` lie in the caps treated in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`. The pole
+$`\infty` of the output plane, the bubbles at the bubbling points, and the Floer cylinders breaking
+off along the necks between the end orbits of the pair-of-pants limit and those of the plane limits
+are not treated here; the Floer cylinders on the necks are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Neck`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 12.1 (the PSS isomorphism).
 -/
 
@@ -145,11 +158,11 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M] {H : Puncture → ℝ → M → ℝ} {q : Puncture} {R : ℝ}
 
-/-- **The comparison structures on the PSS plane pieces.** For `R ≥ 2` and an end `q` whose end
-structures have period one, at the image of `z = (s, t)` under the positive end chart translated by
-`R + 3`, with `s + R - 1 ≥ -2`, the comparison structure `J_R` is the negative plane structure of
-the end family `t ↦ J_q(±t)` at the point with coordinates `z` of the end at `∞`. It does not
-depend on `R`. -/
+/-- *The comparison structures on the PSS plane pieces.* For $`R \ge 2` and an end {lean}`q` whose
+end structures have period one, at the image of $`z = (s, t)` under the positive end chart
+translated by $`R + 3`, with $`s + R - 1 \ge -2`, the comparison structure $`J_R` is the negative
+plane structure of the end family $`t \mapsto J_q(\pm t)` at the point with coordinates {lean}`z` of
+the end at $`\infty`. It does not depend on {lean}`R`. -/
 theorem Compatible.cappedComparisonAlmostComplex_positiveEndChart_add {ω : SmoothTwoForm I M}
     {J₀ : SmoothAlmostComplexStructure I M} (h₀ : ω.Compatible J₀)
     {J : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJ : ∀ q t, ω.Tames (J q t))
@@ -169,10 +182,10 @@ theorem Compatible.cappedComparisonAlmostComplex_positiveEndChart_add {ω : Smoo
     (by simpa using hz)
 
 omit [FiniteDimensional ℝ E] in
-/-- On the PSS plane piece of the end `q`, the perturbed derivative of a map `v` for the pullback
-of the comparison datum `K_R` along the positive end chart translated by `R + 3` is its perturbed
-derivative for the datum of the negative PSS plane with Hamiltonian `H'_q` in its end coordinates
-(`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`). -/
+/-- On the PSS plane piece of the end {lean}`q`, the perturbed derivative of a map {lean}`v` for the
+pullback of the comparison datum $`K_R` along the positive end chart translated by $`R + 3` is its
+perturbed derivative for the datum of the negative PSS plane with Hamiltonian $`H'_q` in its end
+coordinates ({name}`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`). -/
 private theorem perturbedMFDeriv_perturbationPullback_positiveEndChart_add (ω : SmoothTwoForm I M)
     (hH : Periodic (H q) 1) (hR : 2 ≤ R) {z : ℝ × ℝ} (hz : -2 ≤ z.1 + (R - 1))
     (v : ℝ × ℝ → M) :
@@ -195,12 +208,12 @@ private theorem perturbedMFDeriv_perturbationPullback_positiveEndChart_add (ω :
     (funext fun x ↦ by rw [perturbationPullback_positiveEndChart_add_cappedPerturbation hH hz,
       equivRealProdCLM_symm_stdComplexLineImag, one_mul])
 
-/-- **The Floer equation on the PSS plane pieces.** For `R ≥ 2`, let `ψ_R` be the positive end
-chart of `q` translated by `R + 3`. At a point `z = (s, t)` with `s + R - 1 ≥ -2`, if
-`u : ℝ × ℝ → M` solves the Floer equation of the comparison family at `ψ_R(z)`, then `u ∘ ψ_R`
-solves at `z` the Floer equation of the negative PSS plane with Hamiltonian
-`H'_q = positiveEndHamiltonian H q`, read in its end coordinates, for the negative plane structure
-of the end family `t ↦ J_q(±t)`. -/
+/-- *The Floer equation on the PSS plane pieces.* For $`R \ge 2`, let $`\psi_R` be the positive end
+chart of {lean}`q` translated by $`R + 3`. At a point $`z = (s, t)` with $`s + R - 1 \ge -2`, if
+$`u : \mathbb{R} \times \mathbb{R} \to M` solves the Floer equation of the comparison family at
+$`\psi_R(z)`, then $`u \circ \psi_R` solves at {lean}`z` the Floer equation of the negative PSS
+plane with Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, read in its end
+coordinates, for the negative plane structure of the end family $`t \mapsto J_q(\pm t)`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComparison
     (ω : SmoothTwoForm I M) {J₀ : SmoothAlmostComplexStructure I M} (h₀ : ω.Compatible J₀)
     {J : Puncture → ℝ → SmoothAlmostComplexStructure I M} {hJ : ∀ q t, ω.Tames (J q t)}
@@ -232,11 +245,12 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart_add_cappedComp
   rwa [ω.perturbedMFDeriv_perturbationPullback_positiveEndChart_add (hH q) hR hz] at h'
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energy density on the PSS plane pieces.** For `R ≥ 2`, let `ψ_R` be the positive end
-chart of `q` translated by `R + 3`. At a point `z = (s, t)` with `s + R - 1 ≥ -2`, the energy
-density of `u ∘ ψ_R` for the datum of the negative PSS plane with Hamiltonian `H'_q` in its end
-coordinates is the Jacobian determinant of `ψ_R` at `z` times the energy density of
-`u : ℝ × ℝ → M` for the comparison datum `K_R` at `ψ_R(z)`. -/
+/-- *The energy density on the PSS plane pieces.* For $`R \ge 2`, let $`\psi_R` be the positive end
+chart of {lean}`q` translated by $`R + 3`. At a point $`z = (s, t)` with $`s + R - 1 \ge -2`, the
+energy density of $`u \circ \psi_R` for the datum of the negative PSS plane with Hamiltonian $`H'_q`
+in its end coordinates is the Jacobian determinant of $`\psi_R` at {lean}`z` times the energy
+density of $`u : \mathbb{R} \times \mathbb{R} \to M` for the comparison datum $`K_R` at
+$`\psi_R(z)`. -/
 theorem floerEnergyDensity_comp_positiveEndChart_add_cappedComparison (ω : SmoothTwoForm I M)
     (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) (hR : 2 ≤ R)
@@ -260,11 +274,12 @@ theorem floerEnergyDensity_comp_positiveEndChart_add_cappedComparison (ω : Smoo
     ← floerEnergyDensity_def, hψ.fderiv] at h
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energy on the PSS plane pieces.** For `R ≥ 2`, let `ψ_R` be the positive end chart of `q`
-translated by `R + 3`. On a measurable subset `Ω` of a band `ℝ × [t₀, t₀ + 1)` of angular width
-one, with `s + R - 1 ≥ -2` at its points `(s, t)`, the energy of a map `u : ℝ × ℝ → M` for the
-comparison datum `K_R` over `ψ_R(Ω)` is the energy of `u ∘ ψ_R` over `Ω` for the datum of the
-negative PSS plane with Hamiltonian `H'_q` in its end coordinates. -/
+/-- *The energy on the PSS plane pieces.* For $`R \ge 2`, let $`\psi_R` be the positive end chart of
+{lean}`q` translated by $`R + 3`. On a measurable subset {lean}`Ω` of a band
+$`\mathbb{R} \times [t_0, t_0 + 1)` of angular width one, with $`s + R - 1 \ge -2` at its points
+$`(s, t)`, the energy of a map $`u : \mathbb{R} \times \mathbb{R} \to M` for the comparison datum
+$`K_R` over $`\psi_R(\Omega)` is the energy of $`u \circ \psi_R` over {lean}`Ω` for the datum of the
+negative PSS plane with Hamiltonian $`H'_q` in its end coordinates. -/
 theorem integral_floerEnergyDensity_image_positiveEndChart_add_cappedComparison
     (ω : SmoothTwoForm I M) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) (hR : 2 ≤ R)
@@ -287,10 +302,10 @@ theorem integral_floerEnergyDensity_image_positiveEndChart_add_cappedComparison
       exact ω.floerEnergyDensity_comp_positiveEndChart_add_cappedComparison hH hHs hR (hΩR z hz)
         (hu z hz)
 
-/-- **The negative PSS plane data on its end.** The negative PSS plane datum of a period-one
-Hamiltonian `Hq` and the negative plane structure of period-one end structures `Jq(t)`, in the end
-coordinates `z = (s, t)` of the end at `∞`, are the cylindrical datum `Hq(t) dt` and the end
-structure `Jq(t)` for `s ≤ -2`. -/
+/-- *The negative PSS plane data on its end.* The negative PSS plane datum of a period-one
+Hamiltonian {lean}`Hq` and the negative plane structure of period-one end structures $`Jq(t)`, in
+the end coordinates $`z = (s, t)` of the end at $`\infty`, are the cylindrical datum $`Hq(t)\, dt`
+and the end structure $`Jq(t)` for $`s \le -2`. -/
 theorem Compatible.negativePlane_data_eq_cylindrical_of_le_neg_two {ω : SmoothTwoForm I M}
     {J₀ : SmoothAlmostComplexStructure I M} (h₀ : ω.Compatible J₀)
     {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))
@@ -329,8 +344,8 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [CompactSpace M] in
 /-- The Hamiltonian vector fields of the components of the negative PSS plane datum of a period-one
-`C³` Hamiltonian `Hq`, in its end coordinates, are `C²` in the charts of `M` over the whole plane
-of end coordinates. -/
+$`C^3` Hamiltonian {lean}`Hq`, in its end coordinates, are $`C^2` in the charts of {lean}`M` over
+the whole plane of end coordinates. -/
 private theorem contDiffOn_hamiltonianVectorFieldInChartAt_negative_endComponent
     (hω : ω.IsNondegenerate) {Hq : ℝ → M → ℝ} (hHq : Periodic Hq 1)
     (hHqs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Hq)) (v : ℂ) (α : M) :
@@ -339,21 +354,24 @@ private theorem contDiffOn_hamiltonianVectorFieldInChartAt_negative_endComponent
   hω.contDiffOn_hamiltonianVectorFieldInChartAt
     (fun _ _ _ ↦ (PSSPlane.negative.contMDiff_uncurry_endComponent hHq hHqs v).contMDiffAt) α
 
-/-- **Compactness for the negative PSS plane in its end coordinates, in a closed manifold.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible, let `Hq` be a
-period-one `C³` Hamiltonian and let `Jq(t)` be period-one `ω`-tame structures which are `C²` on
-`ℝ × M`. Fix a compact window `D ⊆ ℝ × ℝ` of the end coordinates `z` of the end at `∞` and an
-injective differentiable `e : M → F`. On `D` let the negative plane structure of `Jq` be uniformly
-tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and let the pushforward through
-`e` of the Hamiltonian vector field of the `dt` component `β(-s - 1) Hq(t)` of the negative PSS
-plane datum be at most `L`. There is a threshold `δ > 0` with the following property. Let `wₖ` be
-`C³` solutions, on an open set `Ω ⊆ D`, of the Floer equation of the negative PSS plane datum of
-`Hq` in its end coordinates for the negative plane structure of `Jq`, with integrable energy
-densities and energy at most `E₀` over `Ω`. Then there are a subsequence `φ` and a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ E₀` such that, along `φ`, every disc about a point of `Z` eventually carries
-energy at least `δ`, the energy densities are uniformly bounded on every compact subset of
-`Ω \ Z`, and the `w_{φ n}` converge on `Ω \ Z` to a continuous map `v`, locally uniformly after
-applying `e` and pointwise in `M`. -/
+/-- *Compactness for the negative PSS plane in its end coordinates, in a closed manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be
+{lean}`ω`-compatible, let {lean}`Hq` be a period-one $`C^3` Hamiltonian and let $`Jq(t)` be
+period-one {lean}`ω`-tame structures which are $`C^2` on $`\mathbb{R} \times M`. Fix a compact
+window $`D \subseteq \mathbb{R} \times \mathbb{R}` of the end coordinates $`z` of the end at
+$`\infty` and an injective differentiable $`e : M \to F`. On {lean}`D` let the negative plane
+structure of {lean}`Jq` be uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J v)` with $`c > 0`, and let the pushforward through {lean}`e` of
+the Hamiltonian vector field of the $`dt` component $`\beta(-s - 1)\, Hq(t)` of the negative PSS
+plane datum be at most {lean}`L`. There is a threshold $`\delta > 0` with the following property.
+Let $`w_k` be $`C^3` solutions, on an open set $`\Omega \subseteq D`, of the Floer equation of the
+negative PSS plane datum of {lean}`Hq` in its end coordinates for the negative plane structure of
+{lean}`Jq`, with integrable energy densities and energy at most $`E_0` over $`\Omega`. Then there
+are a subsequence $`\varphi` and a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E_0`
+such that, along $`\varphi`, every disc about a point of $`Z` eventually carries energy at least
+$`\delta`, the energy densities are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and the $`w_{\varphi n}` converge on $`\Omega \setminus Z` to a continuous
+map $`v`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_negative_endComponent
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) {Jq : ℝ → SmoothAlmostComplexStructure I M}
     (hJq : ∀ t, ω.Tames (Jq t)) (hJqp : Periodic Jq 1)
@@ -414,28 +432,32 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_negat
     (fun z _ x ↦ h₀.isNondegenerate.tames_iff.1 (h₀.tames_negativePlaneAlmostComplex Jq hJq _) x)
     hc hJc hLs hLt
 
-/-- **The translated solutions in a closed manifold converge on compact windows of the PSS plane
-pieces, including their cylindrical ends, with a threshold independent of the neck length.**
-Let `ω` be a nondegenerate two-form on a
-closed manifold `M`, let `H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be
-`ω`-compatible, and let `J_q(t)` be `ω`-tame end structures. Fix an end `q`, whose end structures
-`J_q(t)` have period one and are `C²` on `ℝ × M`, a compact window `D ⊆ ℝ × ℝ` of end coordinates
-and an injective differentiable `e : M → F`. On `D` let the negative plane structure of the end
-family `t ↦ J_q(±t)` be uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`,
-and let the pushforward through `e` of the Hamiltonian vector field of the `dt` component
-`β(-s - 1) H'_q(t)` of the negative PSS plane datum with Hamiltonian
-`H'_q = positiveEndHamiltonian H q` be at most `L`. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M`
-solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the
-comparison family, with `Rₖ ≥ 2`, integrable symplectic area density and
-area `∫ u^* ω ≤ A`. Read them on the end `q` through the positive end chart translated by
-`Rₖ + 3`, `wₖ(z) = uₖ(φ'_q(z + (Rₖ + 3, 0)))`. Let `Ω ⊆ D` be an open subset of a band
-`ℝ × [t₀, t₀ + 1)`, with `s + Rₖ - 1 ≥ -2` at every point `(s, t)` of `Ω` for every `k`. Then
-there are a subsequence `φ` and a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` such
-that, along `φ`, every disc about a point of `Z` eventually carries Floer energy of `w_{φ n}` at
-least `δ` for the plane datum, these energy densities are uniformly bounded on every compact
-subset of `Ω \ Z`, and the `w_{φ n}` converge on `Ω \ Z` to a continuous map `v`, locally
-uniformly after applying `e` and pointwise in `M`. -/
+/-- *The translated solutions in a closed manifold converge on compact windows of the PSS plane
+pieces, including their cylindrical ends, with a threshold independent of the neck length.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_q` be period-one
+$`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible, and let $`J_q(t)`
+be {lean}`ω`-tame end structures. Fix an end {lean}`q`, whose end structures $`J_q(t)` have period
+one and are $`C^2` on $`\mathbb{R} \times M`, a compact window
+$`D \subseteq \mathbb{R} \times \mathbb{R}` of end coordinates and an injective differentiable
+$`e : M \to F`. On {lean}`D` let the negative plane structure of the end family
+$`t \mapsto J_q(\pm t)` be uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J v)` with $`c > 0`, and let the pushforward through {lean}`e` of
+the Hamiltonian vector field of the $`dt` component $`\beta(-s - 1) H'_q(t)` of the negative PSS
+plane datum with Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` be at most
+{lean}`L`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps
+of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into
+{lean}`M` solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures
+$`J_{R_k}(z, u)` of the comparison family, with $`R_k \ge 2`, integrable symplectic area density and
+area $`\int u^* \omega \le A`. Read them on the end {lean}`q` through the positive end chart
+translated by $`R_k + 3`, $`w_k(z) = u_k(\varphi'_q(z + (R_k + 3, 0)))`. Let $`\Omega \subseteq D`
+be an open subset of a band $`\mathbb{R} \times [t_0, t_0 + 1)`, with $`s + R_k - 1 \ge -2` at every
+point $`(s, t)` of $`\Omega` for every $`k`. Then there are a subsequence $`\varphi` and a finite
+set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` such that,
+along $`\varphi`, every disc about a point of $`Z` eventually carries Floer energy of
+$`w_{\varphi n}` at least $`\delta` for the plane datum, these energy densities are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and the $`w_{\varphi n}` converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
@@ -533,12 +555,13 @@ theorem
     hint0 hE
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- The data of the negative PSS plane in the end coordinates `z = (s, t)` of the end at `∞`, for a
-period-one Hamiltonian `Hq` and period-one `ω`-tame structures `Jq(t)` which are `C²` on `ℝ × M`:
-the negative plane structure is `C²` in the charts of `M` and tamed by `ω`, the datum and the
-structure are of period one in `t`, and they are `Hq(t) dt` and `Jq(t)` for `s ≤ -2` and `0` and
-`J₀` for `s ≥ -1`. These are the hypotheses on the data of the theorems on the cylinder for data
-independent of `s` near the ends, with `a = -2` and `b = -1`. -/
+/-- The data of the negative PSS plane in the end coordinates $`z = (s, t)` of the end at $`\infty`,
+for a period-one Hamiltonian {lean}`Hq` and period-one {lean}`ω`-tame structures $`Jq(t)` which are
+$`C^2` on $`\mathbb{R} \times M`: the negative plane structure is $`C^2` in the charts of {lean}`M`
+and tamed by {lean}`ω`, the datum and the structure are of period one in $`t`, and they are
+$`Hq(t)\, dt` and $`Jq(t)` for $`s \le -2` and $`0` and {lean}`J₀` for $`s \ge -1`. These are the
+hypotheses on the data of the theorems on the cylinder for data independent of $`s` near the ends,
+with $`a = -2` and $`b = -1`. -/
 private theorem negativePlane_data_of_ends (h₀ : ω.Compatible J₀)
     {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))
     (hJqp : Periodic Jq 1)
@@ -613,21 +636,23 @@ private theorem negativePlane_data_of_ends (h₀ : ω.Compatible J₀)
         Real.smoothTransition.zero_of_nonpos (by norm_num : -(-1 : ℝ) - 1 ≤ 0)],
     fun s t hs ↦ by simp only [hJpole s t hs, hJpole (-1) t le_rfl]⟩
 
-/-- **Compactness for the negative PSS plane on half-cylinders of its end coordinates, in a closed
-manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be
-`ω`-compatible, let `Hq` be a period-one `C³` Hamiltonian and let `Jq(t)` be period-one `ω`-tame
-structures which are `C²` on `ℝ × M`, and let `e : M → F` be an injective `C¹` map into a normed
-space. In the end coordinates `z = (s, t)` of the end at `∞`, the negative PSS plane datum
-`β(-s - 1) Hq(t) dt` and the negative plane structure are `Hq(t) dt` and `Jq(t)` for `s ≤ -2`, and
-`0` and `J₀` for `s ≥ -1`. So there is a threshold `δ > 0` with the following property. Let
-`σₖ → -∞`, and let `wₖ` be `C³` maps of period one in `t` which solve the Floer equation of these
-plane data on the half-cylinders `s ≥ σₖ`, with integrable energy densities over the half-strips
-`[σₖ, ∞) × [0, 1)` and energy at most `E₀` there. Then there are a subsequence `φ`, a finite set
-`Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀` and a map `v` of period one in `t`, continuous off
-the translates `Z + (0, n)`, such that along `φ` every disc about a point of `Z` eventually carries
-energy at least `δ`, the energy densities are uniformly bounded on every compact set disjoint from
-the translates of `Z`, and the `w_{φ n}` converge to `v` off the translates of `Z`, locally
-uniformly after applying `e` and pointwise in `M`. -/
+/-- *Compactness for the negative PSS plane on half-cylinders of its end coordinates, in a closed
+manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀`
+be {lean}`ω`-compatible, let {lean}`Hq` be a period-one $`C^3` Hamiltonian and let $`Jq(t)` be
+period-one {lean}`ω`-tame structures which are $`C^2` on $`\mathbb{R} \times M`, and let
+$`e : M \to F` be an injective $`C^1` map into a normed space. In the end coordinates $`z = (s, t)`
+of the end at $`\infty`, the negative PSS plane datum $`\beta(-s - 1)\, Hq(t)\, dt` and the negative
+plane structure are $`Hq(t)\, dt` and $`Jq(t)` for $`s \le -2`, and $`0` and {lean}`J₀` for
+$`s \ge -1`. So there is a threshold $`\delta > 0` with the following property. Let
+$`\sigma_k \to -\infty`, and let $`w_k` be $`C^3` maps of period one in $`t` which solve the Floer
+equation of these plane data on the half-cylinders $`s \ge \sigma_k`, with integrable energy
+densities over the half-strips $`[\sigma_k, \infty) \times [0, 1)` and energy at most $`E_0` there.
+Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)`
+with $`\#Z \cdot \delta \le E_0` and a map $`v` of period one in $`t`, continuous off the translates
+$`Z + (0, n)`, such that along $`\varphi` every disc about a point of $`Z` eventually carries energy
+at least $`\delta`, the energy densities are uniformly bounded on every compact set disjoint from
+the translates of $`Z`, and the $`w_{\varphi n}` converge to $`v` off the translates of $`Z`,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) {Jq : ℝ → SmoothAlmostComplexStructure I M}
@@ -673,26 +698,29 @@ theorem
     (PSSPlane.negative.contMDiff_uncurry_endComponent hHq hHqs Complex.I) hJs' hJt hKsper hKtper
     hJper hKsa hKta hJa hKsb hKtb hJb he he_inj
 
-/-- **Regularity and energy for the negative PSS plane on half-cylinders of its end coordinates, in
-a closed manifold.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent`,
-there is a threshold `δ > 0` with the following property. Let `σₖ → -∞`, and let `wₖ` be smooth
-maps of period one in `t` which solve the Floer equation of the negative PSS plane datum of `Hq`, in
-the end coordinates of the end at `∞`, for the negative plane structure of `Jq` on the
-half-cylinders `s ≥ σₖ`, with integrable energy densities over the half-strips `[σₖ, ∞) × [0, 1)`
-and energy at most `E₀` there. Then there are a subsequence `φ`, a finite set `Z` in the strip
-`ℝ × [0, 1)` with `#Z * δ ≤ E₀`, a map `v` of period one in `t` and masses `m` such that, along `φ`,
-writing `G` for the complement of the translates `Z + (0, n)` of `Z`, the conclusions of the
-compactness theorem hold, and
+/-- *Regularity and energy for the negative PSS plane on half-cylinders of its end coordinates, in a
+closed manifold.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent`,
+there is a threshold $`\delta > 0` with the following property. Let $`\sigma_k \to -\infty`, and let
+$`w_k` be smooth maps of period one in $`t` which solve the Floer equation of the negative PSS plane
+datum of {lean}`Hq`, in the end coordinates of the end at $`\infty`, for the negative plane
+structure of {lean}`Jq` on the half-cylinders $`s \ge \sigma_k`, with integrable energy densities
+over the half-strips $`[\sigma_k, \infty) \times [0, 1)` and energy at most $`E_0` there. Then there
+are a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, a map $`v` of period one in $`t` and masses $`m` such that, along
+$`\varphi`, writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`, the
+conclusions of the compactness theorem hold, and
 
-* `v` is `C¹` on `G`, the `w_{φ n}` converge to it in `C¹` in the charts of `M`, and it solves the
-  Floer equation of the plane datum for the plane structure on the whole of `G`;
-* the energy density of `v` is integrable over the whole strip `ℝ × [0, 1)`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `w_{φ n}`
-  over the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc;
-* the energy of `v` over the strip and the masses together are at most `E₀`.
+* $`v` is $`C^1` on {lean}`G`, the $`w_{\varphi n}` converge to it in $`C^1` in the charts of
+  {lean}`M`, and it solves the Floer equation of the plane datum for the plane structure on the
+  whole of {lean}`G`;
+* the energy density of $`v` is integrable over the whole strip $`\mathbb{R} \times [0, 1)`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  energy of $`w_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m(z)` plus the
+  energy of $`v` over the punctured disc;
+* the energy of $`v` over the strip and the masses together are at most $`E_0`.
 
-So `v` is a solution of finite energy of the plane equation on the whole cylinder of end
+So $`v` is a solution of finite energy of the plane equation on the whole cylinder of end
 coordinates off the translates of the bubbling points, the pole of the plane excluded. -/
 theorem exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) {Jq : ℝ → SmoothAlmostComplexStructure I M}
@@ -760,14 +788,16 @@ theorem exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endCo
       hKtper hJper hKsa hKta hJa hKsb hKtb hJb he he_inj
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The end of a solution of the comparison family as a half-cylinder of plane data.** For a
-solution `u` of the comparison family with `2 ≤ R`, of integrable area density and area at most
-`A`, and Hamiltonians with `|H_r| ≤ B_r`, the map `w(z) = u(φ'_q(z + (R + 3, 0)))` read on the end
-`q` solves on the half-cylinder `s ≥ -1 - R` the Floer equation of the negative PSS plane datum of
-`H'_q = positiveEndHamiltonian H q` for the negative plane structure of `t ↦ J_q(±t)`, and has
-integrable energy density over the half-strip `[-1 - R, ∞) × [0, 1)` with energy at most
-`A + 2 (B₀ + B₁ + B_∞)` there. With the periodicity of `w` in `t`, these are the hypotheses of the
-theorems for the fixed plane data on half-cylinders. -/
+/-- *The end of a solution of the comparison family as a half-cylinder of plane data.* For a
+solution {lean}`u` of the comparison family with $`2 \le R`, of integrable area density and area at
+most {lean}`A`, and Hamiltonians with $`|H_r| \le B_r`, the map
+$`w(z) = u(\varphi'_q(z + (R + 3, 0)))` read on the end {lean}`q` solves on the half-cylinder
+$`s \ge -1 - R` the Floer equation of the negative PSS plane datum of
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` for the negative plane structure of
+$`t \mapsto J_q(\pm t)`, and has integrable energy density over the half-strip
+$`[-1 - R, \infty) \times [0, 1)` with energy at most $`A + 2 (B_0 + B_1 + B_{\infty})` there. With
+the periodicity of $`w` in $`t`, these are the hypotheses of the theorems for the fixed plane data
+on half-cylinders. -/
 theorem
     isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_positiveEndChart_cappedComparison
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture)
@@ -836,29 +866,32 @@ theorem
     (fun z ↦ h₀.tames_almostComplexStructureAt_cappedComparisonAlmostComplex J hJ _ _ _)
     hfl hA harea _
 
-/-- **Compactness on the whole PSS plane pieces at the long-neck end of the comparison family, in a
-closed manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q` be
-period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible, and let `J_q(t)` be
-`ω`-tame end structures. Fix an end `q`, whose end structures `J_q(t)` have period one and are `C²`
-on `ℝ × M`, and an injective `C¹` map `e : M → F` into a normed space. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be `C³` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the
-three-pole sphere into `M` solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the
-structures `J_{Rₖ}(z, u)` of the comparison family, with `2 ≤ Rₖ → ∞`, integrable symplectic area
-density and area `∫ u^* ω ≤ A`. Read them on the end `q` through the
-positive end chart translated by `Rₖ + 3`, `wₖ(z) = uₖ(φ'_q(z + (Rₖ + 3, 0)))`. Then there are a
-subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`
-and a map `v` of period one in `t`, continuous off the translates `Z + (0, n)` of `Z`, such that
-along `φ`
+/-- *Compactness on the whole PSS plane pieces at the long-neck end of the comparison family, in a
+closed manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+$`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be
+{lean}`ω`-compatible, and let $`J_q(t)` be {lean}`ω`-tame end structures. Fix an end {lean}`q`,
+whose end structures $`J_q(t)` have period one and are $`C^2` on $`\mathbb{R} \times M`, and an
+injective $`C^1` map $`e : M \to F` into a normed space. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison
+family, with $`2 \le R_k \to \infty`, integrable symplectic area density and area
+$`\int u^* \omega \le A`. Read them on the end {lean}`q` through the positive end chart translated
+by $`R_k + 3`, $`w_k(z) = u_k(\varphi'_q(z + (R_k + 3, 0)))`. Then there are a subsequence
+$`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` and a map $`v` of period one in $`t`,
+continuous off the translates $`Z + (0, n)` of $`Z`, such that along $`\varphi`
 
-* every disc about a point of `Z` eventually carries energy of `w_{φ n}` at least `δ` for the
-  negative PSS plane datum of `H'_q = positiveEndHamiltonian H q` in its end coordinates;
+* every disc about a point of $`Z` eventually carries energy of $`w_{\varphi n}` at least $`\delta`
+  for the negative PSS plane datum of $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` in its
+  end coordinates;
 * these energy densities are uniformly bounded on every compact set disjoint from the translates of
-  `Z`;
-* the `w_{φ n}` converge to `v` on the whole cylinder off the translates of `Z`, locally uniformly
-  after applying `e` and pointwise in `M`.
+  $`Z`;
+* the $`w_{\varphi n}` converge to $`v` on the whole cylinder off the translates of $`Z`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`.
 
 The whole PSS plane piece, its cylindrical end included and its pole excluded, has finitely many
-bubbling points up to the period in `t`, and its threshold depends only on the data. -/
+bubbling points up to the period in $`t`, and its threshold depends only on the data. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
@@ -924,31 +957,35 @@ theorem
     (fun k s t ↦ by simp only [Prod.mk_add_mk, add_zero, positiveEndChart_add_one])
     (fun k ↦ (hw k).1) (fun k ↦ (hw k).2.1) (fun k ↦ (hw k).2.2)
 
-/-- **Regularity and energy of the limits on the whole PSS plane pieces at the long-neck end of the
-comparison family, in a closed manifold.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane`,
-there is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps of the plane
-chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the comparison family, with
-`2 ≤ Rₖ → ∞`, integrable symplectic area density and area `∫ u^* ω ≤ A`, and read them on the end
-`q` through the positive end chart translated by `Rₖ + 3`,
-`wₖ(z) = uₖ(φ'_q(z + (Rₖ + 3, 0)))`. Then there are a subsequence `φ`, a finite set `Z` in the
-strip `ℝ × [0, 1)` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, a map `v` of period one in `t` and masses
-`m` such that, along `φ`, writing `G` for the complement of the translates `Z + (0, n)` of `Z`, the
-conclusions of the compactness theorem hold, and
+/-- *Regularity and energy of the limits on the whole PSS plane pieces at the long-neck end of the
+comparison family, in a closed manifold.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane`,
+there is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps of the
+plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M`
+solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of
+the comparison family, with $`2 \le R_k \to \infty`, integrable symplectic area density and area
+$`\int u^* \omega \le A`, and read them on the end {lean}`q` through the positive end chart
+translated by $`R_k + 3`, $`w_k(z) = u_k(\varphi'_q(z + (R_k + 3, 0)))`. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, a map $`v` of period one in $`t` and masses
+$`m` such that, along $`\varphi`, writing {lean}`G` for the complement of the translates
+$`Z + (0, n)` of $`Z`, the conclusions of the compactness theorem hold, and
 
-* `v` is `C¹` on `G`, the `w_{φ n}` converge to it in `C¹` in the charts of `M`, and it solves on
-  the whole of `G` the Floer equation of the negative PSS plane datum of
-  `H'_q = positiveEndHamiltonian H q`, in its end coordinates, for the negative plane structure of
-  the end family `t ↦ J_q(±t)`;
-* the energy density of `v` for these data is integrable over the whole strip `ℝ × [0, 1)`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `w_{φ n}`
-  over the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc;
-* the energy of `v` over the strip and the masses together are at most `A + 2 (B₀ + B₁ + B_∞)`.
+* $`v` is $`C^1` on {lean}`G`, the $`w_{\varphi n}` converge to it in $`C^1` in the charts of
+  {lean}`M`, and it solves on the whole of {lean}`G` the Floer equation of the negative PSS plane
+  datum of $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, in its end coordinates, for the
+  negative plane structure of the end family $`t \mapsto J_q(\pm t)`;
+* the energy density of $`v` for these data is integrable over the whole strip
+  $`\mathbb{R} \times [0, 1)`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  energy of $`w_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m(z)` plus the
+  energy of $`v` over the punctured disc;
+* the energy of $`v` over the strip and the masses together are at most
+  $`A + 2 (B_0 + B_1 + B_{\infty})`.
 
 So the limit on the whole PSS plane piece, its cylindrical end included and its pole excluded, is a
-`C¹` solution of the plane equation of finite energy off finitely many bubbling points up to the
-period in `t`, and no energy is created on it. -/
+$`C^1` solution of the plane equation of finite energy off finitely many bubbling points up to the
+period in $`t`, and no energy is created on it. -/
 theorem exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
     (q : Puncture) (hJp : Periodic (J q) 1)
@@ -1040,20 +1077,22 @@ theorem exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparis
     (fun k s t ↦ by simp only [Prod.mk_add_mk, add_zero, positiveEndChart_add_one])
     (fun k ↦ (hw k).1) (fun k ↦ (hw k).2.1) (fun k ↦ (hw k).2.2)
 
-/-- **The limit on the negative PSS plane converges to an orbit along its end.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `J₀` be `ω`-compatible, let `Hq` be a
-period-one `C⁴` Hamiltonian all of whose `1`-periodic orbits are nondegenerate, and let `Jq(t)` be
-period-one `ω`-tame structures which are `C³` on `ℝ × M`. Let `e : M → F` be a `C¹` injective map
-with injective differential into a finite-dimensional normed space, such as a Whitney embedding.
+/-- *The limit on the negative PSS plane converges to an orbit along its end.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀` be {lean}`ω`-compatible, let
+{lean}`Hq` be a period-one $`C^4` Hamiltonian all of whose $`1`-periodic orbits are nondegenerate,
+and let $`Jq(t)` be period-one {lean}`ω`-tame structures which are $`C^3` on $`\mathbb{R} \times M`.
+Let $`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, such as a Whitney embedding.
 
-Let `Z` be a finite set and let `v` be `C¹` off the translates `Z + (0, n)` of `Z`, of period one
-in `t`, solving there the Floer equation of the negative PSS plane datum of `Hq`, in the end
-coordinates `z = (s, t)` of the end at `∞`, for the negative plane structure of `Jq`, with
-integrable energy density over the strip `ℝ × [0, 1)`. This is the form of the limit given by
-`exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent`. Then there is a
-`1`-periodic orbit `x` of `Hq` such that the loops `t ↦ v(s, t)` converge to `x` as `s → -∞`,
-pointwise in `M` and uniformly after applying `e`: the end of the plane, where its datum is
-`Hq(t) dt` and its structure is `Jq(t)`, is asymptotic to `x`. -/
+Let {lean}`Z` be a finite set and let {lean}`v` be $`C^1` off the translates $`Z + (0, n)` of
+{lean}`Z`, of period one in $`t`, solving there the Floer equation of the negative PSS plane datum
+of {lean}`Hq`, in the end coordinates $`z = (s, t)` of the end at $`\infty`, for the negative plane
+structure of {lean}`Jq`, with integrable energy density over the strip $`\mathbb{R} \times [0, 1)`.
+This is the form of the limit given by
+{name}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent`. Then there
+is a $`1`-periodic orbit $`x` of {lean}`Hq` such that the loops $`t \mapsto v(s, t)` converge to
+$`x` as $`s \to -\infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`: the end of
+the plane, where its datum is $`Hq(t)\, dt` and its structure is $`Jq(t)`, is asymptotic to $`x`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))
@@ -1101,21 +1140,23 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_en
     (fun _ hz ↦ (h₀.negativePlane_data_eq_cylindrical_of_le_neg_two hJq hJqp hHq hz).2.2) hv hvper
     hvfl hint
 
-/-- **The limits on the whole PSS plane pieces at the long-neck end of the comparison family
-converge to orbits along their ends, in a closed manifold.** Under the hypotheses of
-`exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane`, let moreover
-`H_q` be `C⁴` and the end structures `J_q(t)` be `C³` on `ℝ × M`, let all `1`-periodic orbits of
-`H'_q = positiveEndHamiltonian H q` be nondegenerate, and let `e` be a `C¹` injective map with
-injective differential into a finite-dimensional normed space. There is a threshold `δ > 0` with
-the following property. Let `uₖ` be smooth solutions of the comparison family with `2 ≤ Rₖ → ∞`,
-integrable symplectic area density and area `∫ u^* ω ≤ A`, and read them on the end `q` through the
-positive end chart translated by `Rₖ + 3`, `wₖ(z) = uₖ(φ'_q(z + (Rₖ + 3, 0)))`. Then there are a
-subsequence `φ`, a finite set `Z`, a map `v` and masses `m` with all the conclusions of that
-theorem along `φ`, and a `1`-periodic orbit `x` of `H'_q` such that the loops `t ↦ v(s, t)`
-converge to `x` as `s → -∞`, pointwise in `M` and uniformly after applying `e`.
+/-- *The limits on the whole PSS plane pieces at the long-neck end of the comparison family converge
+to orbits along their ends, in a closed manifold.* Under the hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane`, let
+moreover $`H_q` be $`C^4` and the end structures $`J_q(t)` be $`C^3` on $`\mathbb{R} \times M`, let
+all $`1`-periodic orbits of $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` be nondegenerate,
+and let {lean}`e` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth
+solutions of the comparison family with $`2 \le R_k \to \infty`, integrable symplectic area density
+and area $`\int u^* \omega \le A`, and read them on the end {lean}`q` through the positive end chart
+translated by $`R_k + 3`, $`w_k(z) = u_k(\varphi'_q(z + (R_k + 3, 0)))`. Then there are a
+subsequence $`\varphi`, a finite set $`Z`, a map $`v` and masses $`m` with all the conclusions of
+that theorem along $`\varphi`, and a $`1`-periodic orbit $`x` of $`H'_q` such that the loops
+$`t \mapsto v(s, t)` converge to $`x` as $`s \to -\infty`, pointwise in {lean}`M` and uniformly
+after applying {lean}`e`.
 
 So the limit on each PSS plane piece is asymptotic, at the end facing the neck, to an orbit of
-the end Hamiltonian `H'_q` of the pair of pants read in its positive end chart. -/
+the end Hamiltonian $`H'_q` of the pair of pants read in its positive end chart. -/
 theorem exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t, ω.Tames (J q t)) (q : Puncture) (hJp : Periodic (J q) 1)

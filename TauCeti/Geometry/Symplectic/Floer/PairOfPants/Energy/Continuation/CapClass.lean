@@ -7,55 +7,61 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of pairs of pants with continuation necks at cap classes
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by the one-parameter
 families of pairs of pants with continuation necks on their ends: the perturbation
-`K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` on `S = ℂ ∖ {0, 1}`
-interpolates, on each end `q`, from the inner Hamiltonian `G_q` to the outer Hamiltonian `H_q`
-across a neck at the signed longitudinal coordinate `L_q`. Beyond the height `2 + ∑ q, |L_q|` it
-is `H_q(t) dt` on every end
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_le`), so its
+$`K_L = \operatorname{pairOfPantsContinuationPerturbation}(G, H, L)` on
+$`S = \mathbb{C} \setminus \{0, 1\}` interpolates, on each end $`q`, from the inner Hamiltonian
+$`G_q` to the outer Hamiltonian $`H_q` across a neck at the signed longitudinal coordinate $`L_q`.
+Beyond the height $`2 + \sum_q |L_q|` it is $`H_q(t) dt` on every end
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_eq_smul_endAngularForm_of_le`), so its
 asymptotic orbits are orbits of the outer Hamiltonians.
 
-The counts of these families, like those of the pair-of-pants product, are indexed by cap classes
-of the asymptotic orbits. This file writes the energy identity of the family, its action bound and
-its energy cutoff, at cap classes `κ₀`, `κ₁`, `κ` of the asymptotic loops `γ₀`, `γ₁`, `γ` of a map
-`u` of `S` along the ends `0`, `1` and `∞`:
+The counts of these families, like those of the pair-of-pants product, are indexed by cap classes of
+the asymptotic orbits. This file writes the energy identity of the family, its action bound and its
+energy cutoff, at cap classes $`\kappa_0`, $`\kappa_1`, $`\kappa` of the asymptotic loops
+$`\gamma_0`, $`\gamma_1`, $`\gamma` of a map $`u` of $`S` along the ends $`0`, $`1` and $`\infty`:
 
-`E(u) = A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) - ∫_S R_{K_L}(u)`
+$`E(u) = A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa) - \int_S R_{K_L}(u)`
 
-(`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq_action_add_action_sub_action`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), where `A_H` is the capped action
-`TauCeti.Floer.SphericalCapClass.action` and `a((κ₀ ⊔_u κ₁) -ᵥ κ)` is the area of the class of `u`
-relative to the three cap classes. For a Floer solution `u` of the family with almost complex
-structures tamed by the form, `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`:
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq_action_add_action_sub_action)}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq_action_add_action_sub_action`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), where $`A_H` is the capped action
+{name}`TauCeti.Floer.SphericalCapClass.action` and $`a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa)`
+is the area of the class of $`u` relative to the three cap classes. For a Floer solution $`u` of the
+family with almost complex structures tamed by the form, $`|G_q|, |H_q| \le B_q` and
+$`|H_q - G_q| \le D_q`:
 
-* **The action bound.** `-∑ q, (B_q + D_q) ≤ A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) +
-  a((κ₀ ⊔_u κ₁) -ᵥ κ)`
-  (`neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation`).
-* **The energy cutoff.** The energy of `u` over every region `Ω ⊆ S` is at most
-  `A_{H₀}(γ₀, κ₀) + A_{H₁}(γ₁, κ₁) - A_{H_∞}(γ, κ) + a((κ₀ ⊔_u κ₁) -ᵥ κ) + ∑ q, (B_q + D_q)`
-  (`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_action_add`).
+* *The action bound.*
+  $`-\sum_q (B_q + D_q) \le A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation)}`neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation`).
+* *The energy cutoff.* The energy of $`u` over every region $`\Omega \subseteq S` is at most
+  $`A_{H_0}(\gamma_0, \kappa_0) + A_{H_1}(\gamma_1, \kappa_1) - A_{H_\infty}(\gamma, \kappa) + a((\kappa_0 \sqcup_u \kappa_1) -_{v} \kappa) + \sum_q (B_q + D_q)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_action_add)}`setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_action_add`).
 
-The constant `∑ q, (B_q + D_q)` bounds the integrated curvature of `K_L` for all neck positions
-(`abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le`, in the namespace
-`TauCeti.SmoothTwoForm`), although the necks become arbitrarily long, so both bounds are uniform
-along the family. The action bound is the lower bound on the area `a(A)` of the class `A` of a
-Floer solution between given capped orbits, which gives the counts of the family the support of a
-kernel with a potential bound; the energy cutoff bounds the energy of the solutions whose class has
-bounded area, as the compactness of the family needs. These are the cap-class forms of the bounds
-`neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation` and
-`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add`,
+The constant $`\sum_q (B_q + D_q)` bounds the integrated curvature of $`K_L` for all neck positions
+({name (full := TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le)}`abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), although the necks become arbitrarily long, so both
+bounds are uniform along the family. The action bound is the lower bound on the area $`a(A)` of the
+class $`A` of a Floer solution between given capped orbits, which gives the counts of the family the
+support of a kernel with a potential bound; the energy cutoff bounds the energy of the solutions
+whose class has bounded area, as the compactness of the family needs. These are the cap-class forms
+of the bounds
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation")}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_pairOfPantsContinuationPerturbation`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_asymptoticCappedAction_add`,
 in the same namespace as the results here, which cap the output by the disc glued from given input
 discs instead.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes and energies of pairs of pants relative to caps of their asymptotic orbits.
 -/
 
@@ -85,15 +91,16 @@ variable {E F V V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [T
     (TopCat.of M) →+ ℤ}
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
-/-- **The energy identity of a pair of pants with continuation necks at cap classes of its
-asymptotic orbits.** Let `K_L` be the pair-of-pants perturbation with continuation necks at the
-positions `L_q` from period-one `C¹` inner Hamiltonians `G_q` to outer Hamiltonians `H_q`, on a
-compact manifold with a closed nondegenerate two-form `ω`. Let `u` be a smooth map of `S` whose
-energy density and symplectic area density are integrable over `S`, and whose loops along the ends
-`0`, `1` and `∞` converge, in `C¹` through charts, to loops `γ₀`, `γ₁` and `γ`. Then for cap
-classes `κ₀`, `κ₁`, `κ` of these loops the energy of `u` is the capped actions of the inputs, for
-the outer Hamiltonians, minus that of the output, plus the area of the class of `u` relative to the
-three cap classes, minus the integrated curvature of `K_L`. -/
+/-- *The energy identity of a pair of pants with continuation necks at cap classes of its asymptotic
+orbits.* Let $`K_L` be the pair-of-pants perturbation with continuation necks at the positions
+$`L_q` from period-one $`C^1` inner Hamiltonians $`G_q` to outer Hamiltonians $`H_q`, on a compact
+manifold with a closed nondegenerate two-form {lean}`ω`. Let {lean}`u` be a smooth map of $`S` whose
+energy density and symplectic area density are integrable over $`S`, and whose loops along the ends
+$`0`, $`1` and $`\infty` converge, in $`C^1` through charts, to loops {lean}`γ₀`, {lean}`γ₁` and
+{lean}`γ`. Then for cap classes {lean}`κ₀`, {lean}`κ₁`, {lean}`κ` of these loops the energy of
+{lean}`u` is the capped actions of the inputs, for the outer Hamiltonians, minus that of the output,
+plus the area of the class of {lean}`u` relative to the three cap classes, minus the integrated
+curvature of $`K_L`. -/
 theorem
   integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq_action_add_action_sub_action
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
@@ -171,16 +178,16 @@ theorem
     hγ₀ hγ₁ hγ hξ₀ hξp₀ hξΦ₀ hsrc₀ hconv₀ hξ₁ hξp₁ hξΦ₁ hsrc₁ hconv₁ hξ hξp hξΦ hsrc hconv ha₀ ha₁
     ha hc₀ hc₁ h₀₁ h₀ h₁ h κ₀ κ₁ κ
 
-/-- **The action bound of a pair of pants with continuation necks at cap classes of its asymptotic
-orbits.** Under the hypotheses of
-`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq_action_add_action_sub_action`,
-without integrability of the energy density, let `u` solve the Floer equation
-`(du - X_{K_L})^{0,1} = 0` on `S` for almost complex structures `J z` on the tangent spaces
-`T_{u(z)} M` tamed by `ω`, and let `|G_q|, |H_q| ≤ B_q` and `|H_q - G_q| ≤ D_q`. Then the capped
-actions of the inputs, for the outer Hamiltonians, minus that of the output, plus the area of the
-class of `u` relative to the three cap classes, is at least `-∑ q, (B_q + D_q)`, whatever the neck
-positions. This is the lower bound on the area of the classes of the family between given capped
-orbits behind the support of its counts. -/
+/-- *The action bound of a pair of pants with continuation necks at cap classes of its asymptotic
+orbits.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_pairOfPantsContinuationPerturbation_eq_action_add_action_sub_action`,
+without integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_{K_L})^{0,1} = 0` on $`S` for almost complex structures $`J(z)` on the tangent spaces
+$`T_{u(z)} M` tamed by {lean}`ω`, and let $`|G_q|, |H_q| \le B_q` and $`|H_q - G_q| \le D_q`. Then
+the capped actions of the inputs, for the outer Hamiltonians, minus that of the output, plus the
+area of the class of {lean}`u` relative to the three cap classes, is at least
+$`-\sum_q (B_q + D_q)`, whatever the neck positions. This is the lower bound on the area of the
+classes of the family between given capped orbits behind the support of its counts. -/
 theorem neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -255,13 +262,14 @@ theorem neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPertur
     (abs_le.1 (ω.abs_setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_le hG hH
       hGs hHs hGB hHB hD L u _)).1 hJ hfloer
 
-/-- **The energy cutoff of a pair of pants with continuation necks at cap classes of its
-asymptotic orbits.** Under the hypotheses of
-`neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation`, the energy of
-the Floer solution `u` over every region `Ω ⊆ S` is at most the capped actions of the inputs, for
-the outer Hamiltonians, minus that of the output, plus the area of the class of `u` relative to the
-three cap classes, plus `∑ q, (B_q + D_q)`, whatever the neck positions. So bounding the actions and
-the area of the class bounds the energy uniformly over the family. -/
+/-- *The energy cutoff of a pair of pants with continuation necks at cap classes of its asymptotic
+orbits.* Under the hypotheses of
+{name}`neg_sum_le_action_add_action_sub_action_of_pairOfPantsContinuationPerturbation`, the energy
+of the Floer solution {lean}`u` over every region $`\Omega \subseteq S` is at most the capped
+actions of the inputs, for the outer Hamiltonians, minus that of the output, plus the area of the
+class of {lean}`u` relative to the three cap classes, plus $`\sum_q (B_q + D_q)`, whatever the neck
+positions. So bounding the actions and the area of the class bounds the energy uniformly over the
+family. -/
 theorem setIntegral_floerEnergyDensity_pairOfPantsContinuationPerturbation_le_action_add
     (hω : ω.IsNondegenerate) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))

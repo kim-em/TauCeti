@@ -19,77 +19,83 @@ import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.Separation.Basic
 import TauCeti.Topology.Separation.Hausdorff
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of spheres with moving input ends on the whole domain
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through a family of spheres with three input punctures that move with the parameter.
-Gromov–Floer compactness for such families is known on one compact window of the domain at a
-time (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.MovingEnds.Closed`). This file
-proves it on the whole domain, in a closed manifold `M`, for families of Floer data on spheres with
-input ends of centres `c p i` and nonzero scales `a p i`, depending continuously on a parameter
-`p` of a compact window `C`, with the discs `‖w - c p i‖ < ‖a p i‖ / 2` pairwise disjoint, and
-output end at `∞`: a sequence of solutions of energy at most `E` on the plane minus the centres of
-`pₖ ∈ C` has a subsequence whose parameters converge to some `p₀ ∈ C` and which converges on the
-plane minus the centres of `p₀` off a finite set `Z` of bubbling points, with `#Z * δ ≤ E` for a
-threshold `δ > 0` that depends only on the data
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). The data are cylindrical on the ends with data
-independent of `p`: beyond a height `T₀` they are `H_i(t) dt` and `J_i(t)` on the input end `i`,
-read through its end lift `z ↦ c p i + a p i φ₀(z)`, and `H_∞(t) dt` and `J_∞(t)` on the output end.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through a family of spheres with three input punctures that move with the
+parameter. Gromov–Floer compactness for such families is known on one compact window of the domain
+at a time
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.MovingEnds.Closed`).
+This file proves it on the whole domain, in a closed manifold $`M`, for families of Floer data on
+spheres with input ends of centres $`c(p, i)` and nonzero scales $`a(p, i)`, depending continuously
+on a parameter $`p` of a compact window $`C`, with the discs $`\|w - c p i\| < \|a p i\| / 2`
+pairwise disjoint, and output end at $`\infty`: a sequence of solutions of energy at most $`E` on
+the plane minus the centres of $`p_k \in C` has a subsequence whose parameters converge to some
+$`p_0 \in C` and which converges on the plane minus the centres of $`p_0` off a finite set $`Z` of
+bubbling points, with $`\#Z \cdot \delta \le E` for a threshold $`\delta > 0` that depends only on
+the data
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The data are cylindrical on the
+ends with data independent of $`p`: beyond a height $`T_0` they are $`H_i(t) dt` and $`J_i(t)` on
+the input end $`i`, read through its end lift $`z \mapsto c p i + a p i \varphi_0(z)`, and
+$`H_{\infty}(t) dt` and $`J_{\infty}(t)` on the output end.
 
 The proof follows the whole-domain theorem for a fixed domain with a recentred output end
-(`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global`), with two new features, both
-due to the moving domain.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_recentered`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global`), with two new
+features, both due to the moving domain.
 
-* **Ends read through affine maps.** Once the parameters converge to `p₀`, the end `i` is covered
-  by the images of the end windows under `y ↦ A₀(φ'₀(y + (m, 0)))`, for the affine map
-  `A₀(w) = c p₀ i + a p₀ i w`. The solutions are read through the affine maps
-  `Aₖ(w) = c pₖ i + a pₖ i w`: the readings `uₖ ∘ Aₖ` solve the Floer equation for the datum
-  `w ↦ K_{pₖ}(Aₖ w) ∘ (a pₖ i ·)`, which is `H_i(t) dt` on the end of `0` of the pair of pants,
-  with energy density `|a pₖ i|²` times that of `uₖ` and the same energy
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul`,
-  `TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_add_mul`). The
+* *Ends read through affine maps.* Once the parameters converge to $`p_0`, the end $`i` is covered
+  by the images of the end windows under $`y \mapsto A_0(\varphi'_0(y + (m, 0)))`, for the affine
+  map $`A_0(w) = c p_0 i + a p_0 i w`. The solutions are read through the affine maps
+  $`A_k(w) = c p_k i + a p_k i w`: the readings $`u_k \circ A_k` solve the Floer equation for the
+  datum $`w \mapsto K_{p_k}(A_k w) \circ (a p_k i \cdot)`, which is $`H_i(t) dt` on the end of $`0`
+  of the pair of pants, with energy density $`|a(p_k, i)|^2` times that of $`u_k` and the same
+  energy ({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul`,
+  {name}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_add_mul`). The
   compactness theorem on the translated windows of a cylindrical end, whose threshold depends only
   on the end data
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart`),
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_positiveEndChart`),
   applies to the readings, and convergence, concentration of energy and bounds on the energy
   densities move back along the converging affine maps
-  (`TauCeti.SmoothTwoForm.eventually_le_withDensity_of_tendsto_realChart_add_mul`,
-  `TauCeti.SmoothTwoForm.exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_realChart_add_mul`,
-  and for the convergence `TendstoLocallyUniformlyOn.comp_of_tendsto`). The output end is read
+  ({name}`TauCeti.SmoothTwoForm.eventually_le_withDensity_of_tendsto_realChart_add_mul`,
+  {name}`TauCeti.SmoothTwoForm.exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_realChart_add_mul`,
+  and for the convergence {name}`TendstoLocallyUniformlyOn.comp_of_tendsto`). The output end is read
   through the identity.
-* **A uniform core threshold.** The core of the domain, the points away from the ends, moves with
-  `p₀`. Each `p ∈ C` has a compact window of parameters, containing a neighbourhood of `p` in `C`,
-  and a compact window of the domain avoiding the centres of all its configurations and containing
-  their cores. Finitely many of these cover `C`, and the threshold is the least of the thresholds of
-  the compactness theorem over these compact windows
-  (`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`)
+* *A uniform core threshold.* The core of the domain, the points away from the ends, moves with
+  $`p_0`. Each $`p \in C` has a compact window of parameters, containing a neighbourhood of $`p` in
+  $`C`, and a compact window of the domain avoiding the centres of all its configurations and
+  containing their cores. Finitely many of these cover $`C`, and the threshold is the least of the
+  thresholds of the compactness theorem over these compact windows
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`)
   and of the end windows.
 
 The windows are glued by the diagonal argument
-(`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`) for the energy measures
-of the solutions on their own domains. Near a point off the centres of `p₀` the solutions are
-eventually defined and continuous, since the centres converge, so the limit is continuous there and
-is read back in `M` through `e`.
+({name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`) for the energy
+measures of the solutions on their own domains. Near a point off the centres of $`p_0` the solutions
+are eventually defined and continuous, since the centres converge, so the limit is continuous there
+and is read back in $`M` through $`e`.
 
-The bubbles at the points of `Z`, the regularity of the limit and the Floer cylinders breaking off
+The bubbles at the points of $`Z`, the regularity of the limit and the Floer cylinders breaking off
 along the ends are not treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds`, in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: whole-domain compactness off finitely many
-  bubbling points for families on spheres with moving input ends in a closed manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds)}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: whole-domain compactness off
+  finitely many bubbling points for families on spheres with moving input ends in a closed manifold.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
 -/
 
@@ -111,17 +117,19 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- **A window of an end moved by converging affine maps, read on the domain.** Let
-`Aₖ(w) = cₖ + aₖ w` with `c_{φ n} → c₀`, `a_{φ n} → a₀ ≠ 0`, `aₖ ≠ 0`, map the part `s > T ≥ 0` of
-the end of `q` into open sets `Uₖ`, let the data `w ↦ Kₖ(Aₖ w) ∘ (aₖ ·)` be `H_q(t) dt` beyond
-`T`, and let `uₖ` be `C¹` on `Uₖ`. Let `g(y) = φ'_q(y + (m, 0))`. If along `φ` the readings
-`y ↦ uₖ(Aₖ(g y))`, read through `e`, converge locally uniformly on the end window off a finite set
-`Z`, at each point of which the energy `δ` of the readings concentrates, and their energy densities
-are uniformly bounded on every compact subset of the end window off `Z`, then the solutions read
-through `e` converge locally uniformly on the window `A₀(g(endWindow))` off `A₀(g(Z))`, every
-neighbourhood of a point of `A₀(g(Z))` eventually carries energy at least `δ` for the energy
-measure of `uₖ` on `Uₖ`, and the energy densities of the `uₖ` are eventually bounded near every
-point of the window off `A₀(g(Z))`. -/
+/-- *A window of an end moved by converging affine maps, read on the domain.* Let
+$`A_k(w) = c_k + a_k w` with $`c_{\varphi n} \to c_0`, $`a_{\varphi n} \to a_0 \ne 0`, $`a_k \ne 0`,
+map the part $`s > T \ge 0` of the end of {lean}`q` into open sets $`U_k`, let the data
+$`w \mapsto K_k(A_k w) \circ (a_k \cdot)` be $`H_q(t) dt` beyond {lean}`T`, and let $`u_k` be $`C^1`
+on $`U_k`. Let $`g(y) = \varphi'_q(y + (m, 0))`. If along {lean}`φ` the readings
+$`y \mapsto u_k(A_k(g y))`, read through {lean}`e`, converge locally uniformly on the end window off
+a finite set {lean}`Z`, at each point of which the energy {lean}`δ` of the readings concentrates,
+and their energy densities are uniformly bounded on every compact subset of the end window off
+{lean}`Z`, then the solutions read through {lean}`e` converge locally uniformly on the window
+$`A_0(g(\operatorname{endWindow}))` off $`A_0(g(Z))`, every neighbourhood of a point of $`A_0(g(Z))`
+eventually carries energy at least {lean}`δ` for the energy measure of $`u_k` on $`U_k`, and the
+energy densities of the $`u_k` are eventually bounded near every point of the window off
+$`A_0(g(Z))`. -/
 private theorem concentration_and_tendstoLocallyUniformlyOn_window_realChart_add_mul
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} (hH : Periodic (H q) 1)
     (hHd : ∀ t, MDifferentiable I 𝓘(ℝ) (H q t)) (he : Continuous e) {T : ℝ} (hT : 0 ≤ T)
@@ -221,18 +229,20 @@ private theorem concentration_and_tendstoLocallyUniformlyOn_window_realChart_add
       fun x _ ↦ tendsto_realChart_sub_div hc ha ha₀ x).congr fun n y _ ↦ ?_⟩
     simp only [comp_apply, A, realChart_add_mul_realChart_sub_div (hak _)]
 
-/-- **The windows of an end moved by converging affine maps, with one threshold.** Let `H_q` be a
-period-one `C³` Hamiltonian and `J_q(t, x)` structures on the tangent spaces of `M`, tame, `C²`
-read in the chart at every point of `M` and uniformly tame with respect to an injective `C¹` map
-`e : M → F`, with the pushforwards through `e` of the Hamiltonian vector fields of `H'_q` bounded.
-There is a threshold `δ > 0` with the following property. Let `Aₖ(w) = cₖ + aₖ w` be affine maps
-with `cₖ → c₀`, `aₖ → a₀ ≠ 0`, `aₖ ≠ 0`, and `Kₖ`, `Jₖ` data such that beyond `T ≥ 0` on the end
-`q`, read through `Aₖ`, the datum `w ↦ Kₖ(Aₖ w) ∘ (aₖ ·)` is `H_q(t) dt` and `Jₖ` is `J_q(t)`, and
-let `Aₖ` map the part `s > T` of the end into open sets `Uₖ`. Then every sequence of `C³`
-solutions `uₖ` on `Uₖ` of energy at most `E` has, for each `m ∈ ℕ`, a subsequence converging, read
-through `e`, locally uniformly on the window `A₀(g(endWindow))`, for `g(y) = φ'_q(y + (m, 0))`, off
-a set at each point of which the energy measure on `Uₖ` of every neighbourhood is eventually at
-least `δ`, and near every other point of the window the energy densities are eventually bounded. -/
+/-- *The windows of an end moved by converging affine maps, with one threshold.* Let $`H_q` be a
+period-one $`C^3` Hamiltonian and $`J_q(t, x)` structures on the tangent spaces of {lean}`M`, tame,
+$`C^2` read in the chart at every point of {lean}`M` and uniformly tame with respect to an injective
+$`C^1` map $`e : M \to F`, with the pushforwards through {lean}`e` of the Hamiltonian vector fields
+of $`H'_q` bounded. There is a threshold $`\delta > 0` with the following property. Let
+$`A_k(w) = c_k + a_k w` be affine maps with $`c_k \to c_0`, $`a_k \to a_0 \ne 0`, $`a_k \ne 0`, and
+$`K_k`, $`J_k` data such that beyond $`T \ge 0` on the end {lean}`q`, read through $`A_k`, the datum
+$`w \mapsto K_k(A_k w) \circ (a_k \cdot)` is $`H_q(t) dt` and $`J_k` is $`J_q(t)`, and let $`A_k`
+map the part $`s > T` of the end into open sets $`U_k`. Then every sequence of $`C^3` solutions
+$`u_k` on $`U_k` of energy at most {lean}`E` has, for each $`m \in \mathbb{N}`, a subsequence
+converging, read through {lean}`e`, locally uniformly on the window
+$`A_0(g(\operatorname{endWindow}))`, for $`g(y) = \varphi'_q(y + (m, 0))`, off a set at each point
+of which the energy measure on $`U_k` of every neighbourhood is eventually at least $`\delta`, and
+near every other point of the window the energy densities are eventually bounded. -/
 private theorem exists_pos_forall_subseq_window_realChart_add_mul (hω : ω.IsNondegenerate)
     {H : ThricePuncturedSphere.Puncture → ℝ → M → ℝ} {q : ThricePuncturedSphere.Puncture}
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -317,31 +327,32 @@ private theorem exists_pos_forall_subseq_window_realChart_add_mul (hω : ω.IsNo
 
 variable {ι : Type*}
 
-/-- The puncture whose end chart reads the end `j` of a sphere with moving input ends: the end of
-`0` for an input end `j = some i`, and the end at `∞` for the output end `j = none`. -/
+/-- The puncture whose end chart reads the end $`j` of a sphere with moving input ends: the end of
+$`0` for an input end {forward_lean}`j = some i`, and the end at $`\infty` for the output end
+{forward_lean}`j = none`. -/
 private def endPuncture : Option ι → Puncture := fun j ↦ j.elim .inf fun _ ↦ .zero
 
-/-- The scale of the affine map reading the end `j`: `a i` on the input end `i`, `1` on the
+/-- The scale of the affine map reading the end $`j`: $`a(i)` on the input end $`i`, $`1` on the
 output end. -/
 private def endScale (a : ι → ℂ) : Option ι → ℂ := fun j ↦ j.elim 1 a
 
-/-- The output end is read in the end chart of `∞`. -/
+/-- The output end is read in the end chart of $`\infty`. -/
 @[simp] private theorem endPuncture_none : endPuncture (none : Option ι) = .inf := rfl
 
-/-- An input end is read in the end chart of `0`. -/
+/-- An input end is read in the end chart of $`0`. -/
 @[simp] private theorem endPuncture_some (i : ι) : endPuncture (some i) = .zero := rfl
 
-/-- The affine map reading the output end has scale `1`. -/
+/-- The affine map reading the output end has scale $`1`. -/
 @[simp] private theorem endScale_none (a : ι → ℂ) : endScale a none = 1 := rfl
 
-/-- The affine map reading the input end `i` has scale `a i`. -/
+/-- The affine map reading the input end {lean}`i` has scale {lean}`a i`. -/
 @[simp] private theorem endScale_some (a : ι → ℂ) (i : ι) : endScale a (some i) = a i := rfl
 
-/-- The windows covering a sphere with input ends of centres `c i` and scales `a i`: the core, the
-points at distance more than `‖a i‖ exp (-2π (T + 2)) / 2` from every centre and less than
-`2 exp (2π (T + 2))` from `0`, and on each end `j` the images of the end windows under
-`y ↦ A_j(φ'_j(y + (m, 0)))`, for `m ∈ ℕ`, where `A_j(w) = c i + a i w` on the input end `i` and
-`A_j = id` on the output end. -/
+/-- The windows covering a sphere with input ends of centres $`c(i)` and scales $`a(i)`: the core,
+the points at distance more than $`\|a i\| \exp (-2\pi (T + 2)) / 2` from every centre and less than
+$`2 \exp (2\pi (T + 2))` from $`0`, and on each end $`j` the images of the end windows under
+$`y \mapsto A_j(\varphi'_j(y + (m, 0)))`, for $`m \in \mathbb{N}`, where $`A_j(w) = c i + a i w` on
+the input end $`i` and $`A_j = id` on the output end. -/
 private noncomputable def movingWindow (T : ℝ) (c a : ι → ℂ) :
     Option (Option ι × ℕ × Bool) → Set (ℝ × ℝ)
   | none => {z | (∀ i, ‖a i‖ * Real.exp (-(2 * Real.pi * (T + 2))) / 2 <
@@ -350,9 +361,9 @@ private noncomputable def movingWindow (T : ℝ) (c a : ι → ℂ) :
   | some (j, m, b) => (fun y ↦ realChart (fun w ↦ movingEndCenter c j + endScale a j * w)
       (positiveEndChart (endPuncture j) (y + ((m : ℝ), 0)))) '' endWindow T b
 
-/-- **The ends lie in the sphere.** If the scales are nonzero, the discs `‖w - c i‖ < ‖a i‖ / 2` are
-pairwise disjoint and the centres lie in the disc `‖w‖ ≤ 2 exp (2πT)`, `T ≥ 0`, then the part
-`s > T` of every end, read through its affine map, avoids the centres. -/
+/-- *The ends lie in the sphere.* If the scales are nonzero, the discs $`\|w - c i\| < \|a i\| / 2`
+are pairwise disjoint and the centres lie in the disc $`\|w\| \le 2 \exp(2\pi T)`, $`T \ge 0`, then
+the part $`s > T` of every end, read through its affine map, avoids the centres. -/
 private theorem realChart_positiveEndChart_endPuncture_mem {c a : ι → ℂ} (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {T : ℝ} (hT : 0 ≤ T)
     (hcT : ∀ i, ‖c i‖ ≤ 2 * Real.exp (2 * Real.pi * T)) (j : Option ι) {ζ : ℝ × ℝ}
@@ -402,9 +413,9 @@ private theorem isOpen_movingWindow [Finite ι] (T : ℝ) {c a : ι → ℂ} (ha
       ((isOpenMap_positiveEndChart _).comp (Homeomorph.addRight _).isOpenMap)) _
       (isOpen_endWindow T b)
 
-/-- **The windows cover the sphere.** Under the hypotheses of
-`realChart_positiveEndChart_endPuncture_mem`, the windows of a sphere with moving input ends cover
-the plane minus the centres, and lie in it. -/
+/-- *The windows cover the sphere.* Under the hypotheses of
+{name}`realChart_positiveEndChart_endPuncture_mem`, the windows of a sphere with moving input ends
+cover the plane minus the centres, and lie in it. -/
 private theorem iUnion_movingWindow {c a : ι → ℂ} (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {T : ℝ} (hT : 0 ≤ T)
     (hcT : ∀ i, ‖c i‖ ≤ 2 * Real.exp (2 * Real.pi * T)) :
@@ -460,11 +471,11 @@ private theorem iUnion_movingWindow {c a : ι → ℂ} (ha : ∀ i, a i ≠ 0)
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 omit [NormedSpace ℝ P] in
-/-- **Uniform core windows near a configuration.** Let `p ↦ (c p, a p)` be continuous on a compact
-set `C` of parameters, with nonzero scales. Every `p ∈ C` has an open neighbourhood `O` and a
-compact window `C' ⊆ C` of parameters containing `O ∩ C`, with a compact set `D` of the domain
-that avoids the centres of every configuration of `C'` and contains the core window of every
-configuration of `C'`. -/
+/-- *Uniform core windows near a configuration.* Let $`p \mapsto (c p, a p)` be continuous on a
+compact set {lean}`C` of parameters, with nonzero scales. Every $`p \in C` has an open neighbourhood
+$`O` and a compact window $`C' \subseteq C` of parameters containing $`O \cap C`, with a compact set
+$`D` of the domain that avoids the centres of every configuration of $`C'` and contains the core
+window of every configuration of $`C'`. -/
 private theorem exists_isCompact_movingWindow_none_subset [Finite ι] {C : Set P}
     (hC : IsCompact C) {c a : P → ι → ℂ} (hc : ContinuousOn c C) (ha : ContinuousOn a C)
     (ha0 : ∀ p ∈ C, ∀ i, a p i ≠ 0) (T : ℝ) {p : P} (hp : p ∈ C) :
@@ -524,14 +535,15 @@ private theorem exists_isCompact_movingWindow_none_subset [Finite ι] {C : Set P
     nlinarith
 
 omit [I.Boundaryless] in
-/-- **The data of the ends of a family.** Let `J_p` be structures on spheres with moving input ends,
-`C²` read in the charts of `M` on `W ⊇ {(p, z) | p ∈ C, z ∉ {c p i}}`, tame there, and uniformly
-tame with respect to `e` over compact parts of that set, and cylindrical on the ends: beyond `T ≥ 0`
-on the end `j`, read through its affine map, `J_p` is `J_j(t)`. For `p₀ ∈ C` whose centres lie in
-the disc `‖w‖ ≤ 2 exp (2πT)`, there is `κ > 0` such that every `J_j` is `C²` in the charts of `M`,
-tame and uniformly tame with constant `κ`, and the pushforwards of the Hamiltonian vector fields of
-the end Hamiltonians `H'_j` are bounded. These are properties of `J_{p₀}` on the circles of height
-`T + 1` of the ends. -/
+/-- *The data of the ends of a family.* Let $`J_p` be structures on spheres with moving input ends,
+$`C^2` read in the charts of {lean}`M` on
+$`W \supseteq \{(p, z) \mid p \in C,\ z \notin \{c(p, i)\}\}`, tame there, and uniformly tame with
+respect to {lean}`e` over compact parts of that set, and cylindrical on the ends: beyond $`T \ge 0`
+on the end $`j`, read through its affine map, $`J_p` is $`J_j(t)`. For $`p_0 \in C` whose centres
+lie in the disc $`\|w\| \le 2 \exp(2\pi T)`, there is $`\kappa > 0` such that every $`J_j` is $`C^2`
+in the charts of {lean}`M`, tame and uniformly tame with constant $`\kappa`, and the pushforwards of
+the Hamiltonian vector fields of the end Hamiltonians $`H'_j` are bounded. These are properties of
+$`J_{p_0}` on the circles of height $`T + 1` of the ends. -/
 private theorem exists_pos_movingEnd_data [Finite ι] (hω : ω.IsNondegenerate)
     {Hj : Option ι → ℝ → M → ℝ} (hH : ∀ j, Periodic (Hj j) 1)
     (hHs : ∀ j, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hj j)))
@@ -612,8 +624,8 @@ private theorem movingWindow_some (T : ℝ) (c a : ι → ℂ) (j : Option ι) (
   (rfl)
 
 omit [NormedSpace ℝ P] in
-/-- Along parameters converging within `C`, the centres and scales of the affine map reading an end
-converge, for configurations continuous on `C`. -/
+/-- Along parameters converging within {lean}`C`, the centres and scales of the affine map reading
+an end converge, for configurations continuous on {lean}`C`. -/
 private theorem tendsto_movingEndCenter_endScale {C : Set P} {c a : P → ι → ℂ}
     (hc : ContinuousOn c C) (ha : ContinuousOn a C) {p : ℕ → P} (hpC : ∀ k, p k ∈ C) {p₀ : P}
     (hp₀ : p₀ ∈ C)
@@ -628,14 +640,14 @@ private theorem tendsto_movingEndCenter_endScale {C : Set P} {c a : P → ι →
     exact ⟨((continuous_apply i).tendsto _).comp ((hc p₀ hp₀).tendsto.comp hpw),
       ((continuous_apply i).tendsto _).comp ((ha p₀ hp₀).tendsto.comp hpw)⟩
 
-/-- **The windows of a family, with one threshold.** Under the hypotheses of the main theorem
-below, with the end data read through the affine maps of the ends beyond a height `T ≥ 0` beyond
-which the centres lie in the disc `‖w‖ ≤ 2 exp (2πT)`, there is a threshold `δ > 0` such that on
-every window for the configuration of a limit `p₀` of the parameters, every subsequence of a
-sequence of solutions with energy at most `E` has a further subsequence along which the solutions
-read through `e` converge off a set at each point of which the energy measure of every
-neighbourhood is eventually at least `δ`, and near every other point of the window the energy
-densities are eventually bounded. -/
+/-- *The windows of a family, with one threshold.* Under the hypotheses of the main theorem below,
+with the end data read through the affine maps of the ends beyond a height $`T \ge 0` beyond which
+the centres lie in the disc $`\|w\| \le 2 \exp(2\pi T)`, there is a threshold $`\delta > 0` such
+that on every window for the configuration of a limit $`p_0` of the parameters, every subsequence of
+a sequence of solutions with energy at most {lean}`E` has a further subsequence along which the
+solutions read through {lean}`e` converge off a set at each point of which the energy measure of
+every neighbourhood is eventually at least $`\delta`, and near every other point of the window the
+energy densities are eventually bounded. -/
 private theorem exists_pos_forall_movingWindow [Finite ι] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate)
     {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
@@ -790,8 +802,8 @@ private theorem exists_pos_forall_movingWindow [Finite ι] [FiniteDimensional �
       (ENNReal.ofReal_le_ofReal (hδle (.inr (j, b))).le).trans hn, hbd, v, hv⟩
 
 omit [NormedSpace ℝ P] in
-/-- For centres continuous on a compact set `C`, beyond every `T₀` there is a height `T > 0` such
-that the centres lie in the disc `‖w‖ ≤ 2 exp (2πT)`. -/
+/-- For centres continuous on a compact set {lean}`C`, beyond every {lean}`T₀` there is a height
+$`T > 0` such that the centres lie in the disc $`\|w\| \le 2 \exp(2\pi T)`. -/
 private theorem exists_pos_le_and_norm_le_two_mul_exp [Finite ι] {C : Set P} (hC : IsCompact C)
     {c : P → ι → ℂ} (hc : ContinuousOn c C) (T₀ : ℝ) :
     ∃ T, 0 < T ∧ T₀ ≤ T ∧ ∀ p ∈ C, ∀ i, ‖c p i‖ ≤ 2 * Real.exp (2 * Real.pi * T) := by
@@ -805,11 +817,11 @@ private theorem exists_pos_le_and_norm_le_two_mul_exp [Finite ι] {C : Set P} (h
   nlinarith [Real.two_le_pi, le_max_left R 0, le_max_right T₀ 0, le_max_right R 0]
 
 omit [TopologicalSpace M] [CompactSpace M] in
-/-- **The data of the ends, read through their affine maps.** If the pullback of `K` along the end
-lift `z ↦ c i + a i φ₀(z)` of every input end is `H_i(t) dt` for `s ≥ T₀`, and its pullback along
-`φ_∞` is `H_∞(t) dt` for `s ≤ -T₀`, then beyond every `T ≥ T₀`, `T > 0`, the datum
-`w ↦ K(A_j w) ∘ (a_j ·)` read through the affine map `A_j` of every end `j` is `H_j(t)` times the
-angular form of its puncture. -/
+/-- *The data of the ends, read through their affine maps.* If the pullback of {lean}`K` along the
+end lift $`z \mapsto c i + a i \varphi_0(z)` of every input end is $`H_i(t) dt` for $`s \ge T_0`,
+and its pullback along $`\varphi_{\infty}` is $`H_{\infty}(t) dt` for $`s \le -T_0`, then beyond
+every $`T \ge T_0`, $`T > 0`, the datum $`w \mapsto K(A_j w) \circ (a_j \cdot)` read through the
+affine map $`A_j` of every end {lean}`j` is $`H_j(t)` times the angular form of its puncture. -/
 private theorem comp_mul_eq_smul_endAngularForm_endPuncture {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {c a : ι → ℂ} {H : ι → ℝ → M → ℝ} {Hout : ℝ → M → ℝ} {T₀ : ℝ}
     (hKH : ∀ i z x v, T₀ ≤ z.re →
@@ -830,10 +842,11 @@ private theorem comp_mul_eq_smul_endAngularForm_endPuncture {K : ℂ → M → �
     exact comp_mul_eq_smul_endAngularForm_of_cylindricalEndLift_zero (hKH i) hT hT₀ hw x
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- **The structures on the ends, read through their affine maps.** If `J` is `J_i(t)` beyond
-`T₀` on the input end `i`, read through its end lift `z ↦ c i + a i φ₀(z)`, and `J_∞(t)` beyond
-`T₀` on the output end, read through `φ_∞`, then beyond every `T ≥ T₀` it is `J_j(t)` on every end
-`j`, read through the end chart of its puncture moved by its affine map. -/
+/-- *The structures on the ends, read through their affine maps.* If {lean}`J` is $`J_i(t)` beyond
+{lean}`T₀` on the input end $`i`, read through its end lift $`z \mapsto c i + a i \varphi_0(z)`, and
+$`J_{\infty}(t)` beyond {lean}`T₀` on the output end, read through $`\varphi_{\infty}`, then beyond
+every $`T \ge T_0` it is $`J_j(t)` on every end {lean}`j`, read through the end chart of its
+puncture moved by its affine map. -/
 private theorem eq_of_realChart_endChart_endPuncture
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {c a : ι → ℂ} {T₀ : ℝ}
     {Jin : ι → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -853,10 +866,11 @@ private theorem eq_of_realChart_endChart_endPuncture
     exact hJe i s t x (hT₀.trans hs)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **Continuity of the limit off the limit centres.** Let the centres `cₙ` converge to `c₀`, and
-let `fₙ` be continuous on the plane minus the centres `cₙ`. If the `fₙ` converge locally uniformly
-on an open set `s` avoiding the centres `c₀`, their limit is continuous on `s`: near every point of
-`s` the `fₙ` are eventually continuous, since the centres `cₙ` eventually stay away from it. -/
+/-- *Continuity of the limit off the limit centres.* Let the centres $`c_n` converge to {lean}`c₀`,
+and let $`f_n` be continuous on the plane minus the centres $`c_n`. If the $`f_n` converge locally
+uniformly on an open set {lean}`s` avoiding the centres {lean}`c₀`, their limit is continuous on
+{lean}`s`: near every point of {lean}`s` the $`f_n` are eventually continuous, since the centres
+$`c_n` eventually stay away from it. -/
 private theorem continuousOn_of_tendstoLocallyUniformlyOn_of_tendsto_centre [Finite ι]
     {X : Type*} [UniformSpace X] {c : ℕ → ι → ℂ} {c₀ : ι → ℂ} {s : Set (ℝ × ℝ)} (hs : IsOpen s)
     (hsc : s ⊆ {z : ℝ × ℝ | ∀ i, equivRealProdCLM.symm z ≠ c₀ i})
@@ -872,29 +886,32 @@ private theorem continuousOn_of_tendstoLocallyUniformlyOn_of_tendsto_centre [Fin
     (hf n).mono (inter_subset_left.trans (interior_subset.trans hn))).frequently
     ).continuousAt (hNo.mem_nhds ⟨mem_interior_iff_mem_nhds.2 hN, hz⟩)).continuousWithinAt
 
-/-- **Families of spheres with moving input ends in a closed manifold converge off finitely many
-bubbling points on the whole domain.** Let `ω` be a nondegenerate two-form on a closed manifold
-`M`, and let `K_p` and `J_p(z, x)` be perturbations and structures on spheres with input ends of
-centres `c p i` and nonzero scales `a p i` and output end at `∞`, depending on a parameter `p` of a
-finite-dimensional real normed space `P`, with `p ↦ (c p, a p)` continuous on a compact window `C`
-and the discs `‖w - c p i‖ < ‖a p i‖ / 2` pairwise disjoint for `p ∈ C`. Suppose that, read in the
-chart at every point of `M`, the structures and the Hamiltonian vector fields of the two components
-of `K_p` are `C²` jointly in `(p, z, y)` on `W × (chart target)` for an open `W` containing the
-points `(p, z)` with `p ∈ C` and `z` off the centres of `p`, that `J_p` is tamed by `ω` there and,
-over every compact part of that set, uniformly tame with respect to `e` with the pushforwards
-through `e` of the Hamiltonian vector fields of `K_p` bounded, and that the data are cylindrical on
-the ends with data independent of `p`: beyond `T₀` on the input end `i`, read through its end lift
-`z ↦ c p i + a p i φ₀(z)`, `K_p` is `H_i(t) dt` and `J_p` is `J_i(t, x)`, and beyond `T₀` on the
-output end, read through `φ_∞`, `K_p` is `H_∞(t) dt` and `J_p` is `J_∞(t, x)`. Here the `H_i` and
-`H_∞` are period-one `C³` Hamiltonians, and `e : M → F` is an injective `C¹` map into a normed
-space, such as the Whitney embedding. There is a threshold `δ > 0` with the following property.
-Let `uₖ` be `C³` solutions of `(du - X_{K_{pₖ}})^{0,1} = 0` for `J_{pₖ}(z, u)` on the plane minus
-the centres of `pₖ ∈ C`, with integrable energy density and Floer energy at most `E` there. Then
-there are a subsequence `φ`, a limit `p₀ ∈ C` of the parameters `p_{φ n}`, a finite set `Z` off the
-centres of `p₀` with `#Z * δ ≤ E` and a map `v`, continuous off `Z` and the centres of `p₀`, such
-that along `φ` every disc about a point of `Z` eventually carries energy at least `δ`, the energy
-densities are eventually bounded near every other point off the centres of `p₀`, and the solutions
-converge to `v` there, locally uniformly after applying `e` and pointwise in `M`. -/
+/-- *Families of spheres with moving input ends in a closed manifold converge off finitely many
+bubbling points on the whole domain.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, and let $`K_p` and $`J_p(z, x)` be perturbations and structures on spheres with input
+ends of centres $`c(p, i)` and nonzero scales $`a(p, i)` and output end at $`\infty`, depending on a
+parameter $`p` of a finite-dimensional real normed space {lean}`P`, with $`p \mapsto (c p, a p)`
+continuous on a compact window {lean}`C` and the discs $`\|w - c p i\| < \|a p i\| / 2` pairwise
+disjoint for $`p \in C`. Suppose that, read in the chart at every point of {lean}`M`, the structures
+and the Hamiltonian vector fields of the two components of $`K_p` are $`C^2` jointly in $`(p, z, y)`
+on $`W \times (\text{chart target})` for an open {lean}`W` containing the points $`(p, z)` with
+$`p \in C` and $`z` off the centres of $`p`, that $`J_p` is tamed by {lean}`ω` there and, over every
+compact part of that set, uniformly tame with respect to {lean}`e` with the pushforwards through
+{lean}`e` of the Hamiltonian vector fields of $`K_p` bounded, and that the data are cylindrical on
+the ends with data independent of $`p`: beyond {lean}`T₀` on the input end $`i`, read through its
+end lift $`z \mapsto c p i + a p i \varphi_0(z)`, $`K_p` is $`H_i(t) dt` and $`J_p` is $`J_i(t, x)`,
+and beyond {lean}`T₀` on the output end, read through $`\varphi_{\infty}`, $`K_p` is
+$`H_{\infty}(t) dt` and $`J_p` is $`J_{\infty}(t, x)`. Here the $`H_i` and $`H_{\infty}` are
+period-one $`C^3` Hamiltonians, and $`e : M \to F` is an injective $`C^1` map into a normed space,
+such as the Whitney embedding. There is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be $`C^3` solutions of $`(du - X_{K_{p_k}})^{0,1} = 0` for $`J_{p_k}(z, u)` on the plane
+minus the centres of $`p_k \in C`, with integrable energy density and Floer energy at most {lean}`E`
+there. Then there are a subsequence $`\varphi`, a limit $`p_0 \in C` of the parameters
+$`p_{\varphi n}`, a finite set $`Z` off the centres of $`p_0` with $`\#Z \cdot \delta \le E` and a
+map $`v`, continuous off $`Z` and the centres of $`p_0`, such that along $`\varphi` every disc about
+a point of $`Z` eventually carries energy at least $`\delta`, the energy densities are eventually
+bounded near every other point off the centres of $`p_0`, and the solutions converge to $`v` there,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_movingEnds
     [Finite ι] [FiniteDimensional ℝ P] (hω : ω.IsNondegenerate) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

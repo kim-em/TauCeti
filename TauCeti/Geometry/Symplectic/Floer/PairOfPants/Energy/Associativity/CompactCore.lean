@@ -9,67 +9,76 @@ public import TauCeti.Geometry.Symplectic.Floer.Curvature.Energy
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Associativity
 import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity along the associativity family with core perturbations
 
-The associativity of the pair-of-pants product compares `(x₁ x₂) x₃` with `x₁ (x₂ x₃)` through the
-family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, of Floer data on
-spheres with three moving input ends. Its moduli spaces are made regular by varying the datum on
-the core of the sphere, where it vanishes: the surjective universal operator of
-`exists_surjective_floerConformalSobolevOperator_coprod_associativityPerturbation`, in the
-namespace `TauCeti.SymplecticForm`, is the linearization of the Floer operator of
-`K_τ + ∑ aᵢ δKᵢ`. The perturbed problems need the energy
-identity and the energy bounds of the family, uniformly over the perturbations used. This file
-proves them for a manifold target.
+The associativity of the pair-of-pants product compares $`(x_1 x_2) x_3` with $`x_1 (x_2 x_3)`
+through the family
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathit{Hout}, G, G', L, \tau)` (see
+{name}`TauCeti.Floer.associativityPerturbation`), $`\tau \in \mathbb{R}`, of Floer data on spheres
+with three moving input ends. Its moduli spaces are made regular by varying the datum on the core of
+the sphere, where it vanishes: the surjective universal operator of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Transversality")}`TauCeti.SymplecticForm.exists_surjective_floerConformalSobolevOperator_coprod_associativityPerturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`, is the linearization of the Floer operator of
+$`K_{\tau} + \sum a_i \delta K_i`. The perturbed problems need the energy identity and the energy
+bounds of the family, uniformly over the perturbations used. This file proves them for a manifold
+target.
 
-Let `δ = δ_s ds + δ_t dt` be a jointly `C¹` Hamiltonian one-form supported in a compact set `D`
-inside an open set `U` on which `K_τ` vanishes, with `D` avoiding the centers of the input ends,
-and let `u` be `C¹` on the sphere minus its punctures, with finite energy for `K_τ + δ` and finite
-symplectic area, whose loops along the four ends converge to loops `x i` and `xout`. Then
+Let $`\delta = \delta_s ds + \delta_t dt` be a jointly $`C^1` Hamiltonian one-form supported in a
+compact set $`D` inside an open set $`U` on which $`K_{\tau}` vanishes, with $`D` avoiding the
+centers of the input ends, and let $`u` be $`C^1` on the sphere minus its punctures, with finite
+energy for $`K_{\tau} + \delta` and finite symplectic area, whose loops along the four ends converge
+to loops $`x(i)` and $`\mathit{xout}`. Then
 
-`∫ E_{K_τ + δ}(u) = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt)`
-`  - ∫ R_{K_τ}(u) - ∫ R_δ(u)`
+$`\int E_{K_{\tau} + \delta}(u) = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \mathit{Hout}(t, \mathit{xout}(t))\,dt\right)`
+$`- \int R_{K_{\tau}}(u) - \int R_{\delta}(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add`): the
-energy identity of the family
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`), with the
-curvature of `δ` added and no mixed terms, since the perturbation is supported where `K_τ`
-vanishes (`SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add`):
+the energy identity of the family
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`),
+with the curvature of $`\delta` added and no mixed terms, since the perturbation is supported where
+$`K_{\tau}` vanishes
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on)}`SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on`).
 
-For a compact family `δ_p`, `p ∈ A`, of such perturbations and a compact target window `Q`, the
-integrated curvature of `δ_p` along a map sending `D` into `Q` is bounded by a constant `C`
-independent of `p` and of the map
-(`SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`); on
-a closed manifold `Q` can be the whole manifold. So
-the energy differs from its topological part by at most `∑ i, B i + Bout + 2 (BG + BG') + C`,
-uniformly in `p`, in `τ` and in the neck length `L > 4`, and for a solution of finite energy of
-the perturbed Floer equation with tame almost complex structures the topological part is at least
-the negative of that constant (both in the namespace `TauCeti.SmoothTwoForm`:
-`IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le` and
-`IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add`).
+For a compact family $`\delta_p`, $`p \in A`, of such perturbations and a compact target window
+$`Q`, the integrated curvature of $`\delta_p` along a map sending $`D` into $`Q` is bounded by a
+constant $`C` independent of $`p` and of the map
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`);
+on a closed manifold $`Q` can be the whole manifold. So the energy differs from its topological part
+by at most $`\sum_i B(i) + \mathit{Bout} + 2 (\mathit{BG} + \mathit{BG'}) + C`, uniformly in $`p`,
+in $`\tau` and in the neck length $`L > 4`, and for a solution of finite energy of the perturbed
+Floer equation with tame almost complex structures the topological part is at least the negative of
+that constant (both in the namespace {name}`TauCeti.SmoothTwoForm`:
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le)}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add)}`IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add`).
 These are the energy bounds of the perturbed associativity problems behind the compactness of their
 moduli spaces, the counterparts for the associativity family of those of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore` for the pair of pants.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore` for the pair of
+pants.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add`: the energy identity
-  for a member of the family with a core perturbation.
-* `IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add)}`IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add`:
+  the energy identity for a member of the family with a core perturbation.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le)}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le`:
   the energy bound, uniform over a compact family of core perturbations, the members of the family
   and the neck length.
-* `IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add`: the
-  uniform lower bound on the topological energy of solutions of the perturbed problems.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add)}`IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add`:
+  the uniform lower bound on the topological energy of solutions of the perturbed problems.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product and the energy estimates
   over its families.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -88,21 +97,22 @@ variable {E E' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M}
   {H : Fin 3 → ℝ → M → ℝ} {Hout G G' : ℝ → M → ℝ}
 
-/-- **The energy identity along the associativity family with a core perturbation, for a manifold
-target.** Let `K_τ` be the member at `τ` of the associativity family
-`associativityPerturbation H Hout G G' L τ`, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`, and let
-`δ = δ_s ds + δ_t dt` be a jointly `C¹` Hamiltonian one-form supported in a compact set `D` which
-avoids the centers of the input ends at `τ`, inside an open set `U` on which `K_τ` vanishes. Let
-`u` be `C¹` on the sphere minus its punctures, with Floer energy density for `K_τ + δ` and
-symplectic area density integrable there, whose loops along the input ends converge pointwise to
-loops `x i` and along the output end to a loop `xout`. Then
+/-- *The energy identity along the associativity family with a core perturbation, for a manifold
+target.* Let $`K_{\tau}` be the member at {lean}`τ` of the associativity family
+{lean}`associativityPerturbation H Hout G G' L τ`, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation`, and let
+$`\delta = \delta_s ds + \delta_t dt` be a jointly $`C^1` Hamiltonian one-form supported in a
+compact set {lean}`D` which avoids the centers of the input ends at {lean}`τ`, inside an open set
+{lean}`U` on which $`K_{\tau}` vanishes. Let {lean}`u` be $`C^1` on the sphere minus its punctures,
+with Floer energy density for $`K_{\tau} + \delta` and symplectic area density integrable there,
+whose loops along the input ends converge pointwise to loops $`x(i)` and along the output end to a
+loop {lean}`xout`. Then
 
-`∫ E_{K_τ + δ}(u) = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt)`
-`  - ∫ R_{K_τ}(u) - ∫ R_δ(u)`,
+$`\int E_{K_{\tau} + \delta}(u) = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \mathit{Hout}(t, \mathit{xout}(t))\,dt\right)`
+$`- \int R_{K_{\tau}}(u) - \int R_{\delta}(u)`,
 
-the integrals of `E_{K_τ + δ}(u)`, `u^*ω` and `R_{K_τ}(u)` over the sphere minus its punctures and
-that of `R_δ(u)` over the plane. -/
+the integrals of $`E_{K_{\tau} + \delta}(u)`, $`u^*\omega` and $`R_{K_{\tau}}(u)` over the sphere
+minus its punctures and that of $`R_{\delta}(u)` over the plane. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -184,18 +194,20 @@ theorem IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_ad
 variable {E'' G'' N : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace G'']
   {IN : ModelWithCorners ℝ E'' G''} [TopologicalSpace N] [ChartedSpace G'' N] [IsManifold IN 1 N]
 
-/-- **The energy bound along the associativity family, uniform over a compact family of core
-perturbations.** Let `M` be a finite-dimensional manifold with a nondegenerate two-form, let the
-Hamiltonians be bounded, period-one and `C¹`, `|H i| ≤ B i`, `|Hout| ≤ Bout`, `|G| ≤ BG`,
-`|G'| ≤ BG'`, and let `δ_p = δ_s(p) ds + δ_t(p) dt` be a jointly `C¹` family of Hamiltonian
-one-forms, for parameters `p` in a compact set `A`, supported in a common compact set `D` inside an
-open set `U`, and let `Q ⊆ M` be compact. Then there is a constant `C ≥ 0` with the following
-property. For every `p ∈ A`, neck length `L > 4` and `τ` such that the member `K_τ` of the
-associativity family vanishes on `U` and `D` avoids the centers of its input ends, and every map
-`u` sending `D` into `Q` as in
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add`, the
-Floer energy of `u` for `K_τ + δ_p` differs from the symplectic area plus the Hamiltonian terms at
-the asymptotic loops by at most `∑ i, B i + Bout + 2 (BG + BG') + C`. -/
+/-- *The energy bound along the associativity family, uniform over a compact family of core
+perturbations.* Let {lean}`M` be a finite-dimensional manifold with a nondegenerate two-form, let
+the Hamiltonians be bounded, period-one and $`C^1`, $`|H i| \le B i`,
+$`|\mathit{Hout}| \le \mathit{Bout}`, $`|G| \le \mathit{BG}`, $`|G'| \le \mathit{BG'}`, and let
+$`\delta_p = \delta_s(p) ds + \delta_t(p) dt` be a jointly $`C^1` family of Hamiltonian one-forms,
+for parameters $`p` in a compact set {lean}`A`, supported in a common compact set {lean}`D` inside
+an open set {lean}`U`, and let $`Q \subseteq M` be compact. Then there is a constant $`C \ge 0` with
+the following property. For every $`p \in A`, neck length $`L > 4` and $`\tau` such that the member
+$`K_{\tau}` of the associativity family vanishes on {lean}`U` and {lean}`D` avoids the centers of
+its input ends, and every map $`u` sending {lean}`D` into {lean}`Q` as in
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_associativityPerturbation_add`, the
+Floer energy of $`u` for $`K_{\tau} + \delta_p` differs from the symplectic area plus the
+Hamiltonian terms at the asymptotic loops by at most
+$`\sum_i B(i) + \mathit{Bout} + 2 (\mathit{BG} + \mathit{BG'}) + C`. -/
 theorem IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -272,15 +284,16 @@ theorem IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPert
     hG's hL τ hB hBout hBG hBG' hδsp hδtp hD hU hDU hcore hDc (hs p hp) (ht p hp) hu hx hxout hE hA]
   refine (abs_le.2 ⟨?_, ?_⟩) <;> linarith [abs_le.1 hRK, abs_le.1 hRδ]
 
-/-- **The topological energy of a solution of a perturbed associativity problem is bounded below,
-uniformly over a compact family of core perturbations.** Under the hypotheses of
-`IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le` there
-is a constant `C ≥ 0` with the following property. Let `u` be a solution of finite energy
-of the Floer equation `(du - X_{K_τ + δ_p})^{0,1} = 0` on the sphere minus its punctures, for
-almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the two-form, as in
-that theorem. Since its energy is nonnegative, its symplectic area plus the Hamiltonian terms at
-the asymptotic loops is at least `-(∑ i, B i + Bout + 2 (BG + BG') + C)`, whatever `p ∈ A`, `τ`
-and the neck length `L > 4`. -/
+/-- *The topological energy of a solution of a perturbed associativity problem is bounded below,
+uniformly over a compact family of core perturbations.* Under the hypotheses of
+{name}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_associativityPerturbation_add_sub_le`
+there is a constant $`C \ge 0` with the following property. Let $`u` be a solution of finite energy
+of the Floer equation $`(du - X_{K_{\tau} + \delta_p})^{0,1} = 0` on the sphere minus its punctures,
+for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form, as
+in that theorem. Since its energy is nonnegative, its symplectic area plus the Hamiltonian terms at
+the asymptotic loops is at least
+$`-\left(\sum_i B(i) + \mathit{Bout} + 2 (\mathit{BG} + \mathit{BG'}) + C\right)`, whatever
+$`p \in A`, $`\tau` and the neck length $`L > 4`. -/
 theorem IsNondegenerate.exists_neg_sum_add_le_integral_add_of_associativityPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)

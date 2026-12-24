@@ -12,114 +12,127 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the input-exchange family
 
-Graded commutativity of the pair-of-pants product is proved with the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, of perturbation data on
-`S = ℂ ∖ {0, 1}`: the input part of the pair-of-pants datum plus the negative plane datum of the
-output Hamiltonian translated by `c`, so that the output end of `K_c` is the end at `∞` recentred at
-`c`. A one-parameter family of moduli spaces gives a chain homotopy whose kernel must be supported
-in the sense of `TauCeti.NovikovModule.kernelProduct`, and this support comes from an action bound
-that is uniform in `c`. This file proves the energy identity of every member of the family and the
-resulting action and energy bounds, all with the same constants as for the pair of pants.
+Graded commutativity of the pair-of-pants product is proved with the input-exchange family $`K_c`,
+given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, of
+perturbation data on $`S = \mathbb{C} \setminus \{0, 1\}`: the input part of the pair-of-pants datum
+plus the negative plane datum of the output Hamiltonian translated by $`c`, so that the output end
+of $`K_c` is the end at $`\infty` recentred at $`c`. A one-parameter family of moduli spaces gives a
+chain homotopy whose kernel must be supported in the sense of
+{name (scope := "TauCeti.RingTheory.NovikovModule.Bilinear")}`TauCeti.NovikovModule.kernelProduct`,
+and this support comes from an action bound that is uniform in $`c`. This file proves the energy
+identity of every member of the family and the resulting action and energy bounds, all with the same
+constants as for the pair of pants.
 
-Write `ℓ_q(R)(t) = u(φ_q(R + i t))` for the loops of a map `u` along the circles `s = R` of the
-input ends `q ∈ {0, 1}`, and `ℓ^c_∞(R)(t) = u(c + φ_∞(-R + i t))` for its loop along the circle
-`s = -R` of the recentred output end. These circles bound the truncation
-`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`. For a map `u` which is `C²` on `S`,
-period-one `C¹` Hamiltonians `H_q` on a symplectic vector space and `R ≥ 2`, the Floer energy of
-`u` for `K_c` over this truncation is
+Write $`\mathcal{l}_q(R)(t) = u(\varphi_q(R + i t))` for the loops of a map $`u` along the circles
+$`s = R` of the input ends $`q \in \{0, 1\}`, and
+$`\mathcal{l}^c_{\infty}(R)(t) = u(c + \varphi_{\infty}(-R + i t))` for its loop along the circle
+$`s = -R` of the recentred output end. These circles bound the truncation
+{forward_lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`. For a map $`u` which is $`C^2`
+on $`S`, period-one $`C^1` Hamiltonians $`H_q` on a symplectic vector space and $`R \ge 2`, the
+Floer energy of $`u` for $`K_c` over this truncation is
 
-`∫ E = A_{H_0}(ℓ_0(R)) + A_{H_1}(ℓ_1(R)) - A_{H_∞}(ℓ^c_∞(R)) - ∫_S R_{K_c}(u)`
+$`\int E = A_{H_0}(\ell_0(R)) + A_{H_1}(\ell_1(R)) - A_{H_{\infty}}(\ell^c_{\infty}(R)) - \int_S R_{K_c}(u)`
 
-(`SymplecticForm.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation`), where
-`A_H` is the Hamiltonian action `TauCeti.SymplecticForm.hamiltonianAction`. For `c = 0` this is the
-energy identity of the pair of pants
-(`integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_eq_sum_hamiltonianAction`).
-Since `K_c` is the pullback of `K_0` along `Φ_c`
-(`TauCeti.Floer.perturbationPullback_exchangeMap_exchangePerturbation`), the curvature of `K_c`
-along `u` is that of `K_0` along `u ∘ Φ_c`, and the curvature bound
-`TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le` shows that
-the energy differs from the change of action by at most `B₀ + B₁ + B_∞` when `|H_q| ≤ B_q`
-(`SymplecticForm.abs_integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation_sub_le`).
-For a solution of the Floer equation with tame almost complex structures the energy is
-nonnegative, which gives the action bound `A_{H_∞}(ℓ^c_∞(R)) ≤ A_{H_0}(ℓ_0(R)) + A_{H_1}(ℓ_1(R))
-+ B₀ + B₁ + B_∞` (`SymplecticForm.hamiltonianAction_le_add_add_sum_of_exchangePerturbation`) and its
-limit `a_∞ ≤ a_0 + a_1 + B₀ + B₁ + B_∞` for the limiting actions of the ends
-(`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation`). As for the
-pair of pants, the constant can be replaced by the one-sided constant
-`-∫₀¹ h_0 - ∫₀¹ h_1 + ∫₀¹ h_∞` for functions of time with `h_q ≤ H_q` on the inputs and
-`H_∞ ≤ h_∞` on the output, which transforms correctly under a change of normalization of the
-Hamiltonians (`SymplecticForm.hamiltonianAction_le_add_add_sub_sum_of_exchangePerturbation`,
-`SymplecticForm.le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation`).
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation)}`SymplecticForm.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation`),
+where $`A_H` is the Hamiltonian action {name}`TauCeti.SymplecticForm.hamiltonianAction`. For
+$`c = 0` this is the energy identity of the pair of pants
+({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_eq_sum_hamiltonianAction)}`integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_eq_sum_hamiltonianAction`).
+Since $`K_c` is the pullback of $`K_0` along $`\Phi_c`
+({forward}`TauCeti.Floer.perturbationPullback_exchangeMap_exchangePerturbation`), the curvature of
+$`K_c` along $`u` is that of $`K_0` along $`u \circ \Phi_c`, and the curvature bound
+{name}`TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le` shows
+that the energy differs from the change of action by at most $`B_0 + B_1 + B_{\infty}` when
+$`|H_q| \le B_q`
+({forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation_sub_le`).
+For a solution of the Floer equation with tame almost complex structures the energy is nonnegative,
+which gives the action bound
+$`A_{H_{\infty}}(\ell^c_{\infty}(R)) \le A_{H_0}(\ell_0(R)) + A_{H_1}(\ell_1(R)) + B_0 + B_1 + B_{\infty}`
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sum_of_exchangePerturbation)}`SymplecticForm.hamiltonianAction_le_add_add_sum_of_exchangePerturbation`)
+and its limit $`a_{\infty} \le a_0 + a_1 + B_0 + B_1 + B_{\infty}` for the limiting actions of the
+ends
+({forward (full := TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation)}`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation`).
+As for the pair of pants, the constant can be replaced by the one-sided constant
+$`-\int_0^1 h_0 - \int_0^1 h_1 + \int_0^1 h_{\infty}` for functions of time with $`h_q \le H_q` on
+the inputs and $`H_{\infty} \le h_{\infty}` on the output, which transforms correctly under a change
+of normalization of the Hamiltonians
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sub_sum_of_exchangePerturbation)}`SymplecticForm.hamiltonianAction_le_add_add_sub_sum_of_exchangePerturbation`,
+{forward (full := TauCeti.SymplecticForm.le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation)}`SymplecticForm.le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation`).
 
-The truncations with recentred output end increase with `R` and exhaust `S`, so for a Floer
-solution whose boundary actions converge to `a_q` monotone convergence gives the energy over the
-whole of `S`,
+The truncations with recentred output end increase with $`R` and exhaust $`S`, so for a Floer
+solution whose boundary actions converge to $`a_q` monotone convergence gives the energy over the
+whole of $`S`,
 
-`E(u) = a_0 + a_1 - a_∞ - ∫_S R_{K_c}(u)`
+$`E(u) = a_0 + a_1 - a_{\infty} - \int_S R_{K_c}(u)`
 
-(`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`). In particular the energy
-is finite and at most `a_0 + a_1 - a_∞ + B₀ + B₁ + B_∞`, uniformly in `c ∈ [0, 1]`
-(`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le`, with the one-sided form
-`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le_sub_sum`). This is the
-energy bound with which Gromov–Floer compactness applies to the solutions of the whole family.
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`).
+In particular the energy is finite and at most $`a_0 + a_1 - a_{\infty} + B_0 + B_1 + B_{\infty}`,
+uniformly in $`c \in [0, 1]`
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le)}`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le`,
+with the one-sided form
+{forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le_sub_sum)}`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_le_sub_sum`).
+This is the energy bound with which Gromov–Floer compactness applies to the solutions of the whole
+family.
 
-The same identities hold for a map `u` which is `C¹` on `S`, with values in a finite-dimensional
-manifold `M` carrying a nondegenerate two-form `ω`, such as a closed symplectic manifold. There the
-actions of the boundary loops are not defined without caps, and the identity is stated, as for the
-pair of pants
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`),
-through the symplectic area and the Hamiltonian boundary terms: for `R ≥ 1`, over the truncation
-`T` with recentred output end,
+The same identities hold for a map $`u` which is $`C^1` on $`S`, with values in a finite-dimensional
+manifold $`M` carrying a nondegenerate two-form $`\omega`, such as a closed symplectic manifold.
+There the actions of the boundary loops are not defined without caps, and the identity is stated, as
+for the pair of pants
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`),
+through the symplectic area and the Hamiltonian boundary terms: for $`R \ge 1`, over the truncation
+$`T` with recentred output end,
 
-`∫_T E = ∫_T u^*ω + β(R - 1) (∫₀¹ H_0(t, ℓ_0(R)(t)) dt + ∫₀¹ H_1(t, ℓ_1(R)(t)) dt
-  - ∫₀¹ H_∞(t, ℓ^c_∞(R)(t)) dt) - ∫_T R_{K_c}(u)`
+$`\int_T E = \int_T u^*\omega + \beta(R - 1) \left(\int_0^1 H_0(t, \ell_0(R)(t))\,dt + \int_0^1 H_1(t, \ell_1(R)(t))\,dt - \int_0^1 H_{\infty}(t, \ell^c_{\infty}(R)(t))\,dt\right) - \int_T R_{K_c}(u)`
 
-(`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation` in
-`SmoothTwoForm`), with `β = smoothTransition`. So the energy differs from the area plus the
-boundary terms by at most `B₀ + B₁ + B_∞`, uniformly in `c` and `R`, and for a Floer solution with
-tame almost complex structures on the truncation, `R ≥ 2`, the area plus the boundary terms is at
-least `-(B₀ + B₁ + B_∞)`
-(`IsNondegenerate.neg_sum_le_integral_add_of_exchangePerturbation_exchangeTruncation` in
-`SmoothTwoForm`). If the boundary loops converge
-pointwise to loops `x_q` and the energy and area densities are integrable over `S`, then on the
-whole of `S`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation)}`IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation`
+in {name}`TauCeti.SmoothTwoForm`), with $`\beta` = {name}`Real.smoothTransition`. So the energy
+differs from the area plus the boundary terms by at most $`B_0 + B_1 + B_{\infty}`, uniformly in
+$`c` and $`R`, and for a Floer solution with tame almost complex structures on the truncation,
+$`R \ge 2`, the area plus the boundary terms is at least $`-(B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_of_exchangePerturbation_exchangeTruncation)}`IsNondegenerate.neg_sum_le_integral_add_of_exchangePerturbation_exchangeTruncation`
+in {name}`TauCeti.SmoothTwoForm`). If the boundary loops converge pointwise to loops $`x_q` and the
+energy and area densities are integrable over $`S`, then on the whole of $`S`
 
-`∫_S E = ∫_S u^*ω + ∫₀¹ H_0(t, x_0(t)) dt + ∫₀¹ H_1(t, x_1(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt
-  - ∫_S R_{K_c}(u)`
+$`\int_S E = \int_S u^*\omega + \int_0^1 H_0(t, x_0(t))\,dt + \int_0^1 H_1(t, x_1(t))\,dt - \int_0^1 H_{\infty}(t, x_{\infty}(t))\,dt - \int_S R_{K_c}(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`). For a Floer
-solution with tame almost complex structures the energy is nonnegative, so the area plus the
-Hamiltonian terms at the asymptotic orbits is at least `-(B₀ + B₁ + B_∞)`, uniformly in `c`
-(`IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap_exchangePerturbation` in
-`SmoothTwoForm`), and if the area plus these terms is at most `A`, then the energy over every part
-of `S` is at most `A + B₀ + B₁ + B_∞`
-(`IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le` in `SmoothTwoForm`).
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CappedOrbit` expresses the area
-plus the Hamiltonian terms through the capped actions of the asymptotic orbits, which bounds the
-action of the capped output by the capped actions of the inputs plus `B₀ + B₁ + B_∞`
-(`IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation`
-in `SmoothTwoForm`). Once the caps are expressed through their classes and the class of the
-solution, this becomes the lower bound on the valuation of the output monomials of the
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`).
+For a Floer solution with tame almost complex structures the energy is nonnegative, so the area plus
+the Hamiltonian terms at the asymptotic orbits is at least $`-(B_0 + B_1 + B_{\infty})`, uniformly
+in $`c`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap_exchangePerturbation)}`IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap_exchangePerturbation`
+in {name}`TauCeti.SmoothTwoForm`), and if the area plus these terms is at most $`A`, then the energy
+over every part of $`S` is at most $`A + B_0 + B_1 + B_{\infty}`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le`
+in {name}`TauCeti.SmoothTwoForm`).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CappedOrbit`
+expresses the area plus the Hamiltonian terms through the capped actions of the asymptotic orbits,
+which bounds the action of the capped output by the capped actions of the inputs plus
+$`B_0 + B_1 + B_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.CappedOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_le_asymptoticCappedAction_of_isComplexLinearMap_exchangePerturbation`
+in {name}`TauCeti.SmoothTwoForm`). Once the caps are expressed through their classes and the class
+of the solution, this becomes the lower bound on the valuation of the output monomials of the
 commutativity homotopy on a closed symplectic manifold.
 
-The member `c` of the family is the pullback of the pair-of-pants datum `K_0` along the
-orientation-preserving diffeomorphism `Φ_c` of the plane (`TauCeti.Floer.exchangeMap`), which is
-the identity near the input ends, where `K_c = K_0`, and the translation by `c` near the output
-end, where `K_c` is the translate of `K_0`; in between both data vanish. The energy, area and
-curvature integrals are transported along `Φ_c` by
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Recentring`, so the energy identity of the
-pair of pants for `u ∘ Φ_c` is the energy identity of `K_c` for `u`.
+The member $`c` of the family is the pullback of the pair-of-pants datum $`K_0` along the
+orientation-preserving diffeomorphism $`\Phi_c` of the plane ({name}`TauCeti.Floer.exchangeMap`),
+which is the identity near the input ends, where $`K_c = K_0`, and the translation by $`c` near the
+output end, where $`K_c` is the translate of $`K_0`; in between both data vanish. The energy, area
+and curvature integrals are transported along $`\Phi_c` by
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Recentring`, so the energy identity of
+the pair of pants for $`u \circ \Phi_c` is the energy identity of $`K_c` for $`u`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product and its energy
   estimate.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations.
 -/
 
@@ -139,9 +152,9 @@ section Datum
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {c : ℝ}
 
-/-- **The member `c` of the family is the pullback of the pair-of-pants datum along `Φ_c`.** For
-`0 ≤ c ≤ 1`, the pullback along `Φ_c` (`TauCeti.Floer.exchangeMap`) of the member `c` of the
-input-exchange family is the pair-of-pants datum, its member `0`. -/
+/-- *The member {lean}`c` of the family is the pullback of the pair-of-pants datum along $`\Phi_c`.*
+For $`0 \le c \le 1`, the pullback along $`\Phi_c` ({name}`TauCeti.Floer.exchangeMap`) of the member
+{lean}`c` of the input-exchange family is the pair-of-pants datum, its member $`0`. -/
 theorem perturbationPullback_exchangeMap_exchangePerturbation (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     (v y : ℝ × ℝ) (x : M) :
     perturbationPullback (exchangeMap c)
@@ -174,22 +187,24 @@ variable [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The energy identity of the input-exchange family, for a manifold target.** Let `K_c` be the
-member `c ∈ [0, 1]` of the input-exchange family of period-one `C¹` Hamiltonians `H_q` on a
+/-- *The energy identity of the input-exchange family, for a manifold target.* Let $`K_c` be the
+member $`c \in [0, 1]` of the input-exchange family of period-one $`C^1` Hamiltonians $`H_q` on a
 finite-dimensional manifold with a nondegenerate two-form, such as a closed symplectic manifold,
-with components `K_s(z) = K_c(z)(1)` and `K_t(z) = K_c(z)(i)` in the global coordinate
-`z = s + i t` of `ℂ`, and let `u` be a map which is `C¹` on `S = ℂ ∖ {0, 1}`. For `R ≥ 1`, the Floer
-energy of `u` over the truncation `T` of `S` with output end recentred at `c` is the symplectic
-area, plus `β(R - 1)` times the Hamiltonian terms along the boundary circles of `T`, minus the
-integrated curvature:
+with components $`K_s(z) = K_c(z)(1)` and $`K_t(z) = K_c(z)(i)` in the global coordinate
+$`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a map which is $`C^1` on
+$`S = \mathbb{C} \setminus \{0, 1\}`. For $`R \ge 1`, the Floer energy of {lean}`u` over the
+truncation $`T` of $`S` with output end recentred at {lean}`c` is the symplectic area, plus
+$`\beta(R - 1)` times the Hamiltonian terms along the boundary circles of $`T`, minus the integrated
+curvature:
 
-`∫_T E = ∫_T u^*ω + β(R - 1) (∫₀¹ H_0(t, ℓ_0(t)) dt + ∫₀¹ H_1(t, ℓ_1(t)) dt
-  - ∫₀¹ H_∞(t, ℓ^c_∞(t)) dt) - ∫_T R_{K_c}(u)`.
+$`\int_T E = \int_T u^*\omega + \beta(R - 1) \left(\int_0^1 H_0(t, \ell_0(t))\,dt + \int_0^1 H_1(t, \ell_1(t))\,dt - \int_0^1 H_{\infty}(t, \ell^c_{\infty}(t))\,dt\right) - \int_T R_{K_c}(u)`.
 
-Here `ℓ_q(t) = u(φ_q(R + i t))` are the loops along the circles `s = R` of the input ends,
-`ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` is the loop along the circle `s = -R` of the recentred output
-end, and `β = smoothTransition`, so `β(R - 1) = 1` for `R ≥ 2`. For `c = 0` this is
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`. -/
+Here $`\mathcal{l}_q(t) = u(\varphi_q(R + i t))` are the loops along the circles $`s = R` of the
+input ends, $`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` is the loop along the
+circle $`s = -R` of the recentred output end, and {forward_lean}`β = smoothTransition`, so
+$`\beta(R - 1) = 1` for $`R \ge 2`. For $`c = 0` this is
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation`.
+-/
 theorem IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
@@ -231,11 +246,11 @@ theorem IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation_exchang
     exchangeMap_cylindricalEndLift_inf c hR]
   ring
 
-/-- **The energy bound on truncations along the input-exchange family, for a manifold target.** If
-the end Hamiltonians are bounded, `|H_q| ≤ B_q`, then for every `c ∈ [0, 1]` and `R ≥ 1` the Floer
-energy of `u` for the member `c` of the family over the truncation with recentred output end
-differs from the symplectic area plus the Hamiltonian boundary terms by at most `B₀ + B₁ + B_∞`,
-uniformly in `c` and `R`. -/
+/-- *The energy bound on truncations along the input-exchange family, for a manifold target.* If the
+end Hamiltonians are bounded, $`|H_q| \le B_q`, then for every $`c \in [0, 1]` and $`R \ge 1` the
+Floer energy of {lean}`u` for the member {lean}`c` of the family over the truncation with recentred
+output end differs from the symplectic area plus the Hamiltonian boundary terms by at most
+$`B_0 + B_1 + B_{\infty}`, uniformly in {lean}`c` and {lean}`R`. -/
 theorem
     IsNondegenerate.abs_integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
@@ -265,19 +280,19 @@ theorem
     ω.integral_hamiltonianCurvature_image_exchangeMap hK hp hc u hs hsS]
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB _ _
 
-/-- **The topological energy of a solution along the input-exchange family is bounded below on
-truncations, for a manifold target.** Let `u` be `C¹` on `S = ℂ ∖ {0, 1}` and solve the Floer
-equation `(du - X_{K_c})^{0,1} = 0` for the member `c ∈ [0, 1]` of the family on the truncation with
-recentred output end, `R ≥ 2`, for almost complex structures `J z` on the tangent spaces
-`T_{u(z)} M` tamed by the two-form. If `|H_q| ≤ B_q`, then since the energy is nonnegative, the
-symplectic area over the truncation plus the boundary terms of the loops `ℓ_q(t) = u(φ_q(R + i t))`
-of the input ends and `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` of the recentred output end is at least
-`-(B₀ + B₁ + B_∞)`:
+/-- *The topological energy of a solution along the input-exchange family is bounded below on
+truncations, for a manifold target.* Let {lean}`u` be $`C^1` on $`S = \mathbb{C} \setminus \{0, 1\}`
+and solve the Floer equation $`(du - X_{K_c})^{0,1} = 0` for the member $`c \in [0, 1]` of the
+family on the truncation with recentred output end, $`R \ge 2`, for almost complex structures
+$`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the two-form. If $`|H_q| \le B_q`, then since
+the energy is nonnegative, the symplectic area over the truncation plus the boundary terms of the
+loops $`\mathcal{l}_q(t) = u(\varphi_q(R + i t))` of the input ends and
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` of the recentred output end is at
+least $`-(B_0 + B_1 + B_{\infty})`:
 
-`-(B₀ + B₁ + B_∞) ≤ ∫_T u^*ω + ∫₀¹ H_0(t, ℓ_0(t)) dt + ∫₀¹ H_1(t, ℓ_1(t)) dt
-  - ∫₀¹ H_∞(t, ℓ^c_∞(t)) dt`,
+$`-(B_0 + B_1 + B_{\infty}) \le \int_T u^*\omega + \int_0^1 H_0(t, \ell_0(t))\,dt + \int_0^1 H_1(t, \ell_1(t))\,dt - \int_0^1 H_{\infty}(t, \ell^c_{\infty}(t))\,dt`,
 
-uniformly in `c` and `R`. -/
+uniformly in {lean}`c` and {lean}`R`. -/
 theorem IsNondegenerate.neg_sum_le_integral_add_of_exchangePerturbation_exchangeTruncation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -310,18 +325,18 @@ theorem IsNondegenerate.neg_sum_le_integral_add_of_exchangePerturbation_exchange
   rw [smoothTransition.one_of_one_le (by linarith), one_mul] at h
   linarith [h.2]
 
-/-- **The energy identity along the input-exchange family, for a manifold target.** Let `K_c` be
-the member `c ∈ [0, 1]` of the input-exchange family of bounded period-one `C¹` Hamiltonians `H_q`
-on a finite-dimensional manifold with a nondegenerate two-form. Let `u` be a map which is `C¹` on
-`S`, whose loops `t ↦ u(φ_q(R + i t))` along the circles of the input ends `q ∈ {0, 1}` and
-`t ↦ u(c + φ_∞(-R + i t))` along the circles of the recentred output end converge pointwise to
-loops `x_q` as `R → ∞`, and whose Floer energy density for `K_c` and symplectic area density are
-integrable over `S`. Then
+/-- *The energy identity along the input-exchange family, for a manifold target.* Let $`K_c` be the
+member $`c \in [0, 1]` of the input-exchange family of bounded period-one $`C^1` Hamiltonians $`H_q`
+on a finite-dimensional manifold with a nondegenerate two-form. Let {lean}`u` be a map which is
+$`C^1` on $`S`, whose loops $`t \mapsto u(\varphi_q(R + i t))` along the circles of the input ends
+$`q \in \{0, 1\}` and $`t \mapsto u(c + \varphi_{\infty}(-R + i t))` along the circles of the
+recentred output end converge pointwise to loops $`x_q` as $`R \to \infty`, and whose Floer energy
+density for $`K_c` and symplectic area density are integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_{K_c}(u)`,
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_{K_c}(u)`,
 
-with the sign `+` on the input ends and `-` on the output end, as for the pair of pants
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation`). -/
+with the sign $`+` on the input ends and $`-` on the output end, as for the pair of pants
+({name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation`). -/
 theorem IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -372,10 +387,10 @@ theorem IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation
     ω.integral_hamiltonianCurvature_image_exchangeMap hK hp hc u hs subset_rfl]
   exact hω.integral_floerEnergyDensity_pairOfPantsPerturbation hH hHs hB hv hxv hEv hAv
 
-/-- **The energy bound along the input-exchange family, for a manifold target.** Under the
-hypotheses of `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`,
-the Floer energy over `S` differs from its topological part, the symplectic area plus the
-Hamiltonian terms at the asymptotic orbits, by at most `B₀ + B₁ + B_∞`, uniformly in `c`. -/
+/-- *The energy bound along the input-exchange family, for a manifold target.* Under the hypotheses
+of {name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`, the Floer
+energy over $`S` differs from its topological part, the symplectic area plus the Hamiltonian terms
+at the asymptotic orbits, by at most $`B_0 + B_1 + B_{\infty}`, uniformly in {lean}`c`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_exchangePerturbation_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -410,13 +425,13 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_exchangePerturbation_sub
       isOpen_thricePuncturedSphereReal.measurableSet subset_rfl]
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB _ _
 
-/-- **The topological energy along the input-exchange family is bounded below, for a manifold
-target.** Let `u` solve the Floer equation `(du - X_{K_c})^{0,1} = 0` on `S` for the member
-`c ∈ [0, 1]` of the family, for almost complex structures `J z` on the tangent spaces `T_{u(z)} M`
-tamed by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`. Since its energy
-is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic orbits is at least
-`-(B₀ + B₁ + B_∞)`, uniformly in `c`. -/
+/-- *The topological energy along the input-exchange family is bounded below, for a manifold
+target.* Let {lean}`u` solve the Floer equation $`(du - X_{K_c})^{0,1} = 0` on $`S` for the member
+$`c \in [0, 1]` of the family, for almost complex structures $`J(z)` on the tangent spaces
+$`T_{u(z)} M` tamed by the two-form, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`. Since its
+energy is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic orbits is at
+least $`-(B_0 + B_1 + B_{\infty})`, uniformly in {lean}`c`. -/
 theorem IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap_exchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -453,13 +468,14 @@ theorem IsNondegenerate.neg_sum_le_integral_add_sum_of_isComplexLinearMap_exchan
     hc₁ hu hx hxinf hE hA)
   linarith [h.2]
 
-/-- **A solution of bounded topological energy has bounded energy over every part of `S`, along
-the input-exchange family, for a manifold target.** Let `u` solve the Floer equation on `S` for the
-member `c ∈ [0, 1]` of the family, for almost complex structures tamed by the two-form, under the
-hypotheses of `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`,
-with symplectic area plus the Hamiltonian terms at the asymptotic orbits at most `A`. Then over
-every subset `Ω ⊆ S` the energy is at most `A + B₀ + B₁ + B_∞`, uniformly in `c`; this is the
-energy bound that compactness of the family consumes. -/
+/-- *A solution of bounded topological energy has bounded energy over every part of $`S`, along the
+input-exchange family, for a manifold target.* Let {lean}`u` solve the Floer equation on $`S` for
+the member $`c \in [0, 1]` of the family, for almost complex structures tamed by the two-form, under
+the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_exchangePerturbation`, with
+symplectic area plus the Hamiltonian terms at the asymptotic orbits at most {lean}`A`. Then over
+every subset $`\Omega \subseteq S` the energy is at most $`A + B_0 + B_1 + B_{\infty}`, uniformly in
+{lean}`c`; this is the energy bound that compactness of the family consumes. -/
 theorem IsNondegenerate.setIntegral_floerEnergyDensity_exchangePerturbation_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -509,8 +525,8 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ} {c : ℝ}
 
-/-- The energy of `u` for `K_c` over the truncation with recentred output end is the energy of
-`u ∘ Φ_c` for the pair-of-pants datum over the truncation `S_R`. -/
+/-- The energy of {lean}`u` for $`K_c` over the truncation with recentred output end is the energy
+of $`u \circ \Phi_c` for the pair-of-pants datum over the truncation $`S_R`. -/
 private theorem integral_floerEnergyDensity_exchangeTruncation_eq (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {u : ℝ × ℝ → V} (hu : ContDiffOn ℝ 2 u thricePuncturedSphereReal) {R : ℝ}
@@ -532,8 +548,8 @@ private theorem integral_floerEnergyDensity_exchangeTruncation_eq (ω : Symplect
       (contMDiffOn_iff_contDiffOn.mpr (hu.of_le one_le_two))
       (measurableSet_preimage_truncation R) (preimage_truncation_subset_thricePuncturedSphereReal R)
 
-/-- The integrated curvature of `K_c` along `u` is that of the pair-of-pants datum along
-`u ∘ Φ_c`. -/
+/-- The integrated curvature of $`K_c` along {lean}`u` is that of the pair-of-pants datum along
+$`u \circ \Phi_c`. -/
 private theorem integral_hamiltonianCurvature_exchangePerturbation_eq (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (u : ℝ × ℝ → V) :
@@ -554,16 +570,18 @@ private theorem integral_hamiltonianCurvature_exchangePerturbation_eq (ω : Symp
       (perturbationPullback_exchangeMap_exchangePerturbation hc₀ hc₁) hc u
       isOpen_thricePuncturedSphereReal.measurableSet subset_rfl
 
-/-- **The energy identity of the input-exchange family.** Let `K_c` be the member `c ∈ [0, 1]`
-of the input-exchange family of period-one `C¹` Hamiltonians `H_q`, with components
-`K_s(z) = K_c(z)(1)` and `K_t(z) = K_c(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let
-`u` be a map which is `C²` on `S = ℂ ∖ {0, 1}`. For `R ≥ 2`, the Floer energy of `u` over the
-truncation of `S` with output end recentred at `c` is the change of action between the loops
-`ℓ_q(t) = u(φ_q(R + i t))` along the boundary circles of the input ends and the loop
-`ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` along the boundary circle of the recentred output end, minus the
-integrated curvature over `S`:
+/-- *The energy identity of the input-exchange family.* Let $`K_c` be the member $`c \in [0, 1]` of
+the input-exchange family of period-one $`C^1` Hamiltonians $`H_q`, with components
+$`K_s(z) = K_c(z)(1)` and $`K_t(z) = K_c(z)(i)` in the global coordinate $`z = s + i t` of
+$`\mathbb{C}`, and let {lean}`u` be a map which is $`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}`.
+For $`R \ge 2`, the Floer energy of {lean}`u` over the truncation of $`S` with output end recentred
+at {lean}`c` is the change of action between the loops $`\mathcal{l}_q(t) = u(\varphi_q(R + i t))`
+along the boundary circles of the input ends and the loop
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` along the boundary circle of the
+recentred output end, minus the integrated curvature over $`S`:
 
-`∫ E = A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) - A_{H_∞}(ℓ^c_∞) - ∫_S R_{K_c}(u)`. -/
+$`\int E = A_{H_0}(\ell_0) + A_{H_1}(\ell_1) - A_{H_{\infty}}(\ell^c_{\infty}) - \int_S R_{K_c}(u)`.
+-/
 theorem integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {u : ℝ × ℝ → V}
@@ -604,11 +622,12 @@ theorem integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation
     exchangeMap_cylindricalEndLift_inf c (by linarith : (1 : ℝ) ≤ R)]
   ring
 
-/-- **The energy and the actions along the input-exchange family.** If the end Hamiltonians are
-bounded, `|H_q| ≤ B_q`, then for every `c ∈ [0, 1]` and `R ≥ 2` the Floer energy of `u` for the
-member `c` of the family over the truncation with recentred output end differs from the change of
-action `A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) - A_{H_∞}(ℓ^c_∞)` of its boundary loops by at most
-`B_0 + B_1 + B_∞`, uniformly in `c` and `R`. -/
+/-- *The energy and the actions along the input-exchange family.* If the end Hamiltonians are
+bounded, $`|H_q| \le B_q`, then for every $`c \in [0, 1]` and $`R \ge 2` the Floer energy of
+{lean}`u` for the member {lean}`c` of the family over the truncation with recentred output end
+differs from the change of action
+$`A_{H_0}(\mathcal{l}_0) + A_{H_1}(\mathcal{l}_1) - A_{H_{\infty}}(\mathcal{l}^c_{\infty})` of its
+boundary loops by at most $`B_0 + B_1 + B_{\infty}`, uniformly in {lean}`c` and {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation_sub_le
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -634,10 +653,11 @@ theorem abs_integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation_
   rw [hS, integral_hamiltonianCurvature_exchangePerturbation_eq ω hH hHs hc₀ hc₁]
   exact abs_setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_le ω hH hHs hB _ _
 
-/-- **The curvature lower bound along the input-exchange family.** If `u` is continuous on
-`S = ℂ ∖ {0, 1}` and `h_q` are functions of time, integrable over one period, with `h_q ≤ H_q` on
-the input ends and `H_∞ ≤ h_∞` on the output end, then for every `c ∈ [0, 1]` the integrated
-curvature of `K_c` along `u` over `S` is at least `∫₀¹ h_0 + ∫₀¹ h_1 - ∫₀¹ h_∞`. -/
+/-- *The curvature lower bound along the input-exchange family.* If {lean}`u` is continuous on
+$`S = \mathbb{C} \setminus \{0, 1\}` and $`h_q` are functions of time, integrable over one period,
+with $`h_q \le H_q` on the input ends and $`H_{\infty} \le h_{\infty}` on the output end, then for
+every $`c \in [0, 1]` the integrated curvature of $`K_c` along {lean}`u` over $`S` is at least
+$`\int_0^1 h_0 + \int_0^1 h_1 - \int_0^1 h_{\infty}`. -/
 theorem sum_mul_integral_le_setIntegral_hamiltonianCurvature_exchangePerturbation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {h : Puncture → ℝ → ℝ} (hh : ∀ q, IntervalIntegrable (h q) volume 0 1)
@@ -660,16 +680,18 @@ theorem sum_mul_integral_le_setIntegral_hamiltonianCurvature_exchangePerturbatio
     ω hH hHs hh hhH (u := u ∘ exchangeMap c) (by rwa [hS])
   rwa [hS, ← integral_hamiltonianCurvature_exchangePerturbation_eq ω hH hHs hc₀ hc₁] at hcurv
 
-/-- **The one-sided action bound along the input-exchange family.** Let `u` be a map which is
-`C²` on `S = ℂ ∖ {0, 1}` and solves the Floer equation `(du - X_K)^{0,1} = 0` for the member
-`c ∈ [0, 1]` of the input-exchange family, with almost complex structures `J(z)` tamed by `ω`, on
-the truncation with recentred output end, `R ≥ 2`. If `h_q` are functions of time, integrable over
-one period, with `h_q ≤ H_q` on the input ends and `H_∞ ≤ h_∞` on the output end, then
+/-- *The one-sided action bound along the input-exchange family.* Let {lean}`u` be a map which is
+$`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}` and solves the Floer equation $`(du - X_K)^{0,1} = 0`
+for the member $`c \in [0, 1]` of the input-exchange family, with almost complex structures $`J(z)`
+tamed by {lean}`ω`, on the truncation with recentred output end, $`R \ge 2`. If $`h_q` are functions
+of time, integrable over one period, with $`h_q \le H_q` on the input ends and
+$`H_{\infty} \le h_{\infty}` on the output end, then
 
-`A_{H_∞}(ℓ^c_∞) ≤ A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) - ∫₀¹ h_0 - ∫₀¹ h_1 + ∫₀¹ h_∞`
+$`A_{H_{\infty}}(\ell^c_{\infty}) \le A_{H_0}(\ell_0) + A_{H_1}(\ell_1) - \int_0^1 h_0 - \int_0^1 h_1 + \int_0^1 h_{\infty}`
 
-for the boundary loops `ℓ_q(t) = u(φ_q(R + i t))` and `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))`. The
-constant does not depend on `c`. -/
+for the boundary loops $`\mathcal{l}_q(t) = u(\varphi_q(R + i t))` and
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))`. The constant does not depend on
+{lean}`c`. -/
 theorem hamiltonianAction_le_add_add_sub_sum_of_exchangePerturbation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {h : Puncture → ℝ → ℝ} (hh : ∀ q, IntervalIntegrable (h q) volume 0 1)
@@ -701,16 +723,17 @@ theorem hamiltonianAction_le_add_add_sub_sum_of_exchangePerturbation (ω : Sympl
     at hE
   linarith
 
-/-- **The action bound along the input-exchange family.** Let `K_c` be the member `c ∈ [0, 1]`
-of the input-exchange family of period-one `C¹` Hamiltonians `H_q` with `|H_q| ≤ B_q`, and let `u`
-be a map which is `C²` on `S = ℂ ∖ {0, 1}` and solves the Floer equation `(du - X_K)^{0,1} = 0` for
-`K_c` on the truncation with recentred output end, `R ≥ 2`, for almost complex structures `J(z)`
-tamed by `ω`. Then the action of the output loop `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` is at most the
-sum of the actions of the input loops `ℓ_q(t) = u(φ_q(R + i t))` plus `B_0 + B_1 + B_∞`:
+/-- *The action bound along the input-exchange family.* Let $`K_c` be the member $`c \in [0, 1]` of
+the input-exchange family of period-one $`C^1` Hamiltonians $`H_q` with $`|H_q| \le B_q`, and let
+{lean}`u` be a map which is $`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}` and solves the Floer
+equation $`(du - X_K)^{0,1} = 0` for $`K_c` on the truncation with recentred output end, $`R \ge 2`,
+for almost complex structures $`J(z)` tamed by {lean}`ω`. Then the action of the output loop
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` is at most the sum of the actions
+of the input loops $`\mathcal{l}_q(t) = u(\varphi_q(R + i t))` plus $`B_0 + B_1 + B_{\infty}`:
 
-`A_{H_∞}(ℓ^c_∞) ≤ A_{H_0}(ℓ_0) + A_{H_1}(ℓ_1) + B_0 + B_1 + B_∞`,
+$`A_{H_{\infty}}(\mathcal{l}^c_{\infty}) \le A_{H_0}(\mathcal{l}_0) + A_{H_1}(\mathcal{l}_1) + B_0 + B_1 + B_{\infty}`,
 
-uniformly in `c`. -/
+uniformly in {lean}`c`. -/
 theorem hamiltonianAction_le_add_add_sum_of_exchangePerturbation (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -736,15 +759,16 @@ theorem hamiltonianAction_le_add_add_sum_of_exchangePerturbation (ω : Symplecti
     (endSign_mul_neg_endSign_mul_le hB) hc₀ hc₁ hu hR hJ hfloer
   rwa [sum_endSign_mul_integral_neg_endSign_mul, sub_neg_eq_add] at h
 
-/-- **The one-sided action bound for the limiting actions along the input-exchange family.**
-Let `u` be a map which is `C²` on `S = ℂ ∖ {0, 1}` and solves the Floer equation for the member
-`c ∈ [0, 1]` of the input-exchange family on `S`, for almost complex structures `J(z)` tamed by
-`ω`. If the actions of the input loops `ℓ_q(t) = u(φ_q(R + i t))` and of the output loop
-`ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` converge to `a_q` as `R → ∞`, and `h_q` are functions of time,
-integrable over one period, with `h_q ≤ H_q` on the input ends and `H_∞ ≤ h_∞` on the output end,
-then
+/-- *The one-sided action bound for the limiting actions along the input-exchange family.* Let
+{lean}`u` be a map which is $`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}` and solves the Floer
+equation for the member $`c \in [0, 1]` of the input-exchange family on $`S`, for almost complex
+structures $`J(z)` tamed by {lean}`ω`. If the actions of the input loops
+$`\mathcal{l}_q(t) = u(\varphi_q(R + i t))` and of the output loop
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` converge to $`a_q` as
+$`R \to \infty`, and $`h_q` are functions of time, integrable over one period, with $`h_q \le H_q`
+on the input ends and $`H_{\infty} \le h_{\infty}` on the output end, then
 
-`a_∞ ≤ a_0 + a_1 - ∫₀¹ h_0 - ∫₀¹ h_1 + ∫₀¹ h_∞`. -/
+$`a_{\infty} \le a_0 + a_1 - \int_0^1 h_0 - \int_0^1 h_1 + \int_0^1 h_{\infty}`. -/
 theorem le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {h : Puncture → ℝ → ℝ} (hh : ∀ q, IntervalIntegrable (h q) volume 0 1)
@@ -774,14 +798,15 @@ theorem le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation
       hc₀ hc₁ hu hR (fun z hz ↦ hJ z (exchangeTruncation_subset c R hz))
       fun z hz ↦ hfloer z (exchangeTruncation_subset c R hz)⟩
 
-/-- **The action bound for the limiting actions along the input-exchange family.** Under the
-hypotheses of `SymplecticForm.le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation`,
-if moreover `|H_q| ≤ B_q`, then the limiting action of the recentred output end is at most the sum
-of the limiting actions of the input ends plus `B_0 + B_1 + B_∞`:
+/-- *The action bound for the limiting actions along the input-exchange family.* Under the
+hypotheses of
+{name}`SymplecticForm.le_add_add_sub_sum_of_tendsto_hamiltonianAction_exchangePerturbation`, if
+moreover $`|H_q| \le B_q`, then the limiting action of the recentred output end is at most the sum
+of the limiting actions of the input ends plus $`B_0 + B_1 + B_{\infty}`:
 
-`a_∞ ≤ a_0 + a_1 + B_0 + B_1 + B_∞`,
+$`a_{\infty} \le a_0 + a_1 + B_0 + B_1 + B_{\infty}`,
 
-uniformly in `c ∈ [0, 1]`. -/
+uniformly in $`c \in [0, 1]`. -/
 theorem le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -812,14 +837,15 @@ theorem le_add_add_sum_of_tendsto_hamiltonianAction_exchangePerturbation
 
 /-! ### The energy over the whole pair of pants -/
 
-/-- **The energy along the input-exchange family.** Let `K_c` be the member `c ∈ [0, 1]` of the
-input-exchange family of period-one `C¹` Hamiltonians `H_q`, and let `u` be a map which is `C²` on
-`S = ℂ ∖ {0, 1}` and solves the Floer equation `(du - X_K)^{0,1} = 0` for `K_c` on `S`, for almost
-complex structures `J(z)` tamed by `ω`. If the actions of the input loops
-`ℓ_q(t) = u(φ_q(R + i t))` and of the output loop `ℓ^c_∞(t) = u(c + φ_∞(-R + i t))` converge to
-`a_q` as `R → ∞`, then the energy of `u` over `S` is
+/-- *The energy along the input-exchange family.* Let $`K_c` be the member $`c \in [0, 1]` of the
+input-exchange family of period-one $`C^1` Hamiltonians $`H_q`, and let {lean}`u` be a map which is
+$`C^2` on $`S = \mathbb{C} \setminus \{0, 1\}` and solves the Floer equation $`(du - X_K)^{0,1} = 0`
+for $`K_c` on $`S`, for almost complex structures $`J(z)` tamed by {lean}`ω`. If the actions of the
+input loops $`\mathcal{l}_q(t) = u(\varphi_q(R + i t))` and of the output loop
+$`\mathcal{l}^c_{\infty}(t) = u(c + \varphi_{\infty}(-R + i t))` converge to $`a_q` as
+$`R \to \infty`, then the energy of {lean}`u` over $`S` is
 
-`E(u) = a_0 + a_1 - a_∞ - ∫_S R_{K_c}(u)`.
+$`E(u) = a_0 + a_1 - a_{\infty} - \int_S R_{K_c}(u)`.
 
 In particular the energy is finite. -/
 theorem lintegral_floerEnergyDensity_exchangePerturbation_eq (ω : SymplecticForm V)
@@ -888,14 +914,14 @@ theorem lintegral_floerEnergyDensity_exchangePerturbation_eq (ω : SymplecticFor
       ω.floerEnergyDensity_nonneg (hJ z (hTS R hz)) (hfloer z (hTS R hz))),
     integral_floerEnergyDensity_exchangePerturbation_exchangeTruncation ω hH hHs hc₀ hc₁ hu hR]
 
-/-- **The one-sided energy bound along the input-exchange family.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`, if `h_q` are functions of
-time, integrable over one period, with `h_q ≤ H_q` on the input ends and `H_∞ ≤ h_∞` on the output
-end, then the energy of `u` over `S` satisfies
+/-- *The one-sided energy bound along the input-exchange family.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`, if $`h_q` are functions
+of time, integrable over one period, with $`h_q \le H_q` on the input ends and
+$`H_{\infty} \le h_{\infty}` on the output end, then the energy of {lean}`u` over $`S` satisfies
 
-`E(u) ≤ a_0 + a_1 - a_∞ - ∫₀¹ h_0 - ∫₀¹ h_1 + ∫₀¹ h_∞`,
+$`E(u) \le a_0 + a_1 - a_{\infty} - \int_0^1 h_0 - \int_0^1 h_1 + \int_0^1 h_{\infty}`,
 
-with a constant that does not depend on `c`. -/
+with a constant that does not depend on {lean}`c`. -/
 theorem lintegral_floerEnergyDensity_exchangePerturbation_le_sub_sum (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {h : Puncture → ℝ → ℝ} (hh : ∀ q, IntervalIntegrable (h q) volume 0 1)
@@ -931,10 +957,10 @@ theorem lintegral_floerEnergyDensity_exchangePerturbation_le_sub_sum (ω : Sympl
     (sum_mul_integral_le_setIntegral_hamiltonianCurvature_exchangePerturbation
       ω hH hHs hh hhH hc₀ hc₁ hu.continuousOn) _)
 
-/-- **The energy bound along the input-exchange family.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`, if moreover `|H_q| ≤ B_q`,
-then the energy of `u` over `S` is at most `a_0 + a_1 - a_∞ + B_0 + B_1 + B_∞`, uniformly in
-`c ∈ [0, 1]`. -/
+/-- *The energy bound along the input-exchange family.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_exchangePerturbation_eq`, if moreover
+$`|H_q| \le B_q`, then the energy of {lean}`u` over $`S` is at most
+$`a_0 + a_1 - a_{\infty} + B_0 + B_1 + B_{\infty}`, uniformly in $`c \in [0, 1]`. -/
 theorem lintegral_floerEnergyDensity_exchangePerturbation_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

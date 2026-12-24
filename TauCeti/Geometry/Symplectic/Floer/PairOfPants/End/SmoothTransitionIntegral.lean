@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Coordinate
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive of the smooth transition on the input ends of the pair of pants
 
-Let `G` be the primitive of the smooth transition vanishing on `(-∞, 0]`
-(`TauCeti.smoothTransitionIntegral`), and `s` the longitudinal coordinate of an input end of the
-pair of pants `ℂ ∖ {0, 1}`, at distance `r` from its center. The term `-c G(s - 1)` enters the
-exponent `-g` of the weight `e^{-g}` conjugating the linearized operator of the quadratic
-Hamiltonian `(c / 2) ‖y‖²` to the Cauchy–Riemann operator; its derivative carries the cutoff
-`β(s - 1)` whose support `TauCeti.Floer.smoothTransition_endCoord_zero_eq_zero_of_le_norm_sub`
+Let $`G` be the primitive of the smooth transition vanishing on $`(-\infty, 0]`
+({name}`TauCeti.smoothTransitionIntegral`), and $`s` the longitudinal coordinate of an input end of
+the pair of pants $`\mathbb{C} \setminus \{0, 1\}`, at distance $`r` from its center. The term
+$`-c\, G(s - 1)` enters the exponent $`-g` of the weight $`e^{-g}` conjugating the linearized
+operator of the quadratic Hamiltonian $`(c / 2) \|y\|^2` to the Cauchy–Riemann operator; its
+derivative carries the cutoff $`\beta(s - 1)` whose support
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Basic")}`TauCeti.Floer.smoothTransition_endCoord_zero_eq_zero_of_le_norm_sub`
 describes. This file bounds that term:
 
-* `TauCeti.Floer.smoothTransitionIntegral_re_endCoord_sub_one_eq_zero`: `G(s - 1) = 0` for
-  `r ≥ 1/2`, where `s ≤ 0`.
-* `TauCeti.Floer.exp_two_mul_neg_mul_smoothTransitionIntegral_le_inv_sq`:
-  `e^{-2 c G(s - 1)} ≤ r⁻²` for `0 < r < 1/2` when `c ≥ -2π`, since there `2π s = -log (2 r)` and
-  `0 ≤ G(s - 1) ≤ s`.
+* {forward}`TauCeti.Floer.smoothTransitionIntegral_re_endCoord_sub_one_eq_zero`: $`G(s - 1) = 0` for
+  $`r \ge 1/2`, where $`s \le 0`.
+* {forward}`TauCeti.Floer.exp_two_mul_neg_mul_smoothTransitionIntegral_le_inv_sq`:
+  $`e^{-2 c G(s - 1)} \le r^{-2}` for $`0 < r < 1/2` when $`c \ge -2\pi`, since there
+  $`2\pi s = -\log (2 r)` and $`0 \le G(s - 1) \le s`.
 
 The bounds are stated for any end other than the output end, so that they also apply to input ends
-moved by affine maps, read in the end at `0`. They give the weight bounds of the quadratic model
+moved by affine maps, read in the end at $`0`. They give the weight bounds of the quadratic model
 operators on the pair of pants and on spheres with moving input ends.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, where
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, where
   the linearized operators of quadratic Hamiltonians serve as models for the index.
 -/
 
@@ -44,7 +48,7 @@ namespace TauCeti.Floer
 
 open ThricePuncturedSphere ThricePuncturedSphere.Puncture
 
-/-- Beyond distance `1/2` from the center of an input end, the primitive `G` of the smooth
+/-- Beyond distance $`1/2` from the center of an input end, the primitive $`G` of the smooth
 transition vanishes at the longitudinal coordinate minus one: that coordinate is nonpositive
 there. -/
 theorem smoothTransitionIntegral_re_endCoord_sub_one_eq_zero {q : Puncture}
@@ -53,9 +57,9 @@ theorem smoothTransitionIntegral_re_endCoord_sub_one_eq_zero {q : Puncture}
   smoothTransitionIntegral_of_nonpos
     (by linarith [re_endCoord_nonpos_of_le_norm_sub_endCenter hq hw])
 
-/-- **The weight on an input end.** Near the center of an input end, at distance `0 < r < 1/2`,
-the term `-c G(s - 1)` of `-g` is at most `-log (2 r)` when `c ≥ -2π`: there `2π s = -log (2 r)`
-and `0 ≤ G(s - 1) ≤ s`. -/
+/-- *The weight on an input end.* Near the center of an input end, at distance $`0 < r < 1/2`, the
+term $`-c\, G(s - 1)` of $`-g` is at most $`-\log (2 r)` when $`c \ge -2\pi`: there
+$`2\pi s = -\log (2 r)` and $`0 \le G(s - 1) \le s`. -/
 private theorem neg_mul_smoothTransitionIntegral_le {q : Puncture} (hq : q ≠ inf) {c : ℝ}
     (hc : -(2 * π) ≤ c) (w : ℂ) :
     -(c * smoothTransitionIntegral ((q.endCoord w).re - 1)) ≤
@@ -75,8 +79,8 @@ private theorem neg_mul_smoothTransitionIntegral_le {q : Puncture} (hq : q ≠ i
       _ = max (-Real.log (2 * ‖w - q.endCenter‖)) 0 := by
           rw [mul_max_of_nonneg _ _ (by positivity), mul_zero, hs]
 
-/-- On an input end, the bound `-c G(s - 1) ≤ max (-log (2 r)) 0` gives `e^{-2 c G(s - 1)} ≤ r⁻²`
-at distance `r < 1/2` from the center. -/
+/-- On an input end, the bound $`-c G(s - 1) \le \max (-\log (2 r)) 0` gives
+$`e^{-2 c G(s - 1)} \le r^{-2}` at distance $`r < 1/2` from the center. -/
 private theorem exp_neg_two_mul_le_inv_sq {r a : ℝ} (hr0 : 0 < r) (hr : r < 1 / 2)
     (ha : a ≤ max (-Real.log (2 * r)) 0) : Real.exp (2 * a) ≤ (r ^ 2)⁻¹ := by
   have hlog : 0 ≤ -Real.log (2 * r) :=
@@ -92,10 +96,10 @@ private theorem exp_neg_two_mul_le_inv_sq {r a : ℝ} (hr0 : 0 < r) (hr : r < 1 
         gcongr
         nlinarith
 
-/-- **The exponential weight on an input end.** At distance `0 < r < 1/2` from the center of an
-input end, the term `-c G(s - 1)` of a quadratic model exponent, for a slope `c ≥ -2π`, satisfies
-`e^{-2 c G(s - 1)} ≤ r⁻²`, where `s` is the longitudinal coordinate of the end and `G` the primitive
-of the smooth transition. -/
+/-- *The exponential weight on an input end.* At distance $`0 < r < 1/2` from the center of an input
+end, the term $`-c\, G(s - 1)` of a quadratic model exponent, for a slope $`c \ge -2\pi`, satisfies
+$`e^{-2 c G(s - 1)} \le r^{-2}`, where $`s` is the longitudinal coordinate of the end and $`G` the
+primitive of the smooth transition. -/
 theorem exp_two_mul_neg_mul_smoothTransitionIntegral_le_inv_sq {q : Puncture} (hq : q ≠ inf)
     {c : ℝ} (hc : -(2 * π) ≤ c) {w : ℂ} (hw₀ : w ≠ q.endCenter) (hw : ‖w - q.endCenter‖ < 1 / 2) :
     Real.exp (2 * -(c * smoothTransitionIntegral ((q.endCoord w).re - 1))) ≤

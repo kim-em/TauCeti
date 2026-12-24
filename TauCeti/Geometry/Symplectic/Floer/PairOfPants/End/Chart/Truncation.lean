@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncations of the pair of pants in real coordinates
 
-The truncations `S_T = TauCeti.ThricePuncturedSphere.truncation T` exhaust the pair of pants
-`S = ℂ ∖ {0, 1}`. This file records, in the real coordinates of `S` and along the positive end
-charts `φ'_q` (`TauCeti.Floer.positiveEndChart`), that they exhaust the compact parts of `S` and
-how far out along an end they reach.
+The truncations $`S_T` = {name}`TauCeti.ThricePuncturedSphere.truncation` applied to $`T` exhaust
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. This file records, in the real coordinates
+of $`S` and along the positive end charts $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`),
+that they exhaust the compact parts of $`S` and how far out along an end they reach.
 
 ## Main results
 
-* `TauCeti.Floer.exists_subset_preimage_truncation`: a compact part of `S` lies in some
-  truncation `S_T`, in real coordinates.
-* `TauCeti.Floer.fst_le_of_positiveEndChart_mem_truncation`: a point of the truncation `S_T`
-  read in the positive end chart of an end lies at most `T` out along it.
+* {forward}`TauCeti.Floer.exists_subset_preimage_truncation`: a compact part of $`S` lies in some
+  truncation $`S_T`, in real coordinates.
+* {forward}`TauCeti.Floer.fst_le_of_positiveEndChart_mem_truncation`: a point of the truncation
+  $`S_T` read in the positive end chart of an end lies at most $`T` out along it.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Set TauCeti.ThricePuncturedSphere
 
 namespace TauCeti.Floer
 
-/-- A compact part of `S` lies in some truncation `S_T`, in real coordinates. -/
+/-- A compact part of $`S` lies in some truncation $`S_T`, in real coordinates. -/
 theorem exists_subset_preimage_truncation {D : Set (ℝ × ℝ)} (hD : IsCompact D)
     (hDS : D ⊆ thricePuncturedSphereReal) :
     ∃ T, D ⊆ Complex.equivRealProdCLM.symm ⁻¹' truncation T := by
@@ -38,8 +41,8 @@ theorem exists_subset_preimage_truncation {D : Set (ℝ × ℝ)} (hD : IsCompact
     (by rintro _ ⟨z, hz, rfl⟩; exact mem_thricePuncturedSphereReal_iff.1 (hDS hz))
   exact ⟨T, fun z hz ↦ interior_subset (s := truncation T) (hT ⟨z, hz, rfl⟩)⟩
 
-/-- A point of the truncation `S_T` read in the positive end chart of an end lies at most `T` out
-along it. -/
+/-- A point of the truncation $`S_T` read in the positive end chart of an end lies at most {lean}`T`
+out along it. -/
 theorem fst_le_of_positiveEndChart_mem_truncation {q : Puncture} {ζ : ℝ × ℝ} {T : ℝ}
     (h : Complex.equivRealProdCLM.symm (positiveEndChart q ζ) ∈ truncation T) : ζ.1 ≤ T := by
   have h' := (mem_truncation.1 h).2.2 q

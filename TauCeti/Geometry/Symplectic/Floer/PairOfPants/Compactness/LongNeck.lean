@@ -16,126 +16,137 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness at the long-neck end of the capped comparison family
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`. Its one-parameter family of Floer data is
-`K_R = TauCeti.Floer.cappedComparisonPerturbation H R` with the almost complex structures
-`J_R = TauCeti.Floer.cappedComparisonAlmostComplex h₀ J hJ R`. For `R ≥ 2` there are necks of
-length `L = R - 1` along the three ends, on which the data are `H_q(t) dt` and `J_q(t)`. As
-`R → ∞` the sphere breaks into the pair of pants, which keeps the inputs and the output, and three
-PSS planes, one at each pole: the long-neck end of the family, whose broken configurations give
-the composite of the pair-of-pants product with the PSS maps on its two inputs and its output.
-This file proves the interior part of Gromov–Floer compactness at this end, for a symplectic
-vector space target `(V, ω)`, uniformly in `R`, on the pair of pants and on the cap of each PSS
-plane, where the signed longitudinal coordinate in the translated coordinate is at least `2`.
-Compactness over
-compact windows of parameters is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped`, and the same compactness at
-the long-neck end for a closed manifold target, with no condition on where the solutions take their
-values, is in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`. Its one-parameter family of Floer data is $`K_R` =
+{name}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H` and $`R` with the almost complex
+structures $`J_R` = {name}`TauCeti.Floer.cappedComparisonAlmostComplex` built from $`h_0`, $`J`,
+$`hJ` and $`R`. For $`R \ge 2` there are necks of length $`L = R - 1` along the three ends, on which
+the data are $`H_q(t) dt` and $`J_q(t)`. As $`R \to \infty` the sphere breaks into the pair of
+pants, which keeps the inputs and the output, and three PSS planes, one at each pole: the long-neck
+end of the family, whose broken configurations give the composite of the pair-of-pants product with
+the PSS maps on its two inputs and its output. This file proves the interior part of Gromov–Floer
+compactness at this end, for a symplectic vector space target $`(V, \omega)`, uniformly in $`R`, on
+the pair of pants and on the cap of each PSS plane, where the signed longitudinal coordinate in the
+translated coordinate is at least $`2`. Compactness over compact windows of parameters is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capped`, and the same
+compactness at the long-neck end for a closed manifold target, with no condition on where the
+solutions take their values, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`.
 
-* **The pair of pants.** On the truncation `S_T` of the pair of pants, every signed longitudinal
-  coordinate is at most `T`, so once `T ≤ L + 2 = R + 1` the data of the family are the
-  pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation H` and the pair-of-pants
-  structure there (`TauCeti.Floer.cappedPerturbation_eq_smul_pairOfPantsPerturbation`,
-  `TauCeti.Floer.cappedAlmostComplex_eq_pairOfPantsAlmostComplex`). They no longer depend on `R`.
-* **The caps of the PSS planes.** Beyond the neck at `q` the data are the data with no neck,
-  translated by
-  `±L` along the end. In the coordinate `w` of the plane they are pulled back along the
-  translation `χ = TauCeti.ThricePuncturedSphere.Puncture.endShift q L`, an affine map with
-  positive real derivative, to the data `K_0 = TauCeti.Floer.cappedPerturbation 1 0 H` and
-  `TauCeti.Floer.cappedAlmostComplex h₀ J hJ 1 0` with no neck, at the center `c_q` of the end,
-  which is its pole for the input ends `0` and `1`, and at every point whose signed longitudinal
-  coordinate on the end is at least `2`
-  (`TauCeti.Floer.cappedPerturbation_endShift`, `TauCeti.Floer.cappedAlmostComplex_endShift`,
-  `TauCeti.Floer.perturbationPullback_cappedComparisonPerturbation_endShift`). Since `χ` is
-  holomorphic, `u ∘ χ` solves the Floer equation of these fixed data there
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift`), and its
-  energy over a region `Ω` is the energy of `u` over `χ(Ω)`
-  (`TauCeti.SymplecticForm.integral_floerEnergyDensity_image_endShift`). Below the cap, on the
-  cylindrical end of the plane where the signed longitudinal coordinate `σ` is less than `2`, the
-  pulled-back data are not those with no neck: for `σ ≥ 2 - L` their profile is
-  `smoothTransition (3 - σ)`, the profile of the limit plane, so they still depend on `L`.
+* *The pair of pants.* On the truncation $`S_T` of the pair of pants, every signed longitudinal
+  coordinate is at most $`T`, so once $`T \le L + 2 = R + 1` the data of the family are the
+  pair-of-pants perturbation {forward_lean}`TauCeti.Floer.pairOfPantsPerturbation H` and the
+  pair-of-pants structure there
+  ({name}`TauCeti.Floer.cappedPerturbation_eq_smul_pairOfPantsPerturbation`,
+  {name}`TauCeti.Floer.cappedAlmostComplex_eq_pairOfPantsAlmostComplex`). They no longer depend on
+  $`R`.
+* *The caps of the PSS planes.* Beyond the neck at $`q` the data are the data with no neck,
+  translated by $`\pm L` along the end. In the coordinate $`w` of the plane they are pulled back
+  along the translation {forward_lean}`χ = TauCeti.ThricePuncturedSphere.Puncture.endShift q L`, an
+  affine map with positive real derivative, to the data
+  {forward_lean}`K_0 = TauCeti.Floer.cappedPerturbation 1 0 H` and
+  $`\operatorname{cappedAlmostComplex}(h_0, J, hJ, 1, 0)` with no neck, at the center $`c_q` of the
+  end, which is its pole for the input ends $`0` and $`1`, and at every point whose signed
+  longitudinal coordinate on the end is at least $`2`
+  ({name}`TauCeti.Floer.cappedPerturbation_endShift`,
+  {name}`TauCeti.Floer.cappedAlmostComplex_endShift`,
+  {forward}`TauCeti.Floer.perturbationPullback_cappedComparisonPerturbation_endShift`). Since
+  $`\chi` is holomorphic, $`u \circ \chi` solves the Floer equation of these fixed data there
+  ({forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift`),
+  and its energy over a region $`\Omega` is the energy of $`u` over $`\chi(\Omega)`
+  ({forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_image_endShift`). Below the cap, on
+  the cylindrical end of the plane where the signed longitudinal coordinate $`\sigma` is less than
+  $`2`, the pulled-back data are not those with no neck: for $`\sigma \ge 2 - L` their profile is
+  $`\operatorname{smoothTransition}(3 - \sigma)`, the profile of the limit plane, so they still
+  depend on $`L`.
 
 The energy identity of the family
-(`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le`)
-bounds the energy of a solution of area at most `A` by `A + 2 (B₀ + B₁ + B_∞)` for `|H_q| ≤ B_q`,
-for every `R ≥ 0`, so the energy of each piece is bounded uniformly in `R`. Compactness for fixed
-data (`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`)
-then applies on each piece.
+({name}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le`)
+bounds the energy of a solution of area at most $`A` by $`A + 2 (B_0 + B_1 + B_{\infty})` for
+$`|H_q| \le B_q`, for every $`R \ge 0`, so the energy of each piece is bounded uniformly in $`R`.
+Compactness for fixed data
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`) then
+applies on each piece.
 
-For an arbitrary sequence of neck lengths `Lₖ`, solutions of the capped datum
-`K_L = TauCeti.Floer.cappedPerturbation 1 L H`, for almost complex structures `Jₖ` that agree with
-a fixed `C²` structure on the window, converge on each of the four pieces with a threshold `δ`
-independent of the neck lengths:
+For an arbitrary sequence of neck lengths $`L_k`, solutions of the capped datum $`K_L` =
+{name}`TauCeti.Floer.cappedPerturbation` applied to $`1`, $`L` and $`H`, for almost complex
+structures $`J_k` that agree with a fixed $`C^2` structure on the window, converge on each of the
+four pieces with a threshold $`\delta` independent of the neck lengths:
 
-* **The pair of pants.** On the truncation `S_R` the datum is the pair-of-pants datum as soon as
-  `R ≤ L + 2`, so solutions with Floer energy at most `E` converge there off finitely many
+* *The pair of pants.* On the truncation $`S_R` the datum is the pair-of-pants datum as soon as
+  $`R \le L + 2`, so solutions with Floer energy at most $`E` converge there off finitely many
   bubbling points
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation`).
-* **The PSS planes, including their cylindrical ends.** Read the end `q` in its positive end chart
-  `φ'_q` (`TauCeti.Floer.positiveEndChart`), translated by `L + 4`: `z ↦ φ'_q(z + (L + 4, 0))`.
-  Wherever `s + L ≥ -2`, the datum in these coordinates is `β(-s - 1) H'_q(t) dt`, where `H'_q` is
-  the end Hamiltonian of the positive end chart
-  (`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`). This is the
-  perturbation of the negative PSS plane with Hamiltonian `H'_q` in the end coordinates of the
-  plane (`TauCeti.Floer.PSSPlane.endComponent`), and it does not depend on `L`. On the output end,
-  where the pair of pants is capped by a positive plane, the positive end chart reverses both
-  coordinates, and the cap reads as the negative plane of `H'_∞(t) = -H_∞(-t)`. The translated
-  maps solve the Floer equation of the plane wherever `s + L ≥ -2`
-  (`isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation`), their
-  energy over a subset of a band `ℝ × [t₀, t₀ + 1)` is the energy of the solution over its image
-  (`lintegral_floerEnergyDensity_comp_positiveEndChart_add_eq_image_cappedPerturbation`), and on
-  every compact window in such a band with `s + Lₖ ≥ -2` they converge off finitely many bubbling
-  points (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane`).
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation`).
+* *The PSS planes, including their cylindrical ends.* Read the end $`q` in its positive end chart
+  $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), translated by $`L + 4`:
+  $`z \mapsto \varphi'_q(z + (L + 4, 0))`. Wherever $`s + L \ge -2`, the datum in these coordinates
+  is $`\beta(-s - 1) H'_q(t) dt`, where $`H'_q` is the end Hamiltonian of the positive end chart
+  ({name}`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`). This is the
+  perturbation of the negative PSS plane with Hamiltonian $`H'_q` in the end coordinates of the
+  plane ({name}`TauCeti.Floer.PSSPlane.endComponent`), and it does not depend on $`L`. On the output
+  end, where the pair of pants is capped by a positive plane, the positive end chart reverses both
+  coordinates, and the cap reads as the negative plane of $`H'_{\infty}(t) = -H_{\infty}(-t)`. The
+  translated maps solve the Floer equation of the plane wherever $`s + L \ge -2`
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation)}`isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation`),
+  their energy over a subset of a band $`\mathbb{R} \times [t_0, t_0 + 1)` is the energy of the
+  solution over its image
+  ({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_comp_positiveEndChart_add_eq_image_cappedPerturbation)}`lintegral_floerEnergyDensity_comp_positiveEndChart_add_eq_image_cappedPerturbation`),
+  and on every compact window in such a band with $`s + L_k \ge -2` they converge off finitely many
+  bubbling points
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane`).
   The threshold does not depend on the band, so two overlapping bands cover a full annulus. For
-  `r ≥ 1` the capped structures `TauCeti.Floer.cappedAlmostComplex` agree there with the
-  `L`-independent negative plane structure of the end family
-  (`TauCeti.Floer.cappedAlmostComplex_cylindricalEndLift_endSign_mul_add`).
+  $`r \ge 1` the capped structures {name}`TauCeti.Floer.cappedAlmostComplex` agree there with the
+  $`L`-independent negative plane structure of the end family
+  ({name}`TauCeti.Floer.cappedAlmostComplex_cylindricalEndLift_endSign_mul_add`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift`,
-  `integral_floerEnergyDensity_image_endShift`: the Floer equation and the energy on the cap of
-  a PSS plane piece, read through the translation by the neck length.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_truncation`:
-  on an open subset of the truncation `S_T`, solutions for parameters `Rₖ ≥ max 2 (T - 1)`
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift)}`isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift`,
+  {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_image_endShift)}`integral_floerEnergyDensity_image_endShift`:
+  the Floer equation and the energy on the cap of a PSS plane piece, read through the translation by
+  the neck length.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_truncation)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_truncation`:
+  on an open subset of the truncation $`S_T`, solutions for parameters $`R_k \ge \max 2 (T - 1)`
   converge off finitely many bubbling points.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_cappedComparison`:
-  on an open subset of a compact window of the plane, made of the center of the end `q` and points
-  beyond the neck, the translated solutions `uₖ ∘ χ_{q, Rₖ - 1}` converge off finitely many
-  bubbling points.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_longNeck`:
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_cappedComparison`:
+  on an open subset of a compact window of the plane, made of the center of the end $`q` and points
+  beyond the neck, the translated solutions $`u_k \circ \chi_{q, R_k - 1}` converge off finitely
+  many bubbling points.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_longNeck`:
   a single subsequence along which the solutions converge on the pair of pants and the translated
   solutions converge on the caps of all three PSS planes.
-* `isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation`,
-  `isComplexLinearMap_perturbedFDeriv_cappedPerturbation_of_comp_positiveEndChart_add`: a map
-  solves the capped Floer equation beyond the neck if and only if its reading in the translated
-  positive end chart solves the equation of the PSS plane.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation`,
-  `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane`:
-  for the capped datum with arbitrary neck lengths, convergence on the pair of pants and on the
-  PSS plane pieces in the translated positive end charts, as described above.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation)}`isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation`,
+  {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_cappedPerturbation_of_comp_positiveEndChart_add)}`isComplexLinearMap_perturbedFDeriv_cappedPerturbation_of_comp_positiveEndChart_add`:
+  a map solves the capped Floer equation beyond the neck if and only if its reading in the
+  translated positive end chart solves the equation of the PSS plane.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation`,
+  {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane`:
+  for the capped datum with arbitrary neck lengths, convergence on the pair of pants and on the PSS
+  plane pieces in the translated positive end charts, as described above.
 
-In the coordinate `w` of the plane, the cylindrical ends of the PSS planes below their caps need
-the limit data with profile `smoothTransition (3 - σ)` in place of the data with no neck; there
-the PSS plane pieces are treated in the translated positive end charts instead, where the limit
-datum is that of the negative PSS plane. The poles of the planes, the bubbles at the bubbling
-points, the Floer cylinders that break off along the three necks, and the behaviour at the pole
-`∞` itself, which is not a point of the plane chart, are not treated here.
+In the coordinate $`w` of the plane, the cylindrical ends of the PSS planes below their caps need
+the limit data with profile $`\operatorname{smoothTransition}(3 - \sigma)` in place of the data with
+no neck; there the PSS plane pieces are treated in the translated positive end charts instead, where
+the limit datum is that of the negative PSS plane. The poles of the planes, the bubbles at the
+bubbling points, the Floer cylinders that break off along the three necks, and the behaviour at the
+pole $`\infty` itself, which is not a point of the plane chart, are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points), Section 10.9 (gluing and the limits of glued domains) and
   Section 12.1 (the PSS isomorphism).
 -/
@@ -150,11 +161,12 @@ open TauCeti.Complex (realChart equivRealProdCLM_symm_realChart realChart_inject
 
 namespace TauCeti.Floer
 
-/-- **The caps of the PSS plane pieces of the comparison family in fixed coordinates.** For
-`R ≥ 2`, at the center `c_q` of the end `q`, which is its pole for an input end, and at every point
-whose signed longitudinal coordinate on the end is at least `2`, the pullback of the comparison
-datum `K_R` along the translation `TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)` by
-the neck length is the datum `TauCeti.Floer.cappedPerturbation 1 0 H` with no neck. -/
+/-- *The caps of the PSS plane pieces of the comparison family in fixed coordinates.* For
+$`R \ge 2`, at the center $`c_q` of the end {lean}`q`, which is its pole for an input end, and at
+every point whose signed longitudinal coordinate on the end is at least $`2`, the pullback of the
+comparison datum $`K_R` along the translation
+{lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)` by the neck length is the datum
+{lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck. -/
 theorem perturbationPullback_cappedComparisonPerturbation_endShift {M : Type*}
     {H : Puncture → ℝ → M → ℝ} {q : Puncture} (hH : Periodic (H q) 1) {R : ℝ} (hR : 2 ≤ R)
     {w : ℝ × ℝ} (hw : equivRealProdCLM.symm w = q.endCenter ∨
@@ -177,13 +189,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Puncture → ℝ → V → ℝ} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → V → AlmostComplexStructure V}
 
-/-- **The Floer equation on the caps of the PSS plane pieces.** For `R ≥ 2`, let `χ` be the
-translation `TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)` by the neck length along the
-end `q`. At a point `w` which is the center `c_q` of the end, its pole for an input end, or has
-signed longitudinal coordinate at least `2` on it, if `u` solves the Floer equation of the
-comparison family at `χ(w)`, then `u ∘ χ` solves the Floer equation of the data
-`TauCeti.Floer.cappedPerturbation 1 0 H` and `TauCeti.Floer.cappedAlmostComplex h₀ J hJ 1 0` with no
-neck at `w`. -/
+/-- *The Floer equation on the caps of the PSS plane pieces.* For $`R \ge 2`, let $`\chi` be the
+translation {lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)` by the neck length
+along the end {lean}`q`. At a point {lean}`w` which is the center $`c_q` of the end, its pole for an
+input end, or has signed longitudinal coordinate at least $`2` on it, if {lean}`u` solves the Floer
+equation of the comparison family at $`\chi(w)`, then $`u \circ \chi` solves the Floer equation of
+the data {lean}`TauCeti.Floer.cappedPerturbation 1 0 H` and
+{lean}`TauCeti.Floer.cappedAlmostComplex h₀ J hJ 1 0` with no neck at {lean}`w`. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift (ω : SymplecticForm V)
     (h₀ : ω.Compatible J₀) {hJ : ∀ q t x, ω.Tames (J q t x)} {q : Puncture}
     (hJp : Periodic (J q) 1) (hH : ∀ r, Periodic (H r) 1)
@@ -223,12 +235,12 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_endShift (ω : Symplec
     (funext fun x ↦ by rw [perturbationPullback_cappedComparisonPerturbation_endShift (hH q) hR hw,
       equivRealProdCLM_symm_stdComplexLineImag])] at h'
 
-/-- **The energy on the caps of the PSS plane pieces.** For `R ≥ 2`, let `χ` be the translation
-`TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)` by the neck length along the end `q`. On
-a measurable set `Ω` of points which are the center `c_q` of the end, its pole for an input end, or
-have signed longitudinal coordinate at least `2` on it, the energy of `u` for the comparison datum
-`K_R` over `χ(Ω)` is the energy of `u ∘ χ` for the datum `TauCeti.Floer.cappedPerturbation 1 0 H`
-with no neck over `Ω`. -/
+/-- *The energy on the caps of the PSS plane pieces.* For $`R \ge 2`, let $`\chi` be the translation
+{lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q (R - 1)` by the neck length along the end
+{lean}`q`. On a measurable set {lean}`Ω` of points which are the center $`c_q` of the end, its pole
+for an input end, or have signed longitudinal coordinate at least $`2` on it, the energy of
+{lean}`u` for the comparison datum $`K_R` over $`\chi(\Omega)` is the energy of $`u \circ \chi` for
+the datum {lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck over {lean}`Ω`. -/
 theorem integral_floerEnergyDensity_image_endShift (ω : SymplecticForm V)
     (hH : ∀ r, Periodic (H r) 1) (hHs : ∀ r, ContDiff ℝ 1 (uncurry (H r))) {q : Puncture}
     {R : ℝ} (hR : 2 ≤ R) {Ω : Set (ℝ × ℝ)} (hΩm : MeasurableSet Ω)
@@ -258,18 +270,22 @@ theorem integral_floerEnergyDensity_image_endShift (ω : SymplecticForm V)
   · rw [perturbationPullback_cappedComparisonPerturbation_endShift (hH q) hR (hΩ w hw),
       equivRealProdCLM_symm_stdComplexLineImag]
 
-/-- **Solutions of the capped comparison family converge on the pair of pants, uniformly along the
-long necks.** Let `H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be
-`ω`-compatible, and let `J_q(t, x)` be period-one `C²` families of `ω`-tame structures on the three
-ends. Fix a truncation `S_T` of the pair of pants and a compact `K ⊆ V`. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be `C³` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the
-three-pole sphere solving the Floer equation `(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures
-`J_{Rₖ}(z, u)` of the comparison family, with `Rₖ ≥ 2` and `T ≤ Rₖ + 1`, integrable symplectic area
-density, area at most `A`, and `uₖ(Ω) ⊆ K` for an open `Ω ⊆ S_T`. Then there are a subsequence
-`φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, and a continuous `v : Ω \ Z → K`
-such that along `φ` every disc about a point of `Z` eventually carries Floer energy at least `δ` for
-the pair-of-pants perturbation, the differentials are uniformly bounded on every compact subset of
-`Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. The parameters `Rₖ` need not be bounded. -/
+/-- *Solutions of the capped comparison family converge on the pair of pants, uniformly along the
+long necks.* Let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be
+{lean}`ω`-compatible, and let $`J_q(t, x)` be period-one $`C^2` families of {lean}`ω`-tame
+structures on the three ends. Fix a truncation $`S_T` of the pair of pants and a compact
+$`K \subseteq V`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+$`C^3` maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole
+sphere solving the Floer equation $`(du - X_{K_{R_k}})^{0,1} = 0` for the structures
+$`J_{R_k}(z, u)` of the comparison family, with $`R_k \ge 2` and $`T \le R_k + 1`, integrable
+symplectic area density, area at most $`A`, and $`u_k(\Omega) \subseteq K` for an open
+$`\Omega \subseteq S_T`. Then there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega`
+with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta` for the pair-of-pants perturbation, the
+differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`, and
+$`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. The parameters $`R_k` need not be
+bounded. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_truncation
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -341,25 +357,28 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComp
       ω.floerEnergyDensity_congr_perturbation _ (hKb k hz 1) (hKb k hz I)) hΩ.measurableSet)
     hE
 
-/-- **The translated solutions converge on the caps of the PSS planes, uniformly along the long
-necks.** Let
-`H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible, and let
-`J_q(t, x)` be period-one `C²` families of `ω`-tame structures on the three ends. Fix an end `q` and
-compact sets `D ⊆ ℝ × ℝ` and `K ⊆ V`. There is a threshold `δ > 0` with the following property. Let
-`uₖ` be `C³` maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere solving the Floer equation
-`(du - X_{K_{Rₖ}})^{0,1} = 0` for the structures `J_{Rₖ}(z, u)` of the comparison family, with
-`Rₖ ≥ 2`, integrable symplectic area density and area at most `A`. Read them beyond the necks of
-length `Rₖ - 1` through the translations
-`χₖ = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` along the end `q`. Let `Ω ⊆ D` be
-open, made of points that are the center `c_q` of the end `q`, its pole for an input end, or have
-signed longitudinal coordinate at least `2` on it, with `uₖ(χₖ(Ω)) ⊆ K`. Then there are a
-subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)`, and a continuous
-`v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries Floer energy
-at least `δ` for the datum `TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, the differentials
-of `u_{φ n} ∘ χ_{φ n}` are uniformly bounded on every compact subset of `Ω \ Z`, and
-`u_{φ n} ∘ χ_{φ n} → v` locally uniformly on `Ω \ Z`. The parameters `Rₖ` need not be bounded.
-Points of the plane whose signed longitudinal coordinate is less than `2`, on its cylindrical end
-below the cap, are not covered. -/
+/-- *The translated solutions converge on the caps of the PSS planes, uniformly along the long
+necks.* Let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be
+{lean}`ω`-compatible, and let $`J_q(t, x)` be period-one $`C^2` families of {lean}`ω`-tame
+structures on the three ends. Fix an end {lean}`q` and compact sets
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`. There is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be $`C^3` maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere solving the Floer equation
+$`(du - X_{K_{R_k}})^{0,1} = 0` for the structures $`J_{R_k}(z, u)` of the comparison family, with
+$`R_k \ge 2`, integrable symplectic area density and area at most $`A`. Read them beyond the necks
+of length $`R_k - 1` through the translations
+{forward_lean}`χₖ = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` along the end
+{lean}`q`. Let $`\Omega \subseteq D` be open, made of points that are the center $`c_q` of the end
+{lean}`q`, its pole for an input end, or have signed longitudinal coordinate at least $`2` on it,
+with $`u_k(\chi_k(\Omega)) \subseteq K`. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta` for the datum
+{lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, the differentials of
+$`u_{\varphi n} \circ \chi_{\varphi n}` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and $`u_{\varphi n} \circ \chi_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. The parameters $`R_k` need not be bounded. Points of the plane whose signed
+longitudinal coordinate is less than $`2`, on its cylindrical end below the cap, are not covered. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -430,23 +449,28 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_fin
       (hR2 k) (hΩq w hw) (hud k _) (hfl k _))
     huK hint0 hE
 
-/-- **Compactness at the long-neck end of the capped comparison family.** Let `H_q` be period-one
-`C³` Hamiltonians with `|H_q| ≤ B_q`, let `J₀` be `ω`-compatible, and let `J_q(t, x)` be period-one
-`C²` families of `ω`-tame structures on the three ends. Fix a truncation `S_T` of the pair of pants,
-compact windows `D_q ⊆ ℝ × ℝ` of the plane for the three PSS planes, and a compact `K ⊆ V`. There is
-a threshold `δ > 0` with the following property. Let `uₖ` be `C³` maps of the plane chart
-`ℝ × ℝ ≅ ℂ` of the three-pole sphere solving the Floer equation of the comparison family at
-parameters `Rₖ ≥ 2` with `T ≤ Rₖ + 1`, with integrable symplectic area density and area at most
-`A`. Let `Ω ⊆ S_T` be open with `uₖ(Ω) ⊆ K`, and for each end `q` let `Ω'_q ⊆ D_q` be open, made of
-points that are the center `c_q` of the end `q`, its pole for an input end, or have signed
-longitudinal coordinate at least `2` on it, with `uₖ(χ_{q,k}(Ω'_q)) ⊆ K` for the translations
-`χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` along the end. Then along a
-single subsequence `φ` the maps `u_{φ n}` converge locally uniformly on the pair of pants `Ω` off a
-finite set `Z`, and for each end `q` the translated maps `u_{φ n} ∘ χ_{q, φ n}` converge locally
-uniformly on the part `Ω'_q` of the cap of the PSS plane off a finite set `Z'_q`, where `#Z * δ`
-and every `#Z'_q * δ` are at most `A + 2 (B₀ + B₁ + B_∞)`. For `Rₖ → ∞` the capped sphere breaks
-into the pair of pants and the three PSS planes; on each plane this covers only the cap, not the
-cylindrical end below it, where the signed longitudinal coordinate is less than `2`. -/
+/-- *Compactness at the long-neck end of the capped comparison family.* Let $`H_q` be period-one
+$`C^3` Hamiltonians with $`|H_q| \le B_q`, let {lean}`J₀` be {lean}`ω`-compatible, and let
+$`J_q(t, x)` be period-one $`C^2` families of {lean}`ω`-tame structures on the three ends. Fix a
+truncation $`S_T` of the pair of pants, compact windows
+$`D_q \subseteq \mathbb{R} \times \mathbb{R}` of the plane for the three PSS planes, and a compact
+$`K \subseteq V`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+$`C^3` maps of the plane chart $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole
+sphere solving the Floer equation of the comparison family at parameters $`R_k \ge 2` with
+$`T \le R_k + 1`, with integrable symplectic area density and area at most $`A`. Let
+$`\Omega \subseteq S_T` be open with $`u_k(\Omega) \subseteq K`, and for each end $`q` let
+$`\Omega'_q \subseteq D_q` be open, made of points that are the center $`c_q` of the end $`q`, its
+pole for an input end, or have signed longitudinal coordinate at least $`2` on it, with
+$`u_k(\chi_{q,k}(\Omega'_q)) \subseteq K` for the translations $`\chi_{q,k}` =
+{name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to $`q` and $`R_k - 1` along the
+end. Then along a single subsequence $`\varphi` the maps $`u_{\varphi n}` converge locally uniformly
+on the pair of pants $`\Omega` off a finite set $`Z`, and for each end $`q` the translated maps
+$`u_{\varphi n} \circ \chi_{q, \varphi n}` converge locally uniformly on the part $`\Omega'_q` of
+the cap of the PSS plane off a finite set $`Z'_q`, where $`\#Z \cdot \delta` and every
+$`\#Z'_q \cdot \delta` are at most $`A + 2 (B_0 + B_1 + B_{\infty})`. For $`R_k \to \infty` the
+capped sphere breaks into the pair of pants and the three PSS planes; on each plane this covers only
+the cap, not the cylindrical end below it, where the signed longitudinal coordinate is less than
+$`2`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedComparison_longNeck
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -535,17 +559,19 @@ section PairOfPants
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **Capped pairs of pants converge on the pair-of-pants piece as the necks stretch.** Let `H_q` be
-period-one `C³` Hamiltonians, fix a truncation `S_R` and a compact `K ⊆ V`, and let `J` be a `C²`
-family of structures on a neighbourhood `W` of `S_R × K`, read in real coordinates, which is
-`ω`-tame on `S_R × K`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³`
-solutions on `S` of the Floer equation `(du - X_K)^{0,1} = 0` of the capped perturbation
-`K = cappedPerturbation 1 Lₖ H`, with neck lengths `Lₖ ≥ R - 2`, for structures `Jₖ(z, u)`, and
-with Floer energy at most `E`. Let `Ω` be an open subset of `S_R` on which `Jₖ = J` and
-`uₖ(Ω) ⊆ K`. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a
-continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries
-energy at least `δ` for the pair-of-pants datum, the differentials are bounded on every compact
-subset of `Ω \ Z`, and `uₖ → v` locally uniformly on `Ω \ Z`. -/
+/-- *Capped pairs of pants converge on the pair-of-pants piece as the necks stretch.* Let $`H_q` be
+period-one $`C^3` Hamiltonians, fix a truncation $`S_R` and a compact $`K \subseteq V`, and let
+{lean}`J` be a $`C^2` family of structures on a neighbourhood {lean}`W` of $`S_R \times K`, read in
+real coordinates, which is {lean}`ω`-tame on $`S_R \times K`. There is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be $`C^3` solutions on $`S` of the Floer equation
+$`(du - X_K)^{0,1} = 0` of the capped perturbation {forward_lean}`K = cappedPerturbation 1 Lₖ H`,
+with neck lengths $`L_k \ge R - 2`, for structures $`J_k(z, u)`, and with Floer energy at most $`E`.
+Let $`\Omega` be an open subset of $`S_R` on which $`J_k = J` and $`u_k(\Omega) \subseteq K`. Then
+there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E`, and a continuous $`v : \Omega \setminus Z \to K` such that along
+$`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta` for the
+pair-of-pants datum, the differentials are bounded on every compact subset of $`\Omega \setminus Z`,
+and $`u_k \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation
     (ω : SymplecticForm V) (hH : ∀ r, Periodic (H r) 1) (hHs : ∀ r, ContDiff ℝ 3 (uncurry (H r)))
     (R : ℝ) {W : Set ((ℝ × ℝ) × V)} {K : Set V} (hW : IsOpen W) (hK : IsCompact K)
@@ -629,9 +655,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Puncture → ℝ → V → ℝ} {q : Puncture} {L : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- On the part `s > 0` of the positive end chart of `q`, the components of the capped perturbation
-are differentiable in the target point when the Hamiltonian `H_q` of that end is: only that end
-contributes there. -/
+/-- On the part $`s > 0` of the positive end chart of {lean}`q`, the components of the capped
+perturbation are differentiable in the target point when the Hamiltonian $`H_q` of that end is: only
+that end contributes there. -/
 private theorem differentiableAt_cappedPerturbation_positiveEndChart
     (hHd : ∀ t, Differentiable ℝ (H q t)) (a L : ℝ) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) (v : ℂ) (y : V) :
     DifferentiableAt ℝ
@@ -654,11 +680,12 @@ private theorem differentiableAt_cappedPerturbation_positiveEndChart
   rw [h]
   exact (((hHd _) y).const_mul _).mul_const _
 
-/-- **Capped solutions on the PSS plane pieces.** Let `u` solve, at the image of `z = (s, t)` with
-`s + L ≥ -2` under the positive end chart of `q` translated by `L + 4`, the Floer equation of the
-capped perturbation with neck length `L`. Then the translated map `u ∘ φ'_q(· + (L + 4, 0))` solves
-at `z` the Floer equation of the negative PSS plane with Hamiltonian
-`H'_q = positiveEndHamiltonian H q`, read in the end coordinates of the plane. -/
+/-- *Capped solutions on the PSS plane pieces.* Let {lean}`u` solve, at the image of $`z = (s, t)`
+with $`s + L \ge -2` under the positive end chart of {lean}`q` translated by $`L + 4`, the Floer
+equation of the capped perturbation with neck length {lean}`L`. Then the translated map
+$`u \circ \varphi'_q(\cdot + (L + 4, 0))` solves at {lean}`z` the Floer equation of the negative PSS
+plane with Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, read in the end
+coordinates of the plane. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation
     (ω : SymplecticForm V) (hH : Periodic (H q) 1) (hHd : ∀ t, Differentiable ℝ (H q t))
     {J : AlmostComplexStructure V} {u : ℝ × ℝ → V} {z : ℝ × ℝ} (hz : -2 ≤ z.1 + L)
@@ -689,13 +716,14 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPe
     (funext fun x ↦ by rw [perturbationPullback_positiveEndChart_add_cappedPerturbation hH hz,
       equivRealProdCLM_symm_stdComplexLineImag, one_mul])] at h'
 
-/-- **Capped solutions from the PSS plane pieces.** Let `w` be differentiable at the image of
-`y = (s, t)` with `s + L ≥ -2` under the positive end chart of `q` translated by `L + 4`. If the
-translated map `w ∘ φ'_q(· + (L + 4, 0))` solves at `y` the Floer equation of the negative PSS
-plane with Hamiltonian `H'_q = positiveEndHamiltonian H q`, read in the end coordinates of the
-plane, then `w` solves at the image of `y` the Floer equation of the capped perturbation with neck
-length `L`. This is the converse of
-`isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation`. -/
+/-- *Capped solutions from the PSS plane pieces.* Let {lean}`w` be differentiable at the image of
+$`y = (s, t)` with $`s + L \ge -2` under the positive end chart of {lean}`q` translated by $`L + 4`.
+If the translated map $`w \circ \varphi'_q(\cdot + (L + 4, 0))` solves at {lean}`y` the Floer
+equation of the negative PSS plane with Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, read in the end coordinates of the plane,
+then {lean}`w` solves at the image of {lean}`y` the Floer equation of the capped perturbation with
+neck length {lean}`L`. This is the converse of
+{name}`isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_add_of_cappedPerturbation`. -/
 theorem isComplexLinearMap_perturbedFDeriv_cappedPerturbation_of_comp_positiveEndChart_add
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -730,12 +758,13 @@ theorem isComplexLinearMap_perturbedFDeriv_cappedPerturbation_of_comp_positiveEn
   exact (isComplexLinearMap_comp_iff_of_surjective
     (isComplexLinearMap_fderiv_positiveEndChart q _) (surjective_fderiv_positiveEndChart q _)).1 h
 
-/-- **The energy of a PSS plane piece.** Let `Ω` be a measurable subset of a band `ℝ × [t₀, t₀ + 1)`
-of angular width one, with `s + L ≥ -2` at its points `(s, t)`, and `u` a map differentiable on
-the image of `Ω` under the positive end chart of `q` translated by `L + 4`. The energy of the
-translated map over `Ω`, for the perturbation of the negative PSS plane with Hamiltonian `H'_q` in
-its end coordinates, is the energy of `u` over the image of `Ω`, for the capped perturbation with
-neck length `L`. -/
+/-- *The energy of a PSS plane piece.* Let {lean}`Ω` be a measurable subset of a band
+$`\mathbb{R} \times [t_0, t_0 + 1)` of angular width one, with $`s + L \ge -2` at its points
+$`(s, t)`, and {lean}`u` a map differentiable on the image of {lean}`Ω` under the positive end chart
+of {lean}`q` translated by $`L + 4`. The energy of the translated map over {lean}`Ω`, for the
+perturbation of the negative PSS plane with Hamiltonian $`H'_q` in its end coordinates, is the
+energy of {lean}`u` over the image of {lean}`Ω`, for the capped perturbation with neck length
+{lean}`L`. -/
 theorem lintegral_floerEnergyDensity_comp_positiveEndChart_add_eq_image_cappedPerturbation
     (ω : SymplecticForm V) (hH : Periodic (H q) 1) (hHd : ∀ t, Differentiable ℝ (H q t))
     {u : ℝ × ℝ → V} {Ω : Set (ℝ × ℝ)} {t₀ : ℝ} (hΩ : MeasurableSet Ω)
@@ -783,20 +812,24 @@ section PlaneCompactness
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **Capped pairs of pants converge on the PSS plane pieces as the necks stretch.** Let `q` be an
-end and `H_q` a period-one `C³` Hamiltonian. Fix compact sets `D ⊆ ℝ × ℝ` and `K ⊆ V`, and a `C²`
-family `J` of structures on a neighbourhood `W` of `D × K` which is `ω`-tame on `D × K`. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions on `S` of the Floer
-equation `(du - X_K)^{0,1} = 0` of the capped perturbation `K = cappedPerturbation 1 Lₖ H`, for
-structures `Jₖ(z, u)`, and with Floer energy at most `E`, and read them on the end `q` through the
-positive end chart translated by `Lₖ + 4`, `wₖ(z) = uₖ(φ'_q(z + (Lₖ + 4, 0)))`. Let `Ω ⊆ D` be an
-open subset of a band `ℝ × [t₀, t₀ + 1)` of angular width one, with `s + Lₖ ≥ -2` at every point
-`(s, t)` of `Ω`, on which `Jₖ ∘ φ'_q(· + (Lₖ + 4, 0)) = J` and `wₖ(Ω) ⊆ K`. Then there are a
-subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous `v : Ω \ Z → K` such
-that along `φ` every disc about a point of `Z` eventually carries energy at least `δ` for the
-negative PSS plane datum with Hamiltonian `H'_q = positiveEndHamiltonian H q` in its end
-coordinates, the differentials of the `wₖ` are bounded on every compact subset of `Ω \ Z`, and
-`wₖ → v` locally uniformly on `Ω \ Z`. -/
+/-- *Capped pairs of pants converge on the PSS plane pieces as the necks stretch.* Let {lean}`q` be
+an end and $`H_q` a period-one $`C^3` Hamiltonian. Fix compact sets
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`, and a $`C^2` family {lean}`J` of
+structures on a neighbourhood {lean}`W` of $`D \times K` which is {lean}`ω`-tame on $`D \times K`.
+There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions on
+$`S` of the Floer equation $`(du - X_K)^{0,1} = 0` of the capped perturbation
+{forward_lean}`K = cappedPerturbation 1 Lₖ H`, for structures $`J_k(z, u)`, and with Floer energy at
+most $`E`, and read them on the end {lean}`q` through the positive end chart translated by
+$`L_k + 4`, $`w_k(z) = u_k(\varphi'_q(z + (L_k + 4, 0)))`. Let $`\Omega \subseteq D` be an open
+subset of a band $`\mathbb{R} \times [t_0, t_0 + 1)` of angular width one, with $`s + L_k \ge -2` at
+every point $`(s, t)` of $`\Omega`, on which $`J_k \circ \varphi'_q(\cdot + (L_k + 4, 0)) = J` and
+$`w_k(\Omega) \subseteq K`. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries energy at least $`\delta` for the negative PSS plane datum with Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` in its end coordinates, the differentials of
+the $`w_k` are bounded on every compact subset of $`\Omega \setminus Z`, and $`w_k \to v` locally
+uniformly on $`\Omega \setminus Z`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cappedPerturbation_plane
     (ω : SymplecticForm V) (q : Puncture) (hH : Periodic (H q) 1)

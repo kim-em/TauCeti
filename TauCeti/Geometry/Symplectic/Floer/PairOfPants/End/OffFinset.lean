@@ -8,66 +8,75 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Chart
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer solutions off finitely many points break off a periodic orbit at each end
 
-Let `ω` be a nondegenerate two-form on a manifold `M` and let `S = ℂ ∖ {0, 1}` be the pair of
-pants. This file proves that a finite-energy Floer solution defined on `S` minus a finite set `Z`
-breaks off a `1`-periodic orbit at each end on which the perturbation is `H_q(t) dt` and the
-structures are end structures `J_q(t, ·)` uniformly tame along the end. Such solutions arise as
-limits of sequences of Floer solutions off their bubbling points; solutions on a larger domain,
-such as the capped plane `ℂ ∖ {0}`, restrict to `S \ Z`.
+Let $`\omega` be a nondegenerate two-form on a manifold $`M` and let
+$`S = \mathbb{C} \setminus \{0, 1\}` be the pair of pants. This file proves that a finite-energy
+Floer solution defined on $`S` minus a finite set $`Z` breaks off a $`1`-periodic orbit at each end
+on which the perturbation is $`H_q(t) dt` and the structures are end structures $`J_q(t, \cdot)`
+uniformly tame along the end. Such solutions arise as limits of sequences of Floer solutions off
+their bubbling points; solutions on a larger domain, such as the capped plane
+$`\mathbb{C} \setminus \{0\}`, restrict to $`S \setminus Z`.
 
-* **The end region off finitely many points.** The finite set `Z` lies below some height `a` on
-  the end `q`, so the part `s > a` of the end lies in an open subset of `S \ Z` on which the
-  positive end coordinate exceeds `a` (`TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt`).
-* **Tameness along the end.** Families of structures are often only known to be uniformly tame on
-  compact subsets of `S`. Beyond `T₀` on the end `q` the structures are the end structures
-  `J_q(t, ·)`, which are already the structures at the points of one circle `s = max T₀ 0` of the
-  end, a compact subset of `S`; so the end structures are uniformly tame. For the same reason they
-  are as regular in the charts of `M` as the structures over `S`.
-* **A map defined off finitely many points.** On the end region above, the theorem for maps
-  defined on an open set containing the part `±s > a` of an end
-  (`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`) applies.
-* **Limits off finitely many points.** For maps `uₙ` converging pointwise to `v` on `S \ Z`, the
-  end orbit of `v` in the end chart `φ_q` is an orbit of the end Hamiltonian of the positive end
-  chart `φ'_q`, and far out along the end the `uₙ` converge to `v` at the points of `φ'_q`
-  (`TauCeti.Floer.eventually_tendsto_positiveEndChart`).
+* *The end region off finitely many points.* The finite set $`Z` lies below some height $`a` on the
+  end $`q`, so the part $`s > a` of the end lies in an open subset of $`S \setminus Z` on which the
+  positive end coordinate exceeds $`a`
+  ({forward}`TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt`).
+* *Tameness along the end.* Families of structures are often only known to be uniformly tame on
+  compact subsets of $`S`. Beyond $`T_0` on the end $`q` the structures are the end structures
+  $`J_q(t, \cdot)`, which are already the structures at the points of one circle $`s = \max T_0 0`
+  of the end, a compact subset of $`S`; so the end structures are uniformly tame. For the same
+  reason they are as regular in the charts of $`M` as the structures over $`S`.
+* *A map defined off finitely many points.* On the end region above, the theorem for maps defined on
+  an open set containing the part $`\pm s > a` of an end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`)
+  applies.
+* *Limits off finitely many points.* For maps $`u_n` converging pointwise to $`v` on
+  $`S \setminus Z`, the end orbit of $`v` in the end chart $`\varphi_q` is an orbit of the end
+  Hamiltonian of the positive end chart $`\varphi'_q`, and far out along the end the $`u_n` converge
+  to $`v` at the points of $`\varphi'_q`
+  ({forward}`TauCeti.Floer.eventually_tendsto_positiveEndChart`).
 
 ## Main results
 
-* `TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt`: the end region of `S \ Z`.
-* `TauCeti.Floer.eventually_tendsto_positiveEndChart`: a pointwise limit on `S \ Z` is a pointwise
-  limit at the points far out along each end.
-* `TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_contDiff_comp`: structures `C^n` in the
-  charts, read along a `C^n` curve, are `C^n` in the charts; the two lemmas below come from it.
-* `TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_realChart_add_mul_endChart`: structures
-  `C^n` in the charts over a set containing an end read through an affine map, and cylindrical on
-  that end, have end structures `C^n` in the charts.
-* `TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_endChart`: structures `C^n` in the charts
-  over `S` and cylindrical on an end have end structures `C^n` in the charts;
-  `TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_endChart_add` is the same for a translated
-  end, for structures `C^n` over any set containing one circle of it.
+* {forward}`TauCeti.Floer.exists_isOpen_subset_sdiff_forall_lt`: the end region of $`S \setminus Z`.
+* {forward}`TauCeti.Floer.eventually_tendsto_positiveEndChart`: a pointwise limit on
+  $`S \setminus Z` is a pointwise limit at the points far out along each end.
+* {forward}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_contDiff_comp`: structures $`C^n` in
+  the charts, read along a $`C^n` curve, are $`C^n` in the charts; the two lemmas below come from
+  it.
+* {forward}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_realChart_add_mul_endChart`:
+  structures $`C^n` in the charts over a set containing an end read through an affine map, and
+  cylindrical on that end, have end structures $`C^n` in the charts.
+* {forward}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_endChart`: structures $`C^n` in the
+  charts over $`S` and cylindrical on an end have end structures $`C^n` in the charts;
+  {forward}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_of_endChart_add` is the same for a
+  translated end, for structures $`C^n` over any set containing one circle of it.
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart`: structures uniformly tame on compact
-  subsets of `S` and cylindrical on an end have uniformly tame end structures.
-* `contDiffOn_and_tames_and_periodic_of_endChart_add`: structures `C³` and tamed over a set
-  containing one circle of a translated end, and cylindrical on it, have `C³`, tamed, one-periodic
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart`:
+  structures uniformly tame on compact subsets of $`S` and cylindrical on an end have uniformly tame
   end structures.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset`: a finite-energy Floer
-  solution on `S` minus a finite set breaks off an orbit at each end.
-* `exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`: the end orbit of a
-  pointwise limit on `S` off a finite set, read in the positive end chart.
-* `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`: a
-  finite-energy Floer pair of pants on `S` minus a finite set, in a closed manifold, for the
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_and_tames_and_periodic_of_endChart_add)}`contDiffOn_and_tames_and_periodic_of_endChart_add`:
+  structures $`C^3` and tamed over a set containing one circle of a translated end, and cylindrical
+  on it, have $`C^3`, tamed, one-periodic end structures.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset`:
+  a finite-energy Floer solution on $`S` minus a finite set breaks off an orbit at each end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart)}`exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart`:
+  the end orbit of a pointwise limit on $`S` off a finite set, read in the positive end chart.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`:
+  a finite-energy Floer pair of pants on $`S` minus a finite set, in a closed manifold, for the
   pair-of-pants perturbation, breaks off an orbit at each end where the data are cylindrical.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
 -/
@@ -83,9 +92,10 @@ namespace TauCeti
 
 namespace Floer
 
-/-- **The end region off finitely many points.** For a finite set `Z` and a height `T`, there are
-a height `a ≥ T` and an open subset `U` of `S \ Z`, on which the positive end coordinate of the end
-`q` exceeds `a`, containing the image `φ'_q(ζ)` of every `ζ` with `ζ.1 > a`. -/
+/-- *The end region off finitely many points.* For a finite set {lean}`Z` and a height {lean}`T`,
+there are a height $`a \ge T` and an open subset $`U` of $`S \setminus Z`, on which the positive end
+coordinate of the end {lean}`q` exceeds $`a`, containing the image $`\varphi'_q(\zeta)` of every
+$`\zeta` with $`\zeta_1 > a`. -/
 theorem exists_isOpen_subset_sdiff_forall_lt (q : Puncture) (Z : Finset (ℝ × ℝ)) (T : ℝ) :
     ∃ a, T ≤ a ∧ ∃ U, IsOpen U ∧ U ⊆ thricePuncturedSphereReal \ ↑Z ∧
       (∀ z ∈ U, a < (positiveEndCoord q z).1) ∧
@@ -107,9 +117,9 @@ theorem exists_isOpen_subset_sdiff_forall_lt (q : Puncture) (Z : Finset (ℝ × 
     linarith [le_max_right (max T 0) b]
   · simpa only [mem_preimage, mem_Ioi, hζ'] using hζ
 
-/-- **Pointwise limits off finitely many points, far out along an end.** If maps `wₙ` converge
-pointwise to `v` on `S` off a finite set `Z`, then far out along the end `q`, read in its positive
-end chart, they converge to `v` at every point. -/
+/-- *Pointwise limits off finitely many points, far out along an end.* If maps $`w_n` converge
+pointwise to {lean}`v` on $`S` off a finite set {lean}`Z`, then far out along the end {lean}`q`,
+read in its positive end chart, they converge to {lean}`v` at every point. -/
 theorem eventually_tendsto_positiveEndChart {ι X : Type*} [TopologicalSpace X] {l : Filter ι}
     {w : ι → ℝ × ℝ → X} {v : ℝ × ℝ → X} {Z : Finset (ℝ × ℝ)}
     (hpt : ∀ z ∈ thricePuncturedSphereReal \ ↑Z, Tendsto (fun n ↦ w n z) l (𝓝 (v z)))
@@ -120,11 +130,13 @@ theorem eventually_tendsto_positiveEndChart {ι X : Type*} [TopologicalSpace X] 
   filter_upwards [eventually_gt_atTop a] with s hs t
   exact hpt _ (hUZ (hU (s, t) hs))
 
-/-- **Structures read along a curve are as regular as the structures.** Let `J(z, x)` be
-structures on the tangent spaces of a manifold `M` which are `C^n` in the charts of `M` over a set
-`D₀ ⊆ ℝ × ℝ`, and let `g : ℝ → ℝ × ℝ` be a `C^n` curve in `D₀`. If the structures `J_q(t, x)` are
-those of `J` along `g`, then they are `C^n` in the charts of `M`. The regularity lemmas for end
-structures below read `J` along one circle of an end. -/
+/-- *Structures read along a curve are as regular as the structures.* Let $`J(z, x)` be structures
+on the tangent spaces of a manifold {lean}`M` which are $`C^n` in the charts of {lean}`M` over a set
+$`D_0 \subseteq \mathbb{R} \times \mathbb{R}`, and let
+$`g : \mathbb{R} \to \mathbb{R} \times \mathbb{R}` be a $`C^n` curve in {lean}`D₀`. If the
+structures $`J_q(t, x)` are those of {lean}`J` along {lean}`g`, then they are $`C^n` in the charts
+of {lean}`M`. The regularity lemmas for end structures below read {lean}`J` along one circle of an
+end. -/
 theorem contDiffOn_almostComplexInChartAt_of_contDiff_comp {E HM M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace HM] {I : ModelWithCorners ℝ E HM}
     [TopologicalSpace M] [ChartedSpace HM M] [IsManifold I (⊤ : ℕ∞) M] {n : WithTop ℕ∞}
@@ -142,11 +154,11 @@ theorem contDiffOn_almostComplexInChartAt_of_contDiff_comp {E HM M : Type*} [Nor
     (s := univ ×ˢ (extChartAt I α).target) fun w hw ↦ ⟨hgD₀ w.1.2, hw.2⟩).congr
     fun w _ ↦ almostComplexInChartAt_comp (fun z : ℝ × ℝ ↦ g z.2) w
 
-/-- **Structures cylindrical on an end read through an affine map are as regular as the
-structures.** Let `A(w) = c + a w` send the part `s > T` of the positive end chart of `q` into a set
-`U`, and let `J(z, x)` be structures which are `C^n` in the charts of `M` over `U`. If beyond `T` on
-the end read through `A` they are end structures `J_q(t, x)`, then the end structures are `C^n` in
-the charts of `M`. -/
+/-- *Structures cylindrical on an end read through an affine map are as regular as the structures.*
+Let $`A(w) = c + a w` send the part $`s > T` of the positive end chart of {lean}`q` into a set
+{lean}`U`, and let $`J(z, x)` be structures which are $`C^n` in the charts of {lean}`M` over
+{lean}`U`. If beyond {lean}`T` on the end read through $`A` they are end structures $`J_q(t, x)`,
+then the end structures are $`C^n` in the charts of {lean}`M`. -/
 theorem contDiffOn_almostComplexInChartAt_of_realChart_add_mul_endChart {E HM M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace HM]
     {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
@@ -170,11 +182,12 @@ theorem contDiffOn_almostComplexInChartAt_of_realChart_add_mul_endChart {E HM M 
       exact hUq _ (by simp))
     (fun t x ↦ hJq _ t x (by linarith)) α
 
-/-- **Structures cylindrical on a translated end are as regular as the structures nearby.** Let
-`J(z, x)` be structures on the tangent spaces of a manifold `M` which are `C^n` in the charts of `M`
-over a set `D₀ ⊆ ℝ × ℝ`. If beyond `T₀` on the end `q` translated by `o` they are end structures
-`J_q(t, x)`, and the circle of that end at some height `s₀ ≥ T₀` lies in `D₀`, then the end
-structures are `C^n` in the charts of `M`. The end structures are those of that circle. -/
+/-- *Structures cylindrical on a translated end are as regular as the structures nearby.* Let
+$`J(z, x)` be structures on the tangent spaces of a manifold {lean}`M` which are $`C^n` in the
+charts of {lean}`M` over a set $`D_0 \subseteq \mathbb{R} \times \mathbb{R}`. If beyond {lean}`T₀`
+on the end {lean}`q` translated by {lean}`o` they are end structures $`J_q(t, x)`, and the circle of
+that end at some height $`s_0 \ge T_0` lies in {lean}`D₀`, then the end structures are $`C^n` in the
+charts of {lean}`M`. The end structures are those of that circle. -/
 theorem contDiffOn_almostComplexInChartAt_of_endChart_add {E HM M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace HM] {I : ModelWithCorners ℝ E HM}
     [TopologicalSpace M] [ChartedSpace HM M] [IsManifold I (⊤ : ℕ∞) M] {n : WithTop ℕ∞}
@@ -191,11 +204,12 @@ theorem contDiffOn_almostComplexInChartAt_of_endChart_add {E HM M : Type*} [Norm
     (((contDiff_endChart q n).comp (contDiff_const.prodMk contDiff_id)).add contDiff_const) hD₀
     (fun t x ↦ hJe _ t x hs₀) α
 
-/-- **Structures cylindrical on an end are as regular as the structures on `S`.** Let `J(z, x)` be
-structures on the tangent spaces of a manifold `M` which are `C^n` in the charts of `M` over
-`S = ℂ ∖ {0, 1}` (read in real coordinates). If beyond `T₀` on the end `q` they are end structures
-`J_q(t, x)`, then the end structures are `C^n` in the charts of `M`, as the convergence theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed` require. -/
+/-- *Structures cylindrical on an end are as regular as the structures on $`S`.* Let $`J(z, x)` be
+structures on the tangent spaces of a manifold {lean}`M` which are $`C^n` in the charts of {lean}`M`
+over $`S = \mathbb{C} \setminus \{0, 1\}` (read in real coordinates). If beyond {lean}`T₀` on the
+end {lean}`q` they are end structures $`J_q(t, x)`, then the end structures are $`C^n` in the charts
+of {lean}`M`, as the convergence theorems of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Closed` require. -/
 theorem contDiffOn_almostComplexInChartAt_of_endChart {E HM M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace HM] {I : ModelWithCorners ℝ E HM}
     [TopologicalSpace M] [ChartedSpace HM M] [IsManifold I (⊤ : ℕ∞) M] {n : WithTop ℕ∞} {T₀ : ℝ}
@@ -225,11 +239,12 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F} {T₀ : ℝ}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **Structures cylindrical on an end are uniformly tame there.** Let `J(z, x)` be structures on
-the tangent spaces of `M`, uniformly tame with respect to `e : M → F` on every compact subset `D`
-of `S = ℂ ∖ {0, 1}` (read in real coordinates): `c ‖d e v‖² ≤ ω(v, J(z, x) v)` for `z ∈ D`, with
-`c > 0` depending on `D`. If beyond `T₀` on the end `q` they are end structures `J_q(t, x)`, then
-the end structures are uniformly tame for all `t`. -/
+/-- *Structures cylindrical on an end are uniformly tame there.* Let $`J(z, x)` be structures on the
+tangent spaces of {lean}`M`, uniformly tame with respect to $`e : M \to F` on every compact subset
+$`D` of $`S = \mathbb{C} \setminus \{0, 1\}` (read in real coordinates):
+$`c \|d e\, v\|^2 \le \omega(v, J(z, x) v)` for $`z \in D`, with $`c > 0` depending on $`D`. If
+beyond {lean}`T₀` on the end {lean}`q` they are end structures $`J_q(t, x)`, then the end structures
+are uniformly tame for all $`t`. -/
 theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart (hω : ω.IsNondegenerate)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJc : ∀ D, IsCompact D → D ⊆ thricePuncturedSphereReal → ∃ c > 0, ∀ z ∈ D, ∀ x v,
@@ -252,13 +267,13 @@ theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_of_endChart (hω : ω.IsNondeg
   exact h _ ⟨t, rfl⟩ x v
 
 omit [FiniteDimensional ℝ F] in
-/-- **The end structures of structures cylindrical on a translated end.** Let `J(z, x)` be
-structures on the tangent spaces of `M` which are `C³` in the charts of `M` over a set
-`D₀ ⊆ ℝ × ℝ` and tamed by `ω` on `D₀`. If beyond `T₀` on the end `q` translated by `o` they are end
-structures `J_q(t, x)`, and the circle of that end at some height `s₀ ≥ T₀` lies in `D₀`, then the
-end structures are those of that circle. So they are `C³` in the charts of `M`, both as a family
-over the line and read as a family over the strip, they are tamed by `ω`, and they have period
-one. -/
+/-- *The end structures of structures cylindrical on a translated end.* Let $`J(z, x)` be structures
+on the tangent spaces of {lean}`M` which are $`C^3` in the charts of {lean}`M` over a set
+$`D_0 \subseteq \mathbb{R} \times \mathbb{R}` and tamed by {lean}`ω` on {lean}`D₀`. If beyond
+{lean}`T₀` on the end {lean}`q` translated by {lean}`o` they are end structures $`J_q(t, x)`, and
+the circle of that end at some height $`s_0 \ge T_0` lies in {lean}`D₀`, then the end structures are
+those of that circle. So they are $`C^3` in the charts of {lean}`M`, both as a family over the line
+and read as a family over the strip, they are tamed by {lean}`ω`, and they have period one. -/
 theorem contDiffOn_and_tames_and_periodic_of_endChart_add (hω : ω.IsNondegenerate)
     {D₀ : Set (ℝ × ℝ)} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJ : ∀ α, ContDiffOn ℝ 3 (almostComplexInChartAt I α J) (D₀ ×ˢ (extChartAt I α).target))
@@ -276,17 +291,20 @@ theorem contDiffOn_and_tames_and_periodic_of_endChart_add (hω : ω.IsNondegener
     fun t x ↦ hJe s₀ t x hs₀ ▸ hJt _ (hD₀ t) x, fun t ↦ funext fun x ↦ ?_⟩
   rw [← hJe s₀ (t + 1) x hs₀, ← hJe s₀ t x hs₀, endChart_add_one]
 
-/-- **A finite-energy Floer solution off finitely many points breaks off an orbit at each end.** Let
-`ω` be a nondegenerate two-form on a manifold `M`, let `K` be equal to `H_q(t) dt` beyond `T₀` on
-an end `q` of `S = ℂ ∖ {0, 1}`, for a `1`-periodic `C¹` Hamiltonian `H_q`, let `Z` be a finite set,
-and let `u` be `C¹` on `S \ Z`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S \ Z` for structures `J(z, u)`. Let `e : M → F` be a `C¹` map into a
-finite-dimensional normed space, injective on `B` and with injective differential at the points of
-`B`. Suppose that beyond `T₀` on the end `q` the structures are end structures `J_q(t, x)`, which
-are uniformly tame with respect to `e` on `B`: `c ‖d e v‖² ≤ ω(v, J_q(t, x) v)` with `c > 0`. If
-the energy of `u` over `S \ Z` is finite, then there are a `1`-periodic orbit `y` of the
-Hamiltonian vector field of `H_q` in `B` and `s_n → ∞` such that the loops `t ↦ u(φ_q(±s_n, t))`,
-with the sign of the end, converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer solution off finitely many points breaks off an orbit at each end.* Let
+{lean}`ω` be a nondegenerate two-form on a manifold {lean}`M`, let {lean}`K` be equal to
+$`H_q(t) dt` beyond {lean}`T₀` on an end {lean}`q` of $`S = \mathbb{C} \setminus \{0, 1\}`, for a
+$`1`-periodic $`C^1` Hamiltonian $`H_q`, let {lean}`Z` be a finite set, and let {lean}`u` be $`C^1`
+on $`S \setminus Z`, with image in a compact set {lean}`B`, solving the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S \setminus Z` for structures $`J(z, u)`. Let $`e : M \to F` be a
+$`C^1` map into a finite-dimensional normed space, injective on {lean}`B` and with injective
+differential at the points of {lean}`B`. Suppose that beyond {lean}`T₀` on the end {lean}`q` the
+structures are end structures $`J_q(t, x)`, which are uniformly tame with respect to {lean}`e` on
+{lean}`B`: $`c \|d e\, v\|^2 \le \omega(v, J_q(t, x) v)` with $`c > 0`. If the energy of {lean}`u`
+over $`S \setminus Z` is finite, then there are a $`1`-periodic orbit $`y` of the Hamiltonian vector
+field of $`H_q` in {lean}`B` and $`s_n \to \infty` such that the loops
+$`t \mapsto u(\varphi_q(\pm s_n, t))`, with the sign of the end, converge to $`y`, pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset
     (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ} (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -328,13 +346,14 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finse
     (fun z hz ↦ hfloer z (hUS hz)) (ne_top_of_le_ne_top hE (lintegral_mono_set hUS)) haU
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- **The end orbit of a limit on `S`, read in the positive end chart.** Let maps `uₙ` converge
-pointwise to `v` on `S` off a finite set `Z`, and let the loops of `v` in the end chart `φ_q`
-converge to a one-periodic orbit `y` of `H_q`, pointwise in `M` and uniformly after applying a
-continuous `e`. Then `x(t) = y(±t)` is a one-periodic orbit of the end Hamiltonian `H'_q` of the
-positive end chart `φ'_q`, the loops `t ↦ v(φ'_q(s, t))` converge to `x` as `s → ∞`, pointwise in
-`M` and uniformly after applying `e`, and far out along the end the `uₙ` converge to `v` at the
-points `φ'_q(s, 0)`, after applying `e`. -/
+/-- *The end orbit of a limit on $`S`, read in the positive end chart.* Let maps $`u_n` converge
+pointwise to {lean}`v` on $`S` off a finite set {lean}`Z`, and let the loops of {lean}`v` in the end
+chart $`\varphi_q` converge to a one-periodic orbit {lean}`y` of $`H_q`, pointwise in {lean}`M` and
+uniformly after applying a continuous {lean}`e`. Then $`x(t) = y(\pm t)` is a one-periodic orbit of
+the end Hamiltonian $`H'_q` of the positive end chart $`\varphi'_q`, the loops
+$`t \mapsto v(\varphi'_q(s, t))` converge to $`x` as $`s \to \infty`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`, and far out along the end the $`u_n` converge to {lean}`v` at
+the points $`\varphi'_q(s, 0)`, after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart
     (he : Continuous e) (q : Puncture) {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M}
     {Z : Finset (ℝ × ℝ)}
@@ -355,14 +374,15 @@ theorem exists_mem_periodicSolutions_and_tendsto_positiveEndChart_of_endChart
     fun t ↦ by simpa only [positiveEndChart_mk] using hyp (q.endSign * t)⟩
   exact (eventually_tendsto_positiveEndChart hpt q).mono fun s hs ↦ (he.tendsto _).comp (hs 0)
 
-/-- **A finite-energy Floer pair of pants breaks off an orbit at each end.** A `C¹` Floer pair of
-pants `v` on `S \ Z`, for `S = ℂ ∖ {0, 1}` and a finite set `Z`, in a closed manifold `M`, for the
-pair-of-pants perturbation of Hamiltonians `H` and structures `J(z, x)` which are uniformly tame
-with respect to `e` over compact subsets of `S`, with integrable energy density over `S \ Z`, breaks
-off a `1`-periodic orbit of `H r` at an end `r` where `H r` is `1`-periodic and `C¹` and the
-structures are cylindrical beyond `T₀`: this is
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset` for the pair-of-pants
-perturbation. -/
+/-- *A finite-energy Floer pair of pants breaks off an orbit at each end.* A $`C^1` Floer pair of
+pants {lean}`v` on $`S \setminus Z`, for $`S = \mathbb{C} \setminus \{0, 1\}` and a finite set
+{lean}`Z`, in a closed manifold {lean}`M`, for the pair-of-pants perturbation of Hamiltonians
+{lean}`H` and structures $`J(z, x)` which are uniformly tame with respect to {lean}`e` over compact
+subsets of $`S`, with integrable energy density over $`S \setminus Z`, breaks off a $`1`-periodic
+orbit of {lean}`H r` at an end {lean}`r` where {lean}`H r` is $`1`-periodic and $`C^1` and the
+structures are cylindrical beyond {lean}`T₀`: this is
+{name}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_finset` for the
+pair-of-pants perturbation. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation
     [CompactSpace M] (hω : ω.IsNondegenerate) (r : Puncture) (hH : Periodic (H r) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))

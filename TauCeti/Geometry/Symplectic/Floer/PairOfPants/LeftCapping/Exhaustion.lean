@@ -9,66 +9,75 @@ public import TauCeti.Analysis.Sobolev.Conformal.Exhaustion
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.W1p
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}_0` of the capped surface
+# Maps with $`L^p` orthonormal jets lie in $`W^{1,p}_0` of the capped surface
 
-The Floer operator along the input-exchange family capped at `0` is realized on the Sobolev space
-`W^{1,p}_0(ℂ ∖ {1}, V)` of the metric `ρ |dw|²` on the capped surface `ℂ ∖ {1}`
-(`TauCeti.Floer.cappedDomain`), for its cylindrical weight
-`ρ = TauCeti.Floer.cappedCylindricalWeight`, the closure of the orthonormal jets of the compactly
-supported test sections (`TauCeti.ConformalSobolev.W1p`). The gluing theorems at the input end of
-the capped surface describe the solutions `w_R + ξ` near a pre-glued map `w_R` through elements `ξ`
-of this space. To apply them to an actual solution `w`, the difference `w - w_R`, which is not
-compactly supported in `ℂ ∖ {1}`, must be shown to be such an element. This file proves that every
-map that is `C²` on `ℂ ∖ {1}` with an `Lᵖ` orthonormal jet is one, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion` does for the pair of pants.
+The Floer operator along the input-exchange family capped at $`0` is realized on the Sobolev space
+$`W^{1,p}_0(\mathbb{C} \setminus \{1\}, V)` of the metric $`\rho\,|dw|^2` on the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), for its cylindrical weight
+{forward_lean}`ρ = TauCeti.Floer.cappedCylindricalWeight`, the closure of the orthonormal jets of
+the compactly supported test sections ({name}`TauCeti.ConformalSobolev.W1p`). The gluing theorems at
+the input end of the capped surface describe the solutions $`w_R + \xi` near a pre-glued map $`w_R`
+through elements $`\xi` of this space. To apply them to an actual solution $`w`, the difference
+$`w - w_R`, which is not compactly supported in $`\mathbb{C} \setminus \{1\}`, must be shown to be
+such an element. This file proves that every map that is $`C^2` on $`\mathbb{C} \setminus \{1\}`
+with an $`L^p` orthonormal jet is one, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion` does for the pair of
+pants.
 
-* **The truncation cutoffs.** The capped surface has two ends, the input end at `1` and the output
-  end at `∞`; the capped puncture `0` is an interior point. The cutoff
-  `χ_T = TauCeti.Floer.cappedTruncationCutoff T` is the product of the truncation factors
-  `1 - β(±s_q - T)` of the pair of pants at the ends `q = 1` and `q = ∞`
-  (`TauCeti.Floer.truncationCutoffFactor`, `TauCeti.Floer.cappedTruncationCutoff_eq_mul`), and
-  `0` at the puncture `1` (`TauCeti.Floer.cappedTruncationCutoff_eq_zero_of_eq_one`). Within
-  distance `2` of the origin the factor of the end at `∞` is `1` for `T ≥ 0`, so `χ_T` is smooth
-  across `0`; near the puncture `1` the coordinate of the end at `1` tends to `∞`, so `χ_T`
-  vanishes there. So for `T ≥ 0` the cutoff is smooth on the plane
-  (`TauCeti.Floer.contDiff_cappedTruncationCutoff`), compactly supported
-  (`TauCeti.Floer.hasCompactSupport_cappedTruncationCutoff`) inside the capped surface
-  (`TauCeti.Floer.tsupport_cappedTruncationCutoff_subset`), and `1` near every point below the
-  height `T` on both ends (`TauCeti.Floer.cappedTruncationCutoff_eventuallyEq_one`).
-* **Bounded gradient in the metric.** Near a point beyond the height `T > 0` of the end at `1` or
-  at `∞`, the coordinate of the end at `0` is at most `0`, so `χ_T` agrees with the truncation
-  cutoff of the pair of pants `TauCeti.Floer.truncationCutoff T`, and the point lies off the disc
-  `|w| < 1/2`, on which alone the two cylindrical weights differ
-  (`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`). Elsewhere `χ_T` is `1` nearby.
-  So the gradient bound of the truncation cutoffs of the pair of pants
-  (`TauCeti.Floer.exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_truncationCutoff_le`)
-  carries over: `ρ^(-1/2) ‖dχ_T‖ ≤ B` on `ℂ ∖ {1}` for every `T > 0` (`TauCeti.Floer.`
-  `exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le`).
-* **Membership.** The cutoffs `χ_{n+1}` therefore exhaust `ℂ ∖ {1}` with bounded gradient in the
-  metric, and for `1 ≤ p < ∞` every map `ξ` that is `C²` on `ℂ ∖ {1}`, with orthonormal jet in
-  `Lᵖ(ℂ ∖ {1}, ρ ds dt)`, has the class of that jet in `W^{1,p}_0(ℂ ∖ {1}, V)`
-  (`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`, from
-  `TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
+* *The truncation cutoffs.* The capped surface has two ends, the input end at $`1` and the output
+  end at $`\infty`; the capped puncture $`0` is an interior point. The cutoff $`\chi_T`, given by
+  {forward_lean}`TauCeti.Floer.cappedTruncationCutoff T`, is the product of the truncation factors
+  $`1 - \beta(\pm s_q - T)` of the pair of pants at the ends $`q = 1` and $`q = \infty`
+  ({name}`TauCeti.Floer.truncationCutoffFactor`,
+  {forward}`TauCeti.Floer.cappedTruncationCutoff_eq_mul`), and $`0` at the puncture $`1`
+  ({forward}`TauCeti.Floer.cappedTruncationCutoff_eq_zero_of_eq_one`). Within distance $`2` of the
+  origin the factor of the end at $`\infty` is $`1` for $`T \ge 0`, so $`\chi_T` is smooth across
+  $`0`; near the puncture $`1` the coordinate of the end at $`1` tends to $`\infty`, so $`\chi_T`
+  vanishes there. So for $`T \ge 0` the cutoff is smooth on the plane
+  ({forward}`TauCeti.Floer.contDiff_cappedTruncationCutoff`), compactly supported
+  ({forward}`TauCeti.Floer.hasCompactSupport_cappedTruncationCutoff`) inside the capped surface
+  ({forward}`TauCeti.Floer.tsupport_cappedTruncationCutoff_subset`), and $`1` near every point below
+  the height $`T` on both ends ({forward}`TauCeti.Floer.cappedTruncationCutoff_eventuallyEq_one`).
+* *Bounded gradient in the metric.* Near a point beyond the height $`T > 0` of the end at $`1` or at
+  $`\infty`, the coordinate of the end at $`0` is at most $`0`, so $`\chi_T` agrees with the
+  truncation cutoff of the pair of pants {forward_lean}`TauCeti.Floer.truncationCutoff T`, and the
+  point lies off the disc $`|w| < 1/2`, on which alone the two cylindrical weights differ
+  ({name}`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`). Elsewhere $`\chi_T` is $`1`
+  nearby. So the gradient bound of the truncation cutoffs of the pair of pants
+  ({name}`TauCeti.Floer.exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_truncationCutoff_le`)
+  carries over: $`\rho^{-1/2} \|d\chi_T\| \le B` on $`\mathbb{C} \setminus \{1\}` for every $`T > 0`
+  (namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le)}`exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le`).
+* *Membership.* The cutoffs $`\chi_{n+1}` therefore exhaust $`\mathbb{C} \setminus \{1\}` with
+  bounded gradient in the metric, and for $`1 \le p < \infty` every map $`\xi` that is $`C^2` on
+  $`\mathbb{C} \setminus \{1\}`, with orthonormal jet in
+  $`L^p(\mathbb{C} \setminus \{1\}, \rho\, ds\, dt)`, has the class of that jet in
+  $`W^{1,p}_0(\mathbb{C} \setminus \{1\}, V)`
+  ({forward}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`, from
+  {name}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
 
 ## Main definitions
 
-* `TauCeti.Floer.cappedTruncationCutoff`: the cutoff truncating the capped surface at a height on
-  both of its ends.
+* {forward}`TauCeti.Floer.cappedTruncationCutoff`: the cutoff truncating the capped surface at a
+  height on both of its ends.
 
 ## Main results
 
-* `TauCeti.Floer.`
-  `exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le`:
-  the truncation cutoffs of the capped surface have gradients bounded uniformly in its
-  cylindrical metric.
-* `TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`: a `C²` map on the capped surface with
-  an `Lᵖ` orthonormal jet lies in `W^{1,p}_0`.
+* namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le)}`exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le`:
+  the truncation cutoffs of the capped surface have gradients bounded uniformly in its cylindrical
+  metric.
+* {forward}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`: a $`C^2` map on the capped
+  surface with an $`L^p` orthonormal jet lies in $`W^{1,p}_0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 3.1, on Sobolev spaces on punctured Riemann surfaces
   with cylindrical ends, and Chapter 10, on the surjectivity of gluing.
 -/
@@ -81,11 +90,12 @@ open scoped ENNReal NNReal Real
 
 namespace TauCeti.Floer
 
-/-- The cutoff truncating the capped surface `ℂ ∖ {1}` at height `T` on its two ends: the product
-`(1 - β(s_1 - T)) (1 - β(-s_∞ - T))` of the truncation factors of the pair of pants at the input
-end at `1` and at the output end at `∞`, and `0` at the puncture `1`. Unlike the truncation cutoff
-of the pair of pants (`TauCeti.Floer.truncationCutoff`), it has no factor at the capped puncture
-`0`, an interior point of the capped surface. -/
+/-- The cutoff truncating the capped surface $`\mathbb{C} \setminus \{1\}` at height {lean}`T` on
+its two ends: the product $`(1 - \beta(s_1 - T)) (1 - \beta(-s_{\infty} - T))` of the truncation
+factors of the pair of pants at the input end at $`1` and at the output end at $`\infty`, and $`0`
+at the puncture $`1`. Unlike the truncation cutoff of the pair of pants
+({name}`TauCeti.Floer.truncationCutoff`), it has no factor at the capped puncture $`0`, an interior
+point of the capped surface. -/
 noncomputable def cappedTruncationCutoff (T : ℝ) (z : ℝ × ℝ) : ℝ :=
   if Complex.equivRealProdCLM.symm z = 1 then 0
   else truncationCutoffFactor one T z * truncationCutoffFactor inf T z
@@ -95,20 +105,20 @@ theorem cappedTruncationCutoff_eq_mul {T : ℝ} {z : ℝ × ℝ} (hz : z ∈ cap
     cappedTruncationCutoff T z = truncationCutoffFactor one T z * truncationCutoffFactor inf T z :=
   ite_eq_right (mem_cappedDomain.1 hz)
 
-/-- The cutoff vanishes at the puncture `1`. -/
+/-- The cutoff vanishes at the puncture $`1`. -/
 theorem cappedTruncationCutoff_eq_zero_of_eq_one {T : ℝ} {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z = 1) : cappedTruncationCutoff T z = 0 := by
   simp [cappedTruncationCutoff, hz]
 
-/-- Within distance `2` of the origin, the truncation factor of the output end at a height
-`T ≥ 0` is `1`: there the longitudinal coordinate `-s` of that end is at most `0`. -/
+/-- Within distance $`2` of the origin, the truncation factor of the output end at a height
+$`T \ge 0` is $`1`: there the longitudinal coordinate $`-s` of that end is at most $`0`. -/
 private theorem truncationCutoffFactor_inf_eq_one_of_norm_le {T : ℝ} (hT : 0 ≤ T) {z : ℝ × ℝ}
     (hz : ‖Complex.equivRealProdCLM.symm z‖ ≤ 2) : truncationCutoffFactor inf T z = 1 := by
   refine truncationCutoffFactor_eq_one_of_le (le_trans ?_ hT)
   rw [fst_positiveEndCoord, endSign_inf, neg_one_mul]
   exact neg_re_endCoord_inf_le le_rfl (by simpa using hz)
 
-/-- Near the origin, the truncation factor of the output end at a height `T ≥ 0` is `1`. -/
+/-- Near the origin, the truncation factor of the output end at a height $`T \ge 0` is $`1`. -/
 private theorem truncationCutoffFactor_inf_eventuallyEq_one_of_eq_zero {T : ℝ} (hT : 0 ≤ T)
     {z : ℝ × ℝ} (hz : Complex.equivRealProdCLM.symm z = 0) :
     truncationCutoffFactor inf T =ᶠ[𝓝 z] fun _ ↦ 1 := by
@@ -117,8 +127,8 @@ private theorem truncationCutoffFactor_inf_eventuallyEq_one_of_eq_zero {T : ℝ}
     (gt_mem_nhds h2)] with z' hz'
   exact truncationCutoffFactor_inf_eq_one_of_norm_le hT hz'.le
 
-/-- The truncation factor of the output end at a height `T ≥ 0` is smooth on the plane, across the
-center `0` of that end. -/
+/-- The truncation factor of the output end at a height $`T \ge 0` is smooth on the plane, across
+the center $`0` of that end. -/
 private theorem contDiffAt_truncationCutoffFactor_inf {T : ℝ} (hT : 0 ≤ T) (z : ℝ × ℝ) {n : ℕ∞} :
     ContDiffAt ℝ n (truncationCutoffFactor inf T) z := by
   by_cases hz : Complex.equivRealProdCLM.symm z = 0
@@ -126,8 +136,8 @@ private theorem contDiffAt_truncationCutoffFactor_inf {T : ℝ} (hT : 0 ≤ T) (
       (truncationCutoffFactor_inf_eventuallyEq_one_of_eq_zero hT hz)
   · exact contDiffAt_truncationCutoffFactor (by rwa [endCenter_inf])
 
-/-- Near a point below the height `T` of the output end, its truncation factor is `1`, also at the
-center `0` of that end, where its coordinate takes the value `0`. -/
+/-- Near a point below the height {lean}`T` of the output end, its truncation factor is $`1`, also
+at the center $`0` of that end, where its coordinate takes the value $`0`. -/
 private theorem truncationCutoffFactor_inf_eventuallyEq_one {T : ℝ} {z : ℝ × ℝ}
     (h : (positiveEndCoord inf z).1 < T) : truncationCutoffFactor inf T =ᶠ[𝓝 z] fun _ ↦ 1 := by
   by_cases hz : Complex.equivRealProdCLM.symm z = 0
@@ -135,8 +145,8 @@ private theorem truncationCutoffFactor_inf_eventuallyEq_one {T : ℝ} {z : ℝ �
     exact truncationCutoffFactor_inf_eventuallyEq_one_of_eq_zero (h0 ▸ h).le hz
   · exact truncationCutoffFactor_eventuallyEq_one (by rwa [endCenter_inf]) h
 
-/-- Near the puncture `1`, the cutoff is `0`: there the coordinate of the input end exceeds
-`T + 1`. -/
+/-- Near the puncture $`1`, the cutoff is $`0`: there the coordinate of the input end exceeds
+$`T + 1`. -/
 private theorem cappedTruncationCutoff_eventuallyEq_zero (T : ℝ) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z = 1) : cappedTruncationCutoff T =ᶠ[𝓝 z] 0 := by
   have hc : ∀ᶠ w in 𝓝 (Complex.equivRealProdCLM.symm z), w = 1 ∨ T + 1 ≤ (one.endCoord w).re := by
@@ -154,7 +164,7 @@ private theorem cappedTruncationCutoff_eventuallyEq_zero (T : ℝ) {z : ℝ × �
       exact hz'.resolve_left h1), zero_mul]
     rfl
 
-/-- The cutoff at a height `T ≥ 0` is smooth on the plane. -/
+/-- The cutoff at a height $`T \ge 0` is smooth on the plane. -/
 theorem contDiff_cappedTruncationCutoff {T : ℝ} (hT : 0 ≤ T) {n : ℕ∞} :
     ContDiff ℝ n (cappedTruncationCutoff T) := by
   refine contDiff_iff_contDiffAt.2 fun z ↦ ?_
@@ -165,8 +175,8 @@ theorem contDiff_cappedTruncationCutoff {T : ℝ} (hT : 0 ≤ T) {n : ℕ∞} :
     filter_upwards [isOpen_cappedDomain.mem_nhds (mem_cappedDomain.2 hz)] with z' hz'
     exact cappedTruncationCutoff_eq_mul hz'
 
-/-- The cutoff at height `T` has compact support: it vanishes beyond the height `T + 1` of the
-output end, off the disc `|w| ≤ 2 exp (2π (T + 1))`. -/
+/-- The cutoff at height {lean}`T` has compact support: it vanishes beyond the height $`T + 1` of
+the output end, off the disc $`|w| \le 2 \exp (2\pi (T + 1))`. -/
 theorem hasCompactSupport_cappedTruncationCutoff (T : ℝ) :
     HasCompactSupport (cappedTruncationCutoff T) := by
   refine HasCompactSupport.intro (Complex.equivRealProdCLM.symm.toHomeomorph.isCompact_preimage.2
@@ -182,13 +192,13 @@ theorem hasCompactSupport_cappedTruncationCutoff (T : ℝ) :
   · rw [truncationCutoffFactor_eq_zero_of_le ((lt_fst_positiveEndCoord_inf_iff h0).2 hlt).le,
       mul_zero]
 
-/-- The support of the cutoff stays in the capped surface, away from the puncture `1`. -/
+/-- The support of the cutoff stays in the capped surface, away from the puncture $`1`. -/
 theorem tsupport_cappedTruncationCutoff_subset (T : ℝ) :
     tsupport (cappedTruncationCutoff T) ⊆ cappedDomain := fun _ hz ↦
   mem_cappedDomain.2 fun h1 ↦
     (notMem_tsupport_iff_eventuallyEq.2 (cappedTruncationCutoff_eventuallyEq_zero T h1)) hz
 
-/-- The cutoff takes values in `[0, 1]`. -/
+/-- The cutoff takes values in $`[0, 1]`. -/
 theorem cappedTruncationCutoff_mem_Icc (T : ℝ) (z : ℝ × ℝ) :
     cappedTruncationCutoff T z ∈ Icc 0 1 := by
   have h (q : Puncture) : truncationCutoffFactor q T z ∈ Icc (0 : ℝ) 1 := by
@@ -201,7 +211,7 @@ theorem cappedTruncationCutoff_mem_Icc (T : ℝ) (z : ℝ × ℝ) :
   · exact ⟨mul_nonneg (h one).1 (h inf).1,
       (mul_le_mul (h one).2 (h inf).2 (h inf).1 zero_le_one).trans_eq (one_mul 1)⟩
 
-/-- Below the height `T` on both ends, the cutoff is `1` near the point. -/
+/-- Below the height {lean}`T` on both ends, the cutoff is $`1` near the point. -/
 theorem cappedTruncationCutoff_eventuallyEq_one {T : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ cappedDomain) (h1 : (positiveEndCoord one z).1 < T)
     (hinf : (positiveEndCoord inf z).1 < T) :
@@ -211,12 +221,12 @@ theorem cappedTruncationCutoff_eventuallyEq_one {T : ℝ} {z : ℝ × ℝ}
     truncationCutoffFactor_inf_eventuallyEq_one hinf] with z' hz' h1' hinf'
   rw [cappedTruncationCutoff_eq_mul hz', h1', hinf', mul_one]
 
-/-- **The truncation cutoffs of the capped surface have bounded gradient in its cylindrical
-metric.** There is a constant `B` such that for every height `T > 0` the derivative of the cutoff
-`χ_T`, measured in the cylindrical metric `ρ |dw|²` of the capped surface, is at most `B` at every
-point of the capped surface: `ρ^(-1/2) ‖dχ_T‖ ≤ B`. Near a point beyond the height `T` of the end
-at `1` or at `∞` the cutoff is the truncation cutoff of the pair of pants, and the point lies off
-the disc `|w| < 1/2`, where the two cylindrical weights agree. -/
+/-- *The truncation cutoffs of the capped surface have bounded gradient in its cylindrical metric.*
+There is a constant $`B` such that for every height $`T > 0` the derivative of the cutoff $`\chi_T`,
+measured in the cylindrical metric $`\rho\,|dw|^2` of the capped surface, is at most $`B` at every
+point of the capped surface: $`\rho^{-1/2} \|d\chi_T\| \le B`. Near a point beyond the height $`T`
+of the end at $`1` or at $`\infty` the cutoff is the truncation cutoff of the pair of pants, and the
+point lies off the disc $`|w| < 1/2`, where the two cylindrical weights agree. -/
 theorem exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTruncationCutoff_le :
     ∃ B : ℝ, ∀ T : ℝ, 0 < T → ∀ z ∈ cappedDomain,
       (√(cappedCylindricalWeight z))⁻¹ * ‖fderiv ℝ (cappedTruncationCutoff T) z‖ ≤ B := by
@@ -253,11 +263,13 @@ theorem exists_forall_inv_sqrt_cappedCylindricalWeight_mul_norm_fderiv_cappedTru
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}_0` of the capped surface.** For
-`1 ≤ p < ∞`, if a map `ξ` is `C²` on the capped surface `ℂ ∖ {1}` and its orthonormal jet
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` for the cylindrical weight `ρ` of the capped surface lies in
-`Lᵖ(ℂ ∖ {1}, ρ ds dt)`, then the class of that jet lies in `W^{1,p}_0(ℂ ∖ {1}, V)`, although `ξ`
-need not be compactly supported in `ℂ ∖ {1}`. -/
+/-- *Maps with $`L^p` orthonormal jets lie in $`W^{1,p}_0` of the capped surface.* For
+$`1 \le p < \infty`, if a map {lean}`ξ` is $`C^2` on the capped surface
+$`\mathbb{C} \setminus \{1\}` and its orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` for the cylindrical weight $`\rho`
+of the capped surface lies in $`L^p(\mathbb{C} \setminus \{1\}, \rho\, ds\, dt)`, then the class of
+that jet lies in $`W^{1,p}_0(\mathbb{C} \setminus \{1\}, V)`, although {lean}`ξ` need not be
+compactly supported in $`\mathbb{C} \setminus \{1\}`. -/
 theorem toLp_orthonormalJet_mem_W1p_cappedDomain (hpt : p ≠ ∞) {ξ : ℝ × ℝ → V}
     (hξ : ContDiffOn ℝ 2 ξ cappedDomain)
     (hj : MemLp (orthonormalJet cappedCylindricalWeight ξ) p

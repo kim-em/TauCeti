@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Bubble
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long-neck end of the pair-of-pants continuation family in a closed weakly exact manifold
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, and the
-homotopy that proves it counts the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their
-ends: the perturbations `K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks
-at the positions `L_q` from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
+homotopy that proves it counts the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with
+continuation necks on their ends: the perturbations $`K_L` =
+{name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` applied to $`G`, $`H` and $`L`, with necks
+at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones $`H_q`, and the
+structures $`J_L` = {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`
+applied to $`h_0`, $`J_1`, $`J_2`, $`hJ_1`, $`hJ_2` and $`L`.
 
-In a closed manifold, as every `L_q → ∞`, smooth solutions of bounded topological energy have a
-subsequence converging in `C¹` off finite sets of bubbling points: on a window `Ω` of a truncation
-of the pair of pants to a Floer solution of the pair-of-pants data of `G`, and, read through the
-translations `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (L_k q - c)` which move
-the neck of `q` to a fixed position `c`, on a window `Ω'_q` of each neck to a Floer solution of the
-data with every neck at `c`; every bubbling point carries a bubble, a plane holomorphic for the
-frozen structure there, whose area lies between a positive quantum and the mass lost there (in the
-namespace `TauCeti.SmoothTwoForm.Compatible`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`). When the
-two-form is weakly exact (`TauCeti.IsWeaklyExact`), as the symplectic form of a closed
-symplectically aspherical manifold is, such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so there are
-no bubbling points. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.Compatible`.
+In a closed manifold, as every $`L_q \to \infty`, smooth solutions of bounded topological energy
+have a subsequence converging in $`C^1` off finite sets of bubbling points: on a window $`\Omega` of
+a truncation of the pair of pants to a Floer solution of the pair-of-pants data of $`G`, and, read
+through the translations $`\chi_{q,k}` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` of
+$`q` by $`L_k(q) - c` which move the neck of $`q` to a fixed position $`c`, on a window $`\Omega'_q`
+of each neck to a Floer solution of the data with every neck at $`c`; every bubbling point carries a
+bubble, a plane holomorphic for the frozen structure there, whose area lies between a positive
+quantum and the mass lost there (in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`,
+{name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`).
+When the two-form is weakly exact ({name}`TauCeti.IsWeaklyExact`), as the symplectic form of a
+closed symplectically aspherical manifold is, such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so there
+are no bubbling points. This file draws the consequence, in the namespace
+{name}`TauCeti.SmoothTwoForm.Compatible`.
 
-* **Compactness without bubbling at the long-neck end**
-  (`exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_longNeck_of_isWeaklyExact`).
-  Along one subsequence the solutions converge in `C¹` on the whole window `Ω` to a Floer solution
-  `v` of the pair-of-pants data of `G` and `J₁`, and the translated solutions converge in `C¹` on
-  the whole window `Ω'_q` of each neck to a Floer solution `v'_q` of the data with every neck at
-  `c`; the limits have integrable energy densities, and their energies together are at most
-  `A + ∑ q, (B_q + Δ_q)`.
+* *Compactness without bubbling at the long-neck end*
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_longNeck_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_longNeck_of_isWeaklyExact`).
+  Along one subsequence the solutions converge in $`C^1` on the whole window $`\Omega` to a Floer
+  solution $`v` of the pair-of-pants data of $`G` and $`J_1`, and the translated solutions converge
+  in $`C^1` on the whole window $`\Omega'_q` of each neck to a Floer solution $`v'_q` of the data
+  with every neck at $`c`; the limits have integrable energy densities, and their energies together
+  are at most $`A + \sum_q (B_q + \Delta_q)`.
 
 The Floer cylinders of the inner Hamiltonians that break off between the truncation and the
 translated windows are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
 -/
 
@@ -113,25 +118,27 @@ variable
 include h₀ J₁ J₂ hJ₁ hJ₂ hJ₁p hJ₂p hJ₁s hJ₂s hG hH hGs hHs hGB hHB hΔ T c hD₀ hD₀T hD hDq he he_inj
   hκ hJcT hLsT hLtT hJc hLs hLt
 
-/-- **Compactness without bubbling at the long-neck end of the pair-of-pants continuation family in
-a closed weakly exact manifold.** Let `σ` be weakly exact, under the hypotheses of the compactness
-theorem with bubbles at this end,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`: a compact window
-`D₀` of the truncation `S_T` of the pair of pants and, for a position `c` of the necks, compact
-windows `D_q` of points whose signed longitudinal coordinate on the end `q` is at least `2`. Let
-`uₖ` be smooth solutions of the continuation family for neck positions `Lₖ` with `T ≤ Lₖ q`,
-`c ≤ Lₖ q` and `T < Lₖ q - c + 2` on every end, whose end loops converge pointwise to loops
-`xₖ q`, with integrable area densities and topological energy at most `A`, and let `Ω ⊆ D₀` and
-`Ω'_q ⊆ D_q` be open. Then no bubbling occurs: there are a subsequence `φ` and maps `v`, `v'_q`
-such that, along `φ`,
+/-- *Compactness without bubbling at the long-neck end of the pair-of-pants continuation family in a
+closed weakly exact manifold.* Let {lean}`σ` be weakly exact, under the hypotheses of the
+compactness theorem with bubbles at this end,
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_pantsContinuation_longNeck`: a compact
+window {lean}`D₀` of the truncation $`S_T` of the pair of pants and, for a position {lean}`c` of the
+necks, compact windows $`D_q` of points whose signed longitudinal coordinate on the end $`q` is at
+least $`2`. Let $`u_k` be smooth solutions of the continuation family for neck positions $`L_k` with
+$`T \le L_k q`, $`c \le L_k q` and $`T < L_k q - c + 2` on every end, whose end loops converge
+pointwise to loops $`x_k q`, with integrable area densities and topological energy at most
+{lean}`A`, and let $`\Omega \subseteq D_0` and $`\Omega'_q \subseteq D_q` be open. Then no bubbling
+occurs: there are a subsequence $`\varphi` and maps $`v`, $`v'_q` such that, along $`\varphi`,
 
-* `v` is `C¹` on `Ω`, the solutions converge to `v` on `Ω` locally uniformly after applying `e`,
-  pointwise, and in `C¹` in every chart of `M`, and `v` solves the Floer equation of the
-  pair-of-pants data of `G` and `J₁` on `Ω`, with integrable energy density;
-* for each end `q`, the same holds on `Ω'_q` for the translated maps `u_{φ n} ∘ χ_{q, φ n}`, the
-  limit `v'_q` and the data with every neck at `c`;
-* the energies of `v` over `Ω` and of the `v'_q` over the `Ω'_q` are together at most
-  `A + ∑ q, (B_q + Δ_q)`. -/
+* $`v` is $`C^1` on {lean}`Ω`, the solutions converge to $`v` on {lean}`Ω` locally uniformly after
+  applying {lean}`e`, pointwise, and in $`C^1` in every chart of {lean}`M`, and $`v` solves the
+  Floer equation of the pair-of-pants data of {lean}`G` and {lean}`J₁` on {lean}`Ω`, with integrable
+  energy density;
+* for each end $`q`, the same holds on $`\Omega'_q` for the translated maps
+  $`u_{\varphi n} \circ \chi_{q, \varphi n}`, the limit $`v'_q` and the data with every neck at
+  {lean}`c`;
+* the energies of $`v` over {lean}`Ω` and of the $`v'_q` over the $`\Omega'_q` are together at most
+  $`A + \sum_q (B_q + \Delta_q)`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_pantsContinuation_longNeck_of_isWeaklyExact
     (hσW : IsWeaklyExact σ.val) {Ω : Set (ℝ × ℝ)} {Ω' : Puncture → Set (ℝ × ℝ)}
     {L : ℕ → Puncture → ℝ} {u : ℕ → ℝ × ℝ → M} {x : ℕ → Puncture → ℝ → M} {A : ℝ}

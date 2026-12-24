@@ -14,63 +14,74 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.Limit
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of the input-exchange family converge to a broken configuration
 
 Graded commutativity of the pair-of-pants product runs through the input-exchange family of Floer
-data on `S = ℂ ∖ {0, 1}`: the perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`c ∈ [0, 1]`, which are `H_q(t) dt` far out on the input ends `q = 0, 1` and `H_∞(t) dt` far out
-on the output end recentred at `c`. Let `uₖ` be smooth solutions of the family in a closed manifold
-`M`, for parameters `cₖ` in a compact window `C ⊆ [0, 1]` and structures `J_{cₖ}` which are
+data on $`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`c \in [0, 1]`, which are
+$`H_q(t) dt` far out on the input ends $`q = 0, 1` and $`H_{\infty}(t) dt` far out on the output end
+recentred at $`c`. Let $`u_k` be smooth solutions of the family in a closed manifold $`M`, for
+parameters $`c_k` in a compact window $`C \subseteq [0, 1]` and structures $`J_{c_k}` which are
 cylindrical on the ends with end structures independent of the parameter, of bounded topological
-energy, whose loops along each end `q` all converge to the same one-periodic orbit `x_q` of `H_q`.
-This file assembles the multi-level breaking limit of such solutions (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_strictMono_levels_and_tendsto_endChart_exchange`). Along one subsequence:
+energy, whose loops along each end $`q` all converge to the same one-periodic orbit $`x_q` of
+$`H_q`. This file assembles the multi-level breaking limit of such solutions (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_endChart_exchange)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_endChart_exchange`).
+Along one subsequence:
 
-* the parameters converge to some `c₀ ∈ C`, and the solutions converge, off a finite set `Z` of
-  bubbling points of `S`, to a `C¹` solution `v` of the Floer equation of `K_{c₀}` and `J_{c₀}`
-  (`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`);
+* the parameters converge to some $`c_0 \in C`, and the solutions converge, off a finite set $`Z` of
+  bubbling points of $`S`, to a $`C^1` solution $`v` of the Floer equation of $`K_{c_0}` and
+  $`J_{c_0}`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`);
 * along each end the solutions break into a chain of Floer cylinders of the end data, from an orbit
-  `γ 0` to the common end orbit of the solutions, sphere bubbles being allowed at the bubbling
-  points of the levels (`exists_pos_forall_exists_strictMono_forall_levels_exchange`);
-* each chain starts at the end orbit of `v`: the loops of `v` along the end converge to `γ 0`.
+  $`\gamma 0` to the common end orbit of the solutions, sphere bubbles being allowed at the bubbling
+  points of the levels
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_exchange)}`exists_pos_forall_exists_strictMono_forall_levels_exchange`);
+* each chain starts at the end orbit of $`v`: the loops of $`v` along the end converge to
+  $`\gamma 0`.
 
-The input ends are read in their end charts `φ_q`, and the output end in the chart
-`ζ ↦ φ_∞(-ζ) + (c, 0)` recentred at the parameter, in which `s → ∞` along the end; there the end
-data are the reversed Hamiltonian `-H_∞(-t)` and the structures `J_∞(-t)`, and the orbit `x_∞` is
-read as `t ↦ x_∞(-t)`.
+The input ends are read in their end charts $`\varphi_q`, and the output end in the chart
+$`\zeta \mapsto \varphi_{\infty}(-\zeta) + (c, 0)` recentred at the parameter, in which
+$`s \to \infty` along the end; there the end data are the reversed Hamiltonian $`-H_{\infty}(-t)`
+and the structures $`J_{\infty}(-t)`, and the orbit $`x_{\infty}` is read as
+$`t \mapsto x_{\infty}(-t)`.
 
 The chain theorem says that its first orbit is the end orbit of every limit of the solutions along
-the end. On an input end, `v` is such a limit, since the solutions converge to `v` pointwise on
-`S \ Z` and the end leaves the finite set `Z`. On the output end the chart moves with the parameter:
-the points `φ_∞(-s, 0) + (cₖ, 0)` converge to `φ_∞(-s, 0) + (c₀, 0)`, so the locally uniform
-convergence on `S \ Z` and the continuity of `v` give the limit there
-(`TauCeti.Floer.eventually_tendsto_endChart_inf_add`). The end orbits of `v` come
-from the whole-end convergence of the limit
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation`,
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation`).
+the end. On an input end, $`v` is such a limit, since the solutions converge to $`v` pointwise on
+$`S \setminus Z` and the end leaves the finite set $`Z`. On the output end the chart moves with the
+parameter: the points $`\varphi_{\infty}(-s, 0) + (c_k, 0)` converge to
+$`\varphi_{\infty}(-s, 0) + (c_0, 0)`, so the locally uniform convergence on $`S \setminus Z` and
+the continuity of $`v` give the limit there
+({name}`TauCeti.Floer.eventually_tendsto_endChart_inf_add`). The end orbits of $`v` come from the
+whole-end convergence of the limit
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_exchangePerturbation`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_inf_add_atTop_exchangePerturbation`).
 
-Nondegeneracy is assumed for the orbits of every `H_q`, which the whole-end convergence of the limit
-uses, and for those of `-H_∞(-t)`, which the chain along the output end uses. The end structures
-are not assumed separately: their regularity, tameness and periodicity follow from those of the
-family along one circle of each end. The bubble trees at the bubbling points and the energy carried
-by the necks between the limit and its levels are not treated here.
+Nondegeneracy is assumed for the orbits of every $`H_q`, which the whole-end convergence of the
+limit uses, and for those of $`-H_{\infty}(-t)`, which the chain along the output end uses. The end
+structures are not assumed separately: their regularity, tameness and periodicity follow from those
+of the family along one circle of each end. The bubble trees at the bubbling points and the energy
+carried by the necks between the limit and its levels are not treated here.
 
 The statement and the proof plan follow those of the pair-of-pants broken limit for positive end
-charts, `exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit`, adapted to the output
-end recentred at the parameter.
+charts,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.BrokenLimit`, adapted
+to the output end recentred at the parameter.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product and the compactness
   of the moduli spaces of pairs of pants up to breaking at the ends.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -91,12 +102,12 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- The end structures `J_q(t)` of a family `J_c` of structures over a window `C` of parameters of
-the input-exchange family, equal beyond `T₀` to `J_q(t)` in the end chart of each input end and in
-the chart of the output end recentred at `c`, are those of `J_{c₁}`, for any `c₁ ∈ C`, along one
-circle of each end. So they are `C³` in the charts of `M`, both over the line and read over the
-strip, when the family is `C³` jointly in `(c, z)` near `C × S`, they are tamed by `ω` when the
-family is on `S`, and they have period one. -/
+/-- The end structures $`J_q(t)` of a family $`J_c` of structures over a window {lean}`C` of
+parameters of the input-exchange family, equal beyond {lean}`T₀` to $`J_q(t)` in the end chart of
+each input end and in the chart of the output end recentred at $`c`, are those of $`J_{c_1}`, for
+any $`c_1 \in C`, along one circle of each end. So they are $`C^3` in the charts of {lean}`M`, both
+over the line and read over the strip, when the family is $`C^3` jointly in $`(c, z)` near
+$`C \times S`, they are tamed by {lean}`ω` when the family is on $`S`, and they have period one. -/
 private theorem contDiffOn_and_tames_and_periodic_exchange (hω : ω.IsNondegenerate)
     {J : ℝ → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {W : Set (ℝ × (ℝ × ℝ))} {C : Set ℝ} (hCW : C ×ˢ thricePuncturedSphereReal ⊆ W)
@@ -136,14 +147,15 @@ private theorem contDiffOn_and_tames_and_periodic_exchange (hω : ω.IsNondegene
       exact hJe c₁ hc₁ q hq s t x hs
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The energy of a member of the input-exchange family with converging end loops.** Let `u` be
-a `C¹` solution on `S` of the Floer equation of `K_c = TauCeti.Floer.exchangePerturbation H c`,
-`0 ≤ c ≤ 1`, for structures tamed by `ω`, with `|H_q| ≤ B_q`, whose loops converge pointwise along
-each input end `q` to a loop `x_q` and along the output end recentred at `c` to a loop `x_∞`, whose
-symplectic area density is integrable over `S` and whose topological energy
-`∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt` is at most `A`. Then its loops converge along the end
-lifts, in the form of the whole-domain limit theorem of the family, and its Floer energy is at
-most `A + B₀ + B₁ + B_∞`, which is nonnegative. -/
+/-- *The energy of a member of the input-exchange family with converging end loops.* Let {lean}`u`
+be a $`C^1` solution on $`S` of the Floer equation of $`K_c` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`0 \le c \le 1`, for
+structures tamed by {lean}`ω`, with $`|H_q| \le B_q`, whose loops converge pointwise along each
+input end $`q` to a loop $`x_q` and along the output end recentred at {lean}`c` to a loop
+$`x_{\infty}`, whose symplectic area density is integrable over $`S` and whose topological energy
+$`\int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt` is at most {lean}`A`. Then its loops
+converge along the end lifts, in the form of the whole-domain limit theorem of the family, and its
+Floer energy is at most $`A + B_0 + B_1 + B_{\infty}`, which is nonnegative. -/
 private theorem tendsto_cylindricalEndLift_and_lintegral_le_exchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -193,11 +205,12 @@ private theorem tendsto_cylindricalEndLift_and_lintegral_le_exchange
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- **The output orbit run backwards.** Let `x_q` be one-periodic orbits of `H_q`, and let the
-loops of `u` converge pointwise along each input end `q` to `x_q` and along the output end
-recentred at `c` to `x_∞`. Replacing `x_∞` by `t ↦ x_∞(-t)`, an orbit of `-H_∞(-t)`, gives the
-orbits and the convergence at `t = 0` of the ends, read through `e`, in the positive end charts of
-the chain theorem `exists_pos_forall_exists_strictMono_forall_levels_exchange`. -/
+/-- *The output orbit run backwards.* Let $`x_q` be one-periodic orbits of $`H_q`, and let the loops
+of {lean}`u` converge pointwise along each input end $`q` to $`x_q` and along the output end
+recentred at {lean}`c` to $`x_{\infty}`. Replacing $`x_{\infty}` by $`t \mapsto x_{\infty}(-t)`, an
+orbit of $`-H_{\infty}(-t)`, gives the orbits and the convergence at $`t = 0` of the ends, read
+through {lean}`e`, in the positive end charts of the chain theorem
+{name}`exists_pos_forall_exists_strictMono_forall_levels_exchange`. -/
 private theorem mem_periodicSolutions_and_tendsto_update_exchange (he : Continuous e)
     {x : Puncture → ℝ → M}
     (hxq : ∀ q, x q ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H q t)) 1)
@@ -220,16 +233,17 @@ private theorem mem_periodicSolutions_and_tendsto_update_exchange (he : Continuo
   · simpa only [update_self, Prod.neg_mk, neg_zero, Function.comp_def] using
       (he.tendsto _).comp (hxinf 0)
 
-/-- **The chain along an input end starts at the end orbit of the limit on `S`.** Let `v` be a
-`C¹` solution of the Floer equation of `K_{c₀}`, `0 ≤ c₀ ≤ 1`, on `S \ Z` for a finite set `Z`,
-of integrable energy density, for structures `J` uniformly tame with respect to `e` over compact
-parts of `S` and equal beyond `T₀` to `C³` end structures `J_q(t)` in the end chart `φ_q` of an
-input end `q`, with `H_q` `C⁴`, of period one and with nondegenerate one-periodic orbits, and let
-solutions `uₙ` converge to `v` pointwise on `S \ Z`. Let `γ₀` be equal to every one-periodic orbit
-`x` of `H_q` that is the end orbit of a limit `g` of the `uₙ` at the points `φ_q(s, 0)` far out
-along the end, measured through `e`, as the first orbit of the chain of levels along `q` is. Then
-the loops `t ↦ v(φ_q(s, t))` converge to `γ₀`, pointwise in `M` and uniformly after applying
-`e`. -/
+/-- *The chain along an input end starts at the end orbit of the limit on $`S`.* Let {lean}`v` be a
+$`C^1` solution of the Floer equation of $`K_{c_0}`, $`0 \le c_0 \le 1`, on $`S \setminus Z` for a
+finite set {lean}`Z`, of integrable energy density, for structures {lean}`J` uniformly tame with
+respect to {lean}`e` over compact parts of $`S` and equal beyond {lean}`T₀` to $`C^3` end structures
+$`J_q(t)` in the end chart $`\varphi_q` of an input end {lean}`q`, with $`H_q` $`C^4`, of period one
+and with nondegenerate one-periodic orbits, and let solutions $`u_n` converge to {lean}`v` pointwise
+on $`S \setminus Z`. Let {lean}`γ₀` be equal to every one-periodic orbit $`x` of $`H_q` that is the
+end orbit of a limit $`g` of the $`u_n` at the points $`\varphi_q(s, 0)` far out along the end,
+measured through {lean}`e`, as the first orbit of the chain of levels along {lean}`q` is. Then the
+loops $`t \mapsto v(\varphi_q(s, t))` converge to {lean}`γ₀`, pointwise in {lean}`M` and uniformly
+after applying {lean}`e`. -/
 private theorem tendstoUniformly_and_tendsto_endChart_of_forall_eq (hω : ω.IsNondegenerate)
     {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1) {q : Puncture} (hq : q ≠ inf) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))
@@ -279,18 +293,20 @@ private theorem tendstoUniformly_and_tendsto_endChart_of_forall_eq (hω : ω.IsN
   subst hγ₀
   exact ⟨hyu, hyp⟩
 
-/-- **The chain along the recentred output end starts at the end orbit of the limit on `S`.** Let
-`v` be a `C¹` solution of the Floer equation of `K_{c₀}`, `0 ≤ c₀ ≤ 1`, on `S \ Z` for a finite
-set `Z`, of integrable energy density, for structures `J` uniformly tame with respect to `e` over
-compact parts of `S` and equal beyond `T₀` to `C³` end structures `J_∞(t)` in the chart
-`(s, t) ↦ φ_∞(-s, t) + (c₀, 0)` of the output end recentred at `c₀`, with `H_∞` `C⁴`, of period one
-and with nondegenerate one-periodic orbits. Let solutions `uₙ` converge to `v` on `S \ Z`, locally
-uniformly after applying `e`, and let parameters `cₙ` converge to `c₀`. Let `γ₀` be equal to every
-one-periodic orbit `x` of `-H_∞(-t)` that is the end orbit of a limit `g` of the `uₙ` at the
-points `φ_∞(-s, 0) + (cₙ, 0)` far out along the end recentred at `cₙ`, measured through `e`, as
-the first orbit of the chain of levels along the output end is. Then the loops
-`t ↦ v(φ_∞(-s, -t) + (c₀, 0))` converge to `γ₀`, pointwise in `M` and uniformly after applying
-`e`. -/
+/-- *The chain along the recentred output end starts at the end orbit of the limit on $`S`.* Let
+{lean}`v` be a $`C^1` solution of the Floer equation of $`K_{c_0}`, $`0 \le c_0 \le 1`, on
+$`S \setminus Z` for a finite set {lean}`Z`, of integrable energy density, for structures {lean}`J`
+uniformly tame with respect to {lean}`e` over compact parts of $`S` and equal beyond {lean}`T₀` to
+$`C^3` end structures $`J_{\infty}(t)` in the chart
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_0, 0)` of the output end recentred at {lean}`c₀`, with
+$`H_{\infty}` $`C^4`, of period one and with nondegenerate one-periodic orbits. Let solutions $`u_n`
+converge to {lean}`v` on $`S \setminus Z`, locally uniformly after applying {lean}`e`, and let
+parameters $`c_n` converge to {lean}`c₀`. Let {lean}`γ₀` be equal to every one-periodic orbit $`x`
+of $`-H_{\infty}(-t)` that is the end orbit of a limit $`g` of the $`u_n` at the points
+$`\varphi_{\infty}(-s, 0) + (c_n, 0)` far out along the end recentred at $`c_n`, measured through
+{lean}`e`, as the first orbit of the chain of levels along the output end is. Then the loops
+$`t \mapsto v(\varphi_{\infty}(-s, -t) + (c_0, 0))` converge to {lean}`γ₀`, pointwise in {lean}`M`
+and uniformly after applying {lean}`e`. -/
 private theorem tendstoUniformly_and_tendsto_endChart_inf_of_forall_eq (hω : ω.IsNondegenerate)
     {c₀ : ℝ} (hc₀ : 0 ≤ c₀) (hc₁ : c₀ ≤ 1) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H inf)))
@@ -354,44 +370,49 @@ private theorem tendstoUniformly_and_tendsto_endChart_inf_of_forall_eq (hω : ω
   refine ⟨?_, fun t ↦ by simpa only [Prod.neg_mk] using hyp (-t)⟩
   simpa only [Prod.neg_mk, Function.comp_def] using hyu.comp fun t : ℝ ↦ -t
 
-/-- **Solutions of the input-exchange family converge to a broken configuration.** Let `ω` be a
-nondegenerate two-form on a closed smooth manifold `M`, let the Hamiltonians `H_q` be `C⁴`, of
-period one and bounded by `B_q`, with every one-periodic orbit of every `H_q` and of the reversed
-Hamiltonian `-H_∞(-t)` nondegenerate, and let
-`K_c = TauCeti.Floer.exchangePerturbation H c` be the input-exchange family. Let `J_c(z, x)` be
-structures on the tangent spaces of `M` for parameters `c` in a compact window `C ⊆ [0, 1]`, `C³`
-in the charts of `M` jointly in `(c, z)` on an open `W ⊇ C × S`, tamed by `ω` on `S`, uniformly with
-respect to `e` over compact parts of `S`, and equal beyond `T₀` to structures `J_q(t)` independent
-of `c`, in the end chart `φ_q` of each input end and in the chart `(s, t) ↦ φ_∞(-s, t) + (c, 0)` of
-the output end recentred at `c`. Let `e : M → F` be an injective `C¹` map with injective
-differential into a finite-dimensional normed space. Then there are a threshold `δ > 0` and
-constants `δ'_q > 0`, `ℓ_q > 0` and `κ_q > 0` for the ends with the following property.
+/-- *Solutions of the input-exchange family converge to a broken configuration.* Let {lean}`ω` be a
+nondegenerate two-form on a closed smooth manifold {lean}`M`, let the Hamiltonians $`H_q` be $`C^4`,
+of period one and bounded by $`B_q`, with every one-periodic orbit of every $`H_q` and of the
+reversed Hamiltonian $`-H_{\infty}(-t)` nondegenerate, and let $`K_c` given by
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c` be the input-exchange family.
+Let $`J_c(z, x)` be structures on the tangent spaces of {lean}`M` for parameters $`c` in a compact
+window $`C \subseteq [0, 1]`, $`C^3` in the charts of {lean}`M` jointly in $`(c, z)` on an open
+$`W \supseteq C \times S`, tamed by {lean}`ω` on $`S`, uniformly with respect to {lean}`e` over
+compact parts of $`S`, and equal beyond {lean}`T₀` to structures $`J_q(t)` independent of $`c`, in
+the end chart $`\varphi_q` of each input end and in the chart
+$`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c, 0)` of the output end recentred at $`c`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space. Then there are a threshold $`\delta > 0` and constants $`\delta'_q > 0`,
+$`\mathcal{l}_q > 0` and $`\kappa_q > 0` for the ends with the following property.
 
-Let `uₖ` be smooth solutions on `S` of the Floer equation of `K_{cₖ}` for `J_{cₖ}`, with `cₖ ∈ C`,
-whose loops converge pointwise along each input end `q` to a one-periodic orbit `x_q` of `H_q`, and
-along the output end recentred at `cₖ` to a one-periodic orbit `x_∞` of `H_∞`, whose symplectic
-area densities are integrable over `S`, and whose topological energy
-`∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt` is at most `A`. Then along a subsequence `φ`:
+Let $`u_k` be smooth solutions on $`S` of the Floer equation of $`K_{c_k}` for $`J_{c_k}`, with
+$`c_k \in C`, whose loops converge pointwise along each input end $`q` to a one-periodic orbit
+$`x_q` of $`H_q`, and along the output end recentred at $`c_k` to a one-periodic orbit $`x_{\infty}`
+of $`H_{\infty}`, whose symplectic area densities are integrable over $`S`, and whose topological
+energy $`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt` is at most $`A`. Then along a
+subsequence $`\varphi`:
 
-* the parameters converge to some `c₀ ∈ C`, and the solutions converge, locally uniformly after
-  applying `e` and pointwise in `M`, to a `C¹` solution `v` of the Floer equation of `K_{c₀}` and
-  `J_{c₀}` on `S \ Z`, of integrable energy density, for a finite set `Z ⊆ S` with
-  `#Z * δ ≤ A + B₀ + B₁ + B_∞`, every disc about a point of `Z` eventually carrying energy at least
-  `δ`;
-* along every input end `q` there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping along
-  the end and drifting apart, at which the energy of `u_(φ n) ∘ φ_q` for the datum `H_q(t) dt`
-  concentrates, with the window conditions of
-  `exists_pos_forall_exists_strictMono_forall_levels_endChart_exchange` for the constants `δ'_q` and
-  `ℓ_q`, and levels `w i`, Floer cylinders of `H_q(t) dt` and `J_q(t)` of energy at most
-  `A + B₀ + B₁ + B_∞` off finite sets `Zq i` with `#(Zq i) * κ_q ≤ A + B₀ + B₁ + B_∞`, to which the
-  ends translated by the heights converge, running between orbits `γ 0, …, γ m = x_q` of `H_q`; the
-  chain starts at the end orbit of the limit: the loops `t ↦ v(φ_q(s, t))` converge to `γ 0` as
-  `s → ∞`, pointwise in `M` and uniformly after applying `e`;
-* along the output end, read in the chart `ζ ↦ φ_∞(-ζ) + (c, 0)` recentred at the parameter, the
-  same holds for the datum `-H_∞(-t) dt` and the structures `J_∞(-t)`, with the window conditions
-  of `exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_exchange`, between orbits
-  `γ 0, …, γ m` of `-H_∞(-t)` with `γ m = x_∞(-t)`, and the loops `t ↦ v(φ_∞(-s, -t) + (c₀, 0))` of
-  the limit converge to `γ 0`. -/
+* the parameters converge to some $`c_0 \in C`, and the solutions converge, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`, to a $`C^1` solution $`v` of the Floer equation of
+  $`K_{c_0}` and $`J_{c_0}` on $`S \setminus Z`, of integrable energy density, for a finite set
+  $`Z \subseteq S` with $`\#Z \cdot \delta \le A + B_0 + B_1 + B_{\infty}`, every disc about a point
+  of $`Z` eventually carrying energy at least $`\delta`;
+* along every input end $`q` there are heights $`\sigma i n`, $`i < m`, above {lean}`max T₀ 2 + 1`,
+  escaping along the end and drifting apart, at which the energy of $`u_{\varphi n} \circ \varphi_q`
+  for the datum $`H_q(t) dt` concentrates, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_forall_levels_endChart_exchange` for the constants
+  $`\delta'_q` and $`\mathcal{l}_q`, and levels $`w(i)`, Floer cylinders of $`H_q(t) dt` and
+  $`J_q(t)` of energy at most $`A + B_0 + B_1 + B_{\infty}` off finite sets $`Zq(i)` with
+  $`\#(Zq(i)) \cdot \kappa_q \le A + B_0 + B_1 + B_{\infty}`, to which the ends translated by the
+  heights converge, running between orbits $`\gamma 0, \ldots, \gamma m = x_q` of $`H_q`; the chain
+  starts at the end orbit of the limit: the loops $`t \mapsto v(\varphi_q(s, t))` converge to
+  $`\gamma 0` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`;
+* along the output end, read in the chart $`\zeta \mapsto \varphi_{\infty}(-\zeta) + (c, 0)`
+  recentred at the parameter, the same holds for the datum $`-H_{\infty}(-t) dt` and the structures
+  $`J_{\infty}(-t)`, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_forall_levels_endChart_inf_exchange`, between orbits
+  $`\gamma 0, \ldots, \gamma m` of $`-H_{\infty}(-t)` with $`\gamma m = x_{\infty}(-t)`, and the
+  loops $`t \mapsto v(\varphi_{\infty}(-s, -t) + (c_0, 0))` of the limit converge to $`\gamma 0`. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_endChart_exchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))

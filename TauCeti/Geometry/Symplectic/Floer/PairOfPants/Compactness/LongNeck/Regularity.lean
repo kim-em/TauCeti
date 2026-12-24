@@ -8,62 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limits at the long-neck end of the capped comparison family are Floer solutions
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, giving a sphere with
-three poles `0`, `1` and `∞`, with the data `K_R = TauCeti.Floer.cappedComparisonPerturbation H R`
-and the structures `J_R = TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex h₀ J hJ R`.
-As `R → ∞` the necks of length `R - 1` along the three ends stretch, and the sphere breaks into the
-pair of pants and three PSS planes. In a closed manifold `M`, solutions of bounded symplectic area
-for parameters `Rₖ ≥ 2` have a subsequence converging off finitely many bubbling points on a
-compact window of the pair of pants, and, read through the translations
-`χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)` by the neck lengths, on a
-compact window of the cap of each PSS plane
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_longNeck`,
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`).
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, giving a
+sphere with three poles $`0`, $`1` and $`\infty`, with the data
+$`K_R = \operatorname{cappedComparisonPerturbation}(H, R)` and the structures $`J_R` =
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedComparisonAlmostComplex` applied to $`h_0`, $`J`,
+$`hJ` and $`R`. As $`R \to \infty` the necks of length $`R - 1` along the three ends stretch, and
+the sphere breaks into the pair of pants and three PSS planes. In a closed manifold $`M`, solutions
+of bounded symplectic area for parameters $`R_k \ge 2` have a subsequence converging off finitely
+many bubbling points on a compact window of the pair of pants, and, read through the translations
+$`\chi_{q,k}` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to $`q` and
+$`R_k - 1` by the neck lengths, on a compact window of the cap of each PSS plane
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_longNeck`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck.Closed`).
 
 This file proves that for smooth solutions these limits are Floer solutions of the limit data and
-that the convergence holds in `C¹`: the derivatives of the coordinate expressions in every chart of
-`M` converge locally uniformly off the bubbling points.
+that the convergence holds in $`C^1`: the derivatives of the coordinate expressions in every chart
+of $`M` converge locally uniformly off the bubbling points.
 
-* **The pair of pants.** On the truncation `S_T`, once `T ≤ Rₖ + 1`, the solutions solve the Floer
-  equation of the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation H`, for the
-  capped structure of neck length `T`, which is the pair-of-pants structure there (in the namespace
-  `TauCeti.SmoothTwoForm`,
-  `isComplexLinearMap_perturbedMFDeriv_pairOfPantsPerturbation_of_mem_truncation`). These data do
-  not depend on `Rₖ`, so the limit `v` is a `C¹` Floer pair of pants for them off the bubbling
-  points: this is
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_truncation`
-* **The caps of the PSS planes.** Beyond the neck at `q`, the translated solutions `uₖ ∘ χ_{q,k}`
-  solve the Floer equation of the datum `TauCeti.Floer.cappedPerturbation 1 0 H` with no neck and
-  the capped structure with no neck (in the namespace `TauCeti.SmoothTwoForm`,
-  `isComplexLinearMap_perturbedMFDeriv_comp_realChart_endShift`), again independent of `Rₖ`, so the
-  limit is a `C¹` solution of these data off the bubbling points:
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_subseq_off_finset_cappedComparison`.
-* **The long-neck end.** Along a single subsequence, both hold on the pair of pants and on the caps
-  of all three PSS planes:
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck`.
+* *The pair of pants.* On the truncation $`S_T`, once $`T \le R_k + 1`, the solutions solve the
+  Floer equation of the pair-of-pants perturbation
+  {forward_lean}`TauCeti.Floer.pairOfPantsPerturbation H`, for the capped structure of neck length
+  $`T`, which is the pair-of-pants structure there (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_pairOfPantsPerturbation_of_mem_truncation)}`isComplexLinearMap_perturbedMFDeriv_pairOfPantsPerturbation_of_mem_truncation`).
+  These data do not depend on $`R_k`, so the limit $`v` is a $`C^1` Floer pair of pants for them off
+  the bubbling points: this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_truncation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_truncation`
+* *The caps of the PSS planes.* Beyond the neck at $`q`, the translated solutions
+  $`u_k \circ \chi_{q,k}` solve the Floer equation of the datum
+  {forward_lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck and the capped structure with
+  no neck (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_endShift)}`isComplexLinearMap_perturbedMFDeriv_comp_realChart_endShift`),
+  again independent of $`R_k`, so the limit is a $`C^1` solution of these data off the bubbling
+  points:
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_subseq_off_finset_cappedComparison)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_subseq_off_finset_cappedComparison`.
+* *The long-neck end.* Along a single subsequence, both hold on the pair of pants and on the caps of
+  all three PSS planes:
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck`.
 
-These three are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`. In each case the
-compactness theorem supplies uniform bounds on the energy densities on compact sets off the
-bubbling points, and the elliptic `C¹` convergence theorem for fixed data applies (in the namespace
-`TauCeti.SmoothTwoForm`,
-`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`), with the
-Hamiltonian vector fields and the structures `C²` in every chart of `M` (in the same namespace,
-`Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex`).
+These three are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`. In each case the
+compactness theorem supplies uniform bounds on the energy densities on compact sets off the bubbling
+points, and the elliptic $`C^1` convergence theorem for fixed data applies (in the namespace
+{name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn)}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`),
+with the Hamiltonian vector fields and the structures $`C^2` in every chart of $`M` (in the same
+namespace,
+{name (full := TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex)}`Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex`).
 
 The cylindrical ends of the PSS planes below their caps, the bubbles at the bubbling points, the
-Floer cylinders that break off along the three necks and the pole `∞` are not treated here.
+Floer cylinders that break off along the three necks and the pole $`\infty` are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points), Section 12.1 (the PSS isomorphism) and Appendix B (elliptic
   regularity).
 -/
@@ -86,29 +93,32 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J₀ : SmoothAlmostComplexStructure I M} {J : Puncture → ℝ → SmoothAlmostComplexStructure I M}
   {e : M → F}
 
-/-- **Solutions of the comparison family in a closed manifold converge in `C¹` on the pair of
-pants, uniformly along the long necks.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_truncation`,
-on a compact window `D` of the truncation `S_T` of the pair of pants, there is a threshold
-`δ > 0` with the following property. Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of
-the three-pole sphere into `M` solving the Floer equation of the comparison family at parameters
-`Rₖ ≥ 2` with `T ≤ Rₖ + 1`, with integrable symplectic area density and
-area `∫ uₖ^* ω ≤ A`, and let `Ω ⊆ D` be open. Then there are a subsequence `φ`, a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` and a map `v` such that, along `φ`,
+/-- *Solutions of the comparison family in a closed manifold converge in $`C^1` on the pair of
+pants, uniformly along the long necks.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_truncation`,
+on a compact window {lean}`D` of the truncation $`S_T` of the pair of pants, there is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family at parameters $`R_k \ge 2` with $`T \le R_k + 1`, with
+integrable symplectic area density and area $`\int u_k^* \omega \le A`, and let
+$`\Omega \subseteq D` be open. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` and a map $`v`
+such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the pair-of-pants
-  perturbation;
-* the energy densities are uniformly bounded on every compact subset of `Ω \ Z`;
-* `v` is `C¹` on `Ω \ Z`, and the solutions converge to `v` on `Ω \ Z`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `Ω \ Z` at which `v` lies in the source of the chart at `α`;
-* `v` solves on `Ω \ Z` the Floer equation of the pair-of-pants perturbation
-  `TauCeti.Floer.pairOfPantsPerturbation H` for the capped structure with neck length `T`, which
-  is the pair-of-pants structure on `S_T`.
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the
+  pair-of-pants perturbation;
+* the energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`;
+* $`v` is $`C^1` on $`\Omega \setminus Z`, and the solutions converge to $`v` on
+  $`\Omega \setminus Z`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`\Omega \setminus Z` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves on $`\Omega \setminus Z` the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation H` for the capped structure with neck length
+  {lean}`T`, which is the pair-of-pants structure on $`S_T`.
 
-The parameters `Rₖ` need not be bounded. -/
+The parameters $`R_k` need not be bounded. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_truncation
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
@@ -201,31 +211,36 @@ theorem
   exact ⟨φ, hφ, Z, hZ, hcard, hconc, hbd, v, hvC1, hconv, hpt,
     fun α ↦ hdconv α (mem_univ α), hvfl⟩
 
-/-- **The translated solutions in a closed manifold converge in `C¹` on the caps of the PSS
-planes, uniformly along the long necks.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_cappedComparison`, for
-an end `q` and a compact window `D` of the plane, there is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M`
-solving the Floer equation of the comparison family at parameters `Rₖ ≥ 2`, with integrable
-symplectic area density and area `∫ uₖ^* ω ≤ A`, and read them beyond the necks
-through the translations `χₖ = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)`. Let
-`Ω ⊆ D` be open, made of points that are the center `c_q` of the end `q`, its pole for an input
-end, or have signed longitudinal coordinate at least `2` on it. Then there are a subsequence `φ`, a
-finite set `Z ⊆ Ω` with `#Z * δ ≤ A + 2 (B₀ + B₁ + B_∞)` and a map `v` such that, along `φ`,
+/-- *The translated solutions in a closed manifold converge in $`C^1` on the caps of the PSS planes,
+uniformly along the long necks.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_endShift_subseq_off_finset_cappedComparison`,
+for an end {lean}`q` and a compact window {lean}`D` of the plane, there is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family at parameters $`R_k \ge 2`, with integrable symplectic area
+density and area $`\int u_k^* \omega \le A`, and read them beyond the necks through the translations
+{forward_lean}`χₖ = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)`. Let
+$`\Omega \subseteq D` be open, made of points that are the center $`c_q` of the end {lean}`q`, its
+pole for an input end, or have signed longitudinal coordinate at least $`2` on it. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + 2 (B_0 + B_1 + B_{\infty})` and a map $`v` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy of `u_{φ n} ∘ χ_{φ n}` at least `δ`
-  for the datum with no neck;
-* these energy densities are uniformly bounded on every compact subset of `Ω \ Z`;
-* `v` is `C¹` on `Ω \ Z`, and the maps `u_{φ n} ∘ χ_{φ n}` converge to `v` on `Ω \ Z`, locally
-  uniformly after applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n} ∘ χ_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally
-  uniformly on the open set of points of `Ω \ Z` at which `v` lies in the source of the chart at
-  `α`;
-* `v` solves on `Ω \ Z` the Floer equation of the datum `TauCeti.Floer.cappedPerturbation 1 0 H`
-  with no neck, for the capped structure with no neck.
+* every disc about a point of $`Z` eventually carries energy of
+  $`u_{\varphi n} \circ \chi_{\varphi n}` at least $`\delta` for the datum with no neck;
+* these energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`;
+* $`v` is $`C^1` on $`\Omega \setminus Z`, and the maps $`u_{\varphi n} \circ \chi_{\varphi n}`
+  converge to $`v` on $`\Omega \setminus Z`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n} \circ \chi_{\varphi n}`
+  converge to the derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on
+  the open set of points of $`\Omega \setminus Z` at which $`v` lies in the source of the chart at
+  $`\alpha`;
+* $`v` solves on $`\Omega \setminus Z` the Floer equation of the datum
+  {lean}`TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, for the capped structure with no
+  neck.
 
-The parameters `Rₖ` need not be bounded. -/
+The parameters $`R_k` need not be bounded. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_endShift_subseq_off_finset_cappedComparison
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))
@@ -320,36 +335,39 @@ theorem
   exact ⟨φ, hφ, Z, hZ, hcard, hconc, hbd, v, hvC1, hconv, hpt,
     fun α ↦ hdconv α (mem_univ α), hvfl⟩
 
-/-- **The limits at the long-neck end of the capped comparison family in a closed manifold are
-Floer solutions.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_longNeck`,
-with a compact window `D₀` of the truncation `S_T` of the pair of pants and compact windows `D_q`
-of the plane for the three PSS planes, there is a threshold `δ > 0` with the following property.
-Let `uₖ` be smooth maps of the plane chart `ℝ × ℝ ≅ ℂ` of the three-pole sphere into `M` solving
-the Floer equation of the comparison family at parameters `Rₖ ≥ 2` with `T ≤ Rₖ + 1`, with
-integrable symplectic area density and area `∫ uₖ^* ω ≤ A`. Let `Ω ⊆ D₀`
-be open, and for each end `q` let `Ω'_q ⊆ D_q` be open, made of points that are the center `c_q`
-of the end `q`, its pole for an input end, or have signed longitudinal coordinate at least `2` on
-it. Then along a single subsequence `φ`:
+/-- *The limits at the long-neck end of the capped comparison family in a closed manifold are Floer
+solutions.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedComparison_longNeck`,
+with a compact window {lean}`D₀` of the truncation $`S_T` of the pair of pants and compact windows
+$`D_q` of the plane for the three PSS planes, there is a threshold $`\delta > 0` with the following
+property. Let $`u_k` be smooth maps of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` of the three-pole sphere into {lean}`M` solving the
+Floer equation of the comparison family at parameters $`R_k \ge 2` with $`T \le R_k + 1`, with
+integrable symplectic area density and area $`\int u_k^* \omega \le A`. Let $`\Omega \subseteq D_0`
+be open, and for each end $`q` let $`\Omega'_q \subseteq D_q` be open, made of points that are the
+center $`c_q` of the end $`q`, its pole for an input end, or have signed longitudinal coordinate at
+least $`2` on it. Then along a single subsequence $`\varphi`:
 
-* the maps `u_{φ n}` converge in `C¹` on `Ω` off a finite set `Z` to a map `v`, which solves there
-  the Floer equation of the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation H`
-  for the capped structure with neck length `T`, the pair-of-pants structure on `S_T`, and every
-  disc about a point of `Z` eventually carries energy at least `δ` for these data;
-* for each end `q`, the translated maps `u_{φ n} ∘ χ_{q, φ n}`, for the translations
-  `χ_{q,k} = TauCeti.ThricePuncturedSphere.Puncture.endShift q (Rₖ - 1)`, converge in `C¹` on
-  `Ω'_q` off a finite set `Z'_q` to a map `v'_q`, which solves there the Floer equation of the
-  datum `TauCeti.Floer.cappedPerturbation 1 0 H` with no neck, for the capped structure with no
-  neck, and every disc about a point of `Z'_q` eventually carries energy of the translated maps at
-  least `δ` for these data.
+* the maps $`u_{\varphi n}` converge in $`C^1` on $`\Omega` off a finite set $`Z` to a map $`v`,
+  which solves there the Floer equation of the pair-of-pants perturbation
+  {lean}`TauCeti.Floer.pairOfPantsPerturbation H` for the capped structure with neck length
+  {lean}`T`, the pair-of-pants structure on $`S_T`, and every disc about a point of $`Z` eventually
+  carries energy at least $`\delta` for these data;
+* for each end $`q`, the translated maps $`u_{\varphi n} \circ \chi_{q, \varphi n}`, for the
+  translations $`\chi_{q,k}` = {name}`TauCeti.ThricePuncturedSphere.Puncture.endShift` applied to
+  $`q` and $`R_k - 1`, converge in $`C^1` on $`\Omega'_q` off a finite set $`Z'_q` to a map $`v'_q`,
+  which solves there the Floer equation of the datum {lean}`TauCeti.Floer.cappedPerturbation 1 0 H`
+  with no neck, for the capped structure with no neck, and every disc about a point of $`Z'_q`
+  eventually carries energy of the translated maps at least $`\delta` for these data.
 
-Here `#Z * δ` and every `#Z'_q * δ` are at most `A + 2 (B₀ + B₁ + B_∞)`, the limits are `C¹` off
-the bubbling points, and convergence in `C¹` means: locally uniformly after applying `e`, pointwise
-in `M`, and with the derivatives of the coordinate expressions in the chart at every `α ∈ M`
-converging locally uniformly where the limit lies in the source of the chart. For `Rₖ → ∞` the
-capped sphere breaks into the pair of pants and the three PSS planes, and the limits are Floer
-solutions on each piece off finitely many bubbling points; on each plane this covers only the cap,
-not the cylindrical end below it. -/
+Here $`\#Z \cdot \delta` and every $`\#Z'_q \cdot \delta` are at most
+$`A + 2 (B_0 + B_1 + B_{\infty})`, the limits are $`C^1` off the bubbling points, and convergence in
+$`C^1` means: locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and with the
+derivatives of the coordinate expressions in the chart at every $`\alpha \in M` converging locally
+uniformly where the limit lies in the source of the chart. For $`R_k \to \infty` the capped sphere
+breaks into the pair of pants and the three PSS planes, and the limits are Floer solutions on each
+piece off finitely many bubbling points; on each plane this covers only the cap, not the cylindrical
+end below it. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_cappedComparison_longNeck
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hJ : ∀ q t, ω.Tames (J q t))

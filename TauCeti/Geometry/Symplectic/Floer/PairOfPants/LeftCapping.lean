@@ -11,114 +11,126 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Capping the input at `0` along the input-exchange family
+# Capping the input at $`0` along the input-exchange family
 
 The unit of the pair-of-pants product is the count of negative PSS planes, and it is a unit on
-either side: gluing a negative plane into the input at `1` or into the input at `0` of the pair of
-pants `ℂ ∖ {0, 1}` gives a cylinder, whose counts compare with continuation maps. The capping
-family at `1` is a datum on the standard cylinder in the end coordinates of the remaining input `0`
-(`TauCeti.Floer.cappedCylinderComponent`), because the output end at `∞` is centred at `0` too,
-so the two end coordinates differ by a translation. Capping the input at `0` instead leaves
-`ℂ ∖ {1}`, whose remaining input end is centred at `1` while the output end is still centred at
-`0`, and the two end coordinates differ by more than a translation.
+either side: gluing a negative plane into the input at $`1` or into the input at $`0` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` gives a cylinder, whose counts compare with continuation
+maps. The capping family at $`1` is a datum on the standard cylinder in the end coordinates of the
+remaining input $`0` ({name}`TauCeti.Floer.cappedCylinderComponent`), because the output end at
+$`\infty` is centred at $`0` too, so the two end coordinates differ by a translation. Capping the
+input at $`0` instead leaves $`\mathbb{C} \setminus \{1\}`, whose remaining input end is centred at
+$`1` while the output end is still centred at $`0`, and the two end coordinates differ by more than
+a translation.
 
-This file joins the capping family at `0` to a Floer cylinder by moving the output end. For
-`c ∈ ℝ`, the datum `TauCeti.Floer.cappedExchangePerturbation H L c` plumbs the negative plane with
-Hamiltonian `H_0` into the end at `0` of the input-exchange family
-`TauCeti.Floer.exchangePerturbation H c`, whose output end has the end lift `z ↦ c + φ_∞(z)`.
-Since the translated output datum vanishes near the inputs, this is the capping datum at `0` plus
-the output datum translated by `c`. For `0 ≤ c ≤ 1`:
+This file joins the capping family at $`0` to a Floer cylinder by moving the output end. For
+$`c \in \mathbb{R}`, the datum {forward_lean}`TauCeti.Floer.cappedExchangePerturbation H L c` plumbs
+the negative plane with Hamiltonian $`H_0` into the end at $`0` of the input-exchange family
+{forward_lean}`TauCeti.Floer.exchangePerturbation H c`, whose output end has the end lift
+$`z \mapsto c + \varphi_{\infty}(z)`. Since the translated output datum vanishes near the inputs,
+this is the capping datum at $`0` plus the output datum translated by $`c`. For $`0 \le c \le 1`:
 
-* near the capped puncture `0` it is the capping datum at `0`
-  (`TauCeti.Floer.cappedExchangePerturbation_of_lt_re_endCoord`), and it vanishes on the image of
-  the pole disc of the plane (`TauCeti.Floer.cappedExchangePerturbation_eq_zero`); elsewhere it is
-  the input-exchange datum (`TauCeti.Floer.cappedExchangePerturbation_of_re_endCoord_le`). For
-  `L > 2` and `R ≥ L - 1`, outside the truncation
-  `TauCeti.ThricePuncturedSphere.exchangeTruncation c R` the capped datum is the input-exchange
-  datum with `H_0` replaced by `0`
-  (`TauCeti.Floer.cappedExchangePerturbation_of_notMem_exchangeTruncation`). The
-  translated output datum and the capped part have disjoint supports: the datum is the capped part
-  near `c` (`TauCeti.Floer.cappedExchangePerturbation_of_norm_sub_le`) and the translated output
-  datum away from it (`TauCeti.Floer.cappedExchangePerturbation_of_le_norm_sub`);
-* on the end at `0` the first positive end coordinate is the longitudinal coordinate `s`
-  (`TauCeti.Floer.fst_positiveEndCoord_zero`), so the parts `s > 0` of the input end at `1` and of
-  the output end lie off the disc `‖w‖ < 1/2` (`TauCeti.Floer.half_le_norm_positiveEndChart`),
-  while the part `s > 1` of the end at `0` lies in the disc `‖w‖ < 1/4`
-  (`TauCeti.Floer.norm_lt_of_one_lt_fst_positiveEndCoord_zero`). So for `T ≥ 1`, `ℂ ∖ {1}` is
-  covered by the truncation `S_T`, the disc `‖w‖ ≤ 1/4` and the bands `s > T` of the input end
-  at `1` and of the output end
-  (`TauCeti.Floer.subset_preimage_truncation_union_union_image_positiveEndChart`); the part
-  `s > 0` of the input end at `1` lies in the disc `|w - 1| < 1/2`
-  (`TauCeti.Floer.norm_sub_one_lt_of_pos_fst_positiveEndCoord_one`), the part `s > 0` of the
-  output end recentred at `c` lies off the disc `|w - c| ≤ 2`
-  (`TauCeti.Floer.two_lt_norm_sub_of_pos_fst_positiveEndCoord_inf_sub`), hence off the point `1`
-  for `0 ≤ c ≤ 1` (`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_inf_add_ne_one`), and the
+* near the capped puncture $`0` it is the capping datum at $`0`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_of_lt_re_endCoord`), and it vanishes on the
+  image of the pole disc of the plane ({forward}`TauCeti.Floer.cappedExchangePerturbation_eq_zero`);
+  elsewhere it is the input-exchange datum
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_of_re_endCoord_le`). For $`L > 2` and
+  $`R \ge L - 1`, outside the truncation
+  {forward_lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R` the capped datum is the
+  input-exchange datum with $`H_0` replaced by $`0`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_of_notMem_exchangeTruncation`). The translated
+  output datum and the capped part have disjoint supports: the datum is the capped part near $`c`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_of_norm_sub_le`) and the translated output
+  datum away from it ({forward}`TauCeti.Floer.cappedExchangePerturbation_of_le_norm_sub`);
+* on the end at $`0` the first positive end coordinate is the longitudinal coordinate $`s`
+  ({forward}`TauCeti.Floer.fst_positiveEndCoord_zero`), so the parts $`s > 0` of the input end at
+  $`1` and of the output end lie off the disc $`\|w\| < 1/2`
+  ({forward}`TauCeti.Floer.half_le_norm_positiveEndChart`), while the part $`s > 1` of the end at
+  $`0` lies in the disc $`\|w\| < 1/4`
+  ({forward}`TauCeti.Floer.norm_lt_of_one_lt_fst_positiveEndCoord_zero`). So for $`T \ge 1`,
+  $`\mathbb{C} \setminus \{1\}` is covered by the truncation $`S_T`, the disc $`\|w\| \le 1/4` and
+  the bands $`s > T` of the input end at $`1` and of the output end
+  ({forward}`TauCeti.Floer.subset_preimage_truncation_union_union_image_positiveEndChart`); the part
+  $`s > 0` of the input end at $`1` lies in the disc $`|w - 1| < 1/2`
+  ({forward}`TauCeti.Floer.norm_sub_one_lt_of_pos_fst_positiveEndCoord_one`), the part $`s > 0` of
+  the output end recentred at $`c` lies off the disc $`|w - c| \le 2`
+  ({forward}`TauCeti.Floer.two_lt_norm_sub_of_pos_fst_positiveEndCoord_inf_sub`), hence off the
+  point $`1` for $`0 \le c \le 1`
+  ({forward}`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_inf_add_ne_one`), and the
   coordinate of that end is bounded above on every compact set
-  (`TauCeti.Floer.exists_forall_fst_positiveEndCoord_inf_sub_le`), so a compact subset of `ℂ ∖ {1}`
-  lies below some height of the input end and of the recentred output end
-  (`TauCeti.Floer.exists_forall_notMem_of_isCompact_capped`);
-* off the disc `‖w‖ < 3/2` its member `c` at `w + c` is the pair-of-pants datum at `w`
-  (`TauCeti.Floer.cappedExchangePerturbation_add`); in real coordinates, it is the pair-of-pants
-  datum on the part `s > 0` of the input end at `1`
-  (`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`) and, translated
-  by `c`, beyond the height `1` of the output end
-  (`TauCeti.Floer.cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`);
-* it is `H_1(t) dt` far out on the input end at `1`
-  (`TauCeti.Floer.cappedExchangePerturbation_cylindricalEndLift`) and `H_∞(t) dt` far out on the
-  output end recentred at `c`
-  (`TauCeti.Floer.cappedExchangePerturbation_add_cylindricalEndLift_inf`). In the end coordinates
-  of `S = ℂ ∖ {0, 1}`, with the Hamiltonian of the capped end set to `0`, it is cylindrical with
-  data independent of `c` on all three ends: beyond the height `L` of an input end it is
-  `H_1(t) dt` on the end at `1` and vanishes on the end at `0`
-  (`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`); beyond the height `2` of
-  the input end at `1` it is already `H_1(t) dt`
-  (`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm_one`), and beyond the height
-  `2` of the output end its translate by `c` is `H_∞(t) dt`
-  (`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm`);
-* it is jointly `C^n` in `c`, the point of the capped domain `ℂ ∖ {1}` and the target point
-  (`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation`), and so are its components in real
-  coordinates (`TauCeti.Floer.contMDiffAt_uncurry_cappedExchangePerturbation_apply`); for `C^n`
-  Hamiltonians on a normed space, each member is `C^n` jointly in the point of `ℂ ∖ {1}`, in real
-  coordinates, and the target point (`TauCeti.Floer.contDiffAt_uncurry_cappedExchangePerturbation`);
-* for a manifold target with a two-form `ω` and `|H_q| ≤ B_q`, its integrated curvature along any
-  map is at most `B_0 + (B_0 + B_1 + B_∞)`, uniformly in `c` and in the neck length
-  (`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`);
+  ({name}`TauCeti.Floer.exists_forall_fst_positiveEndCoord_inf_sub_le`), so a compact subset of
+  $`\mathbb{C} \setminus \{1\}` lies below some height of the input end and of the recentred output
+  end ({forward}`TauCeti.Floer.exists_forall_notMem_of_isCompact_capped`);
+* off the disc $`\|w\| < 3/2` its member $`c` at $`w + c` is the pair-of-pants datum at $`w`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_add`); in real coordinates, it is the
+  pair-of-pants datum on the part $`s > 0` of the input end at $`1`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`) and,
+  translated by $`c`, beyond the height $`1` of the output end
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`);
+* it is $`H_1(t) dt` far out on the input end at $`1`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_cylindricalEndLift`) and $`H_{\infty}(t) dt`
+  far out on the output end recentred at $`c`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_add_cylindricalEndLift_inf`). In the end
+  coordinates of $`S = \mathbb{C} \setminus \{0, 1\}`, with the Hamiltonian of the capped end set to
+  $`0`, it is cylindrical with data independent of $`c` on all three ends: beyond the height $`L` of
+  an input end it is $`H_1(t) dt` on the end at $`1` and vanishes on the end at $`0`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`); beyond the height
+  $`2` of the input end at $`1` it is already $`H_1(t) dt`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm_one`), and beyond the
+  height $`2` of the output end its translate by $`c` is $`H_{\infty}(t) dt`
+  ({forward}`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm`);
+* it is jointly $`C^n` in $`c`, the point of the capped domain $`\mathbb{C} \setminus \{1\}` and the
+  target point ({forward}`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation`), and so are its
+  components in real coordinates
+  ({forward}`TauCeti.Floer.contMDiffAt_uncurry_cappedExchangePerturbation_apply`); for $`C^n`
+  Hamiltonians on a normed space, each member is $`C^n` jointly in the point of
+  $`\mathbb{C} \setminus \{1\}`, in real coordinates, and the target point
+  ({forward}`TauCeti.Floer.contDiffAt_uncurry_cappedExchangePerturbation`);
+* for a manifold target with a two-form $`\omega` and $`|H_q| \le B_q`, its integrated curvature
+  along any map is at most $`B_0 + (B_0 + B_1 + B_{\infty})`, uniformly in $`c` and in the neck
+  length
+  ({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`);
   the symplectic vector space case is
-  `TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`.
+  {forward}`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`.
   Hence the integral of its curvature over any set has absolute value at most
-  `B_0 + (B_0 + B_1 + B_∞)`
-  (`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le`);
-* for a manifold target with a two-form `ω` and `R ≥ max (L - 1) 2`, its curvature vanishes on
-  `ℂ ∖ {1}` outside the truncation `TauCeti.ThricePuncturedSphere.exchangeTruncation c R`
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`); the
+  $`B_0 + (B_0 + B_1 + B_{\infty})`
+  ({forward}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le`);
+* for a manifold target with a two-form $`\omega` and $`R \ge \max (L - 1) 2`, its curvature
+  vanishes on $`\mathbb{C} \setminus \{1\}` outside the truncation
+  {forward_lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`); the
   symplectic vector space case is
-  `TauCeti.SymplecticForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`.
+  {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`.
 
-At `c = 0` it is the capping family at `0`
-(`TauCeti.Floer.cappedExchangePerturbation_zero`), which is cylindrical on all three ends: beyond
-the height `L` of each end it is `H_1(t) dt`, `H_∞(t) dt` or, on the capped end at `0`, zero
-(`TauCeti.Floer.cappedExchangePerturbation_zero_eq_smul_endAngularForm`). At `c = 1` it is the
-pullback along the exchange `σ(w) = 1 - w` of the capping family at `1` of the pair of pants with
-exchanged inputs (`TauCeti.Floer.cappedExchangePerturbation_one`), since `σ` carries the plumbing
-at `0` to the plumbing at `1`. As `σ` carries the end lift of `1` to the end lift of `0`, in the
-cylinder coordinates of the end lift `φ_1` the datum at `c = 1` is the capped cylinder datum of the
-exchanged Hamiltonians (`TauCeti.Floer.cappedCylinderComponent_exchangeEndData`). It is
-therefore `H_1(t) dt` for `s ≥ 2` and `H_∞(t + 1/2) dt` for `s ≤ -3`, like a continuation datum on
-the standard cylinder, and the energy identity and action bounds of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action` apply to it. For a symplectic
-vector space target, the energy identity and the action bounds of every member of the family,
-uniform in `c` and in the neck length, are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping`.
+At $`c = 0` it is the capping family at $`0`
+({forward}`TauCeti.Floer.cappedExchangePerturbation_zero`), which is cylindrical on all three ends:
+beyond the height $`L` of each end it is $`H_1(t) dt`, $`H_{\infty}(t) dt` or, on the capped end at
+$`0`, zero ({forward}`TauCeti.Floer.cappedExchangePerturbation_zero_eq_smul_endAngularForm`). At
+$`c = 1` it is the pullback along the exchange $`\sigma(w) = 1 - w` of the capping family at $`1` of
+the pair of pants with exchanged inputs ({forward}`TauCeti.Floer.cappedExchangePerturbation_one`),
+since $`\sigma` carries the plumbing at $`0` to the plumbing at $`1`. As $`\sigma` carries the end
+lift of $`1` to the end lift of $`0`, in the cylinder coordinates of the end lift $`\varphi_1` the
+datum at $`c = 1` is the capped cylinder datum of the exchanged Hamiltonians
+({forward}`TauCeti.Floer.cappedCylinderComponent_exchangeEndData`). It is therefore $`H_1(t) dt` for
+$`s \ge 2` and $`H_{\infty}(t + 1/2) dt` for $`s \le -3`, like a continuation datum on the standard
+cylinder, and the energy identity and action bounds of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action` apply to it.
+For a symplectic vector space target, the energy identity and the action bounds of every member of
+the family, uniform in $`c` and in the neck length, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants and on the input exchange.
 -/
 
@@ -131,10 +143,10 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {L c : ℝ}
 
-/-- **The input-exchange family capped at `0`.** For a neck length `L` and `c ∈ ℝ`, the datum
-obtained by plumbing the negative plane with Hamiltonian `H 0` into the input end at `0` of the
-pair of pants whose output datum is the negative plane datum of `H ∞` translated by `c`, as in the
-input-exchange family `TauCeti.Floer.exchangePerturbation`. -/
+/-- *The input-exchange family capped at $`0`.* For a neck length {lean}`L` and $`c \in \mathbb{R}`,
+the datum obtained by plumbing the negative plane with Hamiltonian $`H(0)` into the input end at
+$`0` of the pair of pants whose output datum is the negative plane datum of $`H \infty` translated
+by {lean}`c`, as in the input-exchange family {name}`TauCeti.Floer.exchangePerturbation`. -/
 def cappedExchangePerturbation (H : Puncture → ℝ → M → ℝ) (L c : ℝ) (w : ℂ) (x : M) :
     ℂ →L[ℝ] ℝ :=
   plumbedPerturbation (Pi.single inf (H zero)) (update H inf 0) zero L w x +
@@ -146,7 +158,7 @@ theorem cappedExchangePerturbation_def (H : Puncture → ℝ → M → ℝ) (L c
         negativePlanePerturbation (H inf) (w - c) x :=
   (rfl)
 
-/-- The translated output datum vanishes within distance `1/2` of `0`, for `0 ≤ c ≤ 1`. -/
+/-- The translated output datum vanishes within distance $`1/2` of $`0`, for $`0 \le c \le 1`. -/
 private theorem negativePlanePerturbation_sub_eq_zero_of_norm_le {H : ℝ → M → ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {w : ℂ} (hw : ‖w‖ ≤ 1 / 2) (x : M) :
     negativePlanePerturbation H (w - c) x = 0 := by
@@ -154,18 +166,18 @@ private theorem negativePlanePerturbation_sub_eq_zero_of_norm_le {H : ℝ → M 
   rw [Complex.norm_real, Real.norm_of_nonneg hc₀]
   linarith
 
-/-- **Away from the capped disc the family is the input-exchange family.** Where the longitudinal
-coordinate of the end at `0` is at most `L / 2`, the capped datum is the member `c` of the
+/-- *Away from the capped disc the family is the input-exchange family.* Where the longitudinal
+coordinate of the end at $`0` is at most $`L / 2`, the capped datum is the member {lean}`c` of the
 input-exchange family. -/
 theorem cappedExchangePerturbation_of_re_endCoord_le {w : ℂ} (hw : (zero.endCoord w).re ≤ L / 2)
     (x : M) : cappedExchangePerturbation H L c w x = exchangePerturbation H c w x := by
   rw [cappedExchangePerturbation_def, plumbedPerturbation_def, ite_eq_right (not_lt.2 hw),
     exchangePerturbation_def]
 
-/-- **Near the capped puncture the family is the capping family at `0`.** For `L ≥ 2` and
-`0 ≤ c ≤ 1`, where the longitudinal coordinate of the end at `0` exceeds `L / 2`, the capped datum
-is the datum obtained by plumbing the negative plane with Hamiltonian `H 0` into the end at `0` of
-the pair of pants with Hamiltonians `H`. -/
+/-- *Near the capped puncture the family is the capping family at $`0`.* For $`L \ge 2` and
+$`0 \le c \le 1`, where the longitudinal coordinate of the end at $`0` exceeds $`L / 2`, the capped
+datum is the datum obtained by plumbing the negative plane with Hamiltonian $`H(0)` into the end at
+$`0` of the pair of pants with Hamiltonians {lean}`H`. -/
 theorem cappedExchangePerturbation_of_lt_re_endCoord (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {w : ℂ} (hw : L / 2 < (zero.endCoord w).re) (x : M) :
     cappedExchangePerturbation H L c w x =
@@ -176,7 +188,7 @@ theorem cappedExchangePerturbation_of_lt_re_endCoord (hL : 2 ≤ L) (hc₀ : 0 �
   rw [cappedExchangePerturbation_def, negativePlanePerturbation_sub_eq_zero_of_norm_le hc₀ hc₁ hn,
     add_zero, plumbedPerturbation_def, plumbedPerturbation_def, ite_eq_left hw, ite_eq_left hw]
 
-/-- **The start of the family is the capping family at `0`.** -/
+/-- *The start of the family is the capping family at $`0`.* -/
 theorem cappedExchangePerturbation_zero (hL : 2 ≤ L) :
     cappedExchangePerturbation H L 0 = plumbedPerturbation (Pi.single inf (H zero)) H zero L := by
   funext w x
@@ -185,10 +197,12 @@ theorem cappedExchangePerturbation_zero (hL : 2 ≤ L) :
       plumbedPerturbation_def, ite_eq_right (not_lt.2 hw)]
   · exact cappedExchangePerturbation_of_lt_re_endCoord hL le_rfl zero_le_one hw x
 
-/-- **The end of the family is the exchanged capping family at `1`.** At `c = 1` the capped datum
-is the pullback along the exchange `σ(w) = 1 - w` of the datum obtained by plumbing the negative
-plane with Hamiltonian `H 0` into the end at `1` of the pair of pants with exchanged Hamiltonians
-(`TauCeti.Floer.exchangeEndData`). Since `dσ = -1`, this pullback is `w ↦ -K'(1 - w)`. -/
+/-- *The end of the family is the exchanged capping family at $`1`.* At $`c = 1` the capped datum is
+the pullback along the exchange $`\sigma(w) = 1 - w` of the datum obtained by plumbing the negative
+plane with Hamiltonian $`H(0)` into the end at $`1` of the pair of pants with exchanged Hamiltonians
+({name}`TauCeti.Floer.exchangeEndData`). Since $`d\sigma = -1`, this pullback is
+$`w \mapsto -K'(1 - w)`.
+-/
 theorem cappedExchangePerturbation_one (hH : Periodic (H inf) 1) (hL : 2 ≤ L) (w : ℂ) (x : M) :
     cappedExchangePerturbation H L 1 w x =
       -plumbedPerturbation (Pi.single inf (H zero)) (exchangeEndData H) one L (1 - w) x := by
@@ -207,9 +221,9 @@ theorem cappedExchangePerturbation_one (hH : Periodic (H inf) 1) (hL : 2 ≤ L) 
     ext v
     simp
 
-/-- **The end of the family on the standard cylinder.** In the cylinder coordinates of the end
-lift `φ_1` of the end at `1`, the capped datum at `c = 1` is the capped cylinder datum
-`TauCeti.Floer.cappedCylinderComponent` of the exchanged Hamiltonians. -/
+/-- *The end of the family on the standard cylinder.* In the cylinder coordinates of the end
+lift $`\varphi_1` of the end at $`1`, the capped datum at $`c = 1` is the capped cylinder datum
+{name}`TauCeti.Floer.cappedCylinderComponent` of the exchanged Hamiltonians. -/
 theorem cappedCylinderComponent_exchangeEndData (hH : Periodic (H inf) 1) (hL : 2 ≤ L)
     (v : ℂ) (z : ℝ × ℝ) (x : M) :
     cappedCylinderComponent (exchangeEndData H) L v z x =
@@ -222,10 +236,11 @@ theorem cappedCylinderComponent_exchangeEndData (hH : Periodic (H inf) 1) (hL : 
   rw [cappedExchangePerturbation_one hH hL, one_sub_cylindricalEndLift_one, hd,
     cappedCylinderComponent_def, exchangeEndData_one, neg_apply, neg_mul, map_neg, neg_neg]
 
-/-- **The end member of the family read on the cylinder.** For `L ≥ 2`, the pullback along the
-positive end chart `φ'_1` of the input end at `1` of the member `c = 1` of the input-exchange family
-capped at `0`, in real coordinates, is the datum `TauCeti.Floer.cappedCylinderComponent` of the
-pair of pants with exchanged inputs capped at `1`. -/
+/-- *The end member of the family read on the cylinder.* For $`L \ge 2`, the pullback along the
+positive end chart $`\varphi'_1` of the input end at $`1` of the member $`c = 1` of the
+input-exchange family capped at $`0`, in real coordinates, is the datum
+{name}`TauCeti.Floer.cappedCylinderComponent` of the pair of pants with exchanged inputs capped at
+$`1`. -/
 theorem perturbationPullback_positiveEndChart_one_cappedExchangePerturbation_one
     (hH : Periodic (H inf) 1) (hL : 2 ≤ L) (v : ℝ × ℝ) :
     perturbationPullback (positiveEndChart one)
@@ -238,9 +253,10 @@ theorem perturbationPullback_positiveEndChart_one_cappedExchangePerturbation_one
   funext z x
   rw [cappedCylinderComponent_exchangeEndData hH hL]
 
-/-- **The family on the remaining input end.** For `L ≥ 0` and `0 ≤ c ≤ 1`, on the part `s ≥ 2`
-of the input end at `1`, the pullback of the capped datum along the end lift `φ_1` sends a tangent
-vector `v` of the cylinder to `Im v · H_1(Im z)`. -/
+/-- *The family on the remaining input end.* For $`L \ge 0` and $`0 \le c \le 1`, on the part
+$`s \ge 2` of the input end at $`1`, the pullback of the capped datum along the end lift
+$`\varphi_1` sends a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot H_1(\operatorname{Im} z)`. -/
 theorem cappedExchangePerturbation_cylindricalEndLift (hH : Periodic (H one) 1) (hL : 0 ≤ L)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : 2 ≤ z.re) (x : M) (v : ℂ) :
     cappedExchangePerturbation H L c (one.cylindricalEndLift z) x
@@ -255,9 +271,10 @@ theorem cappedExchangePerturbation_cylindricalEndLift (hH : Periodic (H one) 1) 
   rw [cappedExchangePerturbation_of_re_endCoord_le hw,
     exchangePerturbation_cylindricalEndLift (by decide) hH hc₀ hc₁ hz]
 
-/-- **The family on the output end.** For `L ≥ 2` and `0 ≤ c ≤ 1`, on the part `s ≤ -2` of the
-output end recentred at `c`, the pullback of the capped datum along the end lift `z ↦ c + φ_∞(z)`
-sends a tangent vector `v` of the cylinder to `Im v · H_∞(Im z)`. -/
+/-- *The family on the output end.* For $`L \ge 2` and $`0 \le c \le 1`, on the part $`s \le -2` of
+the output end recentred at {lean}`c`, the pullback of the capped datum along the end lift
+$`z \mapsto c + \varphi_{\infty}(z)` sends a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot H_{\infty}(\operatorname{Im} z)`. -/
 theorem cappedExchangePerturbation_add_cylindricalEndLift_inf (hH : Periodic (H inf) 1)
     (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : z.re ≤ -2) (x : M) (v : ℂ) :
     cappedExchangePerturbation H L c (c + inf.cylindricalEndLift z) x
@@ -279,17 +296,18 @@ theorem cappedExchangePerturbation_add_cylindricalEndLift_inf (hH : Periodic (H 
   rw [cappedExchangePerturbation_of_re_endCoord_le (re_endCoord_zero_le_half hL hn),
     exchangePerturbation_add_cylindricalEndLift_inf hH hc₀ hc₁ hz]
 
-/-- **The family near the inputs.** Within distance `2 exp (2π)` of `c`, the translated output
-datum vanishes, and the capped datum is the plumbing of the negative plane into the input part of
-the pair-of-pants datum. -/
+/-- *The family near the inputs.* Within distance $`2 \exp (2\pi)` of {lean}`c`, the translated
+output datum vanishes, and the capped datum is the plumbing of the negative plane into the input
+part of the pair-of-pants datum. -/
 theorem cappedExchangePerturbation_of_norm_sub_le {w : ℂ} (hw : ‖w - c‖ ≤ 2 * Real.exp (2 * π))
     (x : M) :
     cappedExchangePerturbation H L c w x =
       plumbedPerturbation (Pi.single inf (H zero)) (update H inf 0) zero L w x := by
   rw [cappedExchangePerturbation_def, negativePlanePerturbation_eq_zero_of_norm_le hw, add_zero]
 
-/-- **The family near the output.** For `L ≥ 2` and `0 ≤ c ≤ 1`, at distance at least `3/2` from
-`c` the capped part vanishes, and the capped datum is the negative plane datum translated by `c`. -/
+/-- *The family near the output.* For $`L \ge 2` and $`0 \le c \le 1`, at distance at least $`3/2`
+from {lean}`c` the capped part vanishes, and the capped datum is the negative plane datum translated
+by {lean}`c`. -/
 theorem cappedExchangePerturbation_of_le_norm_sub (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {w : ℂ} (hw : 3 / 2 ≤ ‖w - c‖) (x : M) :
     cappedExchangePerturbation H L c w x = negativePlanePerturbation (H inf) (w - c) x := by
@@ -301,13 +319,13 @@ theorem cappedExchangePerturbation_of_le_norm_sub (hL : 2 ≤ L) (hc₀ : 0 ≤ 
     exchangePerturbation_def, pairOfPantsPerturbation_update_inf_eq_zero_of_le_norm_sub hc₀ hc₁ hw,
     zero_add]
 
-/-- On the end at `0` the first positive end coordinate is the longitudinal coordinate `s`. -/
+/-- On the end at $`0` the first positive end coordinate is the longitudinal coordinate $`s`. -/
 theorem fst_positiveEndCoord_zero (z : ℝ × ℝ) :
     (positiveEndCoord zero z).1 = (zero.endCoord (Complex.equivRealProdCLM.symm z)).re := by
   rw [fst_positiveEndCoord, endSign_zero, one_mul]
 
-/-- A point of the part `s > 0` of the input end at `1` or of the output end lies off the open disc
-`‖w‖ < 1/2`: the circle `s = 0` of the end at `0` bounds that disc. -/
+/-- A point of the part $`s > 0` of the input end at $`1` or of the output end lies off the open
+disc $`\|w\| < 1/2`: the circle $`s = 0` of the end at $`0` bounds that disc. -/
 theorem half_le_norm_positiveEndChart {q : Puncture} (hq : q ≠ zero) {ζ : ℝ × ℝ}
     (hζ : 0 < ζ.1) : 1 / 2 ≤ ‖Complex.equivRealProdCLM.symm (positiveEndChart q ζ)‖ := by
   have hq₀ : 0 < (positiveEndCoord q (positiveEndChart q ζ)).1 := by
@@ -320,15 +338,15 @@ theorem half_le_norm_positiveEndChart {q : Puncture} (hq : q ≠ zero) {ζ : ℝ
     (by rw [endCenter_zero]; exact hS.1)).1 h0
   simpa [endCenter_zero] using h
 
-/-- Beyond the height `0` of the input end at `1`, points lie in the disc `|w - 1| < 1/2`. -/
+/-- Beyond the height $`0` of the input end at $`1`, points lie in the disc $`|w - 1| < 1/2`. -/
 theorem norm_sub_one_lt_of_pos_fst_positiveEndCoord_one {z : ℝ × ℝ}
     (hz : 0 < (positiveEndCoord one z).1) : ‖Complex.equivRealProdCLM.symm z - 1‖ < 1 / 2 := by
   refine not_le.1 fun h ↦ (not_le.2 hz) ?_
   rw [fst_positiveEndCoord, endSign_one, one_mul]
   exact re_endCoord_nonpos_of_le_norm_sub_endCenter (by decide) (by rwa [endCenter_one])
 
-/-- Beyond the height `0` of the output end recentred at `c`, points lie off the closed disc
-`|w - c| ≤ 2` bounded by the circle `s = 0` of that end. -/
+/-- Beyond the height $`0` of the output end recentred at {lean}`c`, points lie off the closed disc
+$`|w - c| \le 2` bounded by the circle $`s = 0` of that end. -/
 theorem two_lt_norm_sub_of_pos_fst_positiveEndCoord_inf_sub {z : ℝ × ℝ}
     (hz : 0 < (positiveEndCoord inf (z - (c, 0))).1) :
     2 < ‖Complex.equivRealProdCLM.symm z - c‖ := by
@@ -338,8 +356,9 @@ theorem two_lt_norm_sub_of_pos_fst_positiveEndCoord_inf_sub {z : ℝ × ℝ}
   have h := (lt_fst_positiveEndCoord_inf_iff h0).1 hz
   rwa [mul_zero, exp_zero, mul_one, TauCeti.Complex.equivRealProdCLM_symm_sub_prodMk_zero] at h
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, points lie in the capped
-surface `ℂ ∖ {1}`: the chart `c + φ'_∞` maps the part `s > 0` off the point `1`. -/
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`, points lie in the capped
+surface $`\mathbb{C} \setminus \{1\}`: the chart $`c + \varphi'_{\infty}` maps the part $`s > 0` off
+the point $`1`. -/
 theorem equivRealProdCLM_symm_positiveEndChart_inf_add_ne_one (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     Complex.equivRealProdCLM.symm (positiveEndChart inf ζ + (c, 0)) ≠ 1 := by
@@ -354,10 +373,11 @@ theorem equivRealProdCLM_symm_positiveEndChart_inf_add_ne_one (hc₀ : 0 ≤ c) 
   rw [sub_self, norm_zero] at h₂
   linarith
 
-/-- **A compact subset of the capped surface stays below some height of its ends.** For a compact
-set `K` of the capped surface `ℂ ∖ {1}` and any `c`, there is a positive height `R` such that no
-point of the pair of pants beyond `R` on the input end at `1` lies in `K`, and every point beyond
-`R` on the output end, moved by `c`, lies in `ℂ ∖ {1}` but not in `K`. -/
+/-- *A compact subset of the capped surface stays below some height of its ends.* For a compact set
+{lean}`K` of the capped surface $`\mathbb{C} \setminus \{1\}` and any {lean}`c`, there is a positive
+height $`R` such that no point of the pair of pants beyond $`R` on the input end at $`1` lies in
+{lean}`K`, and every point beyond $`R` on the output end, moved by {lean}`c`, lies in
+$`\mathbb{C} \setminus \{1\}` but not in {lean}`K`. -/
 theorem exists_forall_notMem_of_isCompact_capped {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     (hKU : K ⊆ {z | Complex.equivRealProdCLM.symm z ≠ 1}) (c : ℝ) :
     ∃ R, 0 < R ∧
@@ -383,7 +403,7 @@ theorem exists_forall_notMem_of_isCompact_capped {K : Set (ℝ × ℝ)} (hK : Is
     rw [mem_singleton_iff, ← Complex.equivRealProdCLM.symm.injective.eq_iff, h]
     simp [Complex.ext_iff]
 
-/-- Beyond the height `1` of the end at `0`, points lie in the disc `|w| < 1/4`. -/
+/-- Beyond the height $`1` of the end at $`0`, points lie in the disc $`|w| < 1/4`. -/
 theorem norm_lt_of_one_lt_fst_positiveEndCoord_zero {z : ℝ × ℝ}
     (hz : 1 < (positiveEndCoord zero z).1) : ‖Complex.equivRealProdCLM.symm z‖ < 1 / 4 := by
   refine lt_of_not_ge fun h ↦ ?_
@@ -395,10 +415,10 @@ theorem norm_lt_of_one_lt_fst_positiveEndCoord_zero {z : ℝ × ℝ}
   rw [fst_positiveEndCoord_zero] at hz
   linarith
 
-/-- **The capped surface is covered by a compact core and two bands.** For `T ≥ 1`, the capped
-surface `ℂ ∖ {1}` is covered by the truncation `S_T` of the pair of pants, the disc `|w| ≤ 1/4`,
-and the images of the band `(T, ∞) × [0, 1)` under the positive end charts of the input end at `1`
-and of the output end. -/
+/-- *The capped surface is covered by a compact core and two bands.* For $`T \ge 1`, the capped
+surface $`\mathbb{C} \setminus \{1\}` is covered by the truncation $`S_T` of the pair of pants, the
+disc $`|w| \le 1/4`, and the images of the band $`(T, \infty) \times [0, 1)` under the positive end
+charts of the input end at $`1` and of the output end. -/
 theorem subset_preimage_truncation_union_union_image_positiveEndChart {T : ℝ} (hT : 1 ≤ T) :
     {z : ℝ × ℝ | Complex.equivRealProdCLM.symm z ≠ 1} ⊆
       (Complex.equivRealProdCLM.symm ⁻¹' truncation T ∪
@@ -421,8 +441,9 @@ theorem subset_preimage_truncation_union_union_image_positiveEndChart {T : ℝ} 
   | one => exact Or.inr (Or.inl hq)
   | inf => exact Or.inr (Or.inr hq)
 
-/-- **The family near the output is a translate.** For `L ≥ 2` and `0 ≤ c ≤ 1`, off the disc
-`‖w‖ < 3/2`, the member `c` of the family at `w + c` is the pair-of-pants datum at `w`. -/
+/-- *The family near the output is a translate.* For $`L \ge 2` and $`0 \le c \le 1`, off the disc
+$`\|w\| < 3/2`, the member {lean}`c` of the family at $`w + c` is the pair-of-pants datum at
+{lean}`w`. -/
 theorem cappedExchangePerturbation_add (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {w : ℂ}
     (hw : 3 / 2 ≤ ‖w‖) (x : M) :
     cappedExchangePerturbation H L c (w + c) x = pairOfPantsPerturbation H w x := by
@@ -431,8 +452,8 @@ theorem cappedExchangePerturbation_add (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ :
     pairOfPantsPerturbation_update_inf_eq_zero_of_le_norm_sub le_rfl zero_le_one
       (by simpa using hw), zero_add]
 
-/-- **The family far out on the input end at `1`.** For `L ≥ 0` and `0 ≤ c ≤ 1`, on the part
-`s > 0` of the input end at `1`, every member of the family is the pair-of-pants datum. -/
+/-- *The family far out on the input end at $`1`.* For $`L \ge 0` and $`0 \le c \le 1`, on the part
+$`s > 0` of the input end at $`1`, every member of the family is the pair-of-pants datum. -/
 theorem cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one (hL : 0 ≤ L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hz : 0 < (positiveEndCoord one z).1) (x : M) :
     cappedExchangePerturbation H L c (Complex.equivRealProdCLM.symm z) x =
@@ -442,9 +463,9 @@ theorem cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one (hL : 0 �
   rw [cappedExchangePerturbation_of_re_endCoord_le (by linarith),
     exchangePerturbation_eq_of_pos_fst_positiveEndCoord hc₀ hc₁ (by decide : one ≠ inf) hz]
 
-/-- **The family far out on the output end.** For `L ≥ 2` and `0 ≤ c ≤ 1`, beyond the height `1`
-of the output end, the member `c` of the family at `z + (c, 0)` is the pair-of-pants datum at
-`z`. -/
+/-- *The family far out on the output end.* For $`L \ge 2` and $`0 \le c \le 1`, beyond the height
+$`1` of the output end, the member {lean}`c` of the family at $`z + (c, 0)` is the pair-of-pants
+datum at {lean}`z`. -/
 theorem cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord (hL : 2 ≤ L)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1) (x : M) :
     cappedExchangePerturbation H L c (Complex.equivRealProdCLM.symm (z + (c, 0))) x =
@@ -452,9 +473,9 @@ theorem cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord (hL : 2
   rw [TauCeti.Complex.equivRealProdCLM_symm_add_prodMk_zero, cappedExchangePerturbation_add hL hc₀
     hc₁ (by linarith [eight_lt_norm_of_one_lt_fst_positiveEndCoord_inf hz])]
 
-/-- **The capped disc.** For `L > 2` and `0 ≤ c ≤ 1`, the capped datum vanishes on the disc of
-radius `exp (-2π(L - 1)) / 2` about the capped puncture `0`, the image under the plumbing map of
-the pole disc of the plane. -/
+/-- *The capped disc.* For $`L > 2` and $`0 \le c \le 1`, the capped datum vanishes on the disc of
+radius $`\exp (-2\pi(L - 1)) / 2` about the capped puncture $`0`, the image under the plumbing map
+of the pole disc of the plane. -/
 theorem cappedExchangePerturbation_eq_zero (hL : 2 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {w : ℂ}
     (hw : ‖w‖ ≤ Real.exp (-(2 * π * (L - 1))) / 2) (x : M) :
     cappedExchangePerturbation H L c w x = 0 := by
@@ -465,9 +486,9 @@ theorem cappedExchangePerturbation_eq_zero (hL : 2 < L) (hc₀ : 0 ≤ c) (hc₁
     plumbedPerturbation_single_inf_eq_zero (by decide) hL (by simpa using hw),
     negativePlanePerturbation_sub_eq_zero_of_norm_le hc₀ hc₁ hn, add_zero]
 
-/-- For `L ≥ 0`, away from the disc of radius `1/2` about `0`, the capped datum is the
-input-exchange datum of the Hamiltonians with `H_0` replaced by `0`: the component of the
-input-exchange datum on the end at `0` is switched off there. -/
+/-- For $`L \ge 0`, away from the disc of radius $`1/2` about $`0`, the capped datum is the
+input-exchange datum of the Hamiltonians with $`H_0` replaced by $`0`: the component of the
+input-exchange datum on the end at $`0` is switched off there. -/
 theorem cappedExchangePerturbation_of_le_norm (hL : 0 ≤ L) {w : ℂ} (hw : 1 / 2 ≤ ‖w‖) (x : M) :
     cappedExchangePerturbation H L c w x = exchangePerturbation (update H zero 0) c w x := by
   have hre : (zero.endCoord w).re ≤ 0 :=
@@ -479,10 +500,10 @@ theorem cappedExchangePerturbation_of_le_norm (hL : 0 ≤ L) {w : ℂ} (hw : 1 /
     exchangePerturbation_def, update_of_ne hinf]
   simp [pairOfPantsPerturbation_def, Puncture.sum_univ, hcut]
 
-/-- **Off the truncation the capped datum is an input-exchange datum.** For `L > 2`,
-`0 ≤ c ≤ 1` and `R ≥ L - 1`, outside the truncation with recentred output end the capped datum is
-the input-exchange datum of the Hamiltonians with `H_0` replaced by `0`: near the capped puncture
-both vanish, and away from it the plumbed plane does not reach. -/
+/-- *Off the truncation the capped datum is an input-exchange datum.* For $`L > 2`, $`0 \le c \le 1`
+and $`R \ge L - 1`, outside the truncation with recentred output end the capped datum is the
+input-exchange datum of the Hamiltonians with $`H_0` replaced by $`0`: near the capped puncture both
+vanish, and away from it the plumbed plane does not reach. -/
 theorem cappedExchangePerturbation_of_notMem_exchangeTruncation (hL : 2 < L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {R : ℝ} (hR : L - 1 ≤ R) {w : ℂ} (hw : w ∉ exchangeTruncation c R) (x : M) :
     cappedExchangePerturbation H L c w x = exchangePerturbation (update H zero 0) c w x := by
@@ -507,10 +528,11 @@ theorem cappedExchangePerturbation_of_notMem_exchangeTruncation (hL : 2 < L) (hc
       rw [Complex.norm_real, Real.norm_of_nonneg hc₀] at h
       linarith
 
-/-- **The capping datum at `0` is cylindrical on the three ends.** For `L > 2`, beyond the height
-`L` of each end `q` of `ℂ ∖ {0, 1}`, the capping datum at `0` is `H_q(t) dt` for the Hamiltonians
-`H` with the end at `0` set to `0`: it is `H_1(t) dt` and `H_∞(t) dt` on the ends at `1` and `∞`,
-and it vanishes on the end at `0`, the capped one. -/
+/-- *The capping datum at $`0` is cylindrical on the three ends.* For $`L > 2`, beyond the height
+{lean}`L` of each end {lean}`q` of $`\mathbb{C} \setminus \{0, 1\}`, the capping datum at $`0` is
+$`H_q(t) dt` for the Hamiltonians {lean}`H` with the end at $`0` set to $`0`: it is $`H_1(t) dt` and
+$`H_{\infty}(t) dt` on the ends at $`1` and $`\infty`, and it vanishes on the end at $`0`, the
+capped one. -/
 theorem cappedExchangePerturbation_zero_eq_smul_endAngularForm (hL : 2 < L)
     (q : Puncture) (w : ℂ) (x : M) (hw : L ≤ q.endSign * (q.endCoord w).re) :
     cappedExchangePerturbation H L 0 w x = update H zero 0 q (q.endCoord w).im x •
@@ -536,10 +558,10 @@ theorem cappedExchangePerturbation_zero_eq_smul_endAngularForm (hL : 2 < L)
     rw [cappedExchangePerturbation_of_re_endCoord_le hre, exchangePerturbation_zero,
       pairOfPantsPerturbation_eq_smul_endAngularForm (by linarith), update_of_ne hq]
 
-/-- **The family is cylindrical on the input ends.** For `L > 2` and `0 ≤ c ≤ 1`, beyond the
-height `L` of an input end `q`, every member of the family is `H_q(t) dt` for the Hamiltonians
-with the end at `0` set to `0`: it is `H_1(t) dt` on the end at `1` and it vanishes on the capped
-end at `0`. -/
+/-- *The family is cylindrical on the input ends.* For $`L > 2` and $`0 \le c \le 1`, beyond the
+height {lean}`L` of an input end {lean}`q`, every member of the family is $`H_q(t) dt` for the
+Hamiltonians with the end at $`0` set to $`0`: it is $`H_1(t) dt` on the end at $`1` and it vanishes
+on the capped end at $`0`. -/
 theorem cappedExchangePerturbation_eq_smul_endAngularForm (hL : 2 < L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {q : Puncture} (hq : q ≠ inf) {w : ℂ}
     (hw : L ≤ q.endSign * (q.endCoord w).re) (x : M) :
@@ -577,9 +599,9 @@ theorem cappedExchangePerturbation_eq_smul_endAngularForm (hL : 2 < L) (hc₀ : 
       rw [Complex.ofReal_zero, sub_zero]; exact hn.1.trans hexp),
     cappedExchangePerturbation_zero_eq_smul_endAngularForm hL q w x hw]
 
-/-- **The family is cylindrical on the output end recentred at the parameter.** For `L ≥ 2` and
-`0 ≤ c ≤ 1`, beyond the height `2` of the output end, the member `c` of the family at `w + c` is
-`H_∞(t) dt` in the end coordinates at `w`. -/
+/-- *The family is cylindrical on the output end recentred at the parameter.* For $`L \ge 2` and
+$`0 \le c \le 1`, beyond the height $`2` of the output end, the member {lean}`c` of the family at
+$`w + c` is $`H_{\infty}(t) dt` in the end coordinates at {lean}`w`. -/
 theorem cappedExchangePerturbation_add_eq_smul_endAngularForm (hL : 2 ≤ L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {w : ℂ} (hw : 2 ≤ -(inf.endCoord w).re) (x : M) :
     cappedExchangePerturbation H L c (w + c) x =
@@ -595,10 +617,10 @@ theorem cappedExchangePerturbation_add_eq_smul_endAngularForm (hL : 2 ≤ L) (hc
   rw [cappedExchangePerturbation_add hL hc₀ hc₁ hnorm,
     pairOfPantsPerturbation_eq_smul_endAngularForm (r := inf) (by simpa using hw)]
 
-/-- Far out on the output end recentred at `c`, the capped input-exchange datum, read through
-`w ↦ c + 1 w`, is `H_∞(t) dt`: the form of
-`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm` taken by the results at a
-moved end, for `L ≥ 2` and `0 ≤ c ≤ 1`. -/
+/-- Far out on the output end recentred at {lean}`c`, the capped input-exchange datum, read through
+$`w \mapsto c + 1 w`, is $`H_{\infty}(t) dt`: the form of
+{name}`TauCeti.Floer.cappedExchangePerturbation_add_eq_smul_endAngularForm` taken by the results at
+a moved end, for $`L \ge 2` and $`0 \le c \le 1`. -/
 theorem cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm (hL : 2 ≤ L)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (w : ℂ) (x : M) (hw : 2 ≤ inf.endSign * (inf.endCoord w).re) :
     (cappedExchangePerturbation H L c (c + 1 * w) x).comp (ContinuousLinearMap.mul ℝ ℂ 1) =
@@ -608,9 +630,9 @@ theorem cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm (hL :
   ext v
   simp
 
-/-- **The family is cylindrical on the input end.** For `L ≥ 0` and `0 ≤ c ≤ 1`, beyond the height
-`2` of the input end at `1`, the member `c` of the family is `H_1(t) dt` in the end coordinates:
-there it is the pair-of-pants datum, which is cylindrical. -/
+/-- *The family is cylindrical on the input end.* For $`L \ge 0` and $`0 \le c \le 1`, beyond the
+height $`2` of the input end at $`1`, the member {lean}`c` of the family is $`H_1(t) dt` in the end
+coordinates: there it is the pair-of-pants datum, which is cylindrical. -/
 theorem cappedExchangePerturbation_eq_smul_endAngularForm_one (hL : 0 ≤ L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {w : ℂ} (hw : 2 ≤ one.endSign * (one.endCoord w).re) (x : M) :
     cappedExchangePerturbation H L c w x = H one (one.endCoord w).im x • one.endAngularForm w := by
@@ -621,9 +643,10 @@ theorem cappedExchangePerturbation_eq_smul_endAngularForm_one (hL : 0 ≤ L) (hc
   rw [ContinuousLinearEquiv.symm_apply_apply] at h
   rw [h, pairOfPantsPerturbation_eq_smul_endAngularForm hw x]
 
-/-- Far out on the input end at `1`, the capped input-exchange datum, read through `w ↦ 0 + 1 w`,
-is `H_1(t) dt`: the form of `TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm_one`
-taken by the results at an unmoved end, for `L ≥ 0` and `0 ≤ c ≤ 1`. -/
+/-- Far out on the input end at $`1`, the capped input-exchange datum, read through
+$`w \mapsto 0 + 1 w`, is $`H_1(t) dt`: the form of
+{name}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm_one` taken by the results at
+an unmoved end, for $`L \ge 0` and $`0 \le c \le 1`. -/
 theorem cappedExchangePerturbation_zero_add_one_mul_comp_eq_smul_endAngularForm_one (hL : 0 ≤ L)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (w : ℂ) (x : M) (hw : 2 ≤ one.endSign * (one.endCoord w).re) :
     (cappedExchangePerturbation H L c (0 + 1 * w) x).comp (ContinuousLinearMap.mul ℝ ℂ 1) =
@@ -632,17 +655,17 @@ theorem cappedExchangePerturbation_zero_add_one_mul_comp_eq_smul_endAngularForm_
   ext v
   simp
 
-/-- The inserted Hamiltonian of the capped part is the value at `0` of its receiving Hamiltonians
-`update H inf 0`, the form used by the capping-family API. -/
+/-- The inserted Hamiltonian of the capped part is the value at $`0` of its receiving Hamiltonians
+{lean}`update H inf 0`, the form used by the capping-family API. -/
 private theorem update_inf_zero : update H inf 0 zero = H zero :=
   update_of_ne (by decide) _ _
 
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The family is smooth.** For period-one Hamiltonians of class `C^n` on `ℝ × M` and neck length
-`L > 4`, the capped datum is `C^n` jointly in the parameter `c ∈ ℝ`, the point of the capped domain
-`ℂ ∖ {1}` and the target point. -/
+/-- *The family is smooth.* For period-one Hamiltonians of class $`C^n` on $`\mathbb{R} \times M`
+and neck length $`L > 4`, the capped datum is $`C^n` jointly in the parameter $`c \in \mathbb{R}`,
+the point of the capped domain $`\mathbb{C} \setminus \{1\}` and the target point. -/
 theorem contMDiffAt_cappedExchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (hL : 4 < L) (c : ℝ)
     {w : ℂ} (hw : w ≠ 1) (x : M) :
@@ -662,10 +685,10 @@ theorem contMDiffAt_cappedExchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodi
   exact (hcap.comp (c, (w, x)) contMDiffAt_snd).add
     (contMDiffAt_negativePlanePerturbation_sub (hH inf) (hHs inf) _)
 
-/-- **Each member of the family is smooth on `S`.** For period-one Hamiltonians of class `C^n` on
-`ℝ × M` and neck length `L > 4`, the member `c` of the family is `C^n` jointly in the domain point
-and the target point at every point of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`, given in real
-coordinates. -/
+/-- *Each member of the family is smooth on $`S`.* For period-one Hamiltonians of class $`C^n` on
+$`\mathbb{R} \times M` and neck length $`L > 4`, the member {lean}`c` of the family is $`C^n`
+jointly in the domain point and the target point at every point of the thrice-punctured sphere
+$`S = \mathbb{C} \setminus \{0, 1\}`, given in real coordinates. -/
 theorem contMDiffAt_cappedExchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (hL : 4 < L) (c : ℝ) :
     ∀ z ∈ thricePuncturedSphereReal, ∀ x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -675,10 +698,10 @@ theorem contMDiffAt_cappedExchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, P
     (mem_thricePuncturedSphereReal_iff.1 hz).2 x).comp
       (f := fun p : ℂ × M ↦ (c, p)) _ (contMDiffAt_const.prodMk contMDiffAt_id)
 
-/-- **The components of the family are smooth in the parameter.** For period-one Hamiltonians of
-class `C^n` on `ℝ × M` and neck length `L > 4`, each component of the family is `C^n` jointly in
-the parameter `c`, the point of the capped domain `ℂ ∖ {1}`, in real coordinates, and the target
-point. -/
+/-- *The components of the family are smooth in the parameter.* For period-one Hamiltonians of class
+$`C^n` on $`\mathbb{R} \times M` and neck length $`L > 4`, each component of the family is $`C^n`
+jointly in the parameter $`c`, the point of the capped domain $`\mathbb{C} \setminus \{1\}`, in real
+coordinates, and the target point. -/
 theorem contMDiffAt_uncurry_cappedExchangePerturbation_apply {n : ℕ∞}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q)))
     (hL : 4 < L) (v : ℂ) {p : ℝ × (ℝ × ℝ)} (hp : Complex.equivRealProdCLM.symm p.2 ≠ 1) (x : M) :
@@ -692,9 +715,9 @@ section VectorSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Puncture → ℝ → V → ℝ}
 
-/-- **The family is `C^n` in real coordinates.** For period-one `C^n` Hamiltonians on a normed
-space and neck length `L > 4`, the member `c` of the family is `C^n` jointly in the domain point of
-the capped domain `ℂ ∖ {1}`, in real coordinates, and the target point. -/
+/-- *The family is $`C^n` in real coordinates.* For period-one $`C^n` Hamiltonians on a normed space
+and neck length $`L > 4`, the member {lean}`c` of the family is $`C^n` jointly in the domain point
+of the capped domain $`\mathbb{C} \setminus \{1\}`, in real coordinates, and the target point. -/
 theorem contDiffAt_uncurry_cappedExchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (hL : 4 < L) (c : ℝ) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ 1) (x : V) (v : ℂ) :
@@ -730,13 +753,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : Puncture → ℝ → M → ℝ} {L : ℝ}
 
-/-- **The integrated curvature of the capped input-exchange family is bounded uniformly**, for a
-manifold target. Let `K` be the member `c ∈ [0, 1]` of the input-exchange family capped at `0`
-along a neck of length `L > 4`, for period-one `C¹` Hamiltonians `H_q` on a manifold `M` with a
-two-form `ω`, with `|H_q| ≤ B_q`, and write its components in the global coordinate `z = s + i t`
-of `ℂ` as `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map `u` into `M`, the integral
-of `|R_K(z, u(z))|` over the plane is at most `B_0 + ∑ q, B_q`, which depends neither on `c` nor
-on `L`. -/
+/-- *The integrated curvature of the capped input-exchange family is bounded uniformly*, for a
+manifold target. Let $`K` be the member $`c \in [0, 1]` of the input-exchange family capped at $`0`
+along a neck of length $`L > 4`, for period-one $`C^1` Hamiltonians $`H_q` on a manifold {lean}`M`
+with a two-form {lean}`ω`, with $`|H_q| \le B_q`, and write its components in the global coordinate
+$`z = s + i t` of $`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for every map
+{lean}`u` into {lean}`M`, the integral of $`|R_K(z, u(z))|` over the plane is at most
+$`B_0 + \sum_q B_q`, which depends neither on {lean}`c` nor on {lean}`L`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L)
@@ -772,10 +795,10 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le (ω :
     _ = ENNReal.ofReal (B zero) + ∑ q, ENNReal.ofReal (B q) := by
         simp [Puncture.sum_univ, add_assoc]
 
-/-- **The integrated curvature of the input-exchange family capped at `0` is bounded uniformly.**
-For bounded period-one `C¹` Hamiltonians, `|H_q| ≤ B_q`, `L > 4` and `0 ≤ c ≤ 1`, the integral over
-any set of the curvature of the member `c` along any map is at most `B_0 + (B_0 + B_1 + B_∞)` in
-absolute value. -/
+/-- *The integrated curvature of the input-exchange family capped at $`0` is bounded uniformly.* For
+bounded period-one $`C^1` Hamiltonians, $`|H_q| \le B_q`, $`L > 4` and $`0 \le c \le 1`, the
+integral over any set of the curvature of the member {lean}`c` along any map is at most
+$`B_0 + (B_0 + B_1 + B_{\infty})` in absolute value. -/
 theorem abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -793,12 +816,12 @@ theorem abs_setIntegral_hamiltonianCurvature_cappedExchangePerturbation_le
   exact (eNorm_integral_le_lintegral_eNorm _).trans ((setLIntegral_le_lintegral _ _).trans
     (ω.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le hH hHs hL hB hc₀ hc₁ u))
 
-/-- **The curvature of the capped family vanishes outside the truncation.** For period-one `C¹`
-Hamiltonians `H_q` on a manifold `M` with a two-form `ω`, `L > 2`, `0 ≤ c ≤ 1` and
-`R ≥ max (L - 1) 2`, the curvature of the member `c` of the capped family vanishes on the capped
-domain `ℂ ∖ {1}` outside the truncation with recentred output end: near the capped puncture `0`
-the datum vanishes, and elsewhere there it is the input-exchange datum with `H_0` replaced by
-`0`. -/
+/-- *The curvature of the capped family vanishes outside the truncation.* For period-one $`C^1`
+Hamiltonians $`H_q` on a manifold {lean}`M` with a two-form {lean}`ω`, $`L > 2`, $`0 \le c \le 1`
+and {lean}`R ≥ max (L - 1) 2`, the curvature of the member {lean}`c` of the capped family vanishes
+on the capped domain $`\mathbb{C} \setminus \{1\}` outside the truncation with recentred output end:
+near the capped puncture $`0` the datum vanishes, and elsewhere there it is the input-exchange datum
+with $`H_0` replaced by $`0`. -/
 theorem hamiltonianCurvature_cappedExchangePerturbation_eq_zero (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 2 < L)
@@ -843,12 +866,13 @@ open Floer Topology
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ} {L : ℝ}
 
-/-- **The integrated curvature of the capped input-exchange family is bounded uniformly.** This is
-the vector-space case of
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`: for
-the member `c ∈ [0, 1]` of the input-exchange family capped at `0` along a neck of length `L > 4`,
-for period-one `C¹` Hamiltonians `H_q` on a symplectic vector space with `|H_q| ≤ B_q`, and every
-map `u` into it, the integral of `|R_K(z, u(z))|` over the plane is at most `B_0 + ∑ q, B_q`. -/
+/-- *The integrated curvature of the capped input-exchange family is bounded uniformly.* This is the
+vector-space case of
+{name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le`:
+for the member $`c \in [0, 1]` of the input-exchange family capped at $`0` along a neck of length
+$`L > 4`, for period-one $`C^1` Hamiltonians $`H_q` on a symplectic vector space with
+$`|H_q| \le B_q`, and every map {lean}`u` into it, the integral of $`|R_K(z, u(z))|` over the plane
+is at most $`B_0 + \sum_q B_q`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (hL : 4 < L)
     {B : Puncture → ℝ} (hB : ∀ q t x, |H q t x| ≤ B q) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -861,12 +885,11 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le (ω :
   simpa using ω.constSmooth.lintegral_enorm_hamiltonianCurvature_cappedExchangePerturbation_le hH
     (fun q ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHs q).contMDiff) hL hB hc₀ hc₁ u
 
-/-- **The curvature of the capped family vanishes outside the truncation.** This is the
-vector-space case of
-`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`: for period-one
-`C¹` Hamiltonians, `L > 2`, `0 ≤ c ≤ 1` and `R ≥ max (L - 1) 2`, the curvature of the member `c`
-of the capped family vanishes on the capped domain `ℂ ∖ {1}` outside the truncation with recentred
-output end. -/
+/-- *The curvature of the capped family vanishes outside the truncation.* This is the vector-space
+case of {name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_eq_zero`: for
+period-one $`C^1` Hamiltonians, $`L > 2`, $`0 \le c \le 1` and {lean}`R ≥ max (L - 1) 2`, the
+curvature of the member {lean}`c` of the capped family vanishes on the capped domain
+$`\mathbb{C} \setminus \{1\}` outside the truncation with recentred output end. -/
 theorem hamiltonianCurvature_cappedExchangePerturbation_eq_zero (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (hL : 2 < L)
     {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {R : ℝ} (hR : L - 1 ≤ R) (hR₂ : 2 ≤ R) {z : ℝ × ℝ}

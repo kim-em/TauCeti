@@ -11,73 +11,81 @@ import TauCeti.Geometry.Symplectic.Area.ThricePuncturedSphere
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Topology.Separation.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a sphere with moving input ends in terms of the actions of its ends
 
-The associativity of the pair-of-pants product compares the two products `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through a family of four-punctured spheres whose input ends sit at moving punctures of
-`ℂ`. An input end `i` has a center `c i`, a nonzero scale `a i` and the end lift
-`φ_i(z) = c i + a i φ₀(z)`, and the output end at `∞` keeps the end lift `φ_∞`; the sphere carries
-the datum `K = TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, which is `H_i(t) dt` far out
-on the input end `i` and `Hout(t) dt` far out on the output end. Suppose the discs
-`‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`.
+The associativity of the pair-of-pants product compares the two products $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through a family of four-punctured spheres whose input ends sit at moving punctures
+of $`\mathbb{C}`. An input end $`i` has a center $`c(i)`, a nonzero scale $`a(i)` and the end lift
+$`\varphi_i(z) = c i + a i \varphi_0(z)`, and the output end at $`\infty` keeps the end lift
+$`\varphi_{\infty}`; the sphere carries the datum $`K` =
+{name}`TauCeti.Floer.puncturedSpherePerturbation` of $`c`, $`a`, $`H` and $`Hout`, which is
+$`H_i(t) dt` far out on the input end $`i` and $`\mathrm{Hout}(t)\,dt` far out on the output end.
+Suppose the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`.
 
-For a map `u` into a symplectic vector space `(V, ω)`, write `ℓ_i(R)(t) = u(φ_i(R + i t))` and
-`ℓ_∞(R)(t) = u(φ_∞(-R + i t))` for its loops along the boundary circles of the truncation `Σ_R`
-(`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`). This file rewrites the energy identity
-of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds.Truncation` with the
-Hamiltonian actions `A_H(x) = a(x) + ∫₀¹ H(t, x(t)) dt`
-(`TauCeti.SymplecticForm.hamiltonianAction`):
+For a map $`u` into a symplectic vector space $`(V, \omega)`, write
+$`\mathcal{l}_i(R)(t) = u(\varphi_i(R + i t))` and
+$`\mathcal{l}_{\infty}(R)(t) = u(\varphi_{\infty}(-R + i t))` for its loops along the boundary
+circles of the truncation $`\Sigma_R`
+({name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`). This file rewrites the energy
+identity of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds.Truncation`
+with the Hamiltonian actions $`A_H(x) = a(x) + \int_0^1 H(t, x(t))\,dt`
+({name}`TauCeti.SymplecticForm.hamiltonianAction`):
 
-`∫_{Σ_R} E = ∑ i, A_{H_i}(ℓ_i(R)) - A_{Hout}(ℓ_∞(R)) - ∫_{Σ_R} R_K(u)`
+$`\int_{\Sigma_R} E = \sum_i A_{H_i}(\ell_i(R)) - A_{\mathrm{Hout}}(\ell_{\infty}(R)) - \int_{\Sigma_R} R_K(u)`
 
-for `R ≥ 2` and `u` of class `C²` near `Σ_R`
-(`integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction`, in
-the namespace `TauCeti.SymplecticForm`).
-The symplectic area over `Σ_R`, a disc with holes, is the sum of the loop areas of the input loops
-minus that of the output loop by Stokes' formula
-(`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub`), and the
-cutoff `β(R - 1)` of the Hamiltonian terms is `1` for `R ≥ 2`.
+for $`R \ge 2` and $`u` of class $`C^2` near $`\Sigma_R`
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction)}`integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction`,
+in the namespace {name}`TauCeti.SymplecticForm`). The symplectic area over $`\Sigma_R`, a disc with
+holes, is the sum of the loop areas of the input loops minus that of the output loop by Stokes'
+formula
+({name (full := TauCeti.SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub)}`SymplecticForm.integral_fderiv_apply_closedBall_sdiff_iUnion_ball_eq_sum_loopArea_sub`),
+and the cutoff $`\beta(R - 1)` of the Hamiltonian terms is $`1` for $`R \ge 2`.
 
-If `|H_i| ≤ B_i` and `|Hout| ≤ Bout`, the energy over `Σ_R` therefore differs from
-`∑ i, A_{H_i}(ℓ_i(R)) - A_{Hout}(ℓ_∞(R))` by at most `∑ i, B_i + Bout`, uniformly in `R` and in the
-configuration of the input ends
-(`abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`, in the same
-namespace).
-For a solution of the Floer equation with tame almost complex structures the energy density is
-nonnegative, which gives the action bound
+If $`|H_i| \le B_i` and $`|\mathrm{Hout}| \le \mathrm{Bout}`, the energy over $`\Sigma_R` therefore
+differs from $`\sum_i A_{H_i}(\ell_i(R)) - A_{\mathrm{Hout}}(\ell_{\infty}(R))` by at most
+$`\sum_i B_i + \mathrm{Bout}`, uniformly in $`R` and in the configuration of the input ends
+({forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le)}`abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`,
+in the same namespace). For a solution of the Floer equation with tame almost complex structures the
+energy density is nonnegative, which gives the action bound
 
-`A_{Hout}(ℓ_∞(R)) ≤ ∑ i, A_{H_i}(ℓ_i(R)) + (∑ i, B_i + Bout)`
+$`A_{\mathrm{Hout}}(\ell_{\infty}(R)) \le \sum_i A_{H_i}(\ell_i(R)) + \left(\sum_i B_i + \mathrm{Bout}\right)`
 
 on every truncation
-(`SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation`), and its
-limit `a_∞ ≤ ∑ i, a_i + (∑ i, B_i + Bout)` when the actions of the end loops converge to `a_i` and
-`a_∞`
-(`le_sum_add_sum_add_of_tendsto_hamiltonianAction_puncturedSpherePerturbation`, in the same
-namespace). This is the potential bound that the counts of such solutions need as the coefficients
-of a kernel of completed Novikov combinations, as for the pair of pants
-(`SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction`).
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation)}`SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation`),
+and its limit $`a_{\infty} \le \sum_i a_i + \left(\sum_i B_i + \mathrm{Bout}\right)` when the
+actions of the end loops converge to $`a_i` and $`a_{\infty}`
+({forward (full := TauCeti.SymplecticForm.le_sum_add_sum_add_of_tendsto_hamiltonianAction_puncturedSpherePerturbation)}`le_sum_add_sum_add_of_tendsto_hamiltonianAction_puncturedSpherePerturbation`,
+in the same namespace). This is the potential bound that the counts of such solutions need as the
+coefficients of a kernel of completed Novikov combinations, as for the pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action")}`TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction`).
 
 For a solution on the whole sphere minus its punctures, the points of the plane other than the
-centers `c i`, the energy is then
+centers $`c(i)`, the energy is then
 
-`E(u) = ∑ i, a_i - a_∞ - ∫ R_K(u)`
+$`E(u) = \sum_i a_i - a_{\infty} - \int R_K(u)`
 
-(`SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_eq`): the truncations
-exhaust the sphere minus its punctures, the energy over them converges to the energy by monotone
-convergence, and the curvature is integrable. In particular `E(u) ≤ ∑ i, a_i - a_∞ + (∑ i, B_i +
-Bout)` (`SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_le`). These are the
-energy identity and energy bound `E = A₁ + A₂ + A₃ - A₀ - ∫ R_K` of the associativity family on its
-part `0 ≤ τ ≤ 1`, where its datum is that of the moving input ends
-(`TauCeti.Floer.associativityPerturbation_of_mem_Icc`), for a vector space target, on which every
-sphere has zero area.
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_eq`):
+the truncations exhaust the sphere minus its punctures, the energy over them converges to the energy
+by monotone convergence, and the curvature is integrable. In particular
+$`E(u) \le \sum_i a_i - a_{\infty} + \left(\sum_i B_i + \mathrm{Bout}\right)`
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_le)}`SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_le`).
+These are the energy identity and energy bound $`E = A_1 + A_2 + A_3 - A_0 - \int R_K` of the
+associativity family on its part $`0 \le \tau \le 1`, where its datum is that of the moving input
+ends
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityPerturbation_of_mem_Icc`),
+for a vector space target, on which every sphere has zero area.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for operations on punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations on punctured surfaces.
 -/
 
@@ -94,10 +102,10 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ}
 
-/-- **Stokes' formula on the truncated sphere with moving input ends, in real coordinates.** For a
-map `u` which is `C²` on an open set containing the truncation `Σ_R`, `R ≥ 1`, the symplectic area
-of `u` over `Σ_R` is the sum of the loop areas of the input end loops minus the loop area of the
-output end loop. -/
+/-- *Stokes' formula on the truncated sphere with moving input ends, in real coordinates.* For a map
+{lean}`u` which is $`C^2` on an open set containing the truncation $`\Sigma_R`, $`R \ge 1`, the
+symplectic area of {lean}`u` over $`\Sigma_R` is the sum of the loop areas of the input end loops
+minus the loop area of the output end loop. -/
 private theorem integral_symplecticForm_fderiv_puncturedSphereTruncation (ω : SymplecticForm V)
     (ha : ∀ i, a i ≠ 0) (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {u : ℝ × ℝ → V} {R : ℝ}
@@ -123,17 +131,19 @@ private theorem integral_symplecticForm_fderiv_puncturedSphereTruncation (ω : S
     equivRealProdCLM_I] at h
   rw [Complex.setIntegral_preimage_equivRealProdCLM_symm, Complex.ofReal_neg, ← h]
 
-/-- **The energy identity on the truncated sphere with moving input ends, in terms of actions.**
-Let `K` be the datum `puncturedSpherePerturbation c a H Hout` of input ends with centers `c i`,
-nonzero scales `a i` and period-one `C¹` Hamiltonians `H i`, and of the output end at `∞` with the
-period-one `C¹` Hamiltonian `Hout`, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the
-global coordinate `z = s + i t` of `ℂ`. Suppose the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise
-disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`. For a map `u` which is `C²` on an open set
-containing the truncation `Σ_R`, `R ≥ 2`, the Floer energy over `Σ_R` is the sum of the
-Hamiltonian actions of the input loops `ℓ_i(t) = u(c i + a i φ₀(R + i t))`, minus the action of the
-output loop `ℓ_∞(t) = u(φ_∞(-R + i t))`, minus the integrated curvature:
+/-- *The energy identity on the truncated sphere with moving input ends, in terms of actions.* Let
+$`K` be the datum {lean}`puncturedSpherePerturbation c a H Hout` of input ends with centers $`c(i)`,
+nonzero scales $`a(i)` and period-one $`C^1` Hamiltonians $`H(i)`, and of the output end at
+$`\infty` with the period-one $`C^1` Hamiltonian {lean}`Hout`, with components $`K_s(z) = K(z)(1)`
+and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`. Suppose the discs
+$`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`.
+For a map {lean}`u` which is $`C^2` on an open set containing the truncation $`\Sigma_R`,
+$`R \ge 2`, the Floer energy over $`\Sigma_R` is the sum of the Hamiltonian actions of the input
+loops $`\mathcal{l}_i(t) = u(c i + a i \varphi_0(R + i t))`, minus the action of the output loop
+$`\mathcal{l}_{\infty}(t) = u(\varphi_{\infty}(-R + i t))`, minus the integrated curvature:
 
-`∫_{Σ_R} E = ∑ i, A_{H_i}(ℓ_i) - A_{Hout}(ℓ_∞) - ∫_{Σ_R} R_K(u)`. -/
+$`\int_{\Sigma_R} E = \sum_i A_{H_i}(\ell_i) - A_{\mathrm{Hout}}(\ell_{\infty}) - \int_{\Sigma_R} R_K(u)`.
+-/
 theorem integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -162,12 +172,13 @@ theorem integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_su
   simp only [hamiltonianAction_def, Finset.sum_add_distrib]
   ring
 
-/-- **The energy and the actions on a truncated sphere with moving input ends.** Under the
-hypotheses of
-`integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction`,
-if the Hamiltonians are bounded, `|H i| ≤ B i` and `|Hout| ≤ Bout`, then the Floer energy over the
-truncation `Σ_R`, `R ≥ 2`, differs from `∑ i, A_{H_i}(ℓ_i) - A_{Hout}(ℓ_∞)` by at most
-`∑ i, B i + Bout`, uniformly in `R` and in the configuration of the input ends. -/
+/-- *The energy and the actions on a truncated sphere with moving input ends.* Under the hypotheses
+of
+{name}`integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction`,
+if the Hamiltonians are bounded, $`|H i| \le B i` and $`|\mathrm{Hout}| \le \mathrm{Bout}`, then the
+Floer energy over the truncation $`\Sigma_R`, $`R \ge 2`, differs from
+$`\sum_i A_{H_i}(\ell_i) - A_{\mathrm{Hout}}(\ell_{\infty})` by at most {lean}`∑ i, B i + Bout`,
+uniformly in {lean}`R` and in the configuration of the input ends. -/
 theorem abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -194,17 +205,17 @@ theorem abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_s
   simp only [hamiltonianAction_def, Finset.sum_add_distrib]
   ring
 
-/-- **The action bound on a truncated sphere with moving input ends.** Under the hypotheses of
-`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`,
-let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the truncation `Σ_R`, `R ≥ 2`, for
-almost complex structures `J(z)` tamed by `ω`. Then the action of the output loop
-`ℓ_∞(t) = u(φ_∞(-R + i t))` is at most the sum of the actions of the input loops
-`ℓ_i(t) = u(c i + a i φ₀(R + i t))` plus `∑ i, B i + Bout`:
+/-- *The action bound on a truncated sphere with moving input ends.* Under the hypotheses of
+{name}`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`,
+let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the truncation $`\Sigma_R`,
+$`R \ge 2`, for almost complex structures $`J(z)` tamed by {lean}`ω`. Then the action of the output
+loop $`\mathcal{l}_{\infty}(t) = u(\varphi_{\infty}(-R + i t))` is at most the sum of the actions of
+the input loops $`\mathcal{l}_i(t) = u(c i + a i \varphi_0(R + i t))` plus {lean}`∑ i, B i + Bout`:
 
-`A_{Hout}(ℓ_∞) ≤ ∑ i, A_{H_i}(ℓ_i) + (∑ i, B i + Bout)`.
+$`A_{\mathrm{Hout}}(\ell_{\infty}) \le \sum_i A_{H_i}(\ell_i) + \left(\sum_i B(i) + \mathrm{Bout}\right)`.
 
-The bound does not depend on `R` or on the configuration of the input ends, and no convergence of
-the actions as `R → ∞` is assumed. -/
+The bound does not depend on {lean}`R` or on the configuration of the input ends, and no convergence
+of the actions as $`R \to \infty` is assumed. -/
 theorem hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -236,19 +247,20 @@ theorem hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation
       hHout hHouts ha hsep hout hB hBout hUo hTU hu hR)).2
   linarith
 
-/-- **The action bound for a sphere with moving input ends.** Let `u` be a map which is `C²` on the
-sphere minus its punctures, the points of the plane other than the centers `c i`, and solves the
-Floer equation `(du - X_K)^{0,1} = 0` there for almost complex structures `J(z)` tamed by `ω`, under
-the hypotheses of
-`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`
+/-- *The action bound for a sphere with moving input ends.* Let {lean}`u` be a map which is $`C^2`
+on the sphere minus its punctures, the points of the plane other than the centers $`c(i)`, and
+solves the Floer equation $`(du - X_K)^{0,1} = 0` there for almost complex structures $`J(z)` tamed
+by {lean}`ω`, under the hypotheses of
+{name}`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`
 on the Hamiltonians and the configuration. If the actions of the input loops
-`ℓ_i(R)(t) = u(c i + a i φ₀(R + i t))` converge to `a' i` and the actions of the output loops
-`ℓ_∞(R)(t) = u(φ_∞(-R + i t))` converge to `aout` as `R → ∞`, then
+$`\mathcal{l}_i(R)(t) = u(c i + a i \varphi_0(R + i t))` converge to $`a'(i)` and the actions of the
+output loops $`\mathcal{l}_{\infty}(R)(t) = u(\varphi_{\infty}(-R + i t))` converge to {lean}`aout`
+as $`R \to \infty`, then
 
-`aout ≤ ∑ i, a' i + (∑ i, B i + Bout)`.
+{lean}`aout ≤ ∑ i, a' i + (∑ i, B i + Bout)`.
 
-This is the limit `R → ∞` of
-`SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation`. -/
+This is the limit $`R \to \infty` of
+{name}`SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_puncturedSpherePerturbation`. -/
 theorem le_sum_add_sum_add_of_tendsto_hamiltonianAction_puncturedSpherePerturbation
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -278,9 +290,10 @@ theorem le_sum_add_sum_add_of_tendsto_hamiltonianAction_puncturedSpherePerturbat
         (isOpen_forall_ne Complex.equivRealProdCLM.symm.continuous) (hTS R) hu hR
         (fun z hz ↦ hJ z (hTS R hz)) fun z hz ↦ hfloer z (hTS R hz)⟩
 
-/-- The energy of a solution over the truncations `Σ_R` of the sphere with moving input ends
+/-- The energy of a solution over the truncations $`\Sigma_R` of the sphere with moving input ends
 converges to its energy over the sphere minus its punctures, by monotone convergence. Over each
-`Σ_R` it is the real energy integral, the energy density being nonnegative and integrable there. -/
+$`\Sigma_R` it is the real energy integral, the energy density being nonnegative and integrable
+there. -/
 private theorem tendsto_ofReal_integral_floerEnergyDensity_puncturedSphereTruncation
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -310,16 +323,17 @@ private theorem tendsto_ofReal_integral_floerEnergyDensity_puncturedSphereTrunca
       (isOpen_forall_ne Complex.equivRealProdCLM.symm.continuous) (hTsub R) hu)
     ((ae_restrict_iff' hTm).2 (Eventually.of_forall fun z hz ↦ he z (hTsub R hz)))]
 
-/-- **The energy of a sphere with moving input ends.** Let `u` be a map which is `C²` on the sphere
-minus its punctures, the points of the plane other than the centers `c i`, and solves the Floer
-equation `(du - X_K)^{0,1} = 0` there for almost complex structures `J(z)` tamed by `ω`, under the
-hypotheses of
-`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`
+/-- *The energy of a sphere with moving input ends.* Let {lean}`u` be a map which is $`C^2` on the
+sphere minus its punctures, the points of the plane other than the centers $`c(i)`, and solves the
+Floer equation $`(du - X_K)^{0,1} = 0` there for almost complex structures $`J(z)` tamed by
+{lean}`ω`, under the hypotheses of
+{name}`SymplecticForm.abs_integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_sub_sum_le`
 on the Hamiltonians and the configuration. If the actions of the input loops
-`ℓ_i(R)(t) = u(c i + a i φ₀(R + i t))` converge to `a' i` and the actions of the output loops
-`ℓ_∞(R)(t) = u(φ_∞(-R + i t))` converge to `aout` as `R → ∞`, then the energy of `u` is
+$`\mathcal{l}_i(R)(t) = u(c i + a i \varphi_0(R + i t))` converge to $`a'(i)` and the actions of the
+output loops $`\mathcal{l}_{\infty}(R)(t) = u(\varphi_{\infty}(-R + i t))` converge to {lean}`aout`
+as $`R \to \infty`, then the energy of {lean}`u` is
 
-`E(u) = ∑ i, a' i - aout - ∫ R_K(u)`,
+$`E(u) = \sum_i a'(i) - \mathrm{aout} - \int R_K(u)`,
 
 the curvature being integrable over the sphere minus its punctures. In particular the energy is
 finite. -/
@@ -392,9 +406,9 @@ theorem lintegral_floerEnergyDensity_puncturedSpherePerturbation_eq (ω : Symple
     integral_floerEnergyDensity_puncturedSpherePerturbation_truncation_eq_sum_hamiltonianAction
       ω hH hHs hHout hHouts ha hsep hout hSo (hTsub R) hu hR2]
 
-/-- **The energy bound for a sphere with moving input ends.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_eq`, the energy of `u` is
-at most `∑ i, a' i - aout + (∑ i, B i + Bout)`. -/
+/-- *The energy bound for a sphere with moving input ends.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_puncturedSpherePerturbation_eq`, the energy of
+{lean}`u` is at most {lean}`∑ i, a' i - aout + (∑ i, B i + Bout)`. -/
 theorem lintegral_floerEnergyDensity_puncturedSpherePerturbation_le (ω : SymplecticForm V)
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 1 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 1 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)

@@ -10,59 +10,70 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Exchange.Closed
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Exchange.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point of the input-exchange family
 
 Graded commutativity of the pair-of-pants product compares the product with the product of the
-exchanged inputs through the input-exchange family of Floer data on `S = ℂ ∖ {0, 1}`: the
-perturbations `K_c = TauCeti.Floer.exchangePerturbation H c`, `c ∈ [0, 1]`, whose output end is
-the end at `∞` recentred at `c`, with structures `J_c`. In a closed manifold `M`, a sequence of
-smooth solutions `uₖ` for parameters `cₖ` in a compact window `C ⊆ [0, 1]`, of bounded topological
-energy, has a subsequence whose parameters converge to some `c₀ ∈ C`, converging in `C¹` off a
-finite set `Z ⊆ S` of bubbling points to a solution `v` for the limit datum, and every `z ∈ Z`
-carries a mass `m z ≥ δ`, the energy lost there (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`).
+exchanged inputs through the input-exchange family of Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`: the perturbations $`K_c` =
+{name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`, $`c \in [0, 1]`, whose output
+end is the end at $`\infty` recentred at $`c`, with structures $`J_c`. In a closed manifold $`M`, a
+sequence of smooth solutions $`u_k` for parameters $`c_k` in a compact window $`C \subseteq [0, 1]`,
+of bounded topological energy, has a subsequence whose parameters converge to some $`c_0 \in C`,
+converging in $`C^1` off a finite set $`Z \subseteq S` of bubbling points to a solution $`v` for the
+limit datum, and every $`z \in Z` carries a mass $`m z \ge \delta`, the energy lost there (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange`).
 
 This file proves that every bubbling point carries a bubble, whose area is at most the energy lost
-there (`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange`, in the same
-namespace): along a further subsequence, the solutions rescaled at points `c'ₙ → z` by factors
-`εₙ → 0` converge to a smooth plane `w : ℝ × ℝ → M`, holomorphic for the structure `J_{c₀}(z, ·)`
-frozen at the limit parameter and the bubbling point, whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a
-quantum `κ(c₀, z) > 0`, fixed with the data before the sequence, and the mass `m z`.
+there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange`,
+in the same namespace): along a further subsequence, the solutions rescaled at points $`c'_n \to z`
+by factors $`\varepsilon_n \to 0` converge to a smooth plane
+$`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for the structure $`J_{c_0}(z, \cdot)` frozen
+at the limit parameter and the bubbling point, whose area $`\int \omega(\partial_s w, \partial_t w)`
+lies between a quantum $`\kappa(c_0, z) > 0`, fixed with the data before the sequence, and the mass
+$`m z`.
 
-The rescaling at `z` reads the data on a neighbourhood of `(c₀, z)`, which contains parameters
-outside `C`. So the structures are assumed tamed by `ω` on the open set `W` of data, over `S`, and
-uniformly tame over its compact subsets, rather than only for parameters in `C`. The perturbations
-are smooth jointly in the parameter, the point of `S` and the target point for every real
-parameter, so their Hamiltonian vector fields are bounded over every compact set of pairs `(c, z)`
-with `z ∈ S` (`exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le`), and no bound on
-them is assumed. The quanta, the bubbles and the upper bound by the mass come from the bubbles at
-the bubbling points of a family on an open domain, applied to the data on `W ∩ (ℝ × S)`
-(`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`).
+The rescaling at $`z` reads the data on a neighbourhood of $`(c_0, z)`, which contains parameters
+outside $`C`. So the structures are assumed tamed by $`\omega` on the open set $`W` of data, over
+$`S`, and uniformly tame over its compact subsets, rather than only for parameters in $`C`. The
+perturbations are smooth jointly in the parameter, the point of $`S` and the target point for every
+real parameter, so their Hamiltonian vector fields are bounded over every compact set of pairs
+$`(c, z)` with $`z \in S`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le)}`exists_forall_norm_mvfderiv_hamiltonianVectorField_exchange_le`),
+and no bound on them is assumed. The quanta, the bubbles and the upper bound by the mass come from
+the bubbles at the bubbling points of a family on an open domain, applied to the data on
+$`W \cap (\mathbb{R} \times S)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`).
 
-The bubbles are planes. When `ω` is closed, each of them extends, by the removal of its singularity
-at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure,
-whose class in `π₂(M)` has symplectic area between the quantum `κ(c₀, z)` and the mass `m z` lost at
-its bubbling point (`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). The breaking of Floer cylinders off the three
-ends is not treated here.
+The bubbles are planes. When $`\omega` is closed, each of them extends, by the removal of its
+singularity at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen
+structure, whose class in $`\pi_2(M)` has symplectic area between the quantum $`\kappa(c_0, z)` and
+the mass $`m z` lost at its bubbling point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The breaking of Floer cylinders off
+the three ends is not treated here.
 
 ## Main results
 
-* `exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: Gromov–Floer compactness along the input-exchange family
-  in a closed manifold, with a bubble at every bubbling point.
-* `exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange`, in the same
-  namespace: when `ω` is closed, every bubbling point of the input-exchange family carries a
-  pseudoholomorphic sphere whose class has area between the quantum and the mass lost there.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: Gromov–Floer compactness along the
+  input-exchange family in a closed manifold, with a bubble at every bubbling point.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange`,
+  in the same namespace: when $`\omega` is closed, every bubbling point of the input-exchange family
+  carries a pseudoholomorphic sphere whose class has area between the quantum and the mass lost
+  there.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
 -/
@@ -81,42 +92,47 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Gromov–Floer compactness for the input-exchange family in a closed manifold, with a bubble
-at every bubbling point.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q`
-be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, and let `K_c` be the perturbations of the
-input-exchange family. Let `J_c(z, x)` be structures on the tangent spaces of `M`, which read in the
-chart at every point of `M` are `C²` jointly in `(c, z, y)` on `W × (chart target)` for an open
-`W ⊇ C × S`, where `C ⊆ [0, 1]` is a compact window of parameters and `S = ℂ ∖ {0, 1}` (in real
-coordinates), and which beyond `T₀` are structures `J_q(t, x)` independent of `c` in the end
-coordinates of each input end `q` and of the output end recentred at `c`. Let `e : M → F` be an
-injective `C¹` map into a normed space, such as the Whitney embedding. Let moreover the structures
-`J_c(z, ·)` be tamed by `ω` for `(c, z) ∈ W` with `z ∈ S`, uniformly tame with respect to `e` over
-every compact subset of `W` lying over `S`, and let every frozen structure `J_c(z, ·)`, `c ∈ C`,
-`z ∈ S`, be a smooth almost complex structure. There are a threshold `δ > 0` and quanta
-`κ(c, z) > 0` for `c ∈ C`, `z ∈ S` with the following property. Let `uₖ` be smooth maps from `S`
-to `M` solving the Floer equation `(du - X_{K_{cₖ}})^{0,1} = 0` for the structures `J_{cₖ}(z, u)`,
-with `cₖ ∈ C`, whose input loops `uₖ(φ_q(R + i t))` and recentred output loops
-`uₖ(cₖ + φ_∞(-R + i t))` converge pointwise to loops `xₖ q` as `R → ∞`, whose symplectic area
-densities are integrable over `S`, and whose topological energy
-`∫_S uₖ^*ω + ∑ q, ±∫₀¹ H_q(t, xₖ q t) dt` is at most `A`. Then there are a subsequence `φ`, a limit
-`c₀ ∈ C` of the parameters `c_{φ n}`, a finite set `Z ⊆ S`, a map `v` and masses `m` such that,
-along `φ`, the conclusions of the energy theorem
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange` hold:
+/-- *Gromov–Floer compactness for the input-exchange family in a closed manifold, with a bubble at
+every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+$`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, and let $`K_c` be the perturbations
+of the input-exchange family. Let $`J_c(z, x)` be structures on the tangent spaces of {lean}`M`,
+which read in the chart at every point of {lean}`M` are $`C^2` jointly in $`(c, z, y)` on
+$`W \times (\text{chart target})` for an open $`W \supseteq C \times S`, where $`C \subseteq [0, 1]`
+is a compact window of parameters and $`S = \mathbb{C} \setminus \{0, 1\}` (in real coordinates),
+and which beyond {lean}`T₀` are structures $`J_q(t, x)` independent of $`c` in the end coordinates
+of each input end $`q` and of the output end recentred at $`c`. Let $`e : M \to F` be an injective
+$`C^1` map into a normed space, such as the Whitney embedding. Let moreover the structures
+$`J_c(z, \cdot)` be tamed by {lean}`ω` for $`(c, z) \in W` with $`z \in S`, uniformly tame with
+respect to {lean}`e` over every compact subset of {lean}`W` lying over $`S`, and let every frozen
+structure $`J_c(z, \cdot)`, $`c \in C`, $`z \in S`, be a smooth almost complex structure. There are
+a threshold $`\delta > 0` and quanta $`\kappa(c, z) > 0` for $`c \in C`, $`z \in S` with the
+following property. Let $`u_k` be smooth maps from $`S` to {lean}`M` solving the Floer equation
+$`(du - X_{K_{c_k}})^{0,1} = 0` for the structures $`J_{c_k}(z, u)`, with $`c_k \in C`, whose input
+loops $`u_k(\varphi_q(R + i t))` and recentred output loops $`u_k(c_k + \varphi_{\infty}(-R + i t))`
+converge pointwise to loops $`x_k q` as $`R \to \infty`, whose symplectic area densities are
+integrable over $`S`, and whose topological energy
+$`\int_S u_k^*\omega + \sum_q \pm\int_0^1 H_q(t, x_k q t)\, dt` is at most $`A`. Then there are a
+subsequence $`\varphi`, a limit $`c_0 \in C` of the parameters $`c_{\varphi n}`, a finite set
+$`Z \subseteq S`, a map $`v` and masses $`m` such that, along $`\varphi`, the conclusions of the
+energy theorem
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_exchange` hold:
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* `v` is `C¹` on `S \ Z`, and the solutions converge to `v` on `S \ Z`, locally uniformly after
-  applying `e`, pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation for `K_{c₀}`, `J_{c₀}` on `S \ Z`, with integrable energy density
-  there;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`, the limit of the energies of small discs about `z`
-  minus the energy of `v` on the punctured disc, and the energy of `v` over `S \ Z` and the masses
-  together are at most `A + B₀ + B₁ + B_∞`;
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* $`v` is $`C^1` on $`S \setminus Z`, and the solutions converge to $`v` on $`S \setminus Z`,
+  locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart
+  of {lean}`M`;
+* $`v` solves the Floer equation for $`K_{c_0}`, $`J_{c_0}` on $`S \setminus Z`, with integrable
+  energy density there;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`, the limit of the energies of small discs
+  about $`z` minus the energy of $`v` on the punctured disc, and the energy of $`v` over
+  $`S \setminus Z` and the masses together are at most $`A + B_0 + B_1 + B_{\infty}`;
 
-and moreover every point `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres
-`c'ₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the frozen
-structure `J_{c₀}(z, ·)`, such that the rescaled maps `y ↦ u_{φ (ψ n)}(c'ₙ + εₙ y)` converge to `w`
-locally uniformly through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ(c₀, z)` and
-the mass `m z` lost at `z`. -/
+and moreover every point $`z \in Z` carries a bubble: there are a further subsequence $`\psi`,
+centres $`c'_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane
+$`w`, holomorphic for the frozen structure $`J_{c_0}(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi(\psi(n))}(c'_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+$`\kappa(c_0, z)` and the mass $`m z` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -248,15 +264,17 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchang
     hmE, fun z hz ↦ hbub (fun n ↦ hcC (φ n)) hc₀ hcφ (hZ hz) Z.finite_toSet hδ (fun n ↦ hu (φ n))
       (fun n ↦ hfl (φ n)) (fun n ↦ hint (φ n)) (hconc z hz) hint_v (hm z hz)⟩
 
-/-- **Gromov–Floer compactness for the input-exchange family in a closed manifold, with a
-pseudoholomorphic sphere at every bubbling point.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange`, and if moreover `ω` is
-closed, the conclusions of that theorem hold, and every bubbling point `z ∈ Z` carries a smooth map
-`b` of the Riemann sphere, pseudoholomorphic for a smooth almost complex structure `J₀` equal to the
-frozen structure `J_{c₀}(z, ·)`, to which the solutions rescaled at points `c'ₙ → z` by factors
-`εₙ → 0` converge locally uniformly through `e` on the plane, read in the real coordinates
-`y = (Re ζ, Im ζ)`; the symplectic area `ω(B)` of its class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between
-the quantum `κ(c₀, z)` and the mass `m z` lost at `z`. In particular `B` has positive area. -/
+/-- *Gromov–Floer compactness for the input-exchange family in a closed manifold, with a
+pseudoholomorphic sphere at every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_off_finset_exchange`, and if moreover
+{lean}`ω` is closed, the conclusions of that theorem hold, and every bubbling point $`z \in Z`
+carries a smooth map $`b` of the Riemann sphere, pseudoholomorphic for a smooth almost complex
+structure $`J_0` equal to the frozen structure $`J_{c_0}(z, \cdot)`, to which the solutions rescaled
+at points $`c'_n \to z` by factors $`\varepsilon_n \to 0` converge locally uniformly through
+{lean}`e` on the plane, read in the real coordinates
+$`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the symplectic area $`\omega(B)` of its
+class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa(c_0, z)` and the
+mass $`m z` lost at $`z`. In particular {lean}`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_off_finset_exchange
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

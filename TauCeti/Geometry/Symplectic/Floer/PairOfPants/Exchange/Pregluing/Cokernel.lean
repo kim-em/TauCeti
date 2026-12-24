@@ -10,51 +10,57 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Cokernel
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel along the input-exchange family pre-glued at its output end
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on `S = ℂ ∖ {0, 1}`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Far out on the output end, `K_c` is `H_∞(t) dt` in the end chart
-`φ_c(ζ) = φ'_∞(ζ) + (c, 0)` recentred at `c`. Let `u` solve the Floer equation of `K_c`, converging
-along the recentred output end to an orbit `x`, and let `v` be a Floer cylinder breaking off there.
-Gluing the broken configuration starts from the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued
-at the recentred output end (`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height
-`R - 1` of the recentred end and the translate of `v` beyond `R + 1`.
+$`K_c` $`=` {name}`TauCeti.Floer.exchangePerturbation` $`H` $`c`, $`0 \le c \le 1`, on
+$`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Far out on the output end, $`K_c` is
+$`H_{\infty}(t) dt` in the end chart $`\varphi_c(\zeta) = \varphi'_{\infty}(\zeta) + (c, 0)`
+recentred at $`c`. Let $`u` solve the Floer equation of $`K_c`, converging along the recentred
+output end to an orbit $`x`, and let $`v` be a Floer cylinder breaking off there. Gluing the broken
+configuration starts from the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+pre-glued at the recentred output end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to
+the height $`R - 1` of the recentred end and the translate of $`v` beyond $`R + 1`.
 
-If `u` and `v` are regular in the sense that the formal adjoints `D^*_u` and `D^*_v` satisfy
-injectivity estimates, the formal adjoint along `w_R` satisfies an injectivity estimate whose
-constant does not depend on `R`
-(`eventually_sum_setIntegral_le_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd`
-in the namespace `TauCeti.SymplecticForm`). This file draws the consequence for the realization
-`D_{w_R} : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator along `w_R` for the
-cylindrical weight: for every large `R` at which its coefficient field is essentially bounded, the
-orthogonal complement of its range is zero
-(`eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_exchange`
-in the namespace `TauCeti.SymplecticForm`). So the cokernel of the linearized operator along the
-pre-glued map vanishes for long necks: the range of `D_{w_R}` is dense, and `D_{w_R}` is onto
+If $`u` and $`v` are regular in the sense that the formal adjoints $`D^*_u` and $`D^*_v` satisfy
+injectivity estimates, the formal adjoint along $`w_R` satisfies an injectivity estimate whose
+constant does not depend on $`R`
+({name (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_le_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd)}`eventually_sum_setIntegral_le_floerLinearizationAdjoint_exchangePerturbation_preglueAffineEnd`
+in the namespace {name}`TauCeti.SymplecticForm`). This file draws the consequence for the
+realization $`D_{w_R} : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator along $`w_R`
+for the cylindrical weight: for every large $`R` at which its coefficient field is essentially
+bounded, the orthogonal complement of its range is zero
+({forward (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_exchange)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_exchange`
+in the namespace {name}`TauCeti.SymplecticForm`). So the cokernel of the linearized operator along
+the pre-glued map vanishes for long necks: the range of $`D_{w_R}` is dense, and $`D_{w_R}` is onto
 whenever its range is closed.
 
-The energy in the injectivity estimate along `w_R` reads covector fields on the output end in the
-recentred chart shifted by one unit along the end, `ψ(ζ) = φ'_∞(ζ + 1) + (c, 0)`, so the truncation
-`S_T` and the half-cylinders beyond `T` in the charts need not cover `S`. The vanishing of the
-cokernel only uses the energy on `S_T`, which bounds the `L²` norm there
-(`TauCeti.SymplecticForm.setIntegral_norm_sq_le_adjointEnergy`), through the criterion
-`orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le` in
-the namespace `TauCeti.SymplecticForm`, which spreads the vanishing from `S_T` to `S` by unique
-continuation.
+The energy in the injectivity estimate along $`w_R` reads covector fields on the output end in the
+recentred chart shifted by one unit along the end,
+$`\psi(\zeta) = \varphi'_{\infty}(\zeta + 1) + (c, 0)`, so the truncation $`S_T` and the
+half-cylinders beyond $`T` in the charts need not cover $`S`. The vanishing of the cokernel only
+uses the energy on $`S_T`, which bounds the $`L^2` norm there
+({name}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_adjointEnergy`), through the criterion
+{name (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le)}`orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le`
+in the namespace {name}`TauCeti.SymplecticForm`, which spreads the vanishing from $`S_T` to $`S` by
+unique continuation.
 
-The target is a symplectic vector space. The closedness of the range along `w_R` and a bound on a
-right inverse of `D_{w_R}` that is uniform in `R`, which the Newton iteration needs, are not treated
-here.
+The target is a symplectic vector space. The closedness of the range along $`w_R` and a bound on a
+right inverse of $`D_{w_R}` that is uniform in $`R`, which the Newton iteration needs, are not
+treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the
   family behind the commutativity of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
 -/
 
@@ -71,28 +77,31 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {c : ℝ}
 
-/-- **The cokernel along the input-exchange family pre-glued at its output end vanishes for long
-necks.** Let `H_q` be jointly `C⁴` period-one Hamiltonians and `c ∈ [0, 1]`. Let `J` be a family of
-almost complex structures on `S = ℂ ∖ {0, 1}`, `C³` on `S × V`, which far out on the output end
-recentred at `c`, beyond the height `2`, is a `C²` family of structures `J_∞(t)`. Let `x` be a
-one-periodic orbit of the positive end Hamiltonian `H'_∞`. Let `u` be a map that is `C³` on `S` and
-a solution of the Floer equation of `K_c = exchangePerturbation H c` far out on the recentred
-output end, and let `v` be a `C³` Floer cylinder for `J_∞(t)` and `H'_∞(t) dt`, of period one in
-`t`. Suppose that `u` read in the recentred chart converges to `x` in `C¹` at the exponential rate
-`κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The cokernel along the input-exchange family pre-glued at its output end vanishes for long
+necks.* Let $`H_q` be jointly $`C^4` period-one Hamiltonians and $`c \in [0, 1]`. Let {lean}`J` be a
+family of almost complex structures on $`S = \mathbb{C} \setminus \{0, 1\}`, $`C^3` on
+$`S \times V`, which far out on the output end recentred at {lean}`c`, beyond the height $`2`, is a
+$`C^2` family of structures $`J_{\infty}(t)`. Let {lean}`x` be a one-periodic orbit of the positive
+end Hamiltonian $`H'_{\infty}`. Let {lean}`u` be a map that is $`C^3` on $`S` and a solution of the
+Floer equation of $`K_c = \operatorname{exchangePerturbation}(H, c)` far out on the recentred output
+end, and let {lean}`v` be a $`C^3` Floer cylinder for $`J_{\infty}(t)` and $`H'_{\infty}(t) dt`, of
+period one in $`t`. Suppose that {lean}`u` read in the recentred chart converges to {lean}`x` in
+$`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`,
+and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in `S`, where `E_u(η)` is the energy of `η` read beyond
-  the height `T ≥ 0` in the positive end charts of the input ends and in the shifted recentred
-  chart `ψ(ζ) = φ'_∞(ζ + 1) + (c, 0)` of the output end, plus the energy of `η` on the truncation
-  `S_T`, and `ρ` is the cylindrical weight;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-  covector fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in $`S`, where $`E_u(\eta)` is the
+  energy of $`\eta` read beyond the height $`T \ge 0` in the positive end charts of the input ends
+  and in the shifted recentred chart $`\psi(\zeta) = \varphi'_{\infty}(\zeta + 1) + (c, 0)` of the
+  output end, plus the energy of $`\eta` on the truncation $`S_T`, and $`\rho` is the cylindrical
+  weight;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator of `(J, K_c)` along `w_R = preglueAffineEnd c 1 ∞ x u v R` on conformal jets is
-essentially bounded on `S`, the orthogonal complement of the range of the realization
-`D_{w_R} : W^{1,2}_0(S, V) → L²(S, V)` is zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator of $`(J, K_c)` along $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` on
+conformal jets is essentially bounded on $`S`, the orthogonal complement of the range of the
+realization $`D_{w_R} : W^{1,2}_0(S, V) \to L^2(S, V)` is zero. -/
 theorem
   eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_exchange
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

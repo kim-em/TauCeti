@@ -13,66 +13,71 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
 import TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint along a pair of pants pre-glued to a Floer cylinder
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}` whose end `q`, read in the positive end chart
-`φ'_q` (`TauCeti.Floer.positiveEndChart`), converges to a nondegenerate orbit `x`, and let `v` be a
-Floer cylinder converging to `x` as `s → -∞`. Gluing the broken configuration `(u, v)` starts from
-the pre-glued map `w_R` (`TauCeti.Floer.preglueEnd`), which is `u` up to the height
-`R - 1` of the end and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that
-corrects `w_R` to a solution needs a right inverse of the linearized operator along `w_R` whose
-norm is bounded independently of `R`; for regular `u` and `v` it comes from an injectivity
-estimate for the formal adjoint `D^*_{w_R}` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`)
-with a constant independent of `R`, as for broken Floer cylinders in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.Adjoint`.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}` whose end $`q`, read in
+the positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), converges to a
+nondegenerate orbit $`x`, and let $`v` be a Floer cylinder converging to $`x` as $`s \to -\infty`.
+Gluing the broken configuration $`(u, v)` starts from the pre-glued map $`w_R`
+({name}`TauCeti.Floer.preglueEnd`), which is $`u` up to the height $`R - 1` of the end and the
+translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a solution
+needs a right inverse of the linearized operator along $`w_R` whose norm is bounded independently of
+$`R`; for regular $`u` and $`v` it comes from an injectivity estimate for the formal adjoint
+$`D^*_{w_R}` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent
+of $`R`, as for broken Floer cylinders in
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.Adjoint`.
 
-This file proves that estimate on the far part of the end, where `w_R` is close to the
-translate of `v`: for every large `R`, every `C²` covector field `η` supported in the part
-`±s > R / 2` of the end `q` satisfies
+This file proves that estimate on the far part of the end, where $`w_R` is close to the
+translate of $`v`: for every large $`R`, every $`C^2` covector field $`\eta` supported in the part
+$`\pm s > R / 2` of the end $`q` satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C' ∫ |z - c_q|² ‖D^*_{w_R} η (z)‖²`
+$$`\int_{(0, \infty) \times [0, 1]} \left(\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2\right) \le C' \int |z - c_q|^2 \, \|D^*_{w_R} \eta(z)\|^2`
 
-(`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`),
-where `η' = η (φ'_q ·) ∘ (a + b J)` is `η` read in the end chart (`TauCeti.Floer.covectorPullback`),
-`c_q` is the center of the end, and `C'` depends only on the estimate for the formal adjoint of
-`v`, not on `R`. It is the counterpart along `w_R` of the end estimate
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint` along a
-Floer pair of pants.
+({forward (full := TauCeti.SymplecticForm.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`),
+where $`\eta' = \eta (\varphi'_q \cdot) \circ (a + b J)` is $`\eta` read in the end chart
+({name}`TauCeti.Floer.covectorPullback`), $`c_q` is the center of the end, and $`C'` depends only on
+the estimate for the formal adjoint of $`v`, not on $`R`. It is the counterpart along $`w_R` of the
+end estimate
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`
+along a Floer pair of pants.
 
-This is the case of the positive end chart `φ'_q` of the estimate along a map pre-glued at any
-holomorphic end of `TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.Adjoint`,
-`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart`,
-with the Jacobian
-`det dφ'_q = 4π² |z - c_q|²` of the chart as the weight: beyond the height `2` the pair-of-pants
-perturbation pulls back to the cylindrical datum `H'_q(t) dt`
-(`TauCeti.Floer.perturbationPullback_positiveEndChart_stdComplexLineImag_of_le`), and on covector
-fields supported far out on the end the formal adjoint of the data `(J, K_s, K_t)` is that of the
-pair-of-pants data.
+This is the case of the positive end chart $`\varphi'_q` of the estimate along a map pre-glued at
+any holomorphic end of {module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.Adjoint`,
+{name (full := TauCeti.SymplecticForm.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart`,
+with the Jacobian $`\det d\varphi'_q = 4\pi^2 |z - c_q|^2` of the chart as the weight: beyond the
+height $`2` the pair-of-pants perturbation pulls back to the cylindrical datum $`H'_q(t) dt`
+({name}`TauCeti.Floer.perturbationPullback_positiveEndChart_stdComplexLineImag_of_le`), and on
+covector fields supported far out on the end the formal adjoint of the data $`(J, K_s, K_t)` is that
+of the pair-of-pants data.
 
-The same holds at an end moved by an affine map `A(w) = c + a w`, `a ≠ 0`, such as an input end of
-a sphere with moving input ends or the recentred output end of the input-exchange family, for the
-map `w_R = preglueAffineEnd c a q x u v R` pre-glued there (`TauCeti.Floer.preglueAffineEnd`). If
-the datum `w ↦ K(A w) ∘ (a ·)` is `H_q(t) dt` far out on the end `q`, then every `C²` covector
-field `η` with compact support in the part `±s > R / 2` of the moved end satisfies
+The same holds at an end moved by an affine map $`A(w) = c + a w`, $`a \ne 0`, such as an input end
+of a sphere with moving input ends or the recentred output end of the input-exchange family, for the
+map $`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` pre-glued there
+({name}`TauCeti.Floer.preglueAffineEnd`). If the datum $`w \mapsto K(A w) \circ (a \cdot)` is
+$`H_q(t) dt` far out on the end $`q`, then every $`C^2` covector field $`\eta` with compact support
+in the part $`\pm s > R / 2` of the moved end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z - c'_q|² ‖D^*_{w_R} η (z)‖²`
+$$`\int_{(0, \infty) \times [0, 1]} \left(\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2\right) \le 64 \pi^2 C_v \int |z - c'_q|^2 \, \|D^*_{w_R} \eta(z)\|^2`
 
-where `c'_q = c + a c_q` is the moved centre of the end and `η'` is now `η` read in the moved end
-chart `A ∘ φ'_q`, whose Jacobian is `4π² |z - c'_q|²`
-(`TauCeti.Floer.det_fderiv_realChart_add_mul_comp_positiveEndChart`). This is
-`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueAffineEnd`
-in the namespace `TauCeti.SymplecticForm`.
+where $`c'_q = c + a c_q` is the moved centre of the end and $`\eta'` is now $`\eta` read in the
+moved end chart $`A \circ \varphi'_q`, whose Jacobian is $`4\pi^2 |z - c'_q|^2`
+({name}`TauCeti.Floer.det_fderiv_realChart_add_mul_comp_positiveEndChart`). This is
+{forward (full := TauCeti.SymplecticForm.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueAffineEnd)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueAffineEnd`
+in the namespace {name}`TauCeti.SymplecticForm`.
 
-The target is a symplectic vector space. The estimate on the rest of `S`, where `w_R` is `u`, and
-the patching of the two into an injectivity estimate on all of `S`, are not treated here.
+The target is a symplectic vector space. The estimate on the rest of $`S`, where $`w_R` is $`u`, and
+the patching of the two into an injectivity estimate on all of $`S`, are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -87,9 +92,10 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The formal adjoint along the pre-glued pair of pants, for the pair-of-pants data, on a `C²`
-covector field supported beyond the height `R₁` of the end `q`, is continuous when `J` is `C¹` on
-`S × V`, `u` is `C²` there and `x`, `v` are `C²` and of period one. -/
+/-- The formal adjoint along the pre-glued pair of pants, for the pair-of-pants data, on a $`C^2`
+covector field supported beyond the height {lean}`R₁` of the end {lean}`q`, is continuous when
+{lean}`J` is $`C^1` on $`S \times V`, {lean}`u` is $`C^2` there and {lean}`x`, {lean}`v` are $`C^2`
+and of period one. -/
 private theorem continuous_floerLinearizationAdjoint_preglueEnd (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {q : Puncture}
@@ -115,25 +121,27 @@ private theorem continuous_floerLinearizationAdjoint_preglueEnd (ω : Symplectic
   simpa only [positiveEndChart_positiveEndCoord q hc] using
     (hwC (positiveEndCoord q z) hz.2.le).of_le one_le_two
 
-/-- **The end estimate of the formal adjoint along the pre-glued pair of pants.** Let `H_q` be
-jointly `C²` period-one Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}`,
-with `J` `C¹` on `S × V`, which far out on the end `q`, beyond the height `R₁`, are a `C²` family
-of structures `J_q(t)` and the pair-of-pants perturbation of `H`. Let `x` be a one-periodic orbit
-of the positive end Hamiltonian `H'_q`. Let `u` be a map on `S` which is `C²` and solves the Floer
-equation beyond `R₁` on the end `q`, and let `v` be a `C²` Floer cylinder for `J_q(t)` and
-`H'_q(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_q` converges to `x` in `C¹` at the
-exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that the formal adjoint `D^*_v`
-satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector fields of
-period one in `t` vanishing outside a strip. Then for every large gluing parameter `R`, every
-`C²` covector field `η` with compact support in the part `±s > R / 2` of the end `q` satisfies
+/-- *The end estimate of the formal adjoint along the pre-glued pair of pants.* Let $`H_q` be
+jointly $`C^2` period-one Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`, with {lean}`J` $`C^1` on $`S \times V`, which far out on the
+end {lean}`q`, beyond the height {lean}`R₁`, are a $`C^2` family of structures $`J_q(t)` and the
+pair-of-pants perturbation of {lean}`H`. Let {lean}`x` be a one-periodic orbit of the positive end
+Hamiltonian $`H'_q`. Let {lean}`u` be a map on $`S` which is $`C^2` and solves the Floer equation
+beyond {lean}`R₁` on the end {lean}`q`, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_q(t)`
+and $`H'_q(t) dt`, of period one in $`t`. Suppose that $`u \circ \varphi'_q` converges to {lean}`x`
+in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`, and that the formal adjoint $`D^*_v` satisfies the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on $`C^2` covector fields of period one in
+$`t` vanishing outside a strip. Then for every large gluing parameter $`R`, every $`C^2` covector
+field $`\eta` with compact support in the part $`\pm s > R / 2` of the end {lean}`q` satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z - c_q|² ‖D^*_{w_R} η (z)‖²`
+$$`\int_{(0, \infty) \times [0, 1]} \left(\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2\right) \le 64 \pi^2 C_v \int |z - c_q|^2 \, \|D^*_{w_R} \eta(z)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of the data `(J, K_s, K_t)`
-along the pre-glued map `w_R = preglueEnd q x u v R`, where
-`η' = η (φ'_q ·) ∘ (a + b J)` is `η` read in the end chart as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`) and `c_q` is the center of the end. The constant does not
-depend on `R`. -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of the data $`(J, K_s, K_t)`
+along the pre-glued map $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, where
+$`\eta' = \eta (\varphi'_q \cdot) \circ (a + b J)` is $`\eta` read in the end chart as a
+$`(0, 1)`-form ({name}`TauCeti.Floer.covectorPullback`) and $`c_q` is the center of the end. The
+constant does not depend on $`R`. -/
 theorem
 eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -247,10 +255,10 @@ open TauCeti.Complex (realChart contDiff_realChart realChart_sub_div_realChart_a
 
 variable {q : Puncture} {c a : ℂ}
 
-/-- The formal adjoint along the map pre-glued at the end `q` moved by `A(w) = c + a w`, on a `C²`
-covector field supported in the part `s > R₁` of the moved end, is continuous when `J` is `C¹`, the
-components of `K` are `C²` and `u` is `C²` at the points of the moved end chart beyond `R₁`, and
-`x`, `v` are `C²` and of period one. -/
+/-- The formal adjoint along the map pre-glued at the end {lean}`q` moved by $`A(w) = c + a w`, on a
+$`C^2` covector field supported in the part $`s > R_1` of the moved end, is continuous when
+{lean}`J` is $`C^1`, the components of {lean}`K` are $`C^2` and {lean}`u` is $`C^2` at the points of
+the moved end chart beyond {lean}`R₁`, and {lean}`x`, {lean}`v` are $`C^2` and of period one. -/
 private theorem continuous_floerLinearizationAdjoint_preglueAffineEnd (ω : SymplecticForm V)
     (ha : a ≠ 0) {K : ℂ → V → ℂ →L[ℝ] ℝ} {R₁ R : ℝ}
     (hKs : ∀ ζ : ℝ × ℝ, R₁ < ζ.1 → ∀ y, ContDiffAt ℝ 2
@@ -291,26 +299,29 @@ private theorem continuous_floerLinearizationAdjoint_preglueAffineEnd (ω : Symp
     obtain ⟨ζ, hζ, rfl⟩ := hUψ z hz
     exact (contDiffAt_preglueAffineEnd ha hx hxp hv hvp hR hc (hu ζ hζ)).of_le one_le_two
 
-/-- **The end estimate of the formal adjoint at a moved end.** Let `A(w) = c + a w`, `a ≠ 0`, and
-let `K` be a perturbation datum on `ℂ` such that the datum `w ↦ K(A w) ∘ (a ·)` is `H_q(t) dt`
-beyond the height `R₁` of the end `q`, for a jointly `C²` period-one Hamiltonian `H_q`. Let
-`J(z, y)` be structures which are `J_e(t)` at the points of the moved end chart `A ∘ φ'_q` beyond
-`R₁`, for a `C²` family `J_e`, and suppose that `J` is `C¹` and the components of `K` are `C²`
-there. Let `x` be a one-periodic orbit of the positive end Hamiltonian `H'_q`, let `u` be `C²` and
-solve the Floer equation for `(J, K)` at those points, and let `v` be a `C²` Floer cylinder for
-`J_e(t)` and `H'_q(t) dt`, of period one in `t`. Suppose that `u ∘ A ∘ φ'_q` converges to `x` in
-`C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that the formal adjoint
-`D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-fields of period one in `t` vanishing outside a strip. Then for every large gluing parameter `R`,
-every `C²` covector field `η` with compact support in the part `±s > R / 2` of the moved end
-satisfies
+/-- *The end estimate of the formal adjoint at a moved end.* Let $`A(w) = c + a w`, $`a \ne 0`, and
+let {lean}`K` be a perturbation datum on $`\mathbb{C}` such that the datum
+$`w \mapsto K(A w) \circ (a \cdot)` is $`H_q(t) dt` beyond the height {lean}`R₁` of the end
+{lean}`q`, for a jointly $`C^2` period-one Hamiltonian $`H_q`. Let $`J(z, y)` be structures which
+are $`J_e(t)` at the points of the moved end chart $`A \circ \varphi'_q` beyond {lean}`R₁`, for a
+$`C^2` family $`J_e`, and suppose that {lean}`J` is $`C^1` and the components of {lean}`K` are
+$`C^2` there. Let {lean}`x` be a one-periodic orbit of the positive end Hamiltonian $`H'_q`, let
+{lean}`u` be $`C^2` and solve the Floer equation for $`(J, K)` at those points, and let {lean}`v` be
+a $`C^2` Floer cylinder for $`J_e(t)` and $`H'_q(t) dt`, of period one in $`t`. Suppose that
+$`u \circ A \circ \varphi'_q` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0`
+as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the formal adjoint $`D^*_v`
+satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on $`C^2`
+covector fields of period one in $`t` vanishing outside a strip. Then for every large gluing
+parameter $`R`, every $`C^2` covector field $`\eta` with compact support in the part
+$`\pm s > R / 2` of the moved end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z - c'_q|² ‖D^*_{w_R} η (z)‖²`
+$$`\int_{(0, \infty) \times [0, 1]} \left(\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2\right) \le 64 \pi^2 C_v \int |z - c'_q|^2 \, \|D^*_{w_R} \eta(z)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of `(J, K)` along the map
-`w_R = preglueAffineEnd c a q x u v R` pre-glued at the moved end, where `η'` is `η` read in the
-moved end chart as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`) and `c'_q = c + a c_q` is the
-moved centre of the end, `c_q` being the centre of `q`. The constant does not depend on `R`. -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of $`(J, K)` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` pre-glued at the moved end, where
+$`\eta'` is $`\eta` read in the moved end chart as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`) and $`c'_q = c + a c_q` is the moved centre of the end,
+$`c_q` being the centre of {lean}`q`. The constant does not depend on $`R`. -/
 theorem
 eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueAffineEnd
     (ω : SymplecticForm V) (q : Puncture) {c a : ℂ} (ha : a ≠ 0) {K : ℂ → V → ℂ →L[ℝ] ℝ}

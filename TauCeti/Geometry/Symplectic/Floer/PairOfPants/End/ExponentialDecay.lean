@@ -9,87 +9,98 @@ public import TauCeti.Geometry.Symplectic.Floer.ExponentialDecay
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Convergence
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence of the ends of a Floer pair of pants
 
-Let `K` be a Hamiltonian perturbation on the pair of pants `S = ℂ ∖ {0, 1}` with values in a
-symplectic vector space `(V, ω)`, equal to `H_q(t) dt` beyond some height `T₀` on each end `q`,
-for one-periodic `C³` Hamiltonians `H_q` whose suspended Hamiltonian vector fields are globally
-Lipschitz. Let `u` be a `C³` finite-energy solution of the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` with image in a compact set `B` in which every one-periodic orbit of
-`H_q` is nondegenerate. Suppose that on each end beyond `T₀` the almost complex structure is
-cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a one-periodic family `J_q(t, x)` which
-is `C²` on an open neighbourhood of `ℝ × B` and tamed by `ω` on `ℝ × B`. By
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Convergence` each end loop
-`t ↦ u(φ_q(±s, t))` then converges uniformly to a one-periodic orbit `y_q` of `H_q` as `s → ∞`.
-This file shows that the convergence is exponentially fast: there are `κ > 0` and `C` with
+Let $`K` be a Hamiltonian perturbation on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`
+with values in a symplectic vector space $`(V, \omega)`, equal to $`H_q(t) dt` beyond some height
+$`T_0` on each end $`q`, for one-periodic $`C^3` Hamiltonians $`H_q` whose suspended Hamiltonian
+vector fields are globally Lipschitz. Let $`u` be a $`C^3` finite-energy solution of the Floer
+equation $`(du - X_K)^{0,1} = 0` on $`S` with image in a compact set $`B` in which every
+one-periodic orbit of $`H_q` is nondegenerate. Suppose that on each end beyond $`T_0` the almost
+complex structure is cylindrical, $`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a
+one-periodic family $`J_q(t, x)` which is $`C^2` on an open neighbourhood of $`\mathbb{R} \times B`
+and tamed by $`\omega` on $`\mathbb{R} \times B`. By
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Convergence` each end loop
+$`t \mapsto u(\varphi_q(\pm s, t))` then converges uniformly to a one-periodic orbit $`y_q` of
+$`H_q` as $`s \to \infty`. This file shows that the convergence is exponentially fast: there are
+$`\kappa > 0` and $`C` with
 
-`‖u(φ_q(±s, t)) - y_q(t)‖ ≤ C exp (-κ s)`
+$`\|u(\varphi_q(\pm s, t)) - y_q(t)\| \le C \exp (-\kappa s)`
 
-for all large `s` and all `t`. Without the cylindrical assumption, the same estimate holds on an
-end that is already known to converge uniformly to a nondegenerate orbit, given only `C²`
-regularity of `H_q` and `u` (keeping the Lipschitz assumption), a bound on the `s`-derivative of
-`u` in the positive end chart and uniform taming constants on a half-cylinder of that end.
+for all large $`s` and all $`t`. Without the cylindrical assumption, the same estimate holds on an
+end that is already known to converge uniformly to a nondegenerate orbit, given only $`C^2`
+regularity of $`H_q` and $`u` (keeping the Lipschitz assumption), a bound on the $`s`-derivative of
+$`u` in the positive end chart and uniform taming constants on a half-cylinder of that end.
 
-The convergence also holds in `C¹`: on a cylindrical end the derivative of `u` read in the end
-chart converges exponentially fast to the derivative `(σ, τ) ↦ τ X_{H_q(t)}(y_q(t))` of the
-stationary cylinder `(s, t) ↦ y_q(t)`,
+The convergence also holds in $`C^1`: on a cylindrical end the derivative of $`u` read in the end
+chart converges exponentially fast to the derivative
+$`(\sigma, \tau) \mapsto \tau X_{H_q(t)}(y_q(t))` of the stationary cylinder
+$`(s, t) \mapsto y_q(t)`,
 
-`‖d(u ∘ φ_q)(±s, t) - dt ⊗ X_{H_q(t)}(y_q(t))‖ ≤ C exp (-κ s)`.
+$`\|d(u \circ \varphi_q)(\pm s, t) - dt \otimes X_{H_q(t)}(y_q(t))\| \le C \exp (-\kappa s)`.
 
-Exponential convergence of `u - y_q` and of its derivative on each end are the asymptotic
+Exponential convergence of $`u - y_q` and of its derivative on each end are the asymptotic
 conditions under which a pair of pants with nondegenerate ends lies in the exponentially weighted
 function spaces of the linearized Floer operator, and under which its ends can be pre-glued to
 Floer cylinders.
 
-**Nondegeneracy in the positive end chart.** In the positive end chart `φ'_q` the end is a Floer
-half-cylinder for the Hamiltonian `H'_q(t, x) = ±H_q(±t, x)`
-(`TauCeti.Floer.positiveEndHamiltonian`), asymptotic to the orbit `t ↦ y_q(±t)` of `H'_q`. The
-half-cylinder estimate `TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp` asks the
-return map `Ψ'(1)` of the linearized equation `ζ' = S'_t ζ` along this orbit to have no nonzero
-fixed vector. On the input ends `H'_q = H_q`, and nondegeneracy of `y_q(0)` as a fixed point of
-the time-one map of `H_q` gives this directly
-(`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_apply_eq_self`). On the output end `H'_q` is
-the reversed Hamiltonian `-H_q(-t)`, for which time reversal carries nondegeneracy over
-(`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_reverse_apply_eq_self`); together these give
-`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self`.
+*Nondegeneracy in the positive end chart.* In the positive end chart $`\varphi'_q` the end is a
+Floer half-cylinder for the Hamiltonian $`H'_q(t, x) = \pm H_q(\pm t, x)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), asymptotic to the orbit $`t \mapsto y_q(\pm t)` of
+$`H'_q`. The half-cylinder estimate
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp` asks the return map $`\Psi'(1)`
+of the linearized equation $`\zeta' = S'_t \zeta` along this orbit to have no nonzero fixed vector.
+On the input ends $`H'_q = H_q`, and nondegeneracy of $`y_q(0)` as a fixed point of the time-one map
+of $`H_q` gives this directly
+({name}`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_apply_eq_self`). On the output end $`H'_q`
+is the reversed Hamiltonian $`-H_q(-t)`, for which time reversal carries nondegeneracy over
+({name}`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_reverse_apply_eq_self`); together these
+give
+{forward}`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self`.
 
-**`C¹` convergence.** In the positive end chart a cylindrical end is a finite-energy Floer
-half-cylinder for `H'_q` and the structure `J'_q(t, x) = J_q(±t, x)`
-(`TauCeti.SymplecticForm.floer_comp_positiveEndChart_of_cylindrical`), so the exponential `C¹`
-convergence of Floer half-cylinders at a nondegenerate end,
-`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp`, applies to
-`u ∘ φ'_q`. The end chart is the positive end chart after the reflection `z ↦ ±z`
-(`TauCeti.Floer.fderiv_comp_endChart`), and `X_{H'_q(±t)} = ±X_{H_q(t)}`, so the derivative of
-`u ∘ φ_q` at `(±s, t)` differs from that of the stationary cylinder of `y_q` by `±` the defect of
-`u ∘ φ'_q` at `(s, ±t)`.
+*$`C^1` convergence.* In the positive end chart a cylindrical end is a finite-energy Floer
+half-cylinder for $`H'_q` and the structure $`J'_q(t, x) = J_q(\pm t, x)`
+({name}`TauCeti.SymplecticForm.floer_comp_positiveEndChart_of_cylindrical`), so the exponential
+$`C^1` convergence of Floer half-cylinders at a nondegenerate end,
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp`, applies to
+$`u \circ \varphi'_q`. The end chart is the positive end chart after the reflection
+$`z \mapsto \pm z` ({name}`TauCeti.Floer.fderiv_comp_endChart`), and
+$`X_{H'_q(\pm t)} = \pm X_{H_q(t)}`, so the derivative of $`u \circ \varphi_q` at $`(\pm s, t)`
+differs from that of the stationary cylinder of $`y_q` by $`\pm` the defect of $`u \circ \varphi'_q`
+at $`(s, \pm t)`.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_pos_eventually_norm_sub_le_exp_endChart_of_floer`: an end that converges uniformly to a
-  nondegenerate orbit converges exponentially fast, under a bound on the `s`-derivative of
-  `u ∘ φ'_q` and uniform taming constants on a half-cylinder of the end.
-* `exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cylindrical`: on a
-  cylindrical end converging to a nondegenerate orbit `y`, the derivative of `u ∘ φ'_q` converges
-  exponentially fast to that of the stationary cylinder of `t ↦ y(±t)`.
-* `exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`: when the
-  almost complex structure is cylindrical on the end and all orbits in `B` are nondegenerate, the
-  end converges exponentially fast in `C¹` to the stationary cylinder of an orbit, with no bounds
-  assumed. Its `C⁰` part is
-  `exists_pos_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical`.
-* `exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`: when
-  the structure is cylindrical on all three ends, one rate `κ` and one constant `C` serve for all
-  of them. Its `C⁰` part is
-  `exists_pos_forall_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp_endChart_of_floer)}`exists_pos_eventually_norm_sub_le_exp_endChart_of_floer`:
+  an end that converges uniformly to a nondegenerate orbit converges exponentially fast, under a
+  bound on the $`s`-derivative of $`u \circ \varphi'_q` and uniform taming constants on a
+  half-cylinder of the end.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cylindrical)}`exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cylindrical`:
+  on a cylindrical end converging to a nondegenerate orbit $`y`, the derivative of
+  $`u \circ \varphi'_q` converges exponentially fast to that of the stationary cylinder of
+  $`t \mapsto y(\pm t)`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`:
+  when the almost complex structure is cylindrical on the end and all orbits in $`B` are
+  nondegenerate, the end converges exponentially fast in $`C^1` to the stationary cylinder of an
+  orbit, with no bounds assumed. Its $`C^0` part is
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical)}`exists_pos_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical)}`exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`:
+  when the structure is cylindrical on all three ends, one rate $`\kappa` and one constant $`C`
+  serve for all of them. Its $`C^0` part is
+  {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical)}`exists_pos_forall_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the asymptotics of the pair-of-pants product.
 -/
 
@@ -109,11 +120,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {T₀ : ℝ}
   {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} {c M : ℝ}
 
-/-- **Nondegeneracy in the positive end chart.** Let `y` be a `1`-periodic orbit of a `1`-periodic
-`C²` Hamiltonian `H_q` whose suspended Hamiltonian vector field is globally Lipschitz, and suppose
-that `y(0)` is a nondegenerate fixed point of the time-one map of `H_q`. Then the return map of the
-linearized equation of the positive end Hamiltonian `H'_q` along the orbit `t ↦ y(±t)` has no
-nonzero fixed vector. -/
+/-- *Nondegeneracy in the positive end chart.* Let {lean}`y` be a $`1`-periodic orbit of a
+$`1`-periodic $`C^2` Hamiltonian $`H_q` whose suspended Hamiltonian vector field is globally
+Lipschitz, and suppose that $`y(0)` is a nondegenerate fixed point of the time-one map of $`H_q`.
+Then the return map of the linearized equation of the positive end Hamiltonian $`H'_q` along the
+orbit $`t \mapsto y(\pm t)` has no nonzero fixed vector. -/
 theorem eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self {q : Puncture}
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension (H q)))
     (hHs : ContDiff ℝ 2 (uncurry (H q))) (hH : Periodic (H q) 1) {y : ℝ → V}
@@ -132,9 +143,9 @@ theorem eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self {q : Pun
     (by simpa only [neg_zero] using hnd) hv
   simpa only [Pi.neg_def, neg_neg] using hy (-t)
 
-/-- Read in the end chart at `(±s, t)`, the distance of the derivative of `u` from that of the
-stationary cylinder of `y` is the distance of the derivative of `u ∘ φ'_q` at `(s, ±t)` from that
-of the stationary cylinder of the orbit `t ↦ y(±t)` of `H'_q`. -/
+/-- Read in the end chart at $`(\pm s, t)`, the distance of the derivative of {lean}`u` from that of
+the stationary cylinder of {lean}`y` is the distance of the derivative of $`u \circ \varphi'_q` at
+$`(s, \pm t)` from that of the stationary cylinder of the orbit $`t \mapsto y(\pm t)` of $`H'_q`. -/
 theorem norm_fderiv_comp_endChart_sub_smulRight (q : Puncture) (u : ℝ × ℝ → V)
     (y : ℝ → V) (s t : ℝ) :
     ‖fderiv ℝ (u ∘ endChart q) (q.endSign * s, t) -
@@ -155,16 +166,18 @@ theorem norm_fderiv_comp_endChart_sub_smulRight (q : Puncture) (u : ℝ × ℝ �
     ext <;> simp [smul_sub, smul_smul]
   rw [h, norm_smul, Real.norm_eq_abs, abs_endSign, one_mul]
 
-/-- **The ends of a Floer pair of pants converge exponentially to nondegenerate orbits.** Let `K`
-be equal to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C²` Hamiltonians `H_q`, and
-let `u` be `C²` on `S`, solving the Floer equation `(du - X_K)^{0,1} = 0` on `S` with finite energy.
-Fix an end `q`, and suppose that on some half-cylinder `s > b` of the positive end chart `φ'_q` the
-`s`-derivative `∂_s(u ∘ φ'_q)` is bounded and the almost complex structures are uniformly tame,
-`c ‖v‖² ≤ ω(v, J v)` and `‖J v‖ ≤ M ‖v‖`. Suppose that the loops `t ↦ u(φ_q(±s, t))` converge
-uniformly, as `s → ∞`, to a `1`-periodic orbit `y` of `H_q` which is nondegenerate: the suspension
-of the Hamiltonian vector field of `H_q` is globally Lipschitz and `y(0)` is a nondegenerate fixed
-point of the time-one map. Then the convergence is exponentially fast: for some `κ > 0` and `C`,
-eventually `‖u(φ_q(±s, t)) - y(t)‖ ≤ C exp (-κ s)` for every `t`. -/
+/-- *The ends of a Floer pair of pants converge exponentially to nondegenerate orbits.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^2`
+Hamiltonians $`H_q`, and let {lean}`u` be $`C^2` on $`S`, solving the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`, and suppose that on some
+half-cylinder $`s > b` of the positive end chart $`\varphi'_q` the $`s`-derivative
+$`\partial_s(u \circ \varphi'_q)` is bounded and the almost complex structures are uniformly tame,
+$`c \|v\|^2 \le \omega(v, J v)` and $`\|J v\| \le M \|v\|`. Suppose that the loops
+$`t \mapsto u(\varphi_q(\pm s, t))` converge uniformly, as $`s \to \infty`, to a $`1`-periodic orbit
+{lean}`y` of $`H_q` which is nondegenerate: the suspension of the Hamiltonian vector field of $`H_q`
+is globally Lipschitz and $`y(0)` is a nondegenerate fixed point of the time-one map. Then the
+convergence is exponentially fast: for some $`\kappa > 0` and {lean}`C`, eventually
+$`\|u(\varphi_q(\pm s, t)) - y(t)\| \le C \exp (-\kappa s)` for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_le_exp_endChart_of_floer
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
       K w x = H q (q.endCoord w).im x • q.endAngularForm w)
@@ -226,20 +239,23 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {T₀ : ℝ}
   {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} {B : Set V} {W : Set (ℝ × V)}
 
-/-- **Exponential `C¹` convergence on a cylindrical end, in the positive end chart.** Let `K` be
-equal to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C³` Hamiltonians `H_q`, and
-let `u` be `C³` on `S`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` with finite energy. Fix an end `q`, and suppose that on it beyond `T₀`
-the almost complex structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a
-`1`-periodic family `J_q(t, x)` which is `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`. Suppose that the loops `t ↦ u(φ_q(±s, t))` converge uniformly to a `1`-periodic orbit `y`
-of `H_q` which is nondegenerate: the suspension of the Hamiltonian vector field of `H_q` is
-globally Lipschitz and `y(0)` is a nondegenerate fixed point of the time-one map. Then the
-derivative of `u ∘ φ'_q` converges exponentially fast to the derivative
-`(σ, τ) ↦ τ X_{H'_q(t)}(y(±t))` of the stationary cylinder of the orbit `t ↦ y(±t)` of the end
-Hamiltonian `H'_q` of the positive end: for some `κ > 0` and `C`, eventually
+/-- *Exponential $`C^1` convergence on a cylindrical end, in the positive end chart.* Let {lean}`K`
+be equal to $`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^3`
+Hamiltonians $`H_q`, and let {lean}`u` be $`C^3` on $`S`, with image in a compact set {lean}`B`,
+solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`,
+and suppose that on it beyond {lean}`T₀` the almost complex structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`1`-periodic family $`J_q(t, x)`
+which is $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`. Suppose that the loops $`t \mapsto u(\varphi_q(\pm s, t))` converge
+uniformly to a $`1`-periodic orbit {lean}`y` of $`H_q` which is nondegenerate: the suspension of the
+Hamiltonian vector field of $`H_q` is globally Lipschitz and $`y(0)` is a nondegenerate fixed point
+of the time-one map. Then the derivative of $`u \circ \varphi'_q` converges exponentially fast to
+the derivative $`(\sigma, \tau) \mapsto \tau X_{H'_q(t)}(y(\pm t))` of the stationary cylinder of
+the orbit $`t \mapsto y(\pm t)` of the end Hamiltonian $`H'_q` of the positive end: for some
+$`\kappa > 0` and $`C`, eventually
 
-`‖d(u ∘ φ'_q)(s, t) - dt ⊗ X_{H'_q(t)}(y(±t))‖ ≤ C exp (-κ s)` for every `t`. -/
+$`\|d(u \circ \varphi'_q)(s, t) - dt \otimes X_{H'_q(t)}(y(\pm t))\| \le C \exp (-\kappa s)` for
+every $`t`. -/
 theorem exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cylindrical
     {Jq : ℝ → V → AlmostComplexStructure V}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -284,20 +300,22 @@ theorem exists_pos_eventually_norm_fderiv_comp_positiveEndChart_sub_le_exp_of_cy
       ((hHs q).of_le (by norm_num)) (hH q) hy hyper hnd hv)
     (tendstoUniformly_comp_positiveEndChart hconv)
 
-/-- **The ends of a Floer pair of pants with cylindrical ends converge exponentially in `C¹`.** Let
-`K` be equal to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C³` Hamiltonians `H_q`,
-and let `u` be `C³` on `S`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` with finite energy. Fix an end `q`, and suppose that on it beyond `T₀`
-the almost complex structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a
-`1`-periodic family `J_q(t, x)` which is `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`. Suppose moreover that the suspension of the Hamiltonian vector field of `H_q` is globally
-Lipschitz and that every `1`-periodic orbit `y` of `H_q` in `B` is nondegenerate. Then, in the end
-chart `φ_q`, `u` converges exponentially fast in `C¹` to the stationary cylinder `(s, t) ↦ y(t)` of
-a `1`-periodic orbit `y` of `H_q`: for some `κ > 0` and `C`, eventually
+/-- *The ends of a Floer pair of pants with cylindrical ends converge exponentially in $`C^1`.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^3`
+Hamiltonians $`H_q`, and let {lean}`u` be $`C^3` on $`S`, with image in a compact set {lean}`B`,
+solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`,
+and suppose that on it beyond {lean}`T₀` the almost complex structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`1`-periodic family $`J_q(t, x)`
+which is $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`. Suppose moreover that the suspension of the Hamiltonian vector field of
+$`H_q` is globally Lipschitz and that every $`1`-periodic orbit $`y` of $`H_q` in {lean}`B` is
+nondegenerate. Then, in the end chart $`\varphi_q`, {lean}`u` converges exponentially fast in $`C^1`
+to the stationary cylinder $`(s, t) \mapsto y(t)` of a $`1`-periodic orbit $`y` of $`H_q`: for some
+$`\kappa > 0` and $`C`, eventually
 
-`‖u(φ_q(±s, t)) - y(t)‖ + ‖d(u ∘ φ_q)(±s, t) - dt ⊗ X_{H_q(t)}(y(t))‖ ≤ C exp (-κ s)`
+$`\|u(\varphi_q(\pm s, t)) - y(t)\| + \|d(u \circ \varphi_q)(\pm s, t) - dt \otimes X_{H_q(t)}(y(t))\| \le C \exp (-\kappa s)`
 
-for every `t`. -/
+for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical
     {Jq : ℝ → V → AlmostComplexStructure V}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -361,16 +379,18 @@ theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cy
   rw [add_mul]
   exact add_le_add (hs false t) (hs true t)
 
-/-- **The ends of a Floer pair of pants with cylindrical ends converge exponentially.** Let `K` be
-equal to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C³` Hamiltonians `H_q`, and
-let `u` be `C³` on `S`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` on `S` with finite energy. Fix an end `q`, and suppose that on it beyond `T₀`
-the almost complex structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for a
-`1`-periodic family `J_q(t, x)` which is `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`. Suppose moreover that the suspension of the Hamiltonian vector field of `H_q` is globally
-Lipschitz and that every `1`-periodic orbit `y` of `H_q` in `B` is nondegenerate. Then the loops
-`t ↦ u(φ_q(±s, t))` converge exponentially fast to a `1`-periodic orbit `y` of `H_q`: for some
-`κ > 0` and `C`, eventually `‖u(φ_q(±s, t)) - y(t)‖ ≤ C exp (-κ s)` for every `t`. -/
+/-- *The ends of a Floer pair of pants with cylindrical ends converge exponentially.* Let {lean}`K`
+be equal to $`H_q(t) dt` beyond {lean}`T₀` on each end {lean}`q`, for $`1`-periodic $`C^3`
+Hamiltonians $`H_q`, and let {lean}`u` be $`C^3` on $`S`, with image in a compact set {lean}`B`,
+solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Fix an end {lean}`q`,
+and suppose that on it beyond {lean}`T₀` the almost complex structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for a $`1`-periodic family $`J_q(t, x)`
+which is $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`. Suppose moreover that the suspension of the Hamiltonian vector field of
+$`H_q` is globally Lipschitz and that every $`1`-periodic orbit $`y` of $`H_q` in {lean}`B` is
+nondegenerate. Then the loops $`t \mapsto u(\varphi_q(\pm s, t))` converge exponentially fast to a
+$`1`-periodic orbit $`y` of $`H_q`: for some $`\kappa > 0` and $`C`, eventually
+$`\|u(\varphi_q(\pm s, t)) - y(t)\| \le C \exp (-\kappa s)` for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical
     {Jq : ℝ → V → AlmostComplexStructure V}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -403,17 +423,19 @@ theorem exists_pos_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical
   exact ⟨y, hyper, hy, κ, hκ, A,
     h.mono fun s hs t ↦ (le_add_of_nonneg_right (norm_nonneg _)).trans (hs t)⟩
 
-/-- **One exponential `C¹` rate for all three ends.** Let `K` be equal to `H_q(t) dt` beyond `T₀`
-on each end `q`, for `1`-periodic `C³` Hamiltonians `H_q` whose suspended Hamiltonian vector fields
-are globally Lipschitz, and let `u` be `C³` on `S`, with image in a compact set `B`, solving the
-Floer equation `(du - X_K)^{0,1} = 0` on `S` with finite energy. Suppose that on every end the
-almost complex structure is cylindrical beyond `T₀`, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for
-`1`-periodic families `J_q(t, x)` which are `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`, and that every `1`-periodic orbit of every `H_q` in `B` is nondegenerate. Then there are
-`1`-periodic orbits `y_q` of the `H_q`, a rate `κ > 0` and a constant `C` such that for all large
-`s`, every end `q` and every `t`,
+/-- *One exponential $`C^1` rate for all three ends.* Let {lean}`K` be equal to $`H_q(t) dt` beyond
+{lean}`T₀` on each end $`q`, for $`1`-periodic $`C^3` Hamiltonians $`H_q` whose suspended
+Hamiltonian vector fields are globally Lipschitz, and let {lean}`u` be $`C^3` on $`S`, with image in
+a compact set {lean}`B`, solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite
+energy. Suppose that on every end the almost complex structure is cylindrical beyond {lean}`T₀`,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for $`1`-periodic families $`J_q(t, x)`
+which are $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`, and that every $`1`-periodic orbit of every $`H_q` in {lean}`B` is
+nondegenerate. Then there are $`1`-periodic orbits $`y_q` of the $`H_q`, a rate $`\kappa > 0` and a
+constant $`C` such that for all large $`s`, every end $`q` and every $`t`,
 
-`‖u(φ_q(±s, t)) - y_q(t)‖ + ‖d(u ∘ φ_q)(±s, t) - dt ⊗ X_{H_q(t)}(y_q(t))‖ ≤ C exp (-κ s)`. -/
+$`\|u(\varphi_q(\pm s, t)) - y_q(t)\| + \|d(u \circ \varphi_q)(\pm s, t) - dt \otimes X_{H_q(t)}(y_q(t))\| \le C \exp (-\kappa s)`.
+-/
 theorem exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical
     {Jq : Puncture → ℝ → V → AlmostComplexStructure V}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -453,15 +475,17 @@ theorem exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChar
       hH hHs hu hB huB hfloer hE q hW (hJq q) (hJqper q) hBW (hJqt q) (hJ q) (hL q) (hnd q)
   exact ⟨y, fun q ↦ ⟨hyper q, hy q⟩, exists_pos_eventually_forall_le_mul_exp hdecay⟩
 
-/-- **One exponential rate for all three ends.** Let `K` be equal to `H_q(t) dt` beyond `T₀` on
-each end `q`, for `1`-periodic `C³` Hamiltonians `H_q` whose suspended Hamiltonian vector fields
-are globally Lipschitz, and let `u` be `C³` on `S`, with image in a compact set `B`, solving the
-Floer equation `(du - X_K)^{0,1} = 0` on `S` with finite energy. Suppose that on every end the
-almost complex structure is cylindrical beyond `T₀`, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))`, for
-`1`-periodic families `J_q(t, x)` which are `C²` on an open set `W ⊇ ℝ × B` and tamed by `ω` on
-`ℝ × B`, and that every `1`-periodic orbit of every `H_q` in `B` is nondegenerate. Then there are
-`1`-periodic orbits `y_q` of the `H_q`, a rate `κ > 0` and a constant `C` such that for all large
-`s`, every end `q` and every `t`, `‖u(φ_q(±s, t)) - y_q(t)‖ ≤ C exp (-κ s)`. -/
+/-- *One exponential rate for all three ends.* Let {lean}`K` be equal to $`H_q(t) dt` beyond
+{lean}`T₀` on each end $`q`, for $`1`-periodic $`C^3` Hamiltonians $`H_q` whose suspended
+Hamiltonian vector fields are globally Lipschitz, and let {lean}`u` be $`C^3` on $`S`, with image in
+a compact set {lean}`B`, solving the Floer equation $`(du - X_K)^{0,1} = 0` on $`S` with finite
+energy. Suppose that on every end the almost complex structure is cylindrical beyond {lean}`T₀`,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))`, for $`1`-periodic families $`J_q(t, x)`
+which are $`C^2` on an open set $`W \supseteq \mathbb{R} \times B` and tamed by {lean}`ω` on
+$`\mathbb{R} \times B`, and that every $`1`-periodic orbit of every $`H_q` in {lean}`B` is
+nondegenerate. Then there are $`1`-periodic orbits $`y_q` of the $`H_q`, a rate $`\kappa > 0` and a
+constant $`C` such that for all large $`s`, every end $`q` and every $`t`,
+$`\|u(\varphi_q(\pm s, t)) - y_q(t)\| \le C \exp (-\kappa s)`. -/
 theorem exists_pos_forall_eventually_norm_sub_le_exp_endChart_of_floer_of_cylindrical
     {Jq : Puncture → ℝ → V → AlmostComplexStructure V}
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →

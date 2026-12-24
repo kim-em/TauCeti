@@ -12,48 +12,54 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Patching the semi-Fredholm estimate of the formal adjoint on the pair of pants capped at `0`
+# Patching the semi-Fredholm estimate of the formal adjoint on the pair of pants capped at $`0`
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, whose domain is the capped surface `ℂ ∖ {1}`: the input end
-at `1` is read in the positive end chart `φ'_1` of the pair of pants, the output end in the chart
-`c + φ'_∞` recentred at a point `c ∈ [0, 1]`, and the capped puncture `0` is an interior point.
-The cokernel of the linearized Floer operator `D_u` is the kernel of its formal adjoint `D_u^*`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`), and its finiteness rests on a semi-Fredholm
-estimate of `D_u^*`. This file patches that estimate together from estimates of `D_u^*` on the two
-ends, for any Floer data regular and compatible along `u` on `ℂ ∖ {1}` and any weight `w`
-continuous and positive there, in the namespace `TauCeti.SymplecticForm`:
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_capped`.
+input-exchange family capped at $`0`, whose domain is the capped surface
+$`\mathbb{C} \setminus \{1\}`: the input end at $`1` is read in the positive end chart $`\varphi'_1`
+of the pair of pants, the output end in the chart $`c + \varphi'_{\infty}` recentred at a point
+$`c \in [0, 1]`, and the capped puncture $`0` is an interior point. The cokernel of the linearized
+Floer operator $`D_u` is the kernel of its formal adjoint $`D_u^*`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`), and its finiteness rests on a
+semi-Fredholm estimate of $`D_u^*`. This file patches that estimate together from estimates of
+$`D_u^*` on the two ends, for any Floer data regular and compatible along $`u` on
+$`\mathbb{C} \setminus \{1\}` and any weight $`w` continuous and positive there, in the namespace
+{name}`TauCeti.SymplecticForm`:
+{forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_capped)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_capped`.
 
-A covector field `η` is read on an end as the `(0, 1)`-form `η' = η (ψ ·) ∘ (a + b J)`
-(`TauCeti.Floer.covectorPullback`), and the core is the annulus
-`Σ_T = {exp (-2πT) / 2 ≤ |w - 1|, |w - c| ≤ 2 exp (2πT)}`, which contains the capped puncture `0`
-and is bounded by the circles `s = T` of the two ends. The estimate is
+A covector field $`\eta` is read on an end as the $`(0, 1)`-form
+$`\eta' = \eta (\psi \cdot) \circ (a + b J)` ({name}`TauCeti.Floer.covectorPullback`), and the core
+is the annulus $`\Sigma_T = \{\exp(-2\pi T) / 2 \le |w - 1|,\ |w - c| \le 2 \exp(2\pi T)\}`, which
+contains the capped puncture $`0` and is bounded by the circles $`s = T` of the two ends. The
+estimate is
 
-`∑_{e} ∫_{(T, ∞) × [0, 1]} (‖∂s η'_e‖² + ‖∂t η'_e‖² + ‖η'_e‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`.
+$`\sum_{e} \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_e\|^2 + \|\partial_t \eta'_e\|^2 + \|\eta'_e\|^2)`
+$`\quad + \int_{\Sigma_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2\right)`.
 
-A covector field is cut into end pieces `β_e η`, with `β_e = ψ(2 (s_e - R₀) - 1)` for the smooth
-transition function `ψ` and the longitudinal coordinate `s_e` of the end `e`, and the core piece
-`(1 - ∑_e β_e) η`, supported in `Σ_{R₀ + 1}`. The end pieces are controlled by the end estimates,
-and the core piece by the interior estimate of the adjoint
-(`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`);
+A covector field is cut into end pieces $`\beta_e \eta`, with $`\beta_e = \psi(2 (s_e - R_0) - 1)`
+for the smooth transition function $`\psi` and the longitudinal coordinate $`s_e` of the end $`e`,
+and the core piece $`(1 - \sum_e \beta_e) \eta`, supported in $`\Sigma_{R_0 + 1}`. The end pieces
+are controlled by the end estimates, and the core piece by the interior estimate of the adjoint
+({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`);
 the capped puncture is an interior point of the core, so no estimate is needed there. Beyond the
-height `0` the two ends are disjoint, so at most one end cutoff is nonzero at each point. The
-steps that do not depend on the domain are shared with the pair of pants through
-`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
+height $`0` the two ends are disjoint, so at most one end cutoff is nonzero at each point. The steps
+that do not depend on the domain are shared with the pair of pants through
+{module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
 
-The end estimates along the input-exchange family capped at `0` are supplied in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Adjoint`.
+The end estimates along the input-exchange family capped at $`0` are supplied in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Adjoint`.
 
-The geometry of the capped surface, its two end charts and its cores `Σ_T`, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Domain`.
+The geometry of the capped surface, its two end charts and its cores $`\Sigma_T`, is in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Domain`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendices B and C.1, on the formal adjoint and the semi-Fredholm estimate on punctured
   Riemann surfaces with cylindrical ends.
 -/
@@ -72,8 +78,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### Cutoffs on the capped surface -/
 
-/-- The cutoff `β_e = ψ(2 (s_e - R₀) - 1)` of the end `e`, for the smooth transition function `ψ`.
-It vanishes to first order where `s_e ≤ R₀`, and it is `1` where `s_e ≥ R₀ + 1`. -/
+/-- The cutoff $`\beta_e = \psi(2 (s_e - R_0) - 1)` of the end {lean}`e`, for the smooth transition
+function $`\psi`. It vanishes to first order where $`s_e \le R_0`, and it is $`1` where
+$`s_e \ge R_0 + 1`. -/
 private noncomputable def collarCutoff (c R₀ : ℝ) (e : Bool) (z : ℝ × ℝ) : ℝ :=
   Real.smoothTransition (2 * (cappedEndCoord c e z - R₀) - 1)
 
@@ -93,9 +100,9 @@ private theorem collarCutoff_le_one (R₀ : ℝ) (e : Bool) (z : ℝ × ℝ) :
     collarCutoff c R₀ e z ≤ 1 :=
   Real.smoothTransition.le_one _
 
-/-- For `R₀ ≥ 0`, at a point of the capped surface either the cutoff of the end `e` vanishes
-nearby, or the coordinate of the end is smooth there. Near `c`, where the coordinate of the output
-end is not smooth, the cutoff of the output end vanishes. -/
+/-- For $`R_0 \ge 0`, at a point of the capped surface either the cutoff of the end {lean}`e`
+vanishes nearby, or the coordinate of the end is smooth there. Near {lean}`c`, where the coordinate
+of the output end is not smooth, the cutoff of the output end vanishes. -/
 private theorem collarCutoff_eventuallyEq_zero_or_contDiffAt {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     (e : Bool) {z : ℝ × ℝ} (hz : z ∈ cappedDomain) :
     collarCutoff c R₀ e =ᶠ[𝓝 z] 0 ∨ ∀ n : WithTop ℕ∞, ContDiffAt ℝ n (cappedEndCoord c e) z := by
@@ -111,7 +118,7 @@ private theorem collarCutoff_eventuallyEq_zero_or_contDiffAt {R₀ : ℝ} (hR₀
     · exact .inr fun n ↦ contDiffAt_cappedEndCoord_false hzc
   · exact .inr fun n ↦ contDiffAt_cappedEndCoord_true hz
 
-/-- The derivative of the cutoff of the end `e` where the coordinate of the end is smooth. -/
+/-- The derivative of the cutoff of the end {lean}`e` where the coordinate of the end is smooth. -/
 private theorem hasFDerivAt_collarCutoff (R₀ : ℝ) {e : Bool} {z : ℝ × ℝ}
     (hs : ContDiffAt ℝ 1 (cappedEndCoord c e) z) :
     HasFDerivAt (collarCutoff c R₀ e)
@@ -120,7 +127,7 @@ private theorem hasFDerivAt_collarCutoff (R₀ : ℝ) {e : Bool} {z : ℝ × ℝ
   (((hs.differentiableAt one_ne_zero).hasFDerivAt.sub_const R₀).const_mul 2 |>.sub_const
     1).smoothTransition
 
-/-- The cutoff of an end is smooth on the capped surface, for `R₀ ≥ 0`. -/
+/-- The cutoff of an end is smooth on the capped surface, for $`R_0 \ge 0`. -/
 private theorem contDiffAt_collarCutoff {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (e : Bool) {z : ℝ × ℝ}
     (hz : z ∈ cappedDomain) {n : ℕ∞} : ContDiffAt ℝ n (collarCutoff c R₀ e) z := by
   rcases collarCutoff_eventuallyEq_zero_or_contDiffAt hR₀ e hz with h | h
@@ -128,7 +135,8 @@ private theorem contDiffAt_collarCutoff {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (e : B
   · exact Real.smoothTransition.contDiff.contDiffAt.comp z
       ((contDiffAt_const.mul ((h n).sub contDiffAt_const)).sub contDiffAt_const)
 
-/-- Off the collar `R₀ ≤ s_e ≤ R₀ + 1`, the derivative of the cutoff of the end `e` vanishes. -/
+/-- Off the collar $`R_0 \le s_e \le R_0 + 1`, the derivative of the cutoff of the end {lean}`e`
+vanishes. -/
 private theorem mem_Icc_of_fderiv_collarCutoff_ne_zero {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {e : Bool}
     {z : ℝ × ℝ} (hz : z ∈ cappedDomain) (h : fderiv ℝ (collarCutoff c R₀ e) z ≠ 0) :
     cappedEndCoord c e z ∈ Icc R₀ (R₀ + 1) := by
@@ -139,7 +147,8 @@ private theorem mem_Icc_of_fderiv_collarCutoff_ne_zero {R₀ : ℝ} (hR₀ : 0 �
   · exact h (by rw [Real.smoothTransition.deriv_of_nonpos (by linarith), zero_smul])
   · exact h (by rw [Real.smoothTransition.deriv_of_one_le (by linarith), zero_smul])
 
-/-- Where the coordinate of the end is at most `R₀`, the cutoff of the end has derivative zero. -/
+/-- Where the coordinate of the end is at most {lean}`R₀`, the cutoff of the end has derivative
+zero. -/
 private theorem fderiv_collarCutoff_eq_zero {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {e : Bool} {z : ℝ × ℝ}
     (hz : z ∈ cappedDomain) (h : cappedEndCoord c e z ≤ R₀) :
     fderiv ℝ (collarCutoff c R₀ e) z = 0 := by
@@ -152,7 +161,7 @@ private theorem fderiv_collarCutoff_eq_zero {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {e
   · exact h' (by rw [(hasFDerivAt_collarCutoff R₀ (h₀ 1)).fderiv, hs,
       Real.smoothTransition.deriv_of_nonpos (by linarith), zero_smul])
 
-/-- The cutoff `1 - ∑_e β_e` of the core of the capped surface. -/
+/-- The cutoff $`1 - \sum_e \beta_e` of the core of the capped surface. -/
 private noncomputable def cappedCoreCutoff (c R₀ : ℝ) (z : ℝ × ℝ) : ℝ :=
   1 - ∑ e, collarCutoff c R₀ e z
 
@@ -173,13 +182,13 @@ section Geometry
 variable (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
 include hc₀ hc₁
 
-/-- At a point beyond `R₀ ≥ 0` on the end `e`, the cutoff of the other end vanishes. -/
+/-- At a point beyond $`R_0 \ge 0` on the end {lean}`e`, the cutoff of the other end vanishes. -/
 private theorem collarCutoff_eq_zero_of_ne {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {e e' : Bool}
     (hee' : e ≠ e') {z : ℝ × ℝ} (h : R₀ < cappedEndCoord c e z) :
     collarCutoff c R₀ e' z = 0 :=
   collarCutoff_eq_zero ((cappedEndCoord_nonpos_of_ne hc₀ hc₁ hee' (by linarith)).trans hR₀)
 
-/-- At most one end cutoff is nonzero, so the core cutoff lies in `[0, 1]`. -/
+/-- At most one end cutoff is nonzero, so the core cutoff lies in $`[0, 1]`. -/
 private theorem cappedCoreCutoff_mem_Icc {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (z : ℝ × ℝ) :
     cappedCoreCutoff c R₀ z ∈ Icc 0 1 := by
   by_cases h : ∃ e, R₀ < cappedEndCoord c e z
@@ -202,7 +211,7 @@ private theorem cappedCoreCutoff_eq_zero {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {e : 
     collarCutoff_eq_zero_of_ne hc₀ hc₁ hR₀ (Ne.symm he') (by linarith)) (by simp),
     collarCutoff_eq_one h, sub_self]
 
-/-- Where the derivative of an end cutoff is nonzero, the point lies in `Σ_{R₀ + 1}`. -/
+/-- Where the derivative of an end cutoff is nonzero, the point lies in $`\Sigma_{R_0 + 1}`. -/
 private theorem mem_cappedCore_of_fderiv_collarCutoff_ne_zero {R₀ : ℝ} (hR₀ : 0 < R₀)
     {e : Bool} {z : ℝ × ℝ} (hz : z ∈ cappedDomain)
     (h : fderiv ℝ (collarCutoff c R₀ e) z ≠ 0) : z ∈ cappedCore c (R₀ + 1) := by
@@ -213,7 +222,7 @@ private theorem mem_cappedCore_of_fderiv_collarCutoff_ne_zero {R₀ : ℝ} (hR�
   · have := cappedEndCoord_nonpos_of_ne hc₀ hc₁ hee' (z := z) (by linarith)
     linarith
 
-/-- Where the derivative of the core cutoff is nonzero, the point lies in `Σ_{R₀ + 1}`. -/
+/-- Where the derivative of the core cutoff is nonzero, the point lies in $`\Sigma_{R_0 + 1}`. -/
 private theorem mem_cappedCore_of_fderiv_cappedCoreCutoff_ne_zero {R₀ : ℝ} (hR₀ : 0 < R₀)
     {z : ℝ × ℝ} (hz : z ∈ cappedDomain) (h : fderiv ℝ (cappedCoreCutoff c R₀) z ≠ 0) :
     z ∈ cappedCore c (R₀ + 1) := by
@@ -222,7 +231,7 @@ private theorem mem_cappedCore_of_fderiv_cappedCoreCutoff_ne_zero {R₀ : ℝ} (
   exact mem_cappedCore_of_fderiv_collarCutoff_ne_zero hc₀ hc₁ hR₀ hz he
 
 omit hc₀ hc₁ in
-/-- On `Σ_{R₀}` the core cutoff is `1` to first order. -/
+/-- On $`\Sigma_{R_0}` the core cutoff is $`1` to first order. -/
 private theorem cappedCoreCutoff_eq_one_and_fderiv_eq_zero {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {z : ℝ × ℝ}
     (hz : z ∈ cappedCore c R₀) :
     cappedCoreCutoff c R₀ z = 1 ∧ fderiv ℝ (cappedCoreCutoff c R₀) z = 0 := by
@@ -232,7 +241,7 @@ private theorem cappedCoreCutoff_eq_one_and_fderiv_eq_zero {R₀ : ℝ} (hR₀ :
   exact Finset.sum_eq_zero fun e _ ↦ fderiv_collarCutoff_eq_zero hR₀ hzU (hle e)
 
 omit [FiniteDimensional ℝ V] hc₀ hc₁ in
-/-- The cut-off field `β_e η` of the end `e` is supported where `s_e ≥ R₀`. -/
+/-- The cut-off field $`\beta_e \eta` of the end {lean}`e` is supported where $`s_e \ge R_0`. -/
 private theorem tsupport_collarCutoff_smul_subset {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {e : Bool}
     {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hηU : tsupport η ⊆ cappedDomain) :
@@ -248,7 +257,8 @@ private theorem tsupport_collarCutoff_smul_subset {R₀ : ℝ} (hR₀ : 0 ≤ R�
     simp [collarCutoff_eq_zero (le_of_lt hw)]
 
 omit [FiniteDimensional ℝ V] in
-/-- The cut-off field `(1 - ∑_e β_e) η` of the core is supported in `Σ_{R₀ + 1}`. -/
+/-- The cut-off field $`(1 - \sum_e \beta_e) \eta` of the core is supported in $`\Sigma_{R_0 + 1}`.
+-/
 private theorem tsupport_cappedCoreCutoff_smul_subset {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hηU : tsupport η ⊆ cappedDomain) :
@@ -269,10 +279,11 @@ end Geometry
 
 /-! ### The formal adjoint on cut-off covector fields -/
 
-/-- **The end estimate of the adjoint on a cut-off covector field.** If `D^*` controls the energy
-of the pulled-back form, in the chart of the end `e`, of covector fields supported beyond the
-height `R_e` of that end, against a weight `w`, then for `R_e < R₀` the energy of a covector field
-beyond `R₀ + 1` on that end is controlled by the `w`-weighted norm of `D^* (β_e η)`. -/
+/-- *The end estimate of the adjoint on a cut-off covector field.* If $`D^*` controls the energy of
+the pulled-back form, in the chart of the end {lean}`e`, of covector fields supported beyond the
+height $`R_e` of that end, against a weight {lean}`w`, then for $`R_e < R_0` the energy of a
+covector field beyond $`R_0 + 1` on that end is controlled by the {lean}`w`-weighted norm of
+$`D^*(\beta_e \eta)`. -/
 private theorem setIntegral_sobolevDensity_covectorPullback_le_of_collarCutoff
     (ω : SymplecticForm V) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
@@ -334,11 +345,11 @@ private theorem setIntegral_sobolevDensity_covectorPullback_le_of_collarCutoff
 
 /-! ### Patching -/
 
-/-- **Patching at one height.** Under the hypotheses of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_capped`,
-for every height `R₀ ≥ 1` above the heights `R e` of the end estimates, the energy of a covector
-field beyond `R₀ + 1` on the ends and on the core `Σ_{R₀}` is controlled by the `w`-weighted norm
-of `D_u^* η` and by `η` on `Σ_{R₀ + 1}`. -/
+/-- *Patching at one height.* Under the hypotheses of
+{forward}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_capped`,
+for every height $`R_0 \ge 1` above the heights $`R(e)` of the end estimates, the energy of a
+covector field beyond $`R_0 + 1` on the ends and on the core $`\Sigma_{R_0}` is controlled by the
+{lean}`w`-weighted norm of $`D_u^* \eta` and by $`\eta` on $`\Sigma_{R_0 + 1}`. -/
 private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_capped_aux
     (ω : SymplecticForm V) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
@@ -413,25 +424,27 @@ private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_capped_aux
   -- Summing the pieces.
   exact sum_add_le_mul_add_of_weight (fun e ↦ le_max_right (C e) 0) hC₀ hΛ₀ hX hY hends hcore
 
-/-- **Patching end estimates into the semi-Fredholm estimate of the formal adjoint on the pair of
-pants capped at `0`.** Let `0 ≤ c ≤ 1`. Let `J(z)` be compatible along `u` on the capped surface
-`ℂ ∖ {1}`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`, and `u` `C¹` there, and let
-`w ≥ 0` be a weight that is continuous and positive on `ℂ ∖ {1}`. Suppose that on the two ends
-the formal adjoint `D_u^*` of the linearized Floer operator controls the energy of covector fields
-in the chart of the end: on the input end at `1`, read in the positive end chart `φ'_1`, every
-`C²` covector field `η` with compact support in the part `s > R_in` of the end satisfies
-`∫_{(2, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C_in ∫ w ‖D_u^* η‖²`, where
-`η' = η (φ'_1 ·) ∘ (a + b J)` is `η` read in the chart (`TauCeti.Floer.covectorPullback`), and
-likewise on the output end in the chart `c + φ'_∞` beyond `R_out`, with the constant `C_out`.
-Then there are `C ≥ 0` and `T ≥ 1` such that every `C²` covector field `η` with compact support in
-`ℂ ∖ {1}` satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate of the formal adjoint on the pair of
+pants capped at $`0`.* Let $`0 \le c \le 1`. Let $`J(z)` be compatible along {lean}`u` on the capped
+surface $`\mathbb{C} \setminus \{1\}`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points
+$`(z, u(z))`, and {lean}`u` $`C^1` there, and let $`w \ge 0` be a weight that is continuous and
+positive on $`\mathbb{C} \setminus \{1\}`. Suppose that on the two ends the formal adjoint $`D_u^*`
+of the linearized Floer operator controls the energy of covector fields in the chart of the end: on
+the input end at $`1`, read in the positive end chart $`\varphi'_1`, every $`C^2` covector field
+$`\eta` with compact support in the part $`s > R_{\mathrm{in}}` of the end satisfies
+$`\int_{(2, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C_{\mathrm{in}} \int w \|D_u^* \eta\|^2`,
+where $`\eta' = \eta (\varphi'_1 \cdot) \circ (a + b J)` is $`\eta` read in the chart
+({name}`TauCeti.Floer.covectorPullback`), and likewise on the output end in the chart
+$`c + \varphi'_{\infty}` beyond $`R_{\mathrm{out}}`, with the constant $`C_{\mathrm{out}}`. Then
+there are $`C \ge 0` and $`T \ge 1` such that every $`C^2` covector field $`\eta` with compact
+support in $`\mathbb{C} \setminus \{1\}` satisfies
 
-`∑_{e} ∫_{(T, ∞) × [0, 1]} (‖∂s η'_e‖² + ‖∂t η'_e‖² + ‖η'_e‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`,
+$`\sum_{e} \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_e\|^2 + \|\partial_t \eta'_e\|^2 + \|\eta'_e\|^2)`
+$`\quad + \int_{\Sigma_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2\right)`,
 
-where `η'_e` is `η` read in the chart of the end `e` and `Σ_T` is the annulus
-`exp (-2πT) / 2 ≤ |w - 1|`, `|w - c| ≤ 2 exp (2πT)` bounded by the circles `s = T` of the two
-ends. -/
+where $`\eta'_e` is $`\eta` read in the chart of the end $`e` and $`\Sigma_T` is the annulus
+$`\exp(-2\pi T) / 2 \le |w - 1|`, $`|w - c| \le 2 \exp(2\pi T)` bounded by the circles $`s = T` of
+the two ends. -/
 theorem
   exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_capped
     (ω : SymplecticForm V) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

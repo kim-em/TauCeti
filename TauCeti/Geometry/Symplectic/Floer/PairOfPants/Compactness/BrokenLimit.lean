@@ -12,74 +12,81 @@ import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer pairs of pants converge to a broken configuration
 
-Let `uₖ` be Floer solutions of bounded energy on the pair of pants `S = ℂ ∖ {0, 1}` in a closed
-manifold `M`, whose perturbations and almost complex structures are the cylindrical data
-`H_q(t) dt` and `J_q(t)` far out on each end `q`, and which all converge along each end `q` to the
-same orbit `x_q`. This file assembles the multi-level breaking limit of such solutions: along one
-subsequence they converge, off finitely many bubbling points of `S`, to a Floer solution `v` on
-`S`, and along each of the three ends to a chain of Floer cylinders of the end data, which starts
-at the orbit of `v` at that end and ends at `x_q`. Sphere bubbles are allowed, both at the bubbling
-points of `S` and at those of the levels.
+Let $`u_k` be Floer solutions of bounded energy on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` in a closed manifold $`M`, whose perturbations and almost
+complex structures are the cylindrical data $`H_q(t) dt` and $`J_q(t)` far out on each end $`q`, and
+which all converge along each end $`q` to the same orbit $`x_q`. This file assembles the multi-level
+breaking limit of such solutions: along one subsequence they converge, off finitely many bubbling
+points of $`S`, to a Floer solution $`v` on $`S`, and along each of the three ends to a chain of
+Floer cylinders of the end data, which starts at the orbit of $`v` at that end and ends at $`x_q`.
+Sphere bubbles are allowed, both at the bubbling points of $`S` and at those of the levels.
 
-Ends are read in their positive end charts `φ'_q` (`TauCeti.Floer.positiveEndChart`), in which
-`s → ∞` along every end, so that the ends `uₖ ∘ φ'_q` are Floer half-cylinders of the end
-Hamiltonian `H'_q` (`TauCeti.Floer.positiveEndHamiltonian`), the Hamiltonian `H_q` on the input ends
-and the reversed Hamiltonian `-H_∞(-t)` on the output end.
+Ends are read in their positive end charts $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`),
+in which $`s \to \infty` along every end, so that the ends $`u_k \circ \varphi'_q` are Floer
+half-cylinders of the end Hamiltonian $`H'_q` ({name}`TauCeti.Floer.positiveEndHamiltonian`), the
+Hamiltonian $`H_q` on the input ends and the reversed Hamiltonian $`-H_{\infty}(-t)` on the output
+end.
 
-* **The three ends at once**
-  (`exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`). For any cylindrical data, one subsequence carries a
-  chain of levels along every end, with the properties of the chain along a single end
-  (`exists_pos_forall_exists_strictMono_levels_positiveEndChart`), and so does every further
-  subsequence of it. Every end is cut out of its own subsequence, and the properties of a chain
-  pass to further subsequences, so one extraction serves the three ends
-  (`TauCeti.extraction_forall_mem_finset`).
-* **The broken limit**
-  (`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`, in the
-  same namespace). For families of data over a compact window of parameters which are cylindrical
-  on the ends with data independent of the parameter, as in
-  `exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical`, the
-  same subsequence also converges on `S` off a finite set `Z` of bubbling points to a solution `v`
-  of the limit datum, and at each end `q` the loops of `v` converge to the orbit `γ_q 0` at which
-  the chain of levels along `q` starts. The chain theorem says that its first orbit is the end
-  orbit of every limit of the solutions on `S` along the end; the limit `v` is such a limit, since
-  the solutions converge to `v` pointwise on `S \ Z` and the end leaves the finite set `Z`.
-* **Bubble trees at the bubbling points of `S`**
-  (`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_cylindrical`, in the same
-  namespace). For fixed data, `C³` in the charts of `M`, whose frozen structures `J(z, ·)` are
-  smooth almost complex structures, as for the moduli spaces that define the pair-of-pants
-  product, one subsequence carries the limit `v` on `S \ Z`, the masses `m z ≥ δ` lost at the
-  bubbling points, with `∫_{S \ Z} ρ(v) + ∑ m z ≤ E`, a bubble tree of mass `m z` at every
-  `z ∈ Z` for the structure frozen at `z` (`TauCeti.SmoothTwoForm.IsBubbleTree`), and the chains
-  of levels along the three ends, starting at the end orbits of `v`. The principal component `v`,
-  the bubble trees at the bubbling points of `S`, and the chains of levels along the ends are thus
-  read off one subsequence: the energy `E` bounds the energy of `v` and of the bubbles at `Z`
-  together, and the chain of levels along every end `q` runs from the end orbit of `v` to the
-  asymptotic orbit `x_q`.
+* *The three ends at once*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart)}`exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). For any cylindrical data, one
+  subsequence carries a chain of levels along every end, with the properties of the chain along a
+  single end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_positiveEndChart)}`exists_pos_forall_exists_strictMono_levels_positiveEndChart`),
+  and so does every further subsequence of it. Every end is cut out of its own subsequence, and the
+  properties of a chain pass to further subsequences, so one extraction serves the three ends
+  ({name}`TauCeti.extraction_forall_mem_finset`).
+* *The broken limit*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical`,
+  in the same namespace). For families of data over a compact window of parameters which are
+  cylindrical on the ends with data independent of the parameter, as in
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical)}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical`,
+  the same subsequence also converges on $`S` off a finite set $`Z` of bubbling points to a solution
+  $`v` of the limit datum, and at each end $`q` the loops of $`v` converge to the orbit
+  $`\gamma_q 0` at which the chain of levels along $`q` starts. The chain theorem says that its
+  first orbit is the end orbit of every limit of the solutions on $`S` along the end; the limit $`v`
+  is such a limit, since the solutions converge to $`v` pointwise on $`S \setminus Z` and the end
+  leaves the finite set $`Z`.
+* *Bubble trees at the bubbling points of $`S`*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_cylindrical)}`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_cylindrical`,
+  in the same namespace). For fixed data, $`C^3` in the charts of $`M`, whose frozen structures
+  $`J(z, \cdot)` are smooth almost complex structures, as for the moduli spaces that define the
+  pair-of-pants product, one subsequence carries the limit $`v` on $`S \setminus Z`, the masses
+  $`m z \ge \delta` lost at the bubbling points, with
+  $`\int_{S \setminus Z} \rho(v) + \sum m(z) \le E`, a bubble tree of mass $`m(z)` at every
+  $`z \in Z` for the structure frozen at $`z` ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`), and the
+  chains of levels along the three ends, starting at the end orbits of $`v`. The principal component
+  $`v`, the bubble trees at the bubbling points of $`S`, and the chains of levels along the ends are
+  thus read off one subsequence: the energy $`E` bounds the energy of $`v` and of the bubbles at
+  $`Z` together, and the chain of levels along every end $`q` runs from the end orbit of $`v` to the
+  asymptotic orbit $`x_q`.
 
-The constants of the levels, the energy `δ_q` that every level carries and the length `ℓ_q` of the
-windows that detect it, depend only on the end data of `q`. Nondegeneracy enters in two forms: the
-orbits of `H_q` for the end orbits of the limit on `S`
-(`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`), and the
-orbits of `H'_q` for the levels. They differ only on the output end, where the orbits of `H'_∞` are
-those of `H_∞` run backwards. The bubble trees at the bubbling points of the levels, bubble trees
-along families of data, and the energy carried by the necks between the pair of pants and its
-levels are not treated here.
+The constants of the levels, the energy $`\delta_q` that every level carries and the length
+$`\mathcal{l}_q` of the windows that detect it, depend only on the end data of $`q`. Nondegeneracy
+enters in two forms: the orbits of $`H_q` for the end orbits of the limit on $`S`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_of_finset`),
+and the orbits of $`H'_q` for the levels. They differ only on the output end, where the orbits of
+$`H'_{\infty}` are those of $`H_{\infty}` run backwards. The bubble trees at the bubbling points of
+the levels, bubble trees along families of data, and the energy carried by the necks between the
+pair of pants and its levels are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 and the proof of Theorem 5.3.1, on the bubble
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 and the proof of Theorem 5.3.1, on the bubble
   tree at a point where energy concentrates.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants up to breaking at
   the ends.
 -/
@@ -99,29 +106,31 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : Puncture → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Floer solutions on the pair of pants converge to a chain of levels along each end, along one
-subsequence.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let every `H_q` be
-`C⁴` and of period one, with every one-periodic orbit of the end Hamiltonian `H'_q` of the positive
-end chart `φ'_q` nondegenerate, and let `J_q(t)` be structures on the tangent spaces of `M`, of
-period one, tamed by `ω` and `C³` in the charts of `M`. Let `e : M → F` be an injective `C¹` map
-with injective differential into a finite-dimensional normed space. Then there are `δ_q > 0`,
-`ℓ_q > 0` and `κ_q > 0`, for the three ends `q`, with the following property.
+/-- *Floer solutions on the pair of pants converge to a chain of levels along each end, along one
+subsequence.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let every
+$`H_q` be $`C^4` and of period one, with every one-periodic orbit of the end Hamiltonian $`H'_q` of
+the positive end chart $`\varphi'_q` nondegenerate, and let $`J_q(t)` be structures on the tangent
+spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^3` in the charts of {lean}`M`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space. Then there are $`\delta_q > 0`, $`\mathcal{l}_q > 0` and $`\kappa_q > 0`, for the
+three ends $`q`, with the following property.
 
-Let `uₖ` be smooth solutions on `S` of the Floer equation of perturbations `Kₖ` for structures
-`Jₖ`, which beyond the height `T₀` of every end `q` are `H_q(t) dt` in the end chart `φ_q` (that
-is, `H'_q(t) dt` in `φ'_q`) and `J_q(t)` in `φ'_q`, with energy over `S` at most `E₀ ≥ 0`, and
-let every `e(uₖ(φ'_q(s, 0)))` converge to `e(x_q(0))` as `s → ∞`, for one-periodic orbits `x_q` of
-`H'_q`. Then there is a subsequence `φ` such that along `φ ∘ ψ`, for every further subsequence `ψ`
-and at every end `q`, the conclusion of
-`exists_pos_forall_exists_strictMono_levels_positiveEndChart` holds with the constants of `q`:
-there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping along the end and drifting
-apart, at which the energy of the ends concentrates, and levels `v i`, Floer cylinders of
-`H'_q(t) dt` and `J_q(t)` off finitely many bubbling points, to which the ends translated by the
-heights converge. The levels run between orbits `γ 0, …, γ m = x_q` of `H'_q`, and the chain starts
-at the end orbit of every limit of the solutions along the end: along every further subsequence
-`χ`, if `e(u(φ'_q(s, 0)))` converges to `e(g(φ'_q(s, 0)))` for all large `s`, and the loops of `g`
-at `t = 0` converge to `e(y(0))` along the end for a one-periodic orbit `y` of `H'_q`, then
-`γ 0 = y`. -/
+Let $`u_k` be smooth solutions on $`S` of the Floer equation of perturbations $`K_k` for structures
+$`J_k`, which beyond the height $`T_0` of every end $`q` are $`H_q(t) dt` in the end chart
+$`\varphi_q` (that is, $`H'_q(t) dt` in $`\varphi'_q`) and $`J_q(t)` in $`\varphi'_q`, with energy
+over $`S` at most $`E_0 \ge 0`, and let every $`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_q(0))`
+as $`s \to \infty`, for one-periodic orbits $`x_q` of $`H'_q`. Then there is a subsequence
+$`\varphi` such that along $`\varphi \circ \psi`, for every further subsequence $`\psi` and at every
+end $`q`, the conclusion of {name}`exists_pos_forall_exists_strictMono_levels_positiveEndChart`
+holds with the constants of $`q`: there are heights $`\sigma i n`, $`i < m`, above
+$`\max T_0 2 + 1`, escaping along the end and drifting apart, at which the energy of the ends
+concentrates, and levels $`v(i)`, Floer cylinders of $`H'_q(t) dt` and $`J_q(t)` off finitely many
+bubbling points, to which the ends translated by the heights converge. The levels run between orbits
+$`\gamma 0, \ldots, \gamma m = x_q` of $`H'_q`, and the chain starts at the end orbit of every limit
+of the solutions along the end: along every further subsequence $`\chi`, if
+$`e(u(\varphi'_q(s, 0)))` converges to $`e(g(\varphi'_q(s, 0)))` for all large $`s`, and the loops
+of $`g` at $`t = 0` converge to $`e(y(0))` along the end for a one-periodic orbit $`y` of $`H'_q`,
+then $`\gamma 0 = y`. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_positiveEndChart
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H q)))
@@ -227,9 +236,9 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 /-! ### The broken limit of families of Floer pairs of pants
 
 The broken limit combines the chains of levels along the three ends with the convergence of the
-limit on `S` along its ends
-(`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). -/
+limit on $`S` along its ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical)}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). -/
 
 namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
@@ -242,39 +251,44 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F} {Jq : Puncture → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ}
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **Floer pairs of pants converge to a broken configuration.** Let `ω` be a nondegenerate
-two-form on a closed smooth manifold `M`, and let `K_p` and `J_p(z, x)` be perturbations on
-`S = ℂ ∖ {0, 1}` and structures on the tangent spaces of `M`, over parameters `p` in a compact
-window `C` of a finite-dimensional space, satisfying the hypotheses of
-`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical`: they
-are `C³` in the charts of `M` jointly in `(p, z)` on an open `W ⊇ C × S`, `J_p` is tamed by `ω` on
-`S`, uniformly with respect to `e` over compact parts of `S`, the Hamiltonian vector fields of `K_p`
-are bounded through `e` there, and beyond the height `T₀` of every end `q` the perturbation is
-`H_q(t) dt` in the end chart `φ_q` (that is, `H'_q(t) dt` in the positive end chart `φ'_q`) and the
-structure is `J_q(t)` in `φ'_q`, for every `p ∈ C`. Let every `H_q` be `C⁴` and of period one, with
-every one-periodic orbit of `H_q` and of the end Hamiltonian `H'_q` of `φ'_q` nondegenerate. Let
-`e : M → F` be an injective `C¹` map with injective differential into a finite-dimensional normed
-space. Then there are a threshold `δ > 0` and constants `δ_q > 0`, `ℓ_q > 0` and `κ_q > 0` for the
-ends with the following property.
+/-- *Floer pairs of pants converge to a broken configuration.* Let {lean}`ω` be a nondegenerate
+two-form on a closed smooth manifold {lean}`M`, and let $`K_p` and $`J_p(z, x)` be perturbations on
+$`S = \mathbb{C} \setminus \{0, 1\}` and structures on the tangent spaces of {lean}`M`, over
+parameters $`p` in a compact window {lean}`C` of a finite-dimensional space, satisfying the
+hypotheses of
+{name}`exists_pos_forall_tendsto_tendstoUniformly_endChart_atTop_subseq_off_finset_of_cylindrical`:
+they are $`C^3` in the charts of {lean}`M` jointly in $`(p, z)` on an open
+$`W \supseteq C \times S`, $`J_p` is tamed by {lean}`ω` on $`S`, uniformly with respect to {lean}`e`
+over compact parts of $`S`, the Hamiltonian vector fields of $`K_p` are bounded through {lean}`e`
+there, and beyond the height {lean}`T₀` of every end $`q` the perturbation is $`H_q(t) dt` in the
+end chart $`\varphi_q` (that is, $`H'_q(t) dt` in the positive end chart $`\varphi'_q`) and the
+structure is $`J_q(t)` in $`\varphi'_q`, for every $`p \in C`. Let every $`H_q` be $`C^4` and of
+period one, with every one-periodic orbit of $`H_q` and of the end Hamiltonian $`H'_q` of
+$`\varphi'_q` nondegenerate. Let $`e : M \to F` be an injective $`C^1` map with injective
+differential into a finite-dimensional normed space. Then there are a threshold $`\delta > 0` and
+constants $`\delta_q > 0`, $`\mathcal{l}_q > 0` and $`\kappa_q > 0` for the ends with the following
+property.
 
-Let `uₖ` be smooth solutions on `S` of the Floer equation of `K_{pₖ}` for `J_{pₖ}`, with `pₖ ∈ C`,
-with integrable energy density and energy at most `E` over `S`, and let every `e(uₖ(φ'_q(s, 0)))`
-converge to `e(x_q(0))` as `s → ∞`, for one-periodic orbits `x_q` of `H'_q`. Then along a
-subsequence `φ`:
+Let $`u_k` be smooth solutions on $`S` of the Floer equation of $`K_{p_k}` for $`J_{p_k}`, with
+$`p_k \in C`, with integrable energy density and energy at most {lean}`E` over $`S`, and let every
+$`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_q(0))` as $`s \to \infty`, for one-periodic orbits
+$`x_q` of $`H'_q`. Then along a subsequence $`\varphi`:
 
-* the parameters converge to some `p₀ ∈ C`, and the solutions converge, locally uniformly after
-  applying `e` and pointwise in `M`, to a `C¹` solution `v` of the Floer equation of `K_{p₀}` and
-  `J_{p₀}` on `S \ Z`, of integrable energy density, for a finite set `Z ⊆ S` with `#Z * δ ≤ E`,
-  every disc about a point of `Z` eventually carrying energy at least `δ`;
-* along every end `q` there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping along the
-  end and drifting apart, at which the energy of `u_(φ n) ∘ φ'_q` concentrates, with the window
-  conditions of `exists_pos_forall_exists_strictMono_levels_positiveEndChart` for the constants
-  `δ_q` and `ℓ_q`, and levels `w i`, Floer cylinders of `H'_q(t) dt` and `J_q(t)` of energy at most
-  `E` off finite sets `Z i` with `#(Z i) * κ_q ≤ E`, to which the ends translated by the heights
-  converge;
-* the levels run between orbits `γ 0, …, γ m = x_q` of `H'_q`, and the chain starts at the end
-  orbit of the limit: the loops `t ↦ v(φ'_q(s, t))` converge to `γ 0` as `s → ∞`, pointwise in `M`
-  and uniformly after applying `e`. -/
+* the parameters converge to some $`p_0 \in C`, and the solutions converge, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`, to a $`C^1` solution $`v` of the Floer equation of
+  $`K_{p_0}` and $`J_{p_0}` on $`S \setminus Z`, of integrable energy density, for a finite set
+  $`Z \subseteq S` with $`\#Z \cdot \delta \le E`, every disc about a point of $`Z` eventually
+  carrying energy at least $`\delta`;
+* along every end $`q` there are heights $`\sigma i n`, $`i < m`, above {lean}`max T₀ 2 + 1`,
+  escaping along the end and drifting apart, at which the energy of
+  $`u_{\varphi n} \circ \varphi'_q` concentrates, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_levels_positiveEndChart` for the constants $`\delta_q`
+  and $`\mathcal{l}_q`, and levels $`w(i)`, Floer cylinders of $`H'_q(t) dt` and $`J_q(t)` of energy
+  at most {lean}`E` off finite sets $`Z(i)` with $`\#(Z(i)) \cdot \kappa_q \le E`, to which the ends
+  translated by the heights converge;
+* the levels run between orbits $`\gamma 0, \ldots, \gamma m = x_q` of $`H'_q`, and the chain starts
+  at the end orbit of the limit: the loops $`t \mapsto v(\varphi'_q(s, t))` converge to $`\gamma 0`
+  as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_positiveEndChart_of_cylindrical
     (hω : ω.IsNondegenerate) {K : P → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -422,9 +436,9 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 /-! ### A bubble tree at every bubbling point of the broken limit
 
 For fixed data whose frozen structures are smooth almost complex structures, the broken limit is
-extended by the sphere bubbles at the bubbling points of `S`: every bubbling point carries a
-bubble tree (`TauCeti.SmoothTwoForm.IsBubbleTree`) that accounts for the mass lost there, along the
-same subsequence as the limit on `S` and the chains of levels along the ends. -/
+extended by the sphere bubbles at the bubbling points of $`S`: every bubbling point carries a bubble
+tree ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`) that accounts for the mass lost there, along the
+same subsequence as the limit on $`S` and the chains of levels along the ends. -/
 
 namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
@@ -436,41 +450,45 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : Puncture → ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ}
 
-/-- **Floer pairs of pants converge to a broken configuration with a bubble tree at every bubbling
-point.** Let `ω` be a nondegenerate two-form on a closed smooth manifold `M`, and let `K` and
-`J(z, x)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}`, read in real coordinates, such that,
-read in the chart at every point of `M`, the structures and the Hamiltonian vector fields are `C³`
-on `S × (chart target)`; the structures `J(z, ·)` are tamed by `ω`, uniformly tame with respect to
-`e` and with bounded Hamiltonian vector fields over every compact subset of `S`, and every frozen
-structure `J(z, ·)` is a smooth almost complex structure; and beyond the height `T₀` of every end
-`q` the perturbation is `H_q(t) dt` in the end chart `φ_q` (that is, `H'_q(t) dt` in the positive
-end chart `φ'_q`) and the structure is `J_q(t)` in `φ'_q`. Let every `H_q` be `C⁴` and of period
-one, with every one-periodic orbit of `H_q` and of the end Hamiltonian `H'_q` nondegenerate, and
-let `e : M → F` be an injective `C¹` map with injective differential into a finite-dimensional
-normed space. Then there are a threshold `δ > 0` and constants `δ_q > 0`, `ℓ_q > 0` and `κ_q > 0`
-for the ends with the following property.
+/-- *Floer pairs of pants converge to a broken configuration with a bubble tree at every bubbling
+point.* Let {lean}`ω` be a nondegenerate two-form on a closed smooth manifold {lean}`M`, and let
+{lean}`K` and $`J(z, x)` be Floer data on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`,
+read in real coordinates, such that, read in the chart at every point of {lean}`M`, the structures
+and the Hamiltonian vector fields are $`C^3` on $`S \times (\text{chart target})`; the structures
+$`J(z, \cdot)` are tamed by {lean}`ω`, uniformly tame with respect to {lean}`e` and with bounded
+Hamiltonian vector fields over every compact subset of $`S`, and every frozen structure
+$`J(z, \cdot)` is a smooth almost complex structure; and beyond the height {lean}`T₀` of every end
+$`q` the perturbation is $`H_q(t) dt` in the end chart $`\varphi_q` (that is, $`H'_q(t) dt` in the
+positive end chart $`\varphi'_q`) and the structure is $`J_q(t)` in $`\varphi'_q`. Let every $`H_q`
+be $`C^4` and of period one, with every one-periodic orbit of $`H_q` and of the end Hamiltonian
+$`H'_q` nondegenerate, and let $`e : M \to F` be an injective $`C^1` map with injective differential
+into a finite-dimensional normed space. Then there are a threshold $`\delta > 0` and constants
+$`\delta_q > 0`, $`\mathcal{l}_q > 0` and $`\kappa_q > 0` for the ends with the following property.
 
-Let `uₖ` be smooth solutions on `S` of the Floer equation of `K` for `J`, with integrable energy
-density and energy at most `E` over `S`, and let every `e(uₖ(φ'_q(s, 0)))` converge to `e(x_q(0))`
-as `s → ∞`, for one-periodic orbits `x_q` of `H'_q`. Then along one subsequence `φ`:
+Let $`u_k` be smooth solutions on $`S` of the Floer equation of {lean}`K` for {lean}`J`, with
+integrable energy density and energy at most {lean}`E` over $`S`, and let every
+$`e(u_k(\varphi'_q(s, 0)))` converge to $`e(x_q(0))` as $`s \to \infty`, for one-periodic orbits
+$`x_q` of $`H'_q`. Then along one subsequence $`\varphi`:
 
-* the solutions converge, locally uniformly after applying `e` and pointwise in `M`, to a `C¹`
-  solution `v` of the Floer equation on `S \ Z`, of integrable energy density, for a finite set
-  `Z ⊆ S` with `#Z * δ ≤ E`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for small `ε > 0` the energies of `u_{φ n}` over
-  `B_ε(z)` converge to `m z` plus the energy of `v` over the punctured disc, and
-  `∫_{S \ Z} ρ(v) + ∑ m z ≤ E`;
-* every point `z ∈ Z` carries a bubble tree of mass `m z` along `u ∘ φ`, for the smooth structure
-  `J₀ = J(z, ·)` frozen at `z`, with a mass gap `η > 0` (`TauCeti.SmoothTwoForm.IsBubbleTree`);
-* along every end `q` there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping along the
-  end and drifting apart, at which the energy of `u_(φ n) ∘ φ'_q` concentrates, with the window
-  conditions of `exists_pos_forall_exists_strictMono_levels_positiveEndChart` for the constants
-  `δ_q` and `ℓ_q`, and levels `w i`, Floer cylinders of `H'_q(t) dt` and `J_q(t)` of energy at most
-  `E` off finite sets `Z i` with `#(Z i) * κ_q ≤ E`, to which the ends translated by the heights
-  converge;
-* the levels run between orbits `γ 0, …, γ m = x_q` of `H'_q`, and the chain starts at the end
-  orbit of the limit: the loops `t ↦ v(φ'_q(s, t))` converge to `γ 0` as `s → ∞`, pointwise in `M`
-  and uniformly after applying `e`.
+* the solutions converge, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`, to
+  a $`C^1` solution $`v` of the Floer equation on $`S \setminus Z`, of integrable energy density,
+  for a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for small $`\varepsilon > 0` the energies
+  of $`u_{\varphi n}` over $`B_{\varepsilon}(z)` converge to $`m(z)` plus the energy of $`v` over
+  the punctured disc, and $`\int_{S \setminus Z} \rho(v) + \sum m(z) \le E`;
+* every point $`z \in Z` carries a bubble tree of mass $`m(z)` along $`u \circ \varphi`, for the
+  smooth structure $`J_0 = J(z, \cdot)` frozen at $`z`, with a mass gap $`\eta > 0`
+  ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`);
+* along every end $`q` there are heights $`\sigma i n`, $`i < m`, above {lean}`max T₀ 2 + 1`,
+  escaping along the end and drifting apart, at which the energy of
+  $`u_{\varphi n} \circ \varphi'_q` concentrates, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_levels_positiveEndChart` for the constants $`\delta_q`
+  and $`\mathcal{l}_q`, and levels $`w(i)`, Floer cylinders of $`H'_q(t) dt` and $`J_q(t)` of energy
+  at most {lean}`E` off finite sets $`Z(i)` with $`\#(Z(i)) \cdot \kappa_q \le E`, to which the ends
+  translated by the heights converge;
+* the levels run between orbits $`\gamma 0, \ldots, \gamma m = x_q` of $`H'_q`, and the chain starts
+  at the end orbit of the limit: the loops $`t \mapsto v(\varphi'_q(s, t))` converge to $`\gamma 0`
+  as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`.
 
 The bubbling points of the levels are not given bubble trees here. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_cylindrical

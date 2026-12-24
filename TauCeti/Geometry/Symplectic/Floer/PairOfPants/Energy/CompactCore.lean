@@ -10,59 +10,68 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Asymptotic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Identity.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the pair of pants with core perturbations
 
 Transversality for the pair-of-pants product perturbs the canonical datum
-`K = TauCeti.Floer.pairOfPantsPerturbation H` on `S = ℂ ∖ {0, 1}` by Hamiltonian one-forms
-`δ = δ_s ds + δ_t dt` supported in a compact set `D` in the interior of the core: `D` lies in an
-open set `U` on which the signed longitudinal coordinate of every end is at most `1`, so that `K`
-vanishes on `U`. Such a perturbation leaves the ends untouched, so the perturbed datum is still
-`H_q(t) dt` far out on each end `q`, and the energy identity for data cylindrical on the ends
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`) applies:
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` on $`S = \mathbb{C} \setminus \{0, 1\}`
+by Hamiltonian one-forms $`\delta = \delta_s ds + \delta_t dt` supported in a compact set $`D` in
+the interior of the core: $`D` lies in an open set $`U` on which the signed longitudinal coordinate
+of every end is at most $`1`, so that $`K` vanishes on $`U`. Such a perturbation leaves the ends
+untouched, so the perturbed datum is still $`H_q(t) dt` far out on each end $`q`, and the energy
+identity for data cylindrical on the ends
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_of_eq_smul_endAngularForm`)
+applies:
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_{K + δ}(u)`
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_{K + \delta}(u)`
 
-for a map `u` into a finite-dimensional manifold with a nondegenerate two-form, such as a closed
-symplectic manifold, whose end loops converge to loops `x_q`. Since `K` vanishes on the
-neighbourhood `U` of `D`, the curvature `R_{K + δ}` is `R_K + R_δ` without mixed Poisson-bracket
-terms, and both are integrable. When the energy density is nonnegative, as for solutions of the
-Floer equation with tamed almost complex structures, it is moreover integrable without further
-assumption.
+for a map $`u` into a finite-dimensional manifold with a nondegenerate two-form, such as a closed
+symplectic manifold, whose end loops converge to loops $`x_q`. Since $`K` vanishes on the
+neighbourhood $`U` of $`D`, the curvature $`R_{K + \delta}` is $`R_K + R_{\delta}` without mixed
+Poisson-bracket terms, and both are integrable. When the energy density is nonnegative, as for
+solutions of the Floer equation with tamed almost complex structures, it is moreover integrable
+without further assumption.
 
-For a compact family `δ_p` of such core perturbations, `p ∈ A`, and a compact target window
-`Q ⊆ M`, the curvature allowance of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore` is
-uniform, so the energy of a map sending `D` into `Q` differs from its topological part by at most
-`B₀ + B₁ + B_∞ + C`, with `C` depending on `A` and `Q` but independent of `p ∈ A` and of the map.
-For solutions of the Floer equation with tamed almost complex structures, whose energy is
-nonnegative, this bounds the topological part below uniformly over the family. These are the energy
-bounds over compact parameter and target windows that the compactness of the perturbed problems,
-used for transversality with localized Hamiltonian variations, rests on.
+For a compact family $`\delta_p` of such core perturbations, $`p \in A`, and a compact target window
+$`Q \subseteq M`, the curvature allowance of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore` is uniform, so the energy of a
+map sending $`D` into $`Q` differs from its topological part by at most
+$`B_0 + B_1 + B_{\infty} + C`, with $`C` depending on $`A` and $`Q` but independent of $`p \in A`
+and of the map. For solutions of the Floer equation with tamed almost complex structures, whose
+energy is nonnegative, this bounds the topological part below uniformly over the family. These are
+the energy bounds over compact parameter and target windows that the compactness of the perturbed
+problems, used for transversality with localized Hamiltonian variations, rests on.
 
 ## Main results
 
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add`: the
-  energy identity for the pair-of-pants datum with a core perturbation.
-* `SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add`: a
-  nonnegative energy density for a core perturbation is integrable.
-* `IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`, in
-  the namespace `SmoothTwoForm`: the energy bound, uniform over a compact family of core
-  perturbations.
-* `IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add`, in the
-  namespace `SmoothTwoForm`: solutions have integrable energy density, and their energy over any
-  part of `S` is bounded by their topological energy plus `B₀ + B₁ + B_∞ + C`, uniformly.
-* `IsNondegenerate.exists_neg_sum_add_le_integral_add_sum_of_pairOfPantsPerturbation_add`, in the
-  namespace `SmoothTwoForm`: the uniform lower bound on the topological energy of solutions.
-* `SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add`:
+  the energy identity for the pair-of-pants datum with a core perturbation.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add)}`SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add`:
+  a nonnegative energy density for a core perturbation is integrable.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le)}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`: the energy bound, uniform
+  over a compact family of core perturbations.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add)}`IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`: solutions have integrable
+  energy density, and their energy over any part of $`S` is bounded by their topological energy plus
+  $`B_0 + B_1 + B_{\infty} + C`, uniformly.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_neg_sum_add_le_integral_add_sum_of_pairOfPantsPerturbation_add)}`IsNondegenerate.exists_neg_sum_add_le_integral_add_sum_of_pairOfPantsPerturbation_add`,
+  in the namespace {name (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm`: the uniform lower bound on
+  the topological energy of solutions.
+* {forward (full := TauCeti.SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le)}`SymplecticForm.exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le`:
   for a symplectic vector space target, solutions of the Floer equation have integrable energy
-  bounded by their limiting end actions plus `B₀ + B₁ + B_∞ + C`, uniformly over the family.
+  bounded by their limiting end actions plus $`B_0 + B_1 + B_{\infty} + C`, uniformly over the
+  family.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimate for the pair-of-pants product.
 -/
 
@@ -80,10 +89,11 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ}
 
-/-- The core-perturbed datum `K + δ`, as a one-form on `ℂ` with components `K_s + δ_s` and
-`K_t + δ_t`, satisfies the hypotheses of the energy identity for data cylindrical on the ends: it
-is `C¹` on `S × M` and `H_q(t) dt` beyond the height `2` on each end `q`, its curvature along `u`
-is integrable, and the end-loop integrals of the Hamiltonians along `u` converge. -/
+/-- The core-perturbed datum $`K + \delta`, as a one-form on $`\mathbb{C}` with components
+$`K_s + \delta_s` and $`K_t + \delta_t`, satisfies the hypotheses of the energy identity for data
+cylindrical on the ends: it is $`C^1` on $`S \times M` and $`H_q(t) dt` beyond the height $`2` on
+each end $`q`, its curvature along {lean}`u` is integrable, and the end-loop integrals of the
+Hamiltonians along {lean}`u` converge. -/
 private theorem IsNondegenerate.pairOfPantsPerturbation_add_aux
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -138,18 +148,19 @@ private theorem IsNondegenerate.pairOfPantsPerturbation_add_aux
   · simpa only [endChart_apply, Complex.equivRealProdCLM_symm_apply] using
       tendsto_intervalIntegral_endLoop (fun q ↦ (hHs q).continuous) hB hu.continuousOn (hx q)
 
-/-- **The energy identity on the pair of pants with a core perturbation, for a manifold target.**
-Let `K` be the pair-of-pants perturbation of bounded period-one `C¹` Hamiltonians `H_q` on a
-finite-dimensional manifold with a nondegenerate two-form, and let `δ = δ_s ds + δ_t dt` be a
-jointly `C¹` perturbation supported in a compact set `D` of the core: `D` lies in an open set `U`
-on which the signed longitudinal coordinate of every end is at most `1`, so that `K` vanishes on
-`U`. Let `u` be a map which is `C¹` on `S`, whose loops `t ↦ u(φ_q(±R + i t))` along the circles of
-the end `q` converge pointwise to loops `x_q` as `R → ∞`, and whose Floer energy density for
-`K + δ` and symplectic area density are integrable over `S`. Then
+/-- *The energy identity on the pair of pants with a core perturbation, for a manifold target.* Let
+$`K` be the pair-of-pants perturbation of bounded period-one $`C^1` Hamiltonians $`H_q` on a
+finite-dimensional manifold with a nondegenerate two-form, and let
+$`\delta = \delta_s ds + \delta_t dt` be a jointly $`C^1` perturbation supported in a compact set
+{lean}`D` of the core: {lean}`D` lies in an open set {lean}`U` on which the signed longitudinal
+coordinate of every end is at most $`1`, so that $`K` vanishes on {lean}`U`. Let {lean}`u` be a map
+which is $`C^1` on $`S`, whose loops $`t \mapsto u(\varphi_q(\pm R + i t))` along the circles of the
+end $`q` converge pointwise to loops $`x_q` as $`R \to \infty`, and whose Floer energy density for
+$`K + \delta` and symplectic area density are integrable over $`S`. Then
 
-`∫_S E = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_{K + δ}(u)`,
+$`\int_S E = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_{K + \delta}(u)`,
 
-with the sign `+` on the input ends `0`, `1` and `-` on the output end `∞`. -/
+with the sign $`+` on the input ends $`0`, $`1` and $`-` on the output end $`\infty`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -195,11 +206,12 @@ theorem IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add
   rw [hKs, hKt] at h
   simpa only [hS] using h
 
-/-- **A nonnegative energy density is integrable, for core perturbations.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add`, suppose
-that the Floer energy density of `u` for `K + δ` is nonnegative on `S`, as it is for a solution of
-the Floer equation with tamed almost complex structures. Then no integrability of the energy
-density needs to be assumed: it is integrable over `S`, so the energy identity applies to it. -/
+/-- *A nonnegative energy density is integrable, for core perturbations.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add`,
+suppose that the Floer energy density of {lean}`u` for $`K + \delta` is nonnegative on $`S`, as it
+is for a solution of the Floer equation with tamed almost complex structures. Then no integrability
+of the energy density needs to be assumed: it is integrable over $`S`, so the energy identity
+applies to it. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -235,15 +247,16 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_pairOfPantsPerturbation_
 variable {E' G' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace G']
   {J : ModelWithCorners ℝ E' G'} [TopologicalSpace N] [ChartedSpace G' N] [IsManifold J 1 N]
 
-/-- **The uniform energy bound for core perturbations, for a manifold target.** Let `K` be the
-pair-of-pants perturbation of bounded period-one `C¹` Hamiltonians `H_q`, `|H_q| ≤ B_q`, on a
-finite-dimensional manifold with a nondegenerate two-form, and let `δ_p` be a jointly `C¹` family of
-perturbations supported in a common compact set `D` of the core, for parameters `p` in a compact
-set `A`. Then there is a constant `C ≥ 0` such that, for every `p ∈ A` and every map `u` as in
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add` which
-sends `D` into a fixed compact set `Q`, the Floer energy of `u` for `K + δ_p` differs from its
-topological part, the symplectic area plus the Hamiltonian terms at the asymptotic orbits, by at
-most `B₀ + B₁ + B_∞ + C`. -/
+/-- *The uniform energy bound for core perturbations, for a manifold target.* Let $`K` be the
+pair-of-pants perturbation of bounded period-one $`C^1` Hamiltonians $`H_q`, $`|H_q| \le B_q`, on a
+finite-dimensional manifold with a nondegenerate two-form, and let $`\delta_p` be a jointly $`C^1`
+family of perturbations supported in a common compact set {lean}`D` of the core, for parameters $`p`
+in a compact set {lean}`A`. Then there is a constant $`C \ge 0` such that, for every $`p \in A` and
+every map $`u` as in
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_add` which
+sends {lean}`D` into a fixed compact set {lean}`Q`, the Floer energy of $`u` for $`K + \delta_p`
+differs from its topological part, the symplectic area plus the Hamiltonian terms at the asymptotic
+orbits, by at most $`B_0 + B_1 + B_{\infty} + C`. -/
 theorem IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -291,14 +304,15 @@ theorem IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPertur
   exact (eNorm_integral_le_lintegral_eNorm _).trans
     ((setLIntegral_le_lintegral _ _).trans (hbound p hp u huQ))
 
-/-- **The energy of solutions with core perturbations over parts of `S`, for a manifold target.**
+/-- *The energy of solutions with core perturbations over parts of $`S`, for a manifold target.*
 Under the hypotheses of
-`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le` there
-is a constant `C ≥ 0` such that, for every `p ∈ A` and every solution `u` of the Floer equation
-`(du - X_{K + δ_p})^{0,1} = 0` on `S` for almost complex structures tamed by the two-form, as in
-that theorem but with no integrability assumed of its energy density, the energy density of `u` is
-integrable over `S`, and its integral over any `Ω ⊆ S` is at most the symplectic area plus the
-Hamiltonian terms at the asymptotic orbits plus `B₀ + B₁ + B_∞ + C`. -/
+{name}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`
+there is a constant $`C \ge 0` such that, for every $`p \in A` and every solution $`u` of the Floer
+equation $`(du - X_{K + \delta_p})^{0,1} = 0` on $`S` for almost complex structures tamed by the
+two-form, as in that theorem but with no integrability assumed of its energy density, the energy
+density of $`u` is integrable over $`S`, and its integral over any $`\Omega \subseteq S` is at most
+the symplectic area plus the Hamiltonian terms at the asymptotic orbits plus
+$`B_0 + B_1 + B_{\infty} + C`. -/
 theorem IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -358,17 +372,17 @@ theorem IsNondegenerate.exists_integrableOn_and_setIntegral_le_pairOfPantsPertur
     isOpen_thricePuncturedSphereReal.measurableSet he) (Eventually.of_forall hΩ)).trans ?_⟩
   linarith [h.2]
 
-/-- **The topological energy of solutions with core perturbations is bounded below, for a manifold
-target.** Under the hypotheses of
-`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le` there
-is a constant `C ≥ 0` such that, for every `p ∈ A`, every solution `u` of the Floer equation
-`(du - X_{K + δ_p})^{0,1} = 0` on `S` for almost complex structures tamed by the two-form, as in
-that theorem but with no integrability assumed of its energy density, has symplectic area plus
-Hamiltonian terms at its asymptotic orbits at least `-(B₀ + B₁ + B_∞ + C)`. Expressed through the
-asymptotic capped actions of the asymptotic orbits, this is the action bound of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore.CappedOrbit`; once these are
-the actions of cap classes and the class of `u`, it becomes a lower bound on the valuations of the
-output monomials, uniform over the family. -/
+/-- *The topological energy of solutions with core perturbations is bounded below, for a manifold
+target.* Under the hypotheses of
+{name}`IsNondegenerate.exists_abs_integral_floerEnergyDensity_pairOfPantsPerturbation_add_sub_le`
+there is a constant $`C \ge 0` such that, for every $`p \in A`, every solution $`u` of the Floer
+equation $`(du - X_{K + \delta_p})^{0,1} = 0` on $`S` for almost complex structures tamed by the
+two-form, as in that theorem but with no integrability assumed of its energy density, has symplectic
+area plus Hamiltonian terms at its asymptotic orbits at least $`-(B_0 + B_1 + B_{\infty} + C)`.
+Expressed through the asymptotic capped actions of the asymptotic orbits, this is the action bound
+of {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore.CappedOrbit`;
+once these are the actions of cap classes and the class of $`u`, it becomes a lower bound on the
+valuations of the output monomials, uniform over the family. -/
 theorem IsNondegenerate.exists_neg_sum_add_le_integral_add_sum_of_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -423,9 +437,10 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Puncture → ℝ → V → ℝ}
   {B : Puncture → ℝ}
 
-/-- The core-perturbed datum `K + δ`, as a one-form on `ℂ` with components `K_s + δ_s` and
-`K_t + δ_t`, satisfies the hypotheses of the energy identity for data cylindrical on the ends: it
-is `C¹` on `S × V` and `H_q(t) dt` beyond the height `2` on each end `q`. -/
+/-- The core-perturbed datum $`K + \delta`, as a one-form on $`\mathbb{C}` with components
+$`K_s + \delta_s` and $`K_t + \delta_t`, satisfies the hypotheses of the energy identity for data
+cylindrical on the ends: it is $`C^1` on $`S \times V` and $`H_q(t) dt` beyond the height $`2` on
+each end $`q`. -/
 private theorem pairOfPantsPerturbation_add_aux (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {δs δt : ℝ × ℝ → V → ℝ}
     (hδs : ContDiff ℝ 1 (uncurry δs)) (hδt : ContDiff ℝ 1 (uncurry δt)) {D U : Set (ℝ × ℝ)}
@@ -464,17 +479,19 @@ private theorem pairOfPantsPerturbation_add_aux (hH : ∀ q, Periodic (H q) 1)
 
 variable [FiniteDimensional ℝ V] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- **The energy bound for pairs of pants with core perturbations, uniform over a compact family.**
-Let `K` be the pair-of-pants perturbation of period-one `C¹` Hamiltonians `H_q` with `|H_q| ≤ B_q`,
-and let `δ_p = δ_{s,p} ds + δ_{t,p} dt` be a jointly `C¹` family of perturbations supported in a
-common compact set `D` of the core, for parameters `p` in a compact set `A`: `D` lies in an open
-set `U` on which the signed longitudinal coordinate of every end is at most `1`. Fix a compact
-target window `Q`. Then there is a constant `C ≥ 0` with the following property. Let `p ∈ A`, and
-let `u` be `C²` on `S`, with `u(D) ⊆ Q`, solving `(du - X_{K + δ_p})^{0,1} = 0` on `S` for almost
-complex structures `J(z)` tamed by `ω`, whose end loops `ℓ_q(t) = u(φ_q(±R + i t))` have actions
-converging to `a_q` as `R → ∞`. Then the energy density of `u` is integrable and
+/-- *The energy bound for pairs of pants with core perturbations, uniform over a compact family.*
+Let $`K` be the pair-of-pants perturbation of period-one $`C^1` Hamiltonians $`H_q` with
+$`|H_q| \le B_q`, and let $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` be a jointly $`C^1` family
+of perturbations supported in a common compact set {lean}`D` of the core, for parameters $`p` in a
+compact set {lean}`A`: {lean}`D` lies in an open set {lean}`U` on which the signed longitudinal
+coordinate of every end is at most $`1`. Fix a compact target window {lean}`Q`. Then there is a
+constant $`C \ge 0` with the following property. Let $`p \in A`, and let $`u` be $`C^2` on $`S`,
+with $`u(D) \subseteq Q`, solving $`(du - X_{K + \delta_p})^{0,1} = 0` on $`S` for almost complex
+structures $`J(z)` tamed by {lean}`ω`, whose end loops
+$`\mathcal{l}_q(t) = u(\varphi_q(\pm R + i t))` have actions converging to $`a_q` as
+$`R \to \infty`. Then the energy density of $`u` is integrable and
 
-`E(u) ≤ a_0 + a_1 - a_∞ + B_0 + B_1 + B_∞ + C`. -/
+$`E(u) \le a_0 + a_1 - a_{\infty} + B_0 + B_1 + B_{\infty} + C`. -/
 theorem exists_integrable_and_integral_floerEnergyDensity_pairOfPantsPerturbation_add_le
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (hB : ∀ q t x, |H q t x| ≤ B q)

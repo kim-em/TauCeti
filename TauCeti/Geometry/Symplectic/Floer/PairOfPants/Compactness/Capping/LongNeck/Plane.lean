@@ -15,117 +15,131 @@ import TauCeti.Analysis.SpecialFunctions.SmoothLowerTruncation
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Germ
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness on the inserted plane of the capping families
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. As `L → ∞` the capped cylinder breaks into the pair of
-pants and the inserted plane, read through the plumbing chart `ψ_L` of the end `q`.
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Global` proves that
-the solutions converge on the whole inserted plane off a set of bubbling points meeting every
-compact set in finitely many points; its energy thresholds depend on the compact set, so it does
-not bound the number of bubbling points. This file reads the inserted plane in the end coordinates
-`z = (s, t)` of its end at `∞`, through the end chart `φ_∞` of that end (`TauCeti.Floer.endChart`),
-and shows that there the bubbling points are finitely many up to the period in `t`, with a
-threshold that depends only on the data.
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L` = {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` at $`\infty` of $`H_q`, then $`H`, $`q` and $`L` on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. As $`L \to \infty` the capped
+cylinder breaks into the pair of pants and the inserted plane, read through the plumbing chart
+$`\psi_L` of the end $`q`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Global`
+proves that the solutions converge on the whole inserted plane off a set of bubbling points meeting
+every compact set in finitely many points; its energy thresholds depend on the compact set, so it
+does not bound the number of bubbling points. This file reads the inserted plane in the end
+coordinates $`z = (s, t)` of its end at $`\infty`, through the end chart $`\varphi_{\infty}` of that
+end ({name}`TauCeti.Floer.endChart`), and shows that there the bubbling points are finitely many up
+to the period in $`t`, with a threshold that depends only on the data.
 
-* **The data in end coordinates.** By
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.End`, the negative plane datum of `H`
-  pulls back along `φ_∞` to the datum `β(-s - 1) H(t) dt` of the negative PSS plane in its end
-  coordinates (`TauCeti.Floer.perturbationPullback_endChart_inf_negativePlanePerturbation`, with
-  `TauCeti.Floer.PSSPlane.endComponent`). Since `φ_∞` is holomorphic, a solution of the plane
-  equation read through `φ_∞` solves the equation of these data
-  (`isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation` in the
-  namespace `TauCeti.SmoothTwoForm`), and its energy density is the Jacobian of `φ_∞` times that of
-  the solution (`floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation` in the same
-  namespace), so on a band of angular width one the energy over a region is the energy over its
-  image (`integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation` in the
-  namespace `TauCeti.SmoothTwoForm`).
-* **The capping family in end coordinates.** On the disc `‖w‖ ≤ 2 exp (2π (L - 2)/2)` of the plane,
-  which `ψ_L` carries into the capped cylinder, `u ∘ ψ_L` solves the equation of the negative plane
-  datum (`isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf` in the
-  namespace `TauCeti.SmoothTwoForm`) with energy at most that of `u`. In end coordinates this disc
-  is the half-cylinder `s ≥ -(L - 2)/2`. So the readings `wₖ = uₖ ∘ ψ_{Lₖ} ∘ φ_∞` of solutions
-  `uₖ` of the capping family with `Lₖ → ∞` solve the plane equation in end coordinates on
-  half-cylinders that exhaust the cylinder, with energy at most the energy bound of the `uₖ` on the
-  half-strips.
+* *The data in end coordinates.* By
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.End`, the negative plane datum of
+  $`H` pulls back along $`\varphi_{\infty}` to the datum $`\beta(-s - 1) H(t) dt` of the negative
+  PSS plane in its end coordinates
+  ({name}`TauCeti.Floer.perturbationPullback_endChart_inf_negativePlanePerturbation`, with
+  {name}`TauCeti.Floer.PSSPlane.endComponent`). Since $`\varphi_{\infty}` is holomorphic, a solution
+  of the plane equation read through $`\varphi_{\infty}` solves the equation of these data
+  ({name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation)}`isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation`
+  in the namespace {name}`TauCeti.SmoothTwoForm`), and its energy density is the Jacobian of
+  $`\varphi_{\infty}` times that of the solution
+  ({name (full := TauCeti.SmoothTwoForm.floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation)}`floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation`
+  in the same namespace), so on a band of angular width one the energy over a region is the energy
+  over its image
+  ({name (full := TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation)}`integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation`
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
+* *The capping family in end coordinates.* On the disc $`\|w\| \le 2 \exp (2\pi (L - 2)/2)` of the
+  plane, which $`\psi_L` carries into the capped cylinder, $`u \circ \psi_L` solves the equation of
+  the negative plane datum
+  ({name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf)}`isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf`
+  in the namespace {name}`TauCeti.SmoothTwoForm`) with energy at most that of $`u`. In end
+  coordinates this disc is the half-cylinder $`s \ge -(L - 2)/2`. So the readings
+  $`w_k = u_k \circ \psi_{L_k} \circ \varphi_{\infty}` of solutions $`u_k` of the capping family
+  with $`L_k \to \infty` solve the plane equation in end coordinates on half-cylinders that exhaust
+  the cylinder, with energy at most the energy bound of the $`u_k` on the half-strips.
 
 Compactness on half-cylinders for the fixed plane data, whose threshold does not depend on the
 translation
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent` in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), then gives a subsequence converging on the
-whole cylinder of end coordinates off the translates `Z + (0, n)` of a finite set `Z` of the strip,
-with `#Z * δ ≤ E₀`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane` in the
-same namespace). The theorem for the plane data asks for maps that are smooth on the whole
-cylinder, while `wₖ` is only smooth on its half-cylinder, since the plane meets the other input
-`c_q'` beyond it. It is therefore applied to `wₖ` precomposed with a smooth truncation of the
-longitudinal coordinate (`TauCeti.smoothLowerTruncation`), which agrees with `wₖ` near the
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_negative_endComponent`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), then gives a subsequence converging
+on the whole cylinder of end coordinates off the translates $`Z + (0, n)` of a finite set $`Z` of
+the strip, with $`\#Z \cdot \delta \le E_0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane`
+in the same namespace). The theorem for the plane data asks for maps that are smooth on the whole
+cylinder, while $`w_k` is only smooth on its half-cylinder, since the plane meets the other input
+$`c_q'` beyond it. It is therefore applied to $`w_k` precomposed with a smooth truncation of the
+longitudinal coordinate ({name}`TauCeti.smoothLowerTruncation`), which agrees with $`w_k` near the
 half-cylinder; since the half-cylinders eventually contain every region bounded below, the
-conclusions hold for `wₖ` itself, with the bound on the energy densities over a compact set holding
-for all large `k`.
+conclusions hold for $`w_k` itself, with the bound on the energy densities over a compact set
+holding for all large $`k`.
 
 This is the counterpart for the capping families of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane`, for
-the PSS plane pieces of the comparison family.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_cappedComparison_plane`,
+for the PSS plane pieces of the comparison family.
 
-**Regularity and energy of the limit.** For smooth solutions, the regularity and energy theorem for
+*Regularity and energy of the limit.* For smooth solutions, the regularity and energy theorem for
 the fixed plane data on half-cylinders
-(`exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`) applies to the same truncated readings. Along one
-subsequence the limit `v` is then `C¹` off the translates of `Z`, the readings converge to it in
-`C¹` in the charts of `M`, it solves there the Floer equation of the negative PSS plane datum of
-`H_q` for the negative plane structure, its energy density is integrable over the strip, every
-point of `Z` carries a mass at least `δ`, and the energy of `v` and the masses together are at most
-`E₀` (`exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane` in the same
-namespace). The readings and their truncations agree beyond a height that tends to `-∞` along the
-sequence, which carries each conclusion over to the readings themselves.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent)}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_negative_endComponent`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`) applies to the same truncated
+readings. Along one subsequence the limit $`v` is then $`C^1` off the translates of $`Z`, the
+readings converge to it in $`C^1` in the charts of $`M`, it solves there the Floer equation of the
+negative PSS plane datum of $`H_q` for the negative plane structure, its energy density is
+integrable over the strip, every point of $`Z` carries a mass at least $`\delta`, and the energy of
+$`v` and the masses together are at most $`E_0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane)}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane`
+in the same namespace). The readings and their truncations agree beyond a height that tends to
+$`-\infty` along the sequence, which carries each conclusion over to the readings themselves.
 
-**The orbit at the end of the limit.** Towards the neck, `s → -∞`, the plane datum is `H_q(t) dt`
-with the end structures `J_q(t)`. A finite-energy solution of this kind converges along its whole
-end to a `1`-periodic orbit when the orbits of the end Hamiltonian are nondegenerate
-(`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent` in the same
-namespace). So, for `C⁴` Hamiltonians with nondegenerate orbits and `C³` end structures, the limit
-on the inserted plane converges as `s → -∞`, uniformly in `t`, to an orbit of `H_q`
-(`exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane` in the same namespace):
-the asymptotic orbit of the inserted plane of the broken configuration. These are the counterparts
-for the capping families of
-`exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane` and
-`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`.
+*The orbit at the end of the limit.* Towards the neck, $`s \to -\infty`, the plane datum is
+$`H_q(t) dt` with the end structures $`J_q(t)`. A finite-energy solution of this kind converges
+along its whole end to a $`1`-periodic orbit when the orbits of the end Hamiltonian are
+nondegenerate
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_negative_endComponent`
+in the same namespace). So, for $`C^4` Hamiltonians with nondegenerate orbits and $`C^3` end
+structures, the limit on the inserted plane converges as $`s \to -\infty`, uniformly in $`t`, to an
+orbit of $`H_q`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane)}`exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane`
+in the same namespace): the asymptotic orbit of the inserted plane of the broken configuration.
+These are the counterparts for the capping families of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane)}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_cappedComparison_plane`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane)}`exists_pos_forall_tendstoUniformly_atBot_off_translates_cappedComparison_plane`.
 
-The pole `0` of the inserted plane is not a point of its end coordinates, and it is not treated
-here; nor are the bubbles at the points of `Z`. The Floer cylinders that break off along the neck
-between the end orbit of the plane limit and the end orbit of the pair-of-pants limit at `q` are
-those of the plumbed datum, with `Pi.single ∞ H_q` as inserted Hamiltonians
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck`
+The pole $`0` of the inserted plane is not a point of its end coordinates, and it is not treated
+here; nor are the bubbles at the points of $`Z`. The Floer cylinders that break off along the neck
+between the end orbit of the plane limit and the end orbit of the pair-of-pants limit at $`q` are
+those of the plumbed datum, with {name}`Pi.single` at $`\infty` of $`H_q` as inserted Hamiltonians
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck`
 in the same namespace), with the capping structures along the neck given by
-`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex_positiveEndChart`.
+{name}`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex_positiveEndChart`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane`: at the
-  long-neck end of a capping family, the inserted plane read in its end coordinates has finitely
-  many bubbling points up to the period, with a threshold depending only on the data.
-* `exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane`: for smooth solutions,
-  the limit on the inserted plane is a `C¹` solution of finite energy off these points, with masses
-  at the bubbling points accounting for the energy.
-* `exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane`: for nondegenerate
-  orbits, the limit converges to a `1`-periodic orbit of `H_q` along the end facing the neck.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane`:
+  at the long-neck end of a capping family, the inserted plane read in its end coordinates has
+  finitely many bubbling points up to the period, with a threshold depending only on the data.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane)}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane`:
+  for smooth solutions, the limit on the inserted plane is a $`C^1` solution of finite energy off
+  these points, with masses at the bubbling points accounting for the energy.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane)}`exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane`:
+  for nondegenerate orbits, the limit converges to a $`1`-periodic orbit of $`H_q` along the end
+  facing the neck.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on the convergence of finite-energy Floer solutions to periodic
   orbits at ends with nondegenerate orbits.
 -/
@@ -150,8 +164,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### The inserted plane in end coordinates -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- A `C¹` map `u` on the capped cylinder is differentiable at the image under `ψ_L ∘ φ_∞` of every
-point `(s, t)` of the end at `∞` with `s ≥ -L/2`, and so is `u ∘ ψ_L` at its image under `φ_∞`. -/
+/-- A $`C^1` map {lean}`u` on the capped cylinder is differentiable at the image under
+$`\psi_L \circ \varphi_{\infty}` of every point $`(s, t)` of the end at $`\infty` with
+$`s \ge -L/2`, and so is $`u \circ \psi_L` at its image under $`\varphi_{\infty}`. -/
 private theorem mdifferentiableAt_realChart_plumbingMap_endChart_inf (hq : q ≠ inf) {L : ℝ}
     (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z | equivRealProdCLM.symm z = q.endCenter ∨
@@ -168,12 +183,14 @@ private theorem mdifferentiableAt_realChart_plumbingMap_endChart_inf (hq : q ≠
     one_ne_zero _).mdifferentiableAt⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The capping family on the inserted plane, in end coordinates.** Let `u` solve the Floer
-equation of the capping datum `K_L`, `L > 4`, on the capped cylinder for structures `Jk` which on
-the image under the plumbing chart `ψ_L` of the disc `‖w‖ ≤ 2 exp (2π (L - 2)/2)` of the plane are
-the negative plane structures of the end family `Jq`. At a point `z = (s, t)` of the end at `∞` with
-`s ≥ -(L - 2)/2`, the map `u ∘ ψ_L ∘ φ_∞` solves the Floer equation of the negative PSS plane datum
-of `Hb q` in its end coordinates, for the negative plane structure at `φ_∞(z)`. -/
+/-- *The capping family on the inserted plane, in end coordinates.* Let {lean}`u` solve the Floer
+equation of the capping datum $`K_L`, $`L > 4`, on the capped cylinder for structures {lean}`Jk`
+which on the image under the plumbing chart $`\psi_L` of the disc
+$`\|w\| \le 2 \exp (2\pi (L - 2)/2)` of the plane are the negative plane structures of the end
+family {lean}`Jq`. At a point $`z = (s, t)` of the end at $`\infty` with $`s \ge -(L - 2)/2`, the
+map $`u \circ \psi_L \circ \varphi_{\infty}` solves the Floer equation of the negative PSS plane
+datum of {lean}`Hb q` in its end coordinates, for the negative plane structure at
+$`\varphi_{\infty}(z)`. -/
 private theorem isComplexLinearMap_comp_endChart_inf_capping (h₀ : ω.Compatible J₀)
     (hq : q ≠ inf) {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -216,11 +233,11 @@ private theorem isComplexLinearMap_comp_endChart_inf_capping (h₀ : ω.Compatib
     (hHbs q) hud' hplane
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The energy of the inserted plane in end coordinates.** For a `C¹` map `u` on the capped
-cylinder whose Floer energy for the capping datum `K_L`, `L > 4`, is at most `E₀`, the energy
-density of `u ∘ ψ_L ∘ φ_∞` for the negative PSS plane datum of `Hb q` in end coordinates is
-integrable over the half-strip `[σ, ∞) × [0, 1)`, for `σ ≥ -(L - 2)/2`, with integral at most
-`E₀`. -/
+/-- *The energy of the inserted plane in end coordinates.* For a $`C^1` map {lean}`u` on the capped
+cylinder whose Floer energy for the capping datum $`K_L`, $`L > 4`, is at most {lean}`E₀`, the
+energy density of $`u \circ \psi_L \circ \varphi_{\infty}` for the negative PSS plane datum of
+{lean}`Hb q` in end coordinates is integrable over the half-strip $`[\sigma, \infty) \times [0, 1)`,
+for $`\sigma \ge -(L - 2)/2`, with integral at most {lean}`E₀`. -/
 private theorem integrableOn_and_setIntegral_comp_endChart_inf_capping_le
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) {L : ℝ} (hL : 4 < L)
@@ -267,9 +284,10 @@ private theorem integrableOn_and_setIntegral_comp_endChart_inf_capping_le
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace G]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   [CompactSpace M] in
-/-- Beyond the height `1 - L/2` the truncation `s ↦ smoothLowerTruncation (-L/2) (1 - L/2) s` of
-the longitudinal coordinate is the identity, so near every such point the truncated reading of a map
-`u` on the inserted plane agrees with its reading `u ∘ ψ_L ∘ φ_∞`. -/
+/-- Beyond the height $`1 - L/2` the truncation
+{lean}`fun s : ℝ ↦ smoothLowerTruncation (-L/2) (1 - L/2) s` of the longitudinal coordinate is the
+identity, so near every such point the truncated reading of a map {lean}`u` on the inserted plane
+agrees with its reading $`u \circ \psi_L \circ \varphi_{\infty}`. -/
 private theorem truncated_eventuallyEq_of_lt {L : ℝ} {u : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hz : -(L / 2) + 1 < z.1) :
     (fun z : ℝ × ℝ ↦ u (realChart (q.plumbingMap L)
@@ -281,8 +299,8 @@ private theorem truncated_eventuallyEq_of_lt {L : ℝ} {u : ℝ × ℝ → M} {z
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace G]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   [CompactSpace M] in
-/-- Along neck lengths `Lₙ → ∞`, the truncated readings of maps `uₙ` on the inserted plane
-eventually agree with their readings near every point of a given disc. -/
+/-- Along neck lengths $`L_n \to \infty`, the truncated readings of maps $`u_n` on the inserted
+plane eventually agree with their readings near every point of a given disc. -/
 private theorem eventually_forall_mem_ball_truncated_eventuallyEq {L : ℕ → ℝ}
     (hL : Tendsto L atTop atTop) (u : ℕ → ℝ × ℝ → M) (z : ℝ × ℝ) (ε : ℝ) :
     ∀ᶠ n in atTop, ∀ y ∈ ball z ε,
@@ -295,16 +313,18 @@ private theorem eventually_forall_mem_ball_truncated_eventuallyEq {L : ℕ → �
   linarith [hy.1.1]
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The truncated readings of the inserted plane.** Let `u` be a `Cⁿ` solution, `n ≥ 1`, of the
-Floer equation of the capping datum `K_L`, `L > 4`, on the capped cylinder, for structures `Jk`
-which on the image under `ψ_L` of the disc `‖w‖ ≤ 2 exp (2π (L - 2)/2)` are the negative plane
-structures of `Jq`, and with Floer energy at most `E₀`. Read it on the inserted plane in end
-coordinates, `w = u ∘ ψ_L ∘ φ_∞`, after truncating the longitudinal coordinate below `-L/2` by
-`s ↦ smoothLowerTruncation (-L/2) (1 - L/2) s`. The truncated reading `w'` is `Cⁿ` on the whole
-cylinder and of period one in `t`, and on the half-cylinder `s ≥ 2 - L/2` it solves the Floer
-equation of the negative PSS plane datum of `Hb q` in end coordinates, with integrable energy
-density and energy at most `E₀` over the half-strip `[2 - L/2, ∞) × [0, 1)`. It agrees with `w`
-near every point with `s > 1 - L/2` (`truncated_eventuallyEq_of_lt`). -/
+/-- *The truncated readings of the inserted plane.* Let {lean}`u` be a $`C^n` solution, $`n \ge 1`,
+of the Floer equation of the capping datum $`K_L`, $`L > 4`, on the capped cylinder, for structures
+{lean}`Jk` which on the image under $`\psi_L` of the disc $`\|w\| \le 2 \exp (2\pi (L - 2)/2)` are
+the negative plane structures of {lean}`Jq`, and with Floer energy at most {lean}`E₀`. Read it on
+the inserted plane in end coordinates, $`w = u \circ \psi_L \circ \varphi_{\infty}`, after
+truncating the longitudinal coordinate below $`-L/2` by
+{lean}`fun s : ℝ ↦ smoothLowerTruncation (-L/2) (1 - L/2) s`. The truncated reading $`w'` is $`C^n`
+on the whole cylinder and of period one in $`t`, and on the half-cylinder $`s \ge 2 - L/2` it solves
+the Floer equation of the negative PSS plane datum of {lean}`Hb q` in end coordinates, with
+integrable energy density and energy at most {lean}`E₀` over the half-strip
+$`[2 - L/2, \infty) \times [0, 1)`. It agrees with $`w` near every point with $`s > 1 - L/2`
+({name}`truncated_eventuallyEq_of_lt`). -/
 private theorem truncated_capping_plane (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀)
     (hq : q ≠ inf) {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -383,30 +403,33 @@ private theorem truncated_capping_plane (hω : ω.IsNondegenerate) (h₀ : ω.Co
 
 /-! ### Compactness on the inserted plane -/
 
-/-- **Compactness on the whole inserted plane at the long-neck end of a capping family, in a closed
-manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `J₀` be
-`ω`-compatible, let `Hb` be period-one `C³` Hamiltonians, and let `K_L` be the capping datum
-obtained by plumbing the negative plane with Hamiltonian `Hb q` into the input end `q ∈ {0, 1}` of
-the pair of pants with Hamiltonians `Hb`, along a neck of length `L`, with plumbing chart `ψ_L`.
-Let `Jq(t)` be `ω`-tame end structures of period one which are `C²` on `ℝ × M`, and `e : M → F` an
-injective `C¹` map into a normed space. There is a threshold `δ > 0` with the following property.
-Let `uₖ` be `C³` maps on the capped cylinder `ℂ ∖ {c_q'}` of the other input `q'` solving the Floer
-equation of `K_{Lₖ}` there for structures `Jₖ`, with `Lₖ > 4`, `Lₖ → ∞` and Floer energy at most
-`E₀`, where on the image under `ψ_{Lₖ}` of the disc `‖w‖ ≤ 2 exp (2π (Lₖ - 2)/2)` of the plane
-the structures are the negative plane structures of `Jq`. Read the inserted plane in the end
-coordinates of its end at `∞`, `wₖ = uₖ ∘ ψ_{Lₖ} ∘ φ_∞`. Then there are a subsequence `φ`, a finite
-set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀` and a map `v` of period one in `t`, continuous
-off the translates `Z + (0, n)` of `Z`, such that along `φ`
+/-- *Compactness on the whole inserted plane at the long-neck end of a capping family, in a closed
+manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`J₀`
+be {lean}`ω`-compatible, let {lean}`Hb` be period-one $`C^3` Hamiltonians, and let $`K_L` be the
+capping datum obtained by plumbing the negative plane with Hamiltonian {lean}`Hb q` into the input
+end $`q \in \{0, 1\}` of the pair of pants with Hamiltonians {lean}`Hb`, along a neck of length
+$`L`, with plumbing chart $`\psi_L`. Let $`J_q(t)` be {lean}`ω`-tame end structures of period one
+which are $`C^2` on $`\mathbb{R} \times M`, and $`e : M \to F` an injective $`C^1` map into a normed
+space. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps on
+the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}` of the other input $`q'` solving the Floer
+equation of $`K_{L_k}` there for structures $`J_k`, with $`L_k > 4`, $`L_k \to \infty` and Floer
+energy at most $`E_0`, where on the image under $`\psi_{L_k}` of the disc
+$`\|w\| \le 2 \exp (2\pi (L_k - 2)/2)` of the plane the structures are the negative plane structures
+of {lean}`Jq`. Read the inserted plane in the end coordinates of its end at $`\infty`,
+$`w_k = u_k \circ \psi_{L_k} \circ \varphi_{\infty}`. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0` and a map
+$`v` of period one in $`t`, continuous off the translates $`Z + (0, n)` of $`Z`, such that along
+$`\varphi`
 
-* every disc about a point of `Z` eventually carries energy of `w_{φ n}` at least `δ` for the
-  negative PSS plane datum of `Hb q` in its end coordinates;
-* on every compact set disjoint from the translates of `Z` these energy densities are eventually
+* every disc about a point of $`Z` eventually carries energy of $`w_{\varphi n}` at least $`\delta`
+  for the negative PSS plane datum of {lean}`Hb q` in its end coordinates;
+* on every compact set disjoint from the translates of $`Z` these energy densities are eventually
   uniformly bounded;
-* the `w_{φ n}` converge to `v` on the whole cylinder off the translates of `Z`, locally uniformly
-  after applying `e` and pointwise in `M`.
+* the $`w_{\varphi n}` converge to $`v` on the whole cylinder off the translates of $`Z`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`.
 
 So the inserted plane, its pole excluded, has finitely many bubbling points up to the period in
-`t`, and the threshold depends only on the data, not on the neck lengths. -/
+$`t`, and the threshold depends only on the data, not on the neck lengths. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hq : q ≠ inf)
     {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))
@@ -497,28 +520,32 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_c
 
 /-! ### Regularity, energy and the end orbit of the limit on the inserted plane -/
 
-/-- **Regularity and energy of the limit on the whole inserted plane at the long-neck end of a
-capping family, in a closed manifold.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane`, there is a
-threshold `δ > 0` with the following property. Let `uₖ` be smooth maps on the capped cylinder
-`ℂ ∖ {c_q'}` of the other input `q'` solving the Floer equation of `K_{Lₖ}` there for structures
-`Jₖ`, with `Lₖ > 4`, `Lₖ → ∞` and Floer energy at most `E₀`, where on the image under `ψ_{Lₖ}` of
-the disc `‖w‖ ≤ 2 exp (2π (Lₖ - 2)/2)` of the plane the structures are the negative plane
-structures of `Jq`, and read the inserted plane in end coordinates, `wₖ = uₖ ∘ ψ_{Lₖ} ∘ φ_∞`. Then
-there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, a map
-`v` of period one in `t` and masses `m` such that, along `φ`, writing `G` for the complement of the
-translates `Z + (0, n)` of `Z`, the conclusions of the compactness theorem hold, and
+/-- *Regularity and energy of the limit on the whole inserted plane at the long-neck end of a
+capping family, in a closed manifold.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_translates_capping_plane`, there
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps on the capped
+cylinder $`\mathbb{C} \setminus \{c_{q'}\}` of the other input $`q'` solving the Floer equation of
+$`K_{L_k}` there for structures $`J_k`, with $`L_k > 4`, $`L_k \to \infty` and Floer energy at most
+$`E_0`, where on the image under $`\psi_{L_k}` of the disc $`\|w\| \le 2 \exp (2\pi (L_k - 2)/2)` of
+the plane the structures are the negative plane structures of {lean}`Jq`, and read the inserted
+plane in end coordinates, $`w_k = u_k \circ \psi_{L_k} \circ \varphi_{\infty}`. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, a map $`v` of period one in $`t` and masses $`m` such that, along
+$`\varphi`, writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`, the
+conclusions of the compactness theorem hold, and
 
-* `v` is `C¹` on `G`, the `w_{φ n}` converge to it in `C¹` in the charts of `M`, and it solves on
-  the whole of `G` the Floer equation of the negative PSS plane datum of `Hb q`, in its end
-  coordinates, for the negative plane structure of `Jq`;
-* the energy density of `v` for these data is integrable over the whole strip `ℝ × [0, 1)`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `w_{φ n}`
-  over the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc;
-* the energy of `v` over the strip and the masses together are at most `E₀`.
+* $`v` is $`C^1` on {lean}`G`, the $`w_{\varphi n}` converge to it in $`C^1` in the charts of
+  {lean}`M`, and it solves on the whole of {lean}`G` the Floer equation of the negative PSS plane
+  datum of {lean}`Hb q`, in its end coordinates, for the negative plane structure of {lean}`Jq`;
+* the energy density of $`v` for these data is integrable over the whole strip
+  $`\mathbb{R} \times [0, 1)`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  energy of $`w_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m(z)` plus the
+  energy of $`v` over the punctured disc;
+* the energy of $`v` over the strip and the masses together are at most $`E_0`.
 
-So the limit on the inserted plane, its pole excluded, is a `C¹` solution of the plane equation of
-finite energy off finitely many bubbling points up to the period in `t`, and no energy is created
+So the limit on the inserted plane, its pole excluded, is a $`C^1` solution of the plane equation of
+finite energy off finitely many bubbling points up to the period in $`t`, and no energy is created
 on it. -/
 theorem exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane
     (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hq : q ≠ inf)
@@ -646,18 +673,19 @@ theorem exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane
   · filter_upwards [hmass z hz] with ε hε
     exact hε.congr' (hdisc z ε)
 
-/-- **The limit on the inserted plane converges to an orbit along its end.** Under the hypotheses
-of `exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane`, let moreover `Hb q`
-be `C⁴` with all `1`-periodic orbits nondegenerate, let the end structures `Jq(t)` be `C³` on
-`ℝ × M`, and let `e` be a `C¹` injective map with injective differential into a finite-dimensional
-normed space, such as a Whitney embedding. There is a threshold `δ > 0` such that, for solutions
-`uₖ` of the capping family as in that theorem, there are a subsequence `φ`, a finite set `Z`, a map
-`v` and masses `m` with all the conclusions of that theorem along `φ`, and a `1`-periodic orbit `x`
-of `Hb q` such that the loops `t ↦ v(s, t)` converge to `x` as `s → -∞`, pointwise in `M` and
-uniformly after applying `e`.
+/-- *The limit on the inserted plane converges to an orbit along its end.* Under the hypotheses of
+{name}`exists_pos_forall_tendsto_setIntegral_ball_off_translates_capping_plane`, let moreover
+{lean}`Hb q` be $`C^4` with all $`1`-periodic orbits nondegenerate, let the end structures $`J_q(t)`
+be $`C^3` on $`\mathbb{R} \times M`, and let {lean}`e` be a $`C^1` injective map with injective
+differential into a finite-dimensional normed space, such as a Whitney embedding. There is a
+threshold $`\delta > 0` such that, for solutions $`u_k` of the capping family as in that theorem,
+there are a subsequence $`\varphi`, a finite set $`Z`, a map $`v` and masses $`m` with all the
+conclusions of that theorem along $`\varphi`, and a $`1`-periodic orbit $`x` of {lean}`Hb q` such
+that the loops $`t \mapsto v(s, t)` converge to $`x` as $`s \to -\infty`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`.
 
 So the limit on the inserted plane is asymptotic, at its end facing the neck, to an orbit of the
-Hamiltonian `Hb q` of the capped input end `q`. -/
+Hamiltonian {lean}`Hb q` of the capped input end {lean}`q`. -/
 theorem exists_pos_forall_tendstoUniformly_atBot_off_translates_capping_plane
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (h₀ : ω.Compatible J₀) (hq : q ≠ inf)
     {Jq : ℝ → SmoothAlmostComplexStructure I M} (hJq : ∀ t, ω.Tames (Jq t))

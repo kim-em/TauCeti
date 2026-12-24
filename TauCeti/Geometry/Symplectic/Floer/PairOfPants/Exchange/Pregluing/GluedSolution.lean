@@ -7,71 +7,79 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The glued members of the input-exchange family are transversal and locally unique
 
 Graded commutativity of the pair-of-pants product counts the members of the input-exchange family
-`K_c = TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`, on `S = ℂ ∖ {0, 1}`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`, and its one-dimensional moduli spaces break off Floer cylinders at the
-output end, recentred at `c`. Let `u` solve the Floer equation of `K_c` on `S`, converging along the
-recentred output end to an orbit `x`, and let `v` be a Floer cylinder breaking off there, as in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing`. Suppose that for every
-large gluing parameter `R` the linearized operator `D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` along
-the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end, `2 < p < ∞`,
-has a right inverse of norm at most `C₁`. The Newton iteration then corrects `w_R` to a solution
-`w_R + ξ` of the Floer equation of `K_c` in jet form, with `‖ξ‖ ≤ C' e^{-κ R}`
-(`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange` in the
-namespace `TauCeti.SymplecticForm`).
-This file proves that these glued solutions are transversal and that they are the only solutions
-near `w_R`, up to the kernel of `D_{w_R}`, each uniformly in `R`, in the namespace
-`TauCeti.SymplecticForm`:
+$`K_c`, given by {name}`TauCeti.Floer.exchangePerturbation` applied to $`H` and $`c`,
+$`0 \le c \le 1`, on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and its one-dimensional moduli spaces break off
+Floer cylinders at the output end, recentred at $`c`. Let $`u` solve the Floer equation of $`K_c` on
+$`S`, converging along the recentred output end to an orbit $`x`, and let $`v` be a Floer cylinder
+breaking off there, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing`. Suppose that for
+every large gluing parameter $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end, $`2 < p < \infty`, has a right inverse of norm at most $`C_1`. The Newton iteration then
+corrects $`w_R` to a solution $`w_R + \xi` of the Floer equation of $`K_c` in jet form, with
+$`\|\xi\| \le C' e^{-\kappa R}`
+({name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`
+in the namespace {name}`TauCeti.SymplecticForm`). This file proves that these glued solutions are
+transversal and that they are the only solutions near $`w_R`, up to the kernel of $`D_{w_R}`, each
+uniformly in $`R`, in the namespace {name}`TauCeti.SymplecticForm`:
 
-* **Transversality.** There is `r > 0`, independent of `R`, such that the derivative of the
-  conformal Floer section of `K_c` around `w_R` (`TauCeti.SymplecticForm.floerConformalSection`)
-  has a right inverse of norm at most `2 C₁` at every `y` with `‖y‖ ≤ r`, and the glued correction
-  `ξ` lies in that ball
-  (`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange`). So
-  the glued solution is a transversal zero, and so is every zero within `r` of `w_R`.
-* **Local surjectivity.** There is `r > 0`, independent of `R`, such that for every large `R` some
-  right inverse `Q` of `D_{w_R}` of norm at most `C₁` parametrizes the solutions `w_R + ξ` of the
-  Floer equation of `K_c` with `‖ξ‖ ≤ r` by their kernel components
-  `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`: two of them satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, and every `k ∈ ker D_{w_R}` with
-  `‖k‖ ≤ r / 2` is the kernel component of one of them
-  (`exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange`).
+* *Transversality.* There is $`r > 0`, independent of $`R`, such that the derivative of the
+  conformal Floer section of $`K_c` around $`w_R`
+  ({name}`TauCeti.SymplecticForm.floerConformalSection`) has a right inverse of norm at most
+  $`2 C_1` at every $`y` with $`\|y\| \le r`, and the glued correction $`\xi` lies in that ball
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange`).
+  So the glued solution is a transversal zero, and so is every zero within $`r` of $`w_R`.
+* *Local surjectivity.* There is $`r > 0`, independent of $`R`, such that for every large $`R` some
+  right inverse $`Q` of $`D_{w_R}` of norm at most $`C_1` parametrizes the solutions $`w_R + \xi` of
+  the Floer equation of $`K_c` with $`\|\xi\| \le r` by their kernel components
+  $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`: two of them satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, and every
+  $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of one of them
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange)}`exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange`).
 
 Both are the statements for families of approximate solutions, in the namespace
-`TauCeti.SymplecticForm`,
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection` and
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`, applied on the
-pair of pants to the maps `w_R`, whose `t`-derivatives in the cylindrical metric are bounded
-uniformly in `R`
-(`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le`)
-and whose defects for `K_c` are `O(e^{-κ R})` in `Lᵖ(S, ρ ds dt)`
-(`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange`
-in the namespace `TauCeti.SymplecticForm`). They are the counterparts at the recentred output end of
-the input-exchange family of the statements at a fixed end of the pair of pants in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution`.
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection`
+and
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`,
+applied on the pair of pants to the maps $`w_R`, whose $`t`-derivatives in the cylindrical metric
+are bounded uniformly in $`R`
+({name}`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le`)
+and whose defects for $`K_c` are $`O(e^{-\kappa R})` in $`L^p(S, \rho ds dt)`
+({name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_exchange`
+in the namespace {name}`TauCeti.SymplecticForm`). They are the counterparts at the recentred output
+end of the input-exchange family of the statements at a fixed end of the pair of pants in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution`.
 
 The target is a symplectic vector space, and the uniformly bounded right inverses on
-`W^{1,p}_0(S)`, `p > 2`, are a hypothesis, as in the Newton step.
+$`W^{1,p}_0(S)`, $`p > 2`, are a hypothesis, as in the Newton step.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.`
-  `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange`:
-  the glued members of the input-exchange family are transversal, uniformly in `R`.
-* `TauCeti.SymplecticForm.`
-  `exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange`:
-  near `w_R` the solutions of `K_c` form a graph over a ball in `ker D_{w_R}`, uniformly in `R`.
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange`:
+  the glued members of the input-exchange family are transversal, uniformly in $`R`.
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange)}`exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange`:
+  near $`w_R` the solutions of $`K_c` form a graph over a ball in $`\ker D_{w_R}`, uniformly in
+  $`R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants and the
   family behind the commutativity of the product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -89,11 +97,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Puncture → ℝ → V → ℝ} {c : ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {Je : ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
 
-/-- The uniform inputs of the Newton iteration along the maps `w_R = preglueAffineEnd c 1 ∞ x u v R`
-pre-glued at the recentred output end of the input-exchange family: for every large `R` the map
-`w_R` is continuous on `S`, its `t`-derivative in the cylindrical metric is bounded by a constant
-`B'` independent of `R`, and its defect for the member `c` is `O(e^{-κ R})` in
-`Lᵖ(S, ρ ds dt)`. -/
+/-- The uniform inputs of the Newton iteration along the maps
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end of the input-exchange family: for every large $`R` the map $`w_R` is continuous on $`S`, its
+$`t`-derivative in the cylindrical metric is bounded by a constant $`B'` independent of $`R`, and
+its defect for the member {lean}`c` is $`O(e^{-\kappa R})` in $`L^p(S, \rho ds dt)`. -/
 private theorem eventually_continuousOn_and_exists_le_preglueAffineEnd_of_exchange
     (ω : SymplecticForm V) (hH : Periodic (H inf) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -152,21 +160,21 @@ private theorem eventually_continuousOn_and_exists_le_preglueAffineEnd_of_exchan
     (hv.of_le (by norm_num)) hvp hR1 isOpen_thricePuncturedSphereReal
     (hu.of_le (by norm_num))).continuousOn
 
-/-- **The glued members of the input-exchange family are transversal.** Under the hypotheses of
-`TauCeti.SymplecticForm.`
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`,
-there are `C'` and `r > 0` such that for every large gluing parameter `R` the following hold, for
-the conformal Floer section `S_R` of the member `c` of the input-exchange family around the map
-`w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end
-(`TauCeti.SymplecticForm.floerConformalSection`):
+/-- *The glued members of the input-exchange family are transversal.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm`.
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`, there
+are $`C'` and $`r > 0` such that for every large gluing parameter $`R` the following hold, for the
+conformal Floer section $`S_R` of the member {lean}`c` of the input-exchange family around the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end ({name}`TauCeti.SymplecticForm.floerConformalSection`):
 
-* at every `y ∈ W^{1,p}_0(S)` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right
-  inverse of norm at most `2 C₁`, so it is onto;
-* some `ξ ∈ W^{1,p}_0(S)` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a solution of the
-  Floer equation of the member `c` in jet form.
+* at every $`y \in W^{1,p}_0(S)` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear
+  right inverse of norm at most $`2 C_1`, so it is onto;
+* some $`\xi \in W^{1,p}_0(S)` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a solution of the Floer equation of the member {lean}`c` in jet form.
 
-So the glued solution is a transversal zero, and so is every zero within `r` of `0`; the radius
-`r` and the bound on the right inverses do not depend on `R`. -/
+So the glued solution is a transversal zero, and so is every zero within $`r` of $`0`; the radius
+$`r` and the bound on the right inverses do not depend on $`R`. -/
 theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_exchange
     (ω : SymplecticForm V) (hH : Periodic (H inf) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -267,23 +275,23 @@ theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffin
     (fun _ ↦ hG'c) hJC hJ hJ'K hJ'L (fun _ ↦ hG) (fun _ ↦ hG'K) (fun _ ↦ hG'L) (fun _ ↦ hKs)
     (fun _ ↦ hKt) hQ
 
-/-- **Near the map pre-glued at the output end of the input-exchange family, the solutions form a
-graph over the kernel.** Under the hypotheses of
-`TauCeti.SymplecticForm.`
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`,
-there is `r > 0` such that for every large gluing parameter `R` the linearized operator `D_{w_R}` of
-the member `c` of the input-exchange family along the map `w_R = preglueAffineEnd c 1 ∞ x u v R`
-pre-glued at the recentred output end has a right inverse `Q` of norm at most `C₁` for which the
-solutions `w_R + ξ` of the Floer equation of the member `c` in jet form with `‖ξ‖ ≤ r` are
-parametrized by their kernel components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`:
+/-- *Near the map pre-glued at the output end of the input-exchange family, the solutions form a
+graph over the kernel.* Under the hypotheses of {name}`TauCeti.SymplecticForm`.
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`, there
+is $`r > 0` such that for every large gluing parameter $`R` the linearized operator $`D_{w_R}` of
+the member {lean}`c` of the input-exchange family along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end has a right inverse $`Q` of norm at most {lean}`C₁` for which the solutions $`w_R + \xi` of the
+Floer equation of the member {lean}`c` in jet form with $`\|\xi\| \le r` are parametrized by their
+kernel components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`:
 
-* two such solutions `w_R + ξ` and `w_R + η` satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, so a solution is determined by its
-  kernel component;
-* every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component of such a solution.
+* two such solutions $`w_R + \xi` and $`w_R + \eta` satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, so a solution is
+  determined by its kernel component;
+* every $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of such a solution.
 
-The radius `r` does not depend on `R`. This is the local form of the surjectivity of the gluing map
-at the recentred output end. -/
+The radius $`r` does not depend on $`R`. This is the local form of the surjectivity of the gluing
+map at the recentred output end. -/
 theorem exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_exchange
     (ω : SymplecticForm V) (hH : Periodic (H inf) 1) (hHs : ContDiff ℝ 2 (uncurry (H inf)))
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

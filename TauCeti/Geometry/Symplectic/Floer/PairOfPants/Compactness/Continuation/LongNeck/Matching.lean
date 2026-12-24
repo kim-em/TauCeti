@@ -11,66 +11,73 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Reading
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the ends at the long-neck end of the continuation family
 
 Continuation maps intertwine the pair-of-pants products of two choices of end Hamiltonians, through
-the pairs of pants `S = ℂ ∖ {0, 1}` with continuation necks on their ends: the perturbations
-`K_L = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, with necks at the positions `L_q`
-from the inner Hamiltonians `G_q` to the outer ones `H_q`, and the structures
-`J_L = TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L`.
-At the long-neck end of the family, `Lₖ q → ∞`, Gromov–Floer compactness reads solutions `uₖ` along
-the end `q` in its positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`) and finds, at
-heights `ρₖ`, the levels of the limit: the limit on the pair of pants, Floer cylinders of the inner
-end Hamiltonian `G'_q` between the collar and the neck
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner`),
-the continuation cylinder on the neck, read at the heights `Lₖ q`
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`), and
-Floer cylinders of the outer end Hamiltonian `H'_q` beyond it
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer`).
-For the limit to be a broken configuration, consecutive levels must meet at orbits. This file
-proves these matching conditions, in the namespace `TauCeti.SmoothTwoForm.Compatible`.
+the pairs of pants $`S = \mathbb{C} \setminus \{0, 1\}` with continuation necks on their ends: the
+perturbations $`K_L` = {name}`TauCeti.Floer.pairOfPantsContinuationPerturbation` of $`G`, $`H` and
+$`L`, with necks at the positions $`L_q` from the inner Hamiltonians $`G_q` to the outer ones
+$`H_q`, and the structures $`J_L` =
+{name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex` applied to h₀, J₁, J₂,
+hJ₁, hJ₂ and $`L`. At the long-neck end of the family, $`L_k q \to \infty`, Gromov–Floer compactness
+reads solutions $`u_k` along the end $`q` in its positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`) and finds, at heights $`\rho_k`, the levels of the limit:
+the limit on the pair of pants, Floer cylinders of the inner end Hamiltonian $`G'_q` between the
+collar and the neck
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_inner`),
+the continuation cylinder on the neck, read at the heights $`L_k q`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Continuation.LongNeck.Neck")}`TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_neck`),
+and Floer cylinders of the outer end Hamiltonian $`H'_q` beyond it
+({name (full := TauCeti.SmoothTwoForm.Compatible.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_pantsContinuation_outer`).
+For the limit to be a broken configuration, consecutive levels must meet at orbits. This file proves
+these matching conditions, in the namespace {name}`TauCeti.SmoothTwoForm.Compatible`.
 
-* **Two levels between the collar and the neck.** Let the levels `g` and `g'` be read at heights
-  `aₖ ≤ bₖ` with `2 ≤ aₖ`, `bₖ ≤ Lₖ q` and `bₖ - aₖ → ∞`, and suppose that no energy is lost
-  between them. Then the loops of `g` converge to a loop `x` as `s → ∞` exactly when those of `g'`
-  converge to `x` as `s → -∞`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_inner`). The heights
-  `aₖ = 2` give the limit on the pair of pants, and `bₖ = Lₖ q` the continuation cylinder on the
-  neck: so the neck cylinder starts where the last inner level, or the pair of pants, ends.
-* **Two levels beyond the neck.** The same holds for heights `aₖ ≤ bₖ` with
-  `max 2 (Lₖ q + 1) ≤ aₖ`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer`), and for the
-  continuation cylinder on the neck, read at `Lₖ q`, followed by a level at heights `bₖ` with
-  `bₖ - Lₖ q → ∞`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_neck`): the neck
-  cylinder ends where the first outer level starts.
-* **The last level ends at the end orbit of the solutions.** If every `uₖ` converges along the end
-  to the same orbit `x`, and no energy is lost beyond a level read at heights
-  `bₖ ≥ max 2 (Lₖ q + 1)`, then the loops of that level converge to `x` as `s → ∞`, by
-  `tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_outer`;
-  without outer levels, the neck cylinder itself ends at `x`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_neck`).
+* *Two levels between the collar and the neck.* Let the levels $`g` and $`g'` be read at heights
+  $`a_k \le b_k` with $`2 \le a_k`, $`b_k \le L_k q` and $`b_k - a_k \to \infty`, and suppose that
+  no energy is lost between them. Then the loops of $`g` converge to a loop $`x` as $`s \to \infty`
+  exactly when those of $`g'` converge to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_inner)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_inner`).
+  The heights $`a_k = 2` give the limit on the pair of pants, and $`b_k = L_k q` the continuation
+  cylinder on the neck: so the neck cylinder starts where the last inner level, or the pair of
+  pants, ends.
+* *Two levels beyond the neck.* The same holds for heights $`a_k \le b_k` with
+  $`\max 2 (L_k q + 1) \le a_k`
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer`),
+  and for the continuation cylinder on the neck, read at $`L_k q`, followed by a level at heights
+  $`b_k` with $`b_k - L_k q \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_neck)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_neck`):
+  the neck cylinder ends where the first outer level starts.
+* *The last level ends at the end orbit of the solutions.* If every $`u_k` converges along the end
+  to the same orbit $`x`, and no energy is lost beyond a level read at heights
+  $`b_k \ge \max 2 (L_k q + 1)`, then the loops of that level converge to $`x` as $`s \to \infty`,
+  by
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_outer)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_outer`;
+  without outer levels, the neck cylinder itself ends at $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.Compatible.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_neck)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_neck`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to the levels is only assumed pointwise at heights far enough out, as for the limits of
-Gromov–Floer compactness off their finitely many bubbling points. Between the collar and the neck
-the datum of the family is the pair-of-pants datum of `G` and the structure is `J₁ q (±t)`; beyond
-the neck they are the pair-of-pants datum of `H` and `J₂ q (±t)`. There the readings `uₖ ∘ φ'_q`
-solve the Floer equation of cylindrical data
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart`), so the
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+to the levels is only assumed pointwise at heights far enough out, as for the limits of Gromov–Floer
+compactness off their finitely many bubbling points. Between the collar and the neck the datum of
+the family is the pair-of-pants datum of $`G` and the structure is $`J_1 q (\pm t)`; beyond the neck
+they are the pair-of-pants datum of $`H` and $`J_2 q (\pm t)`. There the readings
+$`u_k \circ \varphi'_q` solve the Floer equation of cylindrical data
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart`), so the
 matching conditions for Floer cylinders of
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking` apply to them. On the neck
-itself, `Lₖ q ≤ s ≤ Lₖ q + 1`, the datum is the continuation homotopy, which is why a level beyond
-the neck is compared with the neck cylinder read one unit further out.
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking` apply to them. On the
+neck itself, $`L_k q \le s \le L_k q + 1`, the datum is the continuation homotopy, which is why a
+level beyond the neck is compared with the neck cylinder read one unit further out.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -93,11 +100,12 @@ variable {E X M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### Floer bands of the ends -/
 
 omit [FiniteDimensional ℝ F] in
-/-- The cylindrical data `H'_b(t) dt` and `Jb(±t)` of a band of the end `q`, for a `C³` period-one
-Hamiltonian `Hb q` and `C³` period-one structures `Jb t` tamed by `σ`, satisfy the hypotheses of
-the matching conditions for Floer cylinders: the end Hamiltonian is `C²` and of period one, the
-data read on the cylinder are `C²` in the charts of `M`, the structures are uniformly tame through
-`e`, and the one-periodic orbits of the end Hamiltonian are isolated. -/
+/-- The cylindrical data $`H'_b(t) dt` and $`J_b(\pm t)` of a band of the end {lean}`q`, for a
+$`C^3` period-one Hamiltonian {lean}`Hb q` and $`C^3` period-one structures $`J_b(t)` tamed by
+{lean}`σ`, satisfy the hypotheses of the matching conditions for Floer cylinders: the end
+Hamiltonian is $`C^2` and of period one, the data read on the cylinder are $`C^2` in the charts of
+{lean}`M`, the structures are uniformly tame through {lean}`e`, and the one-periodic orbits of the
+end Hamiltonian are isolated. -/
 private theorem bandData (h₀ : σ.Compatible J₀) {Hb : Puncture → ℝ → M → ℝ}
     (hHb : Periodic (Hb q) 1) (hHbs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q)))
     {Jb : ℝ → SmoothAlmostComplexStructure I M} (hJb : ∀ t, σ.Tames (Jb t))
@@ -143,10 +151,11 @@ private theorem bandData (h₀ : σ.Compatible J₀) {Hb : Puncture → ℝ → 
 
 omit [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- On a set `B` of heights `s ≥ 2` of the end `q` on which the datum of the continuation family is
-the pair-of-pants datum of a period-one `C¹` Hamiltonian `Hb` and the structure is `Jb(±t)`, the
-reading `u ∘ φ'_q` of a `C³` solution of the family is `C³` at positive heights, of period one in
-`t`, and solves at the heights in `B` the Floer equation of `H'_b(t) dt` and `Jb(±t)`. -/
+/-- On a set {lean}`B` of heights $`s \ge 2` of the end {lean}`q` on which the datum of the
+continuation family is the pair-of-pants datum of a period-one $`C^1` Hamiltonian {lean}`Hb` and the
+structure is $`J_b(\pm t)`, the reading $`u \circ \varphi'_q` of a $`C^3` solution of the family is
+$`C^3` at positive heights, of period one in $`t`, and solves at the heights in {lean}`B` the Floer
+equation of $`H'_b(t) dt` and $`J_b(\pm t)`. -/
 private theorem bandFloer (h₀ : σ.Compatible J₀)
     {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)}
@@ -188,12 +197,13 @@ private theorem bandFloer (h₀ : σ.Compatible J₀)
   rwa [show (fun w ↦ u (positiveEndChart q (w + ((0 : ℝ), (0 : ℝ))))) = u ∘ positiveEndChart q from
     funext fun w ↦ by rw [hz0, comp_apply], hz0] at h
 
-/-- **Two levels across a band of an end of the continuation family.** The common form of the
-matching conditions between the collar and the neck and beyond the neck: on sets `Bₖ` of heights
-`s ≥ 2` of the end `q` on which the datum of the family is the pair-of-pants datum of `Hb` and the
-structure is `Jb(±t)`, two levels read at heights `aₖ` and `bₖ` with `(aₖ, bₖ) ⊆ Bₖ`,
-`bₖ - aₖ → ∞` and no energy lost between them meet: the loops of the lower level converge to `x`
-as `s → ∞` exactly when those of the upper level converge to `x` as `s → -∞`. -/
+/-- *Two levels across a band of an end of the continuation family.* The common form of the matching
+conditions between the collar and the neck and beyond the neck: on sets $`B_k` of heights $`s \ge 2`
+of the end {lean}`q` on which the datum of the family is the pair-of-pants datum of {lean}`Hb` and
+the structure is $`J_b(\pm t)`, two levels read at heights $`a_k` and $`b_k` with
+$`(a_k, b_k) \subseteq B_k`, $`b_k - a_k \to \infty` and no energy lost between them meet: the loops
+of the lower level converge to {lean}`x` as $`s \to \infty` exactly when those of the upper level
+converge to {lean}`x` as $`s \to -\infty`. -/
 private theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_of_band
     (h₀ : σ.Compatible J₀) {J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M}
     {hJ₁ : ∀ q t, σ.Tames (J₁ q t)} {hJ₂ : ∀ q t, σ.Tames (J₂ q t)} {Hb : Puncture → ℝ → M → ℝ}
@@ -263,26 +273,28 @@ private theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_of_band
 
 /-! ### Between the collar and the neck -/
 
-/-- **Two levels between the collar and the neck of the continuation family meet.** Let `σ` be a
-two-form on a closed manifold `M` compatible with a smooth almost complex structure `J₀`, let the
-inner and outer end structures `J₁ q t`, `J₂ q t` be tamed by `σ`, and fix an end `q` whose inner
-structures `J₁ q t` have period one and are jointly `C³` on `ℝ × M`, with `G_q` of period one and
-of class `C³`, such that every one-periodic orbit of the inner end Hamiltonian
-`G'_q = positiveEndHamiltonian G q` is nondegenerate. Let `e : M → F` be a `C¹` injective map with
-injective differential into a finite-dimensional normed space.
+/-- *Two levels between the collar and the neck of the continuation family meet.* Let {lean}`σ` be a
+two-form on a closed manifold {lean}`M` compatible with a smooth almost complex structure
+{lean}`J₀`, let the inner and outer end structures $`J_1 q t`, $`J_2 q t` be tamed by {lean}`σ`, and
+fix an end {lean}`q` whose inner structures $`J_1 q t` have period one and are jointly $`C^3` on
+$`\mathbb{R} \times M`, with $`G_q` of period one and of class $`C^3`, such that every one-periodic
+orbit of the inner end Hamiltonian $`G'_q = \operatorname{positiveEndHamiltonian}(G, q)` is
+nondegenerate. Let $`e : M \to F` be a $`C^1` injective map with injective differential into a
+finite-dimensional normed space.
 
-Let `uₖ` be `C³` solutions on `S` of the Floer equation of the continuation family at the neck
-positions `Lₖ`, for the structures of the family. Read them along the end `q` at heights `aₖ` and
-`bₖ` of its positive end chart `φ'_q`, between the collar and the neck: `2 ≤ aₖ`, `bₖ ≤ Lₖ q`, with
-`bₖ - aₖ → ∞`. Suppose that no energy is lost between them: for every `δ > 0` there is `R` such that
-the energy of `uₖ ∘ φ'_q` for the datum `G'_q(t) dt` over `(aₖ + R, bₖ - R) × [0, 1]` is eventually
-less than `δ`. Let `e(uₖ(φ'_q(s + aₖ, t))) → e(g(s, t))` for all large `s`, and
-`e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. Then
-the loops of `g` converge uniformly to `e ∘ x` as `s → ∞` exactly when the loops of `g'` converge
-uniformly to `e ∘ x` as `s → -∞`.
+Let $`u_k` be $`C^3` solutions on $`S` of the Floer equation of the continuation family at the neck
+positions $`L_k`, for the structures of the family. Read them along the end {lean}`q` at heights
+$`a_k` and $`b_k` of its positive end chart $`\varphi'_q`, between the collar and the neck:
+$`2 \le a_k`, $`b_k \le L_k q`, with $`b_k - a_k \to \infty`. Suppose that no energy is lost between
+them: for every $`\delta > 0` there is $`R` such that the energy of $`u_k \circ \varphi'_q` for the
+datum $`G'_q(t) dt` over $`(a_k + R, b_k - R) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(\varphi'_q(s + a_k, t))) \to e(g(s, t))` for all large $`s`, and
+$`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. Then the loops of {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`
+exactly when the loops of {lean}`g'` converge uniformly to $`e \circ x` as $`s \to -\infty`.
 
-With `aₖ = 2` the level `g` is the limit on the pair of pants, read along the end; with
-`bₖ = Lₖ q` the level `g'` is the continuation cylinder on the neck. -/
+With $`a_k = 2` the level {lean}`g` is the limit on the pair of pants, read along the end; with
+$`b_k = L_k q` the level {lean}`g'` is the continuation cylinder on the neck. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_inner
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) (hJ₁p : Periodic (J₁ q) 1)
@@ -332,16 +344,19 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_
 
 /-! ### Beyond the neck -/
 
-/-- **Two levels beyond the neck of the continuation family meet.** Under the hypotheses on the
-solutions of `tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_inner`, fix
-an end `q` whose end structures `J₁ q t`, `J₂ q t` have period one, with `J₂ q t` jointly `C³` on
-`ℝ × M` and `H_q` of period one and of class `C³`, such that every one-periodic orbit of the outer
-end Hamiltonian `H'_q = positiveEndHamiltonian H q` is nondegenerate. Read the solutions along the
-end `q` at heights `aₖ` and `bₖ` beyond the neck and the collar, `max 2 (Lₖ q + 1) ≤ aₖ`, with
-`bₖ - aₖ → ∞`, and suppose that no energy is lost between them, for the datum `H'_q(t) dt`. Let
-`e(uₖ(φ'_q(s + aₖ, t))) → e(g(s, t))` for all large `s`, and `e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))`
-for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. Then the loops of `g` converge uniformly to
-`e ∘ x` as `s → ∞` exactly when the loops of `g'` converge uniformly to `e ∘ x` as `s → -∞`. -/
+/-- *Two levels beyond the neck of the continuation family meet.* Under the hypotheses on the
+solutions of {name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_inner`,
+fix an end {lean}`q` whose end structures $`J_1 q t`, $`J_2 q t` have period one, with $`J_2 q t`
+jointly $`C^3` on $`\mathbb{R} \times M` and $`H_q` of period one and of class $`C^3`, such that
+every one-periodic orbit of the outer end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)` is nondegenerate. Read the solutions along the
+end {lean}`q` at heights $`a_k` and $`b_k` beyond the neck and the collar,
+$`\max 2 (L_k q + 1) \le a_k`, with $`b_k - a_k \to \infty`, and suppose that no energy is lost
+between them, for the datum $`H'_q(t) dt`. Let $`e(u_k(\varphi'_q(s + a_k, t))) \to e(g(s, t))` for
+all large $`s`, and $`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all $`s` close enough to
+$`-\infty`, for $`t \in [0, 1]`. Then the loops of {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty` exactly when the loops of {lean}`g'` converge uniformly to $`e \circ x` as
+$`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) (hJ₁p : Periodic (J₁ q) 1)
@@ -390,16 +405,17 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_
       J₁ J₂ hJ₁ hJ₂ hJ₁p hJ₂p ((le_max_left _ _).trans hζ) ((le_max_right _ _).trans hζ) hζS) hu hfl
     (fun k _ hs ↦ (ha k).trans hs.1.le) hba hE hg hg'
 
-/-- **The last level beyond the neck of the continuation family ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer`, let `uₖ` be `C³`
-solutions on `S` of the continuation family at the neck positions `Lₖ`, whose loops
-`t ↦ uₖ(φ'_q(s, t))` along the end `q` all converge uniformly to `e ∘ x` as `s → ∞`. Let the level
-`g'` be read at heights `bₖ` with `max 2 (Lₖ q + 1) ≤ bₖ`, and suppose that no energy is lost beyond
-them: for every `δ > 0` there is `R` such that the energy of `uₖ ∘ φ'_q` for the datum
-`H'_q(t) dt` over `(bₖ + R, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of `g'`
-converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level beyond the neck of the continuation family ends at the end orbit of the
+solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer`, let $`u_k` be
+$`C^3` solutions on $`S` of the continuation family at the neck positions $`L_k`, whose loops
+$`t \mapsto u_k(\varphi'_q(s, t))` along the end {lean}`q` all converge uniformly to $`e \circ x` as
+$`s \to \infty`. Let the level {lean}`g'` be read at heights $`b_k` with
+$`\max 2 (L_k q + 1) \le b_k`, and suppose that no energy is lost beyond them: for every
+$`\delta > 0` there is $`R` such that the energy of $`u_k \circ \varphi'_q` for the datum
+$`H'_q(t) dt` over $`(b_k + R, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all large $`s` and $`t \in [0, 1]`, then the
+loops of {lean}`g'` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem
   tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_outer
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
@@ -461,7 +477,8 @@ theorem
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- Once the neck positions `Lₖ q` reach `1`, the height `max 2 (Lₖ q + 1)` is `Lₖ q + 1`. -/
+/-- Once the neck positions $`L_k q` reach $`1`, the height $`\max 2 (L_k q + 1)` is $`L_k q + 1`.
+-/
 private theorem eventually_max_two_add_one_eq {L : ℕ → Puncture → ℝ}
     (hL : Tendsto (fun k ↦ L k q) atTop atTop) :
     ∀ᶠ k in atTop, max 2 (L k q + 1) = L k q + 1 :=
@@ -469,8 +486,9 @@ private theorem eventually_max_two_add_one_eq {L : ℕ → Puncture → ℝ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I (⊤ : ℕ∞) M]
   [CompactSpace M] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- If the readings at the neck positions `Lₖ q → ∞` converge to `w` at all large heights, then the
-readings at the heights `max 2 (Lₖ q + 1)` converge to `w` shifted by one. -/
+/-- If the readings at the neck positions $`L_k q \to \infty` converge to {lean}`w` at all large
+heights, then the readings at the heights $`\max 2 (L_k q + 1)` converge to {lean}`w` shifted by
+one. -/
 private theorem eventually_tendsto_max_two_add_one {L : ℕ → Puncture → ℝ}
     (hL : Tendsto (fun k ↦ L k q) atTop atTop) {u : ℕ → ℝ × ℝ → M} {w : ℝ × ℝ → M}
     (hw : ∀ᶠ s in atTop, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -483,15 +501,17 @@ private theorem eventually_tendsto_max_two_add_one {L : ℕ → Puncture → ℝ
   refine (hs t ht).congr' ((eventually_max_two_add_one_eq hL).mono fun k hk ↦ ?_)
   simp only [hk, add_assoc, add_comm 1 (L k q)]
 
-/-- **The continuation cylinder on the neck ends where the first level beyond it starts.** Under
-the hypotheses of `tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer`,
-let the neck positions satisfy `Lₖ q → ∞`, let the level `w` be read at the neck positions,
-`e(uₖ(φ'_q(s + Lₖ q, t))) → e(w(s, t))` for all large `s`, and the level `g'` at heights `bₖ` with
-`bₖ - Lₖ q → ∞`, `e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))` for all `s` close enough to `-∞`, for
-`t ∈ [0, 1]`. Suppose that no energy is lost between them: for every `δ > 0` there is `R` such that
-the energy of `uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over `(Lₖ q + R, bₖ - R) × [0, 1]` is
-eventually less than `δ`. Then the loops of `w` converge uniformly to `e ∘ x` as `s → ∞` exactly
-when the loops of `g'` converge uniformly to `e ∘ x` as `s → -∞`. -/
+/-- *The continuation cylinder on the neck ends where the first level beyond it starts.* Under the
+hypotheses of {name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_outer`,
+let the neck positions satisfy $`L_k q \to \infty`, let the level {lean}`w` be read at the neck
+positions, $`e(u_k(\varphi'_q(s + L_k q, t))) \to e(w(s, t))` for all large $`s`, and the level
+{lean}`g'` at heights $`b_k` with $`b_k - L_k q \to \infty`,
+$`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. Suppose that no energy is lost between them: for every $`\delta > 0` there is $`R`
+such that the energy of $`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over
+$`(L_k q + R, b_k - R) \times [0, 1]` is eventually less than $`\delta`. Then the loops of {lean}`w`
+converge uniformly to $`e \circ x` as $`s \to \infty` exactly when the loops of {lean}`g'` converge
+uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_neck
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t)) (hJ₁p : Periodic (J₁ q) 1)
@@ -550,14 +570,15 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_pantsContinuation_
   simpa only [comp_def, id_eq, neg_add_cancel_right] using
     h.comp_tendsto (tendsto_atTop_add_const_right atTop (-1) tendsto_id)
 
-/-- **Without levels beyond it, the continuation cylinder on the neck ends at the end orbit of the
-solutions.** Under the hypotheses of
-`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_outer`,
-let the neck positions satisfy `Lₖ q → ∞` and let the level `w` be read at the neck positions,
-`e(uₖ(φ'_q(s + Lₖ q, t))) → e(w(s, t))` for all large `s` and `t ∈ [0, 1]`. Suppose that no energy
-is lost beyond the necks: for every `δ > 0` there is `R` such that the energy of `uₖ ∘ φ'_q` for
-the datum `H'_q(t) dt` over `(Lₖ q + R, ∞) × [0, 1]` is eventually less than `δ`. Then the loops of
-`w` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without levels beyond it, the continuation cylinder on the neck ends at the end orbit of the
+solutions.* Under the hypotheses of
+{name}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_outer`,
+let the neck positions satisfy $`L_k q \to \infty` and let the level {lean}`w` be read at the neck
+positions, $`e(u_k(\varphi'_q(s + L_k q, t))) \to e(w(s, t))` for all large $`s` and
+$`t \in [0, 1]`. Suppose that no energy is lost beyond the necks: for every $`\delta > 0` there is
+$`R` such that the energy of $`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over
+$`(L_k q + R, \infty) \times [0, 1]` is eventually less than $`\delta`. Then the loops of {lean}`w`
+converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem
   tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_pantsContinuation_neck
     (h₀ : σ.Compatible J₀) (J₁ J₂ : Puncture → ℝ → SmoothAlmostComplexStructure I M)

@@ -10,85 +10,90 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Error
 import TauCeti.Geometry.Symplectic.Floer.EndLinearization.Chart
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton estimates at a moved end of a domain with a band chart
 
-Let `U` be an open set of the plane, in the real coordinates `ℝ × ℝ ≃ ℂ`, with a conformal weight
-`ρ`, and let one of its ends be the end `q` of the pair of pants moved by an affine map
-`A(w) = c + a w`, `a ≠ 0`: a conformal band chart `Φ` of `U` (`TauCeti.ConformalBandChart`) whose
-chart is `A ∘ φ'_q`, for the positive end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`), and whose
-conformal scale is `|a|` times that of `φ'_q`. On the part `s ≥ 0` of the end, let the conformal
-factor `r √ρ` of the metric `ρ (ds² + dt²)` read in the chart lie between two positive constants
-`r₀` and `r₁`. The ends of the pair of pants `ℂ ∖ {0, 1}` (`A = id`), its output end recentred at
-`c ∈ [0, 1]` (`A(w) = c + w`), on which the input-exchange family lives, the ends of the capped
-surface `ℂ ∖ {1}`, and the input ends `c_i + a_i φ'_0` of the spheres with moving input ends, on
-which the associativity family lives, are such ends.
+Let $`U` be an open set of the plane, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with a conformal weight $`\rho`, and let one of
+its ends be the end $`q` of the pair of pants moved by an affine map $`A(w) = c + a w`, $`a \ne 0`:
+a conformal band chart $`\Phi` of $`U` ({name}`TauCeti.ConformalBandChart`) whose chart is
+$`A \circ \varphi'_q`, for the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`), and whose conformal scale is $`|a|` times that of
+$`\varphi'_q`. On the part $`s \ge 0` of the end, let the conformal factor $`r \sqrt{\rho}` of the
+metric $`\rho (ds^2 + dt^2)` read in the chart lie between two positive constants $`r_0` and $`r_1`.
+The ends of the pair of pants $`\mathbb{C} \setminus \{0, 1\}` ($`A = \operatorname{id}`), its
+output end recentred at $`c \in [0, 1]` ($`A(w) = c + w`), on which the input-exchange family lives,
+the ends of the capped surface $`\mathbb{C} \setminus \{1\}`, and the input ends
+$`c_i + a_i \varphi'_0` of the spheres with moving input ends, on which the associativity family
+lives, are such ends.
 
-Let `u` solve on `U` the Floer equation of a Hamiltonian perturbation `K` which, read through the
-moved end, is `H_q(t) dt` far out, for almost complex structures equal to `J_q(t)` there; let `u`
-converge along the end to an orbit `x` in `C¹` at an exponential rate `κ > 0`, and let `v` be a
-Floer cylinder converging to `x` at the same rate as `s → -∞`. Gluing the broken configuration
-corrects the map `w_R = preglueAffineEnd c a q x u v R` pre-glued at the moved end
-(`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height `R - 1` of the end and the
-translate `v(s - 2R, t)` beyond `R + 1`, to an actual solution by the Newton iteration for the
-metric `ρ (ds² + dt²)` off finitely many punctures
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`). Two of its inputs
-must be uniform in `R`, and this file proves them.
+Let $`u` solve on $`U` the Floer equation of a Hamiltonian perturbation $`K` which, read through the
+moved end, is $`H_q(t) dt` far out, for almost complex structures equal to $`J_q(t)` there; let $`u`
+converge along the end to an orbit $`x` in $`C^1` at an exponential rate $`\kappa > 0`, and let $`v`
+be a Floer cylinder converging to $`x` at the same rate as $`s \to -\infty`. Gluing the broken
+configuration corrects the map $`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)`
+pre-glued at the moved end ({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to the height
+$`R - 1` of the end and the translate $`v(s - 2R, t)` beyond $`R + 1`, to an actual solution by the
+Newton iteration for the metric $`\rho (ds^2 + dt^2)` off finitely many punctures
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`).
+Two of its inputs must be uniform in $`R`, and this file proves them.
 
-* **A small defect**: for every exponent `p`, `ρ^(-1/2) F(w_R)` lies in `Lᵖ(U, ρ ds dt)` with norm
-  at most `C' e^{-κ R}` (in the namespace `TauCeti.SymplecticForm`,
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart`
-  ). Below the neck `[R - 1, R + 1]` of the end `w_R`
-  agrees with `u` near every point, so `F(w_R) = F(u) = 0`; beyond it `w_R` is the translate of `v`
-  read in the chart, which solves the Floer equation there (in the namespace
-  `TauCeti.SymplecticForm`,
-  `isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart`).
-  On the neck the moved chart pulls `K` back to the cylindrical datum. The Floer operator of the
-  end data along `w_R` read in the chart is then `a F(w_R)`, where the complex number `a` acts on
-  `V` as `Re a - Im a J`, read through `φ'_q`; this is the scaled end error
-  (`TauCeti.SymplecticForm.scaledEndError`) of the pre-glued pair of pants of `u ∘ A`, which is
-  `O(e^{-κ R})` (in the namespace `TauCeti.SymplecticForm`,
-  `exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le`). Inverting
-  `Re a - Im a J` costs the factor `1 + ‖J‖`, which stays bounded since `w_R` is close to `x` on the
-  neck. The change of variables along `Φ`
-  (`TauCeti.ConformalBandChart.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`)
-  then gives the bound, with the constant `(2 r₁²)^(1 / p) / r₀`.
-* **A bounded `t`-derivative in the metric**: `ρ^(-1/2) ∂t w_R` is bounded on `U` by a constant
-  independent of `R`, when the derivative of `u` in the metric and that of `v` are bounded (in the
-  namespace `TauCeti.Floer`,
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart`).
-  Below the neck `w_R` is `u` near every point; this needs `U` to avoid the moved centre
-  `c + a e_q` of the end, unless the end is the output end, whose centre is not a puncture and near
-  which `w_R` is `u` (`TauCeti.Floer.preglueAffineEnd_inf_eventuallyEq`). Beyond it, read in the
-  chart, `w_R` is the pre-glued cylinder of `u` read there and `v`, whose derivative is bounded
-  uniformly in `R` (`TauCeti.Floer.exists_eventually_forall_norm_fderiv_preglue_le`), and
-  `r √ρ ≥ r₀` converts the bound back to the metric.
+* *A small defect*: for every exponent $`p`, $`\rho^{-1/2} F(w_R)` lies in $`L^p(U, \rho ds dt)`
+  with norm at most $`C' e^{-\kappa R}` (in the namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart`
+  ). Below the neck $`[R - 1, R + 1]` of the end $`w_R` agrees with $`u` near every point, so
+  $`F(w_R) = F(u) = 0`; beyond it $`w_R` is the translate of $`v` read in the chart, which solves
+  the Floer equation there (in the namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart)}`isComplexLinearMap_perturbedFDeriv_preglueAffineEnd_realChart_add_mul_positiveEndChart`).
+  On the neck the moved chart pulls $`K` back to the cylindrical datum. The Floer operator of the
+  end data along $`w_R` read in the chart is then $`a F(w_R)`, where the complex number $`a` acts on
+  $`V` as $`\operatorname{Re} a - \operatorname{Im}(a, J)`, read through $`\varphi'_q`; this is the
+  scaled end error ({name}`TauCeti.SymplecticForm.scaledEndError`) of the pre-glued pair of pants of
+  $`u \circ A`, which is $`O(e^{-\kappa R})` (in the namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le)}`exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le`).
+  Inverting $`\operatorname{Re} a - \operatorname{Im}(a, J)` costs the factor $`1 + \|J\|`, which
+  stays bounded since $`w_R` is close to $`x` on the neck. The change of variables along $`\Phi`
+  ({name}`TauCeti.ConformalBandChart.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`)
+  then gives the bound, with the constant $`(2 r_1^2)^{1 / p} / r_0`.
+* *A bounded $`t`-derivative in the metric*: $`\rho^{-1/2} \partial t w_R` is bounded on $`U` by a
+  constant independent of $`R`, when the derivative of $`u` in the metric and that of $`v` are
+  bounded
+  ({forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart`).
+  Below the neck $`w_R` is $`u` near every point; this needs $`U` to avoid the moved centre
+  $`c + a e_q` of the end, unless the end is the output end, whose centre is not a puncture and near
+  which $`w_R` is $`u` ({name}`TauCeti.Floer.preglueAffineEnd_inf_eventuallyEq`). Beyond it, read in
+  the chart, $`w_R` is the pre-glued cylinder of $`u` read there and $`v`, whose derivative is
+  bounded uniformly in $`R` ({name}`TauCeti.Floer.exists_eventually_forall_norm_fderiv_preglue_le`),
+  and $`r \sqrt{\rho} \ge r_0` converts the bound back to the metric.
 
-These are the estimates at a moved end of any domain of the corresponding statements at a fixed
-end of the pair of pants (in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`, and
-`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`, which is
-derived from the bound here). The third
-input of the iteration, right inverses of the linearized operator bounded uniformly in `R`, comes
-from the linear gluing theorems at the end.
+These are the estimates at a moved end of any domain of the corresponding statements at a fixed end
+of the pair of pants (in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`,
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`,
+which is derived from the bound here). The third input of the iteration, right inverses of the
+linearized operator bounded uniformly in $`R`, comes from the linear gluing theorems at the end.
 
 ## Main results
 
-* The defect of the pre-glued map is `O(e^{-κ R})` in `Lᵖ(U, ρ ds dt)`, in the namespace
-  `TauCeti.SymplecticForm`:
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart`
-* `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart`, in
-  the namespace `TauCeti.Floer`: the `t`-derivative of the pre-glued map in the metric is bounded
-  uniformly in `R`.
+* The defect of the pre-glued map is $`O(e^{-\kappa R})` in $`L^p(U, \rho ds dt)`, in the namespace
+  {name}`TauCeti.SymplecticForm`:
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart`
+* {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart`:
+  the $`t`-derivative of the pre-glued map in the metric is
+  bounded uniformly in $`R`.
 
 The target is a symplectic vector space.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction, its error estimate and gluing by the Newton iteration.
 -/
 
@@ -106,11 +111,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace Floer
 
-/-- **The `t`-derivative of the pre-glued map beyond the neck.** At a point `z` other than the
-moved centre `c + a e_q` of the end, beyond the height `R - 1` of the end moved by
-`A(w) = c + a w`, the `t`-derivative of `w_R = preglueAffineEnd c a q x u v R` in the metric is at
-most `D' / r₀`, when the derivative of the pre-glued cylinder of `u` read in the chart `A ∘ φ'_q`
-and `v` is at most `D'` beyond `R - 1` and `r₀ ≤ r √ρ` beyond the height `0`. -/
+/-- *The $`t`-derivative of the pre-glued map beyond the neck.* At a point {lean}`z` other than the
+moved centre $`c + a e_q` of the end, beyond the height $`R - 1` of the end moved by
+$`A(w) = c + a w`, the $`t`-derivative of
+$`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` in the metric is at most $`D' / r_0`,
+when the derivative of the pre-glued cylinder of {lean}`u` read in the chart $`A \circ \varphi'_q`
+and {lean}`v` is at most {lean}`D'` beyond $`R - 1` and $`r_0 \le r \sqrt{\rho}` beyond the height
+$`0`. -/
 private theorem norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart
     {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
     (Φ : ConformalBandChart U)
@@ -143,18 +150,20 @@ private theorem norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart
   have hDζ := hD' ζ (by rw [hζ1]; exact hge) (Ico_subset_Icc_self (endBandCoord_mem q z').2)
   exact div_le_div₀ ((norm_nonneg _).trans hDζ) hDζ hr₀ (hρr₀ ζ (by rw [hζ1]; linarith))
 
-/-- **The `t`-derivative of the map pre-glued at a moved end is bounded uniformly in the gluing
-parameter.** Let `Φ` be a conformal band chart of an open set `U` with chart `A ∘ φ'_q` for an
-affine map `A(w) = c + a w`, `a ≠ 0`, mapping the part `s > 0` into `U`, and let the conformal
-factor `r √ρ` of a weight `ρ` read in the chart lie between `r₀ > 0` and `r₁` on the part `s ≥ 0`.
-Let `U` avoid the moved centre `c + a e_q` of the end, unless `q` is the output end. Let `u` be
-differentiable on `U` with derivative at most `B` in the metric `ρ (ds² + dt²)`, let `v` be
-differentiable with derivative at most `B`, of period one in `t`, and let `x` be a loop of period
-one with derivative `X`. Suppose that `u` read in the chart converges to `x` in `C¹` as `s → ∞`,
-and `v` to `x` in `C⁰` as `s → -∞`, at an exponential rate, uniformly for `t ∈ [0, 1]`. Then the
-`t`-derivative of the map `w_R = preglueAffineEnd c a q x u v R` pre-glued at the moved end,
-measured in the metric, is bounded on `U` by a constant independent of every large gluing
-parameter `R`. -/
+/-- *The $`t`-derivative of the map pre-glued at a moved end is bounded uniformly in the gluing
+parameter.* Let {lean}`Φ` be a conformal band chart of an open set {lean}`U` with chart
+$`A \circ \varphi'_q` for an affine map $`A(w) = c + a w`, $`a \ne 0`, mapping the part $`s > 0`
+into {lean}`U`, and let the conformal factor $`r \sqrt{\rho}` of a weight {lean}`ρ` read in the
+chart lie between $`r_0 > 0` and {lean}`r₁` on the part $`s \ge 0`. Let {lean}`U` avoid the moved
+centre $`c + a e_q` of the end, unless {lean}`q` is the output end. Let {lean}`u` be differentiable
+on {lean}`U` with derivative at most {lean}`B` in the metric $`\rho (ds^2 + dt^2)`, let {lean}`v` be
+differentiable with derivative at most {lean}`B`, of period one in $`t`, and let {lean}`x` be a loop
+of period one with derivative {lean}`X`. Suppose that {lean}`u` read in the chart converges to
+{lean}`x` in $`C^1` as $`s \to \infty`, and {lean}`v` to {lean}`x` in $`C^0` as $`s \to -\infty`, at
+an exponential rate, uniformly for $`t \in [0, 1]`. Then the $`t`-derivative of the map
+$`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` pre-glued at the moved end, measured
+in the metric, is bounded on {lean}`U` by a constant independent of every large gluing parameter
+$`R`. -/
 theorem
 exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_bandChart
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) {ρ : ℝ × ℝ → ℝ} {q : Puncture} {c a : ℂ} (ha : a ≠ 0)
@@ -222,8 +231,10 @@ namespace SymplecticForm
 
 open Floer
 
-/-- Turning `r (Re a v - Im a J v)` back through `a ≠ 0` with `|a|⁻¹ (Re a + Im a J)` gives
-`|a| r v`, since `(Re a + Im a J) (Re a - Im a J) = |a|²`. -/
+/-- Turning $`r(\operatorname{Re}(a, v) - \operatorname{Im}(a, J, v))` back through $`a \ne 0` with
+$`|a|^{-1} (\operatorname{Re} a + \operatorname{Im} a \, J)` gives $`|a| r v`, since
+$`(\operatorname{Re} a + \operatorname{Im} a \, J) (\operatorname{Re} a - \operatorname{Im} a \, J) = |a|^2`.
+-/
 private theorem inv_norm_smul_smul_add_smul_apply_smul_smul_sub_smul
     (J : AlmostComplexStructure V) {a : ℂ} (ha : a ≠ 0) (r : ℝ) (v : V) :
     ‖a‖⁻¹ • (a.re • (r • (a.re • v - a.im • J v)) + a.im • J (r • (a.re • v - a.im • J v))) =
@@ -241,21 +252,23 @@ private theorem inv_norm_smul_smul_add_smul_apply_smul_smul_sub_smul
 
 variable [FiniteDimensional ℝ V]
 
-/-- The scaled end error `S` of the end data along `W` turned back through the scale `a` of a moved
-end: `|a|⁻¹ (Re a S + Im a J_e S)` at `ζ`. Where `W = (w ∘ A) ∘ φ'_q` for `A(w) = c + a w` and the
-data of the domain are the end data read through `A`, it is `|a| λ F(w)` at `A(φ'_q ζ)`, the
-conformal scale of the moved chart times the Floer operator of `w`
-(`smul_floerOperator_eq_movedEndError`). -/
+/-- The scaled end error $`S` of the end data along {lean}`W` turned back through the scale
+{lean}`a` of a moved end: $`|a|^{-1} (\operatorname{Re} a \, S + \operatorname{Im} a \, J_e S)` at
+{lean}`ζ`. Where $`W = (w \circ A) \circ \varphi'_q` for $`A(w) = c + a w` and the data of the
+domain are the end data read through $`A`, it is $`|a| \lambda F(w)` at $`A(\varphi'_q \zeta)`, the
+conformal scale of the moved chart times the Floer operator of $`w`
+({forward}`TauCeti.SymplecticForm.smul_floerOperator_eq_movedEndError`). -/
 private noncomputable def movedEndError (ω : SymplecticForm V) (q : Puncture) (a : ℂ)
     (Je : ℝ → V → V →L[ℝ] V) (He : ℝ → V → ℝ) (W : ℝ × ℝ → V) (ζ : ℝ × ℝ) : V :=
   ‖a‖⁻¹ • (a.re • scaledEndError ω q Je He W ζ +
     a.im • Je ζ.2 (W ζ) (scaledEndError ω q Je He W ζ))
 
-/-- **The Floer operator at a point of a moved end, from its reading in the chart.** At a point
-`ζ` beyond the height `T₀` of the end `q` moved by `A(w) = c + a w`, where the structures are
-`J_q(t)` and the moved datum is `H_q(t) dt`, the conformal scale `|a| λ` of the moved chart times
-the Floer operator of `K` along a map `w` differentiable at `A(φ'_q ζ)` is the scaled end error of
-the end data along `w ∘ A` read in the chart `φ'_q`, turned back through `a`. -/
+/-- *The Floer operator at a point of a moved end, from its reading in the chart.* At a point
+{lean}`ζ` beyond the height {lean}`T₀` of the end {lean}`q` moved by $`A(w) = c + a w`, where the
+structures are $`J_q(t)` and the moved datum is $`H_q(t) dt`, the conformal scale $`|a| \lambda` of
+the moved chart times the Floer operator of {lean}`K` along a map {lean}`w` differentiable at
+$`A(\varphi'_q \zeta)` is the scaled end error of the end data along $`w \circ A` read in the chart
+$`\varphi'_q`, turned back through {lean}`a`. -/
 private theorem smul_floerOperator_eq_movedEndError (ω : SymplecticForm V) {q : Puncture}
     {c a : ℂ} (ha : a ≠ 0) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {T₀ : ℝ}
     (hKH : ∀ w y, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -315,14 +328,15 @@ private theorem smul_floerOperator_eq_movedEndError (ω : SymplecticForm V) {q :
   rw [movedEndError, ← hS, Function.comp_apply, Function.comp_apply, hJz]
   exact (inv_norm_smul_smul_add_smul_apply_smul_smul_sub_smul Jz ha _ F).symm
 
-/-- **The pre-gluing error at a point of the moved end.** Let `u` be `C¹` on an open set `U` and
-solve there the Floer equation of `K`, whose moved datum is `H_q(t) dt` beyond the height `T₀` of
-the end `q` moved by `A(w) = c + a w`, where the structures are `J_q(t)`. For `R ≥ max T₀ 1 + 1`,
-at a point `A(φ'_q ζ)` of `U` with `ζ.2 ∈ [0, 1)` the Floer operator of the pre-glued map
-`w_R = preglueAffineEnd c a q x u v R` is `(|a| λ)⁻¹ 1_N Ψ` at `ζ`, where
-`N = [R - 1, R + 1] × [0, 1]` is the neck and `Ψ` is the scaled end error of `w_R ∘ A` read in the
-chart `φ'_q`, turned back through `a`: below the neck `w_R` agrees with `u`, and beyond it with the
-translate of the Floer cylinder `v`. -/
+/-- *The pre-gluing error at a point of the moved end.* Let {lean}`u` be $`C^1` on an open set
+{lean}`U` and solve there the Floer equation of {lean}`K`, whose moved datum is $`H_q(t) dt` beyond
+the height {lean}`T₀` of the end {lean}`q` moved by $`A(w) = c + a w`, where the structures are
+$`J_q(t)`. For {lean}`R ≥ max T₀ 1 + 1`, at a point $`A(\varphi'_q \zeta)` of {lean}`U` with
+{lean}`ζ.2 ∈ Set.Ico (0 : ℝ) 1` the Floer operator of the pre-glued map
+$`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` is $`(|a| \lambda)^{-1} 1_N \Psi` at
+{lean}`ζ`, where $`N = [R - 1, R + 1] \times [0, 1]` is the neck and $`\Psi` is the scaled end error
+of $`w_R \circ A` read in the chart $`\varphi'_q`, turned back through {lean}`a`: below the neck
+$`w_R` agrees with {lean}`u`, and beyond it with the translate of the Floer cylinder {lean}`v`. -/
 private theorem floerOperator_preglueAffineEnd_eq_inv_smul_indicator_of_affine
     (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {q : Puncture} {c a : ℂ}
     (ha : a ≠ 0) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {T₀ : ℝ}
@@ -389,12 +403,13 @@ private theorem floerOperator_preglueAffineEnd_eq_inv_smul_indicator_of_affine
   rw [indicator_of_notMem hζN, smul_zero]
   exact (ω.floerOperator_eq_zero_iff J _ _ _ z).2 h
 
-/-- **The pre-gluing error on `U`, read in a band chart of the moved end.** Under the hypotheses of
-`floerOperator_preglueAffineEnd_eq_inv_smul_indicator_of_affine`, for a conformal band chart `Φ` of
-`U` with chart `A ∘ φ'_q` and conformal scale `|a| λ`, the Floer operator of
-`w_R = preglueAffineEnd c a q x u v R` is almost everywhere on `U` the function `(|a| λ)⁻¹ 1_N Ψ`
-read in the band coordinates of `Φ`, for the neck `N = [R - 1, R + 1] × [0, 1]` and the scaled end
-error `Ψ` of `w_R ∘ A` read in the chart `φ'_q`, turned back through `a`. -/
+/-- *The pre-gluing error on {lean}`U`, read in a band chart of the moved end.* Under the hypotheses
+of {name}`floerOperator_preglueAffineEnd_eq_inv_smul_indicator_of_affine`, for a conformal band
+chart {lean}`Φ` of {lean}`U` with chart $`A \circ \varphi'_q` and conformal scale $`|a| \lambda`,
+the Floer operator of $`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` is almost
+everywhere on {lean}`U` the function $`(|a| \lambda)^{-1} 1_N \Psi` read in the band coordinates of
+{lean}`Φ`, for the neck $`N = [R - 1, R + 1] \times [0, 1]` and the scaled end error $`\Psi` of
+$`w_R \circ A` read in the chart $`\varphi'_q`, turned back through {lean}`a`. -/
 private theorem floerOperator_preglueAffineEnd_ae_eq_inv_smul_indicator_of_bandChart
     (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {q : Puncture} {c a : ℂ}
     (ha : a ≠ 0) (Φ : ConformalBandChart U)
@@ -436,10 +451,11 @@ private theorem floerOperator_preglueAffineEnd_ae_eq_inv_smul_indicator_of_bandC
   rw [hz] at key
   rw [key, hΦs]
 
-/-- **The domain solution read in the moved end.** Under the hypotheses of
-`floerOperator_preglueAffineEnd_eq_inv_smul_indicator_of_affine` on `u`, at a point `ζ` beyond the
-height `T₀` whose image `A(φ'_q ζ)` under the moved chart lies in `U`, the map `u ∘ A` read in the
-chart `φ'_q` solves the cylindrical Floer equation of `(J_q, H'_q)`. -/
+/-- *The domain solution read in the moved end.* Under the hypotheses of
+{name}`floerOperator_preglueAffineEnd_eq_inv_smul_indicator_of_affine` on {lean}`u`, at a point
+{lean}`ζ` beyond the height {lean}`T₀` whose image $`A(\varphi'_q \zeta)` under the moved chart lies
+in {lean}`U`, the map $`u \circ A` read in the chart $`\varphi'_q` solves the cylindrical Floer
+equation of $`(J_q, H'_q)`. -/
 private theorem floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_zero_of_le
     (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {q : Puncture} {c a : ℂ}
     (ha : a ≠ 0) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : Puncture → ℝ → V → ℝ} {T₀ : ℝ}
@@ -464,10 +480,11 @@ private theorem floerOperator_comp_realChart_add_mul_comp_positiveEndChart_eq_ze
     (hJq ζ hζ) ((hu.differentiableOn one_ne_zero _ hζU).differentiableAt (hU.mem_nhds hζU))
     ((ω.floerOperator_eq_zero_iff J _ _ u _).1 (huF _ hζU))
 
-/-- **The turned scaled end error on a set.** Where the map `W` is continuous, the scaled end error
-`S` of the end data along `W` is continuous and at most `c`, and the structures `J_e(t)` along `W`
-are bounded by `M`, the scaled end error turned back through a scale `a ≠ 0` is continuous and at
-most `(1 + max M 0) c`: `|Re a|, |Im a| ≤ |a|`. -/
+/-- *The turned scaled end error on a set.* Where the map {lean}`W` is continuous, the scaled end
+error $`S` of the end data along {lean}`W` is continuous and at most {lean}`c`, and the structures
+$`J_e(t)` along {lean}`W` are bounded by {lean}`M`, the scaled end error turned back through a scale
+$`a \ne 0` is continuous and at most {lean}`(1 + max M 0) * c`:
+$`|\operatorname{Re} a|, |\operatorname{Im} a| \le |a|`. -/
 private theorem continuousOn_and_norm_movedEndError_le (ω : SymplecticForm V) (q : Puncture)
     {a : ℂ} (ha : a ≠ 0) {Je : ℝ → V → V →L[ℝ] V} (hJe : Continuous (uncurry Je))
     {He : ℝ → V → ℝ} {W : ℝ × ℝ → V} {N : Set (ℝ × ℝ)} (hW : ContinuousOn W N)
@@ -494,19 +511,21 @@ private theorem continuousOn_and_norm_movedEndError_le (ω : SymplecticForm V) (
     _ = ‖a‖ * ((1 + max M 0) * ‖S‖) := by ring
     _ ≤ ‖a‖ * ((1 + max M 0) * c) := by gcongr
 
-/-- **The pre-gluing error at a moved end in `Lᵖ` of the metric.** Let `Φ` be a conformal band
-chart of an open set `U` with chart `A ∘ φ'_q` for an affine map `A(w) = c + a w`, `a ≠ 0`, and
-conformal scale `|a|` times that of `φ'_q`, mapping the part `s > 0` into `U`, and let the
-conformal factor `r √ρ` of a weight `ρ` read in the chart lie between `r₀ > 0` and `r₁` on the part
-`s ≥ 0`. Let `K` be a perturbation whose moved datum `w ↦ K(c + a w) ∘ a` is `H_q(t) dt` beyond the
-height `T₀` of the end `q`, for a one-periodic `C²` Hamiltonian `H_q`, and let the structures `J`
-be a continuous family `J_q(t)` there. Let `u` be `C¹` on `U` and solve there the Floer equation of
-`K`, with `u` read in the chart converging to a one-periodic orbit `x` of the end Hamiltonian `H'_q`
-in `C¹` at the exponential rate `κ > 0`, and let `v` be a `C¹` Floer cylinder of period one in `t`
-for `(J_q, H'_q)` converging to `x` at the same rate as `s → -∞`. Then for every exponent `p` and
-every large `R` the Floer operator of the map `w_R = preglueAffineEnd c a q x u v R` pre-glued at
-the moved end, measured in the metric `ρ (ds² + dt²)`, is exponentially small: `ρ^(-1/2) F(w_R)`
-lies in `Lᵖ(U, ρ ds dt)` with norm at most `C' e^{-κ R}`. -/
+/-- *The pre-gluing error at a moved end in $`L^p` of the metric.* Let {lean}`Φ` be a conformal band
+chart of an open set {lean}`U` with chart $`A \circ \varphi'_q` for an affine map $`A(w) = c + a w`,
+$`a \ne 0`, and conformal scale $`|a|` times that of $`\varphi'_q`, mapping the part $`s > 0` into
+{lean}`U`, and let the conformal factor $`r \sqrt{\rho}` of a weight {lean}`ρ` read in the chart lie
+between $`r_0 > 0` and {lean}`r₁` on the part $`s \ge 0`. Let {lean}`K` be a perturbation whose
+moved datum $`w \mapsto K(c + a w) \circ a` is $`H_q(t) dt` beyond the height {lean}`T₀` of the end
+{lean}`q`, for a one-periodic $`C^2` Hamiltonian $`H_q`, and let the structures {lean}`J` be a
+continuous family $`J_q(t)` there. Let {lean}`u` be $`C^1` on {lean}`U` and solve there the Floer
+equation of {lean}`K`, with {lean}`u` read in the chart converging to a one-periodic orbit {lean}`x`
+of the end Hamiltonian $`H'_q` in $`C^1` at the exponential rate $`\kappa > 0`, and let {lean}`v` be
+a $`C^1` Floer cylinder of period one in $`t` for $`(J_q, H'_q)` converging to {lean}`x` at the same
+rate as $`s \to -\infty`. Then for every exponent {lean}`p` and every large $`R` the Floer operator
+of the map $`w_R = \operatorname{preglueAffineEnd}(c, a, q, x, u, v, R)` pre-glued at the moved end,
+measured in the metric $`\rho (ds^2 + dt^2)`, is exponentially small: $`\rho^{-1/2} F(w_R)` lies in
+$`L^p(U, \rho ds dt)` with norm at most $`C' e^{-\kappa R}`. -/
 theorem
 exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_bandChart
     (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {ρ : ℝ × ℝ → ℝ}

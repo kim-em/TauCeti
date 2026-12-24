@@ -8,33 +8,38 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble tree at every bubbling point of Floer pairs of pants in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `K` and `J(z, x)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}` (read in real
-coordinates), `C²` in the charts of `M` and cylindrical on the three ends: `H_q(t) dt` and
-`J_q(t)` beyond a height `T₀` of each end `q`, as for the data defining the pair-of-pants product.
-Smooth Floer pairs of pants `uₖ` of Floer energy at most `E` have a subsequence converging in `C¹`
-off a finite set `Z` of bubbling points to a Floer pair of pants `v` of finite energy on `S \ Z`,
-and every `z ∈ Z` carries a mass `m z ≥ δ`, the energy lost there, with
-`∫_{S \ Z} ρ(v) + ∑ m z ≤ E`
-(`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_cylindrical`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, as the constant family of data).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` and $`J(z, x)` be Floer data on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` (read in real coordinates), $`C^2` in the charts of $`M` and
+cylindrical on the three ends: $`H_q(t) dt` and $`J_q(t)` beyond a height $`T_0` of each end $`q`,
+as for the data defining the pair-of-pants product. Smooth Floer pairs of pants $`u_k` of Floer
+energy at most $`E` have a subsequence converging in $`C^1` off a finite set $`Z` of bubbling points
+to a Floer pair of pants $`v` of finite energy on $`S \setminus Z`, and every $`z \in Z` carries a
+mass $`m z \ge \delta`, the energy lost there, with
+$`\int_{S \setminus Z} \rho(v) + \sum m(z) \le E`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_cylindrical)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_cylindrical`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, as the constant family of data).
 
-This file proves that, when every frozen structure `J(z, ·)` is a smooth almost complex structure,
-a further subsequence carries at every bubbling point `z ∈ Z` a bubble tree of mass `m z`
-(`TauCeti.SmoothTwoForm.IsBubbleTree`) for the structure `J(z, ·)` frozen at `z`: a finite tree of
-`J(z, ·)`-holomorphic spheres of finite area, found by rescaling the solutions at `z` level by
-level, with a mass gap. In the same namespace this is
-`exists_pos_forall_exists_isBubbleTree_subseq_off_finset_of_cylindrical`. The masses are those of
-the energy theorem, so the energy lost at a bubbling point is the mass of the tree attached there.
+This file proves that, when every frozen structure $`J(z, \cdot)` is a smooth almost complex
+structure, a further subsequence carries at every bubbling point $`z \in Z` a bubble tree of mass
+$`m(z)` ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`) for the structure $`J(z, \cdot)` frozen at
+$`z`: a finite tree of $`J(z, \cdot)`-holomorphic spheres of finite area, found by rescaling the
+solutions at $`z` level by level, with a mass gap. In the same namespace this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_isBubbleTree_subseq_off_finset_of_cylindrical)}`exists_pos_forall_exists_isBubbleTree_subseq_off_finset_of_cylindrical`.
+The masses are those of the energy theorem, so the energy lost at a bubbling point is the mass of
+the tree attached there.
 
 The trees at the finitely many bubbling points are built one point at a time on a closed disc about
-the point that meets `Z` only there, and found along a single subsequence
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree`, in
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`).
+the point that meets $`Z` only there, and found along a single subsequence
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`).
 
 The data are fixed, as for the moduli spaces of pairs of pants that define the product. Bubble
 trees along families of data over a window of parameters, at the bubbling points of the Floer
@@ -42,10 +47,10 @@ cylinders breaking off the ends, and the attachment of the trees to the limit ar
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 (bubbling off at the points where energy
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 (bubbling off at the points where energy
   concentrates) and the proof of Theorem 5.3.1 (the bubble tree).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
 -/
 
@@ -63,30 +68,34 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
-/-- **Gromov–Floer compactness for Floer pairs of pants in a closed manifold, with a bubble tree at
-every bubbling point.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, and let `K`,
-`J(z, x)` be Floer data on the pair of pants `S = ℂ ∖ {0, 1}`, read in real coordinates, such
-that, read in the chart at every point of `M`, the structures and the Hamiltonian vector fields
-are `C²` on `S × (chart target)`; the structures `J(z, ·)` are tamed by `ω`, uniformly tame with
-respect to `e` and with bounded Hamiltonian vector fields over every compact subset of `S`, and
-every frozen structure `J(z, ·)` is a smooth almost complex structure; beyond the height `T₀` of
-every end `q` the perturbation is `H_q(t) dt` in the end chart `φ_q` and the structure is
-`J_q(t)`, for period-one `C³` Hamiltonians `H_q`; and `e : M → F` is an injective `C¹` map into a
-normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the following
+/-- *Gromov–Floer compactness for Floer pairs of pants in a closed manifold, with a bubble tree at
+every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, and
+let {lean}`K`, $`J(z, x)` be Floer data on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`,
+read in real coordinates, such that, read in the chart at every point of {lean}`M`, the structures
+and the Hamiltonian vector fields are $`C^2` on $`S \times (\text{chart target})`; the structures
+$`J(z, \cdot)` are tamed by {lean}`ω`, uniformly tame with respect to {lean}`e` and with bounded
+Hamiltonian vector fields over every compact subset of $`S`, and every frozen structure
+$`J(z, \cdot)` is a smooth almost complex structure; beyond the height {lean}`T₀` of every end $`q`
+the perturbation is $`H_q(t) dt` in the end chart $`\varphi_q` and the structure is $`J_q(t)`, for
+period-one $`C^3` Hamiltonians $`H_q`; and $`e : M \to F` is an injective $`C^1` map into a normed
+space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the following
 property.
 
-Let `uₖ` be smooth solutions of `(du - X_K)^{0,1} = 0` on `S` for `J(z, u)`, with integrable energy
-density and Floer energy at most `E` over `S`. Then there are a subsequence `φ`, a finite set
-`Z ⊆ S` with `#Z * δ ≤ E`, a map `v` and masses `m` such that
+Let $`u_k` be smooth solutions of $`(du - X_K)^{0,1} = 0` on $`S` for $`J(z, u)`, with integrable
+energy density and Floer energy at most {lean}`E` over $`S`. Then there are a subsequence
+$`\varphi`, a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E`, a map $`v` and masses $`m`
+such that
 
-* `v` is `C¹` on `S \ Z`, the solutions converge to it on `S \ Z` locally uniformly after applying
-  `e`, and it solves the Floer equation there, with integrable energy density;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for small `ε > 0` the energies of `u_{φ n}` over
-  `B_ε(z)` converge to `m z` plus the energy of `v` over the punctured disc, and
-  `∫_{S \ Z} ρ(v) + ∑ m z ≤ E`;
-* every point `z ∈ Z` carries a bubble tree of mass `m z` along `u ∘ φ`, for the smooth structure
-  `J₀ = J(z, ·)` frozen at `z`, with a mass gap `η > 0`
-  (`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling `w ↦ u_{φ n}(0 + 1 • w)`). -/
+* $`v` is $`C^1` on $`S \setminus Z`, the solutions converge to it on $`S \setminus Z` locally
+  uniformly after applying {lean}`e`, and it solves the Floer equation there, with integrable energy
+  density;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for small $`\varepsilon > 0` the energies
+  of $`u_{\varphi n}` over $`B_{\varepsilon}(z)` converge to $`m(z)` plus the energy of $`v` over
+  the punctured disc, and $`\int_{S \setminus Z} \rho(v) + \sum m(z) \le E`;
+* every point $`z \in Z` carries a bubble tree of mass $`m(z)` along $`u \circ \varphi`, for the
+  smooth structure $`J_0 = J(z, \cdot)` frozen at $`z`, with a mass gap $`\eta > 0`
+  ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling
+  $`w \mapsto u_{\varphi n}(0 + 1 \cdot w)`). -/
 theorem exists_pos_forall_exists_isBubbleTree_subseq_off_finset_of_cylindrical
     (hω : ω.IsNondegenerate) {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

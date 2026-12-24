@@ -9,82 +9,91 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Closed
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.LeftCapping
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping
 
-/-!
-# Compactness of the input-exchange family capped at `0` in a closed manifold
+set_option doc.verso true
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the input-exchange family capped at `0`: the
-perturbations `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for `0 ≤ c ≤ 1`, at a fixed
-neck length `L > 4`, on the capped domain `ℂ ∖ {1}`, together with almost complex structures
-`J_c`. This file proves the interior part of Gromov–Floer compactness for the solutions of the
-whole family in a closed manifold `M`, uniformly over a compact window of parameters, with no
-condition on where the solutions take their values. The theorems of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping` assume instead that the
-images stay in a compact subset of one symplectic chart.
+/-!
+# Compactness of the input-exchange family capped at $`0` in a closed manifold
+
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder whose
+counts compare with continuation maps. The comparison runs along the input-exchange family capped at
+$`0`: the perturbations $`K_c` given by {name}`TauCeti.Floer.cappedExchangePerturbation` applied to
+$`H`, $`L` and $`c` for $`0 \le c \le 1`, at a fixed neck length $`L > 4`, on the capped domain
+$`\mathbb{C} \setminus \{1\}`, together with almost complex structures $`J_c`. This file proves the
+interior part of Gromov–Floer compactness for the solutions of the whole family in a closed manifold
+$`M`, uniformly over a compact window of parameters, with no condition on where the solutions take
+their values. The theorems of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping` assume
+instead that the images stay in a compact subset of one symplectic chart.
 
 The compactness theorem over a compact parameter window in a closed manifold,
-`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in
-the namespace `TauCeti.SmoothTwoForm` (`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`),
-applies once its hypotheses are checked for the family.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm`
+({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`), applies once its hypotheses are
+checked for the family.
 
-* **The data in the charts of `M`.** The perturbations are smooth jointly in the parameter `c`,
-  the point of the capped domain and the target point
-  (`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation`), so their Hamiltonian vector fields read
-  in the chart at any point of `M` are `C²` in `(c, z, y)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`).
-* **The energy bound.** Uniformly in `c ∈ [0, 1]`, the Floer energy over `S` exceeds the
-  topological energy `∫_S u^*ω + ∫₀¹ H_1(t, x_1(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt` by at most
-  `B_0 + (B_0 + B_1 + B_∞)` (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le`). The energy density of a
-  solution is nonnegative wherever the structures are tamed and the capped puncture `0` is a null
-  set, so this bounds the energy over every part of the capped domain, which may contain the
-  capped puncture: bubbling at the inserted plane is covered (in the same namespace,
-  `setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`). The solutions are not assumed
-  to have finite energy: for a solution with integrable symplectic area density whose end loops
-  converge pointwise, the energy density is integrable over `S` (in the same namespace,
-  `integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop`).
-* **The almost complex structures of the family.** For the structures
-  `TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` of the family, built from a
-  compatible base structure and period-one `C²` end structures, the structures read in the charts
-  are `C²` in `(c, z, y)` for `-1 < c < 2` and `z ∈ ℂ ∖ {1}`
-  (`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappedExchangeAlmostComplex`, read in the charts by
-  `TauCeti.Floer.contDiffOn_almostComplexInChartAt_almostComplexStructureAt`), and they are tame
-  everywhere (`TauCeti.SmoothTwoForm.Compatible.tames_cappedExchangeAlmostComplex`).
+* *The data in the charts of $`M`.* The perturbations are smooth jointly in the parameter $`c`, the
+  point of the capped domain and the target point
+  ({name}`TauCeti.Floer.contMDiffAt_cappedExchangePerturbation`), so their Hamiltonian vector fields
+  read in the chart at any point of $`M` are $`C^2` in $`(c, z, y)`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`).
+* *The energy bound.* Uniformly in $`c \in [0, 1]`, the Floer energy over $`S` exceeds the
+  topological energy
+  $`\int_S u^*\omega + \int_0^1 H_1(t, x_1(t))\,dt - \int_0^1 H_{\infty}(t, x_{\infty}(t))\,dt` by
+  at most $`B_0 + (B_0 + B_1 + B_{\infty})` (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le)}`abs_integral_floerEnergyDensity_cappedExchangePerturbation_sub_le`).
+  The energy density of a solution is nonnegative wherever the structures are tamed and the capped
+  puncture $`0` is a null set, so this bounds the energy over every part of the capped domain, which
+  may contain the capped puncture: bubbling at the inserted plane is covered (in the same namespace,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_cappedExchangePerturbation_le)}`setIntegral_floerEnergyDensity_cappedExchangePerturbation_le`).
+  The solutions are not assumed to have finite energy: for a solution with integrable symplectic
+  area density whose end loops converge pointwise, the energy density is integrable over $`S` (in
+  the same namespace,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop)}`integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop`).
+* *The almost complex structures of the family.* For the structures
+  {name}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` of the family, built from a
+  compatible base structure and period-one $`C^2` end structures, the structures read in the charts
+  are $`C^2` in $`(c, z, y)` for $`-1 < c < 2` and $`z \in \mathbb{C} \setminus \{1\}`
+  ({name}`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappedExchangeAlmostComplex`, read in the
+  charts by {name}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_almostComplexStructureAt`), and
+  they are tame everywhere
+  ({name}`TauCeti.SmoothTwoForm.Compatible.tames_cappedExchangeAlmostComplex`).
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in `M` are measured through an
-injective differentiable map `e : M → F` into a normed space, such as the Whitney embedding of a
-closed manifold, with the structures uniformly tame with respect to `e` and the pushforwards
-through `e` of the Hamiltonian vector fields bounded.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F` into a normed space, such as the Whitney
+embedding of a closed manifold, with the structures uniformly tame with respect to $`e` and the
+pushforwards through $`e` of the Hamiltonian vector fields bounded.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange`: for
-  any family `J_c(z, x)` of tame structures which is `C²` read in the charts of `M` near the
-  parameter and domain windows, there is a threshold `δ > 0` such that every sequence of solutions
-  for parameters `cₖ` in a compact window `C ⊆ [0, 1]`, with topological energy at most `A`, has a
-  subsequence whose parameters converge to some `c₀ ∈ C` and which converges on an open `Ω ⊆ D`
-  off a finite set `Z` of bubbling points, with `#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange`:
+  for any family $`J_c(z, x)` of tame structures which is $`C^2` read in the charts of $`M` near the
+  parameter and domain windows, there is a threshold $`\delta > 0` such that every sequence of
+  solutions for parameters $`c_k` in a compact window $`C \subseteq [0, 1]`, with topological energy
+  at most $`A`, has a subsequence whose parameters converge to some $`c_0 \in C` and which converges
+  on an open $`\Omega \subseteq D` off a finite set $`Z` of bubbling points, with
+  $`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_{\infty}))`.
 
-In the namespace `TauCeti.SmoothTwoForm.Compatible`:
+In the namespace {name}`TauCeti.SmoothTwoForm.Compatible`:
 
-* `exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange`
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange`
   is the same for the almost complex structures
-  `TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` of the family.
+  {name}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` of the family.
 
-The regularity of the limit, the bubbles at the points of `Z` and breaking along the two ends are
+The regularity of the limit, the bubbles at the points of $`Z` and breaking along the two ends are
 not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -107,9 +116,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 namespace IsNondegenerate
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- Each component `(c, z) ↦ K_c(z)(w)` of the input-exchange family capped at `0` is `C³` jointly
-in the parameter, the point of the capped domain `S₁ = ℂ ∖ {1}` and the target point, so its
-Hamiltonian vector field is `C²` in every chart, jointly in the parameter. -/
+/-- Each component $`(c, z) \mapsto K_c(z)(w)` of the input-exchange family capped at $`0` is $`C^3`
+jointly in the parameter, the point of the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` and the
+target point, so its Hamiltonian vector field is $`C^2` in every chart, jointly in the parameter. -/
 theorem contDiffOn_hamiltonianVectorFieldInChartAt_cappedExchangePerturbation
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q))) (hL : 4 < L) (w : ℂ)
@@ -121,31 +130,35 @@ theorem contDiffOn_hamiltonianVectorFieldInChartAt_cappedExchangePerturbation
     (fun (p : ℝ × (ℝ × ℝ)) (hp : p ∈ univ ×ˢ {z | equivRealProdCLM.symm z ≠ 1}) x ↦
       contMDiffAt_uncurry_cappedExchangePerturbation_apply (n := (2 : ℕ∞) + 1) hH hHs hL w hp.2 x) α
 
-/-- **Solutions of the input-exchange family capped at `0` in a closed manifold converge off
-finitely many bubbling points.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let
-`H_q` be period-one `C³` Hamiltonians with `|H_q| ≤ B_q`, fix a neck length `L > 4`, and let `K_c`
-be the perturbations of the input-exchange family capped at `0`. Let `J_c(z, x)` be structures on
-the tangent spaces of `M`, tamed by `ω` for `c` in a compact window `C ⊆ [0, 1]` of parameters and
-`z` in the capped domain `ℂ ∖ {1}` (in real coordinates), which read in the chart at every point
-of `M` are `C²` jointly in `(c, z, y)` on `W × (chart target)`, for an open `W` containing `C × D`
-with `D` a compact subset of the capped domain. Let `e : M → F` be injective and differentiable,
-with the structures uniformly tame with respect to `e` over `C × D`,
-`κ ‖d e v‖² ≤ ω(v, J_c(z) v)` with `κ > 0`, and the pushforwards through `e` of the Hamiltonian
-vector fields of the two components of `K_c` at most `L'` there. There is a threshold `δ > 0` with
-the following property. Let `uₖ` be `C³` maps from the capped domain to `M` solving the Floer
-equation `(du - X_{K_{cₖ}})^{0,1} = 0` there for the structures `J_{cₖ}(z, u)`, with `cₖ ∈ C`,
-whose loops along the input end at `1` and along the output end recentred at `cₖ` converge
-pointwise to loops `x₁ₖ` and `x_∞ₖ`, whose symplectic area densities are integrable over
-`S = ℂ ∖ {0, 1}`, and whose topological energy
-`∫_S uₖ^*ω + ∫₀¹ H_1(t, x₁ₖ(t)) dt - ∫₀¹ H_∞(t, x_∞ₖ(t)) dt` is at most `A`, and let `Ω ⊆ D` be
-open. Their Floer energy densities are then integrable over `S`
-(`IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop`),
-so no finite-energy hypothesis is needed. Then there are a subsequence `φ`, a limit `c₀ ∈ C` of
-the parameters `c_{φ n}` and a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))`
-such that, along `φ`, every disc about a point of `Z` eventually carries energy at least `δ`, the
-energy densities are uniformly bounded on every compact subset of `Ω \ Z`, and the solutions
-converge on `Ω \ Z` to a continuous map `v`, locally uniformly after applying `e` and pointwise in
-`M`. -/
+/-- *Solutions of the input-exchange family capped at $`0` in a closed manifold converge off
+finitely many bubbling points.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let $`H_q` be period-one $`C^3` Hamiltonians with $`|H_q| \le B_q`, fix a neck length
+$`L > 4`, and let $`K_c` be the perturbations of the input-exchange family capped at $`0`. Let
+$`J_c(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` for $`c` in a
+compact window $`C \subseteq [0, 1]` of parameters and $`z` in the capped domain
+$`\mathbb{C} \setminus \{1\}` (in real coordinates), which read in the chart at every point of
+{lean}`M` are $`C^2` jointly in $`(c, z, y)` on $`W \times (\text{chart target})`, for an open
+{lean}`W` containing $`C \times D` with {lean}`D` a compact subset of the capped domain. Let
+$`e : M \to F` be injective and differentiable, with the structures uniformly tame with respect to
+{lean}`e` over $`C \times D`, $`\kappa \|de(v)\|^2 \le \omega(v, J_c(z) v)` with $`\kappa > 0`, and
+the pushforwards through {lean}`e` of the Hamiltonian vector fields of the two components of $`K_c`
+at most {lean}`L'` there. There is a threshold $`\delta > 0` with the following property. Let $`u_k`
+be $`C^3` maps from the capped domain to {lean}`M` solving the Floer equation
+$`(du - X_{K_{c_k}})^{0,1} = 0` there for the structures $`J_{c_k}(z, u)`, with $`c_k \in C`, whose
+loops along the input end at $`1` and along the output end recentred at $`c_k` converge pointwise to
+loops $`x_{1k}` and $`x_{\infty k}`, whose symplectic area densities are integrable over
+$`S = \mathbb{C} \setminus \{0, 1\}`, and whose topological energy
+$`\int_S u_k^*\omega + \int_0^1 H_1(t, x_{1k}(t))\,dt - \int_0^1 H_{\infty}(t, x_{\infty k}(t))\,dt`
+is at most $`A`, and let $`\Omega \subseteq D` be open. Their Floer energy densities are then
+integrable over $`S`
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_cappedExchangePerturbation_of_tendsto_endLoop`),
+so no finite-energy hypothesis is needed. Then there are a subsequence $`\varphi`, a limit
+$`c_0 \in C` of the parameters $`c_{\varphi n}` and a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_{\infty}))` such that, along $`\varphi`, every disc
+about a point of $`Z` eventually carries energy at least $`\delta`, the energy densities are
+uniformly bounded on every compact subset of $`\Omega \setminus Z`, and the solutions converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -244,20 +257,23 @@ namespace Compatible
 
 variable {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
 
-/-- **Solutions of the input-exchange family capped at `0` in a closed manifold converge off
-finitely many bubbling points, for the structures of the family.** Let `σ` be a two-form on a
-closed manifold `M` compatible with a smooth almost complex structure `J₀`, and let the end
-structures `J q t` be tamed by `σ`, of period one in `t` and jointly `C²` on `ℝ × M`. Take the
-structures `TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` of the family at the neck
-length `L > 4`, and otherwise the hypotheses of
-`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for a compact window `C ⊆ [0, 1]` of
-parameters and a compact window `D` of the capped domain `ℂ ∖ {1}`: the structures of the family
-are tame and regular in the charts of `M`, so only the uniform tameness with respect to `e` and the
-bound on the Hamiltonian vector fields remain as hypotheses. Then there is a threshold `δ > 0` such
-that every sequence of solutions for parameters in `C` with topological energy at most `A` has a
-subsequence whose parameters converge in `C` and which converges on an open `Ω ⊆ D` off a finite
-set `Z` of bubbling points, with `#Z * δ ≤ A + (B_0 + (B_0 + B_1 + B_∞))`. -/
+/-- *Solutions of the input-exchange family capped at $`0` in a closed manifold converge off
+finitely many bubbling points, for the structures of the family.* Let {lean}`σ` be a two-form on a
+closed manifold {lean}`M` compatible with a smooth almost complex structure {lean}`J₀`, and let the
+end structures $`J(q, t)` be tamed by {lean}`σ`, of period one in $`t` and jointly $`C^2` on
+$`\mathbb{R} \times M`. Take the structures
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` of the family at the neck
+length $`L > 4`, and otherwise the hypotheses of
+{name}`exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange` in
+the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for a compact window
+$`C \subseteq [0, 1]` of parameters and a compact window {lean}`D` of the capped domain
+$`\mathbb{C} \setminus \{1\}`: the structures of the family are tame and regular in the charts of
+{lean}`M`, so only the uniform tameness with respect to {lean}`e` and the bound on the Hamiltonian
+vector fields remain as hypotheses. Then there is a threshold $`\delta > 0` such that every sequence
+of solutions for parameters in {lean}`C` with topological energy at most $`A` has a subsequence
+whose parameters converge in {lean}`C` and which converges on an open $`\Omega \subseteq D` off a
+finite set $`Z` of bubbling points, with
+$`\#Z \cdot \delta \le A + (B_0 + (B_0 + B_1 + B_{\infty}))`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset_cappedExchange
     (h₀ : σ.Compatible J₀) (J : Puncture → ℝ → SmoothAlmostComplexStructure I M)
     (hJ : ∀ q t, σ.Tames (J q t)) (hJp : ∀ q, Periodic (J q) 1)

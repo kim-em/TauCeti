@@ -10,73 +10,82 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence of the ends of a Floer pair of pants in a manifold
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, let `K` be a Hamiltonian perturbation on the pair of pants `S = ℂ ∖ {0, 1}`
-equal to `H_q(t) dt` beyond some height `T₀` on each end `q`, for `1`-periodic Hamiltonians `H_q`
-on `M`, and let `u` be a finite-energy solution of the Floer equation `(du - X_K)^{0,1} = 0`. On a
-manifold the ends of `u` converge to `1`-periodic orbits
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold`). This file shows that, at a
-nondegenerate orbit lying in a symplectic chart and for almost complex structures that are
-cylindrical on the end, the convergence is exponentially fast in `C¹`, as it is for a symplectic
-vector space target (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay`).
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, let $`K` be a Hamiltonian perturbation on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` equal to $`H_q(t) dt` beyond some height $`T_0` on each end
+$`q`, for $`1`-periodic Hamiltonians $`H_q` on $`M`, and let $`u` be a finite-energy solution of the
+Floer equation $`(du - X_K)^{0,1} = 0`. On a manifold the ends of $`u` converge to $`1`-periodic
+orbits ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold`). This file
+shows that, at a nondegenerate orbit lying in a symplectic chart and for almost complex structures
+that are cylindrical on the end, the convergence is exponentially fast in $`C^1`, as it is for a
+symplectic vector space target
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.ExponentialDecay`).
 
-The chart is a smooth partial diffeomorphism `φ` from `M` onto an open subset of a
-finite-dimensional inner product space `V` with a constant symplectic form `ω₀`, pulling `ω₀` back
-to `ω` at the points of a compact set `B ⊆ φ.source` which contains the end of `u`; a Darboux
-chart (`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`) has this property on its whole
-source. The Hamiltonian of the end is read in the chart through a Hamiltonian `F_q` on `V` (the
-argument `H' q` of the theorems below), with `H_q(t) = F_q(t) ∘ φ` near every point of `B`, and
-the cylindrical structure
-`J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))` through structures `J'_q(t)` on `V` with
-`dφ ∘ J_q(t) = J'_q(t) ∘ dφ`. If every `1`-periodic orbit of `F_q` in `φ(B)` is nondegenerate,
-then the end converges to the stationary cylinder of such an orbit `y`:
+The chart is a smooth partial diffeomorphism $`\varphi` from $`M` onto an open subset of a
+finite-dimensional inner product space $`V` with a constant symplectic form $`\omega_0`, pulling
+$`\omega_0` back to $`\omega` at the points of a compact set $`B` contained in the source of
+$`\varphi` which contains the end of $`u`; a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`)
+has this property on its whole source. The Hamiltonian of the end is read in the chart through a
+Hamiltonian $`F_q` on $`V` (the argument $`H'(q)` of the theorems below), with
+$`H_q(t) = F_q(t) \circ \varphi` near every point of $`B`, and the cylindrical structure
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))` through structures $`J'_q(t)` on $`V`
+with $`d\varphi \circ J_q(t) = J'_q(t) \circ d\varphi`. If every $`1`-periodic orbit of $`F_q` in
+$`\varphi(B)` is nondegenerate, then the end converges to the stationary cylinder of such an orbit
+$`y`:
 
-`‖φ(u(φ_q(±s, t))) - y(t)‖ + ‖d(φ ∘ u ∘ φ_q)(±s, t) - dt ⊗ X_{F_q(t)}(y(t))‖ ≤ C exp (-κ s)`
+$`\|\varphi(u(\varphi_q(\pm s, t))) - y(t)\| + \|d(\varphi \circ u \circ \varphi_q)(\pm s, t) - dt \otimes X_{F_q(t)}(y(t))\| \le C \exp (-\kappa s)`
 
-for all large `s` and all `t`, as soon as the end lies in an open set on which `u` solves the Floer
-equation
-(`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical_of_isOpen`
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). When all three ends are cylindrical and
-lie in such charts, one rate `κ` and one constant `C` serve for all of them
-(`exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`, in
-the same namespace). These are the asymptotic conditions under which an end of a pair of pants in
-a manifold lies in the exponentially weighted spaces of the linearized operator, read in the
-chart, and can be pre-glued to a Floer cylinder. When the Hamiltonian read in the chart is smooth,
-the limiting orbit is a smooth `1`-periodic loop in the target of the chart, as a limit of points
-of the image of the compact set `B`, and the end eventually lies in the source of the chart and
-converges to it in `C¹`
-(`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`, in the same namespace): the
-form in which the energy identity of a pair of pants at cap classes of its asymptotic orbits asks
-for the convergence of the input ends
-(`integral_floerEnergyDensity_eq_action_add_action_sub_action`, in the same namespace); for the
-output end the identity asks for this convergence read in the reflected chart
-`(s, t) ↦ φ_∞(-s, t)`, which follows from it. For a Floer solution on `S` these two readings are
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf` and
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`.
+for all large $`s` and all $`t`, as soon as the end lies in an open set on which $`u` solves the
+Floer equation
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical_of_isOpen)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical_of_isOpen`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). When all three ends are cylindrical
+and lie in such charts, one rate $`\kappa` and one constant $`C` serve for all of them
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical)}`exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical`,
+in the same namespace). These are the asymptotic conditions under which an end of a pair of pants in
+a manifold lies in the exponentially weighted spaces of the linearized operator, read in the chart,
+and can be pre-glued to a Floer cylinder. When the Hamiltonian read in the chart is smooth, the
+limiting orbit is a smooth $`1`-periodic loop in the target of the chart, as a limit of points of
+the image of the compact set $`B`, and the end eventually lies in the source of the chart and
+converges to it in $`C^1`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`,
+in the same namespace): the form in which the energy identity of a pair of pants at cap classes of
+its asymptotic orbits asks for the convergence of the input ends
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action`,
+in the same namespace); for the output end the identity asks for this convergence read in the
+reflected chart $`(s, t) \mapsto \varphi_{\infty}(-s, t)`, which follows from it. For a Floer
+solution on $`S` these two readings are
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf)}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf`.
 
-**Proof.** In the positive end chart `φ'_q(s, t) = φ_q(±s, ±t)` the end is a finite-energy Floer
-half-cylinder for the end Hamiltonian `H'_q(t, x) = ±H_q(±t, x)`
-(`TauCeti.Floer.positiveEndHamiltonian`) with the cylindrical structure `J_q(±t)`
-(`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart`), read in the chart
-by `J'_q(±t)` and the end Hamiltonian of `F_q`. A `1`-periodic orbit `x` of the latter gives the
-orbit `t ↦ x(±t)` of `F_q`, so it is isolated
-(`SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt_positiveEndHamiltonian`) and its
-return map fixes no nonzero vector
-(`SymplecticForm.eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self`). The `C¹`
-decay of Floer half-cylinders in a symplectic chart,
-`SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`,
+*Proof.* In the positive end chart $`\varphi'_q(s, t) = \varphi_q(\pm s, \pm t)` the end is a
+finite-energy Floer half-cylinder for the end Hamiltonian $`H'_q(t, x) = \pm H_q(\pm t, x)`
+({name}`TauCeti.Floer.positiveEndHamiltonian`) with the cylindrical structure $`J_q(\pm t)`
+({name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart)}`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_positiveEndChart`),
+read in the chart by $`J'_q(\pm t)` and the end Hamiltonian of $`F_q`. A $`1`-periodic orbit $`x` of
+the latter gives the orbit $`t \mapsto x(\pm t)` of $`F_q`, so it is isolated
+({name (full := TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt_positiveEndHamiltonian)}`SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt_positiveEndHamiltonian`)
+and its return map fixes no nonzero vector
+({name (full := TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self)}`SymplecticForm.eq_zero_of_dysonSeriesLeft_positiveEndHamiltonian_apply_eq_self`).
+The $`C^1` decay of Floer half-cylinders in a symplectic chart,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp)}`SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`,
 then applies, and the reflection between the two end charts
-(`SymplecticForm.norm_fderiv_comp_endChart_sub_smulRight`) turns its estimate into the one above.
+({name (full := TauCeti.SymplecticForm.norm_fderiv_comp_endChart_sub_smulRight)}`SymplecticForm.norm_fderiv_comp_endChart_sub_smulRight`)
+turns its estimate into the one above.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the asymptotics of the pair-of-pants product.
 -/
 
@@ -98,9 +107,10 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω₀ : SymplecticForm V} {H' : Puncture → ℝ → V → ℝ}
 
-/-- If every `1`-periodic orbit of `F_q` in `S` starts at a nondegenerate fixed point of the
-time-one map, then so does every `1`-periodic orbit `x` of the positive end Hamiltonian
-`±F_q(±t)` in `S`: `t ↦ x(±t)` is an orbit of `F_q` in `S` starting at `x(0)`. -/
+/-- If every $`1`-periodic orbit of $`F_q` in {lean}`S` starts at a nondegenerate fixed point of the
+time-one map, then so does every $`1`-periodic orbit {lean}`x` of the positive end Hamiltonian
+$`\pm F_q(\pm t)` in {lean}`S`: $`t \mapsto x(\pm t)` is an orbit of $`F_q` in {lean}`S` starting at
+$`x(0)`. -/
 private theorem isNondegenerateFixedPt_of_positiveEndHamiltonian {q : Puncture} {S : Set V}
     {L : ℝ≥0} {hL : LipschitzWith L (ω₀.timeDependentHamiltonianSuspension (H' q))}
     (hnd : ∀ x : ℝ → V, Periodic x 1 →
@@ -113,26 +123,29 @@ private theorem isNondegenerateFixedPt_of_positiveEndHamiltonian {q : Puncture} 
   simpa only [mul_zero] using hnd (fun t ↦ x (q.endSign * t)) (periodic_comp_endSign_mul hxper)
     (SymplecticForm.hasDerivAt_comp_endSign_mul hx) fun t ↦ hxS _
 
-/-- **The end of a Floer pair of pants in a manifold converges exponentially in `C¹`.** Let `K` be
-equal to `H_q(t) dt` beyond `T₀` on the end `q`, for a `1`-periodic `C¹` Hamiltonian `H_q`, and let
-`u` be `C³` on an open set `U`, solving the Floer equation `(du - X_K)^{0,1} = 0` there with finite
-energy, where `U` contains the part `±s > a` of the end `q` for some `a ≥ T₀`. Suppose that beyond
-`a` the end lies in a compact set `B` and the structure is cylindrical,
-`J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))` with `J_q(t, y)` tamed by `ω` on `B`. Let `φ` be a smooth
-partial diffeomorphism from `M` to `V` with `B ⊆ φ.source`, pulling `ω₀` back to `ω` on `B`, which
-reads `H_q` as a `1`-periodic `C³` Hamiltonian `F_q` on `V` (`H_q(t) = F_q(t) ∘ φ` near `B`) and
-`J_q` as a `1`-periodic family `J'_q` on `V`, `C²` on an open set `W ⊇ ℝ × φ(B)`. If the suspended
-Hamiltonian vector field of `F_q` is globally Lipschitz and every `1`-periodic orbit of `F_q` in
-`φ(B)` starts at a nondegenerate fixed point of the time-one map, then, read in the chart, the end
-converges exponentially fast in `C¹` to the stationary cylinder of a `1`-periodic orbit `y` of
-`F_q`: for some `κ > 0` and `C`, eventually
+/-- *The end of a Floer pair of pants in a manifold converges exponentially in $`C^1`.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on the end {lean}`q`, for a $`1`-periodic
+$`C^1` Hamiltonian $`H_q`, and let {lean}`u` be $`C^3` on an open set {lean}`U`, solving the Floer
+equation $`(du - X_K)^{0,1} = 0` there with finite energy, where {lean}`U` contains the part
+$`\pm s > a` of the end {lean}`q` for some $`a \ge T_0`. Suppose that beyond {lean}`a` the end lies
+in a compact set {lean}`B` and the structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))` with $`J_q(t, y)` tamed by {lean}`ω` on
+{lean}`B`. Let {lean}`φ` be a smooth partial diffeomorphism from {lean}`M` to {lean}`V` with
+{lean}`B ⊆ φ.source`, pulling {lean}`ω₀` back to {lean}`ω` on {lean}`B`, which reads $`H_q` as a
+$`1`-periodic $`C^3` Hamiltonian $`F_q` on {lean}`V` ($`H_q(t) = F_q(t) \circ \varphi` near
+{lean}`B`) and $`J_q` as a $`1`-periodic family $`J'_q` on {lean}`V`, $`C^2` on an open set
+$`W \supseteq \mathbb{R} \times \varphi(B)`. If the suspended Hamiltonian vector field of $`F_q` is
+globally Lipschitz and every $`1`-periodic orbit of $`F_q` in $`\varphi(B)` starts at a
+nondegenerate fixed point of the time-one map, then, read in the chart, the end converges
+exponentially fast in $`C^1` to the stationary cylinder of a $`1`-periodic orbit $`y` of $`F_q`: for
+some $`\kappa > 0` and $`C`, eventually
 
-`‖φ(u(φ_q(±s, t))) - y(t)‖ + ‖d(φ ∘ u ∘ φ_q)(±s, t) - dt ⊗ X_{F_q(t)}(y(t))‖ ≤ C exp (-κ s)`
+$`\|\varphi(u(\varphi_q(\pm s, t))) - y(t)\| + \|d(\varphi \circ u \circ \varphi_q)(\pm s, t) - dt \otimes X_{F_q(t)}(y(t))\| \le C \exp (-\kappa s)`
 
-for every `t`.
+for every $`t`.
 
-Only the part of `U` along the end matters, so this applies to the ends of other punctured spheres
-built from `S`, such as plumbed four-punctured spheres. -/
+Only the part of {lean}`U` along the end matters, so this applies to the ends of other punctured
+spheres built from $`S`, such as plumbed four-punctured spheres. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical_of_isOpen
     (hω : ω.IsNondegenerate) (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -224,21 +237,25 @@ theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cy
     (fun t ↦ x (q.endSign * t)) s t, endChart_eq_positiveEndChart]
   simpa only [comp_apply, comp_assoc, endSign_mul_endSign_mul] using h
 
-/-- **One exponential `C¹` rate for the three ends of a Floer pair of pants in a manifold.** Let
-`K` be equal to `H_q(t) dt` beyond `T₀` on each end `q`, for `1`-periodic `C¹` Hamiltonians `H_q`,
-and let `u` be `C³` on `S`, solving the Floer equation `(du - X_K)^{0,1} = 0` on `S` with finite
-energy. Suppose that on each end `q`, beyond some `a ≥ T₀`, the end lies in a compact set `B_q`
-and the structure is cylindrical, `J(φ_q(±s, t)) = J_q(t, u(φ_q(±s, t)))` with `J_q(t, y)` tamed by
-`ω` on `B_q`, and that `B_q` lies in the source of a symplectic chart `ψ_q` reading `H_q` as a
-`1`-periodic `C³` Hamiltonian `F_q` and `J_q` as a `1`-periodic family `J'_q`, `C²` on an open set
-`W_q ⊇ ℝ × ψ_q(B_q)`. If the suspended Hamiltonian vector field of each `F_q` is globally Lipschitz
-and every `1`-periodic orbit of `F_q` in `ψ_q(B_q)` starts at a nondegenerate fixed point of the
-time-one map, then there are `1`-periodic orbits `y_q` of the `F_q`, a rate `κ > 0` and a
-constant `C` such that for all large `s`, every end `q` and every `t`,
+/-- *One exponential $`C^1` rate for the three ends of a Floer pair of pants in a manifold.* Let
+{lean}`K` be equal to $`H_q(t) dt` beyond {lean}`T₀` on each end $`q`, for $`1`-periodic $`C^1`
+Hamiltonians $`H_q`, and let {lean}`u` be $`C^3` on $`S`, solving the Floer equation
+$`(du - X_K)^{0,1} = 0` on $`S` with finite energy. Suppose that on each end $`q`, beyond some
+$`a \ge T_0`, the end lies in a compact set $`B_q` and the structure is cylindrical,
+$`J(\varphi_q(\pm s, t)) = J_q(t, u(\varphi_q(\pm s, t)))` with $`J_q(t, y)` tamed by {lean}`ω` on
+$`B_q`, and that $`B_q` lies in the source of a symplectic chart $`\psi_q` reading $`H_q` as a
+$`1`-periodic $`C^3` Hamiltonian $`F_q` and $`J_q` as a $`1`-periodic family $`J'_q`, $`C^2` on an
+open set $`W_q \supseteq \mathbb{R} \times \psi_q(B_q)`. If the suspended Hamiltonian vector field
+of each $`F_q` is globally Lipschitz and every $`1`-periodic orbit of $`F_q` in $`\psi_q(B_q)`
+starts at a nondegenerate fixed point of the time-one map, then there are $`1`-periodic orbits
+$`y_q` of the $`F_q`, a rate $`\kappa > 0` and a constant $`C` such that for all large $`s`, every
+end $`q` and every $`t`,
 
-`‖ψ_q(u(φ_q(±s, t))) - y_q(t)‖ + ‖d(ψ_q ∘ u ∘ φ_q)(±s, t) - dt ⊗ X_{F_q(t)}(y_q(t))‖`
+$`\|\psi_q(u(\varphi_q(\pm s, t))) - y_q(t)\| + \|d(\psi_q \circ u \circ \varphi_q)(\pm s, t) - dt \otimes X_{F_q(t)}(y_q(t))\|`
 
-is at most `C exp (-κ s)`, where `ψ_q` is the symplectic chart and `φ_q` the end chart. -/
+is at most $`C \exp(-\kappa s)`, where $`\psi_q` is the symplectic chart and $`\varphi_q` the end
+chart.
+-/
 theorem exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical
     (hω : ω.IsNondegenerate)
     (hKH : ∀ q w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -296,20 +313,23 @@ theorem exists_pos_forall_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChar
       (hHH' q) (hH' q) (hH'per q) (hJJ' q) (hW q) (hJ' q) (hJ'per q) (hBW q) (hL q) (hnd q)
   exact ⟨y, fun q ↦ ⟨hyper q, hy q⟩, exists_pos_eventually_forall_le_mul_exp hdecay⟩
 
-/-- **The end of a Floer pair of pants at a nondegenerate orbit has a smooth `C¹` limit in a
-chart.** Under the hypotheses of
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical_of_isOpen`, with
-the end Hamiltonian read in the chart `φ` as a smooth Hamiltonian `H'_q`, there is a smooth
-`1`-periodic loop `ξ` in the target of `φ` such that the end of `u` eventually lies in the source
-of `φ` and converges to the stationary cylinder of `ξ` in `C¹`: for every `ε > 0`, eventually
+/-- *The end of a Floer pair of pants at a nondegenerate orbit has a smooth $`C^1` limit in a
+chart.* Under the hypotheses of
+{name}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_endChart_of_cylindrical_of_isOpen`,
+with the end Hamiltonian read in the chart {lean}`φ` as a smooth Hamiltonian $`H'_q`, there is a
+smooth $`1`-periodic loop $`\xi` in the target of {lean}`φ` such that the end of {lean}`u`
+eventually lies in the source of {lean}`φ` and converges to the stationary cylinder of $`\xi` in
+$`C^1`: for every $`\varepsilon > 0`, eventually
 
-`‖φ(u(φ_q(±s, t))) - ξ(t)‖ + ‖d(φ ∘ u ∘ φ_q)(±s, t) - dt ⊗ ξ'(t)‖ ≤ ε`
+$`\|\varphi(u(\varphi_q(\pm s, t))) - \xi(t)\| + \|d(\varphi \circ u \circ \varphi_q)(\pm s, t) - dt \otimes \xi'(t)\| \le \varepsilon`
 
-for every `t`. For the input ends these are the end hypotheses of the energy identity of a pair
-of pants at cap classes, `integral_floerEnergyDensity_eq_action_add_action_sub_action`; for the
-output end that identity reads the convergence in the reflected chart `(s, t) ↦ φ_∞(-s, t)`,
-which follows from this one. The loop `ξ` is an orbit of `H'_q`, smooth since `H'_q` is, and lies in
-the image of `B`, hence in the target of `φ`. -/
+for every $`t`. For the input ends these are the end hypotheses of the energy identity of a pair of
+pants at cap classes,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action`;
+for the output end that identity reads the convergence in the reflected chart
+$`(s, t) \mapsto \varphi_{\infty}(-s, t)`, which follows from this one. The loop $`\xi` is an orbit
+of $`H'_q`, smooth since $`H'_q` is, and lies in the image of {lean}`B`, hence in the target of
+{lean}`φ`. -/
 theorem exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart
     (hω : ω.IsNondegenerate) (q : Puncture)
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -365,17 +385,19 @@ theorem exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart
       (D := fun z ↦ fderiv ℝ ((φ ∘ u) ∘ endChart q) (q.endSign * z.1, z.2)) hκ hdecay
   exact ⟨y, hyC, hyper, hy, hyB, hyφ, hsrc, hconv⟩
 
-/-- **An input end of a Floer solution on `S` at a nondegenerate orbit has a smooth `C¹` limit in
-a chart.** The reading of
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart` on an input end `r ≠ ∞`, for
-a Floer solution on the whole of `S`, whose end coordinates `(±s, t)` are `(s, t)`: there is a
-smooth `1`-periodic orbit `ξ` of `F` in the target of `φ` such that the end eventually lies in the
-source of `φ` and, for every `ε > 0`, eventually
+/-- *An input end of a Floer solution on $`S` at a nondegenerate orbit has a smooth $`C^1` limit in
+a chart.* The reading of {name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart`
+on an input end $`r \ne \infty`, for a Floer solution on the whole of $`S`, whose end coordinates
+$`(\pm s, t)` are $`(s, t)`: there is a smooth $`1`-periodic orbit $`\xi` of {lean}`F` in the target
+of {lean}`φ` such that the end eventually lies in the source of {lean}`φ` and, for every
+$`\varepsilon > 0`, eventually
 
-`‖φ(u(φ_r(s, t))) - ξ(t)‖ + ‖d(φ ∘ u ∘ φ_r)(s, t) - dt ⊗ ξ'(t)‖ ≤ ε`
+$`\|\varphi(u(\varphi_r(s, t))) - \xi(t)\| + \|d(\varphi \circ u \circ \varphi_r)(s, t) - dt \otimes \xi'(t)\| \le \varepsilon`
 
-for every `t`. These are the input end hypotheses of the energy identity of a pair of pants at cap
-classes, `integral_floerEnergyDensity_eq_action_add_action_sub_action`. -/
+for every $`t`. These are the input end hypotheses of the energy identity of a pair of pants at cap
+classes,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action`.
+-/
 theorem exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_ne_inf
     (hω : ω.IsNondegenerate) {r : Puncture} (hr : r ≠ inf) {Hr : ℝ → M → ℝ}
     (hKH : ∀ w x, T₀ ≤ r.endSign * (r.endCoord w).re →
@@ -427,19 +449,21 @@ theorem exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_of_n
   simp only [h1, one_mul] at hsrc hconv
   exact ⟨ξ, hξ, hper, hy, hyB, ht, hsrc, hconv⟩
 
-/-- **The output end of a Floer solution on `S` at a nondegenerate orbit has a smooth `C¹` limit
-in a chart.** The reading of
-`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart` on the output end, for a
-Floer solution on the whole of `S`, in the reflected end coordinates `(s, t) ↦ φ_∞(-s, t)`: there
-is a smooth `1`-periodic orbit `ξ` of `F` in the target of `φ` such that the end eventually lies in
-the source of `φ` and, for every `ε > 0`, eventually
+/-- *The output end of a Floer solution on $`S` at a nondegenerate orbit has a smooth $`C^1` limit
+in a chart.* The reading of
+{name}`exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart` on the output end, for a
+Floer solution on the whole of $`S`, in the reflected end coordinates
+$`(s, t) \mapsto \varphi_{\infty}(-s, t)`: there is a smooth $`1`-periodic orbit $`\xi` of {lean}`F`
+in the target of {lean}`φ` such that the end eventually lies in the source of {lean}`φ` and, for
+every $`\varepsilon > 0`, eventually
 
-`‖φ(u(φ_∞(-s, t))) - ξ(t)‖ + ‖d(φ ∘ u ∘ φ_∞ ∘ (-·, ·))(s, t) - dt ⊗ ξ'(t)‖ ≤ ε`
+$`\|\varphi(u(\varphi_{\infty}(-s, t))) - \xi(t)\| + \|d(\varphi \circ u \circ \varphi_{\infty} \circ (-\cdot, \cdot))(s, t) - dt \otimes \xi'(t)\| \le \varepsilon`
 
-for every `t`. Reversing the height does not change the distance of the derivative to that of a
-stationary cylinder (`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`). These are the output
-end hypotheses of the energy identity of a pair of pants at cap classes,
-`integral_floerEnergyDensity_eq_action_add_action_sub_action`. -/
+for every $`t`. Reversing the height does not change the distance of the derivative to that of a
+stationary cylinder ({name}`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`). These are the
+output end hypotheses of the energy identity of a pair of pants at cap classes,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_add_action_sub_action`.
+-/
 theorem exists_contDiff_eventually_norm_sub_add_norm_fderiv_sub_le_endChart_inf
     (hω : ω.IsNondegenerate) {Hr : ℝ → M → ℝ}
     (hKH : ∀ w x, T₀ ≤ inf.endSign * (inf.endCoord w).re →

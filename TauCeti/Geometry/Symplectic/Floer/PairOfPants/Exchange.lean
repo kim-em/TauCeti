@@ -15,99 +15,111 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Curvature
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import Mathlib.MeasureTheory.Group.LIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The input-exchange family of pair-of-pants perturbation data
 
-Graded commutativity of the pair-of-pants product compares the product of `a` and `b` with the
-product of `b` and `a`. Geometrically the comparison is the holomorphic involution
-`σ(w) = 1 - w` of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`, which exchanges the two input
-punctures and fixes the output puncture `∞`. If `u` solves the Floer equation for the
-pair-of-pants datum `K'` whose input Hamiltonians are exchanged, then `u ∘ σ` solves it for the
-pulled-back datum `σ^*K'` and the pulled-back almost complex structures. On the input ends this
-pullback is the original pair-of-pants datum `K = TauCeti.Floer.pairOfPantsPerturbation H`,
-because `σ` exchanges the end lifts of `0` and `1` exactly. On the output end it is not: the end
-lift `φ_∞(z) = 2 exp (-2πz)` is centred at `0`, and `σ` carries it to the end lift centred at `1`,
-rotated by half a period. Graded commutativity therefore needs a one-parameter family of
-perturbation data joining `K` to `σ^*K'` whose output end moves from the centre `0` to the
-centre `1`.
+Graded commutativity of the pair-of-pants product compares the product of $`a` and $`b` with the
+product of $`b` and $`a`. Geometrically the comparison is the holomorphic involution
+$`\sigma(w) = 1 - w` of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}`, which
+exchanges the two input punctures and fixes the output puncture $`\infty`. If $`u` solves the Floer
+equation for the pair-of-pants datum $`K'` whose input Hamiltonians are exchanged, then
+$`u \circ \sigma` solves it for the pulled-back datum $`\sigma^*K'` and the pulled-back almost
+complex structures. On the input ends this pullback is the original pair-of-pants datum
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H`, because $`\sigma` exchanges the end
+lifts of $`0` and $`1` exactly. On the output end it is not: the end lift
+$`\varphi_{\infty}(z) = 2 \exp(-2\pi z)` is centred at $`0`, and $`\sigma` carries it to the end
+lift centred at $`1`, rotated by half a period. Graded commutativity therefore needs a one-parameter
+family of perturbation data joining $`K` to $`\sigma^*K'` whose output end moves from the centre
+$`0` to the centre $`1`.
 
-This file constructs that family. For `c ∈ ℝ` the datum
-`TauCeti.Floer.exchangePerturbation H c` is the input part of the pair-of-pants datum (its
-Hamiltonians on the ends at `0` and `1`) plus the negative plane datum of the output
-Hamiltonian `H_∞` (`TauCeti.Floer.negativePlanePerturbation`) translated by `c`. Thus its output
-end has the end lift `z ↦ c + φ_∞(z)`, whose asymptotic marker points in the same direction for
-every `c`. The output Hamiltonian of the exchanged datum is rotated by half a period,
-`H'_∞(t) = H_∞(t + 1/2)` (`TauCeti.Floer.exchangeEndData`), which matches the half-period
-rotation of the end at `∞` under `σ`. The main results are:
+This file constructs that family. For $`c \in \mathbb{R}` the datum
+{forward_lean}`TauCeti.Floer.exchangePerturbation H c` is the input part of the pair-of-pants datum
+(its Hamiltonians on the ends at $`0` and $`1`) plus the negative plane datum of the output
+Hamiltonian $`H_{\infty}` ({name}`TauCeti.Floer.negativePlanePerturbation`) translated by $`c`. Thus
+its output end has the end lift $`z \mapsto c + \varphi_{\infty}(z)`, whose asymptotic marker points
+in the same direction for every $`c`. The output Hamiltonian of the exchanged datum is rotated by
+half a period, $`H'_{\infty}(t) = H_{\infty}(t + 1/2)` ({forward}`TauCeti.Floer.exchangeEndData`),
+which matches the half-period rotation of the end at $`\infty` under $`\sigma`. The main results
+are:
 
-* `TauCeti.Floer.exchangePerturbation_zero`: at `c = 0` the family is the pair-of-pants datum.
-* `TauCeti.Floer.exchangePerturbation_one`: at `c = 1` it is the pullback along `σ` of the
-  pair-of-pants datum with exchanged inputs, `σ^*K'(w) = -K'(1 - w)`, since `dσ = -1`;
-  applied to this identity, `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_one_sub`
-  transfers solutions of the Floer equation for the exchanged datum to this end.
-* `TauCeti.Floer.exchangePerturbation_cylindricalEndLift` and
-  `TauCeti.Floer.exchangePerturbation_add_cylindricalEndLift_inf`: for `0 ≤ c ≤ 1` every member
-  is `H_q(t) dt` far out on the input end `q`, in the end lift `φ_q`, and `H_∞(t) dt` far out on
-  the output end, in the end lift `c + φ_∞`.
-* `TauCeti.Floer.exchangePerturbation_of_norm_le`, `TauCeti.Floer.exchangePerturbation_eq_zero`
-  and `TauCeti.Floer.exchangePerturbation_add`: for `0 ≤ c ≤ 1` every member is the pair-of-pants
-  datum on the disc `|w| ≤ 3`, vanishes on the annulus `2 ≤ |w - c| ≤ 10`, and off the disc
-  `|w - c| < 3/2` is the pair-of-pants datum translated by `c`. So far out it is the
-  pair-of-pants datum on the input ends and its translate by `c` on the output end
-  (`TauCeti.Floer.exchangePerturbation_eq_of_pos_fst_positiveEndCoord`,
-  `TauCeti.Floer.exchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`). In the end
-  coordinates, beyond the height `2` every member is `H_q(t) dt` on the input end `q`, and its
-  translate by `c` is `H_∞(t) dt` on the output end
-  (`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`,
-  `TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm`).
-* `TauCeti.Floer.contMDiffAt_exchangePerturbation`: the family is jointly smooth in the parameter
-  `c`, the domain point of `S` and the target point; so is each member in the domain point of `S`,
-  in real coordinates, and the target point
-  (`TauCeti.Floer.contMDiffAt_exchangePerturbation_apply`), and so are its components
-  (`TauCeti.Floer.contMDiffOn_uncurry_exchangePerturbation`), also jointly in the parameter
-  (`TauCeti.Floer.contMDiffAt_uncurry_exchangePerturbation_apply`).
-* `TauCeti.Floer.contDiffAt_exchangePerturbation_apply`: for `C^n` Hamiltonians on a normed
-  space, the components of the family are `C^n` jointly in the parameter `c`, the domain point of
-  `S`, in real coordinates, and the target point; in particular every member is `C^n` jointly in
-  the domain point and the target point (`TauCeti.Floer.contDiffAt_uncurry_exchangePerturbation`,
-  and on `S × V`, `TauCeti.Floer.contDiffOn_uncurry_exchangePerturbation`), and so is the
-  translated plane datum on all of `ℂ`
-  (`TauCeti.Floer.contDiff_uncurry_negativePlanePerturbation_sub`).
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`: for
+* {forward}`TauCeti.Floer.exchangePerturbation_zero`: at $`c = 0` the family is the pair-of-pants
+  datum.
+* {forward}`TauCeti.Floer.exchangePerturbation_one`: at $`c = 1` it is the pullback along $`\sigma`
+  of the pair-of-pants datum with exchanged inputs, $`\sigma^*K'(w) = -K'(1 - w)`, since
+  $`d\sigma = -1`; applied to this identity,
+  {name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_one_sub` transfers solutions
+  of the Floer equation for the exchanged datum to this end.
+* {forward}`TauCeti.Floer.exchangePerturbation_cylindricalEndLift` and
+  {forward}`TauCeti.Floer.exchangePerturbation_add_cylindricalEndLift_inf`: for $`0 \le c \le 1`
+  every member is $`H_q(t) dt` far out on the input end $`q`, in the end lift $`\varphi_q`, and
+  $`H_{\infty}(t) dt` far out on the output end, in the end lift $`c + \varphi_{\infty}`.
+* {forward}`TauCeti.Floer.exchangePerturbation_of_norm_le`,
+  {forward}`TauCeti.Floer.exchangePerturbation_eq_zero` and
+  {forward}`TauCeti.Floer.exchangePerturbation_add`: for $`0 \le c \le 1` every member is the
+  pair-of-pants datum on the disc $`|w| \le 3`, vanishes on the annulus $`2 \le |w - c| \le 10`, and
+  off the disc $`|w - c| < 3/2` is the pair-of-pants datum translated by $`c`. So far out it is the
+  pair-of-pants datum on the input ends and its translate by $`c` on the output end
+  ({forward}`TauCeti.Floer.exchangePerturbation_eq_of_pos_fst_positiveEndCoord`,
+  {forward}`TauCeti.Floer.exchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`). In the end
+  coordinates, beyond the height $`2` every member is $`H_q(t) dt` on the input end $`q`, and its
+  translate by $`c` is $`H_{\infty}(t) dt` on the output end
+  ({forward}`TauCeti.Floer.exchangePerturbation_eq_smul_endAngularForm`,
+  {forward}`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm`).
+* {forward}`TauCeti.Floer.contMDiffAt_exchangePerturbation`: the family is jointly smooth in the
+  parameter $`c`, the domain point of $`S` and the target point; so is each member in the domain
+  point of $`S`, in real coordinates, and the target point
+  ({forward}`TauCeti.Floer.contMDiffAt_exchangePerturbation_apply`), and so are its components
+  ({forward}`TauCeti.Floer.contMDiffOn_uncurry_exchangePerturbation`), also jointly in the parameter
+  ({forward}`TauCeti.Floer.contMDiffAt_uncurry_exchangePerturbation_apply`).
+* {forward}`TauCeti.Floer.contDiffAt_exchangePerturbation_apply`: for $`C^n` Hamiltonians on a
+  normed space, the components of the family are $`C^n` jointly in the parameter $`c`, the domain
+  point of $`S`, in real coordinates, and the target point; in particular every member is $`C^n`
+  jointly in the domain point and the target point
+  ({forward}`TauCeti.Floer.contDiffAt_uncurry_exchangePerturbation`, and on $`S \times V`,
+  {forward}`TauCeti.Floer.contDiffOn_uncurry_exchangePerturbation`), and so is the translated plane
+  datum on all of $`\mathbb{C}`
+  ({forward}`TauCeti.Floer.contDiff_uncurry_negativePlanePerturbation_sub`).
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`: for
   Hamiltonians on a manifold with a smooth two-form, such as a closed symplectic manifold, the
-  integrated curvature `∫ |R_K|` of every member with `0 ≤ c ≤ 1` is at most `B₀ + B₁ + B_∞`
-  along any map, where `|H_q| ≤ B_q`; the bound does not depend on `c`. The symplectic vector
-  space case (`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`)
-  is the case of the constant form `TauCeti.SymplecticForm.constSmooth`. Hence the integral of
-  the curvature over any set has absolute value at most `B₀ + B₁ + B_∞`
-  (`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_exchangePerturbation_le`).
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_exchangePerturbation_eq_zero`: for `0 ≤ c ≤ 1` and
-  `R ≥ 2`, the curvature of every member vanishes on `S` outside the truncation with recentred
-  output end `TauCeti.ThricePuncturedSphere.exchangeTruncation c R`; the symplectic vector space
-  case is `TauCeti.SymplecticForm.hamiltonianCurvature_exchangePerturbation_eq_zero`.
-* `TauCeti.Floer.exchangePerturbation_update_zero_eq_zero`: with the input Hamiltonian `H_0`
-  replaced by `0`, every member with `0 ≤ c ≤ 1` vanishes near `0`. For `L > 2` and
-  `R ≥ L - 1`, outside `exchangeTruncation c R` this datum agrees with the capped family
-  `cappedExchangePerturbation H L c` of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping`,
-  which caps the input at `0`
-  (`TauCeti.Floer.cappedExchangePerturbation_of_notMem_exchangeTruncation`), and it is used to
-  transfer its energy identity in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping`.
+  integrated curvature $`\int |R_K|` of every member with $`0 \le c \le 1` is at most
+  $`B_0 + B_1 + B_{\infty}` along any map, where $`|H_q| \le B_q`; the bound does not depend on
+  $`c`. The symplectic vector space case
+  ({forward}`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`)
+  is the case of the constant form {name}`TauCeti.SymplecticForm.constSmooth`. Hence the integral of
+  the curvature over any set has absolute value at most $`B_0 + B_1 + B_{\infty}`
+  ({forward}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_exchangePerturbation_le`).
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_exchangePerturbation_eq_zero`: for
+  $`0 \le c \le 1` and $`R \ge 2`, the curvature of every member vanishes on $`S` outside the
+  truncation with recentred output end
+  {forward_lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`; the symplectic vector space
+  case is {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_exchangePerturbation_eq_zero`.
+* {forward}`TauCeti.Floer.exchangePerturbation_update_zero_eq_zero`: with the input Hamiltonian
+  $`H_0` replaced by $`0`, every member with $`0 \le c \le 1` vanishes near $`0`. For $`L > 2` and
+  $`R \ge L - 1`, outside $`\operatorname{exchangeTruncation}(c, R)` this datum agrees with the
+  capped family $`\operatorname{cappedExchangePerturbation}(H, L, c)` of
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping`, which caps the input
+  at $`0`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping")}`TauCeti.Floer.cappedExchangePerturbation_of_notMem_exchangeTruncation`),
+  and it is used to transfer its energy identity in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.LeftCapping`.
 
-The input part is supported in two small discs about `0` and `1`, and the translated plane datum
-vanishes on the disc of radius `2 exp (2π)` about `c`, so for `0 ≤ c ≤ 1` the two parts have
-disjoint supports and the curvature splits into the curvatures of the two parts. The smoothness of
-the translated plane datum (`TauCeti.Floer.contMDiffAt_negativePlanePerturbation_sub`) and this
-splitting for any datum vanishing away from `c`
-(`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le`)
+The input part is supported in two small discs about $`0` and $`1`, and the translated plane datum
+vanishes on the disc of radius $`2 \exp (2\pi)` about $`c`, so for $`0 \le c \le 1` the two parts
+have disjoint supports and the curvature splits into the curvatures of the two parts. The smoothness
+of the translated plane datum ({forward}`TauCeti.Floer.contMDiffAt_negativePlanePerturbation_sub`)
+and this splitting for any datum vanishing away from $`c`
+({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le`)
 are stated separately, for reuse by other data with a translated output end.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Section 9, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Section 9, on
   perturbation data on punctured surfaces whose ends are related by automorphisms.
 -/
 
@@ -122,10 +134,11 @@ variable {M : Type*} {H : Puncture → ℝ → M → ℝ}
 
 /-! ### The exchanged end data -/
 
-/-- The time-dependent end data of the pair of pants with exchanged inputs: the datum of the end
-at `0` is `H₁`, that of the end at `1` is `H₀`, and the output datum is rotated by half a period,
-`t ↦ H_∞(t + 1/2)`, matching the half-period rotation of the end at `∞` under `w ↦ 1 - w`. The
-end data are the Hamiltonians `H_q(t)` of the ends or their almost complex structures `J_q(t)`. -/
+/-- The time-dependent end data of the pair of pants with exchanged inputs: the datum of the end at
+$`0` is $`H_1`, that of the end at $`1` is $`H_0`, and the output datum is rotated by half a period,
+$`t \mapsto H_{\infty}(t + 1/2)`, matching the half-period rotation of the end at $`\infty` under
+$`w \mapsto 1 - w`. The end data are the Hamiltonians $`H_q(t)` of the ends or their almost complex
+structures $`J_q(t)`. -/
 def exchangeEndData {Y : Type*} (H : Puncture → ℝ → Y) : Puncture → ℝ → Y
   | .zero => H one
   | .one => H zero
@@ -154,7 +167,7 @@ theorem periodic_exchangeEndData {Y : Type*} {G : Puncture → ℝ → Y}
   · simpa using hG zero
   · simpa using (hG inf).add_const (1 / 2)
 
-/-- The exchanged data of jointly `C^n` end data are jointly `C^n`. -/
+/-- The exchanged data of jointly $`C^n` end data are jointly $`C^n`. -/
 theorem contDiff_uncurry_exchangeEndData {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞}
     {G : Puncture → ℝ → E → F} (hG : ∀ q, ContDiff ℝ n (uncurry (G q))) (q : Puncture) :
@@ -167,13 +180,14 @@ theorem contDiff_uncurry_exchangeEndData {E F : Type*} [NormedAddCommGroup E]
 
 /-! ### The family -/
 
-/-- **The input-exchange family of perturbation data.** For `c ∈ ℝ` this is the input part of the
-pair-of-pants datum of `H`, given by its Hamiltonians on the ends at `0` and `1`, plus the
-negative plane datum of the output Hamiltonian `H_∞` translated by `c`. Its output end is
-therefore the end at `∞` recentred at `c`, with end lift `z ↦ c + 2 exp (-2πz)`. At `c = 0` it
-is the pair-of-pants datum (`TauCeti.Floer.exchangePerturbation_zero`), and at `c = 1` it is the
-pullback of the pair-of-pants datum with exchanged inputs along `w ↦ 1 - w`
-(`TauCeti.Floer.exchangePerturbation_one`). -/
+/-- *The input-exchange family of perturbation data.* For $`c \in \mathbb{R}` this is the input part
+of the pair-of-pants datum of {lean}`H`, given by its Hamiltonians on the ends at $`0` and $`1`,
+plus the negative plane datum of the output Hamiltonian $`H_{\infty}` translated by {lean}`c`. Its
+output end is therefore the end at $`\infty` recentred at {lean}`c`, with end lift
+$`z \mapsto c + 2 \exp(-2\pi z)`. At $`c = 0` it is the pair-of-pants datum
+({forward}`TauCeti.Floer.exchangePerturbation_zero`), and at $`c = 1` it is the pullback of the
+pair-of-pants datum with exchanged inputs along $`w \mapsto 1 - w`
+({forward}`TauCeti.Floer.exchangePerturbation_one`). -/
 def exchangePerturbation (H : Puncture → ℝ → M → ℝ) (c : ℝ) (w : ℂ) (x : M) : ℂ →L[ℝ] ℝ :=
   pairOfPantsPerturbation (update H inf 0) w x + negativePlanePerturbation (H inf) (w - c) x
 
@@ -182,7 +196,7 @@ theorem exchangePerturbation_def (H : Puncture → ℝ → M → ℝ) (c : ℝ) 
       pairOfPantsPerturbation (update H inf 0) w x + negativePlanePerturbation (H inf) (w - c) x :=
   (rfl)
 
-/-- **The start of the family is the pair-of-pants datum.** -/
+/-- *The start of the family is the pair-of-pants datum.* -/
 @[simp]
 theorem exchangePerturbation_zero (H : Puncture → ℝ → M → ℝ) :
     exchangePerturbation H 0 = pairOfPantsPerturbation H := by
@@ -190,18 +204,18 @@ theorem exchangePerturbation_zero (H : Puncture → ℝ → M → ℝ) :
   simp [exchangePerturbation_def,
     ← pairOfPantsPerturbation_eq_update_inf_add_negativePlanePerturbation]
 
-/-- The input part of the pair-of-pants datum is exchanged by `w ↦ 1 - w`: since `dσ = -1`, the
-pullback of the input part with exchanged Hamiltonians is the input part. -/
+/-- The input part of the pair-of-pants datum is exchanged by $`w \mapsto 1 - w`: since
+$`d\sigma = -1`, the pullback of the input part with exchanged Hamiltonians is the input part. -/
 private theorem pairOfPantsPerturbation_update_exchangeEndData_one_sub (w : ℂ) (x : M) :
     pairOfPantsPerturbation (update (exchangeEndData H) inf 0) (1 - w) x =
       -pairOfPantsPerturbation (update H inf 0) w x := by
   simp [pairOfPantsPerturbation_def, Puncture.sum_univ, endCoord_zero_one_sub,
     endCoord_one_one_sub, endAngularForm_zero_one_sub, endAngularForm_one_one_sub, add_comm]
 
-/-- **The end of the family is the exchanged pair-of-pants datum.** At `c = 1` the family is the
-pullback of the pair-of-pants datum `K'` with exchanged Hamiltonians
-(`TauCeti.Floer.exchangeEndData`) along the exchange `σ(w) = 1 - w` of the two inputs. Since
-`dσ = -1`, this pullback is `w ↦ -K'(1 - w)`. -/
+/-- *The end of the family is the exchanged pair-of-pants datum.* At $`c = 1` the family is the
+pullback of the pair-of-pants datum $`K'` with exchanged Hamiltonians
+({name}`TauCeti.Floer.exchangeEndData`) along the exchange $`\sigma(w) = 1 - w` of the two inputs.
+Since $`d\sigma = -1`, this pullback is $`w \mapsto -K'(1 - w)`. -/
 theorem exchangePerturbation_one (hH : Periodic (H inf) 1) (w : ℂ) (x : M) :
     exchangePerturbation H 1 w x =
       -pairOfPantsPerturbation (exchangeEndData H) (1 - w) x := by
@@ -214,14 +228,14 @@ theorem exchangePerturbation_one (hH : Periodic (H inf) 1) (w : ℂ) (x : M) :
 
 /-! ### The ends of the family -/
 
-/-- The translated plane datum vanishes within distance `2` of `c`. -/
+/-- The translated plane datum vanishes within distance $`2` of {lean}`c`. -/
 theorem negativePlanePerturbation_sub_eq_zero {H : ℝ → M → ℝ} {c : ℝ} {w : ℂ}
     (hw : ‖w - c‖ ≤ 2) (x : M) : negativePlanePerturbation H (w - c) x = 0 :=
   negativePlanePerturbation_eq_zero_of_norm_le
     (hw.trans (by nlinarith [Real.one_le_exp (by positivity : 0 ≤ 2 * π)])) x
 
-/-- The input part of the pair-of-pants datum vanishes at distance at least `1/2` from both `0` and
-`1`. -/
+/-- The input part of the pair-of-pants datum vanishes at distance at least $`1/2` from both $`0`
+and $`1`. -/
 private theorem pairOfPantsPerturbation_update_inf_eq_zero {w : ℂ} (h₀ : 1 / 2 ≤ ‖w‖)
     (h₁ : 1 / 2 ≤ ‖w - 1‖) (x : M) : pairOfPantsPerturbation (update H inf 0) w x = 0 := by
   -- On each input end the longitudinal coordinate is nonpositive at such points.
@@ -236,8 +250,8 @@ private theorem pairOfPantsPerturbation_update_inf_eq_zero {w : ℂ} (h₀ : 1 /
   simp [pairOfPantsPerturbation_def, Puncture.sum_univ, hcut (q := zero) (by decide),
     hcut (q := one) (by decide)]
 
-/-- The input part of the pair-of-pants datum vanishes at distance at least `3/2` from a point
-`c ∈ [0, 1]`. -/
+/-- The input part of the pair-of-pants datum vanishes at distance at least $`3/2` from a point
+$`c \in [0, 1]`. -/
 theorem pairOfPantsPerturbation_update_inf_eq_zero_of_le_norm_sub {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {w : ℂ} (hw : 3 / 2 ≤ ‖w - c‖) (x : M) :
     pairOfPantsPerturbation (update H inf 0) w x = 0 := by
@@ -245,7 +259,7 @@ theorem pairOfPantsPerturbation_update_inf_eq_zero_of_le_norm_sub {c : ℝ} (hc�
     (abs_le.2 ⟨by linarith, by linarith⟩) (by linarith)
   exact pairOfPantsPerturbation_update_inf_eq_zero h₀ h₁ x
 
-/-- **The family near the inputs.** For `0 ≤ c ≤ 1`, on the disc `|w| ≤ 3` every member of the
+/-- *The family near the inputs.* For $`0 \le c \le 1`, on the disc $`|w| \le 3` every member of the
 family is the pair-of-pants datum. -/
 theorem exchangePerturbation_of_norm_le {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {w : ℂ}
     (hw : ‖w‖ ≤ 3) (x : M) : exchangePerturbation H c w x = pairOfPantsPerturbation H w x := by
@@ -260,8 +274,8 @@ theorem exchangePerturbation_of_norm_le {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c �
     negativePlanePerturbation_eq_zero_of_norm_le
       (hw.trans (by linarith [fourteen_le_two_mul_exp_two_pi]))]
 
-/-- **The family vanishes between its ends.** For `0 ≤ c ≤ 1`, on the annulus
-`2 ≤ |w - c| ≤ 10` the member `c` of the family vanishes. -/
+/-- *The family vanishes between its ends.* For $`0 \le c \le 1`, on the annulus
+$`2 \le |w - c| \le 10` the member {lean}`c` of the family vanishes. -/
 theorem exchangePerturbation_eq_zero {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {w : ℂ}
     (hw₁ : 2 ≤ ‖w - c‖) (hw₂ : ‖w - c‖ ≤ 10) (x : M) : exchangePerturbation H c w x = 0 := by
   rw [exchangePerturbation_def,
@@ -269,8 +283,8 @@ theorem exchangePerturbation_eq_zero {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 
     negativePlanePerturbation_eq_zero_of_norm_le
       (hw₂.trans (by linarith [fourteen_le_two_mul_exp_two_pi])), add_zero]
 
-/-- Within distance `1/2` of `0`, the input-exchange datum of the Hamiltonians with `H_0` replaced
-by `0` vanishes, for `0 ≤ c ≤ 1`. -/
+/-- Within distance $`1/2` of $`0`, the input-exchange datum of the Hamiltonians with $`H_0`
+replaced by $`0` vanishes, for $`0 \le c \le 1`. -/
 theorem exchangePerturbation_update_zero_eq_zero {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {w : ℂ}
     (hw : ‖w‖ ≤ 1 / 2) (x : M) : exchangePerturbation (update H zero 0) c w x = 0 := by
   have hw₁ : 1 / 2 ≤ ‖w - 1‖ := by
@@ -288,9 +302,9 @@ theorem exchangePerturbation_update_zero_eq_zero {c : ℝ} (hc₀ : 0 ≤ c) (hc
   rw [exchangePerturbation_def, negativePlanePerturbation_eq_zero_of_norm_le hwc, add_zero]
   simp [pairOfPantsPerturbation_def, Puncture.sum_univ, hcut]
 
-/-- **The family near the output is a translate.** For `0 ≤ c ≤ 1`, off the disc `|w| < 3/2`,
-the member `c` of the family at `w + c` is the pair-of-pants datum at `w`: only the translated
-output part remains. -/
+/-- *The family near the output is a translate.* For $`0 \le c \le 1`, off the disc $`|w| < 3/2`,
+the member {lean}`c` of the family at $`w + c` is the pair-of-pants datum at {lean}`w`: only the
+translated output part remains. -/
 theorem exchangePerturbation_add {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {w : ℂ} (hw : 3 / 2 ≤ ‖w‖)
     (x : M) : exchangePerturbation H c (w + c) x = pairOfPantsPerturbation H w x := by
   rw [exchangePerturbation_def, add_sub_cancel_right,
@@ -299,8 +313,8 @@ theorem exchangePerturbation_add {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {
     pairOfPantsPerturbation_update_inf_eq_zero_of_le_norm_sub le_rfl zero_le_one
       (by simpa using hw)]
 
-/-- **The family far out on an input end.** For `0 ≤ c ≤ 1`, on the part `s > 0` of an input end,
-every member of the family is the pair-of-pants datum. -/
+/-- *The family far out on an input end.* For $`0 \le c \le 1`, on the part $`s > 0` of an input
+end, every member of the family is the pair-of-pants datum. -/
 theorem exchangePerturbation_eq_of_pos_fst_positiveEndCoord {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {q : Puncture} (hq : q ≠ inf) {z : ℝ × ℝ} (hz : 0 < (positiveEndCoord q z).1) (x : M) :
     exchangePerturbation H c (Complex.equivRealProdCLM.symm z) x =
@@ -309,8 +323,9 @@ theorem exchangePerturbation_eq_of_pos_fst_positiveEndCoord {c : ℝ} (hc₀ : 0
   exact exchangePerturbation_of_norm_le hc₀ hc₁
     (by linarith [norm_lt_three_halves_of_re_endCoord_pos hq hz]) x
 
-/-- **The family far out on the output end.** For `0 ≤ c ≤ 1`, beyond the height `1` of the
-output end, the member `c` of the family at `z + (c, 0)` is the pair-of-pants datum at `z`. -/
+/-- *The family far out on the output end.* For $`0 \le c \le 1`, beyond the height $`1` of the
+output end, the member {lean}`c` of the family at $`z + (c, 0)` is the pair-of-pants datum at
+{lean}`z`. -/
 theorem exchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1) (x : M) :
     exchangePerturbation H c (Complex.equivRealProdCLM.symm (z + (c, 0))) x =
@@ -318,8 +333,9 @@ theorem exchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord {c : ℝ} (hc
   rw [TauCeti.Complex.equivRealProdCLM_symm_add_prodMk_zero, exchangePerturbation_add hc₀ hc₁
     (by linarith [eight_lt_norm_of_one_lt_fst_positiveEndCoord_inf hz])]
 
-/-- **The family is `H_q(t) dt` far out on an input end.** For `0 ≤ c ≤ 1`, beyond the height `2`
-of an input end `q`, every member of the family is `H_q(t) dt` in the end coordinate of `q`. -/
+/-- *The family is $`H_q(t) dt` far out on an input end.* For $`0 \le c \le 1`, beyond the height
+$`2` of an input end {lean}`q`, every member of the family is $`H_q(t) dt` in the end coordinate of
+{lean}`q`. -/
 theorem exchangePerturbation_eq_smul_endAngularForm {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {q : Puncture} (hq : q ≠ inf) {w : ℂ} (hw : 2 ≤ q.endSign * (q.endCoord w).re) (x : M) :
     exchangePerturbation H c w x = H q (q.endCoord w).im x • q.endAngularForm w := by
@@ -330,9 +346,9 @@ theorem exchangePerturbation_eq_smul_endAngularForm {c : ℝ} (hc₀ : 0 ≤ c) 
   rw [ContinuousLinearEquiv.symm_apply_apply] at h
   rw [h, pairOfPantsPerturbation_eq_smul_endAngularForm hw]
 
-/-- **The family is `H_∞(t) dt` far out on the output end recentred at `c`.** For `0 ≤ c ≤ 1`,
-beyond the height `2` of the output end, the member `c` of the family at `w + c` is `H_∞(t) dt` in
-the end coordinate of `∞` at `w`. -/
+/-- *The family is $`H_{\infty}(t) dt` far out on the output end recentred at {lean}`c`.* For
+$`0 \le c \le 1`, beyond the height $`2` of the output end, the member {lean}`c` of the family at
+$`w + c` is $`H_{\infty}(t) dt` in the end coordinate of $`\infty` at {lean}`w`. -/
 theorem exchangePerturbation_add_eq_smul_endAngularForm {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {w : ℂ} (hw : 2 ≤ -(inf.endCoord w).re) (x : M) :
     exchangePerturbation H c (w + c) x = H inf (inf.endCoord w).im x • inf.endAngularForm w := by
@@ -347,10 +363,10 @@ theorem exchangePerturbation_add_eq_smul_endAngularForm {c : ℝ} (hc₀ : 0 ≤
   rw [exchangePerturbation_add hc₀ hc₁ hnorm,
     pairOfPantsPerturbation_eq_smul_endAngularForm (r := inf) (by simpa using hw)]
 
-/-- Far out on the output end recentred at `c`, the member `c` of the family, read through
-`w ↦ c + 1 w`, is `H_∞(t) dt`: the form of
-`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm` taken by the results at an end read
-through an affine map, for `0 ≤ c ≤ 1`. -/
+/-- Far out on the output end recentred at {lean}`c`, the member {lean}`c` of the family, read
+through $`w \mapsto c + 1 w`, is $`H_{\infty}(t) dt`: the form of
+{name}`TauCeti.Floer.exchangePerturbation_add_eq_smul_endAngularForm` taken by the results at an end
+read through an affine map, for $`0 \le c \le 1`. -/
 theorem exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (w : ℂ) (x : M) (hw : 2 ≤ inf.endSign * (inf.endCoord w).re) :
     (exchangePerturbation H c (c + 1 * w) x).comp (ContinuousLinearMap.mul ℝ ℂ 1) =
@@ -360,8 +376,8 @@ theorem exchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm {c : ℝ} (
   ext v
   simp
 
-/-- On the part `s > 0` of an input end `q`, for `0 ≤ c ≤ 1`, the components of the member `c` of
-the family are those of the pair-of-pants perturbation. -/
+/-- On the part $`s > 0` of an input end {lean}`q`, for $`0 \le c \le 1`, the components of the
+member {lean}`c` of the family are those of the pair-of-pants perturbation. -/
 theorem exchangePerturbation_components_eq_of_pos_fst_positiveEndCoord {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {q : Puncture} (hq : q ≠ inf) {z : ℝ × ℝ} (hz : 0 < (positiveEndCoord q z).1) :
     (fun x ↦ exchangePerturbation H c (Complex.equivRealProdCLM.symm z) x 1) =
@@ -371,8 +387,9 @@ theorem exchangePerturbation_components_eq_of_pos_fst_positiveEndCoord {c : ℝ}
   have h := exchangePerturbation_eq_of_pos_fst_positiveEndCoord (H := H) hc₀ hc₁ hq hz
   exact ⟨funext fun x ↦ by rw [h], funext fun x ↦ by rw [h]⟩
 
-/-- Beyond the height `1` of the output end, for `0 ≤ c ≤ 1`, the components of the member `c` of
-the family at `z + (c, 0)` are those of the pair-of-pants perturbation at `z`. -/
+/-- Beyond the height $`1` of the output end, for $`0 \le c \le 1`, the components of the member
+{lean}`c` of the family at $`z + (c, 0)` are those of the pair-of-pants perturbation at {lean}`z`.
+-/
 theorem exchangePerturbation_add_components_eq_of_one_lt_fst_positiveEndCoord {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1) :
     (fun x ↦ exchangePerturbation H c (Complex.equivRealProdCLM.symm (z + (c, 0))) x 1) =
@@ -383,10 +400,11 @@ theorem exchangePerturbation_add_components_eq_of_one_lt_fst_positiveEndCoord {c
   have h := exchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord (H := H) hc₀ hc₁ hz
   exact ⟨funext fun x ↦ by rw [h], funext fun x ↦ by rw [h]⟩
 
-/-- **The family on an input end.** For `0 ≤ c ≤ 1`, on the part `s > 0` of an input end `q`, the
-pullback of every member of the family along the end lift `φ_q` is the continuation datum
-`β(s - 1) H_q(t) dt` of the pair of pants: it sends a tangent vector `v` of the cylinder to
-`Im v · β(Re z - 1) H_q(Im z)`. -/
+/-- *The family on an input end.* For $`0 \le c \le 1`, on the part $`s > 0` of an input end
+{lean}`q`, the pullback of every member of the family along the end lift $`\varphi_q` is the
+continuation datum $`\beta(s - 1) H_q(t) dt` of the pair of pants: it sends a tangent vector
+{lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot \beta(\operatorname{Re} z - 1) H_q(\operatorname{Im} z)`. -/
 theorem exchangePerturbation_cylindricalEndLift_of_pos {q : Puncture} (hq : q ≠ inf)
     (hH : Periodic (H q) 1) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : 0 < z.re) (x : M)
     (v : ℂ) :
@@ -398,9 +416,10 @@ theorem exchangePerturbation_cylindricalEndLift_of_pos {q : Puncture} (hq : q �
       (by rwa [endSign_eq_one hq, one_mul])]
   simp [update_of_ne hq, endSign_eq_one hq]
 
-/-- **The family is `H_q(t) dt` far out on an input end.** For `0 ≤ c ≤ 1`, on the part `s ≥ 2`
-of an input end `q`, the pullback of every member of the family along the end lift `φ_q` sends a
-tangent vector `v` of the cylinder to `Im v · H_q(Im z)`. -/
+/-- *The family is $`H_q(t) dt` far out on an input end.* For $`0 \le c \le 1`, on the part
+$`s \ge 2` of an input end {lean}`q`, the pullback of every member of the family along the end lift
+$`\varphi_q` sends a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot H_q(\operatorname{Im} z)`. -/
 theorem exchangePerturbation_cylindricalEndLift {q : Puncture} (hq : q ≠ inf)
     (hH : Periodic (H q) 1) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : 2 ≤ z.re) (x : M)
     (v : ℂ) :
@@ -409,10 +428,11 @@ theorem exchangePerturbation_cylindricalEndLift {q : Puncture} (hq : q ≠ inf)
   rw [exchangePerturbation_cylindricalEndLift_of_pos hq hH hc₀ hc₁ (by linarith),
     smoothTransition.one_of_one_le (by linarith), one_mul]
 
-/-- **The family on the output end.** For `0 ≤ c ≤ 1`, on the part `s < 0` of the output end
-recentred at `c`, with end lift `z ↦ c + φ_∞(z)`, the pullback of the member `c` of the family is
-the continuation datum `β(-s - 1) H_∞(t) dt`: it sends a tangent vector `v` of the cylinder to
-`Im v · β(-Re z - 1) H_∞(Im z)`. -/
+/-- *The family on the output end.* For $`0 \le c \le 1`, on the part $`s < 0` of the output end
+recentred at {lean}`c`, with end lift $`z \mapsto c + \varphi_{\infty}(z)`, the pullback of the
+member {lean}`c` of the family is the continuation datum $`\beta(-s - 1) H_{\infty}(t) dt`: it sends
+a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot \beta(-\operatorname{Re} z - 1) H_{\infty}(\operatorname{Im} z)`. -/
 theorem exchangePerturbation_add_cylindricalEndLift_inf_of_neg (hH : Periodic (H inf) 1) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : z.re < 0) (x : M) (v : ℂ) :
     exchangePerturbation H c (c + inf.cylindricalEndLift z) x
@@ -428,9 +448,10 @@ theorem exchangePerturbation_add_cylindricalEndLift_inf_of_neg (hH : Periodic (H
     pairOfPantsPerturbation_update_inf_eq_zero_of_le_norm_sub hc₀ hc₁ hw, zero_add,
     add_sub_cancel_left, negativePlanePerturbation_cylindricalEndLift_apply hH]
 
-/-- **The family is `H_∞(t) dt` far out on the output end.** For `0 ≤ c ≤ 1`, on the part
-`s ≤ -2` of the output end recentred at `c`, the pullback of the member `c` of the family along the
-end lift `z ↦ c + φ_∞(z)` sends a tangent vector `v` of the cylinder to `Im v · H_∞(Im z)`. -/
+/-- *The family is $`H_{\infty}(t) dt` far out on the output end.* For $`0 \le c \le 1`, on the part
+$`s \le -2` of the output end recentred at {lean}`c`, the pullback of the member {lean}`c` of the
+family along the end lift $`z \mapsto c + \varphi_{\infty}(z)` sends a tangent vector {lean}`v` of
+the cylinder to $`\operatorname{Im} v \cdot H_{\infty}(\operatorname{Im} z)`. -/
 theorem exchangePerturbation_add_cylindricalEndLift_inf (hH : Periodic (H inf) 1) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : z.re ≤ -2) (x : M) (v : ℂ) :
     exchangePerturbation H c (c + inf.cylindricalEndLift z) x
@@ -444,7 +465,8 @@ theorem exchangePerturbation_add_cylindricalEndLift_inf (hH : Periodic (H inf) 1
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- The exchanged data of end data which are jointly `C^n` on `ℝ × M` are jointly `C^n`. -/
+/-- The exchanged data of end data which are jointly $`C^n` on $`\mathbb{R} \times M` are jointly
+$`C^n`. -/
 theorem contMDiff_uncurry_exchangeEndData {n : WithTop ℕ∞} {G : Puncture → ℝ → M → ℝ}
     (hG : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (G q))) (q : Puncture) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (exchangeEndData G q)) := by
@@ -455,9 +477,10 @@ theorem contMDiff_uncurry_exchangeEndData {n : WithTop ℕ∞} {G : Puncture →
     exact (hG inf).comp
       (((contDiff_id.add contDiff_const).contMDiff.comp contMDiff_fst).prodMk contMDiff_snd)
 
-/-- **The translated plane datum is smooth.** For a period-one Hamiltonian of class `C^n` on
-`ℝ × M`, the negative plane datum translated by the parameter, `(c, w, x) ↦ K(w - c)(x)`, is `C^n`
-jointly in the parameter `c ∈ ℝ`, the domain point `w ∈ ℂ` and the target point. -/
+/-- *The translated plane datum is smooth.* For a period-one Hamiltonian of class $`C^n` on
+$`\mathbb{R} \times M`, the negative plane datum translated by the parameter,
+$`(c, w, x) \mapsto K(w - c)(x)`, is $`C^n` jointly in the parameter $`c \in \mathbb{R}`, the domain
+point $`w \in \mathbb{C}` and the target point. -/
 theorem contMDiffAt_negativePlanePerturbation_sub {n : ℕ∞} {Hp : ℝ → M → ℝ} (hH : Periodic Hp 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry Hp)) (p₀ : ℝ × (ℂ × M)) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓘(ℝ, ℂ).prod I)) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -470,9 +493,9 @@ theorem contMDiffAt_negativePlanePerturbation_sub {n : ℕ∞} {Hp : ℝ → M �
     (f := fun p : ℝ × (ℂ × M) => (p.2.1 - (p.1 : ℂ), p.2.2)) _
     (hsub.prodMk (contMDiffAt_snd.comp _ contMDiffAt_snd))
 
-/-- **The family is smooth.** For period-one Hamiltonians of class `C^n` on `ℝ × M`, the family
-is `C^n` jointly in the parameter `c ∈ ℝ`, the domain point of the thrice-punctured sphere
-`S = ℂ ∖ {0, 1}` and the target point. -/
+/-- *The family is smooth.* For period-one Hamiltonians of class $`C^n` on $`\mathbb{R} \times M`,
+the family is $`C^n` jointly in the parameter $`c \in \mathbb{R}`, the domain point of the
+thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}` and the target point. -/
 theorem contMDiffAt_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (c : ℝ)
     (w : ThricePuncturedSphere) (x : M) :
@@ -488,9 +511,10 @@ theorem contMDiffAt_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q
       w x).comp (c, ((w : ℂ), x)) contMDiffAt_snd
   exact hin.add (contMDiffAt_negativePlanePerturbation_sub (hH inf) (hHs inf) _)
 
-/-- **Each member of the family is smooth on `S`.** For period-one Hamiltonians of class `C^n` on
-`ℝ × M`, the member `c` of the family is `C^n` jointly in the domain point and the target point at
-every point of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`, given in real coordinates. -/
+/-- *Each member of the family is smooth on $`S`.* For period-one Hamiltonians of class $`C^n` on
+$`\mathbb{R} \times M`, the member {lean}`c` of the family is $`C^n` jointly in the domain point and
+the target point at every point of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}`,
+given in real coordinates. -/
 theorem contMDiffAt_exchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (c : ℝ) :
     ∀ z ∈ thricePuncturedSphereReal, ∀ x, ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -499,9 +523,10 @@ theorem contMDiffAt_exchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodi
     (contMDiffAt_exchangePerturbation hH hHs c ⟨_, mem_thricePuncturedSphereReal_iff.1 hz⟩ x).comp
       (f := fun p : ℂ × M ↦ (c, p)) _ (contMDiffAt_const.prodMk contMDiffAt_id)
 
-/-- **The components of each member are smooth on `S`.** For period-one Hamiltonians of class
-`C^n` on `ℝ × M`, the components of the member `c` of the family are `C^n` jointly in the domain
-point of `S = ℂ ∖ {0, 1}`, in real coordinates, and the target point. -/
+/-- *The components of each member are smooth on $`S`.* For period-one Hamiltonians of class $`C^n`
+on $`\mathbb{R} \times M`, the components of the member {lean}`c` of the family are $`C^n` jointly
+in the domain point of $`S = \mathbb{C} \setminus \{0, 1\}`, in real coordinates, and the target
+point. -/
 theorem contMDiffOn_uncurry_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (c : ℝ) (v : ℂ) :
     ContMDiffOn (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) n
@@ -512,9 +537,10 @@ theorem contMDiffOn_uncurry_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Perio
     ((Complex.equivRealProdCLM.symm.contDiff.contMDiff.comp contMDiff_fst).contMDiffAt.prodMk
       contMDiffAt_snd)).clm_apply contMDiffAt_const).contMDiffWithinAt
 
-/-- **The components of the family are smooth in the parameter.** For period-one Hamiltonians of
-class `C^n` on `ℝ × M`, each component of the family is `C^n` jointly in the parameter `c`, the
-domain point of `S = ℂ ∖ {0, 1}`, in real coordinates, and the target point. -/
+/-- *The components of the family are smooth in the parameter.* For period-one Hamiltonians of class
+$`C^n` on $`\mathbb{R} \times M`, each component of the family is $`C^n` jointly in the parameter
+$`c`, the domain point of $`S = \mathbb{C} \setminus \{0, 1\}`, in real coordinates, and the target
+point. -/
 theorem contMDiffAt_uncurry_exchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (v : ℂ)
     {p : ℝ × (ℝ × ℝ)} (hp : p.2 ∈ thricePuncturedSphereReal) (x : M) :
@@ -530,8 +556,8 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Puncture → ℝ → V → ℝ}
 
-/-- **The translated plane datum is `C^n` in real coordinates.** For a period-one `C^n`
-Hamiltonian on a normed space, the negative plane datum translated by `c ∈ ℝ` is `C^n` jointly in
+/-- *The translated plane datum is $`C^n` in real coordinates.* For a period-one $`C^n` Hamiltonian
+on a normed space, the negative plane datum translated by $`c \in \mathbb{R}` is $`C^n` jointly in
 the domain point, in real coordinates, and the target point. -/
 theorem contDiff_uncurry_negativePlanePerturbation_sub {n : ℕ∞} {Hp : ℝ → V → ℝ}
     (hH : Periodic Hp 1) (hHs : ContDiff ℝ n (uncurry Hp)) (c : ℝ) (v : ℂ) :
@@ -543,9 +569,9 @@ theorem contDiff_uncurry_negativePlanePerturbation_sub {n : ℕ∞} {Hp : ℝ �
     TauCeti.Complex.equivRealProdCLM_symm_sub_prodMk_zero] at h
   exact h
 
-/-- **The family is smooth in real coordinates.** For period-one `C^n` Hamiltonians on a normed
-space, the components of the family are `C^n` jointly in the parameter `c`, the domain point of
-`S = ℂ ∖ {0, 1}`, in real coordinates, and the target point. -/
+/-- *The family is smooth in real coordinates.* For period-one $`C^n` Hamiltonians on a normed
+space, the components of the family are $`C^n` jointly in the parameter {lean}`c`, the domain point
+of $`S = \mathbb{C} \setminus \{0, 1\}`, in real coordinates, and the target point. -/
 theorem contDiffAt_exchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (c : ℝ) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (x : V) (v : ℂ) :
@@ -556,9 +582,9 @@ theorem contDiffAt_exchangePerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic
   exact contMDiffAt_iff_contDiffAt.1 ((h.comp (c, (z, x))
     contMDiff_prodMap_id_prodMap_equivRealProdCLM_symm.contMDiffAt).clm_apply contMDiffAt_const)
 
-/-- **The family is `C^n` in real coordinates.** For period-one `C^n` Hamiltonians on a normed
-space, the member `c` of the family is `C^n` jointly in the domain point of
-`S = ℂ ∖ {0, 1}`, in real coordinates, and the target point. -/
+/-- *The family is $`C^n` in real coordinates.* For period-one $`C^n` Hamiltonians on a normed
+space, the member {lean}`c` of the family is $`C^n` jointly in the domain point of
+$`S = \mathbb{C} \setminus \{0, 1\}`, in real coordinates, and the target point. -/
 theorem contDiffAt_uncurry_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (c : ℝ) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (x : V) (v : ℂ) :
@@ -568,9 +594,9 @@ theorem contDiffAt_uncurry_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Period
   (contDiffAt_exchangePerturbation_apply hH hHs c hz x v).comp (z, x)
     (f := fun p : (ℝ × ℝ) × V ↦ (c, p)) (by fun_prop)
 
-/-- **The family is `C^n` on `S × V`.** For period-one `C^n` Hamiltonians on a normed space, the
-member `c` of the family is `C^n` on `S × V`, jointly in the domain point of `S = ℂ ∖ {0, 1}`, in
-real coordinates, and the target point. -/
+/-- *The family is $`C^n` on $`S \times V`.* For period-one $`C^n` Hamiltonians on a normed space,
+the member {lean}`c` of the family is $`C^n` on $`S \times V`, jointly in the domain point of
+$`S = \mathbb{C} \setminus \{0, 1\}`, in real coordinates, and the target point. -/
 theorem contDiffOn_uncurry_exchangePerturbation {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (c : ℝ) (v : ℂ) :
     ContDiffOn ℝ n
@@ -588,12 +614,12 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : Puncture → ℝ → M → ℝ}
 
-/-- **Curvature of a datum plus a far-away translated plane datum.** Let `K` be a perturbation
-datum on `ℂ` vanishing at distance at least `3` from `c ∈ ℝ`, and let `P` be the negative plane
-datum of a period-one `C¹` Hamiltonian `H_p` with `|H_p| ≤ B_p`. The plane datum translated by `c`
-vanishes on the disc of radius `2 exp (2π)` about `c`, so the two data have disjoint supports, and
-for every map `u` into the target the integrated curvature of `K + P(· - c)` over the plane is at
-most that of `K` plus `B_p`. -/
+/-- *Curvature of a datum plus a far-away translated plane datum.* Let {lean}`K` be a perturbation
+datum on $`\mathbb{C}` vanishing at distance at least $`3` from $`c \in \mathbb{R}`, and let $`P` be
+the negative plane datum of a period-one $`C^1` Hamiltonian $`H_p` with $`|H_p| \le B_p`. The plane
+datum translated by {lean}`c` vanishes on the disc of radius $`2 \exp (2\pi)` about {lean}`c`, so
+the two data have disjoint supports, and for every map {lean}`u` into the target the integrated
+curvature of $`K + P(\cdot - c)` over the plane is at most that of {lean}`K` plus $`B_p`. -/
 theorem lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le
     (ω : SmoothTwoForm I M) {K : ℂ → M → ℂ →L[ℝ] ℝ} {Hp : ℝ → M → ℝ} (hH : Periodic Hp 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry Hp)) {Bp : ℝ}
@@ -677,12 +703,12 @@ theorem lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_l
         add_le_add (setLIntegral_le_lintegral _ _) (setLIntegral_le_lintegral _ _)
     _ ≤ _ := add_le_add le_rfl hBpl
 
-/-- **The integrated curvature of the input-exchange family is bounded uniformly.** Let `K` be the
-member `c ∈ [0, 1]` of the input-exchange family of period-one `C¹` Hamiltonians `H_q` on a
-manifold `M` with a two-form `ω`, with `|H_q| ≤ B_q`, and write its components in the global
-coordinate `z = s + i t` of `ℂ` as `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map
-`u` into `M`, the integral of `|R_K(z, u(z))|` over the plane is at most `B₀ + B₁ + B_∞`, which
-does not depend on `c`. -/
+/-- *The integrated curvature of the input-exchange family is bounded uniformly.* Let $`K` be the
+member $`c \in [0, 1]` of the input-exchange family of period-one $`C^1` Hamiltonians $`H_q` on a
+manifold {lean}`M` with a two-form {lean}`ω`, with $`|H_q| \le B_q`, and write its components in the
+global coordinate $`z = s + i t` of $`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`.
+Then for every map {lean}`u` into {lean}`M`, the integral of $`|R_K(z, u(z))|` over the plane is at
+most $`B_0 + B_1 + B_{\infty}`, which does not depend on {lean}`c`. -/
 theorem lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -710,9 +736,9 @@ theorem lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le (ω : Smoot
     _ = ∑ q, ENNReal.ofReal (B q) := by
         simp [Puncture.sum_univ]
 
-/-- The integral of the curvature of the member `c ∈ [0, 1]` of the input-exchange family along
-any map into a manifold, over any set, has absolute value at most `B₀ + B₁ + B_∞` when
-`|H_q| ≤ B_q`; the bound does not depend on `c`. -/
+/-- The integral of the curvature of the member $`c \in [0, 1]` of the input-exchange family along
+any map into a manifold, over any set, has absolute value at most $`B_0 + B_1 + B_{\infty}` when
+$`|H_q| \le B_q`; the bound does not depend on {lean}`c`. -/
 theorem abs_setIntegral_hamiltonianCurvature_exchangePerturbation_le (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {B : Puncture → ℝ}
@@ -728,12 +754,13 @@ theorem abs_setIntegral_hamiltonianCurvature_exchangePerturbation_le (ω : Smoot
   exact (eNorm_integral_le_lintegral_eNorm _).trans ((setLIntegral_le_lintegral _ _).trans
     (lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le ω hH hHs hB hc₀ hc₁ u))
 
-/-- **The curvature of the family vanishes outside the truncation.** For period-one `C¹`
-Hamiltonians `H_q` on a manifold `M` with a two-form `ω`, `0 ≤ c ≤ 1` and `R ≥ 2`, the curvature
-of the member `c` of the input-exchange family vanishes on `S = ℂ ∖ {0, 1}` outside the truncation
-with recentred output end `TauCeti.ThricePuncturedSphere.exchangeTruncation c R`. There the member
-is the pair-of-pants datum near an input, or its translate by `c` near the output, at a point where
-the signed longitudinal coordinate of that end exceeds `2`, so the datum is cylindrical. -/
+/-- *The curvature of the family vanishes outside the truncation.* For period-one $`C^1`
+Hamiltonians $`H_q` on a manifold {lean}`M` with a two-form {lean}`ω`, $`0 \le c \le 1` and
+$`R \ge 2`, the curvature of the member {lean}`c` of the input-exchange family vanishes on
+$`S = \mathbb{C} \setminus \{0, 1\}` outside the truncation with recentred output end
+{lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`. There the member is the pair-of-pants
+datum near an input, or its translate by {lean}`c` near the output, at a point where the signed
+longitudinal coordinate of that end exceeds $`2`, so the datum is cylindrical. -/
 theorem hamiltonianCurvature_exchangePerturbation_eq_zero (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)
@@ -817,12 +844,12 @@ open Floer MeasureTheory
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **Curvature of a datum plus a far-away translated plane datum.** This is the vector-space
-case of
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le`:
-for a perturbation datum `K` on `ℂ` vanishing at distance at least `3` from `c ∈ ℝ` and the negative
-plane datum of a period-one `C¹` Hamiltonian `H_p` with `|H_p| ≤ B_p`, the integrated curvature of
-`K + P(· - c)` over the plane is at most that of `K` plus `B_p`. -/
+/-- *Curvature of a datum plus a far-away translated plane datum.* This is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le`:
+for a perturbation datum {lean}`K` on $`\mathbb{C}` vanishing at distance at least $`3` from
+$`c \in \mathbb{R}` and the negative plane datum of a period-one $`C^1` Hamiltonian $`H_p` with
+$`|H_p| \le B_p`, the integrated curvature of $`K + P(\cdot - c)` over the plane is at most that of
+{lean}`K` plus $`B_p`. -/
 theorem lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le
     (ω : SymplecticForm V) {K : ℂ → V → ℂ →L[ℝ] ℝ} {Hp : ℝ → V → ℝ} (hH : Periodic Hp 1)
     (hHs : ContDiff ℝ 1 (uncurry Hp)) {Bp : ℝ} (hB : ∀ t x, |Hp t x| ≤ Bp) {c : ℝ}
@@ -840,12 +867,12 @@ theorem lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_l
     ω.constSmooth.lintegral_enorm_hamiltonianCurvature_add_negativePlanePerturbation_sub_le hH
       (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB hK u
 
-/-- **The integrated curvature of the input-exchange family is bounded uniformly.** This is the
+/-- *The integrated curvature of the input-exchange family is bounded uniformly.* This is the
 vector-space case of
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`: for the
-member `c ∈ [0, 1]` of the input-exchange family of period-one `C¹` Hamiltonians `H_q` on a
-symplectic vector space with `|H_q| ≤ B_q`, and every map `u` into it, the integral of
-`|R_K(z, u(z))|` over the plane is at most `B₀ + B₁ + B_∞`. -/
+{name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le`: for the
+member $`c \in [0, 1]` of the input-exchange family of period-one $`C^1` Hamiltonians $`H_q` on a
+symplectic vector space with $`|H_q| \le B_q`, and every map {lean}`u` into it, the integral of
+$`|R_K(z, u(z))|` over the plane is at most $`B_0 + B_1 + B_{\infty}`. -/
 theorem lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {B : Puncture → ℝ}
     (hB : ∀ q t x, |H q t x| ≤ B q) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) (u : ℝ × ℝ → V) :
@@ -856,11 +883,11 @@ theorem lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le (ω : Sympl
   simpa using ω.constSmooth.lintegral_enorm_hamiltonianCurvature_exchangePerturbation_le hH
     (fun q ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHs q).contMDiff) hB hc₀ hc₁ u
 
-/-- **The curvature of the family vanishes outside the truncation.** This is the vector-space
-case of `TauCeti.SmoothTwoForm.hamiltonianCurvature_exchangePerturbation_eq_zero`: for period-one
-`C¹` Hamiltonians `H_q`, `0 ≤ c ≤ 1` and `R ≥ 2`, the curvature of the member `c` of the
-input-exchange family vanishes on `S = ℂ ∖ {0, 1}` outside the truncation with recentred output end
-`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`. -/
+/-- *The curvature of the family vanishes outside the truncation.* This is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_exchangePerturbation_eq_zero`: for period-one
+$`C^1` Hamiltonians $`H_q`, $`0 \le c \le 1` and $`R \ge 2`, the curvature of the member {lean}`c`
+of the input-exchange family vanishes on $`S = \mathbb{C} \setminus \{0, 1\}` outside the truncation
+with recentred output end {lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`. -/
 theorem hamiltonianCurvature_exchangePerturbation_eq_zero (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {R : ℝ} (hR : 2 ≤ R) {z : ℝ × ℝ}

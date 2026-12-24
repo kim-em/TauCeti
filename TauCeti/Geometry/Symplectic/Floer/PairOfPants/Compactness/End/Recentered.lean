@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Closed
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness on a recentered end of a Floer pair of pants
@@ -19,9 +22,9 @@ The compactness threshold works for every natural-number translate along the cyl
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of the pair-of-pants product.
 -/
 
@@ -41,10 +44,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **Energy concentration under converging translations.** Let `oₙ → o`. If every neighbourhood
-of `y` eventually carries energy at least `d` for the energy measures on `(· + oₙ)⁻¹' S` of the
-translates `w ↦ uₙ (w + oₙ)`, for the translated perturbations, then every neighbourhood of `y + o`
-eventually carries energy at least `d` for the energy measures of the `uₙ` on `S`. -/
+/-- *Energy concentration under converging translations.* Let $`o_n \to o`. If every neighbourhood
+of {lean}`y` eventually carries energy at least {lean}`d` for the energy measures on
+$`(\cdot + o_n)^{-1}(S)` of the translates $`w \mapsto u_n (w + o_n)`, for the translated
+perturbations, then every neighbourhood of $`y + o` eventually carries energy at least {lean}`d` for
+the energy measures of the $`u_n` on {lean}`S`. -/
 private theorem eventually_le_withDensity_of_tendsto_add {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ}
     {u : ℕ → ℝ × ℝ → M} {o : ℕ → ℝ × ℝ} {o₀ : ℝ × ℝ} (ho : Tendsto o atTop (𝓝 o₀))
     {S : Set (ℝ × ℝ)} {y : ℝ × ℝ} {d : ENNReal}
@@ -82,10 +86,10 @@ private theorem eventually_le_withDensity_of_tendsto_add {K : ℕ → ℂ → M 
     preimage_image_eq _ (add_left_injective _)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **Bounds on the energy densities under converging translations.** Let `oₙ → o`. If the
-energy densities of the translates `w ↦ uₙ (w + oₙ)`, for the translated perturbations, are
-eventually bounded on a neighbourhood of `y`, then the energy densities of the `uₙ` are
-eventually bounded on a neighbourhood of `y + o`. -/
+/-- *Bounds on the energy densities under converging translations.* Let $`o_n \to o`. If the
+energy densities of the translates $`w \mapsto u_n (w + o_n)`, for the translated perturbations, are
+eventually bounded on a neighbourhood of {lean}`y`, then the energy densities of the $`u_n` are
+eventually bounded on a neighbourhood of $`y + o`. -/
 private theorem exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_add
     {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ} {u : ℕ → ℝ × ℝ → M} {o : ℕ → ℝ × ℝ} {o₀ : ℝ × ℝ}
     (ho : Tendsto o atTop (𝓝 o₀)) {y : ℝ × ℝ}
@@ -113,17 +117,19 @@ private theorem exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_add
   exact heq ▸ hn _ hxN
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **An end window of a family, read on `S`.** Let `oₖ` be offsets, with `o_{φ n} → o`, and let
-`Kₖ` be perturbations such that `w ↦ Kₖ(w + oₖ)` is `H_q(t) dt` beyond `T₀` on the end `q`. Let
-`g(y) = φ'_q(y + (m, 0))` be the translated positive end chart, `T ≥ T₀` with `0 < T + 1`, and let
-the moved charts `ζ ↦ φ'_q(ζ) + oₖ` map the part `s > max T 0` of the cylinder into `S`. If along
-`φ` the end readings `y ↦ uₖ(g(y) + oₖ)`, read through `e`, converge locally uniformly on the end
-window off a finite set `Z`, at each point of which the energy `δ` of the end readings
-concentrates, and their energy densities are uniformly bounded on every compact subset of the end
-window off `Z`, then the solutions read through `e` converge locally uniformly on the window
-`g(endWindow) + o` of `S` off `g(Z) + o`, every neighbourhood of a point of `g(Z) + o` eventually
-carries energy at least `δ` for the energy measure of `uₖ` on `S`, and the energy densities of the
-`uₖ` are eventually bounded near every point of the window off `g(Z) + o`. -/
+/-- *An end window of a family, read on $`S`.* Let $`o_k` be offsets, with $`o_{\varphi n} \to o`,
+and let $`K_k` be perturbations such that $`w \mapsto K_k(w + o_k)` is $`H_q(t) dt` beyond
+{lean}`T₀` on the end {lean}`q`. Let $`g(y) = \varphi'_q(y + (m, 0))` be the translated positive end
+chart, $`T \ge T_0` with $`0 < T + 1`, and let the moved charts
+$`\zeta \mapsto \varphi'_q(\zeta) + o_k` map the part {forward_lean}`s > max T 0` of the cylinder
+into $`S`. If along {lean}`φ` the end readings $`y \mapsto u_k(g(y) + o_k)`, read through {lean}`e`,
+converge locally uniformly on the end window off a finite set {lean}`Z`, at each point of which the
+energy {lean}`δ` of the end readings concentrates, and their energy densities are uniformly bounded
+on every compact subset of the end window off {lean}`Z`, then the solutions read through {lean}`e`
+converge locally uniformly on the window $`g(\operatorname{endWindow}) + o` of $`S` off $`g(Z) + o`,
+every neighbourhood of a point of $`g(Z) + o` eventually carries energy at least {lean}`δ` for the
+energy measure of $`u_k` on $`S`, and the energy densities of the $`u_k` are eventually bounded near
+every point of the window off $`g(Z) + o`. -/
 private theorem concentration_and_tendstoLocallyUniformlyOn_window_some
     {Y : Type*} [UniformSpace Y] {e : M → Y}
     {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ} {T₀ : ℝ} {q : Puncture} {o : ℕ → ℝ × ℝ} {o₀ : ℝ × ℝ}
@@ -207,18 +213,20 @@ private theorem concentration_and_tendstoLocallyUniformlyOn_window_some
     refine (hv'.comp_sub_of_tendsto hopen hcont ho).congr fun n y _ ↦ ?_
     simp only [comp_apply, sub_add_cancel]
 
-/-- **The moved windows of an end, with one threshold.** Let `H_q` be a period-one `C³`
-Hamiltonian and `J_q(t, x)` structures on the tangent spaces of `M`, tame, `C²` read in the chart
-at every point of `M` and uniformly tame with respect to an injective differentiable map
-`e : M → F`, with bounded pushforwards of the Hamiltonian vector fields of `H'_q`. There is
-a threshold `δ > 0` with the following property. Let `oₖ → o` be offsets and `Kₖ`, `Jₖ` data such
-that beyond `T` on the end `q`, in the end chart moved by `oₖ`, `w ↦ Kₖ(w + oₖ)` is `H_q(t) dt`
-and `Jₖ` is `J_q(t)`, and let the moved chart map the part `s > max T 0` of the cylinder into `S`.
-If the closed window starts at positive height `T + 1`, every sequence of `C³` solutions `uₖ` on
-`S` of energy at most `E` has, for each `m ∈ ℕ`, a subsequence converging, read through `e`,
-locally uniformly on the moved end window `g(endWindow) + o`, for `g(y) = φ'_q(y + (m, 0))`, off a
-set at each point of which the energy measure of every neighbourhood is eventually at least `δ`,
-and near every other point of the moved end window the energy densities are eventually bounded. -/
+/-- *The moved windows of an end, with one threshold.* Let $`H_q` be a period-one $`C^3` Hamiltonian
+and $`J_q(t, x)` structures on the tangent spaces of {lean}`M`, tame, $`C^2` read in the chart at
+every point of {lean}`M` and uniformly tame with respect to an injective differentiable map
+$`e : M \to F`, with bounded pushforwards of the Hamiltonian vector fields of $`H'_q`. There is a
+threshold $`\delta > 0` with the following property. Let $`o_k \to o` be offsets and $`K_k`, $`J_k`
+data such that beyond {lean}`T` on the end {lean}`q`, in the end chart moved by $`o_k`,
+$`w \mapsto K_k(w + o_k)` is $`H_q(t) dt` and $`J_k` is $`J_q(t)`, and let the moved chart map the
+part {forward_lean}`s > max T 0` of the cylinder into $`S`. If the closed window starts at positive
+height $`T + 1`, every sequence of $`C^3` solutions $`u_k` on $`S` of energy at most {lean}`E` has,
+for each $`m \in \mathbb{N}`, a subsequence converging, read through {lean}`e`, locally uniformly on
+the moved end window $`g(\operatorname{endWindow}) + o`, for $`g(y) = \varphi'_q(y + (m, 0))`, off a
+set at each point of which the energy measure of every neighbourhood is eventually at least
+$`\delta`, and near every other point of the moved end window the energy densities are eventually
+bounded. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_image_positiveEndChart_add
     (hω : ω.IsNondegenerate) {q : Puncture}
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

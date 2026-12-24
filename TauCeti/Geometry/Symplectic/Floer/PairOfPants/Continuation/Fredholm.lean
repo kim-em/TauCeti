@@ -8,61 +8,67 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of a pair of pants with continuation necks is Fredholm
 
 Pair-of-pants products for two choices of end Hamiltonians are compared by gluing continuation
-cylinders to the ends of the pair of pants `S = ℂ ∖ {0, 1}`. The datum of this gluing,
-`TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, is the pair-of-pants datum of the inner
-Hamiltonians `G` on the pants side of necks placed at the positions `L_q`, a continuation datum from
-`G_q` to `H_q` along each neck, and `H_q(t) dt` beyond it. Moving the neck positions along a path
-gives the one-parameter families of pairs of pants whose broken ends compare continuation maps with
-pair-of-pants products. For fixed neck positions the moduli spaces are cut out by the linearized
-operator `D_u` of this datum, and its index is their expected dimension (their dimension when they
-are regular); the moduli space over a path of neck positions has expected dimension one more.
+cylinders to the ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. The datum of this
+gluing, {forward_lean}`TauCeti.Floer.pairOfPantsContinuationPerturbation G H L`, is the
+pair-of-pants datum of the inner Hamiltonians $`G` on the pants side of necks placed at the
+positions $`L_q`, a continuation datum from $`G_q` to $`H_q` along each neck, and $`H_q(t) dt`
+beyond it. Moving the neck positions along a path gives the one-parameter families of pairs of pants
+whose broken ends compare continuation maps with pair-of-pants products. For fixed neck positions
+the moduli spaces are cut out by the linearized operator $`D_u` of this datum, and its index is
+their expected dimension (their dimension when they are regular); the moduli space over a path of
+neck positions has expected dimension one more.
 
-Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`, and let `u` be a map on `S` whose ends converge to nondegenerate one-periodic orbits of
-the outer Hamiltonians `H_q`, for almost complex structures which are cylindrical far out on the
-ends and compatible along `u`. This file proves:
+Let $`F` be a finite-dimensional complex inner product space whose symplectic form $`\omega` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`u` be a map on $`S` whose ends converge
+to nondegenerate one-periodic orbits of the outer Hamiltonians $`H_q`, for almost complex structures
+which are cylindrical far out on the ends and compatible along $`u`. This file proves:
 
-* the realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of the datum
-  with continuation necks, for the cylindrical metric
-  (`TauCeti.SymplecticForm.floerConformalSobolevOperator`), is Fredholm
-  (`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`, in the
-  namespace `TauCeti.SymplecticForm`);
-* its index is the index of the pair-of-pants operator of the outer Hamiltonians, for any data
-  over the core of `S` which agree with the same end data far out on the ends
-  (`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data`,
-  in the namespace `TauCeti.SymplecticForm`);
+* the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of the
+  datum with continuation necks, for the cylindrical metric
+  ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`), is Fredholm
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation)}`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`,
+  in the namespace {name}`TauCeti.SymplecticForm`);
+* its index is the index of the pair-of-pants operator of the outer Hamiltonians, for any data over
+  the core of $`S` which agree with the same end data far out on the ends
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data)}`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data`,
+  in the namespace {name}`TauCeti.SymplecticForm`);
 * in particular the index does not depend on the neck positions, on the inner Hamiltonians or on the
   almost complex structures over the core
-  (`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq`, in the namespace
-  `TauCeti.SymplecticForm`). So for a fixed map `u` with the given asymptotic orbits, the index of
-  `D_u` does not change as the neck positions move, and equals the index of the pair-of-pants
-  operator of the outer Hamiltonians.
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq)}`index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq`,
+  in the namespace {name}`TauCeti.SymplecticForm`). So for a fixed map $`u` with the given
+  asymptotic orbits, the index of $`D_u` does not change as the neck positions move, and equals the
+  index of the pair-of-pants operator of the outer Hamiltonians.
 
-Beyond the height `2 + ∑_q |L_q|` on each end the datum is the pair-of-pants datum of `H`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation_components_eq`), so these are instances of the
-Fredholm property of the pair-of-pants operator for data that agree with the pair-of-pants data far
-out on the ends (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`) and
-of the invariance of its index under changes of the data over the core
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`). The value
-of the index, `CZ(H'_0, y_0) + CZ(H'_1, y_1) + CZ(H'_∞, y_∞) - n` for the end orbits `y_q` of the
-end Hamiltonians `H'_q` of the outer Hamiltonians, is computed in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.ConleyZehnder` for maps whose ends
-are exactly the orbits beyond a height and for structures compatible with `ω` along the map that
-are a `C¹` family of structures of the end coordinate there
-(`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_and_index_eq_sum`,
-in the namespace `TauCeti.SymplecticForm`).
+Beyond the height $`2 + \sum_q |L_q|` on each end the datum is the pair-of-pants datum of $`H`
+({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_components_eq`), so these are instances of
+the Fredholm property of the pair-of-pants operator for data that agree with the pair-of-pants data
+far out on the ends
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`) and of the
+invariance of its index under changes of the data over the core
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`). The
+value of the index,
+$`\operatorname{CZ}(H'_0, y_0) + \operatorname{CZ}(H'_1, y_1) + \operatorname{CZ}(H'_\infty, y_\infty) - n`
+for the end orbits $`y_q` of the end Hamiltonians $`H'_q` of the outer Hamiltonians, is computed in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.ConleyZehnder` for maps
+whose ends are exactly the orbits beyond a height and for structures compatible with $`\omega` along
+the map that are a $`C^1` family of structures of the end coordinate there
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_and_index_eq_sum`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on the Fredholm property of the linearized operator and
   on continuation maps.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and its compatibility with
   continuation maps.
 -/
@@ -77,21 +83,22 @@ namespace TauCeti.SymplecticForm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The linearized operator along a pair of pants with continuation necks is Fredholm.** Let
-`F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`. Let `G_q` be jointly `C²` and `H_q` jointly `C³` period-one Hamiltonians on the three
-ends of `S = ℂ ∖ {0, 1}`, the inner and outer Hamiltonians of the pair-of-pants perturbation with
-continuation necks at the positions `L_q` (`TauCeti.Floer.pairOfPantsContinuationPerturbation`).
-Suppose that the positive end Hamiltonians `H'_q` of the outer Hamiltonians have globally Lipschitz
-suspended vector fields, and let `x_q` be one-periodic orbits of `H'_q` starting at nondegenerate
-fixed points of the time-one maps. Let `J(z)` be a family of almost complex structures, `C¹` along
-`u`, that is cylindrical far out on each end, `J(φ'_q(s, t)) = J_q(t)` for `s ≥ R₁` with `C¹`
-families `J_q` compatible with `ω` and `C²` in `t` along `x_q`. Let `u` be a `C¹` map on `S`, along
-which `J` is compatible, that solves the Floer equation for this datum beyond `R₁` on each end,
-whose loops in each positive end chart `φ'_q` converge uniformly to `x_q` while the slice defects
-`∂t (u ∘ φ'_q) - X_{H'_q}` tend uniformly to zero. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of the datum, for the
-cylindrical metric, is Fredholm. -/
+/-- *The linearized operator along a pair of pants with continuation necks is Fredholm.* Let
+{lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. Let $`G_q` be jointly $`C^2` and $`H_q` jointly
+$`C^3` period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, the inner
+and outer Hamiltonians of the pair-of-pants perturbation with continuation necks at the positions
+$`L_q` ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`). Suppose that the positive end
+Hamiltonians $`H'_q` of the outer Hamiltonians have globally Lipschitz suspended vector fields, and
+let $`x_q` be one-periodic orbits of $`H'_q` starting at nondegenerate fixed points of the time-one
+maps. Let $`J(z)` be a family of almost complex structures, $`C^1` along {lean}`u`, that is
+cylindrical far out on each end, $`J(\varphi'_q(s, t)) = J_q(t)` for $`s \ge R_1` with $`C^1`
+families $`J_q` compatible with {lean}`ω` and $`C^2` in $`t` along $`x_q`. Let {lean}`u` be a $`C^1`
+map on $`S`, along which {lean}`J` is compatible, that solves the Floer equation for this datum
+beyond {lean}`R₁` on each end, whose loops in each positive end chart $`\varphi'_q` converge
+uniformly to $`x_q` while the slice defects $`\partial t (u \circ \varphi'_q) - X_{H'_q}` tend
+uniformly to zero. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized
+Floer operator of the datum, for the cylindrical metric, is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {G H : Puncture → ℝ → F → ℝ}
     (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
@@ -146,15 +153,16 @@ theorem isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturba
       contDiffAt_uncurry_pairOfPantsContinuationPerturbation hG hH hGs hHs₂ L hz (u z) Complex.I)
     hu hc (fun q z hz hR ↦ hF q z hz ((le_max_left _ _).trans hR)) hux hδ
 
-/-- **The index along a pair of pants with continuation necks is the pair-of-pants index.** Under
-the hypotheses of `isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`,
-suppose also that `J` is `ω`-tame. Let `(J', K'_s, K'_t)` be Floer data on `S` with `ω`-tame
-almost complex structures, `C¹` (with `C²` Hamiltonians) along the graph of `u` and
-`ω`-compatible along it, which beyond the height `R₁'` of every end are the end data: in the
-positive end chart `φ'_q` the structures are `J_q(t)` and the perturbation is the pair-of-pants
-perturbation of the outer Hamiltonians `H`. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of the datum with continuation
-necks has the index of the realization of the linearized Floer operator of `(J', K'_s, K'_t)`. -/
+/-- *The index along a pair of pants with continuation necks is the pair-of-pants index.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`,
+suppose also that {lean}`J` is {lean}`ω`-tame. Let $`(J', K'_s, K'_t)` be Floer data on $`S` with
+{lean}`ω`-tame almost complex structures, $`C^1` (with $`C^2` Hamiltonians) along the graph of
+{lean}`u` and {lean}`ω`-compatible along it, which beyond the height {lean}`R₁'` of every end are
+the end data: in the positive end chart $`\varphi'_q` the structures are $`J_q(t)` and the
+perturbation is the pair-of-pants perturbation of the outer Hamiltonians {lean}`H`. Then the
+realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator of the datum
+with continuation necks has the index of the realization of the linearized Floer operator of
+$`(J', K'_s, K'_t)`. -/
 theorem
     index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq_of_pairOfPants_data
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {G H : Puncture → ℝ → F → ℝ}
@@ -227,14 +235,15 @@ theorem
     (ω.isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation hω hG hH hGs
       hHs L hX hx hxp hnd hJe hJex hJx hJeq hJ hu hc hF hux hδ)).symm
 
-/-- **The index along a pair of pants with continuation necks does not depend on the necks.**
-Under the hypotheses of
-`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`, suppose also
-that `J` is `ω`-tame. Let `G'_q` be other jointly `C²` period-one inner Hamiltonians,
-`L'_q` other neck positions, and `J'` other `ω`-tame almost complex structures, `C¹` along `u` and
-`ω`-compatible along it, equal to the same structures `J_q(t)` beyond the height `R₁'` of each end.
-Then the realizations `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operators of the
-data with continuation necks `(J, G, H, L)` and `(J', G', H, L')` have the same index. -/
+/-- *The index along a pair of pants with continuation necks does not depend on the necks.* Under
+the hypotheses of
+{name}`isFredholm_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation`, suppose also
+that {lean}`J` is {lean}`ω`-tame. Let $`G'_q` be other jointly $`C^2` period-one inner Hamiltonians,
+$`L'_q` other neck positions, and {lean}`J'` other {lean}`ω`-tame almost complex structures, $`C^1`
+along {lean}`u` and {lean}`ω`-compatible along it, equal to the same structures $`J_q(t)` beyond the
+height {lean}`R₁'` of each end. Then the realizations $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the
+linearized Floer operators of the data with continuation necks $`(J, G, H, L)` and
+$`(J', G', H, L')` have the same index. -/
 theorem index_floerConformalSobolevOperator_pairOfPantsContinuationPerturbation_eq
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {G G' H : Puncture → ℝ → F → ℝ}
     (hG : ∀ q, Periodic (G q) 1) (hG' : ∀ q, Periodic (G' q) 1) (hH : ∀ q, Periodic (H q) 1)

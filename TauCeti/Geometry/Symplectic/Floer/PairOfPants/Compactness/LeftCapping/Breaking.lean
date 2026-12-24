@@ -11,91 +11,100 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.MovingEnds
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the ends of the left capping family
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input end at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts
-compare with continuation maps. The comparison runs along the input-exchange family capped at `0`:
-the data `K_{L,c} = TauCeti.Floer.cappedExchangePerturbation H L c`, `0 ≤ c ≤ 1`, with neck length
-`L > 2`, on the capped domain `S₁ = ℂ ∖ {1}`. This domain has two ends, the input end at `1` and
-the output end recentred at `c`. Beyond the height `L` of the input end at `1`, every member of the
-family is the cylindrical datum `H_1(t) dt`, whatever `L` and `c`
-(`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`). Solutions of the family with
-bounded energy converge off finitely many bubbling points to a solution with an asymptotic orbit at
-each end (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.LimitOrbit`).
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input end at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder
+whose counts compare with continuation maps. The comparison runs along the input-exchange family
+capped at $`0`: the data $`K_{L,c}` given by {name}`TauCeti.Floer.cappedExchangePerturbation`
+applied to $`H`, $`L` and $`c`, $`0 \le c \le 1`, with neck length $`L > 2`, on the capped domain
+$`S_1 = \mathbb{C} \setminus \{1\}`. This domain has two ends, the input end at $`1` and the output
+end recentred at $`c`. Beyond the height $`L` of the input end at $`1`, every member of the family
+is the cylindrical datum $`H_1(t) dt`, whatever $`L` and $`c`
+({name}`TauCeti.Floer.cappedExchangePerturbation_eq_smul_endAngularForm`). Solutions of the family
+with bounded energy converge off finitely many bubbling points to a solution with an asymptotic
+orbit at each end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LeftCapping.LimitOrbit`).
 Energy may also escape along an end, where a Floer cylinder breaks off. This file finds it along
 both ends.
 
-* **The input end at `1`.** Read the input end at `1` in its end chart `φ_1(s, t)`
-  (`TauCeti.Floer.endChart`), in which `s → ∞` along the end. Its whole image lies in `S₁`, since
-  the chart never takes the value `1` of the centre of the end
-  (`TauCeti.Floer.equivRealProdCLM_symm_endChart_ne_endCenter`). So the reading `wₖ = uₖ ∘ φ_1` of a
-  smooth solution `uₖ` on `S₁` is smooth on the whole cylinder, of period one in `t`. Beyond the
-  height `max T₀ Λ`, where `Lₖ ≤ Λ` and the structures are end structures `J_1(t)` beyond `T₀`, the
-  reading solves the Floer equation of the cylindrical datum `H_1(t) dt` for the structures
-  `J_1(t)`, and its energy over the half-strip beyond that height is at most the energy of `uₖ`. On
-  this end of sign `+1` the positive end chart `φ'_1` is `φ_1`
-  (`TauCeti.Floer.positiveEndChart_of_endSign_eq_one`), so the breaking of Floer cylinders along an
-  end where the data are cylindrical,
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking`, applies to the readings
-  beyond `max T₀ Λ`, with a threshold `δ` that depends only on the end data, not on the neck lengths
-  or the parameters.
-* **The output end recentred at `c`.** Read the output end through its end chart moved by `c`,
-  `(s, t) ↦ φ_∞(-s, t) + (c, 0)`, in which `s → ∞` along the end. This reading meets the puncture
-  `1` for small `s`, but its part `s > 0` lies in `S₁`
-  (`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_inf_add_ne_one`). Beyond the height `2`,
-  every member of the family with `L ≥ 2` is `H_∞(t) dt` there, whatever `L` and `c`
-  (`TauCeti.Floer.cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`). In the
-  positive end chart `ζ ↦ φ_∞(-ζ)` moved by `c`, in which the output end is a positive end, the
-  reading of a solution `uₖ` with structures `J_∞(t)` beyond the height `T₀` is therefore a Floer
-  half-cylinder of the reversed Hamiltonian `-H_∞(-t)` and the structures `J_∞(-t)` beyond the
-  height `max T₀ 2`, with energy at most that of `uₖ`
-  (`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart` in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`). The breaking of Floer half-cylinders smooth on a
-  half-cylinder, `TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`, applies to these
-  readings, again with a threshold `δ` independent of the neck lengths and the parameters.
+* *The input end at $`1`.* Read the input end at $`1` in its end chart $`\varphi_1(s, t)`
+  ({name}`TauCeti.Floer.endChart`), in which $`s \to \infty` along the end. Its whole image lies in
+  $`S_1`, since the chart never takes the value $`1` of the centre of the end
+  ({name}`TauCeti.Floer.equivRealProdCLM_symm_endChart_ne_endCenter`). So the reading
+  $`w_k = u_k \circ \varphi_1` of a smooth solution $`u_k` on $`S_1` is smooth on the whole
+  cylinder, of period one in $`t`. Beyond the height $`\max T_0 \Lambda`, where $`L_k \le \Lambda`
+  and the structures are end structures $`J_1(t)` beyond $`T_0`, the reading solves the Floer
+  equation of the cylindrical datum $`H_1(t) dt` for the structures $`J_1(t)`, and its energy over
+  the half-strip beyond that height is at most the energy of $`u_k`. On this end of sign $`+1` the
+  positive end chart $`\varphi'_1` is $`\varphi_1`
+  ({name}`TauCeti.Floer.positiveEndChart_of_endSign_eq_one`), so the breaking of Floer cylinders
+  along an end where the data are cylindrical,
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking`, applies to the
+  readings beyond $`\max T_0 \Lambda`, with a threshold $`\delta` that depends only on the end data,
+  not on the neck lengths or the parameters.
+* *The output end recentred at $`c`.* Read the output end through its end chart moved by $`c`,
+  $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c, 0)`, in which $`s \to \infty` along the end. This
+  reading meets the puncture $`1` for small $`s`, but its part $`s > 0` lies in $`S_1`
+  ({name}`TauCeti.Floer.equivRealProdCLM_symm_positiveEndChart_inf_add_ne_one`). Beyond the height
+  $`2`, every member of the family with $`L \ge 2` is $`H_{\infty}(t) dt` there, whatever $`L` and
+  $`c` ({name}`TauCeti.Floer.cappedExchangePerturbation_add_one_mul_comp_eq_smul_endAngularForm`).
+  In the positive end chart $`\zeta \mapsto \varphi_{\infty}(-\zeta)` moved by $`c`, in which the
+  output end is a positive end, the reading of a solution $`u_k` with structures $`J_{\infty}(t)`
+  beyond the height $`T_0` is therefore a Floer half-cylinder of the reversed Hamiltonian
+  $`-H_{\infty}(-t)` and the structures $`J_{\infty}(-t)` beyond the height $`\max T_0 2`, with
+  energy at most that of $`u_k`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The breaking of Floer
+  half-cylinders smooth on a half-cylinder,
+  {module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`, applies to these readings,
+  again with a threshold $`\delta` independent of the neck lengths and the parameters.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_one_cappedExchange`:
-  for smooth solutions of the left capping family with neck lengths `2 < Lₖ ≤ Λ`, parameters
-  `0 ≤ cₖ ≤ 1` and energy at most `E₀`, and heights `Rₖ → ∞`, a subsequence of the translated
-  readings `uₖ(φ_1(z + (Rₖ, 0)))` converges in `C¹`, off the translates `Z + (0, n)` of a finite set
-  `Z` of the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer cylinder of `H_1(t) dt` and `J_1(t)` of
-  energy at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_one_cappedExchange`:
-  when moreover the one-periodic orbits of `H_1` are nondegenerate, the limit cylinder runs from an
-  orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_cappedExchange`:
-  for smooth solutions of the left capping family with neck lengths `Lₖ ≥ 2`, parameters
-  `0 ≤ cₖ ≤ 1` and energy at most `E₀`, and heights `Rₖ → ∞`, a subsequence of the translated
-  readings `uₖ(φ_∞(-(z + (Rₖ, 0))) + (cₖ, 0))` of the recentred output end converges in `C¹`, off
-  the translates `Z + (0, n)` of a finite set `Z` of the strip with `#Z * δ ≤ E₀`, to a `C¹` Floer
-  cylinder of `-H_∞(-t) dt` and `J_∞(-t)` of energy at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange`:
-  when moreover the one-periodic orbits of `-H_∞(-t)` are nondegenerate, the limit cylinder runs
-  from an orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_one_cappedExchange)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_one_cappedExchange`:
+  for smooth solutions of the left capping family with neck lengths $`2 < L_k \le \Lambda`,
+  parameters $`0 \le c_k \le 1` and energy at most $`E_0`, and heights $`R_k \to \infty`, a
+  subsequence of the translated readings $`u_k(\varphi_1(z + (R_k, 0)))` converges in $`C^1`, off
+  the translates $`Z + (0, n)` of a finite set $`Z` of the strip with $`\#Z \cdot \delta \le E_0`,
+  to a $`C^1` Floer cylinder of $`H_1(t) dt` and $`J_1(t)` of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_one_cappedExchange)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_one_cappedExchange`:
+  when moreover the one-periodic orbits of $`H_1` are nondegenerate, the limit cylinder runs from an
+  orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_cappedExchange)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_cappedExchange`:
+  for smooth solutions of the left capping family with neck lengths $`L_k \ge 2`, parameters
+  $`0 \le c_k \le 1` and energy at most $`E_0`, and heights $`R_k \to \infty`, a subsequence of the
+  translated readings $`u_k(\varphi_{\infty}(-(z + (R_k, 0))) + (c_k, 0))` of the recentred output
+  end converges in $`C^1`, off the translates $`Z + (0, n)` of a finite set $`Z` of the strip with
+  $`\#Z \cdot \delta \le E_0`, to a $`C^1` Floer cylinder of $`-H_{\infty}(-t) dt` and
+  $`J_{\infty}(-t)` of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange`:
+  when moreover the one-periodic orbits of $`-H_{\infty}(-t)` are nondegenerate, the limit cylinder
+  runs from an orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
 
-Reflected back, `w ↦ v(-w)` is a Floer cylinder of `H_∞` and `J_∞(t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`), and the orbits of
-`-H_∞(-t)`, run backwards, are those of `H_∞`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+Reflected back, $`w \mapsto v(-w)` is a Floer cylinder of $`H_{\infty}` and $`J_{\infty}(t)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`),
+and the orbits of $`-H_{\infty}(-t)`, run backwards, are those of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 
 These are the first broken levels along the two ends. The selection of the heights of all levels
-with no loss of energy and the bubbles at the points of `Z` are not treated here.
+with no loss of energy and the bubbles at the points of $`Z` are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -116,35 +125,40 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {e : M → F}
   {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- The end chart of the end at `1` never takes the value `1`, so it maps into `S₁ = ℂ ∖ {1}`. -/
+/-- The end chart of the end at $`1` never takes the value $`1`, so it maps into
+$`S_1 = \mathbb{C} \setminus \{1\}`. -/
 private theorem equivRealProdCLM_symm_endChart_one_ne_one (ζ : ℝ × ℝ) :
     equivRealProdCLM.symm (endChart one ζ) ≠ 1 := by
   simpa only [endCenter_one] using equivRealProdCLM_symm_endChart_ne_endCenter one ζ
 
-/-- **The translated input ends of solutions of the left capping family in a closed manifold
-converge in `C¹` to a Floer cylinder of finite energy.** Let `ω` be a nondegenerate two-form on a
-closed manifold `M`, let `H` be Hamiltonians with `H_1` of period one and `C³`, and let `K_{L,c}`
-be the member `c` of the input-exchange family capped at `0`, with neck length `L`, on the capped
-domain `S₁ = ℂ ∖ {1}`. Let `J_1(t)` be end structures on the tangent spaces of `M`, of period one,
-tamed by `ω` and `C²` in the charts of `M`, and let `e : M → F` be an injective `C¹` map into a
-normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth maps on `S₁` solving the Floer equation of `K_{Lₖ,cₖ}` there for
-structures `Jₖ`, with `2 < Lₖ ≤ Λ` and `0 ≤ cₖ ≤ 1`, where beyond the height `T₀` of the input end
-at `1` the structures `Jₖ` are the end structures `J_1(t)`, and with energy over `S₁` at most
-`E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z` in the strip
-`ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`, for the
-translated ends `vₖ(z) = uₖ(φ_1(z + (Rₖ, 0)))` in the end chart and writing `G` for the complement
-of the translates `Z + (0, n)` of `Z`,
+/-- *The translated input ends of solutions of the left capping family in a closed manifold converge
+in $`C^1` to a Floer cylinder of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a
+closed manifold {lean}`M`, let {lean}`H` be Hamiltonians with $`H_1` of period one and $`C^3`, and
+let $`K_{L,c}` be the member $`c` of the input-exchange family capped at $`0`, with neck length
+$`L`, on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}`. Let $`J_1(t)` be end structures on
+the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of
+{lean}`M`, and let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the
+Whitney embedding. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth maps on $`S_1` solving the Floer equation of $`K_{L_k,c_k}` there for structures $`J_k`, with
+$`2 < L_k \le \Lambda` and $`0 \le c_k \le 1`, where beyond the height $`T_0` of the input end at
+$`1` the structures $`J_k` are the end structures $`J_1(t)`, and with energy over $`S_1` at most
+$`E_0 \ge 0`. Let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a finite
+set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v`
+of period one in $`t` such that, along $`\varphi`, for the translated ends
+$`v_k(z) = u_k(\varphi_1(z + (R_k, 0)))` in the end chart and writing {lean}`G` for the complement
+of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H_1(t) dt`;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J_1(t, v) (∂ₜv - X_{H_1(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H_1(t) dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J_1(t, v) (\partial_t v - X_{H_1(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_one_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H one) 1)
@@ -209,22 +223,24 @@ theorem
     (isOpen_ne_fun equivRealProdCLM.symm.continuous continuous_const)
     equivRealProdCLM_symm_endChart_one_ne_one hR hu hfl hE0 hE
 
-/-- **The translated input ends of solutions of the left capping family in a closed manifold
-converge to a Floer cylinder between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_one_cappedExchange`,
-let moreover `H_1` be `C⁴`, the end structures `J_1(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of `H_1`
-be nondegenerate. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth
-solutions on the capped domain `S₁ = ℂ ∖ {1}` of the Floer equation of `K_{Lₖ,cₖ}` for structures
-`Jₖ`, with `2 < Lₖ ≤ Λ` and `0 ≤ cₖ ≤ 1`, equal to `J_1(t)` beyond the height `T₀` of the input
-end at `1`, and with energy over `S₁` at most `E₀ ≥ 0`, and let `Rₖ → ∞` be heights. Then there
-are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map
-`v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z` and solving there the Floer
-equation of `H_1(t) dt` and `J_1(t)`, whose energy density is integrable over the strip with
-integral at most `E₀`, such that the translated ends `u_{φ n}(φ_1(z + (R_{φ n}, 0)))` converge to
-`v` off the translates of `Z`, locally uniformly after applying `e`, and the loops of `v` converge
-uniformly after applying `e`, and pointwise in `M`, to a one-periodic orbit `x₋` of `H_1` as
-`s → -∞` and to a one-periodic orbit `x₊` of `H_1` as `s → ∞`. -/
+/-- *The translated input ends of solutions of the left capping family in a closed manifold converge
+to a Floer cylinder between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_one_cappedExchange`,
+let moreover $`H_1` be $`C^4`, the end structures $`J_1(t)` be $`C^3` in the charts of {lean}`M`,
+{lean}`e` have injective differential into a finite-dimensional space, and let every one-periodic
+orbit of $`H_1` be nondegenerate. There is a threshold $`\delta > 0` with the following property.
+Let $`u_k` be smooth solutions on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}` of the Floer
+equation of $`K_{L_k,c_k}` for structures $`J_k`, with $`2 < L_k \le \Lambda` and
+$`0 \le c_k \le 1`, equal to $`J_1(t)` beyond the height $`T_0` of the input end at $`1`, and with
+energy over $`S_1` at most $`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`, $`C^1` off the translates
+$`Z + (0, n)` of $`Z` and solving there the Floer equation of $`H_1(t) dt` and $`J_1(t)`, whose
+energy density is integrable over the strip with integral at most $`E_0`, such that the translated
+ends $`u_{\varphi n}(\varphi_1(z + (R_{\varphi n}, 0)))` converge to $`v` off the translates of
+$`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after
+applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of $`H_1` as
+$`s \to -\infty` and to a one-periodic orbit $`x_+` of $`H_1` as $`s \to \infty`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_one_cappedExchange
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hH : Periodic (H one) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H one)))
@@ -294,7 +310,8 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 /-! ### The output end recentred at the parameter
 
 The results of this section read solutions through a moved end chart
-(`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`). -/
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`).
+-/
 
 namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
@@ -307,14 +324,16 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- **The recentred output end of the left capping family as an end read through an affine map.**
-For the member `K_{L,c}`, `L ≥ 2`, `0 ≤ c ≤ 1`, of the left capping family, read through the
-translation `w ↦ c + 1 w` in the positive end chart of the output end: beyond the height `max T₀ 2`
-the datum is `H_∞(t) dt`, structures equal to `J_∞(t)` beyond `T₀` in the chart
-`(s, t) ↦ φ_∞(-s, t) + (c, 0)` are the end structures `J_∞(-t)`, with the time reversed by the
-positive end chart, and the end lies in `S₁ = ℂ ∖ {1}`. These are the hypotheses on the data of the
-results along ends read through affine maps, such as
-`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`. -/
+/-- *The recentred output end of the left capping family as an end read through an affine map.* For
+the member $`K_{L,c}`, $`L \ge 2`, $`0 \le c \le 1`, of the left capping family, read through the
+translation $`w \mapsto c + 1 w` in the positive end chart of the output end: beyond the height
+{lean}`max T₀ 2` the datum is $`H_{\infty}(t) dt`, structures equal to $`J_{\infty}(t)` beyond
+{lean}`T₀` in the chart $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c, 0)` are the end structures
+$`J_{\infty}(-t)`, with the time reversed by the positive end chart, and the end lies in
+$`S_1 = \mathbb{C} \setminus \{1\}`. These are the hypotheses on the data of the results along ends
+read through affine maps, such as
+{name}`contMDiffOn_and_floer_and_setIntegral_le_realChart_add_mul_positiveEndChart`.
+-/
 theorem
     cappedExchangePerturbation_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_inf_mem
     {T₀ L c : ℝ} (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -337,14 +356,15 @@ theorem
       (two_pos.trans_le ((le_max_right T₀ 2).trans hζ.le))
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The recentred output end of a solution of the left capping family is a Floer
-half-cylinder.** Let `L ≥ 2` and `0 ≤ c ≤ 1`, and let `u` be a `Cⁿ` solution, `n ≥ 1`, of the
-Floer equation for `K_{L,c}` and `J(z, x)` on `S₁ = ℂ ∖ {1}`, of energy at most `E₀ ≥ 0` there,
-where `J` is the structure `J_∞(t, x)`, tamed by `ω`, beyond `T₀` on the output end read through
-`(s, t) ↦ φ_∞(-s, t) + (c, 0)`. Then `v(z) = u(φ_∞(-z) + (c, 0))` is `Cⁿ` on `s > max T₀ 2` and of
-period one in `t`, and it solves the Floer equation for the reversed Hamiltonian `-H_∞(-t)` and
-the structures `J_∞(-t)` on `s ≥ max T₀ 2 + 1`, with integrable energy density over the half-strip
-`[max T₀ 2 + 1, ∞) × [0, 1)` and energy at most `E₀` there. -/
+/-- *The recentred output end of a solution of the left capping family is a Floer half-cylinder.*
+Let $`L \ge 2` and $`0 \le c \le 1`, and let {lean}`u` be a $`C^n` solution, $`n \ge 1`, of the
+Floer equation for $`K_{L,c}` and $`J(z, x)` on $`S_1 = \mathbb{C} \setminus \{1\}`, of energy at
+most $`E_0 \ge 0` there, where {lean}`J` is the structure $`J_{\infty}(t, x)`, tamed by {lean}`ω`,
+beyond {lean}`T₀` on the output end read through $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c, 0)`.
+Then $`v(z) = u(\varphi_{\infty}(-z) + (c, 0))` is $`C^n` on $`s > \max T_0 2` and of period one in
+$`t`, and it solves the Floer equation for the reversed Hamiltonian $`-H_{\infty}(-t)` and the
+structures $`J_{\infty}(-t)` on $`s \ge \max T_0 2 + 1`, with integrable energy density over the
+half-strip $`[\max T_0 2 + 1, \infty) \times [0, 1)` and energy at most {lean}`E₀` there. -/
 private theorem floer_and_setIntegral_le_endChart_inf_cappedExchange (hω : ω.IsNondegenerate)
     (hH : Periodic (H inf) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 (uncurry (H inf)))
     {L c T₀ : ℝ} (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -385,35 +405,40 @@ private theorem floer_and_setIntegral_le_endChart_inf_cappedExchange (hω : ω.I
   rwa [comp_realChart_ofReal_add_one_mul_comp_positiveEndChart_inf,
     positiveEndHamiltonian_of_endSign_eq_neg_one _ endSign_inf] at hend
 
-/-- **The translated recentred output ends of solutions of the left capping family in a closed
-manifold converge in `C¹` to a Floer cylinder of finite energy.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M`, let `H` be Hamiltonians with `H_∞` of period one and `C³`, and
-let `K_{L,c}` be the member `c` of the input-exchange family capped at `0`, with neck length `L`,
-on the capped domain `S₁ = ℂ ∖ {1}`. Let `J_∞(t)` be end structures on the tangent spaces of `M`,
-of period one, tamed by `ω` and `C²` in the charts of `M`, and let `e : M → F` be an injective `C¹`
-map into a normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be smooth maps on `S₁` solving the Floer equation of `K_{Lₖ,cₖ}` there
-for structures `Jₖ`, with `Lₖ ≥ 2` and `0 ≤ cₖ ≤ 1`, where beyond the height `T₀` of the output
-end, read through `(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, the structures `Jₖ` are the end structures
-`J_∞(t)`, and with energy over `S₁` at most `E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Read the output end
-in the positive end chart `ζ ↦ φ_∞(-ζ)` moved by `cₖ`, through the translates
-`vₖ(z) = uₖ(φ_∞(-(z + (Rₖ, 0))) + (cₖ, 0))`. Then there are a subsequence `φ`, a finite set `Z` in
-the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`,
-writing `G` for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated recentred output ends of solutions of the left capping family in a closed
+manifold converge in $`C^1` to a Floer cylinder of finite energy.* Let {lean}`ω` be a nondegenerate
+two-form on a closed manifold {lean}`M`, let {lean}`H` be Hamiltonians with $`H_{\infty}` of period
+one and $`C^3`, and let $`K_{L,c}` be the member $`c` of the input-exchange family capped at $`0`,
+with neck length $`L`, on the capped domain $`S_1 = \mathbb{C} \setminus \{1\}`. Let
+$`J_{\infty}(t)` be end structures on the tangent spaces of {lean}`M`, of period one, tamed by
+{lean}`ω` and $`C^2` in the charts of {lean}`M`, and let $`e : M \to F` be an injective $`C^1` map
+into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth maps on $`S_1` solving the Floer equation of $`K_{L_k,c_k}`
+there for structures $`J_k`, with $`L_k \ge 2` and $`0 \le c_k \le 1`, where beyond the height
+$`T_0` of the output end, read through $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, the
+structures $`J_k` are the end structures $`J_{\infty}(t)`, and with energy over $`S_1` at most
+$`E_0 \ge 0`. Let $`R_k \to \infty` be heights. Read the output end in the positive end chart
+$`\zeta \mapsto \varphi_{\infty}(-\zeta)` moved by $`c_k`, through the translates
+$`v_k(z) = u_k(\varphi_{\infty}(-(z + (R_k, 0))) + (c_k, 0))`. Then there are a subsequence
+$`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t` such that, along $`\varphi`,
+writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the reversed datum
-  `-H_∞(-t) dt`;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation for the reversed Hamiltonian `-H_∞(-t)` and the structures
-  `J_∞(-t)` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`.
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the reversed
+  datum $`-H_{\infty}(-t) dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation for the reversed Hamiltonian $`-H_{\infty}(-t)` and the structures
+  $`J_{\infty}(-t)` on {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`.
 
-Reflected back, `w ↦ v(-w)` is a Floer cylinder of `H_∞` and `J_∞(t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`). -/
+Reflected back, $`w \mapsto v(-w)` is a Floer cylinder of $`H_{\infty}` and $`J_{\infty}(t)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`).
+-/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_cappedExchange
     (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
@@ -478,24 +503,29 @@ theorem
   exact h hR (lt_add_one (max T₀ 2)) (fun k ↦ (hend k).1) (fun k ↦ (hend k).2.1)
     (fun k ↦ (hend k).2.2.1) (fun k ↦ (hend k).2.2.2.1) fun k ↦ (hend k).2.2.2.2
 
-/-- **The translated recentred output ends of solutions of the left capping family in a closed
-manifold converge to a Floer cylinder between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_cappedExchange`,
-let moreover `H_∞` be `C⁴`, the end structures `J_∞(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-reversed Hamiltonian `-H_∞(-t)` be nondegenerate. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth solutions on the capped domain `S₁ = ℂ ∖ {1}` of the Floer equation of
-`K_{Lₖ,cₖ}` for structures `Jₖ`, with `Lₖ ≥ 2` and `0 ≤ cₖ ≤ 1`, equal to `J_∞(t)` beyond the
-height `T₀` of the output end read through `(s, t) ↦ φ_∞(-s, t) + (cₖ, 0)`, and with energy over
-`S₁` at most `E₀ ≥ 0`, and let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set
-`Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`, `C¹` off the
-translates `Z + (0, n)` of `Z` and solving there the Floer equation of `-H_∞(-t) dt` and `J_∞(-t)`,
-whose energy density is integrable over the strip with integral at most `E₀`, such that the
-translated ends `u_{φ n}(φ_∞(-(z + (R_{φ n}, 0))) + (c_{φ n}, 0))` converge to `v` off the
-translates of `Z`, locally uniformly after applying `e`, and the loops of `v` converge uniformly
-after applying `e`, and pointwise in `M`, to a one-periodic orbit `x₋` of `-H_∞(-t)` as `s → -∞`
-and to a one-periodic orbit `x₊` of `-H_∞(-t)` as `s → ∞`. Run backwards, these are orbits of
-`H_∞` (`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`). -/
+/-- *The translated recentred output ends of solutions of the left capping family in a closed
+manifold converge to a Floer cylinder between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_endChart_inf_cappedExchange`,
+let moreover $`H_{\infty}` be $`C^4`, the end structures $`J_{\infty}(t)` be $`C^3` in the charts of
+{lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
+one-periodic orbit of the reversed Hamiltonian $`-H_{\infty}(-t)` be nondegenerate. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions on the capped
+domain $`S_1 = \mathbb{C} \setminus \{1\}` of the Floer equation of $`K_{L_k,c_k}` for structures
+$`J_k`, with $`L_k \ge 2` and $`0 \le c_k \le 1`, equal to $`J_{\infty}(t)` beyond the height $`T_0`
+of the output end read through $`(s, t) \mapsto \varphi_{\infty}(-s, t) + (c_k, 0)`, and with energy
+over $`S_1` at most $`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence
+$`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`, $`C^1` off the translates
+$`Z + (0, n)` of $`Z` and solving there the Floer equation of $`-H_{\infty}(-t) dt` and
+$`J_{\infty}(-t)`, whose energy density is integrable over the strip with integral at most $`E_0`,
+such that the translated ends
+$`u_{\varphi n}(\varphi_{\infty}(-(z + (R_{\varphi n}, 0))) + (c_{\varphi n}, 0))` converge to $`v`
+off the translates of $`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v`
+converge uniformly after applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit
+$`x_-` of $`-H_{\infty}(-t)` as $`s \to -\infty` and to a one-periodic orbit $`x_+` of
+$`-H_{\infty}(-t)` as $`s \to \infty`. Run backwards, these are orbits of $`H_{\infty}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+-/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_endChart_inf_cappedExchange
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hH : Periodic (H inf) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (H inf)))

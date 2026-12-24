@@ -11,109 +11,120 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNec
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold
 import TauCeti.Topology.DiscreteSubset
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness on the whole pieces at the long-neck end of the capping families
 
-The unit property of the pair-of-pants product is proved with the *capping families*: plumbing the
-negative PSS plane with Hamiltonian `H_q` into an input end `q ∈ {0, 1}` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L` on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. As `L → ∞` the capped cylinder breaks into the pair of
-pants and the inserted plane, read through the plumbing chart `ψ_L` of the end `q`.
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck` proves Gromov–Floer
-compactness at this end in a closed manifold `M` on one compact window of each piece at a time,
-with finitely many bubbling points in each window. This file proves it on the whole of both
-pieces: on all of `S`, and on the whole plane `ℝ × ℝ`, its pole included.
+The unit property of the pair-of-pants product is proved with the _capping families_: plumbing the
+negative PSS plane with Hamiltonian $`H_q` into an input end $`q \in \{0, 1\}` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the datum $`K_L` given by {name}`TauCeti.Floer.plumbedPerturbation` applied to
+({name}`Pi.single` $`\infty` $`H_q`), $`H`, $`q` and $`L` on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. As $`L \to \infty` the capped
+cylinder breaks into the pair of pants and the inserted plane, read through the plumbing chart
+$`\psi_L` of the end $`q`.
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck` proves
+Gromov–Floer compactness at this end in a closed manifold $`M` on one compact window of each piece
+at a time, with finitely many bubbling points in each window. This file proves it on the whole of
+both pieces: on all of $`S`, and on the whole plane $`\mathbb{R} \times \mathbb{R}`, its pole
+included.
 
-The solutions `uₖ` have neck lengths `Lₖ → ∞` and Floer energy at most `E`. Put
-`Rₖ = (Lₖ - 2) / 2`.
+The solutions $`u_k` have neck lengths $`L_k \to \infty` and Floer energy at most $`E`. Put
+$`R_k = (L_k - 2) / 2`.
 
-* **The pair of pants.** The interiors of the truncations `S_{Rₖ}` are open subsets of `S` which
-  eventually contain every compact subset of `S` (`TauCeti.Floer.exhaustion_interior_truncation`).
-  On `S_{Rₖ}` the capping datum is the pair-of-pants datum of the `H_q`
-  (`isComplexLinearMap_perturbedMFDeriv_pairOfPantsPerturbation_of_subset_truncation` in the
-  namespace `TauCeti.SmoothTwoForm`), and the energy of `uₖ` there is at most `E`
-  (`integrableOn_and_setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`).
-* **The inserted plane.** The open discs `‖w‖ < 2 exp (2π Rₖ)` exhaust the plane. On the closed
-  disc, which lies outside the circle `s_∞ = -Lₖ/2` of the end of the plane
-  (`TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_inf_le`), `uₖ ∘ ψ_{Lₖ}` solves
-  the Floer equation of the negative plane datum of `H_q`
-  (`contMDiffOn_and_isComplexLinearMap_comp_realChart_plumbingMap_single_inf` in the namespace
-  `TauCeti.SmoothTwoForm`), with energy at most `E`
-  (`integrableOn_and_setIntegral_floerEnergyDensity_comp_realChart_plumbingMap_le`).
+* *The pair of pants.* The interiors of the truncations $`S_{R_k}` are open subsets of $`S` which
+  eventually contain every compact subset of $`S`
+  ({name}`TauCeti.Floer.exhaustion_interior_truncation`). On $`S_{R_k}` the capping datum is the
+  pair-of-pants datum of the $`H_q`
+  ({name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_pairOfPantsPerturbation_of_subset_truncation)}`isComplexLinearMap_perturbedMFDeriv_pairOfPantsPerturbation_of_subset_truncation`
+  in the namespace {name}`TauCeti.SmoothTwoForm`), and the energy of $`u_k` there is at most $`E`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le)}`integrableOn_and_setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`).
+* *The inserted plane.* The open discs $`\|w\| < 2 \exp (2\pi R_k)` exhaust the plane. On the closed
+  disc, which lies outside the circle $`s_{\infty} = -L_k/2` of the end of the plane
+  ({name}`TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_inf_le`),
+  $`u_k \circ \psi_{L_k}` solves the Floer equation of the negative plane datum of $`H_q`
+  ({name (full := TauCeti.SmoothTwoForm.contMDiffOn_and_isComplexLinearMap_comp_realChart_plumbingMap_single_inf)}`contMDiffOn_and_isComplexLinearMap_comp_realChart_plumbingMap_single_inf`
+  in the namespace {name}`TauCeti.SmoothTwoForm`), with energy at most $`E`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_comp_realChart_plumbingMap_le)}`integrableOn_and_setIntegral_floerEnergyDensity_comp_realChart_plumbingMap_le`).
 
-On each piece the data no longer depend on `Lₖ`, so the compactness theorem for solutions on
+On each piece the data no longer depend on $`L_k`, so the compactness theorem for solutions on
 exhausting domains in a closed manifold
-(`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete` in the namespace
-`TauCeti.SmoothTwoForm`) applies, first to the pair of pants and then, along the resulting
-subsequence, to the plane. The proof follows the whole-piece theorem for plumbed four-punctured
-spheres, `exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global`). The bubbling sets
-meet every compact subset of the piece in finitely many points; they are not shown to be finite.
-On the pair of pants, when the structures agree on the truncations with one structure that is
-cylindrical on its three ends, a separate argument gives a subsequence converging off a finite set
-of at most `E/δ` bubbling points, for a threshold `δ > 0`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping_pairOfPants` in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Finite`); on the
-inserted plane no such finiteness is shown.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`
+in the namespace {name}`TauCeti.SmoothTwoForm`) applies, first to the pair of pants and then, along
+the resulting subsequence, to the plane. The proof follows the whole-piece theorem for plumbed
+four-punctured spheres,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global`). The
+bubbling sets meet every compact subset of the piece in finitely many points; they are not shown to
+be finite. On the pair of pants, when the structures agree on the truncations with one structure
+that is cylindrical on its three ends, a separate argument gives a subsequence converging off a
+finite set of at most $`E/\delta` bubbling points, for a threshold $`\delta > 0`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Finite")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_capping_pairOfPants`
+in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Finite`);
+on the inserted plane no such finiteness is shown.
 
-For smooth solutions the `C¹` form of that compactness theorem
-(`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete` in the namespace
-`TauCeti.SmoothTwoForm`) applies on each piece with the same exhaustions. The limits are then `C¹`
-Floer solutions of the data of their piece off the bubbling sets, the convergence holds in `C¹`
-there, and no energy is created: on each piece the energy of the limit off its bubbling set is at
-most `E`, by Fatou's lemma along the exhausting domains. Finite energy is a hypothesis of the
-theorems on the convergence of the ends to periodic orbits; they need a solution on the whole piece,
-so they apply to the limits only once the bubbling points are removed.
+For smooth solutions the $`C^1` form of that compactness theorem
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete`
+in the namespace {name}`TauCeti.SmoothTwoForm`) applies on each piece with the same exhaustions. The
+limits are then $`C^1` Floer solutions of the data of their piece off the bubbling sets, the
+convergence holds in $`C^1` there, and no energy is created: on each piece the energy of the limit
+off its bubbling set is at most $`E`, by Fatou's lemma along the exhausting domains. Finite energy
+is a hypothesis of the theorems on the convergence of the ends to periodic orbits; they need a
+solution on the whole piece, so they apply to the limits only once the bubbling points are removed.
 
-Nor is energy created by the two pieces together: the energies of the limit `v` on the pair of
-pants and of the limit `v'` on the plane, off their bubbling sets, are together at most `E`
-(`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping`). For each `k`, the
-truncation `S_{Rₖ}` and the image under `ψ_{Lₖ}` of the disc `‖w‖ ≤ 2 exp (2π Rₖ)` are disjoint in
-the capped cylinder, so the energies of `uₖ` and of `uₖ ∘ ψ_{Lₖ}` over these two windows are
-together at most `E`
-(`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le` in the
-namespace `TauCeti.SmoothTwoForm`). Fatou's lemma along the exhausting domains, for the two
-sequences together, carries this joint bound to the limits
-(`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto` in the
-namespace `TauCeti.SmoothTwoForm`). This is the energy bookkeeping of the broken configuration on
-the whole pieces, as `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global`
-does for plumbed four-punctured spheres.
+Nor is energy created by the two pieces together: the energies of the limit $`v` on the pair of
+pants and of the limit $`v'` on the plane, off their bubbling sets, are together at most $`E`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping)}`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping`).
+For each $`k`, the truncation $`S_{R_k}` and the image under $`\psi_{L_k}` of the disc
+$`\|w\| \le 2 \exp (2\pi R_k)` are disjoint in the capped cylinder, so the energies of $`u_k` and of
+$`u_k \circ \psi_{L_k}` over these two windows are together at most $`E`
+({name (full := TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le)}`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_single_inf_le`
+in the namespace {name}`TauCeti.SmoothTwoForm`). Fatou's lemma along the exhausting domains, for the
+two sequences together, carries this joint bound to the limits
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto)}`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`
+in the namespace {name}`TauCeti.SmoothTwoForm`). This is the energy bookkeeping of the broken
+configuration on the whole pieces, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global` does
+for plumbed four-punctured spheres.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants`: a subsequence of the
-  solutions of a capping family converges on the whole pair of pants `S` off a set `Z` meeting
-  every compact subset of `S` in finitely many points.
-* `exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane`: read through `ψ_{Lₖ}`,
-  a subsequence converges on the whole plane off a set `Z'` meeting every compact set in finitely
-  many points.
-* `exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_longNeck`: both along a single
-  subsequence.
-* `exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants`,
-  `exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plane` and
-  `exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_longNeck`: for smooth
-  solutions, the limits are moreover `C¹` Floer solutions of finite energy off the bubbling sets,
-  and the convergence holds in `C¹`; for both pieces along one subsequence, their energies are
-  together at most `E`.
-* `integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping`: `C¹` limits on
-  open subsets of the two pieces have integrable energy densities, and their energies are together
-  at most `E`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants)}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants`:
+  a subsequence of the solutions of a capping family converges on the whole pair of pants $`S` off a
+  set $`Z` meeting every compact subset of $`S` in finitely many points.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane)}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane`:
+  read through $`\psi_{L_k}`, a subsequence converges on the whole plane off a set $`Z'` meeting
+  every compact set in finitely many points.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_longNeck)}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_longNeck`:
+  both along a single subsequence.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plane)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plane`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_longNeck)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_longNeck`:
+  for smooth solutions, the limits are moreover $`C^1` Floer solutions of finite energy off the
+  bubbling sets, and the convergence holds in $`C^1`; for both pieces along one subsequence, their
+  energies are together at most $`E`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping)}`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping`:
+  $`C^1` limits on open subsets of the two pieces have integrable energy densities, and their
+  energies are together at most $`E`.
 
 The asymptotic orbits of the limit on the pair of pants are derived in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.LimitOrbit`. The
-asymptotic orbit of the limit on the plane, the bubbles at the points of `Z` and `Z'` and the Floer
-cylinders that break off along the neck are not treated here.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.LimitOrbit`.
+The asymptotic orbit of the limit on the plane, the bubbles at the points of $`Z` and $`Z'` and the
+Floer cylinders that break off along the neck are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain).
 -/
 
@@ -135,9 +146,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- The pair of pants at the long-neck end of a capping family is exhausted by the interiors `Uₖ` of
-the truncations `S_{(Lₖ - 2)/2}`, on which the solutions are Floer pairs of pants for the structures
-`J`, of energy at most `E₀`. -/
+/-- The pair of pants at the long-neck end of a capping family is exhausted by the interiors $`U_k`
+of the truncations $`S_{(L_k - 2)/2}`, on which the solutions are Floer pairs of pants for the
+structures {lean}`J`, of energy at most {lean}`E₀`. -/
 private theorem exhaustion_capping_pants (hω : ω.IsNondegenerate) (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r)))
@@ -196,10 +207,10 @@ private theorem exhaustion_capping_pants (hω : ω.IsNondegenerate) (hq : q ≠ 
     fun k ↦ (hb k).1, fun k ↦ (hb k).2⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- The plane at the long-neck end of a capping family is exhausted by the open discs `U'ₖ` of
-radius `2 exp (2π (Lₖ - 2)/2)`, which `ψ_{Lₖ}` maps into the capped cylinder and on which the maps
-`uₖ ∘ ψ_{Lₖ}` solve the Floer equation of the negative plane datum of `Hb q` for the structures
-`J'`, with energy at most `E₀`. -/
+/-- The plane at the long-neck end of a capping family is exhausted by the open discs $`U'_k` of
+radius $`2 \exp (2\pi (L_k - 2)/2)`, which $`\psi_{L_k}` maps into the capped cylinder and on which
+the maps $`u_k \circ \psi_{L_k}` solve the Floer equation of the negative plane datum of
+{lean}`Hb q` for the structures {lean}`J'`, with energy at most {lean}`E₀`. -/
 private theorem exists_exhaustion_capping_plane (hω : ω.IsNondegenerate) (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -278,21 +289,24 @@ private theorem exists_exhaustion_capping_plane (hω : ω.IsNondegenerate) (hq :
       (by linarith [hL4 k]) (hwL k w (preimage_mono ball_subset_closedBall hw)),
     fun k ↦ (hf k).2, fun k ↦ (ha k).1, fun k ↦ (ha k).2⟩
 
-/-- **The pair-of-pants piece on the whole of `S` at the long-neck end of a capping family, in a
-closed manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `Hb` be
-period-one `C³` Hamiltonians, and let `K_L` be the capping datum obtained by plumbing the negative
-plane with Hamiltonian `Hb q` into the input end `q ∈ {0, 1}` of the pair of pants with
-Hamiltonians `Hb`, along a neck of length `L`. Let `J` be structures on the tangent spaces of `M`
-over the pair of pants `S`, `C²` read in the chart at every point of `M` and tamed by `ω` over `S`.
-Let `e : M → F` be injective and differentiable, such as the Whitney embedding, and over each
-compact subset of `S` let `J` be uniformly tame with respect to `e` and the pushforwards through `e`
-of the Hamiltonian vector fields of the components of the pair-of-pants datum of `Hb` be bounded.
-Let `uₖ` be `C³` maps on the capped cylinder `ℂ ∖ {c_q'}` of the other input `q'` solving the Floer
-equation of `K_{Lₖ}` there for structures `Jₖ`, with `Lₖ > 4`, `Lₖ → ∞` and Floer energy at most
-`E`, and with `Jₖ = J` on the truncation `S_{(Lₖ - 2)/2}`. Then there are a subsequence `σ`, a set
-`Z ⊆ S` meeting every compact subset of `S` in finitely many points, and a map `v`, continuous on
-`S \ Z`, such that along `σ` the maps `uₖ` converge to `v` on `S \ Z`, locally uniformly after
-applying `e` and pointwise in `M`. No condition is put on the images of the solutions. -/
+/-- *The pair-of-pants piece on the whole of $`S` at the long-neck end of a capping family, in a
+closed manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+{lean}`Hb` be period-one $`C^3` Hamiltonians, and let $`K_L` be the capping datum obtained by
+plumbing the negative plane with Hamiltonian {lean}`Hb q` into the input end $`q \in \{0, 1\}` of
+the pair of pants with Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`. Let {lean}`J` be
+structures on the tangent spaces of {lean}`M` over the pair of pants $`S`, $`C^2` read in the chart
+at every point of {lean}`M` and tamed by {lean}`ω` over $`S`. Let $`e : M \to F` be injective and
+differentiable, such as the Whitney embedding, and over each compact subset of $`S` let {lean}`J` be
+uniformly tame with respect to {lean}`e` and the pushforwards through {lean}`e` of the Hamiltonian
+vector fields of the components of the pair-of-pants datum of {lean}`Hb` be bounded. Let $`u_k` be
+$`C^3` maps on the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}` of the other input $`q'`
+solving the Floer equation of $`K_{L_k}` there for structures $`J_k`, with $`L_k > 4`,
+$`L_k \to \infty` and Floer energy at most {lean}`E`, and with $`J_k = J` on the truncation
+$`S_{(L_k - 2)/2}`. Then there are a subsequence $`\sigma`, a set $`Z \subseteq S` meeting every
+compact subset of $`S` in finitely many points, and a map $`v`, continuous on $`S \setminus Z`, such
+that along $`\sigma` the maps $`u_k` converge to $`v` on $`S \setminus Z`, locally uniformly after
+applying {lean}`e` and pointwise in {lean}`M`. No condition is put on the images of the solutions.
+-/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -345,23 +359,25 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants
       hJt hJc hB hU hUS hUC (fun k ↦ (hu k).mono fun z hz ↦ Or.inr (hUS k hz)) hsfl hsint hsE
   exact ⟨σ, Z, v, hσ, hZS, hZC, hvc, hlim, hpt⟩
 
-/-- **The plane piece on the whole plane at the long-neck end of a capping family, in a closed
-manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `Hb` be period-one
-`C³` Hamiltonians, and let `K_L` be the capping datum obtained by plumbing the negative plane with
-Hamiltonian `Hb q` into the input end `q ∈ {0, 1}` of the pair of pants with Hamiltonians `Hb`,
-along a neck of length `L`, with plumbing chart `ψ_L` from the plane into the capped cylinder. Let
-`J'` be structures on the tangent spaces of `M` over the whole plane, `C²` read in the chart at
-every point of `M` and tamed by `ω`. Let `e : M → F` be injective and differentiable, such as the
-Whitney embedding, and over each compact subset of the plane let `J'` be uniformly tame with
-respect to `e` and the pushforwards through `e` of the Hamiltonian vector fields of the components
-of the negative plane datum of `Hb q` be bounded. Let `uₖ` be `C³` maps on the capped cylinder
-`ℂ ∖ {c_q'}` of the other input `q'` solving the Floer equation of `K_{Lₖ}` there for structures
-`Jₖ`, with `Lₖ > 4`, `Lₖ → ∞` and Floer energy at most `E`, and with `Jₖ ∘ ψ_{Lₖ} = J'` on the
-disc `‖w‖ ≤ 2 exp (2π (Lₖ - 2)/2)` of the plane. Then there are a subsequence `σ`, a set `Z'`
-meeting every compact subset of the plane in finitely many points, and a map `v'`, continuous off
-`Z'`, such that along `σ` the maps `uₖ ∘ ψ_{Lₖ}` converge to `v'` off `Z'`, locally uniformly after
-applying `e` and pointwise in `M`. The pole `0` of the plane, where the capping fills in the
-puncture `c_q`, is a point of the domain. No condition is put on the images of the solutions. -/
+/-- *The plane piece on the whole plane at the long-neck end of a capping family, in a closed
+manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Hb`
+be period-one $`C^3` Hamiltonians, and let $`K_L` be the capping datum obtained by plumbing the
+negative plane with Hamiltonian {lean}`Hb q` into the input end $`q \in \{0, 1\}` of the pair of
+pants with Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`, with plumbing chart $`\psi_L`
+from the plane into the capped cylinder. Let {lean}`J'` be structures on the tangent spaces of
+{lean}`M` over the whole plane, $`C^2` read in the chart at every point of {lean}`M` and tamed by
+{lean}`ω`. Let $`e : M \to F` be injective and differentiable, such as the Whitney embedding, and
+over each compact subset of the plane let {lean}`J'` be uniformly tame with respect to {lean}`e` and
+the pushforwards through {lean}`e` of the Hamiltonian vector fields of the components of the
+negative plane datum of {lean}`Hb q` be bounded. Let $`u_k` be $`C^3` maps on the capped cylinder
+$`\mathbb{C} \setminus \{c_{q'}\}` of the other input $`q'` solving the Floer equation of $`K_{L_k}`
+there for structures $`J_k`, with $`L_k > 4`, $`L_k \to \infty` and Floer energy at most {lean}`E`,
+and with $`J_k \circ \psi_{L_k} = J'` on the disc $`\|w\| \le 2 \exp (2\pi (L_k - 2)/2)` of the
+plane. Then there are a subsequence $`\sigma`, a set $`Z'` meeting every compact subset of the plane
+in finitely many points, and a map $`v'`, continuous off $`Z'`, such that along $`\sigma` the maps
+$`u_k \circ \psi_{L_k}` converge to $`v'` off $`Z'`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. The pole $`0` of the plane, where the capping fills in the puncture $`c_q`,
+is a point of the domain. No condition is put on the images of the solutions. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -420,18 +436,19 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane
   exact ⟨σ, Z', v', hσ, fun C hC ↦ hZC' C hC (subset_univ C), hvc', hlim',
     fun y hy ↦ hpt' y ⟨mem_univ y, hy⟩⟩
 
-/-- **Compactness on the whole pieces at the long-neck end of a capping family, in a closed
-manifold.** Combine the settings of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants`, with structures `J` over
-the pair of pants `S` agreeing with `Jₖ` on the truncation `S_{(Lₖ - 2)/2}`, and of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane`, with structures `J'`
-over the plane agreeing with `Jₖ ∘ ψ_{Lₖ}` on the disc `‖w‖ ≤ 2 exp (2π (Lₖ - 2)/2)`. Then along a
-single subsequence `σ` the maps `uₖ` converge on `S` off a set `Z ⊆ S` to a map `v`, and the maps
-`uₖ ∘ ψ_{Lₖ}` converge on the whole plane off a set `Z'` to a map `v'`, locally uniformly after
-applying `e` and pointwise in `M`, where `Z` and `Z'` meet every compact subset of their piece in
-finitely many points and `v`, `v'` are continuous off them. As the necks stretch, the capping
+/-- *Compactness on the whole pieces at the long-neck end of a capping family, in a closed
+manifold.* Combine the settings of
+{name}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants`, with structures
+{lean}`J` over the pair of pants $`S` agreeing with $`J_k` on the truncation $`S_{(L_k - 2)/2}`, and
+of {name}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane`, with structures
+{lean}`J'` over the plane agreeing with $`J_k \circ \psi_{L_k}` on the disc
+$`\|w\| \le 2 \exp (2\pi (L_k - 2)/2)`. Then along a single subsequence $`\sigma` the maps $`u_k`
+converge on $`S` off a set $`Z \subseteq S` to a map $`v`, and the maps $`u_k \circ \psi_{L_k}`
+converge on the whole plane off a set $`Z'` to a map $`v'`, locally uniformly after applying
+{lean}`e` and pointwise in {lean}`M`, where $`Z` and $`Z'` meet every compact subset of their piece
+in finitely many points and $`v`, $`v'` are continuous off them. As the necks stretch, the capping
 family thus converges on the whole pair of pants and on the whole inserted plane, including its
-pole. For the input `q = 1` this is the long-neck end of the right unit, and for `q = 0` that of
+pole. For the input $`q = 1` this is the long-neck end of the right unit, and for $`q = 0` that of
 the left unit. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_longNeck
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -506,24 +523,24 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_longNe
     hlim.comp_tendsto hσ'.tendsto_atTop, fun y hy ↦ (hpt y hy).comp hσ'.tendsto_atTop, hvc',
     hlim', hpt'⟩
 
-/-- **At the long-neck end of a capping family, the limit on the whole pair of pants is a `C¹`
-Floer pair of pants of finite energy.** Under the hypotheses of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants`, for smooth solutions
-`uₖ`, the subsequence `σ`, the set `Z ⊆ S` of bubbling points and the limit `v` can be chosen with
-all the conclusions of that theorem and moreover:
+/-- *At the long-neck end of a capping family, the limit on the whole pair of pants is a $`C^1`
+Floer pair of pants of finite energy.* Under the hypotheses of
+{name}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_pants`, for smooth
+solutions $`u_k`, the subsequence $`\sigma`, the set $`Z \subseteq S` of bubbling points and the
+limit $`v` can be chosen with all the conclusions of that theorem and moreover:
 
-* every point of `Z` is a bubbling point: for some `δ > 0`, every disc about it eventually carries
-  energy at least `δ` of the pair-of-pants datum along the solutions on the interior `Uₖ` of the
-  truncation `S_{(Lₖ - 2)/2}`;
+* every point of $`Z` is a bubbling point: for some $`\delta > 0`, every disc about it eventually
+  carries energy at least $`\delta` of the pair-of-pants datum along the solutions on the interior
+  $`U_k` of the truncation $`S_{(L_k - 2)/2}`;
 * the energy densities of the pair-of-pants datum along the solutions are eventually bounded on
-  every compact subset of `S \ Z`;
-* `v` is `C¹` on `S \ Z`, and the convergence holds in `C¹`: in the chart at every `α ∈ M`, the
-  derivatives of the coordinate expressions of the solutions converge to that of `v` locally
-  uniformly where `v` lies in the source of the chart;
-* `v` solves on `S \ Z` the Floer equation of the pair-of-pants datum of `Hb` for the structures
-  `J`;
-* `v` has finite energy for these data: its energy density is integrable on `S \ Z`, with energy
-  there at most `E`. -/
+  every compact subset of $`S \setminus Z`;
+* $`v` is $`C^1` on $`S \setminus Z`, and the convergence holds in $`C^1`: in the chart at every
+  $`\alpha \in M`, the derivatives of the coordinate expressions of the solutions converge to that
+  of $`v` locally uniformly where $`v` lies in the source of the chart;
+* $`v` solves on $`S \setminus Z` the Floer equation of the pair-of-pants datum of {lean}`Hb` for
+  the structures {lean}`J`;
+* $`v` has finite energy for these data: its energy density is integrable on $`S \setminus Z`, with
+  energy there at most {lean}`E`. -/
 theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -602,19 +619,19 @@ theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pant
       hJt hJc hB hU hUS hUC (fun k ↦ (hu k).mono fun z hz ↦ Or.inr (hUS k hz)) hsfl hsint hsE
   exact ⟨σ, Z, v, hσ, hZS, hZC, hconc, hbd, hvC1, hlim, hpt, hdconv, hvfl, hen⟩
 
-/-- **At the long-neck end of a capping family, the limit on the whole inserted plane is a `C¹`
-Floer plane of finite energy.** Under the hypotheses of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane`, for smooth solutions
-`uₖ`, the subsequence `σ`, the set `Z'` of bubbling points and the limit `v'` can be chosen with
-all the conclusions of that theorem and moreover:
+/-- *At the long-neck end of a capping family, the limit on the whole inserted plane is a $`C^1`
+Floer plane of finite energy.* Under the hypotheses of
+{name}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_capping_plane`, for smooth
+solutions $`u_k`, the subsequence $`\sigma`, the set $`Z'` of bubbling points and the limit $`v'`
+can be chosen with all the conclusions of that theorem and moreover:
 
-* `v'` is `C¹` off `Z'`, and the maps `uₖ ∘ ψ_{Lₖ}` converge to it in `C¹`: in the chart at every
-  `α ∈ M`, the derivatives of their coordinate expressions converge to that of `v'` locally
-  uniformly where `v'` lies in the source of the chart;
-* `v'` solves off `Z'` the Floer equation of the negative plane datum of `Hb q` for the structures
-  `J'`;
-* `v'` has finite energy for these data: its energy density is integrable off `Z'`, with energy
-  there at most `E`. -/
+* $`v'` is $`C^1` off $`Z'`, and the maps $`u_k \circ \psi_{L_k}` converge to it in $`C^1`: in the
+  chart at every $`\alpha \in M`, the derivatives of their coordinate expressions converge to that
+  of $`v'` locally uniformly where $`v'` lies in the source of the chart;
+* $`v'` solves off $`Z'` the Floer equation of the negative plane datum of {lean}`Hb q` for the
+  structures {lean}`J'`;
+* $`v'` has finite energy for these data: its energy density is integrable off $`Z'`, with energy
+  there at most {lean}`E`. -/
 theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plane
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -690,21 +707,24 @@ theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plan
   exact ⟨σ, Z', v', hσ, fun C hC ↦ hZC' C hC (subset_univ C), hvC1, hlim,
     fun y hy ↦ hpt y ⟨mem_univ y, hy⟩, hdconv, fun y hy ↦ hvfl y ⟨mem_univ y, hy⟩, hen⟩
 
-/-- **No energy is created on the whole pieces at the long-neck end of a capping family.** Let `ω`
-be a nondegenerate two-form on a closed manifold `M`, let `Hb` be period-one `C³` Hamiltonians, and
-let `K_L` be the capping datum obtained by plumbing the negative plane with Hamiltonian `Hb q` into
-the input end `q ∈ {0, 1}` of the pair of pants with Hamiltonians `Hb`, along a neck of length `L`.
-Let `J` be structures on the tangent spaces of `M` over the pair of pants `S`, tamed by `ω` over
-`S`, and `J'` structures over the plane, tamed by `ω`. Let `uₖ` be `C¹` solutions of the Floer
-equation of `K_{Lₖ}` on the capped cylinder for structures `Jₖ`, with `Lₖ > 4`, `Lₖ → ∞` and Floer
-energy at most `E`, with `Jₖ = J` on the truncation `S_{(Lₖ - 2)/2}` and `Jₖ ∘ ψ_{Lₖ} = J'` on the
-disc `‖w‖ ≤ 2 exp (2π (Lₖ - 2)/2)`. Suppose that on an open set `W ⊆ S` the maps `uₖ`, and on an
-open set `W'` of the plane the maps `uₖ ∘ ψ_{Lₖ}`, converge in `C¹` to `C¹` maps `v` and `v'`:
-through an injective differentiable `e : M → F`, and in the chart at every point of `M` with their
-derivatives. Then the energy densities `ρ(v)` of `v` for the pair-of-pants datum of `Hb` and
-`ρ'(v')` of `v'` for the negative plane datum of `Hb q` are integrable over `W` and `W'`, and
-`∫_W ρ(v) + ∫_{W'} ρ'(v') ≤ E`: the limits on the two pieces together have no more energy than the
-solutions. -/
+/-- *No energy is created on the whole pieces at the long-neck end of a capping family.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Hb` be period-one
+$`C^3` Hamiltonians, and let $`K_L` be the capping datum obtained by plumbing the negative plane
+with Hamiltonian {lean}`Hb q` into the input end $`q \in \{0, 1\}` of the pair of pants with
+Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`. Let {lean}`J` be structures on the
+tangent spaces of {lean}`M` over the pair of pants $`S`, tamed by {lean}`ω` over $`S`, and
+{lean}`J'` structures over the plane, tamed by {lean}`ω`. Let $`u_k` be $`C^1` solutions of the
+Floer equation of $`K_{L_k}` on the capped cylinder for structures $`J_k`, with $`L_k > 4`,
+$`L_k \to \infty` and Floer energy at most {lean}`E`, with $`J_k = J` on the truncation
+$`S_{(L_k - 2)/2}` and $`J_k \circ \psi_{L_k} = J'` on the disc
+$`\|w\| \le 2 \exp (2\pi (L_k - 2)/2)`. Suppose that on an open set $`W \subseteq S` the maps
+$`u_k`, and on an open set {lean}`W'` of the plane the maps $`u_k \circ \psi_{L_k}`, converge in
+$`C^1` to $`C^1` maps {lean}`v` and {lean}`v'`: through an injective differentiable $`e : M \to F`,
+and in the chart at every point of {lean}`M` with their derivatives. Then the energy densities
+$`\rho(v)` of {lean}`v` for the pair-of-pants datum of {lean}`Hb` and $`\rho'(v')` of {lean}`v'` for
+the negative plane datum of {lean}`Hb q` are integrable over {lean}`W` and {lean}`W'`, and
+$`\int_W \rho(v) + \int_{W'} \rho'(v') \le E`: the limits on the two pieces together have no more
+energy than the solutions. -/
 theorem integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -812,19 +832,20 @@ theorem integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_cappi
   rw [Fintype.sum_bool] at hsum
   exact ⟨hint true, hint false, hsum⟩
 
-/-- **At the long-neck end of a capping family, the limits on the whole pieces are `C¹` Floer
-solutions of finite energy.** Combine the settings of
-`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants` and
-`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plane`, for smooth solutions
-`uₖ`. Then along a single subsequence `σ` the maps `uₖ` converge in `C¹` on `S` off a set `Z ⊆ S`
-to a `C¹` Floer pair of pants `v` for the pair-of-pants datum of `Hb`, and the maps `uₖ ∘ ψ_{Lₖ}`
-converge in `C¹` on the whole plane off a set `Z'` to a `C¹` Floer plane `v'` for the negative plane
-datum of `Hb q`, where `Z` and `Z'` meet every compact subset of their piece in finitely many
-points, and the energies of the two limits off their bubbling points are together at most `E`
-(`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping`). Finite energy and
-the Floer equation off the bubbling sets are hypotheses of the theorems on the convergence of the
-ends to periodic orbits, which need a solution on the whole piece and so apply only once the points
-of `Z` and `Z'` are removed. -/
+/-- *At the long-neck end of a capping family, the limits on the whole pieces are $`C^1` Floer
+solutions of finite energy.* Combine the settings of
+{name}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_pants` and
+{name}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_plane`, for smooth
+solutions $`u_k`. Then along a single subsequence $`\sigma` the maps $`u_k` converge in $`C^1` on
+$`S` off a set $`Z \subseteq S` to a $`C^1` Floer pair of pants $`v` for the pair-of-pants datum of
+{lean}`Hb`, and the maps $`u_k \circ \psi_{L_k}` converge in $`C^1` on the whole plane off a set
+$`Z'` to a $`C^1` Floer plane $`v'` for the negative plane datum of {lean}`Hb q`, where $`Z` and
+$`Z'` meet every compact subset of their piece in finitely many points, and the energies of the two
+limits off their bubbling points are together at most {lean}`E`
+({name}`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_capping`). Finite energy
+and the Floer equation off the bubbling sets are hypotheses of the theorems on the convergence of
+the ends to periodic orbits, which need a solution on the whole piece and so apply only once the
+points of $`Z` and $`Z'` are removed. -/
 theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_capping_longNeck
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))

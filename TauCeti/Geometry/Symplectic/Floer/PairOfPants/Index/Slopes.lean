@@ -11,76 +11,85 @@ public import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.QuadraticIndex
 public import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Algebra.Order.Floor.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the quadratic model pair of pants at every slope
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` and the complex structure `i`. Put on the three ends `q` of the
-pair of pants `S = ℂ ∖ {0, 1}` the quadratic Hamiltonians `(c_q / 2) ‖y‖²` with `c_q ∉ 2πℤ`, so
-that the origin is a nondegenerate constant orbit at every end, and let `D` be the realization
-`W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of their pair-of-pants perturbation along
-the constant map `0`. It is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`),
-and for `-2π < c_q < 0` at all three ends it is bijective, of index `0`. This file computes its
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure
+$`i`. Put on the three ends $`q` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` the
+quadratic Hamiltonians $`(c_q / 2) \|y\|^2` with $`c_q \notin 2\pi\mathbb{Z}`, so that the origin is
+a nondegenerate constant orbit at every end, and let $`D` be the realization
+$`W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of their pair-of-pants perturbation
+along the constant map $`0`. It is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`),
+and for $`-2\pi < c_q < 0` at all three ends it is bijective, of index $`0`. This file computes its
 index for all non-resonant slopes:
 
-`ind D = 2 n (⌊c_∞ / 2π⌋ - ⌊c_0 / 2π⌋ - ⌊c_1 / 2π⌋ - 1)`
+$`\operatorname{ind}(D) = 2 n (\lfloor c_{\infty} / 2\pi\rfloor - \lfloor c_0 / 2\pi\rfloor - \lfloor c_1 / 2\pi\rfloor - 1)`
 
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_eq`).
-The origin of `(c / 2) ‖y‖²` has Conley–Zehnder index `CZ(c) = -n (2 ⌊c / 2π⌋ + 1)`
-(`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`), so this is the index formula of the pair of pants
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_eq`).
+The origin of $`(c / 2) \|y\|^2` has Conley–Zehnder index
+$`\operatorname{CZ}(c) = -n (2 \lfloor c / 2\pi \rfloor + 1)`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`), so this is the index formula of the pair of
+pants
 
-`ind D = CZ(c_0) + CZ(c_1) - CZ(c_∞) - n`,
+$`\operatorname{ind} D = \operatorname{CZ}(c_0) + \operatorname{CZ}(c_1) - \operatorname{CZ}(c_{\infty}) - n`,
 
-with the inputs at `0` and `1` and the output at `∞`. In the convention of
-`TauCeti.SymplecticForm.orbitConleyZehnderIndex` the constant orbit at a critical point `p` of a
-small Hamiltonian has index `ind_p - n`
-(`TauCeti.SymplecticForm.orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank`), so this index
-is the grading `μ` of the orbit as a generator of the Floer complex, and the formula is the
-expected index `μ_0 + μ_1 - μ_∞ - n` of a pair of pants of class zero. It holds for every pair of
-pants whose data agree with the quadratic model on the ends
-(`TauCeti.SymplecticForm.index_eq_orbitConleyZehnderIndex_of_pairOfPants_div_two_mul_norm_sq`).
+with the inputs at $`0` and $`1` and the output at $`\infty`. In the convention of
+{name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex` the constant orbit at a critical point $`p`
+of a small Hamiltonian has index $`\operatorname{ind}_p - n`
+({name (scope := "TauCeti.Geometry.Symplectic.Complex.ImInner.ConstantOrbit")}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank`),
+so this index is the grading $`\mu` of the orbit as a generator of the Floer complex, and the
+formula is the expected index $`\mu_0 + \mu_1 - \mu_{\infty} - n` of a pair of pants of class zero.
+It holds for every pair of pants whose data agree with the quadratic model on the ends
+({forward}`TauCeti.SymplecticForm.index_eq_orbitConleyZehnderIndex_of_pairOfPants_div_two_mul_norm_sq`).
 
-**Changing one slope.** The formula follows from the model at the slopes `c_q = -π` by changing
-one slope at a time. If `c` and `c'` differ only at the end `q`, then
+*Changing one slope.* The formula follows from the model at the slopes $`c_q = -\pi` by changing
+one slope at a time. If $`c` and $`c'` differ only at the end $`q`, then
 
-`ind D(c') = ind D(c) + 2 n (⌊±c_q / 2π⌋ - ⌊±c'_q / 2π⌋)`,
+$`\operatorname{ind} D(c') = \operatorname{ind} D(c) + 2 n (\lfloor \pm c_q / 2\pi \rfloor - \lfloor \pm c'_q / 2\pi \rfloor)`,
 
-with the sign `±` of the end `q`, `+` on the inputs and `-` on the output
-(`index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update`, in the
-namespace `TauCeti.SymplecticForm`).
-The last term is the index of the operator `∂s + i ∂t - c(s)` on the cylinder, with `c` going from
-`±c_q` to `±c'_q` (`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator`): the linearized
-operator of the continuation cylinder from the end Hamiltonian `(±c_q / 2) ‖y‖²` to
-`(±c'_q / 2) ‖y‖²` in the positive end chart of `q`, along the constant map `0`
-(`isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq`, in the
-namespace `TauCeti.SymplecticForm`). Indeed `0` is both a pair of pants for `c` and a
-continuation cylinder, asymptotic to the same constant orbit `0`, and gluing them along a long
-neck of the end `q` gives `0` again (`TauCeti.Floer.preglueEnd_zero`), now a pair of pants for
-the pair-of-pants perturbation with a continuation neck on `q`. That operator has the index of the
-sum (`eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd`,
-in the namespace `TauCeti.SymplecticForm`), and it agrees with the model for `c'` beyond the neck,
-so it has the index of `D(c')`.
+with the sign $`\pm` of the end $`q`, $`+` on the inputs and $`-` on the output
+({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update)}`index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update`,
+in the namespace {name}`TauCeti.SymplecticForm`). The last term is the index of the operator
+$`\partial s + i \partial t - c(s)` on the cylinder, with $`c` going from $`\pm c_q` to $`\pm c'_q`
+({name}`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator`): the linearized operator of the
+continuation cylinder from the end Hamiltonian $`(\pm c_q / 2) \|y\|^2` to $`(\pm c'_q / 2) \|y\|^2`
+in the positive end chart of $`q`, along the constant map $`0`
+({name (full := TauCeti.SymplecticForm.isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq)}`isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq`,
+in the namespace {name}`TauCeti.SymplecticForm`). Indeed $`0` is both a pair of pants for $`c` and a
+continuation cylinder, asymptotic to the same constant orbit $`0`, and gluing them along a long neck
+of the end $`q` gives $`0` again ({name}`TauCeti.Floer.preglueEnd_zero`), now a pair of pants for
+the pair-of-pants perturbation with a continuation neck on $`q`. That operator has the index of the
+sum
+({name (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_continuationNecks_preglueEnd`,
+in the namespace {name}`TauCeti.SymplecticForm`), and it agrees with the model for $`c'` beyond the
+neck, so it has the index of $`D(c')`.
 
 ## Main results
 
-* `index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update`, in the
-  namespace `TauCeti.SymplecticForm`: changing the slope of one end changes the index of the
-  model by the index of a continuation cylinder between the two end Hamiltonians.
-* `TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_eq`:
-  the index of the model is `2 n (⌊c_∞ / 2π⌋ - ⌊c_0 / 2π⌋ - ⌊c_1 / 2π⌋ - 1)`.
-* `TauCeti.SymplecticForm.index_eq_orbitConleyZehnderIndex_of_pairOfPants_div_two_mul_norm_sq`:
-  every pair of pants with the quadratic model ends has index `CZ(c_0) + CZ(c_1) - CZ(c_∞) - n`.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update)}`index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update`,
+  in the namespace {name}`TauCeti.SymplecticForm`: changing the slope of one end changes the index
+  of the model by the index of a continuation cylinder between the two end Hamiltonians.
+* {forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_eq`:
+  the index of the model is
+  $`2 n (\lfloor c_{\infty} / 2\pi\rfloor - \lfloor c_0 / 2\pi\rfloor - \lfloor c_1 / 2\pi\rfloor - 1)`.
+* {forward}`TauCeti.SymplecticForm.index_eq_orbitConleyZehnderIndex_of_pairOfPants_div_two_mul_norm_sq`:
+  every pair of pants with the quadratic model ends has index
+  $`\operatorname{CZ}(c_0) + \operatorname{CZ}(c_1) - \operatorname{CZ}(c_{\infty}) - n`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the index of the pair-of-pants operator and its computation by gluing
   cylinders into the ends.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
-  degree `-n` of the pair-of-pants product.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
+  degree $`-n` of the pair-of-pants product.
 -/
 
 public section
@@ -101,8 +110,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 /-! ### Changing the slope of one end -/
 
 omit [FiniteDimensional ℂ F] in
-/-- The slope `±c` of the end Hamiltonian of an end, read in its positive end chart, is
-non-resonant when `c` is. -/
+/-- The slope $`\pm c` of the end Hamiltonian of an end, read in its positive end chart, is
+non-resonant when {lean}`c` is. -/
 private theorem endSign_mul_ne_two_pi_mul {c : ℝ} (hc : ∀ k : ℤ, c ≠ 2 * π * k) (q : Puncture)
     (k : ℤ) : q.endSign * c ≠ 2 * π * k := by
   rcases q.endSign_eq_one_or_eq_neg_one with h | h
@@ -125,7 +134,8 @@ private theorem update_ne_two_pi_mul_intCast {c : Puncture → ℝ}
     exact hc r k
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- Restoring the Hamiltonian of the slope `c_q` on the end `q` undoes the change of slope. -/
+/-- Restoring the Hamiltonian of the slope $`c_q` on the end {lean}`q` undoes the change of slope.
+-/
 private theorem update_update_div_two_mul_norm_sq (c : Puncture → ℝ) (q : Puncture) (a : ℝ) :
     update (fun r (_ : ℝ) (y : F) ↦ update c q a r / 2 * ‖y‖ ^ 2) q
         (fun _ y ↦ c q / 2 * ‖y‖ ^ 2) =
@@ -135,11 +145,12 @@ private theorem update_update_div_two_mul_norm_sq (c : Puncture → ℝ) (q : Pu
   · rw [update_self]
   · simp only [update_of_ne hr]
 
-/-- **Gluing a continuation cylinder into one end of the quadratic model.** If no `c_r` and not
-`a` lies in `2πℤ`, then for some neck position `2R` on the end `q`, the linearized operator along
-`0` of the pair-of-pants perturbation with a continuation neck on `q`, from `(c_q / 2) ‖y‖²` to
-`(a / 2) ‖y‖²`, has the index of the model of the slopes `c` plus that of the continuation
-cylinder between the end Hamiltonians `(±c_q / 2) ‖y‖²` and `(±a / 2) ‖y‖²`. -/
+/-- *Gluing a continuation cylinder into one end of the quadratic model.* If no $`c_r` and not
+{lean}`a` lies in $`2\pi\mathbb{Z}`, then for some neck position $`2R` on the end {lean}`q`, the
+linearized operator along $`0` of the pair-of-pants perturbation with a continuation neck on
+{lean}`q`, from $`(c_q / 2) \|y\|^2` to $`(a / 2) \|y\|^2`, has the index of the model of the slopes
+{lean}`c` plus that of the continuation cylinder between the end Hamiltonians
+$`(\pm c_q / 2) \|y\|^2` and $`(\pm a / 2) \|y\|^2`. -/
 private theorem exists_index_floerConformalSobolevOperator_continuationNecks_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc : ∀ r (k : ℤ), c r ≠ 2 * π * k) (q : Puncture) {a : ℝ}
     (ha : ∀ k : ℤ, a ≠ 2 * π * k) :
@@ -213,8 +224,8 @@ private theorem exists_index_floerConformalSobolevOperator_continuationNecks_div
   refine ⟨R, ?_⟩
   rwa [preglueEnd_zero, hupd, pairOfPantsContinuationPerturbation_self, hC, hDvi] at hR
 
-/-- Along `0`, the quadratic data with continuation necks have the index of the model of the
-outer slopes `d`: beyond the necks they are that model. -/
+/-- Along $`0`, the quadratic data with continuation necks have the index of the model of the
+outer slopes {lean}`d`: beyond the necks they are that model. -/
 private theorem index_floerConformalSobolevOperator_continuationNecks_div_two_mul_norm_sq
     (c : Puncture → ℝ) {d : Puncture → ℝ} (hd : ∀ r (k : ℤ), d r ≠ 2 * π * k)
     (L : Puncture → ℝ) :
@@ -250,13 +261,15 @@ private theorem index_floerConformalSobolevOperator_continuationNecks_div_two_mu
       (fun _ _ ↦ rfl) hGs hHs _ hz 0 I)
     (fun r _ _ hz ↦ pairOfPantsContinuationPerturbation_components_eq le_rfl r hz)).2
 
-/-- **Changing the slope of one end.** Let `F` be a finite-dimensional complex inner product space
-of complex dimension `n`, with the symplectic form `Im ⟪·, ·⟫`, let no `c_r` lie in `2πℤ`, and let
-`a ∉ 2πℤ`. Replacing the slope `c_q` of the end `q` by `a` changes the index of the quadratic model
-pair of pants, the realization along `0` of the linearized operator of the pair-of-pants
-perturbation of the Hamiltonians `(c_r / 2) ‖y‖²`, by `2 n (⌊±c_q / 2π⌋ - ⌊±a / 2π⌋)`, with the
-sign `±` of the end `q`: the index of the continuation cylinder from the end Hamiltonian
-`(±c_q / 2) ‖y‖²` to `(±a / 2) ‖y‖²` in the positive end chart of `q`. -/
+/-- *Changing the slope of one end.* Let {lean}`F` be a finite-dimensional complex inner product
+space of complex dimension $`n`, with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let no $`c_r` lie in $`2\pi\mathbb{Z}`, and let
+$`a \notin 2\pi\mathbb{Z}`. Replacing the slope $`c_q` of the end {lean}`q` by {lean}`a` changes the
+index of the quadratic model pair of pants, the realization along $`0` of the linearized operator of
+the pair-of-pants perturbation of the Hamiltonians $`(c_r / 2) \|y\|^2`, by
+$`2 n (\lfloor\pm c_q / 2\pi\rfloor - \lfloor\pm a / 2\pi\rfloor)`, with the sign $`\pm` of the end
+{lean}`q`: the index of the continuation cylinder from the end Hamiltonian $`(\pm c_q / 2) \|y\|^2`
+to $`(\pm a / 2) \|y\|^2` in the positive end chart of {lean}`q`. -/
 theorem index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_update
     {c : Puncture → ℝ} (hc : ∀ r (k : ℤ), c r ≠ 2 * π * k) (q : Puncture) {a : ℝ}
     (ha : ∀ k : ℤ, a ≠ 2 * π * k) :
@@ -285,11 +298,13 @@ theorem index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_upda
 
 /-! ### The index at every slope -/
 
-/-- **The index of the quadratic model pair of pants.** Let `F` be a finite-dimensional complex
-inner product space of complex dimension `n`, with the symplectic form `Im ⟪·, ·⟫`, and let no
-`c_q` lie in `2πℤ`. The realization `D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of
-the pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²` along the constant map `0`
-has index `2 n (⌊c_∞ / 2π⌋ - ⌊c_0 / 2π⌋ - ⌊c_1 / 2π⌋ - 1)`. -/
+/-- *The index of the quadratic model pair of pants.* Let {lean}`F` be a finite-dimensional complex
+inner product space of complex dimension $`n`, with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let no $`c_q` lie in $`2\pi\mathbb{Z}`. The
+realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the pair-of-pants
+perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2` along the constant map $`0` has index
+$`2 n (\lfloor c_{\infty} / 2\pi\rfloor - \lfloor c_0 / 2\pi\rfloor - \lfloor c_1 / 2\pi\rfloor - 1)`.
+-/
 theorem index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_eq
     {c : Puncture → ℝ} (hc : ∀ q (k : ℤ), c q ≠ 2 * π * k) :
     ((imInnerSymplecticForm F).floerConformalSobolevOperator thricePuncturedSphereReal
@@ -340,18 +355,20 @@ theorem index_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq_eq
   rw [hneg, hpos, hinf]
   ring
 
-/-- **The index formula of a pair of pants with the quadratic model ends.** Let `F` be a
-finite-dimensional complex inner product space of complex dimension `n`, with the symplectic form
-`ω = Im ⟪·, ·⟫`, and let no `c_q` lie in `2πℤ`. Let `(J, K_s, K_t, u)` be data on the pair of
-pants `S` that agree with the quadratic model beyond the height `R` of every end `q`: there `J` is
-the complex structure `i`, `u = 0`, and `(K_s, K_t)` is the pair-of-pants perturbation of the
-Hamiltonians `(c_q / 2) ‖y‖²`. Let `J` tame `ω`, be `C¹` along `u` and compatible with `ω` along `u`
-over the core, let `u` be `C³` and `(K_s, K_t)` be `C²` along `u`. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator of `(J, K_s, K_t)` along `u`,
-which is Fredholm
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`), has
-index `CZ(c_0) + CZ(c_1) - CZ(c_∞) - n`, where `CZ(c)` is the Conley–Zehnder index of the constant
-orbit at the origin of `(c / 2) ‖y‖²`. -/
+/-- *The index formula of a pair of pants with the quadratic model ends.* Let {lean}`F` be a
+finite-dimensional complex inner product space of complex dimension $`n`, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let no $`c_q` lie in
+$`2\pi\mathbb{Z}`. Let $`(J, K_s, K_t, u)` be data on the pair of pants $`S` that agree with the
+quadratic model beyond the height {lean}`R` of every end $`q`: there {lean}`J` is the complex
+structure $`i`, $`u = 0`, and $`(K_s, K_t)` is the pair-of-pants perturbation of the Hamiltonians
+$`(c_q / 2) \|y\|^2`. Let {lean}`J` tame $`\omega`, be $`C^1` along {lean}`u` and compatible with
+$`\omega` along {lean}`u` over the core, let {lean}`u` be $`C^3` and $`(K_s, K_t)` be $`C^2` along
+{lean}`u`. Then the realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer
+operator of $`(J, K_s, K_t)` along {lean}`u`, which is Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_div_two_mul_norm_sq`),
+has index $`\operatorname{CZ}(c_0) + \operatorname{CZ}(c_1) - \operatorname{CZ}(c_{\infty}) - n`,
+where $`\operatorname{CZ}(c)` is the Conley–Zehnder index of the constant orbit at the origin of
+$`(c / 2) \|y\|^2`. -/
 theorem index_eq_orbitConleyZehnderIndex_of_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc : ∀ q (k : ℤ), c q ≠ 2 * π * k)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {R : ℝ} {u : ℝ × ℝ → F} {Ks Kt : ℝ × ℝ → F → ℝ}

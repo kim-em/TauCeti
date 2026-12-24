@@ -12,67 +12,79 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along an end of the pair of pants with its end orbits
 
-Let `uₖ` be Floer solutions on the pair of pants `S = ℂ ∖ {0, 1}` in a closed manifold `M`, whose
-perturbations and almost complex structures are the cylindrical data `H_q(t) dt` and `J_q(t)`
-beyond a common height `T₀` of an end `q`. Read in the positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart`), in which `s → ∞` along the end, the ends `uₖ ∘ φ'_q` are Floer
-half-cylinders of the end Hamiltonian `H'_q` (`TauCeti.Floer.positiveEndHamiltonian`). Along a
-subsequence, Gromov–Floer compactness gives a limit `v` of the `uₖ` on `S`, and at heights
-`Rₖ → ∞` of the end a level `g`, the limit of the translated readings `uₖ(φ'_q(s + Rₖ, t))`
-(`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). For the limit configuration to be a broken solution, the
-levels must be joined at orbits. This file proves the matching conditions at the end `q`, in the
-same namespace, assuming that every one-periodic orbit of `H'_q` is nondegenerate.
+Let $`u_k` be Floer solutions on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` in a closed
+manifold $`M`, whose perturbations and almost complex structures are the cylindrical data
+$`H_q(t) dt` and $`J_q(t)` beyond a common height $`T_0` of an end $`q`. Read in the positive end
+chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), in which $`s \to \infty` along the
+end, the ends $`u_k \circ \varphi'_q` are Floer half-cylinders of the end Hamiltonian $`H'_q`
+({name}`TauCeti.Floer.positiveEndHamiltonian`). Along a subsequence, Gromov–Floer compactness gives
+a limit $`v` of the $`u_k` on $`S`, and at heights $`R_k \to \infty` of the end a level $`g`, the
+limit of the translated readings $`u_k(\varphi'_q(s + R_k, t))`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). For the limit configuration to be a
+broken solution, the levels must be joined at orbits. This file proves the matching conditions at
+the end $`q`, in the same namespace, assuming that every one-periodic orbit of $`H'_q` is
+nondegenerate.
 
-* **The first level starts at the end orbit of the limit.** If no energy is lost along the neck
-  between the pair of pants and the level, that is, over `φ'_q((ρ, Rₖ - ρ) × [0, 1])` for large `ρ`,
-  and the loops `t ↦ v(φ'_q(s, t))` converge to an orbit `x` as `s → ∞`, then the loops of `g`
-  converge to `x` as `s → -∞`
-  (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`); conversely, if the loops of
-  `g` converge to `x` as `s → -∞`, then so do the loops of the limit `v` along the end as `s → ∞`
-  (`tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot`).
-* **The last level ends at the end orbit of the solutions.** If every `uₖ` converges along the end
-  to the same orbit `x`, and no energy is lost beyond the level, over `φ'_q((Rₖ + ρ, ∞) × [0, 1])`
-  for large `ρ`, then the loops of `g` converge to `x` as `s → ∞`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart`).
-* **Without breaking the limit keeps the end orbit.** If every `uₖ` converges along the end to the
-  same orbit `x`, and no energy is lost along the whole end, over `φ'_q((ρ, ∞) × [0, 1])` for large
-  `ρ`, then the loops of `v` converge to `x` along the end
-  (`tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart`).
+* *The first level starts at the end orbit of the limit.* If no energy is lost along the neck
+  between the pair of pants and the level, that is, over
+  $`\varphi'_q((\rho, R_k - \rho) \times [0, 1])` for large $`\rho`, and the loops
+  $`t \mapsto v(\varphi'_q(s, t))` converge to an orbit $`x` as $`s \to \infty`, then the loops of
+  $`g` converge to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`);
+  conversely, if the loops of $`g` converge to $`x` as $`s \to -\infty`, then so do the loops of the
+  limit $`v` along the end as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot`).
+* *The last level ends at the end orbit of the solutions.* If every $`u_k` converges along the end
+  to the same orbit $`x`, and no energy is lost beyond the level, over
+  $`\varphi'_q((R_k + \rho, \infty) \times [0, 1])` for large $`\rho`, then the loops of $`g`
+  converge to $`x` as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart`).
+* *Without breaking the limit keeps the end orbit.* If every $`u_k` converges along the end to the
+  same orbit $`x`, and no energy is lost along the whole end, over
+  $`\varphi'_q((\rho, \infty) \times [0, 1])` for large $`\rho`, then the loops of $`v` converge to
+  $`x` along the end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart)}`tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart`).
 
-The same conditions hold along ends read through affine maps `Aₖ(w) = cₖ + aₖ w`, such as the
+The same conditions hold along ends read through affine maps $`A_k(w) = c_k + a_k w`, such as the
 output end of the input-exchange family, recentred at its parameter. There the limit along the end
-is a map `v` of the half-cylinder, the limit of the readings `uₖ ∘ Aₖ ∘ φ'_q`
-(`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`,
-`tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_tendstoUniformlyOn_atBot`,
-`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_add_mul_positiveEndChart` and
-`tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_forall_tendstoUniformlyOn`). These
-readings solve the Floer equation of the end beyond the height where the data are cylindrical
-(`contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart`).
+is a map $`v` of the half-cylinder, the limit of the readings $`u_k \circ A_k \circ \varphi'_q`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_tendstoUniformlyOn_atBot`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_add_mul_positiveEndChart)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_forall_tendstoUniformlyOn)}`tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_forall_tendstoUniformlyOn`).
+These readings solve the Floer equation of the end beyond the height where the data are cylindrical
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to `v` and to `g` is only assumed pointwise at heights far enough out, as for the limits of
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+to $`v` and to $`g` is only assumed pointwise at heights far enough out, as for the limits of
 Gromov–Floer compactness off their finitely many bubbling points. These are the matching conditions
 for half-cylinders with cylindrical data of
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Matching`, applied to the readings `uₖ ∘ φ'_q`
-beyond the height `max T₀ 2`, where they solve the Floer equation of the end
-(`TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`).
+{module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Matching`, applied to the readings
+$`u_k \circ \varphi'_q` beyond the height $`\max T_0 2`, where they solve the Floer equation of the
+end
+({name}`TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`).
 The readings through affine maps are matched by the matching conditions for Floer cylinders of
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking` directly, whose hypotheses on
-the data hold by `contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking` directly, whose
+hypotheses on the data hold by
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt)}`contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants up to breaking at
   the ends.
 -/
@@ -96,9 +108,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- The reading `u ∘ φ'_q` of a `C³` Floer solution on `S` whose data are `H_q(t) dt` and `J_q(t)`
-beyond the height `T₀` of the end `q` is `C³` on `s > max T₀ 2`, of period one in `t`, and solves
-there the Floer equation of `H'_q(t) dt` and `J_q(t)`. -/
+/-- The reading $`u \circ \varphi'_q` of a $`C^3` Floer solution on $`S` whose data are $`H_q(t) dt`
+and $`J_q(t)` beyond the height {lean}`T₀` of the end {lean}`q` is $`C^3` on $`s > \max T_0 2`, of
+period one in $`t`, and solves there the Floer equation of $`H'_q(t) dt` and $`J_q(t)`. -/
 private theorem reading {T₀ : ℝ} {K : ℂ → M → ℂ →L[ℝ] ℝ}
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {u : ℝ × ℝ → M}
     (hKH : ∀ w x, T₀ ≤ q.endSign * (q.endCoord w).re →
@@ -121,21 +133,25 @@ private theorem reading {T₀ : ℝ} {K : ℂ → M → ℂ →L[ℝ] ℝ}
   exact ⟨hu'.mono (prod_mono (fun s hs ↦ (zero_le_two.trans (le_max_right T₀ 2)).trans_lt hs)
     subset_rfl), hper, fun z hz ↦ hfl' z hz.le⟩
 
-/-- **The first level along an end of the pair of pants starts at the end orbit of the limit.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M`, let `H_q` be `C³` and of period one for
-the end `q` of `S = ℂ ∖ {0, 1}`, with every one-periodic orbit of the end Hamiltonian `H'_q` of the
-positive end chart `φ'_q` nondegenerate, and let `J_q(t)` be structures on the tangent spaces of
-`M`, of period one, tamed by `ω` and `C²` in the charts of `M`. Let `e : M → F` be an injective
-`C¹` map with injective differential into a finite-dimensional normed space.
+/-- *The first level along an end of the pair of pants starts at the end orbit of the limit.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`H_q` be $`C^3` and of
+period one for the end {lean}`q` of $`S = \mathbb{C} \setminus \{0, 1\}`, with every one-periodic
+orbit of the end Hamiltonian $`H'_q` of the positive end chart $`\varphi'_q` nondegenerate, and let
+$`J_q(t)` be structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and
+$`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective
+differential into a finite-dimensional normed space.
 
-Let `uₖ` be `C³` solutions on `S` of the Floer equation of perturbations `Kₖ` for structures `Jₖ`,
-which beyond the height `T₀` of the end `q` are `H_q(t) dt` and `J_q(t)` in `φ'_q`. Let `Rₖ → ∞`,
-and suppose that no energy is lost along the necks between the heights `ρ` and `Rₖ - ρ` of the end:
-for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over
-`(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))`
-for all large `s`, and `e(uₖ(φ'_q(s + Rₖ, t))) → e(g(s, t))` for all `s` close enough to `-∞`, for
-`t ∈ [0, 1]`. If the loops of `v` along the end converge uniformly to `e ∘ x` as `s → ∞`, then the
-loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions on $`S` of the Floer equation of perturbations $`K_k` for structures
+$`J_k`, which beyond the height {lean}`T₀` of the end {lean}`q` are $`H_q(t) dt` and $`J_q(t)` in
+$`\varphi'_q`. Let $`R_k \to \infty`, and suppose that no energy is lost along the necks between the
+heights $`\rho` and $`R_k - \rho` of the end: for every $`\delta > 0` there is $`\rho` such that the
+energy of $`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over
+$`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all large $`s`, and
+$`e(u_k(\varphi'_q(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. If the loops of {lean}`v` along the end converge uniformly to $`e \circ x` as
+$`s \to \infty`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
     (hJq : ∀ α, ContDiffOn ℝ 2 (almostComplexInChartAt I α Jq) (univ ×ˢ (extChartAt I α).target))
@@ -174,10 +190,11 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart (hω : �
     hJqp he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1) (fun k ↦ (hr k).2.2) hR hE
     (v := fun z ↦ v (positiveEndChart q z)) hv hg hvx
 
-/-- **The limit along an end of the pair of pants ends at the start of the first level.** Under the
-hypotheses of `tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`, if the loops of
-the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops `t ↦ v(φ'_q(s, t))` of the
-limit along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along an end of the pair of pants ends at the start of the first level.* Under the
+hypotheses of {name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`, if the loops
+of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops
+$`t \mapsto v(\varphi'_q(s, t))` of the limit along the end converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
     (hJq : ∀ α, ContDiffOn ℝ 2 (almostComplexInChartAt I α Jq) (univ ×ˢ (extChartAt I α).target))
@@ -219,15 +236,17 @@ theorem tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot (hω : �
 
 /-! ### The end orbit of the solutions -/
 
-/-- **The last level along an end of the pair of pants ends at the end orbit of the solutions.**
-Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`, let `uₖ` be `C³` solutions on
-`S` whose data are `H_q(t) dt` and `J_q(t)` beyond the height `T₀` of the end `q`, and whose loops
-`t ↦ uₖ(φ'_q(s, t))` along the end all converge uniformly to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and
-suppose that no energy is lost beyond the heights `Rₖ`: for every `δ > 0` there is `ρ` such that
-the energy of `uₖ ∘ φ'_q` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(φ'_q(s + Rₖ, t))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of the
-level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along an end of the pair of pants ends at the end orbit of the solutions.* Under
+the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`, let $`u_k` be $`C^3`
+solutions on $`S` whose data are $`H_q(t) dt` and $`J_q(t)` beyond the height {lean}`T₀` of the end
+{lean}`q`, and whose loops $`t \mapsto u_k(\varphi'_q(s, t))` along the end all converge uniformly
+to $`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is lost beyond
+the heights $`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \varphi'_q` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than
+$`\delta`. If $`e(u_k(\varphi'_q(s + R_k, t))) \to e(g(s, t))` for all large $`s` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart
     (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -264,14 +283,16 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart
     hJqt hJqp he he_inj hde hnd (fun k ↦ (hr k).1) (fun k ↦ (hr k).2.1) (fun k ↦ (hr k).2.2) hux
     (hR.eventually_ge_atTop _) hE hg
 
-/-- **Without breaking along an end, the limit of pairs of pants keeps the end orbit.** Under the
-hypotheses on the data of `tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`, let
-`uₖ` be `C³` solutions on `S` whose data are `H_q(t) dt` and `J_q(t)` beyond the height `T₀` of the
-end `q`, and whose loops `t ↦ uₖ(φ'_q(s, t))` along the end all converge uniformly to `e ∘ x` as
-`s → ∞`. Suppose that no energy is lost along the end: for every `δ > 0` there is `ρ` such that the
-energy of `uₖ ∘ φ'_q` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s` and `t ∈ [0, 1]`, then the loops
-`t ↦ v(φ'_q(s, t))` of the limit along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along an end, the limit of pairs of pants keeps the end orbit.* Under the
+hypotheses on the data of {name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`,
+let $`u_k` be $`C^3` solutions on $`S` whose data are $`H_q(t) dt` and $`J_q(t)` beyond the height
+{lean}`T₀` of the end {lean}`q`, and whose loops $`t \mapsto u_k(\varphi'_q(s, t))` along the end
+all converge uniformly to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost along the
+end: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_q` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all large $`s` and $`t \in [0, 1]`, then
+the loops $`t \mapsto v(\varphi'_q(s, t))` of the limit along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart
     (hω : ω.IsNondegenerate)
     (hH : Periodic (H q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -314,13 +335,15 @@ end TauCeti.SmoothTwoForm.IsNondegenerate
 /-! ### Ends read through affine maps
 
 An end of a family of domains may move with the parameters, as the output end of the input-exchange
-family moves with its parameter `c`. Such an end is read through affine maps `Aₖ(w) = cₖ + aₖ w`
-followed by the positive end chart `φ'_q`, as in
-`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`. The readings
-`uₖ ∘ Aₖ ∘ φ'_q` are again Floer half-cylinders of the end data beyond the height `T`
-(`contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart`), so the matching
-conditions hold for them as well. Since the end moves, the limit along the end is taken to be a map
-`v` of the half-cylinder, the limit of the readings, rather than a map on the domain. -/
+family moves with its parameter $`c`. Such an end is read through affine maps
+$`A_k(w) = c_k + a_k w` followed by the positive end chart $`\varphi'_q`, as in
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`.
+The readings $`u_k \circ A_k \circ \varphi'_q` are again Floer half-cylinders of the end data beyond
+the height $`T`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart)}`contMDiffOn_and_floer_and_setLIntegral_le_realChart_add_mul_positiveEndChart`),
+so the matching conditions hold for them as well. Since the end moves, the limit along the end is
+taken to be a map $`v` of the half-cylinder, the limit of the readings, rather than a map on the
+domain. -/
 
 namespace TauCeti.SmoothTwoForm.IsNondegenerate
 
@@ -333,8 +356,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ}
   {e : M → F} {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {q : Puncture}
 
-/-- No energy lost along the necks between the heights `ρ` and `Rₖ - ρ` means none lost along the
-necks between `T + ρ'` and `Rₖ - ρ'`, past a fixed height `T`: take `ρ' = ρ + |T|`. -/
+/-- No energy lost along the necks between the heights $`\rho` and $`R_k - \rho` means none lost
+along the necks between $`T + \rho'` and $`R_k - \rho'`, past a fixed height {lean}`T`: take
+$`\rho' = \rho + |T|`. -/
 private theorem exists_eventually_setLIntegral_Ioo_add_lt {ι : Type*} {l : Filter ι}
     {f : ι → ℝ × ℝ → ℝ≥0∞} {R : ι → ℝ} {ε : ℝ≥0∞} (T : ℝ)
     (h : ∃ ρ, ∀ᶠ k in l, ∫⁻ z in Ioo ρ (R k - ρ) ×ˢ Icc 0 1, f k z < ε) :
@@ -344,19 +368,20 @@ private theorem exists_eventually_setLIntegral_Ioo_add_lt {ι : Type*} {l : Filt
     (Ioo_subset_Ioo (by linarith [le_abs_self T, neg_abs_le T]) (by linarith [abs_nonneg T]))
     subset_rfl)).trans_lt hk⟩
 
-/-- **The first level along an end read through affine maps starts at the end orbit of the
-limit.** Let `ω`, `H_q`, `J_q(t)` and `e` be as in
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`. Let `Aₖ(w) = cₖ + aₖ w`,
-`aₖ ≠ 0`, be affine maps of `ℂ` and `Kₖ` data such that `w ↦ Kₖ(Aₖ w) ∘ (aₖ ·)` is `H_q(t) dt`
-beyond the height `T` of the end `q`. Let `Uₖ` be open sets containing the image under `Aₖ` of the
-part `s > T` of the positive end chart `φ'_q`, and let `uₖ` be `C³` solutions on `Uₖ` of the Floer
-equation of `Kₖ` for structures `Jₖ`, which beyond `T` are `J_q(t)` in the chart `Aₖ ∘ φ'_q`. Let
-`Rₖ → ∞`, and suppose that no energy is lost along the necks between the heights `ρ` and `Rₖ - ρ`
-of the readings `uₖ ∘ Aₖ ∘ φ'_q` for the datum `H'_q(t) dt`. Let
-`e(uₖ(Aₖ(φ'_q(s, t)))) → e(v(s, t))` for all large `s`, and
-`e(uₖ(Aₖ(φ'_q(s + Rₖ, t)))) → e(g(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`.
-If the loops of `v` converge uniformly to `e ∘ x` as `s → ∞`, then the loops of the level `g`
-converge uniformly to `e ∘ x` as `s → -∞`. -/
+/-- *The first level along an end read through affine maps starts at the end orbit of the limit.*
+Let {lean}`ω`, $`H_q`, $`J_q(t)` and {lean}`e` be as in
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart`. Let
+$`A_k(w) = c_k + a_k w`, $`a_k \ne 0`, be affine maps of $`\mathbb{C}` and $`K_k` data such that
+$`w \mapsto K_k(A_k w) \circ (a_k \cdot)` is $`H_q(t) dt` beyond the height {lean}`T` of the end
+{lean}`q`. Let $`U_k` be open sets containing the image under $`A_k` of the part $`s > T` of the
+positive end chart $`\varphi'_q`, and let $`u_k` be $`C^3` solutions on $`U_k` of the Floer equation
+of $`K_k` for structures $`J_k`, which beyond {lean}`T` are $`J_q(t)` in the chart
+$`A_k \circ \varphi'_q`. Let $`R_k \to \infty`, and suppose that no energy is lost along the necks
+between the heights $`\rho` and $`R_k - \rho` of the readings $`u_k \circ A_k \circ \varphi'_q` for
+the datum $`H'_q(t) dt`. Let $`e(u_k(A_k(\varphi'_q(s, t)))) \to e(v(s, t))` for all large $`s`, and
+$`e(u_k(A_k(\varphi'_q(s + R_k, t)))) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. If the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`,
+then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart
     (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -419,11 +444,12 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiv
     ((tendsto_atTop_add_const_right atTop T tendsto_id).eventually hv) hg
     (hvx.comp_tendsto (tendsto_atTop_add_const_right atTop T tendsto_id))
 
-/-- **The limit along an end read through affine maps ends at the start of the first level.**
-Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`, if the loops
-of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit `v` of the
-readings `uₖ ∘ Aₖ ∘ φ'_q` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along an end read through affine maps ends at the start of the first level.* Under
+the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`, if the
+loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops
+of the limit {lean}`v` of the readings $`u_k \circ A_k \circ \varphi'_q` converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -486,14 +512,16 @@ theorem tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_tendstoUniforml
       ((tendsto_atTop_add_const_right atTop T tendsto_id).eventually hv) hg hgx
   rwa [← tendstoUniformlyOn_atTop_comp_add_const_iff T]
 
-/-- **The last level along an end read through affine maps ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`, let the loops
-`t ↦ uₖ(Aₖ(φ'_q(s, t)))` of every reading converge uniformly to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`,
-and suppose that no energy is lost beyond the heights `Rₖ`: for every `δ > 0` there is `ρ` such
-that the energy of `uₖ ∘ Aₖ ∘ φ'_q` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(Aₖ(φ'_q(s + Rₖ, t)))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of the
-level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along an end read through affine maps ends at the end orbit of the solutions.*
+Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`, let the
+loops $`t \mapsto u_k(A_k(\varphi'_q(s, t)))` of every reading converge uniformly to $`e \circ x` as
+$`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is lost beyond the heights
+$`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ A_k \circ \varphi'_q` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than
+$`\delta`. If $`e(u_k(A_k(\varphi'_q(s + R_k, t)))) \to e(g(s, t))` for all large $`s` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_add_mul_positiveEndChart
     (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))
@@ -556,14 +584,15 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_add_mul_
   obtain ⟨ρ, hρ⟩ := hE δ hδ
   exact ⟨ρ, (hρ.and hRT).mono fun k hk ↦ by simpa only [hk.2] using hk.1⟩
 
-/-- **Without breaking along an end read through affine maps, the limit keeps the end orbit.**
-Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`, let the loops
-`t ↦ uₖ(Aₖ(φ'_q(s, t)))` of every reading converge uniformly to `e ∘ x` as `s → ∞`. Suppose that
-no energy is lost along the end: for every `δ > 0` there is `ρ` such that the energy of
-`uₖ ∘ Aₖ ∘ φ'_q` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(Aₖ(φ'_q(s, t)))) → e(v(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of `v`
-converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along an end read through affine maps, the limit keeps the end orbit.* Under
+the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`, let the
+loops $`t \mapsto u_k(A_k(\varphi'_q(s, t)))` of every reading converge uniformly to $`e \circ x` as
+$`s \to \infty`. Suppose that no energy is lost along the end: for every $`\delta > 0` there is
+$`\rho` such that the energy of $`u_k \circ A_k \circ \varphi'_q` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(A_k(\varphi'_q(s, t)))) \to e(v(s, t))` for all large $`s` and $`t \in [0, 1]`, then the
+loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_realChart_add_mul_positiveEndChart_of_forall_tendstoUniformlyOn
     (hω : ω.IsNondegenerate) (hH : Periodic (H q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H q)))

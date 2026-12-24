@@ -19,15 +19,16 @@ set_option doc.verso true
 # A bubble at every bubbling point of the associativity family in a closed manifold
 
 The associativity of the pair-of-pants product on homology compares the two compositions
-$`(x_1 x_2) x_3` and `x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` on spheres with three input ends at
-the moving punctures $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`,
-`f = e^{-2πL} / 4`, and an output end at $`\infty`. In a closed manifold $`M`, a sequence of
-solutions for parameters $`\tau_k` in a compact window $`C`, of bounded topological energy, has a
-subsequence whose parameters converge to some $`\tau_0 \in C` and which converges in $`C^1`, off a
-finite set $`Z` of bubbling points and the punctures of $`\tau_0`, to a solution $`v` of the limit
-datum; every $`z \in Z` carries a mass $`m z \ge \delta`, the energy lost there, and the energy of
-$`v` and the masses together are bounded by the energy bound of the family (in the namespace
+$`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)` through the one-parameter family of Floer data
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, H_{out}, G, G', L, \tau)` (see
+{name}`TauCeti.Floer.associativityPerturbation`) on spheres with three input ends at the moving
+punctures $`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`, $`f = e^{-2\pi L} / 4`,
+and an output end at $`\infty`. In a closed manifold $`M`, a sequence of solutions for parameters
+$`\tau_k` in a compact window $`C`, of bounded topological energy, has a subsequence whose
+parameters converge to some $`\tau_0 \in C` and which converges in $`C^1`, off a finite set $`Z` of
+bubbling points and the punctures of $`\tau_0`, to a solution $`v` of the limit datum; every
+$`z \in Z` carries a mass $`m z \ge \delta`, the energy lost there, and the energy of $`v` and the
+masses together are bounded by the energy bound of the family (in the namespace
 {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
 {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`).
 
@@ -39,8 +40,9 @@ bubbling point carries a bubble whose area is at most the energy lost there
 in the same namespace): along a further subsequence, the solutions rescaled at points $`c_n \to z`
 by factors $`\varepsilon_n \to 0` converge to a smooth plane
 $`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for the structure $`J_{\tau_0}(z, \cdot)`
-frozen at the limit parameter and the bubbling point, whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a
-quantum $`\kappa(\tau_0, z) > 0`, fixed with the data before the sequence, and the mass `m z`.
+frozen at the limit parameter and the bubbling point, whose area
+$`\int \omega(\partial_s w, \partial_t w)` lies between a quantum $`\kappa(\tau_0, z) > 0`, fixed
+with the data before the sequence, and the mass $`m z`.
 
 The domain of the solution $`u_k` is the plane minus the punctures of $`\tau_k`, which moves with
 $`k`. A bubbling point $`z` lies off the punctures of $`\tau_0`, so a disc about $`z` lies in the
@@ -54,7 +56,7 @@ the area by the mass is {name}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`, a
 The bubbles are planes. When $`\omega` is closed, each of them extends, by the removal of its
 singularity at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen
 structure, whose class in $`\pi_2(M)` has symplectic area between the quantum $`\kappa(\tau_0, z)`
-and the mass `m z` lost at its bubbling point
+and the mass $`m z` lost at its bubbling point
 ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_associativityPerturbation)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_associativityPerturbation`,
 in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The iteration to sphere trees, the
 Floer cylinders breaking off along the ends and the long-neck ends $`L \to \infty` are not treated
@@ -137,10 +139,10 @@ include hω hH hHs hHout hHouts hG hGs hG' hG's hB hBout hBG hBG' hL hC hW hCW h
 
 /-- *Gromov–Floer compactness along the associativity family in a closed manifold, with a bubble at
 every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
-`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be period-one $`C^3` Hamiltonians with
-$`|H i| \le B i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and `|G'| ≤ BG'`, and let $`L > 4`. Let
-$`J_{\tau}(z, x)` be structures on the tangent spaces of {lean}`M` for pairs $`(\tau, z)` in an open
-set {lean}`W` containing every pair with $`\tau` in a compact window {lean}`C` and $`z` off the
+$`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be period-one $`C^3` Hamiltonians with
+$`|H i| \le B i`, $`|H_{out}| \le B_{out}`, $`|G| \le B_G` and $`|G'| \le B_{G'}`, and let $`L > 4`.
+Let $`J_{\tau}(z, x)` be structures on the tangent spaces of {lean}`M` for pairs $`(\tau, z)` in an
+open set {lean}`W` containing every pair with $`\tau` in a compact window {lean}`C` and $`z` off the
 input punctures $`c \tau i` of the configuration at $`\tau`, under the hypotheses of
 {name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_associativityPerturbation`,
 except that the structures are tamed by {lean}`ω`, and uniformly tame with respect to {lean}`e` over
@@ -157,19 +159,22 @@ $`Z \subseteq S_0` off the punctures of $`\tau_0`, a map $`v` and masses $`m` su
 $`\varphi`,
 
 * every disc about a point of $`Z` eventually carries energy at least $`\delta`;
-* $`v` is $`C^1` on `S₀ \ Z`, and the solutions converge to $`v` on `S₀ \ Z`, locally uniformly
-  after applying {lean}`e` and pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
-* $`v` solves the Floer equation `(dv - X_{K_{τ₀}})^{0,1} = 0` on `S₀ \ Z` for $`J_{\tau_0}(z, v)`,
-  with integrable energy density there;
+* $`v` is $`C^1` on $`S_0 \setminus Z`, and the solutions converge to $`v` on $`S_0 \setminus Z`,
+  locally uniformly after applying {lean}`e` and pointwise in {lean}`M`, and in $`C^1` in every
+  chart of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_{K_{\tau_0}})^{0,1} = 0` on $`S_0 \setminus Z` for
+  $`J_{\tau_0}(z, v)`, with integrable energy density there;
 * every point $`z \in Z` carries a mass $`m z \ge \delta`, the limit of the energies of small discs
-  about $`z` minus the energy of $`v` on the punctured disc, and the energy of $`v` over `S₀ \ Z`
-  and the masses together are at most `A + ∑ i, B i + Bout + 2 (BG + BG')`;
+  about $`z` minus the energy of $`v` on the punctured disc, and the energy of $`v` over
+  $`S_0 \setminus Z` and the masses together are at most
+  $`A + \sum_i B i + B_{out} + 2 (B_G + B_{G'})`;
 
 and moreover every point $`z \in Z` carries a bubble: there are a further subsequence $`\psi`,
 centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane
 $`w`, holomorphic for the frozen structure $`J_{\tau_0}(z, \cdot)`, such that the rescaled maps
-`y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to $`w` locally uniformly through {lean}`e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of $`w` lies between $`\kappa(\tau_0, z)` and the mass `m z` lost at $`z`. -/
+$`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+$`\kappa(\tau_0, z)` and the mass $`m z` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_associativityPerturbation :
     ∃ δ > 0, ∃ κ : ℝ × (ℝ × ℝ) → ℝ,
       (∀ τ ∈ C, ∀ z ∈ {z : ℝ × ℝ | ∀ i, equivRealProdCLM.symm z ≠
@@ -386,8 +391,8 @@ complex structure $`J_0` equal to the frozen structure $`J_{\tau_0}(z, \cdot)`, 
 solutions rescaled at points $`c'_n \to z` by factors $`\varepsilon_n \to 0` converge locally
 uniformly through {lean}`e` on the plane, read in the real coordinates
 $`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the symplectic area $`\omega(B)` of its
-class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum $`\kappa(\tau_0, z)` and the mass `m z`
-lost at $`z`. In particular {lean}`B` has positive area. -/
+class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa(\tau_0, z)` and the
+mass $`m z` lost at $`z`. In particular {lean}`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_associativityPerturbation [T2Space M]
     (hωc : ω.IsClosed) :
     ∃ δ > 0, ∃ κ : ℝ × (ℝ × ℝ) → ℝ,

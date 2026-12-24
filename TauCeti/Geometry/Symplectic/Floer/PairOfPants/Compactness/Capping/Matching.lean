@@ -8,58 +8,66 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Defs
 import TauCeti.Geometry.Symplectic.Floer.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the ends of the capping family with its end orbits
 
 The unit property of the pair-of-pants product is proved with the capping family: plumbing the
-negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of pants
-`S = ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L ≥ 0`, gives the
-datum `K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` on the capped plane
-`S₀ = ℂ ∖ {0}`, a cylinder with the input end at `0` and the output end at `∞`. Beyond the height
-`2` of each of these two free ends `q`, the datum is `H_q(t) dt` for every neck length
-(`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`).
+negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L \ge 0`, gives the datum $`K_L` given by {name}`TauCeti.Floer.plumbedPerturbation`
+applied to {name}`Pi.single` $`\infty` $`H_1`, $`H`, $`1` and $`L` on the capped plane
+$`S_0 = \mathbb{C} \setminus \{0\}`, a cylinder with the input end at $`0` and the output end at
+$`\infty`. Beyond the height $`2` of each of these two free ends $`q`, the datum is $`H_q(t) dt` for
+every neck length ({name}`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`).
 
-Let `uₖ` be solutions of the family with neck lengths `Lₖ ≥ 0`, for structures that are end
-structures `J_q(t)` beyond a common height `T₀` of the end `q`. Read in the positive end chart
-`φ'_q` (`TauCeti.Floer.positiveEndChart`), along a subsequence Gromov–Floer compactness gives a
-limit `v` of the `uₖ` along the end, over a compact window of neck lengths or at the long-neck end,
-and at heights `Rₖ → ∞` a level `g`, the limit of the translated readings `uₖ(φ'_q(s + Rₖ, t))`
-(`exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart_capping`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves, in the same namespace, the
-matching conditions that join these levels at orbits, assuming that every one-periodic orbit of the
-end Hamiltonian `H'_q` (`TauCeti.Floer.positiveEndHamiltonian`) is nondegenerate:
+Let $`u_k` be solutions of the family with neck lengths $`L_k \ge 0`, for structures that are end
+structures $`J_q(t)` beyond a common height $`T_0` of the end $`q`. Read in the positive end chart
+$`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), along a subsequence Gromov–Floer compactness
+gives a limit $`v` of the $`u_k` along the end, over a compact window of neck lengths or at the
+long-neck end, and at heights $`R_k \to \infty` a level $`g`, the limit of the translated readings
+$`u_k(\varphi'_q(s + R_k, t))`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.Breaking")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_positiveEndChart_capping`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). This file proves, in the same
+namespace, the matching conditions that join these levels at orbits, assuming that every
+one-periodic orbit of the end Hamiltonian $`H'_q` ({name}`TauCeti.Floer.positiveEndHamiltonian`) is
+nondegenerate:
 
-* **The first level starts at the end orbit of the limit.** If no energy is lost along the neck
-  between the limit and the level, over `φ'_q((ρ, Rₖ - ρ) × [0, 1])` for large `ρ`, the level `g`
-  starts at the end orbit of `v` as `s → -∞`
-  (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`), and conversely the
-  limit `v` ends at the start of `g`
-  (`tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_capping`).
-* **The last level ends at the end orbit of the solutions.** If every `uₖ` converges along the end
-  to the same orbit `x`, and no energy is lost beyond the level, then `g` ends at `x`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_capping`).
-* **Without breaking the limit keeps the end orbit.** If every `uₖ` converges along the end to the
-  same orbit `x`, and no energy is lost along the whole end, then `v` converges to `x` along the
-  end (`tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart_capping`).
+* *The first level starts at the end orbit of the limit.* If no energy is lost along the neck
+  between the limit and the level, over $`\varphi'_q((\rho, R_k - \rho) \times [0, 1])` for large
+  $`\rho`, the level $`g` starts at the end orbit of $`v` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`),
+  and conversely the limit $`v` ends at the start of $`g`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_capping)}`tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_capping`).
+* *The last level ends at the end orbit of the solutions.* If every $`u_k` converges along the end
+  to the same orbit $`x`, and no energy is lost beyond the level, then $`g` ends at $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_capping)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_capping`).
+* *Without breaking the limit keeps the end orbit.* If every $`u_k` converges along the end to the
+  same orbit $`x`, and no energy is lost along the whole end, then $`v` converges to $`x` along the
+  end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart_capping)}`tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart_capping`).
 
-The solutions are maps on `S₀`, the neck lengths are unbounded, and the end structures are given in
-the end chart `φ_q`, so that the reading in `φ'_q(s, t) = φ_q(±s, ±t)` carries the structures
-`J_q(±t)`, as in the breaking theorems for the family. Restricted to `S ⊆ S₀`, the solutions are
-Floer solutions on the pair of pants whose data are cylindrical beyond the height `max T₀ 2` of
-the end `q`, with the end structures `J_q(±t)` in `φ'_q`; so these are the matching conditions at an
-end of the pair of pants of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`. Convergence is uniform in
-`t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a finite-dimensional normed
-space, and the convergence of the solutions to `v` and to `g` is only assumed pointwise at heights
-far enough out, as for the limits of Gromov–Floer compactness off their bubbling points.
+The solutions are maps on $`S_0`, the neck lengths are unbounded, and the end structures are given
+in the end chart $`\varphi_q`, so that the reading in $`\varphi'_q(s, t) = \varphi_q(\pm s, \pm t)`
+carries the structures $`J_q(\pm t)`, as in the breaking theorems for the family. Restricted to
+$`S \subseteq S_0`, the solutions are Floer solutions on the pair of pants whose data are
+cylindrical beyond the height $`\max T_0 2` of the end $`q`, with the end structures $`J_q(\pm t)`
+in $`\varphi'_q`; so these are the matching conditions at an end of the pair of pants of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`. Convergence is
+uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into a
+finite-dimensional normed space, and the convergence of the solutions to $`v` and to $`g` is only
+assumed pointwise at heights far enough out, as for the limits of Gromov–Floer compactness off their
+bubbling points.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -80,10 +88,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F} {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {q : Puncture}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- Solutions of the capping family, restricted to the pair of pants `S ⊆ S₀`, satisfy the
-hypotheses of the matching conditions at the end `q ≠ 1` of the pair of pants: beyond the height
-`max T₀ 2` the datum is `H_q(t) dt` and the structures read in `φ'_q` are the end structures
-`J_q(±t)`, which are `C²` in the charts of `M`, tamed by `ω` and of period one. -/
+/-- Solutions of the capping family, restricted to the pair of pants $`S \subseteq S_0`, satisfy the
+hypotheses of the matching conditions at the end $`q \ne 1` of the pair of pants: beyond the height
+{lean}`max T₀ 2` the datum is $`H_q(t) dt` and the structures read in $`\varphi'_q` are the end
+structures $`J_q(\pm t)`, which are $`C^2` in the charts of {lean}`M`, tamed by {lean}`ω` and of
+period one. -/
 private theorem cappingData (hω : ω.IsNondegenerate) (hq : q ≠ one)
     (hJq : ∀ α, ContDiffOn ℝ 2 (almostComplexInChartAt I α Jq) (univ ×ˢ (extChartAt I α).target))
     (hJqt : ∀ t x, (hω.symplecticFormAt x).Tames (Jq t x)) (hJqp : Periodic Jq 1)
@@ -126,23 +135,26 @@ private theorem cappingData (hω : ω.IsNondegenerate) (hq : q ≠ one)
 
 /-! ### The first level of a free end -/
 
-/-- **The first level along a free end of the capping family starts at the end orbit of the
-limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `Hb` be period-one
-Hamiltonians with `Hb q` of class `C³` for an end `q ≠ 1`, the input end at `0` or the output end
-at `∞`, with every one-periodic orbit of the end Hamiltonian `H'_q` of the positive end chart `φ'_q`
-nondegenerate, and let `J_q(t)` be structures on the tangent spaces of `M`, of period one, tamed by
-`ω` and `C²` in the charts of `M`. Let `e : M → F` be an injective `C¹` map with injective
-differential into a finite-dimensional normed space.
+/-- *The first level along a free end of the capping family starts at the end orbit of the limit.*
+Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Hb` be
+period-one Hamiltonians with {lean}`Hb q` of class $`C^3` for an end $`q \ne 1`, the input end at
+$`0` or the output end at $`\infty`, with every one-periodic orbit of the end Hamiltonian $`H'_q` of
+the positive end chart $`\varphi'_q` nondegenerate, and let $`J_q(t)` be structures on the tangent
+spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space.
 
-Let `uₖ` be `C³` solutions on the capped plane `S₀ = ℂ ∖ {0}` of the Floer equation of the capping
-data `K_{Lₖ}`, `Lₖ ≥ 0`, for structures `Jₖ` which are `J_q(t)` beyond the height `T₀` of the end
-`q` in the end chart `φ_q`. Let `Rₖ → ∞`, and suppose that no energy is lost along the necks between
-the heights `ρ` and `Rₖ - ρ` of the end: for every `δ > 0` there is `ρ` such that the energy of
-`uₖ ∘ φ'_q` for the datum `H'_q(t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let
-`e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s`, and `e(uₖ(φ'_q(s + Rₖ, t))) → e(g(s, t))`
-for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. If the loops of `v` along the end converge
-uniformly to `e ∘ x` as `s → ∞`, then the loops of the level `g` converge uniformly to `e ∘ x` as
-`s → -∞`. -/
+Let $`u_k` be $`C^3` solutions on the capped plane $`S_0 = \mathbb{C} \setminus \{0\}` of the Floer
+equation of the capping data $`K_{L_k}`, $`L_k \ge 0`, for structures $`J_k` which are $`J_q(t)`
+beyond the height {lean}`T₀` of the end {lean}`q` in the end chart $`\varphi_q`. Let
+$`R_k \to \infty`, and suppose that no energy is lost along the necks between the heights $`\rho`
+and $`R_k - \rho` of the end: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \varphi'_q` for the datum $`H'_q(t) dt` over $`(\rho, R_k - \rho) \times [0, 1]` is
+eventually less than $`\delta`. Let $`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all
+large $`s`, and $`e(u_k(\varphi'_q(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to
+$`-\infty`, for $`t \in [0, 1]`. If the loops of {lean}`v` along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`, then the loops of the level {lean}`g` converge uniformly to
+$`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping
     (hω : ω.IsNondegenerate) (hq : q ≠ one)
     (hH : Periodic (Hb q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q)))
@@ -182,10 +194,11 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping
   exact tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart hω hH hHs hJq' hJqt' hJqp'
     he he_inj hde hnd hKH hJe' hu' hfl' hR hE hv hg hvx
 
-/-- **The limit along a free end of the capping family ends at the start of the first level.**
-Under the hypotheses of `tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`,
-if the loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops
-`t ↦ v(φ'_q(s, t))` of the limit along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along a free end of the capping family ends at the start of the first level.* Under
+the hypotheses of {name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`,
+if the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the
+loops $`t \mapsto v(\varphi'_q(s, t))` of the limit along the end converge uniformly to $`e \circ x`
+as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_capping
     (hω : ω.IsNondegenerate) (hq : q ≠ one)
     (hH : Periodic (Hb q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q)))
@@ -228,16 +241,17 @@ theorem tendstoUniformlyOn_positiveEndChart_of_tendstoUniformlyOn_atBot_capping
 
 /-! ### The end orbit of the solutions -/
 
-/-- **The last level along a free end of the capping family ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`, let `uₖ` be `C³`
-solutions on `S₀` of the Floer equations of the capping data `K_{Lₖ}`, `Lₖ ≥ 0`, for structures
-which are `J_q(t)` beyond the height `T₀` of the end `q`, and whose loops `t ↦ uₖ(φ'_q(s, t))` along
-the end all converge uniformly to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and suppose that no energy is
-lost beyond the heights `Rₖ`: for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_q`
-over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If `e(uₖ(φ'_q(s + Rₖ, t))) → e(g(s, t))`
-for all large `s` and `t ∈ [0, 1]`, then the loops of the level `g` converge uniformly to `e ∘ x` as
-`s → ∞`. -/
+/-- *The last level along a free end of the capping family ends at the end orbit of the solutions.*
+Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`, let $`u_k` be
+$`C^3` solutions on $`S_0` of the Floer equations of the capping data $`K_{L_k}`, $`L_k \ge 0`, for
+structures which are $`J_q(t)` beyond the height {lean}`T₀` of the end {lean}`q`, and whose loops
+$`t \mapsto u_k(\varphi'_q(s, t))` along the end all converge uniformly to $`e \circ x` as
+$`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is lost beyond the heights
+$`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_q`
+over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\varphi'_q(s + R_k, t))) \to e(g(s, t))` for all large $`s` and $`t \in [0, 1]`, then the
+loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_capping
     (hω : ω.IsNondegenerate) (hq : q ≠ one)
     (hH : Periodic (Hb q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q)))
@@ -274,16 +288,17 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_c
   exact tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart hω hH hHs hJq'
     hJqt' hJqp' he he_inj hde hnd hKH hJe' hu' hfl' hux hR hE hg
 
-/-- **Without breaking along a free end, the limit of the capping family keeps the end orbit.**
-Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`, let `uₖ` be `C³`
-solutions on `S₀` of the Floer equations of the capping data `K_{Lₖ}`, `Lₖ ≥ 0`, for structures
-which are `J_q(t)` beyond the height `T₀` of the end `q`, and whose loops `t ↦ uₖ(φ'_q(s, t))` along
-the end all converge uniformly to `e ∘ x` as `s → ∞`. Suppose that no energy is lost along the end:
-for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_q` over `(ρ, ∞) × [0, 1]` is
-eventually less than `δ`. If `e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s` and
-`t ∈ [0, 1]`, then the loops `t ↦ v(φ'_q(s, t))` of the limit along the end converge uniformly to
-`e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along a free end, the limit of the capping family keeps the end orbit.* Under
+the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_capping`, let $`u_k` be
+$`C^3` solutions on $`S_0` of the Floer equations of the capping data $`K_{L_k}`, $`L_k \ge 0`, for
+structures which are $`J_q(t)` beyond the height {lean}`T₀` of the end {lean}`q`, and whose loops
+$`t \mapsto u_k(\varphi'_q(s, t))` along the end all converge uniformly to $`e \circ x` as
+$`s \to \infty`. Suppose that no energy is lost along the end: for every $`\delta > 0` there is
+$`\rho` such that the energy of $`u_k \circ \varphi'_q` over $`(\rho, \infty) \times [0, 1]` is
+eventually less than $`\delta`. If $`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all
+large $`s` and $`t \in [0, 1]`, then the loops $`t \mapsto v(\varphi'_q(s, t))` of the limit along
+the end converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_of_forall_tendstoUniformlyOn_positiveEndChart_capping
     (hω : ω.IsNondegenerate) (hq : q ≠ one)
     (hH : Periodic (Hb q) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q)))
