@@ -7,56 +7,66 @@ module
 
 public import TauCeti.CategoryTheory.AInfinity.HomComplex
 public import TauCeti.CategoryTheory.DG.HomComplexData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential graded category of a unital `A∞` category with `m₃ = 0`
+# The differential graded category of a unital $`A_\infty` category with $`m_3 = 0`
 
-An `A∞` category `𝒞` on a graded linear quiver `C` over a commutative ring `R` has Hom complexes
-`TauCeti.AInfinityCategory.homComplex 𝒞 X Y`, whose differential is `m₁`.  The composition
-`m₂(g, f) = g ∘ f` satisfies the Leibniz rule `d (g ∘ f) = d g ∘ f + (-1) ^ |g| g ∘ d f`, and
-when the ternary operation vanishes the arity-three Stasheff identity says that it is associative
-(`TauCeti.AInfinityCategory.comp_assoc_of_m_three_eq_zero`).  A family `e` of degree-zero
-two-sided identities for `m₂` makes it unital.  These are exactly the axioms of a differential
-graded category in Keller's factor order, so such an `A∞` category with `m₃ = 0` determines a
-differential graded category on a copy `TauCeti.AInfinityCategory.AsDGCategory` of its objects.  A
-strict unit (`TauCeti.AInfinityCategory.StrictUnit`) supplies such a family; its conditions on the
-operations of arity other than two are not needed.
+An $`A_\infty` category $`\mathcal{C}` on a graded linear quiver $`C` over a commutative ring $`R`
+has Hom complexes {name}`TauCeti.AInfinityCategory.homComplex` of 𝒞, $`X` and $`Y`, whose
+differential is $`m_1`. The composition $`m_2(g, f) = g \circ f` satisfies the Leibniz rule
+$`d(g \circ f) = d(g) \circ f + (-1)^{|g|} g \circ d(f)`, and when the ternary operation vanishes
+the arity-three Stasheff identity says that it is associative
+({name}`TauCeti.AInfinityCategory.comp_assoc_of_m_three_eq_zero`). A family $`e` of degree-zero
+two-sided identities for $`m_2` makes it unital. These are exactly the axioms of a differential
+graded category in Keller's factor order, so such an $`A_\infty` category with $`m_3 = 0` determines
+a differential graded category on a copy {forward}`TauCeti.AInfinityCategory.AsDGCategory` of its
+objects. A strict unit
+({name (scope := "TauCeti.CategoryTheory.AInfinity.Unit")}`TauCeti.AInfinityCategory.StrictUnit`)
+supplies such a family; its conditions on the operations of arity other than two are not needed.
 
-Composition in a `TauCeti.DGCategory` is in Mathlib's enriched factor order, `dgComp f g` being
-`f` followed by `g`.  The two orders differ by the Koszul sign: for `f` of degree `p` and `g` of
-degree `q`, `dgComp f g = (-1) ^ (p * q) • (g ∘ f)`.
+Composition in a {name}`TauCeti.DGCategory` is in Mathlib's enriched factor order,
+$`\operatorname{dgComp}(f, g)` being $`f` followed by $`g`. The two orders differ by the Koszul
+sign: for $`f` of degree $`p` and $`g` of degree $`q`,
+$`\operatorname{dgComp}(f, g) = (-1)^{p q} \cdot (g \circ f)`.
 
-This is the converse construction to `TauCeti.DGCategory.toAInfinityCategory`, which views a
-differential graded category as a strictly unital `A∞` category whose operations of arity at least
-three vanish (`TauCeti.DGCategory.strictUnit_toAInfinityCategory`).  The hypothesis used here is
-only `m₃ = 0`: the operations of arity at least four play no role in a differential graded
-category.
+This is the converse construction to
+{name (scope := "TauCeti.CategoryTheory.AInfinity.DG.Basic")}`TauCeti.DGCategory.toAInfinityCategory`,
+which views a differential graded category as a strictly unital $`A_\infty` category whose
+operations of arity at least three vanish
+({name (scope := "TauCeti.CategoryTheory.AInfinity.DG.Basic")}`TauCeti.DGCategory.strictUnit_toAInfinityCategory`).
+The hypothesis used here is only $`m_3 = 0`: the operations of arity at least four play no role in a
+differential graded category.
 
-The objects are wrapped in the structure `TauCeti.AInfinityCategory.AsDGCategory` rather than the
-differential graded category being put on `C` itself, so that it is not a second structure on the
-type of objects of `𝒞`: it can then be compared with the differential graded categories and the
-`A∞` categories on `C`.
+The objects are wrapped in the structure {forward}`TauCeti.AInfinityCategory.AsDGCategory` rather
+than the differential graded category being put on $`C` itself, so that it is not a second structure
+on the type of objects of $`\mathcal{C}`: it can then be compared with the differential graded
+categories and the $`A_\infty` categories on $`C`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory.toDGCategoryData`: the explicit Hom-complex data of an `A∞` category
-  with `m₃ = 0` and degree-zero identities for `m₂`.
-* `TauCeti.AInfinityCategory.AsDGCategory`: the objects of the differential graded category it
-  determines, which is the instance `TauCeti.AInfinityCategory.instDGCategoryAsDGCategory`.
-* `TauCeti.AInfinityCategory.dgHomEquiv`: its morphisms of degree `n` are the morphisms of degree
-  `n` of the `A∞` category.
+* {forward}`TauCeti.AInfinityCategory.toDGCategoryData`: the explicit Hom-complex data of an
+  $`A_\infty` category with $`m_3 = 0` and degree-zero identities for $`m_2`.
+* {forward}`TauCeti.AInfinityCategory.AsDGCategory`: the objects of the differential graded category
+  it determines, which is the instance
+  {forward}`TauCeti.AInfinityCategory.instDGCategoryAsDGCategory`.
+* {forward}`TauCeti.AInfinityCategory.dgHomEquiv`: its morphisms of degree $`n` are the morphisms of
+  degree $`n` of the $`A_\infty` category.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.dgHomEquiv_dgDifferential`: the differential is `m₁`.
-* `TauCeti.AInfinityCategory.dgHomEquiv_dgComp`: composition is `m₂` in the reversed order, with
-  the Koszul sign `(-1) ^ (p * q)`.
-* `TauCeti.AInfinityCategory.dgHomEquiv_dgId`: the identities are the given identities `e`.
+* {forward}`TauCeti.AInfinityCategory.dgHomEquiv_dgDifferential`: the differential is $`m_1`.
+* {forward}`TauCeti.AInfinityCategory.dgHomEquiv_dgComp`: composition is $`m_2` in the reversed
+  order, with the Koszul sign $`(-1)^{p \cdot q}`.
+* {forward}`TauCeti.AInfinityCategory.dgHomEquiv_dgId`: the identities are the given identities
+  $`e`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -76,7 +86,7 @@ section HomComplex
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   (𝒞 : AInfinityCategory R C)
 
-/-- The inclusion of the degree-`n` term of the Hom complex into the hom module. -/
+/-- The inclusion of the degree-{lean}`n` term of the Hom complex into the hom module. -/
 private noncomputable abbrev homComplexι (X Y : C) (n : ℤ) :
     (𝒞.homComplex X Y).X n →ₗ[R] homModule (R := R) X Y :=
   ((grading (R := R) X Y).piece n).subtype ∘ₗ (𝒞.homComplexXEquiv X Y n).toLinearMap
@@ -89,7 +99,7 @@ private theorem homComplexι_injective (X Y : C) (n : ℤ) :
     Function.Injective (𝒞.homComplexι X Y n) :=
   Subtype.val_injective.comp (𝒞.homComplexXEquiv X Y n).injective
 
-/-- Keller-ordered composition `g ∘ f` of homogeneous morphisms, between the terms of the Hom
+/-- Keller-ordered composition $`g \circ f` of homogeneous morphisms, between the terms of the Hom
 complexes. -/
 private noncomputable def kellerComp {X Y Z : C} (q p n : ℤ) (hn : q + p = n) :
     (𝒞.homComplex Y Z).X q →ₗ[R] (𝒞.homComplex X Y).X p →ₗ[R] (𝒞.homComplex X Z).X n :=
@@ -115,26 +125,31 @@ end HomComplex
 
 variable {R : Type v} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, v} R C]
 
-/-- The objects of the **differential graded category of an `A∞` category** `𝒞` with `m₃ = 0` and
-a family `e` of degree-zero two-sided identities for `m₂`: a copy of the objects of `𝒞`.  The
-differential graded category itself is the instance
-`TauCeti.AInfinityCategory.instDGCategoryAsDGCategory`.  For a strict unit `he : 𝒞.StrictUnit e`
-this is `𝒞.AsDGCategory h₃ he.degree_zero he.binary_left he.binary_right`.  The objects are
-wrapped, as for `CategoryTheory.Discrete`, so that the differential graded category is not a
-second structure on `C` itself. -/
+/-- The objects of the *differential graded category of an $`A_\infty` category* {lean}`𝒞` with
+$`m_3 = 0` and a family {lean}`e` of degree-zero two-sided identities for $`m_2`: a copy of the
+objects of {lean}`𝒞`. The differential graded category itself is the instance
+{forward}`TauCeti.AInfinityCategory.instDGCategoryAsDGCategory`. For a strict unit
+{name (scope := "TauCeti.CategoryTheory.AInfinity.Unit")}`TauCeti.AInfinityCategory.StrictUnit`
+for {lean}`e`, this is the structure applied to {lean}`h₃` and the strict unit's fields
+{name (scope := "TauCeti.CategoryTheory.AInfinity.Unit")}`StrictUnit.degree_zero`,
+{name (scope := "TauCeti.CategoryTheory.AInfinity.Unit")}`StrictUnit.binary_left` and
+{name (scope := "TauCeti.CategoryTheory.AInfinity.Unit")}`StrictUnit.binary_right`. The
+objects are wrapped, as for {name}`CategoryTheory.Discrete`, so that the differential graded
+category is not a second structure on {lean}`C` itself. -/
 @[ext]
 structure AsDGCategory (𝒞 : AInfinityCategory R C) {e : ∀ X : C, homModule (R := R) X X}
     (h₃ : 𝒞.m 3 = 0) (he₀ : ∀ X, e X ∈ (grading (R := R) X X).piece 0)
     (hel : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X Y Y (e Y) f = f)
     (her : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X X Y f (e X) = f) where
-  /-- The object of `𝒞` underlying an object of its differential graded category. -/
+  /-- The object of {lean}`𝒞` underlying an object of its differential graded category. -/
   as : C
 
 variable {𝒞 : AInfinityCategory R C} {e : ∀ X : C, homModule (R := R) X X}
 
-/-- The **explicit Hom-complex data** of an `A∞` category with `m₃ = 0` and a family `e` of
-degree-zero two-sided identities for `m₂`: the Hom complexes
-`TauCeti.AInfinityCategory.homComplex`, Keller-ordered composition `m₂`, and the identities `e`. -/
+/-- The *explicit Hom-complex data* of an $`A_\infty` category with $`m_3 = 0` and a family
+{lean}`e` of degree-zero two-sided identities for $`m_2`: the Hom complexes
+{name}`TauCeti.AInfinityCategory.homComplex`, Keller-ordered composition $`m_2`, and the identities
+{lean}`e`. -/
 noncomputable def toDGCategoryData (h₃ : 𝒞.m 3 = 0)
     (he₀ : ∀ X, e X ∈ (grading (R := R) X X).piece 0)
     (hel : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X Y Y (e Y) f = f)
@@ -162,27 +177,28 @@ variable (h₃ : 𝒞.m 3 = 0) (he₀ : ∀ X, e X ∈ (grading (R := R) X X).pi
   (hel : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X Y Y (e Y) f = f)
   (her : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X X Y f (e X) = f)
 
-/-- The **differential graded category of an `A∞` category with `m₃ = 0`** and a family `e` of
-degree-zero two-sided identities for `m₂`: its Hom complexes are
-`TauCeti.AInfinityCategory.homComplex`, with differential `m₁`, its composition is `m₂` converted
-to Mathlib's enriched factor order with the Koszul sign, and its identities are `e`. -/
+/-- The *differential graded category of an $`A_\infty` category with $`m_3 = 0`* and a family
+{lean}`e` of degree-zero two-sided identities for $`m_2`: its Hom complexes are
+{name}`TauCeti.AInfinityCategory.homComplex`, with differential $`m_1`, its composition is $`m_2`
+converted to Mathlib's enriched factor order with the Koszul sign, and its identities are {lean}`e`.
+-/
 noncomputable instance : DGCategory R (𝒞.AsDGCategory h₃ he₀ hel her) :=
   (toDGCategoryData h₃ he₀ hel her).toDGCategory
 
-/-- The Hom complexes of the differential graded category are the Hom complexes of the `A∞`
+/-- The Hom complexes of the differential graded category are the Hom complexes of the $`A_\infty`
 category. -/
 @[simp↓]
 theorem dgHomComplex_asDGCategory (X Y : 𝒞.AsDGCategory h₃ he₀ hel her) :
     dgHomComplex R X Y = 𝒞.homComplex X.as Y.as :=
   (rfl)
 
-/-- The morphisms of degree `n` of the differential graded category are the morphisms of degree
-`n` of the `A∞` category. -/
+/-- The morphisms of degree {lean}`n` of the differential graded category are the morphisms of
+degree {lean}`n` of the $`A_\infty` category. -/
 noncomputable def dgHomEquiv (X Y : 𝒞.AsDGCategory h₃ he₀ hel her) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R] grHom R X.as Y.as n :=
   𝒞.homComplexXEquiv X.as Y.as n
 
-/-- **The differential of the differential graded category** is `m₁`. -/
+/-- *The differential of the differential graded category* is $`m_1`. -/
 @[simp↓]
 theorem dgHomEquiv_dgDifferential {X Y : 𝒞.AsDGCategory h₃ he₀ hel her} (n : ℤ)
     (f : DGHom R n X Y) :
@@ -191,9 +207,10 @@ theorem dgHomEquiv_dgDifferential {X Y : 𝒞.AsDGCategory h₃ he₀ hel her} (
   rw [(toDGCategoryData h₃ he₀ hel her).dgDifferential_toDGCategory n f]
   exact 𝒞.homComplexXEquiv_d X.as Y.as n f
 
-/-- **The composition of the differential graded category** is `m₂` in the reversed order: for
-`f : X ⟶ Y` of degree `p` and `g : Y ⟶ Z` of degree `q`, the enriched composite `dgComp f g` is
-`g ∘ f` up to the Koszul sign `(-1) ^ (p * q)`. -/
+/-- *The composition of the differential graded category* is $`m_2` in the reversed order: for
+$`f : X \longrightarrow Y` of degree {lean}`p` and $`g : Y \longrightarrow Z` of degree {lean}`q`,
+the enriched composite $`\operatorname{dgComp}(f, g)` is $`g \circ f` up to the Koszul sign
+$`(-1)^{p \cdot q}`. -/
 @[simp↓]
 theorem dgHomEquiv_dgComp {X Y Z : 𝒞.AsDGCategory h₃ he₀ hel her} {p q n : ℤ}
     (f : DGHom R p X Y) (g : DGHom R q Y Z) (h : p + q = n) :
@@ -208,7 +225,7 @@ theorem dgHomEquiv_dgComp {X Y Z : 𝒞.AsDGCategory h₃ he₀ hel her} {p q n 
   exact (map_zsmul_unit (𝒞.homComplexι X.as Z.as n) _ _).trans
     (congrArg _ (𝒞.homComplexι_kellerComp q p n _ g f))
 
-/-- **The identities of the differential graded category** are the given identities `e`. -/
+/-- *The identities of the differential graded category* are the given identities {lean}`e`. -/
 @[simp↓]
 theorem dgHomEquiv_dgId (X : 𝒞.AsDGCategory h₃ he₀ hel her) :
     (dgHomEquiv h₃ he₀ hel her X X 0 (dgId R X) : homModule (R := R) X.as X.as) = e X.as := by

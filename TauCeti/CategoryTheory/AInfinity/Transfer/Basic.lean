@@ -7,67 +7,73 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Basic
 public import TauCeti.CategoryTheory.AInfinity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological transfer for A-infinity categories
 
-Let `𝒞` be an `A∞` category on a graded linear quiver `C`, and let `D` be a graded linear quiver
-whose objects correspond to those of `C` through a bijection `e : D ≃ C`.  A special contraction
-`(i, p, h)` of the total module of morphisms of `C`, with the differential `m₁`, onto the total
-module of morphisms of `D` is **compatible with the hom modules**
-(`TauCeti.LinearSpecialContraction.IsHomCompatible`) when `i` sends morphisms `X ⟶ Y` to morphisms
-`e X ⟶ e Y`, `p` sends morphisms `U ⟶ V` to morphisms `e⁻¹ U ⟶ e⁻¹ V`, and `h` preserves every hom
-module.  This is the shape of a contraction assembled from special contractions of the individual
-Hom complexes of `𝒞`.
+Let $`\mathcal{C}` be an $`A_\infty` category on a graded linear quiver $`C`, and let $`D` be a
+graded linear quiver whose objects correspond to those of $`C` through a bijection
+$`e : D \simeq C`. A special contraction $`(i, p, h)` of the total module of morphisms of $`C`, with
+the differential $`m_1`, onto the total module of morphisms of $`D` is *compatible with the hom
+modules* ({forward}`TauCeti.LinearSpecialContraction.IsHomCompatible`) when $`i` sends morphisms
+$`X \longrightarrow Y` to morphisms $`e X \longrightarrow e Y`, $`p` sends morphisms
+$`U \longrightarrow V` to morphisms $`e^{-1} U \longrightarrow e^{-1} V`, and $`h` preserves every
+hom module. This is the shape of a contraction assembled from special contractions of the individual
+Hom complexes of $`\mathcal{C}`.
 
-Homological transfer of the total `A∞` algebra of `𝒞` along such a contraction
-(`TauCeti.AInfinityAlgebra.transfer`) gives an `A∞` structure on the total module of morphisms of
-`D`, and this structure is again an `A∞` category, the **transferred `A∞` category**
-`TauCeti.AInfinityCategory.transfer`.  Indeed, every operator entering the transfer preserves the
-composable words from `U` to `V` and the non-composable words of the bar construction: the higher
-bar differential of `𝒞`, because the Taylor map of `𝒞` is path-compatible; the tensor-trick
-homotopy `K`, because it acts letter by letter through `h`, `i p` and Koszul twists, which preserve
-every hom module; and therefore the perturbation operator `X = (1 + δ K)⁻¹ δ`, which is a pointwise
-finite geometric series in them.  The letterwise inclusion and projection carry composable words
-along `e` and `e⁻¹`, and non-composable words to non-composable words since `e` is injective.  So
-the Taylor map `d_D + p X i` of the transferred structure is path-compatible.  The transferred
-differential is `d_D` and the transferred composition is `g ∘ f = p m₂(i g, i f)`.
+Homological transfer of the total $`A_\infty` algebra of $`\mathcal{C}` along such a contraction
+({name}`TauCeti.AInfinityAlgebra.transfer`) gives an $`A_\infty` structure on the total module of
+morphisms of $`D`, and this structure is again an $`A_\infty` category, the *transferred $`A_\infty`
+category* {forward}`TauCeti.AInfinityCategory.transfer`. Indeed, every operator entering the
+transfer preserves the composable words from $`U` to $`V` and the non-composable words of the bar
+construction: the higher bar differential of $`\mathcal{C}`, because the Taylor map of
+$`\mathcal{C}` is path-compatible; the tensor-trick homotopy $`K`, because it acts letter by letter
+through $`h`, $`i p` and Koszul twists, which preserve every hom module; and therefore the
+perturbation operator $`X = (1 + \delta K)^{-1} \delta`, which is a pointwise finite geometric
+series in them. The letterwise inclusion and projection carry composable words along $`e` and
+$`e^{-1}`, and non-composable words to non-composable words since $`e` is injective. So the Taylor
+map $`d_D + p X i` of the transferred structure is path-compatible. The transferred differential is
+$`d_D` and the transferred composition is $`g \circ f = p m_2(i g, i f)`.
 
-The Taylor maps of the extending morphism `i' = i - K X i` and of the projection morphism
-`p' = p - p X K` of the transfer are path-compatible along `e` and along `e⁻¹` respectively
-(`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferInclusion` and
-`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferProjection`): they send composable
-words to morphisms between the corresponding objects, as the components of an `A∞` functor must.
+The Taylor maps of the extending morphism $`i' = i - K X i` and of the projection morphism
+$`p' = p - p X K` of the transfer are path-compatible along $`e` and along $`e^{-1}` respectively
+({forward}`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferInclusion` and
+{forward}`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferProjection`): they send
+composable words to morphisms between the corresponding objects, as the components of an $`A_\infty`
+functor must.
 
 ## Main definitions
 
-* `TauCeti.LinearSpecialContraction.IsHomCompatible`: a special contraction of total modules of
-  morphisms compatible with the hom modules along a bijection of objects.
-* `TauCeti.AInfinityCategory.transfer`: the transferred `A∞` category.
+* {forward}`TauCeti.LinearSpecialContraction.IsHomCompatible`: a special contraction of total
+  modules of morphisms compatible with the hom modules along a bijection of objects.
+* {forward}`TauCeti.AInfinityCategory.transfer`: the transferred $`A_\infty` category.
 
 ## Main results
 
-* `TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_mem_composableWords` and
-  `TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_mem_nonComposableWords`: the
+* {forward}`TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_mem_composableWords` and
+  {forward}`TauCeti.LinearSpecialContraction.reducedTensorWordsHomotopy_mem_nonComposableWords`: the
   tensor-trick homotopy preserves composable and non-composable words.
-* `TauCeti.AInfinityCategory.higherBarDifferential_mem_composableWords` and
-  `TauCeti.AInfinityCategory.higherBarDifferential_mem_nonComposableWords`: so does the higher bar
-  differential of an `A∞` category.
-* `TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transfer`: the transferred operations are
-  path-compatible.
-* `TauCeti.AInfinityCategory.homInclusion_homDifferential_transfer` and
-  `TauCeti.AInfinityCategory.homInclusion_comp_transfer`: the differential and the composition of
-  the transferred category.
-* `TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferInclusion` and
-  `TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferProjection`: the Taylor maps of
-  the extending and projection morphisms are path-compatible along `e` and `e⁻¹`.
+* {forward}`TauCeti.AInfinityCategory.higherBarDifferential_mem_composableWords` and
+  {forward}`TauCeti.AInfinityCategory.higherBarDifferential_mem_nonComposableWords`: so does the
+  higher bar differential of an $`A_\infty` category.
+* {forward}`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transfer`: the transferred
+  operations are path-compatible.
+* {forward}`TauCeti.AInfinityCategory.homInclusion_homDifferential_transfer` and
+  {forward}`TauCeti.AInfinityCategory.homInclusion_comp_transfer`: the differential and the
+  composition of the transferred category.
+* {forward}`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferInclusion` and
+  {forward}`TauCeti.AInfinityCategory.isWordPathCompatible_taylor_transferProjection`: the Taylor
+  maps of the extending and projection morphisms are path-compatible along $`e` and $`e^{-1}`.
 
 ## References
 
-* P. Seidel, *Fukaya categories and Picard--Lefschetz theory*, Zurich Lectures in Advanced
-  Mathematics, EMS, 2008, Section (1i), for homological perturbation of `A∞` categories along
+* P. Seidel, _Fukaya categories and Picard--Lefschetz theory_, Zurich Lectures in Advanced
+  Mathematics, EMS, 2008, Section (1i), for homological perturbation of $`A_\infty` categories along
   contractions of the morphism spaces.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 7.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 7.
 -/
 
 public section
@@ -98,7 +104,7 @@ variable {N : Type*} [AddCommGroup N] [Module R N] {dN : Module.End R N}
 include hh hip
 
 /-- The letter maps of the tensor-trick homotopy, a Koszul twist of a shift of the total grading,
-the homotopy and the idempotent `i p`, preserve every hom module. -/
+the homotopy and the idempotent $`i p`, preserve every hom module. -/
 private theorem ite_mem_range (s : ℤ) {i j : ℕ} {U V : C} {u : TotalHom R C}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) U V)) :
     (if i < j then ((totalGrading R C).shift s).koszulTwist 1 u
@@ -110,9 +116,10 @@ private theorem ite_mem_range (s : ℤ) {i j : ℕ} {U V : C} {u : TotalHom R C}
   · exact hh U V f
   · exact hip U V f
 
-/-- **The tensor-trick homotopy preserves composable words** from `U` to `V`, for every shift of
-the total grading, when the homotopy and the idempotent `i p` preserve every hom module: on a word
-it is a sum of words obtained by applying a Koszul twist, the homotopy or `i p` to each letter. -/
+/-- *The tensor-trick homotopy preserves composable words* from {lean}`U` to {lean}`V`, for every
+shift of the total grading, when the homotopy and the idempotent $`i p` preserve every hom module:
+on a word it is a sum of words obtained by applying a Koszul twist, the homotopy or $`i p` to each
+letter. -/
 theorem reducedTensorWordsHomotopy_mem_composableWords (s : ℤ) {U V : C}
     {w : ReducedTensorWords R (TotalHom R C)} (hw : w ∈ composableWords R U V) :
     c.reducedTensorWordsHomotopy ((totalGrading R C).shift s) w ∈ composableWords R U V := by
@@ -126,8 +133,8 @@ theorem reducedTensorWordsHomotopy_mem_composableWords (s : ℤ) {U V : C}
       else if i = j then c.homotopy (z i) else c.incl (c.proj (z i)))
     (fun i hi ↦ ite_mem_range c hh hip s (hz i hi)) hab
 
-/-- **The tensor-trick homotopy preserves non-composable words**, for every shift of the total
-grading, when the homotopy and the idempotent `i p` preserve every hom module. -/
+/-- *The tensor-trick homotopy preserves non-composable words*, for every shift of the total
+grading, when the homotopy and the idempotent $`i p` preserve every hom module. -/
 theorem reducedTensorWordsHomotopy_mem_nonComposableWords (s : ℤ)
     {w : ReducedTensorWords R (TotalHom R C)} (hw : w ∈ nonComposableWords R C) :
     c.reducedTensorWordsHomotopy ((totalGrading R C).shift s) w ∈ nonComposableWords R C := by
@@ -142,19 +149,22 @@ theorem reducedTensorWordsHomotopy_mem_nonComposableWords (s : ℤ)
 
 end TensorTrick
 
-/-- A special contraction of the total module of morphisms of `C` onto that of `D` is
-**compatible with the hom modules** along a bijection of objects `e : D ≃ C` when its inclusion
-sends morphisms `X ⟶ Y` to morphisms `e X ⟶ e Y`, its projection sends morphisms `U ⟶ V` to
-morphisms `e⁻¹ U ⟶ e⁻¹ V`, and its homotopy sends morphisms `U ⟶ V` to morphisms `U ⟶ V`.
-This is the shape of a contraction assembled from contractions of the individual hom modules. -/
+/-- A special contraction of the total module of morphisms of {lean}`C` onto that of {lean}`D` is
+*compatible with the hom modules* along a bijection of objects $`e : D \simeq C` when its inclusion
+sends morphisms $`X \longrightarrow Y` to morphisms $`e X \longrightarrow e Y`, its projection sends
+morphisms $`U \longrightarrow V` to morphisms $`e^{-1} U \longrightarrow e^{-1} V`, and its homotopy
+sends morphisms $`U \longrightarrow V` to morphisms $`U \longrightarrow V`. This is the shape of a
+contraction assembled from contractions of the individual hom modules. -/
 structure IsHomCompatible (e : D ≃ C) (c : LinearSpecialContraction dC dD) : Prop where
-  /-- The inclusion sends morphisms `X ⟶ Y` to morphisms `e X ⟶ e Y`. -/
+  /-- The inclusion sends morphisms $`X \longrightarrow Y` to morphisms $`e X \longrightarrow e Y`.
+-/
   incl_homInclusion_mem (X Y : D) (f : homModule (R := R) X Y) :
     c.incl (homInclusion X Y f) ∈ LinearMap.range (homInclusion (R := R) (e X) (e Y))
-  /-- The projection sends morphisms `U ⟶ V` to morphisms `e⁻¹ U ⟶ e⁻¹ V`. -/
+  /-- The projection sends morphisms $`U \longrightarrow V` to morphisms
+  $`e^{-1} U \longrightarrow e^{-1} V`. -/
   proj_homInclusion_mem (U V : C) (f : homModule (R := R) U V) :
     c.proj (homInclusion U V f) ∈ LinearMap.range (homInclusion (R := R) (e.symm U) (e.symm V))
-  /-- The homotopy sends morphisms `U ⟶ V` to morphisms `U ⟶ V`. -/
+  /-- The homotopy sends morphisms $`U \longrightarrow V` to morphisms $`U \longrightarrow V`. -/
   homotopy_homInclusion_mem (U V : C) (f : homModule (R := R) U V) :
     c.homotopy (homInclusion U V f) ∈ LinearMap.range (homInclusion (R := R) U V)
 
@@ -163,7 +173,7 @@ namespace IsHomCompatible
 variable {e : D ≃ C} {c : LinearSpecialContraction dC dD} (hc : c.IsHomCompatible e)
 include hc
 
-/-- The idempotent `i p` of a contraction compatible with the hom modules preserves every hom
+/-- The idempotent $`i p` of a contraction compatible with the hom modules preserves every hom
 module. -/
 theorem incl_proj_homInclusion_mem (U V : C) (f : homModule (R := R) U V) :
     c.incl (c.proj (homInclusion U V f)) ∈ LinearMap.range (homInclusion (R := R) U V) := by
@@ -171,7 +181,8 @@ theorem incl_proj_homInclusion_mem (U V : C) (f : homModule (R := R) U V) :
   have h := hc.incl_homInclusion_mem _ _ g
   rwa [hg, e.apply_symm_apply, e.apply_symm_apply] at h
 
-/-- The projection sends morphisms `e X ⟶ e Y` to morphisms `X ⟶ Y`. -/
+/-- The projection sends morphisms $`e X \longrightarrow e Y` to morphisms $`X \longrightarrow Y`.
+-/
 theorem proj_mem_range {X Y : D} {u : TotalHom R C}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) (e X) (e Y))) :
     c.proj u ∈ LinearMap.range (homInclusion (R := R) X Y) := by
@@ -179,8 +190,8 @@ theorem proj_mem_range {X Y : D} {u : TotalHom R C}
   have h := hc.proj_homInclusion_mem (e X) (e Y) f
   rwa [e.symm_apply_apply, e.symm_apply_apply] at h
 
-/-- Applied letter by letter, the inclusion sends composable words from `X` to `Y` to composable
-words from `e X` to `e Y`. -/
+/-- Applied letter by letter, the inclusion sends composable words from {lean}`X` to {lean}`Y` to
+composable words from {lean}`e X` to {lean}`e Y`. -/
 theorem map_incl_mem_composableWords {X Y : D} {w : ReducedTensorWords R (TotalHom R D)}
     (hw : w ∈ composableWords R X Y) :
     ReducedTensorWords.map (R := R) c.incl w ∈ composableWords R (e X) (e Y) :=
@@ -192,8 +203,8 @@ theorem map_incl_mem_nonComposableWords {w : ReducedTensorWords R (TotalHom R D)
     ReducedTensorWords.map (R := R) c.incl w ∈ nonComposableWords R C :=
   map_mem_nonComposableWords hc.incl_homInclusion_mem e.injective hw
 
-/-- Applied letter by letter, the projection sends composable words from `U` to `V` to composable
-words from `e⁻¹ U` to `e⁻¹ V`. -/
+/-- Applied letter by letter, the projection sends composable words from {lean}`U` to {lean}`V` to
+composable words from $`e^{-1} U` to $`e^{-1} V`. -/
 theorem map_proj_mem_composableWords {U V : C} {w : ReducedTensorWords R (TotalHom R C)}
     (hw : w ∈ composableWords R U V) :
     ReducedTensorWords.map (R := R) c.proj w ∈ composableWords R (e.symm U) (e.symm V) :=
@@ -212,13 +223,13 @@ end LinearSpecialContraction
 
 namespace AInfinityCategory
 
-/-! ### The higher bar differential of an `A∞` category -/
+/-! ### The higher bar differential of an $`A_\infty` category -/
 
 section HigherBarDifferential
 
 variable (𝒞 : AInfinityCategory R C)
 
-/-- The higher bar differential is the bar differential minus its letterwise part `m₁`. -/
+/-- The higher bar differential is the bar differential minus its letterwise part $`m_1`. -/
 private theorem higherBarDifferential_apply (w : ReducedTensorWords R (TotalHom R C)) :
     𝒞.higherBarDifferential w =
       gradedCoderiv ((totalGrading R C).shift 1) 𝒞.taylor 1 w -
@@ -230,7 +241,8 @@ private theorem higherBarDifferential_apply (w : ReducedTensorWords R (TotalHom 
     ← AInfinityAlgebra.unaryBarDifferential_eq_gradedCoderiv]
   exact eq_sub_of_add_eq' h.symm
 
-/-- The higher bar differential of an `A∞` category preserves composable words from `X` to `Y`. -/
+/-- The higher bar differential of an $`A_\infty` category preserves composable words from {lean}`X`
+to {lean}`Y`. -/
 theorem higherBarDifferential_mem_composableWords {X Y : C}
     {w : ReducedTensorWords R (TotalHom R C)} (hw : w ∈ composableWords R X Y) :
     𝒞.higherBarDifferential w ∈ composableWords R X Y := by
@@ -239,7 +251,7 @@ theorem higherBarDifferential_mem_composableWords {X Y : C}
     (𝒞.isWordPathCompatible_taylor.gradedCoderiv_mem_composableWords 1 1 hw)
     (𝒞.isWordPathCompatible_differential_comp_letter.gradedCoderiv_mem_composableWords 1 1 hw)
 
-/-- The higher bar differential of an `A∞` category preserves non-composable words. -/
+/-- The higher bar differential of an $`A_\infty` category preserves non-composable words. -/
 theorem higherBarDifferential_mem_nonComposableWords {w : ReducedTensorWords R (TotalHom R C)}
     (hw : w ∈ nonComposableWords R C) : 𝒞.higherBarDifferential w ∈ nonComposableWords R C := by
   rw [higherBarDifferential_apply]
@@ -249,7 +261,7 @@ theorem higherBarDifferential_mem_nonComposableWords {w : ReducedTensorWords R (
 
 end HigherBarDifferential
 
-/-! ### The transferred `A∞` category -/
+/-! ### The transferred $`A_\infty` category -/
 
 section Transfer
 
@@ -262,7 +274,7 @@ variable (𝒞 : AInfinityCategory R C) (e : D ≃ C) {dD : Module.End R (TotalH
 
 include hc
 
-/-- The differential of the retract preserves every hom module, being `p m₁ i`. -/
+/-- The differential of the retract preserves every hom module, being $`p m_1 i`. -/
 private theorem differential_retract_mem {X Y : D} {u : TotalHom R D}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) X Y)) :
     dD u ∈ LinearMap.range (homInclusion (R := R) X Y) := by
@@ -274,8 +286,8 @@ private theorem differential_retract_mem {X Y : D} {u : TotalHom R D}
   rw [← h₁, ← h₂, ← hg]
   exact hc.proj_mem_range (LinearMap.mem_range_self _ _)
 
-/-- The tensor-trick homotopy of the bar construction of `𝒞` preserves a submodule of composable or
-non-composable words. -/
+/-- The tensor-trick homotopy of the bar construction of {lean}`𝒞` preserves a submodule of
+composable or non-composable words. -/
 private theorem reducedTensorWordsHomotopy_mem
     {S : Submodule R (ReducedTensorWords R (TotalHom R C))}
     (hS : S = nonComposableWords R C ∨ ∃ X Y, S = composableWords R X Y)
@@ -308,9 +320,10 @@ private theorem perturbationSeries_mem
     exact 𝒞.reducedTensorWordsHomotopy_mem e c hc hS hy
   · rwa [AInfinityAlgebra.barTensorTrick_homotopy, Module.End.mul_eq_comp]
 
-/-- **The transferred operations are path-compatible.**  The Taylor map of the structure
-transferred from `𝒞` along a contraction compatible with the hom modules sends composable words of
-`D` from `X` to `Y` to morphisms `X ⟶ Y`, and non-composable words to zero. -/
+/-- *The transferred operations are path-compatible.* The Taylor map of the structure transferred
+from {lean}`𝒞` along a contraction compatible with the hom modules sends composable words of
+{lean}`D` from $`X` to $`Y` to morphisms $`X \longrightarrow Y`, and non-composable words to zero.
+-/
 theorem isWordPathCompatible_taylor_transfer :
     IsWordPathCompatible id (𝒞.toAInfinityAlgebra.transfer c hh hincl hproj).taylor where
   mem_range_of_mem_composableWords {X Y} {w} hw := by
@@ -331,12 +344,13 @@ theorem isWordPathCompatible_taylor_transfer :
         (𝒞.perturbationSeries_mem e c hh hincl hproj hc (Or.inl rfl)
           (hc.map_incl_mem_nonComposableWords hw)), map_zero]
 
-/-- The **transferred `A∞` category**: the `A∞` structure transferred from the total algebra of
-morphisms of `𝒞` along a special contraction onto the total module of morphisms of `D` which is
-compatible with the hom modules along a bijection of objects `e : D ≃ C`.  Its differential is the
-differential `d_D` of the retract (`homInclusion_homDifferential_transfer`), its composition is
-`g ∘ f = p m₂(i g, i f)` (`homInclusion_comp_transfer`), and its higher operations are those of the
-transferred `A∞` algebra. -/
+/-- The *transferred $`A_\infty` category*: the $`A_\infty` structure transferred from the total
+algebra of morphisms of {lean}`𝒞` along a special contraction onto the total module of morphisms of
+{lean}`D` which is compatible with the hom modules along a bijection of objects $`e : D \simeq C`.
+Its differential is the differential $`d_D` of the retract
+({forward}`homInclusion_homDifferential_transfer`), its composition is
+$`g \circ f = p m_2(i g, i f)` ({forward}`homInclusion_comp_transfer`), and its higher operations
+are those of the transferred $`A_\infty` algebra. -/
 -- Expose the total algebra so that the `A∞` morphisms of the transfer are morphisms out of and into
 -- the transferred category.
 @[expose]
@@ -347,7 +361,8 @@ noncomputable def transfer : AInfinityCategory R D where
     (AInfinityAlgebra.isWordPathCompatible_taylor_iff (AInfinityAlgebra.transfer_grading ..)).1
       (𝒞.isWordPathCompatible_taylor_transfer e c hh hincl hproj hc)
 
-/-- The total algebra of morphisms of the transferred category is the transferred `A∞` algebra. -/
+/-- The total algebra of morphisms of the transferred category is the transferred $`A_\infty`
+algebra. -/
 @[simp]
 theorem transfer_toAInfinityAlgebra :
     (𝒞.transfer e c hh hincl hproj hc).toAInfinityAlgebra =
@@ -360,7 +375,7 @@ theorem homInclusion_homDifferential_transfer (X Y : D) (f : homModule (R := R) 
   rw [homInclusion_homDifferential, transfer_toAInfinityAlgebra,
     AInfinityAlgebra.differential_transfer]
 
-/-- The composition of the transferred category is `g ∘ f = p m₂(i g, i f)`. -/
+/-- The composition of the transferred category is $`g \circ f = p m_2(i g, i f)`. -/
 theorem homInclusion_comp_transfer (X Y Z : D) (g : homModule (R := R) Y Z)
     (f : homModule (R := R) X Y) :
     homInclusion X Z ((𝒞.transfer e c hh hincl hproj hc).comp X Y Z g f) =
@@ -370,9 +385,9 @@ theorem homInclusion_comp_transfer (X Y Z : D) (g : homModule (R := R) Y Z)
 
 /-! ### The extending and projection morphisms -/
 
-/-- **The extending morphism of the transfer is path-compatible along `e`**: its Taylor map sends
-composable words of `D` from `X` to `Y` to morphisms `e X ⟶ e Y` of `C`, and non-composable words
-to zero. -/
+/-- *The extending morphism of the transfer is path-compatible along {lean}`e`*: its Taylor map
+sends composable words of {lean}`D` from $`X` to $`Y` to morphisms $`e X \longrightarrow e Y` of
+{lean}`C`, and non-composable words to zero. -/
 theorem isWordPathCompatible_taylor_transferInclusion :
     IsWordPathCompatible e (𝒞.toAInfinityAlgebra.transferInclusion c hh hincl hproj).taylor where
   mem_range_of_mem_composableWords {X Y} {w} hw := by
@@ -388,9 +403,9 @@ theorem isWordPathCompatible_taylor_transferInclusion :
       𝒞.reducedTensorWordsHomotopy_mem e c hc (Or.inl rfl) <|
         𝒞.perturbationSeries_mem e c hh hincl hproj hc (Or.inl rfl) hi
 
-/-- **The projection morphism of the transfer is path-compatible along `e⁻¹`**: its Taylor map
-sends composable words of `C` from `U` to `V` to morphisms `e⁻¹ U ⟶ e⁻¹ V` of `D`, and
-non-composable words to zero. -/
+/-- *The projection morphism of the transfer is path-compatible along $`e^{-1}`*: its Taylor map
+sends composable words of {lean}`C` from $`U` to $`V` to morphisms
+$`e^{-1} U \longrightarrow e^{-1} V` of {lean}`D`, and non-composable words to zero. -/
 theorem isWordPathCompatible_taylor_transferProjection :
     IsWordPathCompatible e.symm
       (𝒞.toAInfinityAlgebra.transferProjection c hh hincl hproj).taylor where

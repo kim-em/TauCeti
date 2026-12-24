@@ -10,28 +10,32 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 import TauCeti.Algebra.Group.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete von Neumann algebras: C⋆-closure, degenerate spaces, and unitary transport
 
-A concrete von Neumann algebra is norm closed, since it is a double commutant.
-Its elements therefore form a C⋆-algebra with the inherited operator norm and adjoint.
-This allows the abstract continuous functional calculus and positive-functional APIs to
-be applied directly to concrete algebras, including those acting on the zero Hilbert space
-(`instSubsingleton`, `subsingleton_coe_iff`).
+A concrete von Neumann algebra is norm closed, since it is a double commutant. Its elements
+therefore form a C⋆-algebra with the inherited operator norm and adjoint. This allows the abstract
+continuous functional calculus and positive-functional APIs to be applied directly to concrete
+algebras, including those acting on the zero Hilbert space ({name}`instSubsingleton`,
+{forward (full := VonNeumannAlgebra.subsingleton_coe_iff)}`subsingleton_coe_iff`).
 
 The instances use Mathlib's generic subobject constructions, in particular
-`StarSubalgebra.cstarAlgebra` and, for the order inherited from the Loewner order on operators,
-`Subtype.starOrderedRing`. The underlying star subalgebra has the same instances;
-no new norm, completion, or algebra carrier is introduced. We also provide the canonical
-star algebra isomorphism `VonNeumannAlgebra.equivOfEq` between equal von Neumann algebras.
-Because `M` is a closed complex subspace, it also contains the linear span and norm-closed linear
-span of any subset (`VonNeumannAlgebra.span_subset`, `VonNeumannAlgebra.closure_span_subset`).
+{name}`StarSubalgebra.cstarAlgebra` and, for the order inherited from the Loewner order on
+operators, {name}`Subtype.starOrderedRing`. The underlying star subalgebra has the same instances;
+no new norm, completion, or algebra carrier is introduced. We also provide the canonical star
+algebra isomorphism {forward}`VonNeumannAlgebra.equivOfEq` between equal von Neumann algebras.
+Because $`M` is a closed complex subspace, it also contains the linear span and norm-closed linear
+span of any subset ({forward}`VonNeumannAlgebra.span_subset`,
+{forward}`VonNeumannAlgebra.closure_span_subset`).
 
-Conjugation along a linear isometric equivalence `U : H₁ ≃ₗᵢ[ℂ] H₂` transports concrete von Neumann
-algebras as an order isomorphism (`VonNeumannAlgebra.mapLinearIsometryEquiv`) commuting with
-commutants, and restricts to a `⋆`-algebra isomorphism on carriers
-(`VonNeumannAlgebra.equivMapLinearIsometryEquiv`).
+Conjugation along a linear isometric equivalence $`U \colon H_1 \simeq_{\ell i}[\mathbb{C}] H_2`
+transports concrete von Neumann algebras as an order isomorphism
+({forward}`VonNeumannAlgebra.mapLinearIsometryEquiv`) commuting with commutants, and restricts to a
+$`\star`-algebra isomorphism on carriers ({forward}`VonNeumannAlgebra.equivMapLinearIsometryEquiv`).
 -/
 
 public section
@@ -46,13 +50,13 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 instance instSMulMemClass : SMulMemClass (VonNeumannAlgebra H) ℂ (H →L[ℂ] H) where
   smul_mem {M} c {_} ha := SMulMemClass.smul_mem (s := M.toStarSubalgebra) c ha
 
-/-- The real part of an operator in `M` belongs to `M`. -/
+/-- The real part of an operator in {lean}`M` belongs to {lean}`M`. -/
 theorem realPart_mem {M : VonNeumannAlgebra H} {x : H →L[ℂ] H} (hx : x ∈ M) :
     (ℜ x : H →L[ℂ] H) ∈ M := by
   rw [realPart_apply_coe, ← Complex.coe_smul]
   exact SMulMemClass.smul_mem _ (add_mem hx (star_mem hx))
 
-/-- The imaginary part of an operator in `M` belongs to `M`. -/
+/-- The imaginary part of an operator in {lean}`M` belongs to {lean}`M`. -/
 theorem imaginaryPart_mem {M : VonNeumannAlgebra H} {x : H →L[ℂ] H} (hx : x ∈ M) :
     (ℑ x : H →L[ℂ] H) ∈ M := by
   rw [imaginaryPart_apply_coe, ← Complex.coe_smul]
@@ -68,7 +72,7 @@ instance instIsClosedToStarSubalgebra (M : VonNeumannAlgebra H) :
     IsClosed (M.toStarSubalgebra : Set (H →L[ℂ] H)) := by
   simpa only [coe_toStarSubalgebra] using M.isClosed
 
-/-- Equal concrete von Neumann algebras on `H` are canonically star-isomorphic. -/
+/-- Equal concrete von Neumann algebras on {lean}`H` are canonically star-isomorphic. -/
 noncomputable def equivOfEq {M N : VonNeumannAlgebra H} (h : M = N) : M ≃⋆ₐ[ℂ] N :=
   StarAlgEquiv.ofAlgEquiv
     (Subalgebra.equivOfEq M.toStarSubalgebra.toSubalgebra N.toStarSubalgebra.toSubalgebra
@@ -96,21 +100,22 @@ theorem equivOfEq_trans {M N P : VonNeumannAlgebra H} (hMN : M = N) (hNP : N = P
   ext; rfl
 
 /-- The order on a von Neumann algebra inherited from the Loewner order on operators makes it a
-star-ordered ring, so that positive functionals on it are those of the C⋆-algebra `M`. This
-specializes `Subtype.starOrderedRing`, whose instance search over the operators on a concrete
+star-ordered ring, so that positive functionals on it are those of the C⋆-algebra {lean}`M`. This
+specializes {name}`Subtype.starOrderedRing`, whose instance search over the operators on a concrete
 Hilbert space, such as a GNS space, otherwise rebuilds their continuous functional calculus and
 fails. -/
 instance instStarOrderedRingToStarSubalgebra (M : VonNeumannAlgebra H) :
     StarOrderedRing M.toStarSubalgebra :=
   Subtype.starOrderedRing _
 
-/-- The complex linear span of a subset of a von Neumann algebra `M` is contained in `M`. -/
+/-- The complex linear span of a subset of a von Neumann algebra {lean}`M` is contained in
+{lean}`M`. -/
 theorem span_subset {M : VonNeumannAlgebra H} {s : Set (H →L[ℂ] H)} (hs : s ⊆ M) :
     (Submodule.span ℂ s : Set (H →L[ℂ] H)) ⊆ M :=
   (Submodule.span_le (p := M.toStarSubalgebra.toSubmodule)).2 hs
 
-/-- The norm-closed complex linear span of a subset of a von Neumann algebra `M` is contained in
-`M`. -/
+/-- The norm-closed complex linear span of a subset of a von Neumann algebra {lean}`M` is contained
+in {lean}`M`. -/
 theorem closure_span_subset {M : VonNeumannAlgebra H} {s : Set (H →L[ℂ] H)} (hs : s ⊆ M) :
     closure (Submodule.span ℂ s : Set (H →L[ℂ] H)) ⊆ M :=
   closure_minimal (span_subset hs) M.isClosed
@@ -121,7 +126,8 @@ instance instSubsingleton [Subsingleton H] : Subsingleton (VonNeumannAlgebra H) 
     ⟨fun _ ↦ Subsingleton.elim (0 : H →L[ℂ] H) x ▸ zero_mem N,
      fun _ ↦ Subsingleton.elim (0 : H →L[ℂ] H) x ▸ zero_mem M⟩
 
-/-- The carrier type of a von Neumann algebra `M` on `H` is a subsingleton iff `H` is. -/
+/-- The carrier type of a von Neumann algebra {lean}`M` on {lean}`H` is a subsingleton iff {lean}`H`
+is. -/
 theorem subsingleton_coe_iff (M : VonNeumannAlgebra H) : Subsingleton M ↔ Subsingleton H := by
   refine ⟨fun _ ↦ subsingleton_of_forall_eq 0 fun v ↦ ?_, fun _ ↦ inferInstance⟩
   have h10 : (1 : H →L[ℂ] H) = 0 := congrArg Subtype.val (Subsingleton.elim (1 : M) (0 : M))
@@ -153,8 +159,10 @@ private theorem mem_mapLinearIsometryEquivAux {U : H₁ ≃ₗᵢ[ℂ] H₂} {M 
   exact ⟨fun ⟨x, hx, hxy⟩ ↦ hxy ▸ by simpa [← LinearIsometryEquiv.symm_conjStarAlgEquiv] using hx,
     fun hy ↦ ⟨U.symm.conjStarAlgEquiv y, hy, U.conjStarAlgEquiv.apply_symm_apply y⟩⟩
 
-/-- Transport of von Neumann algebras along a linear isometric equivalence `U : H₁ ≃ₗᵢ[ℂ] H₂` via
-spatial conjugation `T ↦ U ∘L T ∘L U.symm`, bundled as an order isomorphism. -/
+/-- Transport of von Neumann algebras along a linear isometric equivalence {lean}`U : H₁ ≃ₗᵢ[ℂ] H₂`
+via spatial conjugation
+{lean}`fun T : H₁ →L[ℂ] H₁ ↦ (U : H₁ →L[ℂ] H₂) ∘L T ∘L (U.symm : H₂ →L[ℂ] H₁)`, bundled as an order
+isomorphism. -/
 noncomputable def mapLinearIsometryEquiv (U : H₁ ≃ₗᵢ[ℂ] H₂) :
     VonNeumannAlgebra H₁ ≃o VonNeumannAlgebra H₂ where
   toFun := mapLinearIsometryEquivAux U
@@ -190,8 +198,8 @@ theorem mapLinearIsometryEquiv_trans (U : H₁ ≃ₗᵢ[ℂ] H₂) (V : H₂ �
 @[simp] theorem mapLinearIsometryEquiv_commutant (U : H₁ ≃ₗᵢ[ℂ] H₂) (M : VonNeumannAlgebra H₁) :
     mapLinearIsometryEquiv U M.commutant = (mapLinearIsometryEquiv U M).commutant :=
   SetLike.coe_injective <| by simp [coe_commutant, Set.centralizer_image]
-/-- Spatial conjugation restricts to a `⋆`-algebra equivalence between `M` and its transported
-von Neumann algebra `mapLinearIsometryEquiv U M`. -/
+/-- Spatial conjugation restricts to a $`\star`-algebra equivalence between {lean}`M` and its
+transported von Neumann algebra {lean}`mapLinearIsometryEquiv U M`. -/
 noncomputable def equivMapLinearIsometryEquiv (U : H₁ ≃ₗᵢ[ℂ] H₂) (M : VonNeumannAlgebra H₁) :
     M ≃⋆ₐ[ℂ] mapLinearIsometryEquiv U M :=
   { toFun := fun x ↦

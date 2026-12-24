@@ -9,25 +9,29 @@ public import TauCeti.Logic.Function.BijectiveUpTo
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.BaseChange
 public import TauCeti.CategoryTheory.ObjectProperty.Extensions
 
+set_option doc.verso true
+
 /-!
 # Closure of flat base change under short exact sequences
 
 In functor cohomology (TauCeti.CategoryTheory.Abelian.FunctorCohomology.BaseChange), a functor
 N : C ⥤ AddCommGrpCat has flat base change (CategoryTheory.Functor.HasFlatBaseChange) when
-extBaseChange M N Φ n : M ⊗[R] Extⁿ(N, Φ) →ₗ[R] Extⁿ(N, M ⊗[R] Φ) is bijective in every degree
+extBaseChange M N Φ n : M ⊗\[R\] Extⁿ(N, Φ) →ₗ\[R\] Extⁿ(N, M ⊗\[R\] Φ) is bijective in every degree
 for every commutative ring R, flat R-module M, and Φ : C ⥤ ModuleCat R.
 
 This file proves the closed-class permanence properties needed for dévissage and Čech descent:
 
-* Zero functors (bijective_extBaseChange_of_isZero).
+* Zero functors ({forward}`CategoryTheory.Functor.bijective_extBaseChange_of_isZero`).
 * Two-out-of-three on short exact sequences (bijective_extBaseChange_X₃_of_shortExact,
   bijective_extBaseChange_X₂_of_shortExact, bijective_extBaseChange_X₁_of_shortExact,
   HasFlatBaseChange.X₃_of_shortExact, HasFlatBaseChange.X₂_of_shortExact,
   HasFlatBaseChange.X₁_of_shortExact), derived from the general ExtWithAction five-lemma
   results in TauCeti.Algebra.Homology.DerivedCategory.Ext.WithAction.
 * The CategoryTheory.ObjectProperty.IsClosedClass instance
-  (isClosedClass_hasFlatBaseChange), from which `IsClosedUnderExtensions`, and hence
-  `ObjectProperty.prop_biprod`, follows automatically.
+  ({forward}`CategoryTheory.Functor.isClosedClass_hasFlatBaseChange`), from which
+  {name (full := CategoryTheory.ObjectProperty.IsClosedUnderExtensions)}`IsClosedUnderExtensions`,
+  and hence {name (full := CategoryTheory.ObjectProperty.prop_biprod)}`ObjectProperty.prop_biprod`,
+  follows automatically.
 
 ## References
 
@@ -101,9 +105,11 @@ theorem bijective_extBaseChange_X₁_of_shortExact {S : ShortComplex (C ⥤ AddC
     (fun α h ↦ congrArg LinearMap.toAddMonoidHom
       (extBaseChange_comp_lTensor_precompLinearMap.{t} M α h)) hS h₂ h₃ n
 
-/-- Stepwise four-lemma for `extBaseChange` on a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` in
-`C ⥤ AddCommGrpCat`: `r + 1` conditions of `BijectiveUpTo` on `X₂` and `r` on `X₁` yield `r + 1`
-conditions on `X₃`, derived from `ExtWithAction.bijectiveUpTo_X₃_of_shortExact`. -/
+/-- Stepwise four-lemma for {name}`extBaseChange` on a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` in
+{lean}`C ⥤ AddCommGrpCat`: $`r + 1` conditions of
+{name (full := TauCeti.BijectiveUpTo)}`BijectiveUpTo` on $`X_2` and {lean}`r` on $`X_1` yield
+$`r + 1` conditions on $`X_3`, derived from {name}`ExtWithAction.bijectiveUpTo_X₃_of_shortExact`. -/
 theorem bijectiveUpTo_extBaseChange_X₃_of_shortExact {S : ShortComplex (C ⥤ AddCommGrpCat.{w})}
     (hS : S.ShortExact) {r : ℕ}
     (h₂ : TauCeti.BijectiveUpTo (fun n ↦ (extBaseChange.{t} M S.X₂ Φ n : _ → _)) (r + 1))

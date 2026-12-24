@@ -13,42 +13,48 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Odlyzko tail kernel
 
-The function `r(x) = 2 π² e^{-x} / (x² + π²)²` is the exponentially decaying kernel in the
-explicit formulas for the Odlyzko test functions used by Chenevier and Lannes. It is positive,
-and strictly decreasing on all of `ℝ`: its derivative is
-`-2 π² e^{-x} ((x + 2)² + π² - 4) / (x² + π²)³`, which is negative because `π² > 4`. For
-`x, t ≥ 0` the factor `e^{-x}` gives `r(x + t) ≤ e^{-t} r(x)`, since the denominator does not
-decrease. Along an arithmetic progression
-`α (b + n)` with `α > 0` and `b ≥ 0` this gives a geometric majorant with ratio `e^{-α} < 1`:
-the series converges, and its tail after `N` terms lies in `[0, r(α (b + N)) / (1 - e^{-α})]`.
-The kernel is not even: `r(1) < r(-1)`.
+The function $`r(x) = 2 \pi^2 e^{-x} / (x^2 + \pi^2)^2` is the exponentially decaying kernel in the
+explicit formulas for the Odlyzko test functions used by Chenevier and Lannes. It is positive, and
+strictly decreasing on all of $`\mathbb{R}`: its derivative is
+$`-2 \pi^2 e^{-x} ((x + 2)^2 + \pi^2 - 4) / (x^2 + \pi^2)^3`, which is negative because
+$`\pi^2 > 4`. For $`x, t \ge 0` the factor $`e^{-x}` gives $`r(x + t) \le e^{-t} r(x)`, since the
+denominator does not decrease. Along an arithmetic progression $`\alpha (b + n)` with $`\alpha > 0`
+and $`b \ge 0` this gives a geometric majorant with ratio $`e^{-\alpha} < 1`: the series converges,
+and its tail after $`N` terms lies in $`[0, r(\alpha (b + N)) / (1 - e^{-\alpha})]`. The kernel is
+not even: $`r(1) < r(-1)`.
 
 ## Main definitions
 
-* `TauCeti.Computational.odlyzkoTailKernel`: the kernel `r`.
+* {forward}`TauCeti.Computational.odlyzkoTailKernel`: the kernel $`r`.
 
 ## Main results
 
-* `TauCeti.Computational.odlyzkoTailKernel_pos`, `TauCeti.Computational.odlyzkoTailKernel_zero`:
-  `r` is positive, and `r(0) = 2 / π²`.
-* `TauCeti.Computational.odlyzkoTailKernel_add_le`: `r(x + t) ≤ e^{-t} r(x)` for `x, t ≥ 0`.
-* `TauCeti.Computational.hasDerivAt_odlyzkoTailKernel`,
-  `TauCeti.Computational.deriv_odlyzkoTailKernel`: the derivative of `r`.
-* `TauCeti.Computational.strictAnti_odlyzkoTailKernel`,
-  `TauCeti.Computational.strictAntiOn_odlyzkoTailKernel`: `r` is strictly decreasing on `ℝ`, and
-  so on `[0, ∞)`.
-* `TauCeti.Computational.summable_odlyzkoTailKernel`: `∑ r(α (b + n))` converges for `α > 0`.
-* `TauCeti.Computational.tsum_odlyzkoTailKernel_mem_Icc`: the geometric bound on its tails.
+* {forward}`TauCeti.Computational.odlyzkoTailKernel_pos`,
+  {forward}`TauCeti.Computational.odlyzkoTailKernel_zero`: $`r` is positive, and
+  $`r(0) = 2 / \pi^2`.
+* {forward}`TauCeti.Computational.odlyzkoTailKernel_add_le`: $`r(x + t) \le e^{-t} r(x)` for
+  $`x, t \ge 0`.
+* {forward}`TauCeti.Computational.hasDerivAt_odlyzkoTailKernel`,
+  {forward}`TauCeti.Computational.deriv_odlyzkoTailKernel`: the derivative of $`r`.
+* {forward}`TauCeti.Computational.strictAnti_odlyzkoTailKernel`,
+  {forward}`TauCeti.Computational.strictAntiOn_odlyzkoTailKernel`: $`r` is strictly decreasing on
+  $`\mathbb{R}`, and so on $`[0, \infty)`.
+* {forward}`TauCeti.Computational.summable_odlyzkoTailKernel`: $`\sum r(\alpha (b + n))` converges
+  for $`\alpha > 0`.
+* {forward}`TauCeti.Computational.tsum_odlyzkoTailKernel_mem_Icc`: the geometric bound on its tails.
 
-The file ends with computed checks: `r(0) = 2 / π²`, `r(1) < r(0)` and `r(1) < r(-1)`.
+The file ends with computed checks: $`r(0) = 2 / \pi^2`, $`r(1) < r(0)` and $`r(1) < r(-1)`.
 
 ## References
 
-* G. Chenevier and J. Lannes, *Formes automorphes et voisins de Kneser des réseaux de Niemeier*,
+* G. Chenevier and J. Lannes, _Formes automorphes et voisins de Kneser des réseaux de Niemeier_,
   arXiv:1409.7616, §3.16, Proposition 3.17 and the numerical comments (3), pp. 304–307.
 -/
 
@@ -58,7 +64,7 @@ open Real
 
 namespace TauCeti.Computational
 
-/-- The Odlyzko tail kernel `2 π² e^{-x} / (x² + π²)²`. -/
+/-- The Odlyzko tail kernel $`2 \pi^2 e^{-x} / (x^2 + \pi^2)^2`. -/
 noncomputable def odlyzkoTailKernel (x : ℝ) : ℝ := 2 * π ^ 2 * Real.exp (-x) / (x ^ 2 + π ^ 2) ^ 2
 
 theorem odlyzkoTailKernel_def (x : ℝ) :
@@ -77,7 +83,8 @@ theorem odlyzkoTailKernel_zero : odlyzkoTailKernel 0 = 2 / π ^ 2 := by
   simp [odlyzkoTailKernel_def]
   field_simp
 
-/-- For `x, t ≥ 0`, `odlyzkoTailKernel (x + t) ≤ e^{-t} * odlyzkoTailKernel x`. -/
+/-- For $`x, t \ge 0`,
+$`\operatorname{odlyzkoTailKernel}(x + t) \le e^{-t} \cdot \operatorname{odlyzkoTailKernel}(x)`. -/
 theorem odlyzkoTailKernel_add_le {x t : ℝ} (hx : 0 ≤ x) (ht : 0 ≤ t) :
     odlyzkoTailKernel (x + t) ≤ Real.exp (-t) * odlyzkoTailKernel x := by
   have hd : (x ^ 2 + π ^ 2) ^ 2 ≤ ((x + t) ^ 2 + π ^ 2) ^ 2 := by
@@ -124,7 +131,7 @@ theorem strictAnti_odlyzkoTailKernel : StrictAnti odlyzkoTailKernel := by
 theorem strictAntiOn_odlyzkoTailKernel : StrictAntiOn odlyzkoTailKernel (Set.Ici 0) :=
   strictAnti_odlyzkoTailKernel.strictAntiOn _
 
-/-- For `α > 0`, the samples `odlyzkoTailKernel (α * (b + n))` are summable. -/
+/-- For $`\alpha > 0`, the samples {forward_lean}`odlyzkoTailKernel (α * (b + n))` are summable. -/
 theorem summable_odlyzkoTailKernel {α b : ℝ} (hα : 0 < α) :
     Summable fun n : ℕ ↦ odlyzkoTailKernel (α * (b + n)) := by
   have hg := (summable_geometric_of_lt_one (Real.exp_pos (-α)).le
@@ -142,8 +149,9 @@ theorem summable_odlyzkoTailKernel {α b : ℝ} (hα : 0 < α) :
     _ ≤ (2 * π ^ 2 * (Real.exp (-α * b) * Real.exp (-α) ^ n)) / (π ^ 2) ^ 2 := h
     _ = _ := by field_simp
 
-/-- For `α > 0` and `b ≥ 0`, the tail `∑ n, odlyzkoTailKernel (α * (b + (n + N)))` after `N`
-terms lies in `[0, odlyzkoTailKernel (α * (b + N)) / (1 - e^{-α})]`. -/
+/-- For $`\alpha > 0` and $`b \ge 0`, the tail
+{lean}`∑' n : ℕ, odlyzkoTailKernel (α * (b + ((n : ℝ) + N)))` after {lean}`N` terms lies in
+$`[0, \operatorname{odlyzkoTailKernel}(\alpha \cdot (b + N)) / (1 - e^{-\alpha})]`. -/
 theorem tsum_odlyzkoTailKernel_mem_Icc {α b : ℝ} (hα : 0 < α) (hb : 0 ≤ b) (N : ℕ) :
     ∑' n : ℕ, odlyzkoTailKernel (α * (b + ((n : ℝ) + N))) ∈
       Set.Icc 0 (odlyzkoTailKernel (α * (b + N)) / (1 - Real.exp (-α))) := by

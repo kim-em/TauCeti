@@ -9,40 +9,45 @@ public import TauCeti.Algebra.DirectSum.FiniteSupport
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Map
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Unit
 public import TauCeti.CategoryTheory.AInfinity.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-object A-infinity category of an A-infinity algebra
 
-An `A∞` algebra `𝒜` on a graded module `A` is an `A∞` category with a single object, whose
-endomorphisms are `A`.  The graded linear quiver `TauCeti.AInfinitySingleObj 𝒜` has one object
-`TauCeti.AInfinitySingleObj.star 𝒜` with endomorphism module `A`, graded as `𝒜` is, and
-`TauCeti.AInfinitySingleObj.aInfinityCategory 𝒜` is its `A∞` structure: the operations of `𝒜`,
-transported to the total module of morphisms along the inclusion of the single hom module, which
-is a linear equivalence.
+An $`A_\infty` algebra $`\mathcal{A}` on a graded module $`A` is an $`A_\infty` category with a
+single object, whose endomorphisms are $`A`. The graded linear quiver
+{forward_lean}`TauCeti.AInfinitySingleObj 𝒜` has one object
+{forward_lean}`TauCeti.AInfinitySingleObj.star 𝒜` with endomorphism module $`A`, graded as
+$`\mathcal{A}` is, and {forward_lean}`TauCeti.AInfinitySingleObj.aInfinityCategory 𝒜` is its
+$`A_\infty` structure: the operations of $`\mathcal{A}`, transported to the total module of
+morphisms along the inclusion of the single hom module, which is a linear equivalence.
 
 The operation of the category on a string of endomorphisms is the operation of the algebra,
-`TauCeti.AInfinitySingleObj.coe_pathOperation_aInfinityCategory_apply`; in particular its
-differential and composition are `m₁` and `m₂` of `𝒜`.
+{forward}`TauCeti.AInfinitySingleObj.coe_pathOperation_aInfinityCategory_apply`; in particular its
+differential and composition are $`m_1` and $`m_2` of $`\mathcal{A}`.
 
 ## Main definitions
 
-* `TauCeti.AInfinitySingleObj`: the one-object graded linear quiver of an `A∞` algebra.
-* `TauCeti.AInfinitySingleObj.aInfinityCategory`: its `A∞` category structure.
+* {forward}`TauCeti.AInfinitySingleObj`: the one-object graded linear quiver of an $`A_\infty`
+  algebra.
+* {forward}`TauCeti.AInfinitySingleObj.aInfinityCategory`: its $`A_\infty` category structure.
 
 ## Main results
 
-* `TauCeti.AInfinitySingleObj.coe_pathOperation_aInfinityCategory_apply`: the operations of the
-  one-object `A∞` category are the operations of the algebra.
-* `TauCeti.AInfinitySingleObj.homDifferential_aInfinityCategory` and
-  `TauCeti.AInfinitySingleObj.comp_aInfinityCategory`: its differential and composition are `m₁`
-  and `m₂`.
-* `TauCeti.AInfinitySingleObj.strictUnit` and
-  `TauCeti.AInfinitySingleObj.algebraStrictUnit`: strict units of the algebra and its one-object
-  category determine one another.
+* {forward}`TauCeti.AInfinitySingleObj.coe_pathOperation_aInfinityCategory_apply`: the operations of
+  the one-object $`A_\infty` category are the operations of the algebra.
+* {forward}`TauCeti.AInfinitySingleObj.homDifferential_aInfinityCategory` and
+  {forward}`TauCeti.AInfinitySingleObj.comp_aInfinityCategory`: its differential and composition are
+  $`m_1` and $`m_2`.
+* {forward}`TauCeti.AInfinitySingleObj.strictUnit` and
+  {forward}`TauCeti.AInfinitySingleObj.algebraStrictUnit`: strict units of the algebra and its
+  one-object category determine one another.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.1.
 -/
 
 public section
@@ -55,26 +60,27 @@ open GradedLinearQuiver
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- The objects of the **one-object `A∞` category** of an `A∞` algebra `𝒜`: a single object
-`TauCeti.AInfinitySingleObj.star 𝒜`, whose endomorphisms are the underlying module of `𝒜`.
+/-- The objects of the *one-object $`A_\infty` category* of an $`A_\infty` algebra {lean}`𝒜`: a
+single object {lean}`TauCeti.AInfinitySingleObj.star 𝒜`, whose endomorphisms are the underlying
+module of {lean}`𝒜`.
 
-The type is a structure indexed by `𝒜`, so that the quivers of different `A∞` algebras are not
-interchangeable. -/
+The type is a structure indexed by {lean}`𝒜`, so that the quivers of different $`A_\infty` algebras
+are not interchangeable. -/
 structure AInfinitySingleObj (𝒜 : AInfinityAlgebra R A) : Type
 
 namespace AInfinitySingleObj
 
 variable (𝒜 : AInfinityAlgebra R A)
 
-/-- The unique object of the one-object `A∞` category. -/
+/-- The unique object of the one-object $`A_\infty` category. -/
 def star : AInfinitySingleObj 𝒜 := ⟨⟩
 
 instance : Unique (AInfinitySingleObj 𝒜) where
   default := star 𝒜
   uniq _ := rfl
 
-/-- The one-object graded linear quiver of an `A∞` algebra: the endomorphisms of the single object
-are the underlying graded module of the algebra. -/
+/-- The one-object graded linear quiver of an $`A_\infty` algebra: the endomorphisms of the single
+object are the underlying graded module of the algebra. -/
 instance : GradedLinearQuiver.{0, uA, uR} R (AInfinitySingleObj 𝒜) where
   homModule _ _ := ModuleCat.of R A
   grading _ _ := 𝒜.grading
@@ -86,7 +92,8 @@ noncomputable def totalHomEquiv : A ≃ₗ[R] TotalHom R (AInfinitySingleObj �
   (DirectSum.componentLinearEquiv (R := R) (fun p ↦ homModule (R := R) p.1 p.2) (star 𝒜, star 𝒜)
     fun _ h ↦ absurd (Subsingleton.elim _ _) h).symm
 
-/-- The equivalence `totalHomEquiv` is the inclusion of the endomorphisms of the single object. -/
+/-- The equivalence {name}`totalHomEquiv` is the inclusion of the endomorphisms of the single
+object. -/
 @[simp]
 theorem totalHomEquiv_apply (a : A) :
     totalHomEquiv 𝒜 a = homInclusion (R := R) (star 𝒜) (star 𝒜) a := by
@@ -95,7 +102,7 @@ theorem totalHomEquiv_apply (a : A) :
   exact DirectSum.componentLinearEquiv_symm_apply
     (fun p : AInfinitySingleObj 𝒜 × AInfinitySingleObj 𝒜 ↦ homModule (R := R) p.1 p.2) _ _ a
 
-/-- The inverse of `totalHomEquiv` is the projection onto the endomorphisms of the single
+/-- The inverse of {name}`totalHomEquiv` is the projection onto the endomorphisms of the single
 object. -/
 @[simp]
 theorem totalHomEquiv_symm_apply (x : TotalHom R (AInfinitySingleObj 𝒜)) :
@@ -106,7 +113,7 @@ theorem totalHomEquiv_symm_apply (x : TotalHom R (AInfinitySingleObj 𝒜)) :
   obtain rfl := Subsingleton.elim Y (star 𝒜)
   rw [homProjection_homInclusion]
 
-/-- The **one-object `A∞` category** of an `A∞` algebra: the operations of the algebra,
+/-- The *one-object $`A_\infty` category* of an $`A_\infty` algebra: the operations of the algebra,
 transported to the total module of morphisms of its one-object graded linear quiver. -/
 noncomputable def aInfinityCategory : AInfinityCategory R (AInfinitySingleObj 𝒜) where
   __ := 𝒜.map (totalHomEquiv 𝒜)
@@ -121,12 +128,12 @@ noncomputable def aInfinityCategory : AInfinityCategory R (AInfinitySingleObj �
         exact ⟨_, (totalHomEquiv_apply 𝒜 _).symm.trans ((totalHomEquiv 𝒜).apply_symm_apply _)⟩
       eq_zero_of_ne _ _ _ _ _ _ hne := absurd (Subsingleton.elim _ _) hne }
 
-/-- The total `A∞` algebra of the one-object `A∞` category is the algebra, transported to the
-total module of morphisms. -/
+/-- The total $`A_\infty` algebra of the one-object $`A_\infty` category is the algebra, transported
+to the total module of morphisms. -/
 theorem toAInfinityAlgebra_aInfinityCategory :
     (aInfinityCategory 𝒜).toAInfinityAlgebra = 𝒜.map (totalHomEquiv 𝒜) := (rfl)
 
-/-- The operations of the one-object `A∞` category are the operations of the algebra. -/
+/-- The operations of the one-object $`A_\infty` category are the operations of the algebra. -/
 @[simp]
 theorem coe_pathOperation_aInfinityCategory_apply {n : ℕ} (X : Fin (n + 1) → AInfinitySingleObj 𝒜)
     (d : Fin n → ℤ) (x : ∀ i, grHom R (X i.rev.castSucc) (X i.rev.succ) (d i)) :
@@ -146,7 +153,8 @@ theorem homProjection_m_homInclusion_aInfinityCategory {n : ℕ}
   simp only [toAInfinityAlgebra_aInfinityCategory, AInfinityAlgebra.map_m_apply,
     totalHomEquiv_apply, totalHomEquiv_symm_apply, homProjection_homInclusion]
 
-/-- The differential of the one-object `A∞` category is the unary operation of the algebra. -/
+/-- The differential of the one-object $`A_\infty` category is the unary operation of the algebra.
+-/
 @[simp]
 theorem homDifferential_aInfinityCategory (X Y : AInfinitySingleObj 𝒜) (a : A) :
     (aInfinityCategory 𝒜).homDifferential X Y a = 𝒜.m 1 ![a] := by
@@ -160,7 +168,8 @@ theorem homDifferential_aInfinityCategory (X Y : AInfinitySingleObj 𝒜) (a : A
   fin_cases i
   simp
 
-/-- The composition of the one-object `A∞` category is the binary operation of the algebra. -/
+/-- The composition of the one-object $`A_\infty` category is the binary operation of the algebra.
+-/
 @[simp]
 theorem comp_aInfinityCategory (X Y Z : AInfinitySingleObj 𝒜) (a b : A) :
     (aInfinityCategory 𝒜).comp X Y Z a b = 𝒜.m 2 ![a, b] := by
@@ -176,8 +185,8 @@ theorem comp_aInfinityCategory (X Y Z : AInfinitySingleObj 𝒜) (a b : A) :
 
 /-! ### Strict units -/
 
-/-- A strict unit of an `A∞` algebra gives the constant family of strict identities in its
-one-object `A∞` category. -/
+/-- A strict unit of an $`A_\infty` algebra gives the constant family of strict identities in its
+one-object $`A_\infty` category. -/
 theorem strictUnit {e : A} (h : 𝒜.StrictUnit e) :
     (aInfinityCategory 𝒜).StrictUnit (fun _ ↦ e) where
   degree_zero _ := h.degree_zero
@@ -197,8 +206,8 @@ theorem strictUnit {e : A} (h : 𝒜.StrictUnit e) :
       obtain rfl := Subsingleton.elim X (star 𝒜)
       simpa only [totalHomEquiv_apply] using (totalHomEquiv 𝒜).symm_apply_apply e
 
-/-- A strict identity family in the one-object `A∞` category gives a strict unit of the
-underlying `A∞` algebra. -/
+/-- A strict identity family in the one-object $`A_\infty` category gives a strict unit of the
+underlying $`A_\infty` algebra. -/
 theorem algebraStrictUnit
     {e : ∀ X : AInfinitySingleObj 𝒜, homModule (R := R) X X}
     (h : (aInfinityCategory 𝒜).StrictUnit e) : 𝒜.StrictUnit (e (star 𝒜)) where
@@ -220,8 +229,8 @@ theorem algebraStrictUnit
     rw [hx'] at hzero
     exact (totalHomEquiv 𝒜).injective (by simpa only [map_zero] using hzero)
 
-/-- An `A∞` algebra is strictly unital exactly when its one-object `A∞` category is strictly
-unital. -/
+/-- An $`A_\infty` algebra is strictly unital exactly when its one-object $`A_\infty` category is
+strictly unital. -/
 @[simp]
 theorem strictlyUnital_aInfinityCategory_iff :
     (aInfinityCategory 𝒜).StrictlyUnital ↔ ∃ e : A, 𝒜.StrictUnit e := by

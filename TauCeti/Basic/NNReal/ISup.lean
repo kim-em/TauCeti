@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Basic.NNReal.Defs
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suprema of nonnegative reals that almost dominate their shifts
 
-If a family `φ : ι → ℝ≥0` and a self-map `σ` of `ι` satisfy
-`φ x ≤ max (φ (σ x)) (ρ · ⨆ y, φ y)` for all `x`, with `ρ < 1`, then
-`(⨆ y, φ y) ^ 2 ≤ ⨆ x, φ x · φ (σ x)` (`NNReal.iSup_sq_le_of_le_max`). This is the last step of
-an ultrametric argument: the values of `φ` not controlled by their shifts are a fraction `ρ` of the
-supremum, so they cannot attain it. No boundedness is assumed: an unbounded family has supremum
-`0` in `ℝ≥0`.
+If a family $`\varphi : \iota \to \mathbb{R}\ge0` and a self-map $`\sigma` of $`\iota` satisfy
+$`\varphi(x) \le \max(\varphi(\sigma(x)), \rho \cdot \sup_y \varphi(y))` for all $`x`, with
+$`\rho < 1`, then $`(\sup_y \varphi(y))^2 \le \sup_x \varphi(x) \cdot \varphi(\sigma(x))`
+({forward}`NNReal.iSup_sq_le_of_le_max`). This is the last step of an ultrametric argument: the
+values of $`\varphi` not controlled by their shifts are a fraction $`\rho` of the supremum, so they
+cannot attain it. No boundedness is assumed: an unbounded family has supremum $`0` in
+$`\mathbb{R}\ge0`.
 -/
 
 public section
@@ -25,8 +29,8 @@ open scoped NNReal
 
 namespace NNReal
 
-/-- If `φ x ≤ max (φ (σ x)) (ρ · ⨆ y, φ y)` for every `x`, with `ρ < 1`, then
-`(⨆ y, φ y) ^ 2 ≤ ⨆ x, φ x · φ (σ x)`. -/
+/-- If $`\varphi(x) \le \max(\varphi(\sigma(x)), \rho \cdot \sup_y \varphi(y))` for every $`x`, with
+$`\rho < 1`, then {lean}`(⨆ y, φ y) ^ 2 ≤ ⨆ x, φ x * φ (σ x)`. -/
 theorem iSup_sq_le_of_le_max {ι : Sort*} {φ : ι → ℝ≥0} {σ : ι → ι} {ρ : ℝ≥0} (hρ : ρ < 1)
     (h_le : ∀ x, φ x ≤ max (φ (σ x)) (ρ * ⨆ y, φ y)) :
     (⨆ y, φ y) ^ 2 ≤ ⨆ x, φ x * φ (σ x) := by

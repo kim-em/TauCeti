@@ -6,58 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.AInfinity.Functor.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of A-infinity functors
 
-The composite of `A∞` functors `ℱ : ℬ ⟶ 𝒞` and `𝒢 : 𝒞 ⟶ 𝒟`, with object maps `F` and `G`, has
-object map `G ∘ F`, and its bar map is the composite of the bar maps of `ℱ` and `𝒢`.  In terms of
-suspended Taylor components, its component on a composable word of `ℬ` is the sum, over all ways of
-cutting the word into consecutive nonempty blocks, of the component of `𝒢` applied to the
-components of `ℱ` on the blocks.  With the unit and associativity laws, this makes `A∞`
-categories and `A∞` functors into a category.
+The composite of $`A_\infty` functors $`\mathcal{F} : \mathcal{B} \longrightarrow \mathcal{C}` and
+$`\mathcal{G} : \mathcal{C} \longrightarrow \mathcal{D}`, with object maps $`F` and $`G`, has object
+map $`G \circ F`, and its bar map is the composite of the bar maps of $`\mathcal{F}` and
+$`\mathcal{G}`. In terms of suspended Taylor components, its component on a composable word of
+$`\mathcal{B}` is the sum, over all ways of cutting the word into consecutive nonempty blocks, of
+the component of $`\mathcal{G}` applied to the components of $`\mathcal{F}` on the blocks. With the
+unit and associativity laws, this makes $`A_\infty` categories and $`A_\infty` functors into a
+category.
 
-An `A∞` functor is stored as an `A∞` morphism from the total algebra of morphisms of its source to
-that of the category induced from its target along its object map.  So the bar map of `ℱ` lands in
-the bar construction of `𝒞.induced F`, while that of `𝒢` starts from the bar construction of `𝒞`.
-The two are joined by the **induced morphism** `𝒢.inducedHom F`, an `A∞` morphism from the total
-algebra of `𝒞.induced F` to that of `𝒟.induced (G ∘ F)`: on a composable string of the induced
-category, its components are those of `𝒢` on the image string in `𝒞`
-(`TauCeti.AInfinityFunctor.component_inducedHom_homInclusion`), and on any other string they vanish.
+An $`A_\infty` functor is stored as an $`A_\infty` morphism from the total algebra of morphisms of
+its source to that of the category induced from its target along its object map. So the bar map of
+$`\mathcal{F}` lands in the bar construction of the category induced from $`\mathcal{C}` along $`F`,
+while that of $`\mathcal{G}` starts from the bar construction of $`\mathcal{C}`. The two are joined
+by the *induced morphism* {forward}`TauCeti.AInfinityFunctor.inducedHom` of $`\mathcal{G}` along
+$`F`, an $`A_\infty` morphism from the total algebra of the category induced from $`\mathcal{C}`
+along $`F` to that of the category induced from $`\mathcal{D}` along $`G \circ F`: on a composable
+string of the induced category, its components are those of $`\mathcal{G}` on the image string in
+$`\mathcal{C}` ({forward}`TauCeti.AInfinityFunctor.component_inducedHom_homInclusion`), and on any
+other string they vanish.
 
-When `F` is not injective, a string which is not composable in `𝒞.induced F` can become composable
-in `𝒞`, so the map of total modules from `𝒞.induced F` to `𝒞` does not intertwine the bar
-differentials, and the `A∞` equation of the induced morphism is not a pullback of that of `𝒢`.  It
-is checked word by word instead (see `TauCeti/CategoryTheory/Graded/ComposableWords.lean`): on a
-non-composable word both sides vanish, and on a composable word both sides lie in a single hom
-module, on which the map of total modules of `𝒟.induced (G ∘ F)` is injective and carries both
-sides to the corresponding sides of the `A∞` equation of `𝒢`.
+When $`F` is not injective, a string which is not composable in the category induced from
+$`\mathcal{C}` along $`F` can become composable in $`\mathcal{C}`, so the map of total modules from
+the category induced from $`\mathcal{C}` along $`F` ({name}`TauCeti.AInfinityCategory.induced`) to
+$`\mathcal{C}` does not intertwine the bar differentials, and the $`A_\infty` equation of the
+induced morphism is not a pullback of that of $`\mathcal{G}`. It is checked word by word instead
+(see {module}`TauCeti.CategoryTheory.Graded.ComposableWords`): on a non-composable word both sides
+vanish, and on a composable word both sides lie in a single hom module, on which the map of total
+modules of the category induced from $`\mathcal{D}` along $`G \circ F` is injective and carries
+both sides to the corresponding sides of the $`A_\infty` equation of $`\mathcal{G}`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityFunctor.inducedHom`: the `A∞` morphism induced by an `A∞` functor between the
-  categories induced along a map of objects and along its composite with the object map.
-* `TauCeti.AInfinityFunctor.comp`: the composite of `A∞` functors.
+* {forward}`TauCeti.AInfinityFunctor.inducedHom`: the $`A_\infty` morphism induced by an $`A_\infty`
+  functor between the categories induced along a map of objects and along its composite with the
+  object map.
+* {forward}`TauCeti.AInfinityFunctor.comp`: the composite of $`A_\infty` functors.
 
 ## Main results
 
-* `TauCeti.AInfinityFunctor.component_inducedHom_homInclusion`: on a composable string, the
+* {forward}`TauCeti.AInfinityFunctor.component_inducedHom_homInclusion`: on a composable string, the
   components of the induced morphism are those of the functor on the image string.
-* `TauCeti.AInfinityFunctor.isPathCompatible_component_inducedHom`: the components of the induced
-  morphism are path-compatible.
-* `TauCeti.AInfinityFunctor.inducedHom_id` and `TauCeti.AInfinityFunctor.inducedHom_comp`: the
-  morphism induced by the identity functor is the identity, and the morphism induced by a composite
-  is the composite of the induced morphisms.
-* `TauCeti.AInfinityFunctor.comp_map` and `TauCeti.AInfinityFunctor.comp_map_apply`: the map of a
-  composite on Hom modules is the composite of the maps.
-* `TauCeti.AInfinityFunctor.id_comp`, `TauCeti.AInfinityFunctor.comp_id` and
-  `TauCeti.AInfinityFunctor.comp_assoc`: the unit and associativity laws.
+* {forward}`TauCeti.AInfinityFunctor.isPathCompatible_component_inducedHom`: the components of the
+  induced morphism are path-compatible.
+* {forward}`TauCeti.AInfinityFunctor.inducedHom_id` and
+  {forward}`TauCeti.AInfinityFunctor.inducedHom_comp`: the morphism induced by the identity functor
+  is the identity, and the morphism induced by a composite is the composite of the induced
+  morphisms.
+* {forward}`TauCeti.AInfinityFunctor.comp_map` and
+  {forward}`TauCeti.AInfinityFunctor.comp_map_apply`: the map of a composite on Hom modules is the
+  composite of the maps.
+* {forward}`TauCeti.AInfinityFunctor.id_comp`, {forward}`TauCeti.AInfinityFunctor.comp_id` and
+  {forward}`TauCeti.AInfinityFunctor.comp_assoc`: the unit and associativity laws.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 7.
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
-  (2003), for `A∞` functors as morphisms of bar constructions over a map of objects and their
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 7.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
+  (2003), for $`A_\infty` functors as morphisms of bar constructions over a map of objects and their
   composition.
 -/
 
@@ -75,20 +88,21 @@ variable {R : Type w} [CommRing R] {C : Type u₂} {D : Type u₃}
 
 namespace AInfinityFunctor
 
-/-! ### The induced morphism -/
+/-! ## The induced morphism -/
 
 section Induced
 
 variable {B : Type u₀} (𝒢 : AInfinityFunctor 𝒞 𝒟) (F : B → C)
 
-/-- The pairs of objects `p i = (sᵢ, tᵢ)` of a string of morphisms `sᵢ ⟶ tᵢ` form a composable
-string: the source of each morphism is the target of the next one. -/
+/-- The pairs of objects $`p i = (s_i, t_i)` of a string of morphisms $`s_i \longrightarrow t_i`
+form a composable string: the source of each morphism is the target of the next one. -/
 private def IsComposablePairs {α : Type*} {n : ℕ} (p : Fin n → α × α) : Prop :=
   ∀ i (h : i + 1 < n), (p ⟨i + 1, h⟩).2 = (p ⟨i, by omega⟩).1
 
-/-- The Taylor map of the induced morphism on words of length `n`: on a composable string of
-morphisms `sᵢ ⟶ tᵢ` of the category induced along `F`, the component from `⟨s (n - 1)⟩` to
-`⟨t 0⟩` of the Taylor map of `𝒢` on the same morphisms; on any other string, zero. -/
+/-- The Taylor map of the induced morphism on words of length {lean}`n`: on a composable string of
+morphisms $`s_i \longrightarrow t_i` of the category induced along {lean}`F`, the component from
+$`\langle s (n - 1)\rangle` to $`\langle t 0\rangle` of the Taylor map of {lean}`𝒢` on the same
+morphisms; on any other string, zero. -/
 private noncomputable def inducedTaylorComponent : (n : ℕ) →
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ TotalHom R (InducedQuiver C F))
       (TotalHom R (InducedQuiver D (𝒢.obj ∘ F)))
@@ -113,7 +127,7 @@ private noncomputable def inducedTaylor :
   DirectSum.toModule R _ _ fun n ↦ PiTensorProduct.lift (inducedTaylorComponent 𝒢 F n.val)
 
 /-- On a composable string of morphisms, the Taylor map of the induced morphism is the component
-between the endpoints of the Taylor map of `𝒢`. -/
+between the endpoints of the Taylor map of {lean}`𝒢`. -/
 private theorem inducedTaylor_of_tprod_of_isComposablePairs {n : ℕ}
     (s t : Fin (n + 1) → InducedQuiver C F) (x : ∀ i, homModule (R := R) (s i) (t i))
     (h : IsComposablePairs fun i ↦ (s i, t i)) :
@@ -150,7 +164,7 @@ private theorem isComposablePairs_iff {n : ℕ} (a b : ℕ → InducedQuiver C F
   ⟨fun h ↦ ⟨fun i hi ↦ h i hi⟩, fun h i hi ↦ h.eq i hi⟩
 
 /-- On a word along a composable string, the Taylor map of the induced morphism is the component
-between the endpoints of the Taylor map of `𝒢` on the image of the word. -/
+between the endpoints of the Taylor map of {lean}`𝒢` on the image of the word. -/
 private theorem inducedTaylor_of_isComposableString {n : ℕ} (hn : 0 < n)
     {a b : ℕ → InducedQuiver C F} {z : ℕ → TotalHom R (InducedQuiver C F)}
     (hz : ∀ i < n, z i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i)))
@@ -180,8 +194,10 @@ private theorem inducedTaylor_of_not_isComposableString {n : ℕ} (hn : 0 < n)
   exact inducedTaylor_of_tprod_of_not_isComposablePairs 𝒢 F _ _ g
     (mt (isComposablePairs_iff F a b).1 hab)
 
-/-- The Taylor map of the induced morphism sends composable words from `X` to `Y` to morphisms from
-`⟨X.obj⟩` to `⟨Y.obj⟩`, and non-composable words to zero. -/
+/-- The Taylor map of the induced morphism sends composable words from $`X` to $`Y` to morphisms
+from the object $`X` regarded in the category induced along the object map of $`\mathcal{G}`
+composed with $`F` to the object $`Y` regarded in the category induced along the object map of
+$`\mathcal{G}` composed with $`F`, and non-composable words to zero. -/
 private theorem isWordPathCompatible_inducedTaylor :
     IsWordPathCompatible (fun X : InducedQuiver C F ↦ (⟨X.obj⟩ : InducedQuiver D (𝒢.obj ∘ F)))
       (inducedTaylor 𝒢 F) where
@@ -197,8 +213,8 @@ private theorem isWordPathCompatible_inducedTaylor :
       (fun r x hx ↦ by rw [map_smul, hx, smul_zero]) hw
     exact inducedTaylor_of_not_isComposableString 𝒢 F hn hz hab
 
-/-- **The Taylor maps of the induced morphism and of `𝒢` agree on composable words**, through the
-maps of total modules of the induced categories. -/
+/-- *The Taylor maps of the induced morphism and of {lean}`𝒢` agree on composable words*, through
+the maps of total modules of the induced categories. -/
 private theorem totalHomMap_inducedTaylor {X Y : InducedQuiver C F}
     {w : ReducedTensorWords R (TotalHom R (InducedQuiver C F))} (hw : w ∈ composableWords R X Y) :
     totalHomMap R (𝒢.obj ∘ F) (inducedTaylor 𝒢 F w) =
@@ -248,10 +264,10 @@ private theorem isHomogeneous_inducedTaylor :
   · rw [inducedTaylor_of_tprod_of_not_isComposablePairs 𝒢 F s t y h]
     exact zero_mem _
 
-/-- **The `A∞` equation of the induced morphism.** On non-composable words both sides vanish.  On
-a composable word both sides are morphisms in a single hom module, on which the map of total
-modules of `𝒟.induced (𝒢.obj ∘ F)` is injective, and it carries both sides to the two sides of the
-`A∞` equation of `𝒢` on the image word. -/
+/-- *The $`A_\infty` equation of the induced morphism.* On non-composable words both sides vanish.
+On a composable word both sides are morphisms in a single hom module, on which the map of total
+modules of {lean}`𝒟.induced (𝒢.obj ∘ F)` is injective, and it carries both sides to the two sides of
+the $`A_\infty` equation of {lean}`𝒢` on the image word. -/
 private theorem inducedTaylor_comp_barDifferential :
     (𝒟.induced (𝒢.obj ∘ F)).taylor ∘ₗ coalgHom R (inducedTaylor 𝒢 F) =
       inducedTaylor 𝒢 F ∘ₗ (𝒞.induced F).barDifferential := by
@@ -291,7 +307,8 @@ private theorem inducedTaylor_comp_barDifferential :
     ← LinearMap.comp_apply (ReducedTensorWords.map (R := R) _), map_comp_coalgHom]
 
 /-- The Taylor map of the induced morphism is the only map from words which is path-compatible like
-it and agrees with the Taylor map of `𝒢` on composable words through the maps of total modules. -/
+it and agrees with the Taylor map of {lean}`𝒢` on composable words through the maps of total
+modules. -/
 private theorem eq_inducedTaylor {t : ReducedTensorWords R (TotalHom R (InducedQuiver C F)) →ₗ[R]
       TotalHom R (InducedQuiver D (𝒢.obj ∘ F))}
     (ht : IsWordPathCompatible
@@ -303,11 +320,12 @@ private theorem eq_inducedTaylor {t : ReducedTensorWords R (TotalHom R (InducedQ
   ht.eq_of_totalHomMap_eq (𝒢.isWordPathCompatible_inducedTaylor F) fun X Y w hw ↦
     (h X Y w hw).trans (𝒢.totalHomMap_inducedTaylor F hw).symm
 
-/-- **The `A∞` morphism induced by an `A∞` functor** `𝒢 : 𝒞 ⟶ 𝒟` along a map of objects
-`F : B → C`: the `A∞` morphism from the total algebra of morphisms of `𝒞.induced F` to that of
-`𝒟.induced (𝒢.obj ∘ F)` whose components on a composable string are those of `𝒢` on the image
-string (`TauCeti.AInfinityFunctor.component_inducedHom_homInclusion`), and whose components on any
-other string vanish. -/
+/-- *The $`A_\infty` morphism induced by an $`A_\infty` functor*
+$`\mathcal{G} : \mathcal{C} \longrightarrow \mathcal{D}` along a map of objects $`F : B \to C`: the
+$`A_\infty` morphism from the total algebra of morphisms of {lean}`𝒞.induced F` to that of
+{lean}`𝒟.induced (𝒢.obj ∘ F)` whose components on a composable string are those of {lean}`𝒢` on the
+image string ({forward}`TauCeti.AInfinityFunctor.component_inducedHom_homInclusion`), and whose
+components on any other string vanish. -/
 noncomputable def inducedHom :
     AInfinityHom (𝒞.induced F).toAInfinityAlgebra (𝒟.induced (𝒢.obj ∘ F)).toAInfinityAlgebra :=
   AInfinityHom.ofTaylor (inducedTaylor 𝒢 F) (𝒢.isHomogeneous_inducedTaylor F)
@@ -316,8 +334,10 @@ noncomputable def inducedHom :
 private theorem taylor_inducedHom : (𝒢.inducedHom F).taylor = inducedTaylor 𝒢 F :=
   AInfinityHom.taylor_ofTaylor _ _ _
 
-/-- The components of the induced morphism send composable strings from `X` to `Y` to morphisms
-from `⟨X.obj⟩` to `⟨Y.obj⟩`, and other strings to zero. -/
+/-- The components of the induced morphism send composable strings from $`X` to $`Y` to morphisms
+from the object $`X` regarded in the category induced along the object map of $`\mathcal{G}`
+composed with $`F` to the object $`Y` regarded in the category induced along the object map of
+$`\mathcal{G}` composed with $`F`, and other strings to zero. -/
 theorem isPathCompatible_component_inducedHom (n : ℕ) :
     IsPathCompatible (fun X : InducedQuiver C F ↦ (⟨X.obj⟩ : InducedQuiver D (𝒢.obj ∘ F)))
       ((𝒢.inducedHom F).component n) := by
@@ -328,8 +348,9 @@ theorem isPathCompatible_component_inducedHom (n : ℕ) :
     rw [taylor_inducedHom]
     exact 𝒢.isWordPathCompatible_inducedTaylor F
 
-/-- **The components of the induced morphism on a composable string** `X₀, …, Xₙ` of the category
-induced along `F` are the components of `𝒢` on the image string `F X₀, …, F Xₙ`. -/
+/-- *The components of the induced morphism on a composable string* $`X_0, \ldots, X_n` of the
+category induced along {lean}`F` are the components of {lean}`𝒢` on the image string
+$`F X_0, \ldots, F X_n`. -/
 theorem component_inducedHom_homInclusion {n : ℕ} (X : Fin (n + 1) → InducedQuiver C F)
     (x : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ)) :
     (𝒢.inducedHom F).component n (fun i ↦ homInclusion _ _ (x i)) =
@@ -350,8 +371,10 @@ theorem component_inducedHom_homInclusion {n : ℕ} (X : Fin (n + 1) → Induced
     show X (Fin.rev 0).succ = X (Fin.last (n + 1)) by simp]
   rfl
 
-/-- The linear part of the induced morphism sends a morphism `X ⟶ Y` of the category induced along
-`F` to its image under `𝒢`, between `⟨X.obj⟩` and `⟨Y.obj⟩`. -/
+/-- The linear part of the induced morphism sends a morphism $`X \longrightarrow Y` of the category
+induced along {lean}`F` to its image under {lean}`𝒢`, between the object $`X` regarded in the
+category induced along the object map of $`\mathcal{G}` composed with $`F` and the object $`Y`
+regarded in the category induced along the object map of $`\mathcal{G}` composed with $`F`. -/
 theorem linearPart_inducedHom_homInclusion (X Y : InducedQuiver C F)
     (f : homModule (R := R) X Y) :
     (𝒢.inducedHom F).linearPart (homInclusion X Y f) =
@@ -381,7 +404,7 @@ private theorem taylor_id_apply (y : ReducedTensorWords R (TotalHom R C)) :
   (LinearMap.congr_fun (AInfinityStrictHom.taylor_toAInfinityHom _) y).trans
     (LinearMap.congr_fun (AInfinityStrictHom.linearPart_toAInfinityHom _) _).symm
 
-/-- **The morphism induced by the identity functor is the identity.** -/
+/-- *The morphism induced by the identity functor is the identity.* -/
 @[simp]
 theorem inducedHom_id :
     (AInfinityFunctor.id 𝒞).inducedHom F = AInfinityHom.id (𝒞.induced F).toAInfinityAlgebra := by
@@ -399,17 +422,19 @@ theorem inducedHom_id :
 
 end Induced
 
-/-! ### Composition -/
+/-! ## Composition -/
 
 section Comp
 
 variable {A : Type u₁} [GradedLinearQuiver.{u₁, v₁, w} R A] {ℬ : AInfinityCategory R A}
   (𝒢 : AInfinityFunctor 𝒞 𝒟) (ℱ : AInfinityFunctor ℬ 𝒞)
 
-/-- The **composite** `𝒢 ∘ ℱ` of `A∞` functors `ℱ : ℬ ⟶ 𝒞` and `𝒢 : 𝒞 ⟶ 𝒟`: its object map is
-`𝒢.obj ∘ ℱ.obj`, and its `A∞` morphism of total algebras is that of `ℱ` followed by the morphism
-induced by `𝒢` along `ℱ.obj` (`TauCeti.AInfinityFunctor.inducedHom`), so its bar map is the
-composite of the bar maps. -/
+/-- The *composite* $`\mathcal{G} \circ \mathcal{F}` of $`A_\infty` functors
+$`\mathcal{F} : \mathcal{B} \longrightarrow \mathcal{C}` and
+$`\mathcal{G} : \mathcal{C} \longrightarrow \mathcal{D}`: its object map is {lean}`𝒢.obj ∘ ℱ.obj`,
+and its $`A_\infty` morphism of total algebras is that of {lean}`ℱ` followed by the morphism induced
+by {lean}`𝒢` along {lean}`ℱ.obj` ({name}`TauCeti.AInfinityFunctor.inducedHom`), so its bar map is
+the composite of the bar maps. -/
 -- Expose the object map so the types of the characteristic Hom-map equations reduce.
 @[expose]
 noncomputable def comp : AInfinityFunctor ℬ 𝒟 where
@@ -424,13 +449,13 @@ noncomputable def comp : AInfinityFunctor ℬ 𝒟 where
 @[simp]
 theorem comp_obj (X : A) : (𝒢.comp ℱ).obj X = 𝒢.obj (ℱ.obj X) := (rfl)
 
-/-- The `A∞` morphism of total algebras of a composite is that of the first functor followed by the
-morphism induced by the second. -/
+/-- The $`A_\infty` morphism of total algebras of a composite is that of the first functor followed
+by the morphism induced by the second. -/
 theorem comp_toAInfinityHom :
     (𝒢.comp ℱ).toAInfinityHom = (𝒢.inducedHom ℱ.obj).comp ℱ.toAInfinityHom := (rfl)
 
-/-- **The map of a composite on Hom modules is the composite of the maps**: the arity-one component
-of `𝒢 ∘ ℱ` is `g₁ ∘ f₁`. -/
+/-- *The map of a composite on Hom modules is the composite of the maps*: the arity-one component
+of $`\mathcal{G} \circ \mathcal{F}` is $`g_1 \circ f_1`. -/
 @[simp]
 theorem comp_map (X Y : A) :
     (𝒢.comp ℱ).map X Y = 𝒢.map (ℱ.obj X) (ℱ.obj Y) ∘ₗ ℱ.map X Y := by
@@ -443,20 +468,22 @@ theorem comp_map (X Y : A) :
   rfl
 
 /-- The map of a composite on a morphism is the composite of the maps.  Unlike
-`TauCeti.AInfinityFunctor.comp_map`, this can be used to rewrite where the objects of the
+{name}`TauCeti.AInfinityFunctor.comp_map`, this can be used to rewrite where the objects of the
 composite are only definitionally the images of the objects under the two functors. -/
 theorem comp_map_apply {X Y : A} (f : homModule (R := R) X Y) :
     (𝒢.comp ℱ).map X Y f = 𝒢.map (ℱ.obj X) (ℱ.obj Y) (ℱ.map X Y f) :=
   LinearMap.congr_fun (𝒢.comp_map ℱ X Y) f
 
-/-- Composing with the identity `A∞` functor on the left leaves an `A∞` functor unchanged. -/
+/-- Composing with the identity $`A_\infty` functor on the left leaves an $`A_\infty` functor
+unchanged. -/
 @[simp]
 theorem id_comp : (AInfinityFunctor.id 𝒞).comp ℱ = ℱ :=
   AInfinityFunctor.ext rfl <| heq_of_eq <|
     (congrArg (AInfinityHom.comp · ℱ.toAInfinityHom) (inducedHom_id ℱ.obj)).trans
       (AInfinityHom.id_comp _)
 
-/-- Composing with the identity `A∞` functor on the right leaves an `A∞` functor unchanged. -/
+/-- Composing with the identity $`A_\infty` functor on the right leaves an $`A_\infty` functor
+unchanged. -/
 @[simp]
 theorem comp_id : 𝒢.comp (AInfinityFunctor.id 𝒞) = 𝒢 := by
   have hbar : (AInfinityFunctor.id 𝒞).toAInfinityHom.barMap =
@@ -496,8 +523,8 @@ theorem comp_id : 𝒢.comp (AInfinityFunctor.id 𝒞) = 𝒢 := by
 
 variable {K : Type u₄} [GradedLinearQuiver.{u₄, v₄, w} R K] {𝒦 : AInfinityCategory R K}
 
-/-- The Taylor map of a composite of `A∞` functors is the Taylor map of the morphism induced by the
-second functor after the bar map of the first. -/
+/-- The Taylor map of a composite of $`A_\infty` functors is the Taylor map of the morphism induced
+by the second functor after the bar map of the first. -/
 private theorem taylor_comp_apply (ℋ : AInfinityFunctor 𝒟 𝒦)
     (x : ReducedTensorWords R (TotalHom R C)) :
     (ℋ.comp 𝒢).toAInfinityHom.taylor x =
@@ -507,8 +534,8 @@ private theorem taylor_comp_apply (ℋ : AInfinityFunctor 𝒟 𝒦)
     rw [AInfinityHom.taylor_comp, taylor_inducedHom, 𝒢.toAInfinityHom.barMap_eq_coalgHom]
   exact LinearMap.congr_fun h x
 
-/-- The two ways of computing the Taylor map of a composite along `F` agree after applying
-`totalHomMap` on composable words. -/
+/-- The two ways of computing the Taylor map of a composite along {lean}`F` agree after applying
+{name}`totalHomMap` on composable words. -/
 private theorem totalHomMap_comp_inducedTaylor {B : Type u₀} (F : B → C)
     (ℋ : AInfinityFunctor 𝒟 𝒦) (X Y : InducedQuiver C F)
     (w : ReducedTensorWords R (TotalHom R (InducedQuiver C F)))
@@ -546,8 +573,9 @@ private theorem totalHomMap_comp_inducedTaylor {B : Type u₀} (F : B → C)
     congrArg (totalHomMap R (ℋ.comp 𝒢).obj) (taylor_comp_apply 𝒢 ℋ _)
   exact e₁.trans (e₂.symm.trans e₃.symm)
 
-/-- **The morphism induced by a composite of `A∞` functors** `ℋ ∘ 𝒢` along `F` is the morphism
-induced by `𝒢` along `F` followed by the morphism induced by `ℋ` along `𝒢.obj ∘ F`. -/
+/-- *The morphism induced by a composite of $`A_\infty` functors* $`\mathcal{H} \circ \mathcal{G}`
+along {lean}`F` is the morphism induced by {lean}`𝒢` along {lean}`F` followed by the morphism
+induced by {lean}`ℋ` along {lean}`𝒢.obj ∘ F`. -/
 theorem inducedHom_comp {B : Type u₀} (F : B → C) (ℋ : AInfinityFunctor 𝒟 𝒦) :
     (ℋ.comp 𝒢).inducedHom F = (ℋ.inducedHom (𝒢.obj ∘ F)).comp (𝒢.inducedHom F) := by
   have ht : IsWordPathCompatible
@@ -565,7 +593,7 @@ theorem inducedHom_comp {B : Type u₀} (F : B → C) (ℋ : AInfinityFunctor �
   exact AInfinityHom.ext ((taylor_inducedHom _ F).trans
     (((ℋ.comp 𝒢).eq_inducedTaylor F ht h).symm.trans hR.symm))
 
-/-- Composition of `A∞` functors is associative. -/
+/-- Composition of $`A_\infty` functors is associative. -/
 @[simp]
 theorem comp_assoc (ℋ : AInfinityFunctor 𝒟 𝒦) : (ℋ.comp 𝒢).comp ℱ = ℋ.comp (𝒢.comp ℱ) :=
   AInfinityFunctor.ext rfl <| heq_of_eq <|

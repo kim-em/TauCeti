@@ -12,35 +12,41 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import TauCeti.Analysis.Variational.DirectMethod
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import TauCeti.Topology.Algebra.Module.WeakSpace.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizing sequences and the sequential direct method
 
 Minimizing sequences for functions bounded below on a nonempty set are provided in
-`TauCeti.Topology.Order.IsLUB` (`TauCeti.exists_seq_forall_mem_and_tendsto_sInf` for antitone
-minimizing sequences in a first-countable conditionally complete linear order, and
-`TauCeti.exists_seq_forall_mem_and_lt_sInf_add_one_div` for real-valued quantitative bounds).
-For an energy with bounded sublevels, `HasBoundedSublevelsOn.isBounded_range_of_tendsto`
+{module}`TauCeti.Topology.Order.IsLUB`
+({name (scope := "TauCeti.Topology.Order.IsLUB")}`TauCeti.exists_seq_forall_mem_and_tendsto_sInf`
+for antitone minimizing sequences in a first-countable conditionally complete linear order, and
+{name (scope := "TauCeti.Topology.Order.IsLUB")}`TauCeti.exists_seq_forall_mem_and_lt_sInf_add_one_div`
+for real-valued quantitative bounds). For an energy with bounded sublevels,
+{name (full := TauCeti.HasBoundedSublevelsOn.isBounded_range_of_tendsto)}`HasBoundedSublevelsOn.isBounded_range_of_tendsto`
 gives boundedness of any minimizing sequence.
 
-In a reflexive real or complex normed space (where `NormedSpace.inclusionInDoubleDual 𝕜 V` is
-surjective, without assuming completeness), every norm-bounded minimizing sequence in a subset `T`
-whose weak limits lie in `S` and satisfy the lower-limit bound for `E` admits a subsequence
-converging weakly to a minimizer `v ∈ S` with `E v = sInf (E '' S)` whenever the codomain is a
-conditionally complete lattice. In particular, existence of one norm-bounded minimizing sequence in
-a sequentially weakly closed set `S` suffices for attainment of the infimum
-(`TauCeti.exists_isMinOn_of_bounded_minimizing_sequence`), including when sequential closedness
-and sequential lower semicontinuity hold only on a single bounded sublevel containing the sequence,
-and when the minimizer is unique the entire minimizing sequence converges weakly to it.
+In a reflexive real or complex normed space (where {name}`NormedSpace.inclusionInDoubleDual` for 𝕜
+and $`V` is surjective, without assuming completeness), every norm-bounded minimizing sequence in a
+subset $`T` whose weak limits lie in $`S` and satisfy the lower-limit bound for $`E` admits a
+subsequence converging weakly to a minimizer $`v \in S` with $`E(v) = \operatorname{sInf}(E '' S)`
+whenever the codomain is a conditionally complete lattice. In particular, existence of one
+norm-bounded minimizing sequence in a sequentially weakly closed set $`S` suffices for attainment of
+the infimum ({forward}`TauCeti.exists_isMinOn_of_bounded_minimizing_sequence`), including when
+sequential closedness and sequential lower semicontinuity hold only on a single bounded sublevel
+containing the sequence, and when the minimizer is unique the entire minimizing sequence converges
+weakly to it.
 
 Without a lower bound or completeness of the codomain, a norm-bounded sequence in a sequentially
-weakly closed set `K`, on which the energy (valued in any linear order) is sequentially weakly
-lower semicontinuous, and minimizing for the energy on `S` in the sense that its values are
-eventually below every number exceeding a value on `S`, has a subsequence converging weakly to a
-point of `K` minimizing the energy on `S`
-(`TauCeti.exists_isMinOn_of_bounded_minimizing_sequence_of_eventually_lt`). Real energies on a
-nonempty set always admit such minimizing sequences
-(`TauCeti.exists_seq_forall_gt_eventually_lt`).
+weakly closed set $`K`, on which the energy (valued in any linear order) is sequentially weakly
+lower semicontinuous, and minimizing for the energy on $`S` in the sense that its values are
+eventually below every number exceeding a value on $`S`, has a subsequence converging weakly to a
+point of $`K` minimizing the energy on $`S`
+({forward}`TauCeti.exists_isMinOn_of_bounded_minimizing_sequence_of_eventually_lt`). Real energies
+on a nonempty set always admit such minimizing sequences
+({name}`TauCeti.exists_seq_forall_gt_eventually_lt`).
 
 Finally, combining sequential sublevel closedness with the sequential-closure form of
 Eberlein–Šmulian shows that bounded sublevels of a sequentially weakly lower semicontinuous energy
@@ -50,8 +56,8 @@ assumption.
 
 ## References
 
-* V. Ivrii, *Partial Differential Equations*, §13.1, Theorem 1 and proof of Theorem 4.
-* J. K. Hunter, *Notes on Partial Differential Equations*, §4.2.
+* V. Ivrii, _Partial Differential Equations_, §13.1, Theorem 1 and proof of Theorem 4.
+* J. K. Hunter, _Notes on Partial Differential Equations_, §4.2.
 -/
 
 public section
@@ -64,10 +70,11 @@ section MinimizingSequenceConvergence
 
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
 
-/-- **Subsequential weak convergence of bounded minimizing sequences.** In a reflexive normed
-space, every norm-bounded sequence `u` in `T` with `E (u n) → sInf (E '' S)`, where weak limits of
-sequences in `T` lie in `S` and satisfy the lower-limit inequality for `E`, admits a subsequence
-converging weakly to a minimizer `v ∈ S` with `E v = sInf (E '' S)`. -/
+/-- *Subsequential weak convergence of bounded minimizing sequences.* In a reflexive normed space,
+every norm-bounded sequence {lean}`u` in {lean}`T` with $`E(u(n)) \to \operatorname{sInf}(E '' S)`,
+where weak limits of sequences in {lean}`T` lie in {lean}`S` and satisfy the lower-limit inequality
+for {lean}`E`, admits a subsequence converging weakly to a minimizer $`v \in S` with
+$`E(v) = \operatorname{sInf}(E '' S)`. -/
 theorem exists_subseq_tendsto_toWeakSpace_isMinOn {β : Type*}
     [ConditionallyCompleteLattice β] [TopologicalSpace β] {E : V → β} {S T : Set V}
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
@@ -93,7 +100,7 @@ theorem exists_subseq_tendsto_toWeakSpace_isMinOn {β : Type*}
     hEv_le.antisymm (csInf_le hbdd (mem_image_of_mem E hv))
   exact ⟨v, hv, φ, hφ, hlim, (isMinOn_iff_eq_csInf hv hbdd).2 hEv, hEv⟩
 
-/-- **The sequential direct method.** In a reflexive normed space, an energy bounded below on a
+/-- *The sequential direct method.* In a reflexive normed space, an energy bounded below on a
 sequentially weakly closed set, sequentially weakly lower semicontinuous there, attains its
 minimum as soon as one norm-bounded minimizing sequence exists. -/
 theorem exists_isMinOn_of_bounded_minimizing_sequence {β : Type*}
@@ -112,9 +119,9 @@ theorem exists_isMinOn_of_bounded_minimizing_sequence {β : Type*}
     exists_subseq_tendsto_toWeakSpace_isMinOn hV hbdd hS hE hu hb hmin
   exact ⟨v, hv, hminv⟩
 
-/-- Single-sublevel variant of the sequential direct method: weak limits of sequences in one
-bounded relative sublevel `{x ∈ S | E x ≤ b}` containing the minimizing sequence need only lie in
-`S` and satisfy the lower-limit bound for `E`. -/
+/-- Single-sublevel variant of the sequential direct method: weak limits of sequences in one bounded
+relative sublevel {lean}`{x ∈ S | E x ≤ b}` containing the minimizing sequence need only lie in
+{lean}`S` and satisfy the lower-limit bound for {lean}`E`. -/
 theorem exists_isMinOn_of_bounded_minimizing_sequence_sublevel {β : Type*}
     [ConditionallyCompleteLattice β] [TopologicalSpace β] {E : V → β} {S : Set V} {b : β}
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
@@ -134,7 +141,7 @@ theorem exists_isMinOn_of_bounded_minimizing_sequence_sublevel {β : Type*}
   exact ⟨v, hv, hminv⟩
 
 /-- Subsequential weak convergence of a norm-bounded minimizing sequence phrased in terms of
-`IsSeqClosed` and `SeqLowerSemicontinuousOn` on `WeakSpace 𝕜 V`. -/
+{name}`IsSeqClosed` and {name}`SeqLowerSemicontinuousOn` on {lean}`WeakSpace 𝕜 V`. -/
 theorem exists_subseq_tendsto_toWeakSpace_isMinOn_of_seqLowerSemicontinuousOn {β : Type*}
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [ClosedIciTopology β]
     {E : V → β} {S : Set V}
@@ -153,8 +160,8 @@ theorem exists_subseq_tendsto_toWeakSpace_isMinOn_of_seqLowerSemicontinuousOn {�
     (fun _ _ _ hw hlim hElim ↦ (toWeakSpace 𝕜 V).toEquiv.le_of_seqLowerSemicontinuousOn_image
       hE (hS' hw hlim) hw hlim hElim) hu hb hmin
 
-/-- Sequential direct method phrased in terms of `IsSeqClosed` and `SeqLowerSemicontinuousOn` on
-`WeakSpace 𝕜 V`. -/
+/-- Sequential direct method phrased in terms of {name}`IsSeqClosed` and
+{name}`SeqLowerSemicontinuousOn` on {lean}`WeakSpace 𝕜 V`. -/
 theorem exists_isMinOn_of_seqLowerSemicontinuousOn_of_bounded_minimizing_sequence {β : Type*}
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [ClosedIciTopology β]
     {E : V → β} {S : Set V}
@@ -171,14 +178,15 @@ theorem exists_isMinOn_of_seqLowerSemicontinuousOn_of_bounded_minimizing_sequenc
       hV hbdd hS hE hu hb hmin
   exact ⟨v, hv, hminv⟩
 
-/-- **The direct method along sequences, for linearly ordered energies.** In a reflexive space,
-let `u` be a norm-bounded sequence in `K` that is minimizing for `E` on `S`: its energies are
-eventually below every number exceeding a value of `E` on `S`. If `K` is weakly sequentially
-closed and `E` is weakly sequentially lower semicontinuous on `K`, then a subsequence of `u`
-converges weakly to a point of `K` minimizing `E` on `S`.
+/-- *The direct method along sequences, for linearly ordered energies.* In a reflexive space, let
+{lean}`u` be a norm-bounded sequence in {lean}`K` that is minimizing for {lean}`E` on {lean}`S`: its
+energies are eventually below every number exceeding a value of {lean}`E` on {lean}`S`. If {lean}`K`
+is weakly sequentially closed and {lean}`E` is weakly sequentially lower semicontinuous on
+{lean}`K`, then a subsequence of {lean}`u` converges weakly to a point of {lean}`K` minimizing
+{lean}`E` on {lean}`S`.
 
-Taking for `K` a bounded sublevel of `E` on `S` containing the sequence, closedness and
-semicontinuity are only needed within that sublevel. -/
+Taking for {lean}`K` a bounded sublevel of {lean}`E` on {lean}`S` containing the sequence,
+closedness and semicontinuity are only needed within that sublevel. -/
 theorem exists_isMinOn_of_bounded_minimizing_sequence_of_eventually_lt {β : Type*}
     [LinearOrder β] {E : V → β} {S K : Set V}
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
@@ -200,8 +208,8 @@ theorem exists_isMinOn_of_bounded_minimizing_sequence_of_eventually_lt {β : Typ
       simpa only [LinearEquiv.symm_apply_apply] using
         hφ.tendsto_atTop.eventually (hmin v hv c hc)
 
-/-- When `v` is the unique minimizer of `E` on `S`, the entire norm-bounded minimizing sequence
-`u` converges weakly to `v` without passing to a subsequence. -/
+/-- When {lean}`v` is the unique minimizer of {lean}`E` on {lean}`S`, the entire norm-bounded
+minimizing sequence {lean}`u` converges weakly to {lean}`v` without passing to a subsequence. -/
 theorem tendsto_toWeakSpace_of_unique_isMinOn {β : Type*}
     [ConditionallyCompleteLattice β] [TopologicalSpace β]
     {E : V → β} {S : Set V} {v : V}
@@ -223,8 +231,8 @@ theorem tendsto_toWeakSpace_of_unique_isMinOn {β : Type*}
       hV hbdd hS hE (fun n ↦ hu (ns n)) hb' (hmin.comp hns)
   exact ⟨φ, huniq w hw hminw ▸ hlim⟩
 
-/-- Full-sequence weak convergence to a unique minimizer phrased in terms of `IsSeqClosed` and
-`SeqLowerSemicontinuousOn` on `WeakSpace 𝕜 V`. -/
+/-- Full-sequence weak convergence to a unique minimizer phrased in terms of {name}`IsSeqClosed` and
+{name}`SeqLowerSemicontinuousOn` on {lean}`WeakSpace 𝕜 V`. -/
 theorem tendsto_toWeakSpace_of_seqLowerSemicontinuousOn_of_unique_isMinOn {β : Type*}
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [ClosedIciTopology β]
     {E : V → β} {S : Set V} {v : V}
@@ -261,9 +269,9 @@ theorem isCompact_toWeakSpace_sublevel_of_isSeqClosed
   isCompact_toWeakSpace_of_isBounded_of_isSeqClosed hV hb
     (isSeqClosed_toWeakSpace_sublevel hS hE b)
 
-/-- Sublevel-localized sequential direct method without a lower bound: if a single nonempty
-bounded sublevel `{u ∈ S | E u ≤ b}` is sequentially weakly closed and `E` is sequentially
-weakly lower semicontinuous on it, then `E` attains its minimum on `S`. -/
+/-- Sublevel-localized sequential direct method without a lower bound: if a single nonempty bounded
+sublevel {lean}`{u ∈ S | E u ≤ b}` is sequentially weakly closed and {lean}`E` is sequentially
+weakly lower semicontinuous on it, then {lean}`E` attains its minimum on {lean}`S`. -/
 theorem exists_isMinOn_of_isSeqClosed_sublevel
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
     {b : β} (hne : {u ∈ S | E u ≤ b}.Nonempty)
@@ -291,7 +299,7 @@ theorem exists_isMinOn_of_isSeqClosed_of_isBounded_sublevel
   exists_isMinOn_of_isSeqClosed_sublevel hV hne hb
     (isSeqClosed_toWeakSpace_sublevel hS hE b) (hE.mono (image_mono fun _ hx ↦ hx.1))
 
-/-- **The sequential direct method under bounded sublevels.** A sequentially weakly lower
+/-- *The sequential direct method under bounded sublevels.* A sequentially weakly lower
 semicontinuous energy with norm-bounded sublevels on a nonempty sequentially weakly closed set in
 a reflexive normed space attains its minimum. -/
 theorem exists_isMinOn_of_isSeqClosed
@@ -334,7 +342,7 @@ end SequentialBoundedSublevels
 
 /-- Under bounded sublevels, every minimizing sequence in a sequentially weakly closed set in a
 reflexive normed space admits a subsequence converging weakly to a minimizer, without assuming an
-a priori lower bound on `E`. -/
+a priori lower bound on {lean}`E`. -/
 theorem exists_subseq_tendsto_toWeakSpace_isMinOn_of_hasBoundedSublevelsOn
     {𝕜 V β : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [ClosedIciTopology β]

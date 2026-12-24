@@ -19,81 +19,94 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.Algebra.Group.Subsemigroup.Pointwise
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic energies, weak Euler--Lagrange equations, and coercive minimization
 
-Let `a : V →L⋆[𝕜] V →L[𝕜] 𝕜` be a bounded sesquilinear form on a seminormed space `V` over
-`𝕜 = ℝ` or `ℂ` (`[RCLike 𝕜]`), conjugate linear in its first argument, and let
-`ℓ : StrongDual 𝕜 V` be a forcing functional. The **quadratic energy**
+Let $`a`, a continuous conjugate-linear map from $`V` to the continuous $`\mathbb{k}`-linear maps
+from $`V` to $`\mathbb{k}`, be a bounded sesquilinear form on a seminormed space $`V` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` ({forward_lean}`[RCLike 𝕜]`), conjugate linear in its
+first argument, and let $`\ell`, an element of {name}`StrongDual` of $`V` over $`\mathbb{k}`, be a
+forcing functional. The *quadratic energy*
 
-`E(u) = re (a u u) - 2 re (ℓ u)`
+$`E(u) = \operatorname{re}(a(u, u)) - 2 \operatorname{re}(\ell(u))`
 
-(`ContinuousLinearMap.quadraticEnergy`) is a real-valued functional whose minimizers solve the weak
-equation `a u v = ℓ v` when `a` is Hermitian (and conversely when `re (a w w) ≥ 0`). This file
-develops the algebraic, differential, variational, and direct-method properties of
-`a.quadraticEnergy ℓ`:
+({forward}`ContinuousLinearMap.quadraticEnergy`) is a real-valued functional whose minimizers solve
+the weak equation $`a u v = \mathcal{l} v` when $`a` is Hermitian (and conversely when
+$`\operatorname{re}(a(w, w)) \ge 0`). This file develops the algebraic, differential, variational,
+and direct-method properties of $`E = \operatorname{quadraticEnergy}(a, \ell)`:
 
-* **Expansions, affine datum shift, and smoothness.** For a Hermitian form, expanding `E(u + h)`
-  separates the linear variation `2 re (a u h - ℓ h)` from the quadratic remainder `re (a h h)`
-  (`ContinuousLinearMap.quadraticEnergy_add`), along scalar and real lines
-  (`ContinuousLinearMap.quadraticEnergy_add_smul_norm_sq`,
-  `ContinuousLinearMap.quadraticEnergy_add_smul`,
-  `ContinuousLinearMap.quadraticEnergy_add_real_smul`), and under translation by a datum `g`, which
-  shifts the forcing from `ℓ` to `ℓ - a g`
-  (`ContinuousLinearMap.quadraticEnergy_add_eq_add_quadraticEnergy_sub`). On a normed space over `𝕜`
-  with its compatible real scalar action, `a.quadraticEnergy ℓ` is `C^n` over `ℝ` for every `n`,
-  with strict Fréchet derivative `v ↦ 2 re (a u v - ℓ v)` when `a` is Hermitian
-  (`ContinuousLinearMap.hasStrictFDerivAt_quadraticEnergy`,
-  `ContinuousLinearMap.hasFDerivAt_quadraticEnergy`).
-* **Convexity and weak lower semicontinuity.** Even without symmetry of `a`, the Jensen deficit of
-  `E` along `t₁ • u + t₂ • v` (`t₁ + t₂ = 1`) is `t₁ t₂ re (a (u - v) (u - v))`
-  (`ContinuousLinearMap.quadraticEnergy_combo_add_mul_sub`), so `E` is convex and relatively weakly
-  lower semicontinuous on any convex set `C` on whose differences `re (a w w) ≥ 0`
-  (`ContinuousLinearMap.lowerSemicontinuousOn_quadraticEnergy_comp_toWeakSpace_symm`).
-* **Variational inequalities, weak Euler--Lagrange equations, and exact energy gap.** For Hermitian
-  `a`, local minimizers on convex sets satisfy the variational inequality
-  `re (ℓ (v - u)) ≤ re (a u (v - u))`
-  (`ContinuousLinearMap.le_re_apply_sub_of_isLocalMinOn_quadraticEnergy_convex`), and local or
-  global minimizers on affine cosets `g +ᵥ W` or `u + W` solve the full `𝕜`-valued weak equation
-  `a u v = ℓ v` on `W` (`ContinuousLinearMap.apply_eq_of_forall_le_quadraticEnergy_add`,
-  `ContinuousLinearMap.apply_eq_of_isLocalMinOn_quadraticEnergy_vadd`) via the `I`-test. Conversely,
-  at a weak solution `E(u + h) = E(u) + re (a h h)`
-  (`ContinuousLinearMap.quadraticEnergy_add_of_forall_apply_eq`), making minimality and the weak
-  equation equivalent when `re (a w w) ≥ 0` on `W`
-  (`ContinuousLinearMap.forall_le_quadraticEnergy_add_iff`,
-  `ContinuousLinearMap.isMinOn_quadraticEnergy_vadd_iff`,
-  `ContinuousLinearMap.isMinOn_quadraticEnergy_iff`).
-* **Coercive stability and direct-method existence.** Coercive forms yield quadratic energy-gap
+* *Expansions, affine datum shift, and smoothness.* For a Hermitian form, expanding $`E(u + h)`
+  separates the linear variation $`2 \operatorname{re}(a(u, h) - \ell(h))` from the quadratic
+  remainder $`\operatorname{re}(a(h, h))` ({forward}`ContinuousLinearMap.quadraticEnergy_add`),
+  along scalar and real lines ({forward}`ContinuousLinearMap.quadraticEnergy_add_smul_norm_sq`,
+  {forward}`ContinuousLinearMap.quadraticEnergy_add_smul`,
+  {forward}`ContinuousLinearMap.quadraticEnergy_add_real_smul`), and under translation by a datum
+  $`g`, which shifts the forcing from $`\mathcal{l}` to $`\mathcal{l} - a g`
+  ({forward}`ContinuousLinearMap.quadraticEnergy_add_eq_add_quadraticEnergy_sub`). On a normed space
+  over $`\mathbb{k}` with its compatible real scalar action,
+  $`E = \operatorname{quadraticEnergy}(a, \ell)` is $`C^n` over $`\mathbb{R}` for every $`n`, with
+  strict Fréchet derivative $`v \mapsto 2 \operatorname{re}(a(u, v) - \ell(v))` when $`a` is
+  Hermitian ({forward}`ContinuousLinearMap.hasStrictFDerivAt_quadraticEnergy`,
+  {forward}`ContinuousLinearMap.hasFDerivAt_quadraticEnergy`).
+* *Convexity and weak lower semicontinuity.* Even without symmetry of $`a`, the Jensen deficit of
+  $`E` along $`t_1 \cdot u + t_2 \cdot v` ($`t_1 + t_2 = 1`) is $`t_1 t_2 re (a (u - v) (u - v))`
+  ({forward}`ContinuousLinearMap.quadraticEnergy_combo_add_mul_sub`), so $`E` is convex and
+  relatively weakly lower semicontinuous on any convex set $`C` on whose differences
+  $`\operatorname{re}(a(w, w)) \ge 0`
+  ({forward}`ContinuousLinearMap.lowerSemicontinuousOn_quadraticEnergy_comp_toWeakSpace_symm`).
+* *Variational inequalities, weak Euler--Lagrange equations, and exact energy gap.* For Hermitian
+  $`a`, local minimizers on convex sets satisfy the variational inequality
+  $`re (\mathcal{l} (v - u)) \le re (a u (v - u))`
+  ({forward}`ContinuousLinearMap.le_re_apply_sub_of_isLocalMinOn_quadraticEnergy_convex`), and local
+  or global minimizers on affine cosets $`g +_{v} W` or $`u + W` solve the full $`\mathbb{k}`-valued
+  weak equation $`a u v = \mathcal{l} v` on $`W`
+  ({forward}`ContinuousLinearMap.apply_eq_of_forall_le_quadraticEnergy_add`,
+  {forward}`ContinuousLinearMap.apply_eq_of_isLocalMinOn_quadraticEnergy_vadd`) via the $`I`-test.
+  Conversely, at a weak solution $`E(u + h) = E(u) + \operatorname{re}(a(h, h))`
+  ({forward}`ContinuousLinearMap.quadraticEnergy_add_of_forall_apply_eq`), making minimality and the
+  weak equation equivalent when $`\operatorname{re}(a(w, w)) \ge 0` on $`W`
+  ({forward}`ContinuousLinearMap.forall_le_quadraticEnergy_add_iff`,
+  {forward}`ContinuousLinearMap.isMinOn_quadraticEnergy_vadd_iff`,
+  {forward}`ContinuousLinearMap.isMinOn_quadraticEnergy_iff`).
+* *Coercive stability and direct-method existence.* Coercive forms yield quadratic energy-gap
   bounds, norm convergence of near-minimizers, bounded sublevels
-  (`ContinuousLinearMap.hasBoundedSublevelsOn_quadraticEnergy_of_sub_coercive`), forcing stability
-  (`ContinuousLinearMap.mul_norm_sub_le_norm_comp_subtypeL_of_coercive`,
-  `ContinuousLinearMap.mul_norm_sub_le_norm_sub_of_coercive`), uniqueness, and—on reflexive normed
-  spaces—direct-method existence and uniqueness of constrained minimizers and weak solutions
-  (`ContinuousLinearMap.existsUnique_isMinOn_quadraticEnergy_of_isClosed_convex`,
-  `ContinuousLinearMap.existsUnique_vadd_forall_apply_eq_of_isClosed_of_coercive`). On a complete
-  space, a bounded coercive (not necessarily symmetric) form makes the quadratic energy attain its
-  global minimum without reflexivity
-  (`ContinuousLinearMap.exists_isMinOn_quadraticEnergy_univ_of_coercive`), uniquely when the space
-  is normed (`ContinuousLinearMap.existsUnique_isMinOn_quadraticEnergy_univ_of_coercive`).
-* **Dirichlet's principle with a lifting.** For a symmetric real form `B` on `H`, nonnegative on the
-  image of `S : V →L[ℝ] H`, `w₀` minimizes `B(g + S w, g + S w) / 2 - ℓ w` exactly when
-  `B(g + S w₀, S v) = ℓ v` for every `v` (`ContinuousLinearMap.isMinOn_iff_forall_apply_eq`).
-* **Hilbert-space Lax--Milgram identifications.** On a Hilbert space, global minimizers coincide
-  with `InnerProductSpace.solutionOfFunctional`, `InnerProductSpace.formSolutionMap`, and over `ℝ`
-  with `IsCoercive.solutionOfFunctional`, `IsCoercive.continuousLinearEquivOfBilin.symm`, and
-  `IsCoercive.solutionOfInner` (and with `IsCoercive.formSolutionMap` in
-  `TauCeti.Analysis.InnerProductSpace.Variational.Spectrum`).
+  ({forward}`ContinuousLinearMap.hasBoundedSublevelsOn_quadraticEnergy_of_sub_coercive`), forcing
+  stability ({forward}`ContinuousLinearMap.mul_norm_sub_le_norm_comp_subtypeL_of_coercive`,
+  {forward}`ContinuousLinearMap.mul_norm_sub_le_norm_sub_of_coercive`), uniqueness, and—on reflexive
+  normed spaces—direct-method existence and uniqueness of constrained minimizers and weak solutions
+  ({forward}`ContinuousLinearMap.existsUnique_isMinOn_quadraticEnergy_of_isClosed_convex`,
+  {forward}`ContinuousLinearMap.existsUnique_vadd_forall_apply_eq_of_isClosed_of_coercive`). On a
+  complete space, a bounded coercive (not necessarily symmetric) form makes the quadratic energy
+  attain its global minimum without reflexivity
+  ({forward}`ContinuousLinearMap.exists_isMinOn_quadraticEnergy_univ_of_coercive`), uniquely when
+  the space is normed
+  ({forward}`ContinuousLinearMap.existsUnique_isMinOn_quadraticEnergy_univ_of_coercive`).
+* *Dirichlet's principle with a lifting.* For a symmetric real form $`B` on $`H`, nonnegative on the
+  image of $`S`, a continuous $`\mathbb{R}`-linear map from $`V` to $`H`, $`w_0` minimizes
+  $`B(g + S w, g + S w) / 2 - \mathcal{l} w` exactly when $`B(g + S w_0, S v) = \mathcal{l} v` for
+  every $`v` ({forward}`ContinuousLinearMap.isMinOn_iff_forall_apply_eq`).
+* *Hilbert-space Lax--Milgram identifications.* On a Hilbert space, global minimizers coincide with
+  {name}`InnerProductSpace.solutionOfFunctional`, {name}`InnerProductSpace.formSolutionMap`, and
+  over $`\mathbb{R}` with {name}`IsCoercive.solutionOfFunctional`, the
+  {name}`ContinuousLinearEquiv.symm` of {name}`IsCoercive.continuousLinearEquivOfBilin`, and
+  {name}`IsCoercive.solutionOfInner` (and with
+  {name (scope := "TauCeti.Analysis.InnerProductSpace.Variational.Spectrum")}`IsCoercive.formSolutionMap`
+  in {module -checked}`TauCeti.Analysis.InnerProductSpace.Variational.Spectrum`).
 
 The Dirichlet principle on a complete space
-(`ContinuousLinearMap.exists_isMinOn_quadraticEnergy_univ_of_coercive`) is adapted from
-`NASC/Galerkin/VariationalAndMixed.lean` of https://github.com/bjbraams/lean-NASC.
+({forward}`ContinuousLinearMap.exists_isMinOn_quadraticEnergy_univ_of_coercive`) is adapted from
+[NASC/Galerkin/VariationalAndMixed.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/Galerkin/VariationalAndMixed.lean)
+of https://github.com/bjbraams/lean-NASC.
 
 ## References
 
-* J. K. Hunter, *Notes on Partial Differential Equations*, Chapter 4: Definition 4.3,
+* J. K. Hunter, _Notes on Partial Differential Equations_, Chapter 4: Definition 4.3,
   Proposition 4.5, Corollary 4.6, and Theorem 4.20.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.5, Theorem 17 (Dirichlet's
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.5, Theorem 17 (Dirichlet's
   principle).
 -/
 
@@ -110,9 +123,10 @@ section Seminormed
 
 variable {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
 
-/-- The **quadratic energy** `E(u) = re (a u u) - 2 re (ℓ u)` of a bounded sesquilinear form `a`
-with forcing functional `ℓ`. When `a` is Hermitian, its minimizers on `u + W` solve the weak
-equation `a u v = ℓ v` on `W`; the converse holds when `re (a w w) ≥ 0` on `W`. -/
+/-- The *quadratic energy* $`E(u) = \operatorname{re}(a(u, u)) - 2 \operatorname{re}(\ell(u))` of a
+bounded sesquilinear form {lean}`a` with forcing functional {lean}`ℓ`. When {lean}`a` is Hermitian,
+its minimizers on $`u + W` solve the weak equation $`a u v = \mathcal{l} v` on $`W`; the converse
+holds when $`\operatorname{re}(a(w, w)) \ge 0` on $`W`. -/
 def quadraticEnergy (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ : StrongDual 𝕜 V) (u : V) : ℝ :=
   re (a u u) - 2 * re (ℓ u)
 
@@ -126,36 +140,39 @@ theorem quadraticEnergy_apply (u : V) :
 theorem quadraticEnergy_apply_zero : a.quadraticEnergy ℓ 0 = 0 := by
   simp [quadraticEnergy_apply]
 
-/-- With zero forcing, `a.quadraticEnergy 0` is the pure quadratic form `u ↦ re (a u u)`. -/
+/-- With zero forcing, {lean}`a.quadraticEnergy 0` is the pure quadratic form
+{lean}`fun u => re (a u u)`. -/
 @[simp]
 theorem quadraticEnergy_zero (u : V) : a.quadraticEnergy 0 u = re (a u u) := by
   simp [quadraticEnergy_apply]
 
-/-- With zero form, `(0 : V →L⋆[𝕜] V →L[𝕜] 𝕜).quadraticEnergy ℓ u` is `-2 * re (ℓ u)`. -/
+/-- With zero form, {lean}`(0 : V →L⋆[𝕜] V →L[𝕜] 𝕜).quadraticEnergy ℓ u` is {lean}`-2 * re (ℓ u)`.
+-/
 @[simp]
 theorem zero_quadraticEnergy (u : V) :
     (0 : V →L⋆[𝕜] V →L[𝕜] 𝕜).quadraticEnergy ℓ u = -2 * re (ℓ u) := by
   simp [quadraticEnergy_apply]
 
-/-- Negating both the forcing and the vector leaves `a.quadraticEnergy` unchanged. -/
+/-- Negating both the forcing and the vector leaves {lean}`a.quadraticEnergy` unchanged. -/
 @[simp]
 theorem quadraticEnergy_neg_apply_neg (u : V) :
     a.quadraticEnergy (-ℓ) (-u) = a.quadraticEnergy ℓ u := by
   simp [quadraticEnergy_apply]
 
-/-- Evaluating `a.quadraticEnergy ℓ` at `-u` flips the sign of the forcing. -/
+/-- Evaluating {lean}`a.quadraticEnergy ℓ` at $`-u` flips the sign of the forcing. -/
 theorem quadraticEnergy_neg_apply (u : V) :
     a.quadraticEnergy ℓ (-u) = a.quadraticEnergy (-ℓ) u := by
   simp [quadraticEnergy_apply]
 
-/-- Negating both the form `a` and the forcing `ℓ` negates `quadraticEnergy`. -/
+/-- Negating both the form {lean}`a` and the forcing {lean}`ℓ` negates {name}`quadraticEnergy`. -/
 @[simp]
 theorem neg_quadraticEnergy_neg (u : V) :
     (-a).quadraticEnergy (-ℓ) u = -a.quadraticEnergy ℓ u := by
   simp only [quadraticEnergy_apply, neg_apply, map_neg]
   ring
 
-/-- Scaling both the form `a` and the forcing `ℓ` by `r : ℝ` scales `quadraticEnergy` by `r`. -/
+/-- Scaling both the form {lean}`a` and the forcing {lean}`ℓ` by $`r : \mathbb{R}` scales
+{name}`quadraticEnergy` by {lean}`r`. -/
 @[simp]
 theorem smul_quadraticEnergy_smul (r : ℝ) (u : V) :
     (r • a).quadraticEnergy (r • ℓ) u = r * a.quadraticEnergy ℓ u := by
@@ -163,36 +180,38 @@ theorem smul_quadraticEnergy_smul (r : ℝ) (u : V) :
     algebraMap_eq_ofReal, re_ofReal_mul]
   ring
 
-/-- Pullback of `quadraticEnergy` along a continuous `𝕜`-linear map `L : W →L[𝕜] V`. -/
+/-- Pullback of {name}`quadraticEnergy` along a continuous {lean}`𝕜`-linear map
+{lean}`L : W →L[𝕜] V`. -/
 @[simp]
 theorem bilinearComp_quadraticEnergy_comp {W : Type*} [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
     (L : W →L[𝕜] V) (w : W) :
     (a.bilinearComp L L).quadraticEnergy (ℓ.comp L) w = a.quadraticEnergy ℓ (L w) := by
   simp [quadraticEnergy_apply]
 
-/-- Viewing `V` over `ℝ`, the real quadratic energy of `a.reBilin` and `re ∘ ℓ` coincides with
-`a.quadraticEnergy ℓ`. -/
+/-- Viewing {lean}`V` over $`\mathbb{R}`, the real quadratic energy of {lean}`a.reBilin` and
+$`re \circ \mathcal{l}` coincides with {lean}`a.quadraticEnergy ℓ`. -/
 @[simp]
 theorem reBilin_quadraticEnergy [NormedSpace ℝ V] [IsScalarTower ℝ 𝕜 V] (u : V) :
     a.reBilin.quadraticEnergy (reCLM.comp (ℓ.restrictScalars ℝ)) u = a.quadraticEnergy ℓ u := by
   rw [quadraticEnergy_apply, ContinuousLinearMap.quadraticEnergy_apply, reBilin_apply_apply]
   simp
 
-/-- Increment of `a.quadraticEnergy ℓ` from `u` to `u + v` without assuming symmetry of `a`. -/
+/-- Increment of {lean}`a.quadraticEnergy ℓ` from {lean}`u` to $`u + v` without assuming symmetry of
+{lean}`a`. -/
 theorem quadraticEnergy_add_sub (u v : V) :
     a.quadraticEnergy ℓ (u + v) - a.quadraticEnergy ℓ u =
       re (a u v) + re (a v u) - 2 * re (ℓ v) + re (a v v) := by
   simp only [quadraticEnergy_apply, map_add, add_apply]
   ring
 
-/-- `a.quadraticEnergy ℓ` is norm-continuous for every continuous sesquilinear form `a` and
-continuous linear functional `ℓ`. -/
+/-- {lean}`a.quadraticEnergy ℓ` is norm-continuous for every continuous sesquilinear form {lean}`a`
+and continuous linear functional {lean}`ℓ`. -/
 @[fun_prop]
 theorem continuous_quadraticEnergy : Continuous (a.quadraticEnergy ℓ) :=
   a.continuous_re_apply_self.sub (continuous_const.mul (reCLM.continuous.comp ℓ.continuous))
 
 variable {a ℓ} in
-/-- `quadraticEnergy` is additive jointly in the form `a` and the forcing `ℓ`. -/
+/-- {name}`quadraticEnergy` is additive jointly in the form $`a` and the forcing $`\mathcal{l}`. -/
 theorem add_quadraticEnergy_add (a₁ a₂ : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ₁ ℓ₂ : StrongDual 𝕜 V) (u : V) :
     (a₁ + a₂).quadraticEnergy (ℓ₁ + ℓ₂) u =
       a₁.quadraticEnergy ℓ₁ u + a₂.quadraticEnergy ℓ₂ u := by
@@ -200,14 +219,15 @@ theorem add_quadraticEnergy_add (a₁ a₂ : V →L⋆[𝕜] V →L[𝕜] 𝕜) 
   ring
 
 variable {a ℓ} in
-/-- `quadraticEnergy` preserves subtraction jointly in the form `a` and the forcing `ℓ`. -/
+/-- {name}`quadraticEnergy` preserves subtraction jointly in the form $`a` and the forcing
+$`\mathcal{l}`. -/
 theorem sub_quadraticEnergy_sub (a₁ a₂ : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ₁ ℓ₂ : StrongDual 𝕜 V) (u : V) :
     (a₁ - a₂).quadraticEnergy (ℓ₁ - ℓ₂) u =
       a₁.quadraticEnergy ℓ₁ u - a₂.quadraticEnergy ℓ₂ u := by
   simp only [quadraticEnergy_apply, sub_apply, map_sub]
   ring
 
-/-- Over `ℝ`, `B.quadraticEnergy ℓ u` is `B u u - 2 * ℓ u`. -/
+/-- Over $`\mathbb{R}`, {lean}`B.quadraticEnergy ℓ u` is {lean}`B u u - 2 * ℓ u`. -/
 theorem quadraticEnergy_real_apply {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (B : E →L[ℝ] E →L[ℝ] ℝ) (ℓ : StrongDual ℝ E) (u : E) :
     B.quadraticEnergy ℓ u = B u u - 2 * ℓ u := by
@@ -215,7 +235,7 @@ theorem quadraticEnergy_real_apply {E : Type*} [SeminormedAddCommGroup E] [Norme
 
 variable {a}
 
-/-- **The exact expansion of a quadratic energy.** -/
+/-- *The exact expansion of a quadratic energy.* -/
 theorem quadraticEnergy_add (ha : ∀ u v, a u v = star (a v u)) (u h : V) :
     a.quadraticEnergy ℓ (u + h) =
       a.quadraticEnergy ℓ u + 2 * re (a u h - ℓ h) + re (a h h) := by
@@ -223,9 +243,11 @@ theorem quadraticEnergy_add (ha : ∀ u v, a u v = star (a v u)) (u h : V) :
   simp only [quadraticEnergy_apply, map_add, add_apply, map_sub]
   linarith
 
-/-- **Affine datum shift** for a Hermitian quadratic energy: translating the argument by `g` shifts
-the forcing functional from `ℓ` to `ℓ - a g` up to the additive constant `E(g)`. This reduces
-minimization on an inhomogeneous coset `g +ᵥ W` to minimization on the subspace `W`. -/
+/-- *Affine datum shift* for a Hermitian quadratic energy: translating the argument by {lean}`g`
+shifts the forcing functional from {lean}`ℓ` to {lean}`ℓ - a g` up to the additive constant $`E(g)`.
+This reduces minimization on an inhomogeneous coset $`g +_{v} W` to minimization on the subspace
+$`W`.
+-/
 theorem quadraticEnergy_add_eq_add_quadraticEnergy_sub (ha : ∀ u v, a u v = star (a v u))
     (g w : V) :
     a.quadraticEnergy ℓ (g + w) = a.quadraticEnergy ℓ g + a.quadraticEnergy (ℓ - a g) w := by
@@ -233,7 +255,8 @@ theorem quadraticEnergy_add_eq_add_quadraticEnergy_sub (ha : ∀ u v, a u v = st
   simp only [quadraticEnergy_apply, sub_apply, map_sub]
   ring
 
-/-- **Scalar-line expansion** of a quadratic energy for a Hermitian form `a` and `c : 𝕜`. -/
+/-- *Scalar-line expansion* of a quadratic energy for a Hermitian form {lean}`a` and
+$`c : \mathbb{k}`. -/
 theorem quadraticEnergy_add_smul_norm_sq (ha : ∀ u v, a u v = star (a v u)) (u v : V) (c : 𝕜) :
     a.quadraticEnergy ℓ (u + c • v) =
       a.quadraticEnergy ℓ u + 2 * re (c * (a u v - ℓ v)) + ‖c‖ ^ 2 * re (a v v) := by
@@ -241,15 +264,15 @@ theorem quadraticEnergy_add_smul_norm_sq (ha : ∀ u v, a u v = star (a v u)) (u
   congr 1
   exact a.toLinearMap₁₂.re_apply_smul_self c v
 
-/-- **The expansion of a quadratic energy along a real line.** -/
+/-- *The expansion of a quadratic energy along a real line.* -/
 theorem quadraticEnergy_add_smul (ha : ∀ u v, a u v = star (a v u)) (u v : V) (t : ℝ) :
     a.quadraticEnergy ℓ (u + (t : 𝕜) • v) =
       a.quadraticEnergy ℓ u + 2 * t * re (a u v - ℓ v) + t ^ 2 * re (a v v) := by
   rw [quadraticEnergy_add_smul_norm_sq ℓ ha u v (t : 𝕜), re_ofReal_mul, norm_ofReal, sq_abs]
   ring
 
-/-- **The weak equation at a minimizer on an affine subspace.** If `u` minimizes the quadratic
-energy of a Hermitian form on `u + W`, then `a u v = ℓ v` for every `v ∈ W`. -/
+/-- *The weak equation at a minimizer on an affine subspace.* If {lean}`u` minimizes the quadratic
+energy of a Hermitian form on $`u + W`, then {lean}`a u v = ℓ v` for every $`v \in W`. -/
 theorem apply_eq_of_forall_le_quadraticEnergy_add (ha : ∀ u v, a u v = star (a v u))
     {W : Submodule 𝕜 V} {u : V}
     (hmin : ∀ w ∈ W, a.quadraticEnergy ℓ u ≤ a.quadraticEnergy ℓ (u + w)) {v : V} (hv : v ∈ W) :
@@ -269,15 +292,16 @@ theorem apply_eq_of_forall_le_quadraticEnergy_add (ha : ∀ u v, a u v = star (a
   rw [← sub_eq_zero]
   exact RCLike.ext (by simpa using hre v hv) (by simpa using him)
 
-/-- **The energy gap at a weak solution.** If `a u v = ℓ v` for every `v ∈ W`, then the energy
-increases from `u` to `u + h` by exactly `re (a h h)` for every `h ∈ W`. -/
+/-- *The energy gap at a weak solution.* If $`a u v = \mathcal{l} v` for every $`v \in W`, then the
+energy increases from {lean}`u` to $`u + h` by exactly {lean}`re (a h h)` for every $`h \in W`. -/
 theorem quadraticEnergy_add_of_forall_apply_eq (ha : ∀ u v, a u v = star (a v u))
     {W : Submodule 𝕜 V} {u h : V} (hu : ∀ v ∈ W, a u v = ℓ v) (hh : h ∈ W) :
     a.quadraticEnergy ℓ (u + h) = a.quadraticEnergy ℓ u + re (a h h) := by
   rw [quadraticEnergy_add ℓ ha, hu h hh, sub_self, map_zero, mul_zero, add_zero]
 
-/-- For a Hermitian form whose energy is nonnegative on `W`, `u` minimizes the quadratic energy on
-`u + W` if and only if it solves the weak equation `a u v = ℓ v` for every `v ∈ W`. -/
+/-- For a Hermitian form whose energy is nonnegative on {lean}`W`, {lean}`u` minimizes the quadratic
+energy on $`u + W` if and only if it solves the weak equation $`a u v = \mathcal{l} v` for every
+$`v \in W`. -/
 theorem forall_le_quadraticEnergy_add_iff (ha : ∀ u v, a u v = star (a v u))
     {W : Submodule 𝕜 V} (hq : ∀ w ∈ W, 0 ≤ re (a w w)) {u : V} :
     (∀ w ∈ W, a.quadraticEnergy ℓ u ≤ a.quadraticEnergy ℓ (u + w)) ↔ ∀ v ∈ W, a u v = ℓ v :=
@@ -285,8 +309,8 @@ theorem forall_le_quadraticEnergy_add_iff (ha : ∀ u v, a u v = star (a v u))
     rw [quadraticEnergy_add_of_forall_apply_eq ℓ ha hu hw]
     linarith [hq w hw]⟩
 
-/-- For a Hermitian form with nonnegative energy, `u` is a global minimizer of the quadratic
-energy if and only if it solves the weak equation `a u = ℓ`. -/
+/-- For a Hermitian form with nonnegative energy, {lean}`u` is a global minimizer of the quadratic
+energy if and only if it solves the weak equation {lean}`a u = ℓ`. -/
 theorem isMinOn_quadraticEnergy_iff (ha : ∀ u v, a u v = star (a v u))
     (hq : ∀ w, 0 ≤ re (a w w)) {u : V} :
     IsMinOn (a.quadraticEnergy ℓ) univ u ↔ a u = ℓ := by
@@ -295,8 +319,9 @@ theorem isMinOn_quadraticEnergy_iff (ha : ∀ u v, a u v = star (a v u))
   rw [ContinuousLinearMap.ext_iff, ← h, isMinOn_univ_iff]
   exact ⟨fun hmin w => hmin (u + w), fun hmin w => by simpa using hmin (w - u)⟩
 
-/-- **Coercive energy gap.** If the energy of a Hermitian form dominates `c ‖w‖²` on `W` and `u`
-solves the weak equation on `W`, then `c ‖w - u‖² ≤ E(w) - E(u)` for every `w ∈ u + W`. -/
+/-- *Coercive energy gap.* If the energy of a Hermitian form dominates $`c \|w\|^2` on {lean}`W` and
+{lean}`u` solves the weak equation on {lean}`W`, then $`c \|w - u\|^2 \le E(w) - E(u)` for every
+$`w \in u + W`. -/
 theorem mul_norm_sub_sq_le_quadraticEnergy_sub (ha : ∀ u v, a u v = star (a v u))
     {W : Submodule 𝕜 V} {c : ℝ} (hc : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {u w : V}
     (hu : ∀ v ∈ W, a u v = ℓ v) (hw : w - u ∈ W) :
@@ -305,9 +330,9 @@ theorem mul_norm_sub_sq_le_quadraticEnergy_sub (ha : ∀ u v, a u v = star (a v 
   rw [add_sub_cancel] at h
   linarith [hc _ hw]
 
-/-- **Near-minimizers converge in norm.** For a Hermitian form whose energy dominates `c ‖w‖²`
-on `W` with `0 < c`, points of `u + W` whose energies tend to the energy of the weak solution `u`
-converge to `u` in norm. -/
+/-- *Near-minimizers converge in norm.* For a Hermitian form whose energy dominates $`c \|w\|^2` on
+{lean}`W` with $`0 < c`, points of $`u + W` whose energies tend to the energy of the weak solution
+{lean}`u` converge to {lean}`u` in norm. -/
 theorem tendsto_of_tendsto_quadraticEnergy (ha : ∀ u v, a u v = star (a v u))
     {W : Submodule 𝕜 V} {c : ℝ} (hc0 : 0 < c) (hc : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {u : V}
     (hu : ∀ v ∈ W, a u v = ℓ v) {ι : Type*} {l : Filter ι} {x : ι → V} (hx : ∀ i, x i - u ∈ W)
@@ -320,11 +345,11 @@ theorem tendsto_of_tendsto_quadraticEnergy (ha : ∀ u v, a u v = star (a v u))
       exact mul_norm_sub_sq_le_quadraticEnergy_sub ℓ ha hc hu (hx i))
     (by simpa only [sub_self, zero_div] using (hE.sub_const (a.quadraticEnergy ℓ u)).div_const c)
 
-/-- **Lipschitz dependence of constrained weak solutions on the restricted forcing.** If the real
-quadratic part of `a` dominates `c * ‖w‖ ^ 2` on a submodule `W`, then solutions of `a u v = ℓ v`
-and `a u' v = ℓ' v` on `W` that differ by an element of `W` satisfy
-`c * ‖u - u'‖ ≤ ‖(ℓ - ℓ').comp W.subtypeL‖`. No symmetry of `a` or positivity of `c` is
-required. -/
+/-- *Lipschitz dependence of constrained weak solutions on the restricted forcing.* If the real
+quadratic part of {lean}`a` dominates $`c \cdot \|w\|^2` on a submodule {lean}`W`, then solutions of
+$`a u v = \mathcal{l} v` and $`a u' v = \mathcal{l}' v` on {lean}`W` that differ by an element of
+{lean}`W` satisfy {lean}`c * ‖u - u'‖ ≤ ‖(ℓ - ℓ').comp W.subtypeL‖`. No symmetry of {lean}`a` or
+positivity of {lean}`c` is required. -/
 theorem mul_norm_sub_le_norm_comp_subtypeL_of_coercive {W : Submodule 𝕜 V} {c : ℝ}
     (hc : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {u u' : V} {ℓ' : StrongDual 𝕜 V}
     (hu : ∀ v ∈ W, a u v = ℓ v) (hu' : ∀ v ∈ W, a u' v = ℓ' v) (h : u - u' ∈ W) :
@@ -345,9 +370,10 @@ theorem mul_norm_sub_le_norm_comp_subtypeL_of_coercive {W : Submodule 𝕜 V} {c
     rw [sq, ← mul_assoc] at hle
     exact le_of_mul_le_mul_right hle hpos
 
-/-- **Lipschitz dependence on the forcing.** If the energy of `a` dominates `c ‖w‖²` on `W`, then
-solutions of the weak equations `a u v = ℓ v` and `a u' v = ℓ' v` on `W` that differ by an element
-of `W` satisfy `c ‖u - u'‖ ≤ ‖ℓ - ℓ'‖`. -/
+/-- *Lipschitz dependence on the forcing.* If the energy of {lean}`a` dominates $`c \|w\|^2` on
+{lean}`W`, then solutions of the weak equations $`a u v = \mathcal{l} v` and
+$`a u' v = \mathcal{l}' v` on {lean}`W` that differ by an element of {lean}`W` satisfy
+$`c \|u - u'\| \le \|\mathcal{l} - \mathcal{l}'\|`. -/
 theorem mul_norm_sub_le_norm_sub_of_coercive {W : Submodule 𝕜 V} {c : ℝ}
     (hc : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {u u' : V} {ℓ' : StrongDual 𝕜 V}
     (hu : ∀ v ∈ W, a u v = ℓ v) (hu' : ∀ v ∈ W, a u' v = ℓ' v) (h : u - u' ∈ W) :
@@ -361,16 +387,17 @@ section RealScalar
 
 variable [Module ℝ V] [IsScalarTower ℝ 𝕜 V]
 
-/-- **Real-line expansion** of `a.quadraticEnergy ℓ` under a compatible `Module ℝ V` action. -/
+/-- *Real-line expansion* of {lean}`a.quadraticEnergy ℓ` under a compatible {lean}`Module ℝ V`
+action. -/
 theorem quadraticEnergy_add_real_smul (ha : ∀ u v, a u v = star (a v u)) (u v : V) (t : ℝ) :
     a.quadraticEnergy ℓ (u + t • v) =
       a.quadraticEnergy ℓ u + 2 * t * re (a u v - ℓ v) + t ^ 2 * re (a v v) := by
   rw [← algebraMap_smul 𝕜 t v, algebraMap_eq_ofReal]
   exact quadraticEnergy_add_smul ℓ ha u v t
 
-/-- Along a two-point affine combination `t₁ • u + t₂ • v` with `t₁ + t₂ = 1`, the Jensen deficit of
-`a.quadraticEnergy ℓ` equals `t₁ * t₂ * re (a (u - v) (u - v))`, independent of `ℓ` and without
-assuming symmetry of `a`. -/
+/-- Along a two-point affine combination $`t_1 \cdot u + t_2 \cdot v` with $`t_1 + t_2 = 1`, the
+Jensen deficit of {lean}`a.quadraticEnergy ℓ` equals {lean}`t₁ * t₂ * re (a (u - v) (u - v))`,
+independent of {lean}`ℓ` and without assuming symmetry of {lean}`a`. -/
 theorem quadraticEnergy_combo_add_mul_sub (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ : StrongDual 𝕜 V)
     {t₁ t₂ : ℝ} (ht : t₁ + t₂ = 1) (u v : V) :
     a.quadraticEnergy ℓ (t₁ • u + t₂ • v) +
@@ -385,8 +412,8 @@ theorem quadraticEnergy_combo_add_mul_sub (a : V →L⋆[𝕜] V →L[𝕜] 𝕜
   simp only [quadraticEnergy_apply, hℓ]
   linarith
 
-/-- One-dimensional derivative of `s ↦ a.quadraticEnergy ℓ (u + s • v)` at `t : ℝ` for a Hermitian
-form `a`. -/
+/-- One-dimensional derivative of {lean}`fun s : ℝ ↦ a.quadraticEnergy ℓ (u + s • v)` at
+$`t : \mathbb{R}` for a Hermitian form {lean}`a`. -/
 theorem hasDerivAt_quadraticEnergy_add_smul (ha : ∀ u v, a u v = star (a v u)) (u v : V) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ a.quadraticEnergy ℓ (u + s • v))
       (2 * re (a u v - ℓ v) + 2 * t * re (a v v)) t := by
@@ -404,8 +431,8 @@ theorem hasDerivAt_quadraticEnergy_add_smul (ha : ∀ u v, a u v = star (a v u))
     re (a v v) * ((2 : ℕ) * t ^ (2 - 1)) =
     2 * re (a u v - ℓ v) + 2 * t * re (a v v)) ▸ hd
 
-/-- If `a` is nonnegative on differences of points of a convex set `C`, then `a.quadraticEnergy ℓ`
-is convex on `C`. No symmetry of `a` is required. -/
+/-- If {lean}`a` is nonnegative on differences of points of a convex set {lean}`C`, then
+{lean}`a.quadraticEnergy ℓ` is convex on {lean}`C`. No symmetry of {lean}`a` is required. -/
 theorem convexOn_quadraticEnergy_of_sub_nonneg {C : Set V} (hC : Convex ℝ C)
     (hpos : ∀ u ∈ C, ∀ v ∈ C, 0 ≤ re (a (u - v) (u - v))) (ℓ : StrongDual 𝕜 V) :
     ConvexOn ℝ C (a.quadraticEnergy ℓ) := by
@@ -415,15 +442,16 @@ theorem convexOn_quadraticEnergy_of_sub_nonneg {C : Set V} (hC : Convex ℝ C)
     mul_nonneg (mul_nonneg ht₁ ht₂) (hpos u hu v hv)
   linarith [a.quadraticEnergy_combo_add_mul_sub ℓ ht u v]
 
-/-- If `∀ u, 0 ≤ re (a u u)`, then `a.quadraticEnergy ℓ` is convex on `V`. No symmetry of `a` is
-required. -/
+/-- If {lean}`∀ u, 0 ≤ re (a u u)`, then {lean}`a.quadraticEnergy ℓ` is convex on {lean}`V`. No
+symmetry of {lean}`a` is required. -/
 theorem convexOn_quadraticEnergy (hpos : ∀ u, 0 ≤ re (a u u)) (ℓ : StrongDual 𝕜 V) :
     ConvexOn ℝ univ (a.quadraticEnergy ℓ) :=
   a.convexOn_quadraticEnergy_of_sub_nonneg convex_univ (fun u _ v _ ↦ hpos (u - v)) ℓ
 
-/-- If `a` is nonnegative on differences of points in a convex set `C`, then `a.quadraticEnergy ℓ`
-is lower semicontinuous on `toWeakSpace 𝕜 V '' C` in the `𝕜`-weak topology; neither symmetry of `a`,
-nonnegativity outside `C`, nor closedness of `C` is required. -/
+/-- If {lean}`a` is nonnegative on differences of points in a convex set {lean}`C`, then
+{lean}`a.quadraticEnergy ℓ` is lower semicontinuous on {lean}`toWeakSpace 𝕜 V '' C` in the
+{lean}`𝕜`-weak topology; neither symmetry of {lean}`a`, nonnegativity outside {lean}`C`, nor
+closedness of {lean}`C` is required. -/
 theorem lowerSemicontinuousOn_quadraticEnergy_comp_toWeakSpace_symm {C : Set V} (hC : Convex ℝ C)
     (hpos : ∀ u ∈ C, ∀ v ∈ C, 0 ≤ re (a (u - v) (u - v))) (ℓ : StrongDual 𝕜 V) :
     LowerSemicontinuousOn
@@ -436,8 +464,9 @@ theorem lowerSemicontinuousOn_quadraticEnergy_comp_toWeakSpace_symm {C : Set V} 
 
 end RealScalar
 
-/-- For a continuous sesquilinear form `a` with nonnegative real diagonal, `a.quadraticEnergy ℓ` is
-lower semicontinuous with respect to `WeakSpace 𝕜 V`. No symmetry of `a` is required. -/
+/-- For a continuous sesquilinear form {lean}`a` with nonnegative real diagonal,
+{lean}`a.quadraticEnergy ℓ` is lower semicontinuous with respect to {lean}`WeakSpace 𝕜 V`. No
+symmetry of {lean}`a` is required. -/
 theorem lowerSemicontinuous_quadraticEnergy_comp_toWeakSpace_symm
     (hpos : ∀ u, 0 ≤ re (a u u)) (ℓ : StrongDual 𝕜 V) :
     LowerSemicontinuous
@@ -449,16 +478,16 @@ theorem lowerSemicontinuous_quadraticEnergy_comp_toWeakSpace_symm
 
 end Seminormed
 
-/-! ### First variation on rays, convex sets, and affine cosets `g +ᵥ W` -/
+/-! ### First variation on rays, convex sets, and affine cosets $`g +_{v} W` -/
 
 section FirstVariation
 
 variable {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   {a : V →L⋆[𝕜] V →L[𝕜] 𝕜} {ℓ : StrongDual 𝕜 V}
 
-/-- **One-sided ray variation.** For a Hermitian form `a`, if `u` is a local minimizer of
-`a.quadraticEnergy ℓ` on `S` and `u + (t : 𝕜) • w ∈ S` for all sufficiently small `t > 0`, then
-`re (ℓ w) ≤ re (a u w)`. -/
+/-- *One-sided ray variation.* For a Hermitian form {lean}`a`, if {lean}`u` is a local minimizer of
+{lean}`a.quadraticEnergy ℓ` on {lean}`S` and $`u + (t : \mathbb{k}) \cdot w \in S` for all
+sufficiently small $`t > 0`, then {lean}`re (ℓ w) ≤ re (a u w)`. -/
 theorem le_re_apply_of_isLocalMinOn_quadraticEnergy_ray
     (ha : ∀ x y, a x y = star (a y x)) {S : Set V} {u w : V}
     (hmin : IsLocalMinOn (a.quadraticEnergy ℓ) S u)
@@ -482,9 +511,9 @@ theorem le_re_apply_of_isLocalMinOn_quadraticEnergy_ray
   have h0 : 0 ≤ re (a u w - ℓ w) := le_of_tendsto hlim hle
   rwa [map_sub, sub_nonneg] at h0
 
-/-- **Two-sided line variation.** For a Hermitian form `a`, if `u` is a local minimizer of
-`a.quadraticEnergy ℓ` on `S` and `u + (t : 𝕜) • w ∈ S` for all `t : ℝ` near `0`, then
-`re (a u w) = re (ℓ w)`. -/
+/-- *Two-sided line variation.* For a Hermitian form {lean}`a`, if {lean}`u` is a local minimizer of
+{lean}`a.quadraticEnergy ℓ` on {lean}`S` and $`u + (t : \mathbb{k}) \cdot w \in S` for all
+$`t : \mathbb{R}` near $`0`, then {lean}`re (a u w) = re (ℓ w)`. -/
 theorem re_apply_eq_re_of_isLocalMinOn_quadraticEnergy_line
     (ha : ∀ x y, a x y = star (a y x)) {S : Set V} {u w : V}
     (hmin : IsLocalMinOn (a.quadraticEnergy ℓ) S u)
@@ -501,9 +530,9 @@ theorem re_apply_eq_re_of_isLocalMinOn_quadraticEnergy_line
   simp only [map_neg] at h₂
   linarith
 
-/-- **Variational inequality on a convex constraint** for a Hermitian form `a`: if `u ∈ C` is a
-local minimizer of `a.quadraticEnergy ℓ` on a convex set `C`, then
-`re (ℓ (v - u)) ≤ re (a u (v - u))` for every `v ∈ C`. -/
+/-- *Variational inequality on a convex constraint* for a Hermitian form {lean}`a`: if $`u \in C` is
+a local minimizer of {lean}`a.quadraticEnergy ℓ` on a convex set {lean}`C`, then
+{lean}`re (ℓ (v - u)) ≤ re (a u (v - u))` for every $`v \in C`. -/
 theorem le_re_apply_sub_of_isLocalMinOn_quadraticEnergy_convex [Module ℝ V] [IsScalarTower ℝ 𝕜 V]
     (ha : ∀ x y, a x y = star (a y x)) {C : Set V} (hC : Convex ℝ C) {u : V} (hu : u ∈ C)
     (hmin : IsLocalMinOn (a.quadraticEnergy ℓ) C u) {v : V} (hv : v ∈ C) :
@@ -513,9 +542,9 @@ theorem le_re_apply_sub_of_isLocalMinOn_quadraticEnergy_convex [Module ℝ V] [I
   rw [← algebraMap_eq_ofReal, algebraMap_smul]
   exact hC.add_smul_sub_mem hu hv (Ioo_subset_Icc_self ht)
 
-/-- **Two-sided real-part variation** along a real affine subspace for a Hermitian form `a`: at a
-local minimizer `u ∈ g +ᵥ W` of `a.quadraticEnergy ℓ` on `g +ᵥ W` (`W : Submodule ℝ V`),
-`re (a u w) = re (ℓ w)` for all `w ∈ W`. -/
+/-- *Two-sided real-part variation* along a real affine subspace for a Hermitian form {lean}`a`: at
+a local minimizer {lean}`u ∈ g +ᵥ (W : Set V)` of {lean}`a.quadraticEnergy ℓ` on $`g +_{v} W`
+({lean}`W : Submodule ℝ V`), {lean}`re (a u w) = re (ℓ w)` for all $`w \in W`. -/
 theorem re_apply_eq_re_of_isLocalMinOn_quadraticEnergy_vadd_real
     [Module ℝ V] [IsScalarTower ℝ 𝕜 V] (ha : ∀ x y, a x y = star (a y x))
     {W : Submodule ℝ V} {g u : V} (hu : u ∈ g +ᵥ (W : Set V))
@@ -526,9 +555,10 @@ theorem re_apply_eq_re_of_isLocalMinOn_quadraticEnergy_vadd_real
   rw [← algebraMap_eq_ofReal, algebraMap_smul]
   exact TauCeti.add_mem_vadd_set hu (W.smul_mem t hw)
 
-/-- **Weak Euler--Lagrange equation** on an affine coset `g +ᵥ W` for a Hermitian form `a`: if
-`u ∈ g +ᵥ W` is a local minimizer of `a.quadraticEnergy ℓ` on `g +ᵥ W` (`W : Submodule 𝕜 V`), then
-`a u w = ℓ w` for every `w ∈ W` (Hunter, Definition 4.3 and Proposition 4.5). -/
+/-- *Weak Euler--Lagrange equation* on an affine coset $`g +_{v} W` for a Hermitian form {lean}`a`:
+if {lean}`u ∈ g +ᵥ (W : Set V)` is a local minimizer of {lean}`a.quadraticEnergy ℓ` on $`g +_{v} W`
+({lean}`W : Submodule 𝕜 V`), then {lean}`a u w = ℓ w` for every $`w \in W` (Hunter, Definition 4.3
+and Proposition 4.5). -/
 theorem apply_eq_of_isLocalMinOn_quadraticEnergy_vadd
     (ha : ∀ x y, a x y = star (a y x)) {W : Submodule 𝕜 V} {g u : V}
     (hu : u ∈ g +ᵥ (W : Set V))
@@ -542,8 +572,9 @@ theorem apply_eq_of_isLocalMinOn_quadraticEnergy_vadd
     (a.re_apply_eq_re_of_isLocalMinOn_quadraticEnergy_vadd_real (W := W.restrictScalars ℝ) ha hu
       hmin (W.smul_mem I hw))
 
-/-- **Unconstrained weak Euler--Lagrange equation** at a local minimizer of `a.quadraticEnergy ℓ`
-for a Hermitian form `a`: `a u v = ℓ v` for every `v : V` (without requiring `re (a w w) ≥ 0`). -/
+/-- *Unconstrained weak Euler--Lagrange equation* at a local minimizer of
+{lean}`a.quadraticEnergy ℓ` for a Hermitian form {lean}`a`: {lean}`a u v = ℓ v` for every $`v : V`
+(without requiring $`\operatorname{re}(a(w, w)) \ge 0`). -/
 theorem apply_eq_of_isLocalMin_quadraticEnergy
     (ha : ∀ x y, a x y = star (a y x)) {u : V}
     (hmin : IsLocalMin (a.quadraticEnergy ℓ) u) (v : V) :
@@ -555,15 +586,15 @@ theorem apply_eq_of_isLocalMin_quadraticEnergy
   rw [hvadd]
   exact hmin.isLocalMinOn univ
 
-/-- At a vector `u` satisfying `a u u = ℓ u` (in particular, a homogeneous weak solution on `W`
-with `u ∈ W`), the energy value is `E(u) = -re (a u u)`. -/
+/-- At a vector {lean}`u` satisfying {lean}`a u u = ℓ u` (in particular, a homogeneous weak solution
+on $`W` with $`u \in W`), the energy value is $`E(u) = -\operatorname{re}(a(u, u))`. -/
 theorem quadraticEnergy_eq_neg_re_of_apply_self_eq {u : V} (h : a u u = ℓ u) :
     a.quadraticEnergy ℓ u = -re (a u u) := by
   rw [quadraticEnergy_apply, ← h]
   ring
 
-/-- **Equivalence of the variational inequality and minimality** on a convex set `C` when `a` is
-Hermitian and nonnegative on differences of points in `C`. -/
+/-- *Equivalence of the variational inequality and minimality* on a convex set {lean}`C` when
+{lean}`a` is Hermitian and nonnegative on differences of points in {lean}`C`. -/
 theorem isMinOn_quadraticEnergy_iff_of_convex [Module ℝ V] [IsScalarTower ℝ 𝕜 V]
     (ha : ∀ x y, a x y = star (a y x)) {C : Set V} (hC : Convex ℝ C)
     (hpos : ∀ x ∈ C, ∀ y ∈ C, 0 ≤ re (a (y - x) (y - x))) {u : V} (hu : u ∈ C) :
@@ -575,8 +606,9 @@ theorem isMinOn_quadraticEnergy_iff_of_convex [Module ℝ V] [IsScalarTower ℝ 
   rw [add_sub_cancel, map_sub] at hexp
   linarith [hvi v hv, hpos u hu v hv]
 
-/-- **Equivalence of the weak Euler--Lagrange equation and minimality** on an affine coset
-`g +ᵥ W` for a Hermitian form `a` when `re (a w w) ≥ 0` for all `w ∈ W` (Hunter, Corollary 4.6). -/
+/-- *Equivalence of the weak Euler--Lagrange equation and minimality* on an affine coset
+$`g +_{v} W` for a Hermitian form {lean}`a` when $`\operatorname{re}(a(w, w)) \ge 0` for all
+$`w \in W` (Hunter, Corollary 4.6). -/
 theorem isMinOn_quadraticEnergy_vadd_iff
     (ha : ∀ x y, a x y = star (a y x)) {W : Submodule 𝕜 V}
     (hpos : ∀ w ∈ W, 0 ≤ re (a w w)) {g u : V} (hu : u ∈ g +ᵥ (W : Set V)) :
@@ -597,8 +629,9 @@ section Coercive
 variable {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   {a : V →L⋆[𝕜] V →L[𝕜] 𝕜} {ℓ : StrongDual 𝕜 V}
 
-/-- **Quadratic energy-gap lower bound on a convex set** around a local minimizer `u ∈ C`: for
-every `v ∈ C`, `re (a (v - u) (v - u)) ≤ E(v) - E(u)`. No symmetry of `a` is required. -/
+/-- *Quadratic energy-gap lower bound on a convex set* around a local minimizer $`u \in C`: for
+every $`v \in C`, $`re (a (v - u) (v - u)) \le E(v) - E(u)`. No symmetry of {lean}`a` is required.
+-/
 theorem re_apply_sub_self_le_quadraticEnergy_sub_of_isLocalMinOn_convex
     [Module ℝ V] [IsScalarTower ℝ 𝕜 V] {C : Set V} (hC : Convex ℝ C) {u v : V}
     (hu : u ∈ C) (hv : v ∈ C) (hmin : IsLocalMinOn (a.quadraticEnergy ℓ) C u) :
@@ -631,9 +664,9 @@ theorem re_apply_sub_self_le_quadraticEnergy_sub_of_isLocalMinOn_convex
     simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
   exact le_of_tendsto hlim hle
 
-/-- **Quantitative quadratic growth on a convex set** around a local minimizer `u ∈ C`: if
-`c * ‖y - x‖² ≤ re (a (y - x) (y - x))` on `C`, then `c * ‖v - u‖² ≤ E(v) - E(u)` for all `v ∈ C`.
-No symmetry of `a` is required. -/
+/-- *Quantitative quadratic growth on a convex set* around a local minimizer $`u \in C`: if
+$`c \|y - x\|^2 \le \operatorname{re}(a(y - x, y - x))` on {lean}`C`, then
+$`c \|v - u\|^2 \le E(v) - E(u)` for all $`v \in C`. No symmetry of {lean}`a` is required. -/
 theorem mul_norm_sub_sq_le_quadraticEnergy_sub_of_isLocalMinOn_convex
     [Module ℝ V] [IsScalarTower ℝ 𝕜 V] {C : Set V} (hC : Convex ℝ C)
     {c : ℝ} (hcoer : ∀ x ∈ C, ∀ y ∈ C, c * ‖y - x‖ ^ 2 ≤ re (a (y - x) (y - x)))
@@ -642,8 +675,9 @@ theorem mul_norm_sub_sq_le_quadraticEnergy_sub_of_isLocalMinOn_convex
   (hcoer u hu v hv).trans
     (a.re_apply_sub_self_le_quadraticEnergy_sub_of_isLocalMinOn_convex hC hu hv hmin)
 
-/-- **Near-minimizer distance rate on a convex set** `C`: for `c > 0`, every `v ∈ C` satisfies
-`‖v - u‖² ≤ (E(v) - E(u)) / c` around a local minimizer `u ∈ C`. No symmetry of `a` is required. -/
+/-- *Near-minimizer distance rate on a convex set* {lean}`C`: for $`c > 0`, every $`v \in C`
+satisfies $`\|v - u\|^2 \le (E(v) - E(u)) / c` around a local minimizer $`u \in C`. No symmetry of
+{lean}`a` is required. -/
 theorem norm_sub_sq_le_quadraticEnergy_sub_div_of_isLocalMinOn_convex
     [Module ℝ V] [IsScalarTower ℝ 𝕜 V] {C : Set V} (hC : Convex ℝ C) {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ x ∈ C, ∀ y ∈ C, c * ‖y - x‖ ^ 2 ≤ re (a (y - x) (y - x)))
@@ -652,9 +686,9 @@ theorem norm_sub_sq_le_quadraticEnergy_sub_div_of_isLocalMinOn_convex
   rw [le_div_iff₀ hc, mul_comm]
   exact a.mul_norm_sub_sq_le_quadraticEnergy_sub_of_isLocalMinOn_convex hC hcoer hu hv hmin
 
-/-- **Near-minimizer distance rate** on `g +ᵥ W`: for `c > 0`, every admissible `v ∈ g +ᵥ W`
-satisfies `‖v - u‖² ≤ (E(v) - E(u)) / c` around a local minimizer `u ∈ g +ᵥ W`. No symmetry of `a`
-is required. -/
+/-- *Near-minimizer distance rate* on $`g +_{v} W`: for $`c > 0`, every admissible
+{lean}`v ∈ g +ᵥ (W : Set V)` satisfies $`\|v - u\|^2 \le (E(v) - E(u)) / c` around a local minimizer
+{lean}`u ∈ g +ᵥ (W : Set V)`. No symmetry of {lean}`a` is required. -/
 theorem norm_sub_sq_le_quadraticEnergy_sub_div_of_isLocalMinOn_vadd
     {W : Submodule 𝕜 V} {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {g u v : V}
@@ -667,9 +701,10 @@ theorem norm_sub_sq_le_quadraticEnergy_sub_div_of_isLocalMinOn_vadd
     ((W.restrictScalars ℝ).convex.vadd g) hc
     (fun _ hx _ hy ↦ hcoer _ (TauCeti.sub_mem_of_mem_vadd_set hy hx)) hu hv hmin
 
-/-- **Norm convergence of near-minimizers on a convex set** `C`: if `a` is `c`-coercive on
-differences in `C` (`c > 0`), `u ∈ C` locally minimizes `a.quadraticEnergy ℓ` on `C`, and
-`x i ∈ C` satisfies `E(x i) → E(u)`, then `x i → u` in norm. No symmetry of `a` is required. -/
+/-- *Norm convergence of near-minimizers on a convex set* {lean}`C`: if {lean}`a` is
+{lean}`c`-coercive on differences in {lean}`C` ($`c > 0`), $`u \in C` locally minimizes
+{lean}`a.quadraticEnergy ℓ` on {lean}`C`, and $`x i \in C` satisfies $`E(x i) \to E(u)`, then
+$`x i \to u` in norm. No symmetry of {lean}`a` is required. -/
 theorem tendsto_of_tendsto_quadraticEnergy_convex [Module ℝ V] [IsScalarTower ℝ 𝕜 V]
     {ι : Type*} {l : Filter ι} {C : Set V} (hC : Convex ℝ C) {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ x ∈ C, ∀ y ∈ C, c * ‖y - x‖ ^ 2 ≤ re (a (y - x) (y - x)))
@@ -683,8 +718,8 @@ theorem tendsto_of_tendsto_quadraticEnergy_convex [Module ℝ V] [IsScalarTower 
         a.norm_sub_sq_le_quadraticEnergy_sub_div_of_isLocalMinOn_convex hC hc hcoer hu hi hmin)
     (by simpa only [sub_self, zero_div] using (hE.sub_const (a.quadraticEnergy ℓ u)).div_const c)
 
-/-- **Norm convergence of near-minimizers on `g +ᵥ W`** around a local minimizer `u ∈ g +ᵥ W`,
-without assuming symmetry of `a`. -/
+/-- *Norm convergence of near-minimizers on $`g +_{v} W`* around a local minimizer
+{lean}`u ∈ g +ᵥ (W : Set V)`, without assuming symmetry of {lean}`a`. -/
 theorem tendsto_of_tendsto_quadraticEnergy_vadd {ι : Type*} {l : Filter ι}
     {W : Submodule 𝕜 V} {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {g u : V}
@@ -698,9 +733,10 @@ theorem tendsto_of_tendsto_quadraticEnergy_vadd {ι : Type*} {l : Filter ι}
         a.norm_sub_sq_le_quadraticEnergy_sub_div_of_isLocalMinOn_vadd hc hcoer hu hi hmin)
     (by simpa only [sub_self, zero_div] using (hE.sub_const (a.quadraticEnergy ℓ u)).div_const c)
 
-/-- **Bounded sublevels** of a coercive quadratic energy on `S`: if `c * ‖u‖² ≤ re (a u u)` on `S`
-with `c > 0`, then `TauCeti.HasBoundedSublevelsOn (a.quadraticEnergy ℓ) S`. No symmetry of `a` is
-required. -/
+/-- *Bounded sublevels* of a coercive quadratic energy on {lean}`S`: if
+$`c \|u\|^2 \le \operatorname{re}(a(u, u))` on {lean}`S` with $`c > 0`, then
+{lean}`TauCeti.HasBoundedSublevelsOn (a.quadraticEnergy ℓ) S`. No symmetry of {lean}`a` is required.
+-/
 theorem hasBoundedSublevelsOn_quadraticEnergy (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ : StrongDual 𝕜 V)
     {S : Set V} {c : ℝ} (hc : 0 < c) (hcoer : ∀ u ∈ S, c * ‖u‖ ^ 2 ≤ re (a u u)) :
     TauCeti.HasBoundedSublevelsOn (a.quadraticEnergy ℓ) S := by
@@ -718,9 +754,10 @@ theorem hasBoundedSublevelsOn_quadraticEnergy (a : V →L⋆[𝕜] V →L[𝕜] 
   rw [quadraticEnergy_apply]
   nlinarith
 
-/-- **Bounded sublevels from coercivity on differences.** If `c * ‖y - x‖² ≤ re (a (y - x) (y - x))`
-for all `x, y ∈ C` (`c > 0`), then `a.quadraticEnergy ℓ` has bounded sublevels on `C`. Neither
-symmetry of `a` nor nonemptiness of `C` is required. -/
+/-- *Bounded sublevels from coercivity on differences.* If
+$`c \|y - x\|^2 \le \operatorname{re}(a(y - x, y - x))` for all $`x, y \in C` ($`c > 0`), then
+{lean}`a.quadraticEnergy ℓ` has bounded sublevels on {lean}`C`. Neither symmetry of {lean}`a` nor
+nonemptiness of {lean}`C` is required. -/
 theorem hasBoundedSublevelsOn_quadraticEnergy_of_sub_coercive (a : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (ℓ : StrongDual 𝕜 V) {C : Set V} {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ x ∈ C, ∀ y ∈ C, c * ‖y - x‖ ^ 2 ≤ re (a (y - x) (y - x))) :
@@ -753,9 +790,9 @@ theorem hasBoundedSublevelsOn_quadraticEnergy_of_sub_coercive (a : V →L⋆[�
     have hb1 : b - a.quadraticEnergy ℓ u₀ ≤ max (b - a.quadraticEnergy ℓ u₀) 0 := le_max_left _ _
     nlinarith
 
-/-- **Bounded sublevels on an inhomogeneous affine coset** `g +ᵥ W`: it suffices that `a` be
-`c`-coercive (`c > 0`) on the direction submodule `W` alone; `a` need not be symmetric and may
-vanish or be indefinite on the datum `g`. -/
+/-- *Bounded sublevels on an inhomogeneous affine coset* $`g +_{v} W`: it suffices that {lean}`a` be
+{lean}`c`-coercive ($`c > 0`) on the direction submodule {lean}`W` alone; {lean}`a` need not be
+symmetric and may vanish or be indefinite on the datum {lean}`g`. -/
 theorem hasBoundedSublevelsOn_quadraticEnergy_vadd (a : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (ℓ : StrongDual 𝕜 V) {W : Submodule 𝕜 V} (g : V)
     {c : ℝ} (hc : 0 < c) (hcoer : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) :
@@ -763,9 +800,10 @@ theorem hasBoundedSublevelsOn_quadraticEnergy_vadd (a : V →L⋆[𝕜] V →L[�
   a.hasBoundedSublevelsOn_quadraticEnergy_of_sub_coercive ℓ hc fun _ hx _ hy ↦
     hcoer _ (TauCeti.sub_mem_of_mem_vadd_set hy hx)
 
-/-- **The Dirichlet principle on a complete space.** In a complete seminormed space over `𝕜`,
-if `∀ w, c * ‖w‖² ≤ re (a w w)` (`c > 0`), then `a.quadraticEnergy ℓ` attains its global minimum
-on `V`. Neither reflexivity of `V` nor symmetry of `a` is required. -/
+/-- *The Dirichlet principle on a complete space.* In a complete seminormed space over {lean}`𝕜`, if
+$`\forall w, c \|w\|^2 \le \operatorname{re}(a(w, w))` ($`c > 0`), then {lean}`a.quadraticEnergy ℓ`
+attains its global minimum on {lean}`V`. Neither reflexivity of {lean}`V` nor symmetry of {lean}`a`
+is required. -/
 theorem exists_isMinOn_quadraticEnergy_univ_of_coercive [CompleteSpace V]
     (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ w, c * ‖w‖ ^ 2 ≤ re (a w w)) (ℓ : StrongDual 𝕜 V) :
@@ -813,10 +851,11 @@ section Lifting
 variable {H V : Type*} [SeminormedAddCommGroup H] [NormedSpace ℝ H]
   [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Dirichlet's principle with a lifting.** Let `B` be a symmetric bounded bilinear form on `H`,
-nonnegative on the image of `S : V →L[ℝ] H`. For a lifting `g : H` and a forcing `ℓ`, the energy
-`J(w) = B(g + S w, g + S w) / 2 - ℓ w` has a minimum on `V` at `w₀` exactly when `u = g + S w₀`
-solves the variational equation `B(u, S v) = ℓ v` for every `v : V`. -/
+/-- *Dirichlet's principle with a lifting.* Let {lean}`B` be a symmetric bounded bilinear form on
+{lean}`H`, nonnegative on the image of {lean}`S : V →L[ℝ] H`. For a lifting $`g : H` and a forcing
+{lean}`ℓ`, the energy $`J(w) = B(g + S w, g + S w) / 2 - \mathcal{l} w` has a minimum on {lean}`V`
+at {lean}`w₀` exactly when $`u = g + S w_0` solves the variational equation
+$`B(u, S v) = \mathcal{l} v` for every $`v : V`. -/
 theorem isMinOn_iff_forall_apply_eq (B : H →L[ℝ] H →L[ℝ] ℝ) (S : V →L[ℝ] H)
     (hsymm : ∀ x y, B x y = B y x) (hnonneg : ∀ w, 0 ≤ B (S w) (S w)) (g : H)
     (ℓ : StrongDual ℝ V) (w₀ : V) :
@@ -847,8 +886,9 @@ section Normed
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   {a : V →L⋆[𝕜] V →L[𝕜] 𝕜} {ℓ : StrongDual 𝕜 V}
 
-/-- **Uniqueness of weak solutions.** If the energy of `a` dominates `c ‖w‖²` on `W` with
-`0 < c`, two solutions of the weak equation on `W` that differ by an element of `W` agree. -/
+/-- *Uniqueness of weak solutions.* If the energy of {lean}`a` dominates $`c \|w\|^2` on {lean}`W`
+with $`0 < c`, two solutions of the weak equation on {lean}`W` that differ by an element of
+{lean}`W` agree. -/
 theorem eq_of_forall_apply_eq_of_coercive {W : Submodule 𝕜 V} {c : ℝ} (hc0 : 0 < c)
     (hc : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {u u' : V} (hu : ∀ v ∈ W, a u v = ℓ v)
     (hu' : ∀ v ∈ W, a u' v = ℓ v) (h : u' - u ∈ W) : u' = u := by
@@ -860,21 +900,23 @@ section Calculus
 
 variable [NormedSpace ℝ V] [IsScalarTower ℝ 𝕜 V] {n : WithTop ℕ∞}
 
-/-- `a.quadraticEnergy ℓ` is `C^n` over `ℝ` for every `n`, without assuming symmetry of `a`. -/
+/-- {lean}`a.quadraticEnergy ℓ` is $`C^n` over $`\mathbb{R}` for every {lean}`n`, without assuming
+symmetry of {lean}`a`. -/
 @[fun_prop]
 theorem contDiff_quadraticEnergy (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ : StrongDual 𝕜 V) :
     ContDiff ℝ n (a.quadraticEnergy ℓ) :=
   a.contDiff_re_apply_self.sub
     (contDiff_const.mul (reCLM.contDiff.comp (ℓ.restrictScalars ℝ).contDiff))
 
-/-- `a.quadraticEnergy ℓ` is Fréchet differentiable over `ℝ`, without assuming symmetry of `a`. -/
+/-- {lean}`a.quadraticEnergy ℓ` is Fréchet differentiable over $`\mathbb{R}`, without assuming
+symmetry of {lean}`a`. -/
 @[fun_prop]
 theorem differentiable_quadraticEnergy (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) (ℓ : StrongDual 𝕜 V) :
     Differentiable ℝ (a.quadraticEnergy ℓ) :=
   (a.contDiff_quadraticEnergy (n := 1) ℓ).differentiable one_ne_zero
 
-/-- **Strict real Fréchet derivative** of `a.quadraticEnergy ℓ` for a Hermitian form `a`: at `u`,
-the derivative is `v ↦ 2 * re (a u v - ℓ v)`. -/
+/-- *Strict real Fréchet derivative* of {lean}`a.quadraticEnergy ℓ` for a Hermitian form {lean}`a`:
+at {lean}`u`, the derivative is {lean}`fun v => 2 * re (a u v - ℓ v)`. -/
 theorem hasStrictFDerivAt_quadraticEnergy (ℓ : StrongDual 𝕜 V)
     (ha : ∀ u v, a u v = star (a v u)) (u : V) :
     HasStrictFDerivAt (a.quadraticEnergy ℓ)
@@ -892,20 +934,22 @@ theorem hasStrictFDerivAt_quadraticEnergy (ℓ : StrongDual 𝕜 V)
     ring
   exact hderiv ▸ hq.sub hℓ
 
-/-- **The first variation of a quadratic energy.** On the real restriction of scalars, the
-quadratic energy of a Hermitian form has Fréchet derivative `v ↦ 2 re (a u v - ℓ v)` at `u`. -/
+/-- *The first variation of a quadratic energy.* On the real restriction of scalars, the quadratic
+energy of a Hermitian form has Fréchet derivative
+$`v \mapsto 2 \operatorname{re}(a(u, v) - \ell(v))` at {lean}`u`. -/
 theorem hasFDerivAt_quadraticEnergy (ℓ : StrongDual 𝕜 V)
     (ha : ∀ u v, a u v = star (a v u)) (u : V) :
     HasFDerivAt (a.quadraticEnergy ℓ) ((2 : ℝ) • reCLM.comp ((a u - ℓ).restrictScalars ℝ)) u :=
   (a.hasStrictFDerivAt_quadraticEnergy ℓ ha u).hasFDerivAt
 
-/-- Differential `fderiv ℝ (a.quadraticEnergy ℓ) u` for a Hermitian form `a`. -/
+/-- Differential {lean}`fderiv ℝ (a.quadraticEnergy ℓ) u` for a Hermitian form {lean}`a`. -/
 theorem fderiv_quadraticEnergy (ℓ : StrongDual 𝕜 V)
     (ha : ∀ u v, a u v = star (a v u)) (u : V) :
     fderiv ℝ (a.quadraticEnergy ℓ) u = (2 : ℝ) • reCLM.comp ((a u - ℓ).restrictScalars ℝ) :=
   (a.hasFDerivAt_quadraticEnergy ℓ ha u).fderiv
 
-/-- Directional formula for `fderiv ℝ (a.quadraticEnergy ℓ) u v` for a Hermitian form `a`. -/
+/-- Directional formula for {lean}`fderiv ℝ (a.quadraticEnergy ℓ) u v` for a Hermitian form
+{lean}`a`. -/
 theorem fderiv_quadraticEnergy_apply (ℓ : StrongDual 𝕜 V)
     (ha : ∀ u v, a u v = star (a v u)) (u v : V) :
     fderiv ℝ (a.quadraticEnergy ℓ) u v = 2 * re (a u v - ℓ v) := by
@@ -914,8 +958,8 @@ theorem fderiv_quadraticEnergy_apply (ℓ : StrongDual 𝕜 V)
 
 end Calculus
 
-/-- **Uniqueness of local minimizers on a convex set** `C` when `a` is `c`-coercive on differences
-in `C` (`c > 0`). No symmetry of `a` is required. -/
+/-- *Uniqueness of local minimizers on a convex set* {lean}`C` when {lean}`a` is {lean}`c`-coercive
+on differences in {lean}`C` ($`c > 0`). No symmetry of {lean}`a` is required. -/
 theorem eq_of_isLocalMinOn_quadraticEnergy_convex [Module ℝ V] [IsScalarTower ℝ 𝕜 V]
     {C : Set V} (hC : Convex ℝ C) {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ x ∈ C, ∀ y ∈ C, c * ‖y - x‖ ^ 2 ≤ re (a (y - x) (y - x)))
@@ -928,8 +972,8 @@ theorem eq_of_isLocalMinOn_quadraticEnergy_convex [Module ℝ V] [IsScalarTower 
   have hsq : ‖u₁ - u₂‖ ^ 2 ≤ 0 := by nlinarith
   exact sub_eq_zero.mp (norm_le_zero_iff.mp (sq_eq_zero_iff.mp (le_antisymm hsq (sq_nonneg _))).le)
 
-/-- **Uniqueness of local minimizers on an affine coset** `g +ᵥ W` when `a` is `c`-coercive on `W`
-(`c > 0`). No symmetry of `a` is required. -/
+/-- *Uniqueness of local minimizers on an affine coset* $`g +_{v} W` when {lean}`a` is
+{lean}`c`-coercive on {lean}`W` ($`c > 0`). No symmetry of {lean}`a` is required. -/
 theorem eq_of_isLocalMinOn_quadraticEnergy_vadd
     {W : Submodule 𝕜 V} {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ w ∈ W, c * ‖w‖ ^ 2 ≤ re (a w w)) {g u₁ u₂ : V}
@@ -941,10 +985,10 @@ theorem eq_of_isLocalMinOn_quadraticEnergy_vadd
   exact a.eq_of_isLocalMinOn_quadraticEnergy_convex ((W.restrictScalars ℝ).convex.vadd g) hc
     (fun _ hx _ hy ↦ hcoer _ (TauCeti.sub_mem_of_mem_vadd_set hy hx)) hu₁ hu₂ hmin₁ hmin₂
 
-/-- **Direct-method existence and uniqueness on a closed convex set.** In a reflexive normed space
-over `𝕜`, if `a` is `c`-coercive on differences of points in a nonempty closed convex set `C`
-(`c > 0`), then `a.quadraticEnergy ℓ` attains a unique global minimum on `C`. No symmetry of `a` is
-required. -/
+/-- *Direct-method existence and uniqueness on a closed convex set.* In a reflexive normed space
+over {lean}`𝕜`, if {lean}`a` is {lean}`c`-coercive on differences of points in a nonempty closed
+convex set {lean}`C` ($`c > 0`), then {lean}`a.quadraticEnergy ℓ` attains a unique global minimum on
+{lean}`C`. No symmetry of {lean}`a` is required. -/
 theorem existsUnique_isMinOn_quadraticEnergy_of_isClosed_convex
     [Module ℝ V] [IsScalarTower ℝ 𝕜 V]
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
@@ -963,9 +1007,10 @@ theorem existsUnique_isMinOn_quadraticEnergy_of_isClosed_convex
     a.eq_of_isLocalMinOn_quadraticEnergy_convex hC hc hcoer hy hu
       hminy.isLocalMinOn hmin.isLocalMinOn⟩
 
-/-- **The Dirichlet principle on a Banach space.** In a complete normed space over `𝕜`,
-if `∀ w, c * ‖w‖² ≤ re (a w w)` (`c > 0`), then `a.quadraticEnergy ℓ` attains a unique global
-minimum on `V`. Neither reflexivity of `V` nor symmetry of `a` is required. -/
+/-- *The Dirichlet principle on a Banach space.* In a complete normed space over {lean}`𝕜`, if
+$`\forall w, c \|w\|^2 \le \operatorname{re}(a(w, w))` ($`c > 0`), then {lean}`a.quadraticEnergy ℓ`
+attains a unique global minimum on {lean}`V`. Neither reflexivity of {lean}`V` nor symmetry of
+{lean}`a` is required. -/
 theorem existsUnique_isMinOn_quadraticEnergy_univ_of_coercive [CompleteSpace V]
     (a : V →L⋆[𝕜] V →L[𝕜] 𝕜) {c : ℝ} (hc : 0 < c)
     (hcoer : ∀ w, c * ‖w‖ ^ 2 ≤ re (a w w)) (ℓ : StrongDual 𝕜 V) :
@@ -977,9 +1022,10 @@ theorem existsUnique_isMinOn_quadraticEnergy_univ_of_coercive [CompleteSpace V]
     (fun x _ y _ ↦ hcoer (y - x)) (mem_univ y) (mem_univ u)
     hy.isLocalMinOn hu.isLocalMinOn⟩
 
-/-- **Direct-method existence and uniqueness of constrained weak solutions** on an affine coset
-`g +ᵥ W` of a closed `𝕜`-submodule `W` in a reflexive normed space over `𝕜`, when `a` is Hermitian
-and `c`-coercive on `W` (`c > 0`); `a` need not be nonnegative outside `W`. -/
+/-- *Direct-method existence and uniqueness of constrained weak solutions* on an affine coset
+$`g +_{v} W` of a closed {lean}`𝕜`-submodule {lean}`W` in a reflexive normed space over {lean}`𝕜`,
+when {lean}`a` is Hermitian and {lean}`c`-coercive on {lean}`W` ($`c > 0`); {lean}`a` need not be
+nonnegative outside {lean}`W`. -/
 theorem existsUnique_vadd_forall_apply_eq_of_isClosed_of_coercive
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
     (ha : ∀ x y, a x y = star (a y x))
@@ -997,8 +1043,9 @@ theorem existsUnique_vadd_forall_apply_eq_of_isClosed_of_coercive
     ⟨g + 0, vadd_mem_vadd_set W.zero_mem⟩ ((W.restrictScalars ℝ).convex.vadd g) (hW.vadd g) hc
     (fun _ hx _ hy ↦ hcoer _ (TauCeti.sub_mem_of_mem_vadd_set hy hx)) ℓ
 
-/-- **Global direct-method existence and uniqueness of weak solutions** in a reflexive normed space
-over `𝕜` for a Hermitian form satisfying `∀ w, c * ‖w‖² ≤ re (a w w)` (`c > 0`). -/
+/-- *Global direct-method existence and uniqueness of weak solutions* in a reflexive normed space
+over {lean}`𝕜` for a Hermitian form satisfying
+$`\forall w, c \|w\|^2 \le \operatorname{re}(a(w, w))` ($`c > 0`). -/
 theorem existsUnique_forall_apply_eq_of_coercive
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
     (ha : ∀ x y, a x y = star (a y x))
@@ -1019,8 +1066,9 @@ variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpac
 
 open InnerProductSpace
 
-/-- On a Hilbert space, the global minimizer of the quadratic energy of a nonnegative Hermitian
-form with invertible Fréchet--Riesz operator is the Lax--Milgram solution `solutionOfFunctional`. -/
+/-- On a Hilbert space, the global minimizer of the quadratic energy of a nonnegative Hermitian form
+with invertible Fréchet--Riesz operator is the Lax--Milgram solution {name}`solutionOfFunctional`.
+-/
 theorem isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional (ha : ∀ u v, a u v = star (a v u))
     (hq : ∀ w, 0 ≤ re (a w w)) (hB : IsUnit (continuousLinearMapOfBilin a))
     (ℓ : StrongDual 𝕜 V) {u : V} :
@@ -1029,8 +1077,8 @@ theorem isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional (ha : ∀ u v, a u v
   exact ⟨fun hu => eq_solutionOfFunctional a hB fun v => by rw [hu], fun hu => by
     rw [hu, apply_solutionOfFunctional]⟩
 
-/-- For the forcing `v ↦ ⟪h, j v⟫`, the global minimizer of the quadratic energy of a nonnegative
-Hermitian form is the `H`-forcing solution `formSolutionMap a hB j h`. -/
+/-- For the forcing {lean}`fun v => ⟪h, j v⟫_𝕜`, the global minimizer of the quadratic energy of a
+nonnegative Hermitian form is the {lean}`H`-forcing solution {lean}`formSolutionMap a hB j h`. -/
 theorem isMinOn_quadraticEnergy_iff_eq_formSolutionMap (ha : ∀ u v, a u v = star (a v u))
     (hq : ∀ w, 0 ≤ re (a w w)) (hB : IsUnit (continuousLinearMapOfBilin a))
     {H : Type*} [SeminormedAddCommGroup H] [InnerProductSpace 𝕜 H] (j : V →L[𝕜] H) (h : H)
@@ -1039,8 +1087,9 @@ theorem isMinOn_quadraticEnergy_iff_eq_formSolutionMap (ha : ∀ u v, a u v = st
   rw [formSolutionMap_apply]
   exact isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional ha hq hB _
 
-/-- Value of `a.quadraticEnergy ℓ` at the Lax--Milgram solution `solutionOfFunctional a hB ℓ`
-(its global minimum value when `a` is Hermitian and nonnegative). -/
+/-- Value of {lean}`a.quadraticEnergy ℓ` at the Lax--Milgram solution
+{lean}`solutionOfFunctional a hB ℓ` (its global minimum value when {lean}`a` is Hermitian and
+nonnegative). -/
 @[simp]
 theorem quadraticEnergy_solutionOfFunctional (a : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (hB : IsUnit (continuousLinearMapOfBilin a)) (ℓ : StrongDual 𝕜 V) :
@@ -1048,8 +1097,8 @@ theorem quadraticEnergy_solutionOfFunctional (a : V →L⋆[𝕜] V →L[𝕜] �
   rw [quadraticEnergy_apply, apply_solutionOfFunctional]
   ring
 
-/-- Value of `a.quadraticEnergy ((innerSL 𝕜 h).comp j)` at `formSolutionMap a hB j h`, stated in
-`simp`-normal form for `toSesqForm j h` (`toSesqForm_apply_coe`). -/
+/-- Value of {lean}`a.quadraticEnergy ((innerSL 𝕜 h).comp j)` at {lean}`formSolutionMap a hB j h`,
+stated in {tactic}`simp`-normal form for {lean}`toSesqForm j h` ({name}`toSesqForm_apply_coe`). -/
 @[simp]
 theorem quadraticEnergy_innerSL_comp_formSolutionMap (a : V →L⋆[𝕜] V →L[𝕜] 𝕜)
     (hB : IsUnit (continuousLinearMapOfBilin a))
@@ -1069,8 +1118,9 @@ namespace IsCoercive
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   {B : V →L[ℝ] V →L[ℝ] ℝ}
 
-/-- Over `ℝ`, the global minimizer of the quadratic energy `B u u - 2 ℓ u` of a symmetric
-coercive bilinear form is the Lax--Milgram solution `IsCoercive.solutionOfFunctional`. -/
+/-- Over $`\mathbb{R}`, the global minimizer of the quadratic energy $`B u u - 2 \mathcal{l} u` of a
+symmetric coercive bilinear form is the Lax--Milgram solution
+{name}`IsCoercive.solutionOfFunctional`. -/
 theorem isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional (hB : IsCoercive B)
     (hsymm : ∀ u v, B u v = B v u) (ℓ : StrongDual ℝ V) {u : V} :
     IsMinOn (B.quadraticEnergy ℓ) univ u ↔ u = hB.solutionOfFunctional ℓ := by
@@ -1079,9 +1129,10 @@ theorem isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional (hB : IsCoercive B)
     (fun u v => by rw [hsymm, star_trivial])
     (fun w => by rw [re_to_real]; exact hB.apply_self_nonneg w) _ ℓ
 
-/-- Over `ℝ`, `u` minimizes `B.quadraticEnergy ℓ` on `univ` for symmetric coercive `B` if and only
-if `u` equals the inverse Lax--Milgram operator `hB.continuousLinearEquivOfBilin.symm` applied to
-the Fréchet--Riesz representative of `ℓ`. -/
+/-- Over $`\mathbb{R}`, {lean}`u` minimizes {lean}`B.quadraticEnergy ℓ` on {name}`univ` for
+symmetric coercive {lean}`B` if and only if {lean}`u` equals the inverse Lax--Milgram operator
+{lean}`hB.continuousLinearEquivOfBilin.symm` applied to the Fréchet--Riesz representative of
+{lean}`ℓ`. -/
 theorem isMinOn_quadraticEnergy_iff_eq_continuousLinearEquivOfBilin_symm (hB : IsCoercive B)
     (hsymm : ∀ u v, B u v = B v u) (ℓ : StrongDual ℝ V) {u : V} :
     IsMinOn (B.quadraticEnergy ℓ) univ u ↔
@@ -1089,25 +1140,25 @@ theorem isMinOn_quadraticEnergy_iff_eq_continuousLinearEquivOfBilin_symm (hB : I
   rw [hB.isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional hsymm ℓ,
     solutionOfFunctional_apply, solutionOfInner_def]
 
-/-- Over `ℝ`, for represented forcing `InnerProductSpace.toDual ℝ V F`, `u` minimizes
-`B.quadraticEnergy (InnerProductSpace.toDual ℝ V F)` on `univ` for symmetric coercive `B` if and
-only if `u = hB.solutionOfInner F`. -/
+/-- Over $`\mathbb{R}`, for represented forcing {lean}`InnerProductSpace.toDual ℝ V F`, {lean}`u`
+minimizes {lean}`B.quadraticEnergy (InnerProductSpace.toDual ℝ V F)` on {name}`univ` for symmetric
+coercive {lean}`B` if and only if {lean}`u = hB.solutionOfInner F`. -/
 theorem isMinOn_quadraticEnergy_toDual_iff_eq_solutionOfInner (hB : IsCoercive B)
     (hsymm : ∀ u v, B u v = B v u) (F : V) {u : V} :
     IsMinOn (B.quadraticEnergy (InnerProductSpace.toDual ℝ V F)) univ u ↔
       u = hB.solutionOfInner F := by
   rw [hB.isMinOn_quadraticEnergy_iff_eq_solutionOfFunctional hsymm, solutionOfFunctional_toDual]
 
-/-- Value of `B.quadraticEnergy ℓ` at `hB.solutionOfFunctional ℓ` (its global minimum value when
-`B` is symmetric). -/
+/-- Value of {lean}`B.quadraticEnergy ℓ` at {lean}`hB.solutionOfFunctional ℓ` (its global minimum
+value when {lean}`B` is symmetric). -/
 @[simp]
 theorem quadraticEnergy_solutionOfFunctional (hB : IsCoercive B) (ℓ : StrongDual ℝ V) :
     B.quadraticEnergy ℓ (hB.solutionOfFunctional ℓ) = -ℓ (hB.solutionOfFunctional ℓ) := by
   rw [ContinuousLinearMap.quadraticEnergy_real_apply, hB.apply_solutionOfFunctional_eq]
   ring
 
-/-- Value of `B.quadraticEnergy (InnerProductSpace.toDual ℝ V F)` at `hB.solutionOfInner F` (its
-global minimum value when `B` is symmetric). -/
+/-- Value of {lean}`B.quadraticEnergy (InnerProductSpace.toDual ℝ V F)` at
+{lean}`hB.solutionOfInner F` (its global minimum value when {lean}`B` is symmetric). -/
 @[simp]
 theorem quadraticEnergy_toDual_solutionOfInner (hB : IsCoercive B) (F : V) :
     B.quadraticEnergy (InnerProductSpace.toDual ℝ V F) (hB.solutionOfInner F) =

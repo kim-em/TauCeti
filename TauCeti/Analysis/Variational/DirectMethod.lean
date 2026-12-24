@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Variational.BoundedSublevels
 public import TauCeti.Analysis.Normed.Module.DoubleDual
 public import TauCeti.Analysis.LocallyConvex.WeakSpace.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct method in the weak topology
@@ -21,19 +24,19 @@ sublevel provides it. Every sublevel and the entire set of minimizers are weakly
 
 For an energy that is quasiconvex and lower semicontinuous in the norm topology on a closed convex
 set, both weak hypotheses hold automatically, which gives the direct method for convex energies
-(`QuasiconvexOn.exists_isMinOn_of_isClosed`).
+({forward}`QuasiconvexOn.exists_isMinOn_of_isClosed`).
 
-The reflexivity hypothesis is surjectivity of the continuous bidual inclusion, not
-algebraic reflexivity. Completeness is not needed as a separate hypothesis. The weak-topology
-results work over any proper nontrivially normed field, and in seminormed spaces; the quasiconvex
-corollary works in seminormed spaces over an `RCLike` field `𝕜` with a compatible real structure
-(`[Module ℝ V] [IsScalarTower ℝ 𝕜 V]`).
+The reflexivity hypothesis is surjectivity of the continuous bidual inclusion, not algebraic
+reflexivity. Completeness is not needed as a separate hypothesis. The weak-topology results work
+over any proper nontrivially normed field, and in seminormed spaces; the quasiconvex corollary works
+in seminormed spaces over an {name}`RCLike` field $`\mathbb{k}` with a compatible real structure
+(instances {name}`Module` ℝ V and {name}`IsScalarTower` ℝ 𝕜 V).
 
 ## References
 
-* J. K. Hunter, *Notes on Partial Differential Equations*, §4.2 (the direct method).
-* V. Ivrii, *Partial Differential Equations*, §13.1, proof of Theorem 4.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
+* J. K. Hunter, _Notes on Partial Differential Equations_, §4.2 (the direct method).
+* V. Ivrii, _Partial Differential Equations_, §13.1, proof of Theorem 4.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
   2011, Corollary 3.23 (the convex case).
 -/
 
@@ -87,7 +90,7 @@ theorem exists_isMinOn_of_weak_closed_of_isBounded_sublevel
   simpa only [mem_ofPred_eq, LinearEquiv.symm_apply_apply] using
     hmin (mem_image_of_mem (toWeakSpace 𝕜 V) hx)
 
-/-- **The direct method.** A weakly lower semicontinuous energy with bounded sublevels on
+/-- *The direct method.* A weakly lower semicontinuous energy with bounded sublevels on
 a nonempty weakly closed set in a reflexive space attains its minimum. -/
 theorem exists_isMinOn_of_weak_closed
     (hV : Function.Surjective (inclusionInDoubleDual 𝕜 V))
@@ -132,7 +135,7 @@ section Quasiconvex
 variable {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [Module ℝ V]
   [IsScalarTower ℝ 𝕜 V] {β : Type*} [LinearOrder β] {E : V → β} {S : Set V}
 
-/-- **The direct method for quasiconvex energies.** In a reflexive normed space, an energy that is
+/-- *The direct method for quasiconvex energies.* In a reflexive normed space, an energy that is
 quasiconvex and lower semicontinuous on a nonempty closed convex set, and has bounded sublevels
 there, attains its minimum on that set. -/
 theorem QuasiconvexOn.exists_isMinOn_of_isClosed (hE : QuasiconvexOn ℝ S E)

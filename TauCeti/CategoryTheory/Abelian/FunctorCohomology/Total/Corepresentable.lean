@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Comparison
 
+set_option doc.verso true
+
 /-!
 # Total Ext groups of corepresentable functors
 
@@ -33,7 +35,7 @@ concentrated in degree zero. Composing with the additive Yoneda isomorphism
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
   `cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
   `src/Lib/Cohomology/Hodge/CupProduct.lean` (`New.Variety.TotalH.sectionEquiv`,
   `New.Variety.TotalH.bijective_directSum_of_zero_reprBy`) and
@@ -55,36 +57,36 @@ section Basic
 variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {Y : C ⥤ Type w} {A : C} (e : Y.CorepresentableBy A) (G : C ⥤ AddCommGrpCat.{w})
 
-/-- **Total-Ext Yoneda isomorphism.** If `Y : C ⥤ Type w` is corepresented by `A`, then
-`TotalExt (Y ⋙ AddCommGrpCat.free) G` is concentrated in degree zero and is canonically isomorphic
-to `G.obj A`. -/
+/-- *Total-Ext Yoneda isomorphism.* If {lean}`Y : C ⥤ Type w` is corepresented by {lean}`A`, then
+{lean}`TotalExt (Y ⋙ AddCommGrpCat.free) G` is concentrated in degree zero and is canonically
+isomorphic to {lean}`G.obj A`. -/
 noncomputable def totalExtAddEquiv : G.obj A ≃+ TotalExt.{t} (Y ⋙ AddCommGrpCat.free) G :=
   have : Y.IsCorepresentable := e.isCorepresentable
   (e.freeHomAddEquiv G).symm.trans TotalExt.addEquivOfProjective
 
-/-- `totalExtAddEquiv` sends `g ∈ G(A)` to the degree-zero class of its Yoneda morphism. -/
+/-- {name}`totalExtAddEquiv` sends $`g \in G(A)` to the degree-zero class of its Yoneda morphism. -/
 @[simp]
 lemma totalExtAddEquiv_apply (g : G.obj A) :
     e.totalExtAddEquiv G g = TotalExt.mk₀ ((e.freeHomAddEquiv G).symm g) := by
   have : Y.IsCorepresentable := e.isCorepresentable
   simp [totalExtAddEquiv]
 
-/-- The inverse of `totalExtAddEquiv` evaluates the degree-zero component at the universal
+/-- The inverse of {name}`totalExtAddEquiv` evaluates the degree-zero component at the universal
 element. -/
 lemma totalExtAddEquiv_symm_apply (x : TotalExt.{t} (Y ⋙ AddCommGrpCat.free) G) :
     (e.totalExtAddEquiv G).symm x = e.freeHomAddEquiv G (Ext.addEquiv₀ (x 0)) := by
   have : Y.IsCorepresentable := e.isCorepresentable
   simp [totalExtAddEquiv, TotalExt.addEquivOfProjective_symm_apply]
 
-/-- On the degree-zero class of `f : Y ⋙ AddCommGrpCat.free ⟶ G`, `(totalExtAddEquiv).symm`
-recovers `e.freeHomAddEquiv G f`. -/
+/-- On the degree-zero class of {lean}`f : Y ⋙ AddCommGrpCat.free ⟶ G`,
+{lean}`(e.totalExtAddEquiv G).symm` recovers {lean}`e.freeHomAddEquiv G f`. -/
 @[simp]
 lemma totalExtAddEquiv_symm_mk₀ (f : Y ⋙ AddCommGrpCat.free ⟶ G) :
     (e.totalExtAddEquiv G).symm (TotalExt.mk₀ f) = e.freeHomAddEquiv G f := by
   have : Y.IsCorepresentable := e.isCorepresentable
   simp [totalExtAddEquiv]
 
-/-- Naturality of `totalExtAddEquiv` in the coefficient functor `G`. -/
+/-- Naturality of {name}`totalExtAddEquiv` in the coefficient functor {lean}`G`. -/
 lemma totalExtAddEquiv_comp_mk₀ {G' : C ⥤ AddCommGrpCat.{w}} (α : G ⟶ G') (g : G.obj A) :
     TotalExt.comp (e.totalExtAddEquiv G g) (TotalExt.mk₀ α) =
       e.totalExtAddEquiv G' (α.app A g) := by
@@ -93,7 +95,7 @@ lemma totalExtAddEquiv_comp_mk₀ {G' : C ⥤ AddCommGrpCat.{w}} (α : G ⟶ G')
   apply (e.freeHomAddEquiv G').injective
   rw [e.freeHomAddEquiv_comp, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply]
 
-/-- Naturality of `(totalExtAddEquiv).symm` in the coefficient functor `G`. -/
+/-- Naturality of {lean}`(e.totalExtAddEquiv G).symm` in the coefficient functor {lean}`G`. -/
 @[simp]
 lemma totalExtAddEquiv_symm_comp_mk₀ {G' : C ⥤ AddCommGrpCat.{w}} (α : G ⟶ G')
     (x : TotalExt.{t} (Y ⋙ AddCommGrpCat.free) G) :
@@ -102,8 +104,9 @@ lemma totalExtAddEquiv_symm_comp_mk₀ {G' : C ⥤ AddCommGrpCat.{w}} (α : G �
   obtain ⟨g, rfl⟩ := (e.totalExtAddEquiv G).surjective x
   rw [e.totalExtAddEquiv_comp_mk₀ G α g, AddEquiv.symm_apply_apply, AddEquiv.symm_apply_apply]
 
-/-- Naturality of `totalExtAddEquiv` along `ψ : Y' ⟶ Y`: precomposition with `ℤ[ψ]` corresponds
-to applying `G.map` to the induced morphism `A ⟶ A'`. -/
+/-- Naturality of {name}`totalExtAddEquiv` along $`\psi : Y' \longrightarrow Y`: precomposition with
+$`\mathbb{Z}[\psi]` corresponds to applying {lean}`G.map` to the induced morphism
+$`A \longrightarrow A'`. -/
 lemma mk₀_comp_totalExtAddEquiv {Y' : C ⥤ Type w} {A' : C} (e' : Y'.CorepresentableBy A')
     (ψ : Y' ⟶ Y) (g : G.obj A) :
     TotalExt.comp (TotalExt.mk₀ (Functor.whiskerRight ψ AddCommGrpCat.free))
@@ -114,7 +117,7 @@ lemma mk₀_comp_totalExtAddEquiv {Y' : C ⥤ Type w} {A' : C} (e' : Y'.Corepres
   apply (e'.freeHomAddEquiv G).injective
   rw [AddEquiv.apply_symm_apply, e.freeHomAddEquiv_whiskerRight_comp e', AddEquiv.apply_symm_apply]
 
-/-- Naturality of `(totalExtAddEquiv).symm` along `ψ : Y' ⟶ Y`. -/
+/-- Naturality of {lean}`(e.totalExtAddEquiv G).symm` along $`\psi : Y' \longrightarrow Y`. -/
 lemma totalExtAddEquiv_symm_mk₀_comp {Y' : C ⥤ Type w} {A' : C} (e' : Y'.CorepresentableBy A')
     (ψ : Y' ⟶ Y) (x : TotalExt.{t} (Y ⋙ AddCommGrpCat.free) G) :
     (e'.totalExtAddEquiv G).symm
@@ -132,7 +135,7 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {Y : C ⥤ Type w} {A : C} (e : Y.CorepresentableBy A)
   {Y' : C' ⥤ Type w} {A' : C'} (e' : Y'.CorepresentableBy A')
 
-/-- Compatibility of `totalExtAddEquiv` with `Functor.totalExtComparison`. -/
+/-- Compatibility of {name}`totalExtAddEquiv` with {name}`Functor.totalExtComparison`. -/
 lemma totalExtComparison_totalExtAddEquiv (φ : C' ⥤ C) {G : C ⥤ AddCommGrpCat.{w}}
     {G' : C' ⥤ AddCommGrpCat.{w}} (β : φ ⋙ G ⟶ G') (α : Y' ⟶ φ ⋙ Y) (g : G.obj A) :
     Functor.totalExtComparison φ β (Functor.whiskerRight α AddCommGrpCat.free)
@@ -148,7 +151,7 @@ lemma totalExtComparison_totalExtAddEquiv (φ : C' ⥤ C) {G : C ⥤ AddCommGrpC
   exact congrArg (β.app A')
     (e.freeHomAddEquiv_symm_apply_app_of G g (α.app A' (e'.homEquiv (𝟙 A'))))
 
-/-- Compatibility of `(totalExtAddEquiv).symm` with `Functor.totalExtComparison`. -/
+/-- Compatibility of {lean}`(e.totalExtAddEquiv G).symm` with {name}`Functor.totalExtComparison`. -/
 lemma totalExtAddEquiv_symm_totalExtComparison (φ : C' ⥤ C) {G : C ⥤ AddCommGrpCat.{w}}
     {G' : C' ⥤ AddCommGrpCat.{w}} (β : φ ⋙ G ⟶ G') (α : Y' ⟶ φ ⋙ Y)
     (x : TotalExt.{t} (Y ⋙ AddCommGrpCat.free) G) :

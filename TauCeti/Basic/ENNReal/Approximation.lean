@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Basic.ENNReal.Inv
 
+set_option doc.verso true
+
 /-!
 # Upper bounds with arbitrarily small errors
 
-An extended nonnegative real bound holding up to `K * δ` for every positive `δ` holds
-without error when `K` is finite. This transfers estimates on approximating functions to
+An extended nonnegative real bound holding up to $`K \cdot \delta` for every positive $`\delta`
+holds without error when $`K` is finite. This transfers estimates on approximating functions to
 limits without changing their constants.
 -/
 
@@ -21,8 +23,8 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- An upper bound holding up to `K * δ` for every nonzero `δ` holds without error,
-provided `K` is finite. Neither side of the estimate needs to be finite. -/
+/-- An upper bound holding up to $`K \cdot \delta` for every nonzero $`\delta` holds without error,
+provided {lean}`K` is finite. Neither side of the estimate needs to be finite. -/
 theorem le_of_forall_ne_zero_le_add_mul {a b K : ℝ≥0∞} (hK : K ≠ ∞)
     (h : ∀ δ : ℝ≥0∞, δ ≠ 0 → a ≤ b + K * δ) : a ≤ b := by
   refine ENNReal.le_of_forall_pos_le_add fun ε hε _ ↦ ?_

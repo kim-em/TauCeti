@@ -9,51 +9,66 @@ public import TauCeti.Analysis.VonNeumannAlgebra.Lattice
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import TauCeti.MeasureTheory.Measure.Atom
 import TauCeti.MeasureTheory.Function.Lp.Multiplication.Commutant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplication von Neumann algebra `L∞(X, μ)` on `L²(X, μ)`
+# The multiplication von Neumann algebra $`L^\infty(X, \mu)` on $`L^2(X, \mu)`
 
-For any measure `μ` on a measurable space `α`, `VonNeumannAlgebra.multiplicationAlgebra μ` is the
-concrete von Neumann algebra on `Lp ℂ 2 μ` generated (`VonNeumannAlgebra.adjoin`) by the `L∞`
-multiplication operators `MeasureTheory.Lp.multiplicationOperator a =
-(ContinuousLinearMap.mul ℂ ℂ).holderL μ ∞ 2 2 a` for `a : Lp ℂ ∞ μ`.
+For any measure $`\mu` on a measurable space $`\alpha`,
+{forward}`VonNeumannAlgebra.multiplicationAlgebra` $`\mu` is the concrete von Neumann algebra on
+{forward_lean (ns := VonNeumannAlgebra)}`MeasureTheory.Lp ℂ 2 μ` generated
+({name}`VonNeumannAlgebra.adjoin`) by the $`L^\infty` multiplication operators
+$`\operatorname{multiplicationOperator}(a) = \operatorname{holderL}(\operatorname{mul}(\mathbb{C}, \mathbb{C}), \mu, \infty, 2, 2, a)`
+for $`a \in L^\infty(\mu; \mathbb{C})`.
 
-Because every operator commuting with all bounded multiplication operators commutes with every
-other such operator (`MeasureTheory.Lp.commute_of_mem_centralizer_range_multiplicationOperator`),
-`multiplicationAlgebra μ` equals its own commutant **unconditionally for every measure `μ`**
-(`VonNeumannAlgebra.commutant_multiplicationAlgebra`). In particular, it is always a maximal
-abelian self-adjoint algebra, carries `IsMulCommutative` and `CommCStarAlgebra` instances, and
-contains precisely those operators commuting with every finite-measure indicator multiplication
-(`VonNeumannAlgebra.mem_multiplicationAlgebra_iff_forall_commute_indicatorMultiplication`).
+Because every operator commuting with all bounded multiplication operators commutes with every other
+such operator ({name}`MeasureTheory.Lp.commute_of_mem_centralizer_range_multiplicationOperator`),
+{forward}`VonNeumannAlgebra.multiplicationAlgebra` $`\mu` equals its own commutant
+*unconditionally for every measure $`\mu`*
+({forward}`VonNeumannAlgebra.commutant_multiplicationAlgebra`). In particular, it is always a
+maximal abelian self-adjoint algebra, carries {name}`IsMulCommutative` and {name}`CommCStarAlgebra`
+instances, and contains precisely those operators commuting with every finite-measure indicator
+multiplication
+({forward}`VonNeumannAlgebra.mem_multiplicationAlgebra_iff_forall_commute_indicatorMultiplication`).
 
-When `μ` is `σ`-finite, `multiplicationAlgebra μ` consists precisely of the multiplication
-operators (`VonNeumannAlgebra.coe_multiplicationAlgebra`), and the general ⋆-algebra homomorphism
-`VonNeumannAlgebra.multiplicationStarAlgHom μ : Lp ℂ ∞ μ →⋆ₐ[ℂ] multiplicationAlgebra μ` upgrades
-to an isometric star algebra isomorphism
-`VonNeumannAlgebra.multiplicationStarAlgEquiv μ : Lp ℂ ∞ μ ≃⋆ₐ[ℂ] multiplicationAlgebra μ`
-(as well as `VonNeumannAlgebra.multiplicationLinearIsometryEquiv μ`).
+When $`\mu` is $`\sigma`-finite, {forward}`VonNeumannAlgebra.multiplicationAlgebra` $`\mu`
+consists precisely of the multiplication operators
+({forward}`VonNeumannAlgebra.coe_multiplicationAlgebra`), and the general ⋆-algebra homomorphism
+{forward}`VonNeumannAlgebra.multiplicationStarAlgHom` $`\mu`
+$`: L^\infty(\mu; \mathbb{C}) \to_{\star a[\mathbb{C}]} \operatorname{multiplicationAlgebra}(\mu)`
+upgrades to an isometric star algebra isomorphism
+{forward}`VonNeumannAlgebra.multiplicationStarAlgEquiv` $`\mu`
+$`: L^\infty(\mu; \mathbb{C}) \simeq_{\star a[\mathbb{C}]} \operatorname{multiplicationAlgebra}(\mu)`
+(as well as {forward}`VonNeumannAlgebra.multiplicationLinearIsometryEquiv` $`\mu`).
 
-An almost-everywhere inverse pair of measure-preserving maps induces a unitary equivalence of `L²`
+An almost-everywhere inverse pair of measure-preserving maps induces a unitary equivalence of $`L^2`
 spaces that conjugates the two multiplication algebras
-(`VonNeumannAlgebra.mapLinearIsometryEquiv_compMeasurePreservingₗᵢEquiv_multiplicationAlgebra`).
+({forward}`VonNeumannAlgebra.mapLinearIsometryEquiv_compMeasurePreservingₗᵢEquiv_multiplicationAlgebra`).
 
 Finally, we record the canonical models and checks:
-* `μ = 0`: `multiplicationAlgebra 0` is a subsingleton (`0`-dimensional).
-* `Measure.dirac x₀`: `multiplicationAlgebra (Measure.dirac x₀)` is `⊥ = ⊤ ≅ ℂ` with no
-  singleton-measurability hypothesis on `α`.
-* `Measure.count` on a measurable-singleton type `α`: strictly between `⊥` and `⊤` whenever
-  `Nontrivial α` (specializing `VonNeumannAlgebra.bot_lt_multiplicationAlgebra` and
-  `VonNeumannAlgebra.multiplicationAlgebra_lt_top`); when `α` is finite, star-isomorphic to the
-  diagonal algebra `α → ℂ` of complex dimension `Nat.card α`.
-* Atomless measures (`∀ s, μ s ≠ ∞ → ¬ μ.IsAtom s`, and in particular
-  `[MeasurableSpace.CountablySeparated α] [NullSingletonClass μ]` such as
-  `(unitInterval, volume)`): `multiplicationAlgebra μ` has no minimal nonzero star projections
+* $`\mu = 0`: {forward}`VonNeumannAlgebra.multiplicationAlgebra` of $`0` is a subsingleton
+  ($`0`-dimensional).
+* $`\delta_{x_0}`: $`\operatorname{multiplicationAlgebra}(\delta_{x_0})` is
+  $`\bot = \top \cong \mathbb{C}` with no singleton-measurability hypothesis on $`\alpha`.
+* {name (full := MeasureTheory.Measure.count)}`Measure.count` on a measurable-singleton type
+  $`\alpha`: strictly between $`\bot` and $`\top` whenever {forward_lean}`Nontrivial α`
+  (specializing {forward}`VonNeumannAlgebra.bot_lt_multiplicationAlgebra` and
+  {forward}`VonNeumannAlgebra.multiplicationAlgebra_lt_top`); when $`\alpha` is finite,
+  star-isomorphic to the diagonal algebra $`\alpha \to \mathbb{C}` of complex dimension
+  {forward_lean}`Nat.card α`.
+* Atomless measures ($`\forall s,\ \mu(s) \ne \infty \to \neg \operatorname{IsAtom}(\mu, s)`, and in
+  particular a {name}`MeasureTheory.NullSingletonClass` measure on a
+  {name}`MeasurableSpace.CountablySeparated` space $`\alpha`, such as {name}`unitInterval` with
+  {name}`MeasureTheory.MeasureSpace.volume`):
+  {forward}`VonNeumannAlgebra.multiplicationAlgebra` $`\mu` has no minimal nonzero star projections
   (every nonzero idempotent strictly dominates a nonzero star projection).
 
 ## References
 
-* M. Takesaki, *Theory of Operator Algebras I*, Springer, 2002, Chapter II, §2 and Chapter III, §1.
-* R. V. Kadison and J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* M. Takesaki, _Theory of Operator Algebras I_, Springer, 2002, Chapter II, §2 and Chapter III, §1.
+* R. V. Kadison and J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Academic Press, 1983, Example 5.1.6.
 -/
 
@@ -68,19 +83,22 @@ section General
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The **multiplication von Neumann algebra** on `Lp ℂ 2 μ`, generated by all `L∞` multiplication
-operators `MeasureTheory.Lp.multiplicationOperator a` (`a : Lp ℂ ∞ μ`). -/
+/-- The *multiplication von Neumann algebra* on {lean}`Lp ℂ 2 μ`, generated by all $`L^\infty`
+multiplication operators {name}`MeasureTheory.Lp.multiplicationOperator` $`a`
+($`a \in L^\infty(\mu; \mathbb{C})`). -/
 noncomputable def multiplicationAlgebra (μ : Measure α) : VonNeumannAlgebra (Lp ℂ 2 μ) :=
   adjoin (Set.range (Lp.multiplicationOperator (E := ℂ) (μ := μ)))
 
-/-- Defining equation of `multiplicationAlgebra μ` as the von Neumann algebra generated by
-`L∞` multiplication operators. -/
+/-- Defining equation of {lean}`multiplicationAlgebra μ` as the von Neumann algebra generated by
+$`L^\infty` multiplication operators. -/
 theorem multiplicationAlgebra_eq_adjoin (μ : Measure α) :
     multiplicationAlgebra μ = adjoin (Set.range (Lp.multiplicationOperator (E := ℂ) (μ := μ))) := by
   rfl
 
-/-- `multiplicationAlgebra μ` equals the von Neumann algebra generated by Mathlib's Hölder product
-operators `(ContinuousLinearMap.mul ℂ ℂ).holderL μ ∞ 2 2 a` (`a : Lp ℂ ∞ μ`). -/
+/-- {lean}`multiplicationAlgebra μ` equals the von Neumann algebra generated by Mathlib's Hölder
+product operators {forward_lean}`(ContinuousLinearMap.mul ℂ ℂ).holderL μ ∞ 2 2 a`
+($`a \in L^\infty(\mu; \mathbb{C})`).
+-/
 theorem multiplicationAlgebra_eq_adjoin_holderL (μ : Measure α) :
     multiplicationAlgebra μ =
       adjoin (Set.range ((ContinuousLinearMap.mul ℂ ℂ).holderL μ ∞ 2 2)) := by
@@ -91,7 +109,8 @@ theorem multiplicationOperator_mem_multiplicationAlgebra (μ : Measure α) (a : 
     Lp.multiplicationOperator a ∈ multiplicationAlgebra μ :=
   subset_adjoin _ ⟨a, rfl⟩
 
-/-- Indicator multiplication by any measurable set `s` lies in `multiplicationAlgebra μ`. -/
+/-- Indicator multiplication by any measurable set {lean}`s` lies in
+{lean}`multiplicationAlgebra μ`. -/
 @[simp]
 theorem indicatorMultiplication_mem_multiplicationAlgebra (μ : Measure α) {s : Set α}
     (hs : MeasurableSet s) :
@@ -110,16 +129,17 @@ theorem coe_multiplicationAlgebra_eq_centralizer_centralizer (μ : Measure α) :
   rw [multiplicationAlgebra_eq_adjoin, ← Lp.coe_range_multiplicationStarAlgHom μ ℂ,
     coe_adjoin_coe]
 
-/-- The commutant of `multiplicationAlgebra μ` is the centralizer of the range of
-`Lp.multiplicationOperator`. -/
+/-- The commutant of {lean}`multiplicationAlgebra μ` is the centralizer of the range of
+{name}`Lp.multiplicationOperator`. -/
 theorem coe_commutant_multiplicationAlgebra (μ : Measure α) :
     ((multiplicationAlgebra μ).commutant : Set (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ)) =
       (Set.range (Lp.multiplicationOperator (E := ℂ) (μ := μ))).centralizer := by
   rw [multiplicationAlgebra_eq_adjoin, ← Lp.coe_range_multiplicationStarAlgHom μ ℂ,
     coe_commutant_adjoin, StarMemClass.star_coe_eq, Set.union_self]
 
-/-- For **every** measure `μ` (without assuming `SigmaFinite μ`), `multiplicationAlgebra μ` equals
-its own commutant: it is a maximal abelian self-adjoint subalgebra of `B(Lp ℂ 2 μ)`. -/
+/-- For *every* measure {lean}`μ` (without assuming {lean}`SigmaFinite μ`),
+{lean}`multiplicationAlgebra μ` equals its own commutant: it is a maximal abelian self-adjoint
+subalgebra of $`B(L^2(\mu; \mathbb{C}))`. -/
 @[simp]
 theorem commutant_multiplicationAlgebra (μ : Measure α) :
     (multiplicationAlgebra μ).commutant = multiplicationAlgebra μ := by
@@ -135,9 +155,9 @@ theorem commutant_multiplicationAlgebra (μ : Measure α) :
     rintro _ ⟨b, rfl⟩
     exact (Lp.commute_multiplicationOperator b a).eq
 
-/-- For **every** measure `μ` (without assuming `SigmaFinite μ`), a bounded operator on
-`Lp ℂ 2 μ` lies in `multiplicationAlgebra μ` if and only if it commutes with every finite-measure
-measurable-set indicator multiplication operator. -/
+/-- For *every* measure {lean}`μ` (without assuming {lean}`SigmaFinite μ`), a bounded operator on
+{lean}`Lp ℂ 2 μ` lies in {lean}`multiplicationAlgebra μ` if and only if it commutes with every
+finite-measure measurable-set indicator multiplication operator. -/
 theorem mem_multiplicationAlgebra_iff_forall_commute_indicatorMultiplication {μ : Measure α}
     {T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ} :
     T ∈ multiplicationAlgebra μ ↔
@@ -162,7 +182,7 @@ noncomputable instance instCommCStarAlgebraMultiplicationAlgebra (μ : Measure �
     CommCStarAlgebra (multiplicationAlgebra μ) where
 
 /-- Pointwise multiplication by essentially bounded complex functions, bundled as a unital
-⋆-algebra homomorphism into `multiplicationAlgebra μ` (valid for any measure `μ`). -/
+⋆-algebra homomorphism into {lean}`multiplicationAlgebra μ` (valid for any measure {lean}`μ`). -/
 noncomputable def multiplicationStarAlgHom (μ : Measure α) :
     Lp ℂ ∞ μ →⋆ₐ[ℂ] multiplicationAlgebra μ :=
   (Lp.multiplicationStarAlgHom μ ℂ).codRestrict (multiplicationAlgebra μ).toStarSubalgebra
@@ -176,16 +196,17 @@ theorem coe_multiplicationStarAlgHom_apply {μ : Measure α} (a : Lp ℂ ∞ μ)
       Lp.multiplicationOperator a := by
   rw [multiplicationStarAlgHom, StarAlgHom.coe_codRestrict, Lp.multiplicationStarAlgHom_apply]
 
-/-- The image of `TauCeti.linftyIndicator μ ℂ t ht` under `multiplicationStarAlgHom μ` coerces to
-`Lp.indicatorMultiplication ℂ 2 ht`. -/
+/-- The image of {lean}`TauCeti.linftyIndicator μ ℂ t ht` under {lean}`multiplicationStarAlgHom μ`
+coerces to
+{lean}`(Lp.indicatorMultiplication ℂ 2 ht : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ)`. -/
 theorem coe_multiplicationStarAlgHom_linftyIndicator {μ : Measure α} {t : Set α}
     (ht : MeasurableSet t) :
     ((multiplicationStarAlgHom μ (TauCeti.linftyIndicator μ ℂ t ht) : multiplicationAlgebra μ) :
       Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) = Lp.indicatorMultiplication ℂ 2 ht := by
   rw [coe_multiplicationStarAlgHom_apply, Lp.multiplicationOperator_linftyIndicator]
 
-/-- If a measure `μ` has two measurable sets `s, t` of positive finite measure with null
-intersection, then `multiplicationAlgebra μ` strictly contains the scalars `⊥`. -/
+/-- If a measure {lean}`μ` has two measurable sets $`s, t` of positive finite measure with null
+intersection, then {lean}`multiplicationAlgebra μ` strictly contains the scalars $`\bot`. -/
 theorem bot_lt_multiplicationAlgebra {μ : Measure α} {s t : Set α}
     (hs : MeasurableSet s) (hμs0 : μ s ≠ 0) (hμs : μ s ≠ ∞)
     (ht : MeasurableSet t) (hμt0 : μ t ≠ 0) (hμt : μ t ≠ ∞)
@@ -219,8 +240,9 @@ theorem bot_lt_multiplicationAlgebra {μ : Measure α} {s t : Set α}
     exact (smul_eq_zero.mp h0).resolve_right hft0
   exact one_ne_zero (hc1.symm.trans hc0)
 
-/-- If a measure `μ` has two measurable sets `s, t` of positive finite measure with null
-intersection, then `multiplicationAlgebra μ` is strictly contained in `⊤ = B(Lp ℂ 2 μ)`. -/
+/-- If a measure {lean}`μ` has two measurable sets $`s, t` of positive finite measure with null
+intersection, then {lean}`multiplicationAlgebra μ` is strictly contained in
+$`\top = B(L^2(\mu; \mathbb{C}))`. -/
 theorem multiplicationAlgebra_lt_top {μ : Measure α} {s t : Set α}
     (hs : MeasurableSet s) (hμs0 : μ s ≠ 0) (hμs : μ s ≠ ∞)
     (ht : MeasurableSet t) (hμt0 : μ t ≠ 0) (hμt : μ t ≠ ∞)
@@ -236,16 +258,16 @@ section SigmaFinite
 
 variable {α : Type*} [MeasurableSpace α] (μ : Measure α) [SigmaFinite μ]
 
-/-- For a `σ`-finite measure `μ`, `multiplicationAlgebra μ` consists precisely of the `L∞`
-multiplication operators on `Lp ℂ 2 μ`. -/
+/-- For a $`\sigma`-finite measure {lean}`μ`, {lean}`multiplicationAlgebra μ` consists precisely of
+the $`L^\infty` multiplication operators on {lean}`Lp ℂ 2 μ`. -/
 theorem coe_multiplicationAlgebra :
     (multiplicationAlgebra μ : Set (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ)) =
       Set.range (Lp.multiplicationOperator (E := ℂ) (μ := μ)) := by
   rw [← commutant_multiplicationAlgebra, coe_commutant_multiplicationAlgebra,
     Lp.centralizer_range_multiplicationOperator (p := 2) ENNReal.ofNat_ne_top]
 
-/-- For `σ`-finite `μ`, an operator lies in `multiplicationAlgebra μ` if and only if it is
-multiplication by some `a : Lp ℂ ∞ μ`. -/
+/-- For $`\sigma`-finite {lean}`μ`, an operator lies in {lean}`multiplicationAlgebra μ` if and only
+if it is multiplication by some $`a \in L^\infty(\mu; \mathbb{C})`. -/
 theorem mem_multiplicationAlgebra_iff {μ : Measure α} [SigmaFinite μ]
     {T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ} :
     T ∈ multiplicationAlgebra μ ↔ ∃ a : Lp ℂ ∞ μ, Lp.multiplicationOperator a = T := by
@@ -259,8 +281,8 @@ private theorem bijective_multiplicationStarAlgHom :
   · obtain ⟨a, ha⟩ := mem_multiplicationAlgebra_iff.mp hT
     exact ⟨a, Subtype.ext (by rwa [coe_multiplicationStarAlgHom_apply])⟩
 
-/-- For a `σ`-finite measure `μ`, `Lp.multiplicationOperator` restricts in codomain to a star
-algebra isomorphism `Lp ℂ ∞ μ ≃⋆ₐ[ℂ] multiplicationAlgebra μ`. -/
+/-- For a $`\sigma`-finite measure {lean}`μ`, {name}`Lp.multiplicationOperator` restricts in
+codomain to a star algebra isomorphism {lean}`Lp ℂ ∞ μ ≃⋆ₐ[ℂ] multiplicationAlgebra μ`. -/
 noncomputable def multiplicationStarAlgEquiv : Lp ℂ ∞ μ ≃⋆ₐ[ℂ] multiplicationAlgebra μ :=
   StarAlgEquiv.ofBijective (multiplicationStarAlgHom μ) (bijective_multiplicationStarAlgHom μ)
 
@@ -284,8 +306,8 @@ theorem multiplicationStarAlgEquiv_symm_multiplicationStarAlgHom {μ : Measure �
     (multiplicationStarAlgEquiv μ).symm (multiplicationStarAlgHom μ a) = a :=
   (multiplicationStarAlgEquiv μ).symm_apply_apply a
 
-/-- The `L∞` multiplication representation as a linear isometric equivalence onto
-`multiplicationAlgebra μ` when `μ` is `σ`-finite. -/
+/-- The $`L^\infty` multiplication representation as a linear isometric equivalence onto
+{lean}`multiplicationAlgebra μ` when {lean}`μ` is $`\sigma`-finite. -/
 noncomputable def multiplicationLinearIsometryEquiv :
     Lp ℂ ∞ μ ≃ₗᵢ[ℂ] multiplicationAlgebra μ :=
   { (multiplicationStarAlgEquiv μ).toAlgEquiv.toLinearEquiv with
@@ -316,9 +338,10 @@ section MeasurePreserving
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
   {f : α → β} {g : β → α}
 
-/-- The `L²` unitary equivalence induced by an almost-everywhere inverse pair of measure-preserving
-maps conjugates `multiplicationAlgebra ν` onto `multiplicationAlgebra μ` (with no `SigmaFinite` or
-`IsProbabilityMeasure` assumption). -/
+/-- The $`L^2` unitary equivalence induced by an almost-everywhere inverse pair of
+measure-preserving maps conjugates {lean}`multiplicationAlgebra ν` onto
+{lean}`multiplicationAlgebra μ` (with no {name}`SigmaFinite` or {name}`IsProbabilityMeasure`
+assumption). -/
 @[simp]
 theorem mapLinearIsometryEquiv_compMeasurePreservingₗᵢEquiv_multiplicationAlgebra
     (hf : MeasurePreserving f μ ν) (hg : MeasurePreserving g ν μ) (hfg : f ∘ g =ᵐ[ν] id) :
@@ -339,8 +362,8 @@ theorem mapLinearIsometryEquiv_compMeasurePreservingₗᵢEquiv_multiplicationAl
     exact eTop.apply_symm_apply b
   rw [hcomp, hb]
 
-/-- Star algebra isomorphism `multiplicationAlgebra ν ≃⋆ₐ[ℂ] multiplicationAlgebra μ` induced by an
-almost-everywhere inverse pair of measure-preserving maps. -/
+/-- Star algebra isomorphism {lean}`multiplicationAlgebra ν ≃⋆ₐ[ℂ] multiplicationAlgebra μ` induced
+by an almost-everywhere inverse pair of measure-preserving maps. -/
 noncomputable def multiplicationAlgebraCompMeasurePreservingStarAlgEquiv
     (hf : MeasurePreserving f μ ν) (hg : MeasurePreserving g ν μ) (hfg : f ∘ g =ᵐ[ν] id) :
     multiplicationAlgebra ν ≃⋆ₐ[ℂ] multiplicationAlgebra μ :=
@@ -395,8 +418,8 @@ example : Subsingleton (multiplicationAlgebra (0 : Measure α)) :=
 
 /-! ### Dirac point masses -/
 
-/-- For a Dirac mass, `multiplicationAlgebra (Measure.dirac x₀)` is the scalars `⊥`; no
-`MeasurableSingletonClass` is needed. -/
+/-- For a Dirac mass, {lean}`multiplicationAlgebra (Measure.dirac x₀)` is the scalars $`\bot`; no
+{name}`MeasurableSingletonClass` is needed. -/
 @[simp]
 theorem multiplicationAlgebra_dirac_eq_bot (x₀ : α) :
     multiplicationAlgebra (Measure.dirac x₀) = ⊥ := by
@@ -405,8 +428,8 @@ theorem multiplicationAlgebra_dirac_eq_bot (x₀ : α) :
   rw [mem_bot]
   exact ⟨c, by simp [Algebra.algebraMap_eq_smul_one]⟩
 
-/-- For a Dirac mass, `multiplicationAlgebra (Measure.dirac x₀)` is all of `B(L²) = ⊤`, since
-`L²` is at most one-dimensional. -/
+/-- For a Dirac mass, {lean}`multiplicationAlgebra (Measure.dirac x₀)` is all of $`B(L^2) = \top`,
+since $`L^2` is at most one-dimensional. -/
 theorem multiplicationAlgebra_dirac_eq_top (x₀ : α) :
     multiplicationAlgebra (Measure.dirac x₀) = ⊤ := by
   rw [← commutant_multiplicationAlgebra, multiplicationAlgebra_dirac_eq_bot, commutant_bot]
@@ -422,8 +445,9 @@ private theorem bijective_ofId_multiplicationAlgebra_dirac (x₀ : α) :
   refine ⟨c, Subtype.ext ?_⟩
   simpa [Algebra.algebraMap_eq_smul_one] using hc
 
-/-- For any point `x₀ : α`, `StarAlgHom.ofId ℂ (multiplicationAlgebra (Measure.dirac x₀))` upgrades
-to a star algebra isomorphism `ℂ ≃⋆ₐ[ℂ] multiplicationAlgebra (Measure.dirac x₀)`. -/
+/-- For any point $`x_0 : \alpha`,
+{lean}`StarAlgHom.ofId ℂ (multiplicationAlgebra (Measure.dirac x₀))` upgrades to a star algebra
+isomorphism {lean}`ℂ ≃⋆ₐ[ℂ] multiplicationAlgebra (Measure.dirac x₀)`. -/
 noncomputable def multiplicationAlgebraDiracStarAlgEquiv (x₀ : α) :
     ℂ ≃⋆ₐ[ℂ] multiplicationAlgebra (Measure.dirac x₀) :=
   StarAlgEquiv.ofBijective (StarAlgHom.ofId ℂ (multiplicationAlgebra (Measure.dirac x₀)))
@@ -455,10 +479,10 @@ theorem multiplicationAlgebraDiracStarAlgEquiv_symm_algebraMap (x₀ : α) (c : 
         (algebraMap ℂ (multiplicationAlgebra (Measure.dirac x₀)) c) = c := by
   rw [← multiplicationAlgebraDiracStarAlgEquiv_apply, StarAlgEquiv.symm_apply_apply]
 
-/-! ### Counting measure (diagonal algebra `ℂ^α`) -/
+/-! ### Counting measure (diagonal algebra $`\mathbb{C}^{\alpha}`) -/
 
 /-- On any measurable-singleton space with at least two points, the diagonal multiplication algebra
-strictly contains the scalars `⊥`. -/
+strictly contains the scalars $`\bot`. -/
 theorem bot_lt_multiplicationAlgebra_count [MeasurableSingletonClass α] [Nontrivial α] :
     ⊥ < multiplicationAlgebra (Measure.count : Measure α) := by
   obtain ⟨x, y, hxy⟩ := exists_pair_ne α
@@ -466,7 +490,7 @@ theorem bot_lt_multiplicationAlgebra_count [MeasurableSingletonClass α] [Nontri
     (measurableSet_singleton y) (by simp) (by simp) (by simp [hxy])
 
 /-- On any measurable-singleton space with at least two points, the diagonal multiplication algebra
-is strictly contained in `⊤ = B(Lp ℂ 2 Measure.count)`. -/
+is strictly contained in $`\top = B(L^2(\operatorname{count}; \mathbb{C}))`. -/
 theorem multiplicationAlgebra_count_lt_top [MeasurableSingletonClass α] [Nontrivial α] :
     multiplicationAlgebra (Measure.count : Measure α) < ⊤ := by
   obtain ⟨x, y, hxy⟩ := exists_pair_ne α
@@ -477,8 +501,9 @@ section FiniteCount
 
 variable [Finite α] [MeasurableSingletonClass α]
 
-/-- For a finite measurable-singleton space `α`, `multiplicationAlgebra (Measure.count : Measure α)`
-is star-isomorphic to the diagonal algebra `α → ℂ`. -/
+/-- For a finite measurable-singleton space {lean}`α`,
+{lean}`multiplicationAlgebra (Measure.count : Measure α)` is star-isomorphic to the diagonal algebra
+$`\alpha \to \mathbb{C}`. -/
 noncomputable def multiplicationAlgebraCountStarAlgEquiv :
     (α → ℂ) ≃⋆ₐ[ℂ] multiplicationAlgebra (Measure.count : Measure α) :=
   (Lp.countStarAlgEquiv α ℂ ℂ).trans (multiplicationStarAlgEquiv (Measure.count : Measure α))
@@ -500,8 +525,8 @@ theorem multiplicationAlgebraCountStarAlgEquiv_symm_apply
   rw [multiplicationAlgebraCountStarAlgEquiv, StarAlgEquiv.symm_trans_apply,
     Lp.countStarAlgEquiv_symm_apply]
 
-/-- On a finite measurable-singleton space `α`, the complex dimension of
-`multiplicationAlgebra (Measure.count : Measure α)` is `Nat.card α`. -/
+/-- On a finite measurable-singleton space {lean}`α`, the complex dimension of
+{lean}`multiplicationAlgebra (Measure.count : Measure α)` is {lean}`Nat.card α`. -/
 @[simp]
 theorem finrank_multiplicationAlgebra_count :
     Module.finrank ℂ (multiplicationAlgebra (Measure.count : Measure α)) = Nat.card α := by
@@ -513,9 +538,10 @@ end FiniteCount
 
 /-! ### Atomless measures: absence of minimal projections -/
 
-/-- If `P ∈ multiplicationAlgebra μ` is an idempotent whose product with the indicator of a
-finite-measure measurable set `E` equals `multiplicationStarAlgHom μ p` for a symbol `p` supported
-on `E`, then `p` is an idempotent in `Lp ℂ ∞ μ`. -/
+/-- If $`P \in \operatorname{multiplicationAlgebra}(\mu)` is an idempotent whose product with the
+indicator of a finite-measure measurable set {lean}`E` equals {lean}`multiplicationStarAlgHom μ p`
+for a symbol {lean}`p` supported on {lean}`E`, then {lean}`p` is an idempotent in {lean}`Lp ℂ ∞ μ`.
+-/
 private theorem isIdempotentElem_of_mul_linftyIndicator_eq {μ : Measure α}
     {E : Set α} (hE : MeasurableSet E) (hμE : μ E ≠ ∞)
     {P : multiplicationAlgebra μ} (hP : IsIdempotentElem P) {p : Lp ℂ ∞ μ}
@@ -536,8 +562,8 @@ private theorem isIdempotentElem_of_mul_linftyIndicator_eq {μ : Measure α}
         rw [Lp.multiplicationOperator_sub, sub_eq_zero]
         simpa only [coe_multiplicationStarAlgHom_apply] using congrArg Subtype.val hS_idem)
 
-/-- If `P * multiplicationStarAlgHom μ (linftyIndicator μ ℂ E hE) = 0`, then `P` vanishes on every
-constant indicator supported on `E`. -/
+/-- If {lean}`P * multiplicationStarAlgHom μ (TauCeti.linftyIndicator μ ℂ E hE) = 0`, then {lean}`P`
+vanishes on every constant indicator supported on {lean}`E`. -/
 private theorem apply_indicatorConstLp_eq_zero_of_mul_linftyIndicator_eq_zero
     {μ : Measure α} {E : Set α} (hE : MeasurableSet E) (hμE : μ E ≠ ∞)
     {P : multiplicationAlgebra μ}
@@ -549,9 +575,9 @@ private theorem apply_indicatorConstLp_eq_zero_of_mul_linftyIndicator_eq_zero
     Lp.indicatorMultiplication_indicatorConstLp_self, ZeroMemClass.coe_zero, zero_apply] at h
   exact h
 
-/-- A nonzero idempotent `P ∈ multiplicationAlgebra μ` restricts on some finite-measure measurable
-set `E` to multiplication by the indicator of a positive-measure measurable subset `s ⊆ E` (with
-no `SigmaFinite` hypothesis on `μ`). -/
+/-- A nonzero idempotent $`P \in \operatorname{multiplicationAlgebra}(\mu)` restricts on some
+finite-measure measurable set $`E` to multiplication by the indicator of a positive-measure
+measurable subset $`s \subseteq E` (with no {name}`SigmaFinite` hypothesis on {lean}`μ`). -/
 private theorem exists_measurableSet_subset_and_mul_linftyIndicator_eq {μ : Measure α}
     {P : multiplicationAlgebra μ} (hP : IsIdempotentElem P) (hP0 : P ≠ 0) :
     ∃ (E : Set α) (hE : MeasurableSet E) (_ : μ E ≠ ∞) (s : Set α) (hs : MeasurableSet s),
@@ -587,8 +613,8 @@ private theorem exists_measurableSet_subset_and_mul_linftyIndicator_eq {μ : Mea
   refine apply_indicatorConstLp_eq_zero_of_mul_linftyIndicator_eq_zero hE hμE ?_ c
   rw [hPE, hp_s, (TauCeti.linftyIndicator_eq_zero_iff (hs₀.inter hE)).mpr h0, map_zero]
 
-/-- Indicator multiplication by any measurable set `t` defines a star projection in
-`multiplicationAlgebra μ`. -/
+/-- Indicator multiplication by any measurable set {lean}`t` defines a star projection in
+{lean}`multiplicationAlgebra μ`. -/
 theorem isStarProjection_indicatorMultiplication {μ : Measure α}
     {t : Set α} (ht : MeasurableSet t) :
     IsStarProjection (⟨Lp.indicatorMultiplication ℂ 2 ht,
@@ -601,11 +627,11 @@ theorem isStarProjection_indicatorMultiplication {μ : Measure α}
   exact (TauCeti.isStarProjection_linftyIndicator (μ := μ) (R := ℂ) ht).map
     (multiplicationStarAlgHom μ)
 
-/-- For any measure `μ` with no finite-mass atoms (`∀ s, μ s ≠ ∞ → ¬ μ.IsAtom s`, with **no**
-`SigmaFinite` assumption), every nonzero idempotent — in particular every nonzero star projection —
-`P ∈ multiplicationAlgebra μ` dominates a strictly smaller nonzero star projection
-`Q ∈ multiplicationAlgebra μ` (`Q * P = Q` and `0 ≠ Q ≠ P`): `multiplicationAlgebra μ` has no
-minimal projections. -/
+/-- For any measure {lean}`μ` with no finite-mass atoms ({lean}`∀ s, μ s ≠ ∞ → ¬ μ.IsAtom s`, with
+*no* {name}`SigmaFinite` assumption), every nonzero idempotent — in particular every nonzero star
+projection — $`P \in \operatorname{multiplicationAlgebra}(\mu)` dominates a strictly smaller nonzero
+star projection $`Q \in \operatorname{multiplicationAlgebra}(\mu)` ($`Q \cdot P = Q` and
+$`0 \ne Q \ne P`): {lean}`multiplicationAlgebra μ` has no minimal projections. -/
 theorem exists_multiplicationAlgebra_isStarProjection_ne_zero_and_mul_eq_and_ne_of_not_isAtom
     {μ : Measure α} (hμ : ∀ s, μ s ≠ ∞ → ¬ μ.IsAtom s) {P : multiplicationAlgebra μ}
     (hP : IsIdempotentElem P) (hP0 : P ≠ 0) :
@@ -656,10 +682,11 @@ theorem exists_multiplicationAlgebra_isStarProjection_ne_zero_and_mul_eq_and_ne_
     exact hμts_lt.ne <| measure_congr <|
       Lp.ae_eq_of_indicatorMultiplication_eq ht hμt_fin hs hμs_fin hqt_eq_s
 
-/-- On any countably separated measurable space with null singletons (such as
-`(unitInterval, volume)` or `(ℝ, volume)`), every nonzero idempotent — in particular every nonzero
-star projection — in `multiplicationAlgebra μ` dominates a strictly smaller nonzero star projection
-(with no `SigmaFinite` assumption on `μ`). -/
+/-- On any countably separated measurable space with null singletons (such as {name}`unitInterval`
+with {name}`MeasureTheory.MeasureSpace.volume` or $`\mathbb{R}` with Lebesgue measure), every
+nonzero idempotent — in particular every nonzero star projection — in
+{lean}`multiplicationAlgebra μ` dominates a strictly smaller nonzero star projection (with no
+{name}`SigmaFinite` assumption on {lean}`μ`). -/
 theorem exists_multiplicationAlgebra_isStarProjection_ne_zero_and_mul_eq_and_ne
     [MeasurableSpace.CountablySeparated α] (μ : Measure α) [NullSingletonClass μ]
     {P : multiplicationAlgebra μ} (hP : IsIdempotentElem P) (hP0 : P ≠ 0) :

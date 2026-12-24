@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Category.Grp.Adjunctions
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.WangSequence
 
+set_option doc.verso true
+
 /-!
 # Lines for the cohomology of functors on `C × Bℕ`
 
 A functor on `TimesBNat C = C × Bℕ` is a functor on `C` together with an endomorphism, the action
 of `1 ∈ ℕ`; a functor `U` on `C` is read on `C × Bℕ` through `TimesBNat.proj C`, with `ℕ` acting
-trivially. A map `a : Y ⟶ proj ⋙ U` from a functor `Y : TimesBNat C ⥤ Type w` is a *line* for
+trivially. A map `a : Y ⟶ proj ⋙ U` from a functor `Y : TimesBNat C ⥤ Type w` is a _line_ for
 coefficients `F : C ⥤ AddCommGrpCat` (`CategoryTheory.TimesBNat.IsLineFor F a`) if pulling back
 along `a` identifies the cohomology `Extⁿ(ℤ[U], F)` of `U` on `C` with the cohomology
 `Extⁿ(ℤ[Y], proj ⋙ F)` of `Y` on `C × Bℕ`, in every degree. Lines replace, one coordinate and one
@@ -40,10 +42,10 @@ which the projection becomes the counit `indProj ℤ[X]`; Shapiro's lemma for `�
 
 ## References
 
-* G. Faltings, *p-adic Hodge theory*, J. Amer. Math. Soc. 1 (1988), and P. Scholze, *p-adic Hodge
+* G. Faltings, _p-adic Hodge theory_, J. Amer. Math. Soc. 1 (1988), and P. Scholze, *p-adic Hodge
   theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013), Lemmas 4.5 and 5.5: the toric
   towers whose cohomology lines compute.
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean at commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean at commit
   `72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/PadicComparison/ToricTower.lean`
   (declarations `New.Variety.IsLine`, `New.Variety.TimesBNat.isLine_fst`); Apache 2.0, Copyright
   2026 Anthropic, PBC. Generalized from `Type 1` to arbitrary universes; the proof here goes
@@ -67,9 +69,10 @@ namespace TimesBNat
 
 variable (C : Type u) [Category.{v} C]
 
-/-- The functor `X ↦ X × ℕ` from set-valued functors on `C` to set-valued functors on `C × Bℕ`:
-`(X × ℕ)(c, ∗)` is `X(c) × ℕ`, a morphism `f` of `C` acting on the first factor through `X(f)`
-and `k ∈ ℕ` acting on the second factor by translation `n ↦ n + k`. -/
+/-- The functor $`X \mapsto X \times \mathbb{N}` from set-valued functors on {lean}`C` to set-valued
+functors on $`C \times B\mathbb{N}`: $`(X \times \mathbb{N})(c, *)` is $`X(c) \times \mathbb{N}`, a
+morphism $`f` of {lean}`C` acting on the first factor through $`X(f)` and $`k \in \mathbb{N}` acting
+on the second factor by translation $`n \mapsto n + k`. -/
 @[expose]
 def prodNat : (C ⥤ Type w) ⥤ TimesBNat C ⥤ Type w where
   obj X :=
@@ -101,40 +104,42 @@ lemma prodNat_obj_obj (X : C ⥤ Type w) (c : TimesBNat C) :
     ((prodNat C).obj X).obj c = (X.obj c.1 × ℕ) :=
   (rfl)
 
-/-- `X × ℕ` acts on `(x, k)` through `X` and by translation of `k`. Not a `simp` lemma, as are none
-of the lemmas below evaluating maps of `X × ℕ` on elements: `simp` rewrites the types in their
-left-hand sides. -/
+/-- $`X \times \mathbb{N}` acts on $`(x, k)` through {lean}`X` and by translation of {lean}`k`. Not
+a {tactic}`simp` lemma, as are none of the lemmas below evaluating maps of $`X \times \mathbb{N}` on
+elements: {tactic}`simp` rewrites the types in their left-hand sides. -/
 lemma prodNat_obj_map_apply (X : C ⥤ Type w) {c d : TimesBNat C} (f : c ⟶ d) (x : X.obj c.1)
     (k : ℕ) :
     ((prodNat C).obj X).map f ((x, k) : ((prodNat C).obj X).obj c) =
       ((X.map f.1 x, k + Multiplicative.toAdd (α := ℕ) f.2) : ((prodNat C).obj X).obj d) :=
   (rfl)
 
-/-- `φ × ℕ` acts on `(x, k)` through `φ`. -/
+/-- $`\varphi \times \mathbb{N}` acts on $`(x, k)` through {lean}`φ`. -/
 lemma prodNat_map_app_apply {X X' : C ⥤ Type w} (φ : X ⟶ X') (c : TimesBNat C) (x : X.obj c.1)
     (k : ℕ) :
     ((prodNat C).map φ).app c ((x, k) : ((prodNat C).obj X).obj c) =
       ((φ.app c.1 x, k) : ((prodNat C).obj X').obj c) :=
   (rfl)
 
-/-- The projection `X × ℕ ⟶ X`, with `X` read on `C × Bℕ` through `proj C` (`ℕ` acting
-trivially). -/
+/-- The projection $`X \times \mathbb{N} \longrightarrow X`, with {lean}`X` read on
+$`C \times B\mathbb{N}` through {lean}`proj C` ($`\mathbb{N}` acting trivially). -/
 def prodNatFst (X : C ⥤ Type w) : (prodNat C).obj X ⟶ proj C ⋙ X where
   app _ := ↾fun p ↦ p.1
 
-/-- The projection sends `(x, k)` to `x`. -/
+/-- The projection sends $`(x, k)` to {lean}`x`. -/
 lemma prodNatFst_app_apply (X : C ⥤ Type w) (c : TimesBNat C) (x : X.obj c.1) (k : ℕ) :
     (prodNatFst X).app c ((x, k) : ((prodNat C).obj X).obj c) = x :=
   (rfl)
 
-/-- The projection `X × ℕ ⟶ X` is natural in `X`. -/
+/-- The projection $`X \times \mathbb{N} \longrightarrow X` is natural in {lean}`X`. -/
 @[reassoc]
 lemma prodNat_map_comp_prodNatFst {X X' : C ⥤ Type w} (φ : X ⟶ X') :
     (prodNat C).map φ ≫ prodNatFst X' = prodNatFst X ≫ (proj C).whiskerLeft φ :=
   NatTrans.ext (funext fun _ ↦ rfl)
 
-/-- The free abelian functor on `X × ℕ` is the induced functor `ind ℤ[X] = (ℕ →₀ ℤ[X])`, the
-generator of `(x, k)` corresponding to the coefficient `single k x`. -/
+/-- The free abelian functor on $`X \times \mathbb{N}` is the induced functor
+$`\operatorname{ind} \mathbb{Z}[X] = (\mathbb{N} \to_0 \mathbb{Z}[X])`, the generator of
+$`(x, k)` corresponding to the coefficient {name}`Finsupp.single` applied to $`k` and $`x`.
+-/
 noncomputable def prodNatCompFreeIso (X : C ⥤ Type w) :
     (prodNat C).obj X ⋙ AddCommGrpCat.free ≅ (ind C).obj (X ⋙ AddCommGrpCat.free) :=
   NatIso.ofComponents (fun c ↦ AddEquiv.toAddCommGrpIso
@@ -155,13 +160,15 @@ noncomputable def prodNatCompFreeIso (X : C ⥤ Type w) :
           (FreeAddCommGroup.lift fun p : X.obj c.1 × ℕ ↦
             Finsupp.single p.2 (FreeAddCommGroup.of p.1)) from by ext; simp))
 
-/-- The generator of `(x, k)` corresponds to the coefficient `single k x`. -/
+/-- The generator of $`(x, k)` corresponds to the coefficient {name}`Finsupp.single` applied to $`k`
+and $`x`. -/
 lemma prodNatCompFreeIso_hom_app_of (X : C ⥤ Type w) (c : TimesBNat C) (x : X.obj c.1) (k : ℕ) :
     (prodNatCompFreeIso X).hom.app c (FreeAddCommGroup.of (x, k)) =
       (Finsupp.single k (FreeAddCommGroup.of x) : ((ind C).obj (X ⋙ AddCommGrpCat.free)).obj c) :=
   FreeAddCommGroup.lift_apply_of _ _
 
-/-- The coefficient `single k x` corresponds to the generator of `(x, k)`. -/
+/-- The coefficient {name}`Finsupp.single` applied to $`k` and $`x` corresponds to the generator of
+$`(x, k)`. -/
 lemma prodNatCompFreeIso_inv_app_single (X : C ⥤ Type w) (c : TimesBNat C) (x : X.obj c.1)
     (k : ℕ) :
     (prodNatCompFreeIso X).inv.app c
@@ -170,7 +177,8 @@ lemma prodNatCompFreeIso_inv_app_single (X : C ⥤ Type w) (c : TimesBNat C) (x 
   rw [← prodNatCompFreeIso_hom_app_of]
   exact ConcreteCategory.congr_hom ((prodNatCompFreeIso X).hom_inv_id_app c) _
 
-/-- Under `prodNatCompFreeIso`, the counit `indProj ℤ[X]` becomes the projection `X × ℕ ⟶ X`. -/
+/-- Under {name}`prodNatCompFreeIso`, the counit $`\operatorname{indProj}(\mathbb{Z}[X])` becomes
+the projection $`X \times \mathbb{N} \longrightarrow X`. -/
 @[reassoc]
 lemma prodNatCompFreeIso_hom_comp_indProj (X : C ⥤ Type w) :
     (prodNatCompFreeIso X).hom ≫ indProj (X ⋙ AddCommGrpCat.free) =
@@ -189,18 +197,20 @@ lemma prodNatCompFreeIso_hom_comp_indProj (X : C ⥤ Type w) :
         (FreeAddCommGroup.lift_apply_of _ (x, k))).trans
         ((indProj_app_single _ c k _).trans (FreeAddCommGroup.map_of_apply _).symm)))
 
-/-- A map `a : Y ⟶ proj ⋙ U` from a functor `Y : TimesBNat C ⥤ Type w` to a functor
-`U : C ⥤ Type w`, read on `C × Bℕ` with `ℕ` acting trivially, is a *line* for the coefficients
-`F : C ⥤ AddCommGrpCat` if restriction along `proj C` followed by pull-back along `ℤ[a]`,
-`Extⁿ(ℤ[U], F) ⟶ Extⁿ(ℤ[Y], proj ⋙ F)`, is bijective for every `n`, the left side computed on `C`
-and the right side on `C × Bℕ`. -/
+/-- A map {lean}`a : Y ⟶ proj ⋙ U` from a functor {lean}`Y : TimesBNat C ⥤ Type w` to a functor
+{lean}`U : C ⥤ Type w`, read on $`C \times B\mathbb{N}` with $`\mathbb{N}` acting trivially, is a
+_line_ for the coefficients {lean}`F : C ⥤ AddCommGrpCat` if restriction along {lean}`proj C`
+followed by pull-back along $`\mathbb{Z}[a]`,
+$`\operatorname{Ext}^n(\mathbb{Z}[U], F) \longrightarrow \operatorname{Ext}^n(\mathbb{Z}[Y], F \circ \operatorname{proj})`,
+is bijective for every $`n`, the left side computed on {lean}`C` and the right side on
+$`C \times B\mathbb{N}`. -/
 def IsLineFor [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (TimesBNat C ⥤ AddCommGrpCat.{w})]
     (F : C ⥤ AddCommGrpCat.{w}) {Y : TimesBNat C ⥤ Type w} {U : C ⥤ Type w}
     (a : Y ⟶ proj C ⋙ U) : Prop :=
   IsExtComparisonBijective.{t, t'} (N := U ⋙ AddCommGrpCat.free) (proj C) (𝟙 (proj C ⋙ F))
     (whiskerRight a AddCommGrpCat.free)
 
-/-- `a` is a line exactly when its comparison maps along `proj C` are bijective. -/
+/-- {lean}`a` is a line exactly when its comparison maps along {lean}`proj C` are bijective. -/
 lemma isLineFor_iff [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [HasExt.{t'} (TimesBNat C ⥤ AddCommGrpCat.{w})] (F : C ⥤ AddCommGrpCat.{w})
     {Y : TimesBNat C ⥤ Type w} {U : C ⥤ Type w} (a : Y ⟶ proj C ⋙ U) :
@@ -208,7 +218,8 @@ lemma isLineFor_iff [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
       (proj C) (𝟙 (proj C ⋙ F)) (whiskerRight a AddCommGrpCat.free) :=
   Iff.rfl
 
-/-- **The projection `X × ℕ ⟶ X` is a line** for every coefficient functor. -/
+/-- *The projection $`X \times \mathbb{N} \longrightarrow X` is a line* for every coefficient
+functor. -/
 theorem isLineFor_prodNatFst [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [HasExt.{t'} (TimesBNat C ⥤ AddCommGrpCat.{w})] (F : C ⥤ AddCommGrpCat.{w})
     (X : C ⥤ Type w) : IsLineFor.{t, t'} F (prodNatFst X) := by

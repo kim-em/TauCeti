@@ -8,21 +8,26 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.VonNeumannAlgebra.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal linear functionals and matrix-coefficient functionals on von Neumann algebras
 
-Normal functionals capture the ultraweak/strong-operator continuity of functionals on a concrete
-von Neumann algebra `M`, as needed for canonical traces such as `TauCeti.groupVonNeumannTrace`.
-This file defines `VonNeumannAlgebra.IsNormalFunctional` (continuity along monotone nets converging
-in the strong operator topology `PointwiseConvergenceCLM`) and the matrix-coefficient functional
-`VonNeumannAlgebra.innerLinearMap` (`x ↦ ⟪ξ, x η⟫_ℂ`), proving every matrix-coefficient functional
-is normal (`VonNeumannAlgebra.isNormalFunctional_innerLinearMap`).
+Normal functionals capture the ultraweak/strong-operator continuity of functionals on a concrete von
+Neumann algebra $`M`, as needed for canonical traces such as
+{name (scope := "TauCeti.Analysis.VonNeumannAlgebra.Group.Basic")}`TauCeti.groupVonNeumannTrace`.
+This file defines {forward}`VonNeumannAlgebra.IsNormalFunctional` (continuity along monotone nets
+converging in the strong operator topology {name}`PointwiseConvergenceCLM`) and the
+matrix-coefficient functional {forward}`VonNeumannAlgebra.innerLinearMap`
+($`x \mapsto \langle \xi, x(\eta) \rangle_{\mathbb{C}}`), proving every matrix-coefficient
+functional is normal ({forward}`VonNeumannAlgebra.isNormalFunctional_innerLinearMap`).
 
 ## References
 
-* J. Peterson, *Notes on von Neumann Algebras* (2013), §3.2.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §2.5.
+* J. Peterson, _Notes on von Neumann Algebras_ (2013), §3.2.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §2.5.
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace VonNeumannAlgebra
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A linear functional on `M` is **normal** when it preserves limits along increasing nets in `M`
-that converge in the strong operator topology. Index types in the universe of `H` suffice because
-an increasing net may be replaced by its directed range in `M`. -/
+/-- A linear functional on {lean}`M` is *normal* when it preserves limits along increasing nets in
+{lean}`M` that converge in the strong operator topology. Index types in the universe of {lean}`H`
+suffice because an increasing net may be replaced by its directed range in {lean}`M`. -/
 def IsNormalFunctional (M : VonNeumannAlgebra H) (τ : M.toStarSubalgebra →ₗ[ℂ] ℂ) : Prop :=
   ∀ (ι : Type u) [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι]
     (x : ι → M.toStarSubalgebra) (y : M.toStarSubalgebra),
@@ -69,7 +74,8 @@ theorem IsNormalFunctional.tendsto {M : VonNeumannAlgebra H} {τ : M.toStarSubal
     Tendsto (fun i => τ (x i)) atTop (𝓝 (τ y)) :=
   hτ ι x y hmono hlim
 
-/-- The matrix-coefficient linear functional `x ↦ ⟪ξ, x η⟫_ℂ` on `M.toStarSubalgebra`. -/
+/-- The matrix-coefficient linear functional $`x \mapsto \langle \xi, x(\eta) \rangle_{\mathbb{C}}`
+on {lean}`M.toStarSubalgebra`. -/
 noncomputable def innerLinearMap (M : VonNeumannAlgebra H) (ξ η : H) :
     M.toStarSubalgebra →ₗ[ℂ] ℂ where
   toFun x := ⟪ξ, (x : H →L[ℂ] H) η⟫_ℂ
@@ -81,14 +87,15 @@ theorem innerLinearMap_apply (M : VonNeumannAlgebra H) (ξ η : H) (x : M.toStar
     M.innerLinearMap ξ η x = ⟪ξ, (x : H →L[ℂ] H) η⟫_ℂ :=
   (rfl)
 
-/-- Evaluating `M.innerLinearMap ξ η` on `star x * y` moves `star x` to the left slot of the inner
-product. -/
+/-- Evaluating {lean}`M.innerLinearMap ξ η` on {lean}`star x * y` moves {lean}`star x` to the left
+slot of the inner product. -/
 theorem innerLinearMap_star_mul (M : VonNeumannAlgebra H) (ξ η : H) (x y : M.toStarSubalgebra) :
     M.innerLinearMap ξ η (star x * y) = ⟪(x : H →L[ℂ] H) ξ, (y : H →L[ℂ] H) η⟫_ℂ := by
   rw [innerLinearMap_apply, Subalgebra.coe_mul, StarMemClass.coe_star, mul_apply_eq_comp,
     ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]
 
-/-- Every matrix-coefficient functional `x ↦ ⟪ξ, x η⟫_ℂ` on `M` is normal. -/
+/-- Every matrix-coefficient functional $`x \mapsto \langle \xi, x(\eta) \rangle_{\mathbb{C}}` on
+{lean}`M` is normal. -/
 theorem isNormalFunctional_innerLinearMap (M : VonNeumannAlgebra H) (ξ η : H) :
     M.IsNormalFunctional (M.innerLinearMap ξ η) := by
   intro ι _ _ _ x y _ hxy

@@ -9,39 +9,49 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison
 public import TauCeti.CategoryTheory.Elements.FreeAbelian
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # Cohomology over a space via its category of elements
 
-For a set-valued functor `X : C ⥤ Type w`, let `π := Functor.Elements.π X : X.Elements ⥤ C` be the
-projection from its category of elements. Combining the exact left adjoint
-`CategoryTheory.Functor.elementsLeftKan X` (`TauCeti.CategoryTheory.Elements.Abelian`), the
-free-abelian and tensor identifications (`TauCeti.CategoryTheory.Elements.FreeAbelian`), and the
-general exact-adjunction comparison criterion
-`CategoryTheory.Functor.isExtComparisonBijective_of_leftAdjoint_iso`
-(`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison`), we obtain the slice and relative
-cohomology comparison theorems over `X`:
+For a set-valued functor $`X \colon C \to \mathrm{Type}_w`, let
+$`\pi \colon X.\mathrm{Elements} \to C` (that is, {name}`CategoryTheory.Functor.Elements.π`
+applied to $`X`) be the projection from its category of elements. Combining the exact left
+adjoint {name}`CategoryTheory.Functor.elementsLeftKan` applied to $`X`
+({module}`TauCeti.CategoryTheory.Elements.Abelian`), the free-abelian and tensor identifications
+({module}`TauCeti.CategoryTheory.Elements.FreeAbelian`), and the general
+exact-adjunction comparison criterion
+{name}`CategoryTheory.Functor.isExtComparisonBijective_of_leftAdjoint_iso`
+({module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison`), we obtain the slice and
+relative cohomology comparison theorems over $`X`:
 
-* `CategoryTheory.Functor.bijective_extComparison_tensorTautologicalSection`: for any functors
-  `N, F : C ⥤ AddCommGrpCat.{w}`, restricting along `π` and pulling back along `n ↦ n ⊗ₜ [x]`
-  gives bijections `Extⁿ(N ⊗ ℤ[X], F) → Extⁿ(π ⋙ N, π ⋙ F)` in every degree `n`.
-* `CategoryTheory.Functor.bijective_extComparison_tautologicalSection` and
-  `CategoryTheory.Functor.bijective_extComparison_relTautologicalSection`: for any subfunctor
-  `U : Subfunctor X` and coefficient `G : C ⥤ AddCommGrpCat.{w}`, restricting along `π` and pulling
-  back along the tautological section `pt ⟶ π ⋙ X` gives bijections
-  `Extⁿ(ℤ[X], G) → Extⁿ(ℤ[pt], π ⋙ G)` and `Extⁿ(ℤ[X] / ℤ[U], G) → Extⁿ(ℤ[pt] / ℤ[U'], π ⋙ G)`
-  in every degree `n`, where `U'` is the preimage of `U` along the tautological section.
+* {forward}`CategoryTheory.Functor.bijective_extComparison_tensorTautologicalSection`: for any
+  functors $`N, F \colon C \to \mathrm{AddCommGrp}_w`, restricting along $`\pi` and pulling back
+  along $`n \mapsto n \otimes [x]` gives bijections
+  $`\operatorname{Ext}^n(N \otimes \mathbb{Z}[X], F) \to \operatorname{Ext}^n(\pi \ggg N, \pi \ggg F)`
+  in every degree $`n`.
+* {forward}`CategoryTheory.Functor.bijective_extComparison_tautologicalSection` and
+  {forward}`CategoryTheory.Functor.bijective_extComparison_relTautologicalSection`: for any
+  subfunctor $`U` of $`X` and coefficient $`G \colon C \to \mathrm{AddCommGrp}_w`, restricting along
+  $`\pi` and pulling back along the tautological section $`\mathrm{pt} \to \pi \ggg X` gives
+  bijections
+  $`\operatorname{Ext}^n(\mathbb{Z}[X], G) \to \operatorname{Ext}^n(\mathbb{Z}[\mathrm{pt}], \pi \ggg G)`
+  and
+  $`\operatorname{Ext}^n(\mathbb{Z}[X] / \mathbb{Z}[U], G) \to \operatorname{Ext}^n(\mathbb{Z}[\mathrm{pt}] / \mathbb{Z}[U'], \pi \ggg G)`
+  in every degree $`n`, where $`U'` is the preimage of $`U` along the tautological section.
 
-* `CategoryTheory.Functor.bijective_postcomp_of_isIso_of_nonempty`: pushforward along
-  `β : G ⟶ G'` is bijective on `Extⁿ(ℤ[X], -)` when `β.app c` is an isomorphism wherever
-  `X.obj c` is nonempty.
+* {forward}`CategoryTheory.Functor.bijective_postcomp_of_isIso_of_nonempty`: pushforward along
+  $`\beta \colon G \to G'` is bijective on $`\operatorname{Ext}^n(\mathbb{Z}[X], -)` when
+  $`\beta_c` is an isomorphism wherever $`X(c)` is nonempty.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/TorsionTheories.lean` (declarations `New.Variety.tautologicalSection`,
-  `New.Variety.isBijective_relFreeAb_tautologicalSection`, `New.Variety.sliceEquiv`);
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean), file
+  src/Lib/Cohomology/TorsionTheories.lean (its declarations for the tautological section, for the
+  bijectivity of the relative free-abelian comparison along it, and for the slice equivalence);
   Apache 2.0, Copyright 2026 Anthropic, PBC. The statements are adapted from these declarations and
-  proved uniformly via `elementsLeftKan` and `isExtComparisonBijective_of_leftAdjoint_iso`.
+  proved uniformly via {name (full := CategoryTheory.Functor.elementsLeftKan)}`elementsLeftKan` and
+  {name (full := CategoryTheory.Functor.isExtComparisonBijective_of_leftAdjoint_iso)}`isExtComparisonBijective_of_leftAdjoint_iso`.
 -/
 
 public section
@@ -54,9 +64,11 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] (X : C ⥤ Type w)
 
-/-- **Slice comparison for `N ⊗ ℤ[X]`.** Restricting along `π : X.Elements ⥤ C` and pulling back
-along `n ↦ n ⊗ₜ [x]` (`tensorTautologicalSection X N`) induces bijections
-`Extⁿ(N ⊗ ℤ[X], F) → Extⁿ(π ⋙ N, π ⋙ F)` in every degree `n`. -/
+/-- *Slice comparison for $`N \otimes \mathbb{Z}[X]`.* Restricting along
+{lean}`(Elements.π X : X.Elements ⥤ C)` and pulling back along $`n \mapsto n \otimes [x]`
+({lean}`tensorTautologicalSection X N`) induces bijections
+$`\operatorname{Ext}^n(N \otimes \mathbb{Z}[X], F) \to \operatorname{Ext}^n(\pi \ggg N, \pi \ggg F)`
+in every degree {lean}`n`. -/
 theorem bijective_extComparison_tensorTautologicalSection
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (X.Elements ⥤ AddCommGrpCat.{w})]
     (N F : C ⥤ AddCommGrpCat.{w}) (n : ℕ) :
@@ -67,9 +79,11 @@ theorem bijective_extComparison_tensorTautologicalSection
     (elementsLeftKanCompIso X N) (α := tensorTautologicalSection X N)
     (NatTrans.ext (funext fun a ↦ by simp))).bijective n
 
-/-- **Cohomology of `X` on its category of elements.** Restricting along `π : X.Elements ⥤ C` and
-pulling back along `tautologicalSection X` induces bijections
-`Extⁿ(ℤ[X], G) → Extⁿ(ℤ[pt], π ⋙ G)` in every degree `n`. -/
+/-- *Cohomology of {lean}`X` on its category of elements.* Restricting along
+{lean}`(Elements.π X : X.Elements ⥤ C)` and pulling back along {lean}`tautologicalSection X` induces
+bijections
+$`\operatorname{Ext}^n(\mathbb{Z}[X], G) \to \operatorname{Ext}^n(\mathbb{Z}[\mathrm{pt}], \pi \ggg G)`
+in every degree {lean}`n`. -/
 theorem bijective_extComparison_tautologicalSection
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (X.Elements ⥤ AddCommGrpCat.{w})]
     (G : C ⥤ AddCommGrpCat.{w}) (n : ℕ) :
@@ -81,8 +95,10 @@ theorem bijective_extComparison_tautologicalSection
     (elementsLeftKanFreeConstIso X)
     (unit_comp_whiskerLeft_elementsLeftKanFreeConstIso_hom X)).bijective n
 
-/-- If `β : G ⟶ G'` is an isomorphism at every object where `X : C ⥤ Type w` is nonempty, then
-pushforward along `β` induces bijections `Extⁿ(ℤ[X], G) → Extⁿ(ℤ[X], G')` in every degree `n`. -/
+/-- If $`\beta : G \longrightarrow G'` is an isomorphism at every object where
+{lean}`X : C ⥤ Type w` is nonempty, then pushforward along {lean}`β` induces bijections
+$`\operatorname{Ext}^n(\mathbb{Z}[X], G) \to \operatorname{Ext}^n(\mathbb{Z}[X], G')` in every
+degree {lean}`n`. -/
 theorem bijective_postcomp_of_isIso_of_nonempty
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (X.Elements ⥤ AddCommGrpCat.{w})]
     {G G' : C ⥤ AddCommGrpCat.{w}} (β : G ⟶ G')
@@ -102,10 +118,11 @@ theorem bijective_postcomp_of_isIso_of_nonempty
   exact ((isExtComparisonBijective_id_of_isIso ((Elements.π X).whiskerLeft β)
       (𝟙 _)).bijective n).comp (bijective_extComparison_tautologicalSection.{t, t'} X G n)
 
-/-- **Relative cohomology of `(X, U)` on the category of elements of `X`.** For a subfunctor
-`U : Subfunctor X`, restricting along `π : X.Elements ⥤ C` and pulling back along
-`relTautologicalSection X U` gives bijections
-`Extⁿ(ℤ[X] / ℤ[U], G) → Extⁿ(ℤ[pt] / ℤ[U'], π ⋙ G)` in every degree `n`. -/
+/-- *Relative cohomology of $`(X, U)` on the category of elements of {lean}`X`.* For a subfunctor
+{lean}`U : Subfunctor X`, restricting along {lean}`(Elements.π X : X.Elements ⥤ C)` and pulling back
+along {lean}`relTautologicalSection X U` gives bijections
+$`\operatorname{Ext}^n(\mathbb{Z}[X] / \mathbb{Z}[U], G) \to \operatorname{Ext}^n(\mathbb{Z}[\mathrm{pt}] / \mathbb{Z}[U'], \pi \ggg G)`
+in every degree {lean}`n`. -/
 theorem bijective_extComparison_relTautologicalSection
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (X.Elements ⥤ AddCommGrpCat.{w})]
     (U : Subfunctor X) (G : C ⥤ AddCommGrpCat.{w}) (n : ℕ) :

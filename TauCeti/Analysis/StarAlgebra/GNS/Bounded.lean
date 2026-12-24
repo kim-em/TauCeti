@@ -19,14 +19,16 @@ set_option doc.verso true
 /-!
 # Bounded GNS operators and Hilbert-space completions
 
-Given a positive linear functional `φ : StarPositiveFunctional A` on a complex star algebra $`A`,
-the algebraic GNS quotient {name}`TauCeti.StarPositiveFunctional.GNS` φ is an inner product space
-carrying left multiplication {name}`TauCeti.StarPositiveFunctional.leftMul` φ $`a`, an element of
+Given a positive linear functional φ, a {name}`TauCeti.StarPositiveFunctional` on a complex star
+algebra $`A`, the algebraic GNS quotient {name}`TauCeti.StarPositiveFunctional.GNS` φ is an inner
+product space carrying left multiplication {name}`TauCeti.StarPositiveFunctional.leftMul` φ $`a`,
+an element of
 {name}`Module.End` over ℂ of {name}`TauCeti.StarPositiveFunctional.GNS` φ, which need not be
 bounded. Completing {name}`TauCeti.StarPositiveFunctional.GNS` φ produces the Hilbert space
 {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ, defined as the
 {name}`UniformSpace.Completion` of {name}`TauCeti.StarPositiveFunctional.GNS` φ together with the
-dense class map `φ.hilbertClassMap : A →ₗ[ℂ] φ.HilbertGNS`.
+dense class map {forward}`TauCeti.StarPositiveFunctional.hilbertClassMap` φ, a ℂ-linear map
+({name}`LinearMap`) from $`A` to {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ.
 
 For $`a : A` and $`R \ge 0`, left multiplication {name}`TauCeti.StarPositiveFunctional.leftMul` φ
 $`a` is bounded by $`R` on {name}`TauCeti.StarPositiveFunctional.GNS` φ if and only if the
@@ -46,7 +48,8 @@ is {forward}`TauCeti.StarPositiveFunctional.hilbertLeftMul` φ for $`\operatorna
 When $`A` is unital, the elements $`a : A` with {name}`Continuous` left multiplication
 {name}`TauCeti.StarPositiveFunctional.leftMul` φ $`a` form a unital star subalgebra
 {forward}`TauCeti.StarPositiveFunctional.boundedSubalgebra` φ, a {name}`StarSubalgebra` over ℂ of
-$`A` with a canonical $`\star`-representation in the C⋆-algebra `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`.
+$`A` with a canonical $`\star`-representation in the C⋆-algebra of continuous ℂ-linear maps
+({name}`ContinuousLinearMap`) from {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ to itself.
 Whenever a star-generating set of $`A` acts boundedly,
 {forward}`TauCeti.StarPositiveFunctional.boundedSubalgebra` φ $`= \top` and $`\varphi` is realized
 as the vector functional {forward}`TauCeti.StarPositiveFunctional.hilbertPositiveLinearMap` φ at
@@ -70,7 +73,8 @@ satisfies the quadratic-form bound with $`R = \|f a\|`.
 * {forward}`TauCeti.StarPositiveFunctional.hilbertCyclicVector`,
   {forward}`TauCeti.StarPositiveFunctional.hilbertPositiveLinearMap`: the cyclic vector in
   {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ and its positive vector functional on
-  `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`.
+  the continuous ℂ-linear maps ({name}`ContinuousLinearMap`) from
+  {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ to itself.
 * {forward}`TauCeti.StarPositiveFunctional.boundedSubalgebra`,
   {forward}`TauCeti.StarPositiveFunctional.boundedSubalgebraRepresentation`,
   {forward}`TauCeti.StarPositiveFunctional.boundedRepresentation`: the $`\star`-subalgebra of

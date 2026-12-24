@@ -11,39 +11,48 @@ public import TauCeti.CategoryTheory.Subfunctor.Representable
 import TauCeti.Algebra.Category.Grp.Adjunctions
 import TauCeti.Algebra.Homology.Ext.EquivFor
 
+set_option doc.verso true
+
 /-!
 # Quotient sieves cut out by a map to an acyclic object
 
-Given a functor `φ : C' ⥤ C`, corepresentable functors `H_A : C' ⥤ Type w` (corepresented by `A`)
-and `H_b : C ⥤ Type w` (corepresented by `b`), and a morphism `q : φ.obj A ⟶ b`, consider a
-subfunctor (sieve) `R : Subfunctor H_A` cut out by factoring through `q` along `φ`: a morphism
-`f : A ⟶ d` belongs to `R` if and only if `φ.map f` factors (uniquely) through `q`.
+Given a functor $`\varphi : C' \to C`, corepresentable functors $`H_A : C' \to \mathrm{Type}_w`
+(corepresented by $`A`) and $`H_b : C \to \mathrm{Type}_w` (corepresented by $`b`), and a morphism
+$`q : \varphi(A) \to b`, consider a subfunctor (sieve) $`R` of $`H_A` cut out by factoring through
+$`q` along $`\varphi`: a morphism $`f : A \to d` belongs to $`R` if and only if $`\varphi(f)`
+factors (uniquely) through $`q`.
 
-Using `CategoryTheory.Subfunctor.quotientSieveIso`, which identifies `φ ⋙ H_b ≅ R.toFunctor` when
-`φ` is full and faithful, we prove for a coefficient functor `F : C ⥤ AddCommGrpCat.{w}`:
+Using {name}`CategoryTheory.Subfunctor.quotientSieveIso`, which identifies $`H_b \circ \varphi`
+with the functor underlying $`R` when $`\varphi` is full and faithful, we prove for a coefficient
+functor $`F` from $`C` to {name}`AddCommGrpCat`:
 
-* If sections of `F` at `b` are detected by restriction along `φ` (in particular, if the degree-0
-  comparison map `Functor.extComparison` at `ℤ[H_b]` is injective), then any section
-  `x : F.obj (φ.obj A)` vanishing along every morphism in `R` satisfies `F.map q x = 0`
-  (`CategoryTheory.Subfunctor.map_eq_zero_of_quotientSieve`,
-  `CategoryTheory.Subfunctor.map_eq_zero_of_extComparison_injective`).
-* If `F.map q` is surjective and `ℤ[φ ⋙ H_b]` has surjective restriction from `F.obj b` in degree 0
-  and vanishing higher `Ext` into `φ ⋙ F` (in particular, if the comparison maps
-  `Functor.extComparison` at `ℤ[H_b]` are surjective in all degrees), then restriction along `R.ι`
-  induces a surjection `Extⁿ(ℤ[H_A], φ ⋙ F) → Extⁿ(ℤ[R], φ ⋙ F)` in every degree `n`
-  (`CategoryTheory.Subfunctor.precomp_whiskerRight_ι_surjective_of_quotientSieve`,
-  `CategoryTheory.Subfunctor.precomp_whiskerRight_ι_surjective_of_extComparison_surjective`).
+* If sections of $`F` at $`b` are detected by restriction along $`\varphi` (in particular, if the
+  degree-0 comparison map
+  {name (full := CategoryTheory.Functor.extComparison)}`Functor.extComparison` at
+  $`\mathbb{Z}[H_b]` is injective), then any section $`x \in F(\varphi(A))` vanishing along every
+  morphism in $`R` satisfies $`F(q)(x) = 0`
+  ({forward}`CategoryTheory.Subfunctor.map_eq_zero_of_quotientSieve`,
+  {forward}`CategoryTheory.Subfunctor.map_eq_zero_of_extComparison_injective`).
+* If $`F(q)` is surjective and $`\mathbb{Z}[H_b \circ \varphi]` has surjective restriction from
+  $`F(b)` in degree 0 and vanishing higher $`\operatorname{Ext}` into $`F \circ \varphi` (in
+  particular, if the comparison maps
+  {name (full := CategoryTheory.Functor.extComparison)}`Functor.extComparison` at
+  $`\mathbb{Z}[H_b]` are surjective in all degrees), then restriction along the inclusion
+  $`\iota_R : R \to H_A` induces a surjection
+  $`\operatorname{Ext}^n(\mathbb{Z}[H_A], F \circ \varphi) \to \operatorname{Ext}^n(\mathbb{Z}[R], F \circ \varphi)`
+  in every degree $`n`
+  ({forward}`CategoryTheory.Subfunctor.precomp_whiskerRight_ι_surjective_of_quotientSieve`,
+  {forward}`CategoryTheory.Subfunctor.precomp_whiskerRight_ι_surjective_of_extComparison_surjective`).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/TorsionTheories.lean` (declarations
-  `New.Variety.surjective_restrict_of_quotient_sieve`,
-  `New.Variety.map_eq_zero_of_dies_along_quotient_sieve`,
-  `New.Variety.surjective_and_map_eq_zero_of_quotient_sieve`); Apache 2.0, Copyright 2026
-  Anthropic, PBC. Generalized from `ULift (Hom A -)` and `IsAcyclicAt` to arbitrary
-  `CorepresentableBy` functors and sharp injectivity/surjectivity hypotheses on
-  `CategoryTheory.Functor.extComparison`.
+* \[ShortProof\]: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/TorsionTheories.lean (the source's lemmas on surjective restriction along a
+  quotient sieve and on vanishing along a quotient sieve, and the lemma combining them); Apache
+  2.0, Copyright 2026 Anthropic, PBC. Generalized from the source's {name}`ULift`-wrapped hom
+  functors and its acyclicity predicate to arbitrary
+  {name}`CategoryTheory.Functor.CorepresentableBy` functors and sharp injectivity/surjectivity
+  hypotheses on {name}`CategoryTheory.Functor.extComparison`.
 -/
 
 public section
@@ -59,9 +68,10 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C'] (φ : C
   {H_b : C ⥤ Type w} {b : C} (e_b : H_b.CorepresentableBy b)
   (R : Subfunctor H_A) (q : φ.obj A ⟶ b)
 
-/-- Pulling back the free-abelian morphism corresponding to `x : F.obj (φ.obj A)` along
-`R.quotientSieveIso` and `R.ι` yields the restriction along `φ` of the morphism corresponding to
-`F.map q x : F.obj b`. -/
+/-- Pulling back the free-abelian morphism corresponding to {lean}`x : F.obj (φ.obj A)` along
+{name (scope := "TauCeti.CategoryTheory.Subfunctor.Representable")}`CategoryTheory.Subfunctor.quotientSieveIso`
+of $`R` and {lean}`R.ι` yields the restriction along {lean}`φ` of the morphism corresponding to
+{lean}`F.map q x : F.obj b`. -/
 theorem quotientSieveIso_hom_comp_freeHomAddEquiv_symm [φ.Full] [φ.Faithful]
     {F : C ⥤ AddCommGrpCat.{w}}
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
@@ -85,10 +95,11 @@ theorem quotientSieveIso_hom_comp_freeHomAddEquiv_symm [φ.Full] [φ.Faithful]
     e_b.freeHomAddEquiv_symm_apply_app_of, Functor.comp_map, φ.map_preimage, Functor.map_comp,
     AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply]
 
-/-- If `φ : C' ⥤ C` is full, `R : Subfunctor H_A` contains every morphism `f : A ⟶ d` whose image
-`φ.map f` factors through `q : φ.obj A ⟶ b`, and sections of `F` at `b` are determined by their
-restrictions along `φ`, then any section `x : F.obj (φ.obj A)` vanishing along every morphism in `R`
-satisfies `F.map q x = 0`. -/
+/-- If {lean}`φ : C' ⥤ C` is full, {lean}`R : Subfunctor H_A` contains every morphism
+$`f : A \longrightarrow d` whose image $`\varphi(f)` factors through {lean}`q : φ.obj A ⟶ b`, and
+sections of {lean}`F` at {lean}`b` are determined by their restrictions along {lean}`φ`, then any
+section {lean}`x : F.obj (φ.obj A)` vanishing along every morphism in {lean}`R` satisfies
+{lean}`F.map q x = 0`. -/
 theorem map_eq_zero_of_quotientSieve [φ.Full] {F : C ⥤ AddCommGrpCat.{w}}
     (h_mem : ∀ {d : C'} (f : A ⟶ d) (g : b ⟶ φ.obj d), q ≫ g = φ.map f →
       e_A.homEquiv f ∈ R.obj d)
@@ -106,10 +117,13 @@ theorem map_eq_zero_of_quotientSieve [φ.Full] {F : C ⥤ AddCommGrpCat.{w}}
     AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply] using
     h_dies d (φ.preimage (q ≫ e_b.homEquiv.symm g)) (h_mem _ _ (φ.map_preimage _).symm)
 
-/-- If `φ : C' ⥤ C` is full and faithful, `R : Subfunctor H_A` is cut out uniquely by factoring
-through `q : φ.obj A ⟶ b`, every map `ℤ[φ ⋙ H_b] ⟶ φ ⋙ F` comes from a section of `F` at `b`,
-higher `Ext` groups of `ℤ[φ ⋙ H_b]` into `φ ⋙ F` vanish, and `F.map q` is surjective, then
-restriction `Extⁿ(ℤ[H_A], φ ⋙ F) → Extⁿ(ℤ[R], φ ⋙ F)` is surjective in every degree `n`. -/
+/-- If {lean}`φ : C' ⥤ C` is full and faithful, {lean}`R : Subfunctor H_A` is cut out uniquely by
+factoring through $`q : \varphi(A) \longrightarrow b`, every map
+$`\mathbb{Z}[\varphi \ggg H_b] \longrightarrow \varphi \ggg F` comes from a section of {lean}`F` at
+{lean}`b`, higher {name}`Ext` groups of $`\mathbb{Z}[\varphi \ggg H_b]` into {lean}`φ ⋙ F` vanish,
+and {lean}`F.map q` is surjective, then restriction
+$`\operatorname{Ext}^n(\mathbb{Z}[H_A], \varphi \ggg F) \to \operatorname{Ext}^n(\mathbb{Z}[R], \varphi \ggg F)`
+is surjective in every degree {lean}`n`. -/
 theorem precomp_whiskerRight_ι_surjective_of_quotientSieve [φ.Full] [φ.Faithful]
     [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})] {F : C ⥤ AddCommGrpCat.{w}}
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
@@ -143,8 +157,8 @@ theorem precomp_whiskerRight_ι_surjective_of_quotientSieve [φ.Full] [φ.Faithf
     exact Function.surjective_to_subsingleton _
 
 include e_b in
-/-- Corollary of `Subfunctor.map_eq_zero_of_quotientSieve` when the degree-0 comparison map
-`Functor.extComparison` at `ℤ[H_b]` is injective. -/
+/-- Corollary of {name}`Subfunctor.map_eq_zero_of_quotientSieve` when the degree-0 comparison map
+{name}`Functor.extComparison` at $`\mathbb{Z}[H_b]` is injective. -/
 theorem map_eq_zero_of_extComparison_injective [φ.Full]
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})]
     {F : C ⥤ AddCommGrpCat.{w}}
@@ -162,8 +176,9 @@ theorem map_eq_zero_of_extComparison_injective [φ.Full]
   exact h_whisker.comp (e_b.freeHomAddEquiv F).symm.injective
 
 include e_b in
-/-- Corollary of `Subfunctor.precomp_whiskerRight_ι_surjective_of_quotientSieve` when the
-comparison maps `Functor.extComparison` at `ℤ[H_b]` are surjective in every degree. -/
+/-- Corollary of {name}`Subfunctor.precomp_whiskerRight_ι_surjective_of_quotientSieve` when the
+comparison maps {name}`Functor.extComparison` at $`\mathbb{Z}[H_b]` are surjective in every degree.
+-/
 theorem precomp_whiskerRight_ι_surjective_of_extComparison_surjective
     [φ.Full] [φ.Faithful]
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})]

@@ -21,13 +21,15 @@ public import TauCeti.CategoryTheory.Yoneda
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # Cohomology of functors as Ext groups
 
 Let `C` be a category. For a functor `Y : C ⥤ Type w`, write `ℤ[Y] = Y ⋙ AddCommGrpCat.free` for
 the functor `c ↦ ℤ[Y(c)]`. For functors `N, F : C ⥤ AddCommGrpCat` the groups `Extⁿ(N, F)` are
 Mathlib's Ext groups of the abelian category `C ⥤ AddCommGrpCat`, and `Extⁿ(ℤ[Y], F)` is the
-*cohomology of `Y` with coefficients in `F`*. Pull-back along `α : N' ⟶ N` is
+_cohomology of `Y` with coefficients in `F`_. Pull-back along `α : N' ⟶ N` is
 `(Ext.mk₀ α).precomp F _`, push-forward along `β : F ⟶ F'` is `(Ext.mk₀ β).postcomp N _`, and a
 subfunctor `U` of `V` gives the relative groups `Extⁿ(ℤ[V] / ℤ[U], F)`, with `ℤ[V] / ℤ[U]` the
 cokernel of the monomorphism `ℤ[U] ⟶ ℤ[V]` (`CategoryTheory.Subfunctor.shortExact_free`), which
@@ -44,7 +46,7 @@ This file fixes the vocabulary built on these groups and proves the basic facts 
 general notion of a morphism inducing bijections on `Extⁿ(-, F)`
 (`CategoryTheory.IsExtEquivFor`) is in `TauCeti.Algebra.Homology.Ext.EquivFor`.
 
-* `CategoryTheory.Subfunctor.IsDenseFor F U`: a subfunctor `U` of `Y` is *dense for `F`* if its
+* `CategoryTheory.Subfunctor.IsDenseFor F U`: a subfunctor `U` of `Y` is _dense for `F`_ if its
   preimage under every map `y : R ⟶ Y` from a corepresentable functor gives an equivalence
   `ℤ[y⁻¹ U] ⟶ ℤ[R]` for `F`; and `CategoryTheory.IsCoverFor F p`: a map `p : E ⟶ Y` is a *cover
   for `F`* if the inclusion of its image gives an equivalence for `F`.
@@ -67,7 +69,7 @@ general notion of a morphism inducing bijections on `Extⁿ(-, F)`
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
+* \[ShortProof\]: `grh-lean`, https://github.com/lsernau/grh-lean, file
   `src/Lib/Cohomology/Etale/Basic.lean` (declarations `New.Variety.IsCohomDense`,
   `New.Variety.homReprEquiv`, `New.Variety.relFreeAb`) and
   `src/Lib/Cohomology/Etale/BijectiveComparisons.lean` (`New.Variety.IsCover`), and
@@ -87,24 +89,25 @@ universe t w v u
 
 namespace CategoryTheory
 
-/-! ### Free abelian functors and relative chains -/
+/-! # Free abelian functors and relative chains -/
 
 section Free
 
 variable {C : Type u} [Category.{v} C]
 
-/-- For a subfunctor `U` of `Y`, the sequence `ℤ[U] ⟶ ℤ[Y] ⟶ ℤ[Y] / ℤ[U]` is short exact. Its
-long exact Ext sequence is the long exact sequence of the pair `(Y, U)`. -/
+/-- For a subfunctor {lean}`U` of {lean}`Y`, the sequence
+$`\mathbb{Z}[U] \longrightarrow \mathbb{Z}[Y] \longrightarrow \mathbb{Z}[Y] / \mathbb{Z}[U]` is
+short exact. Its long exact Ext sequence is the long exact sequence of the pair $`(Y, U)`. -/
 lemma Subfunctor.shortExact_free {Y : C ⥤ Type w} (U : Subfunctor Y) :
     (ShortComplex.mk (Functor.whiskerRight U.ι AddCommGrpCat.free)
       (cokernel.π (Functor.whiskerRight U.ι AddCommGrpCat.free))
       (cokernel.condition _)).ShortExact :=
   ShortComplex.ShortExact.mk' (ShortComplex.exact_cokernel _) inferInstance inferInstance
 
-/-- If `A = B`, then `Extᵏ(ℤ[Y] / ℤ[A], F)` is a subsingleton exactly when `Extᵏ(ℤ[Y] / ℤ[B], F)`
-is: equality of subfunctors preserves the vanishing of relative Ext in each degree. Rewriting along
-`A = B` directly fails, since the cokernel depends on an instance argument stated in terms of
-`A`. -/
+/-- If $`A = B`, then $`\operatorname{Ext}^k(\mathbb{Z}[Y] / \mathbb{Z}[A], F)` is a subsingleton
+exactly when $`\operatorname{Ext}^k(\mathbb{Z}[Y] / \mathbb{Z}[B], F)` is: equality of subfunctors
+preserves the vanishing of relative Ext in each degree. Rewriting along $`A = B` directly fails,
+since the cokernel depends on an instance argument stated in terms of {lean}`A`. -/
 lemma subsingleton_ext_cokernel_congr [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     {F : C ⥤ AddCommGrpCat.{w}} {Y : C ⥤ Type w} {A B : Subfunctor Y} (e : A = B) (k : ℕ) :
     Subsingleton (Ext.{t} (cokernel (Functor.whiskerRight A.ι AddCommGrpCat.free)) F k) ↔
@@ -112,7 +115,8 @@ lemma subsingleton_ext_cokernel_congr [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   subst e
   rfl
 
-/-- In the relative free abelian functor `ℤ[Y] / ℤ[U]`, the class of a point of `U` vanishes. -/
+/-- In the relative free abelian functor $`\mathbb{Z}[Y] / \mathbb{Z}[U]`, the class of a point of
+{lean}`U` vanishes. -/
 lemma Subfunctor.cokernel_π_free_app_freeMk_of_mem {Y : C ⥤ Type w} (U : Subfunctor Y) {d : C}
     {y : Y.obj d} (hy : y ∈ U.obj d) :
     (cokernel.π (Functor.whiskerRight U.ι AddCommGrpCat.free)).app d
@@ -121,8 +125,8 @@ lemma Subfunctor.cokernel_π_free_app_freeMk_of_mem {Y : C ⥤ Type w} (U : Subf
     (cokernel.condition (Functor.whiskerRight U.ι AddCommGrpCat.free))
   rwa [U.whiskerRight_ι_free_comp_app_freeMk] at hcond
 
-/-- Pushing a projected free generator `[y]` in `ℤ[Y] / ℤ[U]` along a morphism `f : c ⟶ d` gives
-`[Y.map f y]`. -/
+/-- Pushing a projected free generator $`[y]` in $`\mathbb{Z}[Y] / \mathbb{Z}[U]` along a morphism
+$`f : c \longrightarrow d` gives {lean}`[Y.map f y]`. -/
 lemma Subfunctor.cokernel_map_cokernel_π_freeMk {Y : C ⥤ Type w} (U : Subfunctor Y)
     {c d : C} (f : c ⟶ d) (y : Y.obj c) :
     (cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free)).map f
@@ -133,8 +137,9 @@ lemma Subfunctor.cokernel_map_cokernel_π_freeMk {Y : C ⥤ Type w} (U : Subfunc
   rw [← NatTrans.naturality_apply (cokernel.π (Functor.whiskerRight U.ι AddCommGrpCat.free)) f
     (AddCommGrpCat.freeMk y), Functor.comp_map, AddCommGrpCat.free_map_apply]
 
-/-- The morphism of relative free abelian functors `ℤ[E] / ℤ[u⁻¹ U] ⟶ ℤ[Y] / ℤ[U]` induced by a
-morphism `u : E ⟶ Y` and a subfunctor `U : Subfunctor Y`. -/
+/-- The morphism of relative free abelian functors
+$`\mathbb{Z}[E] / \mathbb{Z}[u^{-1} U] \longrightarrow \mathbb{Z}[Y] / \mathbb{Z}[U]` induced by a
+morphism $`u : E \longrightarrow Y` and a subfunctor {lean}`U : Subfunctor Y`. -/
 noncomputable def Subfunctor.relFreeMap {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y) :
     cokernel (Functor.whiskerRight (U.preimage u).ι AddCommGrpCat.free) ⟶
       cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free) :=
@@ -142,7 +147,7 @@ noncomputable def Subfunctor.relFreeMap {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : 
     (Functor.whiskerRight u AddCommGrpCat.free) <| by
     rw [← Functor.whiskerRight_comp, ← Functor.whiskerRight_comp, U.fromPreimage_ι u]
 
-/-- Compatibility of `Subfunctor.relFreeMap` with the cokernel projections. -/
+/-- Compatibility of {name}`Subfunctor.relFreeMap` with the cokernel projections. -/
 @[reassoc (attr := simp)]
 lemma Subfunctor.cokernel_π_relFreeMap {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y) :
     cokernel.π (Functor.whiskerRight (U.preimage u).ι AddCommGrpCat.free) ≫
@@ -151,7 +156,7 @@ lemma Subfunctor.cokernel_π_relFreeMap {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : 
         cokernel.π (Functor.whiskerRight U.ι AddCommGrpCat.free) :=
   cokernel.π_desc _ _ _
 
-/-- Pointwise action of `Subfunctor.relFreeMap u U` on a projected free generator `[x]`. -/
+/-- Pointwise action of {lean}`Subfunctor.relFreeMap u U` on a projected free generator $`[x]`. -/
 lemma Subfunctor.relFreeMap_app_cokernel_π_freeMk {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y)
     {d : C} (x : E.obj d) :
     (Subfunctor.relFreeMap u U).app d
@@ -164,8 +169,9 @@ lemma Subfunctor.relFreeMap_app_cokernel_π_freeMk {E Y : C ⥤ Type w} (u : E �
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, ConcreteCategory.comp_apply] at h
   rwa [AddCommGrpCat.free_map_apply] at h
 
-/-- Restricting the relative chains `ℤ[Y] / ℤ[U]` along a functor `G` gives the relative chains of
-the restricted subfunctor `U.whiskerLeft G`, since precomposition with `G` preserves cokernels. -/
+/-- Restricting the relative chains $`\mathbb{Z}[Y] / \mathbb{Z}[U]` along a functor {lean}`G` gives
+the relative chains of the restricted subfunctor {lean}`U.whiskerLeft G`, since precomposition with
+{lean}`G` preserves cokernels. -/
 noncomputable def Subfunctor.whiskerLeftCokernelFreeIso {D : Type*} [Category* D] (G : D ⥤ C)
     {Y : C ⥤ Type w} (U : Subfunctor Y) :
     G ⋙ cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free) ≅
@@ -183,7 +189,7 @@ noncomputable def Subfunctor.whiskerLeftCokernelFreeIso {D : Type*} [Category* D
   PreservesCokernel.iso ((Functor.whiskeringLeft _ _ AddCommGrpCat.{w}).obj G) _ ≪≫
     (cokernelIsoOfEq h ≪≫ cokernelEpiComp _ _).symm
 
-/-- `Subfunctor.whiskerLeftCokernelFreeIso` is compatible with the cokernel projections. -/
+/-- {name}`Subfunctor.whiskerLeftCokernelFreeIso` is compatible with the cokernel projections. -/
 @[reassoc (attr := simp)]
 lemma Subfunctor.whiskerLeft_cokernel_π_whiskerLeftCokernelFreeIso_hom {D : Type*} [Category* D]
     (G : D ⥤ C) {Y : C ⥤ Type w} (U : Subfunctor Y) :
@@ -195,8 +201,8 @@ lemma Subfunctor.whiskerLeft_cokernel_π_whiskerLeftCokernelFreeIso_hom {D : Typ
   exact (PreservesCokernel.π_iso_hom_assoc (G := (Functor.whiskeringLeft _ _ _).obj G) ..).trans
     (by simp)
 
-/-- In `ℤ[Y] / ℤ[U]`, the class of a point `y ∈ Y(d)` is killed by every map `g : d ⟶ e` that moves
-`y` into `U`. -/
+/-- In $`\mathbb{Z}[Y] / \mathbb{Z}[U]`, the class of a point $`y \in Y(d)` is killed by every map
+$`g : d \longrightarrow e` that moves {lean}`y` into {lean}`U`. -/
 lemma Subfunctor.preimage_le_annihilatorSubfunctor_cokernel {Y : C ⥤ Type (max v w)}
     (U : Subfunctor Y) {d : C} (y : Y.obj d) :
     U.preimage (uliftCoyonedaEquiv.{w}.symm y) ≤
@@ -208,8 +214,9 @@ lemma Subfunctor.preimage_le_annihilatorSubfunctor_cokernel {Y : C ⥤ Type (max
   rw [Functor.mem_annihilatorSubfunctor_iff, U.cokernel_map_cokernel_π_freeMk]
   exact U.cokernel_π_free_app_freeMk_of_mem hg
 
-/-- Let `L` be a functor out of `C ⥤ Type w`. For a monomorphism `g : E ⟶ Y` with range `U`, the
-morphism `L.map g` is an equivalence for `F` exactly when `L.map U.ι` is. -/
+/-- Let {lean}`L` be a functor out of {lean}`C ⥤ Type w`. For a monomorphism
+$`g : E \longrightarrow Y` with range {lean}`U`, the morphism {lean}`L.map g` is an equivalence for
+{lean}`F` exactly when {lean}`L.map U.ι` is. -/
 lemma isExtEquivFor_map_iff_of_range_eq {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasExt.{t} 𝒜]
     {F : 𝒜} (L : (C ⥤ Type w) ⥤ 𝒜) {E Y : C ⥤ Type w} (g : E ⟶ Y) [Mono g] {U : Subfunctor Y}
     (h : Subfunctor.range g = U) :
@@ -217,11 +224,11 @@ lemma isExtEquivFor_map_iff_of_range_eq {𝒜 : Type*} [Category* 𝒜] [Abelian
   rw [← Subfunctor.isoOfRangeEq_hom_ι g h, L.map_comp]
   exact (isExtEquivFor_of_isIso _).comp_iff_right _
 
-/-! ### The additive Yoneda lemma -/
+/-! # The additive Yoneda lemma -/
 
-/-- **Additive Yoneda lemma.** If `Y : C ⥤ Type w` is corepresented by `A`, morphisms from the
-free abelian functor `ℤ[Y]` to `F` are the elements of `F(A)`: a morphism is sent to the image of
-the universal element. -/
+/-- *Additive Yoneda lemma.* If {lean}`Y : C ⥤ Type w` is corepresented by {lean}`A`, morphisms from
+the free abelian functor $`\mathbb{Z}[Y]` to {lean}`F` are the elements of $`F(A)`: a morphism is
+sent to the image of the universal element. -/
 def Functor.CorepresentableBy.freeHomAddEquiv {Y : C ⥤ Type w} {A : C}
     (e : Y.CorepresentableBy A) (F : C ⥤ AddCommGrpCat.{w}) :
     (Y ⋙ AddCommGrpCat.free ⟶ F) ≃+ F.obj A where
@@ -242,10 +249,11 @@ lemma Functor.CorepresentableBy.freeHomAddEquiv_apply {Y : C ⥤ Type w} {A : C}
     e.freeHomAddEquiv F f = f.app A (FreeAddCommGroup.of (e.homEquiv (𝟙 A))) :=
   e.natTransEquiv_apply _ _
 
-/-- The morphism `ℤ[Y] ⟶ F` corresponding to `g ∈ F(A)` sends the generator of `y ∈ Y(c)`, the
-image of a morphism `A ⟶ c`, to the image of `g` under that morphism. Not a `simp` lemma: its
-left-hand side is not in simp normal form, since `simp` rewrites the type of `FreeAddCommGroup.of y`
-through `Functor.comp_obj`. -/
+/-- The morphism $`\mathbb{Z}[Y] \longrightarrow F` corresponding to $`g \in F(A)` sends the
+generator of $`y \in Y(c)`, the image of a morphism $`A \longrightarrow c`, to the image of
+{lean}`g` under that morphism. Not a {tactic}`simp` lemma: its left-hand side is not in simp normal
+form, since {tactic}`simp` rewrites the type of {lean}`FreeAddCommGroup.of y` through
+{name}`Functor.comp_obj`. -/
 lemma Functor.CorepresentableBy.freeHomAddEquiv_symm_apply_app_of {Y : C ⥤ Type w} {A : C}
     (e : Y.CorepresentableBy A) (F : C ⥤ AddCommGrpCat.{w}) (g : F.obj A) {c : C} (y : Y.obj c) :
     ((e.freeHomAddEquiv F).symm g).app c (FreeAddCommGroup.of y) = F.map (e.homEquiv.symm y) g := by
@@ -260,9 +268,9 @@ lemma Functor.CorepresentableBy.freeHomAddEquiv_symm_apply_app_of {Y : C ⥤ Typ
   rw [Equiv.symm_apply_apply, ← hf, hk]
   exact NatTrans.naturality_apply f k (FreeAddCommGroup.of (e.homEquiv (𝟙 A)))
 
-/-- For the corepresentation of `uliftCoyoneda.obj (op c)` by `c`, the morphism
-`ℤ[uliftCoyoneda.obj (op c)] ⟶ N` corresponding to `s ∈ N(c)` sends the generator of `f : c ⟶ d`
-to `N(f)(s)`. -/
+/-- For the corepresentation of {lean}`uliftCoyoneda.{w}.obj (.op c)` by {lean}`c`, the morphism
+$`\mathbb{Z}[\operatorname{uliftCoyoneda}(\operatorname{op}(c))] \longrightarrow N` corresponding to
+$`s \in N(c)` sends the generator of $`f : c \longrightarrow d` to $`N(f)(s)`. -/
 lemma uliftCoyoneda_freeHomAddEquiv_symm_app_freeMk (N : C ⥤ AddCommGrpCat.{max w v}) {c : C}
     (s : N.obj c) {d : C} (f : (uliftCoyoneda.{w}.obj (Opposite.op c)).obj d) :
     (((Functor.corepresentableByUliftFunctorEquiv.{w}.symm
@@ -298,10 +306,11 @@ instance projective_free {Y : C ⥤ Type w} [Y.IsCorepresentable] :
     refine ⟨(e.freeHomAddEquiv E).symm x, ?_⟩
     rw [e.freeHomAddEquiv_symm_comp, hx, AddEquiv.symm_apply_apply]
 
-/-- The additive Yoneda bijection is natural in the functor: for functors `Y` and `Y'`
-corepresented by `A` and `A'`, precomposing a morphism `ℤ[Y] ⟶ F` with `ℤ[u]` for `u : Y' ⟶ Y`
-applies `F` to the morphism `A ⟶ A'` that classifies `u`, the one corresponding to the image under
-`u` of the universal element of `Y'`. -/
+/-- The additive Yoneda bijection is natural in the functor: for functors {lean}`Y` and {lean}`Y'`
+corepresented by {lean}`A` and {lean}`A'`, precomposing a morphism
+$`\mathbb{Z}[Y] \longrightarrow F` with $`\mathbb{Z}[u]` for $`u : Y' \longrightarrow Y` applies
+{lean}`F` to the morphism $`A \longrightarrow A'` that classifies {lean}`u`, the one corresponding
+to the image under {lean}`u` of the universal element of {lean}`Y'`. -/
 lemma Functor.CorepresentableBy.freeHomAddEquiv_whiskerRight_comp {Y Y' : C ⥤ Type w} {A A' : C}
     (e : Y.CorepresentableBy A) (e' : Y'.CorepresentableBy A') (u : Y' ⟶ Y)
     (F : C ⥤ AddCommGrpCat.{w}) (f : Y ⋙ AddCommGrpCat.free ⟶ F) :
@@ -318,34 +327,35 @@ section ExtZero
 
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
-/-- **The additive Yoneda lemma in degree `0`.** If `Y` is corepresented by `A`, then
-`Ext⁰(ℤ[Y], F) ≃ F(A)`: a class of degree `0` is a morphism `ℤ[Y] ⟶ F`
-(`CategoryTheory.Abelian.Ext.addEquiv₀`), which is an element of `F(A)`
-(`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`). -/
+/-- *The additive Yoneda lemma in degree $`0`.* If {lean}`Y` is corepresented by {lean}`A`, then
+$`\operatorname{Ext}^0(\mathbb{Z}[Y], F) \simeq F(A)`: a class of degree $`0` is a morphism
+$`\mathbb{Z}[Y] \longrightarrow F` ({name}`CategoryTheory.Abelian.Ext.addEquiv₀`), which is an
+element of $`F(A)` ({name}`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`). -/
 noncomputable def Functor.CorepresentableBy.extZeroAddEquiv {Y : C ⥤ Type w} {A : C}
     (e : Y.CorepresentableBy A) (F : C ⥤ AddCommGrpCat.{w}) :
     Ext.{t} (Y ⋙ AddCommGrpCat.free) F 0 ≃+ F.obj A :=
   Ext.addEquiv₀.trans (e.freeHomAddEquiv F)
 
-/-- `e.extZeroAddEquiv F` reads a class of degree `0` as a morphism `ℤ[Y] ⟶ F` and applies the
-additive Yoneda lemma. -/
+/-- {lean}`e.extZeroAddEquiv F` reads a class of degree $`0` as a morphism
+$`\mathbb{Z}[Y] \longrightarrow F` and applies the additive Yoneda lemma. -/
 lemma Functor.CorepresentableBy.extZeroAddEquiv_apply {Y : C ⥤ Type w} {A : C}
     (e : Y.CorepresentableBy A) (F : C ⥤ AddCommGrpCat.{w})
     (x : Ext.{t} (Y ⋙ AddCommGrpCat.free) F 0) :
     e.extZeroAddEquiv F x = e.freeHomAddEquiv F (Ext.addEquiv₀ x) :=
   (rfl)
 
-/-- The class of degree `0` corresponding to an element `a` of `F(A)` is that of the morphism
-`ℤ[Y] ⟶ F` corresponding to `a`. -/
+/-- The class of degree $`0` corresponding to an element {lean}`a` of $`F(A)` is that of the
+morphism $`\mathbb{Z}[Y] \longrightarrow F` corresponding to {lean}`a`. -/
 @[simp]
 lemma Functor.CorepresentableBy.extZeroAddEquiv_symm_apply {Y : C ⥤ Type w} {A : C}
     (e : Y.CorepresentableBy A) (F : C ⥤ AddCommGrpCat.{w}) (a : F.obj A) :
     (e.extZeroAddEquiv F).symm a = Ext.mk₀ ((e.freeHomAddEquiv F).symm a) :=
   (rfl)
 
-/-- Under the additive Yoneda lemma in degree `0`, for functors `Y` and `Y'` corepresented by `A`
-and `A'`, pull-back along `ℤ[u]` for `u : Y' ⟶ Y` applies `F` to the morphism `A ⟶ A'` that
-classifies `u`. -/
+/-- Under the additive Yoneda lemma in degree $`0`, for functors {lean}`Y` and {lean}`Y'`
+corepresented by {lean}`A` and {lean}`A'`, pull-back along $`\mathbb{Z}[u]` for
+$`u : Y' \longrightarrow Y` applies {lean}`F` to the morphism $`A \longrightarrow A'` that
+classifies {lean}`u`. -/
 lemma Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_comp {Y Y' : C ⥤ Type w}
     {A A' : C} (e : Y.CorepresentableBy A) (e' : Y'.CorepresentableBy A') (u : Y' ⟶ Y)
     (F : C ⥤ AddCommGrpCat.{w}) (x : Ext.{t} (Y ⋙ AddCommGrpCat.free) F 0) :
@@ -355,8 +365,9 @@ lemma Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_comp {Y Y' : 
   rw [extZeroAddEquiv_apply, extZeroAddEquiv_apply, TauCeti.ext_addEquiv₀_mk₀_comp,
     e.freeHomAddEquiv_whiskerRight_comp e']
 
-/-- Under the additive Yoneda lemma in degree `0`, pull-back along `ℤ[e.precompEndo g]` applies
-`F(g)`: the morphism `A ⟶ A` classifying `e.precompEndo g` is `g`. -/
+/-- Under the additive Yoneda lemma in degree $`0`, pull-back along
+$`\mathbb{Z}[\operatorname{precompEndo}(e, g)]` applies $`F(g)`: the morphism $`A \longrightarrow A`
+classifying {lean}`e.precompEndo g` is {lean}`g`. -/
 lemma Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_precompEndo_comp
     {Y : C ⥤ Type w} {A : C} (e : Y.CorepresentableBy A) (g : A ⟶ A) (F : C ⥤ AddCommGrpCat.{w})
     (x : Ext.{t} (Y ⋙ AddCommGrpCat.free) F 0) :
@@ -366,10 +377,11 @@ lemma Functor.CorepresentableBy.extZeroAddEquiv_mk₀_whiskerRight_precompEndo_c
 
 end ExtZero
 
-/-- Let `Y` and `Y'` be corepresented by `A` and `A'`. A map `u : Y' ⟶ Y` is an equivalence for
-`F` exactly when `F` maps the morphism `A ⟶ A'` classifying `u` to a bijection: both free functors
-are projective, so their cohomology vanishes in positive degrees, and in degree `0` the additive
-Yoneda lemma turns pull-back along `u` into this map. -/
+/-- Let {lean}`Y` and {lean}`Y'` be corepresented by {lean}`A` and {lean}`A'`. A map
+$`u : Y' \longrightarrow Y` is an equivalence for {lean}`F` exactly when {lean}`F` maps the morphism
+$`A \longrightarrow A'` classifying {lean}`u` to a bijection: both free functors are projective, so
+their cohomology vanishes in positive degrees, and in degree $`0` the additive Yoneda lemma turns
+pull-back along {lean}`u` into this map. -/
 lemma Functor.CorepresentableBy.isExtEquivFor_whiskerRight_free_iff
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] {Y Y' : C ⥤ Type w} {A A' : C}
     (e : Y.CorepresentableBy A) (e' : Y'.CorepresentableBy A') (u : Y' ⟶ Y)
@@ -400,13 +412,15 @@ lemma Functor.CorepresentableBy.isExtEquivFor_whiskerRight_free_iff
       have := Ext.subsingleton_of_projective.{t} (Y' ⋙ AddCommGrpCat.free) F n
       exact ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
-/-! ### Disjoint unions -/
+/-! # Disjoint unions -/
 
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [EnoughInjectives (C ⥤ AddCommGrpCat.{w})]
 
 /-- The cohomology of a disjoint union of functors is the product of the cohomology groups of the
-pieces: for a coproduct `∐ Xᵢ` of functors `C ⥤ Type w`, restriction to the summands is an
-isomorphism `Extⁿ(ℤ[∐ Xᵢ], F) ≃+ ∀ i, Extⁿ(ℤ[Xᵢ], F)`. -/
+pieces: for a coproduct $`\coprod_i X_i` of functors {lean}`C ⥤ Type w`, restriction to the summands
+is an isomorphism
+$`\operatorname{Ext}^n(\mathbb{Z}[\coprod_i X_i], F) \simeq_{+} \prod_i \operatorname{Ext}^n(\mathbb{Z}[X_i], F)`.
+-/
 noncomputable def extFreeCoproductAddEquiv {J : Type*} {X : J → C ⥤ Type w} {c : Cofan X}
     (hc : IsColimit c) (F : C ⥤ AddCommGrpCat.{w}) (n : ℕ) :
     Ext.{t} (c.pt ⋙ AddCommGrpCat.free) F n ≃+ ∀ i, Ext.{t} (X i ⋙ AddCommGrpCat.free) F n :=
@@ -437,22 +451,24 @@ lemma mk₀_comp_extFreeCoproductAddEquiv_symm {J : Type*} {X : J → C ⥤ Type
 
 end Free
 
-/-! ### Density and covers -/
+/-! # Density and covers -/
 
 section Density
 
 variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   (F : C ⥤ AddCommGrpCat.{w})
 
-/-- A subfunctor `U` of `Y : C ⥤ Type w` is *dense for* `F` if for every map `y : R ⟶ Y` from a
-corepresentable functor (a point of `Y` with values in an object of `C`), the inclusion of the
-preimage `y⁻¹ U` into `R` induces an equivalence `ℤ[y⁻¹ U] ⟶ ℤ[R]` for `F`. -/
+/-- A subfunctor {lean}`U` of {lean}`Y : C ⥤ Type w` is _dense for_ {lean}`F` if for every map
+$`y : R \longrightarrow Y` from a corepresentable functor (a point of {lean}`Y` with values in an
+object of {lean}`C`), the inclusion of the preimage $`y^{-1} U` into $`R` induces an equivalence
+$`\mathbb{Z}[y^{-1} U] \longrightarrow \mathbb{Z}[R]` for {lean}`F`. -/
 def Subfunctor.IsDenseFor {Y : C ⥤ Type w} (U : Subfunctor Y) : Prop :=
   ∀ ⦃R : C ⥤ Type w⦄ [R.IsCorepresentable] (y : R ⟶ Y),
     IsExtEquivFor.{t} F (Functor.whiskerRight (U.preimage y).ι AddCommGrpCat.free)
 
-/-- A map `p : E ⟶ Y` of functors `C ⥤ Type w` is a *cover for* `F` if the inclusion of its image
-into `Y` induces an equivalence `ℤ[im p] ⟶ ℤ[Y]` for `F`. -/
+/-- A map $`p : E \longrightarrow Y` of functors {lean}`C ⥤ Type w` is a _cover for_ {lean}`F` if
+the inclusion of its image into {lean}`Y` induces an equivalence
+$`\mathbb{Z}[im p] \longrightarrow \mathbb{Z}[Y]` for {lean}`F`. -/
 def IsCoverFor {E Y : C ⥤ Type w} (p : E ⟶ Y) : Prop :=
   IsExtEquivFor.{t} F (Functor.whiskerRight (Subfunctor.range p).ι AddCommGrpCat.free)
 
@@ -464,9 +480,9 @@ lemma Subfunctor.isDenseFor_top (Y : C ⥤ Type w) : (⊤ : Subfunctor Y).IsDens
     rw [(Subfunctor.preimage_eq_top_iff _ _).2 le_top]
     exact isExtEquivFor_of_isIso _
 
-/-- A subfunctor `U` of `Y` is dense for `F` exactly when, for every map `y : R ⟶ Y` from a
-corepresentable functor, the relative cohomology `Extⁿ(ℤ[R] / ℤ[y⁻¹ U], F)` vanishes in every
-degree. -/
+/-- A subfunctor {lean}`U` of {lean}`Y` is dense for {lean}`F` exactly when, for every map
+$`y : R \longrightarrow Y` from a corepresentable functor, the relative cohomology
+$`\operatorname{Ext}^n(\mathbb{Z}[R] / \mathbb{Z}[y^{-1} U], F)` vanishes in every degree. -/
 lemma Subfunctor.isDenseFor_iff_forall_subsingleton_ext {Y : C ⥤ Type w} (U : Subfunctor Y) :
     U.IsDenseFor.{t} F ↔ ∀ ⦃R : C ⥤ Type w⦄ [R.IsCorepresentable] (y : R ⟶ Y) (n : ℕ),
       Subsingleton (Ext.{t} (cokernel (Functor.whiskerRight (U.preimage y).ι
@@ -474,16 +490,17 @@ lemma Subfunctor.isDenseFor_iff_forall_subsingleton_ext {Y : C ⥤ Type w} (U : 
   ⟨fun h _ _ y ↦ (isExtEquivFor_iff_of_shortExact (U.preimage y).shortExact_free).1 (h y),
     fun h _ _ y ↦ (isExtEquivFor_iff_of_shortExact (U.preimage y).shortExact_free).2 (h y)⟩
 
-/-- Unfolding `CategoryTheory.Subfunctor.IsDenseFor`: `U` is dense for `F` exactly when, over every
-map `y : R ⟶ Y` from a corepresentable functor, the inclusion `ℤ[y⁻¹ U] ⟶ ℤ[R]` is an equivalence
-for `F`. -/
+/-- Unfolding {name}`CategoryTheory.Subfunctor.IsDenseFor`: {lean}`U` is dense for {lean}`F` exactly
+when, over every map $`y : R \longrightarrow Y` from a corepresentable functor, the inclusion
+$`\mathbb{Z}[y^{-1} U] \longrightarrow \mathbb{Z}[R]` is an equivalence for {lean}`F`. -/
 lemma Subfunctor.isDenseFor_iff_forall_isExtEquivFor {Y : C ⥤ Type w} (U : Subfunctor Y) :
     U.IsDenseFor.{t} F ↔ ∀ ⦃R : C ⥤ Type w⦄ [R.IsCorepresentable] (y : R ⟶ Y),
       IsExtEquivFor.{t} F (Functor.whiskerRight (U.preimage y).ι AddCommGrpCat.free) :=
   Iff.rfl
 
-/-- Unfolding `CategoryTheory.IsCoverFor`: `p` is a cover for `F` exactly when the inclusion
-`ℤ[im p] ⟶ ℤ[Y]` of its image is an equivalence for `F`. -/
+/-- Unfolding {name}`CategoryTheory.IsCoverFor`: {lean}`p` is a cover for {lean}`F` exactly when the
+inclusion $`\mathbb{Z}[im p] \longrightarrow \mathbb{Z}[Y]` of its image is an equivalence for
+{lean}`F`. -/
 lemma isCoverFor_iff {E Y : C ⥤ Type w} (p : E ⟶ Y) :
     IsCoverFor.{t} F p ↔
       IsExtEquivFor.{t} F (Functor.whiskerRight (Subfunctor.range p).ι AddCommGrpCat.free) :=

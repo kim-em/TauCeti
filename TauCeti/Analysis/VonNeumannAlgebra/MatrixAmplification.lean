@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.Star.Subalgebra
 public import TauCeti.Analysis.InnerProductSpace.Amplification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix amplifications of star algebras of operators
 
-For a star subalgebra `S` of the bounded operators on a Hilbert space `H` and a finite index type
-`ι`, the matrix amplification `Mᵢ(S)` is the star subalgebra `StarSubalgebra.piLpMatrix ι S` of
-operators on the Hilbert sum `PiLp 2 (fun _ : ι => H)` all of whose matrix entries
-(`ContinuousLinearMap.piLpEntry`) lie in `S`.
+For a star subalgebra $`S` of the bounded operators on a Hilbert space $`H` and a finite index type
+$`\iota`, the matrix amplification $`M_i(S)` is the star subalgebra
+{forward}`StarSubalgebra.piLpMatrix` (applied to $`\iota` and $`S`) of operators on the Hilbert sum
+{forward_lean}`PiLp 2 (fun _ : ι => H)` all of whose matrix entries
+({name}`ContinuousLinearMap.piLpEntry`) lie in $`S`.
 
-Taking double commutants commutes with matrix amplification: an operator on the Hilbert sum lies
-in the double commutant of `Mᵢ(S)` exactly when all its matrix entries lie in the double commutant
-of `S` (`StarSubalgebra.mem_centralizer_centralizer_piLpMatrix_iff`). The commutant of `Mᵢ(S)`
-consists of the block-diagonal operators with constant diagonal entry in the commutant of `S`
-(`StarSubalgebra.mem_centralizer_piLpMatrix_iff`).
+Taking double commutants commutes with matrix amplification: an operator on the Hilbert sum lies in
+the double commutant of $`M_i(S)` exactly when all its matrix entries lie in the double commutant of
+$`S` ({forward}`StarSubalgebra.mem_centralizer_centralizer_piLpMatrix_iff`). The commutant of
+$`M_i(S)` consists of the block-diagonal operators with constant diagonal entry in the commutant of
+$`S` ({forward}`StarSubalgebra.mem_centralizer_piLpMatrix_iff`).
 
-This is how statements about the double commutant of `S`, such as the Kaplansky density theorem,
-pass to its matrix amplifications; the `2 × 2` case turns the self-adjoint form of the Kaplansky
-density theorem into the general one.
+This is how statements about the double commutant of $`S`, such as the Kaplansky density theorem,
+pass to its matrix amplifications; the $`2 \times 2` case turns the self-adjoint form of the
+Kaplansky density theorem into the general one.
 
 ## References
 
-Kadison–Ringrose, *Fundamentals of the Theory of Operator Algebras I*, the proof of
+Kadison–Ringrose, _Fundamentals of the Theory of Operator Algebras I_, the proof of
 Theorem 5.3.5.
 -/
 
@@ -42,8 +46,9 @@ variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpac
   [CompleteSpace H] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable (ι) in
-/-- The matrix amplification `Mᵢ(S)` of a star subalgebra `S` of operators on `H`: the operators on
-the Hilbert sum `PiLp 2 (fun _ : ι => H)` all of whose matrix entries lie in `S`. -/
+/-- The matrix amplification $`M_i(S)` of a star subalgebra {lean}`S` of operators on {lean}`H`: the
+operators on the Hilbert sum {lean}`PiLp 2 (fun _ : ι => H)` all of whose matrix entries lie in
+{lean}`S`. -/
 def piLpMatrix (S : StarSubalgebra 𝕜 (H →L[𝕜] H)) :
     StarSubalgebra 𝕜 (PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)) where
   carrier := {T | ∀ i j, T.piLpEntry i j ∈ S}
@@ -66,8 +71,8 @@ theorem mem_piLpMatrix {S : StarSubalgebra 𝕜 (H →L[𝕜] H)}
     T ∈ S.piLpMatrix ι ↔ ∀ i j, T.piLpEntry i j ∈ S :=
   Iff.rfl
 
-/-- Placing an element of `S` in a single `(i, j)` block belongs to `S.piLpMatrix ι`, and
-conversely. -/
+/-- Placing an element of {lean}`S` in a single $`(i, j)` block belongs to {lean}`S.piLpMatrix ι`,
+and conversely. -/
 @[simp]
 theorem singleEntryCLM_mem_piLpMatrix {S : StarSubalgebra 𝕜 (H →L[𝕜] H)} {i j : ι}
     {s : H →L[𝕜] H} :
@@ -77,15 +82,16 @@ theorem singleEntryCLM_mem_piLpMatrix {S : StarSubalgebra 𝕜 (H →L[𝕜] H)}
   split_ifs
   exacts [hs, zero_mem S]
 
-/-- The diagonal amplification of an element of `S` lies in the matrix amplification of `S`. -/
+/-- The diagonal amplification of an element of {lean}`S` lies in the matrix amplification of
+{lean}`S`. -/
 theorem diagStarAlgHom_mem_piLpMatrix {S : StarSubalgebra 𝕜 (H →L[𝕜] H)} {s : H →L[𝕜] H}
     (hs : s ∈ S) : PiLp.diagStarAlgHom 𝕜 H ι s ∈ S.piLpMatrix ι := fun i j => by
   rw [piLpEntry_diagStarAlgHom]
   split_ifs
   exacts [hs, zero_mem S]
 
-/-- The commutant of the matrix amplification `Mᵢ(S)` consists of the block-diagonal operators
-with constant diagonal entry in `S'`. -/
+/-- The commutant of the matrix amplification $`M_i(S)` consists of the block-diagonal operators
+with constant diagonal entry in $`S'`. -/
 theorem mem_centralizer_piLpMatrix_iff (S : StarSubalgebra 𝕜 (H →L[𝕜] H))
     {R : PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)} :
     R ∈ (S.piLpMatrix ι : Set _).centralizer ↔
@@ -109,9 +115,9 @@ theorem mem_centralizer_piLpMatrix_iff (S : StarSubalgebra 𝕜 (H →L[𝕜] H)
       piLpEntry_mul_of_offDiag_zero_left hoff, hdiag i j]
     exact hcomm j (A.piLpEntry i j) (hA i j)
 
-/-- **Double commutants of matrix amplifications.** An operator on the Hilbert sum lies in the
-double commutant of the matrix amplification `Mᵢ(S)` exactly when all its matrix entries lie in
-the double commutant of `S`. -/
+/-- *Double commutants of matrix amplifications.* An operator on the Hilbert sum lies in the
+double commutant of the matrix amplification $`M_i(S)` exactly when all its matrix entries lie in
+the double commutant of {lean}`S`. -/
 theorem mem_centralizer_centralizer_piLpMatrix_iff (S : StarSubalgebra 𝕜 (H →L[𝕜] H))
     {T : PiLp 2 (fun _ : ι => H) →L[𝕜] PiLp 2 (fun _ : ι => H)} :
     T ∈ (S.piLpMatrix ι : Set _).centralizer.centralizer ↔

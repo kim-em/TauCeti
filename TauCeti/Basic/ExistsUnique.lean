@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Basic.ExistsUnique
 public import Mathlib.Basic.Logic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique existence among two points
 
-A predicate holds at exactly one of two distinct points exactly when it holds at one of them but
-not at the other (`TauCeti.existsUnique_and_eq_or_eq_iff_xor`). This is the form in which a vertex
-lying in exactly two edges is covered exactly once.
+A predicate holds at exactly one of two distinct points exactly when it holds at one of them but not
+at the other ({forward}`TauCeti.existsUnique_and_eq_or_eq_iff_xor`). This is the form in which a
+vertex lying in exactly two edges is covered exactly once.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A predicate holds at exactly one of two distinct points `x` and `y` exactly when it holds at
-one of them but not at the other. -/
+/-- A predicate holds at exactly one of two distinct points {lean}`x` and {lean}`y` exactly when it
+holds at one of them but not at the other. -/
 theorem existsUnique_and_eq_or_eq_iff_xor {α : Sort*} {p : α → Prop} {x y : α} (hxy : x ≠ y) :
     (∃! a, p a ∧ (a = x ∨ a = y)) ↔ Xor (p x) (p y) := by
   constructor

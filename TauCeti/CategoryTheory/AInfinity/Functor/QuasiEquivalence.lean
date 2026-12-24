@@ -9,86 +9,90 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Iso
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.CategoryTheory.AInfinity.Functor.Comp
 public import TauCeti.CategoryTheory.AInfinity.Functor.HomotopyCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-equivalences of A-infinity categories
 
-An `A∞` functor `ℱ : ℬ ⟶ 𝒞` is **quasi-fully faithful** when its arity-one component
-`f₁ : Hom(X, Y) ⟶ Hom(F X, F Y)`, which is a chain map for the differentials `m₁`, induces a
-bijection on the cohomology of every Hom complex.  The cohomology used here is that of the whole
-graded Hom module, `ker m₁ ⧸ im m₁`.  Since `m₁` raises degrees by one and `f₁` preserves them,
-this is the direct sum of the cohomology groups in the individual degrees.  Its degree-zero part
-is the Hom space of `H⁰`, and bijectivity there is
-`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.homClassMap_bijective`.  Taking the direct sum over
-all pairs of objects, `ℱ` is quasi-fully faithful exactly when the `A∞` morphism of total algebras
-of morphisms underlying it is a quasi-isomorphism
-(`TauCeti.AInfinityFunctor.isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom`).
-A **quasi-equivalence**
-into a cohomologically
-unital `A∞` category `𝒞` is a quasi-fully faithful functor which is essentially surjective on
-`H⁰`: every object of `𝒞` is isomorphic in `H⁰(𝒞)` to the image of an object of `ℬ`.
+An $`A_\infty` functor $`\mathcal{F} : \mathcal{B} \longrightarrow \mathcal{C}` is *quasi-fully
+faithful* when its arity-one component
+$`f_1 : \operatorname{Hom}(X, Y) \longrightarrow \operatorname{Hom}(F X, F Y)`, which is a chain map
+for the differentials $`m_1`, induces a bijection on the cohomology of every Hom complex. The
+cohomology used here is that of the whole graded Hom module, $`\ker m_1 / im m_1`. Since $`m_1`
+raises degrees by one and $`f_1` preserves them, this is the direct sum of the cohomology groups in
+the individual degrees. Its degree-zero part is the Hom space of $`H^0`, and bijectivity there is
+{forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.homClassMap_bijective`. Taking the direct
+sum over all pairs of objects, $`\mathcal{F}` is quasi-fully faithful exactly when the $`A_\infty`
+morphism of total algebras of morphisms underlying it is a quasi-isomorphism
+({forward}`TauCeti.AInfinityFunctor.isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom`). A
+*quasi-equivalence* into a cohomologically unital $`A_\infty` category $`\mathcal{C}` is a
+quasi-fully faithful functor which is essentially surjective on $`H^0`: every object of
+$`\mathcal{C}` is isomorphic in $`H^0(\mathcal{C})` to the image of an object of $`\mathcal{B}`.
 
-Neither unitality of `ℬ` nor unitality of `ℱ` has to be assumed.  Let `e'` be cohomological units
-of `𝒞`.  Since `f₁` is surjective on cohomology, each `e' (F X)` is cohomologous to `f₁ (e X)`
-for a closed degree-zero endomorphism `e X` of `X`.  Since `f₁` is injective on cohomology and
-multiplicative up to boundaries, `e X` acts as the identity on cohomology, because its image does.
-So `ℬ` is cohomologically unital
-(`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.cohomologicallyUnital`).  Comparing unit classes
-in the same way shows that every quasi-fully faithful functor is unital
-(`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isUnital`).  It therefore induces a functor
-`H⁰(ℱ)` of homotopy categories.  This functor is fully faithful, and it is an equivalence when `ℱ`
-is a quasi-equivalence.  The converse fails: `H⁰(ℱ)` only sees the degree-zero cohomology of the
-Hom complexes.
+Neither unitality of $`\mathcal{B}` nor unitality of $`\mathcal{F}` has to be assumed. Let $`e'` be
+cohomological units of $`\mathcal{C}`. Since $`f_1` is surjective on cohomology, each $`e'(F(X))` is
+cohomologous to $`f_1(e(X))` for a closed degree-zero endomorphism $`e(X)` of $`X`. Since $`f_1` is
+injective on cohomology and multiplicative up to boundaries, $`e(X)` acts as the identity on
+cohomology, because its image does. So $`\mathcal{B}` is cohomologically unital
+({forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.cohomologicallyUnital`). Comparing unit
+classes in the same way shows that every quasi-fully faithful functor is unital
+({forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isUnital`). It therefore induces a functor
+$`H^0(\mathcal{F})` of homotopy categories. This functor is fully faithful, and it is an equivalence
+when $`\mathcal{F}` is a quasi-equivalence. The converse fails: $`H^0(\mathcal{F})` only sees the
+degree-zero cohomology of the Hom complexes.
 
-These are the `A∞` counterparts of the quasi-fully faithful DG functors and DG quasi-equivalences
-of `TauCeti/CategoryTheory/DG/QuasiEquivalence.lean`.
+These are the $`A_\infty` counterparts of the quasi-fully faithful DG functors and DG
+quasi-equivalences of {module -checked}`TauCeti.CategoryTheory.DG.QuasiEquivalence`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityFunctor.homCohomologyMap`: the map induced by an `A∞` functor on the cohomology
-  of a Hom complex.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful`: an `A∞` functor inducing bijections on the
-  cohomology of all Hom complexes.
-* `TauCeti.AInfinityFunctor.IsQuasiEquivalence`: a quasi-fully faithful `A∞` functor which is
-  essentially surjective on `H⁰`.
+* {forward}`TauCeti.AInfinityFunctor.homCohomologyMap`: the map induced by an $`A_\infty` functor on
+  the cohomology of a Hom complex.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful`: an $`A_\infty` functor inducing
+  bijections on the cohomology of all Hom complexes.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiEquivalence`: a quasi-fully faithful $`A_\infty` functor
+  which is essentially surjective on $`H^0`.
 
 ## Main results
 
-* `TauCeti.AInfinityFunctor.isQuasiFullyFaithful_iff`: the elementwise description by cycles and
-  boundaries.
-* `TauCeti.AInfinityFunctor.isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom`: quasi-full
-  faithfulness is the quasi-isomorphism property of the underlying `A∞` morphism of total
+* {forward}`TauCeti.AInfinityFunctor.isQuasiFullyFaithful_iff`: the elementwise description by
+  cycles and boundaries.
+* {forward}`TauCeti.AInfinityFunctor.isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom`: quasi-full
+  faithfulness is the quasi-isomorphism property of the underlying $`A_\infty` morphism of total
   algebras.
-* `TauCeti.AInfinityFunctor.isQuasiFullyFaithful_ofAInfinityHom_iff`: along a bijective map of
-  objects, the functor of a path-compatible `A∞` morphism of total algebras is quasi-fully faithful
-  exactly when the morphism is a quasi-isomorphism.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.homClassMap_bijective`: a quasi-fully faithful
-  functor induces bijections on the Hom classes of closed degree-zero morphisms.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isUnital`: a quasi-fully faithful functor is
+* {forward}`TauCeti.AInfinityFunctor.isQuasiFullyFaithful_ofAInfinityHom_iff`: along a bijective map
+  of objects, the functor of a path-compatible $`A_\infty` morphism of total algebras is quasi-fully
+  faithful exactly when the morphism is a quasi-isomorphism.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.homClassMap_bijective`: a quasi-fully
+  faithful functor induces bijections on the Hom classes of closed degree-zero morphisms.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isUnital`: a quasi-fully faithful functor
+  is unital.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.cohomologicallyUnital`: the source of a
+  quasi-fully faithful functor into a cohomologically unital $`A_\infty` category is cohomologically
   unital.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.cohomologicallyUnital`: the source of a
-  quasi-fully faithful functor into a cohomologically unital `A∞` category is cohomologically
-  unital.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.full_mapHomotopyCategory` and
-  `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.faithful_mapHomotopyCategory`: `H⁰(ℱ)` is fully
-  faithful.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isQuasiEquivalence_iff_essSurj`: a quasi-fully
-  faithful functor is a quasi-equivalence exactly when `H⁰(ℱ)` is essentially surjective.
-* `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isQuasiEquivalence_of_surjective`: a quasi-fully
-  faithful functor which is surjective on objects is a quasi-equivalence.
-* `TauCeti.AInfinityFunctor.IsQuasiEquivalence.isEquivalence_mapHomotopyCategory`: a
-  quasi-equivalence induces an equivalence `H⁰(ℬ) ≌ H⁰(𝒞)`.
-* `TauCeti.AInfinityFunctor.isQuasiFullyFaithful_id`,
-  `TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.comp`,
-  `TauCeti.AInfinityFunctor.isQuasiEquivalence_id` and
-  `TauCeti.AInfinityFunctor.IsQuasiEquivalence.comp`: identities are quasi-fully faithful and
-  quasi-equivalences, and both classes are closed under composition.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.full_mapHomotopyCategory` and
+  {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.faithful_mapHomotopyCategory`:
+  $`H^0(\mathcal{F})` is fully faithful.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isQuasiEquivalence_iff_essSurj`: a
+  quasi-fully faithful functor is a quasi-equivalence exactly when $`H^0(\mathcal{F})` is
+  essentially surjective.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.isQuasiEquivalence_of_surjective`: a
+  quasi-fully faithful functor which is surjective on objects is a quasi-equivalence.
+* {forward}`TauCeti.AInfinityFunctor.IsQuasiEquivalence.isEquivalence_mapHomotopyCategory`: a
+  quasi-equivalence induces an equivalence $`H^0(\mathcal{B}) \simeq H^0(\mathcal{C})`.
+* {forward}`TauCeti.AInfinityFunctor.isQuasiFullyFaithful_id`,
+  {forward}`TauCeti.AInfinityFunctor.IsQuasiFullyFaithful.comp`,
+  {forward}`TauCeti.AInfinityFunctor.isQuasiEquivalence_id` and
+  {forward}`TauCeti.AInfinityFunctor.IsQuasiEquivalence.comp`: identities are quasi-fully faithful
+  and quasi-equivalences, and both classes are closed under composition.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.
-* P. Seidel, *Fukaya categories and Picard-Lefschetz theory*, Chapter I, for cohomologically
-  full and faithful functors and quasi-equivalences of cohomologically unital `A∞` categories.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.
+* P. Seidel, _Fukaya categories and Picard-Lefschetz theory_, Chapter I, for cohomologically full
+  and faithful functors and quasi-equivalences of cohomologically unital $`A_\infty` categories.
 -/
 
 public section
@@ -112,16 +116,17 @@ variable {𝒜 : AInfinityCategory R B} {ℬ : AInfinityCategory R C} {𝒞 : AI
 
 /-! ### The map on Hom cohomology -/
 
-/-- The **map induced by an `A∞` functor on the cohomology of a Hom complex**, in all degrees at
-once: the class of a closed morphism `f` goes to the class of `f₁(f)`
-(`TauCeti.AInfinityFunctor.homCohomologyMap_mk`). -/
+/-- The *map induced by an $`A_\infty` functor on the cohomology of a Hom complex*, in all degrees
+at once: the class of a closed morphism $`f` goes to the class of $`f_1(f)`
+({forward}`TauCeti.AInfinityFunctor.homCohomologyMap_mk`). -/
 noncomputable def homCohomologyMap (X Y : C) :
     (ℬ.homDifferential X Y).homology (ℬ.homDifferential_comp_homDifferential X Y) →ₗ[R]
       (𝒞.homDifferential (ℱ.obj X) (ℱ.obj Y)).homology
         (𝒞.homDifferential_comp_homDifferential (ℱ.obj X) (ℱ.obj Y)) :=
   LinearMap.homologyMap (ℱ.map X Y) _ _ (ℱ.map_comp_homDifferential X Y)
 
-/-- The map on Hom cohomology sends the class of a closed morphism `f` to the class of `f₁(f)`. -/
+/-- The map on Hom cohomology sends the class of a closed morphism {lean}`f` to the class of
+$`f_1(f)`. -/
 @[simp]
 theorem homCohomologyMap_mk {X Y : C} (f : LinearMap.ker (ℬ.homDifferential X Y)) :
     ℱ.homCohomologyMap X Y (Submodule.Quotient.mk f) =
@@ -130,19 +135,19 @@ theorem homCohomologyMap_mk {X Y : C} (f : LinearMap.ker (ℬ.homDifferential X 
 
 /-! ### Quasi-fully faithful functors -/
 
-/-- An `A∞` functor is **quasi-fully faithful** if its arity-one component `f₁` induces a
-bijection on the cohomology `ker m₁ ⧸ im m₁` of every Hom module. -/
+/-- An $`A_\infty` functor is *quasi-fully faithful* if its arity-one component $`f_1` induces a
+bijection on the cohomology $`\ker m_1 / im m_1` of every Hom module. -/
 def IsQuasiFullyFaithful : Prop :=
   ∀ X Y : C, Function.Bijective (ℱ.homCohomologyMap X Y)
 
-/-- An `A∞` functor is quasi-fully faithful exactly when it induces a bijection on the cohomology
-of every Hom module. -/
+/-- An $`A_\infty` functor is quasi-fully faithful exactly when it induces a bijection on the
+cohomology of every Hom module. -/
 theorem isQuasiFullyFaithful_def :
     ℱ.IsQuasiFullyFaithful ↔ ∀ X Y : C, Function.Bijective (ℱ.homCohomologyMap X Y) :=
   Iff.rfl
 
-/-- **The elementwise description of quasi-full faithfulness.**  An `A∞` functor is quasi-fully
-faithful exactly when, on every Hom complex, a closed morphism whose image under `f₁` is a
+/-- *The elementwise description of quasi-full faithfulness.*  An $`A_\infty` functor is quasi-fully
+faithful exactly when, on every Hom complex, a closed morphism whose image under $`f_1` is a
 boundary is itself a boundary, and every closed morphism between images differs from the image of
 a closed morphism by a boundary. -/
 theorem isQuasiFullyFaithful_iff : ℱ.IsQuasiFullyFaithful ↔ ∀ X Y : C,
@@ -156,7 +161,7 @@ theorem isQuasiFullyFaithful_iff : ℱ.IsQuasiFullyFaithful ↔ ∀ X Y : C,
     LinearMap.homologyMap_surjective_iff]
   simp only [LinearMap.mem_ker]
 
-/-- The identity `A∞` functor is quasi-fully faithful. -/
+/-- The identity $`A_\infty` functor is quasi-fully faithful. -/
 @[simp]
 theorem isQuasiFullyFaithful_id : (AInfinityFunctor.id ℬ).IsQuasiFullyFaithful := by
   refine (isQuasiFullyFaithful_iff _).mpr fun X Y ↦ ⟨fun f _ hf ↦ ?_, fun g hg ↦ ⟨g, hg, ?_⟩⟩
@@ -165,10 +170,10 @@ theorem isQuasiFullyFaithful_id : (AInfinityFunctor.id ℬ).IsQuasiFullyFaithful
     rw [map_zero, eq_comm, sub_eq_zero]
     exact (id_map_apply ℬ g).symm
 
-/-! ### Comparison with the `A∞` morphism of total algebras -/
+/-! ### Comparison with the $`A_\infty` morphism of total algebras -/
 
-/-- A quasi-isomorphism of total algebras makes an `A∞` functor quasi-fully faithful: this is the
-reverse implication of `isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom`. -/
+/-- A quasi-isomorphism of total algebras makes an $`A_\infty` functor quasi-fully faithful: this is
+the reverse implication of {forward}`isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom`. -/
 private theorem isQuasiFullyFaithful_of_isQuasiIso_toAInfinityHom :
     ℱ.toAInfinityHom.IsQuasiIso → ℱ.IsQuasiFullyFaithful := by
   rw [isQuasiFullyFaithful_iff, AInfinityHom.isQuasiIso_iff_forall_cycles]
@@ -193,10 +198,10 @@ private theorem isQuasiFullyFaithful_of_isQuasiIso_toAInfinityHom :
       ← AInfinityCategory.homProjection_differential, hw, map_sub, homProjection_linearPart,
       homProjection_homInclusion, neg_sub]
 
-/-- **Quasi-full faithfulness is a quasi-isomorphism of total algebras.**  An `A∞` functor is
-quasi-fully faithful exactly when the `A∞` morphism of total algebras of morphisms underlying it is
-a quasi-isomorphism: the cohomology of the total algebras is the direct sum of the cohomology of
-the Hom complexes, and the linear part is the direct sum of the maps on Hom complexes. -/
+/-- *Quasi-full faithfulness is a quasi-isomorphism of total algebras.* An $`A_\infty` functor is
+quasi-fully faithful exactly when the $`A_\infty` morphism of total algebras of morphisms underlying
+it is a quasi-isomorphism: the cohomology of the total algebras is the direct sum of the cohomology
+of the Hom complexes, and the linear part is the direct sum of the maps on Hom complexes. -/
 theorem isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom :
     ℱ.IsQuasiFullyFaithful ↔ ℱ.toAInfinityHom.IsQuasiIso := by
   refine ⟨fun hℱ ↦ ?_, isQuasiFullyFaithful_of_isQuasiIso_toAInfinityHom ℱ⟩
@@ -235,10 +240,10 @@ theorem isQuasiFullyFaithful_iff_isQuasiIso_toAInfinityHom :
           ← AInfinityCategory.homProjection_differential, hw, homProjection_linearPart]⟩
     exact ⟨homInclusion X Y k, by rw [← AInfinityCategory.homInclusion_homDifferential, hk]⟩
 
-/-- Along a bijective map of objects `F`, the `A∞` functor of an `A∞` morphism `f` of total
-algebras which is path-compatible along `F` is quasi-fully faithful exactly when `f` is a
-quasi-isomorphism: the inclusion of the total algebra of `𝒞.induced F` is then an isomorphism of
-`A∞` algebras. -/
+/-- Along a bijective map of objects {lean}`F`, the $`A_\infty` functor of an $`A_\infty` morphism
+{lean}`f` of total algebras which is path-compatible along {lean}`F` is quasi-fully faithful exactly
+when {lean}`f` is a quasi-isomorphism: the inclusion of the total algebra of {lean}`𝒞.induced F` is
+then an isomorphism of $`A_\infty` algebras. -/
 theorem isQuasiFullyFaithful_ofAInfinityHom_iff {F : C → D}
     (f : AInfinityHom ℬ.toAInfinityAlgebra 𝒞.toAInfinityAlgebra) (hF : Function.Bijective F)
     (hf : IsWordPathCompatible F f.taylor) :
@@ -273,7 +278,7 @@ theorem exists_sub_map_mem_range {X Y : C} {g : homModule (R := R) (ℱ.obj X) (
       g - ℱ.map X Y f ∈ LinearMap.range (𝒞.homDifferential (ℱ.obj X) (ℱ.obj Y)) :=
   (ℱ.isQuasiFullyFaithful_iff.mp hℱ X Y).2 g hg
 
-/-- **Quasi-fully faithful functors compose.** -/
+/-- *Quasi-fully faithful functors compose.* -/
 theorem comp {𝒢 : AInfinityFunctor 𝒜 ℬ} (h𝒢 : 𝒢.IsQuasiFullyFaithful) :
     (ℱ.comp 𝒢).IsQuasiFullyFaithful := by
   refine (isQuasiFullyFaithful_iff _).mpr fun X Y ↦ ⟨fun f hf hf' ↦ ?_, fun g hg ↦ ?_⟩
@@ -305,7 +310,7 @@ theorem exists_mem_homCyclesZero_sub_map_mem_range {X Y : C}
   · rw [𝒞.homDifferential_decompose, neg_add_cancel, hh]
     simp [DirectSum.decompose_of_mem_same _ hg.1, ℱ.map_decompose]
 
-/-- **A quasi-fully faithful functor is bijective on Hom classes** of closed degree-zero
+/-- *A quasi-fully faithful functor is bijective on Hom classes* of closed degree-zero
 morphisms. -/
 theorem homClassMap_bijective (X Y : C) : Function.Bijective (ℱ.homClassMap X Y) := by
   refine ⟨(injective_iff_map_eq_zero (ℱ.homClassMap X Y)).mpr fun a ha ↦ ?_, fun b ↦ ?_⟩
@@ -321,7 +326,7 @@ theorem homClassMap_bijective (X Y : C) : Function.Bijective (ℱ.homClassMap X 
     rw [homClassMap_homClass, AInfinityCategory.homClass_eq_iff_sub_mem_range, ← neg_sub]
     exact neg_mem hgf
 
-/-- **A quasi-fully faithful functor is unital**: its arity-one component carries cohomological
+/-- *A quasi-fully faithful functor is unital*: its arity-one component carries cohomological
 units to cohomological units modulo boundaries. -/
 theorem isUnital : ℱ.IsUnital := by
   refine ℱ.isUnital_def.mpr fun e e' he he' X ↦ ?_
@@ -333,9 +338,10 @@ theorem isUnital : ℱ.IsUnital := by
   rw [he.id_comp, hc, he'.comp_id, homClassMap_homClass] at key
   exact (AInfinityCategory.homClass_eq_iff_sub_mem_range _ _ _).mp key.symm
 
-/-- Let `e` be a closed endomorphism of `Y` whose image under `f₁` is cohomologous to an
-endomorphism `e'` of `F Y`.  If composing with `e'` on the left fixes `f₁ f` up to a boundary, for
-a closed morphism `f`, then composing with `e` on the left fixes `f` up to a boundary. -/
+/-- Let {lean}`e` be a closed endomorphism of {lean}`Y` whose image under $`f_1` is cohomologous to
+an endomorphism {lean}`e'` of $`F(Y)`. If composing with {lean}`e'` on the left fixes $`f_1 f` up to
+a boundary, for a closed morphism {lean}`f`, then composing with {lean}`e` on the left fixes
+{lean}`f` up to a boundary. -/
 theorem comp_sub_mem_range_of_map_sub_mem_range_left {X Y : C} {e : homModule (R := R) Y Y}
     {e' : homModule (R := R) (ℱ.obj Y) (ℱ.obj Y)} {f : homModule (R := R) X Y}
     (he : ℬ.homDifferential Y Y e = 0) (hf : ℬ.homDifferential X Y f = 0)
@@ -352,9 +358,10 @@ theorem comp_sub_mem_range_of_map_sub_mem_range_left {X Y : C} {e : homModule (R
     rw [map_sub, LinearMap.map_sub₂]
     abel
 
-/-- Let `e` be a closed endomorphism of `X` whose image under `f₁` is cohomologous to an
-endomorphism `e'` of `F X`.  If composing with `e'` on the right fixes `f₁ f` up to a boundary,
-for a closed morphism `f`, then composing with `e` on the right fixes `f` up to a boundary. -/
+/-- Let {lean}`e` be a closed endomorphism of {lean}`X` whose image under $`f_1` is cohomologous to
+an endomorphism {lean}`e'` of $`F(X)`. If composing with {lean}`e'` on the right fixes $`f_1 f` up
+to a boundary, for a closed morphism {lean}`f`, then composing with {lean}`e` on the right fixes
+{lean}`f` up to a boundary. -/
 theorem comp_sub_mem_range_of_map_sub_mem_range_right {X Y : C} {e : homModule (R := R) X X}
     {e' : homModule (R := R) (ℱ.obj X) (ℱ.obj X)} {f : homModule (R := R) X Y}
     (hf : ℬ.homDifferential X Y f = 0) (he : ℬ.homDifferential X X e = 0)
@@ -371,8 +378,8 @@ theorem comp_sub_mem_range_of_map_sub_mem_range_right {X Y : C} {e : homModule (
     rw [map_sub, map_sub]
     abel
 
-/-- **Cohomological unitality descends along quasi-fully faithful functors.**  If `𝒞` is
-cohomologically unital, so is `ℬ`. -/
+/-- *Cohomological unitality descends along quasi-fully faithful functors.*  If {lean}`𝒞` is
+cohomologically unital, so is {lean}`ℬ`. -/
 theorem cohomologicallyUnital (h𝒞 : 𝒞.CohomologicallyUnital) : ℬ.CohomologicallyUnital := by
   obtain ⟨e', he'⟩ := 𝒞.cohomologicallyUnital_iff.mp h𝒞
   choose e he hee using fun X ↦
@@ -390,13 +397,13 @@ theorem cohomologicallyUnital (h𝒞 : 𝒞.CohomologicallyUnital) : ℬ.Cohomol
 
 variable (hℬ : ℬ.CohomologicallyUnital) (h𝒞 : 𝒞.CohomologicallyUnital)
 
-/-- A quasi-fully faithful `A∞` functor induces a full functor on homotopy categories. -/
+/-- A quasi-fully faithful $`A_\infty` functor induces a full functor on homotopy categories. -/
 theorem full_mapHomotopyCategory : (mapHomotopyCategory hℬ h𝒞 hℱ.isUnital).Full :=
   ⟨fun {X Y} a ↦ by
     obtain ⟨b, hb⟩ := (hℱ.homClassMap_bijective X.obj Y.obj).2 a
     exact ⟨b, by rw [mapHomotopyCategory_map, hb]⟩⟩
 
-/-- A quasi-fully faithful `A∞` functor induces a faithful functor on homotopy categories. -/
+/-- A quasi-fully faithful $`A_\infty` functor induces a faithful functor on homotopy categories. -/
 theorem faithful_mapHomotopyCategory : (mapHomotopyCategory hℬ h𝒞 hℱ.isUnital).Faithful :=
   ⟨fun {X Y} a b h ↦ (hℱ.homClassMap_bijective X.obj Y.obj).1 <| by
     rwa [mapHomotopyCategory_map, mapHomotopyCategory_map] at h⟩
@@ -405,17 +412,17 @@ end IsQuasiFullyFaithful
 
 /-! ### Quasi-equivalences -/
 
-/-- An `A∞` functor into a cohomologically unital `A∞` category is a **quasi-equivalence** if it
-is quasi-fully faithful and essentially surjective on `H⁰`: every object of the target is
-isomorphic in `H⁰` to the image of an object of the source. -/
+/-- An $`A_\infty` functor into a cohomologically unital $`A_\infty` category is a
+*quasi-equivalence* if it is quasi-fully faithful and essentially surjective on $`H^0`: every object
+of the target is isomorphic in $`H^0` to the image of an object of the source. -/
 def IsQuasiEquivalence (h𝒞 : 𝒞.CohomologicallyUnital) : Prop :=
   ℱ.IsQuasiFullyFaithful ∧ ∀ Y : D, ∃ X : C,
     Nonempty (AInfinityHomotopyCategory.of (h𝒞 := h𝒞) (ℱ.obj X) ≅ .of Y)
 
 variable {ℱ} {h𝒞 : 𝒞.CohomologicallyUnital}
 
-/-- An `A∞` functor is a quasi-equivalence exactly when it is quasi-fully faithful and every
-object of the target is isomorphic in `H⁰` to the image of an object of the source. -/
+/-- An $`A_\infty` functor is a quasi-equivalence exactly when it is quasi-fully faithful and every
+object of the target is isomorphic in $`H^0` to the image of an object of the source. -/
 theorem isQuasiEquivalence_iff : ℱ.IsQuasiEquivalence h𝒞 ↔ ℱ.IsQuasiFullyFaithful ∧
     ∀ Y : D, ∃ X : C, Nonempty (AInfinityHomotopyCategory.of (h𝒞 := h𝒞) (ℱ.obj X) ≅ .of Y) :=
   Iff.rfl
@@ -425,7 +432,7 @@ theorem IsQuasiEquivalence.isQuasiFullyFaithful (hℱ : ℱ.IsQuasiEquivalence h
     ℱ.IsQuasiFullyFaithful :=
   hℱ.1
 
-/-- A quasi-equivalence reaches every object of the target up to isomorphism in `H⁰`. -/
+/-- A quasi-equivalence reaches every object of the target up to isomorphism in $`H^0`. -/
 theorem IsQuasiEquivalence.exists_iso (hℱ : ℱ.IsQuasiEquivalence h𝒞) (Y : D) :
     ∃ X : C, Nonempty (AInfinityHomotopyCategory.of (h𝒞 := h𝒞) (ℱ.obj X) ≅ .of Y) :=
   hℱ.2 Y
@@ -435,8 +442,8 @@ theorem IsQuasiEquivalence.cohomologicallyUnital (hℱ : ℱ.IsQuasiEquivalence 
     ℬ.CohomologicallyUnital :=
   hℱ.1.cohomologicallyUnital h𝒞
 
-/-- A quasi-fully faithful `A∞` functor is a quasi-equivalence exactly when the functor it induces
-on homotopy categories is essentially surjective. -/
+/-- A quasi-fully faithful $`A_\infty` functor is a quasi-equivalence exactly when the functor it
+induces on homotopy categories is essentially surjective. -/
 theorem IsQuasiFullyFaithful.isQuasiEquivalence_iff_essSurj (hℱ : ℱ.IsQuasiFullyFaithful)
     (hℬ : ℬ.CohomologicallyUnital) :
     ℱ.IsQuasiEquivalence h𝒞 ↔ (mapHomotopyCategory hℬ h𝒞 hℱ.isUnital).EssSurj := by
@@ -450,14 +457,16 @@ theorem IsQuasiFullyFaithful.isQuasiEquivalence_iff_essSurj (hℱ : ℱ.IsQuasiF
     rw [mapHomotopyCategory_obj] at i
     exact ⟨X.obj, ⟨i⟩⟩
 
-/-- A quasi-fully faithful `A∞` functor which is surjective on objects is a quasi-equivalence. -/
+/-- A quasi-fully faithful $`A_\infty` functor which is surjective on objects is a
+quasi-equivalence. -/
 theorem IsQuasiFullyFaithful.isQuasiEquivalence_of_surjective (hℱ : ℱ.IsQuasiFullyFaithful)
     (h : Function.Surjective ℱ.obj) : ℱ.IsQuasiEquivalence h𝒞 := by
   refine isQuasiEquivalence_iff.mpr ⟨hℱ, fun Y ↦ ?_⟩
   obtain ⟨X, rfl⟩ := h Y
   exact ⟨X, ⟨Iso.refl _⟩⟩
 
-/-- **A quasi-equivalence of `A∞` categories induces an equivalence of homotopy categories.** -/
+/-- *A quasi-equivalence of $`A_\infty` categories induces an equivalence of homotopy categories.*
+-/
 theorem IsQuasiEquivalence.isEquivalence_mapHomotopyCategory (hℱ : ℱ.IsQuasiEquivalence h𝒞)
     (hℬ : ℬ.CohomologicallyUnital) :
     (mapHomotopyCategory hℬ h𝒞 hℱ.isQuasiFullyFaithful.isUnital).IsEquivalence where
@@ -465,13 +474,14 @@ theorem IsQuasiEquivalence.isEquivalence_mapHomotopyCategory (hℱ : ℱ.IsQuasi
   full := hℱ.isQuasiFullyFaithful.full_mapHomotopyCategory hℬ h𝒞
   essSurj := (hℱ.isQuasiFullyFaithful.isQuasiEquivalence_iff_essSurj hℬ).mp hℱ
 
-/-- The identity `A∞` functor of a cohomologically unital `A∞` category is a quasi-equivalence. -/
+/-- The identity $`A_\infty` functor of a cohomologically unital $`A_\infty` category is a
+quasi-equivalence. -/
 @[simp]
 theorem isQuasiEquivalence_id (hℬ : ℬ.CohomologicallyUnital) :
     (AInfinityFunctor.id ℬ).IsQuasiEquivalence hℬ :=
   isQuasiEquivalence_iff.mpr ⟨isQuasiFullyFaithful_id, fun Y ↦ ⟨Y, ⟨Iso.refl _⟩⟩⟩
 
-/-- **Quasi-equivalences compose.** -/
+/-- *Quasi-equivalences compose.* -/
 theorem IsQuasiEquivalence.comp {𝒢 : AInfinityFunctor 𝒜 ℬ} {hℬ : ℬ.CohomologicallyUnital}
     (hℱ : ℱ.IsQuasiEquivalence h𝒞) (h𝒢 : 𝒢.IsQuasiEquivalence hℬ) :
     (ℱ.comp 𝒢).IsQuasiEquivalence h𝒞 := by

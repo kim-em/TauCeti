@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.NNReal.Basic
 
+set_option doc.verso true
+
 /-!
 # Reflection of nonnegative real intervals
 

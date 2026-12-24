@@ -9,29 +9,41 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.DerivedComplete
 
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of derived-complete functor cohomology from a short exact reduction sequence
 
-For an arbitrary derived `I`-complete ring `S` and `a ∈ I`, lifting `Module.Finite` from the
-quotient `M ⧸ a • M` to a derived `I`-complete `S`-module `M` is given by
-`TauCeti.IsDerivedComplete.finite_of_finite_quotient_smul`.
+For an arbitrary derived $`I`-complete ring $`S` and $`a \in I`, lifting {name}`Module.Finite` from
+the quotient $`M / a \cdot M` to a derived $`I`-complete $`S`-module $`M` is given by
+{name}`TauCeti.IsDerivedComplete.finite_of_finite_quotient_smul`.
 
 This file applies that lifting to functor cohomology with a short exact reduction sequence
-`0 → Φ —a→ Φ —q→ G → 0` (`TauCeti.ModShortExact a q`): the reduction map `Extⁿ(N, Φ) → Extⁿ(N, G)`
-has kernel `a • ⊤`, so finiteness of `Extⁿ(N, G)` implies finiteness of `Extⁿ(N, Φ) ⧸ a • ⊤`, and
-hence `Module.Finite S (Extⁿ(N, Φ))` (`TauCeti.ModShortExact.finite_extWithAction`). Specializing
-to `S = ℤ_[p]` and `a = p` yields `ℤ_[p]`-finiteness of `Extⁿ(N, Φ)`
-(`TauCeti.ModShortExact.finite_extWithAction_padicInt`); `ℚ_[p]`-finite-dimensionality of
-`ℚ_[p] ⊗[ℤ_[p]] Extⁿ(N, Φ)` then follows directly from Mathlib's `Module.Finite.base_change`.
+$`0 \to \Phi \xrightarrow{a} \Phi \xrightarrow{q} G \to 0` ({name}`TauCeti.ModShortExact` of $`a`
+and $`q`): the reduction map $`\operatorname{Ext}^n(N, \Phi) \to \operatorname{Ext}^n(N, G)` has
+kernel $`a \cdot \top`, so finiteness of $`\operatorname{Ext}^n(N, G)` implies finiteness of
+$`\operatorname{Ext}^n(N, \Phi) / a \cdot \top`, and hence $`\operatorname{Ext}^n(N, \Phi)` is a
+finite $`S`-module ({forward}`TauCeti.ModShortExact.finite_extWithAction`). Specializing to
+$`S = \mathbb{Z}_p` and $`a = p` yields $`\mathbb{Z}_p`-finiteness of
+$`\operatorname{Ext}^n(N, \Phi)` ({forward}`TauCeti.ModShortExact.finite_extWithAction_padicInt`);
+$`\mathbb{Q}_p`-finite-dimensionality of
+$`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} \operatorname{Ext}^n(N, \Phi)` then follows directly from
+Mathlib's {name}`Module.Finite.base_change`.
 
 ## References
 
-* Adapted from `New.Variety.finite_H_ellAdicCoeff` in
-  `src/Lib/Cohomology/Etale/EllAdicCohomology.lean` and `New.Variety.finite_padic_cohomology` in
-  `src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from the source's ℓ-adic cohomology finiteness lemma in
+  [src/Lib/Cohomology/Etale/EllAdicCohomology.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Cohomology/Etale/EllAdicCohomology.lean)
+  and the source's p-adic cohomology finiteness lemma in
+  [src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean][ComparisonTheorem] of grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC).
+
+[ComparisonTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,11 +63,13 @@ variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {S : Type w} [CommRing S] {I : Ideal S} {Φ : C ⥤ ModuleCat.{w} S}
   {N G : C ⥤ AddCommGrpCat.{w}} {a : S} {q : Functor.moduleCoeff Φ ⟶ G} {n : ℕ}
 
-/-- **Finiteness lifting for derived-complete functor cohomology.** If `0 → Φ —a→ Φ —q→ G → 0` is
-a short exact reduction sequence (`ModShortExact a q`) with `a ∈ I`, both `S` and `Extⁿ(N, Φ)` are
-derived `I`-complete, and `Extⁿ(N, G)` is finite, then `Extⁿ(N, Φ)` is a finitely generated
-`S`-module. For an arbitrary `S`-module `M` where `M ⧸ a • M` is finitely generated (not
-necessarily a finite set), see `TauCeti.IsDerivedComplete.finite_of_finite_quotient_smul`. -/
+/-- *Finiteness lifting for derived-complete functor cohomology.* If
+$`0 \to \Phi \xrightarrow{a} \Phi \xrightarrow{q} G \to 0` is a short exact reduction sequence
+({lean}`ModShortExact a q`) with $`a \in I`, both {lean}`S` and $`\operatorname{Ext}^n(N, \Phi)` are
+derived {lean}`I`-complete, and $`\operatorname{Ext}^n(N, G)` is finite, then
+$`\operatorname{Ext}^n(N, \Phi)` is a finitely generated {lean}`S`-module. For an arbitrary
+{lean}`S`-module $`M` where $`M / a \cdot M` is finitely generated (not necessarily a finite set),
+see {name}`TauCeti.IsDerivedComplete.finite_of_finite_quotient_smul`. -/
 theorem ModShortExact.finite_extWithAction (hq : ModShortExact a q) (ha : a ∈ I)
     (hS : IsDerivedComplete I S)
     (hH : IsDerivedComplete I (ExtWithAction (Functor.moduleScalarAction Φ) N n))
@@ -83,9 +97,10 @@ section Padic
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{0})] {p : ℕ} [Fact p.Prime] {Φp : C ⥤ ModuleCat.{0} ℤ_[p]}
   {Np Gp : C ⥤ AddCommGrpCat.{0}} {qp : Functor.moduleCoeff Φp ⟶ Gp} {n : ℕ}
 
-/-- If `0 → Φp —p→ Φp —qp→ Gp → 0` is a short exact reduction sequence (`ModShortExact p qp`),
-`Extⁿ(Np, Φp)` is derived `p`-complete, and `Extⁿ(Np, Gp)` is finite, then `Extⁿ(Np, Φp)` is a
-finitely generated `ℤ_[p]`-module. -/
+/-- If $`0 \to \Phi_p \xrightarrow{p} \Phi_p \xrightarrow{q_p} G_p \to 0` is a short exact reduction
+sequence ({lean}`ModShortExact (p : ℤ_[p]) qp`), $`\operatorname{Ext}^n(N_p, \Phi_p)` is derived
+{lean}`p`-complete, and $`\operatorname{Ext}^n(N_p, G_p)` is finite, then
+$`\operatorname{Ext}^n(N_p, \Phi_p)` is a finitely generated $`\mathbb{Z}_p`-module. -/
 theorem ModShortExact.finite_extWithAction_padicInt
     (hq : ModShortExact (p : ℤ_[p]) qp)
     (hH : IsDerivedComplete (Ideal.span {(p : ℤ_[p])})

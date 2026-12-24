@@ -14,36 +14,49 @@ import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.RingTheory.Unramified.LocalStructure
 import TauCeti.Algebra.Category.CommAlgCat.BaseChange
 import TauCeti.CategoryTheory.Subfunctor.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth algebras and restricted functors in Zariski-local closed classes
 
-Let `A` be a commutative ring and `g : C ⥤ CommAlgCat.{u} A` a functor, with underlying ring
-functor `ι := g ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u}`. Write `h_S` for the functor of
-`A`-algebra points of an `A`-algebra `S` (i.e., `uliftCoyoneda.obj (op (CommAlgCat.of A S))`).
-Suppose `P` is a closed class of functors `C ⥤ AddCommGrpCat.{max u w}`
-(`CategoryTheory.ObjectProperty.IsClosedClass`) that is Zariski-local on free abelian functors and
-contains `ℤ[g ⋙ h_S]` for every standard étale algebra `S` over a polynomial ring
-`MvPolynomial (Fin d) A`.
+Let $`A` be a commutative ring and $`g \colon C \to \operatorname{CommAlgCat}(A)` a functor, with
+underlying ring functor
+$`\iota := \operatorname{forget}_2(\operatorname{CommAlgCat}(A), \operatorname{CommRingCat}) \circ g`.
+Write $`h_S` for the functor of $`A`-algebra points of an $`A`-algebra $`S` (i.e.,
+$`\operatorname{uliftCoyoneda}(\operatorname{op}(\operatorname{CommAlgCat.of}(A, S)))`).
+Suppose $`P` is a closed class of functors $`C \to \operatorname{AddCommGrpCat}`
+({name}`CategoryTheory.ObjectProperty.IsClosedClass`) that is
+Zariski-local on free abelian functors and contains $`\mathbb{Z}[h_S \circ g]` for every standard
+étale algebra $`S` over a polynomial ring $`\operatorname{MvPolynomial}(\operatorname{Fin}(d), A)`.
 
 Using the local structure of smooth algebras
-(`Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`) and Mayer–Vietoris for closed classes
-(`ObjectProperty.IsClosedClass.prop_free_iSup`), we prove:
+({name}`Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`) and Mayer–Vietoris for closed
+classes
+({name (full := CategoryTheory.ObjectProperty.IsClosedClass.prop_free_iSup)}`ObjectProperty.IsClosedClass.prop_free_iSup`),
+we prove:
 
-* `ObjectProperty.IsClosedClass.prop_free_uliftCoyoneda_of_smooth`: `P` contains
-  `ℤ[g ⋙ h_B]` for every smooth `A`-algebra `B`.
-* `ObjectProperty.IsClosedClass.prop_free_comp_restrictScalars_of_isZariskiLocallyTop`:
-  for a `k`-algebra `A` and a functor `X : CommAlgCat.{u} k ⥤ Type (max u w)` admitting a
-  Zariski-locally everything subfunctor `V` such that `ℤ[V]` lies in every closed class on
-  `CommAlgCat.{u} k ⥤ AddCommGrpCat.{max u w}` containing the free abelian point functors of all
-  smooth `k`-algebras, `P` contains `ℤ[(g ⋙ CommAlgCat.restrictScalars (algebraMap k A)) ⋙ X]`.
+* {forward (full := CategoryTheory.ObjectProperty.IsClosedClass.prop_free_uliftCoyoneda_of_smooth)}`ObjectProperty.IsClosedClass.prop_free_uliftCoyoneda_of_smooth`:
+  $`P` contains $`\mathbb{Z}[h_B \circ g]` for every smooth $`A`-algebra $`B`.
+* {forward (full := CategoryTheory.ObjectProperty.IsClosedClass.prop_free_comp_restrictScalars_of_isZariskiLocallyTop)}`ObjectProperty.IsClosedClass.prop_free_comp_restrictScalars_of_isZariskiLocallyTop`:
+  for a $`k`-algebra $`A` and a functor
+  $`X \colon \operatorname{CommAlgCat}(k) \to \operatorname{Type}` admitting a Zariski-locally
+  everything subfunctor $`V` such that $`\mathbb{Z}[V]` lies in every closed class on
+  $`\operatorname{CommAlgCat}(k) \to \operatorname{AddCommGrpCat}` containing the free abelian point
+  functors of all smooth $`k`-algebras, $`P` contains
+  $`\mathbb{Z}[X \circ \operatorname{CommAlgCat.restrictScalars}(\operatorname{algebraMap}(k, A)) \circ g]`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/SmoothBaseChange.lean` (`New.Variety.ComparedTheory.mem_testSpec_of_smooth`,
-`New.Variety.ComparedTheory.mem_of_isClosedClass_of_isCharting`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/Cohomology/SmoothBaseChange.lean][SmoothBaseChange]
+(the source's lemma that smooth algebras lie in the test spectrum,
+the source's lemma on membership in a closed class via chartings).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SmoothBaseChange]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/SmoothBaseChange.lean
 -/
 
 public section
@@ -54,10 +67,11 @@ universe w u' v' u
 
 namespace CategoryTheory.ObjectProperty.IsClosedClass
 
-/-- If a closed class `P` on `C ⥤ AddCommGrpCat` is Zariski-local on free abelian functors and
-contains `ℤ[g ⋙ h_S]` for every standard étale algebra `S` over `MvPolynomial (Fin d) A` (where
-`h_S` is the functor of `A`-algebra points of `S`), then `P` contains `ℤ[g ⋙ h_B]` for every
-smooth `A`-algebra `B`. -/
+/-- If a closed class {lean}`P` on {lean}`C ⥤ AddCommGrpCat` is Zariski-local on free abelian
+functors and contains $`\mathbb{Z}[h_S \circ g]` for every standard étale algebra $`S` over
+$`\operatorname{MvPolynomial}(\operatorname{Fin}(d), A)` (where $`h_S` is the functor of
+{lean}`A`-algebra points of $`S`), then {lean}`P` contains $`\mathbb{Z}[h_B \circ g]` for every
+smooth {lean}`A`-algebra {lean}`B`. -/
 theorem prop_free_uliftCoyoneda_of_smooth {C : Type u'} [Category.{v'} C]
     {A : Type u} [CommRing A] (g : C ⥤ CommAlgCat.{u} A)
     {P : ObjectProperty (C ⥤ AddCommGrpCat.{max u w})} [P.IsClosedClass]
@@ -102,11 +116,12 @@ theorem prop_free_uliftCoyoneda_of_smooth {C : Type u'} [Category.{v'} C]
       simp only [← TauCeti.CommAlgCat.basicOpen_mul, mul_assoc, mul_left_comm]⟩
   · exact Set.forall_mem_range.mpr fun p ↦ hpiece p.fst p.snd
 
-/-- Under the hypotheses of `prop_free_uliftCoyoneda_of_smooth`, if `A` is a `k`-algebra and
-`X : CommAlgCat.{u} k ⥤ Type (max u w)` has a Zariski-locally everything subfunctor `V` such that
-`ℤ[V]` lies in every closed class on `CommAlgCat.{u} k ⥤ AddCommGrpCat.{max u w}` containing the
-free abelian point functors of all smooth `k`-algebras, then `P` contains
-`ℤ[(g ⋙ CommAlgCat.restrictScalars (algebraMap k A)) ⋙ X]`. -/
+/-- Under the hypotheses of {name}`prop_free_uliftCoyoneda_of_smooth`, if {lean}`A` is a
+{lean}`k`-algebra and {lean}`X : CommAlgCat.{u} k ⥤ Type (max u w)` has a Zariski-locally everything
+subfunctor {lean}`V` such that $`\mathbb{Z}[V]` lies in every closed class on
+{lean}`CommAlgCat.{u} k ⥤ AddCommGrpCat.{max u w}` containing the free abelian point functors of all
+smooth {lean}`k`-algebras, then {lean}`P` contains
+{lean}`((g ⋙ CommAlgCat.restrictScalars (algebraMap k A)) ⋙ X) ⋙ AddCommGrpCat.free`. -/
 theorem prop_free_comp_restrictScalars_of_isZariskiLocallyTop {C : Type u'} [Category.{v'} C]
     {k A : Type u} [CommRing k] [CommRing A] [Algebra k A] (g : C ⥤ CommAlgCat.{u} A)
     {P : ObjectProperty (C ⥤ AddCommGrpCat.{max u w})} [P.IsClosedClass]

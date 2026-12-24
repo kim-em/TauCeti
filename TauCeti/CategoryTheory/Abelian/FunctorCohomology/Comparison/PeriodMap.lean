@@ -7,57 +7,75 @@ module
 
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.BaseChange
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality, equivariance, and bijectivity of period maps on functor cohomology
 
-Given categories `C` and `C'`, a functor `φ : C' ⥤ C`, a module-valued coefficient functor
-`Φ : C ⥤ ModuleCat S` over a commutative ring `S`, an `S`-module `M`, a target coefficient functor
-`Ψ : C' ⥤ AddCommGrpCat`, a comparison map
-`γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M)) ⋙ forget₂ _ _ ⟶ Ψ`, and a morphism
-of source functors `α : N' ⟶ φ ⋙ N`, composing `extBaseChange M N Φ n` with
-`extComparison φ γ α n` yields the additive *period map*
+Given categories $`C` and $`C'`, a functor $`\varphi : C' \to C`, a module-valued coefficient
+functor $`\Phi : C \to \operatorname{ModuleCat}(S)` over a commutative ring $`S`, an $`S`-module
+$`M`, a target coefficient functor $`\Psi : C' \to \operatorname{AddCommGrpCat}`, a comparison map
+$`\gamma : \varphi \ggg (\Phi \ggg \operatorname{tensorLeft}(\operatorname{of}(S, M))) \ggg \operatorname{forget}_2 \longrightarrow \Psi`,
+and a morphism of source functors $`\alpha : N' \longrightarrow \varphi \ggg N`, composing
+$`\operatorname{extBaseChange}(M, N, \Phi, n)` with
+$`\operatorname{extComparison}(\varphi, \gamma, \alpha, n)` yields the additive _period map_
 
-`extPeriodMap γ α n : M ⊗[S] ExtWithAction (moduleScalarAction Φ) N n →+ Ext N' Ψ n`.
+$`\operatorname{extPeriodMap}(\gamma, \alpha, n)`, an additive map from
+$`M \otimes_S \operatorname{ExtWithAction}(\operatorname{moduleScalarAction}(\Phi), N, n)` to
+$`\operatorname{Ext}(N', \Psi, n)`.
 
-When `M = K` is a commutative `S`-algebra, `Ψ : C' ⥤ ModuleCat K`, and `γ` is `K`-linear on the
-left tensor factor, this upgrades to a `K`-linear map
-`extPeriodMapLinearMap : K ⊗[S] ExtWithAction (moduleScalarAction Φ) N n →ₗ[K]
-  ExtWithAction (moduleScalarAction Ψ) N' n`.
+When $`M = K` is a commutative $`S`-algebra, $`\Psi : C' \to \operatorname{ModuleCat}(K)`, and
+$`\gamma` is $`K`-linear on the left tensor factor, this upgrades to a $`K`-linear map
+{forward}`CategoryTheory.Functor.extPeriodMapLinearMap` from
+$`K \otimes_S \operatorname{ExtWithAction}(\operatorname{moduleScalarAction}(\Phi), N, n)` to
+$`\operatorname{ExtWithAction}(\operatorname{moduleScalarAction}(\Psi), N', n)`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.extPeriodMap`: the additive period map
-  `M ⊗[S] ExtWithAction (moduleScalarAction Φ) N n →+ Ext N' Ψ n`.
-* `CategoryTheory.Functor.extPeriodMapLinearMap`: the `K`-linear upgrade for a commutative
-  `S`-algebra `K` and `K`-module coefficients `Ψ : C' ⥤ ModuleCat K`.
+* {forward}`CategoryTheory.Functor.extPeriodMap`: the additive period map
+  from $`M \otimes_S \operatorname{ExtWithAction}(\operatorname{moduleScalarAction}(\Phi), N, n)`
+  to $`\operatorname{Ext}(N', \Psi, n)`.
+* {forward}`CategoryTheory.Functor.extPeriodMapLinearMap`: the $`K`-linear upgrade for a commutative
+  $`S`-algebra $`K` and $`K`-module coefficients $`\Psi : C' \to \operatorname{ModuleCat}(K)`.
 
 ## Main results
 
-* `CategoryTheory.Functor.extPeriodMap_tmul`: on a pure tensor `m ⊗ₜ[S] x`, `extPeriodMap γ α n`
-  equals `extComparison φ (φ.whiskerLeft (tensorLeftMk m Φ) ≫ γ) α n (ExtWithAction.toExt _ x)`.
-* `CategoryTheory.Functor.extPeriodMap_natural`: naturality of `extPeriodMap` in `(N, N')` along a
-  commuting square `f' ≫ α₁ = α₂ ≫ φ.whiskerLeft f`.
-* `CategoryTheory.Functor.extPeriodMap_equivariant`: equivariance of `extPeriodMap` with respect
-  to an `S`-linear map `σ : M →ₗ[S] M`, a source endomorphism `ρ : N ⟶ N`, an endofunctor
-  `τ : C' ⥤ C'` with natural transformation `η : τ ⋙ φ ⟶ φ`, a coefficient map `β : τ ⋙ Ψ ⟶ Ψ`,
-  and a point identification `δ : N' ⟶ τ ⋙ N'`.
-* `CategoryTheory.Functor.extPeriodMap_bijective`: bijectivity of `extPeriodMap` from bijectivity
-  of `extBaseChange` and `extComparison`.
-* `CategoryTheory.Functor.extComparison_tensorLeftMk_mul`: scalar compatibility of `extComparison`
-  when `γ` is `K`-linear in the first tensor factor.
-* `CategoryTheory.Functor.toExt_extPeriodMapLinearMap`,
-  `CategoryTheory.Functor.extPeriodMapLinearMap_natural`,
-  `CategoryTheory.Functor.extPeriodMapLinearMap_equivariant`,
-  `CategoryTheory.Functor.extPeriodMapLinearMap_bijective`: compatibility, naturality,
-  equivariance, and bijectivity of the `K`-linear period map.
+* {forward}`CategoryTheory.Functor.extPeriodMap_tmul`: on a pure tensor $`m \otimes_S x`,
+  $`\operatorname{extPeriodMap}(\gamma, \alpha, n)` equals
+  $`\operatorname{extComparison}(\varphi, \operatorname{whiskerLeft}(\varphi, \operatorname{tensorLeftMk}(m, \Phi)) \gg \gamma, \alpha, n)(\operatorname{toExt}(x))`.
+* {forward}`CategoryTheory.Functor.extPeriodMap_natural`: naturality of
+  {forward (full := CategoryTheory.Functor.extPeriodMap)}`extPeriodMap` in $`(N, N')` along a
+  commuting square $`f' \gg \alpha_1 = \alpha_2 \gg \operatorname{whiskerLeft}(\varphi, f)`.
+* {forward}`CategoryTheory.Functor.extPeriodMap_equivariant`: equivariance of
+  {forward (full := CategoryTheory.Functor.extPeriodMap)}`extPeriodMap` with respect to an
+  $`S`-linear map $`\sigma` from $`M` to $`M`, a source endomorphism $`\rho : N \longrightarrow N`,
+  an endofunctor $`\tau : C' \to C'` with natural transformation
+  $`\eta : \tau \ggg \varphi \longrightarrow \varphi`, a coefficient map
+  $`\beta : \tau \ggg \Psi \longrightarrow \Psi`, and a point identification
+  $`\delta : N' \longrightarrow \tau \ggg N'`.
+* {forward}`CategoryTheory.Functor.extPeriodMap_bijective`: bijectivity of
+  {forward (full := CategoryTheory.Functor.extPeriodMap)}`extPeriodMap` from bijectivity of
+  {name}`CategoryTheory.Functor.extBaseChange` and {name}`CategoryTheory.Functor.extComparison`.
+* {forward}`CategoryTheory.Functor.extComparison_tensorLeftMk_mul`: scalar compatibility of
+  {name}`CategoryTheory.Functor.extComparison` when $`\gamma` is $`K`-linear in the first tensor
+  factor.
+* {forward}`CategoryTheory.Functor.toExt_extPeriodMapLinearMap`,
+  {forward}`CategoryTheory.Functor.extPeriodMapLinearMap_natural`,
+  {forward}`CategoryTheory.Functor.extPeriodMapLinearMap_equivariant`,
+  {forward}`CategoryTheory.Functor.extPeriodMapLinearMap_bijective`: compatibility, naturality,
+  equivariance, and bijectivity of the $`K`-linear period map.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/PeriodMap.lean` (`New.Variety.IsPadicPeriodMap`,
-`New.Variety.exists_period_map`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/HodgeTate/PeriodMap.lean][PeriodMap] (the source's period-map
+predicate IsPadicPeriodMap, the source's existence theorem for period maps).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/PeriodMap.lean
 -/
 
 public section
@@ -75,8 +93,9 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
   {S : Type w} [CommRing S] {M : Type w} [AddCommGroup M] [Module S M]
   {φ : C' ⥤ C} {Φ : C ⥤ ModuleCat.{w} S} {Ψ : C' ⥤ AddCommGrpCat.{w}}
 
-/-- The period map `M ⊗[S] Extⁿ(N, Φ) →+ Extⁿ(N', Ψ)` obtained by composing base change
-`extBaseChange M N Φ n` with the comparison map `extComparison φ γ α n`. -/
+/-- The additive period map from $`M \otimes_S \operatorname{Ext}^n(N, \Phi)` to
+$`\operatorname{Ext}^n(N', \Psi)` obtained by composing base change
+{lean}`extBaseChange M N Φ n` with the comparison map {lean}`extComparison φ γ α n`. -/
 noncomputable def extPeriodMap
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶ Ψ)
@@ -86,8 +105,8 @@ noncomputable def extPeriodMap
   (extComparison.{t, t'} φ γ α n).comp
     ((ExtWithAction.toExt _).toAddMonoidHom.comp (extBaseChange.{t} M N Φ n).toAddMonoidHom)
 
-/-- On a pure tensor `m ⊗ₜ[S] x`, `extPeriodMap γ α n` is the comparison map along
-`φ.whiskerLeft (tensorLeftMk m Φ) ≫ γ`. -/
+/-- On a pure tensor {lean}`m ⊗ₜ[S] x`, {lean}`extPeriodMap γ α n` is the comparison map along
+{lean}`φ.whiskerLeft (tensorLeftMk m Φ) ≫ γ`. -/
 @[simp]
 theorem extPeriodMap_tmul
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M)) ⋙
@@ -102,8 +121,9 @@ theorem extPeriodMap_tmul
   exact (extComparison_comp_mk₀ φ (γ' := 𝟙 Ψ) (by simp) α (ExtWithAction.toExt _ x)).trans
     (Ext.comp_mk₀_id _)
 
-/-- Naturality of `extPeriodMap` in the source functors: if `f' ≫ α₁ = α₂ ≫ φ.whiskerLeft f`,
-then `extPeriodMap` commutes with `1 ⊗ f^*` and `(f')^*`. -/
+/-- Naturality of {name}`extPeriodMap` in the source functors: if
+{lean}`f' ≫ α₁ = α₂ ≫ φ.whiskerLeft f`, then {name}`extPeriodMap` commutes with $`1 \otimes f^*` and
+$`(f')^*`. -/
 theorem extPeriodMap_natural
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶ Ψ)
@@ -119,11 +139,12 @@ theorem extPeriodMap_natural
     ExtWithAction.toExt_precompLinearMap]
   exact (mk₀_comp_extComparison φ γ h _).symm
 
-/-- Equivariance of `extPeriodMap`: given an `S`-linear endomorphism `σ : M →ₗ[S] M`, a source
-endomorphism `ρ : N ⟶ N`, an endofunctor `τ : C' ⥤ C'` with `η : τ ⋙ φ ⟶ φ`, a coefficient map
-`β : τ ⋙ Ψ ⟶ Ψ`, and `δ : N' ⟶ τ ⋙ N'` compatible on coefficients (on each `m : M`) and on
-points (`α ≫ φ.whiskerLeft ρ = δ ≫ τ.whiskerLeft α ≫ whiskerRight η N`), `extPeriodMap`
-intertwines `σ ⊗ ρ^*` with `extComparison τ β δ n`. -/
+/-- Equivariance of {name}`extPeriodMap`: given an {lean}`S`-linear endomorphism
+{lean}`σ : M →ₗ[S] M`, a source endomorphism $`\rho : N \longrightarrow N`, an endofunctor
+{lean}`τ : C' ⥤ C'` with {lean}`η : τ ⋙ φ ⟶ φ`, a coefficient map {lean}`β : τ ⋙ Ψ ⟶ Ψ`, and
+{lean}`δ : N' ⟶ τ ⋙ N'` compatible on coefficients (on each $`m : M`) and on points
+({lean}`α ≫ φ.whiskerLeft ρ = δ ≫ τ.whiskerLeft α ≫ whiskerRight η N`), {name}`extPeriodMap`
+intertwines $`\sigma \otimes \rho^*` with {lean}`extComparison τ β δ n`. -/
 theorem extPeriodMap_equivariant
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶ Ψ)
@@ -148,8 +169,8 @@ theorem extPeriodMap_equivariant
   exact (mk₀_comp_extComparison φ (φ.whiskerLeft (tensorLeftMk (σ m) Φ) ≫ γ) hsq
     (ExtWithAction.toExt _ x)).symm.trans (Ext.mk₀_id_comp _)
 
-/-- `extPeriodMap γ α n` is bijective whenever both `extBaseChange M N Φ n` and
-`extComparison φ γ α n` are bijective. -/
+/-- {lean}`extPeriodMap γ α n` is bijective whenever both {lean}`extBaseChange M N Φ n` and
+{lean}`extComparison φ γ α n` are bijective. -/
 theorem extPeriodMap_bijective
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶ Ψ)
@@ -169,9 +190,9 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
   {S K : Type w} [CommRing S] [CommRing K] [Algebra S K]
   {φ : C' ⥤ C} {Φ : C ⥤ ModuleCat.{w} S} {Ψ : C' ⥤ ModuleCat.{w} K}
 
-/-- When `γ` is `K`-linear in the first tensor factor, multiplying the scalar `a : K` by `k : K`
-in `φ.whiskerLeft (tensorLeftMk a Φ) ≫ γ` postcomposes the induced comparison map with the action
-of `k` on `Ψ`. -/
+/-- When {lean}`γ` is {lean}`K`-linear in the first tensor factor, multiplying the scalar $`a : K`
+by $`k : K` in {lean}`φ.whiskerLeft (tensorLeftMk a Φ) ≫ γ` postcomposes the induced comparison map
+with the action of {lean}`k` on {lean}`Ψ`. -/
 theorem extComparison_tensorLeftMk_mul
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶
@@ -193,8 +214,9 @@ theorem extComparison_tensorLeftMk_mul
     (by simpa [Category.assoc] using hγ k a) α y
   simpa [Ext.comp_mk₀_id] using h
 
-/-- The `K`-linear period map `K ⊗[S] Extⁿ(N, Φ) →ₗ[K] Extⁿ(N', Ψ)` when `K` is a commutative
-`S`-algebra, `Ψ` takes values in `K`-modules, and `γ` is `K`-linear in the first tensor factor. -/
+/-- The {lean}`K`-linear period map from $`K \otimes_S \operatorname{Ext}^n(N, \Phi)` to
+$`\operatorname{Ext}^n(N', \Psi)` when {lean}`K` is a commutative {lean}`S`-algebra, {lean}`Ψ` takes
+values in {lean}`K`-modules, and {lean}`γ` is {lean}`K`-linear in the first tensor factor. -/
 noncomputable def extPeriodMapLinearMap
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶
@@ -216,8 +238,9 @@ noncomputable def extPeriodMapLinearMap
       extPeriodMap_tmul, ExtWithAction.toExt_smul,
       extComparison_tensorLeftMk_mul γ hγ α n k a]
 
-/-- Under `ExtWithAction.toExt`, the `K`-linear period map `extPeriodMapLinearMap γ hγ α n` agrees
-with the additive period map `extPeriodMap γ α n`. -/
+/-- Under {name}`ExtWithAction.toExt`, the {lean}`K`-linear period map
+{lean}`extPeriodMapLinearMap γ hγ α n` agrees with the additive period map
+{lean}`extPeriodMap γ α n`. -/
 @[simp]
 theorem toExt_extPeriodMapLinearMap
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
@@ -233,9 +256,9 @@ theorem toExt_extPeriodMapLinearMap
       extPeriodMap.{t, t'} γ α n z := by
   simp [extPeriodMapLinearMap]
 
-/-- Naturality of the `K`-linear period map `extPeriodMapLinearMap` in the source functors: if
-`f' ≫ α₁ = α₂ ≫ φ.whiskerLeft f`, then `extPeriodMapLinearMap` commutes with `1 ⊗ f^*` and
-`(f')^*`. -/
+/-- Naturality of the {lean}`K`-linear period map {name}`extPeriodMapLinearMap` in the source
+functors: if {lean}`f' ≫ α₁ = α₂ ≫ φ.whiskerLeft f`, then {name}`extPeriodMapLinearMap` commutes
+with $`1 \otimes f^*` and $`(f')^*`. -/
 theorem extPeriodMapLinearMap_natural
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶
@@ -255,8 +278,9 @@ theorem extPeriodMapLinearMap_natural
   simp only [toExt_extPeriodMapLinearMap, ExtWithAction.toExt_precompLinearMap]
   exact extPeriodMap_natural γ h n z
 
-/-- Equivariance of the `K`-linear period map `extPeriodMapLinearMap`, read through
-`ExtWithAction.toExt`: it intertwines `σ ⊗ ρ^*` with `extComparison τ β δ n`. -/
+/-- Equivariance of the {lean}`K`-linear period map {name}`extPeriodMapLinearMap`, read through
+{name}`ExtWithAction.toExt`: it intertwines $`\sigma \otimes \rho^*` with
+{lean}`extComparison τ β δ n`. -/
 theorem extPeriodMapLinearMap_equivariant
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶
@@ -284,7 +308,8 @@ theorem extPeriodMapLinearMap_equivariant
   simp only [toExt_extPeriodMapLinearMap]
   exact extPeriodMap_equivariant γ α n σ ρ τ η β δ hcoeff hpt z
 
-/-- `extPeriodMapLinearMap` is bijective whenever `extBaseChange` and `extComparison` are. -/
+/-- {name}`extPeriodMapLinearMap` is bijective whenever {name}`extBaseChange` and
+{name}`extComparison` are. -/
 theorem extPeriodMapLinearMap_bijective
     (γ : φ ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶

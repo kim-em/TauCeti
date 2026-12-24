@@ -8,37 +8,56 @@ module
 public import TauCeti.Algebra.Module.LinearMap.WeightTransfer
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison.PeriodMap
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Weighted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period-map lifts and semilinear naturality for weighted Ext comparisons
 
-Given a `K`-linear period map `extPeriodMapLinearMap` (`Comparison/PeriodMap.lean`), a `k`-linear
-comparison `extComparisonAlgebraLinearMap` (`Comparison.lean`) into the same `K`-module cohomology,
-a `k`-linear comparison `extComparisonLinearMap γ_pair` along `ψ`, and a weighted Ext
-comparison `weightedExtComparison` (`Total/Weighted/Basic.lean`), this file combines them with
-`LinearMap.existsUnique_apply_eq_smul_of_bijective_intertwine` and `LinearMap.semilinearCompSymm`
-(`Algebra/Module/LinearMap/WeightTransfer.lean`) to lift weighted comparison classes uniquely to
-period-map vectors with transferred operator weights and explicit semilinear naturality along
-source pullbacks.
+Given a $`K`-linear period map
+{name (full := CategoryTheory.Functor.extPeriodMapLinearMap)}`extPeriodMapLinearMap`
+({module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison.PeriodMap`), a $`k`-linear
+comparison
+{name (full := CategoryTheory.Functor.extComparisonAlgebraLinearMap)}`extComparisonAlgebraLinearMap`
+({module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Comparison`) into the same
+$`K`-module cohomology, a $`k`-linear comparison
+$`\operatorname{extComparisonLinearMap}(\gamma_{\mathrm{pair}})` along $`\psi`, and a weighted Ext
+comparison {name (full := CategoryTheory.Functor.weightedExtComparison)}`weightedExtComparison`
+({module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Weighted.Basic`), this file
+combines them with {name}`LinearMap.existsUnique_apply_eq_smul_of_bijective_intertwine` and
+{name}`LinearMap.semilinearCompSymm` ({module}`TauCeti.Algebra.Module.LinearMap.WeightTransfer`) to
+lift weighted comparison classes uniquely to period-map vectors with transferred operator weights
+and explicit semilinear naturality along source pullbacks.
 
 ## Main results
 
-* `existsUnique_extPeriodMapLinearMap_eq_extComparisonAlgebraLinearMap_and_weight_of_bijective`:
-  given a weighted comparison class `weightedExtComparison φ_H β_H κ π α_HY h q x` whose preimage
-  `ξ` under the `k`-linear comparison `extComparisonLinearMap γ_pair` along `ψ` transforms with
-  weight `c g` under a family `g : G`, and a bijective equivariant period map
-  `J_Y = extPeriodMapLinearMap`, there is a unique vector `v` in
-  `K ⊗[S] ExtWithAction (moduleScalarAction Φ) N_eY (q + h • d)` satisfying `J_Y v = B_Y ξ`
-  (where `ξ` is the unique preimage of the weighted class under `r_Y`); moreover, `v` has weight
-  `algebraMap k K (c g)` for every `g : G`, and the concrete `ε`-semilinear composite
-  `Θ = J_W.semilinearCompSymm B_W r_W ε hε` maps the pullback of `v` along `u_e` to
-  `weightedExtComparison φ_H β_H κ π α_HW h q` applied to the pullback of `x` along `u_H`.
+* {forward (full := CategoryTheory.Functor.existsUnique_extPeriodMapLinearMap_eq_extComparisonAlgebraLinearMap_and_weight_of_bijective)}`existsUnique_extPeriodMapLinearMap_eq_extComparisonAlgebraLinearMap_and_weight_of_bijective`:
+  given a weighted comparison class
+  $`\operatorname{weightedExtComparison}(\varphi_H, \beta_H, \kappa, \pi, \alpha_{HY}, h, q, x)`
+  whose preimage $`\xi` under the $`k`-linear comparison
+  $`\operatorname{extComparisonLinearMap}(\gamma_{\mathrm{pair}})` along $`\psi` transforms with
+  weight $`c(g)` under a family $`g : G`, and a bijective equivariant period map $`J_Y` =
+  {name (full := CategoryTheory.Functor.extPeriodMapLinearMap)}`extPeriodMapLinearMap`, there is a
+  unique vector $`v` in
+  $`K \otimes_{S} \operatorname{ExtWithAction}(\operatorname{moduleScalarAction}(\Phi), N_{eY}, q + h \cdot d)`
+  satisfying $`J_Y v = B_Y \xi` (where $`\xi` is the unique preimage of the weighted class under
+  $`r_Y`); moreover, $`v` has weight the image of $`c(g)` under {name}`algebraMap` from $`k` to $`K`
+  for every $`g : G`, and the concrete $`\varepsilon`-semilinear composite $`\Theta`, given by
+  {name}`LinearMap.semilinearCompSymm` applied to $`J_W`, $`B_W`, $`r_W`, $`\varepsilon` and the
+  compatibility hypothesis on $`\varepsilon`, maps the pullback of $`v` along $`u_e` to
+  $`\operatorname{weightedExtComparison}(\varphi_H, \beta_H, \kappa, \pi, \alpha_{HW}, h, q)`
+  applied to the pullback of $`x` along $`u_H`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/PeriodMap.lean` (`New.Variety.exists_hasHodgeTateWeight`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/HodgeTate/PeriodMap.lean][PeriodMap]
+(the source's Hodge–Tate weight existence theorem for varieties).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/PeriodMap.lean
 -/
 
 public section
@@ -65,28 +84,34 @@ variable {C_e : Type u} [Category.{v} C_e] {C₀ : Type u₀} [Category.{v₀} C
   {φ_H : C' ⥤ C_H} {F : C_H ⥤ AddCommGrpCat.{w}} {F' : C' ⥤ AddCommGrpCat.{w}}
   {S_pair : C' ⥤ ModuleCat.{w} k} {ψ : C' ⥤ C₀}
 
-/-- **Unique period-map lift with weight transfer and semilinear naturality for weighted Ext
-comparisons.** Given:
-* a `K`-linear period map `J = extPeriodMapLinearMap γ_J hγ_J` from `K ⊗[S] Ext(N_e, Φ)` to
-  `Ext(N_B, Ψ)` that is bijective at `Y` and equivariant under a family `g : G`,
-* a `k`-linear comparison `B = extComparisonAlgebraLinearMap β_B hβ_B` from `Ext(N₀, G₀)` to
-  `Ext(N_B, Ψ)` that is bijective at `W` and commutes with the `G`-twists at `Y`,
-* a `k`-linear comparison `r = extComparisonLinearMap γ_pair` along `ψ` from
-  `Ext(N₀, G₀)` to `Ext(N', S_pair)` that is bijective at `Y`,
-* a weighted comparison class `weightedExtComparison φ_H β_H κ π α_HY h q x` whose preimage
-  `ξ` under `r_Y` transforms with scalar weight `c g : k` under `g : G`, and
-* a ring homomorphism `ε : R₀ →+* k` compatible with the `K`-algebra structures,
+/-- *Unique period-map lift with weight transfer and semilinear naturality for weighted Ext
+comparisons.* Given:
+* a {lean}`K`-linear period map $`J` = {lean}`extPeriodMapLinearMap γ_J hγ_J` from
+  $`K \otimes_{S} \operatorname{Ext}(N_e, \Phi)` to $`\operatorname{Ext}(N_B, \Psi)` that is
+  bijective at $`Y` and equivariant under a family $`g : G`,
+* a {lean}`k`-linear comparison $`B` = {lean}`extComparisonAlgebraLinearMap β_B hβ_B` from
+  $`\operatorname{Ext}(N_0, G_0)` to $`\operatorname{Ext}(N_B, \Psi)` that is bijective at $`W` and
+  commutes with the {lean}`G`-twists at $`Y`,
+* a {lean}`k`-linear comparison $`r` = {lean}`extComparisonLinearMap γ_pair` along {lean}`ψ` from
+  $`\operatorname{Ext}(N_0, G_0)` to $`\operatorname{Ext}(N', S_{\mathrm{pair}})` that is bijective
+  at $`Y`,
+* a weighted comparison class {lean}`weightedExtComparison φ_H β_H κ π α_HY h q x` whose preimage
+  $`\xi` under $`r_Y` transforms with scalar weight $`c(g) \in k` under $`g : G`, and
+* a ring homomorphism {lean}`ε : R₀ →+* k` compatible with the {lean}`K`-algebra structures,
 
-there exists a unique vector `v : K ⊗[S] ExtWithAction (moduleScalarAction Φ) N_eY (q + h • d)`
+there exists a unique vector
+$`v \in K \otimes_{S} \operatorname{ExtWithAction}(\operatorname{moduleScalarAction}(\Phi), N_{eY}, q + h \cdot d)`
 satisfying:
-1. `J_Y v = B_Y ξ` for the unique preimage `ξ` of `weightedExtComparison φ_H β_H κ π α_HY h q x`
-   under `r_Y`;
-2. `v` has weight `algebraMap k K (c g)` under `σ g ⊗ (ρ g)^*` for every `g : G`;
-3. for every compatible tuple of source pullback morphisms `(u_e, u_B, u₀, u_H, u')`, the
-   `ε`-semilinear composite `Θ = J_W.semilinearCompSymm B_W r_W ε hε` maps the pullback of `v`
-   along `u_e` to `weightedExtComparison φ_H β_H κ π α_HW h q` applied to the pullback of `x`
-   along `u_H`. By `mk₀_comp_weightedExtComparison`, this equals the pullback of the weighted
-   class along `u'`. -/
+1. $`J_Y v = B_Y \xi` for the unique preimage $`\xi` of
+   {lean}`weightedExtComparison φ_H β_H κ π α_HY h q x` under $`r_Y`;
+2. $`v` has weight $`\operatorname{algebraMap}(k, K, c(g))` under $`\sigma(g) \otimes \rho(g)^*` for
+   every $`g : G`;
+3. for every compatible tuple of source pullback morphisms $`(u_e, u_B, u_0, u_H, u')`, the
+   {lean}`ε`-semilinear composite $`\Theta`, given by {name}`LinearMap.semilinearCompSymm` applied
+   to $`J_W`, $`B_W`, $`r_W`, $`\varepsilon` and the compatibility hypothesis on $`\varepsilon`,
+   maps the pullback of $`v` along $`u_e` to {lean}`weightedExtComparison φ_H β_H κ π α_HW h q`
+   applied to the pullback of {lean}`x` along $`u_H`. By {name}`mk₀_comp_weightedExtComparison`,
+   this equals the pullback of the weighted class along $`u'`. -/
 theorem existsUnique_extPeriodMapLinearMap_eq_extComparisonAlgebraLinearMap_and_weight_of_bijective
     (γ_J : φ_J ⋙ (Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S K)) ⋙
       forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w} ⟶ moduleCoeff Ψ)

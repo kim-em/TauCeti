@@ -9,21 +9,25 @@ public import TauCeti.CategoryTheory.Abelian.GlobalDimension
 
 import TauCeti.Algebra.Homology.Ext.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Small finitistic dimension of an abelian category
 
-The small finitistic dimension `CategoryTheory.Abelian.finitisticDimension C` is the supremum of
-`projectiveDimension X` over objects `X` of `C` with `projectiveDimension X < ⊤`. It is bounded
-above by `CategoryTheory.Abelian.globalDimension C`, agrees with it whenever
-`globalDimension C < ⊤`, is invariant under equivalences of abelian categories, and satisfies
-`finitisticDimension Cᵒᵖ = ⨆ X, ...` over objects of finite injective dimension.
+The small finitistic dimension {forward}`CategoryTheory.Abelian.finitisticDimension` of $`C` is the
+supremum of $`\operatorname{projectiveDimension}(X)` over objects $`X` of $`C` with
+$`\operatorname{projectiveDimension}(X) < \top`. It is bounded above by
+{name}`CategoryTheory.Abelian.globalDimension` of $`C`, agrees with it whenever
+$`\operatorname{globalDimension}(C) < \top`, is invariant under equivalences of abelian categories,
+and satisfies $`\operatorname{finitisticDimension}(C^{\mathrm{op}}) = \sup_X \ldots` over objects of
+finite injective dimension.
 
-For the subcategories `𝒫_{≤ n}` and `𝒫_{< ∞}` themselves, see
-`TauCeti.CategoryTheory.Abelian.Projective.Dimension.Class`.
+For the subcategories $`\mathcal{P}_{\le n}` and $`\mathcal{P}_{< \infty}` themselves, see
+{module -checked}`TauCeti.CategoryTheory.Abelian.Projective.Dimension.Class`.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488.
 -/
 
@@ -45,8 +49,8 @@ theorem finitisticDimension_def :
     finitisticDimension C = ⨆ (X : C) (_ : projectiveDimension X < ⊤), projectiveDimension X :=
   (rfl)
 
-/-- The finitistic dimension is at most `d` iff every object of finite projective dimension has
-projective dimension at most `d`. -/
+/-- The finitistic dimension is at most {lean}`d` iff every object of finite projective dimension
+has projective dimension at most {lean}`d`. -/
 theorem finitisticDimension_le_iff (d : WithBot ℕ∞) :
     finitisticDimension C ≤ d ↔ ∀ X : C, projectiveDimension X < ⊤ → projectiveDimension X ≤ d := by
   simp only [finitisticDimension_def, iSup_le_iff]
@@ -72,19 +76,19 @@ theorem finitisticDimension_eq_globalDimension_of_lt_top (h : globalDimension C 
       projectiveDimension_le_finitisticDimension_of_lt_top
         ((projectiveDimension_le_globalDimension X).trans_lt h)
 
-/-- The finitistic dimension is at most `n` iff every object of finite projective dimension has
-projective dimension at most `n`. -/
+/-- The finitistic dimension is at most {lean}`n` iff every object of finite projective dimension
+has projective dimension at most {lean}`n`. -/
 theorem finitisticDimension_le_natCast_iff (n : ℕ) :
     finitisticDimension C ≤ n ↔
       ∀ X : C, projectiveDimension X < ⊤ → HasProjectiveDimensionLE X n := by
   simp only [finitisticDimension_le_iff, projectiveDimension_le_iff]
 
-/-- The finitistic dimension is `⊥` iff every object of finite projective dimension is zero. -/
+/-- The finitistic dimension is $`\bot` iff every object of finite projective dimension is zero. -/
 theorem finitisticDimension_eq_bot_iff :
     finitisticDimension C = ⊥ ↔ ∀ X : C, projectiveDimension X < ⊤ → IsZero X := by
   simp only [finitisticDimension_def, iSup_eq_bot, projectiveDimension_eq_bot_iff]
 
-/-- In an abelian category with enough projectives, the finitistic dimension is `⊥` iff every
+/-- In an abelian category with enough projectives, the finitistic dimension is $`\bot` iff every
 object is zero. -/
 theorem finitisticDimension_eq_bot_iff_of_enoughProjectives [EnoughProjectives C] :
     finitisticDimension C = ⊥ ↔ ∀ X : C, IsZero X := by
@@ -95,7 +99,7 @@ theorem finitisticDimension_eq_bot_iff_of_enoughProjectives [EnoughProjectives C
   exact (h (Projective.over X) hP).of_epi (Projective.π X)
 
 variable {C} in
-/-- A nonzero object of finite projective dimension witnesses `0 ≤ finitisticDimension C`. -/
+/-- A nonzero object of finite projective dimension witnesses {lean}`0 ≤ finitisticDimension C`. -/
 theorem zero_le_finitisticDimension_of_lt_top {X : C} (hX : projectiveDimension X < ⊤)
     (h0 : ¬ IsZero X) : 0 ≤ finitisticDimension C :=
   ((projectiveDimension_ge_zero_iff X).2 h0).trans

@@ -8,55 +8,62 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.DG
 public import TauCeti.CategoryTheory.AInfinity.Unit
 public import TauCeti.CategoryTheory.DG.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differential graded categories as `A∞` categories
+# Differential graded categories as $`A_\infty` categories
 
-A differential graded category `C` over a commutative ring `R` is an `A∞` category on the same
-objects whose higher operations vanish.  Its graded linear quiver
-(`TauCeti.DGCategory.gradedLinearQuiver`) has as hom module from `X` to `Y` the direct sum
-`⨁ n, Hom^n(X, Y)` of the morphisms of each degree, and the `A∞` category
-`TauCeti.DGCategory.toAInfinityCategory` on it has
+A differential graded category $`C` over a commutative ring $`R` is an $`A_\infty` category on the
+same objects whose higher operations vanish. Its graded linear quiver
+({forward}`TauCeti.DGCategory.gradedLinearQuiver`) has as hom module from $`X` to $`Y` the direct
+sum $`\bigoplus n, \operatorname{Hom}^n(X, Y)` of the morphisms of each degree, and the $`A_\infty`
+category {forward}`TauCeti.DGCategory.toAInfinityCategory` on it has
 
-* `m₁` the differential of the Hom complexes;
-* `m₂(g, f) = g ∘ f`, composition in Keller's order;
-* `mₙ = 0` for `n ≥ 3`.
+* $`m_1` the differential of the Hom complexes;
+* $`m_2(g, f) = g \circ f`, composition in Keller's order;
+* $`m_n = 0` for $`n \ge 3`.
 
-Composition in a `TauCeti.DGCategory` is in Mathlib's enriched factor order, `dgComp f g` being
-`f` followed by `g`.  The two orders differ by the Koszul sign: for `f` of degree `p` and `g` of
-degree `q`, `g ∘ f = (-1) ^ (p * q) • dgComp f g`.  With this sign the Leibniz rule of the Hom
-complexes is the arity-two Stasheff identity `d (g ∘ f) = d g ∘ f + (-1) ^ |g| g ∘ d f`.
+Composition in a {name}`TauCeti.DGCategory` is in Mathlib's enriched factor order,
+$`\operatorname{dgComp}(f, g)` being $`f` followed by $`g`. The two orders differ by the Koszul
+sign: for $`f` of degree $`p` and $`g` of degree $`q`,
+$`g \circ f = (-1)^{p q} \cdot \operatorname{dgComp}(f, g)`. With this sign the Leibniz rule of the
+Hom complexes is the arity-two Stasheff identity
+$`d(g \circ f) = d(g) \circ f + (-1)^{|g|} g \circ d(f)`.
 
-The structure is built on the total module of morphisms `⨁ (X, Y), Hom(X, Y)`, on which
-Keller-ordered composition, extended by zero on pairs of morphisms which are not composable, is a
-nonunital differential graded algebra.  Its `A∞` algebra
-(`TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra`) is path-compatible, hence an `A∞` category.
-The identities of `C` are not used in the construction; they are strict identities of the
-resulting `A∞` category.
+The structure is built on the total module of morphisms
+$`\bigoplus (X, Y), \operatorname{Hom}(X, Y)`, on which Keller-ordered composition, extended by zero
+on pairs of morphisms which are not composable, is a nonunital differential graded algebra. Its
+$`A_\infty` algebra ({name}`TauCeti.IsNonUnitalDGAlgebra.toAInfinityAlgebra`) is path-compatible,
+hence an $`A_\infty` category. The identities of $`C` are not used in the construction; they are
+strict identities of the resulting $`A_\infty` category.
 
 ## Main definitions
 
-* `TauCeti.DGCategory.gradedLinearQuiver`: the graded linear quiver of a DG category.
-* `TauCeti.DGCategory.homLof`: the inclusion of the morphisms of degree `n` into a hom module.
-* `TauCeti.DGCategory.grHomEquiv`: the morphisms of degree `n` are the morphisms of degree `n` of
-  the graded linear quiver.
-* `TauCeti.DGCategory.toAInfinityCategory`: the `A∞` category of a DG category.
+* {forward}`TauCeti.DGCategory.gradedLinearQuiver`: the graded linear quiver of a DG category.
+* {forward}`TauCeti.DGCategory.homLof`: the inclusion of the morphisms of degree $`n` into a hom
+  module.
+* {forward}`TauCeti.DGCategory.grHomEquiv`: the morphisms of degree $`n` are the morphisms of degree
+  $`n` of the graded linear quiver.
+* {forward}`TauCeti.DGCategory.toAInfinityCategory`: the $`A_\infty` category of a DG category.
 
 ## Main results
 
-* `TauCeti.DGCategory.homDifferential_toAInfinityCategory_homLof`: the differential `m₁` is the
-  differential of the Hom complexes.
-* `TauCeti.DGCategory.comp_toAInfinityCategory_homLof`: the composition `m₂` is Keller-ordered
-  composition, with the Koszul sign `(-1) ^ (p * q)` relative to `TauCeti.dgComp`.
-* `TauCeti.DGCategory.toAInfinityCategory_m_of_three_le`: the operations of arity at least three
-  vanish.
-* `TauCeti.DGCategory.strictUnit_toAInfinityCategory`: the identities of `C` are strict
+* {forward}`TauCeti.DGCategory.homDifferential_toAInfinityCategory_homLof`: the differential $`m_1`
+  is the differential of the Hom complexes.
+* {forward}`TauCeti.DGCategory.comp_toAInfinityCategory_homLof`: the composition $`m_2` is
+  Keller-ordered composition, with the Koszul sign $`(-1)^{p \cdot q}` relative to
+  {name}`TauCeti.dgComp`.
+* {forward}`TauCeti.DGCategory.toAInfinityCategory_m_of_three_le`: the operations of arity at least
+  three vanish.
+* {forward}`TauCeti.DGCategory.strictUnit_toAInfinityCategory`: the identities of $`C` are strict
   identities.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -73,34 +80,34 @@ namespace DGCategory
 
 variable (R : Type v) [CommRing R] (C : Type u) [DGCategory R C]
 
-/-- The **graded linear quiver of a differential graded category**: the hom module from `X` to
-`Y` is the direct sum `⨁ n, Hom^n(X, Y)` of the morphisms of each degree, graded by the degree
-of a morphism. -/
+/-- The *graded linear quiver of a differential graded category*: the hom module from $`X` to $`Y`
+is the direct sum $`\bigoplus n, \operatorname{Hom}^n(X, Y)` of the morphisms of each degree, graded
+by the degree of a morphism. -/
 noncomputable instance gradedLinearQuiver : GradedLinearQuiver.{u, v, v} R C :=
   GradedLinearQuiver.ofGradedHom R fun X Y ↦ (dgHomComplex R X Y).X
 
 variable {R C}
 
-/-- The inclusion of the morphisms of degree `n` from `X` to `Y` into the hom module of the
-graded linear quiver of a differential graded category. -/
+/-- The inclusion of the morphisms of degree {lean}`n` from {lean}`X` to {lean}`Y` into the hom
+module of the graded linear quiver of a differential graded category. -/
 noncomputable def homLof (X Y : C) (n : ℤ) : DGHom R n X Y →ₗ[R] homModule (R := R) X Y :=
   DirectSum.lof R ℤ (fun n ↦ DGHom R n X Y) n
 
-/-- The morphisms of degree `n` in the graded linear quiver of a differential graded category are
-the morphisms of degree `n` of the category. -/
+/-- The morphisms of degree {lean}`n` in the graded linear quiver of a differential graded category
+are the morphisms of degree {lean}`n` of the category. -/
 theorem grading_piece (X Y : C) (n : ℤ) :
     (grading (R := R) X Y).piece n = LinearMap.range (homLof X Y n) :=
   InternalGrading.ofGradedObject_piece R _ n
 
-/-- A morphism of degree `n` of a differential graded category has degree `n` in its graded linear
-quiver. -/
+/-- A morphism of degree {lean}`n` of a differential graded category has degree {lean}`n` in its
+graded linear quiver. -/
 theorem homLof_mem_piece {X Y : C} {n : ℤ} (f : DGHom R n X Y) :
     homLof X Y n f ∈ (grading (R := R) X Y).piece n := by
   rw [grading_piece]
   exact LinearMap.mem_range_self _ f
 
-/-- The morphisms of degree `n` of a differential graded category are the morphisms of degree `n`
-of its graded linear quiver, through `TauCeti.DGCategory.homLof`. -/
+/-- The morphisms of degree {lean}`n` of a differential graded category are the morphisms of degree
+{lean}`n` of its graded linear quiver, through {name}`TauCeti.DGCategory.homLof`. -/
 noncomputable def grHomEquiv (X Y : C) (n : ℤ) : DGHom R n X Y ≃ₗ[R] grHom R X Y n :=
   (InternalGrading.gradedObjectPieceEquiv R (dgHomComplex R X Y).X n).trans
     (LinearEquiv.ofEq _ _ (InternalGrading.ofGradedObject_piece R _ n).symm)
@@ -129,7 +136,7 @@ private noncomputable def kellerCompHom (X Y Z : C) (q p : ℤ) :
     (fun g f f' ↦ by rw [add_dgComp, smul_add, map_add])
     (fun r g f ↦ by rw [smul_dgComp, smul_comm, map_smul])
 
-/-- Keller-ordered composition `g ∘ f` on the hom modules of the graded linear quiver of a
+/-- Keller-ordered composition $`g \circ f` on the hom modules of the graded linear quiver of a
 differential graded category. -/
 private noncomputable def kellerComp (X Y Z : C) :
     homModule (R := R) Y Z →ₗ[R] homModule (R := R) X Y →ₗ[R] homModule (R := R) X Z :=
@@ -224,9 +231,9 @@ private theorem totalMul_homInclusion_of_ne {X Y' Y Z : C} (h : Y' ≠ Y)
   rw [totalMul_homInclusion_homInclusion, homProjection_homInclusion_of_ne (by simp [h]),
     map_zero, map_zero]
 
-/-- Induction on the morphisms of degree `p` in the total module: a property closed under sums and
-holding on the morphisms of degree `p` of every hom module holds on every element of degree
-`p`. -/
+/-- Induction on the morphisms of degree {lean}`p` in the total module: a property closed under sums
+and holding on the morphisms of degree {lean}`p` of every hom module holds on every element of
+degree {lean}`p`. -/
 private theorem piece_induction {p : ℤ} {P : TotalHom R C → Prop} (zero : P 0)
     (add : ∀ x y, P x → P y → P (x + y))
     (homInclusion : ∀ X Y (f : DGHom R p X Y), P (homInclusion X Y (homLof X Y p f)))
@@ -349,11 +356,11 @@ private theorem isNonUnitalDGAlgebra :
       · simp only [totalMul_homInclusion_of_ne h, map_zero, smul_zero, add_zero]
 
 variable (R C) in
-/-- The **`A∞` category of a differential graded category** `C`: the `A∞` category on the graded
-linear quiver of `C` whose differential `m₁` is the differential of the Hom complexes, whose
-composition `m₂` is composition in Keller's order, `m₂(g, f) = g ∘ f`, and whose operations of
-arity at least three vanish.  It is the `A∞` algebra of the nonunital differential graded algebra
-of all morphisms of `C`. -/
+/-- The *$`A_\infty` category of a differential graded category* {lean}`C`: the $`A_\infty` category
+on the graded linear quiver of {lean}`C` whose differential $`m_1` is the differential of the Hom
+complexes, whose composition $`m_2` is composition in Keller's order, $`m_2(g, f) = g \circ f`, and
+whose operations of arity at least three vanish. It is the $`A_\infty` algebra of the nonunital
+differential graded algebra of all morphisms of {lean}`C`. -/
 noncomputable def toAInfinityCategory : AInfinityCategory R C where
   __ := isNonUnitalDGAlgebra.toAInfinityAlgebra
   grading_eq := by
@@ -400,7 +407,7 @@ private theorem m_add_three_toAInfinityCategory (n : ℕ) :
 
 end TotalAlgebra
 
-/-- **The differential of the `A∞` category of a differential graded category** is the
+/-- *The differential of the $`A_\infty` category of a differential graded category* is the
 differential of its Hom complexes. -/
 @[simp]
 theorem homDifferential_toAInfinityCategory_homLof {X Y : C} {n : ℤ} (f : DGHom R n X Y) :
@@ -410,9 +417,10 @@ theorem homDifferential_toAInfinityCategory_homLof {X Y : C} {n : ℤ} (f : DGHo
   rw [AInfinityCategory.homInclusion_homDifferential, AInfinityAlgebra.differential_apply,
     m_one_toAInfinityCategory, Matrix.cons_val_zero, totalDiff_homInclusion, homDiff_homLof]
 
-/-- **The composition of the `A∞` category of a differential graded category** is composition in
-Keller's order: for `g : Y ⟶ Z` of degree `q` and `f : X ⟶ Y` of degree `p`, the composite
-`g ∘ f` is the enriched composite `dgComp f g` up to the Koszul sign `(-1) ^ (p * q)`. -/
+/-- *The composition of the $`A_\infty` category of a differential graded category* is composition
+in Keller's order: for $`g : Y \longrightarrow Z` of degree {lean}`q` and $`f : X \longrightarrow Y`
+of degree {lean}`p`, the composite $`g \circ f` is the enriched composite
+$`\operatorname{dgComp}(f, g)` up to the Koszul sign $`(-1)^{p \cdot q}`. -/
 @[simp]
 theorem comp_toAInfinityCategory_homLof {X Y Z : C} {p q : ℤ} (g : DGHom R q Y Z)
     (f : DGHom R p X Y) :
@@ -423,22 +431,22 @@ theorem comp_toAInfinityCategory_homLof {X Y Z : C} {p q : ℤ} (g : DGHom R q Y
     Matrix.cons_val_one, Matrix.cons_val_zero, totalMul_homInclusion_self,
     kellerComp_homLof_homLof g f rfl, map_zsmul_unit]
 
-/-- The operations of arity at least three of the `A∞` category of a differential graded category
-vanish. -/
+/-- The operations of arity at least three of the $`A_\infty` category of a differential graded
+category vanish. -/
 theorem toAInfinityCategory_m_of_three_le {n : ℕ} (hn : 3 ≤ n) :
     (toAInfinityCategory R C).m n = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
   exact m_add_three_toAInfinityCategory k
 
-/-- The simp-normal form of `toAInfinityCategory_m_of_three_le`. -/
+/-- The simp-normal form of {name}`toAInfinityCategory_m_of_three_le`. -/
 @[simp]
 theorem toAInfinityCategory_m_add_three (n : ℕ) : (toAInfinityCategory R C).m (n + 3) = 0 :=
   m_add_three_toAInfinityCategory n
 
 /-! ### Strict identities -/
 
-/-- Keller-ordered composition with a homogeneous morphism `f` of degree `p` on the right and an
-identity on the left, recorded at an arbitrary degree `n = p + 0`. -/
+/-- Keller-ordered composition with a homogeneous morphism {lean}`f` of degree {lean}`p` on the
+right and an identity on the left, recorded at an arbitrary degree $`n = p + 0`. -/
 private theorem comp_toAInfinityCategory_homLof_dgId {X Y : C} {p n : ℤ} (f : DGHom R p X Y)
     (h : p + 0 = n) :
     (toAInfinityCategory R C).comp X Y Y (homLof Y Y 0 (dgId R Y)) (homLof X Y p f) =
@@ -446,8 +454,8 @@ private theorem comp_toAInfinityCategory_homLof_dgId {X Y : C} {p n : ℤ} (f : 
   subst h
   rw [comp_toAInfinityCategory_homLof, mul_zero, Int.negOnePow_zero, one_smul]
 
-/-- Keller-ordered composition with a homogeneous morphism `g` of degree `q` on the left and an
-identity on the right, recorded at an arbitrary degree `n = 0 + q`. -/
+/-- Keller-ordered composition with a homogeneous morphism {lean}`g` of degree {lean}`q` on the left
+and an identity on the right, recorded at an arbitrary degree $`n = 0 + q`. -/
 private theorem comp_toAInfinityCategory_dgId_homLof {X Y : C} {q n : ℤ} (g : DGHom R q X Y)
     (h : 0 + q = n) :
     (toAInfinityCategory R C).comp X X Y (homLof X Y q g) (homLof X X 0 (dgId R X)) =
@@ -455,7 +463,7 @@ private theorem comp_toAInfinityCategory_dgId_homLof {X Y : C} {q n : ℤ} (g : 
   subst h
   rw [comp_toAInfinityCategory_homLof, zero_mul, Int.negOnePow_zero, one_smul]
 
-/-- **The identities of a differential graded category are strict identities** of its `A∞`
+/-- *The identities of a differential graded category are strict identities* of its $`A_\infty`
 category. -/
 theorem strictUnit_toAInfinityCategory :
     (toAInfinityCategory R C).StrictUnit fun X ↦ homLof X X 0 (dgId R X) where
@@ -485,7 +493,7 @@ theorem strictUnit_toAInfinityCategory :
         homDifferential_toAInfinityCategory_homLof, dgDifferential_dgId, map_zero, map_zero]
     | n + 3, _, _, _, _ => rw [toAInfinityCategory_m_add_three, _root_.zero_apply]
 
-/-- The `A∞` category of a differential graded category is strictly unital. -/
+/-- The $`A_\infty` category of a differential graded category is strictly unital. -/
 theorem strictlyUnital_toAInfinityCategory : (toAInfinityCategory R C).StrictlyUnital :=
   ⟨_, strictUnit_toAInfinityCategory⟩
 

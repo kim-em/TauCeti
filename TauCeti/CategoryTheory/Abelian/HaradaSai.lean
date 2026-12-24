@@ -14,14 +14,17 @@ import TauCeti.CategoryTheory.Abelian.Fitting
 import TauCeti.CategoryTheory.ComposableArrows.Basic
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import TauCeti.CategoryTheory.Preadditive.Radical.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harada–Sai lemma
 
 Let `C` be an abelian category, and let `X₀ ⟶ X₁ ⟶ ⋯ ⟶ Xₙ` be a chain of non-isomorphisms between
 indecomposable objects of finite length, each of length at most `b`, where the length
-`CategoryTheory.length` of an object is the length of its composition series. The **Harada–Sai
-lemma** says that the composite vanishes as soon as `n ≥ 2 ^ b - 1`. It is the basic finiteness
+`CategoryTheory.length` of an object is the length of its composition series. The *Harada–Sai
+lemma* says that the composite vanishes as soon as `n ≥ 2 ^ b - 1`. It is the basic finiteness
 statement of Auslander–Reiten theory. In a Krull-Schmidt length category, an abelian category whose
 objects all have finite length, whose indecomposable objects have length at most `b`, for instance
 the finitely generated modules over a representation-finite algebra, it makes the
@@ -46,7 +49,7 @@ links. A finite chain of `n` links is Mathlib's `CategoryTheory.ComposableArrows
 * `TauCeti.length_image_map_le`: the length bound. For a chain of non-isomorphisms between
   indecomposable objects of length at most `b`, the composite of at least `2 ^ n - 1` links has
   image of length at most `b - n`.
-* `TauCeti.map_eq_zero_of_length_le`: **the Harada–Sai lemma**, the case `n = b` of the bound.
+* `TauCeti.map_eq_zero_of_length_le`: *the Harada–Sai lemma*, the case `n = b` of the bound.
 * `TauCeti.ofSequence_map_eq_zero_of_length_le`: the same statement for a sequence of morphisms,
   and `TauCeti.map_op_eq_zero_of_length_le` for a descending chain.
 * `CategoryTheory.ComposableArrows.hom_eq_zero_of_length_le`: the same statement for a finite
@@ -61,7 +64,7 @@ links. A finite chain of `n` links is Mathlib's `CategoryTheory.ComposableArrows
 
 ## Implementation notes
 
-The proof is the classical induction on `n` ([ARS, Lemma VI.1.2], [ASS, Lemma IV.5.2]). Write
+The proof is the classical induction on `n` (\[ARS, Lemma VI.1.2\], \[ASS, Lemma IV.5.2\]). Write
 the composite of `2 ^ (n + 1) - 1` links as `g ≫ f ≫ h`, with `g` and `h` composites of
 `2 ^ n - 1` links. The bound for `n` on `g` and `h` and the failure of the bound for `n + 1` force
 the images of `g`, `h` and `g ≫ f ≫ h` to have the same length. Then `f` induces an isomorphism
@@ -76,7 +79,7 @@ Krull-Schmidt category by chains of non-isomorphisms
 (`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`).
 
 The bound on the radical of `End X`, for `X ≅ ⨁ Pₖ`, is the same argument inside `End X`
-[ARS, Corollary VI.1.3]: an element `y` of the `(2 ^ b - 1)`-th power of the radical vanishes when
+\[ARS, Corollary VI.1.3\]: an element `y` of the `(2 ^ b - 1)`-th power of the radical vanishes when
 each of its components `X ⟶ Pₖ` does. Writing `y` as a sum of products of radical elements and
 inserting the decomposition `∑ₖ πₖ ≫ ιₖ` of the identity of `⨁ Pₖ` between consecutive factors,
 each component of `y` becomes a sum of composites of chains of `2 ^ b - 1` radical morphisms
@@ -86,11 +89,11 @@ vanishes by the Harada–Sai lemma.
 
 ## References
 
-* M. Harada and Y. Sai, *On categories of indecomposable modules. I*, Osaka J. Math. 7 (1970),
+* M. Harada and Y. Sai, _On categories of indecomposable modules. I_, Osaka J. Math. 7 (1970),
   323–344, Lemma 12, where some composite of such a chain is shown to vanish.
-* [ARS] M. Auslander, I. Reiten and S. O. Smalø, *Representation theory of Artin algebras*,
+* \[ARS\] M. Auslander, I. Reiten and S. O. Smalø, _Representation theory of Artin algebras_,
   Lemma VI.1.2 and Corollary VI.1.3.
-* [ASS] I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of
+* \[ASS\] I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of
   Associative Algebras, Vol. 1*, Lemma IV.5.2.
 -/
 
@@ -108,10 +111,10 @@ section Step
 
 variable {M X Y Z : C}
 
-/-- **The Harada–Sai step.** Let `g : M ⟶ X`, `f : X ⟶ Y` and `h : Y ⟶ Z` be morphisms in an
-abelian category, with `X` and `Y` indecomposable. If the image of `g ≫ f ≫ h` is nonzero, has
-finite length, and is at least as long as the images of `g` and of `h`, then `f` is an
-isomorphism. -/
+/-- *The Harada–Sai step.* Let $`g : M \longrightarrow X`, $`f : X \longrightarrow Y` and
+$`h : Y \longrightarrow Z` be morphisms in an abelian category, with {lean}`X` and {lean}`Y`
+indecomposable. If the image of $`g \gg f \gg h` is nonzero, has finite length, and is at least as
+long as the images of {lean}`g` and of {lean}`h`, then {lean}`f` is an isomorphism. -/
 theorem isIso_of_length_image_le_length_image_comp
     (hX : Indecomposable X) (hY : Indecomposable Y) {g : M ⟶ X} {f : X ⟶ Y} {h : Y ⟶ Z}
     (hne : ¬ IsZero (image (g ≫ f ≫ h))) (hfin : length (image (g ≫ f ≫ h)) ≠ ⊤)
@@ -141,10 +144,10 @@ section Chain
 
 variable {b : ℕ}
 
-/-- **The Harada–Sai bound.** Let `F : ℕ ⥤ C` be a chain in an abelian category, whose links
-`F.obj i ⟶ F.obj (i + 1)` are not isomorphisms, between indecomposable objects of length at most
-`b`. Then the composite `F.obj i ⟶ F.obj j` of at least `2 ^ n - 1`
-links has image of length at most `b - n`. -/
+/-- *The Harada–Sai bound.* Let {lean}`F : ℕ ⥤ C` be a chain in an abelian category, whose links
+{lean}`F.obj i ⟶ F.obj (i + 1)` are not isomorphisms, between indecomposable objects of length at
+most {lean}`b`. Then the composite {lean}`F.obj i ⟶ F.obj j` of at least $`2^n - 1` links has image
+of length at most $`b - n`. -/
 theorem length_image_map_le {F : ℕ ⥤ C} (hF : ∀ i, Indecomposable (F.obj i))
     (hlen : ∀ i, length (F.obj i) ≤ b)
     (hf : ∀ i, ¬ IsIso (F.map (homOfLE (Nat.le_add_right i 1)))) (n : ℕ) {i j : ℕ} (φ : i ⟶ j)
@@ -181,10 +184,10 @@ theorem length_image_map_le {F : ℕ ⥤ C} (hF : ∀ i, Indecomposable (F.obj i
     have : b - n ≤ 0 := by exact_mod_cast hc
     omega
 
-/-- **The Harada–Sai lemma.** Let `F : ℕ ⥤ C` be a chain in an abelian category, whose links
-`F.obj i ⟶ F.obj (i + 1)` are not isomorphisms, between indecomposable objects of length at most
-`b`. Then every composite `F.obj i ⟶ F.obj j` of at least `2 ^ b - 1`
-links is zero. -/
+/-- *The Harada–Sai lemma.* Let {lean}`F : ℕ ⥤ C` be a chain in an abelian category, whose links
+{lean}`F.obj i ⟶ F.obj (i + 1)` are not isomorphisms, between indecomposable objects of length at
+most {lean}`b`. Then every composite {lean}`F.obj i ⟶ F.obj j` of at least $`2^b - 1` links is zero.
+-/
 theorem map_eq_zero_of_length_le {F : ℕ ⥤ C} (hF : ∀ i, Indecomposable (F.obj i))
     (hlen : ∀ i, length (F.obj i) ≤ b)
     (hf : ∀ i, ¬ IsIso (F.map (homOfLE (Nat.le_add_right i 1)))) {i j : ℕ} (φ : i ⟶ j)
@@ -193,9 +196,9 @@ theorem map_eq_zero_of_length_le {F : ℕ ⥤ C} (hF : ∀ i, Indecomposable (F.
   rw [Nat.sub_self, Nat.cast_zero, nonpos_iff_eq_zero] at h
   exact eq_zero_of_length_image_eq_zero _ h
 
-/-- **The Harada–Sai lemma**, for a sequence of morphisms `f i : X i ⟶ X (i + 1)` that are not
-isomorphisms, between indecomposable objects of length at most `b`: the composite `X 0 ⟶ X n` of
-the first `n` of them is zero once `n ≥ 2 ^ b - 1`. -/
+/-- *The Harada–Sai lemma*, for a sequence of morphisms $`f i : X i \longrightarrow X (i + 1)` that
+are not isomorphisms, between indecomposable objects of length at most {lean}`b`: the composite
+{lean}`X 0 ⟶ X n` of the first {lean}`n` of them is zero once $`n \ge 2^b - 1`. -/
 theorem ofSequence_map_eq_zero_of_length_le {X : ℕ → C} (f : ∀ i, X i ⟶ X (i + 1))
     (hX : ∀ i, Indecomposable (X i)) (hlen : ∀ i, length (X i) ≤ b) (hf : ∀ i, ¬ IsIso (f i))
     {n : ℕ} (hn : 2 ^ b - 1 ≤ n) : (Functor.ofSequence f).map (homOfLE (Nat.zero_le n)) = 0 :=
@@ -203,10 +206,10 @@ theorem ofSequence_map_eq_zero_of_length_le {X : ℕ → C} (f : ∀ i, X i ⟶ 
     (fun i ↦ by rw [Functor.ofSequence_map_homOfLE_succ]; exact hf i) _ (by omega)
 
 open Opposite in
-/-- **The Harada–Sai lemma for descending chains.** Let `G : ℕᵒᵖ ⥤ C` be a descending chain in an
-abelian category, whose links `G.obj (op (i + 1)) ⟶ G.obj (op i)` are not isomorphisms, between
-indecomposable objects of length at most `b`. Then every composite
-`G.obj (op j) ⟶ G.obj (op i)` of at least `2 ^ b - 1` links is zero. -/
+/-- *The Harada–Sai lemma for descending chains.* Let {lean}`G : ℕᵒᵖ ⥤ C` be a descending chain in
+an abelian category, whose links {lean}`G.obj (op (i + 1)) ⟶ G.obj (op i)` are not isomorphisms,
+between indecomposable objects of length at most {lean}`b`. Then every composite
+{lean}`G.obj (op j) ⟶ G.obj (op i)` of at least $`2^b - 1` links is zero. -/
 theorem map_op_eq_zero_of_length_le {G : ℕᵒᵖ ⥤ C}
     (hG : ∀ i, Indecomposable (G.obj (op i))) (hlen : ∀ i, length (G.obj (op i)) ≤ b)
     (hf : ∀ i, ¬ IsIso (G.map (homOfLE (Nat.le_add_right i 1)).op)) {i j : ℕ} (φ : i ⟶ j)
@@ -258,10 +261,10 @@ open TauCeti Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- **The Harada–Sai lemma for a finite chain.** Let `F` be a chain
-`F.obj 0 ⟶ F.obj 1 ⟶ ⋯ ⟶ F.obj n` of `n` morphisms that are not isomorphisms, between
-indecomposable objects of length at most `b` in an abelian category. If `n ≥ 2 ^ b - 1`, its
-composite `F.hom` is zero. -/
+/-- *The Harada–Sai lemma for a finite chain.* Let {lean}`F` be a chain
+$`F_0 \to F_1 \to \cdots \to F_n` of {lean}`n` morphisms that are not isomorphisms, between
+indecomposable objects of length at most {lean}`b` in an abelian category. If $`n \ge 2^b - 1`, its
+composite {lean}`F.hom` is zero. -/
 theorem hom_eq_zero_of_length_le {b n : ℕ} (F : ComposableArrows C n)
     (hF : ∀ i, Indecomposable (F.obj i)) (hlen : ∀ i, length (F.obj i) ≤ b)
     (hf : ∀ (i : ℕ) (hi : i < n), ¬ IsIso (F.map' i (i + 1))) (hn : 2 ^ b - 1 ≤ n) :
@@ -309,8 +312,8 @@ open CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- **The radical of a Krull-Schmidt abelian category is nilpotent of index at most `2 ^ b - 1`**
-when every indecomposable object has length at most `b`: the `(2 ^ b - 1)`-th power of the radical
+/-- *The radical of a Krull-Schmidt abelian category is nilpotent of index at most $`2^b - 1`* when
+every indecomposable object has length at most {lean}`b`: the $`(2^b - 1)`-th power of the radical
 vanishes. -/
 theorem jacobsonRadicalIdeal_pow_eq_bot_of_length_le [HasFiniteBiproducts C] [IsKrullSchmidt C]
     {b : ℕ} (h : ∀ X : C, Indecomposable X → length X ≤ b) :
@@ -320,10 +323,11 @@ theorem jacobsonRadicalIdeal_pow_eq_bot_of_length_le [HasFiniteBiproducts C] [Is
     indecomposable_of_isLocalRing_end
   exact G.hom_eq_zero_of_length_le hind (fun i ↦ h _ (hind i)) hl le_rfl
 
-/-- The induction behind `TauCeti.jacobson_end_pow_eq_bot_of_iso_biproduct`. With `X ≅ ⨁ P` as
-there, an element of the `j`-th power of the radical of `End X`, followed by any morphism into the
-start of a chain of `m` non-isomorphisms between objects with local endomorphism rings and length
-at most `b` and by the composite of that chain, vanishes whenever `j + m = 2 ^ b - 1`. -/
+/-- The induction behind {forward}`TauCeti.jacobson_end_pow_eq_bot_of_iso_biproduct`. With
+$`X \cong \bigoplus P` as there, an element of the {lean}`j`-th power of the radical of
+{lean}`End X`, followed by any morphism into the start of a chain of {lean}`m` non-isomorphisms
+between objects with local endomorphism rings and length at most {lean}`b` and by the composite of
+that chain, vanishes whenever $`j + m = 2^b - 1`. -/
 private theorem comp_comp_hom_eq_zero_of_mem_jacobson_pow {X : C} {ι : Type*} [Finite ι] {b : ℕ}
     (P : ι → C) [HasBiproduct P] (φ : X ≅ ⨁ P) (hP : ∀ k, IsLocalRing (End (P k)))
     (hlen : ∀ k, length (P k) ≤ b) :
@@ -375,10 +379,10 @@ private theorem comp_comp_hom_eq_zero_of_mem_jacobson_pow {X : C} {ι : Type*} [
         · exact hl i (by omega)
     · simp only [End.add_asHom, Preadditive.add_comp, h₁, h₂, add_zero]
 
-/-- **The radical of the endomorphism ring of a finite biproduct of indecomposable objects of
-bounded length is nilpotent.** If `X ≅ ⨁ Pₖ` in an abelian category, for a finite family of
-indecomposable objects `Pₖ` of length at most `b`, then the `(2 ^ b - 1)`-th power of the Jacobson
-radical of `End X` vanishes. -/
+/-- *The radical of the endomorphism ring of a finite biproduct of indecomposable objects of bounded
+length is nilpotent.* If $`X \cong \bigoplus P_k` in an abelian category, for a finite family of
+indecomposable objects $`P_k` of length at most {lean}`b`, then the $`(2^b - 1)`-th power of the
+Jacobson radical of {lean}`End X` vanishes. -/
 theorem jacobson_end_pow_eq_bot_of_iso_biproduct {X : C} {ι : Type*} [Finite ι] {b : ℕ}
     (P : ι → C) [HasBiproduct P] (hP : ∀ k, Indecomposable (P k))
     (hlen : ∀ k, length (P k) ≤ b) (φ : X ≅ ⨁ P) : Ring.jacobson (End X) ^ (2 ^ b - 1) = ⊥ := by

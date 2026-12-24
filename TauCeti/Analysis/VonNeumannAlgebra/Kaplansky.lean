@@ -21,74 +21,86 @@ public import TauCeti.Analysis.VonNeumannAlgebra.MatrixAmplification
 import TauCeti.Algebra.Star.Basic
 import TauCeti.Analysis.LocallyConvex.WeakOperatorTopology
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kaplansky density theorem
 
-Let `S` be a unital star subalgebra of the bounded operators on a complex Hilbert space `H`. By the
-bicommutant theorem, `S` is strongly dense in its double commutant `S''`. The **Kaplansky density
-theorem** sharpens this to norm balls: for every radius `r : ℝ`, the strong-star, strong operator,
-weak operator, ultrastrong, and ultraweak closures of `S ∩ closedBall 0 r` all equal
-`S'' ∩ closedBall 0 r` (`StarSubalgebra.closure_image_strongStar_ofCLM_inter_closedBall`,
-`StarSubalgebra.closure_image_toPointwiseConvergenceCLM_inter_closedBall`,
-`StarSubalgebra.closure_image_ofCLM_inter_closedBall`,
-`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_closedBall`,
-`StarSubalgebra.closure_image_ultraweakOfCLM_inter_closedBall`), with unit-ball forms
-`StarSubalgebra.closure_strongStar_unitBall_eq_unitBall_double_centralizer` and
-`StarSubalgebra.closure_unitBall_eq_unitBall_double_centralizer`. The same holds for the
-self-adjoint parts at any radius `r` in the strong operator
-(`StarSubalgebra.closure_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer`),
+Let $`S` be a unital star subalgebra of the bounded operators on a complex Hilbert space $`H`. By
+the bicommutant theorem, $`S` is strongly dense in its double commutant $`S''`. The *Kaplansky
+density theorem* sharpens this to norm balls: for every radius $`r : \mathbb{R}`, the strong-star,
+strong operator, weak operator, ultrastrong, and ultraweak closures of
+$`S \cap \operatorname{closedBall}(0, r)` all equal $`S'' \cap \operatorname{closedBall}(0, r)`
+({forward}`StarSubalgebra.closure_image_strongStar_ofCLM_inter_closedBall`,
+{forward}`StarSubalgebra.closure_image_toPointwiseConvergenceCLM_inter_closedBall`,
+{forward}`StarSubalgebra.closure_image_ofCLM_inter_closedBall`,
+{forward}`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_closedBall`,
+{forward}`StarSubalgebra.closure_image_ultraweakOfCLM_inter_closedBall`), with unit-ball forms
+{forward}`StarSubalgebra.closure_strongStar_unitBall_eq_unitBall_double_centralizer` and
+{forward}`StarSubalgebra.closure_unitBall_eq_unitBall_double_centralizer`. The same holds for the
+self-adjoint parts at any radius $`r` in the strong operator
+({forward}`StarSubalgebra.closure_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer`),
 strong-star (via
-`closure_strongStar_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer` in
-`StarSubalgebra`), weak operator
-(`StarSubalgebra.closure_image_ofCLM_inter_selfAdjoint_inter_closedBall`), ultrastrong
-(`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_selfAdjoint_inter_closedBall`), and ultraweak
-(`StarSubalgebra.closure_image_ultraweakOfCLM_inter_selfAdjoint_inter_closedBall`) topologies.
+{forward (full := StarSubalgebra.closure_strongStar_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer)}`closure_strongStar_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer`
+in {name}`StarSubalgebra`), weak operator
+({forward}`StarSubalgebra.closure_image_ofCLM_inter_selfAdjoint_inter_closedBall`), ultrastrong
+({forward}`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_selfAdjoint_inter_closedBall`), and
+ultraweak
+({forward}`StarSubalgebra.closure_image_ultraweakOfCLM_inter_selfAdjoint_inter_closedBall`)
+topologies.
 
-For the positive parts (`Ici 0`), density at every radius `r : ℝ` holds in the strong operator
-(`StarSubalgebra.closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall`),
-strong-star (`StarSubalgebra.closure_image_strongStar_ofCLM_inter_Ici_zero_inter_closedBall`), weak
-operator (`StarSubalgebra.closure_image_ofCLM_inter_Ici_zero_inter_closedBall`), ultrastrong
-(`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_Ici_zero_inter_closedBall`), and ultraweak
-(`StarSubalgebra.closure_image_ultraweakOfCLM_inter_Ici_zero_inter_closedBall`) topologies. For
-positive contractions, the unit-ball predicate form is exported in the strong operator topology
-(`StarSubalgebra.closure_nonneg_unitBall_eq_nonneg_unitBall_double_centralizer`), and the `Icc 0 1`
-interval form is exported in the weak operator, ultrastrong, and ultraweak topologies
-(`StarSubalgebra.closure_image_ofCLM_inter_Icc_zero_one`,
-`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_Icc_zero_one`,
-`StarSubalgebra.closure_image_ultraweakOfCLM_inter_Icc_zero_one`).
+For the positive parts ({name}`Set.Ici` $`0`), density at every radius $`r : \mathbb{R}` holds in
+the strong operator
+({forward}`StarSubalgebra.closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall`),
+strong-star
+({forward}`StarSubalgebra.closure_image_strongStar_ofCLM_inter_Ici_zero_inter_closedBall`), weak
+operator ({forward}`StarSubalgebra.closure_image_ofCLM_inter_Ici_zero_inter_closedBall`),
+ultrastrong
+({forward}`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_Ici_zero_inter_closedBall`), and
+ultraweak ({forward}`StarSubalgebra.closure_image_ultraweakOfCLM_inter_Ici_zero_inter_closedBall`)
+topologies. For positive contractions, the unit-ball predicate form is exported in the strong
+operator topology
+({forward}`StarSubalgebra.closure_nonneg_unitBall_eq_nonneg_unitBall_double_centralizer`), and the
+{name}`Set.Icc` $`0` $`1` interval form is exported in the weak operator, ultrastrong, and ultraweak
+topologies ({forward}`StarSubalgebra.closure_image_ofCLM_inter_Icc_zero_one`,
+{forward}`StarSubalgebra.closure_image_ultrastrongOfCLM_inter_Icc_zero_one`,
+{forward}`StarSubalgebra.closure_image_ultraweakOfCLM_inter_Icc_zero_one`).
 
 These results characterize concrete von Neumann algebras among unital star subalgebras by weak
 operator compactness of closed balls of positive radius
-(`StarSubalgebra.double_commutant_iff_isCompact_image_ofCLM_inter_closedBall`), specialize to
-`VonNeumannAlgebra.adjoin`, and yield the matrix-amplified strong operator and strong-star
+({forward}`StarSubalgebra.double_commutant_iff_isCompact_image_ofCLM_inter_closedBall`), specialize
+to {name}`VonNeumannAlgebra.adjoin`, and yield the matrix-amplified strong operator and strong-star
 Kaplansky density theorems
-(`StarSubalgebra.closure_image_toPointwiseConvergenceCLM_piLpMatrix_inter_closedBall`,
-`StarSubalgebra.closure_image_strongStar_ofCLM_piLpMatrix_inter_closedBall`). For the unbounded
-ultrastrong and ultraweak bicommutant theorems themselves, see
-`StarSubalgebra.closure_image_ultrastrongOfCLM` and
-`StarSubalgebra.closure_image_ultraweakOfCLM` in
-`TauCeti.Analysis.VonNeumannAlgebra.UltraweakClosure`.
+({forward}`StarSubalgebra.closure_image_toPointwiseConvergenceCLM_piLpMatrix_inter_closedBall`,
+{forward}`StarSubalgebra.closure_image_strongStar_ofCLM_piLpMatrix_inter_closedBall`). For the
+unbounded ultrastrong and ultraweak bicommutant theorems themselves, see
+{name (scope := "TauCeti.Analysis.VonNeumannAlgebra.UltraweakClosure")}`StarSubalgebra.closure_image_ultrastrongOfCLM`
+and
+{name (scope := "TauCeti.Analysis.VonNeumannAlgebra.UltraweakClosure")}`StarSubalgebra.closure_image_ultraweakOfCLM`
+in {module -checked}`TauCeti.Analysis.VonNeumannAlgebra.UltraweakClosure`.
 
 ## Formal proof inputs
 
-The self-adjoint step reduces a self-adjoint contraction in `S''` via `TauCeti.kaplanskyFun` and
-`TauCeti.kaplanskyFunInv`, transfers strong operator convergence along
-`TauCeti.tendsto_cfc_kaplanskyFun_apply` (from
-`TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Kaplansky`), and pulls norm-closure
-approximants back to `S` using `TauCeti.closure_inter_selfAdjoint_inter_closedBall`. The full
-strong-star ball theorem reduces to the `2 × 2` self-adjoint matrix amplification via
-`StarSubalgebra.mem_centralizer_centralizer_piLpMatrix_iff` and extracts the `(0, 1)` entry using
-`TauCeti.ContinuousLinearMapStrongStar.continuous_piLpEntry`. The weak-operator compactness
-criterion uses `ContinuousLinearMapWOT.isCompact_image_ofCLM_closedBall`.
+The self-adjoint step reduces a self-adjoint contraction in $`S''` via {name}`TauCeti.kaplanskyFun`
+and {name}`TauCeti.kaplanskyFunInv`, transfers strong operator convergence along
+{name}`TauCeti.tendsto_cfc_kaplanskyFun_apply` (from
+{module}`TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Kaplansky`), and pulls
+norm-closure approximants back to $`S` using
+{name}`TauCeti.closure_inter_selfAdjoint_inter_closedBall`. The full strong-star ball theorem
+reduces to the $`2 \times 2` self-adjoint matrix amplification via
+{name}`StarSubalgebra.mem_centralizer_centralizer_piLpMatrix_iff` and extracts the $`(0, 1)` entry
+using {name}`TauCeti.ContinuousLinearMapStrongStar.continuous_piLpEntry`. The weak-operator
+compactness criterion uses {name}`ContinuousLinearMapWOT.isCompact_image_ofCLM_closedBall`.
 
 ## References
 
-* R. V. Kadison and J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* R. V. Kadison and J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Theorem 5.3.5.
-* V. F. R. Jones, *Von Neumann Algebras*, Theorem 5.2.1 and Corollary 5.2.2.
-* J. Peterson, *Notes on von Neumann Algebras*, Theorem 2.6.4.
-* C. Houdayer, *An invitation to von Neumann algebras*, lecture notes, Université Paris-Sud
+* V. F. R. Jones, _Von Neumann Algebras_, Theorem 5.2.1 and Corollary 5.2.2.
+* J. Peterson, _Notes on von Neumann Algebras_, Theorem 2.6.4.
+* C. Houdayer, _An invitation to von Neumann algebras_, lecture notes, Université Paris-Sud
   (2017), Theorem 3.16.
 -/
 
@@ -152,9 +164,10 @@ private theorem setOf_mem_and_norm_le_eq_inter
   ext x
   simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
 
-/-- **The Kaplansky density theorem for self-adjoint parts.** For a unital star subalgebra `S` of
-`B(H)`, the strong operator closure of the self-adjoint elements of norm at most `r` of `S` is the
-set of self-adjoint elements of norm at most `r` of its double commutant `S''`. -/
+/-- *The Kaplansky density theorem for self-adjoint parts.* For a unital star subalgebra {lean}`S`
+of $`B(H)`, the strong operator closure of the self-adjoint elements of norm at most {lean}`r` of
+{lean}`S` is the set of self-adjoint elements of norm at most {lean}`r` of its double commutant
+$`S''`. -/
 theorem closure_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
@@ -221,9 +234,9 @@ theorem closure_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centrali
   rintro a ⟨⟨ha, hasa⟩, har⟩
   exact ⟨ha, hasa, mem_closedBall_zero_iff.mp har⟩
 
-/-- **The Kaplansky density theorem for positive parts.** For a unital star subalgebra `S` of
-`B(H)`, the strong operator closure of the positive contractions of `S` is the set of positive
-contractions of its double commutant `S''`. -/
+/-- *The Kaplansky density theorem for positive parts.* For a unital star subalgebra {lean}`S` of
+$`B(H)`, the strong operator closure of the positive contractions of {lean}`S` is the set of
+positive contractions of its double commutant $`S''`. -/
 theorem closure_nonneg_unitBall_eq_nonneg_unitBall_double_centralizer
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
@@ -263,9 +276,10 @@ theorem closure_nonneg_unitBall_eq_nonneg_unitBall_double_centralizer
 
 /-! ### Strong-star form for self-adjoint parts -/
 
-/-- **The Kaplansky density theorem for self-adjoint parts, strong-star form.** For a unital star
-subalgebra `S` of `B(H)`, the strong-star closure of the self-adjoint elements of norm at most `r`
-of `S` is the set of self-adjoint elements of norm at most `r` of its double commutant `S''`. -/
+/-- *The Kaplansky density theorem for self-adjoint parts, strong-star form.* For a unital star
+subalgebra {lean}`S` of $`B(H)`, the strong-star closure of the self-adjoint elements of norm at
+most {lean}`r` of {lean}`S` is the set of self-adjoint elements of norm at most {lean}`r` of its
+double commutant $`S''`. -/
 theorem closure_strongStar_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMapStrongStar.ofCLM ''
@@ -324,9 +338,9 @@ private theorem closure_sot_inter_closedBall_of_unit (S : StarSubalgebra ℂ (H 
 
 /-! ### Self-adjoint Kaplansky density for arbitrary radii -/
 
-/-- **Weak operator self-adjoint Kaplansky density theorem.** For every radius `r : ℝ`, the weak
-operator closure of `S ∩ selfAdjoint _ ∩ closedBall 0 r` equals
-`S'' ∩ selfAdjoint _ ∩ closedBall 0 r`. -/
+/-- *Weak operator self-adjoint Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the
+weak operator closure of $`S \cap \operatorname{selfAdjoint} \cap \operatorname{closedBall}(0, r)`
+equals $`S'' \cap \operatorname{selfAdjoint} \cap \operatorname{closedBall}(0, r)`. -/
 theorem closure_image_ofCLM_inter_selfAdjoint_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMapWOT.ofCLM ''
@@ -346,8 +360,8 @@ theorem closure_image_ofCLM_inter_selfAdjoint_inter_closedBall
     simp only [← SetLike.mem_coe, setOf_mem_and_pred_and_norm_le_eq_inter, hsa] at h
     exact h.ge
 
-/-- **Finite-vector self-adjoint Kaplansky approximation.** Every self-adjoint `x ∈ S''` can be
-approximated on finitely many vectors by a self-adjoint `s ∈ S` with `‖s‖ ≤ ‖x‖`. -/
+/-- *Finite-vector self-adjoint Kaplansky approximation.* Every self-adjoint $`x \in S''` can be
+approximated on finitely many vectors by a self-adjoint $`s \in S` with $`\|s\| \le \|x\|`. -/
 theorem exists_isSelfAdjoint_norm_le_forall_norm_sub_apply_lt
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) {x : H →L[ℂ] H}
     (hx : x ∈ (S : Set (H →L[ℂ] H)).centralizer.centralizer) (hxsa : IsSelfAdjoint x)
@@ -391,9 +405,9 @@ private theorem dilation_mem_piLpMatrix_double_centralizer_selfAdjoint_inter_clo
   · rw [mem_closedBall, dist_zero_right] at hxr ⊢
     rwa [PiLp.norm_singleEntryCLM_add_singleEntryCLM_star (by decide : (0 : Fin 2) ≠ 1) x]
 
-/-- **Strong-star Kaplansky density theorem.** For every radius `r : ℝ`, the closure in the
+/-- *Strong-star Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the closure in the
 strong-star topology (simultaneous strong convergence of an operator and its adjoint) of
-`S ∩ closedBall 0 r` equals `S'' ∩ closedBall 0 r`. -/
+{forward_lean}`S ∩ closedBall 0 r` equals {forward_lean}`S'' ∩ closedBall 0 r`. -/
 theorem closure_image_strongStar_ofCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapStrongStar.ofCLM ''
@@ -430,9 +444,9 @@ theorem closure_image_strongStar_ofCLM_inter_closedBall
   exact ⟨Y.piLpEntry 0 1, ⟨(mem_piLpMatrix.mp hY) 0 1,
     mem_closedBall_zero_iff.mpr ((Y.norm_piLpEntry_le 0 1).trans hYr)⟩, rfl⟩
 
-/-- **The Kaplansky density theorem, strong-star form.** For a unital star subalgebra `S` of
-`B(H)`, the strong-star closure of the closed unit ball of `S` is the closed unit ball of its double
-commutant `S''`. -/
+/-- *The Kaplansky density theorem, strong-star form.* For a unital star subalgebra {lean}`S` of
+$`B(H)`, the strong-star closure of the closed unit ball of {lean}`S` is the closed unit ball of its
+double commutant $`S''`. -/
 theorem closure_strongStar_unitBall_eq_unitBall_double_centralizer
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (ContinuousLinearMapStrongStar.ofCLM '' {x | x ∈ S ∧ ‖x‖ ≤ 1}) =
@@ -441,8 +455,9 @@ theorem closure_strongStar_unitBall_eq_unitBall_double_centralizer
   simp only [← SetLike.mem_coe, setOf_mem_and_norm_le_eq_inter]
   exact S.closure_image_strongStar_ofCLM_inter_closedBall 1
 
-/-- **Kaplansky's density theorem for closed norm balls.** For every radius `r : ℝ`, the strong
-operator closure of `S ∩ closedBall 0 r` equals `S'' ∩ closedBall 0 r`. -/
+/-- *Kaplansky's density theorem for closed norm balls.* For every radius $`r : \mathbb{R}`, the
+strong operator closure of {forward_lean}`S ∩ closedBall 0 r` equals
+{forward_lean}`S'' ∩ closedBall 0 r`. -/
 theorem closure_image_toPointwiseConvergenceCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
@@ -461,9 +476,9 @@ theorem closure_image_toPointwiseConvergenceCLM_inter_closedBall
   simpa only [Set.image_image, Function.comp_def] using mem_closure_image
     TauCeti.ContinuousLinearMapStrongStar.continuous_toPointwiseConvergenceCLM.continuousAt hx'
 
-/-- **The Kaplansky density theorem.** For a unital star subalgebra `S` of `B(H)`, the strong
-operator closure of the closed unit ball of `S` is the closed unit ball of its double commutant
-`S''`. -/
+/-- *The Kaplansky density theorem.* For a unital star subalgebra {lean}`S` of $`B(H)`, the strong
+operator closure of the closed unit ball of {lean}`S` is the closed unit ball of its double
+commutant $`S''`. -/
 theorem closure_unitBall_eq_unitBall_double_centralizer (S : StarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
         {x | x ∈ S ∧ ‖x‖ ≤ 1}) =
@@ -472,10 +487,10 @@ theorem closure_unitBall_eq_unitBall_double_centralizer (S : StarSubalgebra ℂ 
   simp only [← SetLike.mem_coe, setOf_mem_and_norm_le_eq_inter]
   exact S.closure_image_toPointwiseConvergenceCLM_inter_closedBall 1
 
-/-- **Matrix-amplified Kaplansky density theorem for closed norm balls.** On the finite Hilbert
-sum `PiLp 2 (fun _ : ι => H)`, for every radius `r : ℝ`, the strong operator closure of
-`S.piLpMatrix ι ∩ closedBall 0 r` equals the closed ball of operators whose matrix entries lie in
-`S''`. -/
+/-- *Matrix-amplified Kaplansky density theorem for closed norm balls.* On the finite Hilbert sum
+{lean}`PiLp 2 (fun _ : ι => H)`, for every radius $`r : \mathbb{R}`, the strong operator closure of
+{lean}`(S.piLpMatrix ι : Set (PiLp 2 (fun _ : ι => H) →L[ℂ] PiLp 2 (fun _ : ι => H))) ∩ closedBall 0 r`
+equals the closed ball of operators whose matrix entries lie in $`S''`. -/
 theorem closure_image_toPointwiseConvergenceCLM_piLpMatrix_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (ι : Type*) [Fintype ι] [DecidableEq ι] (r : ℝ) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ)
@@ -492,10 +507,10 @@ theorem closure_image_toPointwiseConvergenceCLM_piLpMatrix_inter_closedBall
   ext T
   exact S.mem_centralizer_centralizer_piLpMatrix_iff.symm
 
-/-- **Matrix-amplified strong-star Kaplansky density theorem.** On the finite Hilbert sum
-`PiLp 2 (fun _ : ι => H)`, for every radius `r : ℝ`, the strong-star closure of
-`S.piLpMatrix ι ∩ closedBall 0 r` equals the closed ball of operators whose matrix entries lie in
-`S''`. -/
+/-- *Matrix-amplified strong-star Kaplansky density theorem.* On the finite Hilbert sum
+{lean}`PiLp 2 (fun _ : ι => H)`, for every radius $`r : \mathbb{R}`, the strong-star closure of
+{lean}`(S.piLpMatrix ι : Set (PiLp 2 (fun _ : ι => H) →L[ℂ] PiLp 2 (fun _ : ι => H))) ∩ closedBall 0 r`
+equals the closed ball of operators whose matrix entries lie in $`S''`. -/
 theorem closure_image_strongStar_ofCLM_piLpMatrix_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (ι : Type*) [Fintype ι] [DecidableEq ι] (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapStrongStar.ofCLM ''
@@ -510,8 +525,8 @@ theorem closure_image_strongStar_ofCLM_piLpMatrix_inter_closedBall
   ext T
   exact S.mem_centralizer_centralizer_piLpMatrix_iff.symm
 
-/-- **Weak operator Kaplansky density theorem.** For every radius `r : ℝ`, the weak operator
-closure of `S ∩ closedBall 0 r` equals `S'' ∩ closedBall 0 r`. -/
+/-- *Weak operator Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the weak operator
+closure of {forward_lean}`S ∩ closedBall 0 r` equals {forward_lean}`S'' ∩ closedBall 0 r`. -/
 theorem closure_image_ofCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMapWOT.ofCLM '' ((S : Set (H →L[ℂ] H)) ∩ closedBall 0 r)) =
@@ -522,8 +537,9 @@ theorem closure_image_ofCLM_inter_closedBall
     (isClosed_image_ofCLM_double_centralizer_inter_closedBall (S : Set (H →L[ℂ] H)) r)
     (S.closure_image_toPointwiseConvergenceCLM_inter_closedBall r).ge
 
-/-- **Finite-vector strong-star Kaplansky approximation.** Every `x ∈ S''` can be approximated
-simultaneously with its adjoint on finitely many vectors by `s ∈ S` satisfying `‖s‖ ≤ ‖x‖`. -/
+/-- *Finite-vector strong-star Kaplansky approximation.* Every $`x \in S''` can be approximated
+simultaneously with its adjoint on finitely many vectors by $`s \in S` satisfying
+$`\|s\| \le \|x\|`. -/
 theorem exists_norm_le_forall_norm_sub_apply_lt_and_norm_star_sub_apply_lt
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) {x : H →L[ℂ] H}
     (hx : x ∈ (S : Set (H →L[ℂ] H)).centralizer.centralizer)
@@ -558,8 +574,9 @@ private theorem inter_Ici_zero_inter_closedBall_one (A : Set (H →L[ℂ] H)) :
   simp only [Set.mem_inter_iff, Set.mem_Ici, Metric.mem_closedBall, dist_zero_right,
     CStarAlgebra.mem_Icc_iff_norm_le_one, and_assoc]
 
-/-- **Positive-part Kaplansky density theorem for arbitrary radius `r : ℝ`.** The strong operator
-closure of `S ∩ Ici 0 ∩ closedBall 0 r` equals `S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
+/-- *Positive-part Kaplansky density theorem for arbitrary radius $`r : \mathbb{R}`.* The strong
+operator closure of {forward_lean}`S ∩ Ici 0 ∩ closedBall 0 r` equals
+{forward_lean}`S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
 theorem closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
@@ -582,8 +599,9 @@ theorem closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall
     simp only [← SetLike.mem_coe, setOf_mem_and_pred_and_norm_le_eq_inter] at hb_mem
     exact hb_mem
 
-/-- **Strong-star positive-part Kaplansky density theorem for arbitrary radius `r : ℝ`.** The
-strong-star closure of `S ∩ Ici 0 ∩ closedBall 0 r` equals `S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
+/-- *Strong-star positive-part Kaplansky density theorem for arbitrary radius $`r : \mathbb{R}`.*
+The strong-star closure of {forward_lean}`S ∩ Ici 0 ∩ closedBall 0 r` equals
+{forward_lean}`S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
 theorem closure_image_strongStar_ofCLM_inter_Ici_zero_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapStrongStar.ofCLM ''
@@ -594,8 +612,9 @@ theorem closure_image_strongStar_ofCLM_inter_Ici_zero_inter_closedBall
     (fun _ hx ↦ (IsSelfAdjoint.of_nonneg hx.1.2).isStarNormal)
     (S.closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall r)
 
-/-- **Weak operator positive-part Kaplansky density theorem for arbitrary radius `r : ℝ`.** The
-weak operator closure of `S ∩ Ici 0 ∩ closedBall 0 r` equals `S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
+/-- *Weak operator positive-part Kaplansky density theorem for arbitrary radius $`r : \mathbb{R}`.*
+The weak operator closure of {forward_lean}`S ∩ Ici 0 ∩ closedBall 0 r` equals
+{forward_lean}`S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
 theorem closure_image_ofCLM_inter_Ici_zero_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (ContinuousLinearMapWOT.ofCLM ''
@@ -608,8 +627,8 @@ theorem closure_image_ofCLM_inter_Ici_zero_inter_closedBall
       (ContinuousLinearMapWOT.isClosed_image_ofCLM_Ici (a := 0)))
     (S.closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall r).ge
 
-/-- **Weak operator positive-part Kaplansky density theorem.** The weak operator closure of the
-positive contractions `S ∩ Icc 0 1` equals `S'' ∩ Icc 0 1`. -/
+/-- *Weak operator positive-part Kaplansky density theorem.* The weak operator closure of the
+positive contractions {forward_lean}`S ∩ Icc 0 1` equals {forward_lean}`S'' ∩ Icc 0 1`. -/
 theorem closure_image_ofCLM_inter_Icc_zero_one (S : StarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (ContinuousLinearMapWOT.ofCLM '' ((S : Set (H →L[ℂ] H)) ∩ Icc 0 1)) =
       ContinuousLinearMapWOT.ofCLM ''
@@ -617,8 +636,8 @@ theorem closure_image_ofCLM_inter_Icc_zero_one (S : StarSubalgebra ℂ (H →L[�
   rw [← inter_Ici_zero_inter_closedBall_one, ← inter_Ici_zero_inter_closedBall_one]
   exact S.closure_image_ofCLM_inter_Ici_zero_inter_closedBall 1
 
-/-- **Finite-vector positive Kaplansky approximation.** Every positive `x ∈ S''` can be approximated
-on finitely many vectors by a positive `s ∈ S` with `‖s‖ ≤ ‖x‖`. -/
+/-- *Finite-vector positive Kaplansky approximation.* Every positive $`x \in S''` can be
+approximated on finitely many vectors by a positive $`s \in S` with $`\|s\| \le \|x\|`. -/
 theorem exists_nonneg_norm_le_forall_norm_sub_apply_lt
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) {x : H →L[ℂ] H}
     (hx : x ∈ (S : Set (H →L[ℂ] H)).centralizer.centralizer) (hx0 : 0 ≤ x)
@@ -636,8 +655,8 @@ theorem exists_nonneg_norm_le_forall_norm_sub_apply_lt
 
 /-! ### Ultrastrong and ultraweak Kaplansky density -/
 
-/-- **Ultrastrong Kaplansky density theorem.** For every radius `r : ℝ`, the ultrastrong closure of
-`S ∩ closedBall 0 r` equals `S'' ∩ closedBall 0 r`. -/
+/-- *Ultrastrong Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the ultrastrong
+closure of {forward_lean}`S ∩ closedBall 0 r` equals {forward_lean}`S'' ∩ closedBall 0 r`. -/
 theorem closure_image_ultrastrongOfCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapUltrastrong.ofCLM ''
@@ -648,8 +667,8 @@ theorem closure_image_ultrastrongOfCLM_inter_closedBall
     (fun _ ⟨_, hT⟩ ↦ by simpa using hT)
     (S.closure_image_toPointwiseConvergenceCLM_inter_closedBall r)
 
-/-- **Ultraweak Kaplansky density theorem.** For every radius `r : ℝ`, the ultraweak closure of
-`S ∩ closedBall 0 r` equals `S'' ∩ closedBall 0 r`. -/
+/-- *Ultraweak Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the ultraweak closure
+of {forward_lean}`S ∩ closedBall 0 r` equals {forward_lean}`S'' ∩ closedBall 0 r`. -/
 theorem closure_image_ultraweakOfCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapUltraweak.ofCLM ''
@@ -660,9 +679,9 @@ theorem closure_image_ultraweakOfCLM_inter_closedBall
     (fun _ ⟨_, hT⟩ ↦ by simpa using hT)
     (S.closure_image_ofCLM_inter_closedBall r)
 
-/-- **Ultrastrong self-adjoint Kaplansky density theorem.** For every radius `r : ℝ`, the
-ultrastrong closure of `S ∩ selfAdjoint _ ∩ closedBall 0 r` equals
-`S'' ∩ selfAdjoint _ ∩ closedBall 0 r`. -/
+/-- *Ultrastrong self-adjoint Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the
+ultrastrong closure of $`S \cap \operatorname{selfAdjoint} \cap \operatorname{closedBall}(0, r)`
+equals $`S'' \cap \operatorname{selfAdjoint} \cap \operatorname{closedBall}(0, r)`. -/
 theorem closure_image_ultrastrongOfCLM_inter_selfAdjoint_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapUltrastrong.ofCLM ''
@@ -677,8 +696,9 @@ theorem closure_image_ultrastrongOfCLM_inter_selfAdjoint_inter_closedBall
       simpa only [← SetLike.mem_coe, setOf_mem_and_pred_and_norm_le_eq_inter, hsa] using
         S.closure_selfAdjoint_closedBall_eq_selfAdjoint_closedBall_double_centralizer r)
 
-/-- **Ultraweak self-adjoint Kaplansky density theorem.** For every radius `r : ℝ`, the ultraweak
-closure of `S ∩ selfAdjoint _ ∩ closedBall 0 r` equals `S'' ∩ selfAdjoint _ ∩ closedBall 0 r`. -/
+/-- *Ultraweak self-adjoint Kaplansky density theorem.* For every radius $`r : \mathbb{R}`, the
+ultraweak closure of $`S \cap \operatorname{selfAdjoint} \cap \operatorname{closedBall}(0, r)`
+equals $`S'' \cap \operatorname{selfAdjoint} \cap \operatorname{closedBall}(0, r)`. -/
 theorem closure_image_ultraweakOfCLM_inter_selfAdjoint_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapUltraweak.ofCLM ''
@@ -690,8 +710,9 @@ theorem closure_image_ultraweakOfCLM_inter_selfAdjoint_inter_closedBall
     (fun _ ⟨_, hT⟩ ↦ by simpa using hT)
     (S.closure_image_ofCLM_inter_selfAdjoint_inter_closedBall r)
 
-/-- **Ultrastrong positive-part Kaplansky density theorem for arbitrary radius `r : ℝ`.** The
-ultrastrong closure of `S ∩ Ici 0 ∩ closedBall 0 r` equals `S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
+/-- *Ultrastrong positive-part Kaplansky density theorem for arbitrary radius $`r : \mathbb{R}`.*
+The ultrastrong closure of {forward_lean}`S ∩ Ici 0 ∩ closedBall 0 r` equals
+{forward_lean}`S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
 theorem closure_image_ultrastrongOfCLM_inter_Ici_zero_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapUltrastrong.ofCLM ''
@@ -702,8 +723,8 @@ theorem closure_image_ultrastrongOfCLM_inter_Ici_zero_inter_closedBall
     (fun _ ⟨_, hT⟩ ↦ by simpa using hT)
     (S.closure_image_toPointwiseConvergenceCLM_inter_Ici_zero_inter_closedBall r)
 
-/-- **Ultrastrong positive-part Kaplansky density theorem.** The ultrastrong closure of the positive
-contractions `S ∩ Icc 0 1` equals `S'' ∩ Icc 0 1`. -/
+/-- *Ultrastrong positive-part Kaplansky density theorem.* The ultrastrong closure of the positive
+contractions {forward_lean}`S ∩ Icc 0 1` equals {forward_lean}`S'' ∩ Icc 0 1`. -/
 theorem closure_image_ultrastrongOfCLM_inter_Icc_zero_one
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (TauCeti.ContinuousLinearMapUltrastrong.ofCLM ''
@@ -713,8 +734,9 @@ theorem closure_image_ultrastrongOfCLM_inter_Icc_zero_one
   rw [← inter_Ici_zero_inter_closedBall_one, ← inter_Ici_zero_inter_closedBall_one]
   exact S.closure_image_ultrastrongOfCLM_inter_Ici_zero_inter_closedBall 1
 
-/-- **Ultraweak positive-part Kaplansky density theorem for arbitrary radius `r : ℝ`.** The
-ultraweak closure of `S ∩ Ici 0 ∩ closedBall 0 r` equals `S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
+/-- *Ultraweak positive-part Kaplansky density theorem for arbitrary radius $`r : \mathbb{R}`.* The
+ultraweak closure of {forward_lean}`S ∩ Ici 0 ∩ closedBall 0 r` equals
+{forward_lean}`S'' ∩ Ici 0 ∩ closedBall 0 r`. -/
 theorem closure_image_ultraweakOfCLM_inter_Ici_zero_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℝ) :
     closure (TauCeti.ContinuousLinearMapUltraweak.ofCLM ''
@@ -725,8 +747,8 @@ theorem closure_image_ultraweakOfCLM_inter_Ici_zero_inter_closedBall
     (fun _ ⟨_, hT⟩ ↦ by simpa using hT)
     (S.closure_image_ofCLM_inter_Ici_zero_inter_closedBall r)
 
-/-- **Ultraweak positive-part Kaplansky density theorem.** The ultraweak closure of the positive
-contractions `S ∩ Icc 0 1` equals `S'' ∩ Icc 0 1`. -/
+/-- *Ultraweak positive-part Kaplansky density theorem.* The ultraweak closure of the positive
+contractions {forward_lean}`S ∩ Icc 0 1` equals {forward_lean}`S'' ∩ Icc 0 1`. -/
 theorem closure_image_ultraweakOfCLM_inter_Icc_zero_one
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (TauCeti.ContinuousLinearMapUltraweak.ofCLM ''
@@ -736,10 +758,10 @@ theorem closure_image_ultraweakOfCLM_inter_Icc_zero_one
   rw [← inter_Ici_zero_inter_closedBall_one, ← inter_Ici_zero_inter_closedBall_one]
   exact S.closure_image_ultraweakOfCLM_inter_Ici_zero_inter_closedBall 1
 
-/-! ### Bounded-ball closedness and WOT-compactness criteria for `S'' = S` -/
+/-! ### Bounded-ball closedness and WOT-compactness criteria for $`S'' = S` -/
 
-/-- For `r > 0`, a unital star subalgebra equals its double commutant if and only if its closed
-ball of radius `r` is strong operator closed. -/
+/-- For $`r > 0`, a unital star subalgebra equals its double commutant if and only if its closed
+ball of radius {lean}`r` is strong operator closed. -/
 theorem double_commutant_iff_isClosed_image_toPointwiseConvergenceCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) {r : ℝ} (hr : 0 < r) :
     (S : Set (H →L[ℂ] H)).centralizer.centralizer = S ↔
@@ -765,8 +787,8 @@ theorem double_commutant_iff_isClosed_image_toPointwiseConvergenceCLM_inter_clos
       exact inv_smul_smul₀ (Complex.ofReal_ne_zero.2 (div_pos hr hxn).ne') x ▸
         SMulMemClass.smul_mem _ hcx_mem.1
 
-/-- For `r > 0`, a unital star subalgebra equals its double commutant if and only if its closed
-ball of radius `r` is weak operator closed. -/
+/-- For $`r > 0`, a unital star subalgebra equals its double commutant if and only if its closed
+ball of radius {lean}`r` is weak operator closed. -/
 theorem double_commutant_iff_isClosed_image_ofCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) {r : ℝ} (hr : 0 < r) :
     (S : Set (H →L[ℂ] H)).centralizer.centralizer = S ↔
@@ -778,9 +800,9 @@ theorem double_commutant_iff_isClosed_image_ofCLM_inter_closedBall
     exact ContinuousLinearMapWOT.isClosed_image_toPointwiseConvergenceCLM_of_isClosed_image_ofCLM
       hcl
 
-/-- **Weak-compact closed-ball characterization of von Neumann algebras** (Jones, Corollary 5.2.2).
-For `r > 0`, a unital star subalgebra `S` equals its double commutant if and only if its closed
-ball of radius `r` is weak operator compact. -/
+/-- *Weak-compact closed-ball characterization of von Neumann algebras* (Jones, Corollary 5.2.2).
+For $`r > 0`, a unital star subalgebra {lean}`S` equals its double commutant if and only if its
+closed ball of radius {lean}`r` is weak operator compact. -/
 theorem double_commutant_iff_isCompact_image_ofCLM_inter_closedBall
     (S : StarSubalgebra ℂ (H →L[ℂ] H)) {r : ℝ} (hr : 0 < r) :
     (S : Set (H →L[ℂ] H)).centralizer.centralizer = S ↔
@@ -797,8 +819,9 @@ namespace VonNeumannAlgebra
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- For every radius `r : ℝ`, the closed ball of the von Neumann algebra generated by `s` is the
-strong-star closure of the closed ball of the star algebra generated by `s`. -/
+/-- For every radius $`r : \mathbb{R}`, the closed ball of the von Neumann algebra generated by
+{lean}`s` is the strong-star closure of the closed ball of the star algebra generated by {lean}`s`.
+-/
 theorem image_strongStar_ofCLM_adjoin_inter_closedBall_eq_closure
     (s : Set (H →L[ℂ] H)) (r : ℝ) :
     TauCeti.ContinuousLinearMapStrongStar.ofCLM ''
@@ -808,8 +831,9 @@ theorem image_strongStar_ofCLM_adjoin_inter_closedBall_eq_closure
   rw [(StarAlgebra.adjoin ℂ s).closure_image_strongStar_ofCLM_inter_closedBall r,
     ← coe_adjoin_eq_centralizer_centralizer_starAlgebraAdjoin]
 
-/-- For every radius `r : ℝ`, the closed ball of the von Neumann algebra generated by `s` is the
-strong operator closure of the closed ball of the star algebra generated by `s`. -/
+/-- For every radius $`r : \mathbb{R}`, the closed ball of the von Neumann algebra generated by
+{lean}`s` is the strong operator closure of the closed ball of the star algebra generated by
+{lean}`s`. -/
 theorem image_toPointwiseConvergenceCLM_adjoin_inter_closedBall_eq_closure
     (s : Set (H →L[ℂ] H)) (r : ℝ) :
     ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
@@ -819,8 +843,9 @@ theorem image_toPointwiseConvergenceCLM_adjoin_inter_closedBall_eq_closure
   rw [(StarAlgebra.adjoin ℂ s).closure_image_toPointwiseConvergenceCLM_inter_closedBall r,
     ← coe_adjoin_eq_centralizer_centralizer_starAlgebraAdjoin]
 
-/-- For every radius `r : ℝ`, the closed ball of the von Neumann algebra generated by `s` is the
-weak operator closure of the closed ball of the star algebra generated by `s`. -/
+/-- For every radius $`r : \mathbb{R}`, the closed ball of the von Neumann algebra generated by
+{lean}`s` is the weak operator closure of the closed ball of the star algebra generated by
+{lean}`s`. -/
 theorem image_ofCLM_adjoin_inter_closedBall_eq_closure (s : Set (H →L[ℂ] H)) (r : ℝ) :
     ContinuousLinearMapWOT.ofCLM '' ((adjoin s : Set (H →L[ℂ] H)) ∩ closedBall 0 r) =
       closure (ContinuousLinearMapWOT.ofCLM ''
@@ -828,8 +853,9 @@ theorem image_ofCLM_adjoin_inter_closedBall_eq_closure (s : Set (H →L[ℂ] H))
   rw [(StarAlgebra.adjoin ℂ s).closure_image_ofCLM_inter_closedBall r,
     ← coe_adjoin_eq_centralizer_centralizer_starAlgebraAdjoin]
 
-/-- For every radius `r : ℝ`, the closed ball of the von Neumann algebra generated by `s` is the
-ultrastrong closure of the closed ball of the star algebra generated by `s`. -/
+/-- For every radius $`r : \mathbb{R}`, the closed ball of the von Neumann algebra generated by
+{lean}`s` is the ultrastrong closure of the closed ball of the star algebra generated by {lean}`s`.
+-/
 theorem image_ultrastrongOfCLM_adjoin_inter_closedBall_eq_closure (s : Set (H →L[ℂ] H)) (r : ℝ) :
     TauCeti.ContinuousLinearMapUltrastrong.ofCLM ''
         ((adjoin s : Set (H →L[ℂ] H)) ∩ closedBall 0 r) =
@@ -838,8 +864,8 @@ theorem image_ultrastrongOfCLM_adjoin_inter_closedBall_eq_closure (s : Set (H �
   rw [(StarAlgebra.adjoin ℂ s).closure_image_ultrastrongOfCLM_inter_closedBall r,
     ← coe_adjoin_eq_centralizer_centralizer_starAlgebraAdjoin]
 
-/-- For every radius `r : ℝ`, the closed ball of the von Neumann algebra generated by `s` is the
-ultraweak closure of the closed ball of the star algebra generated by `s`. -/
+/-- For every radius $`r : \mathbb{R}`, the closed ball of the von Neumann algebra generated by
+{lean}`s` is the ultraweak closure of the closed ball of the star algebra generated by {lean}`s`. -/
 theorem image_ultraweakOfCLM_adjoin_inter_closedBall_eq_closure (s : Set (H →L[ℂ] H)) (r : ℝ) :
     TauCeti.ContinuousLinearMapUltraweak.ofCLM ''
         ((adjoin s : Set (H →L[ℂ] H)) ∩ closedBall 0 r) =
@@ -848,9 +874,9 @@ theorem image_ultraweakOfCLM_adjoin_inter_closedBall_eq_closure (s : Set (H →L
   rw [(StarAlgebra.adjoin ℂ s).closure_image_ultraweakOfCLM_inter_closedBall r,
     ← coe_adjoin_eq_centralizer_centralizer_starAlgebraAdjoin]
 
-/-- An operator `x` belongs to the von Neumann algebra generated by `s` if and only if it can be
-approximated on every finite set of vectors by elements of `StarAlgebra.adjoin ℂ s` with norm at
-most `‖x‖`. -/
+/-- An operator {lean}`x` belongs to the von Neumann algebra generated by {lean}`s` if and only if
+it can be approximated on every finite set of vectors by elements of {lean}`StarAlgebra.adjoin ℂ s`
+with norm at most $`\|x\|`. -/
 theorem mem_adjoin_iff_forall_exists_norm_le_and_norm_sub_apply_lt
     {s : Set (H →L[ℂ] H)} {x : H →L[ℂ] H} :
     x ∈ adjoin s ↔
@@ -869,9 +895,9 @@ theorem mem_adjoin_iff_forall_exists_norm_le_and_norm_sub_apply_lt
   · obtain ⟨t, ht, -, hlt⟩ := h v hε
     exact ⟨t, ht, hlt⟩
 
-/-- **Bounded strong-star approximation in a generated von Neumann algebra.** Every element
-`x ∈ adjoin s` can be approximated simultaneously with its adjoint on finitely many vectors by
-`t ∈ StarAlgebra.adjoin ℂ s` satisfying `‖t‖ ≤ ‖x‖`. -/
+/-- *Bounded strong-star approximation in a generated von Neumann algebra.* Every element
+{lean}`x ∈ adjoin s` can be approximated simultaneously with its adjoint on finitely many vectors by
+$`t` in {lean}`StarAlgebra.adjoin ℂ s` satisfying $`\|t\| \le \|x\|`. -/
 theorem exists_norm_le_forall_norm_sub_apply_lt_and_norm_star_sub_apply_lt_of_mem_adjoin
     {s : Set (H →L[ℂ] H)} {x : H →L[ℂ] H} (hx : x ∈ adjoin s)
     {ι : Type*} [Finite ι] (v : ι → H) {ε : ℝ} (hε : 0 < ε) :

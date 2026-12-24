@@ -12,65 +12,71 @@ public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.CategoryTheory.Exact.Injective
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Syzygy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coresolutions with `n` terms
+# Coresolutions with $`n` terms
 
-In an abelian category `C`, a *coresolution with `n` terms* of an object `X` is an exact sequence
-`0 → X → I⁰ → I¹ → ⋯ → Iⁿ⁻¹`, exact at `X` and at `I⁰, …, Iⁿ⁻²`, but not necessarily at the last
-term. It is written as `S : ComposableArrows C (n + 1)` with `S.obj' 0` a zero object,
-`S.obj' 1 = X` and `S.obj' (i + 2) = Iⁱ` (`CategoryTheory.ComposableArrows.IsCoresolution`);
-exactness at `X` says that `X ⟶ I⁰` is a monomorphism. Unlike Mathlib's
-`CategoryTheory.InjectiveResolution`, which is infinite, these truncated coresolutions need no
-enough injectives.
+In an abelian category $`C`, a _coresolution with $`n` terms_ of an object $`X` is an exact sequence
+$`0 \to X \to I^0 \to I^1 \to \cdots \to I^{n-1}`, exact at $`X` and at $`I^0, \ldots, I^{n-2}`, but
+not necessarily at the last term. It is written as $`S : \operatorname{ComposableArrows}(C, n + 1)`
+with $`\operatorname{obj'}(S, 0)` a zero object, $`\operatorname{obj'}(S, 1) = X` and
+$`\operatorname{obj'}(S, i + 2) = I^i` ({forward}`CategoryTheory.ComposableArrows.IsCoresolution`);
+exactness at $`X` says that $`X \longrightarrow I^0` is a monomorphism. Unlike Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Injective.Resolution")}`CategoryTheory.InjectiveResolution`,
+which is infinite, these truncated coresolutions need no enough injectives.
 
-The definition and its basic API need only zero morphisms, together with cokernels or a zero
-object where cosyzygies, splicing and tails appear; the embeddings `cosyzygy i ⟶ Iⁱ` and the
-exactness of tails also need a preadditive category. That splicing gives a coresolution and the
-results on syzygies are proved for abelian categories.
+The definition and its basic API need only zero morphisms, together with cokernels or a zero object
+where cosyzygies, splicing and tails appear; the embeddings
+$`\operatorname{cosyzygy}(i) \longrightarrow I^i` and the exactness of tails also need a preadditive
+category. That splicing gives a coresolution and the results on syzygies are proved for abelian
+categories.
 
-The *`i`-th cosyzygy* of `S` is `cokernel (S.map' i (i + 1))`
-(`CategoryTheory.ComposableArrows.cosyzygy`): the zeroth one is `X`, and the `(i + 1)`-st is the
-cokernel of the monomorphism `cosyzygy i ⟶ Iⁱ` induced by `S`
-(`CategoryTheory.ComposableArrows.IsCoresolution.cosyzygyι`).
+The _$`i`-th cosyzygy_ of $`S` is $`\operatorname{cokernel}(\operatorname{map'}(S, i, i + 1))`
+({forward}`CategoryTheory.ComposableArrows.cosyzygy`): the zeroth one is $`X`, and the $`(i + 1)`-st
+is the cokernel of the monomorphism $`\operatorname{cosyzygy}(i) \longrightarrow I^i` induced by
+$`S` ({forward}`CategoryTheory.ComposableArrows.IsCoresolution.cosyzygyι`).
 
-Coresolutions are built one term at a time: an embedding `ι : X ⟶ I` followed by a coresolution of
-`cokernel ι` gives a coresolution of `X` (`CategoryTheory.ComposableArrows.coresolutionCons`), and
-every coresolution with `n + 1` terms arises this way, by its tail
-(`CategoryTheory.ComposableArrows.IsCoresolution.tail`). Hence `X` has a coresolution with `n`
-terms satisfying a property `P` exactly when it is an `n`-th syzygy relative to `P` in the sense
-of `CategoryTheory.ObjectProperty.IsSyzygy`
-(`CategoryTheory.ObjectProperty.isSyzygy_iff_exists_isCoresolution`). When `P` consists of
-injective objects and is closed under binary biproducts, these syzygies are closed under
-extensions (`CategoryTheory.ObjectProperty.IsSyzygy.of_shortExact`, by the injective horseshoe
-lemma `TauCeti.ExactStructure.exists_conflation_of_conflation_of_injective` for the exact structure
-of short exact sequences) and under retracts (`CategoryTheory.ObjectProperty.IsSyzygy.of_retract`).
+Coresolutions are built one term at a time: an embedding $`\iota : X \longrightarrow I` followed by
+a coresolution of $`\operatorname{cokernel}(\iota)` gives a coresolution of $`X`
+({forward}`CategoryTheory.ComposableArrows.coresolutionCons`), and every coresolution with $`n + 1`
+terms arises this way, by its tail ({forward}`CategoryTheory.ComposableArrows.IsCoresolution.tail`).
+Hence $`X` has a coresolution with $`n` terms satisfying a property $`P` exactly when it is an
+$`n`-th syzygy relative to $`P` in the sense of {name}`CategoryTheory.ObjectProperty.IsSyzygy`
+({forward}`CategoryTheory.ObjectProperty.isSyzygy_iff_exists_isCoresolution`). When $`P` consists of
+injective objects and is closed under binary biproducts, these syzygies are closed under extensions
+({forward}`CategoryTheory.ObjectProperty.IsSyzygy.of_shortExact`, by the injective horseshoe lemma
+{name}`TauCeti.ExactStructure.exists_conflation_of_conflation_of_injective` for the exact structure
+of short exact sequences) and under retracts
+({forward}`CategoryTheory.ObjectProperty.IsSyzygy.of_retract`).
 
 ## Main definitions
 
-* `CategoryTheory.ComposableArrows.IsCoresolution`: coresolutions with `n` terms.
-* `CategoryTheory.ComposableArrows.cosyzygy`: the cosyzygies of a coresolution.
-* `CategoryTheory.ComposableArrows.coresolutionCons` and
-  `CategoryTheory.ComposableArrows.IsCoresolution.tail`: splicing an embedding with a coresolution
-  of its cokernel, and the converse.
+* {forward}`CategoryTheory.ComposableArrows.IsCoresolution`: coresolutions with $`n` terms.
+* {forward}`CategoryTheory.ComposableArrows.cosyzygy`: the cosyzygies of a coresolution.
+* {forward}`CategoryTheory.ComposableArrows.coresolutionCons` and
+  {forward}`CategoryTheory.ComposableArrows.IsCoresolution.tail`: splicing an embedding with a
+  coresolution of its cokernel, and the converse.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isSyzygy_iff_exists_isCoresolution`: syzygies relative to `P` are
-  the objects with a coresolution by objects of `P`.
-* `CategoryTheory.ObjectProperty.isSyzygy_succ_iff_exists_mono`,
-  `CategoryTheory.ObjectProperty.isSyzygy_one_iff` and
-  `CategoryTheory.ObjectProperty.isSyzygy_two_iff`: syzygies through embeddings and
+* {forward}`CategoryTheory.ObjectProperty.isSyzygy_iff_exists_isCoresolution`: syzygies relative to
+  $`P` are the objects with a coresolution by objects of $`P`.
+* {forward}`CategoryTheory.ObjectProperty.isSyzygy_succ_iff_exists_mono`,
+  {forward}`CategoryTheory.ObjectProperty.isSyzygy_one_iff` and
+  {forward}`CategoryTheory.ObjectProperty.isSyzygy_two_iff`: syzygies through embeddings and
   copresentations.
-* `CategoryTheory.ObjectProperty.IsSyzygy.biprod`: closure under binary biproducts.
-* `CategoryTheory.ObjectProperty.IsSyzygy.of_shortExact`: closure under extensions.
-* `CategoryTheory.ObjectProperty.IsSyzygy.of_retract`: closure under retracts.
-* `CategoryTheory.ComposableArrows.IsCoresolution.map`: exact functors carry coresolutions to
-  coresolutions.
+* {forward}`CategoryTheory.ObjectProperty.IsSyzygy.biprod`: closure under binary biproducts.
+* {forward}`CategoryTheory.ObjectProperty.IsSyzygy.of_shortExact`: closure under extensions.
+* {forward}`CategoryTheory.ObjectProperty.IsSyzygy.of_retract`: closure under retracts.
+* {forward}`CategoryTheory.ComposableArrows.IsCoresolution.map`: exact functors carry coresolutions
+  to coresolutions.
 
 ## References
 
-* H. Cartan, S. Eilenberg, *Homological Algebra*, Princeton University Press (1956), §V.2 (the
+* H. Cartan, S. Eilenberg, _Homological Algebra_, Princeton University Press (1956), §V.2 (the
   horseshoe lemma).
 -/
 
@@ -92,9 +98,11 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-/-- `S : ComposableArrows C (n + 1)` is a **coresolution with `n` terms** of `S.obj' 1`: the
-sequence `0 → S.obj' 1 → S.obj' 2 → ⋯ → S.obj' (n + 1)` is exact, starting at a zero object. The
-terms are `S.obj' (i + 2)` for `i < n`; there is no exactness condition at the last one. -/
+/-- {lean}`S : ComposableArrows C (n + 1)` is a *coresolution with {lean}`n` terms* of
+{lean}`S.obj' 1`: the sequence
+$`0 \to \operatorname{obj'}(S, 1) \to \operatorname{obj'}(S, 2) \to \cdots \to \operatorname{obj'}(S, n + 1)`
+is exact, starting at a zero object. The terms are $`\operatorname{obj'}(S, i + 2)` for $`i < n`;
+there is no exactness condition at the last one. -/
 structure IsCoresolution (S : ComposableArrows C (n + 1)) : Prop where
   /-- The sequence is exact. -/
   exact : S.Exact
@@ -105,9 +113,9 @@ section HasCokernels
 
 variable [HasCokernels C]
 
-/-- The `i`-th **cosyzygy** of `S : ComposableArrows C (n + 1)`, the cokernel of
-`S.map' i (i + 1)`. For a coresolution of `X`, the zeroth cosyzygy is `X`
-(`CategoryTheory.ComposableArrows.IsCoresolution.cosyzygyZeroIso`). -/
+/-- The {lean}`i`-th *cosyzygy* of {lean}`S : ComposableArrows C (n + 1)`, the cokernel of
+{lean}`S.map' i (i + 1)`. For a coresolution of $`X`, the zeroth cosyzygy is $`X`
+({forward}`CategoryTheory.ComposableArrows.IsCoresolution.cosyzygyZeroIso`). -/
 noncomputable abbrev cosyzygy (S : ComposableArrows C (n + 1)) (i : ℕ) (hi : i ≤ n := by valid) :
     C :=
   cokernel (S.map' i (i + 1))
@@ -117,7 +125,7 @@ namespace IsCoresolution
 variable {S : ComposableArrows C (n + 1)} (hS : S.IsCoresolution)
 include hS
 
-/-- The embedding of the `i`-th cosyzygy into the `i`-th term `S.obj' (i + 2)`. -/
+/-- The embedding of the {lean}`i`-th cosyzygy into the {lean}`i`-th term {lean}`S.obj' (i + 2)`. -/
 noncomputable def cosyzygyι (i : ℕ) (hi : i < n := by valid) : S.cosyzygy i ⟶ S.obj' (i + 2) :=
   cokernel.desc _ (S.map' (i + 1) (i + 2)) (hS.exact.toIsComplex.zero i)
 
@@ -130,7 +138,7 @@ theorem π_cosyzygyι (i : ℕ) (hi : i < n := by valid) :
     cokernel.π (S.map' i (i + 1)) ≫ hS.cosyzygyι i = S.map' (i + 1) (i + 2) :=
   cokernel.π_desc _ _ _
 
-/-- The zeroth cosyzygy of a coresolution of `X` is `X`. -/
+/-- The zeroth cosyzygy of a coresolution of $`X` is $`X`. -/
 noncomputable def cosyzygyZeroIso : S.cosyzygy 0 ≅ S.obj' 1 :=
   cokernelIsoOfEq (hS.isZero_left.eq_of_src _ 0) ≪≫ cokernelZeroIsoTarget
 
@@ -146,7 +154,7 @@ theorem π_cosyzygyZeroIso_hom : cokernel.π (S.map' 0 1) ≫ hS.cosyzygyZeroIso
 theorem cosyzygyZeroIso_hom_π : hS.cosyzygyZeroIso.hom ≫ cokernel.π (S.map' 0 1) = 𝟙 _ := by
   rw [← hS.cosyzygyZeroIso_inv, Iso.hom_inv_id]
 
-/-- The `(i + 1)`-st cosyzygy is the cokernel of the embedding of the `i`-th one. -/
+/-- The $`(i + 1)`-st cosyzygy is the cokernel of the embedding of the {lean}`i`-th one. -/
 noncomputable def cosyzygySuccIso (i : ℕ) (hi : i < n := by valid) :
     S.cosyzygy (i + 1) ≅ cokernel (hS.cosyzygyι i) :=
   cokernelIsoOfEq (hS.π_cosyzygyι i).symm ≪≫ cokernelEpiComp _ _
@@ -169,7 +177,7 @@ end HasCokernels
 
 namespace IsCoresolution
 
-/-- Dropping the last term of a coresolution with `n + 1` terms leaves one with `n` terms. -/
+/-- Dropping the last term of a coresolution with $`n + 1` terms leaves one with {lean}`n` terms. -/
 theorem δlast {S : ComposableArrows C (n + 2)} (hS : S.IsCoresolution) :
     S.δlast.IsCoresolution :=
   ⟨hS.exact.δlast, hS.isZero_left⟩
@@ -186,7 +194,7 @@ section Map
 variable {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D] (F : C ⥤ D)
   [F.PreservesZeroMorphisms] [F.PreservesHomology]
 
-/-- **Exact functors carry coresolutions to coresolutions.** -/
+/-- *Exact functors carry coresolutions to coresolutions.* -/
 theorem IsCoresolution.map {S : ComposableArrows C (n + 1)} (hS : S.IsCoresolution) :
     ((F.mapComposableArrows (n + 1)).obj S).IsCoresolution :=
   ⟨hS.exact.map F, F.map_isZero hS.isZero_left⟩
@@ -225,7 +233,8 @@ variable [HasZeroMorphisms C] [HasZeroObject C] [HasCokernels C]
 
 namespace CoresolutionCons
 
-/-- The objects `0, X, I, T.obj' 2, T.obj' 3, …` of `coresolutionCons ι T e`. -/
+/-- The objects $`0, X, I, \operatorname{obj'}(T, 2), \operatorname{obj'}(T, 3), \ldots` of
+{forward_lean}`coresolutionCons ι T e`. -/
 @[expose]
 noncomputable def obj (X I : C) (T : ComposableArrows C (n + 1)) : Fin (n + 3) → C
   | ⟨0, _⟩ => 0
@@ -233,8 +242,9 @@ noncomputable def obj (X I : C) (T : ComposableArrows C (n + 1)) : Fin (n + 3) �
   | ⟨2, _⟩ => I
   | ⟨k + 3, _⟩ => T.obj' (k + 2)
 
-/-- The arrows `0 ⟶ X`, `ι`, `I ⟶ cokernel ι ≅ T.obj' 1 ⟶ T.obj' 2` and then those of `T`, of
-`coresolutionCons ι T e`. -/
+/-- The arrows $`0 \longrightarrow X`, {lean}`ι`,
+$`I \longrightarrow \operatorname{cokernel}(\iota) \cong \operatorname{obj'}(T, 1) \longrightarrow \operatorname{obj'}(T, 2)`
+and then those of {lean}`T`, of {lean}`coresolutionCons ι T e`. -/
 noncomputable def map {X I : C} (ι : X ⟶ I) (T : ComposableArrows C (n + 1))
     (e : cokernel ι ≅ T.obj' 1) : ∀ i : Fin (n + 2), obj X I T i.castSucc ⟶ obj X I T i.succ
   | ⟨0, _⟩ => 0
@@ -246,9 +256,10 @@ end CoresolutionCons
 
 variable {X I : C} (ι : X ⟶ I) (T : ComposableArrows C (n + 1)) (e : cokernel ι ≅ T.obj' 1)
 
-/-- **Splicing an embedding with a coresolution of its cokernel.** For `ι : X ⟶ I` and a
-coresolution `T` of `cokernel ι`, identified with `T.obj' 1` by `e`, this is the sequence
-`0 → X → I → T.obj' 2 → T.obj' 3 → ⋯`. -/
+/-- *Splicing an embedding with a coresolution of its cokernel.* For $`\iota : X \longrightarrow I`
+and a coresolution {lean}`T` of {lean}`cokernel ι`, identified with {lean}`T.obj' 1` by {lean}`e`,
+this is the sequence
+$`0 \to X \to I \to \operatorname{obj'}(T, 2) \to \operatorname{obj'}(T, 3) \to \cdots`. -/
 @[expose]
 noncomputable def coresolutionCons : ComposableArrows C (n + 2) :=
   mkOfObjOfMapSucc (CoresolutionCons.obj X I T) (CoresolutionCons.map ι T e)
@@ -282,7 +293,7 @@ theorem coresolutionCons_map'_add_three (k : ℕ) (hk : k + 4 ≤ n + 2) :
 
 variable {ι T e}
 
-/-- The zero compositions of `coresolutionCons ι T e`. -/
+/-- The zero compositions of {lean}`coresolutionCons ι T e`. -/
 private theorem coresolutionCons_zero (hT : T.IsCoresolution) (i : ℕ) (hi : i + 2 ≤ n + 2) :
     CoresolutionCons.map ι T e ⟨i, by omega⟩ ≫ CoresolutionCons.map ι T e ⟨i + 1, by omega⟩ = 0 :=
   match i, hi with
@@ -341,14 +352,16 @@ variable [HasZeroMorphisms C] [HasZeroObject C] [HasCokernels C]
 
 namespace CoresolutionTail
 
-/-- The objects `0, cosyzygy 1, S.obj' 3, S.obj' 4, …` of the tail of `S`. -/
+/-- The objects
+$`0, \operatorname{cosyzygy}(1), \operatorname{obj'}(S, 3), \operatorname{obj'}(S, 4), \ldots` of
+the tail of {lean}`S`. -/
 @[expose]
 noncomputable def obj (S : ComposableArrows C (n + 2)) : Fin (n + 2) → C
   | ⟨0, _⟩ => 0
   | ⟨1, _⟩ => S.cosyzygy 1
   | ⟨k + 2, _⟩ => S.obj' (k + 3)
 
-/-- The arrows of the tail of `S`. -/
+/-- The arrows of the tail of {lean}`S`. -/
 noncomputable def map {S : ComposableArrows C (n + 2)} (hS : S.IsCoresolution) :
     ∀ i : Fin (n + 1), obj S i.castSucc ⟶ obj S i.succ
   | ⟨0, _⟩ => 0
@@ -359,8 +372,9 @@ end CoresolutionTail
 
 variable {S : ComposableArrows C (n + 2)} (hS : S.IsCoresolution)
 
-/-- The **tail** of a coresolution `0 → X → I⁰ → I¹ → ⋯`: the coresolution
-`0 → cosyzygy 1 → I¹ → I² → ⋯` of the first cosyzygy `cokernel (X ⟶ I⁰)`. -/
+/-- The *tail* of a coresolution $`0 \to X \to I^0 \to I^1 \to \cdots`: the coresolution
+$`0 \to \operatorname{cosyzygy}(1) \to I^1 \to I^2 \to \cdots` of the first cosyzygy
+$`\operatorname{cokernel}(X \longrightarrow I^0)`. -/
 @[expose]
 noncomputable def IsCoresolution.tail : ComposableArrows C (n + 1) :=
   mkOfObjOfMapSucc (CoresolutionTail.obj S) (CoresolutionTail.map hS)
@@ -437,8 +451,9 @@ namespace ObjectProperty
 
 variable [Abelian C] {P : ObjectProperty C}
 
-/-- **Syzygies one term at a time.** `X` is an `(n + 1)`-st syzygy relative to `P` exactly when it
-embeds into an object `I` satisfying `P` such that `cokernel ι` is an `n`-th syzygy. -/
+/-- *Syzygies one term at a time.* {lean}`X` is an $`(n + 1)`-st syzygy relative to {lean}`P`
+exactly when it embeds into an object $`I` satisfying {lean}`P` such that
+$`\operatorname{cokernel}(\iota)` is an {lean}`n`-th syzygy. -/
 theorem isSyzygy_succ_iff_exists_mono {X : C} {n : ℕ} :
     P.IsSyzygy (n + 1) X ↔
       ∃ (I : C) (ι : X ⟶ I), Mono ι ∧ P I ∧ P.IsSyzygy n (cokernel ι) := by
@@ -453,9 +468,10 @@ theorem isSyzygy_succ_iff_exists_mono {X : C} {n : ℕ} :
     exact ⟨ShortComplex.mk ι (cokernel.π ι) (cokernel.condition ι),
       ⟨ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel ι)⟩, ⟨Iso.refl _⟩, hI, h⟩
 
-/-- **Syzygies are the objects with coresolutions.** In an abelian category, `X` is an `n`-th
-syzygy relative to `P` exactly when it has a coresolution `0 → X → I⁰ → ⋯ → Iⁿ⁻¹`
-(`CategoryTheory.ComposableArrows.IsCoresolution`) whose terms `Iⁱ` all satisfy `P`. -/
+/-- *Syzygies are the objects with coresolutions.* In an abelian category, {lean}`X` is an
+{lean}`n`-th syzygy relative to {lean}`P` exactly when it has a coresolution
+$`0 \to X \to I^0 \to \cdots \to I^{n-1}` ({name}`CategoryTheory.ComposableArrows.IsCoresolution`)
+whose terms $`I^i` all satisfy {lean}`P`. -/
 theorem isSyzygy_iff_exists_isCoresolution {X : C} {n : ℕ} :
     P.IsSyzygy n X ↔ ∃ S : ComposableArrows C (n + 1), S.IsCoresolution ∧
       Nonempty (S.obj' 1 ≅ X) ∧ ∀ (i : ℕ) (hi : i < n), P (S.obj' (i + 2)) := by
@@ -478,14 +494,16 @@ theorem isSyzygy_iff_exists_isCoresolution {X : C} {n : ℕ} :
         ⟨hS.tail, hS.isCoresolution_tail, ⟨(cokernelEpiComp (S.map' 1 2) e.inv).symm⟩,
           fun i hi ↦ hP (i + 1) (by omega)⟩⟩
 
-/-- `X` is a first syzygy relative to `P` exactly when it embeds into an object satisfying `P`. -/
+/-- {lean}`X` is a first syzygy relative to {lean}`P` exactly when it embeds into an object
+satisfying {lean}`P`. -/
 theorem isSyzygy_one_iff {X : C} : P.IsSyzygy 1 X ↔ ∃ (I : C) (ι : X ⟶ I), Mono ι ∧ P I := by
   rw [isSyzygy_succ_iff_exists_mono]
   exact ⟨fun ⟨I, ι, hι, hI, _⟩ ↦ ⟨I, ι, hι, hI⟩,
     fun ⟨I, ι, hι, hI⟩ ↦ ⟨I, ι, hι, hI, isSyzygy_zero P _⟩⟩
 
-/-- `X` is a second syzygy relative to `P` exactly when it has a copresentation `0 → X → I⁰ → I¹`,
-exact at `X` and `I⁰`, with `I⁰` and `I¹` satisfying `P`. -/
+/-- {lean}`X` is a second syzygy relative to {lean}`P` exactly when it has a copresentation
+$`0 \to X \to I^0 \to I^1`, exact at {lean}`X` and $`I^0`, with $`I^0` and $`I^1` satisfying
+{lean}`P`. -/
 theorem isSyzygy_two_iff {X : C} :
     P.IsSyzygy 2 X ↔
       ∃ (I₀ I₁ : C) (f : X ⟶ I₀) (g : I₀ ⟶ I₁) (w : f ≫ g = 0), Mono f ∧
@@ -501,8 +519,8 @@ theorem isSyzygy_two_iff {X : C} :
     have := hfg.mono_cokernelDesc
     exact ⟨I₀, f, hf, hI₀, isSyzygy_one_iff.2 ⟨I₁, cokernel.desc f g w, this, hI₁⟩⟩
 
-/-- **Syzygies add up.** If `P` is closed under binary biproducts, then the `n`-th syzygies
-relative to `P` are closed under binary biproducts. -/
+/-- *Syzygies add up.* If {lean}`P` is closed under binary biproducts, then the {lean}`n`-th
+syzygies relative to {lean}`P` are closed under binary biproducts. -/
 theorem IsSyzygy.biprod (hP : ∀ A B : C, P A → P B → P (A ⊞ B)) {n : ℕ} :
     ∀ {X Y : C}, P.IsSyzygy n X → P.IsSyzygy n Y → P.IsSyzygy n (X ⊞ Y) := by
   induction n with
@@ -518,9 +536,10 @@ theorem IsSyzygy.biprod (hP : ∀ A B : C, P A → P B → P (A ⊞ B)) {n : ℕ
       (colimit.isColimit _)) (ih hX' hY')
 
 open TauCeti in
-/-- **Syzygies of extensions** (the horseshoe lemma). Let `P` be a property of injective objects
-closed under binary biproducts. If the ends of a short exact sequence `0 → B → A → Ω → 0` are
-`n`-th syzygies relative to `P`, so is the middle. -/
+/-- *Syzygies of extensions* (the horseshoe lemma). Let {lean}`P` be a property of injective objects
+closed under binary biproducts. If the ends of a short exact sequence
+$`0 \to B \to A \to \Omega \to 0` are {lean}`n`-th syzygies relative to {lean}`P`, so is the middle.
+-/
 theorem IsSyzygy.of_shortExact (hP : ∀ Y, P Y → Injective Y)
     (hPb : ∀ A B : C, P A → P B → P (A ⊞ B)) {n : ℕ} :
     ∀ {L : ShortComplex C}, L.ShortExact → P.IsSyzygy n L.X₁ → P.IsSyzygy n L.X₃ →
@@ -546,8 +565,9 @@ theorem IsSyzygy.of_shortExact (hP : ∀ Y, P Y → Injective Y)
     exact (P.IsSyzygy n).prop_of_iso (hb.gIsCokernel.coconePointUniqueUpToIso
       (cokernelIsCokernel b) ≪≫ (cokernelCompIsIso _ b).symm) (ih hv hβ' hω')
 
-/-- **Syzygies of retracts.** Let `P` be a property of injective objects closed under binary
-biproducts. Then a retract of an `n`-th syzygy relative to `P` is an `n`-th syzygy. -/
+/-- *Syzygies of retracts.* Let {lean}`P` be a property of injective objects closed under binary
+biproducts. Then a retract of an {lean}`n`-th syzygy relative to {lean}`P` is an {lean}`n`-th
+syzygy. -/
 theorem IsSyzygy.of_retract (hP : ∀ Y, P Y → Injective Y)
     (hPb : ∀ A B : C, P A → P B → P (A ⊞ B)) {n : ℕ} :
     ∀ {X Y : C}, Retract X Y → P.IsSyzygy n Y → P.IsSyzygy n X := by

@@ -10,29 +10,37 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.CategoryTheory.Abelian.Opposite
 
 import TauCeti.Algebra.Homology.Ext.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global symmetry of projective and injective dimension bounds
 
-In an abelian category `C`, `HasProjectiveDimensionLT X n` fixes `X` and expresses the vanishing
-of `Abelian.Ext X Y i` for every `Y` and `n ≤ i`, while `HasInjectiveDimensionLT Y n` fixes `Y`
-and expresses the vanishing of `Abelian.Ext X Y i` for every `X` and `n ≤ i`. Quantifying
-universally over all objects of `C` therefore identifies uniform bounds on projective and
-injective dimension.
+In an abelian category $`C`,
+{name (full := CategoryTheory.HasProjectiveDimensionLT)}`HasProjectiveDimensionLT` (for $`X` and
+$`n`) fixes $`X` and expresses the vanishing of $`\operatorname{Ext}^i(X, Y)` for every $`Y` and
+$`n \le i`, while {name (full := CategoryTheory.HasInjectiveDimensionLT)}`HasInjectiveDimensionLT`
+(for $`Y` and $`n`) fixes $`Y` and expresses the vanishing of $`\operatorname{Ext}^i(X, Y)` for
+every $`X` and $`n \le i`. Quantifying universally over all objects of $`C` therefore identifies
+uniform bounds on projective and injective dimension.
 
 ## Main results
 
-* `TauCeti.hasInjectiveDimensionLE_of_forall_hasProjectiveDimensionLE` and
-  `TauCeti.hasProjectiveDimensionLE_of_forall_hasInjectiveDimensionLE`: a uniform projective
-  (resp. injective) dimension bound on all objects implies the same injective (resp. projective)
-  dimension bound.
-* `TauCeti.forall_hasProjectiveDimensionLT_iff_forall_hasInjectiveDimensionLT` and
-  `TauCeti.forall_hasProjectiveDimensionLE_iff_forall_hasInjectiveDimensionLE`: uniform projective
-  and injective dimension bounds on all objects of `C` are equivalent.
-* `CategoryTheory.hasProjectiveDimensionLT_op_iff`, `CategoryTheory.projectiveDimension_op`,
-  `CategoryTheory.hasInjectiveDimensionLT_op_iff`, `CategoryTheory.hasProjectiveDimensionLE_op_iff`,
-  `CategoryTheory.hasInjectiveDimensionLE_op_iff`, and `CategoryTheory.injectiveDimension_op`:
-  opposite duality between projective and injective dimensions.
+* {forward}`TauCeti.hasInjectiveDimensionLE_of_forall_hasProjectiveDimensionLE` and
+  {forward}`TauCeti.hasProjectiveDimensionLE_of_forall_hasInjectiveDimensionLE`: a uniform
+  projective (resp. injective) dimension bound on all objects implies the same injective (resp.
+  projective) dimension bound.
+* {forward}`TauCeti.forall_hasProjectiveDimensionLT_iff_forall_hasInjectiveDimensionLT` and
+  {forward}`TauCeti.forall_hasProjectiveDimensionLE_iff_forall_hasInjectiveDimensionLE`: uniform
+  projective and injective dimension bounds on all objects of $`C` are equivalent.
+* {forward}`CategoryTheory.hasProjectiveDimensionLT_op_iff`,
+  {forward}`CategoryTheory.projectiveDimension_op`,
+  {forward}`CategoryTheory.hasInjectiveDimensionLT_op_iff`,
+  {forward}`CategoryTheory.hasProjectiveDimensionLE_op_iff`,
+  {forward}`CategoryTheory.hasInjectiveDimensionLE_op_iff`, and
+  {forward}`CategoryTheory.injectiveDimension_op`: opposite duality between projective and injective
+  dimensions.
 -/
 
 public section
@@ -43,41 +51,41 @@ namespace TauCeti
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- If every object of an abelian category has projective dimension `< n`, then every object has
-injective dimension `< n`. -/
+/-- If every object of an abelian category has projective dimension $`< n`, then every object has
+injective dimension $`< n`. -/
 theorem hasInjectiveDimensionLT_of_forall_hasProjectiveDimensionLT {n : ℕ}
     (hn : ∀ X : C, HasProjectiveDimensionLT X n) (Y : C) : HasInjectiveDimensionLT Y n := by
   let := HasExt.standard C
   exact .mk fun i hi X e ↦ have := hn X; e.eq_zero_of_hasProjectiveDimensionLT n hi
 
-/-- If every object of an abelian category has injective dimension `< n`, then every object has
-projective dimension `< n`. -/
+/-- If every object of an abelian category has injective dimension $`< n`, then every object has
+projective dimension $`< n`. -/
 theorem hasProjectiveDimensionLT_of_forall_hasInjectiveDimensionLT {n : ℕ}
     (hn : ∀ Y : C, HasInjectiveDimensionLT Y n) (X : C) : HasProjectiveDimensionLT X n := by
   let := HasExt.standard C
   exact .mk fun i hi Y e ↦ have := hn Y; e.eq_zero_of_hasInjectiveDimensionLT n hi
 
-/-- Every object of an abelian category has projective dimension `< n` iff every object has
-injective dimension `< n`. -/
+/-- Every object of an abelian category has projective dimension $`< n` iff every object has
+injective dimension $`< n`. -/
 theorem forall_hasProjectiveDimensionLT_iff_forall_hasInjectiveDimensionLT (n : ℕ) :
     (∀ X : C, HasProjectiveDimensionLT X n) ↔ ∀ Y : C, HasInjectiveDimensionLT Y n :=
   ⟨hasInjectiveDimensionLT_of_forall_hasProjectiveDimensionLT,
     hasProjectiveDimensionLT_of_forall_hasInjectiveDimensionLT⟩
 
-/-- If every object of an abelian category has projective dimension `≤ n`, then every object has
-injective dimension `≤ n`. -/
+/-- If every object of an abelian category has projective dimension $`\le n`, then every object has
+injective dimension $`\le n`. -/
 theorem hasInjectiveDimensionLE_of_forall_hasProjectiveDimensionLE {n : ℕ}
     (hn : ∀ X : C, HasProjectiveDimensionLE X n) (Y : C) : HasInjectiveDimensionLE Y n :=
   hasInjectiveDimensionLT_of_forall_hasProjectiveDimensionLT hn Y
 
-/-- If every object of an abelian category has injective dimension `≤ n`, then every object has
-projective dimension `≤ n`. -/
+/-- If every object of an abelian category has injective dimension $`\le n`, then every object has
+projective dimension $`\le n`. -/
 theorem hasProjectiveDimensionLE_of_forall_hasInjectiveDimensionLE {n : ℕ}
     (hn : ∀ Y : C, HasInjectiveDimensionLE Y n) (X : C) : HasProjectiveDimensionLE X n :=
   hasProjectiveDimensionLT_of_forall_hasInjectiveDimensionLT hn X
 
-/-- Every object of an abelian category has projective dimension `≤ n` iff every object has
-injective dimension `≤ n`. -/
+/-- Every object of an abelian category has projective dimension $`\le n` iff every object has
+injective dimension $`\le n`. -/
 theorem forall_hasProjectiveDimensionLE_iff_forall_hasInjectiveDimensionLE (n : ℕ) :
     (∀ X : C, HasProjectiveDimensionLE X n) ↔ ∀ Y : C, HasInjectiveDimensionLE Y n :=
   forall_hasProjectiveDimensionLT_iff_forall_hasInjectiveDimensionLT (n + 1)
@@ -130,14 +138,14 @@ theorem hasInjectiveDimensionLT_op_iff (X : C) (n : ℕ) :
     rw [map_zero]
     exact h i hi _
 
-/-- Opposite objects have the same projective dimension bounds `≤ n` as the original objects have
-injective dimension bounds `≤ n`. -/
+/-- Opposite objects have the same projective dimension bounds $`\le n` as the original objects have
+injective dimension bounds $`\le n`. -/
 theorem hasProjectiveDimensionLE_op_iff (X : C) (n : ℕ) :
     HasProjectiveDimensionLE (op X) n ↔ HasInjectiveDimensionLE X n :=
   hasProjectiveDimensionLT_op_iff X (n + 1)
 
-/-- Opposite objects have the same injective dimension bounds `≤ n` as the original objects have
-projective dimension bounds `≤ n`. -/
+/-- Opposite objects have the same injective dimension bounds $`\le n` as the original objects have
+projective dimension bounds $`\le n`. -/
 theorem hasInjectiveDimensionLE_op_iff (X : C) (n : ℕ) :
     HasInjectiveDimensionLE (op X) n ↔ HasProjectiveDimensionLE X n :=
   hasInjectiveDimensionLT_op_iff X (n + 1)

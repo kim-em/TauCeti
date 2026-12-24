@@ -10,33 +10,38 @@ public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import TauCeti.Analysis.VonNeumannAlgebra.Factor
 public import TauCeti.Analysis.VonNeumannAlgebra.Group.Basic
 import TauCeti.GroupTheory.FreeGroup.Conjugacy.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of a group von Neumann algebra and the Murray–von Neumann ICC factor theorem
 
-For a group `Γ` with measurable multiplication and measurable singletons on its counting-measure
-space (in particular any discrete group `[DiscreteMeasurableSpace Γ]`, countable or uncountable),
-an operator `x ∈ groupVonNeumannAlgebra Γ` lies in the center
-`(groupVonNeumannAlgebra Γ).commutant` if and only if its Fourier coefficients are constant on
-conjugacy classes (`TauCeti.mem_commutant_groupVonNeumannAlgebra_iff_of_mem`).
+For a group $`\Gamma` with measurable multiplication and measurable singletons on its
+counting-measure space (in particular any discrete group a {name}`DiscreteMeasurableSpace` instance
+on Γ, countable or uncountable), an operator $`x \in \operatorname{groupVonNeumannAlgebra}(\Gamma)`
+lies in the center $`\operatorname{groupVonNeumannAlgebra}(\Gamma)'` (the commutant) if and only if
+its Fourier coefficients are constant on conjugacy classes
+({forward}`TauCeti.mem_commutant_groupVonNeumannAlgebra_iff_of_mem`).
 
-Comparing conjugacy-invariance with `ℓ²` square-summability yields **Murray and von Neumann's ICC
-factor theorem** (`TauCeti.isFactor_groupVonNeumannAlgebra_iff`): `groupVonNeumannAlgebra Γ` is a
-factor if and only if every nonidentity conjugacy class of `Γ` is infinite. Consequently,
-nontrivial commutative groups never give factors
-(`TauCeti.not_isFactor_groupVonNeumannAlgebra_of_isMulCommutative`), while nonabelian free groups
-yield factors (`TauCeti.isFactor_groupVonNeumannAlgebra_of_isFreeGroup`,
-`TauCeti.isFactor_groupVonNeumannAlgebra_freeGroup`), which are also finite by
-`TauCeti.isFinite_groupVonNeumannAlgebra`. (As further mathematical context, these
+Comparing conjugacy-invariance with $`\mathcal{l}^2` square-summability yields *Murray and von
+Neumann's ICC factor theorem* ({forward}`TauCeti.isFactor_groupVonNeumannAlgebra_iff`):
+$`\operatorname{groupVonNeumannAlgebra}(\Gamma)` is a factor if and only if every nonidentity
+conjugacy class of $`\Gamma` is infinite. Consequently, nontrivial commutative groups never give
+factors ({forward}`TauCeti.not_isFactor_groupVonNeumannAlgebra_of_isMulCommutative`), while
+nonabelian free groups yield factors
+({forward}`TauCeti.isFactor_groupVonNeumannAlgebra_of_isFreeGroup`,
+{forward}`TauCeti.isFactor_groupVonNeumannAlgebra_freeGroup`), which are also finite by
+{name}`TauCeti.isFinite_groupVonNeumannAlgebra`. (As further mathematical context, these
 infinite-dimensional finite factors are the classical type II₁ free-group factors; type
 classification is not formalized here.)
 
 ## References
 
-* F. J. Murray and J. von Neumann, *On rings of operators. IV*, Ann. of Math. (2) **44** (1943),
+* F. J. Murray and J. von Neumann, _On rings of operators. IV_, Ann. of Math. (2) *44* (1943),
   716–808, Lemma 5.3.4.
-* J. Peterson, *Notes on von Neumann Algebras* (2013), Theorem 5.1.6.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Proposition 1.3.7.
+* J. Peterson, _Notes on von Neumann Algebras_ (2013), Theorem 5.1.6.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Proposition 1.3.7.
 -/
 
 public section
@@ -50,8 +55,8 @@ section Center
 
 variable {Γ : Type*} [Group Γ] [MeasurableSpace Γ] [MeasurableMul Γ] [MeasurableSingletonClass Γ]
 
-/-- Conjugating `x ∈ groupVonNeumannAlgebra Γ` by `λ_k` shifts its `g`-th Fourier coefficient to
-`k⁻¹ * g * k`. -/
+/-- Conjugating {lean}`x ∈ groupVonNeumannAlgebra Γ` by $`\lambda_k` shifts its {lean}`g`-th Fourier
+coefficient to $`k^{-1} \cdot g \cdot k`. -/
 theorem groupVonNeumannCoeff_leftRegular_conj
     {x : Lp ℂ 2 (Measure.count : Measure Γ) →L[ℂ] Lp ℂ 2 (Measure.count : Measure Γ)}
     (hx : x ∈ groupVonNeumannAlgebra Γ) (k g : Γ) :
@@ -65,9 +70,9 @@ theorem groupVonNeumannCoeff_leftRegular_conj
     Measure.leftRegular_countHilbertBasis,
     inner_countHilbertBasis_apply_eq_groupVonNeumannCoeff hx, inv_inv]
 
-/-- **Center characterization of `groupVonNeumannAlgebra Γ`.** An operator
-`x ∈ groupVonNeumannAlgebra Γ` lies in `(groupVonNeumannAlgebra Γ).commutant` if and only if its
-Fourier coefficients are constant on conjugacy classes of `Γ`. -/
+/-- *Center characterization of {lean}`groupVonNeumannAlgebra Γ`.* An operator
+{lean}`x ∈ groupVonNeumannAlgebra Γ` lies in {lean}`(groupVonNeumannAlgebra Γ).commutant` if and
+only if its Fourier coefficients are constant on conjugacy classes of {lean}`Γ`. -/
 theorem mem_commutant_groupVonNeumannAlgebra_iff_of_mem
     {x : Lp ℂ 2 (Measure.count : Measure Γ) →L[ℂ] Lp ℂ 2 (Measure.count : Measure Γ)}
     (hx : x ∈ groupVonNeumannAlgebra Γ) :
@@ -96,9 +101,9 @@ theorem mem_commutant_groupVonNeumannAlgebra_iff_of_mem
       _ = x * lk := by rw [hconj_eq]
 
 variable (Γ) in
-/-- **The ICC factor theorem** (Murray–von Neumann). When singletons in `Γ` are measurable,
-`groupVonNeumannAlgebra Γ` is a factor if and only if every conjugacy class of `Γ` other than `{1}`
-is infinite. No countability of `Γ` is assumed. -/
+/-- *The ICC factor theorem* (Murray–von Neumann). When singletons in {lean}`Γ` are measurable,
+{lean}`groupVonNeumannAlgebra Γ` is a factor if and only if every conjugacy class of {lean}`Γ` other
+than $`\{1\}` is infinite. No countability of {lean}`Γ` is assumed. -/
 theorem isFactor_groupVonNeumannAlgebra_iff :
     (groupVonNeumannAlgebra Γ).IsFactor ↔ ∀ g : Γ, g ≠ 1 → {h : Γ | IsConj g h}.Infinite := by
   rw [isFactor_def]
@@ -141,8 +146,8 @@ end Center
 
 /-! ### Abelian and free-group corollaries -/
 
-/-- For a nontrivial commutative group with measurable singletons, `groupVonNeumannAlgebra Γ` is
-not a factor. -/
+/-- For a nontrivial commutative group with measurable singletons, {lean}`groupVonNeumannAlgebra Γ`
+is not a factor. -/
 theorem not_isFactor_groupVonNeumannAlgebra_of_isMulCommutative (Γ : Type*) [Group Γ]
     [Nontrivial Γ] [IsMulCommutative Γ] [MeasurableSpace Γ] [MeasurableMul Γ]
     [MeasurableSingletonClass Γ] :
@@ -155,7 +160,7 @@ theorem not_isFactor_groupVonNeumannAlgebra_of_isMulCommutative (Γ : Type*) [Gr
   rw [Set.mem_singleton_iff, isMulCommutative_iff.1 ‹_› k g]
   group
 
-/-- For a nonabelian free group with measurable singletons, `groupVonNeumannAlgebra Γ` is a
+/-- For a nonabelian free group with measurable singletons, {lean}`groupVonNeumannAlgebra Γ` is a
 factor. -/
 theorem isFactor_groupVonNeumannAlgebra_of_isFreeGroup (Γ : Type*) [Group Γ] [IsFreeGroup Γ]
     [MeasurableSpace Γ] [MeasurableMul Γ] [MeasurableSingletonClass Γ]
@@ -163,8 +168,8 @@ theorem isFactor_groupVonNeumannAlgebra_of_isFreeGroup (Γ : Type*) [Group Γ] [
     (groupVonNeumannAlgebra Γ).IsFactor :=
   (isFactor_groupVonNeumannAlgebra_iff Γ).2 fun _ => IsFreeGroup.infinite_setOf_isConj h
 
-/-- When `α` has at least two elements and `FreeGroup α` has measurable singletons,
-`groupVonNeumannAlgebra (FreeGroup α)` is a factor. -/
+/-- When {lean}`α` has at least two elements and {lean}`FreeGroup α` has measurable singletons,
+{lean}`groupVonNeumannAlgebra (FreeGroup α)` is a factor. -/
 theorem isFactor_groupVonNeumannAlgebra_freeGroup (α : Type*) [Nontrivial α]
     [MeasurableSpace (FreeGroup α)] [MeasurableMul (FreeGroup α)]
     [MeasurableSingletonClass (FreeGroup α)] :

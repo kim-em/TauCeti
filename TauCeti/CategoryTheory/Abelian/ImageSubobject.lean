@@ -7,30 +7,36 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.Subobject.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Image subobjects in abelian categories
 
-In an abelian category, a morphism `a : A ⟶ Y` factors through the image subobject of
-`f : X ⟶ Y` exactly when, after precomposition with an epimorphism, it lifts along `f`
-(`imageSubobject_factors_iff_up_to_refinements`). This is the subobject form of the
-characterization of epimorphisms in `Mathlib.CategoryTheory.Abelian.Refinements`. As a
-consequence, the restriction of `f` to the preimage of a subobject of its image is an
-epimorphism onto that subobject (`Subobject.epi_pullbackπ_of_le_imageSubobject`), and a morphism
-factors through a subobject as soon as its precomposition with an epimorphism does
-(`Subobject.factors_epi_comp_iff`). Factorizations through image subobjects lift along a
-commutative square whose map on the sources is an epimorphism, provided the kernel of the target
-map lies in the image of the source map (`imageSubobject_factors_of_comm`).
+In an abelian category, a morphism $`a : A \longrightarrow Y` factors through the image subobject of
+$`f : X \longrightarrow Y` exactly when, after precomposition with an epimorphism, it lifts along
+$`f`
+({forward (full := CategoryTheory.imageSubobject_factors_iff_up_to_refinements)}`imageSubobject_factors_iff_up_to_refinements`).
+This is the subobject form of the characterization of epimorphisms in
+{module}`Mathlib.CategoryTheory.Abelian.Refinements`. As a consequence, the restriction of $`f` to
+the preimage of a subobject of its image is an epimorphism onto that subobject
+({forward (full := CategoryTheory.Subobject.epi_pullbackπ_of_le_imageSubobject)}`Subobject.epi_pullbackπ_of_le_imageSubobject`),
+and a morphism factors through a subobject as soon as its precomposition with an epimorphism does
+({forward (full := CategoryTheory.Subobject.factors_epi_comp_iff)}`Subobject.factors_epi_comp_iff`).
+Factorizations through image subobjects lift along a commutative square whose map on the sources is
+an epimorphism, provided the kernel of the target map lies in the image of the source map
+({forward (full := CategoryTheory.imageSubobject_factors_of_comm)}`imageSubobject_factors_of_comm`).
 
 ## Main results
 
-* `CategoryTheory.imageSubobject_factors_iff_up_to_refinements`: a morphism factors through the
-  image subobject of `f` exactly when it lifts along `f` up to refinements.
-* `CategoryTheory.Subobject.epi_pullbackπ_of_le_imageSubobject`: the restriction of `f` to the
-  preimage of a subobject of its image is an epimorphism onto that subobject.
-* `CategoryTheory.Subobject.factors_epi_comp_iff`: a morphism factors through a subobject exactly
-  when its precomposition with an epimorphism does.
-* `CategoryTheory.imageSubobject_factors_of_comm`: lifting factorizations through image
+* {forward}`CategoryTheory.imageSubobject_factors_iff_up_to_refinements`: a morphism factors through
+  the image subobject of $`f` exactly when it lifts along $`f` up to refinements.
+* {forward}`CategoryTheory.Subobject.epi_pullbackπ_of_le_imageSubobject`: the restriction of $`f` to
+  the preimage of a subobject of its image is an epimorphism onto that subobject.
+* {forward}`CategoryTheory.Subobject.factors_epi_comp_iff`: a morphism factors through a subobject
+  exactly when its precomposition with an epimorphism does.
+* {forward}`CategoryTheory.imageSubobject_factors_of_comm`: lifting factorizations through image
   subobjects along a commutative square.
 -/
 
@@ -44,8 +50,8 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X Y : C}
 
-/-- A morphism factors through the image subobject of `f` if and only if it lifts along `f`
-up to refinements. -/
+/-- A morphism factors through the image subobject of {lean}`f` if and only if it lifts along
+{lean}`f` up to refinements. -/
 lemma imageSubobject_factors_iff_up_to_refinements (f : X ⟶ Y) {A : C} (a : A ⟶ Y) :
     (imageSubobject f).Factors a ↔
       ∃ (A' : C) (π : A' ⟶ A) (_ : Epi π) (x : A' ⟶ X), π ≫ a = x ≫ f := by
@@ -67,8 +73,8 @@ lemma imageSubobject_factors_iff_up_to_refinements (f : X ⟶ Y) {A : C} (a : A 
       (Abelian.monoIsKernelOfCokernel _ (cokernelIsCokernel (imageSubobject f).arrow)) a ha
     exact hl ▸ Subobject.factors_comp_arrow (P := imageSubobject f) l
 
-/-- The restriction of `f : X ⟶ Y` to the preimage of a subobject `y` of the image of `f` is an
-epimorphism onto `y`. -/
+/-- The restriction of $`f : X \longrightarrow Y` to the preimage of a subobject {lean}`y` of the
+image of {lean}`f` is an epimorphism onto {lean}`y`. -/
 lemma Subobject.epi_pullbackπ_of_le_imageSubobject (f : X ⟶ Y) {y : Subobject Y}
     (hy : y ≤ imageSubobject f) : Epi (Subobject.pullbackπ f y) := by
   rw [epi_iff_surjective_up_to_refinements]
@@ -90,9 +96,10 @@ lemma Subobject.factors_epi_comp_iff (P : Subobject X) {A A' : C} (π : A' ⟶ A
   exact (imageSubobject_factors_iff_up_to_refinements _ _).2
     ⟨A'', π' ≫ π, inferInstance, x, by rw [Category.assoc, hx]⟩
 
-/-- **Lifting factorizations along a commutative square.** Let `α ≫ p = p' ≫ α'` with `p'` an
-epimorphism, and suppose that the kernel of `p` lies in the image of `α`. If `y ≫ p` factors
-through the image of `α'`, then `y` factors through the image of `α`. -/
+/-- *Lifting factorizations along a commutative square.* Let $`\alpha \gg p = p' \gg \alpha'` with
+{lean}`p'` an epimorphism, and suppose that the kernel of {lean}`p` lies in the image of {lean}`α`.
+If $`y \gg p` factors through the image of {lean}`α'`, then {lean}`y` factors through the image of
+{lean}`α`. -/
 lemma imageSubobject_factors_of_comm {E F E' F' W : C} (p : E ⟶ F)
     (α : E' ⟶ E) (α' : F' ⟶ F) (p' : E' ⟶ F') [Epi p'] (w : α ≫ p = p' ≫ α')
     (h : kernelSubobject p ≤ imageSubobject α) (y : W ⟶ E)

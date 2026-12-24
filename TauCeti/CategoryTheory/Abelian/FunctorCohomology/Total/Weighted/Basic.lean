@@ -8,35 +8,49 @@ module
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Comparison
 
 import TauCeti.Algebra.Homology.Ext.YonedaPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yoneda-power-weighted comparison maps on total Ext groups of functors
 
-Given a comparison `(φ, β)` with `φ : C' ⥤ C` and `β : φ ⋙ F ⟶ F'`, a source map
-`α : N' ⟶ φ ⋙ N`, a degree-`d` endomorphism class `κ : Ext F' F' d`, and `π : F' ⟶ S`, the
-*weighted Ext comparison map*
-`CategoryTheory.Functor.weightedExtComparison φ β κ π α h q : Ext N F q →+ TotalExt N' S`
-composes `totalExtComparison φ β α (DirectSum.of _ q x)` with `(DirectSum.of _ d κ) ^ h` and
+Given a comparison $`(\varphi, \beta)` with $`\varphi : C' \to C` and
+$`\beta : F \circ \varphi \longrightarrow F'`, a source map
+$`\alpha : N' \longrightarrow N \circ \varphi`, a degree-$`d` endomorphism class
+$`\kappa : \operatorname{Ext} F' F' d`, and $`\pi : F' \longrightarrow S`, the _weighted Ext
+comparison map_
+`CategoryTheory.Functor.weightedExtComparison φ β κ π α h q : Ext N F q →+ TotalExt N' S` composes
+`totalExtComparison φ β α (DirectSum.of _ q x)` with `(DirectSum.of _ d κ) ^ h` and
 `TotalExt.mk₀ π`.
 
-* `weightedExtComparison_apply`, `weightedExtComparison_eq_of`: unfolding and degree-`(q + h • d)`
-  homogeneity.
-* `mk₀_comp_weightedExtComparison`: source naturality.
-* `weightedExtComparison_scale_of_totalExtComparison_eq`, `weightedExtComparison_scale`,
-  `weightedExtComparison_scale_whiskerRight`, `weightedExtComparison_comp_mk₀`: general weight-`h`
-  scaling law (allowing `sF' ≫ π = π ≫ tS`) and its coefficient, site-endomorphism, and
-  commuting-endomorphism specializations.
-* `existsUnique_weightedExtComparison_eq_totalExtComparison_of_bijective`: unique
-  degree-`(q + h • d)` lifting along a bijective comparison into `S`.
+* {forward (full := CategoryTheory.Functor.weightedExtComparison_apply)}`weightedExtComparison_apply`,
+  {forward (full := CategoryTheory.Functor.weightedExtComparison_eq_of)}`weightedExtComparison_eq_of`:
+  unfolding and degree-$`(q + h \cdot d)` homogeneity.
+* {forward (full := CategoryTheory.Functor.mk₀_comp_weightedExtComparison)}`mk₀_comp_weightedExtComparison`:
+  source naturality.
+* {forward (full := CategoryTheory.Functor.weightedExtComparison_scale_of_totalExtComparison_eq)}`weightedExtComparison_scale_of_totalExtComparison_eq`,
+  {forward (full := CategoryTheory.Functor.weightedExtComparison_scale)}`weightedExtComparison_scale`,
+  {forward (full := CategoryTheory.Functor.weightedExtComparison_scale_whiskerRight)}`weightedExtComparison_scale_whiskerRight`,
+  {forward (full := CategoryTheory.Functor.weightedExtComparison_comp_mk₀)}`weightedExtComparison_comp_mk₀`:
+  general weight-$`h` scaling law (allowing $`\pi \circ sF' = tS \circ \pi`) and its coefficient,
+  site-endomorphism, and commuting-endomorphism specializations.
+* {forward (full := CategoryTheory.Functor.existsUnique_weightedExtComparison_eq_totalExtComparison_of_bijective)}`existsUnique_weightedExtComparison_eq_totalExtComparison_of_bijective`:
+  unique degree-$`(q + h \cdot d)` lifting along a bijective comparison into $`S`.
 
 ## Provenance
 
 Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/PadicComparison/HodgeTate/Map.lean` (`New.Variety.hodgeTateMap`,
-`New.Variety.hodgeTateMap_map`, `New.Variety.hodgeTateMap_scale`,
-`New.Variety.PairRestrictBijective.injective_restrictToPairs`,
-`New.Variety.PairRestrictBijective.exists_hodgeTateMap_eq`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/PadicComparison/HodgeTate/Map.lean][Map]
+({name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.HodgeTateMap")}`New.Variety.hodgeTateMap`,
+`New.Variety.hodgeTateMap_map`,
+{name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.HodgeTateMap")}`New.Variety.hodgeTateMap_scale`,
+the source's injectivity lemma for restriction to pairs, the source's lifting lemma for the
+Hodge–Tate map along a bijective pair restriction).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
 -/
 
 public section
@@ -52,21 +66,22 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {F N M : C ⥤ AddCommGrpCat.{w}} {F' S N' M' : C' ⥤ AddCommGrpCat.{w}}
   (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') {d : ℕ} (κ : Ext.{t'} F' F' d) (π : F' ⟶ S)
 
-/-- The *weighted Ext comparison map* `Ext N F q →+ TotalExt N' S`, composing
-`totalExtComparison φ β α (DirectSum.of _ q x)` with `(DirectSum.of _ d κ) ^ h` and `mk₀ π`. -/
+/-- The _weighted Ext comparison map_ {lean}`Ext N F q →+ TotalExt N' S`, composing
+`totalExtComparison φ β α (DirectSum.of _ q x)` with {lean}`(DirectSum.of _ d κ) ^ h` and
+$`mk_0 \pi`. -/
 noncomputable def weightedExtComparison (α : N' ⟶ φ ⋙ N) (h q : ℕ) :
     Ext.{t} N F q →+ TotalExt.{t'} N' S :=
   (TotalExt.comp.flip (TotalExt.comp ((DirectSum.of _ d κ : TotalExt.{t'} F' F') ^ h)
       (TotalExt.mk₀ π))).comp
     ((totalExtComparison φ β α).comp (DirectSum.of (Ext.{t} N F) q))
 
-/-- Unfolding lemma for `weightedExtComparison`. -/
+/-- Unfolding lemma for {name}`weightedExtComparison`. -/
 theorem weightedExtComparison_apply (α : N' ⟶ φ ⋙ N) (h q : ℕ) (x : Ext.{t} N F q) :
     weightedExtComparison φ β κ π α h q x =
       TotalExt.comp (totalExtComparison φ β α (DirectSum.of _ q x))
         (TotalExt.comp ((DirectSum.of _ d κ : TotalExt.{t'} F' F') ^ h) (TotalExt.mk₀ π)) := by rfl
 
-/-- `weightedExtComparison φ β κ π α h q x` is homogeneous of degree `q + h • d`. -/
+/-- {lean}`weightedExtComparison φ β κ π α h q x` is homogeneous of degree $`q + h \cdot d`. -/
 @[simp]
 theorem weightedExtComparison_eq_of (α : N' ⟶ φ ⋙ N) (h q : ℕ) (x : Ext.{t} N F q) :
     weightedExtComparison φ β κ π α h q x =
@@ -84,10 +99,11 @@ theorem mk₀_comp_weightedExtComparison {a' : M' ⟶ N'} {a : N' ⟶ φ ⋙ N} 
   rw [weightedExtComparison_apply, weightedExtComparison_apply, ← TotalExt.comp_assoc,
     mk₀_comp_totalExtComparison φ β hab, TotalExt.comp_of_of (Ext.mk₀ γ) x (zero_add q)]
 
-/-- **General weight-`h` scaling law for `weightedExtComparison`.** If `x'` has the same comparison
-image as `x` pushed forward by `sF'`, `sF'` twists `κ` by a commuting `mF'`, `sF' ≫ π = π ≫ tS`,
-and `mF' ≫ π = π ≫ mS`, then `weightedExtComparison φ β κ π α h q x'` equals
-`weightedExtComparison φ β κ π α h q x` followed by `mk₀ tS` and `(mk₀ mS) ^ h`. -/
+/-- *General weight-{lean}`h` scaling law for {name}`weightedExtComparison`.* If {lean}`x'` has the
+same comparison image as {lean}`x` pushed forward by {lean}`sF'`, {lean}`sF'` twists {lean}`κ` by a
+commuting {lean}`mF'`, {lean}`sF' ≫ π = π ≫ tS`, and {lean}`mF' ≫ π = π ≫ mS`, then
+{lean}`weightedExtComparison φ β κ π α h q x'` equals {lean}`weightedExtComparison φ β κ π α h q x`
+followed by {lean}`TotalExt.mk₀ tS` and {lean}`(TotalExt.mk₀ mS) ^ h`. -/
 theorem weightedExtComparison_scale_of_totalExtComparison_eq (α : N' ⟶ φ ⋙ N)
     {sF' mF' : F' ⟶ F'} {tS mS : S ⟶ S} {h q : ℕ} {x x' : Ext.{t} N F q}
     (hx : totalExtComparison φ β α (DirectSum.of _ q x') =
@@ -105,8 +121,8 @@ theorem weightedExtComparison_scale_of_totalExtComparison_eq (α : N' ⟶ φ ⋙
       (by rw [TotalExt.mk₀_comp_mk₀, TotalExt.mk₀_comp_mk₀, hmπ]) h]
   simp only [TotalExt.comp_assoc]
 
-/-- Weight-`h` scaling law for `weightedExtComparison` under a coefficient endomorphism
-`sF : F ⟶ F` intertwining with `sF'` along `β`. -/
+/-- Weight-{lean}`h` scaling law for {name}`weightedExtComparison` under a coefficient endomorphism
+{lean}`sF : F ⟶ F` intertwining with {lean}`sF'` along {lean}`β`. -/
 theorem weightedExtComparison_scale (α : N' ⟶ φ ⋙ N) {sF : F ⟶ F} {sF' mF' : F' ⟶ F'}
     {tS mS : S ⟶ S} (hβ : φ.whiskerLeft sF ≫ β = β ≫ sF')
     (hsκ : TotalExt.comp (TotalExt.mk₀ sF') (DirectSum.of _ d κ) =
@@ -120,8 +136,8 @@ theorem weightedExtComparison_scale (α : N' ⟶ φ ⋙ N) {sF : F ⟶ F} {sF' m
     (by rw [← TotalExt.comp_of_of x (Ext.mk₀ sF) (add_zero q), totalExtComparison_comp_mk₀ φ hβ])
     hsκ hmκ hsπ hmπ
 
-/-- Equivariance of `weightedExtComparison` for coefficient endomorphisms intertwining `β`,
-commuting with `κ`, and intertwining `π`. -/
+/-- Equivariance of {name}`weightedExtComparison` for coefficient endomorphisms intertwining
+{lean}`β`, commuting with {lean}`κ`, and intertwining {lean}`π`. -/
 theorem weightedExtComparison_comp_mk₀ (α : N' ⟶ φ ⋙ N) {tF : F ⟶ F} {tF' : F' ⟶ F'} {tS : S ⟶ S}
     (hβ : φ.whiskerLeft tF ≫ β = β ≫ tF')
     (hκ : Commute (DirectSum.of _ d κ : TotalExt.{t'} F' F') (TotalExt.mk₀ tF'))
@@ -137,9 +153,9 @@ theorem weightedExtComparison_comp_mk₀ (α : N' ⟶ φ ⋙ N) {tF : F ⟶ F} {
   have hscale := weightedExtComparison_scale φ β κ π α (mS := 𝟙 S) hβ hsκ hmκ hπ (by simp) h q x
   rwa [← TotalExt.one_eq_mk₀_id, one_pow, TotalExt.one_eq_mk₀_id, TotalExt.comp_mk₀_id] at hscale
 
-/-- Weight-`h` scaling law for a site endomorphism `τ : 𝟭 C ⟶ 𝟭 C`: pulling `x` back along
-`whiskerRight τ N` scales `weightedExtComparison φ β κ π α h q x` on the right by `mk₀ tS` and
-`(mk₀ mS) ^ h`. -/
+/-- Weight-{lean}`h` scaling law for a site endomorphism $`\tau : 𝟭 C \longrightarrow 𝟭 C`: pulling
+{lean}`x` back along {lean}`whiskerRight τ N` scales {lean}`weightedExtComparison φ β κ π α h q x`
+on the right by {lean}`TotalExt.mk₀ tS` and {lean}`(TotalExt.mk₀ mS) ^ h`. -/
 theorem weightedExtComparison_scale_whiskerRight (α : N' ⟶ φ ⋙ N) (τ : 𝟭 C ⟶ 𝟭 C)
     {sF' mF' : F' ⟶ F'} {tS mS : S ⟶ S} (hβ : φ.whiskerLeft (whiskerRight τ F) ≫ β = β ≫ sF')
     (hsκ : TotalExt.comp (TotalExt.mk₀ sF') (DirectSum.of _ d κ) =
@@ -167,10 +183,11 @@ theorem weightedExtComparison_scale_whiskerRight (α : N' ⟶ φ ⋙ N) (τ : �
         totalExtComparison_comp_whiskerRight (φ.whiskerLeft τ) β β sF'
           (NatTrans.ext (funext fun c ↦ congrArg (fun f ↦ f.app c) hβ)) α _
 
-/-- **Unique lifting along a bijective comparison.** If a comparison `(ψ, γ, δ)` into `S` induces a
-bijection `extComparison ψ γ δ (q + h • d)`, then every `weightedExtComparison φ β κ π α h q x`
-equals `totalExtComparison ψ γ δ (DirectSum.of _ (q + h • d) ξ)` for a unique
-`ξ : Ext N₀ G₀ (q + h • d)`. -/
+/-- *Unique lifting along a bijective comparison.* If a comparison $`(\psi, \gamma, \delta)` into
+{lean}`S` induces a bijection {lean}`extComparison ψ γ δ (q + h • d)`, then every
+{lean}`weightedExtComparison φ β κ π α h q x` equals
+`totalExtComparison ψ γ δ (DirectSum.of _ (q + h • d) ξ)` for a unique `ξ : Ext N₀ G₀ (q + h • d)`.
+-/
 theorem existsUnique_weightedExtComparison_eq_totalExtComparison_of_bijective
     {C₀ : Type u''} [Category.{v''} C₀] [HasExt.{t''} (C₀ ⥤ AddCommGrpCat.{w})]
     {G₀ N₀ : C₀ ⥤ AddCommGrpCat.{w}} (α : N' ⟶ φ ⋙ N)

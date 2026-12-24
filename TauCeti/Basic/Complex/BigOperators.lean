@@ -10,16 +10,20 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Complex.Basic
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted sums of squared absolute values
 
-A finitely supported family of complex numbers `f` and real weights `w` give the real sum
-`∑ₛ |f s|² w s`, which is the weighted Hermitian sum `∑ₛ conj (f s) * w s * f s`
-(`Finsupp.ofReal_sum_normSq_mul`). For nonnegative weights this sum is nonnegative
-(`Finsupp.sum_normSq_mul_nonneg`) and vanishes exactly when `f` vanishes at every index of nonzero
-weight (`Finsupp.sum_normSq_mul_eq_zero_iff`). The coordinate contraction
-`Complex.sum_intCast_mul_single` selects one coordinate of an integer-valued family using a
+A finitely supported family of complex numbers $`f` and real weights $`w` give the real sum
+$`\sum_s |f(s)|^2 w(s)`, which is the weighted Hermitian sum
+$`\sum_s \overline{f(s)} \, w(s) \, f(s)` ({forward}`Finsupp.ofReal_sum_normSq_mul`). For
+nonnegative weights this sum is nonnegative ({forward}`Finsupp.sum_normSq_mul_nonneg`) and vanishes
+exactly when $`f` vanishes at every index of nonzero weight
+({forward}`Finsupp.sum_normSq_mul_eq_zero_iff`). The coordinate contraction
+{forward}`Complex.sum_intCast_mul_single` selects one coordinate of an integer-valued family using a
 real coordinate vector.
 -/
 
@@ -29,8 +33,8 @@ open ComplexConjugate
 
 namespace Finsupp
 
-/-- The real sum `∑ₛ |f s|² w s`, viewed as a complex number, is the weighted Hermitian sum
-`∑ₛ conj (f s) * (w s * f s)`. -/
+/-- The real sum $`\sum_s |f(s)|^2 w(s)`, viewed as a complex number, is the weighted Hermitian sum
+$`\sum_s \overline{f(s)} \, (w(s) \, f(s))`. -/
 theorem ofReal_sum_normSq_mul {α : Type*} (f : α →₀ ℂ) (w : α → ℝ) :
     (((f.sum fun s z ↦ Complex.normSq z * w s : ℝ)) : ℂ) =
       f.sum fun s z ↦ conj z * ((w s : ℂ) * f s) := by
@@ -39,13 +43,13 @@ theorem ofReal_sum_normSq_mul {α : Type*} (f : α →₀ ℂ) (w : α → ℝ) 
   rw [Complex.ofReal_mul, Complex.normSq_eq_conj_mul_self]
   ring
 
-/-- A real sum `∑ₛ |f s|² w s` with nonnegative weights is nonnegative. -/
+/-- A real sum $`\sum_s |f(s)|^2 w(s)` with nonnegative weights is nonnegative. -/
 theorem sum_normSq_mul_nonneg {α : Type*} (f : α →₀ ℂ) {w : α → ℝ} (hw : ∀ s, 0 ≤ w s) :
     0 ≤ f.sum fun s z ↦ Complex.normSq z * w s :=
   Finset.sum_nonneg fun s _ ↦ mul_nonneg (Complex.normSq_nonneg _) (hw s)
 
-/-- A real sum `∑ₛ |f s|² w s` with nonnegative weights vanishes exactly when `f` vanishes at every
-index of nonzero weight. -/
+/-- A real sum $`\sum_s |f(s)|^2 w(s)` with nonnegative weights vanishes exactly when {lean}`f`
+vanishes at every index of nonzero weight. -/
 theorem sum_normSq_mul_eq_zero_iff {α : Type*} (f : α →₀ ℂ) {w : α → ℝ} (hw : ∀ s, 0 ≤ w s) :
     (f.sum fun s z ↦ Complex.normSq z * w s) = 0 ↔ ∀ s, w s ≠ 0 → f s = 0 := by
   rw [Finsupp.sum, Finset.sum_eq_zero_iff_of_nonneg fun s _ ↦

@@ -7,74 +7,84 @@ module
 
 public import TauCeti.CategoryTheory.AInfinity.Induced
 public import TauCeti.CategoryTheory.AInfinity.StrictFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A-infinity functors
 
-An `A∞` functor `ℱ : ℬ ⟶ 𝒞` between nonunital `A∞` categories on graded linear quivers `C` and
-`D` consists of a map of objects `F : C → D` and, for every composable string `X₀, …, Xₙ` of `C`
-with `n ≥ 1`, a component
+An $`A_\infty` functor $`\mathcal{F} : \mathcal{B} \longrightarrow \mathcal{C}` between nonunital
+$`A_\infty` categories on graded linear quivers $`C` and $`D` consists of a map of objects
+$`F : C \to D` and, for every composable string $`X_0, \ldots, X_n` of $`C` with $`n \ge 1`, a
+component
 
-`fₙ : Hom(Xₙ₋₁, Xₙ) ⊗ ⋯ ⊗ Hom(X₀, X₁) ⟶ Hom(F X₀, F Xₙ)`
+$`f_n : \operatorname{Hom}(X_{n-1}, X_n) \otimes \cdots \otimes \operatorname{Hom}(X_0, X_1) \longrightarrow \operatorname{Hom}(F X_0, F X_n)`
 
-of degree `1 - n`, subject to the `A∞` functor equations on every composable string.
+of degree $`1 - n`, subject to the $`A_\infty` functor equations on every composable string.
 
-The components are stored as an `A∞` morphism from the total algebra of morphisms of `ℬ` to that of
-the `A∞` category `𝒞.induced F` induced along the map of objects
-(`TauCeti.AInfinityCategory.induced`), whose components are path-compatible along
-`TauCeti.GradedLinearQuiver.InducedQuiver.mk`: they send a composable string of `C` to a morphism
-between the images of its endpoints, and every other string to zero.  The target is the induced
-category rather than `𝒞` itself because a string which is not composable in `C` can become
-composable after applying `F`, and the operations of `𝒞` need not vanish on it, whereas the
-operations of the induced category do.  On a string which is not composable every term of the
-`A∞` morphism equation vanishes, so the `A∞` morphism equation of the total algebras amounts to the
-`A∞` functor equations on composable strings.
+The components are stored as an $`A_\infty` morphism from the total algebra of morphisms of
+$`\mathcal{B}` to that of the $`A_\infty` category {name}`TauCeti.AInfinityCategory.induced` of $`𝒞`
+along $`F` induced along the map of objects ({name}`TauCeti.AInfinityCategory.induced`), whose
+components are path-compatible along {name}`TauCeti.GradedLinearQuiver.InducedQuiver.mk`: they send
+a composable string of $`C` to a morphism between the images of its endpoints, and every other
+string to zero. The target is the induced category rather than $`\mathcal{C}` itself because a
+string which is not composable in $`C` can become composable after applying $`F`, and the operations
+of $`\mathcal{C}` need not vanish on it, whereas the operations of the induced category do. On a
+string which is not composable every term of the $`A_\infty` morphism equation vanishes, so the
+$`A_\infty` morphism equation of the total algebras amounts to the $`A_\infty` functor equations on
+composable strings.
 
-The arity-one component gives a degree-preserving linear map `ℱ.map X Y` on each Hom module, and
-it is a chain map for the differentials `m₁`.  In general it preserves the composition `m₂` only up
-to the homotopy given by the arity-two component.  A strict functor is an `A∞` functor whose
-components above arity one vanish (`TauCeti.AInfinityStrictFunctor.toAInfinityFunctor`); in
-particular every `A∞` category has an identity `A∞` functor.
+The arity-one component gives a degree-preserving linear map {forward}`TauCeti.AInfinityFunctor.map`
+of $`ℱ` from $`X` to $`Y` on each Hom module, and it is a chain map for the differentials $`m_1`. In
+general it preserves the composition $`m_2` only up to the homotopy given by the arity-two
+component. A strict functor is an $`A_\infty` functor whose components above arity one vanish
+({forward}`TauCeti.AInfinityStrictFunctor.toAInfinityFunctor`); in particular every $`A_\infty`
+category has an identity $`A_\infty` functor.
 
-When the map of objects `F` is injective, the map of total modules of the induced category into
-that of `𝒞` is injective and intertwines all operations.  So an `A∞` morphism of total algebras
-into that of `𝒞` itself whose Taylor map is path-compatible along `F` factors uniquely through the
-total algebra of `𝒞.induced F` (`TauCeti.AInfinityHom.liftInduced`), and is an `A∞` functor
-(`TauCeti.AInfinityFunctor.ofAInfinityHom`).  This is how `A∞` morphisms built on total algebras,
-such as those of homological transfer, become `A∞` functors.
+When the map of objects $`F` is injective, the map of total modules of the induced category into
+that of $`\mathcal{C}` is injective and intertwines all operations. So an $`A_\infty` morphism of
+total algebras into that of $`\mathcal{C}` itself whose Taylor map is path-compatible along $`F`
+factors uniquely through the total algebra of the induced category
+{name}`TauCeti.AInfinityCategory.induced` of $`\mathcal{C}` along $`F`
+({name}`TauCeti.AInfinityHom.liftInduced`), and is an $`A_\infty` functor
+({forward}`TauCeti.AInfinityFunctor.ofAInfinityHom`). This is how $`A_\infty` morphisms built on
+total algebras, such as those of homological transfer, become $`A_\infty` functors.
 
 ## Main definitions
 
-* `TauCeti.AInfinityFunctor`: an `A∞` functor between nonunital `A∞` categories.
-* `TauCeti.AInfinityFunctor.map`: the map of an `A∞` functor on a Hom module, its arity-one
-  component.
-* `TauCeti.AInfinityStrictFunctor.totalHom`: the strict morphism of total algebras of morphisms
-  given by a strict functor.
-* `TauCeti.AInfinityStrictFunctor.toAInfinityFunctor`: a strict functor as an `A∞` functor.
-* `TauCeti.AInfinityFunctor.id`: the identity `A∞` functor.
-* `TauCeti.AInfinityFunctor.ofAInfinityHom`: the `A∞` functor given by an `A∞` morphism of total
-  algebras which is path-compatible along an injective map of objects.
+* {forward}`TauCeti.AInfinityFunctor`: an $`A_\infty` functor between nonunital $`A_\infty`
+  categories.
+* {forward}`TauCeti.AInfinityFunctor.map`: the map of an $`A_\infty` functor on a Hom module, its
+  arity-one component.
+* {forward}`TauCeti.AInfinityStrictFunctor.totalHom`: the strict morphism of total algebras of
+  morphisms given by a strict functor.
+* {forward}`TauCeti.AInfinityStrictFunctor.toAInfinityFunctor`: a strict functor as an $`A_\infty`
+  functor.
+* {forward}`TauCeti.AInfinityFunctor.id`: the identity $`A_\infty` functor.
+* {forward}`TauCeti.AInfinityFunctor.ofAInfinityHom`: the $`A_\infty` functor given by an
+  $`A_\infty` morphism of total algebras which is path-compatible along an injective map of objects.
 
 ## Main results
 
-* `TauCeti.AInfinityFunctor.isPathCompatible_component`: every component of an `A∞` functor is
-  path-compatible along its map of objects.
-* `TauCeti.AInfinityFunctor.homInclusion_map`: the map on a Hom module is the linear part of the
-  `A∞` morphism of total algebras.
-* `TauCeti.AInfinityFunctor.homProjection_linearPart`: each component of the linear part of the
-  `A∞` morphism of total algebras is the map on the corresponding Hom module.
-* `TauCeti.AInfinityFunctor.map_mem`: the map on a Hom module preserves degrees.
-* `TauCeti.AInfinityFunctor.map_homDifferential`: the map on a Hom module is a chain map.
-* `TauCeti.AInfinityStrictFunctor.toAInfinityFunctor_map`: the map on Hom modules of a strict
-  functor, as an `A∞` functor, is its map as a strict functor.
-* `TauCeti.AInfinityFunctor.homInclusion_map_ofAInfinityHom`: the functor of a path-compatible
-  `A∞` morphism acts on Hom modules by the linear part of the morphism.
+* {forward}`TauCeti.AInfinityFunctor.isPathCompatible_component`: every component of an $`A_\infty`
+  functor is path-compatible along its map of objects.
+* {forward}`TauCeti.AInfinityFunctor.homInclusion_map`: the map on a Hom module is the linear part
+  of the $`A_\infty` morphism of total algebras.
+* {forward}`TauCeti.AInfinityFunctor.homProjection_linearPart`: each component of the linear part of
+  the $`A_\infty` morphism of total algebras is the map on the corresponding Hom module.
+* {forward}`TauCeti.AInfinityFunctor.map_mem`: the map on a Hom module preserves degrees.
+* {forward}`TauCeti.AInfinityFunctor.map_homDifferential`: the map on a Hom module is a chain map.
+* {forward}`TauCeti.AInfinityStrictFunctor.toAInfinityFunctor_map`: the map on Hom modules of a
+  strict functor, as an $`A_\infty` functor, is its map as a strict functor.
+* {forward}`TauCeti.AInfinityFunctor.homInclusion_map_ofAInfinityHom`: the functor of a
+  path-compatible $`A_\infty` morphism acts on Hom modules by the linear part of the morphism.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 7.
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
-  (2003), for `A∞` functors as morphisms of bar constructions over a map of objects.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 7.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
+  (2003), for $`A_\infty` functors as morphisms of bar constructions over a map of objects.
 -/
 
 public section
@@ -88,21 +98,23 @@ universe u₁ u₂ v₁ v₂ w
 variable {R : Type w} [CommRing R] {C : Type u₁} {D : Type u₂}
   [GradedLinearQuiver.{u₁, v₁, w} R C] [GradedLinearQuiver.{u₂, v₂, w} R D]
 
-/-- An **`A∞` functor** between nonunital `A∞` categories `ℬ` on `C` and `𝒞` on `D`: a map of
-objects `obj : C → D` together with an `A∞` morphism from the total algebra of morphisms of `ℬ` to
-that of the induced category `𝒞.induced obj`, whose components send a composable string of `C` to
-a morphism between the images of its endpoints and every other string to zero.  Its component of
-arity `n` on a composable string `X₀, …, Xₙ` is the functor component
-`fₙ : Hom(Xₙ₋₁, Xₙ) ⊗ ⋯ ⊗ Hom(X₀, X₁) ⟶ Hom(obj X₀, obj Xₙ)` of degree `1 - n`. -/
+/-- An *$`A_\infty` functor* between nonunital $`A_\infty` categories {lean}`ℬ` on {lean}`C` and
+{lean}`𝒞` on {lean}`D`: a map of objects {lean}`obj : C → D` together with an $`A_\infty` morphism
+from the total algebra of morphisms of {lean}`ℬ` to that of the induced category
+{lean}`𝒞.induced obj`, whose components send a composable string of {lean}`C` to a morphism between
+the images of its endpoints and every other string to zero. Its component of arity $`n` on a
+composable string $`X_0, \ldots, X_n` is the functor component
+$`f_n : \operatorname{Hom}(X_{n-1}, X_n) \otimes \cdots \otimes \operatorname{Hom}(X_0, X_1) \longrightarrow \operatorname{Hom}(\operatorname{obj}(X_0), \operatorname{obj}(X_n))`
+of degree $`1 - n`. -/
 structure AInfinityFunctor (ℬ : AInfinityCategory R C) (𝒞 : AInfinityCategory R D) where
   /-- The map on objects. -/
   obj : C → D
-  /-- The components, as an `A∞` morphism of total algebras of morphisms into the induced
+  /-- The components, as an $`A_\infty` morphism of total algebras of morphisms into the induced
   category. -/
   toAInfinityHom : AInfinityHom ℬ.toAInfinityAlgebra (𝒞.induced obj).toAInfinityAlgebra
   /-- Every component of positive arity sends composable strings to morphisms between the images
   of their endpoints, and other strings to zero.  The component of arity zero vanishes, so it is
-  path-compatible automatically (`TauCeti.AInfinityFunctor.isPathCompatible_component`). -/
+  path-compatible automatically ({forward}`TauCeti.AInfinityFunctor.isPathCompatible_component`). -/
   isPathCompatible_component_of_pos (n : ℕ) (hn : 0 < n) :
     IsPathCompatible (InducedQuiver.mk (F := obj)) (toAInfinityHom.component n)
 
@@ -111,8 +123,8 @@ namespace AInfinityHom
 variable {ℬ : AInfinityCategory R C} {𝒞 : AInfinityCategory R D}
   (f : AInfinityHom ℬ.toAInfinityAlgebra 𝒞.toAInfinityAlgebra)
 
-/-- On words of length `n`, the Taylor map of an `A∞` morphism of total algebras of morphisms is its
-component `fₙ` after the Koszul twists of the suspension. -/
+/-- On words of length {lean}`n`, the Taylor map of an $`A_\infty` morphism of total algebras of
+morphisms is its component $`f_n` after the Koszul twists of the suspension. -/
 private theorem taylor_compMultilinearMap (n : ℕ) (hn : 0 < n) :
     (f.taylor ∘ₗ ReducedTensorWords.of R _ ⟨n, hn⟩).compMultilinearMap
         (PiTensorProduct.tprod R (s := fun _ : Fin n ↦ TotalHom R C)) =
@@ -122,8 +134,10 @@ private theorem taylor_compMultilinearMap (n : ℕ) (hn : 0 < n) :
     f.component_apply n hn, ℬ.grading_eq]
   simp only [InternalGrading.koszulTwist_koszulTwist]
 
-/-- In positive arity `n`, the component `fₙ` of an `A∞` morphism of total algebras of morphisms
-is its Taylor map on words of length `n` after the Koszul twists of the suspension. -/
+/-- In positive arity {lean}`n`, the component $`f_n` of an $`A_\infty` morphism of total algebras
+of morphisms is its Taylor map on words of length {lean}`n` after the Koszul twists of the
+suspension.
+-/
 private theorem component_eq_compLinearMap (n : ℕ) (hn : 0 < n) :
     f.component n = ((f.taylor ∘ₗ ReducedTensorWords.of R _ ⟨n, hn⟩).compMultilinearMap
         (PiTensorProduct.tprod R (s := fun _ : Fin n ↦ TotalHom R C))).compLinearMap
@@ -132,8 +146,8 @@ private theorem component_eq_compLinearMap (n : ℕ) (hn : 0 < n) :
   rw [f.component_apply n hn, ℬ.grading_eq]
   rfl
 
-/-- **Path compatibility of the components of an `A∞` morphism is path compatibility of its Taylor
-map on words.** -/
+/-- *Path compatibility of the components of an $`A_\infty` morphism is path compatibility of its
+Taylor map on words.* -/
 theorem isWordPathCompatible_taylor_iff {φ : C → D} :
     IsWordPathCompatible φ f.taylor ↔ ∀ n, 0 < n → IsPathCompatible φ (f.component n) := by
   rw [isWordPathCompatible_iff]
@@ -149,8 +163,9 @@ namespace AInfinityFunctor
 
 variable {ℬ : AInfinityCategory R C} {𝒞 : AInfinityCategory R D}
 
-/-- `A∞` functors are determined by their object maps and their `A∞` morphisms of total algebras.
-The heterogeneous equality accounts for the target, which depends on the object map. -/
+/-- $`A_\infty` functors are determined by their object maps and their $`A_\infty` morphisms of
+total algebras. The heterogeneous equality accounts for the target, which depends on the object map.
+-/
 @[ext]
 theorem ext {ℱ 𝒢 : AInfinityFunctor ℬ 𝒞} (hobj : ℱ.obj = 𝒢.obj)
     (h : HEq ℱ.toAInfinityHom 𝒢.toAInfinityHom) : ℱ = 𝒢 := by
@@ -162,8 +177,8 @@ theorem ext {ℱ 𝒢 : AInfinityFunctor ℬ 𝒞} (hobj : ℱ.obj = 𝒢.obj)
 
 variable (ℱ : AInfinityFunctor ℬ 𝒞)
 
-/-- Every component of an `A∞` functor sends composable strings to morphisms between the images of
-their endpoints, and other strings to zero. -/
+/-- Every component of an $`A_\infty` functor sends composable strings to morphisms between the
+images of their endpoints, and other strings to zero. -/
 theorem isPathCompatible_component (n : ℕ) :
     IsPathCompatible (InducedQuiver.mk (F := ℱ.obj)) (ℱ.toAInfinityHom.component n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -171,16 +186,17 @@ theorem isPathCompatible_component (n : ℕ) :
     exact .zero
   · exact ℱ.isPathCompatible_component_of_pos n hn
 
-/-- The Taylor map of an `A∞` functor sends composable words from `X` to `Y` to morphisms from
-`⟨X⟩` to `⟨Y⟩` in the induced category, and non-composable words to zero. -/
+/-- The Taylor map of an $`A_\infty` functor sends composable words from $`X` to $`Y` to morphisms
+from $`\langle X\rangle` to $`\langle Y\rangle` in the induced category, and non-composable words to
+zero. -/
 theorem isWordPathCompatible_taylor :
     IsWordPathCompatible (InducedQuiver.mk (F := ℱ.obj)) ℱ.toAInfinityHom.taylor :=
   ℱ.toAInfinityHom.isWordPathCompatible_taylor_iff.2 fun n _ ↦ ℱ.isPathCompatible_component n
 
 /-! ### The map on Hom modules -/
 
-/-- The linear part of an `A∞` functor sends a morphism `X ⟶ Y` to a morphism between the images
-of `X` and `Y`. -/
+/-- The linear part of an $`A_\infty` functor sends a morphism $`X \longrightarrow Y` to a morphism
+between the images of {lean}`X` and {lean}`Y`. -/
 private theorem linearPart_homInclusion_mem_range (X Y : C) (f : homModule (R := R) X Y) :
     ℱ.toAInfinityHom.linearPart (homInclusion X Y f) ∈
       LinearMap.range (homInclusion (R := R) (C := InducedQuiver D ℱ.obj) ⟨X⟩ ⟨Y⟩) := by
@@ -192,8 +208,9 @@ private theorem linearPart_homInclusion_mem_range (X Y : C) (f : homModule (R :=
   -- `Fin 2`.
   exact h
 
-/-- The **map of an `A∞` functor on the Hom module** `X ⟶ Y`: the component between the images of
-`X` and `Y` of its linear part, that is, its arity-one component `f₁`. -/
+/-- The *map of an $`A_\infty` functor on the Hom module* $`X \longrightarrow Y`: the component
+between the images of {lean}`X` and {lean}`Y` of its linear part, that is, its arity-one component
+$`f_1`. -/
 noncomputable def map (X Y : C) :
     homModule (R := R) X Y →ₗ[R] homModule (R := R) (ℱ.obj X) (ℱ.obj Y) :=
   homProjection (R := R) (C := InducedQuiver D ℱ.obj) ⟨X⟩ ⟨Y⟩ ∘ₗ ℱ.toAInfinityHom.linearPart ∘ₗ
@@ -206,7 +223,7 @@ theorem map_apply (X Y : C) (f : homModule (R := R) X Y) :
       (ℱ.toAInfinityHom.linearPart (homInclusion X Y f)) :=
   (rfl)
 
-/-- **The map on a Hom module is the linear part.**  Including the image of a morphism into the
+/-- *The map on a Hom module is the linear part.*  Including the image of a morphism into the
 total module of the induced category gives the linear part of the included morphism. -/
 @[simp]
 theorem homInclusion_map (X Y : C) (f : homModule (R := R) X Y) :
@@ -214,8 +231,9 @@ theorem homInclusion_map (X Y : C) (f : homModule (R := R) X Y) :
       ℱ.toAInfinityHom.linearPart (homInclusion X Y f) :=
   homInclusion_homProjection_of_mem_range (ℱ.linearPart_homInclusion_mem_range X Y f)
 
-/-- The component between `ℱ X` and `ℱ Y` of the linear part of the `A∞` morphism of total algebras
-underlying `ℱ` is the map of `ℱ` on the component between `X` and `Y`. -/
+/-- The component between $`\mathcal{F} X` and $`\mathcal{F} Y` of the linear part of the
+$`A_\infty` morphism of total algebras underlying {lean}`ℱ` is the map of {lean}`ℱ` on the component
+between {lean}`X` and {lean}`Y`. -/
 theorem homProjection_linearPart (X Y : C) (x : TotalHom R C) :
     homProjection (R := R) (C := InducedQuiver D ℱ.obj) ⟨X⟩ ⟨Y⟩
         (ℱ.toAInfinityHom.linearPart x) =
@@ -232,7 +250,7 @@ theorem homProjection_linearPart (X Y : C) (x : TotalHom R C) :
         fun e ↦ h (by simpa using e)
       rw [homProjection_homInclusion_of_ne h', homProjection_homInclusion_of_ne h, map_zero]
 
-/-- The map of an `A∞` functor on a Hom module preserves degrees. -/
+/-- The map of an $`A_\infty` functor on a Hom module preserves degrees. -/
 @[grind =>]
 theorem map_mem (X Y : C) {p : ℤ} {f : homModule (R := R) X Y}
     (hf : f ∈ (grading (R := R) X Y).piece p) :
@@ -242,7 +260,8 @@ theorem map_mem (X Y : C) {p : ℤ} {f : homModule (R := R) X Y}
   rwa [(𝒞.induced ℱ.obj).grading_eq, ← homInclusion_map,
     homInclusion_mem_totalGrading_piece_iff] at h
 
-/-- The map of an `A∞` functor on a Hom module commutes with taking homogeneous components. -/
+/-- The map of an $`A_\infty` functor on a Hom module commutes with taking homogeneous components.
+-/
 theorem map_decompose (X Y : C) (p : ℤ) (f : homModule (R := R) X Y) :
     ℱ.map X Y (DirectSum.decompose (grading (R := R) X Y).piece f p) =
       (DirectSum.decompose (grading (R := R) (ℱ.obj X) (ℱ.obj Y)).piece (ℱ.map X Y f) p :
@@ -252,8 +271,8 @@ theorem map_decompose (X Y : C) (p : ℤ) (f : homModule (R := R) X Y) :
     (LinearMap.isHomogeneous_def.mpr fun _ _ hx ↦ by simpa using ℱ.map_mem X Y hx) p f
   rwa [add_zero] at h
 
-/-- **The map of an `A∞` functor on a Hom module is a chain map** for the differentials `m₁`: this
-is the arity-one `A∞` functor equation. -/
+/-- *The map of an $`A_\infty` functor on a Hom module is a chain map* for the differentials $`m_1`:
+this is the arity-one $`A_\infty` functor equation. -/
 @[simp]
 theorem map_homDifferential (X Y : C) (f : homModule (R := R) X Y) :
     ℱ.map X Y (ℬ.homDifferential X Y f) =
@@ -265,12 +284,13 @@ theorem map_homDifferential (X Y : C) (f : homModule (R := R) X Y) :
     AInfinityAlgebra.differential_apply, AInfinityAlgebra.differential_apply,
     AInfinityHom.linearPart_m_one]
 
-/-- The map of an `A∞` functor on a Hom module is a chain map, as an equation of linear maps. -/
+/-- The map of an $`A_\infty` functor on a Hom module is a chain map, as an equation of linear maps.
+-/
 theorem map_comp_homDifferential (X Y : C) :
     ℱ.map X Y ∘ₗ ℬ.homDifferential X Y = 𝒞.homDifferential (ℱ.obj X) (ℱ.obj Y) ∘ₗ ℱ.map X Y :=
   LinearMap.ext (ℱ.map_homDifferential X Y)
 
-/-- The map of an `A∞` functor on a Hom module sends closed morphisms to closed morphisms. -/
+/-- The map of an $`A_\infty` functor on a Hom module sends closed morphisms to closed morphisms. -/
 theorem homDifferential_map_eq_zero {X Y : C} {f : homModule (R := R) X Y}
     (hf : ℬ.homDifferential X Y f = 0) :
     𝒞.homDifferential (ℱ.obj X) (ℱ.obj Y) (ℱ.map X Y f) = 0 := by
@@ -278,16 +298,16 @@ theorem homDifferential_map_eq_zero {X Y : C} {f : homModule (R := R) X Y}
 
 end AInfinityFunctor
 
-/-! ### Strict functors as `A∞` functors -/
+/-! ### Strict functors as $`A_\infty` functors -/
 
 namespace AInfinityStrictFunctor
 
 variable {ℬ : AInfinityCategory R C} {𝒞 : AInfinityCategory R D}
   (F : AInfinityStrictFunctor ℬ 𝒞)
 
-/-- The underlying linear map of `TauCeti.AInfinityStrictFunctor.totalHom`: on the hom module of
-`X` and `Y` it is the map of `F` followed by the inclusion of the hom module of `⟨X⟩` and `⟨Y⟩` in
-the induced quiver. -/
+/-- The underlying linear map of {forward}`TauCeti.AInfinityStrictFunctor.totalHom`: on the hom
+module of $`X` and $`Y` it is the map of {lean}`F` followed by the inclusion of the hom module of
+$`\langle X\rangle` and $`\langle Y\rangle` in the induced quiver. -/
 private noncomputable def totalHomLinearMap :
     TotalHom R C →ₗ[R] TotalHom R (InducedQuiver D F.obj) :=
   letI := Classical.decEq (C × C)
@@ -302,7 +322,7 @@ private theorem totalHomLinearMap_homInclusion (X Y : C) (f : homModule (R := R)
   convert DirectSum.toModule_lof R (M := fun p : C × C ↦ homModule (R := R) p.1 p.2) (X, Y) f
 
 /-- On a composable string, the map of total modules of a strict functor intertwines the
-operations of `ℬ` with those of the induced category. -/
+operations of {lean}`ℬ` with those of the induced category. -/
 private theorem totalHomLinearMap_m_homInclusion {n : ℕ} (X : Fin (n + 1) → C)
     (x : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ)) :
     F.totalHomLinearMap (ℬ.m n fun i ↦ homInclusion _ _ (x i)) =
@@ -314,9 +334,9 @@ private theorem totalHomLinearMap_m_homInclusion {n : ℕ} (X : Fin (n + 1) → 
   rw [totalHomLinearMap_homInclusion, F.map_m,
     AInfinityCategory.induced_m_homInclusion 𝒞 F.obj (fun k ↦ ⟨X k⟩)]
 
-/-- The **strict morphism of total algebras of morphisms** given by a strict functor `F`, from the
-total algebra of `ℬ` to that of the category induced from `𝒞` along the object map of `F`: on the
-hom module of `X` and `Y` it is the map of `F` on that hom module. -/
+/-- The *strict morphism of total algebras of morphisms* given by a strict functor {lean}`F`, from
+the total algebra of {lean}`ℬ` to that of the category induced from {lean}`𝒞` along the object map
+of {lean}`F`: on the hom module of $`X` and $`Y` it is the map of {lean}`F` on that hom module. -/
 noncomputable def totalHom :
     AInfinityStrictHom ℬ.toAInfinityAlgebra (𝒞.induced F.obj).toAInfinityAlgebra where
   toLinearMap := F.totalHomLinearMap
@@ -350,16 +370,19 @@ noncomputable def totalHom :
         ((𝒞.induced F.obj).isPathCompatible_m (n + 1)).eq_zero_of_ne (fun k ↦ ⟨s k⟩)
           (fun k ↦ ⟨t k⟩) (fun k ↦ F.map _ _ (x k)) i j hij hne', sub_zero]
 
-/-- The strict morphism of total algebras of a strict functor sends a morphism `X ⟶ Y` to its
-image under the functor, between `⟨X⟩` and `⟨Y⟩` in the induced quiver. -/
+/-- The strict morphism of total algebras of a strict functor sends a morphism
+$`X \longrightarrow Y` to its image under the functor, between $`\langle X\rangle` and
+$`\langle Y\rangle` in the induced quiver. -/
 @[simp]
 theorem totalHom_homInclusion (X Y : C) (f : homModule (R := R) X Y) :
     F.totalHom (homInclusion X Y f) =
       homInclusion (R := R) (C := InducedQuiver D F.obj) ⟨X⟩ ⟨Y⟩ (F.map X Y f) :=
   F.totalHomLinearMap_homInclusion X Y f
 
-/-- A **strict functor as an `A∞` functor**: its `A∞` morphism of total algebras is the strict
-morphism `TauCeti.AInfinityStrictFunctor.totalHom`, so its components above arity one vanish. -/
+/-- A *strict functor as an $`A_\infty` functor*: its $`A_\infty` morphism of total algebras is the
+strict morphism {name}`TauCeti.AInfinityStrictFunctor.totalHom`, so its components above arity one
+vanish.
+-/
 -- Expose the object map so the types of the characteristic Hom-map equations reduce.
 @[expose]
 noncomputable def toAInfinityFunctor : AInfinityFunctor ℬ 𝒞 where
@@ -384,7 +407,7 @@ theorem toAInfinityFunctor_obj (X : C) : F.toAInfinityFunctor.obj X = F.obj X :=
 theorem toAInfinityFunctor_toAInfinityHom :
     F.toAInfinityFunctor.toAInfinityHom = F.totalHom.toAInfinityHom := (rfl)
 
-/-- The map on Hom modules of a strict functor, regarded as an `A∞` functor, is its map as a
+/-- The map on Hom modules of a strict functor, regarded as an $`A_\infty` functor, is its map as a
 strict functor. -/
 @[simp]
 theorem toAInfinityFunctor_map (X Y : C) : F.toAInfinityFunctor.map X Y = F.map X Y := by
@@ -399,8 +422,8 @@ end AInfinityStrictFunctor
 
 namespace AInfinityFunctor
 
-/-- The **identity `A∞` functor** of an `A∞` category: the identity strict functor, whose
-components above arity one vanish. -/
+/-- The *identity $`A_\infty` functor* of an $`A_\infty` category: the identity strict functor,
+whose components above arity one vanish. -/
 -- As for strict functors, the object map determines the types of the Hom-map equations.
 @[expose]
 protected noncomputable def id (𝒞 : AInfinityCategory R C) : AInfinityFunctor 𝒞 𝒞 :=
@@ -409,8 +432,8 @@ protected noncomputable def id (𝒞 : AInfinityCategory R C) : AInfinityFunctor
 @[simp]
 theorem id_obj (𝒞 : AInfinityCategory R C) (X : C) : (AInfinityFunctor.id 𝒞).obj X = X := (rfl)
 
-/-- The `A∞` morphism of total algebras of the identity `A∞` functor is the strict morphism of the
-identity strict functor, so its components above arity one vanish. -/
+/-- The $`A_\infty` morphism of total algebras of the identity $`A_\infty` functor is the strict
+morphism of the identity strict functor, so its components above arity one vanish. -/
 @[simp]
 theorem id_toAInfinityHom (𝒞 : AInfinityCategory R C) :
     (AInfinityFunctor.id 𝒞).toAInfinityHom =
@@ -423,15 +446,15 @@ theorem id_map (𝒞 : AInfinityCategory R C) (X Y : C) :
     (AInfinityFunctor.id 𝒞).map X Y = LinearMap.id :=
   (AInfinityStrictFunctor.id 𝒞).toAInfinityFunctor_map X Y
 
-/-- The identity `A∞` functor fixes every morphism.  Unlike `TauCeti.AInfinityFunctor.id_map`,
-this can be used to rewrite where the codomain of `LinearMap.id` is only definitionally its
-domain. -/
+/-- The identity $`A_\infty` functor fixes every morphism. Unlike
+{name}`TauCeti.AInfinityFunctor.id_map`, this can be used to rewrite where the codomain of
+{name}`LinearMap.id` is only definitionally its domain. -/
 @[simp]
 theorem id_map_apply (𝒞 : AInfinityCategory R C) {X Y : C} (f : homModule (R := R) X Y) :
     (AInfinityFunctor.id 𝒞).map X Y f = f :=
   LinearMap.congr_fun (id_map 𝒞 X Y) f
 
-/-! ### `A∞` functors from `A∞` morphisms of total algebras -/
+/-! ### $`A_\infty` functors from $`A_\infty` morphisms of total algebras -/
 
 section OfAInfinityHom
 
@@ -450,9 +473,10 @@ private theorem isWordPathCompatible_taylor_liftInduced :
     rw [← LinearMap.comp_apply, f.totalHomMap_comp_taylor_liftInduced hF hf,
       hf.eq_zero_of_mem_nonComposableWords hw, map_zero]
 
-/-- **An `A∞` morphism of total algebras which is path-compatible along an injective map of objects
-is an `A∞` functor** with object map `F`, whose `A∞` morphism is the factorization
-`TauCeti.AInfinityHom.liftInduced` of `f` through the total algebra of `𝒞.induced F`. -/
+/-- *An $`A_\infty` morphism of total algebras which is path-compatible along an injective map of
+objects is an $`A_\infty` functor* with object map {lean}`F`, whose $`A_\infty` morphism is the
+factorization {name}`TauCeti.AInfinityHom.liftInduced` of {lean}`f` through the total algebra of
+{lean}`𝒞.induced F`. -/
 -- Expose the object map so the types of the characteristic equations reduce.
 @[expose]
 noncomputable def ofAInfinityHom : AInfinityFunctor ℬ 𝒞 where
@@ -463,18 +487,20 @@ noncomputable def ofAInfinityHom : AInfinityFunctor ℬ 𝒞 where
     exact (AInfinityHom.isWordPathCompatible_taylor_iff _).1
       (isWordPathCompatible_taylor_liftInduced f hF hf) n hn
 
-/-- The object map of the `A∞` functor of a path-compatible `A∞` morphism is the given map. -/
+/-- The object map of the $`A_\infty` functor of a path-compatible $`A_\infty` morphism is the given
+map. -/
 @[simp]
 theorem ofAInfinityHom_obj : (ofAInfinityHom f hF hf).obj = F := (rfl)
 
-/-- The `A∞` morphism of the `A∞` functor of a path-compatible `A∞` morphism `f` is the
-factorization of `f` through the induced category. -/
+/-- The $`A_\infty` morphism of the $`A_\infty` functor of a path-compatible $`A_\infty` morphism
+{lean}`f` is the factorization of {lean}`f` through the induced category. -/
 @[simp]
 theorem ofAInfinityHom_toAInfinityHom :
     (ofAInfinityHom f hF hf).toAInfinityHom = f.liftInduced hF hf := (rfl)
 
-/-- The map of the `A∞` functor of a path-compatible `A∞` morphism `f` on the Hom module `X ⟶ Y` is
-the linear part of `f`, which sends morphisms `X ⟶ Y` to morphisms `F X ⟶ F Y`. -/
+/-- The map of the $`A_\infty` functor of a path-compatible $`A_\infty` morphism {lean}`f` on the
+Hom module $`X \longrightarrow Y` is the linear part of {lean}`f`, which sends morphisms
+$`X \longrightarrow Y` to morphisms $`F X \longrightarrow F Y`. -/
 @[simp]
 theorem homInclusion_map_ofAInfinityHom (X Y : C) (g : homModule (R := R) X Y) :
     homInclusion (R := R) ((ofAInfinityHom f hF hf).obj X) ((ofAInfinityHom f hF hf).obj Y)

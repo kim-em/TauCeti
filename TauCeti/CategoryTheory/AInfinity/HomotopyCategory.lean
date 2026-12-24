@@ -9,30 +9,34 @@ public import TauCeti.CategoryTheory.AInfinity.Basic
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology
 public import Mathlib.CategoryTheory.Linear.Basic
 
+set_option doc.verso true
+
 /-!
 # The homotopy category of an A-infinity category
 
-The morphisms in `H⁰(𝒞)` are closed degree-zero morphisms modulo differentials of
-degree-minus-one morphisms. Composition is induced by `m₂(g,f)`. Although `m₂` need not be
-associative on chains, its associator on cycles is the boundary of `-m₃`, so composition of
+The morphisms in $`H^0(\mathcal{C})` are closed degree-zero morphisms modulo differentials of
+degree-minus-one morphisms. Composition is induced by $`m_2(g,f)`. Although $`m_2` need not be
+associative on chains, its associator on cycles is the boundary of $`-m_3`, so composition of
 classes is associative. Cohomological units suffice to make these classes a category; no
 chain-level strict unit or vanishing of higher operations is assumed.
 
-We realize each Hom space as a submodule of the cohomology of the total morphism algebra.
-This reuses `AInfinityAlgebra.cohomologyMul` and its associativity rather than descending the
-same product a second time. The representative criterion proves that this realization is
-exactly the usual degree-zero cycles modulo degree-zero boundaries. In particular, equality
-of supported classes cannot introduce boundaries from other Hom spaces or other degrees.
+We realize each Hom space as a submodule of the cohomology of the total morphism algebra. This
+reuses {name (full := TauCeti.AInfinityAlgebra.cohomologyMul)}`AInfinityAlgebra.cohomologyMul` and
+its associativity rather than descending the same product a second time. The representative
+criterion proves that this realization is exactly the usual degree-zero cycles modulo degree-zero
+boundaries. In particular, equality of supported classes cannot introduce boundaries from other Hom
+spaces or other degrees.
 
 The resulting category is preadditive and linear over the ground ring. Its identities are
 independent of the chosen representatives of cohomological units.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
-* `TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology`, for the descended product and
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
+* {module}`TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology`, for the descended product and
   the arity-three associativity argument.
-* `TauCeti.CategoryTheory.DG.HomotopyCategory`, for the categorical representative API.
+* {module -checked}`TauCeti.CategoryTheory.DG.HomotopyCategory`, for the categorical representative
+  API.
 -/
 
 public section
@@ -50,11 +54,11 @@ namespace AInfinityCategory
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   (𝒞 : AInfinityCategory R C)
 
-/-- The closed degree-zero morphisms from `X` to `Y`. -/
+/-- The closed degree-zero morphisms from {lean}`X` to {lean}`Y`. -/
 noncomputable def homCyclesZero (X Y : C) : Submodule R (homModule (R := R) X Y) :=
   (grading (R := R) X Y).piece 0 ⊓ LinearMap.ker (𝒞.homDifferential X Y)
 
-/-- A degree-zero cycle is a degree-zero morphism killed by `m₁`. -/
+/-- A degree-zero cycle is a degree-zero morphism killed by $`m_1`. -/
 @[simp]
 theorem mem_homCyclesZero {X Y : C} {f : homModule (R := R) X Y} :
     f ∈ 𝒞.homCyclesZero X Y ↔
@@ -251,7 +255,7 @@ theorem homDifferential_comp_eq_zero {X Y Z : C} {g : homModule (R := R) Y Z}
   exact 𝒞.toAInfinityAlgebra.m_two_mem_cycles (𝒞.homInclusion_mem_cycles hg)
     (𝒞.homInclusion_mem_cycles hf)
 
-/-- If `g` is a boundary and `f` is closed, then `g ∘ f` is a boundary. -/
+/-- If {lean}`g` is a boundary and {lean}`f` is closed, then $`g \circ f` is a boundary. -/
 theorem comp_mem_range_homDifferential_of_left {X Y Z : C} {g : homModule (R := R) Y Z}
     {f : homModule (R := R) X Y} (hg : g ∈ LinearMap.range (𝒞.homDifferential Y Z))
     (hf : 𝒞.homDifferential X Y f = 0) :
@@ -260,7 +264,7 @@ theorem comp_mem_range_homDifferential_of_left {X Y Z : C} {g : homModule (R := 
   exact 𝒞.toAInfinityAlgebra.m_two_mem_boundaries_of_left
     (𝒞.homInclusion_mem_boundaries_iff.mpr hg) (𝒞.homInclusion_mem_cycles hf)
 
-/-- If `g` is closed and `f` is a boundary, then `g ∘ f` is a boundary. -/
+/-- If {lean}`g` is closed and {lean}`f` is a boundary, then $`g \circ f` is a boundary. -/
 theorem comp_mem_range_homDifferential_of_right {X Y Z : C} {g : homModule (R := R) Y Z}
     {f : homModule (R := R) X Y} (hg : 𝒞.homDifferential Y Z g = 0)
     (hf : f ∈ LinearMap.range (𝒞.homDifferential X Y)) :
@@ -290,7 +294,7 @@ theorem cohomologyMul_mem_homCohomologyZero {X Y Z : C}
   rw [𝒞.cohomologyMul_homClass]
   exact (𝒞.homClass _ _).property
 
-/-- Bilinear composition of Hom classes, in categorical order `f` followed by `g`. -/
+/-- Bilinear composition of Hom classes, in categorical order $`f` followed by $`g`. -/
 noncomputable def homCohomologyComp (X Y Z : C) :
     𝒞.homCohomologyZero X Y →ₗ[R] 𝒞.homCohomologyZero Y Z →ₗ[R]
       𝒞.homCohomologyZero X Z :=
@@ -310,7 +314,7 @@ theorem coe_homCohomologyComp {X Y Z : C}
       𝒞.toAInfinityAlgebra.cohomologyMul g f :=
   (rfl)
 
-/-- Composition is represented by `m₂(g,f)`. -/
+/-- Composition is represented by $`m_2(g,f)`. -/
 @[simp]
 theorem homCohomologyComp_homClass {X Y Z : C} (f : homModule (R := R) X Y)
     (g : homModule (R := R) Y Z) (hf : f ∈ 𝒞.homCyclesZero X Y)
@@ -320,7 +324,7 @@ theorem homCohomologyComp_homClass {X Y Z : C} (f : homModule (R := R) X Y)
   apply Subtype.ext
   exact 𝒞.cohomologyMul_homClass g f hg hf
 
-/-- Composition of classes is associative, even when `m₂` on chains is not. -/
+/-- Composition of classes is associative, even when $`m_2` on chains is not. -/
 theorem homCohomologyComp_assoc {W X Y Z : C} (f : 𝒞.homCohomologyZero W X)
     (g : 𝒞.homCohomologyZero X Y) (h : 𝒞.homCohomologyZero Y Z) :
     𝒞.homCohomologyComp W Y Z (𝒞.homCohomologyComp W X Y f g) h =
@@ -381,7 +385,8 @@ theorem homClass_eq (he : 𝒞.CohomologicalUnits e) (he' : 𝒞.CohomologicalUn
 
 end CohomologicalUnits
 
-/-- An `A∞` category is cohomologically unital if it has cohomological-unit representatives. -/
+/-- An $`A_\infty` category is cohomologically unital if it has cohomological-unit representatives.
+-/
 def CohomologicallyUnital : Prop :=
   ∃ e, 𝒞.CohomologicalUnits e
 
@@ -392,7 +397,7 @@ theorem cohomologicallyUnital_iff :
 
 end AInfinityCategory
 
-/-- The objects of the homotopy category of a cohomologically unital `A∞` category. -/
+/-- The objects of the homotopy category of a cohomologically unital $`A_\infty` category. -/
 structure AInfinityHomotopyCategory {R : Type w} [CommRing R] {C : Type u}
     [GradedLinearQuiver.{u, v, w} R C] (𝒞 : AInfinityCategory R C)
     (h𝒞 : 𝒞.CohomologicallyUnital) where
@@ -404,7 +409,7 @@ namespace AInfinityHomotopyCategory
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   {𝒞 : AInfinityCategory R C} {h𝒞 : 𝒞.CohomologicallyUnital}
 
-/-- Regard an object as an object of its `A∞` homotopy category. -/
+/-- Regard an object as an object of its $`A_\infty` homotopy category. -/
 abbrev of (X : C) : AInfinityHomotopyCategory 𝒞 h𝒞 := ⟨X⟩
 
 @[simp]
@@ -416,7 +421,7 @@ theorem of_obj (X : AInfinityHomotopyCategory 𝒞 h𝒞) : of X.obj = X := by
   cases X
   rfl
 
-/-- Objects of `H⁰(𝒞)` are determined by their underlying objects. -/
+/-- Objects of $`H^0(\mathcal{C})` are determined by their underlying objects. -/
 @[ext]
 theorem ext {X Y : AInfinityHomotopyCategory 𝒞 h𝒞} (h : X.obj = Y.obj) : X = Y := by
   rw [← of_obj X, ← of_obj Y, h]
@@ -440,7 +445,7 @@ noncomputable instance : Linear R (AInfinityHomotopyCategory 𝒞 h𝒞) where
   smul_comp X Y Z r f g := (𝒞.homCohomologyComp X.obj Y.obj Z.obj).map_smul₂ r f g
   comp_smul X Y Z f r g := (𝒞.homCohomologyComp X.obj Y.obj Z.obj f).map_smul r g
 
-/-- Composition in `H⁰(𝒞)` is the descended binary operation in categorical order. -/
+/-- Composition in $`H^0(\mathcal{C})` is the descended binary operation in categorical order. -/
 theorem comp_def {X Y Z : AInfinityHomotopyCategory 𝒞 h𝒞} (f : X ⟶ Y) (g : Y ⟶ Z) :
     f ≫ g = 𝒞.homCohomologyComp X.obj Y.obj Z.obj f g :=
   (rfl)
@@ -451,30 +456,30 @@ theorem id_eq_homClass {e : ∀ X : C, homModule (R := R) X X}
     𝟙 X = 𝒞.homClass (e X.obj) (he.cycle X.obj) :=
   (𝒞.cohomologicallyUnital_iff.mp h𝒞).choose_spec.homClass_eq he X.obj
 
-/-- A closed degree-zero morphism defines a morphism in `H⁰(𝒞)`. -/
+/-- A closed degree-zero morphism defines a morphism in $`H^0(\mathcal{C})`. -/
 noncomputable def homOf {X Y : C} (f : homModule (R := R) X Y)
     (hf : f ∈ 𝒞.homCyclesZero X Y) :
     of (𝒞 := 𝒞) (h𝒞 := h𝒞) X ⟶ of Y :=
   𝒞.homClass f hf
 
-/-- Taking a morphism to `H⁰(𝒞)` is taking its Hom class. -/
+/-- Taking a morphism to $`H^0(\mathcal{C})` is taking its Hom class. -/
 theorem homOf_def {X Y : C} (f : homModule (R := R) X Y)
     (hf : f ∈ 𝒞.homCyclesZero X Y) :
     homOf (h𝒞 := h𝒞) f hf = 𝒞.homClass f hf :=
   (rfl)
 
-/-- Every morphism in `H⁰(𝒞)` has a closed degree-zero representative. -/
+/-- Every morphism in $`H^0(\mathcal{C})` has a closed degree-zero representative. -/
 theorem exists_homOf_eq {X Y : C} (a : of (𝒞 := 𝒞) (h𝒞 := h𝒞) X ⟶ of Y) :
     ∃ (f : homModule (R := R) X Y) (hf : f ∈ 𝒞.homCyclesZero X Y), homOf f hf = a :=
   𝒞.exists_homClass_eq a
 
-/-- The zero morphism represents zero in `H⁰(𝒞)`. -/
+/-- The zero morphism represents zero in $`H^0(\mathcal{C})`. -/
 @[simp]
 theorem homOf_zero (X Y : C) :
     homOf (h𝒞 := h𝒞) (0 : homModule (R := R) X Y) (𝒞.homCyclesZero X Y).zero_mem = 0 :=
   𝒞.homClass_zero X Y
 
-/-- Taking a morphism to `H⁰(𝒞)` preserves addition. -/
+/-- Taking a morphism to $`H^0(\mathcal{C})` preserves addition. -/
 @[simp]
 theorem homOf_add {X Y : C} (f g : homModule (R := R) X Y)
     (hf : f ∈ 𝒞.homCyclesZero X Y) (hg : g ∈ 𝒞.homCyclesZero X Y) :
@@ -482,14 +487,14 @@ theorem homOf_add {X Y : C} (f g : homModule (R := R) X Y)
       homOf f hf + homOf g hg :=
   𝒞.homClass_add f g hf hg
 
-/-- Taking a morphism to `H⁰(𝒞)` preserves negation. -/
+/-- Taking a morphism to $`H^0(\mathcal{C})` preserves negation. -/
 @[simp]
 theorem homOf_neg {X Y : C} (f : homModule (R := R) X Y)
     (hf : f ∈ 𝒞.homCyclesZero X Y) :
     homOf (h𝒞 := h𝒞) (-f) ((𝒞.homCyclesZero X Y).neg_mem hf) = -homOf f hf :=
   𝒞.homClass_neg f hf
 
-/-- Taking a morphism to `H⁰(𝒞)` preserves subtraction. -/
+/-- Taking a morphism to $`H^0(\mathcal{C})` preserves subtraction. -/
 @[simp]
 theorem homOf_sub {X Y : C} (f g : homModule (R := R) X Y)
     (hf : f ∈ 𝒞.homCyclesZero X Y) (hg : g ∈ 𝒞.homCyclesZero X Y) :
@@ -497,7 +502,7 @@ theorem homOf_sub {X Y : C} (f g : homModule (R := R) X Y)
       homOf f hf - homOf g hg :=
   𝒞.homClass_sub f g hf hg
 
-/-- Taking a morphism to `H⁰(𝒞)` preserves scalar multiplication. -/
+/-- Taking a morphism to $`H^0(\mathcal{C})` preserves scalar multiplication. -/
 @[simp]
 theorem homOf_smul {X Y : C} (r : R) (f : homModule (R := R) X Y)
     (hf : f ∈ 𝒞.homCyclesZero X Y) :
@@ -505,7 +510,7 @@ theorem homOf_smul {X Y : C} (r : R) (f : homModule (R := R) X Y)
       r • homOf f hf :=
   𝒞.homClass_smul r f hf
 
-/-- A closed morphism represents zero in `H⁰(𝒞)` exactly when it is a boundary. -/
+/-- A closed morphism represents zero in $`H^0(\mathcal{C})` exactly when it is a boundary. -/
 @[simp]
 theorem homOf_eq_zero_iff {X Y : C} {f : homModule (R := R) X Y}
     (hf : f ∈ 𝒞.homCyclesZero X Y) :
@@ -513,7 +518,7 @@ theorem homOf_eq_zero_iff {X Y : C} {f : homModule (R := R) X Y}
       ∃ h : grHom R X Y (-1), 𝒞.homDifferential X Y h = f :=
   𝒞.homClass_eq_zero_iff hf
 
-/-- Composition in `H⁰(𝒞)` is represented by `m₂(g,f)`. -/
+/-- Composition in $`H^0(\mathcal{C})` is represented by $`m_2(g,f)`. -/
 @[simp]
 theorem homOf_comp {X Y Z : C} (f : homModule (R := R) X Y)
     (g : homModule (R := R) Y Z) (hf : f ∈ 𝒞.homCyclesZero X Y)
@@ -522,14 +527,14 @@ theorem homOf_comp {X Y Z : C} (f : homModule (R := R) X Y)
       homOf (𝒞.comp X Y Z g f) (𝒞.comp_mem_homCyclesZero hg hf) :=
   𝒞.homCohomologyComp_homClass f g hf hg
 
-/-- A cohomological-unit representative gives the identity of `H⁰(𝒞)`. -/
+/-- A cohomological-unit representative gives the identity of $`H^0(\mathcal{C})`. -/
 @[simp]
 theorem homOf_unit {e : ∀ X : C, homModule (R := R) X X}
     (he : 𝒞.CohomologicalUnits e) (X : C) :
     homOf (h𝒞 := h𝒞) (e X) (he.cycle X) = 𝟙 (of X) :=
   (id_eq_homClass he (of X)).symm
 
-/-- Equality in `H⁰(𝒞)` is homotopy by a degree-minus-one morphism. -/
+/-- Equality in $`H^0(\mathcal{C})` is homotopy by a degree-minus-one morphism. -/
 @[simp]
 theorem homOf_eq_iff {X Y : C} {f g : homModule (R := R) X Y}
     (hf : f ∈ 𝒞.homCyclesZero X Y) (hg : g ∈ 𝒞.homCyclesZero X Y) :

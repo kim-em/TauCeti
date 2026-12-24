@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Abelian.Images
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of projections onto abelian images and vanishing of abelian images
 
 The projection of a morphism onto its abelian image has the same kernel as the morphism.
 This identifies the first term of the kernel-image sequence without requiring the category
-to be abelian. The construction complements `CategoryTheory.Limits.kernelFactorThruImage`,
+to be abelian. The construction complements {name}`CategoryTheory.Limits.kernelFactorThruImage`,
 which uses the categorical image rather than the kernel of the cokernel.
 
 This file also records that the abelian image of a morphism vanishes whenever the morphism is zero
-(`TauCeti.Abelian.isZero_abelianImage_of_eq_zero`), its target is zero
-(`TauCeti.Abelian.isZero_abelianImage_of_isZero_tgt`), or its source is zero
-(`TauCeti.Abelian.isZero_abelianImage_of_isZero_src`).
+({forward}`TauCeti.Abelian.isZero_abelianImage_of_eq_zero`), its target is zero
+({forward}`TauCeti.Abelian.isZero_abelianImage_of_isZero_tgt`), or its source is zero
+({forward}`TauCeti.Abelian.isZero_abelianImage_of_isZero_src`).
 -/
 
 public section
@@ -53,7 +56,7 @@ variable [HasKernel f] [HasKernel (CategoryTheory.Abelian.factorThruImage f)]
 
 /-- The kernel of the projection of a morphism onto its abelian image is isomorphic to the kernel
 of the morphism, whenever the required kernels and cokernel exist. This is the abelian-image
-analogue of `CategoryTheory.Limits.kernelFactorThruImage`. -/
+analogue of {name}`CategoryTheory.Limits.kernelFactorThruImage`. -/
 noncomputable def kernelFactorThruImage :
     kernel (CategoryTheory.Abelian.factorThruImage f) ≅ kernel f :=
   (kernelCompMono _ (CategoryTheory.Abelian.image.ι f)).symm ≪≫

@@ -9,55 +9,69 @@ public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Basic.ENNReal.Inv
 import Mathlib.Basic.Real.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ENNReal.ofReal` of positive parts, differences, and suprema of maxima
+# {name}`ENNReal.ofReal` of positive parts, differences, and suprema of maxima
 
-Because `ENNReal.ofReal` vanishes on `(-∞, 0]`, it absorbs the positive part
-(`ENNReal.ofReal_posPart`), and for `p > 1` it preserves the Hölder conjugate ratio `p / (p - 1)`
-(`ENNReal.ofReal_div_sub_one`). For `0 ≤ q ≤ p`, `ENNReal.ofReal` splits `p` into `p - q` and `q`.
-With `p = 1` and `q = θ`, this says that the interpolation weights `1 - θ` and `θ` sum to one in
-`ℝ≥0∞`. In the other direction, `ENNReal.toReal` vanishes at `∞`, so an exponent `q` with
-`0 < a * q.toReal` is finite, and `ENNReal.toReal` of `min 1 p` is positive for `p ≠ 0`; its
-inverse minus one is the exponent `(1 / p - 1)₊`, written `(p⁻¹ - 1).toReal`. For finite `x` and
-`y`, the sum `x - y + (y - x)` of the two truncated differences, one of which vanishes, is read in
-`ℝ` as `|x.toReal - y.toReal|`. Apart from `∞` and `0`, every `y : ℝ≥0∞` is `ENNReal.ofReal b` for
-some `b > 0`, which gives a case split for statements about `y` (`ENNReal.cases_top_zero_ofReal`).
+Because {name}`ENNReal.ofReal` vanishes on $`(-\infty, 0]`, it absorbs the positive part
+({forward}`ENNReal.ofReal_posPart`), and for $`p > 1` it preserves the Hölder conjugate ratio
+$`p / (p - 1)` ({forward}`ENNReal.ofReal_div_sub_one`). For $`0 \le q \le p`, {name}`ENNReal.ofReal`
+splits $`p` into $`p - q` and $`q`. With $`p = 1` and $`q = \theta`, this says that the
+interpolation weights $`1 - \theta` and $`\theta` sum to one in $`\mathbb{R}\ge0\infty`. In the
+other direction, {name}`ENNReal.toReal` vanishes at $`\infty`, so an exponent $`q` with
+{forward_lean}`0 < (a : ℝ) * (q : ENNReal).toReal` is finite, and {name}`ENNReal.toReal` of
+{forward_lean}`min 1 p` is positive for $`p \ne 0`; its inverse minus one is the exponent
+$`(1 / p - 1)_+`, written {forward_lean}`((p : ENNReal)⁻¹ - 1).toReal`. For finite $`x` and $`y`,
+the sum $`x - y + (y - x)` of the two truncated differences, one of which vanishes, is read in
+$`\mathbb{R}` as {forward_lean}`|(x : ENNReal).toReal - (y : ENNReal).toReal|`. Apart from $`\infty`
+and $`0`, every $`y : \mathbb{R}\ge0\infty` is {forward_lean}`ENNReal.ofReal b` for some $`b > 0`,
+which gives a case split for statements about $`y` ({forward}`ENNReal.cases_top_zero_ofReal`).
 
-For a class `P` of functions `α → ℝ`, the quantity
-`⨆ (F : α → ℝ) (_ : P F), ENNReal.ofReal (⨆ x, F x)` in `ℝ≥0∞` is the supremum of the maxima of
-the functions in the class. Capacities in symplectic geometry, such as the Hofer–Zehnder capacity
-and its variants, are defined this way, and their conformality and symplectic invariance reduce to
-the two facts here: the supremum scales with a rescaling of the class, and it is unchanged by a
-reparametrization of the class along surjections.
+For a class $`P` of functions $`\alpha \to \mathbb{R}`, the quantity
+$`\sup_{F : \alpha \to \mathbb{R},\ P(F)} \operatorname{ofReal}\left(\sup_x F(x)\right)` in
+$`\mathbb{R}\ge0\infty` is the supremum of the maxima of the functions in the class. Capacities in
+symplectic geometry, such as the Hofer–Zehnder capacity and its variants, are defined this way, and
+their conformality and symplectic invariance reduce to the two facts here: the supremum scales with
+a rescaling of the class, and it is unchanged by a reparametrization of the class along surjections.
 
 ## Main results
 
-* `ENNReal.ofReal_add_sub_add_ofReal_sub` relates the two positive parts of a shifted difference.
-* `ENNReal.ofReal_posPart`: `ENNReal.ofReal (x⁺) = ENNReal.ofReal x`.
-* `ENNReal.toNNReal_ofReal`: `(ENNReal.ofReal r).toNNReal = r.toNNReal`.
-* `ENNReal.ofReal_div_sub_one`:
-  `ENNReal.ofReal (p / (p - 1)) = ENNReal.ofReal p / (ENNReal.ofReal p - 1)` for `1 < p`.
-* `ENNReal.ne_top_of_pos_mul_toReal`: `q ≠ ∞` whenever `0 < a * q.toReal`.
-* `ENNReal.toReal_min_one_pos`: `0 < (min 1 p).toReal` for `p ≠ 0`.
-* `ENNReal.toReal_min_one_inv_sub_one`: `(min 1 p).toReal⁻¹ - 1 = (p⁻¹ - 1).toReal` for `p ≠ 0`.
-* `ENNReal.toReal_sub_add_sub_eq_abs`: `(x - y + (y - x)).toReal = |x.toReal - y.toReal|` for
-  finite `x` and `y`.
-* `ENNReal.iSup_ofReal_min_natCast`:
-  `⨆ n : ℕ, ENNReal.ofReal (min x n) = ENNReal.ofReal x`.
-* `ENNReal.cases_top_zero_ofReal`: a statement about every `y : ℝ≥0∞` follows from the cases
-  `y = ∞`, `y = 0` and `y = ENNReal.ofReal b` with `b > 0`.
-* `TauCeti.ofReal_sub_add_ofReal`: `ENNReal.ofReal (p - q) + ENNReal.ofReal q = ENNReal.ofReal p`
-  for `0 ≤ q ≤ p`.
-* `TauCeti.le_ofReal_inv_add_mul_of_add_le`: if `a + b ≤ V` and `b ≥ ω V`, then
-  `a ≤ (1 + ω)⁻¹ V`.
-* `TauCeti.ofReal_mul_ofReal_add_ofReal_mul_ofReal`: `ENNReal.ofReal` folds
-  `D * (s + r * F)` for `0 ≤ s, r, F`.
-* `TauCeti.le_ofReal_mul_add_ofReal_mul_top`: `D * (s + r * ∞)` is `∞` for `D, r > 0`.
-* `TauCeti.iSup₂_ofReal_iSup_eq_ofReal_mul`: if the class `Q` consists of the `c • F` with `F`
-  in `P`, for `c > 0`, then the supremum for `Q` is `c` times that for `P`.
-* `TauCeti.iSup₂_ofReal_iSup_eq_of_comp`: classes related by composition with surjections have
-  the same supremum of maxima.
+* {forward}`ENNReal.ofReal_add_sub_add_ofReal_sub` relates the two positive parts of a shifted
+  difference.
+* {forward}`ENNReal.ofReal_posPart`: {forward_lean}`ENNReal.ofReal (x⁺) = ENNReal.ofReal x`.
+* {forward}`ENNReal.toNNReal_ofReal`: {forward_lean}`(ENNReal.ofReal r).toNNReal = r.toNNReal`.
+* {forward}`ENNReal.ofReal_div_sub_one`:
+  {forward_lean}`ENNReal.ofReal (p / (p - 1)) = ENNReal.ofReal p / (ENNReal.ofReal p - 1)` for
+  $`1 < p`.
+* {forward}`ENNReal.ne_top_of_pos_mul_toReal`: $`q \ne \infty` whenever
+  {forward_lean}`0 < (a : ℝ) * (q : ENNReal).toReal`.
+* {forward}`ENNReal.toReal_min_one_pos`: {forward_lean}`0 < (min 1 (p : ENNReal)).toReal` for
+  $`p \ne 0`.
+* {forward}`ENNReal.toReal_min_one_inv_sub_one`:
+  {forward_lean}`(min 1 (p : ENNReal)).toReal⁻¹ - 1 = (p⁻¹ - 1).toReal` for $`p \ne 0`.
+* {forward}`ENNReal.toReal_sub_add_sub_eq_abs`:
+  {forward_lean}`((x : ENNReal) - y + (y - x)).toReal = |x.toReal - y.toReal|` for finite $`x` and
+  $`y`.
+* {forward}`ENNReal.iSup_ofReal_min_natCast`:
+  {forward_lean}`⨆ n : ℕ, ENNReal.ofReal (min x n) = ENNReal.ofReal x`.
+* {forward}`ENNReal.cases_top_zero_ofReal`: a statement about every $`y : \mathbb{R}\ge0\infty`
+  follows from the cases $`y = \infty`, $`y = 0` and {forward_lean}`y = ENNReal.ofReal b` with
+  $`b > 0`.
+* {forward}`TauCeti.ofReal_sub_add_ofReal`:
+  {forward_lean}`ENNReal.ofReal (p - q) + ENNReal.ofReal q = ENNReal.ofReal p` for $`0 \le q \le p`.
+* {forward}`TauCeti.le_ofReal_inv_add_mul_of_add_le`: if $`a + b \le V` and $`b \ge \omega V`, then
+  $`a \le (1 + \omega)^{-1} V`.
+* {forward}`TauCeti.ofReal_mul_ofReal_add_ofReal_mul_ofReal`: {name}`ENNReal.ofReal` folds
+  $`D \cdot (s + r \cdot F)` for $`0 \le s, r, F`.
+* {forward}`TauCeti.le_ofReal_mul_add_ofReal_mul_top`: $`D \cdot (s + r \cdot \infty)` is $`\infty`
+  for $`D, r > 0`.
+* {forward}`TauCeti.iSup₂_ofReal_iSup_eq_ofReal_mul`: if the class $`Q` consists of the $`c \cdot F`
+  with $`F` in $`P`, for $`c > 0`, then the supremum for $`Q` is $`c` times that for $`P`.
+* {forward}`TauCeti.iSup₂_ofReal_iSup_eq_of_comp`: classes related by composition with surjections
+  have the same supremum of maxima.
 -/
 
 public section
@@ -66,8 +80,8 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- If both `c` and `c + a - b` are nonnegative, the latter plus the positive part of `b - a`
-equals `c` plus the positive part of `a - b`. -/
+/-- If both {lean}`c` and $`c + a - b` are nonnegative, the latter plus the positive part of
+$`b - a` equals {lean}`c` plus the positive part of $`a - b`. -/
 theorem ofReal_add_sub_add_ofReal_sub {a b c : ℝ}
     (hc : 0 ≤ c) (hp : 0 ≤ c + a - b) :
     ENNReal.ofReal (c + a - b) + ENNReal.ofReal (b - a) =
@@ -79,37 +93,40 @@ theorem ofReal_add_sub_add_ofReal_sub {a b c : ℝ}
   · rw [← ENNReal.ofReal_add hc (sub_nonneg.mpr h),
       ENNReal.ofReal_of_nonpos (sub_nonpos.mpr h), add_zero, add_sub_assoc]
 
-/-- The positive part of a real number, through `ℝ≥0∞`, is `Real.toNNReal`. -/
+/-- The positive part of a real number, through $`\mathbb{R}\ge0\infty`, is {name}`Real.toNNReal`.
+-/
 @[simp]
 theorem toNNReal_ofReal (r : ℝ) : (ENNReal.ofReal r).toNNReal = r.toNNReal :=
   toNNReal_coe r.toNNReal
 
-/-- `ENNReal.ofReal` absorbs the positive part since it already vanishes on `(-∞, 0]`. -/
+/-- {name}`ENNReal.ofReal` absorbs the positive part since it already vanishes on $`(-\infty, 0]`.
+-/
 @[simp]
 theorem ofReal_posPart (x : ℝ) : ENNReal.ofReal (x⁺) = ENNReal.ofReal x := by
   rcases le_total 0 x with hx | hx
   · rw [posPart_eq_self.2 hx]
   · rw [posPart_eq_zero.2 hx, ofReal_zero, ofReal_eq_zero.2 hx]
 
-/-- For `1 < p`, `ENNReal.ofReal` commutes with the Hölder conjugate ratio `p / (p - 1)`. -/
+/-- For $`1 < p`, {name}`ENNReal.ofReal` commutes with the Hölder conjugate ratio $`p / (p - 1)`. -/
 theorem ofReal_div_sub_one {p : ℝ} (hp : 1 < p) :
     ENNReal.ofReal (p / (p - 1)) = ENNReal.ofReal p / (ENNReal.ofReal p - 1) := by
   rw [ofReal_div_of_pos (sub_pos.2 hp), ofReal_sub _ zero_le_one, ofReal_one]
 
-/-- An extended nonnegative real `q` with `0 < a * q.toReal` is finite, since `∞.toReal = 0`. -/
+/-- An extended nonnegative real {lean}`q` with {lean}`0 < a * q.toReal` is finite, since
+{lean}`∞.toReal = 0`. -/
 theorem ne_top_of_pos_mul_toReal {a : ℝ} {q : ℝ≥0∞} (h : 0 < a * q.toReal) : q ≠ ∞ := by
   rintro rfl
   rw [toReal_top, mul_zero] at h
   exact h.false
 
-/-- The exponent `min 1 p` of the `ρ`-triangle inequality for the `Lᵖ` seminorm is positive in `ℝ`
-when `p ≠ 0`. -/
+/-- The exponent {lean}`min 1 p` of the $`\rho`-triangle inequality for the $`L^p` seminorm is
+positive in $`\mathbb{R}` when $`p \ne 0`. -/
 theorem toReal_min_one_pos {p : ℝ≥0∞} (hp : p ≠ 0) : 0 < (min 1 p).toReal :=
   toReal_pos (lt_min one_pos (pos_iff_ne_zero.2 hp)).ne'
     ((min_le_left 1 p).trans_lt one_lt_top).ne
 
-/-- For `p ≠ 0` and `ρ = min 1 p`, the exponent `1 / ρ - 1` is `(1 / p - 1)₊`, written with the
-truncated subtraction of `ℝ≥0∞`. It is `0` for `1 ≤ p`. -/
+/-- For $`p \ne 0` and $`\rho = \min 1 p`, the exponent $`1 / \rho - 1` is $`(1 / p - 1)_+`, written
+with the truncated subtraction of $`\mathbb{R}\ge0\infty`. It is $`0` for $`1 \le p`. -/
 theorem toReal_min_one_inv_sub_one {p : ℝ≥0∞} (hp : p ≠ 0) :
     (min 1 p).toReal⁻¹ - 1 = (p⁻¹ - 1).toReal := by
   rcases le_or_gt 1 p with h1 | h1
@@ -118,8 +135,8 @@ theorem toReal_min_one_inv_sub_one {p : ℝ≥0∞} (hp : p ≠ 0) :
   · rw [min_eq_right h1.le, toReal_sub_of_le (ENNReal.one_le_inv.2 h1.le) (inv_ne_top.2 hp),
       toReal_inv, toReal_one]
 
-/-- For finite `x` and `y`, the sum of the two truncated differences `x - y` and `y - x` is
-`|x.toReal - y.toReal|` in `ℝ`. -/
+/-- For finite {lean}`x` and {lean}`y`, the sum of the two truncated differences $`x - y` and
+$`y - x` is {lean}`|x.toReal - y.toReal|` in $`\mathbb{R}`. -/
 theorem toReal_sub_add_sub_eq_abs {x y : ℝ≥0∞} (hx : x ≠ ∞) (hy : y ≠ ∞) :
     (x - y + (y - x)).toReal = |x.toReal - y.toReal| := by
   rcases le_total x y with h | h
@@ -128,17 +145,17 @@ theorem toReal_sub_add_sub_eq_abs {x y : ℝ≥0∞} (hx : x ≠ ∞) (hy : y �
   · rw [tsub_eq_zero_of_le h, add_zero, toReal_sub_of_le h hx,
       abs_of_nonneg (sub_nonneg.2 (toReal_mono hx h))]
 
-/-- Truncating a real number `x` at `n : ℕ` and taking the supremum in `ℝ≥0∞` recovers
-`ENNReal.ofReal x`. -/
+/-- Truncating a real number {lean}`x` at $`n : \mathbb{N}` and taking the supremum in
+$`\mathbb{R}\ge0\infty` recovers {lean}`ENNReal.ofReal x`. -/
 theorem iSup_ofReal_min_natCast (x : ℝ) :
     (⨆ n : ℕ, ENNReal.ofReal (min x n)) = ENNReal.ofReal x := by
   refine le_antisymm (iSup_le fun _ ↦ ENNReal.ofReal_le_ofReal (min_le_left _ _)) ?_
   obtain ⟨n, hn⟩ := exists_nat_ge x
   exact le_iSup_of_le n (by rw [min_eq_left hn])
 
-/-- A statement about every `y ∈ [0, ∞]` follows from the cases `y = ∞`, `y = 0` and
-`y = ENNReal.ofReal b` with `b > 0`. This is the case split of integrals in a real height
-variable whose integrand changes form at `y`. -/
+/-- A statement about every $`y \in [0, \infty]` follows from the cases $`y = \infty`, $`y = 0` and
+{forward_lean}`y = ENNReal.ofReal b` with $`b > 0`. This is the case split of integrals in a real
+height variable whose integrand changes form at {lean}`y`. -/
 @[elab_as_elim]
 theorem cases_top_zero_ofReal {P : ℝ≥0∞ → Prop} (top : P ∞) (zero : P 0)
     (ofReal : ∀ b : ℝ, 0 < b → P (ENNReal.ofReal b)) (y : ℝ≥0∞) : P y := by
@@ -161,14 +178,16 @@ namespace TauCeti
 
 variable {α β : Type*}
 
-/-- For `0 ≤ q ≤ p`, `ENNReal.ofReal` adds `p - q` and `q` back up to `p`. -/
+/-- For $`0 \le q \le p`, {name}`ENNReal.ofReal` adds $`p - q` and {lean}`q` back up to {lean}`p`.
+-/
 @[simp]
 theorem ofReal_sub_add_ofReal {p q : ℝ} (hq : 0 ≤ q) (hqp : q ≤ p) :
     ENNReal.ofReal (p - q) + ENNReal.ofReal q = ENNReal.ofReal p := by
   rw [← ENNReal.ofReal_add (sub_nonneg.2 hqp) hq, sub_add_cancel]
 
-/-- If `a + b ≤ V` and `b ≥ ω V`, then `a ≤ (1 + ω)⁻¹ V`: the complement of a set filling an
-`ω` fraction of a set of measure `V` fills at most a `(1 + ω)⁻¹` fraction of it. -/
+/-- If $`a + b \le V` and $`b \ge \omega V`, then $`a \le (1 + \omega)^{-1} V`: the complement of a
+set filling an {lean}`ω` fraction of a set of measure {lean}`V` fills at most a $`(1 + \omega)^{-1}`
+fraction of it. -/
 theorem le_ofReal_inv_add_mul_of_add_le {a b : ℝ≥0∞} {V ω : ℝ} (hV : 0 ≤ V) (hω : 0 ≤ ω)
     (hb : ENNReal.ofReal (ω * V) ≤ b) (hab : a + b ≤ ENNReal.ofReal V) :
     a ≤ ENNReal.ofReal (1 + ω)⁻¹ * ENNReal.ofReal V := by
@@ -185,8 +204,8 @@ theorem le_ofReal_inv_add_mul_of_add_le {a b : ℝ≥0∞} {V ω : ℝ} (hV : 0 
     _ ≤ ENNReal.ofReal ((1 + ω)⁻¹ * V) := ENNReal.ofReal_le_ofReal hδV
     _ = ENNReal.ofReal (1 + ω)⁻¹ * ENNReal.ofReal V := ENNReal.ofReal_mul (by positivity)
 
-/-- `ENNReal.ofReal` folds `D * (s + r * F)` for `0 ≤ s, r, F`; the outer factor `D` may have
-either sign, since `ENNReal.ofReal` sends negative reals to `0`. -/
+/-- {name}`ENNReal.ofReal` folds $`D \cdot (s + r \cdot F)` for $`0 \le s, r, F`; the outer factor
+{lean}`D` may have either sign, since {name}`ENNReal.ofReal` sends negative reals to $`0`. -/
 theorem ofReal_mul_ofReal_add_ofReal_mul_ofReal (D : ℝ) {s r F : ℝ} (hs : 0 ≤ s)
     (hr : 0 ≤ r) (hF : 0 ≤ F) :
     ENNReal.ofReal D * (ENNReal.ofReal s + ENNReal.ofReal r * ENNReal.ofReal F) =
@@ -194,16 +213,17 @@ theorem ofReal_mul_ofReal_add_ofReal_mul_ofReal (D : ℝ) {s r F : ℝ} (hs : 0 
   rw [← ENNReal.ofReal_mul hr, ← ENNReal.ofReal_add hs (mul_nonneg hr hF),
     ← ENNReal.ofReal_mul' (add_nonneg hs (mul_nonneg hr hF))]
 
-/-- If `D, r > 0`, then `ENNReal.ofReal D * (ENNReal.ofReal s + ENNReal.ofReal r * ∞)` is `∞`,
-so it bounds everything. -/
+/-- If $`D, r > 0`, then {lean}`ENNReal.ofReal D * (ENNReal.ofReal s + ENNReal.ofReal r * ∞)` is
+$`\infty`, so it bounds everything. -/
 theorem le_ofReal_mul_add_ofReal_mul_top {X : ℝ≥0∞} {D r : ℝ} (hD : 0 < D) (hr : 0 < r)
     (s : ℝ) : X ≤ ENNReal.ofReal D * (ENNReal.ofReal s + ENNReal.ofReal r * ∞) := by
   rw [ENNReal.mul_top (ENNReal.ofReal_pos.2 hr).ne', add_top,
     ENNReal.mul_top (ENNReal.ofReal_pos.2 hD).ne']
   exact le_top
 
-/-- **Rescaling a class of functions.** If, for `c > 0`, the functions satisfying `Q` are exactly
-the `c • F` with `F` satisfying `P`, then the supremum of their maxima is `c` times that for `P`. -/
+/-- *Rescaling a class of functions.* If, for $`c > 0`, the functions satisfying {lean}`Q` are
+exactly the $`c \cdot F` with $`F` satisfying {lean}`P`, then the supremum of their maxima is
+{lean}`c` times that for {lean}`P`. -/
 theorem iSup₂_ofReal_iSup_eq_ofReal_mul {P Q : (α → ℝ) → Prop} {c : ℝ} (hc : 0 < c)
     (h : ∀ F, Q (c • F) ↔ P F) :
     ⨆ (F : α → ℝ) (_ : Q F), ENNReal.ofReal (⨆ x, F x) =
@@ -224,9 +244,10 @@ theorem iSup₂_ofReal_iSup_eq_ofReal_mul {P Q : (α → ℝ) → Prop} {c : ℝ
     rw [← hmax]
     exact le_iSup₂ (f := fun F (_ : Q F) ↦ ENNReal.ofReal (⨆ x, F x)) _ ((h F).2 hF)
 
-/-- **Reparametrizing a class of functions.** If surjections `f : α → β` and `g : β → α` carry
-the functions satisfying `P` to functions satisfying `Q` by `F ↦ F ∘ g`, and back by
-`G ↦ G ∘ f`, then the suprema of the maxima of the two classes agree. -/
+/-- *Reparametrizing a class of functions.* If surjections $`f : \alpha \to \beta` and
+$`g : \beta \to \alpha` carry the functions satisfying {lean}`P` to functions satisfying {lean}`Q`
+by $`F \mapsto F \circ g`, and back by $`G \mapsto G \circ f`, then the suprema of the maxima of the
+two classes agree. -/
 theorem iSup₂_ofReal_iSup_eq_of_comp {P : (α → ℝ) → Prop} {Q : (β → ℝ) → Prop} {f : α → β}
     {g : β → α} (hf : f.Surjective) (hg : g.Surjective) (hPQ : ∀ F, P F → Q (F ∘ g))
     (hQP : ∀ G, Q G → P (G ∘ f)) :

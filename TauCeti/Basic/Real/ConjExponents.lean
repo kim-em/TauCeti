@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Basic.Real.ConjExponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates and identities for Hölder conjugate exponents
 
-Every pair `(p, q)` of Hölder conjugate exponents has `2 ≤ max p q`, since `p, q < 2` would give
-`1 = p⁻¹ + q⁻¹ > 2⁻¹ + 2⁻¹ = 1` (`Real.HolderConjugate.two_le_max`,
-`NNReal.HolderConjugate.two_le_max`). Equivalently, `2 ≤ max p (p / (p - 1))` for `1 < p < ∞`
-(`Real.two_le_max_div_sub_one`, `ENNReal.two_le_max_toReal_div_toReal_sub_one`).
+Every pair $`(p, q)` of Hölder conjugate exponents has $`2 \le \max p q`, since $`p, q < 2` would
+give $`1 = p^{-1} + q^{-1} > 2^{-1} + 2^{-1} = 1` ({forward}`Real.HolderConjugate.two_le_max`,
+{forward}`NNReal.HolderConjugate.two_le_max`). Equivalently, $`2 \le \max p (p / (p - 1))` for
+$`1 < p < \infty` ({forward}`Real.two_le_max_div_sub_one`,
+{forward}`ENNReal.two_le_max_toReal_div_toReal_sub_one`).
 
-The maximum of `p` and its conjugate exponent is the conjugate exponent for `1 < p ≤ 2`
-and is `p` for `2 ≤ p` (`Real.max_conjExponent_of_le_two`,
-`Real.max_conjExponent_of_two_le`). The conjugate exponent is strictly below `2` if `p > 2`
-(`Real.conjExponent_lt_two`). Subtracting one from the conjugate gives `(p - 1)⁻¹`
-(`Real.conjExponent_sub_one`).
+The maximum of $`p` and its conjugate exponent is the conjugate exponent for $`1 < p \le 2` and is
+$`p` for $`2 \le p` ({forward}`Real.max_conjExponent_of_le_two`,
+{forward}`Real.max_conjExponent_of_two_le`). The conjugate exponent is strictly below $`2` if
+$`p > 2` ({forward}`Real.conjExponent_lt_two`). Subtracting one from the conjugate gives
+$`(p - 1)^{-1}` ({forward}`Real.conjExponent_sub_one`).
 
-In addition, a natural number `n` that has a Hölder conjugate exponent satisfies `2 ≤ n`, since
-Hölder conjugate exponents are greater than one (`Real.HolderConjugate.two_le_of_natCast`,
-`NNReal.HolderConjugate.two_le_of_natCast`). This is how the dimension bound `2 ≤ n` is read off
-the Sobolev exponent `n / (n - 1)` of the Gagliardo–Nirenberg–Sobolev inequality.
+In addition, a natural number $`n` that has a Hölder conjugate exponent satisfies $`2 \le n`, since
+Hölder conjugate exponents are greater than one ({forward}`Real.HolderConjugate.two_le_of_natCast`,
+{forward}`NNReal.HolderConjugate.two_le_of_natCast`). This is how the dimension bound $`2 \le n` is
+read off the Sobolev exponent $`n / (n - 1)` of the Gagliardo–Nirenberg–Sobolev inequality.
 
-Finally, an exponent `p` in `ℝ≥0∞` with `1 / 2 < 1 / p < 1` has `1 < p` and Hölder conjugate
-exponent `2 < q` (`ENNReal.one_lt_toNNReal_and_two_lt_conjExponent`), and the conjugate exponent
-`1 + (p - 1)⁻¹` of every `p` in `ℝ≥0∞` is at least one (`ENNReal.one_le_conjExponent`),
-registered as the instance `ENNReal.fact_one_le_conjExponent`.
+Finally, an exponent $`p` in $`\mathbb{R}\ge0\infty` with $`1 / 2 < 1 / p < 1` has $`1 < p` and
+Hölder conjugate exponent $`2 < q` ({forward}`ENNReal.one_lt_toNNReal_and_two_lt_conjExponent`), and
+the conjugate exponent $`1 + (p - 1)^{-1}` of every $`p` in $`\mathbb{R}\ge0\infty` is at least one
+({forward}`ENNReal.one_le_conjExponent`), registered as the instance
+{forward}`ENNReal.fact_one_le_conjExponent`.
 -/
 
 public section
 
 open scoped ENNReal NNReal
 
-/-- At least one of two real Hölder conjugate exponents is at least `2`. -/
+/-- At least one of two real Hölder conjugate exponents is at least $`2`. -/
 theorem Real.HolderConjugate.two_le_max {p q : ℝ} (h : p.HolderConjugate q) : 2 ≤ max p q := by
   by_contra! hpq
   rw [max_lt_iff] at hpq
@@ -45,11 +50,12 @@ theorem Real.HolderConjugate.two_le_max {p q : ℝ} (h : p.HolderConjugate q) : 
   rw [← one_div, add_halves, h.inv_add_inv_eq_one] at hlt
   exact lt_irrefl 1 hlt
 
-/-- At least one of two nonnegative real Hölder conjugate exponents is at least `2`. -/
+/-- At least one of two nonnegative real Hölder conjugate exponents is at least $`2`. -/
 theorem NNReal.HolderConjugate.two_le_max {p q : ℝ≥0} (h : p.HolderConjugate q) : 2 ≤ max p q := by
   exact_mod_cast h.coe.two_le_max
 
-/-- For `1 < p`, at least one of `p` and its conjugate exponent `p / (p - 1)` is at least `2`. -/
+/-- For $`1 < p`, at least one of {lean}`p` and its conjugate exponent $`p / (p - 1)` is at least
+$`2`. -/
 theorem Real.two_le_max_div_sub_one {p : ℝ} (hp : 1 < p) : 2 ≤ max p (p / (p - 1)) :=
   (Real.HolderConjugate.conjExponent hp).two_le_max
 
@@ -80,8 +86,8 @@ theorem Real.conjExponent_sub_one {p : ℝ} (hp : 1 < p) :
   apply (eq_div_iff (by linarith : p - 1 ≠ 0)).2
   nlinarith
 
-/-- For `1 < p < ∞` in `ℝ≥0∞`, at least one of `p.toReal` and `p.toReal / (p.toReal - 1)` is at
-least `2`. -/
+/-- For $`1 < p < \infty` in $`\mathbb{R}\ge0\infty`, at least one of {lean}`p.toReal` and
+{lean}`p.toReal / (p.toReal - 1)` is at least $`2`. -/
 theorem ENNReal.two_le_max_toReal_div_toReal_sub_one {p : ℝ≥0∞} (hp1 : 1 < p) (hp : p ≠ ∞) :
     2 ≤ max p.toReal (p.toReal / (p.toReal - 1)) :=
   Real.two_le_max_div_sub_one (by simpa using ENNReal.toReal_strict_mono hp hp1)
@@ -96,8 +102,8 @@ theorem NNReal.HolderConjugate.two_le_of_natCast {n : ℕ} {q : ℝ≥0}
     (h : (n : ℝ≥0).HolderConjugate q) : 2 ≤ n := by
   exact_mod_cast h.lt
 
-/-- An exponent `p` in `ℝ≥0∞` with `1 / 2 < 1 / p < 1` has `1 < p` and Hölder conjugate exponent
-`2 < q`. -/
+/-- An exponent {lean}`p` in $`\mathbb{R}\ge0\infty` with $`1 / 2 < 1 / p < 1` has $`1 < p` and
+Hölder conjugate exponent $`2 < q`. -/
 theorem ENNReal.one_lt_toNNReal_and_two_lt_conjExponent {p : ℝ≥0∞} (hp₁ : 2⁻¹ < p.toReal⁻¹)
     (hp₂ : p.toReal⁻¹ < 1) : 1 < p.toNNReal ∧ 2 < p.toNNReal.conjExponent := by
   have hp₀ : 1 < p.toNNReal := by
@@ -113,12 +119,14 @@ theorem ENNReal.one_lt_toNNReal_and_two_lt_conjExponent {p : ℝ≥0∞} (hp₁ 
   have : ((p.toNNReal.conjExponent : ℝ≥0) : ℝ)⁻¹ < 2⁻¹ := by rw [hq_inv]; linarith
   exact ⟨hp₀, by exact_mod_cast (inv_lt_inv₀ hq_pos (by norm_num)).mp this⟩
 
-/-- The conjugate exponent `1 + (p - 1)⁻¹` of every `p` in `ℝ≥0∞` is at least one. -/
+/-- The conjugate exponent $`1 + (p - 1)^{-1}` of every {lean}`p` in $`\mathbb{R}\ge0\infty` is at
+least one. -/
 theorem ENNReal.one_le_conjExponent (p : ℝ≥0∞) : 1 ≤ p.conjExponent := by
   rw [ENNReal.conjExponent]
   exact le_self_add
 
-/-- The conjugate exponent of every `p` in `ℝ≥0∞` is at least one, as a `Fact` instance, so that
-`PiLp p.conjExponent` and `lp _ p.conjExponent` are normed spaces. -/
+/-- The conjugate exponent of every {lean}`p` in $`\mathbb{R}\ge0\infty` is at least one, as a
+{name}`Fact` instance, so that the finite $`L^q` product spaces and the $`\ell^q`
+sequence spaces for the exponent $`q = ` {lean}`p.conjExponent` are normed spaces. -/
 instance ENNReal.fact_one_le_conjExponent (p : ℝ≥0∞) : Fact (1 ≤ p.conjExponent) :=
   ⟨ENNReal.one_le_conjExponent p⟩

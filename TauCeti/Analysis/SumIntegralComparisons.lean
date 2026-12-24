@@ -39,12 +39,12 @@ them gives an increasing sequence
 ({forward}`AntitoneOn.monotoneOn_sum_Ioc_sub_integral_sub_integral`). They converge to a constant
 $`C`, the constant of the Maclaurin–Cauchy integral test
 ({forward}`AntitoneOn.exists_tendsto_sum_Ioc_sub_integral`); for every real $`x \ge a`,
-$`\sum_{a < n \le x} f n - \int_a^x f` lies within `f x` of $`C`
+$`\sum_{a < n \le x} f n - \int_a^x f` lies within $`f(x)` of $`C`
 ({forward}`AntitoneOn.abs_sum_Ioc_natFloor_sub_integral_sub_le`). Decreasing functions on
 $`[c, \infty)` are interval integrable between any two points of $`[c, \infty)`
 ({forward}`AntitoneOn.intervalIntegrable_of_le`). Euler's constant $`\gamma` and the first Stieltjes
-constant arise in this way from `f x = 1 / x` and `f x = log x / x`, once the terms with $`n \le a`
-and the integral over $`[1, a]` are added back.
+constant arise in this way from $`f(x) = 1 / x` and $`f(x) = \log x / x`, once the terms with
+$`n \le a` and the integral over $`[1, a]` are added back.
 
 For $`s > 1/2`, the integer samples of $`((t + a)^2 + b^2)^{-s}` are summable
 ({forward}`TauCeti.summable_int_add_sq_add_sq_rpow_neg`), and for $`b > 0` their sum differs from
@@ -54,11 +54,14 @@ The proofs use Mathlib's integral test ({name}`AntitoneOn.summable_of_integrable
 {name}`AntitoneOn.tsum_add_one_le_integral`, and {name}`AntitoneOn.integral_le_tsum`) after
 dilation, and the finite comparisons {name}`AntitoneOn.sum_le_integral`,
 {name}`AntitoneOn.integral_le_sum`, {name}`AntitoneOn.sum_le_integral_Ico` and
-{name}`AntitoneOn.integral_le_sum_Ico`. The $`\mathbb{R}\ge0\infty`-valued comparison extends
-`sum_le_lintegral_Ioc_of_antitoneOn` in `CKMA/Analysis/Inequalities/Basic.lean` of B. Braams,
-`lean-CKMA` ({url}`https://github.com/bjbraams/lean-CKMA`), from unit mesh and finite sums. The
-half-line approximation is used in Feller, *An Introduction to Probability Theory and Its
-Applications*, vol. II, second edition, Chapter XI, in the key renewal theorem.
+{name}`AntitoneOn.integral_le_sum_Ico`. The $`\mathbb{R}\ge0\infty`-valued comparison extends the
+source's lemma comparing right-endpoint sums of antitone functions with lower Lebesgue integrals
+over intervals $`(a, b]` in
+[CKMA/Analysis/Inequalities/Basic.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Analysis/Inequalities/Basic.lean)
+of B. Braams, [lean-CKMA](https://github.com/bjbraams/lean-CKMA)
+({url}`https://github.com/bjbraams/lean-CKMA`), from unit mesh and finite sums. The half-line
+approximation is used in Feller, *An Introduction to Probability Theory and Its Applications*, vol.
+II, second edition, Chapter XI, in the key renewal theorem.
 -/
 
 public section
@@ -346,7 +349,7 @@ theorem sum_Ioc_sub_integral_le_add_integral (hf : AntitoneOn f (Ici (a : ℝ)))
 /-- *Sum–integral comparison with the integral-test constant.* Let {lean}`f` be nonnegative and
 decreasing on $`[a, \infty)`, with {lean}`a` a natural number, and let {lean}`C` be the limit of
 $`\sum_{a < n \le N} f n - \int_a^N f`. Then for every real $`x \ge a`,
-`∑_{a < n ≤ x} f n = ∫_a^x f + C + O*(f x)`. -/
+$`\sum_{a < n \le x} f(n) = \int_a^x f + C + O^*(f(x))`. -/
 theorem abs_sum_Ioc_natFloor_sub_integral_sub_le (hf : AntitoneOn f (Ici (a : ℝ)))
     (nonneg : ∀ x ∈ Ici (a : ℝ), 0 ≤ f x) {C : ℝ}
     (hC : Tendsto (fun N : ℕ => ∑ n ∈ Finset.Ioc a N, f n - ∫ t in (a : ℝ)..N, f t) atTop (𝓝 C))
@@ -386,8 +389,8 @@ end IntegralTestConstant
 open scoped ENNReal in
 /-- A right-endpoint sum with mesh {lean}`h` of an $`\mathbb{R}\ge0\infty`-valued function that is
 decreasing on $`(0, \infty)` is at most its integral over $`(0, \infty)`:
-`∑' n, h * ψ (h * (n + 1)) ≤ ∫⁻ x in Ioi 0, ψ x`. No measurability is needed, both sides may be
-infinite, and for $`h \le 0` the left-hand side is $`0`. -/
+{lean}`∑' n : ℕ, ENNReal.ofReal h * ψ (h * ((n : ℝ) + 1)) ≤ ∫⁻ x in Ioi 0, ψ x`. No measurability is
+needed, both sides may be infinite, and for $`h \le 0` the left-hand side is $`0`. -/
 theorem tsum_ofReal_mul_le_setLIntegral_Ioi {ψ : ℝ → ℝ≥0∞} (hψ : AntitoneOn ψ (Ioi 0)) (h : ℝ) :
     ∑' n : ℕ, ENNReal.ofReal h * ψ (h * ((n : ℝ) + 1)) ≤ ∫⁻ x in Ioi 0, ψ x := by
   rcases le_or_gt h 0 with hh | hh

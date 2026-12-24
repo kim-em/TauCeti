@@ -9,13 +9,16 @@ public import Mathlib.Basic.Rel.Separated
 
 import Mathlib.Order.TeichmullerTukey
 
+set_option doc.verso true
+
 /-!
 # Maximal separated subsets
 
-Being an `R`-separated subset of `s` is a property of finite character, so by the
-Teichmüller–Tukey lemma every `R`-separated subset of `s` extends to a maximal one. No finiteness
-is assumed. Combined with `SetRel.IsCover.of_maximal_isSeparated`, this produces covers of
-arbitrary sets by separated subsets.
+Being an $`R`-separated subset of $`s` is a property of finite character, so by the
+Teichmüller–Tukey lemma every $`R`-separated subset of $`s` extends to a maximal one. No finiteness
+is assumed. Combined with
+{name (scope := "Mathlib.Basic.Rel.Cover")}`SetRel.IsCover.of_maximal_isSeparated`, this produces
+covers of arbitrary sets by separated subsets.
 -/
 
 public section
@@ -24,7 +27,8 @@ namespace SetRel
 
 variable {X : Type*} {R : SetRel X X} {s t : Set X}
 
-/-- Every `R`-separated subset `t` of `s` is contained in a maximal `R`-separated subset of `s`. -/
+/-- Every {lean}`R`-separated subset {lean}`t` of {lean}`s` is contained in a maximal
+{lean}`R`-separated subset of {lean}`s`. -/
 theorem IsSeparated.exists_le_maximal (hts : t ⊆ s) (ht : R.IsSeparated t) :
     ∃ N, t ⊆ N ∧ Maximal (fun N ↦ N ⊆ s ∧ R.IsSeparated N) N := by
   have hA : Order.IsOfFiniteCharacter {N | N ⊆ s ∧ R.IsSeparated N} := by

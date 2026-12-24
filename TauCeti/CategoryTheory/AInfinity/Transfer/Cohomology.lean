@@ -8,55 +8,61 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Transfer.Cohomology
 public import TauCeti.CategoryTheory.AInfinity.Cohomology
 public import TauCeti.CategoryTheory.AInfinity.Transfer.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal A-infinity category on Hom cohomology
 
-Let `𝒞` be an `A∞` category over a field `K` on a graded linear quiver `C`.  Each Hom complex of
-`𝒞` is the unary complex of the sub-`A∞` algebra `TauCeti.AInfinityCategory.homAlgebra`, so it has
-a homogeneous special contraction onto its cohomology with zero differential
-(`TauCeti.AInfinityAlgebra.cohomologyContraction`).  Taken on every hom module at once, these give
-a homogeneous special contraction `TauCeti.AInfinityCategory.cohomologyContraction` of the total
-complex of morphisms of `𝒞` onto the total module of morphisms of the cohomology quiver
-`TauCeti.AInfinityCategory.CohomologyQuiver`.  By construction its inclusion, projection and
+Let $`\mathcal{C}` be an $`A_\infty` category over a field $`K` on a graded linear quiver $`C`. Each
+Hom complex of $`\mathcal{C}` is the unary complex of the sub-$`A_\infty` algebra
+{name}`TauCeti.AInfinityCategory.homAlgebra`, so it has a homogeneous special contraction onto its
+cohomology with zero differential ({name}`TauCeti.AInfinityAlgebra.cohomologyContraction`). Taken on
+every hom module at once, these give a homogeneous special contraction
+{forward}`TauCeti.AInfinityCategory.cohomologyContraction` of the total complex of morphisms of
+$`\mathcal{C}` onto the total module of morphisms of the cohomology quiver
+{name}`TauCeti.AInfinityCategory.CohomologyQuiver`. By construction its inclusion, projection and
 homotopy preserve every hom module, so it is compatible with the hom modules.
 
-Homological transfer of `A∞` categories (`TauCeti.AInfinityCategory.transfer`) along this
-contraction gives the **minimal model** `TauCeti.AInfinityCategory.minimalModel`: an `A∞` category
-on the cohomology quiver whose differential vanishes and whose composition is the composition
-induced on cohomology, `[g] ∘ [f] = [g ∘ f]`.  This is the minimal structure of Kadeishvili's
-theorem for `A∞` categories. The extending and projection functors are quasi-fully faithful and,
-when `𝒞` is cohomologically unital, quasi-equivalences. Their unary components choose cycle
-representatives and project cycles to their classes, so the comparison induces the identity on
-Hom cohomology. The higher operations `m₃, m₄, …` of the minimal model record the coherence which
-the graded cohomology category forgets. No strict chain-level units are asserted.
+Homological transfer of $`A_\infty` categories ({name}`TauCeti.AInfinityCategory.transfer`) along
+this contraction gives the *minimal model* {forward}`TauCeti.AInfinityCategory.minimalModel`: an
+$`A_\infty` category on the cohomology quiver whose differential vanishes and whose composition is
+the composition induced on cohomology, $`[g] \circ [f] = [g \circ f]`. This is the minimal structure
+of Kadeishvili's theorem for $`A_\infty` categories. The extending and projection functors are
+quasi-fully faithful and, when $`\mathcal{C}` is cohomologically unital, quasi-equivalences. Their
+unary components choose cycle representatives and project cycles to their classes, so the comparison
+induces the identity on Hom cohomology. The higher operations $`m_3, m_4, \ldots` of the minimal
+model record the coherence which the graded cohomology category forgets. No strict chain-level units
+are asserted.
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory.cohomologyContraction`: over a field, a homogeneous special
+* {forward}`TauCeti.AInfinityCategory.cohomologyContraction`: over a field, a homogeneous special
   contraction of the total complex of morphisms onto the total module of Hom cohomologies.
-* `TauCeti.AInfinityCategory.minimalModel`: the transferred minimal `A∞` category on the
-  cohomology quiver.
-* `TauCeti.AInfinityCategory.minimalModelInclusion` and
-  `TauCeti.AInfinityCategory.minimalModelProjection`: the extending and projection functors.
+* {forward}`TauCeti.AInfinityCategory.minimalModel`: the transferred minimal $`A_\infty` category on
+  the cohomology quiver.
+* {forward}`TauCeti.AInfinityCategory.minimalModelInclusion` and
+  {forward}`TauCeti.AInfinityCategory.minimalModelProjection`: the extending and projection
+  functors.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.isHomCompatible_cohomologyContraction`: the contraction is compatible
-  with the hom modules.
-* `TauCeti.AInfinityCategory.isMinimal_minimalModel` and
-  `TauCeti.AInfinityCategory.homDifferential_minimalModel`: the minimal model is minimal.
-* `TauCeti.AInfinityCategory.comp_minimalModel_cohomologyClass`: its composition is the
+* {forward}`TauCeti.AInfinityCategory.isHomCompatible_cohomologyContraction`: the contraction is
+  compatible with the hom modules.
+* {forward}`TauCeti.AInfinityCategory.isMinimal_minimalModel` and
+  {forward}`TauCeti.AInfinityCategory.homDifferential_minimalModel`: the minimal model is minimal.
+* {forward}`TauCeti.AInfinityCategory.comp_minimalModel_cohomologyClass`: its composition is the
   composition induced on cohomology.
-* `TauCeti.AInfinityCategory.isQuasiEquivalence_minimalModelInclusion` and
-  `TauCeti.AInfinityCategory.isQuasiEquivalence_minimalModelProjection`: the comparison functors
-  are quasi-equivalences when the original category is cohomologically unital.
+* {forward}`TauCeti.AInfinityCategory.isQuasiEquivalence_minimalModelInclusion` and
+  {forward}`TauCeti.AInfinityCategory.isQuasiEquivalence_minimalModelProjection`: the comparison
+  functors are quasi-equivalences when the original category is cohomologically unital.
 
 ## References
 
-* T. Kadeishvili, *The algebraic structure in the homology of an `A(∞)`-algebra*.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.3 and 7.
-* P. Seidel, *Fukaya categories and Picard--Lefschetz theory*, Zurich Lectures in Advanced
+* T. Kadeishvili, _The algebraic structure in the homology of an $`A(\infty)`-algebra_.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.3 and 7.
+* P. Seidel, _Fukaya categories and Picard--Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section (1i).
 -/
 
@@ -73,23 +79,24 @@ namespace AInfinityCategory
 variable {K : Type w} [Field K] {C : Type u} [GradedLinearQuiver.{u, v, w} K C]
   (𝒞 : AInfinityCategory K C)
 
-/-- The inclusion of the cohomology contraction: on the Hom cohomology between `X` and `Y` it is
-the chosen inclusion of cycle representatives of the Hom complex between `X.obj` and `Y.obj`. -/
+/-- The inclusion of the cohomology contraction: on the Hom cohomology between $`X` and $`Y` it is
+the chosen inclusion of cycle representatives of the Hom complex between
+{name}`CohomologyQuiver.obj` of $`X` and {name}`CohomologyQuiver.obj` of $`Y`. -/
 private noncomputable def contractionIncl : TotalHom K 𝒞.CohomologyQuiver →ₗ[K] TotalHom K C :=
   letI := Classical.decEq 𝒞.CohomologyQuiver
   DirectSum.toModule K _ _ fun p ↦
     homInclusion p.1.obj p.2.obj ∘ₗ (𝒞.homAlgebra p.1.obj p.2.obj).cohomologyContraction.incl
 
-/-- The projection of the cohomology contraction: on the morphisms `X ⟶ Y` it is the projection of
-the cohomology contraction of the Hom complex from `X` to `Y`. -/
+/-- The projection of the cohomology contraction: on the morphisms $`X \longrightarrow Y` it is the
+projection of the cohomology contraction of the Hom complex from $`X` to $`Y`. -/
 private noncomputable def contractionProj : TotalHom K C →ₗ[K] TotalHom K 𝒞.CohomologyQuiver :=
   letI := Classical.decEq C
   DirectSum.toModule K _ _ fun p ↦
     homInclusion (R := K) (C := 𝒞.CohomologyQuiver) ⟨p.1⟩ ⟨p.2⟩ ∘ₗ
       (𝒞.homAlgebra p.1 p.2).cohomologyContraction.proj
 
-/-- The homotopy of the cohomology contraction: on the morphisms `X ⟶ Y` it is the homotopy of the
-cohomology contraction of the Hom complex from `X` to `Y`. -/
+/-- The homotopy of the cohomology contraction: on the morphisms $`X \longrightarrow Y` it is the
+homotopy of the cohomology contraction of the Hom complex from $`X` to $`Y`. -/
 private noncomputable def contractionHomotopy : Module.End K (TotalHom K C) :=
   DirectSum.lmap fun p ↦ (𝒞.homAlgebra p.1 p.2).cohomologyContraction.homotopy
 
@@ -114,10 +121,10 @@ private theorem contractionHomotopy_homInclusion (X Y : C) (f : homModule (R := 
   classical
   rw [contractionHomotopy, homInclusion_eq_lof, DirectSum.lmap_lof]
 
-/-- **The cohomology contraction of an `A∞` category** over a field: the special contraction of
-the total complex of morphisms of `𝒞`, with differential `m₁`, onto the total module of morphisms
-of the cohomology quiver with zero differential, given on each hom module by the cohomology
-contraction of its Hom complex. -/
+/-- *The cohomology contraction of an $`A_\infty` category* over a field: the special contraction of
+the total complex of morphisms of {lean}`𝒞`, with differential $`m_1`, onto the total module of
+morphisms of the cohomology quiver with zero differential, given on each hom module by the
+cohomology contraction of its Hom complex. -/
 noncomputable def cohomologyContraction :
     LinearSpecialContraction 𝒞.differential (0 : Module.End K (TotalHom K 𝒞.CohomologyQuiver)) where
   incl := 𝒞.contractionIncl
@@ -224,8 +231,8 @@ theorem isHomogeneous_cohomologyContraction_proj :
     homInclusion_mem_totalGrading_piece_iff]
   exact h.map_mem hf
 
-/-- **The cohomology contraction is compatible with the hom modules**, along the identification of
-the objects of the cohomology quiver with those of `C`. -/
+/-- *The cohomology contraction is compatible with the hom modules*, along the identification of
+the objects of the cohomology quiver with those of {lean}`C`. -/
 theorem isHomCompatible_cohomologyContraction :
     𝒞.cohomologyContraction.IsHomCompatible 𝒞.cohomologyQuiverEquiv where
   incl_homInclusion_mem X Y a := by
@@ -242,10 +249,11 @@ theorem isHomCompatible_cohomologyContraction :
 
 /-! ### The minimal model -/
 
-/-- The **minimal model** of an `A∞` category over a field: the `A∞` category on the quiver of Hom
-cohomologies transferred along the cohomology contraction.  Its differential vanishes
-(`homDifferential_minimalModel`), its composition is the composition induced on cohomology
-(`comp_minimalModel_cohomologyClass`), and its higher operations are the transferred ones. -/
+/-- The *minimal model* of an $`A_\infty` category over a field: the $`A_\infty` category on the
+quiver of Hom cohomologies transferred along the cohomology contraction. Its differential vanishes
+({forward}`homDifferential_minimalModel`), its composition is the composition induced on cohomology
+({forward}`comp_minimalModel_cohomologyClass`), and its higher operations are the transferred ones.
+-/
 noncomputable def minimalModel : AInfinityCategory K 𝒞.CohomologyQuiver :=
   𝒞.transfer 𝒞.cohomologyQuiverEquiv 𝒞.cohomologyContraction
     𝒞.isHomogeneous_cohomologyContraction_homotopy 𝒞.isHomogeneous_cohomologyContraction_incl
@@ -258,8 +266,8 @@ theorem minimalModel_def :
         𝒞.isHomogeneous_cohomologyContraction_homotopy 𝒞.isHomogeneous_cohomologyContraction_incl
         𝒞.isHomogeneous_cohomologyContraction_proj 𝒞.isHomCompatible_cohomologyContraction := (rfl)
 
-/-- The total algebra of morphisms of the minimal model is the `A∞` algebra transferred from the
-total algebra of morphisms of `𝒞` along the cohomology contraction. -/
+/-- The total algebra of morphisms of the minimal model is the $`A_\infty` algebra transferred from
+the total algebra of morphisms of {lean}`𝒞` along the cohomology contraction. -/
 theorem minimalModel_toAInfinityAlgebra :
     𝒞.minimalModel.toAInfinityAlgebra =
       𝒞.toAInfinityAlgebra.transfer 𝒞.cohomologyContraction
@@ -276,13 +284,13 @@ theorem homDifferential_minimalModel (X Y : 𝒞.CohomologyQuiver) :
   rw [minimalModel, homInclusion_homDifferential_transfer, LinearMap.zero_apply,
     LinearMap.zero_apply, map_zero]
 
-/-- **The minimal model is minimal**: the unary operation of its total algebra vanishes. -/
+/-- *The minimal model is minimal*: the unary operation of its total algebra vanishes. -/
 theorem isMinimal_minimalModel : 𝒞.minimalModel.IsMinimal := by
   rw [minimalModel_toAInfinityAlgebra]
   exact AInfinityAlgebra.isMinimal_transfer _ _ _ _ _ rfl
 
-/-- **The composition of the minimal model is the composition induced on cohomology**:
-`[g] ∘ [f] = [g ∘ f]` for closed morphisms `g` and `f`. -/
+/-- *The composition of the minimal model is the composition induced on cohomology*:
+$`[g] \circ [f] = [g \circ f]` for closed morphisms {lean}`g` and {lean}`f`. -/
 theorem comp_minimalModel_cohomologyClass {X Y Z : 𝒞.CohomologyQuiver}
     {g : homModule (R := K) Y.obj Z.obj} {f : homModule (R := K) X.obj Y.obj}
     (hg : g ∈ (𝒞.homAlgebra Y.obj Z.obj).cycles) (hf : f ∈ (𝒞.homAlgebra X.obj Y.obj).cycles) :

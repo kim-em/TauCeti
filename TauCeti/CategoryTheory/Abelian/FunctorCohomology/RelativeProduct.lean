@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Subfunctor.Image
 public import TauCeti.Algebra.Category.Grp.FunctorTensor.FreeProd
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 
+set_option doc.verso true
+
 /-!
 # Products of relative free abelian functors into objectwise tensor products
 
@@ -29,7 +31,7 @@ cohomology classes of the pairs `(V, U)` and `(X, W)`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
   `src/Lib/Cohomology/Etale/RelativeChains.lean` (`New.Variety.relFreeAb.prod`); Apache 2.0,
   Copyright 2026 Anthropic, PBC.
 * https://github.com/TauCetiProject/TauCeti/pull/50061 (weiwensangsang): the statements and
@@ -68,8 +70,9 @@ private lemma freeProdToTensor_comp_cokernel_π_app_of {V X : C ⥤ Type w}
   exact (congrArg _ (objectwiseTensor.map_app_app_tmul _ _ c _ _)).trans
     (objectwiseTensor.obj_map_app_tmul _ _ c _ _)
 
-/-- For subfunctors `U` of `V` and `W` of `X`, the induced morphism
-`ℤ[V × X] / ℤ[U × X ∪ V × W] ⟶ (ℤ[V] / ℤ[U]) ⊗ (ℤ[X] / ℤ[W])` sending `[(v, x)]` to `[v] ⊗ [x]`. -/
+/-- For subfunctors {lean}`U` of {lean}`V` and {lean}`W` of {lean}`X`, the induced morphism
+$`\mathbb{Z}[V \times X] / \mathbb{Z}[U \times X \cup V \times W] \longrightarrow (\mathbb{Z}[V] / \mathbb{Z}[U]) \otimes (\mathbb{Z}[X] / \mathbb{Z}[W])`
+sending $`[(v, x)]` to $`[v] \otimes [x]`. -/
 noncomputable def relFreeProdToTensor {V X : C ⥤ Type w} (U : Subfunctor V) (W : Subfunctor X) :
     cokernel (Functor.whiskerRight
       (U.preimage (prod.fst : V ⨯ X ⟶ V) ⊔ W.preimage (prod.snd : V ⨯ X ⟶ X)).ι
@@ -101,7 +104,7 @@ noncomputable def relFreeProdToTensor {V X : C ⥤ Type w} (U : Subfunctor V) (W
         W.cokernel_π_free_app_freeMk_of_mem hW]
       exact TensorProduct.tmul_zero _ _
 
-/-- Compatibility of `relFreeProdToTensor` with the cokernel projections. -/
+/-- Compatibility of {name}`relFreeProdToTensor` with the cokernel projections. -/
 @[reassoc (attr := simp)]
 lemma π_relFreeProdToTensor {V X : C ⥤ Type w} (U : Subfunctor V) (W : Subfunctor X) :
     cokernel.π (Functor.whiskerRight
@@ -114,7 +117,8 @@ lemma π_relFreeProdToTensor {V X : C ⥤ Type w} (U : Subfunctor V) (W : Subfun
           (cokernel.π (Functor.whiskerRight W.ι AddCommGrpCat.free)) :=
   cokernel.π_desc _ _ _
 
-/-- On generators, `relFreeProdToTensor U W` sends `[p]` to `[fst p] ⊗ [snd p]`. -/
+/-- On generators, {lean}`relFreeProdToTensor U W` sends $`[p]` to
+$`[\operatorname{fst}(p)] \otimes [\operatorname{snd}(p)]`. -/
 lemma relFreeProdToTensor_app_of {V X : C ⥤ Type w} (U : Subfunctor V) (W : Subfunctor X)
     (c : C) (p : (V ⨯ X).obj c) :
     (relFreeProdToTensor U W).app c

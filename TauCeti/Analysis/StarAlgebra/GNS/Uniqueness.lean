@@ -20,8 +20,8 @@ be a positive functional on a complex star algebra $`A`, and let $`\pi` be a $`\
 of $`A` by bounded operators on a Hilbert space $`H` with a vector $`\xi` such that
 $`\langle \xi, \pi(a)(\xi) \rangle = \varphi(a)` for every $`a`. Then $`\|\pi a \xi\|` is the norm
 of the class of $`a` in the completed GNS space
-{name (full := TauCeti.StarPositiveFunctional.HilbertGNS)}`φ.HilbertGNS`, and left multiplication by every
-element of $`A` is bounded on the GNS space
+{name (full := TauCeti.StarPositiveFunctional.HilbertGNS)}`HilbertGNS` of $`\varphi`, and left
+multiplication by every element of $`A` is bounded on the GNS space
 ({forward}`TauCeti.StarPositiveFunctional.continuous_leftMul_of_inner_apply_eq`). If moreover the
 orbit $`\{\pi a \xi\}` is dense, then the space
 {name (full := TauCeti.StarPositiveFunctional.HilbertGNS)}`HilbertGNS` of $`\varphi` and $`H` are

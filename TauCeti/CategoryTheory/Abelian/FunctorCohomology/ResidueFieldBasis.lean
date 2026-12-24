@@ -10,36 +10,44 @@ public import TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Corepresentable
 public import TauCeti.Topology.LocallyConstant.DirectSum
 
+set_option doc.verso true
+
 /-!
 # Leray–Hirsch bases from residue fields
 
-Let `A` be a commutative ring, `g : D ⥤ TestRingOver A` and `F : D ⥤ AddCommGrpCat`. For a test
-`A`-algebra `c`, write `ℤ[h_c]` for the free abelian functor on `Hom(c, -)`, and for a prime `P` of
-`c` write `κ(P)` for its residue field, again a test `A`-algebra (it is algebraically closed). Let
-`LC` be the functor of locally constant `Λ`-valued functions on the prime spectrum, and
-`θ i ∈ TotalExt (LC ∘ g, F)`.
+Let $`A` be a commutative ring, $`g \colon D \to \operatorname{TestRingOver}(A)` and
+$`F \colon D \to \operatorname{AddCommGrpCat}`. For a test $`A`-algebra $`c`, write
+$`\mathbb{Z}[h_c]` for the free abelian functor on $`\operatorname{Hom}(c, -)`, and for a prime $`P`
+of $`c` write $`\kappa(P)` for its residue field, again a test $`A`-algebra (it is algebraically
+closed). Let $`\mathrm{LC}` be the functor of locally constant $`\Lambda`-valued functions on the
+prime spectrum, and $`\theta_i \in \operatorname{TotalExt}(\mathrm{LC} \circ g, F)`.
 
-If the classes of `TotalExt (ℤ[h_c] ∘ g, F)` are *detected at points*, that is the set of primes
-`P` at which a class `x` restricts to `0` over `κ(P)` is open and is all of `Spec c` only for
-`x = 0`, then `θ` is a Leray–Hirsch basis at `ℤ[h_c]` as soon as it is one at `ℤ[h_κ(P)]` for
-every prime `P`, in particular if it is one at every test under `c` that is a field. The
-coefficients of a class found at the residue fields form locally constant functions on `Spec c`,
-and the difference with the class they define vanishes at every point.
+If the classes of $`\operatorname{TotalExt}(\mathbb{Z}[h_c] \circ g, F)` are _detected at points_,
+that is the set of primes $`P` at which a class $`x` restricts to $`0` over $`\kappa(P)` is open
+and is all of $`\operatorname{Spec} c` only for $`x = 0`, then $`\theta` is a Leray–Hirsch basis
+at $`\mathbb{Z}[h_c]` as soon as it is one at $`\mathbb{Z}[h_{\kappa(P)}]` for every prime $`P`,
+in particular if it is one at every test under $`c` that is a field. The coefficients of a class
+found at the residue fields form locally constant functions on $`\operatorname{Spec} c`, and the
+difference with the class they define vanishes at every point.
 
 ## Main results
 
-* `TauCeti.TestRingOver.lerayHirsch_bijective_of_forall_residueField`: Leray–Hirsch bases pass
-  from the residue fields of a test to the test.
-* `TauCeti.TestRingOver.lerayHirsch_bijective_of_forall_isField`: the same, assuming a basis at
-  every test under it that is a field.
+* {forward}`TauCeti.TestRingOver.lerayHirsch_bijective_of_forall_residueField`: Leray–Hirsch
+  bases pass from the residue fields of a test to the test.
+* {forward}`TauCeti.TestRingOver.lerayHirsch_bijective_of_forall_isField`: the same, assuming a
+  basis at every test under it that is a field.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean`
-  (`New.Variety.isLerayHirschBasis_of_forall_isField`). Adapted to `TotalExt` classes, an
-  arbitrary coefficient group `Λ`, and test algebras over an arbitrary ring `A`.
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) (commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [grh/src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean][TiltedLineFormula]
+  ([New.Variety.isLerayHirschBasis\_of\_forall\_isField][TiltedLineFormula-122]). Adapted to
+  {name (full := CategoryTheory.Abelian.TotalExt)}`TotalExt` classes, an arbitrary coefficient
+  group $`\Lambda`, and test algebras over an arbitrary ring $`A`.
+
+[TiltedLineFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean
+[TiltedLineFormula-122]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean#L122
 -/
 
 public section
@@ -76,8 +84,9 @@ private theorem comp_mk₀_eq_zero_iff {c : TestRingOver.{v} A} (P : PrimeSpectr
   -- The degree-`n` component of `TotalExt.comp` is `Ext.comp` by definition.
   rfl
 
-/-- The Leray–Hirsch map of `θ` at `ℤ[h_c]`, precomposed with the Yoneda isomorphisms
-`LC(c) ≃ TotalExt (ℤ[h_c], LC)`. -/
+/-- The Leray–Hirsch map of {lean}`θ` at $`\mathbb{Z}[h_c]`, precomposed with the Yoneda
+isomorphisms
+$`\operatorname{LC}(c) \simeq \operatorname{TotalExt}(\mathbb{Z}[h_c], \operatorname{LC})`. -/
 private noncomputable def lhLC (c : TestRingOver.{v} A) :
     (⨁ _ : I, LocallyConstant (PrimeSpectrum c.obj) Λ) →+ TotalExt.{t'} (g ⋙ ℤh[c]) F :=
   (TotalExt.lerayHirsch ((Functor.whiskeringLeft D _ _).obj g) θ ℤh[c]).comp
@@ -85,15 +94,15 @@ private noncomputable def lhLC (c : TestRingOver.{v} A) :
       ((Functor.CorepresentableBy.coyoneda (op c)).totalExtAddEquiv.{t}
         (locallyConstant Λ)).toAddMonoidHom)
 
-/-- `lhLC` is bijective exactly when the Leray–Hirsch map at `ℤ[h_c]` is. -/
+/-- {name}`lhLC` is bijective exactly when the Leray–Hirsch map at $`\mathbb{Z}[h_c]` is. -/
 private theorem lhLC_bijective_iff (c : TestRingOver.{v} A) :
     Function.Bijective (lhLC.{t} g F θ c) ↔
       Function.Bijective (TotalExt.lerayHirsch ((Functor.whiskeringLeft D _ _).obj g) θ ℤh[c]) :=
   Function.Bijective.of_comp_iff _ ⟨(DirectSum.map_injective _).mpr fun _ ↦ AddEquiv.injective _,
     (DirectSum.map_surjective _).mpr fun _ ↦ AddEquiv.surjective _⟩
 
-/-- Restricted to `κ(P)`, the image of a family of locally constant functions is the image of
-the constant functions with its values at `P`. -/
+/-- Restricted to $`\kappa(P)`, the image of a family of locally constant functions is the image of
+the constant functions with its values at {lean}`P`. -/
 private theorem comp_mk₀_lhLC (c : TestRingOver.{v} A)
     (m : ⨁ _ : I, LocallyConstant (PrimeSpectrum c.obj) Λ) (P : PrimeSpectrum c.obj) :
     TotalExt.comp (TotalExt.mk₀ (Functor.whiskerLeft g ρ[c, P])) (lhLC.{t} g F θ c m) =
@@ -117,8 +126,8 @@ private theorem comp_mk₀_lhLC (c : TestRingOver.{v} A)
   exact locallyConstant_map_toResidueField Λ c P (m i)
 
 omit [HasExt.{t} (TestRingOver.{v} A ⥤ AddCommGrpCat.{v})] in
-/-- If restriction to the residue fields has open zero sets on `Extⁿ` for every `n`, it has open
-zero sets on total classes. -/
+/-- If restriction to the residue fields has open zero sets on $`\operatorname{Ext}^n` for every
+$`n`, it has open zero sets on total classes. -/
 private theorem isOpen_setOf_comp_mk₀_eq_zero {c : TestRingOver.{v} A}
     (h_open : ∀ (n : ℕ) (x : Ext.{t'} (g ⋙ ℤh[c]) F n), IsOpen {P : PrimeSpectrum c.obj |
       (Ext.mk₀ (Functor.whiskerLeft g ρ[c, P])).comp x (zero_add n) = 0})
@@ -133,10 +142,12 @@ private theorem isOpen_setOf_comp_mk₀_eq_zero {c : TestRingOver.{v} A}
     exact ⟨fun h n _ ↦ h n, fun h n ↦ (eq_or_ne (y n) 0).elim (fun hn ↦ by simp [hn]) (h n)⟩
   exact this ▸ isOpen_biInter_finset fun n _ ↦ h_open n (y n)
 
-/-- **Leray–Hirsch bases from residue fields**. Let `c` be a test whose classes are detected at
-points: for `x ∈ Extⁿ(ℤ[h_c] ∘ g, F)`, the set of primes `P` of `c` at which `x` restricts to `0`
-over `κ(P)` is open (`h_open`), and is all of `Spec c` only for `x = 0` (`h_zero`). If `θ` is a
-Leray–Hirsch basis at `ℤ[h_κ(P)]` for every prime `P` of `c`, then it is one at `ℤ[h_c]`. -/
+/-- *Leray–Hirsch bases from residue fields*. Let {lean}`c` be a test whose classes are detected at
+points: for $`x \in \operatorname{Ext}^n(\mathbb{Z}[h_c] \circ g, F)`, the set of primes $`P` of
+{lean}`c` at which $`x` restricts to $`0` over $`\kappa(P)` is open ({lean}`h_open`), and is all of
+$`\operatorname{Spec} c` only for $`x = 0` ({lean}`h_zero`). If {lean}`θ` is a Leray–Hirsch basis at
+$`\mathbb{Z}[h_{\kappa}(P)]` for every prime $`P` of {lean}`c`, then it is one at
+$`\mathbb{Z}[h_c]`. -/
 theorem lerayHirsch_bijective_of_forall_residueField (c : TestRingOver.{v} A)
     (h_open : ∀ (n : ℕ) (x : Ext.{t'} (g ⋙ ℤh[c]) F n), IsOpen {P : PrimeSpectrum c.obj |
       (Ext.mk₀ (Functor.whiskerLeft g ρ[c, P])).comp x (zero_add n) = 0})
@@ -160,9 +171,9 @@ theorem lerayHirsch_bijective_of_forall_residueField (c : TestRingOver.{v} A)
     fun y hy ↦ DFinsupp.ext fun n ↦ h_zero n (y n) fun P ↦
       (comp_mk₀_eq_zero_iff g F P y).mp (hy P) n
 
-/-- **Leray–Hirsch bases from fields**. If the classes over a test `c` are detected at points, and
-`θ` is a Leray–Hirsch basis at `ℤ[h_k]` for every test `k` under `c` that is a field, then it is
-one at `ℤ[h_c]`. -/
+/-- *Leray–Hirsch bases from fields*. If the classes over a test {lean}`c` are detected at points,
+and {lean}`θ` is a Leray–Hirsch basis at $`\mathbb{Z}[h_k]` for every test $`k` under {lean}`c` that
+is a field, then it is one at $`\mathbb{Z}[h_c]`. -/
 theorem lerayHirsch_bijective_of_forall_isField (c : TestRingOver.{v} A)
     (h_open : ∀ (n : ℕ) (x : Ext.{t'} (g ⋙ ℤh[c]) F n), IsOpen {P : PrimeSpectrum c.obj |
       (Ext.mk₀ (Functor.whiskerLeft g ρ[c, P])).comp x (zero_add n) = 0})

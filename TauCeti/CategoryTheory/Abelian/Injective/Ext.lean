@@ -14,27 +14,33 @@ public import TauCeti.Algebra.Homology.ModuleCat.Basic
 import Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory
 import Mathlib.CategoryTheory.Abelian.Injective.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing Ext from injective resolutions
 
-Mathlib's `CategoryTheory.InjectiveResolution.extMk` sends a cocycle `f : X ⟶ Iⁿ` of an injective
-resolution `I` of `Y` to its class in `Extⁿ(X, Y)`, and
-`CategoryTheory.InjectiveResolution.extMk_eq_zero_iff` says that this class vanishes exactly when
-`f` is a coboundary, in every positive degree `n = p + 1`. In degree zero there are no
-coboundaries, so the class of a degree-zero cocycle vanishes only when the cocycle itself does
-(`CategoryTheory.InjectiveResolution.extMk_eq_zero_iff_eq_zero`). Together the two statements
-identify `Extⁿ(X, Y)` with the cohomology of the complex `Hom(X, I)` in every degree.
+Mathlib's {name}`CategoryTheory.InjectiveResolution.extMk` sends a cocycle
+$`f : X \longrightarrow I^n` of an injective resolution $`I` of $`Y` to its class in
+$`\operatorname{Ext}^n(X, Y)`, and {name}`CategoryTheory.InjectiveResolution.extMk_eq_zero_iff` says
+that this class vanishes exactly when $`f` is a coboundary, in every positive degree $`n = p + 1`.
+In degree zero there are no coboundaries, so the class of a degree-zero cocycle vanishes only when
+the cocycle itself does ({forward}`CategoryTheory.InjectiveResolution.extMk_eq_zero_iff_eq_zero`).
+Together the two statements identify $`\operatorname{Ext}^n(X, Y)` with the cohomology of the
+complex $`\operatorname{Hom}(X, I)` in every degree.
 
-`homologyLinearCoyonedaEquiv` packages this identification as a linear equivalence on
-native homology. It sends the homology class of a cocycle to Mathlib's `extMk` class.
-The equivalence commutes with morphisms of resolutions and with precomposition in the
-first argument. It gives `CategoryTheory.rightDerivedLinearCoyonedaIsoExt`, the
-identification of derived covariant Hom with derived-category Ext, natural in both arguments.
+{forward (full := CategoryTheory.InjectiveResolution.homologyLinearCoyonedaEquiv)}`homologyLinearCoyonedaEquiv`
+packages this identification as a linear equivalence on native homology. It sends the homology class
+of a cocycle to Mathlib's `extMk` class. The equivalence commutes with morphisms of resolutions and
+with precomposition in the first argument. It gives
+{forward}`CategoryTheory.rightDerivedLinearCoyonedaIsoExt`, the identification of derived covariant
+Hom with derived-category Ext, natural in both arguments.
 
-Dually, for an injective object `E` the contravariant linear Hom functor `Hom(-, E)` preserves
-homology (`TauCeti.preservesHomology_linearYoneda_obj`), and so does its universe-lifted variant
-over `ModuleCat R` (`TauCeti.preservesHomology_linearYoneda_comp_ulift`).
+Dually, for an injective object $`E` the contravariant linear Hom functor
+$`\operatorname{Hom}(-, E)` preserves homology
+({forward}`TauCeti.preservesHomology_linearYoneda_obj`), and so does its universe-lifted variant
+over `ModuleCat R` ({forward}`TauCeti.preservesHomology_linearYoneda_comp_ulift`).
 -/
 
 public section
@@ -48,9 +54,9 @@ namespace CategoryTheory.InjectiveResolution
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {X Y : C}
   (R : InjectiveResolution Y)
 
-/-- The class of a degree-zero cocycle `f : X ⟶ I⁰` of an injective resolution in `Ext⁰` vanishes
-only if `f` is zero. This is the degree-zero counterpart of
-`CategoryTheory.InjectiveResolution.extMk_eq_zero_iff`. -/
+/-- The class of a degree-zero cocycle $`f : X \longrightarrow I^0` of an injective resolution in
+$`\operatorname{Ext}^0` vanishes only if {lean}`f` is zero. This is the degree-zero counterpart of
+{name}`CategoryTheory.InjectiveResolution.extMk_eq_zero_iff`. -/
 lemma extMk_eq_zero_iff_eq_zero (f : X ⟶ R.cocomplex.X 0) (m : ℕ) (hm : 0 + 1 = m)
     (hf : f ≫ R.cocomplex.d 0 m = 0) :
     R.extMk f m hm hf = 0 ↔ f = 0 := by
@@ -112,8 +118,8 @@ private lemma linearCoyonedaCycleExt_eq_zero_iff (n : ℕ)
     rw [CochainComplex.prev_nat_succ]
     exact R.extMk_eq_zero_iff z.val (n + 1 + 1) rfl z.property n rfl
 
-/-- The cohomology of `Hom(X, I)` for an injective resolution `I` of `Y` is `Extⁿ(X,Y)`,
-linearly over any ring making the category linear. -/
+/-- The cohomology of $`\operatorname{Hom}(X, I)` for an injective resolution $`I` of {lean}`Y` is
+$`\operatorname{Ext}^n(X,Y)`, linearly over any ring making the category linear. -/
 noncomputable def homologyLinearCoyonedaEquiv (n : ℕ) :
     (R.linearCoyonedaComplex k X).homology n ≃ₗ[k] Ext.{w} X Y n := by
   let a := (R.linearCoyonedaComplex k X).moduleCatKerHomologyClass
@@ -131,7 +137,7 @@ noncomputable def homologyLinearCoyonedaEquiv (n : ℕ) :
     Submodule.quotEquivOfEq _ _ hab ≪≫ₗ
       b.quotKerEquivOfSurjective (R.linearCoyonedaCycleExt_surjective n)
 
-/-- The equivalence is characterized by sending a cocycle's homology class to `extMk`. -/
+/-- The equivalence is characterized by sending a cocycle's homology class to {name}`extMk`. -/
 -- Rewrite before mapping a complex simplifies the type of the cocycle.
 @[simp↓]
 lemma homologyLinearCoyonedaEquiv_moduleCatKerHomologyClass (n : ℕ)
@@ -267,8 +273,8 @@ end CategoryTheory
 
 namespace TauCeti
 
-/-- For an injective object `E` of a `k`-linear abelian category, the contravariant linear Hom
-functor `Hom(-, E)` preserves homology. -/
+/-- For an injective object {lean}`E` of a {lean}`k`-linear abelian category, the contravariant
+linear Hom functor $`\operatorname{Hom}(-, E)` preserves homology. -/
 instance preservesHomology_linearYoneda_obj {C : Type u} [Category.{v} C] [Abelian C]
     {k : Type*} [Ring k] [Linear k C] (E : C) [Injective E] :
     ((linearYoneda k C).obj E).PreservesHomology := by
@@ -276,7 +282,7 @@ instance preservesHomology_linearYoneda_obj {C : Type u} [Category.{v} C] [Abeli
     (S.map ((linearYoneda k C).obj E)).exact_iff_exact_map_forget₂.2 ?_
   exact (hS.map (preadditiveYonedaObj E)).map (forget₂ (ModuleCat.{v} (End E)) AddCommGrpCat.{v})
 
-/-- For an injective `R`-module `E`, the universe-lifted linear Hom functor
+/-- For an injective {lean}`R`-module {lean}`E`, the universe-lifted linear Hom functor
 `Hom_R(-, E) ⋙ ulift` preserves homology. -/
 instance preservesHomology_linearYoneda_comp_ulift {R : Type*} [CommRing R]
     (E : ModuleCat.{w} R) [Injective E] :

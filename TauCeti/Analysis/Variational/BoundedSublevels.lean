@@ -10,17 +10,19 @@ public import Mathlib.Algebra.Order.Group.Pointwise.Bounds
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
+set_option doc.verso true
+
 /-!
 # Bounded sublevels of an energy
 
-`HasBoundedSublevelsOn E S` is the boundedness condition used to obtain compactness in the
-direct method: every sublevel of the ordered-valued energy `E`, relative to the admissible set `S`,
-is bounded. It is stable under restriction and intersection, increasing the energy, positive
-scaling, addition of an energy bounded below, and changes of variable by antilipschitz maps,
-among them translations and continuous linear equivalences, which do not affect it. In a
-pseudometric space it is equivalent to boundedness of every admissible sequence whose energies
-are bounded above; in particular, admissible sequences with convergent energies are bounded.
-The norm and its positive powers have bounded sublevels on every admissible set.
+{forward}`HasBoundedSublevelsOn` applied to $`E` and $`S` is the boundedness condition used to
+obtain compactness in the direct method: every sublevel of the ordered-valued energy $`E`, relative
+to the admissible set $`S`, is bounded. It is stable under restriction and intersection, increasing
+the energy, positive scaling, addition of an energy bounded below, and changes of variable by
+antilipschitz maps, among them translations and continuous linear equivalences, which do not affect
+it. In a pseudometric space it is equivalent to boundedness of every admissible sequence whose
+energies are bounded above; in particular, admissible sequences with convergent energies are
+bounded. The norm and its positive powers have bounded sublevels on every admissible set.
 -/
 
 public section
@@ -30,7 +32,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Every sublevel of `E` relative to `S` is bounded. No lower bound on `E` is required. -/
+/-- Every sublevel of {lean}`E` relative to {lean}`S` is bounded. No lower bound on {lean}`E` is
+required. -/
 def HasBoundedSublevelsOn {X β : Type*} [Bornology X] [LE β]
     (E : X → β) (S : Set X) : Prop :=
   ∀ b : β, IsBounded {x ∈ S | E x ≤ b}
@@ -148,8 +151,8 @@ theorem isBounded_range [Preorder β] (h : HasBoundedSublevelsOn E S) {ι : Sort
   obtain ⟨b, hb⟩ := hE
   exact (h b).subset (range_subset_iff.2 fun n ↦ ⟨hu n, hb (mem_range_self n)⟩)
 
-/-- When `E` has bounded sublevels on `S`, any admissible sequence whose energies converge has
-bounded range. -/
+/-- When {lean}`E` has bounded sublevels on {lean}`S`, any admissible sequence whose energies
+converge has bounded range. -/
 theorem isBounded_range_of_tendsto [Preorder β] [IsDirectedOrder β] [TopologicalSpace β]
     [BoundedLENhdsClass β] (h : HasBoundedSublevelsOn E S) {u : ℕ → X} {r : β}
     (hu : ∀ n, u n ∈ S) (hE : Tendsto (fun n ↦ E (u n)) atTop (𝓝 r)) :
@@ -166,29 +169,30 @@ theorem isBounded_minimizers [Preorder β] (h : HasBoundedSublevelsOn E S) :
 
 section ChangeOfVariables
 
-/-- **Change of variables.** If `f` is antilipschitz and `E` has bounded sublevels on `S`, then
-`E ∘ f` has bounded sublevels on `f ⁻¹' S`. -/
+/-- *Change of variables.* If {lean}`f` is antilipschitz and {lean}`E` has bounded sublevels on
+{lean}`S`, then $`E \circ f` has bounded sublevels on {lean}`f ⁻¹' S`. -/
 theorem comp_antilipschitzWith {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] [LE β]
     {E : Y → β} {S : Set Y} (h : HasBoundedSublevelsOn E S) {f : X → Y} {K : NNReal}
     (hf : AntilipschitzWith K f) : HasBoundedSublevelsOn (E ∘ f) (f ⁻¹' S) :=
   fun b ↦ hf.isBounded_preimage (h b)
 
-/-- **Affine translation.** If `E` has bounded sublevels on `S`, then `u ↦ E (u + a)` has bounded
-sublevels on the translate `{u | u + a ∈ S}`. -/
+/-- *Affine translation.* If {lean}`E` has bounded sublevels on {lean}`S`, then
+$`u \mapsto E (u + a)` has bounded sublevels on the translate {lean}`{u | u + a ∈ S}`. -/
 theorem comp_add_right {V : Type*} [SeminormedAddCommGroup V] [LE β] {E : V → β} {S : Set V}
     (h : HasBoundedSublevelsOn E S) (a : V) :
     HasBoundedSublevelsOn (fun u ↦ E (u + a)) ((· + a) ⁻¹' S) :=
   h.comp_antilipschitzWith (isometry_add_right a).antilipschitzWith
 
-/-- **Affine translation on the left.** If `E` has bounded sublevels on `S`, then `u ↦ E (a + u)`
-has bounded sublevels on the translate `{u | a + u ∈ S}`. -/
+/-- *Affine translation on the left.* If {lean}`E` has bounded sublevels on {lean}`S`, then
+$`u \mapsto E (a + u)` has bounded sublevels on the translate {lean}`{u | a + u ∈ S}`. -/
 theorem comp_add_left {V : Type*} [SeminormedAddCommGroup V] [LE β] {E : V → β} {S : Set V}
     (h : HasBoundedSublevelsOn E S) (a : V) :
     HasBoundedSublevelsOn (fun u ↦ E (a + u)) ((a + ·) ⁻¹' S) :=
   h.comp_antilipschitzWith (isometry_add_left a).antilipschitzWith
 
-/-- **Change of variables by a continuous linear equivalence.** If `E` has bounded sublevels on
-`S ⊆ W` and `L : V ≃L[𝕜] W`, then `E ∘ L` has bounded sublevels on `L ⁻¹' S`. -/
+/-- *Change of variables by a continuous linear equivalence.* If {lean}`E` has bounded sublevels on
+$`S \subseteq W` and {lean}`L : V ≃L[𝕜] W`, then $`E \circ L` has bounded sublevels on
+{lean}`L ⁻¹' S`. -/
 theorem comp_continuousLinearEquiv {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
     [LE β] {E : W → β} {S : Set W} (h : HasBoundedSublevelsOn E S) (L : V ≃L[𝕜] W) :

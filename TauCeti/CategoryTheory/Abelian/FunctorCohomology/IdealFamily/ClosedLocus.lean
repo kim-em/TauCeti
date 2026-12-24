@@ -9,29 +9,41 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.IdealFamily.Basic
 import TauCeti.Algebra.Category.Grp.Adjunctions
 import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Elements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-locus density for families of ideals
 
-Building on `TauCeti.CategoryTheory.Abelian.FunctorCohomology.IdealFamily.Basic`, we prove the
-cohomological density of the closed locus `I.botLocus` for the quotient `I.zerosCoeff G` of a
-coefficient functor `G` along a family of ideals `I : IdealFamily ι`:
+Building on {module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.IdealFamily.Basic`, we prove
+the cohomological density of the closed locus {name}`CategoryTheory.IdealFamily.botLocus` of $`I`
+for the quotient {name}`CategoryTheory.IdealFamily.zerosCoeff` of $`I` and $`G` of a coefficient
+functor $`G` along a family of ideals $`I`, an {name}`CategoryTheory.IdealFamily` over $`\iota`:
 
-* `CategoryTheory.IdealFamily.eq_zero_of_whiskerRight_botLocus_comp_eq_zero`: a morphism
-  `ℤ[R] ⟶ I.zerosCoeff G` that vanishes on `I.botLocus.preimage y` is zero.
-* `CategoryTheory.IdealFamily.injective_precomp_botLocus_zerosCoeff_zero`: degree-0 injectivity of
-  restriction to `I.botLocus.preimage y` for an arbitrary `R : C ⥤ Type w`.
-* `CategoryTheory.IdealFamily.bijective_precomp_botLocus_zerosCoeff` and
-  `CategoryTheory.IdealFamily.isDenseFor_botLocus`: closed-locus density for `I.zerosCoeff G`.
+* {forward}`CategoryTheory.IdealFamily.eq_zero_of_whiskerRight_botLocus_comp_eq_zero`: a morphism
+  from $`\mathbb{Z}[R]` to {name}`CategoryTheory.IdealFamily.zerosCoeff` of $`I` and $`G` that
+  vanishes on the preimage ({name}`CategoryTheory.Subfunctor.preimage`) of
+  {name}`CategoryTheory.IdealFamily.botLocus` of $`I` along $`y` is zero.
+* {forward}`CategoryTheory.IdealFamily.injective_precomp_botLocus_zerosCoeff_zero`: degree-0
+  injectivity of restriction to the preimage ({name}`CategoryTheory.Subfunctor.preimage`) of
+  {name}`CategoryTheory.IdealFamily.botLocus` of $`I` along $`y` for an arbitrary functor
+  $`R : C \to \operatorname{Type}_w`.
+* {forward}`CategoryTheory.IdealFamily.bijective_precomp_botLocus_zerosCoeff` and
+  {forward}`CategoryTheory.IdealFamily.isDenseFor_botLocus`: closed-locus density for
+  {name}`CategoryTheory.IdealFamily.zerosCoeff` of $`I` and $`G`.
 
 ## References
 
-* J. S. Milne, *Étale Cohomology*, Princeton University Press, 1980, Chapter VI.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/Cohomology/TorsionTheories.lean`
-  (`New.Variety.Theory.isZariskiLocallyTop_ker_toZerosCoeff`,
-  `New.Variety.Theory.isCohomDense_botLocus`, `New.Variety.Theory.onZeros`).
+* J. S. Milne, _Étale Cohomology_, Princeton University Press, 1980, Chapter VI.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/Cohomology/TorsionTheories.lean][TorsionTheories]
+  (the source's Zariski-local triviality lemma for the kernel of the map to the zeros coefficient,
+  the source's cohomological density theorem for the closed locus, the source's definition onZeros).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TorsionTheories]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/TorsionTheories.lean
 -/
 
 public section
@@ -44,8 +56,8 @@ namespace CategoryTheory.IdealFamily
 
 variable {C : Type u} [Category.{v} C] {ι : C ⥤ CommRingCat.{w'}} (I : IdealFamily ι)
 
-/-- Any morphism `u : ℤ[R] ⟶ I.zerosCoeff G` whose restriction to `I.botLocus.preimage y`
-vanishes is zero. -/
+/-- Any morphism $`u` from $`\mathbb{Z}[R]` to {name}`CategoryTheory.IdealFamily.zerosCoeff` of
+$`I` and $`G` whose restriction to {lean}`I.botLocus.preimage y` vanishes is zero. -/
 theorem eq_zero_of_whiskerRight_botLocus_comp_eq_zero (G : C ⥤ AddCommGrpCat.{w})
     {R : C ⥤ Type w} (y : R ⟶ (Functor.const C).obj PUnit.{w + 1})
     {u : R ⋙ AddCommGrpCat.free ⟶ I.zerosCoeff G}
@@ -68,8 +80,9 @@ theorem eq_zero_of_whiskerRight_botLocus_comp_eq_zero (G : C ⥤ AddCommGrpCat.{
   rw [hnat, map_zero]
   exact hfx
 
-/-- In degree `0`, restriction from any functor `R : C ⥤ Type w` to `I.botLocus.preimage y` is
-injective on `Ext⁰(-, I.zerosCoeff G)`. -/
+/-- In degree $`0`, restriction from any functor {lean}`R : C ⥤ Type w` to
+{lean}`I.botLocus.preimage y` is injective on $`\operatorname{Ext}^0` into {lean}`I.zerosCoeff G`.
+-/
 theorem injective_precomp_botLocus_zerosCoeff_zero [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     (G : C ⥤ AddCommGrpCat.{w}) {R : C ⥤ Type w}
     (y : R ⟶ (Functor.const C).obj PUnit.{w + 1}) :
@@ -83,9 +96,9 @@ theorem injective_precomp_botLocus_zerosCoeff_zero [HasExt.{t} (C ⥤ AddCommGrp
     Ext.addEquiv₀.symm.injective (by rw [Ext.addEquiv₀_symm_apply, ha, map_zero])
   rw [I.eq_zero_of_whiskerRight_botLocus_comp_eq_zero G y hu0, map_zero]
 
-/-- Restriction from a functor `R` with projective free abelianization `ℤ[R]` to
-`I.botLocus.preimage y` is bijective on `Extⁿ(-, I.zerosCoeff G)` whenever the corresponding
-restriction on `Extⁿ(-, G)` is surjective. -/
+/-- Restriction from a functor {lean}`R` with projective free abelianization $`\mathbb{Z}[R]` to
+{lean}`I.botLocus.preimage y` is bijective on $`\operatorname{Ext}^n` into {lean}`I.zerosCoeff G`
+whenever the corresponding restriction on $`\operatorname{Ext}^n(-, G)` is surjective. -/
 theorem bijective_precomp_botLocus_zerosCoeff [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     (G : C ⥤ AddCommGrpCat.{w}) {R : C ⥤ Type w} [Projective (R ⋙ AddCommGrpCat.free)]
     (y : R ⟶ (Functor.const C).obj PUnit.{w + 1})
@@ -110,8 +123,9 @@ theorem bijective_precomp_botLocus_zerosCoeff [HasExt.{t} (C ⥤ AddCommGrpCat.{
     exact ⟨(Ext.mk₀ (I.toZerosCoeff G)).postcomp (R ⋙ AddCommGrpCat.free) (add_zero n) a',
       (Ext.comp_assoc_of_third_deg_zero _ _ _ (zero_add n)).symm⟩
 
-/-- **Closed-locus density.** If restriction to `I.botLocus` is surjective on `Extⁿ(-, G)` from
-every corepresentable functor, then `I.botLocus` is dense for `I.zerosCoeff G`. -/
+/-- *Closed-locus density.* If restriction to {lean}`I.botLocus` is surjective on
+$`\operatorname{Ext}^n(-, G)` from every corepresentable functor, then {lean}`I.botLocus` is dense
+for {lean}`I.zerosCoeff G`. -/
 theorem isDenseFor_botLocus [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [∀ X : C ⥤ Type w, HasExt.{t'} (X.Elements ⥤ AddCommGrpCat.{w})]
     (G : C ⥤ AddCommGrpCat.{w})

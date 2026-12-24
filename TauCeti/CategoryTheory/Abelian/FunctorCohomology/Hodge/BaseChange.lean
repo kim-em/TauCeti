@@ -8,39 +8,55 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.HodgePair.RestrictScalars
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Hodge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for Hodge cohomology
 
-Given a homomorphism of commutative rings `f : E →+* k` and a functor
-`N : CommAlgCat E ⥤ AddCommGrpCat`, restriction of scalars along `f` induces an `f`-semilinear
-base-change map
-`N.hodgeCohomologyBaseChange f q : H^q_Hdg(N) →ₛₗ[f] H^q_Hdg(restrictScalars f ⋙ N)`.
-It is compatible with pullbacks (`NatTrans.hodgeCohomologyBaseChange_hodgeCohomologyPullback`),
-intertwines scaling by `c : E` with scaling by `f c : k`
-(`Functor.hodgeCohomologyBaseChange_hodgeCohomologyScale`), and satisfies identity and composition
-laws (`Functor.hodgeCohomologyBaseChange_id`, `Functor.hodgeCohomologyBaseChange_comp`).
+Given a homomorphism of commutative rings $`f` from $`E` to $`k` and a functor $`N` from
+{name}`CommAlgCat` $`E` to {name}`AddCommGrpCat`, restriction of scalars along $`f` induces an
+$`f`-semilinear base-change map
+$`\operatorname{hodgeCohomologyBaseChange}(N, f, q) : H^q_{\mathrm{Hdg}}(N) \to
+H^q_{\mathrm{Hdg}}(N \circ \operatorname{restrictScalars}(f))`. It is
+compatible with pullbacks
+({forward (full := CategoryTheory.NatTrans.hodgeCohomologyBaseChange_hodgeCohomologyPullback)}`NatTrans.hodgeCohomologyBaseChange_hodgeCohomologyPullback`),
+intertwines scaling by $`c : E` with scaling by $`f(c) : k`
+({forward (full := CategoryTheory.Functor.hodgeCohomologyBaseChange_hodgeCohomologyScale)}`Functor.hodgeCohomologyBaseChange_hodgeCohomologyScale`),
+and satisfies identity and composition laws
+({forward (full := CategoryTheory.Functor.hodgeCohomologyBaseChange_id)}`Functor.hodgeCohomologyBaseChange_id`,
+{forward (full := CategoryTheory.Functor.hodgeCohomologyBaseChange_comp)}`Functor.hodgeCohomologyBaseChange_comp`).
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.hodgeCohomologyBaseChange`: `f`-semilinear base-change map on
-  `HodgeCohomology`, with `@[simp]` characterizing lemmas `toExt_hodgeCohomologyBaseChange` and
-  `hodgeCohomologyBaseChange_toExt_symm`.
-* `CategoryTheory.NatTrans.hodgeCohomologyBaseChange_hodgeCohomologyPullback`: `@[simp]`
-  compatibility of base change with `NatTrans.hodgeCohomologyPullback`.
-* `CategoryTheory.Functor.hodgeCohomologyBaseChange_hodgeCohomologyScale`: `@[simp]`
-  compatibility of base change with `Functor.hodgeCohomologyScale`.
-* `CategoryTheory.Functor.hodgeCohomologyBaseChange_id` and
-  `CategoryTheory.Functor.hodgeCohomologyBaseChange_comp`: identity and composition laws for
-  base change.
+* {forward}`CategoryTheory.Functor.hodgeCohomologyBaseChange`: $`f`-semilinear base-change map on
+  {name (full := CategoryTheory.Functor.HodgeCohomology)}`HodgeCohomology`, with {attr}`@[simp]`
+  characterizing lemmas
+  {forward (full := CategoryTheory.Functor.toExt_hodgeCohomologyBaseChange)}`toExt_hodgeCohomologyBaseChange`
+  and
+  {forward (full := CategoryTheory.Functor.hodgeCohomologyBaseChange_toExt_symm)}`hodgeCohomologyBaseChange_toExt_symm`.
+* {forward}`CategoryTheory.NatTrans.hodgeCohomologyBaseChange_hodgeCohomologyPullback`:
+  {attr}`@[simp]` compatibility of base change with
+  {name (full := CategoryTheory.NatTrans.hodgeCohomologyPullback)}`NatTrans.hodgeCohomologyPullback`.
+* {forward}`CategoryTheory.Functor.hodgeCohomologyBaseChange_hodgeCohomologyScale`: {attr}`@[simp]`
+  compatibility of base change with
+  {name (full := CategoryTheory.Functor.hodgeCohomologyScale)}`Functor.hodgeCohomologyScale`.
+* {forward}`CategoryTheory.Functor.hodgeCohomologyBaseChange_id` and
+  {forward}`CategoryTheory.Functor.hodgeCohomologyBaseChange_comp`: identity and composition laws
+  for base change.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/Hodge/Site.lean` (`New.Variety.HodgeH.baseChange`,
-`New.Variety.HodgeH.baseChange_map`), generalized from an `E`-algebra `k` in universe `0` to an
-arbitrary ring homomorphism `f : E →+* k` in any universe and upgraded to an `f`-semilinear map.
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/Cohomology/Hodge/Site.lean][Site] (the source's Hodge base-change map, its
+compatibility lemma with maps), generalized from an $`E`-algebra $`k` in universe $`0` to an
+arbitrary ring homomorphism $`f` from $`E` to $`k` in any universe and upgraded to an
+$`f`-semilinear map.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Site]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean
 -/
 
 public section
@@ -57,8 +73,9 @@ variable [HasExt.{t'} (HodgePair.{u} k ⥤ AddCommGrpCat.{u})]
 
 namespace Functor
 
-/-- Base change on Hodge cohomology along a ring homomorphism `f : E →+* k`: an `f`-semilinear
-map `H^q_Hdg(N) →ₛₗ[f] H^q_Hdg(CommAlgCat.restrictScalars f ⋙ N)`. -/
+/-- Base change on Hodge cohomology along a ring homomorphism {lean}`f : E →+* k`: an
+{lean}`f`-semilinear map
+$`H^q_{\mathrm{Hdg}}(N) \to H^q_{\mathrm{Hdg}}(N \circ \operatorname{CommAlgCat.restrictScalars}(f))`. -/
 noncomputable def hodgeCohomologyBaseChange
     (N : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}) (f : E →+* k) (q : ℕ) :
     N.HodgeCohomology.{t} q →ₛₗ[f]
@@ -68,7 +85,7 @@ noncomputable def hodgeCohomologyBaseChange
     f.whiskerLeft_hodgePairRestrictScalars_exteriorAction
     (whiskerRight f.hodgePairRestrictScalarsSqZeroExtIso.inv N) q
 
-/-- Underlying `Ext` formula for `hodgeCohomologyBaseChange`. -/
+/-- Underlying {name}`Ext` formula for {name}`hodgeCohomologyBaseChange`. -/
 @[simp]
 theorem toExt_hodgeCohomologyBaseChange
     (N : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}) (f : E →+* k) (q : ℕ)
@@ -82,7 +99,8 @@ theorem toExt_hodgeCohomologyBaseChange
     f.whiskerLeft_hodgePairRestrictScalars_exteriorAction
     (whiskerRight f.hodgePairRestrictScalarsSqZeroExtIso.inv N) q x
 
-/-- Evaluation of `hodgeCohomologyBaseChange` on a class built with `ExtWithAction.toExt.symm`. -/
+/-- Evaluation of {name}`hodgeCohomologyBaseChange` on a class built with
+the inverse ({name}`Equiv.symm`) of {name}`ExtWithAction.toExt`. -/
 @[simp]
 theorem hodgeCohomologyBaseChange_toExt_symm
     (N : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}) (f : E →+* k) (q : ℕ)
@@ -99,7 +117,7 @@ theorem hodgeCohomologyBaseChange_toExt_symm
     f.whiskerLeft_hodgePairRestrictScalars_exteriorAction
     (whiskerRight f.hodgePairRestrictScalarsSqZeroExtIso.inv N) q y
 
-/-- Base change intertwines scaling by `c : E` with scaling by `f c : k`. -/
+/-- Base change intertwines scaling by $`c : E` with scaling by {lean}`f c : k`. -/
 @[simp]
 theorem hodgeCohomologyBaseChange_hodgeCohomologyScale
     (N : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}) (f : E →+* k) (c : E) (q : ℕ)
@@ -139,7 +157,7 @@ theorem hodgeCohomologyBaseChange_hodgeCohomologyScale
     (a' := a') (γ := γ) hnat (ExtWithAction.toExt _ x)).symm
 
 /-- Base change along the identity ring homomorphism agrees with pullback along
-`RingHom.commAlgCatRestrictScalarsId`. -/
+{name}`RingHom.commAlgCatRestrictScalarsId`. -/
 @[simp]
 theorem hodgeCohomologyBaseChange_id
     (N : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}) (q : ℕ)
@@ -164,8 +182,8 @@ theorem hodgeCohomologyBaseChange_id
   exact congrArg (fun e ↦ (Ext.mk₀ _).comp e (zero_add q))
     (Ext.comp_mk₀_id (ExtWithAction.toExt _ x))
 
-/-- Base change along `g.comp f` agrees with successive base changes along `f` and `g`, up to
-pullback along `f.commAlgCatRestrictScalarsComp g`. -/
+/-- Base change along {lean}`g.comp f` agrees with successive base changes along {lean}`f` and
+{lean}`g`, up to pullback along {lean}`f.commAlgCatRestrictScalarsComp g`. -/
 theorem hodgeCohomologyBaseChange_comp {L : Type u} [CommRing L]
     [HasExt.{t''} (HodgePair.{u} L ⥤ AddCommGrpCat.{u})]
     (N : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}) (f : E →+* k) (g : k →+* L) (q : ℕ)
@@ -200,7 +218,8 @@ end Functor
 
 namespace NatTrans
 
-/-- Base change commutes with pullback along a natural transformation `α : N' ⟶ N`. -/
+/-- Base change commutes with pullback along a natural transformation
+$`\alpha : N' \longrightarrow N`. -/
 @[simp]
 theorem hodgeCohomologyBaseChange_hodgeCohomologyPullback
     {N N' : _root_.CommAlgCat.{u} E ⥤ AddCommGrpCat.{u}} (α : N' ⟶ N) (f : E →+* k) (q : ℕ)

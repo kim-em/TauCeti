@@ -8,18 +8,21 @@ module
 public import Mathlib.CategoryTheory.Abelian.EpiWithInjectiveKernel
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms with an injective kernel are the injective fibrations
 
 In an abelian category, a morphism is an epimorphism with an injective kernel (Mathlib's
-`CategoryTheory.Abelian.epiWithInjectiveKernel`) if and only if it has the right lifting property
-with respect to every monomorphism
-(`CategoryTheory.Abelian.epiWithInjectiveKernel_iff_rlp_monomorphisms`). Mathlib proves the
-forward implication as `CategoryTheory.Abelian.epiWithInjectiveKernel.hasLiftingProperty`; the
-converse lifts against `0 ⟶ Y` to split `p : X ⟶ Y`, and the kernel of `p` inherits the lifting
-property as a base change of `p`. This is the degreewise form of the fibrations of the injective
-model structure on cochain complexes.
+{name}`CategoryTheory.Abelian.epiWithInjectiveKernel`) if and only if it has the right lifting
+property with respect to every monomorphism
+({forward}`CategoryTheory.Abelian.epiWithInjectiveKernel_iff_rlp_monomorphisms`). Mathlib proves the
+forward implication as {name}`CategoryTheory.Abelian.epiWithInjectiveKernel.hasLiftingProperty`; the
+converse lifts against $`0 \longrightarrow Y` to split $`p : X \longrightarrow Y`, and the kernel of
+$`p` inherits the lifting property as a base change of $`p`. This is the degreewise form of the
+fibrations of the injective model structure on cochain complexes.
 -/
 
 public section

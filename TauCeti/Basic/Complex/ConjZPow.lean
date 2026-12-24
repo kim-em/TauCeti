@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating integer powers of purely imaginary numbers
 
-A purely imaginary complex number `c` satisfies `conj c = -c`, so conjugating an integer power
-`c ^ p` multiplies it by the sign `(-1) ^ p`.
+A purely imaginary complex number $`c` satisfies $`\operatorname{conj}(c) = -c`, so conjugating an
+integer power $`c^p` multiplies it by the sign $`(-1)^p`.
 
 ## Main results
 
-* `Complex.conj_zpow_of_conj_eq_neg`: conjugating an integer power `c ^ p` of a purely imaginary
-  number multiplies it by the sign `(-1) ^ p`.
+* {forward}`Complex.conj_zpow_of_conj_eq_neg`: conjugating an integer power $`c^p` of a purely
+  imaginary number multiplies it by the sign $`(-1)^p`.
 -/
 
 public section
@@ -25,7 +28,7 @@ public section
 namespace Complex
 
 /-- Conjugation of a power of a purely imaginary number is the power multiplied by the sign
-`(-1) ^ p`. -/
+$`(-1)^p`. -/
 theorem conj_zpow_of_conj_eq_neg {c : ℂ} (hc : starRingEnd ℂ c = -c) (p : ℤ) :
     starRingEnd ℂ (c ^ p) = (p.negOnePow : ℂ) * c ^ p := by
   rw [map_zpow₀, hc]

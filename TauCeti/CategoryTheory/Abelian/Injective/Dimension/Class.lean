@@ -10,22 +10,28 @@ public import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Class
 
 import TauCeti.Algebra.Homology.Ext.Equivalence
 import TauCeti.Data.ENat.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded injective dimension subcategories
 
-This file studies the object properties `ℐ_{≤ n}` and `ℐ_{< ∞}` of objects of bounded or finite
-injective dimension in an abelian category `C`, dual to the projective dimension subcategories in
-`TauCeti.CategoryTheory.Abelian.Projective.Dimension.Class`.
+This file studies the object properties $`\mathcal{I}_{\le n}` and $`\mathcal{I}_{< \infty}` of
+objects of bounded or finite injective dimension in an abelian category $`C`, dual to the projective
+dimension subcategories in {module}`TauCeti.CategoryTheory.Abelian.Projective.Dimension.Class`.
 
-The classes `hasInjectiveDimensionLE C n` and `hasFiniteInjectiveDimension C` are closed under
-retracts, extensions, isomorphisms, finite products, finite coproducts, and cokernels of
-monomorphisms between their objects; when `C` has enough injectives, they are Auslander–Reiten
-coresolving. Moreover, `hasFiniteInjectiveDimension` is a closed class (`IsClosedClass`).
+The classes `hasInjectiveDimensionLE C n` and
+{forward (full := CategoryTheory.ObjectProperty.hasFiniteInjectiveDimension)}`hasFiniteInjectiveDimension`
+of $`C` are closed under retracts, extensions, isomorphisms, finite products, finite coproducts, and
+cokernels of monomorphisms between their objects; when $`C` has enough injectives, they are
+Auslander–Reiten coresolving. Moreover,
+{forward (full := CategoryTheory.ObjectProperty.hasFiniteInjectiveDimension)}`hasFiniteInjectiveDimension`
+is a closed class ({name (full := CategoryTheory.ObjectProperty.IsClosedClass)}`IsClosedClass`).
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Adv. Math. 86 (1991), 111–152, §3.
 -/
 
@@ -37,36 +43,37 @@ namespace CategoryTheory.ObjectProperty
 
 variable (C : Type*) [Category* C] [Abelian C]
 
-/-- The object property `ℐ_{≤ n}` of objects of injective dimension at most `n`. -/
+/-- The object property $`\mathcal{I}_{\le n}` of objects of injective dimension at most {lean}`n`.
+-/
 def hasInjectiveDimensionLE (n : ℕ) : ObjectProperty C :=
   fun X ↦ HasInjectiveDimensionLE X n
 
-/-- The object property `ℐ_{< ∞}` of objects of finite injective dimension. -/
+/-- The object property $`\mathcal{I}_{< \infty}` of objects of finite injective dimension. -/
 def hasFiniteInjectiveDimension : ObjectProperty C :=
   fun X ↦ injectiveDimension X < ⊤
 
 variable {C}
 
-/-- Membership in `hasInjectiveDimensionLE C n`. -/
+/-- Membership in {lean}`hasInjectiveDimensionLE C n`. -/
 @[simp]
 theorem hasInjectiveDimensionLE_iff (n : ℕ) (X : C) :
     hasInjectiveDimensionLE C n X ↔ HasInjectiveDimensionLE X n :=
   (Iff.rfl)
 
-/-- Membership in `hasFiniteInjectiveDimension C`. -/
+/-- Membership in {lean}`hasFiniteInjectiveDimension C`. -/
 @[simp]
 theorem hasFiniteInjectiveDimension_iff (X : C) :
     hasFiniteInjectiveDimension C X ↔ injectiveDimension X < ⊤ :=
   (Iff.rfl)
 
-/-- An object has finite injective dimension iff it has injective dimension `≤ n` for some
-`n : ℕ`. -/
+/-- An object has finite injective dimension iff it has injective dimension $`\le n` for some
+$`n : \mathbb{N}`. -/
 theorem hasFiniteInjectiveDimension_iff_exists (X : C) :
     hasFiniteInjectiveDimension C X ↔ ∃ n : ℕ, HasInjectiveDimensionLE X n :=
   (hasFiniteInjectiveDimension_iff X).trans <|
     lt_top_iff_ne_top.trans (injectiveDimension_ne_top_iff X)
 
-/-- Objects of injective dimension `≤ 0` are precisely the injective objects. -/
+/-- Objects of injective dimension $`\le 0` are precisely the injective objects. -/
 theorem hasInjectiveDimensionLE_zero_eq_isInjective :
     hasInjectiveDimensionLE C 0 = isInjective C := by
   ext X
@@ -75,7 +82,8 @@ theorem hasInjectiveDimensionLE_zero_eq_isInjective :
 
 section Opposite
 
-/-- The opposite of `ℐ_{≤ n}` on `C` is `𝒫_{≤ n}` on `Cᵒᵖ`. -/
+/-- The opposite of $`\mathcal{I}_{\le n}` on {lean}`C` is $`\mathcal{P}_{\le n}` on
+$`C^{\mathrm{op}}`. -/
 @[simp]
 theorem op_hasInjectiveDimensionLE (n : ℕ) :
     (hasInjectiveDimensionLE C n).op = hasProjectiveDimensionLE Cᵒᵖ n := by
@@ -83,7 +91,8 @@ theorem op_hasInjectiveDimensionLE (n : ℕ) :
   simp [hasInjectiveDimensionLE_iff, hasProjectiveDimensionLE_iff,
     ← hasProjectiveDimensionLE_op_iff]
 
-/-- The opposite of `𝒫_{≤ n}` on `C` is `ℐ_{≤ n}` on `Cᵒᵖ`. -/
+/-- The opposite of $`\mathcal{P}_{\le n}` on {lean}`C` is $`\mathcal{I}_{\le n}` on
+$`C^{\mathrm{op}}`. -/
 @[simp]
 theorem op_hasProjectiveDimensionLE (n : ℕ) :
     (hasProjectiveDimensionLE C n).op = hasInjectiveDimensionLE Cᵒᵖ n := by
@@ -91,7 +100,8 @@ theorem op_hasProjectiveDimensionLE (n : ℕ) :
   simp [hasProjectiveDimensionLE_iff, hasInjectiveDimensionLE_iff,
     ← hasInjectiveDimensionLE_op_iff]
 
-/-- The opposite of `ℐ_{< ∞}` on `C` is `𝒫_{< ∞}` on `Cᵒᵖ`. -/
+/-- The opposite of $`\mathcal{I}_{< \infty}` on {lean}`C` is $`\mathcal{P}_{< \infty}` on
+$`C^{\mathrm{op}}`. -/
 @[simp]
 theorem op_hasFiniteInjectiveDimension :
     (hasFiniteInjectiveDimension C).op = hasFiniteProjectiveDimension Cᵒᵖ := by
@@ -99,7 +109,8 @@ theorem op_hasFiniteInjectiveDimension :
   simp [hasFiniteProjectiveDimension_iff, hasFiniteInjectiveDimension_iff,
     ← projectiveDimension_op X.unop]
 
-/-- The opposite of `𝒫_{< ∞}` on `C` is `ℐ_{< ∞}` on `Cᵒᵖ`. -/
+/-- The opposite of $`\mathcal{P}_{< \infty}` on {lean}`C` is $`\mathcal{I}_{< \infty}` on
+$`C^{\mathrm{op}}`. -/
 @[simp]
 theorem op_hasFiniteProjectiveDimension :
     (hasFiniteProjectiveDimension C).op = hasFiniteInjectiveDimension Cᵒᵖ := by
@@ -111,7 +122,7 @@ end Opposite
 
 section Monotonicity
 
-/-- Monotonicity of `ℐ_{≤ n}` in `n`. -/
+/-- Monotonicity of $`\mathcal{I}_{\le n}` in {lean}`n`. -/
 theorem hasInjectiveDimensionLE_mono {m n : ℕ} (h : m ≤ n) :
     hasInjectiveDimensionLE C m ≤ hasInjectiveDimensionLE C n := by
   intro X hX
@@ -119,13 +130,13 @@ theorem hasInjectiveDimensionLE_mono {m n : ℕ} (h : m ≤ n) :
   have : HasInjectiveDimensionLT X (m + 1) := hX
   exact hasInjectiveDimensionLT_of_ge X (m + 1) (n + 1) (Nat.add_le_add_right h 1)
 
-/-- Every object of injective dimension `≤ n` has finite injective dimension. -/
+/-- Every object of injective dimension $`\le n` has finite injective dimension. -/
 theorem hasInjectiveDimensionLE_le_hasFiniteInjectiveDimension (n : ℕ) :
     hasInjectiveDimensionLE C n ≤ hasFiniteInjectiveDimension C :=
   fun X hX ↦ (hasFiniteInjectiveDimension_iff_exists X).2
     ⟨n, (hasInjectiveDimensionLE_iff n X).1 hX⟩
 
-/-- `ℐ_{< ∞}` is the union of `ℐ_{≤ n}` over all `n : ℕ`. -/
+/-- $`\mathcal{I}_{< \infty}` is the union of $`\mathcal{I}_{\le n}` over all $`n : \mathbb{N}`. -/
 theorem hasFiniteInjectiveDimension_eq_iSup :
     hasFiniteInjectiveDimension C = ⨆ n : ℕ, hasInjectiveDimensionLE C n := by
   ext X
@@ -193,7 +204,7 @@ open CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- In a short exact sequence, if the left and middle objects have injective dimension `≤ n`,
+/-- In a short exact sequence, if the left and middle objects have injective dimension $`\le n`,
 then so does the right object. -/
 theorem hasInjectiveDimensionLE_X₃ {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ)
     (h₁ : HasInjectiveDimensionLE S.X₁ n) (h₂ : HasInjectiveDimensionLE S.X₂ n) :
@@ -226,7 +237,7 @@ open CategoryTheory.ObjectProperty
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
-/-- Equivalences of abelian categories preserve `ℐ_{≤ n}` via inverse image. -/
+/-- Equivalences of abelian categories preserve $`\mathcal{I}_{\le n}` via inverse image. -/
 @[simp]
 theorem inverseImage_hasInjectiveDimensionLE (e : C ≌ D) (n : ℕ) :
     (hasInjectiveDimensionLE D n).inverseImage e.functor = hasInjectiveDimensionLE C n := by
@@ -234,7 +245,7 @@ theorem inverseImage_hasInjectiveDimensionLE (e : C ≌ D) (n : ℕ) :
   simp only [prop_inverseImage_iff, hasInjectiveDimensionLE_iff]
   exact e.hasInjectiveDimensionLT_functor_obj_iff X (n + 1)
 
-/-- Equivalences of abelian categories preserve `ℐ_{< ∞}` via inverse image. -/
+/-- Equivalences of abelian categories preserve $`\mathcal{I}_{< \infty}` via inverse image. -/
 @[simp]
 theorem inverseImage_hasFiniteInjectiveDimension (e : C ≌ D) :
     (hasFiniteInjectiveDimension D).inverseImage e.functor = hasFiniteInjectiveDimension C := by

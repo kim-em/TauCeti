@@ -17,50 +17,68 @@ public import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison
 public import TauCeti.CategoryTheory.Preadditive.Projective.FunctorCategory
 public import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived completeness of functor cohomology and comparisons modulo a scalar
 
-Let `S` be a ring, `Φ : C ⥤ ModuleCat S` a functor of coefficients,
-`N : C ⥤ AddCommGrpCat` and `a : S`. The mod-`a` sequence API (`ModShortExact` and its
-constructor) works over any ring `S`; commutativity of `S` is needed only for the scalar
-action on cohomology, in the `CategoryTheory.Functor` section below.
+Let $`S` be a ring, $`\Phi \colon C \to \operatorname{ModuleCat}(S)` a functor of coefficients,
+$`N \colon C \to \operatorname{AddCommGrpCat}` and $`a \in S`. The mod-$`a` sequence API
+({forward}`TauCeti.ModShortExact` and its constructor) works over any ring $`S`; commutativity of
+$`S` is needed only for the scalar action on cohomology, in the {name}`CategoryTheory.Functor`
+section below.
 
-The cohomology groups `Extⁿ(N, Φ)` carry an `S`-module
-structure (`TauCeti.Abelian.ExtWithAction (CategoryTheory.Functor.moduleScalarAction Φ) N n`),
-in which `a • x` is the push-forward of `x` along multiplication by `a` on the coefficients.
+The cohomology groups $`\operatorname{Ext}^n(N, \Phi)` carry an $`S`-module
+structure ({name}`TauCeti.Abelian.ExtWithAction` for the action
+{name}`CategoryTheory.Functor.moduleScalarAction` of $`\Phi`, at $`N` and $`n`),
+in which $`a \cdot x` is the push-forward of $`x` along multiplication by $`a` on the
+coefficients.
 
 ## Main results
 
-* `TauCeti.ModShortExact`: the short exact sequence `0 → Φ → Φ → G → 0` whose first map is
-  multiplication by `a` and whose second map is a reduction `q` modulo `a`; it is produced
-  from objectwise torsion-freeness and reduction data by
-  `TauCeti.modShortExact_of_isSMulRegular_of_isSMulReductionMod`, and a class killed by `q`
-  is a multiple of `a` (`TauCeti.ModShortExact.exists_smul_eq_of_comp_mk₀_eq_zero`).
-* `CategoryTheory.Functor.isDerivedComplete_extWithAction`: if every value `Φ(A)` is derived
-  `I`-complete for an ideal `I` of `S`, then every cohomology group `Extⁿ(N, Φ)` is derived
-  `I`-complete, under the size hypotheses stated there.
-* `CategoryTheory.Functor.IsExtComparisonBijective.of_mod`: the adic step. If a comparison of
-  coefficient functors is bijective after reduction modulo `a`, and the cohomology groups are
-  derived `a`-complete, then the comparison is bijective.
+* {forward}`TauCeti.ModShortExact`: the short exact sequence $`0 \to \Phi \to \Phi \to G \to 0`
+  whose first map is multiplication by $`a` and whose second map is a reduction $`q` modulo
+  $`a`; it is produced from objectwise torsion-freeness and reduction data by
+  {forward}`TauCeti.modShortExact_of_isSMulRegular_of_isSMulReductionMod`, and a class killed by
+  $`q` is a multiple of $`a` ({forward}`TauCeti.ModShortExact.exists_smul_eq_of_comp_mk₀_eq_zero`).
+* {forward}`CategoryTheory.Functor.isDerivedComplete_extWithAction`: if every value $`\Phi(A)` is
+  derived $`I`-complete for an ideal $`I` of $`S`, then every cohomology group
+  $`\operatorname{Ext}^n(N, \Phi)` is derived $`I`-complete, under the size hypotheses stated
+  there.
+* {forward}`CategoryTheory.Functor.IsExtComparisonBijective.of_mod`: the adic step. If a comparison
+  of coefficient functors is bijective after reduction modulo $`a`, and the cohomology groups are
+  derived $`a`-complete, then the comparison is bijective.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/PadicComparison/Completion.lean` (declarations
-  `New.Variety.IsDerivedComplete.cohomology`,
-  `New.Variety.modShortExact_of_isSMulRegular_of_isReductionMod`,
-  `New.Variety.ModShortExact.exists_smul_eq_of_push_eq_zero`,
-  `New.Variety.Comparison.IsBijective.of_mod`) and
-  `src/Lib/PadicComparison/Descent/TestCategory.lean` (`New.Variety.IsReductionMod`);
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [src/Lib/PadicComparison/Completion.lean][Completion] (declarations
+  [New.Variety.IsDerivedComplete.cohomology][Completion-187],
+  [New.Variety.modShortExact\_of\_isSMulRegular\_of\_isReductionMod][Completion-220],
+  [New.Variety.ModShortExact.exists\_smul\_eq\_of\_push\_eq\_zero][Completion-245],
+  [New.Variety.Comparison.IsBijective.of\_mod][Completion-273]) and
+  [src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory]
+  ([New.Variety.IsReductionMod][TestCategory-493]);
   Apache 2.0, Copyright 2026 Anthropic, PBC. The statements and proof plans are adapted from
-  these declarations, restated with Mathlib's `Ext` groups, the telescope definition of
-  derived completeness of `TauCeti.RingTheory.AdicCompletion.DerivedComplete`, and the
-  comparison maps of `TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison`. The
-  ported constructor `New.Variety.modShortExact_of_isSMulRegular_of_isReductionMod` lives in
-  this file, as `TauCeti.modShortExact_of_isSMulRegular_of_isSMulReductionMod`.
+  these declarations, restated with Mathlib's {name (full := CategoryTheory.Abelian.Ext)}`Ext`
+  groups, the telescope definition of derived completeness of
+  {module -checked}`TauCeti.RingTheory.AdicCompletion.DerivedComplete`, and the comparison maps of
+  {module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison`. The ported constructor
+  [New.Variety.modShortExact\_of\_isSMulRegular\_of\_isReductionMod][Completion-220] lives in this
+  file, as {forward}`TauCeti.modShortExact_of_isSMulRegular_of_isSMulReductionMod`.
 * Stacks Project, Section 15.93, Tag 091N, in particular the derived Nakayama lemma
   (Tag 0G1U) and successive approximation.
+
+[Completion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean
+[Completion-187]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean#L187
+[Completion-220]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean#L220
+[Completion-245]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean#L245
+[Completion-273]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean#L273
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[TestCategory-493]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean#L493
 -/
 
 public section
@@ -74,27 +92,28 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C]
   {S : Type*} [Ring S] {Φ : C ⥤ ModuleCat.{w} S}
 
-/-- The sequence `0 → Φ → Φ → G → 0` whose first map is multiplication by `a` on the
-coefficients `Φ` and whose second map is `q` is short exact. -/
+/-- The sequence $`0 \to \Phi \to \Phi \to G \to 0` whose first map is multiplication by {lean}`a`
+on the coefficients {lean}`Φ` and whose second map is {lean}`q` is short exact. -/
 def ModShortExact {G : C ⥤ AddCommGrpCat.{w}} (a : S) (q : Functor.moduleCoeff Φ ⟶ G) :
     Prop :=
   ∃ zero_comp : (Functor.moduleScalarAction Φ a).asHom ≫ q = 0,
     (ShortComplex.mk (Functor.moduleScalarAction Φ a).asHom q zero_comp).ShortExact
 
-/-- The defining property of the mod-`a` short exact sequence, stated as an `Iff` so that
-it can be used from other modules. -/
+/-- The defining property of the mod-{lean}`a` short exact sequence, stated as an {name}`Iff` so
+that it can be used from other modules. -/
 theorem modShortExact_iff {G : C ⥤ AddCommGrpCat.{w}} (a : S) (q : Functor.moduleCoeff Φ ⟶ G) :
     ModShortExact a q ↔ ∃ zero_comp : (Functor.moduleScalarAction Φ a).asHom ≫ q = 0,
       (ShortComplex.mk (Functor.moduleScalarAction Φ a).asHom q zero_comp).ShortExact :=
   Iff.rfl
 
-/-- If every `Φ A` is `b`-torsion-free and `q` is a reduction modulo `b` at every `A`, then
-`0 → Φ → Φ → G → 0` is short exact, the first map being multiplication by `b`.
+/-- If every $`\Phi A` is {lean}`b`-torsion-free and {lean}`q` is a reduction modulo {lean}`b` at
+every $`A`, then $`0 \to \Phi \to \Phi \to G \to 0` is short exact, the first map being
+multiplication by {lean}`b`.
 
-Adapted from `grh-lean`, https://github.com/lsernau/grh-lean, file
-`src/Lib/PadicComparison/Completion.lean`, declaration
-`New.Variety.modShortExact_of_isSMulRegular_of_isReductionMod`; Apache 2.0,
-Copyright 2026 Anthropic, PBC. -/
+Adapted from grh-lean, https://github.com/lsernau/grh-lean, file
+src/Lib/PadicComparison/Completion.lean, declaration for the source's lemma on short exactness
+modulo a regular element (in its namespace New.Variety); Apache 2.0, Copyright 2026 Anthropic, PBC.
+-/
 theorem modShortExact_of_isSMulRegular_of_isSMulReductionMod
     {G : C ⥤ AddCommGrpCat.{w}} {q : Functor.moduleCoeff Φ ⟶ G} {b : S}
     (h_regular : ∀ A : C, IsSMulRegular (Φ.obj A) b)
@@ -127,7 +146,8 @@ theorem modShortExact_of_isSMulRegular_of_isSMulReductionMod
   · intro A
     exact (h_red A).1
 
-/-- A class of `Extⁿ(N, Φ)` killed by the reduction `q` modulo `a` is a multiple of `a`. -/
+/-- A class of $`\operatorname{Ext}^n(N, \Phi)` killed by the reduction {lean}`q` modulo {lean}`a`
+is a multiple of {lean}`a`. -/
 theorem ModShortExact.exists_smul_eq_of_comp_mk₀_eq_zero [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     {N : C ⥤ AddCommGrpCat.{w}} {a : S} {G : C ⥤ AddCommGrpCat.{w}}
     {q : Functor.moduleCoeff Φ ⟶ G} (h_exact : ModShortExact a q) {n : ℕ}
@@ -155,11 +175,11 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {S : Type*} [CommRing S] {Φ : C ⥤ ModuleCat.{w} S} {Φ' : C' ⥤ ModuleCat.{w} S}
   {N : C ⥤ AddCommGrpCat.{w}} {N' : C' ⥤ AddCommGrpCat.{w}} {a : S}
 
-/-! ### Derived completeness of cohomology -/
+/-! # Derived completeness of cohomology -/
 
 omit [HasExt (C ⥤ AddCommGrpCat)] in
-/-- Injectivity of the telescope map on sequences of morphisms `N ⟶ Φ`: a sequence killed
-by it vanishes at every object and every element, by derived completeness of the values. -/
+/-- Injectivity of the telescope map on sequences of morphisms $`N \longrightarrow \Phi`: a sequence
+killed by it vanishes at every object and every element, by derived completeness of the values. -/
 private lemma injective_telescope_hom {f : S} {I : Ideal S} (hf : f ∈ I)
     (hΦ : ∀ A : C, IsDerivedComplete I (Φ.obj A)) (N : C ⥤ AddCommGrpCat.{w}) :
     Function.Injective fun (g : ℕ → (N ⟶ moduleCoeff Φ)) (j : ℕ) ↦
@@ -189,8 +209,8 @@ private lemma injective_telescope_hom {f : S} {I : Ideal S} (hf : f ∈ I)
   exact hinj j
 
 omit [HasExt (C ⥤ AddCommGrpCat)] in
-/-- Surjectivity of the telescope map on sequences of morphisms `N ⟶ Φ`: solve the telescope
-equation at every object and element; the solutions are additive and natural because the
+/-- Surjectivity of the telescope map on sequences of morphisms $`N \longrightarrow \Phi`: solve the
+telescope equation at every object and element; the solutions are additive and natural because the
 telescope inverse is linear and commutes with postcomposition by linear maps. -/
 private lemma surjective_telescope_hom {f : S} {I : Ideal S} (hf : f ∈ I)
     (hΦ : ∀ A : C, IsDerivedComplete I (Φ.obj A)) (N : C ⥤ AddCommGrpCat.{w}) :
@@ -244,17 +264,18 @@ private lemma surjective_telescope_hom {f : S} {I : Ideal S} (hf : f ∈ I)
   exact hcong
 
 omit [HasExt (C ⥤ AddCommGrpCat)] in
-/-- The telescope map for `f ∈ I` on `Ext⁰(N, Φ)`, transferred along
-`Ext.addEquiv₀` to sequences of morphisms `N ⟶ Φ`, is bijective when every `Φ A` is derived
-`I`-complete: at every object it is the telescope map of `Φ A`, evaluated pointwise. -/
+/-- The telescope map for $`f \in I` on $`\operatorname{Ext}^0(N, \Phi)`, transferred along
+{name}`Ext.addEquiv₀` to sequences of morphisms $`N \longrightarrow \Phi`, is bijective when every
+$`\Phi A` is derived {lean}`I`-complete: at every object it is the telescope map of $`\Phi A`,
+evaluated pointwise. -/
 private lemma bijective_telescope_hom {f : S} {I : Ideal S} (hf : f ∈ I)
     (hΦ : ∀ A : C, IsDerivedComplete I (Φ.obj A)) (N : C ⥤ AddCommGrpCat.{w}) :
     Bijective fun (g : ℕ → (N ⟶ moduleCoeff Φ)) (j : ℕ) ↦
       g j - g (j + 1) ≫ (moduleScalarAction Φ f).asHom :=
   ⟨injective_telescope_hom hf hΦ N, surjective_telescope_hom hf hΦ N⟩
 
-/-- Degree zero of `isDerivedComplete_extWithAction`: the telescope map on `Ext⁰(N, Φ)` is
-bijective, by transfer along `Ext.addEquiv₀`. -/
+/-- Degree zero of {forward}`isDerivedComplete_extWithAction`: the telescope map on
+$`\operatorname{Ext}^0(N, \Phi)` is bijective, by transfer along {name}`Ext.addEquiv₀`. -/
 private lemma bijective_telescope_extWithAction_zero {f : S} {I : Ideal S} (hf : f ∈ I)
     (hΦ : ∀ A : C, IsDerivedComplete I (Φ.obj A)) (N : C ⥤ AddCommGrpCat.{w}) :
     Bijective (telescope (ExtWithAction (moduleScalarAction Φ) N 0) f) := by
@@ -288,15 +309,18 @@ private lemma bijective_telescope_extWithAction_zero {f : S} {I : Ideal S} (hf :
     exact hbij.comp E.bijective
   exact (E.bijective.of_comp_iff' _).1 hcomp
 
-/-- If every value of `Φ` is derived `I`-complete, then every cohomology group
-`Extⁿ(N, Φ)` is derived `I`-complete: derived completeness of the coefficients passes to
-functor cohomology in every degree. For the principal ideal `I = Ideal.span {a}` this is
-the completeness input that the adic comparison step `IsExtComparisonBijective.of_mod`
-consumes. The two size hypotheses assume coproducts in `AddCommGrpCat.{w}` indexed by the
-objects of `C` and by the hom-sets of `C`. They do not hold for `C = TauCeti.TestRingCat.{u}`
-with coefficients in `ModuleCat.{u}`: `TestRingCat.{u}` is a `Type (u + 1)`, and
-`AddCommGrpCat.{u}` has no coproducts indexed by a `Type (u + 1)`. At that universe the
-statement is therefore not currently available at that universe. -/
+/-- If every value of {lean}`Φ` is derived {lean}`I`-complete, then every cohomology group
+$`\operatorname{Ext}^n(N, \Phi)` is derived {lean}`I`-complete: derived completeness of the
+coefficients passes to functor cohomology in every degree. For the principal ideal
+$`I = (a)` this is the completeness input that the adic comparison step
+{forward}`IsExtComparisonBijective.of_mod` consumes. The two size hypotheses assume coproducts in
+{lean}`AddCommGrpCat.{w}` indexed by the objects of {lean}`C` and by the hom-sets of {lean}`C`. They
+do not hold when {lean}`C` is
+{name (scope := "TauCeti.Algebra.Category.Ring.TestRing")}`TauCeti.TestRingCat` at universe level
+$`u`, with coefficients in {lean}`ModuleCat.{u}`: that category is a {lean}`Type (u + 1)`, and
+{lean}`AddCommGrpCat.{u}` has no coproducts indexed
+by a {lean}`Type (u + 1)`. At that universe the statement is therefore not currently available at
+that universe. -/
 theorem isDerivedComplete_extWithAction {I : Ideal S}
     [Limits.HasColimitsOfShape (Discrete C) AddCommGrpCat.{w}]
     [∀ a b : C, Limits.HasCoproductsOfShape (a ⟶ b) AddCommGrpCat.{w}]
@@ -361,12 +385,12 @@ theorem isDerivedComplete_extWithAction {I : Ideal S}
       exact (ih S.X₂).quotient_range (ih S.X₁) gP |>.of_linearEquiv e
   exact key n N
 
-/-! ### The adic step -/
+/-! # The adic step -/
 
-/-- Step 1 of `IsExtComparisonBijective.of_mod`: the kernel of the comparison is
-`a`-divisible. A diagram chase on the two long exact sequences: a class in the kernel has
-vanishing reduction, hence is a multiple of `a` by exactness, and the multiple can be
-corrected into the kernel (in degree `0` by injectivity of multiplication by `a`, in
+/-- Step 1 of {forward}`IsExtComparisonBijective.of_mod`: the kernel of the comparison is
+{lean}`a`-divisible. A diagram chase on the two long exact sequences: a class in the kernel has
+vanishing reduction, hence is a multiple of {lean}`a` by exactness, and the multiple can be
+corrected into the kernel (in degree $`0` by injectivity of multiplication by {lean}`a`, in
 higher degrees by the connecting homomorphism). -/
 private lemma isSMulDivisible_ker_extComparisonLinearMap {φ : C' ⥤ C}
     {G : C ⥤ AddCommGrpCat.{w}} {G' : C' ⥤ AddCommGrpCat.{w}}
@@ -467,11 +491,11 @@ private lemma isSMulDivisible_ker_extComparisonLinearMap {φ : C' ⥤ C}
     apply (ExtWithAction.toExt _).injective
     rw [AddEquiv.apply_symm_apply]
     exact hv
-/-- Step 3 of `IsExtComparisonBijective.of_mod`: the comparison is surjective modulo
-`a` in every degree. The reduction of a target class lifts along the mod-`a` comparison;
-its boundary vanishes by injectivity of the comparison in degree `n + 1`, so it comes
+/-- Step 3 of {forward}`IsExtComparisonBijective.of_mod`: the comparison is surjective modulo
+{lean}`a` in every degree. The reduction of a target class lifts along the mod-{lean}`a` comparison;
+its boundary vanishes by injectivity of the comparison in degree $`n + 1`, so it comes
 from the source, and the remainder is killed by the reduction, hence is a multiple
-of `a`. -/
+of {lean}`a`. -/
 private lemma exists_extComparison_add_smul {φ : C' ⥤ C}
     {G : C ⥤ AddCommGrpCat.{w}} {G' : C' ⥤ AddCommGrpCat.{w}}
     {q : moduleCoeff Φ ⟶ G} {q' : moduleCoeff Φ' ⟶ G'}
@@ -536,11 +560,12 @@ private lemma exists_extComparison_add_smul {φ : C' ⥤ C}
     rw [Ext.sub_comp, ← sq_Q, hx, hw, sub_self]
   obtain ⟨z', hz'⟩ := ex₂' n _ hq
   exact ⟨x, z', by rw [hz']; exact (add_sub_cancel _ _).symm⟩
-/-- The adic step. Let `0 → Φ → Φ → G → 0` and `0 → Φ' → Φ' → G' → 0` be the mod-`a`
-short exact sequences, let `β : φ ⋙ Φ ⟶ Φ'` induce `γ : φ ⋙ G ⟶ G'` on the quotients, and
-suppose the comparison for `γ` along `α` is bijective. If every `Extⁿ(N', Φ')` is derived
-`a`-complete, and every `Extⁿ(N, Φ)` is derived `a`-complete whenever the degree-`n`
-comparison kernel is `a`-divisible, then the comparison for `β` is bijective. -/
+/-- The adic step. Let $`0 \to \Phi \to \Phi \to G \to 0` and $`0 \to \Phi' \to \Phi' \to G' \to 0`
+be the mod-{lean}`a` short exact sequences, let {lean}`β : φ ⋙ Φ ⟶ Φ'` induce {lean}`γ : φ ⋙ G ⟶ G'`
+on the quotients, and suppose the comparison for {lean}`γ` along {lean}`α` is bijective. If every
+$`\operatorname{Ext}^n(N', \Phi')` is derived {lean}`a`-complete, and every
+$`\operatorname{Ext}^n(N, \Phi)` is derived {lean}`a`-complete whenever the degree-{lean}`n`
+comparison kernel is {lean}`a`-divisible, then the comparison for {lean}`β` is bijective. -/
 theorem IsExtComparisonBijective.of_mod {φ : C' ⥤ C} {G : C ⥤ AddCommGrpCat.{w}}
     {G' : C' ⥤ AddCommGrpCat.{w}} {q : moduleCoeff Φ ⟶ G} {q' : moduleCoeff Φ' ⟶ G'}
     {β : φ ⋙ Φ ⟶ Φ'} {γ : φ ⋙ G ⟶ G'} {α : N' ⟶ φ ⋙ N}

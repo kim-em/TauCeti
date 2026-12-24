@@ -9,19 +9,21 @@ public import TauCeti.Analysis.VonNeumannAlgebra.Unitary
 public import TauCeti.Analysis.VonNeumannAlgebra.Lattice
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Conj
 
+set_option doc.verso true
+
 /-!
 # Partial operators affiliated with a von Neumann algebra
 
-`LinearPMap.IsAffiliated T M` requires a dense domain and intertwining with every
-commutant unitary. Equivalently, all commutant unitary conjugations fix the complete
-partial operator. Every bounded commutant operator preserves its domain and action.
-Affiliation is preserved by `LinearPMap.closure`: the graph closure when the operator
-is closable, and the original partial operator otherwise. For bounded everywhere-defined
-operators, affiliation is equivalent to membership in the algebra.
+{forward}`LinearPMap.IsAffiliated` of $`T` and $`M` requires a dense domain and intertwining with
+every commutant unitary. Equivalently, all commutant unitary conjugations fix the complete partial
+operator. Every bounded commutant operator preserves its domain and action. Affiliation is preserved
+by {name}`LinearPMap.closure`: the graph closure when the operator is closable, and the original
+partial operator otherwise. For bounded everywhere-defined operators, affiliation is equivalent to
+membership in the algebra.
 
 ## References
 
-F. J. Murray and J. von Neumann, *On rings of operators*, Annals of Mathematics
+F. J. Murray and J. von Neumann, _On rings of operators_, Annals of Mathematics
 37 (1936), 116–229.
 -/
 
@@ -31,8 +33,8 @@ namespace LinearPMap
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A densely defined partial operator affiliated with `M` intertwines every commutant unitary.
-Graph closedness is not part of this predicate. -/
+/-- A densely defined partial operator affiliated with {lean}`M` intertwines every commutant
+unitary. Graph closedness is not part of this predicate. -/
 structure IsAffiliated (T : H →ₗ.[ℂ] H) (M : VonNeumannAlgebra H) : Prop where
   /-- The original domain is dense. -/
   dense_domain : Dense (T.domain : Set H)
@@ -92,8 +94,8 @@ theorem isAffiliated_iff_forall_unitary_conj (T : H →ₗ.[ℂ] H) (M : VonNeum
     exact ((conj_eq_iff_intertwines
       (Unitary.linearIsometryEquiv u).toContinuousLinearEquiv).1 (hconj u hu)).1
 
-/-- Affiliation is preserved by `LinearPMap.closure`, which is the graph closure for a closable
-operator and the original partial operator otherwise. -/
+/-- Affiliation is preserved by {name}`LinearPMap.closure`, which is the graph closure for a
+closable operator and the original partial operator otherwise. -/
 theorem IsAffiliated.closure (h : IsAffiliated T M) : IsAffiliated T.closure M := by
   refine (isAffiliated_iff_forall_unitary_conj T.closure M).2
     ⟨h.dense_domain.mono (fun _ hx => T.le_closure.1 hx), fun u hu => ?_⟩
@@ -106,7 +108,8 @@ namespace ContinuousLinearMap
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A bounded everywhere-defined operator is affiliated with `M` exactly when it belongs to `M`. -/
+/-- A bounded everywhere-defined operator is affiliated with {lean}`M` exactly when it belongs to
+{lean}`M`. -/
 @[simp] theorem isAffiliated_toPMap_top_iff (a : H →L[ℂ] H) (M : VonNeumannAlgebra H) :
     LinearPMap.IsAffiliated ((a : H →ₗ[ℂ] H).toPMap ⊤) M ↔ a ∈ M := by
   constructor

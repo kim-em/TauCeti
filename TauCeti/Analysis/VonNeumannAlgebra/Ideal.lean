@@ -10,56 +10,64 @@ public import TauCeti.Analysis.VonNeumannAlgebra.Projection.StrongConvergence
 public import TauCeti.Analysis.VonNeumannAlgebra.Polar
 public import TauCeti.Analysis.VonNeumannAlgebra.UltraweakClosure
 import TauCeti.Analysis.InnerProductSpace.MeanErgodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultraweakly closed ideals of a von Neumann algebra
 
-For a concrete von Neumann algebra `M` and a projection `p ∈ M`, the left ideal `M p` generated
-by `p` (`VonNeumannAlgebra.Projection.leftIdeal`) consists of the `x ∈ M` with `x p = x`, and it
-is ultraweakly closed. Conversely, every ultraweakly closed left ideal `L` of `M` is of this form
-for exactly one projection: the supremum of the projections lying in `L`.
+For a concrete von Neumann algebra $`M` and a projection $`p \in M`, the left ideal $`M p` generated
+by $`p` ({forward}`VonNeumannAlgebra.Projection.leftIdeal`) consists of the $`x \in M` with
+$`x p = x`, and it is ultraweakly closed. Conversely, every ultraweakly closed left ideal $`L` of
+$`M` is of this form for exactly one projection: the supremum of the projections lying in $`L`.
 
-The proof shows first that `L` contains the right support `(ker x)ᗮ.starProjection` of each of its
-members `x`. Rescale `x* x` to a positive contraction `b ∈ L`; then `t = 1 - b` is a contraction
-whose fixed vectors are exactly `ker x`, so by von Neumann's mean ergodic theorem the averages
-`N⁻¹ ∑_{k < N} (1 - t ^ k)` converge strongly to `(ker x)ᗮ.starProjection`. Each of them lies in
-`L`, since `1 - t ^ k = (∑_{i < k} t ^ i) b`, and they have norm at most `2`; on bounded sets
-strong convergence implies ultraweak convergence, so the limit lies in `L`. Applying this to
-`p + q` makes the projections of `L` an upward directed family, which converges strongly to its
-supremum `P`, so `P ∈ L`; and every `x ∈ L` satisfies `x = x (ker x)ᗮ.starProjection = x P`.
+The proof shows first that $`L` contains the right support the orthogonal projection
+$`\operatorname{proj}_{(\ker x)^{\perp}}` onto $`(\ker x)^{\perp}` of each of its members $`x`.
+Rescale $`x^* x` to a positive contraction $`b \in L`; then $`t = 1 - b` is a contraction whose
+fixed vectors are exactly $`\ker x`, so by von Neumann's mean ergodic theorem the averages
+$`N^{-1} \sum_{k < N} (1 - t^k)` converge strongly to the orthogonal projection
+$`\operatorname{proj}_{(\ker x)^{\perp}}` onto $`(\ker x)^{\perp}`. Each of them lies in $`L`, since
+$`1 - t^k = (\sum_{i < k} t^i) b`, and they have norm at most $`2`; on bounded sets strong
+convergence implies ultraweak convergence, so the limit lies in $`L`. Applying this to $`p + q`
+makes the projections of $`L` an upward directed family, which converges strongly to its supremum
+$`P`, so $`P \in L`; and every $`x \in L` satisfies
+$`x = x \operatorname{proj}_{(\ker x)^{\perp}} = x P`.
 
-The correspondence `p ↦ M p` is an order isomorphism between the projections of `M` and its
-ultraweakly closed left ideals (`VonNeumannAlgebra.leftIdealOrderIso`). The ideal `M p` is
-two-sided exactly when `p` is central, so the ultraweakly closed two-sided ideals correspond to
-the central projections (`VonNeumannAlgebra.twoSidedIdealOrderIso`).
+The correspondence $`p \mapsto M p` is an order isomorphism between the projections of $`M` and its
+ultraweakly closed left ideals ({forward}`VonNeumannAlgebra.leftIdealOrderIso`). The ideal $`M p` is
+two-sided exactly when $`p` is central, so the ultraweakly closed two-sided ideals correspond to
+the central projections ({forward}`VonNeumannAlgebra.twoSidedIdealOrderIso`).
 
-Left ideals are Mathlib's `Ideal M`, submodules of `M` over itself acting on the left. An ideal
-is ultraweakly closed when its image in the ultraweak copy
-`TauCeti.ContinuousLinearMapUltraweak ℂ H H` of the bounded operators is closed.
+Left ideals are Mathlib's {name}`Ideal` $`M`, submodules of $`M` over itself acting on the left. An
+ideal is ultraweakly closed when its image in the ultraweak copy
+{name}`TauCeti.ContinuousLinearMapUltraweak` ℂ H H of the bounded operators is closed.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.Projection.leftIdeal`, `VonNeumannAlgebra.Projection.mem_leftIdeal`: the
-  left ideal `M p`, consisting of the `x ∈ M` with `x p = x`.
-* `VonNeumannAlgebra.Projection.isClosed_leftIdeal`: `M p` is ultraweakly closed.
-* `VonNeumannAlgebra.Projection.leftIdeal_le_leftIdeal_iff`: `M p ≤ M q` if and only if `p ≤ q`.
-* `VonNeumannAlgebra.starProjection_orthogonal_ker_mem_of_mem`: an ultraweakly closed left ideal
-  contains the right support projection of each of its members.
-* `VonNeumannAlgebra.existsUnique_eq_leftIdeal`: every ultraweakly closed left ideal is `M p` for a
-  unique projection `p`.
-* `VonNeumannAlgebra.leftIdealOrderIso`: the order isomorphism between projections of `M` and
-  ultraweakly closed left ideals.
-* `VonNeumannAlgebra.Projection.isTwoSided_leftIdeal_iff`: `M p` is two-sided if and only if `p`
-  is central.
-* `VonNeumannAlgebra.existsUnique_isCentralProjection_eq_leftIdeal`: every ultraweakly closed
-  two-sided ideal is `M z` for a unique central projection `z`.
-* `VonNeumannAlgebra.twoSidedIdealOrderIso`: the order isomorphism between central projections of
-  `M` and ultraweakly closed two-sided ideals.
+* {forward}`VonNeumannAlgebra.Projection.leftIdeal`,
+  {forward}`VonNeumannAlgebra.Projection.mem_leftIdeal`: the left ideal $`M p`, consisting of the
+  $`x \in M` with $`x p = x`.
+* {forward}`VonNeumannAlgebra.Projection.isClosed_leftIdeal`: $`M p` is ultraweakly closed.
+* {forward}`VonNeumannAlgebra.Projection.leftIdeal_le_leftIdeal_iff`: $`M p \le M q` if and only if
+  $`p \le q`.
+* {forward}`VonNeumannAlgebra.starProjection_orthogonal_ker_mem_of_mem`: an ultraweakly closed left
+  ideal contains the right support projection of each of its members.
+* {forward}`VonNeumannAlgebra.existsUnique_eq_leftIdeal`: every ultraweakly closed left ideal is
+  $`M p` for a unique projection $`p`.
+* {forward}`VonNeumannAlgebra.leftIdealOrderIso`: the order isomorphism between projections of $`M`
+  and ultraweakly closed left ideals.
+* {forward}`VonNeumannAlgebra.Projection.isTwoSided_leftIdeal_iff`: $`M p` is two-sided if and only
+  if $`p` is central.
+* {forward}`VonNeumannAlgebra.existsUnique_isCentralProjection_eq_leftIdeal`: every ultraweakly
+  closed two-sided ideal is $`M z` for a unique central projection $`z`.
+* {forward}`VonNeumannAlgebra.twoSidedIdealOrderIso`: the order isomorphism between central
+  projections of $`M` and ultraweakly closed two-sided ideals.
 
 ## References
 
 * S. Sakai, *C\*-Algebras and W\*-Algebras*, Springer, 1971, §1.10.
-* M. Takesaki, *Theory of Operator Algebras I*, Springer, 1979, Chapter II, Proposition 3.12.
+* M. Takesaki, _Theory of Operator Algebras I_, Springer, 1979, Chapter II, Proposition 3.12.
 -/
 
 public section
@@ -72,8 +80,8 @@ namespace VonNeumannAlgebra
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {M : VonNeumannAlgebra H}
 
-/-- A member of `M` that is a limit of an eventually norm-bounded net in an ultraweakly closed left
-ideal `L`, pointwise on `H`, belongs to `L`. -/
+/-- A member of {lean}`M` that is a limit of an eventually norm-bounded net in an ultraweakly closed
+left ideal {lean}`L`, pointwise on {lean}`H`, belongs to {lean}`L`. -/
 private theorem mem_of_tendsto {L : Ideal M}
     (hL : IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' L)))
     {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → M} (hf : ∀ᶠ i in l, f i ∈ L) {C : ℝ}
@@ -90,9 +98,9 @@ private theorem mem_of_tendsto {L : Ideal M}
     hL.mem_of_tendsto h (hf.mono fun i hi ↦ ⟨_, ⟨f i, hi, rfl⟩, rfl⟩)
   rwa [← Subtype.ext (ContinuousLinearMapUltraweak.ofCLM_injective hyx)]
 
-/-- **Right supports in ultraweakly closed left ideals.** If `L` is an ultraweakly closed left
-ideal of a von Neumann algebra `M` and `x ∈ L`, then the projection onto `(ker x)ᗮ`, the right
-support of `x`, belongs to `L`. -/
+/-- *Right supports in ultraweakly closed left ideals.* If {lean}`L` is an ultraweakly closed left
+ideal of a von Neumann algebra {lean}`M` and $`x \in L`, then the projection onto
+$`(\ker x)^{\perp}`, the right support of {lean}`x`, belongs to {lean}`L`. -/
 theorem starProjection_orthogonal_ker_mem_of_mem {L : Ideal M}
     (hL : IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' L))) {x : M}
     (hx : x ∈ L) :
@@ -138,11 +146,11 @@ theorem starProjection_orthogonal_ker_mem_of_mem {L : Ideal M}
 
 namespace Projection
 
-/-- The left ideal `M p` generated by a projection `p` of `M`. -/
+/-- The left ideal $`M p` generated by a projection {lean}`p` of {lean}`M`. -/
 def leftIdeal (p : M.Projection) : Ideal M :=
   Ideal.span {⟨p, p.coe_mem⟩}
 
-/-- The left ideal `M p` consists of the members `x` of `M` with `x p = x`. -/
+/-- The left ideal $`M p` consists of the members {lean}`x` of {lean}`M` with $`x p = x`. -/
 @[simp]
 theorem mem_leftIdeal {p : M.Projection} {x : M} : x ∈ p.leftIdeal ↔ (x : H →L[ℂ] H) * p = x := by
   rw [leftIdeal, Ideal.mem_span_singleton']
@@ -154,24 +162,25 @@ theorem mem_leftIdeal {p : M.Projection} {x : M} : x ∈ p.leftIdeal ↔ (x : H 
 theorem mem_leftIdeal_self (p : M.Projection) : (⟨p, p.coe_mem⟩ : M) ∈ p.leftIdeal :=
   Ideal.mem_span_singleton_self _
 
-/-- `M p` is the smallest left ideal containing `p`: `M p ≤ L` if and only if `p ∈ L`. -/
+/-- $`M p` is the smallest left ideal containing {lean}`p`: $`M p \le L` if and only if $`p \in L`.
+-/
 theorem leftIdeal_le_iff {p : M.Projection} {L : Ideal M} :
     p.leftIdeal ≤ L ↔ (⟨p, p.coe_mem⟩ : M) ∈ L :=
   Ideal.span_singleton_le_iff_mem L
 
-/-- The left ideal generated by the zero projection is `⊥`. -/
+/-- The left ideal generated by the zero projection is {lean}`(⊥ : Ideal M)`. -/
 @[simp]
 theorem leftIdeal_bot : (⊥ : M.Projection).leftIdeal = ⊥ := by
   rw [leftIdeal, Ideal.span_singleton_eq_bot]
   exact Subtype.ext coe_bot
 
-/-- The left ideal generated by the identity is all of `M`. -/
+/-- The left ideal generated by the identity is all of {lean}`M`. -/
 @[simp]
 theorem leftIdeal_top : (⊤ : M.Projection).leftIdeal = ⊤ := by
   rw [leftIdeal, show (⟨_, coe_mem ⊤⟩ : M) = 1 from Subtype.ext coe_top]
   exact Ideal.span_singleton_one
 
-/-- `M p ≤ M q` if and only if `p ≤ q`. -/
+/-- $`M p \le M q` if and only if $`p \le q`. -/
 @[simp]
 theorem leftIdeal_le_leftIdeal_iff {p q : M.Projection} : p.leftIdeal ≤ q.leftIdeal ↔ p ≤ q := by
   refine ⟨fun h ↦ le_iff_mul_eq_left.2 (mem_leftIdeal.1 (h p.mem_leftIdeal_self)),
@@ -183,12 +192,12 @@ theorem leftIdeal_le_leftIdeal_iff {p q : M.Projection} : p.leftIdeal ≤ q.left
 theorem leftIdeal_injective : Function.Injective (leftIdeal : M.Projection → Ideal M) :=
   fun _ _ h ↦ le_antisymm (leftIdeal_le_leftIdeal_iff.1 h.le) (leftIdeal_le_leftIdeal_iff.1 h.ge)
 
-/-- `M p = M q` if and only if `p = q`. -/
+/-- $`M p = M q` if and only if $`p = q`. -/
 @[simp]
 theorem leftIdeal_inj {p q : M.Projection} : p.leftIdeal = q.leftIdeal ↔ p = q :=
   leftIdeal_injective.eq_iff
 
-/-- The left ideal `M p` is ultraweakly closed. -/
+/-- The left ideal $`M p` is ultraweakly closed. -/
 theorem isClosed_leftIdeal (p : M.Projection) :
     IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' p.leftIdeal)) := by
   have heq : ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' p.leftIdeal) =
@@ -206,7 +215,7 @@ theorem isClosed_leftIdeal (p : M.Projection) :
   rw [heq]
   exact M.isClosed_image_ultraweakOfCLM.inter (isClosed_eq (continuous_mul_const _) continuous_id)
 
-/-- The left ideal `M p` is two-sided if and only if `p` is a central projection. -/
+/-- The left ideal $`M p` is two-sided if and only if {lean}`p` is a central projection. -/
 theorem isTwoSided_leftIdeal_iff {p : M.Projection} :
     p.leftIdeal.IsTwoSided ↔ M.IsCentralProjection p := by
   refine ⟨fun h ↦ (isCentralProjection_iff_forall_commute M p).2
@@ -224,8 +233,9 @@ theorem isTwoSided_leftIdeal_iff {p : M.Projection} :
 
 end Projection
 
-/-- **Ultraweakly closed left ideals.** Every ultraweakly closed left ideal `L` of a von Neumann
-algebra `M` is `M p` for some projection `p ∈ M`, namely the supremum of the projections in `L`. -/
+/-- *Ultraweakly closed left ideals.* Every ultraweakly closed left ideal {lean}`L` of a von Neumann
+algebra {lean}`M` is $`M p` for some projection $`p \in M`, namely the supremum of the projections
+in {lean}`L`. -/
 theorem exists_eq_leftIdeal {L : Ideal M}
     (hL : IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' L))) :
     ∃ p : M.Projection, L = p.leftIdeal := by
@@ -267,8 +277,8 @@ theorem exists_eq_leftIdeal {L : Ideal M}
       (Eventually.of_forall fun i ↦ i.property)
       (Eventually.of_forall fun i ↦ (i : M.Projection).isStarProjection.norm_le) hlim
 
-/-- **Ultraweakly closed left ideals.** Every ultraweakly closed left ideal of a von Neumann
-algebra `M` is `M p` for a unique projection `p ∈ M`. -/
+/-- *Ultraweakly closed left ideals.* Every ultraweakly closed left ideal of a von Neumann
+algebra {lean}`M` is $`M p` for a unique projection $`p \in M`. -/
 theorem existsUnique_eq_leftIdeal {L : Ideal M}
     (hL : IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' L))) :
     ∃! p : M.Projection, L = p.leftIdeal :=
@@ -276,8 +286,8 @@ theorem existsUnique_eq_leftIdeal {L : Ideal M}
   ⟨p, hp, fun _ hq ↦ Projection.leftIdeal_injective (hq.symm.trans hp)⟩
 
 variable (M) in
-/-- The projections of a von Neumann algebra `M` are order isomorphic to its ultraweakly closed
-left ideals, by `p ↦ M p`. -/
+/-- The projections of a von Neumann algebra {lean}`M` are order isomorphic to its ultraweakly
+closed left ideals, by $`p \mapsto M p`. -/
 noncomputable def leftIdealOrderIso : M.Projection ≃o
     {L : Ideal M //
       IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' L))} :=
@@ -291,8 +301,8 @@ theorem coe_leftIdealOrderIso_apply (p : M.Projection) :
     (leftIdealOrderIso M p : Ideal M) = p.leftIdeal :=
   (rfl)
 
-/-- **Ultraweakly closed two-sided ideals.** Every ultraweakly closed two-sided ideal of a von
-Neumann algebra `M` is `M z` for a unique central projection `z`. -/
+/-- *Ultraweakly closed two-sided ideals.* Every ultraweakly closed two-sided ideal of a von
+Neumann algebra {lean}`M` is $`M z` for a unique central projection $`z`. -/
 theorem existsUnique_isCentralProjection_eq_leftIdeal {L : Ideal M} [L.IsTwoSided]
     (hL : IsClosed (ContinuousLinearMapUltraweak.ofCLM '' (((↑) : M → H →L[ℂ] H) '' L))) :
     ∃! z : M.Projection, M.IsCentralProjection z ∧ L = z.leftIdeal := by
@@ -301,8 +311,8 @@ theorem existsUnique_isCentralProjection_eq_leftIdeal {L : Ideal M} [L.IsTwoSide
     fun w hw ↦ hz_uniq w hw.2⟩
 
 variable (M) in
-/-- The central projections of a von Neumann algebra `M` are order isomorphic to its ultraweakly
-closed two-sided ideals, by `z ↦ M z`. -/
+/-- The central projections of a von Neumann algebra {lean}`M` are order isomorphic to its
+ultraweakly closed two-sided ideals, by $`z \mapsto M z`. -/
 noncomputable def twoSidedIdealOrderIso :
     {z : M.Projection // M.IsCentralProjection z} ≃o
       {L : Ideal M //

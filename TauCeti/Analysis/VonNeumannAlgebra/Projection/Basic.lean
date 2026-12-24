@@ -13,63 +13,74 @@ import Mathlib.Algebra.Order.Star.Projection
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Topology.Algebra.Module.ClosedSubmodule
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection lattice in von Neumann algebras
 
-An orthogonal projection `U.starProjection` onto a closed subspace `U ≤ H` belongs to a concrete von
-Neumann algebra `M` if and only if `U` is invariant under `M.commutant`
-(`VonNeumannAlgebra.IsStarProjection.mem_iff`). Since `M.commutant` is closed under adjoints, its
+An orthogonal projection {name}`Submodule.starProjection` of $`U` onto a closed subspace $`U \le H`
+belongs to a concrete von Neumann algebra $`M` if and only if $`U` is invariant under the commutant
+{name}`VonNeumannAlgebra.commutant` of $`M` ({name}`VonNeumannAlgebra.IsStarProjection.mem_iff`).
+Since the commutant {name}`VonNeumannAlgebra.commutant` of $`M` is closed under adjoints, its
 invariant subspaces are closed under orthogonal complements, arbitrary intersections, and closed
-linear spans (`VonNeumannAlgebra.starProjection_iInf_mem`,
-`VonNeumannAlgebra.starProjection_topologicalClosure_iSup_mem`). Consequently, the closed subspaces
-whose orthogonal projections lie in `M` form a complete sublattice
-`VonNeumannAlgebra.Projection.closedProjectionSublattice M` of `ClosedSubmodule ℂ H`, and the
-bundled star projections `M.Projection` inherit a complete ortholattice structure ordered by the
-Loewner order — equivalently by inclusion of ranges:
+linear spans ({forward}`VonNeumannAlgebra.starProjection_iInf_mem`,
+{forward}`VonNeumannAlgebra.starProjection_topologicalClosure_iSup_mem`). Consequently, the closed
+subspaces whose orthogonal projections lie in $`M` form a complete sublattice
+{forward}`VonNeumannAlgebra.Projection.closedProjectionSublattice` $`M` of the lattice
+{name}`ClosedSubmodule` of closed $`\mathbb{C}`-subspaces of $`H`, and the bundled star projections
+{forward}`VonNeumannAlgebra.Projection` $`M` inherit a complete ortholattice structure ordered by
+the Loewner order — equivalently by inclusion of ranges:
 
-* the meet `p ⊓ q` (and `⨅ i, p i`) is the orthogonal projection onto the intersection of ranges;
-* the join `p ⊔ q` (and `⨆ i, p i`) is the orthogonal projection onto the closed linear span of
+* the meet $`p \sqcap q` (and $`\inf_i p_i`) is the orthogonal projection onto the intersection of
   ranges;
-* the orthocomplement `pᶜ` is `1 - p`, projecting onto `(range p)ᗮ`, satisfying De Morgan's laws via
-  the order isomorphism `VonNeumannAlgebra.Projection.complOrderIso`;
-* inclusions `M ≤ N` induce order embeddings `VonNeumannAlgebra.Projection.inclusion hMN` and
-  complete lattice homomorphisms `VonNeumannAlgebra.Projection.inclusionHom hMN` preserving
-  complements and all lattice operations;
-* unitaries `u ∈ M` act as order automorphisms `VonNeumannAlgebra.Projection.unitaryConjOrderIso`
-  preserving complements.
+* the join $`p \sqcup q` (and $`\bigsqcup_i p_i`) is the orthogonal projection onto the closed
+  linear span of ranges;
+* the orthocomplement $`p^c` is $`1 - p`, projecting onto $`(\operatorname{range} p)^\perp`,
+  satisfying De Morgan's laws via the order isomorphism
+  {forward}`VonNeumannAlgebra.Projection.complOrderIso`;
+* inclusions $`M \le N` induce order embeddings {forward}`VonNeumannAlgebra.Projection.inclusion`
+  (applied to the inclusion proof hMN) and complete lattice homomorphisms
+  {forward}`VonNeumannAlgebra.Projection.inclusionHom` (applied to the inclusion proof hMN)
+  preserving complements and all lattice operations;
+* unitaries $`u \in M` act as order automorphisms
+  {forward}`VonNeumannAlgebra.Projection.unitaryConjOrderIso` preserving complements.
 
-A central projection lies in the center `M ⊓ M.commutant`; equivalently, it is a star projection
-in `M` that commutes with every member of `M`.
+A central projection lies in the center $`M \sqcap \operatorname{commutant}(M)`; equivalently, it is
+a star projection in $`M` that commutes with every member of $`M`.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.IsCentralProjection`,
-  `VonNeumannAlgebra.isCentralProjection_iff_forall_commute`: star projections in the center,
-  characterized by commutation with every member of `M`.
-* `VonNeumannAlgebra.IsFactor.isCentralProjection_iff`: the central projections of a factor are
-  `0` and `1`.
-* `VonNeumannAlgebra.isCentralProjection_iff_exists_projection`: the correspondence with bundled
-  projections of `M ⊓ M.commutant`.
-* `VonNeumannAlgebra.starProjection_iInf_mem`,
-  `VonNeumannAlgebra.starProjection_topologicalClosure_iSup_mem`: lattice closure of orthogonal
-  projections in `M`.
-* `VonNeumannAlgebra.Projection`, `VonNeumannAlgebra.Projection.closedProjectionSublattice`,
-  `VonNeumannAlgebra.Projection.closedRangeOrderIso`,
-  `VonNeumannAlgebra.Projection.closedRangeHom`: bundled star projections in `M` and the
+* {forward}`VonNeumannAlgebra.IsCentralProjection`,
+  {forward}`VonNeumannAlgebra.isCentralProjection_iff_forall_commute`: star projections in the
+  center, characterized by commutation with every member of $`M`.
+* {forward}`VonNeumannAlgebra.IsFactor.isCentralProjection_iff`: the central projections of a factor
+  are $`0` and $`1`.
+* {forward}`VonNeumannAlgebra.isCentralProjection_iff_exists_projection`: the correspondence with
+  bundled projections of $`M \sqcap \operatorname{commutant}(M)`.
+* {forward}`VonNeumannAlgebra.starProjection_iInf_mem`,
+  {forward}`VonNeumannAlgebra.starProjection_topologicalClosure_iSup_mem`: lattice closure of
+  orthogonal projections in $`M`.
+* {forward}`VonNeumannAlgebra.Projection`,
+  {forward}`VonNeumannAlgebra.Projection.closedProjectionSublattice`,
+  {forward}`VonNeumannAlgebra.Projection.closedRangeOrderIso`,
+  {forward}`VonNeumannAlgebra.Projection.closedRangeHom`: bundled star projections in $`M` and the
   complete-sublattice isomorphism with invariant closed subspaces.
-* `VonNeumannAlgebra.Projection.complOrderIso`: orthocomplementation as an order isomorphism
-  `M.Projection ≃o M.Projectionᵒᵈ`, yielding binary, indexed, and set-indexed De Morgan laws.
-* `VonNeumannAlgebra.Projection.inclusion`, `VonNeumannAlgebra.Projection.inclusionHom`: order
-  embedding and complete lattice homomorphism `M.Projection → N.Projection` for `M ≤ N`.
-* `VonNeumannAlgebra.Projection.unitaryConjOrderIso`: unitary conjugation order automorphism on
-  `M.Projection`.
+* {forward}`VonNeumannAlgebra.Projection.complOrderIso`: orthocomplementation as an order
+  isomorphism $`\operatorname{Projection}(M) \simeq_o \operatorname{Projection}(M)^{\mathrm{od}}`
+  (onto the order dual), yielding binary, indexed, and set-indexed De Morgan laws.
+* {forward}`VonNeumannAlgebra.Projection.inclusion`,
+  {forward}`VonNeumannAlgebra.Projection.inclusionHom`: order embedding and complete lattice
+  homomorphism $`\operatorname{Projection}(M) \to \operatorname{Projection}(N)` for $`M \le N`.
+* {forward}`VonNeumannAlgebra.Projection.unitaryConjOrderIso`: unitary conjugation order
+  automorphism on {forward}`VonNeumannAlgebra.Projection` $`M`.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   §2.5 and §5.5.
-* M. Takesaki, *Theory of Operator Algebras I*, Proposition II.3.6.
+* M. Takesaki, _Theory of Operator Algebras I_, Proposition II.3.6.
 -/
 
 public section
@@ -80,11 +91,12 @@ namespace VonNeumannAlgebra
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A central projection of `M` is a star projection `z` in both `M` and `M.commutant`. -/
+/-- A central projection of {lean}`M` is a star projection {lean}`z` in both {lean}`M` and
+{lean}`M.commutant`. -/
 def IsCentralProjection (M : VonNeumannAlgebra H) (z : H →L[ℂ] H) : Prop :=
   IsStarProjection z ∧ z ∈ M ∧ z ∈ M.commutant
 
-/-- Central projections of `M` are exactly the star projections in its center. -/
+/-- Central projections of {lean}`M` are exactly the star projections in its center. -/
 theorem isCentralProjection_iff_mem_inf_commutant (M : VonNeumannAlgebra H) (z : H →L[ℂ] H) :
     M.IsCentralProjection z ↔ IsStarProjection z ∧ z ∈ M ⊓ M.commutant :=
   and_congr Iff.rfl mem_inf.symm
@@ -97,24 +109,24 @@ variable {M : VonNeumannAlgebra H} {z w : H →L[ℂ] H}
 theorem isStarProjection (hz : M.IsCentralProjection z) : IsStarProjection z :=
   hz.1
 
-/-- A central projection of `M` belongs to `M`. -/
+/-- A central projection of {lean}`M` belongs to {lean}`M`. -/
 theorem mem (hz : M.IsCentralProjection z) : z ∈ M :=
   hz.2.1
 
-/-- A central projection of `M` belongs to the commutant of `M`. -/
+/-- A central projection of {lean}`M` belongs to the commutant of {lean}`M`. -/
 theorem mem_commutant (hz : M.IsCentralProjection z) : z ∈ M.commutant :=
   hz.2.2
 
-/-- A central projection of `M` commutes with every operator in `M`. -/
+/-- A central projection of {lean}`M` commutes with every operator in {lean}`M`. -/
 theorem commute (hz : M.IsCentralProjection z) {x : H →L[ℂ] H} (hx : x ∈ M) : Commute z x :=
   ((commute_iff_eq x z).2 (mem_commutant_iff.1 hz.mem_commutant x hx)).symm
 
-/-- The orthocomplement `1 - z` of a central projection is central. -/
+/-- The orthocomplement $`1 - z` of a central projection is central. -/
 theorem one_sub (hz : M.IsCentralProjection z) : M.IsCentralProjection (1 - z) :=
   ⟨hz.isStarProjection.one_sub, sub_mem (one_mem M) hz.mem,
     sub_mem (one_mem M.commutant) hz.mem_commutant⟩
 
-/-- The product of two central projections of `M` is central. -/
+/-- The product of two central projections of {lean}`M` is central. -/
 protected theorem mul (hz : M.IsCentralProjection z) (hw : M.IsCentralProjection w) :
     M.IsCentralProjection (z * w) :=
   ⟨hz.isStarProjection.mul hw.isStarProjection (hz.commute hw.mem), mul_mem hz.mem hw.mem,
@@ -132,14 +144,14 @@ theorem isCentralProjection_zero (M : VonNeumannAlgebra H) : M.IsCentralProjecti
 theorem isCentralProjection_one (M : VonNeumannAlgebra H) : M.IsCentralProjection 1 :=
   ⟨IsStarProjection.one _, one_mem M, one_mem M.commutant⟩
 
-/-- An operator `z` is a central projection of `M` exactly when it is a star projection in `M`
-that commutes with every member of `M`. -/
+/-- An operator {lean}`z` is a central projection of {lean}`M` exactly when it is a star projection
+in {lean}`M` that commutes with every member of {lean}`M`. -/
 theorem isCentralProjection_iff_forall_commute (M : VonNeumannAlgebra H) (z : H →L[ℂ] H) :
     M.IsCentralProjection z ↔ IsStarProjection z ∧ z ∈ M ∧ ∀ x ∈ M, Commute z x :=
   ⟨fun hz ↦ ⟨hz.isStarProjection, hz.mem, fun _ hx ↦ hz.commute hx⟩,
     fun ⟨hz, hzM, h⟩ ↦ ⟨hz, hzM, mem_commutant_iff.2 fun x hx ↦ (h x hx).symm.eq⟩⟩
 
-/-- The only central projections of a factor are `0` and `1`. -/
+/-- The only central projections of a factor are $`0` and $`1`. -/
 theorem IsFactor.isCentralProjection_iff {M : VonNeumannAlgebra H} (hM : M.IsFactor)
     {z : H →L[ℂ] H} : M.IsCentralProjection z ↔ z = 0 ∨ z = 1 := by
   refine ⟨fun hz ↦ ?_, ?_⟩
@@ -153,11 +165,12 @@ theorem IsFactor.isCentralProjection_iff {M : VonNeumannAlgebra H} (hM : M.IsFac
   · rintro (rfl | rfl)
     exacts [M.isCentralProjection_zero, M.isCentralProjection_one]
 
-/-! ### Invariant closed subspaces and orthogonal projections in `M` -/
+/-! ### Invariant closed subspaces and orthogonal projections in $`M` -/
 
 section SubspaceProjections
 
-/-- If a subspace `U` is invariant under `M.commutant`, then so is its orthogonal complement `Uᗮ`.
+/-- If a subspace {lean}`U` is invariant under {lean}`M.commutant`, then so is its orthogonal
+complement {lean}`Uᗮ`.
 -/
 theorem orthogonal_mem_invtSubmodule_commutant {M : VonNeumannAlgebra H} {U : Submodule ℂ H}
     (hU : ∀ y ∈ M.commutant, U ∈ Module.End.invtSubmodule y) :
@@ -168,14 +181,14 @@ theorem orthogonal_mem_invtSubmodule_commutant {M : VonNeumannAlgebra H} {U : Su
     exact hU (star y) (star_mem hy)
   exact y.orthogonal_mem_invtSubmodule hstar
 
-/-- If `U.starProjection ∈ M`, then `Uᗮ.starProjection ∈ M`. -/
+/-- If {lean}`U.starProjection ∈ M`, then {lean}`Uᗮ.starProjection ∈ M`. -/
 theorem starProjection_orthogonal_mem {M : VonNeumannAlgebra H} {U : Submodule ℂ H}
     [U.HasOrthogonalProjection] (hU : U.starProjection ∈ M) :
     Uᗮ.starProjection ∈ M := by
   rw [U.starProjection_orthogonal']
   exact sub_mem (one_mem M) hU
 
-/-- `Uᗮ.starProjection ∈ M` if and only if `U.starProjection ∈ M`. -/
+/-- {lean}`Uᗮ.starProjection ∈ M` if and only if {lean}`U.starProjection ∈ M`. -/
 @[simp]
 theorem starProjection_orthogonal_mem_iff {M : VonNeumannAlgebra H} {U : Submodule ℂ H}
     [U.HasOrthogonalProjection] :
@@ -183,8 +196,8 @@ theorem starProjection_orthogonal_mem_iff {M : VonNeumannAlgebra H} {U : Submodu
   ⟨fun h => by simpa only [Submodule.orthogonal_orthogonal] using starProjection_orthogonal_mem h,
     starProjection_orthogonal_mem⟩
 
-/-- The orthogonal projection onto an intersection of closed subspaces whose projections lie in `M`
-again lies in `M`. -/
+/-- The orthogonal projection onto an intersection of closed subspaces whose projections lie in
+{lean}`M` again lies in {lean}`M`. -/
 theorem starProjection_iInf_mem {ι : Sort*} {M : VonNeumannAlgebra H} (U : ι → ClosedSubmodule ℂ H)
     (hU : ∀ i, (U i).toSubmodule.starProjection ∈ M) :
     (⨅ i, U i : ClosedSubmodule ℂ H).toSubmodule.starProjection ∈ M := by
@@ -200,7 +213,7 @@ theorem starProjection_iInf_mem {ι : Sort*} {M : VonNeumannAlgebra H} (U : ι �
   exact hi (hξ i)
 
 /-- The orthogonal projection onto the closed span of a family of closed subspaces whose projections
-lie in `M` again lies in `M`. -/
+lie in {lean}`M` again lies in {lean}`M`. -/
 theorem starProjection_topologicalClosure_iSup_mem {ι : Sort*} {M : VonNeumannAlgebra H}
     (U : ι → ClosedSubmodule ℂ H) (hU : ∀ i, (U i).toSubmodule.starProjection ∈ M) :
     (⨆ i, U i : ClosedSubmodule ℂ H).toSubmodule.starProjection ∈ M := by
@@ -215,16 +228,16 @@ theorem starProjection_topologicalClosure_iSup_mem {ι : Sort*} {M : VonNeumannA
 
 end SubspaceProjections
 
-/-! ### The complete ortholattice `VonNeumannAlgebra.Projection M` -/
+/-! ### The complete ortholattice {name}`VonNeumannAlgebra.Projection` $`M` -/
 
-/-- Bundled star projections belonging to a concrete von Neumann algebra `M`. -/
+/-- Bundled star projections belonging to a concrete von Neumann algebra {lean}`M`. -/
 @[ext]
 structure Projection (M : VonNeumannAlgebra H) where
-  /-- The underlying bounded operator on `H`. -/
+  /-- The underlying bounded operator on {lean}`H`. -/
   val : H →L[ℂ] H
-  /-- The operator is a star projection (`p * p = p` and `star p = p`). -/
+  /-- The operator is a star projection ($`p \cdot p = p` and $`\operatorname{star}(p) = p`). -/
   isStarProjection' : IsStarProjection val
-  /-- The operator belongs to `M`. -/
+  /-- The operator belongs to {lean}`M`. -/
   mem' : val ∈ M
 
 attribute [coe] Projection.val
@@ -268,13 +281,13 @@ instance hasOrthogonalProjection_range (p : M.Projection) :
   ContinuousLinearMap.IsIdempotentElem.hasOrthogonalProjection_range
     p.isStarProjection.isIdempotentElem
 
-/-- Every bundled projection in `M` is the orthogonal projection onto its range. -/
+/-- Every bundled projection in {lean}`M` is the orthogonal projection onto its range. -/
 @[simp]
 theorem starProjection_range (p : M.Projection) :
     (p : H →L[ℂ] H).range.starProjection = (p : H →L[ℂ] H) :=
   (isStarProjection_iff_eq_starProjection_range.1 p.isStarProjection).2.symm
 
-/-- The range of `p : M.Projection` bundled as a `ClosedSubmodule ℂ H`. -/
+/-- The range of {lean}`p : M.Projection` bundled as a {lean}`ClosedSubmodule ℂ H`. -/
 def closedRange (p : M.Projection) : ClosedSubmodule ℂ H where
   toSubmodule := (p : H →L[ℂ] H).range
   isClosed' :=
@@ -295,8 +308,8 @@ theorem closedRange_injective :
     rw [← p.starProjection_range, ← q.starProjection_range]
     exact Submodule.starProjection_inj.2 (congrArg ClosedSubmodule.toSubmodule h)
 
-/-- Build a bundled projection in `M` from a closed subspace whose orthogonal projection lies in
-`M`. -/
+/-- Build a bundled projection in {lean}`M` from a closed subspace whose orthogonal projection lies
+in {lean}`M`. -/
 noncomputable def ofClosedSubmodule (U : ClosedSubmodule ℂ H)
     (hU : U.toSubmodule.starProjection ∈ M) : M.Projection where
   val := U.toSubmodule.starProjection
@@ -321,8 +334,8 @@ theorem ofClosedSubmodule_closedRange (p : M.Projection) :
   Projection.ext <| by
     simp only [coe_ofClosedSubmodule, toSubmodule_closedRange, starProjection_range]
 
-/-- The complete sublattice of closed subspaces of `H` whose orthogonal projections belong to
-`M`. -/
+/-- The complete sublattice of closed subspaces of {lean}`H` whose orthogonal projections belong to
+{lean}`M`. -/
 noncomputable def closedProjectionSublattice (M : VonNeumannAlgebra H) :
     CompleteSublattice (ClosedSubmodule ℂ H) :=
   CompleteSublattice.mk' {U : ClosedSubmodule ℂ H | U.toSubmodule.starProjection ∈ M}
@@ -338,8 +351,8 @@ theorem mem_closedProjectionSublattice {U : ClosedSubmodule ℂ H} :
     U ∈ closedProjectionSublattice M ↔ U.toSubmodule.starProjection ∈ M :=
   Iff.rfl
 
-/-- Equivalence between `M.Projection` and `closedProjectionSublattice M`, shared by the
-`CompleteLattice` instance and `closedRangeOrderIso`. -/
+/-- Equivalence between {lean}`M.Projection` and {lean}`closedProjectionSublattice M`, shared by the
+{name}`CompleteLattice` instance and {forward}`closedRangeOrderIso`. -/
 private noncomputable def closedRangeEquiv (M : VonNeumannAlgebra H) :
     M.Projection ≃ closedProjectionSublattice M where
   toFun p := ⟨p.closedRange, mem_closedProjectionSublattice.2 p.starProjection_closedRange_mem⟩
@@ -351,7 +364,7 @@ private noncomputable def closedRangeEquiv (M : VonNeumannAlgebra H) :
 @[no_expose] noncomputable instance : CompleteLattice M.Projection :=
   Equiv.completeLattice (closedRangeEquiv M)
 
-/-- Order isomorphism between `M.Projection` and `closedProjectionSublattice M`. -/
+/-- Order isomorphism between {lean}`M.Projection` and {lean}`closedProjectionSublattice M`. -/
 noncomputable def closedRangeOrderIso (M : VonNeumannAlgebra H) :
     M.Projection ≃o closedProjectionSublattice M where
   toEquiv := closedRangeEquiv M
@@ -369,7 +382,7 @@ theorem closedRangeOrderIso_symm_apply (U : closedProjectionSublattice M) :
       ofClosedSubmodule U.val (mem_closedProjectionSublattice.1 U.property) :=
   (rfl)
 
-/-- `closedRange` as a complete lattice homomorphism into `ClosedSubmodule ℂ H`. -/
+/-- {name}`closedRange` as a complete lattice homomorphism into {lean}`ClosedSubmodule ℂ H`. -/
 noncomputable def closedRangeHom (M : VonNeumannAlgebra H) :
     CompleteLatticeHom M.Projection (ClosedSubmodule ℂ H) :=
   (closedProjectionSublattice M).subtype.comp
@@ -400,8 +413,8 @@ theorem le_iff_mul_eq_right {p q : M.Projection} :
   rw [← coe_le_coe]
   exact p.isStarProjection.le_iff_mul_eq_right q.isStarProjection
 
-/-- A bundled projection fixes an operator `a` on the left if and only if its closed range contains
-the closure of `a.range`. -/
+/-- A bundled projection fixes an operator {lean}`a` on the left if and only if its closed range
+contains the closure of {lean}`a.range`. -/
 theorem mul_eq_right_iff_closure_range_le (p : M.Projection) (a : H →L[ℂ] H) :
     (p : H →L[ℂ] H) * a = a ↔ a.range.closure ≤ p.closedRange := by
   rw [ContinuousLinearMap.IsIdempotentElem.mul_eq_right_iff
@@ -459,8 +472,9 @@ theorem closedRange_sInf (S : Set M.Projection) :
   ext U
   simp [closedRangeHom_apply]
 
-/-- Internal helper rewriting `(p : H →L[ℂ] H)` to the orthogonal projection onto
-`p.closedRange`, used to derive the lattice coercion lemmas from `closedRange_*`. -/
+/-- Internal helper rewriting {lean}`(p : H →L[ℂ] H)` to the orthogonal projection onto
+{lean}`p.closedRange`, used to derive the lattice coercion lemmas from the lemmas about
+{name}`VonNeumannAlgebra.Projection.closedRange`. -/
 private theorem coe_eq_starProjection_closedRange (p : M.Projection) :
     (p : H →L[ℂ] H) = p.closedRange.toSubmodule.starProjection := by
   simp only [toSubmodule_closedRange, starProjection_range]
@@ -475,14 +489,14 @@ theorem coe_top : ((⊤ : M.Projection) : H →L[ℂ] H) = 1 := by
   rw [coe_eq_starProjection_closedRange]
   simp only [closedRange_top, ClosedSubmodule.toSubmodule_top, Submodule.starProjection_top']
 
-/-- The meet of two projections in `M` is the orthogonal projection onto the intersection of their
-closed ranges. -/
+/-- The meet of two projections in {lean}`M` is the orthogonal projection onto the intersection of
+their closed ranges. -/
 theorem coe_inf (p q : M.Projection) :
     ((p ⊓ q : M.Projection) : H →L[ℂ] H) =
       (p.closedRange ⊓ q.closedRange).toSubmodule.starProjection := by
   rw [coe_eq_starProjection_closedRange, closedRange_inf]
 
-/-- The orthogonal projection onto `(ker ((1 - p) * q))ᗮ` equals `q - (p ⊓ q)`. -/
+/-- The orthogonal projection onto $`(\ker((1 - p) q))^\perp` equals $`q - (p \sqcap q)`. -/
 theorem starProjection_orthogonal_ker_one_sub_mul (p q : M.Projection) :
     ((1 - (p : H →L[ℂ] H)) * q).kerᗮ.starProjection =
       (q : H →L[ℂ] H) - (p ⊓ q : M.Projection) := by
@@ -490,8 +504,8 @@ theorem starProjection_orthogonal_ker_one_sub_mul (p q : M.Projection) :
     Submodule.starProjection_orthogonal_ker_one_sub_mul]
   simp only [coe_inf, ClosedSubmodule.toSubmodule_inf]
 
-/-- The join of two projections in `M` is the orthogonal projection onto the closed span of their
-ranges. -/
+/-- The join of two projections in {lean}`M` is the orthogonal projection onto the closed span of
+their ranges. -/
 theorem coe_sup (p q : M.Projection) :
     ((p ⊔ q : M.Projection) : H →L[ℂ] H) =
       ((p : H →L[ℂ] H).range ⊔ (q : H →L[ℂ] H).range).topologicalClosure.starProjection := by
@@ -499,15 +513,15 @@ theorem coe_sup (p q : M.Projection) :
   simp only [closedRange_sup, ClosedSubmodule.toSubmodule_sup, Submodule.toSubmodule_closure,
     toSubmodule_closedRange]
 
-/-- The meet of an indexed family of projections in `M` is the orthogonal projection onto the
+/-- The meet of an indexed family of projections in {lean}`M` is the orthogonal projection onto the
 intersection of their closed ranges. -/
 theorem coe_iInf {ι : Sort*} (p : ι → M.Projection) :
     ((⨅ i, p i : M.Projection) : H →L[ℂ] H) =
       (⨅ i, (p i).closedRange).toSubmodule.starProjection := by
   rw [coe_eq_starProjection_closedRange, closedRange_iInf]
 
-/-- The join of an indexed family of projections in `M` is the orthogonal projection onto the closed
-span of their ranges. -/
+/-- The join of an indexed family of projections in {lean}`M` is the orthogonal projection onto the
+closed span of their ranges. -/
 theorem coe_iSup {ι : Sort*} (p : ι → M.Projection) :
     ((⨆ i, p i : M.Projection) : H →L[ℂ] H) =
       (⨆ i, (p i : H →L[ℂ] H).range).topologicalClosure.starProjection := by
@@ -515,15 +529,15 @@ theorem coe_iSup {ι : Sort*} (p : ι → M.Projection) :
   simp only [closedRange_iSup, ClosedSubmodule.toSubmodule_iSup, Submodule.toSubmodule_closure,
     toSubmodule_closedRange]
 
-/-- The meet of a set of projections in `M` is the orthogonal projection onto the intersection of
-their closed ranges. -/
+/-- The meet of a set of projections in {lean}`M` is the orthogonal projection onto the intersection
+of their closed ranges. -/
 theorem coe_sInf (S : Set M.Projection) :
     ((sInf S : M.Projection) : H →L[ℂ] H) =
       (⨅ p ∈ S, p.closedRange).toSubmodule.starProjection := by
   rw [coe_eq_starProjection_closedRange, closedRange_sInf, sInf_image]
 
-/-- The join of a set of projections in `M` is the orthogonal projection onto the closed span of
-their ranges. -/
+/-- The join of a set of projections in {lean}`M` is the orthogonal projection onto the closed span
+of their ranges. -/
 theorem coe_sSup (S : Set M.Projection) :
     ((sSup S : M.Projection) : H →L[ℂ] H) =
       (⨆ p ∈ S, (p : H →L[ℂ] H).range).topologicalClosure.starProjection := by
@@ -561,7 +575,7 @@ theorem compl_le_compl_iff {p q : M.Projection} : pᶜ ≤ qᶜ ↔ q ≤ p := b
     ← ClosedSubmodule.toSubmodule_le_toSubmodule, ClosedSubmodule.toSubmodule_orthogonal_eq]
   exact Submodule.orthogonal_le_orthogonal_iff
 
-/-- Orthocomplementation as an order isomorphism `M.Projection ≃o M.Projectionᵒᵈ`. -/
+/-- Orthocomplementation as an order isomorphism {lean}`M.Projection ≃o M.Projectionᵒᵈ`. -/
 noncomputable def complOrderIso (M : VonNeumannAlgebra H) :
     M.Projection ≃o M.Projectionᵒᵈ where
   toFun p := OrderDual.toDual pᶜ
@@ -575,8 +589,8 @@ theorem complOrderIso_apply (M : VonNeumannAlgebra H) (p : M.Projection) :
     complOrderIso M p = OrderDual.toDual pᶜ :=
   (rfl)
 
-/-- A projection `p` lies below `qᶜ` if and only if `p` and `q` have orthogonal ranges
-(`p * q = 0`). -/
+/-- A projection {lean}`p` lies below $`q^c` if and only if {lean}`p` and {lean}`q` have orthogonal
+ranges ($`p \cdot q = 0`). -/
 theorem le_compl_iff_mul_eq_zero {p q : M.Projection} :
     p ≤ qᶜ ↔ (p : H →L[ℂ] H) * q = 0 := by
   rw [le_iff_mul_eq_left, coe_compl, mul_sub, mul_one, sub_eq_self]
@@ -629,16 +643,16 @@ theorem sup_compl_eq_top (p : M.Projection) : p ⊔ pᶜ = ⊤ := by
   apply compl_injective
   rw [compl_sup, compl_compl, compl_top, inf_comm, inf_compl_eq_bot]
 
-/-- Every projection and its orthocomplement are lattice complements in `M.Projection`. -/
+/-- Every projection and its orthocomplement are lattice complements in {lean}`M.Projection`. -/
 theorem isCompl_compl (p : M.Projection) : IsCompl p pᶜ :=
   ⟨disjoint_iff.2 p.inf_compl_eq_bot, codisjoint_iff.2 p.sup_compl_eq_top⟩
 
 instance : ComplementedLattice M.Projection where
   exists_isCompl p := ⟨pᶜ, p.isCompl_compl⟩
 
-/-! #### Inclusion along `M ≤ N` and unitary conjugation -/
+/-! #### Inclusion along $`M \le N` and unitary conjugation -/
 
-/-- Transport of projections along an inclusion `M ≤ N` of von Neumann algebras, as an order
+/-- Transport of projections along an inclusion $`M \le N` of von Neumann algebras, as an order
 embedding. -/
 def inclusion {M N : VonNeumannAlgebra H} (hMN : M ≤ N) : M.Projection ↪o N.Projection :=
   let toFun : M.Projection → N.Projection := fun p => ⟨p, p.isStarProjection, hMN p.coe_mem⟩
@@ -676,7 +690,7 @@ theorem inclusion_compl {M N : VonNeumannAlgebra H} (hMN : M ≤ N) (p : M.Proje
     inclusion hMN pᶜ = (inclusion hMN p)ᶜ :=
   (rfl)
 
-/-- Transport of projections along an inclusion `M ≤ N` as a complete lattice homomorphism. -/
+/-- Transport of projections along an inclusion $`M \le N` as a complete lattice homomorphism. -/
 noncomputable def inclusionHom {M N : VonNeumannAlgebra H} (hMN : M ≤ N) :
     CompleteLatticeHom M.Projection N.Projection where
   toFun := inclusion hMN
@@ -732,7 +746,8 @@ theorem inclusion_sInf {M N : VonNeumannAlgebra H} (hMN : M ≤ N) (S : Set M.Pr
     inclusion hMN (sInf S) = sInf (inclusion hMN '' S) :=
   map_sInf (inclusionHom hMN) S
 
-/-- Conjugation by a unitary operator `u ∈ M` as an order automorphism of `M.Projection`. -/
+/-- Conjugation by a unitary operator $`u \in M` as an order automorphism of {lean}`M.Projection`.
+-/
 noncomputable def unitaryConjOrderIso {u : H →L[ℂ] H} (huM : u ∈ M)
     (hu : u ∈ unitary (H →L[ℂ] H)) : M.Projection ≃o M.Projection :=
   let Φ := Unitary.conjStarAlgAut ℂ (H →L[ℂ] H) ⟨u, hu⟩
@@ -773,7 +788,7 @@ theorem unitaryConjOrderIso_compl {u : H →L[ℂ] H} (huM : u ∈ M)
 
 end Projection
 
-/-- A bundled projection in the center coerces to a central projection of `M`. -/
+/-- A bundled projection in the center coerces to a central projection of {lean}`M`. -/
 @[simp]
 theorem Projection.isCentralProjection {M : VonNeumannAlgebra H}
     (p : (M ⊓ M.commutant).Projection) : M.IsCentralProjection (p : H →L[ℂ] H) :=

@@ -6,12 +6,16 @@ Authors: Jin-Cheng Guu
 module
 
 public import Mathlib.Basic.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heterogeneous equality through taking opposites
 
-`Opposite.op` sends any heterogeneous equality `x ≍ y` to `op x ≍ op y`.
-This applies to opposite objects and opposite arrows (`Quiver.Hom.op`).
+{name}`Opposite.op` sends any heterogeneous equality {forward_lean}`x ≍ y` to
+{forward_lean (ns := Opposite)}`op x ≍ op y`. This applies to opposite objects and opposite arrows
+({name (scope := "Mathlib.CategoryTheory.Opposites")}`Quiver.Hom.op`).
 -/
 
 public section
@@ -21,7 +25,7 @@ universe u
 namespace Opposite
 
 /-- Taking opposites preserves heterogeneous equality of elements:
-if `x ≍ y`, then `op x ≍ op y`. -/
+if {lean}`x ≍ y`, then {lean}`op x ≍ op y`. -/
 theorem op_heq {α β : Sort u} {x : α} {y : β} (h : x ≍ y) : op x ≍ op y := by
   cases h
   rfl

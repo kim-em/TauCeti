@@ -10,19 +10,22 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Sites.LeftExact
 
+set_option doc.verso true
+
 /-!
 # Grothendieck abelian sheaf categories
 
 Mathlib shows that sheaves on a small site with values in a Grothendieck abelian category form a
-Grothendieck abelian category, and transports this to an essentially small site `C` under the
-assumption that presheaves on the small model of `C` can be sheafified
-(`CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`), together with a
-`HasLimitsOfShape` hypothesis over `StructuredArrow`s. Here the only assumption is instead that
-presheaves on `C` itself can be sheafified: sheafification transports to the small model, and the
-conclusion transports back along the equivalence of sheaf categories.
+Grothendieck abelian category, and transports this to an essentially small site $`C` under the
+assumption that presheaves on the small model of $`C` can be sheafified
+({name}`CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`), together with a
+{name}`CategoryTheory.Limits.HasLimitsOfShape` hypothesis over
+{name}`CategoryTheory.StructuredArrow`s. Here the only assumption is instead that presheaves on $`C`
+itself can be sheafified: sheafification transports to the small model, and the conclusion
+transports back along the equivalence of sheaf categories.
 
 Sheaves of abelian groups are Grothendieck abelian on any site, with coefficients in the universe
-`max u v` of its objects and morphisms.
+$`\max(u, v)` of its objects and morphisms.
 -/
 
 public section
@@ -31,11 +34,11 @@ universe u v u' v' u₂
 
 namespace CategoryTheory.Sheaf
 
-/-- Sheaves on an essentially small site `C` with values in a Grothendieck abelian category form a
-Grothendieck abelian category, provided presheaves on `C` can be sheafified. Unlike Mathlib's
-`CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`, this assumes `HasSheafify J A` on
-`C` itself rather than on the small model of `C`, and has no `HasLimitsOfShape` hypothesis over
-`StructuredArrow`s. -/
+/-- Sheaves on an essentially small site {lean}`C` with values in a Grothendieck abelian category
+form a Grothendieck abelian category, provided presheaves on {lean}`C` can be sheafified. Unlike
+Mathlib's {name}`CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`, this assumes
+{lean}`HasSheafify J A` on {lean}`C` itself rather than on the small model of {lean}`C`, and has no
+{name}`CategoryTheory.Limits.HasLimitsOfShape` hypothesis over {name}`StructuredArrow`s. -/
 theorem isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify
     {C : Type u₂} [Category.{v} C] [EssentiallySmall.{u} C] (J : GrothendieckTopology C)
     (A : Type u') [Category.{v'} A] [Abelian A] [IsGrothendieckAbelian.{u} A] [HasSheafify J A] :

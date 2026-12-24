@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.AInfinity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict functors of A-infinity categories
 
-A strict functor of nonunital `A∞` categories consists of an object map and degree-zero
+A strict functor of nonunital $`A_\infty` categories consists of an object map and degree-zero
 linear maps on Hom modules preserving every operation on composable strings. Its higher
 functor components are zero. No identity-preservation condition is imposed here.
 
@@ -19,15 +22,15 @@ need not be injective: two arrows that are not composable can become composable 
 it. Requiring a morphism of the total morphism algebras would incorrectly exclude such functors.
 
 We provide extensionality, identity, composition, the degreewise operation equation, and the
-chain-map and binary-composition equations.  Between `A∞` categories whose operations of arity
+chain-map and binary-composition equations. Between $`A_\infty` categories whose operations of arity
 at least three vanish, such as those of differential graded categories, the chain-map and
 binary-composition equations suffice to give a strict functor
-(`TauCeti.AInfinityStrictFunctor.ofHomDifferentialComp`).  Composition has no additional Koszul
-sign because all Hom maps have degree zero.
+({forward}`TauCeti.AInfinityStrictFunctor.ofHomDifferentialComp`). Composition has no additional
+Koszul sign because all Hom maps have degree zero.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 7.1.
 -/
 
 public section
@@ -43,7 +46,7 @@ variable {R : Type w} [CommRing R]
   [GradedLinearQuiver.{u₁, v₁, w} R C] [GradedLinearQuiver.{u₂, v₂, w} R D]
   [GradedLinearQuiver.{u₃, v₃, w} R E] [GradedLinearQuiver.{u₄, v₄, w} R K]
 
-/-- A strict functor between nonunital `A∞` categories: an arbitrary object map and
+/-- A strict functor between nonunital $`A_\infty` categories: an arbitrary object map and
 degree-zero linear Hom maps commuting with all operations on composable strings.
 There is no unit-preservation condition. -/
 structure AInfinityStrictFunctor (𝒞 : AInfinityCategory R C) (𝒟 : AInfinityCategory R D) where
@@ -116,7 +119,7 @@ theorem map_m (F : AInfinityStrictFunctor 𝒞 𝒟) {n : ℕ}
           (F.map (X i.rev.castSucc) (X i.rev.succ) (f i))) :=
   F.map_m' X f
 
-/-- The map of a strict functor on the degree-`p` piece of a Hom module. -/
+/-- The map of a strict functor on the degree-{lean}`p` piece of a Hom module. -/
 def gradedMap (F : AInfinityStrictFunctor 𝒞 𝒟) (X Y : C) (p : ℤ) :
     grHom R X Y p →ₗ[R] grHom R (F.obj X) (F.obj Y) p :=
   (F.map X Y).restrict fun _ hf ↦ F.map_mem X Y hf
@@ -155,7 +158,7 @@ theorem map_homDifferential (F : AInfinityStrictFunctor 𝒞 𝒟) (X Y : C)
   -- and Fin.cases evaluates x 0 to f. These are constructor reductions.
   exact h
 
-/-- A strict functor preserves the binary composition `m₂(g,f)`. -/
+/-- A strict functor preserves the binary composition $`m_2(g,f)`. -/
 @[simp]
 theorem map_comp (F : AInfinityStrictFunctor 𝒞 𝒟) (X Y Z : C)
     (g : homModule (R := R) Y Z) (f : homModule (R := R) X Y) :
@@ -171,9 +174,9 @@ theorem map_comp (F : AInfinityStrictFunctor 𝒞 𝒟) (X Y Z : C)
   -- the nested Fin.cases evaluates x 0 to g and x 1 to f by constructor reduction.
   exact h
 
-/-- A **strict functor between `A∞` categories whose operations of arity at least three vanish**,
-from an object map and degree-preserving linear Hom maps commuting with the differential `m₁` and
-preserving the composition `m₂`. -/
+/-- A *strict functor between $`A_\infty` categories whose operations of arity at least three
+vanish*, from an object map and degree-preserving linear Hom maps commuting with the differential
+$`m_1` and preserving the composition $`m_2`. -/
 -- Expose the object map so the types of the characteristic Hom-map equations reduce.
 @[expose]
 def ofHomDifferentialComp (h𝒞 : ∀ n, 3 ≤ n → 𝒞.m n = 0) (h𝒟 : ∀ n, 3 ≤ n → 𝒟.m n = 0)
@@ -219,7 +222,7 @@ theorem ofHomDifferentialComp_map (h𝒞 : ∀ n, 3 ≤ n → 𝒞.m n = 0)
       map X Y :=
   (rfl)
 
-/-- The identity strict functor of a nonunital `A∞` category. -/
+/-- The identity strict functor of a nonunital $`A_\infty` category. -/
 -- Expose the object map so the types of the characteristic Hom-map equations reduce.
 @[expose]
 protected def id (𝒞 : AInfinityCategory R C) : AInfinityStrictFunctor 𝒞 𝒞 where

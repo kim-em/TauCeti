@@ -8,43 +8,47 @@ module
 public import TauCeti.Analysis.VonNeumannAlgebra.Projection.Equivalence
 import TauCeti.Algebra.Star.Projection.Conjugate
 import TauCeti.Analysis.VonNeumannAlgebra.Projection.StrongConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schröder–Bernstein theorem for projections
 
-For projections `p, q` of a concrete von Neumann algebra `M`, Murray–von Neumann subequivalence in
-both directions, `p ≼ q` and `q ≼ p`, forces Murray–von Neumann equivalence `p ∼ q`
-(`VonNeumannAlgebra.ProjectionSubequivalent.antisymm`). So subequivalence is a partial order on
-equivalence classes of projections
-(`VonNeumannAlgebra.projectionEquivalent_iff_projectionSubequivalent_and`). The
-projections themselves need not be equal: on `ℓ²(ℕ)`, the unilateral shift makes `1` equivalent
-to the projection onto the orthogonal complement of the first basis vector.
+For projections $`p, q` of a concrete von Neumann algebra $`M`, Murray–von Neumann subequivalence in
+both directions, $`p \preceq q` and $`q \preceq p`, forces Murray–von Neumann equivalence
+$`p \sim q` ({forward}`VonNeumannAlgebra.ProjectionSubequivalent.antisymm`). So subequivalence is a
+partial order on equivalence classes of projections
+({forward}`VonNeumannAlgebra.projectionEquivalent_iff_projectionSubequivalent_and`). The projections
+themselves need not be equal: on $`\mathcal{l}^2(\mathbb{N})`, the unilateral shift makes $`1`
+equivalent to the projection onto the orthogonal complement of the first basis vector.
 
 The theorem reduces to an absorption statement
-(`VonNeumannAlgebra.ProjectionEquivalent.of_le_of_le`): if `e ≤ f ≤ p` and `p ∼ e`, then
-`p ∼ f`. Let `u ∈ M` be a partial isometry with initial projection `p` and final projection `e`,
-and put `d = p - f`. The subspaces `d H, u d H, u² d H, …` are mutually orthogonal, and the
-projection `a ∈ M` onto their closed span satisfies `u a u* = a - d`. It is the strong limit of
-the increasing projections `a₀ = 0`, `aₙ₊₁ = d + u aₙ u*`. Then `u a` implements `a ∼ a - d`,
-and adding the identity on `p - a` gives `p = a + (p - a) ∼ (a - d) + (p - a) = f`.
+({forward}`VonNeumannAlgebra.ProjectionEquivalent.of_le_of_le`): if $`e \le f \le p` and
+$`p \sim e`, then $`p \sim f`. Let $`u \in M` be a partial isometry with initial projection $`p` and
+final projection $`e`, and put $`d = p - f`. The subspaces $`d H, u d H, u^2 d H, \ldots` are
+mutually orthogonal, and the projection $`a \in M` onto their closed span satisfies
+$`u a u^* = a - d`. It is the strong limit of the increasing projections $`a_0 = 0`,
+$`a_{n+1} = d + u a_n u^*`. Then $`u a` implements $`a \sim a - d`, and adding the identity on
+$`p - a` gives $`p = a + (p - a) \sim (a - d) + (p - a) = f`.
 
-This is the classical Cantor–Schröder–Bernstein argument, with `u` in the role of the injection
-and `a` the union of the images of the part not hit by it.
+This is the classical Cantor–Schröder–Bernstein argument, with $`u` in the role of the injection
+and $`a` the union of the images of the part not hit by it.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.ProjectionEquivalent.of_le_of_le`: a projection equivalent to one of its
-  subprojections is equivalent to every projection in between.
-* `VonNeumannAlgebra.ProjectionSubequivalent.antisymm`: the Schröder–Bernstein theorem for
-  projections, `p ≼ q` and `q ≼ p` give `p ∼ q`.
-* `VonNeumannAlgebra.projectionEquivalent_iff_projectionSubequivalent_and`: `p ∼ q` exactly when
-  `p ≼ q` and `q ≼ p`.
+* {forward}`VonNeumannAlgebra.ProjectionEquivalent.of_le_of_le`: a projection equivalent to one of
+  its subprojections is equivalent to every projection in between.
+* {forward}`VonNeumannAlgebra.ProjectionSubequivalent.antisymm`: the Schröder–Bernstein theorem for
+  projections, $`p \preceq q` and $`q \preceq p` give $`p \sim q`.
+* {forward}`VonNeumannAlgebra.projectionEquivalent_iff_projectionSubequivalent_and`: $`p \sim q`
+  exactly when $`p \preceq q` and $`q \preceq p`.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras II*, §6.2.
-* M. Takesaki, *Theory of Operator Algebras I*, §V.1.
-* C. Anantharaman, S. Popa, *An introduction to II₁ factors*, §2.4.
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras II_, §6.2.
+* M. Takesaki, _Theory of Operator Algebras I_, §V.1.
+* C. Anantharaman, S. Popa, _An introduction to II₁ factors_, §2.4.
 -/
 
 public section
@@ -56,8 +60,9 @@ namespace VonNeumannAlgebra
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {M : VonNeumannAlgebra H}
 
-/-- Conjugating a projection `b ≤ p` by `u`, with `star u * u = p` and `p * u = u`, and adding a
-projection `d ≤ p` with `d * u = 0` gives a projection under `p`. -/
+/-- Conjugating a projection $`b \le p` by {lean}`u`, with {lean}`star u * u = p` and
+$`p \cdot u = u`, and adding a projection $`d \le p` with $`d \cdot u = 0` gives a projection under
+{lean}`p`. -/
 private theorem isStarProjection_add_conj {p d u b : H →L[ℂ] H} (hp : IsStarProjection p)
     (hup : star u * u = p) (hpu : p * u = u) (hd : IsStarProjection d) (hdp : d ≤ p)
     (hdu : d * u = 0) (hb : IsStarProjection b) (hbp : b ≤ p) :
@@ -69,8 +74,9 @@ private theorem isStarProjection_add_conj {p d u b : H →L[ℂ] H} (hp : IsStar
   refine ⟨hsum, (hsum.le_iff_mul_eq_right hp).2 ?_⟩
   rw [mul_add, hpd, ← mul_assoc, ← mul_assoc, hpu]
 
-/-- Given `u ∈ M` with `star u * u = p` and `p * u = u`, and a projection `d ≤ p` of `M` with
-`d * u = 0`, there is a projection `a ∈ M` with `d ≤ a ≤ p` and `u * a * star u = a - d`. -/
+/-- Given $`u \in M` with {lean}`star u * u = p` and $`p \cdot u = u`, and a projection $`d \le p`
+of {lean}`M` with $`d \cdot u = 0`, there is a projection $`a \in M` with $`d \le a \le p` and
+$`u \cdot a \cdot \operatorname{star}(u) = a - d`. -/
 private theorem exists_conj_eq_sub {p d u : H →L[ℂ] H} (hp : IsStarProjection p) (huM : u ∈ M)
     (hup : star u * u = p) (hpu : p * u = u) (hd : IsStarProjection d) (hdM : d ∈ M)
     (hdp : d ≤ p) (hdu : d * u = 0) :
@@ -112,8 +118,9 @@ private theorem exists_conj_eq_sub {p d u : H →L[ℂ] H} (hp : IsStarProjectio
     simp only [Function.iterate_succ_apply', g, Function.comp_apply,
       add_apply, mul_apply_eq_comp, add_sub_cancel_left]
 
-/-- **Absorption of projections.** If a projection `p` is Murray–von Neumann equivalent in `M` to a
-subprojection `e`, then `p` is equivalent to every projection `f` of `M` with `e ≤ f ≤ p`. -/
+/-- *Absorption of projections.* If a projection {lean}`p` is Murray–von Neumann equivalent in
+{lean}`M` to a subprojection {lean}`e`, then {lean}`p` is equivalent to every projection {lean}`f`
+of {lean}`M` with $`e \le f \le p`. -/
 theorem ProjectionEquivalent.of_le_of_le {p e f : H →L[ℂ] H} (h : ProjectionEquivalent M p e)
     (hf : IsStarProjection f) (hfM : f ∈ M) (hef : e ≤ f) (hfp : f ≤ p) :
     ProjectionEquivalent M p f := by
@@ -156,8 +163,8 @@ theorem ProjectionEquivalent.of_le_of_le {p e f : H →L[ℂ] H} (h : Projection
   · simp only [d]
     abel
 
-/-- **Schröder–Bernstein theorem for projections.** If `p ≼ q` and `q ≼ p` in `M`, then `p` and
-`q` are Murray–von Neumann equivalent in `M`. -/
+/-- *Schröder–Bernstein theorem for projections.* If $`p \preceq q` and $`q \preceq p` in {lean}`M`,
+then {lean}`p` and {lean}`q` are Murray–von Neumann equivalent in {lean}`M`. -/
 theorem ProjectionSubequivalent.antisymm {p q : H →L[ℂ] H} (hpq : ProjectionSubequivalent M p q)
     (hqp : ProjectionSubequivalent M q p) : ProjectionEquivalent M p q := by
   obtain ⟨-, -, q', hq'q, hpq'⟩ := projectionSubequivalent_iff_exists_projectionEquivalent.1 hpq

@@ -8,32 +8,43 @@ module
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison
 
+set_option doc.verso true
+
 /-!
 # Bijective cohomology comparisons for corepresentable functors
 
-When `Y : C ⥤ Type w` is corepresented by `A : C` via `e : Y.CorepresentableBy A`, the additive
-Yoneda lemma (`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`) turns a comparison
-`(φ, β)` from `F` to `F'` and a map `u : Y' ⟶ φ ⋙ Y` into an additive homomorphism
-`e.extComparisonValueHom φ β u : F.obj A →+ (Y' ⋙ AddCommGrpCat.free ⟶ F')`, evaluating on the
-generator of `y ∈ Y'(B)` as `β.app B (F.map (e.homEquiv.symm (u.app B y)) x)`.
+When $`Y \colon C \to \mathrm{Type}_w` is corepresented by $`A \in C` via a term $`e` of
+{name}`CategoryTheory.Functor.CorepresentableBy`, the additive Yoneda lemma
+({name}`CategoryTheory.Functor.CorepresentableBy.freeHomAddEquiv`) turns a comparison
+$`(\varphi, \beta)` from $`F` to $`F'` and a map $`u \colon Y' \longrightarrow \varphi \ggg Y` into
+an additive homomorphism
+$`\operatorname{extComparisonValueHom}(e, \varphi, \beta, u) \colon F(A) \to (\mathbb{Z}[Y'] \longrightarrow F')`
+({forward}`CategoryTheory.Functor.CorepresentableBy.extComparisonValueHom`), evaluating on the
+generator of $`y \in Y'(B)` as $`\beta_B(F((e.\operatorname{homEquiv})^{-1}(u_B(y)))(x))`.
 
-Because `ℤ[Y]` is projective, its positive-degree `Ext` groups vanish, so the comparison
-`Extⁿ(ℤ[Y], F) ⟶ Extⁿ(ℤ[Y'], F')` along `ℤ[u]` is bijective in every degree
-(`IsExtComparisonBijective`) if and only if `e.extComparisonValueHom φ β u` is bijective and
-`Ext^{n+1}(ℤ[Y'], F')` vanishes for all `n` (`isExtComparisonBijective_iff`). In particular, when
-`Y'` is also corepresented by `B : C'`, bijectivity is equivalent to bijectivity of the induced map
-`F(A) → F'(B)` (`isExtComparisonBijective_iff_of_corepresentable`), and two comparisons into the
-same target `G` are simultaneously bijective whenever a bijection `F₁(A₁) → F₂(A₂)` intertwines
-their pointwise evaluation maps (`isExtComparisonBijective_transfer_iff`).
+Because $`\mathbb{Z}[Y]` is projective, its positive-degree {name}`CategoryTheory.Abelian.Ext`
+groups vanish, so the comparison
+$`\operatorname{Ext}^n(\mathbb{Z}[Y], F) \longrightarrow \operatorname{Ext}^n(\mathbb{Z}[Y'], F')`
+along $`\mathbb{Z}[u]` is bijective in every degree
+({name}`CategoryTheory.Functor.IsExtComparisonBijective`) if and only if
+$`\operatorname{extComparisonValueHom}(e, \varphi, \beta, u)` is bijective and
+$`\operatorname{Ext}^{n+1}(\mathbb{Z}[Y'], F')` vanishes for all $`n`
+({forward}`CategoryTheory.Functor.CorepresentableBy.isExtComparisonBijective_iff`). In particular,
+when $`Y'` is also corepresented by $`B \in C'`, bijectivity is equivalent to bijectivity of the
+induced map $`F(A) \to F'(B)`
+({forward}`CategoryTheory.Functor.CorepresentableBy.isExtComparisonBijective_iff_of_corepresentable`),
+and two comparisons into the same target $`G` are simultaneously bijective whenever a bijection
+$`F_1(A_1) \to F_2(A_2)` intertwines their pointwise evaluation maps
+({forward}`CategoryTheory.Functor.CorepresentableBy.isExtComparisonBijective_transfer_iff`).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean,
-  `src/Lib/Cohomology/Etale/BijectiveComparisons.lean` (`New.Variety.Comparison.homOfValue`,
-  `homOfValue_app`, `isBijective_reprBy_iff`, `isBijective_of_repr`) and
-  `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (`New.Variety.Comparison.IsBijective.transfer`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  Adapted to Mathlib's `Ext` and `CorepresentableBy`.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, files
+  src/Lib/Cohomology/Etale/BijectiveComparisons.lean (the source's homomorphism built from a value,
+  its evaluation lemma, and its bijectivity criteria for corepresented functors) and
+  src/Lib/PadicComparison/Descent/AlmostDescent.lean (the source's transfer lemma for bijective
+  comparisons); Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted to Mathlib's
+  {name}`CategoryTheory.Abelian.Ext` and {name}`CategoryTheory.Functor.CorepresentableBy`.
 -/
 
 public section
@@ -50,9 +61,12 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
   {F : C ⥤ AddCommGrpCat.{w}} {F' : C' ⥤ AddCommGrpCat.{w}}
   {Y : C ⥤ Type w} {Y' : C' ⥤ Type w} {A : C}
 
-/-- For `e : Y.CorepresentableBy A`, a comparison `(φ, β)` from `F` to `F'`, and `u : Y' ⟶ φ ⋙ Y`,
-the additive homomorphism `F(A) → (ℤ[Y'] ⟶ F')` sending `x ∈ F(A)` via the additive Yoneda
-bijection to `ℤ[u] ≫ φ.whiskerLeft (freeHomAddEquiv⁻¹ x) ≫ β`. -/
+/-- For {lean}`e : Y.CorepresentableBy A`, a comparison $`(\varphi, \beta)` from {lean}`F` to
+{lean}`F'`, and {lean}`u : Y' ⟶ φ ⋙ Y`, the additive homomorphism
+$`F(A) \to (\mathbb{Z}[Y'] \longrightarrow F')` sending $`x \in F(A)` via the additive Yoneda
+bijection to
+$`\mathbb{Z}[u] \gg \varphi \triangleleft \operatorname{freeHomAddEquiv}^{-1}(x) \gg \beta` (with
+$`\varphi \triangleleft -` the left whiskering by $`\varphi`). -/
 def extComparisonValueHom (e : Y.CorepresentableBy A) (φ : C' ⥤ C)
     (β : φ ⋙ F ⟶ F') (u : Y' ⟶ φ ⋙ Y) :
     F.obj A →+ (Y' ⋙ AddCommGrpCat.free ⟶ F') :=
@@ -61,7 +75,7 @@ def extComparisonValueHom (e : Y.CorepresentableBy A) (φ : C' ⥤ C)
       (((Functor.whiskeringLeft C' C AddCommGrpCat.{w}).obj φ).mapAddHom).comp
         (e.freeHomAddEquiv F).symm.toAddMonoidHom
 
-/-- Characteristic formula for `e.extComparisonValueHom φ β u` as a composite of natural
+/-- Characteristic formula for {lean}`e.extComparisonValueHom φ β u` as a composite of natural
 transformations. -/
 lemma extComparisonValueHom_apply (e : Y.CorepresentableBy A) (φ : C' ⥤ C)
     (β : φ ⋙ F ⟶ F') (u : Y' ⟶ φ ⋙ Y) (x : F.obj A) :
@@ -72,11 +86,12 @@ lemma extComparisonValueHom_apply (e : Y.CorepresentableBy A) (φ : C' ⥤ C)
   simp [extComparisonValueHom, Preadditive.leftComp, Preadditive.rightComp, Functor.mapAddHom,
     Category.assoc]
 
-/-- Evaluating `e.extComparisonValueHom φ β u x` on the generator of `y ∈ Y'(B)` gives
-`β.app B (F.map (e.homEquiv.symm (u.app B y)) x)`. Not a `simp` lemma: its left-hand side is not
-in simp normal form, since `simp` rewrites `(Y' ⋙ AddCommGrpCat.free).obj B` through
-`Functor.comp_obj` and `AddCommGrpCat.free_obj_coe` (matching
-`CorepresentableBy.freeHomAddEquiv_symm_apply_app_of`). -/
+/-- Evaluating {lean}`e.extComparisonValueHom φ β u x` on the generator of $`y \in Y'(B)` gives
+{lean}`β.app B (F.map (e.homEquiv.symm (u.app B y)) x)`. Not a {tactic}`simp` lemma: its left-hand
+side is not in simp normal form, since {tactic}`simp` rewrites
+{lean}`(Y' ⋙ AddCommGrpCat.free).obj B` through {name}`Functor.comp_obj` and
+{name}`AddCommGrpCat.free_obj_coe` (matching
+{name}`CorepresentableBy.freeHomAddEquiv_symm_apply_app_of`). -/
 lemma extComparisonValueHom_apply_app_of (e : Y.CorepresentableBy A)
     (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') (u : Y' ⟶ φ ⋙ Y) (x : F.obj A) {B : C'} (y : Y'.obj B) :
     (e.extComparisonValueHom φ β u x).app B (FreeAddCommGroup.of y) =
@@ -100,8 +115,9 @@ lemma extComparisonValueHom_apply_app_of (e : Y.CorepresentableBy A)
     _ = β.app B (F.map (e.homEquiv.symm (u.app B y)) x) :=
         congrArg (β.app B) (e.freeHomAddEquiv_symm_apply_app_of F x (u.app B y))
 
-/-- In degree `0`, `extComparison` along `ℤ[u]` intertwines `Ext.mk₀ ∘ (e.freeHomAddEquiv F).symm`
-with `Ext.mk₀ ∘ e.extComparisonValueHom φ β u`. -/
+/-- In degree $`0`, {name}`extComparison` along $`\mathbb{Z}[u]` intertwines
+{lean}`Ext.mk₀ ∘ (e.freeHomAddEquiv F).symm` with {lean}`Ext.mk₀ ∘ e.extComparisonValueHom φ β u`.
+-/
 lemma extComparison_zero_mk₀_freeHomAddEquiv_symm
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})]
     (e : Y.CorepresentableBy A) (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') (u : Y' ⟶ φ ⋙ Y) (x : F.obj A) :
@@ -111,10 +127,12 @@ lemma extComparison_zero_mk₀_freeHomAddEquiv_symm
       Ext.mk₀ (e.extComparisonValueHom φ β u x) := by
   simp [extComparisonValueHom_apply, Category.assoc]
 
-/-- For a corepresentable functor `Y` (via `e : Y.CorepresentableBy A`) and `u : Y' ⟶ φ ⋙ Y`, the
-comparison `Extⁿ(ℤ[Y], F) ⟶ Extⁿ(ℤ[Y'], F')` is bijective in all degrees if and only if
-`e.extComparisonValueHom φ β u : F(A) → (ℤ[Y'] ⟶ F')` is bijective and `Ext^{n+1}(ℤ[Y'], F')`
-vanishes for all `n`. -/
+/-- For a corepresentable functor {lean}`Y` (via {lean}`e : Y.CorepresentableBy A`) and
+{lean}`u : Y' ⟶ φ ⋙ Y`, the comparison
+$`\operatorname{Ext}^n(\mathbb{Z}[Y], F) \longrightarrow \operatorname{Ext}^n(\mathbb{Z}[Y'], F')`
+is bijective in all degrees if and only if
+{lean}`e.extComparisonValueHom φ β u : F.obj A →+ (Y' ⋙ AddCommGrpCat.free ⟶ F')` is bijective and
+$`\operatorname{Ext}^{n+1}(\mathbb{Z}[Y'], F')` vanishes for all $`n`. -/
 lemma isExtComparisonBijective_iff [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})] (e : Y.CorepresentableBy A) (φ : C' ⥤ C)
     (β : φ ⋙ F ⟶ F') (u : Y' ⟶ φ ⋙ Y) :
@@ -131,9 +149,9 @@ lemma isExtComparisonBijective_iff [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   rw [Functor.isExtComparisonBijective_iff_of_projective,
     ← (e.freeHomAddEquiv F).symm.bijective.of_comp_iff, hcomp]
 
-/-- If `Y` is corepresented by `A` and `Y'` is corepresented by `B`, then the comparison along
-`ℤ[u]` is bijective in all degrees if and only if the induced map `F(A) → F'(B)` on values is
-bijective. -/
+/-- If {lean}`Y` is corepresented by {lean}`A` and {lean}`Y'` is corepresented by {lean}`B`, then
+the comparison along $`\mathbb{Z}[u]` is bijective in all degrees if and only if the induced map
+$`F(A) \to F'(B)` on values is bijective. -/
 lemma isExtComparisonBijective_iff_of_corepresentable
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})]
     (e : Y.CorepresentableBy A) {B : C'} (e' : Y'.CorepresentableBy B) (φ : C' ⥤ C)
@@ -154,10 +172,11 @@ lemma isExtComparisonBijective_iff_of_corepresentable
 
 end Single
 
-/-- Transfer of bijectivity between two comparisons into the same target coefficient functor `G`:
-given corepresentable functors `Y₁` and `Y₂` with maps `u₁ : Y ⟶ φ₁ ⋙ Y₁` and `u₂ : Y ⟶ φ₂ ⋙ Y₂`
-from the same `Y`, if a bijection `γ : F₁(A₁) → F₂(A₂)` intertwines their pointwise evaluation maps
-into `G`, then the two comparisons are simultaneously bijective in all degrees. -/
+/-- Transfer of bijectivity between two comparisons into the same target coefficient functor
+{lean}`G`: given corepresentable functors {lean}`Y₁` and {lean}`Y₂` with maps
+{lean}`u₁ : Y ⟶ φ₁ ⋙ Y₁` and {lean}`u₂ : Y ⟶ φ₂ ⋙ Y₂` from the same {lean}`Y`, if a bijection
+$`\gamma : F_1(A_1) \to F_2(A_2)` intertwines their pointwise evaluation maps into {lean}`G`, then
+the two comparisons are simultaneously bijective in all degrees. -/
 lemma isExtComparisonBijective_transfer_iff
     {C₁ : Type u} [Category.{v} C₁] {C₂ : Type u'} [Category.{v'} C₂]
     {D : Type u''} [Category.{v''} D]

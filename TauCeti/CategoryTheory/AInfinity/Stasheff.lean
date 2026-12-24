@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Algebra.Homology.AInfinity.Coderivation
 public import TauCeti.CategoryTheory.Graded.ComposableWords
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stasheff identities of path-compatible operations
 
-Let `m` be a family of operations of degree `2 - n` on the total module of morphisms
-`⨁ (X, Y), Hom(X, Y)` of a graded linear quiver. The unsuspended Stasheff sums of `m` are
-multilinear in the inputs through the suspended bar construction, so they vanish on all
-homogeneous inputs once they vanish on homogeneous morphisms, each lying in a single hom module
-(`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_mem_range_homInclusion`).
+Let $`m` be a family of operations of degree $`2 - n` on the total module of morphisms
+$`\bigoplus (X, Y), \operatorname{Hom}(X, Y)` of a graded linear quiver. The unsuspended Stasheff
+sums of $`m` are multilinear in the inputs through the suspended bar construction, so they vanish on
+all homogeneous inputs once they vanish on homogeneous morphisms, each lying in a single hom module
+({forward}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_mem_range_homInclusion`).
 
 When moreover every operation of positive arity is path-compatible, so that it sends composable
-strings to morphisms between their endpoints and other strings to zero, every term of the
-Stasheff sum vanishes on a string of morphisms which is not composable
-(`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_not_isComposableString`). The Stasheff
+strings to morphisms between their endpoints and other strings to zero, every term of the Stasheff
+sum vanishes on a string of morphisms which is not composable
+({forward}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_not_isComposableString`). The Stasheff
 identities of such a family therefore only have to be checked on homogeneous composable strings
-`X₀ ⟵ X₁ ⟵ ⋯ ⟵ Xₙ`, in the input order of `A∞` operations
-(`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_isPathCompatible`). This is how the
-operations of an `A∞` category are constructed from data on composable strings.
+$`X_0 \longleftarrow X_1 \longleftarrow \cdots \longleftarrow X_n`, in the input order of
+$`A_\infty` operations
+({forward}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_isPathCompatible`). This is how the
+operations of an $`A_\infty` category are constructed from data on composable strings.
 
 ## Main results
 
-* `TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_mem_range_homInclusion`: the Stasheff
+* {forward}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_mem_range_homInclusion`: the Stasheff
   identities hold as soon as they hold on morphisms in single hom modules.
-* `TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_not_isComposableString`: the Stasheff sum
-  of path-compatible operations vanishes on strings which are not composable.
-* `TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_isPathCompatible`: the Stasheff identities
-  of path-compatible operations hold as soon as they hold on composable strings.
+* {forward}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_not_isComposableString`: the Stasheff
+  sum of path-compatible operations vanishes on strings which are not composable.
+* {forward}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_isPathCompatible`: the Stasheff
+  identities of path-compatible operations hold as soon as they hold on composable strings.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.
 -/
 
 public section
@@ -55,10 +59,10 @@ variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R 
 
 variable {m : ∀ k : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ TotalHom R C) (TotalHom R C)}
 
-/-- **The Stasheff identities can be checked on morphisms in single hom modules.** For operations
-of degree `2 - k` on the total module of morphisms, if the Stasheff sum of arity `n` vanishes on
-homogeneous inputs each lying in a single hom module, it vanishes on all homogeneous inputs:
-through the suspended bar construction, it is multilinear in its inputs. -/
+/-- *The Stasheff identities can be checked on morphisms in single hom modules.* For operations of
+degree $`2 - k` on the total module of morphisms, if the Stasheff sum of arity {lean}`n` vanishes on
+homogeneous inputs each lying in a single hom module, it vanishes on all homogeneous inputs: through
+the suspended bar construction, it is multilinear in its inputs. -/
 theorem stasheffSum_eq_zero_of_mem_range_homInclusion
     (hm : ∀ k, 0 < k → MultilinearMap.IsHomogeneous (m k) (fun _ ↦ (totalGrading R C).piece)
       (totalGrading R C).piece (2 - k))
@@ -93,8 +97,8 @@ theorem stasheffSum_eq_zero_of_mem_range_homInclusion
     hFm.taylorComponent_comp_self_eq_smul_stasheffSum hm' hn d x hx,
     negOnePowCast_smul_eq_zero_iff] at key
 
-/-- **The Stasheff sum of path-compatible operations vanishes on strings which are not
-composable.** In each term, either the inner operation is applied to a block which is not
+/-- *The Stasheff sum of path-compatible operations vanishes on strings which are not
+composable.* In each term, either the inner operation is applied to a block which is not
 composable, or the outer operation is applied to a string which is not composable. -/
 theorem stasheffSum_eq_zero_of_not_isComposableString
     (hm : ∀ k, 0 < k → IsPathCompatible id (m k)) {n : ℕ} {a b : ℕ → C}
@@ -118,10 +122,10 @@ theorem stasheffSum_eq_zero_of_not_isComposableString
     rw [(hm _ (by omega)).evalNat_eq_zero_of_not_isComposableString
       (replaceBlock_mem_range_homInclusion hx hinner (by omega)) h, smul_zero]
 
-/-- **The Stasheff identities of path-compatible operations can be checked on composable
-strings.** Let `m` be operations of degree `2 - k` on the total module of morphisms, path-compatible
-in positive arity. If the Stasheff sum of arity `n` vanishes on every homogeneous string
-`xᵢ : X (i + 1) ⟶ X i`, `i < n`, it vanishes on all homogeneous inputs. -/
+/-- *The Stasheff identities of path-compatible operations can be checked on composable strings.*
+Let {lean}`m` be operations of degree $`2 - k` on the total module of morphisms, path-compatible in
+positive arity. If the Stasheff sum of arity {lean}`n` vanishes on every homogeneous string
+$`x_i : X (i + 1) \longrightarrow X i`, $`i < n`, it vanishes on all homogeneous inputs. -/
 theorem stasheffSum_eq_zero_of_isPathCompatible
     (hm : ∀ k, 0 < k → MultilinearMap.IsHomogeneous (m k) (fun _ ↦ (totalGrading R C).piece)
       (totalGrading R C).piece (2 - k))

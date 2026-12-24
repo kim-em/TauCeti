@@ -11,40 +11,49 @@ import Mathlib.Algebra.Order.Star.Projection
 import TauCeti.Analysis.VonNeumannAlgebra.Density
 import TauCeti.Topology.Algebra.Module.ClosedSubmodule
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central support in von Neumann algebras
 
-In the center `M ⊓ M.commutant` of a concrete von Neumann algebra `M`, the **central support**
-`M.centralSupport a` of an operator `a : H →L[ℂ] H` is the smallest central projection `z`
-satisfying `z * a = a` (`VonNeumannAlgebra.centralSupportProjection`,
-`VonNeumannAlgebra.centralSupport`). For `a ∈ M`, we identify `M.centralSupport a` geometrically
-as the orthogonal projection onto the closed span of `{x (a ξ) | x ∈ M, ξ ∈ H}`
-(`VonNeumannAlgebra.centralSupport_eq_starProjection_closure_span`) and deduce the
-**central-support kernel theorem**
-(`VonNeumannAlgebra.commutant_mul_eq_zero_iff_mul_centralSupport_eq_zero`): for every
-`y ∈ M.commutant`, `y * a = 0 ↔ y * M.centralSupport a = 0`.
+In the center $`M \sqcap \operatorname{commutant}(M)` of a concrete von Neumann algebra $`M`, the
+*central support* {forward}`VonNeumannAlgebra.centralSupport` $`\operatorname{centralSupport}(M, a)`
+of an operator $`a`, a continuous $`\mathbb{C}`-linear map from $`H` to $`H` is the smallest central
+projection $`z` satisfying $`z \cdot a = a` ({forward}`VonNeumannAlgebra.centralSupportProjection`,
+{forward}`VonNeumannAlgebra.centralSupport`). For $`a \in M`, we identify
+{forward}`VonNeumannAlgebra.centralSupport` $`\operatorname{centralSupport}(M, a)` geometrically as
+the orthogonal projection onto the closed span of $`\{x(a(\xi)) \mid x \in M, \xi \in H\}`
+({forward}`VonNeumannAlgebra.centralSupport_eq_starProjection_closure_span`) and deduce the
+*central-support kernel theorem*
+({forward}`VonNeumannAlgebra.commutant_mul_eq_zero_iff_mul_centralSupport_eq_zero`): for every
+$`y \in \operatorname{commutant}(M)`,
+$`y \cdot a = 0 \iff y \cdot \operatorname{centralSupport}(M, a) = 0`.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.centralSupportProjection`, `VonNeumannAlgebra.centralSupport`: central support
-  of an operator relative to `M`, which is central by
-  `VonNeumannAlgebra.isCentralProjection_centralSupport`.
-* `VonNeumannAlgebra.centralSupportProjection_le_iff`, `VonNeumannAlgebra.centralSupport_le_iff`,
-  `VonNeumannAlgebra.galoisConnection_centralSupportProjection`: universal property and adjunction
-  of central support.
-* `VonNeumannAlgebra.centralSupport_unitary_conj`: invariance under conjugation by unitaries in `M`.
-* `VonNeumannAlgebra.centralSupport_eq_starProjection_closure_span`: geometric span formula.
-* `VonNeumannAlgebra.commutant_mul_eq_zero_iff_mul_centralSupport_eq_zero`: central-support kernel
-  theorem.
-* `VonNeumannAlgebra.centralSupport_mul_centralSupport_eq_zero_iff`: the central supports of
-  `p, q ∈ M` are orthogonal if and only if `q * x * p = 0` for every `x ∈ M`.
+* {forward}`VonNeumannAlgebra.centralSupportProjection`,
+  {forward}`VonNeumannAlgebra.centralSupport`: central support of an operator relative to $`M`,
+  which is central by {forward}`VonNeumannAlgebra.isCentralProjection_centralSupport`.
+* {forward}`VonNeumannAlgebra.centralSupportProjection_le_iff`,
+  {forward}`VonNeumannAlgebra.centralSupport_le_iff`,
+  {forward}`VonNeumannAlgebra.galoisConnection_centralSupportProjection`: universal property and
+  adjunction of central support.
+* {forward}`VonNeumannAlgebra.centralSupport_unitary_conj`: invariance under conjugation by
+  unitaries in $`M`.
+* {forward}`VonNeumannAlgebra.centralSupport_eq_starProjection_closure_span`: geometric span
+  formula.
+* {forward}`VonNeumannAlgebra.commutant_mul_eq_zero_iff_mul_centralSupport_eq_zero`: central-support
+  kernel theorem.
+* {forward}`VonNeumannAlgebra.centralSupport_mul_centralSupport_eq_zero_iff`: the central supports
+  of $`p, q \in M` are orthogonal if and only if $`q \cdot x \cdot p = 0` for every $`x \in M`.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   §5.5 and Proposition 5.5.2.
-* M. Takesaki, *Theory of Operator Algebras I*, Proposition V.1.6.
+* M. Takesaki, _Theory of Operator Algebras I_, Proposition V.1.6.
 -/
 
 public section
@@ -53,14 +62,16 @@ namespace VonNeumannAlgebra
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The **central support** of `a : H →L[ℂ] H` relative to `M`, bundled as a projection in the
-center `M ⊓ M.commutant`: the smallest central projection `z` satisfying `z * a = a`. -/
+/-- The *central support* of {lean}`a : H →L[ℂ] H` relative to {lean}`M`, bundled as a projection in
+the center {lean}`M ⊓ M.commutant`: the smallest central projection $`z` satisfying
+$`z \cdot a = a`. -/
 noncomputable def centralSupportProjection (M : VonNeumannAlgebra H) (a : H →L[ℂ] H) :
     (M ⊓ M.commutant).Projection :=
   sInf {z : (M ⊓ M.commutant).Projection | (z : H →L[ℂ] H) * a = a}
 
-/-- The **central support** (or central carrier) `M.centralSupport a` of `a : H →L[ℂ] H` in `M`:
-the smallest star projection in the center `M ⊓ M.commutant` fixing `a` on the left. -/
+/-- The *central support* (or central carrier) {lean}`M.centralSupport a` of {lean}`a : H →L[ℂ] H`
+in {lean}`M`: the smallest star projection in the center {lean}`M ⊓ M.commutant` fixing {lean}`a` on
+the left. -/
 noncomputable def centralSupport (M : VonNeumannAlgebra H) (a : H →L[ℂ] H) : H →L[ℂ] H :=
   M.centralSupportProjection a
 
@@ -81,7 +92,7 @@ theorem centralSupport_mem_commutant (M : VonNeumannAlgebra H) (a : H →L[ℂ] 
     M.centralSupport a ∈ M.commutant :=
   (mem_inf.1 (M.centralSupportProjection a).coe_mem).2
 
-/-- The central support of any operator is a central projection of `M`. -/
+/-- The central support of any operator is a central projection of {lean}`M`. -/
 @[simp]
 theorem isCentralProjection_centralSupport (M : VonNeumannAlgebra H) (a : H →L[ℂ] H) :
     M.IsCentralProjection (M.centralSupport a) :=
@@ -100,8 +111,8 @@ theorem mul_centralSupport_self {M : VonNeumannAlgebra H} {a : H →L[ℂ] H} (h
   rw [mem_commutant_iff.1 (M.centralSupport_mem_commutant a) a ha,
     M.centralSupport_mul_self a]
 
-/-- Universal property of `M.centralSupportProjection`: a central projection `z` lies above
-`M.centralSupportProjection a` if and only if `z * a = a`. -/
+/-- Universal property of {lean}`M.centralSupportProjection`: a central projection {lean}`z` lies
+above {lean}`M.centralSupportProjection a` if and only if $`z \cdot a = a`. -/
 theorem centralSupportProjection_le_iff {M : VonNeumannAlgebra H} {a : H →L[ℂ] H}
     {z : (M ⊓ M.commutant).Projection} :
     M.centralSupportProjection a ≤ z ↔ (z : H →L[ℂ] H) * a = a :=
@@ -111,15 +122,15 @@ theorem centralSupportProjection_le_iff {M : VonNeumannAlgebra H} {a : H →L[�
     fun hz => sInf_le hz⟩
 
 /-- Bundled central support is left adjoint to the inclusion of central projections into
-`M.Projection`. -/
+{lean}`M.Projection`. -/
 theorem galoisConnection_centralSupportProjection (M : VonNeumannAlgebra H) :
     GaloisConnection (fun p : M.Projection => M.centralSupportProjection p)
       (Projection.inclusion (inf_le_left : M ⊓ M.commutant ≤ M)) := by
   intro p z
   rw [centralSupportProjection_le_iff, Projection.le_iff_mul_eq_right, Projection.coe_inclusion]
 
-/-- Universal property of `M.centralSupport`: for a central projection `z` of `M`,
-`M.centralSupport a ≤ z ↔ z * a = a`. -/
+/-- Universal property of {lean}`M.centralSupport`: for a central projection {lean}`z` of {lean}`M`,
+{lean}`M.centralSupport a ≤ z ↔ z * a = a`. -/
 theorem centralSupport_le_iff {M : VonNeumannAlgebra H} {a z : H →L[ℂ] H}
     (hz : M.IsCentralProjection z) : M.centralSupport a ≤ z ↔ z * a = a := by
   obtain ⟨p, rfl⟩ := isCentralProjection_iff_exists_projection.1 hz
@@ -142,13 +153,13 @@ theorem centralSupport_mono_of_range_le {M : VonNeumannAlgebra H} {a b : H →L[
   rw [← coe_centralSupportProjection, ← coe_centralSupportProjection, Projection.coe_le_coe]
   exact centralSupportProjection_mono_of_range_le h
 
-/-- Bundled central support is monotone on `M.Projection`. -/
+/-- Bundled central support is monotone on {lean}`M.Projection`. -/
 theorem centralSupportProjection_mono {M : VonNeumannAlgebra H} {p q : M.Projection}
     (h : p ≤ q) :
     M.centralSupportProjection p ≤ M.centralSupportProjection q :=
   centralSupportProjection_mono_of_range_le (Projection.le_iff_range_le.1 h)
 
-/-- Central support is monotone on `M.Projection`. -/
+/-- Central support is monotone on {lean}`M.Projection`. -/
 theorem centralSupport_mono {M : VonNeumannAlgebra H} {p q : M.Projection} (h : p ≤ q) :
     M.centralSupport p ≤ M.centralSupport q :=
   centralSupport_mono_of_range_le (Projection.le_iff_range_le.1 h)
@@ -201,7 +212,7 @@ theorem centralSupportProjection_one (M : VonNeumannAlgebra H) :
     M.centralSupportProjection 1 = ⊤ :=
   Projection.coe_inj.1 (by simp)
 
-/-- Conjugating an operator by a unitary in `M` preserves its bundled central support. -/
+/-- Conjugating an operator by a unitary in {lean}`M` preserves its bundled central support. -/
 @[simp]
 theorem centralSupportProjection_unitary_conj {M : VonNeumannAlgebra H} {u a : H →L[ℂ] H}
     (huM : u ∈ M) (hu : u ∈ unitary (H →L[ℂ] H)) :
@@ -220,18 +231,19 @@ theorem centralSupportProjection_unitary_conj {M : VonNeumannAlgebra H} {u a : H
       ↔ Φ ((z : H →L[ℂ] H) * a) = Φ a := by rw [map_mul, hz]
     _ ↔ (z : H →L[ℂ] H) * a = a := Φ.injective.eq_iff
 
-/-- Conjugating an operator by a unitary in `M` preserves its central support. -/
+/-- Conjugating an operator by a unitary in {lean}`M` preserves its central support. -/
 @[simp]
 theorem centralSupport_unitary_conj {M : VonNeumannAlgebra H} {u a : H →L[ℂ] H}
     (huM : u ∈ M) (hu : u ∈ unitary (H →L[ℂ] H)) :
     M.centralSupport (u * a * star u) = M.centralSupport a :=
   congrArg Projection.val (M.centralSupportProjection_unitary_conj huM hu)
 
-/-- The linear span of the `M`-orbits `{x (a ξ) | x ∈ M, ξ ∈ H}`. -/
+/-- The linear span of the {lean}`M`-orbits $`\{x(a(\xi)) \mid x \in M, \xi \in H\}`. -/
 private def orbitSpan (M : VonNeumannAlgebra H) (a : H →L[ℂ] H) : Submodule ℂ H :=
   Submodule.span ℂ {η : H | ∃ x ∈ M, ∃ ξ : H, x (a ξ) = η}
 
-/-- For `a ∈ M`, `orbitSpan M a` is invariant under every operator in `M.commutant`. -/
+/-- For $`a \in M`, {lean}`orbitSpan M a` is invariant under every operator in {lean}`M.commutant`.
+-/
 private theorem orbitSpan_mem_invtSubmodule_commutant {M : VonNeumannAlgebra H}
     {a y : H →L[ℂ] H} (ha : a ∈ M) (hy : y ∈ M.commutant) :
     orbitSpan M a ∈ Module.End.invtSubmodule y := by
@@ -242,7 +254,8 @@ private theorem orbitSpan_mem_invtSubmodule_commutant {M : VonNeumannAlgebra H}
     (mem_commutant_iff.1 hy (x * a) (mul_mem hx ha)).symm
   exact congr($hcomm ξ).symm
 
-/-- If `y ∈ M.commutant` and `y * a = 0`, then `orbitSpan M a` lies in `y.ker`. -/
+/-- If {lean}`y ∈ M.commutant` and $`y \cdot a = 0`, then {lean}`orbitSpan M a` lies in
+{lean}`y.ker`. -/
 private theorem orbitSpan_le_ker {M : VonNeumannAlgebra H} {a y : H →L[ℂ] H}
     (hy : y ∈ M.commutant) (hya : y * a = 0) :
     orbitSpan M a ≤ y.ker := by
@@ -256,8 +269,8 @@ private theorem orbitSpan_le_ker {M : VonNeumannAlgebra H} {a y : H →L[ℂ] H}
     _ = x ((y * a) ξ) := rfl
     _ = 0 := by rw [hya, zero_apply, map_zero]
 
-/-- The orthogonal projection onto the closed span of the `M`-orbits `{x (a ξ) | x ∈ M, ξ ∈ H}`
-belongs to `M.commutant`. -/
+/-- The orthogonal projection onto the closed span of the {lean}`M`-orbits
+$`\{x(a(\xi)) \mid x \in M, \xi \in H\}` belongs to {lean}`M.commutant`. -/
 private theorem starProjection_closure_span_orbit_mem_commutant (M : VonNeumannAlgebra H)
     (a : H →L[ℂ] H) :
     (orbitSpan M a).topologicalClosure.starProjection ∈ M.commutant := by
@@ -283,8 +296,9 @@ private theorem starProjection_closure_span_orbit_mem_commutant (M : VonNeumannA
     ← SetLike.mem_coe, coe_commutant, ← coe_toStarSubalgebra]
   exact A.starProjection_topologicalClosure_map_apply_mem_centralizer (a ξ)
 
-/-- **Geometric formula for the central support.** For `a ∈ M`, `M.centralSupport a` is the
-orthogonal projection onto the closure of the linear span of `{x (a ξ) | x ∈ M, ξ ∈ H}`. -/
+/-- *Geometric formula for the central support.* For $`a \in M`, {lean}`M.centralSupport a` is the
+orthogonal projection onto the closure of the linear span of
+$`\{x(a(\xi)) \mid x \in M, \xi \in H\}`. -/
 theorem centralSupport_eq_starProjection_closure_span {M : VonNeumannAlgebra H} {a : H →L[ℂ] H}
     (ha : a ∈ M) :
     M.centralSupport a =
@@ -323,8 +337,8 @@ theorem centralSupport_eq_starProjection_closure_span {M : VonNeumannAlgebra H} 
   · intro η hη
     exact ⟨η, (sub_eq_zero.1 (LinearMap.mem_ker.1 hη)).symm⟩
 
-/-- An operator vanishing on `orbitSpan M a`, for `a ∈ M`, vanishes on the range of the central
-support of `a`. -/
+/-- An operator vanishing on {lean}`orbitSpan M a`, for $`a \in M`, vanishes on the range of the
+central support of {lean}`a`. -/
 private theorem mul_centralSupport_eq_zero_of_orbitSpan_le_ker {M : VonNeumannAlgebra H}
     {a y : H →L[ℂ] H} (ha : a ∈ M) (h : orbitSpan M a ≤ y.ker) : y * M.centralSupport a = 0 := by
   rw [centralSupport_eq_starProjection_closure_span ha, ← orbitSpan]
@@ -332,8 +346,8 @@ private theorem mul_centralSupport_eq_zero_of_orbitSpan_le_ker {M : VonNeumannAl
   exact (orbitSpan M a).topologicalClosure_minimal h y.isClosed_ker
     (Submodule.starProjection_apply_mem _ ξ)
 
-/-- **Central-support kernel theorem.** For `a ∈ M` and `y ∈ M.commutant`, `y * a = 0` holds if and
-only if `y * M.centralSupport a = 0`. -/
+/-- *Central-support kernel theorem.* For $`a \in M` and {lean}`y ∈ M.commutant`, $`y \cdot a = 0`
+holds if and only if {lean}`y * M.centralSupport a = 0`. -/
 theorem commutant_mul_eq_zero_iff_mul_centralSupport_eq_zero {M : VonNeumannAlgebra H}
     {a y : H →L[ℂ] H} (ha : a ∈ M) (hy : y ∈ M.commutant) :
     y * a = 0 ↔ y * M.centralSupport a = 0 := by
@@ -341,8 +355,8 @@ theorem commutant_mul_eq_zero_iff_mul_centralSupport_eq_zero {M : VonNeumannAlge
     rw [← M.centralSupport_mul_self a, ← mul_assoc, hyc, zero_mul]⟩
   exact mul_centralSupport_eq_zero_of_orbitSpan_le_ker ha (orbitSpan_le_ker hy hya)
 
-/-- The central supports of `p, q ∈ M` are orthogonal if and only if `q * x * p = 0` for every
-`x ∈ M`. -/
+/-- The central supports of $`p, q \in M` are orthogonal if and only if $`q \cdot x \cdot p = 0` for
+every $`x \in M`. -/
 theorem centralSupport_mul_centralSupport_eq_zero_iff {M : VonNeumannAlgebra H} {p q : H →L[ℂ] H}
     (hpM : p ∈ M) (hqM : q ∈ M) :
     M.centralSupport p * M.centralSupport q = 0 ↔ ∀ x ∈ M, q * x * p = 0 := by

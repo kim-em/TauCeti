@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.AInfinity.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of A-infinity functors on composable strings
 
-An `A∞` functor stores its components as multilinear maps between the total modules of
+An $`A_\infty` functor stores its components as multilinear maps between the total modules of
 morphisms.  This file restricts those maps to a composable string of objects.  For
-`X : Fin (n + 1) → C`, the resulting component has the familiar form
+$`X : \operatorname{Fin}(n + 1) \to C`, the resulting component has the familiar form
 
-`fₙ : Hom(Xₙ₋₁, Xₙ) × ⋯ × Hom(X₀, X₁) ⟶ Hom(F X₀, F Xₙ)`.
+$`f_n : \operatorname{Hom}(X_{n-1}, X_n) \times \cdots \times \operatorname{Hom}(X_0, X_1) \longrightarrow \operatorname{Hom}(F X_0, F X_n)`.
 
-It has cohomological degree `1 - n`.  Including its value in the total module recovers the
+It has cohomological degree $`1 - n`.  Including its value in the total module recovers the
 stored total-algebra component, so the path-level API loses no information.  In arity one it is
 the map of the functor on a Hom module.  These components determine the functor once its object
 map is fixed.
 
 ## Main definitions
 
-* `TauCeti.AInfinityFunctor.component`: the component of an `A∞` functor on a composable string.
+* {forward}`TauCeti.AInfinityFunctor.component`: the component of an $`A_\infty` functor on a
+  composable string.
 
 ## Main results
 
-* `TauCeti.AInfinityFunctor.homInclusion_component`: the path component recovers the stored
+* {forward}`TauCeti.AInfinityFunctor.homInclusion_component`: the path component recovers the stored
   component between total morphism modules.
-* `TauCeti.AInfinityFunctor.component_mem_piece`: the arity-`n` component has degree `1 - n`.
-* `TauCeti.AInfinityFunctor.component_one_apply`: the unary component is the Hom map.
-* `TauCeti.AInfinityFunctor.ext_component`: path components and the object map determine a
+* {forward}`TauCeti.AInfinityFunctor.component_mem_piece`: the arity-$`n` component has degree
+  $`1 - n`.
+* {forward}`TauCeti.AInfinityFunctor.component_one_apply`: the unary component is the Hom map.
+* {forward}`TauCeti.AInfinityFunctor.ext_component`: path components and the object map determine a
   functor.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 7.
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 7.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
   (2003), for functor components on composable strings.
 -/
 
@@ -57,10 +62,11 @@ namespace AInfinityFunctor
 
 variable (ℱ : AInfinityFunctor 𝒷 𝒸)
 
-/-- The **arity-`n` component of an `A∞` functor on a composable string**
-`X₀, …, Xₙ`.  Its inputs are ordered
-`Hom(Xₙ₋₁, Xₙ), …, Hom(X₀, X₁)`, as for the operations of an `A∞` category, and its
-value is a morphism from `ℱ.obj (X 0)` to `ℱ.obj (X (Fin.last n))`. -/
+/-- The *arity-{lean}`n` component of an $`A_\infty` functor on a composable string*
+$`X_0, \ldots, X_n`. Its inputs are ordered
+$`\operatorname{Hom}(X_{n-1}, X_n), \ldots, \operatorname{Hom}(X_0, X_1)`, as for the operations of
+an $`A_\infty` category, and its value is a morphism from {lean}`ℱ.obj (X 0)` to
+{lean}`ℱ.obj (X (Fin.last n))`. -/
 noncomputable def component {n : ℕ} (X : Fin (n + 1) → C) :
     MultilinearMap (RingHom.id R)
       (fun i : Fin n ↦ homModule (R := R) (X i.rev.castSucc) (X i.rev.succ))
@@ -78,9 +84,9 @@ theorem component_apply {n : ℕ} (X : Fin (n + 1) → C)
           homInclusion (X i.rev.castSucc) (X i.rev.succ) (f i)) := by
   exact MultilinearMap.restrictToPath_apply (ℱ.toAInfinityHom.component n) (fun x ↦ ⟨x⟩) X f
 
-/-- **A path component is the stored total component.**  Including the value of the component on
+/-- *A path component is the stored total component.*  Including the value of the component on
 a composable string into the total module of the induced target category recovers the component
-of the `A∞` morphism of total algebras. -/
+of the $`A_\infty` morphism of total algebras. -/
 @[simp]
 theorem homInclusion_component {n : ℕ} (X : Fin (n + 1) → C)
     (f : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ)) :
@@ -99,8 +105,8 @@ theorem component_zero (X : Fin 1 → C) : ℱ.component X = 0 := by
   rw [homInclusion_component, AInfinityHom.component_zero]
   simp
 
-/-- The arity-`n` component of an `A∞` functor sends homogeneous inputs of degrees `dᵢ` to a
-morphism of degree `∑ dᵢ + 1 - n`. -/
+/-- The arity-{lean}`n` component of an $`A_\infty` functor sends homogeneous inputs of degrees
+$`d_i` to a morphism of degree $`\sum_i d_i + 1 - n`. -/
 @[grind =>]
 theorem component_mem_piece {n : ℕ} (X : Fin (n + 1) → C) (d : Fin n → ℤ)
     (f : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ))
@@ -120,8 +126,8 @@ theorem component_mem_piece {n : ℕ} (X : Fin (n + 1) → C) (d : Fin n → ℤ
   rw [component_apply]
   exact homProjection_mem_piece h ⟨X 0⟩ ⟨X (Fin.last n)⟩
 
-/-- The arity-`n` component of an `A∞` functor is homogeneous of degree `1 - n` between
-the gradings of the Hom modules along the source string and its image endpoints. -/
+/-- The arity-{lean}`n` component of an $`A_\infty` functor is homogeneous of degree $`1 - n`
+between the gradings of the Hom modules along the source string and its image endpoints. -/
 theorem isHomogeneous_component {n : ℕ} (X : Fin (n + 1) → C) :
     MultilinearMap.IsHomogeneous (ℱ.component X)
       (fun i ↦ (grading (R := R) (X i.rev.castSucc) (X i.rev.succ)).piece)
@@ -130,7 +136,7 @@ theorem isHomogeneous_component {n : ℕ} (X : Fin (n + 1) → C) :
   intro d f hf
   exact ℱ.component_mem_piece X d f hf
 
-/-- The component of an `A∞` functor in arity one is its map on the corresponding Hom
+/-- The component of an $`A_\infty` functor in arity one is its map on the corresponding Hom
 module. -/
 theorem component_one_apply (X Y : C) (f : homModule (R := R) X Y) :
     let x := Fin.cases (motive := fun i ↦ homModule (R := R)
@@ -145,7 +151,7 @@ theorem component_one_apply (X Y : C) (f : homModule (R := R) X Y) :
   rw [AInfinityHom.component_one, MultilinearMap.ofSubsingleton_apply_apply] at h
   exact h.trans (ℱ.homInclusion_map X Y f).symm
 
-/-- Two `A∞` functors with the same object map are equal when their positive-arity components
+/-- Two $`A_\infty` functors with the same object map are equal when their positive-arity components
 on composable strings agree. -/
 @[ext (iff := false)]
 theorem ext_component {ℱ 𝒢 : AInfinityFunctor 𝒷 𝒸} (hobj : ℱ.obj = 𝒢.obj)

@@ -9,61 +9,71 @@ public import TauCeti.CategoryTheory.AInfinity.DG.Basic
 public import TauCeti.CategoryTheory.AInfinity.StrictFunctor.Basic
 public import TauCeti.CategoryTheory.AInfinity.ToDGCategory
 public import TauCeti.CategoryTheory.DG.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differential graded categories are the `A∞` categories with vanishing higher operations
+# Differential graded categories are the $`A_\infty` categories with vanishing higher operations
 
-A differential graded category `C` is an `A∞` category `TauCeti.DGCategory.toAInfinityCategory`
-whose operations of arity at least three vanish and whose identities are strict, and conversely an
-`A∞` category `𝒞` with `m₃ = 0` and degree-zero identities `e` for `m₂` determines the differential
-graded category `TauCeti.AInfinityCategory.AsDGCategory`.  This file proves that the two
-conversions are mutually inverse, so that differential graded categories are exactly the `A∞`
-categories with `mₙ = 0` for `n ≥ 3` and identities for `m₂`.
+A differential graded category $`C` is an $`A_\infty` category
+{name}`TauCeti.DGCategory.toAInfinityCategory` whose operations of arity at least three vanish and
+whose identities are strict, and conversely an $`A_\infty` category $`\mathcal{C}` with $`m_3 = 0`
+and degree-zero identities $`e` for $`m_2` determines the differential graded category
+{name}`TauCeti.AInfinityCategory.AsDGCategory`. This file proves that the two conversions are
+mutually inverse, so that differential graded categories are exactly the $`A_\infty` categories with
+$`m_n = 0` for $`n \ge 3` and identities for $`m_2`.
 
-The hom modules change along the way: the hom module of `toAInfinityCategory` from `X` to `Y` is
-the direct sum `⨁ n, Hom^n(X, Y)` of the morphisms of each degree, and the morphisms of degree `n`
-of `AsDGCategory` are the degree-`n` morphisms of `𝒞`.  So the round trips are isomorphisms which
-are the identity on objects and the canonical identifications of the morphisms of each degree, not
-equalities.
+The hom modules change along the way: the hom module of
+{forward_lean (ns := TauCeti.DGCategory)}`toAInfinityCategory` from $`X` to $`Y` is the direct sum
+$`\bigoplus n, \operatorname{Hom}^n(X, Y)` of the morphisms of each degree, and the morphisms of
+degree $`n` of {name (full := TauCeti.AInfinityCategory.AsDGCategory)}`AsDGCategory` are the
+degree-$`n` morphisms of $`\mathcal{C}`. So the round trips are isomorphisms which are the identity
+on objects and the canonical identifications of the morphisms of each degree, not equalities.
 
-* Starting from a differential graded category `C`, the differential graded category
-  `TauCeti.DGCategory.AInfinityDG R C` of its `A∞` category is isomorphic to `C` through the
-  mutually inverse DG functors `TauCeti.DGCategory.toAInfinityDGFunctor` and
-  `TauCeti.DGCategory.ofAInfinityDGFunctor`.  A morphism `f` of degree `n` of `C` corresponds to
-  `homLof f`.
-* Starting from an `A∞` category `𝒞` with `mₙ = 0` for `n ≥ 3`, the `A∞` category of its
-  differential graded category is isomorphic to `𝒞` through the mutually inverse strict functors
-  `TauCeti.AInfinityCategory.toAsDGCategoryStrictFunctor` and
-  `TauCeti.AInfinityCategory.ofAsDGCategoryStrictFunctor`, which split a morphism of `𝒞` into its
-  homogeneous components.  The vanishing of every higher operation is necessary here, since the
-  `A∞` category of a differential graded category has no higher operations.  No condition beyond
-  being identities for `m₂` is imposed on `e`: with the higher operations vanishing, they are
-  automatically strict.
+* Starting from a differential graded category $`C`, the differential graded category
+  {forward}`TauCeti.DGCategory.AInfinityDG` applied to $`R` and $`C` of its $`A_\infty` category is
+  isomorphic to $`C` through the mutually inverse DG functors
+  {forward}`TauCeti.DGCategory.toAInfinityDGFunctor` and
+  {forward}`TauCeti.DGCategory.ofAInfinityDGFunctor`. A morphism $`f` of degree $`n` of $`C`
+  corresponds to $`\operatorname{homLof}(f)`.
+* Starting from an $`A_\infty` category $`\mathcal{C}` with $`m_n = 0` for $`n \ge 3`, the
+  $`A_\infty` category of its differential graded category is isomorphic to $`\mathcal{C}` through
+  the mutually inverse strict functors
+  {forward}`TauCeti.AInfinityCategory.toAsDGCategoryStrictFunctor` and
+  {forward}`TauCeti.AInfinityCategory.ofAsDGCategoryStrictFunctor`, which split a morphism of
+  $`\mathcal{C}` into its homogeneous components. The vanishing of every higher operation is
+  necessary here, since the $`A_\infty` category of a differential graded category has no higher
+  operations. No condition beyond being identities for $`m_2` is imposed on $`e`: with the higher
+  operations vanishing, they are automatically strict.
 
 ## Main definitions
 
-* `TauCeti.DGCategory.aInfinityDGHomEquiv`: the morphisms of degree `n` of `C` and of the
-  differential graded category of its `A∞` category agree.
-* `TauCeti.DGCategory.toAInfinityDGFunctor` and `TauCeti.DGCategory.ofAInfinityDGFunctor`: the
-  DG functors between `C` and the differential graded category of its `A∞` category.
-* `TauCeti.AInfinityCategory.asDGCategoryHomEquiv`: the hom modules of `𝒞` and of the `A∞`
-  category of its differential graded category agree, compatibly with `m₁` and `m₂`.
-* `TauCeti.AInfinityCategory.toAsDGCategoryStrictFunctor` and
-  `TauCeti.AInfinityCategory.ofAsDGCategoryStrictFunctor`: the strict functors between `𝒞` and the
-  `A∞` category of its differential graded category.
+* {forward}`TauCeti.DGCategory.aInfinityDGHomEquiv`: the morphisms of degree $`n` of $`C` and of the
+  differential graded category of its $`A_\infty` category agree.
+* {forward}`TauCeti.DGCategory.toAInfinityDGFunctor` and
+  {forward}`TauCeti.DGCategory.ofAInfinityDGFunctor`: the DG functors between $`C` and the
+  differential graded category of its $`A_\infty` category.
+* {forward}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv`: the hom modules of $`\mathcal{C}` and
+  of the $`A_\infty` category of its differential graded category agree, compatibly with $`m_1` and
+  $`m_2`.
+* {forward}`TauCeti.AInfinityCategory.toAsDGCategoryStrictFunctor` and
+  {forward}`TauCeti.AInfinityCategory.ofAsDGCategoryStrictFunctor`: the strict functors between
+  $`\mathcal{C}` and the $`A_\infty` category of its differential graded category.
 
 ## Main results
 
-* `TauCeti.DGCategory.toAInfinityDGFunctor_comp_ofAInfinityDGFunctor` and
-  `TauCeti.DGCategory.ofAInfinityDGFunctor_comp_toAInfinityDGFunctor`: the DG functors are
+* {forward}`TauCeti.DGCategory.toAInfinityDGFunctor_comp_ofAInfinityDGFunctor` and
+  {forward}`TauCeti.DGCategory.ofAInfinityDGFunctor_comp_toAInfinityDGFunctor`: the DG functors are
   mutually inverse.
-* `TauCeti.AInfinityCategory.toAsDGCategoryStrictFunctor_comp_ofAsDGCategoryStrictFunctor` and
-  `TauCeti.AInfinityCategory.ofAsDGCategoryStrictFunctor_comp_toAsDGCategoryStrictFunctor`: the
-  strict functors are mutually inverse.
+* {forward}`TauCeti.AInfinityCategory.toAsDGCategoryStrictFunctor_comp_ofAsDGCategoryStrictFunctor`
+  and
+  {forward}`TauCeti.AInfinityCategory.ofAsDGCategoryStrictFunctor_comp_toAsDGCategoryStrictFunctor`:
+  the strict functors are mutually inverse.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
 -/
 
 public section
@@ -82,9 +92,9 @@ namespace DGCategory
 
 variable (R : Type v) [CommRing R] (C : Type u) [DGCategory R C]
 
-/-- The objects of the differential graded category of the `A∞` category
-`TauCeti.DGCategory.toAInfinityCategory R C` of a differential graded category `C`, built with the
-identities of `C` as identities for `m₂`. -/
+/-- The objects of the differential graded category of the $`A_\infty` category
+{lean}`TauCeti.DGCategory.toAInfinityCategory R C` of a differential graded category {lean}`C`,
+built with the identities of {lean}`C` as identities for $`m_2`. -/
 abbrev AInfinityDG : Type u :=
   (toAInfinityCategory R C).AsDGCategory (toAInfinityCategory_m_of_three_le le_rfl)
     strictUnit_toAInfinityCategory.degree_zero strictUnit_toAInfinityCategory.binary_left
@@ -92,9 +102,10 @@ abbrev AInfinityDG : Type u :=
 
 variable {R C}
 
-/-- The morphisms of degree `n` of a differential graded category `C` are those of the
-differential graded category `AInfinityDG R C` of its `A∞` category: a morphism `f` of `C`
-corresponds to the morphism `homLof f` of the graded linear quiver of `C`. -/
+/-- The morphisms of degree {lean}`n` of a differential graded category {lean}`C` are those of the
+differential graded category {lean}`AInfinityDG R C` of its $`A_\infty` category: a morphism $`f` of
+{lean}`C` corresponds to the morphism $`\operatorname{homLof}(f)` of the graded linear quiver of
+{lean}`C`. -/
 noncomputable def aInfinityDGHomEquiv (X Y : C) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R] DGHom R n (C := AInfinityDG R C) ⟨X⟩ ⟨Y⟩ :=
   (grHomEquiv X Y n).trans (AInfinityCategory.dgHomEquiv _ _ _ _ ⟨X⟩ ⟨Y⟩ n).symm
@@ -105,7 +116,7 @@ theorem coe_dgHomEquiv_aInfinityDGHomEquiv {X Y : C} {n : ℤ} (f : DGHom R n X 
       homModule (R := R) X Y) = homLof X Y n f := by
   simp [aInfinityDGHomEquiv]
 
-/-- `TauCeti.DGCategory.aInfinityDGHomEquiv` commutes with the differentials. -/
+/-- {name}`TauCeti.DGCategory.aInfinityDGHomEquiv` commutes with the differentials. -/
 @[simp]
 theorem aInfinityDGHomEquiv_dgDifferential {X Y : C} (n : ℤ) (f : DGHom R n X Y) :
     aInfinityDGHomEquiv X Y (n + 1) (dgDifferential R n f) =
@@ -114,7 +125,7 @@ theorem aInfinityDGHomEquiv_dgDifferential {X Y : C} (n : ℤ) (f : DGHom R n X 
   apply Subtype.ext
   simp [aInfinityDGHomEquiv]
 
-/-- `TauCeti.DGCategory.aInfinityDGHomEquiv` preserves identities. -/
+/-- {name}`TauCeti.DGCategory.aInfinityDGHomEquiv` preserves identities. -/
 @[simp]
 theorem aInfinityDGHomEquiv_dgId (X : C) :
     aInfinityDGHomEquiv X X 0 (dgId R X) = dgId R (C := AInfinityDG R C) ⟨X⟩ := by
@@ -122,8 +133,8 @@ theorem aInfinityDGHomEquiv_dgId (X : C) :
   apply Subtype.ext
   simp [aInfinityDGHomEquiv]
 
-/-- `TauCeti.DGCategory.aInfinityDGHomEquiv` preserves composition: the two Koszul signs between
-the enriched and Keller orders of composition cancel. -/
+/-- {name}`TauCeti.DGCategory.aInfinityDGHomEquiv` preserves composition: the two Koszul signs
+between the enriched and Keller orders of composition cancel. -/
 @[simp]
 theorem aInfinityDGHomEquiv_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = n) :
@@ -136,8 +147,9 @@ theorem aInfinityDGHomEquiv_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y)
 
 variable (R C)
 
-/-- The DG functor from a differential graded category `C` to the differential graded category of
-its `A∞` category: the identity on objects, sending a morphism `f` of degree `n` to `homLof f`. -/
+/-- The DG functor from a differential graded category {lean}`C` to the differential graded category
+of its $`A_\infty` category: the identity on objects, sending a morphism $`f` of degree $`n` to
+$`\operatorname{homLof}(f)`. -/
 -- The body is exposed so that the object map reduces in the types of the characteristic equations.
 @[expose]
 noncomputable def toAInfinityDGFunctor :
@@ -145,8 +157,9 @@ noncomputable def toAInfinityDGFunctor :
   EnrichedFunctor.ofDGMap (fun X ↦ ⟨X⟩) (fun n ↦ (aInfinityDGHomEquiv _ _ n).toLinearMap)
     aInfinityDGHomEquiv_dgDifferential aInfinityDGHomEquiv_dgId aInfinityDGHomEquiv_dgComp
 
-/-- The DG functor from the differential graded category of the `A∞` category of a differential
-graded category `C` back to `C`: the identity on objects, sending `homLof f` to `f`. -/
+/-- The DG functor from the differential graded category of the $`A_\infty` category of a
+differential graded category {lean}`C` back to {lean}`C`: the identity on objects, sending
+$`\operatorname{homLof}(f)` to $`f`. -/
 -- The body is exposed for the same reason as that of `toAInfinityDGFunctor`.
 @[expose]
 noncomputable def ofAInfinityDGFunctor :
@@ -190,8 +203,8 @@ theorem dgMap_ofAInfinityDGFunctor {X Y : AInfinityDG R C} {n : ℤ} (g : DGHom 
 
 variable (R C)
 
-/-- **A differential graded category is recovered from its `A∞` category**: `ofAInfinityDGFunctor`
-is a left inverse of `toAInfinityDGFunctor`. -/
+/-- *A differential graded category is recovered from its $`A_\infty` category*:
+{name}`ofAInfinityDGFunctor` is a left inverse of {name}`toAInfinityDGFunctor`. -/
 @[simp]
 theorem toAInfinityDGFunctor_comp_ofAInfinityDGFunctor :
     (toAInfinityDGFunctor R C).comp _ (ofAInfinityDGFunctor R C) =
@@ -203,7 +216,7 @@ theorem toAInfinityDGFunctor_comp_ofAInfinityDGFunctor :
   -- (`dgMap_toAInfinityDGFunctor` and `dgMap_ofAInfinityDGFunctor`).
   exact (aInfinityDGHomEquiv X Y n).symm_apply_apply f
 
-/-- `ofAInfinityDGFunctor` is a right inverse of `toAInfinityDGFunctor`. -/
+/-- {name}`ofAInfinityDGFunctor` is a right inverse of {name}`toAInfinityDGFunctor`. -/
 @[simp]
 theorem ofAInfinityDGFunctor_comp_toAInfinityDGFunctor :
     (ofAInfinityDGFunctor R C).comp _ (toAInfinityDGFunctor R C) =
@@ -215,7 +228,7 @@ theorem ofAInfinityDGFunctor_comp_toAInfinityDGFunctor :
 
 end DGCategory
 
-/-! ### From an `A∞` category and back -/
+/-! ### From an $`A_\infty` category and back -/
 
 namespace AInfinityCategory
 
@@ -228,9 +241,9 @@ variable (h₃ : 𝒞.m 3 = 0) (he₀ : ∀ X, e X ∈ (grading (R := R) X X).pi
   (hel : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X Y Y (e Y) f = f)
   (her : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X X Y f (e X) = f)
 
-/-- The hom module of an `A∞` category `𝒞` with `m₃ = 0` is that of the `A∞` category of its
-differential graded category, the direct sum of the morphisms of each degree of `𝒞`: a morphism
-corresponds to the family of its homogeneous components. -/
+/-- The hom module of an $`A_\infty` category {lean}`𝒞` with $`m_3 = 0` is that of the $`A_\infty`
+category of its differential graded category, the direct sum of the morphisms of each degree of
+{lean}`𝒞`: a morphism corresponds to the family of its homogeneous components. -/
 noncomputable def asDGCategoryHomEquiv (X Y : C) :
     homModule (R := R) X Y ≃ₗ[R]
       homModule (R := R) (C := 𝒞.AsDGCategory h₃ he₀ hel her) ⟨X⟩ ⟨Y⟩ :=
@@ -241,8 +254,8 @@ noncomputable def asDGCategoryHomEquiv (X Y : C) :
       (DirectSum.decomposeLinearEquiv
         (grading (R := R) (C := 𝒞.AsDGCategory h₃ he₀ hel her) ⟨X⟩ ⟨Y⟩).piece).symm)
 
-/-- `TauCeti.AInfinityCategory.asDGCategoryHomEquiv` sends a morphism `g` of degree `n` to the
-morphism `g` of degree `n` of the differential graded category. -/
+/-- {name}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv` sends a morphism {lean}`g` of degree
+{lean}`n` to the morphism {lean}`g` of degree {lean}`n` of the differential graded category. -/
 @[simp]
 theorem asDGCategoryHomEquiv_coe {X Y : C} {n : ℤ} (g : grHom R X Y n) :
     asDGCategoryHomEquiv h₃ he₀ hel her X Y g =
@@ -251,8 +264,9 @@ theorem asDGCategoryHomEquiv_coe {X Y : C} {n : ℤ} (g : grHom R X Y n) :
   simp [asDGCategoryHomEquiv, DirectSum.coe_congrLinearEquiv,
     DirectSum.decomposeLinearEquiv_symm_lof]
 
-/-- The inverse of `TauCeti.AInfinityCategory.asDGCategoryHomEquiv` sends a morphism `f` of
-degree `n` of the differential graded category to the morphism `f` of degree `n` of `𝒞`. -/
+/-- The inverse of {name}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv` sends a morphism {lean}`f`
+of degree {lean}`n` of the differential graded category to the morphism {lean}`f` of degree
+{lean}`n` of {lean}`𝒞`. -/
 @[simp]
 theorem asDGCategoryHomEquiv_symm_homLof {X Y : 𝒞.AsDGCategory h₃ he₀ hel her} {n : ℤ}
     (f : DGHom R n X Y) :
@@ -290,7 +304,7 @@ private theorem asDGCategoryHomEquiv_symm_comp (X Y Z : 𝒞.AsDGCategory h₃ h
     -- As in `asDGCategoryHomEquiv_symm_homDifferential`, for the composition.
     simp [map_zsmul_unit, -DGCategoryData.dgComp_toDGCategory]
 
-/-- `TauCeti.AInfinityCategory.asDGCategoryHomEquiv` preserves degrees. -/
+/-- {name}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv` preserves degrees. -/
 theorem asDGCategoryHomEquiv_mem_piece {X Y : C} {p : ℤ} {f : homModule (R := R) X Y}
     (hf : f ∈ (grading (R := R) X Y).piece p) :
     asDGCategoryHomEquiv h₃ he₀ hel her X Y f ∈
@@ -299,7 +313,7 @@ theorem asDGCategoryHomEquiv_mem_piece {X Y : C} {p : ℤ} {f : homModule (R := 
   rw [asDGCategoryHomEquiv_coe]
   exact DGCategory.homLof_mem_piece _
 
-/-- The inverse of `TauCeti.AInfinityCategory.asDGCategoryHomEquiv` preserves degrees. -/
+/-- The inverse of {name}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv` preserves degrees. -/
 theorem asDGCategoryHomEquiv_symm_mem_piece {X Y : 𝒞.AsDGCategory h₃ he₀ hel her} {p : ℤ}
     {f : homModule (R := R) X Y} (hf : f ∈ (grading (R := R) X Y).piece p) :
     (asDGCategoryHomEquiv h₃ he₀ hel her X.as Y.as).symm f ∈
@@ -309,7 +323,8 @@ theorem asDGCategoryHomEquiv_symm_mem_piece {X Y : 𝒞.AsDGCategory h₃ he₀ 
   rw [asDGCategoryHomEquiv_symm_homLof]
   exact (dgHomEquiv h₃ he₀ hel her X Y p f).property
 
-/-- `TauCeti.AInfinityCategory.asDGCategoryHomEquiv` commutes with the differentials `m₁`. -/
+/-- {name}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv` commutes with the differentials $`m_1`.
+-/
 @[simp]
 theorem asDGCategoryHomEquiv_homDifferential (X Y : C) (f : homModule (R := R) X Y) :
     asDGCategoryHomEquiv h₃ he₀ hel her X Y (𝒞.homDifferential X Y f) =
@@ -319,7 +334,7 @@ theorem asDGCategoryHomEquiv_homDifferential (X Y : C) (f : homModule (R := R) X
   simpa using (asDGCategoryHomEquiv_symm_homDifferential h₃ he₀ hel her ⟨X⟩ ⟨Y⟩
     (asDGCategoryHomEquiv h₃ he₀ hel her X Y f)).symm
 
-/-- `TauCeti.AInfinityCategory.asDGCategoryHomEquiv` preserves the compositions `m₂`. -/
+/-- {name}`TauCeti.AInfinityCategory.asDGCategoryHomEquiv` preserves the compositions $`m_2`. -/
 @[simp]
 theorem asDGCategoryHomEquiv_comp (X Y Z : C) (g : homModule (R := R) Y Z)
     (f : homModule (R := R) X Y) :
@@ -337,9 +352,9 @@ variable (hm : ∀ n, 3 ≤ n → 𝒞.m n = 0) (he₀ : ∀ X, e X ∈ (grading
   (hel : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X Y Y (e Y) f = f)
   (her : ∀ X Y (f : homModule (R := R) X Y), 𝒞.comp X X Y f (e X) = f)
 
-/-- The strict functor from an `A∞` category `𝒞` whose operations of arity at least three vanish
-to the `A∞` category of its differential graded category: the identity on objects, sending a
-morphism of `𝒞` to the family of its homogeneous components. -/
+/-- The strict functor from an $`A_\infty` category {lean}`𝒞` whose operations of arity at least
+three vanish to the $`A_\infty` category of its differential graded category: the identity on
+objects, sending a morphism of {lean}`𝒞` to the family of its homogeneous components. -/
 -- The body is exposed so that the object map reduces in the types of the characteristic equations.
 @[expose]
 noncomputable def toAsDGCategoryStrictFunctor :
@@ -352,9 +367,9 @@ noncomputable def toAsDGCategoryStrictFunctor :
     (asDGCategoryHomEquiv_homDifferential (hm 3 le_rfl) he₀ hel her)
     (asDGCategoryHomEquiv_comp (hm 3 le_rfl) he₀ hel her)
 
-/-- The strict functor from the `A∞` category of the differential graded category of an `A∞`
-category `𝒞` whose operations of arity at least three vanish back to `𝒞`: the identity on
-objects, sending a family of homogeneous morphisms of `𝒞` to its sum. -/
+/-- The strict functor from the $`A_\infty` category of the differential graded category of an
+$`A_\infty` category {lean}`𝒞` whose operations of arity at least three vanish back to {lean}`𝒞`:
+the identity on objects, sending a family of homogeneous morphisms of {lean}`𝒞` to its sum. -/
 -- The body is exposed for the same reason as that of `toAsDGCategoryStrictFunctor`.
 @[expose]
 noncomputable def ofAsDGCategoryStrictFunctor :
@@ -392,8 +407,9 @@ theorem ofAsDGCategoryStrictFunctor_map (X Y : 𝒞.AsDGCategory (hm 3 le_rfl) h
       (asDGCategoryHomEquiv (hm 3 le_rfl) he₀ hel her X.as Y.as).symm f :=
   (rfl)
 
-/-- **An `A∞` category with vanishing higher operations is recovered from its differential graded
-category**: `ofAsDGCategoryStrictFunctor` is a left inverse of `toAsDGCategoryStrictFunctor`. -/
+/-- *An $`A_\infty` category with vanishing higher operations is recovered from its differential
+graded category*: {name}`ofAsDGCategoryStrictFunctor` is a left inverse of
+{name}`toAsDGCategoryStrictFunctor`. -/
 @[simp]
 theorem ofAsDGCategoryStrictFunctor_comp_toAsDGCategoryStrictFunctor :
     (ofAsDGCategoryStrictFunctor hm he₀ hel her).comp (toAsDGCategoryStrictFunctor hm he₀ hel her) =
@@ -401,7 +417,8 @@ theorem ofAsDGCategoryStrictFunctor_comp_toAsDGCategoryStrictFunctor :
   AInfinityStrictFunctor.ext_of_obj_eq rfl fun X Y f ↦
     (asDGCategoryHomEquiv (hm 3 le_rfl) he₀ hel her X Y).symm_apply_apply f
 
-/-- `ofAsDGCategoryStrictFunctor` is a right inverse of `toAsDGCategoryStrictFunctor`. -/
+/-- {name}`ofAsDGCategoryStrictFunctor` is a right inverse of {name}`toAsDGCategoryStrictFunctor`.
+-/
 @[simp]
 theorem toAsDGCategoryStrictFunctor_comp_ofAsDGCategoryStrictFunctor :
     (toAsDGCategoryStrictFunctor hm he₀ hel her).comp (ofAsDGCategoryStrictFunctor hm he₀ hel her) =

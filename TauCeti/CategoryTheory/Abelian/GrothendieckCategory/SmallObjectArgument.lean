@@ -11,31 +11,41 @@ public import Mathlib.SetTheory.Cardinal.HasCardinalLT
 
 import Mathlib.CategoryTheory.Abelian.CommSq
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ColimCoyoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small object argument for monomorphisms in Grothendieck abelian categories
 
-Let `C` be a Grothendieck abelian category and `I` a `w`-small family of monomorphisms of `C`.
-Then `I` permits the small object argument
-(`CategoryTheory.IsGrothendieckAbelian.hasSmallObjectArgument_of_le_monomorphisms`). Hence every
-morphism of `C` factors functorially as a morphism in `I.rlp.llp` followed by a morphism in
-`I.rlp`. More precisely, any regular cardinal `κ` such that the sources of the morphisms in `I`
-have fewer than `κ` subobjects is suitable for the small object argument
-(`CategoryTheory.IsGrothendieckAbelian.isCardinalForSmallObjectArgument_of_le_monomorphisms`);
-since `C` is well-powered, such a cardinal exists.
+Let $`C` be a Grothendieck abelian category and $`I` a $`w`-small family of monomorphisms of $`C`.
+Then $`I` permits the small object argument
+({forward}`CategoryTheory.IsGrothendieckAbelian.hasSmallObjectArgument_of_le_monomorphisms`). Hence
+every morphism of $`C` factors functorially as a morphism in
+{name (scope := "Mathlib.CategoryTheory.MorphismProperty.LiftingProperty")}`CategoryTheory.MorphismProperty.llp`
+of
+{name (scope := "Mathlib.CategoryTheory.MorphismProperty.LiftingProperty")}`CategoryTheory.MorphismProperty.rlp`
+of $`I` followed by a morphism in {name}`CategoryTheory.MorphismProperty.rlp` of $`I`. More
+precisely, any regular cardinal $`\kappa` such that the sources of the morphisms in $`I` have fewer
+than $`\kappa` subobjects is suitable for the small object argument
+({forward}`CategoryTheory.IsGrothendieckAbelian.isCardinalForSmallObjectArgument_of_le_monomorphisms`);
+since $`C` is well-powered, such a cardinal exists.
 
-The point is that relative `I`-cell complexes are transfinite compositions of monomorphisms,
-because monomorphisms are stable under coproducts, pushouts and transfinite compositions in `C`,
-and that `Hom(A, -)` commutes with the colimits of such chains when `A` has fewer than `κ`
-subobjects. The inclusions of the subobjects of a generator form such a family; this is how
-Grothendieck abelian categories are shown to have enough injectives. Families of monomorphic
+The point is that relative $`I`-cell complexes are transfinite compositions of monomorphisms,
+because monomorphisms are stable under coproducts, pushouts and transfinite compositions in $`C`,
+and that $`\operatorname{Hom}(A, -)` commutes with the colimits of such chains when $`A` has fewer
+than $`\kappa` subobjects. The inclusions of the subobjects of a generator form such a family; this
+is how Grothendieck abelian categories are shown to have enough injectives. Families of monomorphic
 quasi-isomorphisms of cochain complexes give K-injective resolutions in the same way.
 
 ## References
 
-* The instance `HasSmallObjectArgument (generatingMonomorphisms G)` in Mathlib's
-  `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives`, by Joël Riou, which is
-  the case of the inclusions of the subobjects of `G` and whose proof this file follows.
+* The instance {name}`CategoryTheory.MorphismProperty.HasSmallObjectArgument` for
+  {name (scope := "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives")}`CategoryTheory.generatingMonomorphisms`
+  of $`G` in Mathlib's
+  {module -checked}`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives`, by Joël
+  Riou, which is the case of the inclusions of the subobjects of $`G` and whose proof this file
+  follows.
 -/
 
 public section
@@ -48,9 +58,9 @@ open Limits MorphismProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 
-/-- In a Grothendieck abelian category, a regular cardinal `κ` is suitable for the small object
-argument applied to a `w`-small family of monomorphisms whose sources have fewer than `κ`
-subobjects. -/
+/-- In a Grothendieck abelian category, a regular cardinal {lean}`κ` is suitable for the small
+object argument applied to a $`w`-small family of monomorphisms whose sources have fewer than
+{lean}`κ` subobjects. -/
 lemma isCardinalForSmallObjectArgument_of_le_monomorphisms (I : MorphismProperty C)
     [IsSmall.{w} I] (hI : I ≤ monomorphisms C) (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [OrderBot κ.ord.ToType]
@@ -67,7 +77,7 @@ lemma isCardinalForSmallObjectArgument_of_le_monomorphisms (I : MorphismProperty
     have (j j' : κ.ord.ToType) (φ : j ⟶ j') : Mono (hf'.F.map φ) := hf'.mem_map φ
     exact preservesColimit_coyoneda_obj_of_mono (Y := hf'.F) (κ := κ) (hIκ i hi)
 
-/-- In a Grothendieck abelian category, a `w`-small family of monomorphisms permits the small
+/-- In a Grothendieck abelian category, a $`w`-small family of monomorphisms permits the small
 object argument. -/
 lemma hasSmallObjectArgument_of_le_monomorphisms (I : MorphismProperty C) [IsSmall.{w} I]
     (hI : I ≤ monomorphisms C) : HasSmallObjectArgument.{w} I := by

@@ -8,53 +8,59 @@ module
 public import TauCeti.CategoryTheory.Abelian.Length
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Semiperfect
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting's lemma for objects of finite length
 
-Let `X` be an object of finite length (`CategoryTheory.length X ≠ ⊤`) in an abelian category. This
-file proves **Fitting's lemma** for `X`: if `X` is indecomposable, every endomorphism of `X` is
-nilpotent or invertible, so that `End X` is a local ring. It then proves **Atiyah's theorem**: `X`
-is a finite biproduct of objects with local endomorphism rings, each of length at most that of `X`.
-Consequently the endomorphism ring of `X` is semiperfect. For modules, these are the classical
-facts on modules of finite length (`TauCeti.IsIndecomposableModule.isNilpotent_or_isUnit` and
-`TauCeti.exists_indecomposable_decomposition`), now available in any abelian category.
+Let $`X` be an object of finite length ({name}`CategoryTheory.length` of $`X` is not $`\top`) in an
+abelian category. This file proves *Fitting's lemma* for $`X`: if $`X` is indecomposable, every
+endomorphism of $`X` is nilpotent or invertible, so that $`\operatorname{End} X` is a local ring. It
+then proves *Atiyah's theorem*: $`X` is a finite biproduct of objects with local endomorphism rings,
+each of length at most that of $`X`. Consequently the endomorphism ring of $`X` is semiperfect. For
+modules, these are the classical facts on modules of finite length
+({name}`TauCeti.IsIndecomposableModule.isNilpotent_or_isUnit` and
+{name}`TauCeti.exists_indecomposable_decomposition`), now available in any abelian category.
 
 ## Main results
 
-* `CategoryTheory.Indecomposable.isNilpotent_or_isUnit`: **Fitting's lemma**, every endomorphism
-  of an indecomposable object of finite length is nilpotent or a unit.
-* `CategoryTheory.Indecomposable.isLocalRing_end`: an indecomposable object of finite length has a
-  local endomorphism ring.
-* `TauCeti.exists_iso_biproduct_of_length_ne_top`: **Atiyah's theorem**, an object of finite
+* {forward}`CategoryTheory.Indecomposable.isNilpotent_or_isUnit`: *Fitting's lemma*, every
+  endomorphism of an indecomposable object of finite length is nilpotent or a unit.
+* {forward}`CategoryTheory.Indecomposable.isLocalRing_end`: an indecomposable object of finite
+  length has a local endomorphism ring.
+* {forward}`TauCeti.exists_iso_biproduct_of_length_ne_top`: *Atiyah's theorem*, an object of finite
   length is a finite biproduct of objects with local endomorphism rings and no greater length.
-* `TauCeti.isSemiperfectRing_end_of_length_ne_top`: the endomorphism ring of an object of finite
-  length is semiperfect.
+* {forward}`TauCeti.isSemiperfectRing_end_of_length_ne_top`: the endomorphism ring of an object of
+  finite length is semiperfect.
 
 ## Implementation notes
 
-For an endomorphism `f`, the lengths of the images of the powers `fⁿ` decrease, so they stabilise
-(`CategoryTheory.End.exists_length_image_pow_eq`), and some power `g = fⁿ⁺¹` has image `I` as long
-as the image of `g ≫ g`. Writing `g = p ≫ i` with `p : X ⟶ I` epic and `i : I ⟶ X` monic, the
-endomorphism `i ≫ p` of `I` is then an isomorphism
-(`CategoryTheory.isIso_image_ι_comp_comp_factorThruImage`). If `I` is zero, so is `g`. Otherwise
-`i` is an isomorphism, as `X` is indecomposable (`TauCeti.isIso_of_isIso_comp`), hence so are `p`
-and `g`. Comparing lengths of images avoids the lattices of subobjects, and reaches the
-stabilisation of Krause's bi-chain argument directly.
+For an endomorphism $`f`, the lengths of the images of the powers $`f^n` decrease, so they stabilise
+({name}`CategoryTheory.End.exists_length_image_pow_eq`), and some power $`g = f^{n+1}` has image
+$`I` as long as the image of $`g \gg g`. Writing $`g = p \gg i` with $`p : X \longrightarrow I` epic
+and $`i : I \longrightarrow X` monic, the endomorphism $`i \gg p` of $`I` is then an isomorphism
+({name}`CategoryTheory.isIso_image_ι_comp_comp_factorThruImage`). If $`I` is zero, so is $`g`.
+Otherwise $`i` is an isomorphism, as $`X` is indecomposable ({name}`TauCeti.isIso_of_isIso_comp`),
+hence so are $`p` and $`g`. Comparing lengths of images avoids the lattices of subobjects, and
+reaches the stabilisation of Krause's bi-chain argument directly.
 
 Atiyah's theorem is proved by induction on the length: an object that is neither zero nor
-indecomposable is a biproduct `Y ⊞ Z` of two nonzero summands, of smaller length by `length_biprod`.
-Decompositions `Y ≅ ⨁ W` and `Z ≅ ⨁ W'` combine into `Y ⊞ Z ≅ ⨁ Sum.elim W W'`
-(`TauCeti.biproductSumIso`), reindexed along `finSumFinEquiv`.
+indecomposable is a biproduct $`Y \boxplus Z` of two nonzero summands, of smaller length by
+{name (full := CategoryTheory.length_biprod)}`length_biprod`. Decompositions $`Y \cong \bigoplus W`
+and $`Z \cong \bigoplus W'` combine into $`Y \boxplus Z \cong \bigoplus_{i} V_i` with $`V` given by
+{name}`Sum.elim` applied to $`W` and $`W'` ({name}`TauCeti.biproductSumIso`), reindexed along
+{name}`finSumFinEquiv`.
 
 ## References
 
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015), 535–549,
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015), 535–549,
   arXiv:1410.2822, Section 5: Lemma (Fitting), the Proposition following it, and Theorem
   (Atiyah).
-* M. F. Atiyah, *On the Krull-Schmidt theorem with application to sheaves*, Bull. Soc. Math.
+* M. F. Atiyah, _On the Krull-Schmidt theorem with application to sheaves_, Bull. Soc. Math.
   France 84 (1956), 307–317.
-* F. W. Anderson and K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13, Springer
+* F. W. Anderson and K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., GTM 13, Springer
   (1992), Lemma 11.7 (Fitting's lemma for modules).
 -/
 
@@ -70,7 +76,7 @@ open TauCeti
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 
-/-- **Fitting's lemma.** Every endomorphism of an indecomposable object of finite length in an
+/-- *Fitting's lemma.* Every endomorphism of an indecomposable object of finite length in an
 abelian category is nilpotent or invertible. -/
 theorem isNilpotent_or_isUnit (hX : Indecomposable X) (hfin : length X ≠ ⊤) (f : End X) :
     IsNilpotent f ∨ IsUnit f := by
@@ -95,7 +101,7 @@ theorem isNilpotent_or_isUnit (hX : Indecomposable X) (hfin : length X ≠ ⊤) 
     infer_instance
   exact Or.inr ((isUnit_pow_iff n.succ_ne_zero).mp ((isUnit_iff_isIso g).mpr this))
 
-/-- **An indecomposable object of finite length has a local endomorphism ring**, by Fitting's
+/-- *An indecomposable object of finite length has a local endomorphism ring*, by Fitting's
 lemma. -/
 theorem isLocalRing_end (hX : Indecomposable X) (hfin : length X ≠ ⊤) : IsLocalRing (End X) := by
   have : Nontrivial (End X) := nontrivial_of_ne 1 0 fun h ↦
@@ -111,7 +117,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-/-- Atiyah's theorem for an object of length `n`, by strong induction on `n`. -/
+/-- Atiyah's theorem for an object of length {lean}`n`, by strong induction on {lean}`n`. -/
 private theorem exists_iso_biproduct_of_length_eq (n : ℕ) :
     ∀ X : C, length X = n → ∃ (r : ℕ) (P : Fin r → C), (∀ i, IsLocalRing (End (P i))) ∧
       (∀ i, length (P i) ≤ n) ∧ Nonempty (X ≅ ⨁ P) := by
@@ -148,7 +154,7 @@ private theorem exists_iso_biproduct_of_length_eq (n : ℕ) :
     ⟨φ ≪≫ biprod.mapIso eY eZ ≪≫ (biproductSumIso W W').symm ≪≫
       biproduct.whiskerEquiv finSumFinEquiv fun j ↦ eqToIso (by simp)⟩⟩
 
-/-- **Atiyah's theorem.** An object of finite length in an abelian category is a finite
+/-- *Atiyah's theorem.* An object of finite length in an abelian category is a finite
 biproduct of objects with local endomorphism rings, each of length at most that of the object. -/
 theorem exists_iso_biproduct_of_length_ne_top {X : C} (hX : length X ≠ ⊤) :
     ∃ (n : ℕ) (P : Fin n → C), (∀ i, IsLocalRing (End (P i))) ∧
@@ -157,8 +163,8 @@ theorem exists_iso_biproduct_of_length_ne_top {X : C} (hX : length X ≠ ⊤) :
   obtain ⟨r, P, hP, hPlen, hφ⟩ := exists_iso_biproduct_of_length_eq m X hm.symm
   exact ⟨r, P, hP, fun i ↦ hm ▸ hPlen i, hφ⟩
 
-/-- **The endomorphism ring of an object of finite length is semiperfect**, by Atiyah's theorem
-(`TauCeti.exists_iso_biproduct_of_length_ne_top`). -/
+/-- *The endomorphism ring of an object of finite length is semiperfect*, by Atiyah's theorem
+({name}`TauCeti.exists_iso_biproduct_of_length_ne_top`). -/
 theorem isSemiperfectRing_end_of_length_ne_top {X : C} (hX : length X ≠ ⊤) :
     IsSemiperfectRing (End X) :=
   have ⟨_, P, hP, _, ⟨φ⟩⟩ := exists_iso_biproduct_of_length_ne_top hX

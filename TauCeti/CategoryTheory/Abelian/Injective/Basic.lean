@@ -8,14 +8,18 @@ module
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
+set_option doc.verso true
+
 /-!
 # Injective objects and split monomorphisms
 
-An object `X` of an abelian category is injective exactly when every monomorphism out of `X`
-splits. One direction holds in any category: a retraction of a monomorphism `f : X ⟶ Y` extends
-`𝟙 X` along `f`. For the other, a morphism `g : A ⟶ X` is extended along a monomorphism
-`f : A ⟶ B` by pushing `f` out along `g`. In an abelian category the leg `X ⟶ pushout f g` is
-again a monomorphism, and composing the other leg with a retraction of it extends `g`.
+An object $`X` of an abelian category is injective exactly when every monomorphism out of $`X`
+splits. One direction holds in any category: a retraction of a monomorphism
+$`f : X \longrightarrow Y` extends $`\mathbb{1}_X` along $`f`. For the other, a morphism
+$`g : A \longrightarrow X` is extended along a monomorphism $`f : A \longrightarrow B` by pushing
+$`f` out along $`g`. In an abelian category the leg
+$`X \longrightarrow \operatorname{pushout}(f, g)` is again a monomorphism, and composing the other
+leg with a retraction of it extends $`g`.
 
 This is how injectivity is checked when splittings are what one can produce, as in a finite
 semisimple category, where a monomorphism out of a simple object splits.

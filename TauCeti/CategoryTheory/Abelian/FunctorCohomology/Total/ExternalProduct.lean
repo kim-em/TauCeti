@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Homology.Ext.Total
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.ExternalProduct
 
+set_option doc.verso true
+
 /-!
 # Total external products of Ext groups of functors
 
 For functors `M, N, F, G : C ⥤ AddCommGrpCat`, with `M` and `G` of flat values
-(`CategoryTheory.Functor.HasFlatValues`), the *total external product*
+(`CategoryTheory.Functor.HasFlatValues`), the _total external product_
 `CategoryTheory.Abelian.TotalExt.externalProduct` is the biadditive map
 `TotalExt M F →+ TotalExt N G →+ TotalExt (M ⊗ N) (F ⊗ G)` sending `(x, y)` to the Yoneda
 composite of `M ⊗ y` and `x ⊗ G`, where `⊗` is `CategoryTheory.objectwiseTensor`.
@@ -37,13 +39,13 @@ composite of `M ⊗ y` and `x ⊗ G`, where `⊗` is `CategoryTheory.objectwiseT
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
   `e4a38e1fd292c45690e455458c58cca52d646a87`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
   `src/Lib/Cohomology/Hodge/CupProduct.lean` (`New.Variety.TotalH.cup`,
   `New.Variety.TotalH.cup_comp_homClass_left`, `New.Variety.TotalH.cup_comp_homClass_right`,
   `New.Variety.TotalH.cup_of`) and `src/Lib/Cohomology/Hodge/Kunneth.lean`
   (`New.Variety.cross_comp_eq_comp_cross`).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994, §3.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §3.4.
 -/
 
 public section
@@ -59,8 +61,9 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
 local notation "T" => objectwiseTensor C
 
-/-- The *total external product* of `x ∈ TotalExt M F` and `y ∈ TotalExt N G`, for `M` and `G`
-of flat values: the Yoneda composite of `M ⊗ y` and `x ⊗ G` in `TotalExt (M ⊗ N) (F ⊗ G)`. -/
+/-- The _total external product_ of $`x` in {lean}`TotalExt M F` and $`y` in {lean}`TotalExt N G`,
+for {lean}`M` and {lean}`G` of flat values: the Yoneda composite of $`M \otimes y` and
+$`x \otimes G` in $`\operatorname{TotalExt}(M \otimes N, F \otimes G)`. -/
 noncomputable def externalProduct [M.HasFlatValues] [G.HasFlatValues] :
     TotalExt.{t} M F →+ TotalExt.{t} N G →+
       TotalExt.{t} (((T).obj M).obj N) (((T).obj F).obj G) :=
@@ -71,8 +74,8 @@ lemma externalProduct_apply [M.HasFlatValues] [G.HasFlatValues]
     externalProduct x y = comp (map ((T).obj M) y) (map ((T).flip.obj G) x) := by
   rfl
 
-/-- On homogeneous classes, `externalProduct` recovers `Ext.externalProduct` for the identity
-pairing. -/
+/-- On homogeneous classes, {name}`externalProduct` recovers {name}`Ext.externalProduct` for the
+identity pairing. -/
 @[simp]
 lemma externalProduct_of_of [M.HasFlatValues] [G.HasFlatValues] {a b n : ℕ}
     (x : Ext.{t} M F a) (y : Ext.{t} N G b) (h : a + b = n) :
@@ -82,8 +85,8 @@ lemma externalProduct_of_of [M.HasFlatValues] [G.HasFlatValues] {a b n : ℕ}
   exact (comp_of_of (Y := ((T).obj M).obj G) _ _ (by omega)).trans
     (congrArg (DirectSum.of _ n) (Ext.comp_mk₀_id _).symm)
 
-/-- Pushing `externalProduct` of homogeneous classes forward along a pairing `μ : F ⊗ G ⟶ K`
-gives `Ext.externalProduct μ x y h`. -/
+/-- Pushing {name}`externalProduct` of homogeneous classes forward along a pairing
+$`\mu : F \otimes G \longrightarrow K` gives {lean}`Ext.externalProduct μ x y h`. -/
 lemma externalProduct_of_of_comp_mk₀ [M.HasFlatValues] [G.HasFlatValues]
     {K : C ⥤ AddCommGrpCat.{w}} (μ : ((T).obj F).obj G ⟶ K) {a b n : ℕ}
     (x : Ext.{t} M F a) (y : Ext.{t} N G b) (h : a + b = n) :
@@ -92,7 +95,8 @@ lemma externalProduct_of_of_comp_mk₀ [M.HasFlatValues] [G.HasFlatValues]
   rw [externalProduct_of_of x y h, comp_of_of _ _ (add_zero n), Ext.externalProduct_comp_mk₀,
     Category.id_comp]
 
-/-- Pushing the first factor forward along `β : F ⟶ F'` pushes `externalProduct` along `β ⊗ G`. -/
+/-- Pushing the first factor forward along $`\beta : F \longrightarrow F'` pushes
+{name}`externalProduct` along $`\beta \otimes G`. -/
 lemma externalProduct_comp_mk₀_left [M.HasFlatValues] [G.HasFlatValues]
     {F' : C ⥤ AddCommGrpCat.{w}} (β : F ⟶ F') (x : TotalExt.{t} M F) (y : TotalExt.{t} N G) :
     externalProduct (comp x (mk₀ β)) y = comp (externalProduct x y) (mk₀ (((T).map β).app G)) := by
@@ -102,7 +106,8 @@ lemma externalProduct_comp_mk₀_left [M.HasFlatValues] [G.HasFlatValues]
   -- and `((T).obj F').obj G` (`Functor.flip_obj_obj`).
   rfl
 
-/-- Pushing the second factor forward along `γ : G ⟶ G'` pushes `externalProduct` along `F ⊗ γ`. -/
+/-- Pushing the second factor forward along $`\gamma : G \longrightarrow G'` pushes
+{name}`externalProduct` along $`F \otimes \gamma`. -/
 lemma externalProduct_comp_mk₀_right [M.HasFlatValues] [G.HasFlatValues]
     {G' : C ⥤ AddCommGrpCat.{w}} [G'.HasFlatValues] (γ : G ⟶ G')
     (x : TotalExt.{t} M F) (y : TotalExt.{t} N G) :
@@ -119,7 +124,7 @@ lemma externalProduct_comp_mk₀_left_right [M.HasFlatValues] [G.HasFlatValues]
       comp (externalProduct x y) (mk₀ (((T).map β).app G ≫ ((T).obj F').map γ)) := by
   rw [externalProduct_comp_mk₀_right, externalProduct_comp_mk₀_left, comp_assoc, mk₀_comp_mk₀]
 
-/-- External product with a degree-zero left factor `mk₀ f`. -/
+/-- External product with a degree-zero left factor {lean}`mk₀ f`. -/
 @[simp]
 lemma externalProduct_mk₀_left [M.HasFlatValues] [G.HasFlatValues]
     (f : M ⟶ F) (y : TotalExt.{t} N G) :
@@ -129,7 +134,7 @@ lemma externalProduct_mk₀_left [M.HasFlatValues] [G.HasFlatValues]
   -- and `((T).obj F).obj G` (`Functor.flip_obj_obj`).
   rfl
 
-/-- External product with a degree-zero right factor `mk₀ f`. -/
+/-- External product with a degree-zero right factor {lean}`mk₀ f`. -/
 @[simp]
 lemma externalProduct_mk₀_right [M.HasFlatValues] [N.HasFlatValues] [G.HasFlatValues]
     (x : TotalExt.{t} M F) (f : N ⟶ G) :
@@ -141,9 +146,10 @@ lemma externalProduct_mk₀_right [M.HasFlatValues] [N.HasFlatValues] [G.HasFlat
   -- `((T).flip.obj N).obj F` is definitionally `((T).obj F).obj N` (`Functor.flip_obj_obj`).
   rfl
 
-/-- **Balanced coefficient pushforward on `TotalExt`.** If `β : F ⟶ F'` and `γ : G ⟶ G'` satisfy
-`(β ⊗ G) ≫ μ = (F ⊗ γ) ≫ μ'`, then pushing the first factor forward along `β` and pairing by `μ`
-agrees with pushing the second factor forward along `γ` and pairing by `μ'`. -/
+/-- *Balanced coefficient pushforward on {name}`TotalExt`.* If $`\beta : F \longrightarrow F'` and
+$`\gamma : G \longrightarrow G'` satisfy $`(\beta \otimes G) \gg \mu = (F \otimes \gamma) \gg \mu'`,
+then pushing the first factor forward along {lean}`β` and pairing by {lean}`μ` agrees with pushing
+the second factor forward along {lean}`γ` and pairing by {lean}`μ'`. -/
 lemma externalProduct_comp_mk₀_eq_of_balanced [M.HasFlatValues] [G.HasFlatValues]
     {F' G' K : C ⥤ AddCommGrpCat.{w}} [G'.HasFlatValues] (β : F ⟶ F') (γ : G ⟶ G')
     (μ : ((T).obj F').obj G ⟶ K) (μ' : ((T).obj F).obj G' ⟶ K)
@@ -154,7 +160,8 @@ lemma externalProduct_comp_mk₀_eq_of_balanced [M.HasFlatValues] [G.HasFlatValu
   rw [externalProduct_comp_mk₀_left, externalProduct_comp_mk₀_right, comp_assoc, comp_assoc,
     mk₀_comp_mk₀, mk₀_comp_mk₀, hbal]
 
-/-- Pulling the first factor back along `α : M' ⟶ M` pulls `externalProduct` back along `α ⊗ N`. -/
+/-- Pulling the first factor back along $`\alpha : M' \longrightarrow M` pulls
+{name}`externalProduct` back along $`\alpha \otimes N`. -/
 lemma mk₀_comp_externalProduct_left [M.HasFlatValues] [G.HasFlatValues]
     {M' : C ⥤ AddCommGrpCat.{w}} [M'.HasFlatValues] (α : M' ⟶ M)
     (x : TotalExt.{t} M F) (y : TotalExt.{t} N G) :
@@ -163,7 +170,8 @@ lemma mk₀_comp_externalProduct_left [M.HasFlatValues] [G.HasFlatValues]
     Functor.flip_obj_map]
   exact congrArg (fun z ↦ comp z (map ((T).flip.obj G) x)) (comp_map_mk₀ ((T).obj M') ((T).map α) y)
 
-/-- Pulling the second factor back along `β : N' ⟶ N` pulls `externalProduct` back along `M ⊗ β`. -/
+/-- Pulling the second factor back along $`\beta : N' \longrightarrow N` pulls
+{name}`externalProduct` back along $`M \otimes \beta`. -/
 lemma mk₀_comp_externalProduct_right [M.HasFlatValues] [G.HasFlatValues]
     {N' : C ⥤ AddCommGrpCat.{w}} (β : N' ⟶ N) (x : TotalExt.{t} M F) (y : TotalExt.{t} N G) :
     externalProduct x (comp (mk₀ β) y) = comp (mk₀ (((T).obj M).map β)) (externalProduct x y) := by
@@ -177,7 +185,7 @@ lemma mk₀_comp_externalProduct [M.HasFlatValues] [G.HasFlatValues]
       comp (mk₀ (((T).map α).app N' ≫ ((T).obj M).map β)) (externalProduct x y) := by
   rw [mk₀_comp_externalProduct_left, mk₀_comp_externalProduct_right, ← comp_assoc, mk₀_comp_mk₀]
 
-/-- Restriction along a functor `φ : C' ⥤ C` commutes with the total external product. -/
+/-- Restriction along a functor {lean}`φ : C' ⥤ C` commutes with the total external product. -/
 lemma map_whiskeringLeft_externalProduct {C' : Type u'} [Category.{v'} C']
     [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})] (φ : C' ⥤ C) [M.HasFlatValues] [G.HasFlatValues]
     (x : TotalExt.{t} M F) (y : TotalExt.{t} N G) :

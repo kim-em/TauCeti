@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex expressions with real coefficients
@@ -17,43 +20,48 @@ The imaginary part of a complex affine expression with real coefficients factors
 as a real coefficient times the imaginary part of its argument. This reduces imaginary-part
 estimates at division points to real inequalities.
 
-For real `t`, the complex number `1 + t ^ 2` is nonzero (`Complex.one_add_ofReal_sq_ne_zero`), as
-needed to clear the denominator of kernels such as `t / (1 + t ^ 2)`.
+For real $`t`, the complex number $`1 + t^2` is nonzero
+({forward}`Complex.one_add_ofReal_sq_ne_zero`), as needed to clear the denominator of kernels such
+as $`t / (1 + t^2)`.
 
-Multiplying a complex number by a natural number scales its imaginary part by that natural
-number (`Complex.im_natCast_mul`), preserving positivity (`Complex.im_natCast_mul_pos`).
+Multiplying a complex number by a natural number scales its imaginary part by that natural number
+({forward}`Complex.im_natCast_mul`), preserving positivity ({forward}`Complex.im_natCast_mul_pos`).
 
-The points `n + 1 + iy` lie in the open right half-plane
-(`Complex.re_natCast_add_one_add_mul_I_pos`).
+The points $`n + 1 + iy` lie in the open right half-plane
+({forward}`Complex.re_natCast_add_one_add_mul_I_pos`).
 
-Even natural powers of `I` simplify via `Complex.I_pow_two_mul`: `I ^ (2 * k) = (-1 : ℂ) ^ k`, and
-the imaginary part of `I ^ n * w` is given by `Complex.im_I_pow_two_mul_mul` (even `n`) and
-`Complex.im_I_pow_two_mul_add_one_mul` (odd `n`). For odd `n`, the Gauss-sum phase factor
-`(1 + I) / 2 * (1 + (-I) ^ n)` simplifies to `1` or `I` according to `n % 4`
-(`Complex.one_add_I_div_two_mul_one_add_neg_I_pow_of_odd`).
+Even natural powers of $`I` simplify via {forward}`Complex.I_pow_two_mul`:
+$`I^{2 \cdot k} = (-1 : \mathbb{C})^k`, and the imaginary part of $`I^n \cdot w` is given by
+{forward}`Complex.im_I_pow_two_mul_mul` (even $`n`) and
+{forward}`Complex.im_I_pow_two_mul_add_one_mul` (odd $`n`). For odd $`n`, the Gauss-sum phase factor
+$`(1 + I) / 2 \cdot (1 + (-I)^n)` simplifies to $`1` or $`I` according to {forward_lean}`n % 4`
+({forward}`Complex.one_add_I_div_two_mul_one_add_neg_I_pow_of_odd`).
 
-For any `z : ℂ`, the set `{t : ℝ | 1 - (t : ℂ) * z = 0}` has at most one element
-(`Complex.subsingleton_one_sub_ofReal_mul_eq_zero`).
+For any $`z : \mathbb{C}`, the set {forward_lean}`{t : ℝ | 1 - (t : ℂ) * z = 0}` has at most one
+element ({forward}`Complex.subsingleton_one_sub_ofReal_mul_eq_zero`).
 
-For a complex-valued function `u` and `c : ℂ`, the real and imaginary parts of `c • u` are real
-linear combinations of those of `u` (`Complex.re_comp_smul`, `Complex.im_comp_smul`).
+For a complex-valued function $`u` and $`c : \mathbb{C}`, the real and imaginary parts of
+$`c \cdot u` are real linear combinations of those of $`u` ({forward}`Complex.re_comp_smul`,
+{forward}`Complex.im_comp_smul`).
 
-Every real number cast to `ℂ` is self-adjoint, registered as the instance
-`TauCeti.instFactIsSelfAdjointComplexOfReal : Fact (IsSelfAdjoint (r : ℂ))`. It supplies the
-self-adjointness hypotheses of star structures with a real parameter.
+Every real number cast to $`\mathbb{C}` is self-adjoint, registered as the instance
+{forward}`TauCeti.instFactIsSelfAdjointComplexOfReal` :
+{forward_lean}`Fact (IsSelfAdjoint (r : ℂ))`. It supplies the self-adjointness hypotheses of star
+structures with a real parameter.
 -/
 
 public section
 
 namespace Complex
 
-/-- The imaginary part of `(a z + b) / d - c z` is `(a / d - c) Im z` for real `a b d c`. -/
+/-- The imaginary part of {lean}`((a : ℂ) * z + b) / d - c * z` is
+$`(a / d - c) \operatorname{Im} z` for real {lean}`a`, {lean}`b`, {lean}`d`, {lean}`c`. -/
 lemma im_ofReal_mul_add_ofReal_div_sub_ofReal_mul (a b d c : ℝ) (z : ℂ) :
     (((a : ℂ) * z + b) / d - c * z).im = (a / d - c) * z.im := by
   simp only [sub_im, div_ofReal_im, add_im, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]
   ring
 
-/-- The imaginary part of `(k : ℂ) * z` is `k * z.im` for `k : ℕ`. -/
+/-- The imaginary part of $`(k : \mathbb{C}) \cdot z` is {lean}`k * z.im` for $`k : \mathbb{N}`. -/
 theorem im_natCast_mul (k : ℕ) (z : ℂ) : ((k : ℂ) * z).im = k * z.im := by
   rw [← ofReal_natCast, im_ofReal_mul]
 
@@ -69,30 +77,30 @@ theorem re_natCast_add_one_add_mul_I_pos (n : ℕ) (y : ℝ) :
     0 < ((n : ℂ) + 1 + y * I).re := by
   simpa using (by positivity : 0 < (n : ℝ) + 1)
 
-/-- For real `t`, the complex number `1 + t ^ 2` is nonzero. -/
+/-- For real {lean}`t`, the complex number $`1 + t^2` is nonzero. -/
 theorem one_add_ofReal_sq_ne_zero (t : ℝ) : 1 + (t : ℂ) ^ 2 ≠ 0 := by
   exact_mod_cast (by positivity : (1 + t ^ 2 : ℝ) ≠ 0)
 
-/-- Even natural powers of `I` satisfy `I ^ (2 * k) = (-1 : ℂ) ^ k`. -/
+/-- Even natural powers of {name}`I` satisfy $`I^{2 \cdot k} = (-1 : \mathbb{C})^k`. -/
 @[simp]
 theorem I_pow_two_mul (k : ℕ) : I ^ (2 * k) = (-1 : ℂ) ^ k := by
   rw [pow_mul, I_sq]
 
-/-- The imaginary part of `I ^ (2 * k) * w` is `(-1 : ℝ) ^ k * w.im`. -/
+/-- The imaginary part of $`I^{2 \cdot k} \cdot w` is {lean}`(-1 : ℝ) ^ k * w.im`. -/
 @[simp↓]
 theorem im_I_pow_two_mul_mul (k : ℕ) (w : ℂ) :
     (I ^ (2 * k) * w).im = (-1 : ℝ) ^ k * w.im := by
   rw [I_pow_two_mul, ← ofReal_one, ← ofReal_neg, ← ofReal_pow, im_ofReal_mul]
 
-/-- The imaginary part of `I ^ (2 * k + 1) * w` is `(-1 : ℝ) ^ k * w.re`. -/
+/-- The imaginary part of $`I^{2 \cdot k + 1} \cdot w` is {lean}`(-1 : ℝ) ^ k * w.re`. -/
 @[simp↓]
 theorem im_I_pow_two_mul_add_one_mul (k : ℕ) (w : ℂ) :
     (I ^ (2 * k + 1) * w).im = (-1 : ℝ) ^ k * w.re := by
   rw [pow_succ, mul_assoc, I_pow_two_mul, ← ofReal_one, ← ofReal_neg, ← ofReal_pow,
     im_ofReal_mul, I_mul_im]
 
-/-- For odd `n`, `(1 + i) / 2 * (1 + (-i) ^ n)` equals `1` when `n ≡ 1 (mod 4)` and `i` when
-`n ≡ 3 (mod 4)`. -/
+/-- For odd {lean}`n`, $`(1 + i) / 2 \cdot (1 + (-i)^n)` equals $`1` when
+$`n \equiv 1 (\operatorname{mod}(4))` and $`i` when $`n \equiv 3 (\operatorname{mod}(4))`. -/
 theorem one_add_I_div_two_mul_one_add_neg_I_pow_of_odd {n : ℕ} (hn : Odd n) :
     (1 + I) / 2 * (1 + (-I) ^ n) = if n % 4 = 1 then 1 else I := by
   rw [hn.neg_pow, I_pow_eq_pow_mod]
@@ -103,7 +111,8 @@ theorem one_add_I_div_two_mul_one_add_neg_I_pow_of_odd {n : ℕ} (hn : Odd n) :
   · simp [Complex.ext_iff, I_pow_three]
     ring
 
-/-- For every `z : ℂ`, `{t : ℝ | 1 - (t : ℂ) * z = 0}` contains at most one real number. -/
+/-- For every $`z : \mathbb{C}`, {lean}`{t : ℝ | 1 - (t : ℂ) * z = 0}` contains at most one real
+number. -/
 theorem subsingleton_one_sub_ofReal_mul_eq_zero (z : ℂ) :
     {t : ℝ | 1 - (t : ℂ) * z = 0}.Subsingleton := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -115,14 +124,16 @@ theorem subsingleton_one_sub_ofReal_mul_eq_zero (z : ℂ) :
     rw [hpre]
     exact Set.subsingleton_singleton.preimage ((mul_left_injective₀ hz).comp ofReal_injective)
 
-/-- The real part of a complex multiple `c • u` of a complex function is the real combination
-`Re c • Re u + (−Im c) • Im u`. -/
+/-- The real part of a complex multiple $`c \cdot u` of a complex function is the real combination
+$`\operatorname{Re} c \cdot \operatorname{Re} u + (-\operatorname{Im} c) \cdot \operatorname{Im} u`.
+-/
 theorem re_comp_smul {α : Type*} (c : ℂ) (u : α → ℂ) :
     (fun y ↦ ((c • u) y).re) = c.re • (fun y ↦ (u y).re) + (-c.im) • fun y ↦ (u y).im := by
   funext y; simp [sub_eq_add_neg]
 
-/-- The imaginary part of a complex multiple `c • u` of a complex function is the real
-combination `Re c • Im u + Im c • Re u`. -/
+/-- The imaginary part of a complex multiple $`c \cdot u` of a complex function is the real
+combination
+$`\operatorname{Re} c \cdot \operatorname{Im} u + \operatorname{Im} c \cdot \operatorname{Re} u`. -/
 theorem im_comp_smul {α : Type*} (c : ℂ) (u : α → ℂ) :
     (fun y ↦ ((c • u) y).im) = c.re • (fun y ↦ (u y).im) + c.im • fun y ↦ (u y).re := by
   funext y; simp
@@ -131,9 +142,9 @@ end Complex
 
 namespace TauCeti
 
-/-- A real number cast to `ℂ` is self-adjoint. This supplies the `Fact (IsSelfAdjoint _)`
-hypothesis of star structures with a parameter, such as the analytic adjoint on Temperley–Lieb
-algebras with a real loop value. -/
+/-- A real number cast to $`\mathbb{C}` is self-adjoint. This supplies the
+{lean}`Fact (IsSelfAdjoint (_ : ℂ))` hypothesis of star structures with a parameter, such as the
+analytic adjoint on Temperley–Lieb algebras with a real loop value. -/
 instance instFactIsSelfAdjointComplexOfReal (r : ℝ) : Fact (IsSelfAdjoint (r : ℂ)) :=
   ⟨Complex.conj_ofReal r⟩
 

@@ -12,34 +12,46 @@ public import TauCeti.RingTheory.AdicCompletion.DerivedComplete.BaseChange
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import TauCeti.Algebra.Category.ModuleCat.QuotSMulTop
 
+set_option doc.verso true
+
 /-!
-# Completed base change for functor cohomology modulo `π`
+# Completed base change for functor cohomology modulo $`\pi`
 
-Let `W` be a discrete valuation ring, `π : W` an arbitrary element (not required to be a
-uniformiser) for which `W` is derived `π`-complete, `S` a flat `W`-algebra which is derived
-`(algebraMap W S π)`-complete, and `Φ, Ψ : C ⥤ ModuleCat.{w} W` coefficient functors whose values
-are `π`-torsion-free and derived `π`-complete, together with
-`j : Φ ⋙ tensorLeft (ModuleCat.of W S) ⟶ Ψ`.
+Let $`W` be a discrete valuation ring, $`\pi : W` an arbitrary element (not required to be a
+uniformiser) for which $`W` is derived $`\pi`-complete, $`S` a flat $`W`-algebra which is derived
+$`\operatorname{algebraMap}_{W,S}(\pi)`-complete, and
+$`\Phi, \Psi \colon C \to \mathrm{ModuleCat}_w(W)` coefficient functors whose values are
+$`\pi`-torsion-free and derived $`\pi`-complete, together with
+$`j : S \otimes_{W} \Phi \longrightarrow \Psi`.
 
-If `N : C ⥤ AddCommGrpCat.{w}` has flat base change (`HasFlatBaseChange`), `j` carries the
-canonical reduction modulo `π` on `Ψ` back to a reduction modulo `π` on `S ⊗[W] Φ`, and
-`Extⁿ(N, Φ)` has finite rank over `W` whenever the kernel of `Extⁿ(N, j)` is `π`-divisible, then
-`j` induces bijections `Extⁿ(N, S ⊗[W] Φ) → Extⁿ(N, Ψ)` in every degree `n`.
+If $`N \colon C \to \mathrm{AddCommGrpCat}_w` has flat base change
+({name (full := CategoryTheory.Functor.HasFlatBaseChange)}`HasFlatBaseChange`), $`j` carries the
+canonical reduction modulo $`\pi` on $`\Psi` back to a reduction modulo $`\pi` on
+$`S \otimes_{W} \Phi`, and $`\operatorname{Ext}^n(N, \Phi)` has finite rank over $`W` whenever the
+kernel of $`\operatorname{Ext}^n(N, j)` is $`\pi`-divisible, then $`j` induces bijections
+$`\operatorname{Ext}^n(N, S \otimes_{W} \Phi) \to \operatorname{Ext}^n(N, \Psi)` in every degree
+$`n`.
 
 ## Main results
 
-* `CategoryTheory.Functor.HasFlatBaseChange.isExtComparisonBijective_of_isSMulReductionMod`:
-  completed base change — bijectivity of `Extⁿ(N, S ⊗[W] Φ) → Extⁿ(N, Ψ)` from bijectivity
-  modulo `π`.
+* {forward}`CategoryTheory.Functor.HasFlatBaseChange.isExtComparisonBijective_of_isSMulReductionMod`:
+  completed base change — bijectivity of
+  $`\operatorname{Ext}^n(N, S \otimes_{W} \Phi) \to \operatorname{Ext}^n(N, \Psi)` from
+  bijectivity modulo $`\pi`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/PadicComparison/Completion.lean`
-  (`New.Variety.HasFlatBaseChange.isBijective_of_isReductionMod`); Apache 2.0, Copyright 2026
-  Anthropic, PBC. Generalized from `p`-complete torsion-free algebra functors to derived
-  `π`-complete, `π`-torsion-free module functors over any discrete valuation ring `W` and arbitrary
-  `π : W` (dropping the uniformiser hypothesis).
+* \[ShortProof\]: grh-lean, https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+  [grh/src/Lib/PadicComparison/Completion.lean][Completion]
+  ([New.Variety.HasFlatBaseChange.isBijective_of_isReductionMod][Completion-414]); Apache 2.0,
+  Copyright 2026 Anthropic, PBC. Generalized from $`p`-complete torsion-free algebra functors to
+  derived $`\pi`-complete, $`\pi`-torsion-free module functors over any discrete valuation ring
+  $`W` and arbitrary $`\pi : W` (dropping the uniformiser hypothesis).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Completion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean
+[Completion-414]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean#L414
 -/
 
 public section
@@ -51,13 +63,16 @@ universe t w v u
 
 namespace CategoryTheory.Functor
 
-/-- **Completed base change.** Let `W` be a discrete valuation ring, `π : W` an element for which
-`W` is derived `π`-complete, `S` a flat `W`-algebra which is derived `(algebraMap W S π)`-complete,
-and `Φ, Ψ : C ⥤ ModuleCat W` coefficient functors whose values are `π`-torsion-free and derived
-`π`-complete. If `N` has flat base change, `j : S ⊗[W] Φ ⟶ Ψ` pulls back the canonical mod-`π`
-reduction on `Ψ` to a mod-`π` reduction on `S ⊗[W] Φ`, and `Extⁿ(N, Φ)` has finite rank over `W`
-whenever `ker (Extⁿ(N, j))` is `π`-divisible, then `j` induces bijections
-`Extⁿ(N, S ⊗[W] Φ) → Extⁿ(N, Ψ)` in every degree `n`. -/
+/-- *Completed base change.* Let {lean}`W` be a discrete valuation ring, $`\pi : W` an element for
+which {lean}`W` is derived {lean}`π`-complete, {lean}`S` a flat {lean}`W`-algebra which is derived
+{lean}`(algebraMap W S π)`-complete, and $`\Phi, \Psi` : {lean}`C ⥤ ModuleCat W` coefficient
+functors whose values are {lean}`π`-torsion-free and derived {lean}`π`-complete. If {lean}`N` has
+flat base change, $`j : S \otimes_{W} \Phi \longrightarrow \Psi` pulls back the canonical
+mod-{lean}`π` reduction on {lean}`Ψ` to a mod-{lean}`π` reduction on $`S \otimes_{W} \Phi`, and
+$`\operatorname{Ext}^n(N, \Phi)` has finite rank over {lean}`W` whenever
+$`\ker (\operatorname{Ext}^n(N, j))` is {lean}`π`-divisible, then {lean}`j` induces bijections
+$`\operatorname{Ext}^n(N, S \otimes_{W} \Phi) \to \operatorname{Ext}^n(N, \Psi)` in every degree
+{lean}`n`. -/
 theorem HasFlatBaseChange.isExtComparisonBijective_of_isSMulReductionMod
     {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [HasColimitsOfShape (Discrete C) AddCommGrpCat.{w}]

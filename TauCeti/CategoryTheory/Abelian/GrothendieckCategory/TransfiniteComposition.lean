@@ -11,32 +11,39 @@ public import Mathlib.Order.TransfiniteIteration
 public import Mathlib.SetTheory.Cardinal.HasCardinalLT
 
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms as transfinite compositions of enlargements
 
-Let `C` be a Grothendieck abelian category, `X : C`, and `W` a class of morphisms of `C`. Suppose
-that a property `Q` of subobjects of `X` holds for `⊤` and is preserved under suprema of directed
-families, and that every proper subobject `A` of `X` satisfying `Q` is contained in a strictly
-larger subobject `A'` satisfying `Q` such that the inclusion `A ⟶ A'` belongs to `W`. Then every
-monomorphism `f : A ⟶ X` whose subobject satisfies `Q` is a transfinite composition of morphisms
-in `W` (`CategoryTheory.IsGrothendieckAbelian.IsEnlargeable.exists_transfiniteCompositionOfShape`).
+Let $`C` be a Grothendieck abelian category, $`X : C`, and $`W` a class of morphisms of $`C`.
+Suppose that a property $`Q` of subobjects of $`X` holds for $`\top` and is preserved under suprema
+of directed families, and that every proper subobject $`A` of $`X` satisfying $`Q` is contained in a
+strictly larger subobject $`A'` satisfying $`Q` such that the inclusion $`A \longrightarrow A'`
+belongs to $`W`. Then every monomorphism $`f : A \longrightarrow X` whose subobject satisfies $`Q`
+is a transfinite composition of morphisms in $`W`
+({forward}`CategoryTheory.IsGrothendieckAbelian.IsEnlargeable.exists_transfiniteCompositionOfShape`).
 
 The subobjects are enlarged by transfinite iteration, taking suprema at limit stages; these
-suprema are colimits because filtered colimits are exact in `C`. The iteration reaches `X`
-before the well-ordered index type outgrows the set of subobjects of `X`. This is how Grothendieck
+suprema are colimits because filtered colimits are exact in $`C`. The iteration reaches $`X`
+before the well-ordered index type outgrows the set of subobjects of $`X`. This is how Grothendieck
 shows that every monomorphism is a transfinite composition of pushouts of inclusions of subobjects
-of a generator, in which case `Q` holds for every subobject. The property `Q` lets the same
-argument apply when the enlargements are only available under a condition on `A`, such as the
+of a generator, in which case $`Q` holds for every subobject. The property $`Q` lets the same
+argument apply when the enlargements are only available under a condition on $`A`, such as the
 monomorphic quasi-isomorphisms of complexes, which are enlarged only along acyclic complexes.
 
 ## References
 
-* The proof of `exists_transfiniteCompositionOfShape` in the namespace
-  `CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms` of Mathlib's
-  `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives`, by Joël Riou, which is
-  the case where `Q` always holds and this file follows.
-* A. Grothendieck, *Sur quelques points d'algèbre homologique*, Tôhoku Math. J. 9 (1957).
+* The proof of
+  {forward (full := CategoryTheory.IsGrothendieckAbelian.IsEnlargeable.exists_transfiniteCompositionOfShape)}`exists_transfiniteCompositionOfShape`
+  in the namespace
+  {name (scope := "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives")}`CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms`
+  of Mathlib's
+  {module -checked}`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives`, by Joël
+  Riou, which is the case where $`Q` always holds and this file follows.
+* A. Grothendieck, _Sur quelques points d'algèbre homologique_, Tôhoku Math. J. 9 (1957).
 -/
 
 public section
@@ -50,10 +57,10 @@ open Limits
 variable {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C] {X : C}
   (W : MorphismProperty C) (Q : Subobject X → Prop)
 
-/-- Hypotheses under which every subobject of `X` satisfying `Q` can be enlarged along `W`
-transfinitely until it becomes `⊤`: a proper subobject satisfying `Q` has a strictly larger one
-satisfying `Q`, reached by a morphism in `W`; moreover `Q` holds for `⊤` and is preserved by
-directed suprema. -/
+/-- Hypotheses under which every subobject of {lean}`X` satisfying {lean}`Q` can be enlarged along
+{lean}`W` transfinitely until it becomes {lean}`(⊤ : Subobject X)`: a proper subobject satisfying
+{lean}`Q` has a strictly larger one satisfying {lean}`Q`, reached by a morphism in {lean}`W`;
+moreover {lean}`Q` holds for {lean}`(⊤ : Subobject X)` and is preserved by directed suprema. -/
 structure IsEnlargeable : Prop where
   exists_lt (A : Subobject X) (hA : Q A) (hA' : A ≠ ⊤) :
     ∃ (A' : Subobject X) (h : A < A'), Q A' ∧ W (Subobject.ofLE A A' h.le)
@@ -66,8 +73,9 @@ namespace IsEnlargeable
 variable {W Q} (h : IsEnlargeable W Q)
 
 open scoped Classical in
-/-- A subobject `A` satisfying `Q` and different from `⊤` is sent to a strictly larger
-subobject given by `IsEnlargeable.exists_lt`; every other subobject is sent to `⊤`. -/
+/-- A subobject {lean}`A` satisfying {lean}`Q` and different from {lean}`(⊤ : Subobject X)` is sent
+to a strictly larger subobject given by {name}`IsEnlargeable.exists_lt`; every other subobject is
+sent to {lean}`(⊤ : Subobject X)`. -/
 private noncomputable def larger (A : Subobject X) : Subobject X :=
   if hA : Q A ∧ A ≠ ⊤ then (h.exists_lt A hA.1 hA.2).choose else ⊤
 
@@ -95,13 +103,13 @@ private lemma larger_top : h.larger (⊤ : Subobject X) = ⊤ := by
 variable {J : Type w} [LinearOrder J] [OrderBot J] [SuccOrder J] [WellFoundedLT J]
 
 omit [OrderBot J] [SuccOrder J] in
-/-- The transfinite iteration of `IsEnlargeable.larger` is monotone. -/
+/-- The transfinite iteration of {name}`IsEnlargeable.larger` is monotone. -/
 private lemma transfiniteIterate_le (A₀ : Subobject X) {k k' : J} (hkk' : k ≤ k') :
     supTransfiniteIterate h.larger k A₀ ≤ supTransfiniteIterate h.larger k' A₀ :=
   supTransfiniteIterate_mono _ h.le_larger hkk'
 
-/-- Every stage of the transfinite iteration of `IsEnlargeable.larger` starting from a
-subobject satisfying `Q` satisfies `Q`. -/
+/-- Every stage of the transfinite iteration of {name}`IsEnlargeable.larger` starting from a
+subobject satisfying {lean}`Q` satisfies {lean}`Q`. -/
 private lemma prop_transfiniteIterate {A₀ : Subobject X} (hA₀ : Q A₀) (j : J) :
     Q (supTransfiniteIterate h.larger j A₀) := by
   induction j using SuccOrder.limitRecOn with
@@ -130,15 +138,15 @@ private lemma exists_transfiniteIterate_eq_top (A₀ : Subobject X)
 
 variable (J) (A₀ : Subobject X)
 
-/-- The functor `J ⥤ MonoOver X` given by the transfinite iteration of
-`IsEnlargeable.larger` starting from `A₀`. -/
+/-- The functor {lean}`J ⥤ MonoOver X` given by the transfinite iteration of
+{name}`IsEnlargeable.larger` starting from {lean}`A₀`. -/
 @[simps]
 private noncomputable def functorToMonoOver : J ⥤ MonoOver X where
   obj j := MonoOver.mk (supTransfiniteIterate h.larger j A₀).arrow
   map {j j'} f := MonoOver.homMk (Subobject.ofLE (supTransfiniteIterate h.larger j A₀)
     (supTransfiniteIterate h.larger j' A₀) (h.transfiniteIterate_le A₀ (leOfHom f)))
 
-/-- The functor `J ⥤ C` induced by `IsEnlargeable.functorToMonoOver`. -/
+/-- The functor {lean}`J ⥤ C` induced by {name}`IsEnlargeable.functorToMonoOver`. -/
 private noncomputable abbrev functor : J ⥤ C :=
   h.functorToMonoOver J A₀ ⋙ MonoOver.forget _ ⋙ Over.forget _
 
@@ -164,8 +172,8 @@ private instance : (h.functor J A₀).IsWellOrderContinuous where
     simpa only [this] using supTransfiniteIterate_limit h.larger A₀ hm⟩
 
 variable {J A₀} in
-/-- The inclusion of a subobject `A` satisfying `Q` and different from `⊤` into its enlargement
-`IsEnlargeable.larger` belongs to `W`. -/
+/-- The inclusion of a subobject {lean}`A` satisfying {lean}`Q` and different from
+{lean}`(⊤ : Subobject X)` into its enlargement {name}`IsEnlargeable.larger` belongs to {lean}`W`. -/
 private lemma mem_ofLE_larger {A B : Subobject X} (hA : Q A) (hA' : A ≠ ⊤) (hB : B = h.larger A)
     (hAB : A ≤ B) : W (Subobject.ofLE A B hAB) := by
   rw [h.larger_of_ne_top A hA hA'] at hB
@@ -173,8 +181,9 @@ private lemma mem_ofLE_larger {A B : Subobject X} (hA : Q A) (hA' : A ≠ ⊤) (
   exact (h.exists_lt A hA hA').choose_spec.choose_spec.2
 
 variable {J} in
-/-- If no stage of the transfinite iteration before `j` is `⊤`, the inclusion of `A₀` into the
-`j`-th stage is a transfinite composition of morphisms in `W`, indexed by `Set.Iic j`. -/
+/-- If no stage of the transfinite iteration before {lean}`j` is {lean}`(⊤ : Subobject X)`, the
+inclusion of {lean}`A₀` into the {lean}`j`-th stage is a transfinite composition of morphisms in
+{lean}`W`, indexed by {lean}`Set.Iic j`. -/
 private noncomputable def transfiniteCompositionOfShapeMapFromBot (hA₀ : Q A₀) (j : J)
     (hj : ∀ k < j, supTransfiniteIterate h.larger k A₀ ≠ ⊤) :
     W.TransfiniteCompositionOfShape (Set.Iic j)
@@ -200,10 +209,11 @@ private noncomputable def transfiniteCompositionOfShapeMapFromBot (hA₀ : Q A�
         supTransfiniteIterate_succ_of_not_isMax _ _ (Set.not_isMax_coe _ hk)]) _
 
 include h in
-/-- Let `C` be a Grothendieck abelian category and `X : C`. Assume that every proper subobject of
-`X` satisfying `Q` is strictly contained in a subobject satisfying `Q` through a morphism in `W`,
-and that `Q` holds for `⊤` and is preserved by directed suprema. Then every monomorphism
-`f : A ⟶ X` whose subobject satisfies `Q` is a transfinite composition of morphisms in `W`. -/
+/-- Let {lean}`C` be a Grothendieck abelian category and $`X : C`. Assume that every proper
+subobject of {lean}`X` satisfying {lean}`Q` is strictly contained in a subobject satisfying
+{lean}`Q` through a morphism in {lean}`W`, and that {lean}`Q` holds for {lean}`(⊤ : Subobject X)`
+and is preserved by directed suprema. Then every monomorphism $`f : A \longrightarrow X` whose
+subobject satisfies {lean}`Q` is a transfinite composition of morphisms in {lean}`W`. -/
 theorem exists_transfiniteCompositionOfShape {A : C} (f : A ⟶ X)
     [Mono f] (hf : Q (Subobject.mk f)) :
     ∃ (J : Type w) (_ : LinearOrder J) (_ : OrderBot J) (_ : SuccOrder J) (_ : WellFoundedLT J),

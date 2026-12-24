@@ -10,39 +10,43 @@ public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.RingTheory.Ideal.Maps
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors with a closed diagonal
 
-Let `C` be a category whose objects carry commutative rings through a functor
-`ι : C ⥤ CommRingCat`, for instance the commutative rings themselves (`ι = 𝟭`) or the commutative
-algebras over a ring `k` (`ι` the forgetful functor). A functor `X : C ⥤ Type w` is *separated*,
-or has a *closed diagonal* (`CategoryTheory.Functor.IsSeparated X ι`), if for any two points
-`x, y ∈ X(A)` there is an ideal `J` of `ι A` such that a map `f : A ⟶ B` makes the images of `x`
-and `y` in `X(B)` agree exactly when `ι f` kills `J`.
+Let $`C` be a category whose objects carry commutative rings through a functor
+$`\iota : C \to \mathrm{CommRingCat}`, for instance the commutative rings themselves
+($`\iota = 𝟭`) or the commutative algebras over a ring $`k` ($`\iota` the forgetful functor). A
+functor $`X : C \to \mathrm{Type}\ w` is _separated_, or has a _closed diagonal_
+({forward}`CategoryTheory.Functor.IsSeparated`), if for any two points $`x, y \in X(A)` there is
+an ideal $`J` of $`\iota A` such that a map $`f : A \longrightarrow B` makes the images of $`x`
+and $`y` in $`X(B)` agree exactly when $`\iota f` kills $`J`.
 
-For the functor of points of a separated scheme, tested on affine schemes, `J` cuts out the
+For the functor of points of a separated scheme, tested on affine schemes, $`J` cuts out the
 closed subscheme where the two points agree, the preimage of the diagonal.
 
 ## Main results
 
-* `CategoryTheory.Functor.IsSeparated.of_mono`: a functor with a monomorphism to a separated
-  functor is separated; in particular subfunctors of separated functors are separated.
-* `CategoryTheory.Functor.IsSeparated.whiskerLeft`: separatedness is stable under restriction
-  along a functor `φ : C' ⥤ C`.
-* `CategoryTheory.Functor.CorepresentableBy.isSeparated`: a corepresentable functor is separated
-  when `ι` is faithful.
+* {forward}`CategoryTheory.Functor.IsSeparated.of_mono`: a functor with a monomorphism to a
+  separated functor is separated; in particular subfunctors of separated functors are separated.
+* {forward}`CategoryTheory.Functor.IsSeparated.whiskerLeft`: separatedness is stable under
+  restriction along a functor $`\varphi` from $`C'` to $`C`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.isSeparated`: a corepresentable functor is
+  separated when $`\iota` is faithful.
 
 ## References
 
-* M. Demazure, P. Gabriel, *Groupes algébriques I*, Masson, 1970, Chapitre I, §1 (closed
+* M. Demazure, P. Gabriel, _Groupes algébriques I_, Masson, 1970, Chapitre I, §1 (closed
   subfunctors and separated functors).
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/General/Geometry/EtaleCharts.lean` (declaration `New.Variety.IsSeparatedFunctor`);
+* [grh-lean](https://github.com/lsernau/grh-lean), file
+  src/Lib/General/Geometry/EtaleCharts.lean (declaration New.Variety.IsSeparatedFunctor);
   Apache 2.0, Copyright 2026 Anthropic, PBC. The definition follows the description of this
   declaration and is stated for an arbitrary category with a ring-valued functor.
 * https://github.com/TauCetiProject/TauCeti/pull/46737 (Dharmavati213): the definition, statements
-  and proofs of this file are taken from the separated-functor part of its `OpenSubfunctor.lean`.
+  and proofs of this file are taken from the separated-functor part of its OpenSubfunctor.lean.
 -/
 
 public section
@@ -55,16 +59,16 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A functor `X : C ⥤ Type w` is *separated* for the rings `ι A`, or has a *closed diagonal*, if
-for all points `x, y ∈ X(A)` there is an ideal `J` of `ι A` such that a map `f : A ⟶ B` makes
-`X(f)(x) = X(f)(y)` exactly when `ι f` kills `J`. -/
+/-- A functor {lean}`X : C ⥤ Type w` is _separated_ for the rings $`\iota A`, or has a _closed
+diagonal_, if for all points $`x, y \in X(A)` there is an ideal $`J` of $`\iota A` such that a map
+$`f : A \longrightarrow B` makes $`X(f)(x) = X(f)(y)` exactly when $`\iota f` kills $`J`. -/
 def IsSeparated (X : C ⥤ Type w) (ι : C ⥤ CommRingCat.{w'}) : Prop :=
   ∀ ⦃A : C⦄ (x y : X.obj A), ∃ J : Ideal (ι.obj A), ∀ ⦃B : C⦄ (f : A ⟶ B),
     X.map f x = X.map f y ↔ J ≤ RingHom.ker (ι.map f).hom
 
 variable {ι : C ⥤ CommRingCat.{w'}} {X X' : C ⥤ Type w}
 
-/-- Unfolds `CategoryTheory.Functor.IsSeparated`. -/
+/-- Unfolds {name}`CategoryTheory.Functor.IsSeparated`. -/
 lemma isSeparated_iff : X.IsSeparated ι ↔ ∀ ⦃A : C⦄ (x y : X.obj A),
     ∃ J : Ideal (ι.obj A), ∀ ⦃B : C⦄ (f : A ⟶ B),
       X.map f x = X.map f y ↔ J ≤ RingHom.ker (ι.map f).hom :=
@@ -73,7 +77,7 @@ lemma isSeparated_iff : X.IsSeparated ι ↔ ∀ ⦃A : C⦄ (x y : X.obj A),
 namespace IsSeparated
 
 /-- A functor with a monomorphism to a separated functor is separated. In particular every
-subfunctor `V` of a separated functor is separated (`hX.of_mono V.ι`). -/
+subfunctor $`V` of a separated functor is separated: apply this lemma to the inclusion of $`V`. -/
 lemma of_mono (hX : X.IsSeparated ι) (g : X' ⟶ X) [Mono g] : X'.IsSeparated ι := by
   intro A x y
   obtain ⟨J, hJ⟩ := hX (g.app A x) (g.app A y)
@@ -81,8 +85,8 @@ lemma of_mono (hX : X.IsSeparated ι) (g : X' ⟶ X) [Mono g] : X'.IsSeparated �
   rw [← hJ f, ← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
   exact ((mono_iff_injective (g.app B)).1 inferInstance).eq_iff.symm
 
-/-- Restricting a separated functor along `φ : C' ⥤ C` gives a separated functor, for the rings
-`ι (φ A')`. -/
+/-- Restricting a separated functor along {lean}`φ : C' ⥤ C` gives a separated functor, for the
+rings $`\iota(\varphi(A'))`. -/
 lemma whiskerLeft (hX : X.IsSeparated ι) {C' : Type u'} [Category.{v'} C'] (φ : C' ⥤ C) :
     (φ ⋙ X).IsSeparated (φ ⋙ ι) := fun _ x y ↦ by
   obtain ⟨J, hJ⟩ := hX x y
@@ -90,9 +94,10 @@ lemma whiskerLeft (hX : X.IsSeparated ι) {C' : Type u'} [Category.{v'} C'] (φ 
 
 end IsSeparated
 
-/-- A functor corepresented by an object `R` is separated when `ι` is faithful: two points
-`x, y ∈ X(A)` are maps `φ, ψ : R ⟶ A`, and they agree after `f : A ⟶ B` exactly when `ι f` kills
-the ideal generated by the differences `ι φ r - ι ψ r`. -/
+/-- A functor corepresented by an object {lean}`R` is separated when {lean}`ι` is faithful: two
+points $`x, y \in X(A)` are maps $`\varphi, \psi : R \longrightarrow A`, and they agree after
+$`f : A \longrightarrow B` exactly when $`\iota f` kills the ideal generated by the differences
+$`\iota \varphi r - \iota \psi r`. -/
 lemma CorepresentableBy.isSeparated [ι.Faithful] {R : C} (e : X.CorepresentableBy R) :
     X.IsSeparated ι := by
   intro A x y

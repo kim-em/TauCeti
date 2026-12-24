@@ -7,41 +7,45 @@ module
 
 public import TauCeti.CategoryTheory.AInfinity.Curved.Basic
 public import TauCeti.CategoryTheory.AInfinity.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict units of curved A-infinity categories
 
-A family of **strict units** of a curved `A∞` category `𝒞` is a degree-zero endomorphism `e X` of
-every object `X`, which is a two-sided identity for `m₂` and on which every operation of arity
-other than two vanishes. This is the definition `TauCeti.AInfinityCategory.StrictUnit` of the
-uncurved case; the curvature is not constrained by it.
+A family of *strict units* of a curved $`A_\infty` category $`\mathcal{C}` is a degree-zero
+endomorphism $`e(X)` of every object $`X`, which is a two-sided identity for $`m_2` and on which
+every operation of arity other than two vanishes. This is the definition
+{name}`TauCeti.AInfinityCategory.StrictUnit` of the uncurved case; the curvature is not constrained
+by it.
 
 Strict units are unique, are cycles for the unary operation, and restrict to strict units of the
 endomorphism algebras. An operation of arity other than two vanishes on a tuple containing a scalar
-multiple of a strict unit, and `m₂` with a scalar multiple `c • e` on either side is scalar
-multiplication by `c`. The strict units of an uncurved `A∞` category are those of it as a curved
-one.
+multiple of a strict unit, and $`m_2` with a scalar multiple $`c \cdot e` on either side is scalar
+multiplication by $`c`. The strict units of an uncurved $`A_\infty` category are those of it as a
+curved one.
 
 ## Main definitions
 
-* `TauCeti.CurvedAInfinityCategory.StrictUnit`: a family of strict units of a curved `A∞`
-  category.
+* {forward}`TauCeti.CurvedAInfinityCategory.StrictUnit`: a family of strict units of a curved
+  $`A_\infty` category.
 
 ## Main results
 
-* `TauCeti.CurvedAInfinityCategory.StrictUnit.eq`: strict units are unique.
-* `TauCeti.CurvedAInfinityCategory.StrictUnit.m_eq_zero_of_eq_smul`: an operation of arity other
-  than two vanishes on a scalar multiple of a strict unit.
-* `TauCeti.CurvedAInfinityCategory.StrictUnit.endAlgebra`: a strict unit of `𝒞` at `X` is a strict
-  unit of the endomorphism algebra of `X`.
-* `TauCeti.CurvedAInfinityCategory.strictUnit_iff_of_m_eq`: a curved and an uncurved `A∞`
-  category with the same operations have the same strict units.
-* `TauCeti.AInfinityCategory.strictUnit_toCurvedAInfinityCategory_iff`: the strict units of an
-  uncurved `A∞` category are those of it as a curved one.
+* {forward}`TauCeti.CurvedAInfinityCategory.StrictUnit.eq`: strict units are unique.
+* {forward}`TauCeti.CurvedAInfinityCategory.StrictUnit.m_eq_zero_of_eq_smul`: an operation of arity
+  other than two vanishes on a scalar multiple of a strict unit.
+* {forward}`TauCeti.CurvedAInfinityCategory.StrictUnit.endAlgebra`: a strict unit of $`\mathcal{C}`
+  at $`X` is a strict unit of the endomorphism algebra of $`X`.
+* {forward}`TauCeti.CurvedAInfinityCategory.strictUnit_iff_of_m_eq`: a curved and an uncurved
+  $`A_\infty` category with the same operations have the same strict units.
+* {forward}`TauCeti.AInfinityCategory.strictUnit_toCurvedAInfinityCategory_iff`: the strict units of
+  an uncurved $`A_\infty` category are those of it as a curved one.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.5 and 7.1, for strict
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.5 and 7.1, for strict
   units.
 -/
 
@@ -57,19 +61,19 @@ namespace CurvedAInfinityCategory
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
 
-/-- A family of **strict units** for a curved `A∞` category, as for uncurved ones.
+/-- A family of *strict units* for a curved $`A_\infty` category, as for uncurved ones.
 
-For every object `X`, the endomorphism `e X` has degree zero. These endomorphisms are the left and
-right identities for `m₂`, and every operation of arity other than two vanishes on a tuple
+For every object $`X`, the endomorphism $`e(X)` has degree zero. These endomorphisms are the left
+and right identities for $`m_2`, and every operation of arity other than two vanishes on a tuple
 containing an included identity. The curvature is not constrained. -/
 structure StrictUnit (𝒞 : CurvedAInfinityCategory R C)
     (e : ∀ X : C, homModule (R := R) X X) : Prop where
   /-- Every identity has degree zero. -/
   degree_zero (X : C) : e X ∈ (grading (R := R) X X).piece 0
-  /-- The identity at the target is a left identity for `m₂`. -/
+  /-- The identity at the target is a left identity for $`m_2`. -/
   binary_left (X Y : C) (f : homModule (R := R) X Y) :
     𝒞.m 2 ![homInclusion Y Y (e Y), homInclusion X Y f] = homInclusion X Y f
-  /-- The identity at the source is a right identity for `m₂`. -/
+  /-- The identity at the source is a right identity for $`m_2`. -/
   binary_right (X Y : C) (f : homModule (R := R) X Y) :
     𝒞.m 2 ![homInclusion X Y f, homInclusion X X (e X)] = homInclusion X Y f
   /-- Every operation of arity other than two vanishes on a tuple containing an included
@@ -117,7 +121,7 @@ theorem m_two_smul_right (h : 𝒞.StrictUnit e) {X Y : C} (c : R) (f : homModul
     fin_cases i <;> rfl
   rw [← hu, (𝒞.m 2).map_update_smul, hu, h.binary_right, RingHom.id_apply]
 
-/-- A family of strict identities in a curved `A∞` category is unique. -/
+/-- A family of strict identities in a curved $`A_\infty` category is unique. -/
 theorem eq (h : 𝒞.StrictUnit e) (h' : 𝒞.StrictUnit e') : e = e' := by
   funext X
   apply homInclusion_injective X X
@@ -126,8 +130,8 @@ theorem eq (h : 𝒞.StrictUnit e) (h' : 𝒞.StrictUnit e') : e = e' := by
       (h'.binary_left X X (e X)).symm
     _ = homInclusion X X (e' X) := h.binary_right X X (e' X)
 
-/-- **A strict unit restricts to the endomorphism algebras**: the strict identity of `X` is a
-strict unit of the curved `A∞` algebra of endomorphisms of `X`. -/
+/-- *A strict unit restricts to the endomorphism algebras*: the strict identity of {lean}`X` is a
+strict unit of the curved $`A_\infty` algebra of endomorphisms of {lean}`X`. -/
 theorem endAlgebra (h : 𝒞.StrictUnit e) (X : C) : (𝒞.endAlgebra X).StrictUnit (e X) where
   degree_zero := by simpa using h.degree_zero X
   binary_left f := homInclusion_injective X X <| by
@@ -148,8 +152,8 @@ end StrictUnit
 
 /-! ### Comparison with uncurved strict units -/
 
-/-- The strict units of a curved `A∞` category are those of any uncurved `A∞` category with the
-same operations: both notions only read the operations on the total module of morphisms. -/
+/-- The strict units of a curved $`A_\infty` category are those of any uncurved $`A_\infty` category
+with the same operations: both notions only read the operations on the total module of morphisms. -/
 theorem strictUnit_iff_of_m_eq {𝒞 : AInfinityCategory R C} {𝒟 : CurvedAInfinityCategory R C}
     (hm : 𝒟.m = 𝒞.m) {e : ∀ X : C, homModule (R := R) X X} :
     𝒟.StrictUnit e ↔ 𝒞.StrictUnit e := by
@@ -172,14 +176,14 @@ namespace AInfinityCategory
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
 
-/-- The strict units of an uncurved `A∞` category are those of it as a curved one. -/
+/-- The strict units of an uncurved $`A_\infty` category are those of it as a curved one. -/
 @[simp]
 theorem strictUnit_toCurvedAInfinityCategory_iff {𝒞 : AInfinityCategory R C}
     {e : ∀ X : C, homModule (R := R) X X} :
     𝒞.toCurvedAInfinityCategory.StrictUnit e ↔ 𝒞.StrictUnit e :=
   CurvedAInfinityCategory.strictUnit_iff_of_m_eq 𝒞.toCurvedAInfinityCategory_m
 
-/-- A strict unit of an uncurved `A∞` category is a strict unit of it as a curved one. -/
+/-- A strict unit of an uncurved $`A_\infty` category is a strict unit of it as a curved one. -/
 theorem StrictUnit.toCurvedAInfinityCategory {𝒞 : AInfinityCategory R C}
     {e : ∀ X : C, homModule (R := R) X X} (h : 𝒞.StrictUnit e) :
     𝒞.toCurvedAInfinityCategory.StrictUnit e :=

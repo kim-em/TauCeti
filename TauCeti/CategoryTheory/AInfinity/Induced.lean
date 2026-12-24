@@ -9,69 +9,78 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Strict
 public import TauCeti.CategoryTheory.AInfinity.Basic
 public import TauCeti.CategoryTheory.AInfinity.Stasheff
 public import TauCeti.CategoryTheory.Graded.InducedQuiver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A-infinity categories induced along a map of objects
 
-For an `A∞` category `𝒞` on a graded linear quiver `C` and any map `F : D → C`, the **induced**
-`A∞` category `𝒞.induced F` lives on the induced quiver
-`TauCeti.GradedLinearQuiver.InducedQuiver C F`: its objects are those of `D`, its morphisms
-`X ⟶ Y` are the morphisms `F X ⟶ F Y` of `𝒞`, and its operation on a composable string
-`X₀, …, Xₙ` is the operation of `𝒞` on the string `F X₀, …, F Xₙ`.  When `F` is not injective,
-the same morphism of `𝒞` appears between several pairs of objects.
+For an $`A_\infty` category $`\mathcal{C}` on a graded linear quiver $`C` and any map
+$`F : D \to C`, the *induced* $`A_\infty` category {forward}`TauCeti.AInfinityCategory.induced` of 𝒞
+along $`F` lives on the induced quiver {forward_lean}`TauCeti.GradedLinearQuiver.InducedQuiver C F`:
+its objects are those of $`D`, its morphisms $`X \longrightarrow Y` are the morphisms
+$`F X \longrightarrow F Y` of $`\mathcal{C}`, and its operation on a composable string
+$`X_0, \ldots, X_n` is the operation of $`\mathcal{C}` on the string $`F X_0, \ldots, F X_n`. When
+$`F` is not injective, the same morphism of $`\mathcal{C}` appears between several pairs of objects.
 
-An `A∞` functor from an `A∞` category `ℬ` on `D` to `𝒞`, with object map `F`, sends a composable
-string of morphisms of `ℬ` to a morphism of `𝒞` between the images of its endpoints, and its
-defining equation is imposed only on composable strings.  It can therefore be stored as an `A∞`
-morphism from the total algebra of `ℬ` to the total algebra of the induced category along `F`.
-This avoids an obstruction that the total algebra of `𝒞` itself can meet as a target when `F` is
-not injective: a string of morphisms which is not composable in `ℬ` can become composable after
-applying `F`, and the operations of `𝒞` need not vanish on it.
+An $`A_\infty` functor from an $`A_\infty` category $`\mathcal{B}` on $`D` to $`\mathcal{C}`, with
+object map $`F`, sends a composable string of morphisms of $`\mathcal{B}` to a morphism of
+$`\mathcal{C}` between the images of its endpoints, and its defining equation is imposed only on
+composable strings. It can therefore be stored as an $`A_\infty` morphism from the total algebra of
+$`\mathcal{B}` to the total algebra of the induced category along $`F`. This avoids an obstruction
+that the total algebra of $`\mathcal{C}` itself can meet as a target when $`F` is not injective: a
+string of morphisms which is not composable in $`\mathcal{B}` can become composable after applying
+$`F`, and the operations of $`\mathcal{C}` need not vanish on it.
 
-The total module of the induced quiver maps to that of `C`
-(`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap`).  In general this map need not be
+The total module of the induced quiver maps to that of $`C`
+({name}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap`). In general this map need not be
 injective, and it intertwines the operations on composable strings
-(`TauCeti.AInfinityCategory.totalHomMap_induced_m_of_chain`) but in general not on other strings.
-So the induced structure is in general not a pullback of `A∞` algebras.  Instead its Stasheff
-identities are checked string by string: on a composable string each Stasheff term is the
-corresponding term of `𝒞`, which lies in a single hom module where the map is injective, and on
-any other string every term vanishes.  When `F` is injective, the map intertwines the operations
-on all strings (`TauCeti.AInfinityCategory.totalHomMap_induced_m`), so it is a strict `A∞`
-morphism of total algebras (`TauCeti.AInfinityCategory.inducedInclusion`).
+({forward}`TauCeti.AInfinityCategory.totalHomMap_induced_m_of_chain`) but in general not on other
+strings. So the induced structure is in general not a pullback of $`A_\infty` algebras. Instead its
+Stasheff identities are checked string by string: on a composable string each Stasheff term is the
+corresponding term of $`\mathcal{C}`, which lies in a single hom module where the map is injective,
+and on any other string every term vanishes. When $`F` is injective, the map intertwines the
+operations on all strings ({forward}`TauCeti.AInfinityCategory.totalHomMap_induced_m`), so it is a
+strict $`A_\infty` morphism of total algebras
+({forward}`TauCeti.AInfinityCategory.inducedInclusion`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory.induced`: the `A∞` category induced along a map of objects.
-* `TauCeti.AInfinityCategory.inducedInclusion`: along an injective map of objects, the inclusion
-  of the total algebra of morphisms of the induced category into that of `𝒞`, a strict `A∞`
-  morphism.
-* `TauCeti.AInfinityHom.liftInduced`: along an injective map of objects, the factorization through
-  the induced category of an `A∞` morphism into the total algebra of `𝒞` whose Taylor map is
-  path-compatible.
+* {forward}`TauCeti.AInfinityCategory.induced`: the $`A_\infty` category induced along a map of
+  objects.
+* {forward}`TauCeti.AInfinityCategory.inducedInclusion`: along an injective map of objects, the
+  inclusion of the total algebra of morphisms of the induced category into that of $`\mathcal{C}`, a
+  strict $`A_\infty` morphism.
+* {forward}`TauCeti.AInfinityHom.liftInduced`: along an injective map of objects, the factorization
+  through the induced category of an $`A_\infty` morphism into the total algebra of $`\mathcal{C}`
+  whose Taylor map is path-compatible.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.totalHomMap_induced_m_of_chain`: on a composable string, the map of
-  total modules intertwines the operations of the induced category with those of `𝒞`.
-* `TauCeti.AInfinityCategory.induced_m_homInclusion` and
-  `TauCeti.AInfinityCategory.coe_pathOperation_induced_apply`: the operation of the induced
-  category on a composable string is the operation of `𝒞` on its image.
-* `TauCeti.AInfinityCategory.eq_induced`: the induced category is the unique `A∞` category on the
-  induced quiver with these operations.
-* `TauCeti.AInfinityCategory.homDifferential_induced` and
-  `TauCeti.AInfinityCategory.comp_induced`: its differential and composition are those of `𝒞`.
-* `TauCeti.AInfinityCategory.totalHomMap_induced_m`: along an injective map of objects, the map
-  of total modules intertwines the operations on all strings.
-* `TauCeti.AInfinityHom.inducedInclusion_comp_liftInduced` and
-  `TauCeti.AInfinityHom.eq_liftInduced`: the factorization of a path-compatible `A∞` morphism
-  through the total algebra of the induced category recovers the morphism and is unique.
+* {forward}`TauCeti.AInfinityCategory.totalHomMap_induced_m_of_chain`: on a composable string, the
+  map of total modules intertwines the operations of the induced category with those of
+  $`\mathcal{C}`.
+* {forward}`TauCeti.AInfinityCategory.induced_m_homInclusion` and
+  {forward}`TauCeti.AInfinityCategory.coe_pathOperation_induced_apply`: the operation of the induced
+  category on a composable string is the operation of $`\mathcal{C}` on its image.
+* {forward}`TauCeti.AInfinityCategory.eq_induced`: the induced category is the unique $`A_\infty`
+  category on the induced quiver with these operations.
+* {forward}`TauCeti.AInfinityCategory.homDifferential_induced` and
+  {forward}`TauCeti.AInfinityCategory.comp_induced`: its differential and composition are those of
+  $`\mathcal{C}`.
+* {forward}`TauCeti.AInfinityCategory.totalHomMap_induced_m`: along an injective map of objects, the
+  map of total modules intertwines the operations on all strings.
+* {forward}`TauCeti.AInfinityHom.inducedInclusion_comp_liftInduced` and
+  {forward}`TauCeti.AInfinityHom.eq_liftInduced`: the factorization of a path-compatible $`A_\infty`
+  morphism through the total algebra of the induced category recovers the morphism and is unique.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7, for `A∞` categories
-  and functors.
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
-  (2003), for `A∞` functors as morphisms of bar constructions over a map of objects.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7, for $`A_\infty`
+  categories and functors.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
+  (2003), for $`A_\infty` functors as morphisms of bar constructions over a map of objects.
 -/
 
 public section
@@ -90,13 +99,13 @@ variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R 
 
 /-! ### The operations of the induced category -/
 
-/-- The pairs of objects `p i = (sᵢ, tᵢ)` of a string of morphisms `sᵢ ⟶ tᵢ` of the induced
-quiver form a composable string. -/
+/-- The pairs of objects $`p i = (s_i, t_i)` of a string of morphisms $`s_i \longrightarrow t_i` of
+the induced quiver form a composable string. -/
 private def IsChainFin {n : ℕ} (p : Fin n → InducedQuiver C F × InducedQuiver C F) : Prop :=
   ∀ i (h : i + 1 < n), (p ⟨i + 1, h⟩).2 = (p ⟨i, by omega⟩).1
 
 /-- The operations of the induced category: on a composable string of morphisms of the induced
-quiver, the component between its endpoints of the operation of `𝒞` on the same morphisms; on
+quiver, the component between its endpoints of the operation of {lean}`𝒞` on the same morphisms; on
 any other string, zero. -/
 private noncomputable def inducedOperation : (n : ℕ) →
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ TotalHom R (InducedQuiver C F))
@@ -114,8 +123,8 @@ private noncomputable def inducedOperation : (n : ℕ) →
 
 private theorem inducedOperation_zero : 𝒞.inducedOperation F 0 = 0 := (rfl)
 
-/-- On a composable string of morphisms `sᵢ ⟶ tᵢ`, the operation of the induced category is the
-component between the endpoints of the operation of `𝒞`. -/
+/-- On a composable string of morphisms $`s_i \longrightarrow t_i`, the operation of the induced
+category is the component between the endpoints of the operation of {lean}`𝒞`. -/
 private theorem inducedOperation_succ_of_isChainFin {n : ℕ} (s t : Fin (n + 1) → InducedQuiver C F)
     (x : ∀ i, homModule (R := R) (s i) (t i)) (h : IsChainFin F fun i ↦ (s i, t i)) :
     𝒞.inducedOperation F (n + 1) (fun i ↦ homInclusion (s i) (t i) (x i)) =
@@ -127,8 +136,8 @@ private theorem inducedOperation_succ_of_isChainFin {n : ℕ} (s t : Fin (n + 1)
   rw [MultilinearMap.fromDirectSumEquiv_lof (p := fun i ↦ (s i, t i))]
   simp [h]
 
-/-- On a string of morphisms `sᵢ ⟶ tᵢ` which is not composable, the operation of the induced
-category vanishes. -/
+/-- On a string of morphisms $`s_i \longrightarrow t_i` which is not composable, the operation of
+the induced category vanishes. -/
 private theorem inducedOperation_succ_of_not_isChainFin {n : ℕ}
     (s t : Fin (n + 1) → InducedQuiver C F) (x : ∀ i, homModule (R := R) (s i) (t i))
     (h : ¬ IsChainFin F fun i ↦ (s i, t i)) :
@@ -158,8 +167,8 @@ private theorem isPathCompatible_inducedOperation (n : ℕ) (hn : 0 < n) :
 
 variable {𝒞 F}
 
-/-- On a composable string of morphisms `aᵢ ⟶ bᵢ`, the map of total modules intertwines an
-operation of the induced category with the operation of `𝒞`. -/
+/-- On a composable string of morphisms $`a_i \longrightarrow b_i`, the map of total modules
+intertwines an operation of the induced category with the operation of {lean}`𝒞`. -/
 private theorem totalHomMap_evalNat_inducedOperation {k : ℕ} (hk : 0 < k)
     {z : ℕ → TotalHom R (InducedQuiver C F)} {a b : ℕ → InducedQuiver C F}
     (hz : ∀ i < k, z i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i)))
@@ -186,8 +195,8 @@ section Stasheff
 variable {d : ℕ → ℤ} {x : ℕ → TotalHom R (InducedQuiver C F)} {a b : ℕ → InducedQuiver C F}
   {n p s : ℕ}
 
-/-- The inner operation of a Stasheff term on a string of morphisms `aᵢ ⟶ bᵢ` is a morphism from
-`a (p + s - 1)` to `b p`. -/
+/-- The inner operation of a Stasheff term on a string of morphisms $`a_i \longrightarrow b_i` is a
+morphism from {lean}`a (p + s - 1)` to {lean}`b p`. -/
 private theorem inner_mem (hx : ∀ i < n, x i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i)))
     (hs : 1 ≤ s) (hps : p + s ≤ n) :
     evalNat (𝒞.inducedOperation F s) (fun j ↦ x (p + j)) ∈
@@ -197,8 +206,8 @@ private theorem inner_mem (hx : ∀ i < n, x i ∈ LinearMap.range (homInclusion
     fun i hi ↦ hx (p + i) (by omega)
   rwa [show p + (s - 1) = p + s - 1 by omega, add_zero] at h
 
-/-- A Stasheff term of the induced category on a string of morphisms `aᵢ ⟶ bᵢ` is a morphism from
-`a (n - 1)` to `b 0`. -/
+/-- A Stasheff term of the induced category on a string of morphisms $`a_i \longrightarrow b_i` is a
+morphism from {lean}`a (n - 1)` to {lean}`b 0`. -/
 private theorem stasheffTerm_mem
     (hx : ∀ i < n, x i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i))) (hs : 1 ≤ s)
     (hps : p + s ≤ n) :
@@ -220,7 +229,7 @@ private theorem stasheffTerm_mem
   rwa [ha, hb] at h
 
 /-- On a composable string, the map of total modules sends each Stasheff term of the induced
-category to the corresponding Stasheff term of `𝒞`. -/
+category to the corresponding Stasheff term of {lean}`𝒞`. -/
 private theorem totalHomMap_stasheffTerm
     (hx : ∀ i < n, x i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i)))
     (hab : IsComposableString a b n) (hs : 1 ≤ s) (hps : p + s ≤ n) :
@@ -234,9 +243,9 @@ private theorem totalHomMap_stasheffTerm
   congr 2
   exact funext fun i ↦ apply_replaceBlock _ _ _ _ _ _
 
-/-- The Stasheff identities of the induced category on a homogeneous composable string of
-morphisms `aᵢ ⟶ bᵢ`: the Stasheff sum is a morphism `a (n - 1) ⟶ b 0`, which the map of total
-modules sends to the Stasheff sum of `𝒞`. -/
+/-- The Stasheff identities of the induced category on a homogeneous composable string of morphisms
+$`a_i \longrightarrow b_i`: the Stasheff sum is a morphism $`a (n - 1) \longrightarrow b 0`, which
+the map of total modules sends to the Stasheff sum of {lean}`𝒞`. -/
 private theorem stasheffSum_inducedOperation_of_mem
     (hx : ∀ i < n, x i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i)))
     (hab : IsComposableString a b n)
@@ -268,7 +277,7 @@ end Stasheff
 
 variable (𝒞 F)
 
-/-- The operations of the induced category have degree `2 - n`. -/
+/-- The operations of the induced category have degree $`2 - n`. -/
 private theorem isHomogeneous_inducedOperation (n : ℕ) (hn : 0 < n) :
     MultilinearMap.IsHomogeneous (𝒞.inducedOperation F n)
       (fun _ ↦ (totalGrading R (InducedQuiver C F)).piece)
@@ -299,9 +308,10 @@ private noncomputable def inducedAlgebra : AInfinityAlgebra R (TotalHom R (Induc
     (𝒞.inducedOperation_zero F) (𝒞.isHomogeneous_inducedOperation F) _
     (isSuspension_suspensionTaylor _ _) (𝒞.stasheffSum_inducedOperation F)
 
-/-- The **`A∞` category induced** by `𝒞` along a map of objects `F : D → C`: the `A∞` category on
-the induced quiver whose operation on a composable string `X₀, …, Xₙ` is the operation of `𝒞` on
-`F X₀, …, F Xₙ` (`TauCeti.AInfinityCategory.coe_pathOperation_induced_apply`). -/
+/-- The *$`A_\infty` category induced* by {lean}`𝒞` along a map of objects $`F : D \to C`: the
+$`A_\infty` category on the induced quiver whose operation on a composable string
+$`X_0, \ldots, X_n` is the operation of {lean}`𝒞` on $`F X_0, \ldots, F X_n`
+({forward}`TauCeti.AInfinityCategory.coe_pathOperation_induced_apply`). -/
 noncomputable def induced : AInfinityCategory R (InducedQuiver C F) where
   toAInfinityAlgebra := 𝒞.inducedAlgebra F
   grading_eq := AInfinityAlgebra.ofStasheff_grading _ _ _ _ _ _ _
@@ -312,10 +322,10 @@ noncomputable def induced : AInfinityCategory R (InducedQuiver C F) where
 private theorem induced_m : (𝒞.induced F).m = 𝒞.inducedOperation F :=
   AInfinityAlgebra.ofStasheff_m _ _ _ _ _ _ _
 
-/-- **The induced category has the operations of `𝒞` on composable strings.** On a string of
-morphisms `sᵢ ⟶ tᵢ` of the induced quiver in which the source of each morphism is the target of the
-next one, the map of total modules sends the operation of the induced category to the operation of
-`𝒞` on the images of the morphisms. -/
+/-- *The induced category has the operations of {lean}`𝒞` on composable strings.* On a string of
+morphisms $`s_i \longrightarrow t_i` of the induced quiver in which the source of each morphism is
+the target of the next one, the map of total modules sends the operation of the induced category to
+the operation of {lean}`𝒞` on the images of the morphisms. -/
 theorem totalHomMap_induced_m_of_chain {n : ℕ} (s t : Fin n → InducedQuiver C F)
     {x : Fin n → TotalHom R (InducedQuiver C F)}
     (hx : ∀ i, x i ∈ LinearMap.range (homInclusion (R := R) (s i) (t i)))
@@ -330,8 +340,8 @@ theorem totalHomMap_induced_m_of_chain {n : ℕ} (s t : Fin n → InducedQuiver 
   rw [evalNat_def, evalNat_def, ← induced_m] at e
   simpa only [hz] using e
 
-/-- On a composable string `X₀, …, Xₙ`, the operation of the induced category is the component
-between `F X₀` and `F Xₙ` of the operation of `𝒞` on the same morphisms. -/
+/-- On a composable string $`X_0, \ldots, X_n`, the operation of the induced category is the
+component between $`F X_0` and $`F X_n` of the operation of {lean}`𝒞` on the same morphisms. -/
 theorem induced_m_homInclusion {n : ℕ} (X : Fin (n + 1) → InducedQuiver C F)
     (x : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ)) :
     (𝒞.induced F).m n (fun i ↦ homInclusion _ _ (x i)) =
@@ -350,8 +360,8 @@ theorem induced_m_homInclusion {n : ℕ} (X : Fin (n + 1) → InducedQuiver C F)
   rw [show X (Fin.last n).rev.castSucc = X 0 by simp,
     show X (Fin.rev 0).succ = X (Fin.last (n + 1)) by simp]
 
-/-- The operation of the induced category on a composable string `X₀, …, Xₙ` is the operation of
-`𝒞` on the string `F X₀, …, F Xₙ`. -/
+/-- The operation of the induced category on a composable string $`X_0, \ldots, X_n` is the
+operation of {lean}`𝒞` on the string $`F X_0, \ldots, F X_n`. -/
 @[simp]
 theorem coe_pathOperation_induced_apply {n : ℕ} (X : Fin (n + 1) → InducedQuiver C F)
     (d : Fin n → ℤ) (x : ∀ i, grHom R (X i.rev.castSucc) (X i.rev.succ) (d i)) :
@@ -368,8 +378,8 @@ theorem coe_pathOperation_induced_apply {n : ℕ} (X : Fin (n + 1) → InducedQu
     simp only [Fin.val_succ, Fin.val_castSucc, Fin.val_rev]
     omega
 
-/-- The induced category is the unique `A∞` category on the induced quiver whose operations on
-composable strings the map of total modules sends to the operations of `𝒞`. -/
+/-- The induced category is the unique $`A_\infty` category on the induced quiver whose operations
+on composable strings the map of total modules sends to the operations of {lean}`𝒞`. -/
 theorem eq_induced {𝒟 : AInfinityCategory R (InducedQuiver C F)}
     (h : ∀ (n : ℕ) (X : Fin (n + 1) → InducedQuiver C F)
       (x : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ)),
@@ -393,9 +403,9 @@ theorem eq_induced {𝒟 : AInfinityCategory R (InducedQuiver C F)}
   rw [← h (n + 1) X x, ← hf, ← hg, totalHomMap_homInclusion, totalHomMap_homInclusion] at e
   rw [← hf, ← hg, homInclusion_injective _ _ e]
 
-/-- **The induced category has the Taylor map of `𝒞` on composable words.**  On a composable word,
-the map of total modules sends the Taylor map of the induced category to the Taylor map of `𝒞` on
-the letterwise image of the word. -/
+/-- *The induced category has the Taylor map of {lean}`𝒞` on composable words.* On a composable
+word, the map of total modules sends the Taylor map of the induced category to the Taylor map of
+{lean}`𝒞` on the letterwise image of the word. -/
 theorem totalHomMap_taylor_induced {X Y : InducedQuiver C F}
     {w : ReducedTensorWords R (TotalHom R (InducedQuiver C F))} (hw : w ∈ composableWords R X Y) :
     totalHomMap R F ((𝒞.induced F).taylor w) =
@@ -410,7 +420,7 @@ theorem totalHomMap_taylor_induced {X Y : InducedQuiver C F}
         rw [hij]
         exact hab.eq i (by have := j.isLt; omega)
 
-/-- The differential of the induced category is the differential of `𝒞`. -/
+/-- The differential of the induced category is the differential of {lean}`𝒞`. -/
 @[simp]
 theorem homDifferential_induced (X Y : InducedQuiver C F) (f : homModule (R := R) X Y) :
     (𝒞.induced F).homDifferential X Y f = 𝒞.homDifferential (F X.obj) (F Y.obj) f := by
@@ -421,7 +431,7 @@ theorem homDifferential_induced (X Y : InducedQuiver C F) (f : homModule (R := R
     𝒞.totalHomMap_induced_m_of_chain F (fun _ : Fin 1 ↦ X) (fun _ ↦ Y)
       (fun _ ↦ LinearMap.mem_range_self _ f) fun i j hij ↦ absurd j.isLt (by omega)
 
-/-- The composition of the induced category is the composition of `𝒞`. -/
+/-- The composition of the induced category is the composition of {lean}`𝒞`. -/
 @[simp]
 theorem comp_induced (X Y Z : InducedQuiver C F) (g : homModule (R := R) Y Z)
     (f : homModule (R := R) X Y) :
@@ -441,10 +451,10 @@ section Injective
 variable {F} (hF : Function.Injective F)
 include hF
 
-/-- **Along an injective map of objects, the map of total modules intertwines the operations.**
-Including the value of an operation of the induced category into the total module of `𝒞` gives
-the operation of `𝒞` on the included morphisms, on all strings: a string which is not composable
-in the induced quiver is not composable in `C`. -/
+/-- *Along an injective map of objects, the map of total modules intertwines the operations.*
+Including the value of an operation of the induced category into the total module of {lean}`𝒞` gives
+the operation of {lean}`𝒞` on the included morphisms, on all strings: a string which is not
+composable in the induced quiver is not composable in {lean}`C`. -/
 @[simp]
 theorem totalHomMap_induced_m (n : ℕ) (x : Fin n → TotalHom R (InducedQuiver C F)) :
     totalHomMap R F ((𝒞.induced F).m n x) = 𝒞.m n fun i ↦ totalHomMap R F (x i) := by
@@ -467,8 +477,8 @@ theorem totalHomMap_induced_m (n : ℕ) (x : Fin n → TotalHom R (InducedQuiver
       (𝒞.isPathCompatible_m (n + 1)).eq_zero_of_ne (fun k ↦ F (s k).obj) (fun k ↦ F (t k).obj) x
         i j hij hne', map_zero, sub_zero]
 
-/-- The **inclusion of the total algebra of morphisms** of the category induced along an injective
-map of objects into that of `𝒞`, a strict `A∞` morphism. -/
+/-- The *inclusion of the total algebra of morphisms* of the category induced along an injective
+map of objects into that of {lean}`𝒞`, a strict $`A_\infty` morphism. -/
 noncomputable def inducedInclusion :
     AInfinityStrictHom (𝒞.induced F).toAInfinityAlgebra 𝒞.toAInfinityAlgebra where
   toLinearMap := totalHomMap R F
@@ -495,7 +505,7 @@ end Injective
 
 end AInfinityCategory
 
-/-! ### The factorization of a path-compatible `A∞` morphism through the induced category -/
+/-! ### The factorization of a path-compatible $`A_\infty` morphism through the induced category -/
 
 namespace AInfinityHom
 
@@ -507,9 +517,9 @@ variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R 
   (hF : Function.Injective F) (hf : IsWordPathCompatible F f.taylor)
 
 include hf in
-/-- The Taylor map of an `A∞` morphism which is path-compatible along `F` takes values in the image
-of the total module of morphisms of the induced quiver: composable words go to morphisms between
-images of objects, and non-composable words go to zero. -/
+/-- The Taylor map of an $`A_\infty` morphism which is path-compatible along {lean}`F` takes values
+in the image of the total module of morphisms of the induced quiver: composable words go to
+morphisms between images of objects, and non-composable words go to zero. -/
 private theorem taylor_mem_range_totalHomMap (w : ReducedTensorWords R (TotalHom R D)) :
     f.taylor w ∈ LinearMap.range (totalHomMap R F) := by
   have hle : (⨆ X : D, ⨆ Y : D, composableWords R X Y) ⊔ nonComposableWords R D ≤
@@ -523,8 +533,8 @@ private theorem taylor_mem_range_totalHomMap (w : ReducedTensorWords R (TotalHom
   rw [iSup_composableWords_sup_nonComposableWords] at hle
   exact hle Submodule.mem_top
 
-/-- The Taylor map of an `A∞` morphism which is path-compatible along an injective map of objects,
-lifted along the map of total modules of the induced quiver. -/
+/-- The Taylor map of an $`A_\infty` morphism which is path-compatible along an injective map of
+objects, lifted along the map of total modules of the induced quiver. -/
 private noncomputable def liftTaylor :
     ReducedTensorWords R (TotalHom R D) →ₗ[R] TotalHom R (InducedQuiver C F) :=
   (LinearEquiv.ofInjective _ (totalHomMap_injective hF)).symm.toLinearMap ∘ₗ
@@ -551,9 +561,9 @@ private theorem isHomogeneous_liftTaylor :
     totalHomMap_mem_totalGrading_piece_iff hF] at h
   rwa [InternalGrading.shift_piece, (𝒞.induced F).grading_eq]
 
-/-- The `A∞` equation of the lifted Taylor map: after the injective map of total modules, it is the
-`A∞` equation of `f`, because the inclusion of the total algebra of the induced category is a strict
-`A∞` morphism. -/
+/-- The $`A_\infty` equation of the lifted Taylor map: after the injective map of total modules, it
+is the $`A_\infty` equation of {lean}`f`, because the inclusion of the total algebra of the induced
+category is a strict $`A_\infty` morphism. -/
 private theorem liftTaylor_comp_barDifferential :
     (𝒞.induced F).taylor ∘ₗ ReducedTensorWords.coalgHom R (liftTaylor f hF hf) =
       liftTaylor f hF hf ∘ₗ ℬ.barDifferential := by
@@ -569,12 +579,13 @@ private theorem liftTaylor_comp_barDifferential :
       totalHomMap_comp_liftTaylor, ← f.barMap_eq_coalgHom, f.taylor_comp_barMap]
   exact LinearMap.ext fun w ↦ totalHomMap_injective hF (LinearMap.congr_fun h w)
 
-/-- **The factorization of a path-compatible `A∞` morphism through the induced category.**  If
-`F : D → C` is injective and the Taylor map of `f : ℬ.toAInfinityAlgebra ⟶ 𝒞.toAInfinityAlgebra`
-sends composable words from `X` to `Y` to morphisms `F X ⟶ F Y` and non-composable words to zero,
-then `f` factors uniquely through the inclusion of the total algebra of `𝒞.induced F`
-(`TauCeti.AInfinityHom.inducedInclusion_comp_liftInduced` and
-`TauCeti.AInfinityHom.eq_liftInduced`). -/
+/-- *The factorization of a path-compatible $`A_\infty` morphism through the induced category.* If
+$`F : D \to C` is injective and the Taylor map of
+{lean}`(f : AInfinityHom ℬ.toAInfinityAlgebra 𝒞.toAInfinityAlgebra)` sends composable words from
+$`X` to $`Y` to morphisms $`F X \longrightarrow F Y` and non-composable words to zero, then
+{lean}`f` factors uniquely through the inclusion of the total algebra of {lean}`𝒞.induced F`
+({forward}`TauCeti.AInfinityHom.inducedInclusion_comp_liftInduced` and
+{forward}`TauCeti.AInfinityHom.eq_liftInduced`). -/
 noncomputable def liftInduced :
     AInfinityHom ℬ.toAInfinityAlgebra (𝒞.induced F).toAInfinityAlgebra :=
   AInfinityHom.ofTaylor (liftTaylor f hF hf) (isHomogeneous_liftTaylor f hF hf)
@@ -583,14 +594,14 @@ noncomputable def liftInduced :
 private theorem taylor_liftInduced : (f.liftInduced hF hf).taylor = liftTaylor f hF hf :=
   AInfinityHom.taylor_ofTaylor _ _ _
 
-/-- The Taylor map of the factorization of `f` through the induced category is characterized by
-recovering the Taylor map of `f` after the map of total modules. -/
+/-- The Taylor map of the factorization of {lean}`f` through the induced category is characterized
+by recovering the Taylor map of {lean}`f` after the map of total modules. -/
 theorem totalHomMap_comp_taylor_liftInduced :
     totalHomMap R F ∘ₗ (f.liftInduced hF hf).taylor = f.taylor := by
   rw [taylor_liftInduced, totalHomMap_comp_liftTaylor]
 
-/-- **The factorization of `f` through the induced category recovers `f`** after the inclusion of
-the total algebra of the induced category. -/
+/-- *The factorization of {lean}`f` through the induced category recovers {lean}`f`* after the
+inclusion of the total algebra of the induced category. -/
 @[simp]
 theorem inducedInclusion_comp_liftInduced :
     (𝒞.inducedInclusion hF).toAInfinityHom.comp (f.liftInduced hF hf) = f := by
@@ -598,9 +609,9 @@ theorem inducedInclusion_comp_liftInduced :
   rw [AInfinityStrictHom.taylor_toAInfinityHom_comp, AInfinityCategory.inducedInclusion_toLinearMap,
     totalHomMap_comp_taylor_liftInduced]
 
-/-- **Uniqueness of the factorization**: the factorization of `f` is the only `A∞` morphism into
-the total algebra of the induced category which recovers `f` after the inclusion of total
-algebras. -/
+/-- *Uniqueness of the factorization*: the factorization of {lean}`f` is the only $`A_\infty`
+morphism into the total algebra of the induced category which recovers {lean}`f` after the inclusion
+of total algebras. -/
 theorem eq_liftInduced
     (ψ : AInfinityHom ℬ.toAInfinityAlgebra (𝒞.induced F).toAInfinityAlgebra)
     (hψ : (𝒞.inducedInclusion hF).toAInfinityHom.comp ψ = f) :
@@ -612,8 +623,8 @@ theorem eq_liftInduced
   exact AInfinityHom.ext <|
     LinearMap.ext fun w ↦ totalHomMap_injective hF (LinearMap.congr_fun h w)
 
-/-- The linear part of the factorization of `f` through the induced category is the linear part of
-`f` after the map of total modules. -/
+/-- The linear part of the factorization of {lean}`f` through the induced category is the linear
+part of {lean}`f` after the map of total modules. -/
 theorem totalHomMap_linearPart_liftInduced (a : TotalHom R D) :
     totalHomMap R F ((f.liftInduced hF hf).linearPart a) = f.linearPart a := by
   rw [AInfinityHom.linearPart_apply, taylor_liftInduced, totalHomMap_liftTaylor,

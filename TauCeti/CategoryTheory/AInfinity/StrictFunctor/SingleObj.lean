@@ -9,19 +9,21 @@ public import TauCeti.CategoryTheory.AInfinity.StrictFunctor.Basic
 public import TauCeti.CategoryTheory.AInfinity.SingleObj
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Strict
 
+set_option doc.verso true
+
 /-!
 # Strict functors between one-object A-infinity categories
 
-Strict morphisms of `A∞` algebras are exactly strict functors between their one-object
+Strict morphisms of $`A_\infty` algebras are exactly strict functors between their one-object
 categories. The correspondence preserves identity and composition. It imposes no
 unit condition on either side, and works over any commutative ground ring.
 
 The correspondence transports strict algebra morphisms and their identity and composition
-laws to one-object `A∞` categories, and recovers algebra morphisms from strict functors.
+laws to one-object $`A_\infty` categories, and recovers algebra morphisms from strict functors.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 7.1.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {R : Type uR} [CommRing R]
 
 namespace AInfinityStrictHom
 
-/-- A strict algebra morphism as a strict functor between one-object `A∞` categories. -/
+/-- A strict algebra morphism as a strict functor between one-object $`A_\infty` categories. -/
 noncomputable def toStrictFunctor (f : AInfinityStrictHom 𝒜 ℬ) :
     AInfinityStrictFunctor (aInfinityCategory 𝒜) (aInfinityCategory ℬ) where
   obj _ := star ℬ

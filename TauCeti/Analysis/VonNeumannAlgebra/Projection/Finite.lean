@@ -8,57 +8,62 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Projection.Infinite
 public import TauCeti.Analysis.VonNeumannAlgebra.Finite
 public import TauCeti.Analysis.VonNeumannAlgebra.Projection.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projections and the finite/properly infinite decomposition
 
-A projection `p` of a concrete von Neumann algebra `M` is **finite**
-(`VonNeumannAlgebra.IsFiniteProjection`) when it is Murray–von Neumann equivalent in `M` to no
-proper subprojection: every `v ∈ M` with `v⋆v = p` and `vv⋆ ≤ p` has `vv⋆ = p`. This is the
-negation, inside the C⋆-algebra `M`, of Tau Ceti's `TauCeti.IsInfiniteProjection`
-(`VonNeumannAlgebra.isFiniteProjection_coe_iff`), and `M` is finite in the sense of
-`VonNeumannAlgebra.IsFinite` exactly when its identity is a finite projection
-(`VonNeumannAlgebra.isFinite_iff_isFiniteProjection_one`).
+A projection $`p` of a concrete von Neumann algebra $`M` is *finite*
+({forward}`VonNeumannAlgebra.IsFiniteProjection`) when it is Murray–von Neumann equivalent in $`M`
+to no proper subprojection: every $`v \in M` with $`v^\star v = p` and $`v v^\star \le p` has
+$`v v^\star = p`. This is the negation, inside the C⋆-algebra $`M`, of Tau Ceti's
+{name}`TauCeti.IsInfiniteProjection` ({forward}`VonNeumannAlgebra.isFiniteProjection_coe_iff`), and
+$`M` is finite in the sense of {name}`VonNeumannAlgebra.IsFinite` exactly when its identity is a
+finite projection ({forward}`VonNeumannAlgebra.isFinite_iff_isFiniteProjection_one`).
 
 Finiteness passes to subprojections and along Murray–von Neumann equivalence, hence along
-subequivalence (`VonNeumannAlgebra.IsFiniteProjection.of_projectionSubequivalent`). The supremum
-of any family of finite central projections is finite
-(`VonNeumannAlgebra.isFiniteProjection_iSup`): if `z = ⨆ zᵢ` is equivalent to `f ≤ z`, cutting
-the equivalence down by the central `zᵢ` gives `zᵢ ∼ zᵢ f ≤ zᵢ`, so `zᵢ ≤ f` for every `i` and
-`f = z`.
+subequivalence ({forward}`VonNeumannAlgebra.IsFiniteProjection.of_projectionSubequivalent`). The
+supremum of any family of finite central projections is finite
+({forward}`VonNeumannAlgebra.isFiniteProjection_iSup`): if $`z = \bigsqcup_i z_i` is equivalent to
+$`f \le z`, cutting the equivalence down by the central $`z_i` gives $`z_i \sim z_i f \le z_i`, so
+$`z_i \le f` for every $`i` and $`f = z`.
 
-Taking `z` to be the supremum of all finite central projections of `M` gives the
-**finite/properly infinite decomposition**
-(`VonNeumannAlgebra.existsUnique_isCentralProjection_isFiniteProjection`): there is a unique
-central projection `z` such that `z` is finite, so that the summand `zM` is a finite von Neumann
-algebra, and `1 - z` is properly infinite
-(`VonNeumannAlgebra.IsCentrallyProperlyInfiniteProjection`), meaning that no nonzero central
-cut-down `w (1 - z)` of it is finite. No countability assumption is made.
+Taking $`z` to be the supremum of all finite central projections of $`M` gives the *finite/properly
+infinite decomposition*
+({forward}`VonNeumannAlgebra.existsUnique_isCentralProjection_isFiniteProjection`): there is a
+unique central projection $`z` such that $`z` is finite, so that the summand $`zM` is a finite von
+Neumann algebra, and $`1 - z` is properly infinite
+({forward}`VonNeumannAlgebra.IsCentrallyProperlyInfiniteProjection`), meaning that no nonzero
+central cut-down $`w(1 - z)` of it is finite. No countability assumption is made.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.IsFiniteProjection`: finite projections of `M`.
-* `VonNeumannAlgebra.isFiniteProjection_iff_projectionEquivalent`: characterization through
-  `VonNeumannAlgebra.ProjectionEquivalent`.
-* `VonNeumannAlgebra.isFiniteProjection_coe_iff`: agreement with `TauCeti.IsInfiniteProjection`.
-* `VonNeumannAlgebra.isFinite_iff_isFiniteProjection_one`,
-  `VonNeumannAlgebra.IsFinite.isFiniteProjection`: finiteness of `M`.
-* `VonNeumannAlgebra.IsFiniteProjection.of_le`,
-  `VonNeumannAlgebra.IsFiniteProjection.of_projectionEquivalent`,
-  `VonNeumannAlgebra.IsFiniteProjection.of_projectionSubequivalent`: permanence properties.
-* `VonNeumannAlgebra.IsFiniteProjection.mul_left`, `VonNeumannAlgebra.IsFiniteProjection.mul_right`:
-  central cut-downs of finite projections.
-* `VonNeumannAlgebra.isFiniteProjection_iSup`: suprema of finite central projections.
-* `VonNeumannAlgebra.IsCentrallyProperlyInfiniteProjection`: properly infinite projections of `M`,
-  in the central sense of Kadison–Ringrose.
-* `VonNeumannAlgebra.existsUnique_isCentralProjection_isFiniteProjection`: the finite/properly
-  infinite decomposition.
+* {forward}`VonNeumannAlgebra.IsFiniteProjection`: finite projections of $`M`.
+* {forward}`VonNeumannAlgebra.isFiniteProjection_iff_projectionEquivalent`: characterization through
+  {name}`VonNeumannAlgebra.ProjectionEquivalent`.
+* {forward}`VonNeumannAlgebra.isFiniteProjection_coe_iff`: agreement with
+  {name}`TauCeti.IsInfiniteProjection`.
+* {forward}`VonNeumannAlgebra.isFinite_iff_isFiniteProjection_one`,
+  {forward}`VonNeumannAlgebra.IsFinite.isFiniteProjection`: finiteness of $`M`.
+* {forward}`VonNeumannAlgebra.IsFiniteProjection.of_le`,
+  {forward}`VonNeumannAlgebra.IsFiniteProjection.of_projectionEquivalent`,
+  {forward}`VonNeumannAlgebra.IsFiniteProjection.of_projectionSubequivalent`: permanence properties.
+* {forward}`VonNeumannAlgebra.IsFiniteProjection.mul_left`,
+  {forward}`VonNeumannAlgebra.IsFiniteProjection.mul_right`: central cut-downs of finite
+  projections.
+* {forward}`VonNeumannAlgebra.isFiniteProjection_iSup`: suprema of finite central projections.
+* {forward}`VonNeumannAlgebra.IsCentrallyProperlyInfiniteProjection`: properly infinite projections
+  of $`M`, in the central sense of Kadison–Ringrose.
+* {forward}`VonNeumannAlgebra.existsUnique_isCentralProjection_isFiniteProjection`: the
+  finite/properly infinite decomposition.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras II*,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras II_,
   Definition 6.3.1, Proposition 6.3.2 and Proposition 6.3.7.
-* M. Takesaki, *Theory of Operator Algebras I*, Definition V.1.15 and Proposition V.1.19.
+* M. Takesaki, _Theory of Operator Algebras I_, Definition V.1.15 and Proposition V.1.19.
 -/
 
 public section
@@ -68,9 +73,10 @@ namespace VonNeumannAlgebra
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {M : VonNeumannAlgebra H} {p q : H →L[ℂ] H}
 
-/-- A projection `p` of `M` is **finite** (in the sense of Murray and von Neumann) if it is
-equivalent in `M` to no proper subprojection: every `v ∈ M` with `star v * v = p` and
-`v * star v ≤ p` has `v * star v = p`. -/
+/-- A projection {lean}`p` of {lean}`M` is *finite* (in the sense of Murray and von Neumann) if it
+is equivalent in {lean}`M` to no proper subprojection: every $`v \in M` with
+$`\operatorname{star}(v) \cdot v = p` and $`v \cdot \operatorname{star}(v) \le p` has
+$`v \cdot \operatorname{star}(v) = p`. -/
 def IsFiniteProjection (M : VonNeumannAlgebra H) (p : H →L[ℂ] H) : Prop :=
   IsStarProjection p ∧ p ∈ M ∧ ∀ v ∈ M, star v * v = p → v * star v ≤ p → v * star v = p
 
@@ -86,17 +92,17 @@ namespace IsFiniteProjection
 theorem isStarProjection (hp : M.IsFiniteProjection p) : IsStarProjection p :=
   hp.1
 
-/-- A finite projection of `M` belongs to `M`. -/
+/-- A finite projection of {lean}`M` belongs to {lean}`M`. -/
 theorem mem (hp : M.IsFiniteProjection p) : p ∈ M :=
   hp.2.1
 
-/-- If `p` is a finite projection and `v ∈ M` satisfies `star v * v = p` and `v * star v ≤ p`,
-then `v * star v = p`. -/
+/-- If {lean}`p` is a finite projection and $`v \in M` satisfies {lean}`star v * v = p` and
+{lean}`v * star v ≤ p`, then {lean}`v * star v = p`. -/
 theorem mul_star_self (hp : M.IsFiniteProjection p) {v : H →L[ℂ] H} (hvM : v ∈ M)
     (hvp : star v * v = p) (hle : v * star v ≤ p) : v * star v = p :=
   hp.2.2 v hvM hvp hle
 
-/-- A finite projection `p` is equal to every projection `q ≤ p` equivalent to it. -/
+/-- A finite projection {lean}`p` is equal to every projection $`q \le p` equivalent to it. -/
 theorem eq_of_projectionEquivalent (hp : M.IsFiniteProjection p) (h : ProjectionEquivalent M p q)
     (hqp : q ≤ p) : q = p := by
   obtain ⟨v, hvM, -, hvp, rfl⟩ := projectionEquivalent_iff.1 h
@@ -104,8 +110,8 @@ theorem eq_of_projectionEquivalent (hp : M.IsFiniteProjection p) (h : Projection
 
 end IsFiniteProjection
 
-/-- A projection `p` of `M` is finite exactly when every projection `q ≤ p` equivalent to `p` in
-`M` equals `p`. -/
+/-- A projection {lean}`p` of {lean}`M` is finite exactly when every projection $`q \le p`
+equivalent to {lean}`p` in {lean}`M` equals {lean}`p`. -/
 theorem isFiniteProjection_iff_projectionEquivalent :
     M.IsFiniteProjection p ↔
       IsStarProjection p ∧ p ∈ M ∧ ∀ q, ProjectionEquivalent M p q → q ≤ p → q = p := by
@@ -114,8 +120,8 @@ theorem isFiniteProjection_iff_projectionEquivalent :
   have := ProjectionEquivalent.of_isStarProjection_star_mul_self hvM (hvp ▸ hp)
   rwa [hvp] at this
 
-/-- A projection of `M` is finite exactly when it is not an infinite projection
-(`TauCeti.IsInfiniteProjection`) of the C⋆-algebra `M`. -/
+/-- A projection of {lean}`M` is finite exactly when it is not an infinite projection
+({name}`TauCeti.IsInfiniteProjection`) of the C⋆-algebra {lean}`M`. -/
 theorem isFiniteProjection_coe_iff (p : M.toStarSubalgebra) :
     M.IsFiniteProjection p ↔
       IsStarProjection (p : H →L[ℂ] H) ∧ ¬ TauCeti.IsInfiniteProjection p := by
@@ -207,7 +213,7 @@ theorem IsFinite.isFiniteProjection (hM : M.IsFinite) (hp : IsStarProjection p) 
     M.IsFiniteProjection p :=
   (isFinite_iff_isFiniteProjection_one.1 hM).of_le hp hpM hp.le_one
 
-/-- The supremum of a family of finite central projections of `M` is finite. -/
+/-- The supremum of a family of finite central projections of {lean}`M` is finite. -/
 theorem isFiniteProjection_iSup {ι : Sort*} (z : ι → M.Projection)
     (hc : ∀ i, M.IsCentralProjection (z i)) (hf : ∀ i, M.IsFiniteProjection (z i)) :
     M.IsFiniteProjection (⨆ i, z i : M.Projection) := by
@@ -233,11 +239,12 @@ theorem isFiniteProjection_iSup {ι : Sort*} (z : ι → M.Projection)
     exact heq
   exact le_antisymm hle (Projection.coe_le_coe.2 (iSup_le hzf))
 
-/-- A projection `p` of `M` is **properly infinite** (in the sense of Murray and von Neumann) if
-none of its nonzero central cut-downs is finite: every central projection `z` of `M` with `z * p`
-finite has `z * p = 0`. This is the central notion of Kadison–Ringrose, hence the name: it is
-distinct as a definition from the C⋆-algebraic `TauCeti.IsProperlyInfiniteProjection`, which asks
-for two orthogonal subprojections equivalent to `p`. -/
+/-- A projection {lean}`p` of {lean}`M` is *properly infinite* (in the sense of Murray and von
+Neumann) if none of its nonzero central cut-downs is finite: every central projection $`z` of
+{lean}`M` with $`z \cdot p` finite has $`z \cdot p = 0`. This is the central notion of
+Kadison–Ringrose, hence the name: it is distinct as a definition from the C⋆-algebraic
+{name}`TauCeti.IsProperlyInfiniteProjection`, which asks for two orthogonal subprojections
+equivalent to {lean}`p`. -/
 def IsCentrallyProperlyInfiniteProjection (M : VonNeumannAlgebra H) (p : H →L[ℂ] H) : Prop :=
   IsStarProjection p ∧ p ∈ M ∧
     ∀ z, M.IsCentralProjection z → M.IsFiniteProjection (z * p) → z * p = 0
@@ -254,7 +261,7 @@ namespace IsCentrallyProperlyInfiniteProjection
 theorem isStarProjection (hp : M.IsCentrallyProperlyInfiniteProjection p) : IsStarProjection p :=
   hp.1
 
-/-- A properly infinite projection of `M` belongs to `M`. -/
+/-- A properly infinite projection of {lean}`M` belongs to {lean}`M`. -/
 theorem mem (hp : M.IsCentrallyProperlyInfiniteProjection p) : p ∈ M :=
   hp.2.1
 
@@ -265,10 +272,10 @@ theorem mul_left_eq_zero (hp : M.IsCentrallyProperlyInfiniteProjection p) {z : H
 
 end IsCentrallyProperlyInfiniteProjection
 
-/-- **The finite/properly infinite decomposition.** A von Neumann algebra `M` has a unique central
-projection `z` such that `z` is a finite projection and `1 - z` is properly infinite: every central
-cut-down `w * (1 - z)` that is finite is zero. In other words, the central summand `zM` is finite
-and `(1 - z)M` has no nonzero finite central summand. -/
+/-- *The finite/properly infinite decomposition.* A von Neumann algebra {lean}`M` has a unique
+central projection $`z` such that $`z` is a finite projection and $`1 - z` is properly infinite:
+every central cut-down $`w \cdot (1 - z)` that is finite is zero. In other words, the central
+summand $`zM` is finite and $`(1 - z)M` has no nonzero finite central summand. -/
 theorem existsUnique_isCentralProjection_isFiniteProjection (M : VonNeumannAlgebra H) :
     ∃! z, M.IsCentralProjection z ∧ M.IsFiniteProjection z ∧
       M.IsCentrallyProperlyInfiniteProjection (1 - z) := by

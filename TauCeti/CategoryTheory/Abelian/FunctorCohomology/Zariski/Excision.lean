@@ -16,46 +16,64 @@ import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 import TauCeti.Algebra.Category.Grp.Preadditive
 import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski excision for functor cohomology and the finite Leray–Hirsch property
 
-Let `C` be a category equipped with a functor `ι : C ⥤ CommRingCat`. A functor
-`N : C ⥤ AddCommGrpCat` is *Zariski-locally zero* (`CategoryTheory.IsZariskiLocallyZero ι N`) if
-every section `s ∈ N(c)` vanishes after inverting some element outside any given maximal ideal of
-`ι(c)`.
+Let $`C` be a category equipped with a functor $`\iota : C \longrightarrow \mathbf{CommRingCat}`. A
+functor $`N : C \longrightarrow \mathbf{AddCommGrpCat}` is _Zariski-locally zero_
+({forward}`CategoryTheory.IsZariskiLocallyZero` applied to ι and N) if every section $`s \in N(c)`
+vanishes after inverting some element outside any given maximal ideal of $`\iota(c)`.
 
-We prove that for every coefficient functor `F` with Zariski descent
-(`CategoryTheory.HasZariskiDescent ι F`):
+We prove that for every coefficient functor $`F` with Zariski descent
+({name}`CategoryTheory.HasZariskiDescent` applied to ι and F):
 
-* `CategoryTheory.subsingleton_ext_of_isZariskiLocallyZero`: if `N` is Zariski-locally zero, then
-  `Extⁿ(N, F)` vanishes in every degree `n`.
-* `CategoryTheory.isExtEquivFor_of_isZariskiLocallyZero`: a morphism `α : M ⟶ N` whose kernel and
-  cokernel are Zariski-locally zero induces bijections `Extⁿ(N, F) → Extⁿ(M, F)` in every degree.
-* Reusable Zariski-descent criteria for `IsZariskiLocallyZero` shared by both excision and
-  transfer descent: `CategoryTheory.mem_zariskiLocallyZeroSubgroup_of_isZariskiLocallyTop`,
-  `CategoryTheory.isZariskiLocallyZero_cokernel_of_epi_free` (Zariski-local vanishing of
-  `cokernel α` when an epimorphism `π : ℤ[Y] ⟶ N` sends generators from a Zariski-locally top
-  subfunctor of `Y` into the range of `α`),
-  `CategoryTheory.exists_freeDesc_mod_zariskiLocallyZero`, and
-  `CategoryTheory.isZariskiLocallyZero_kernel_of_factor` (Zariski-local vanishing of `kernel α`
-  when the quotient map to `M(c) ⧸ zariskiLocallyZeroSubgroup ι M c` factors through `α.app c`).
-* `CategoryTheory.isExtEquivFor_relFreeMap_of_isZariskiLocallyTop`: for a morphism `u : E ⟶ Y` of
-  set-valued functors and a subfunctor `U : Subfunctor Y`, if `Subfunctor.range u ⊔ U` and the
-  same-class locus `CategoryTheory.Subfunctor.sameClassLocus u U` on the fibre pair
-  `fiberPairFunctor u` are Zariski-locally everything, then the induced map
-  `ℤ[E] / ℤ[u⁻¹ U] ⟶ ℤ[Y] / ℤ[U]` is an `Ext`-equivalence for `F`.
-* `CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_relFree_iff_of_isZariskiLocallyTop`:
-  excision for `IsFiniteLerayHirsch` along a Zariski-locally bijective map of pairs.
+* {forward}`CategoryTheory.subsingleton_ext_of_isZariskiLocallyZero`: if $`N` is Zariski-locally
+  zero, then $`\operatorname{Ext}^n(N, F)` vanishes in every degree $`n`.
+* {forward}`CategoryTheory.isExtEquivFor_of_isZariskiLocallyZero`: a morphism
+  $`\alpha : M \longrightarrow N` whose kernel and cokernel are Zariski-locally zero induces
+  bijections $`\operatorname{Ext}^n(N, F) \to \operatorname{Ext}^n(M, F)` in every degree.
+* Reusable Zariski-descent criteria for
+  {forward (full := CategoryTheory.IsZariskiLocallyZero)}`IsZariskiLocallyZero` shared by both
+  excision and transfer descent:
+  {forward}`CategoryTheory.mem_zariskiLocallyZeroSubgroup_of_isZariskiLocallyTop`,
+  {forward}`CategoryTheory.isZariskiLocallyZero_cokernel_of_epi_free` (Zariski-local vanishing of
+  $`\operatorname{cokernel}(\alpha)` when an epimorphism $`\pi : \mathbb{Z}[Y] \longrightarrow N`
+  sends generators from a Zariski-locally top subfunctor of $`Y` into the range of $`\alpha`),
+  {forward}`CategoryTheory.exists_freeDesc_mod_zariskiLocallyZero`, and
+  {forward}`CategoryTheory.isZariskiLocallyZero_kernel_of_factor` (Zariski-local vanishing of
+  $`\operatorname{kernel}(\alpha)` when the quotient map to
+  $`M(c) / \operatorname{zariskiLocallyZeroSubgroup}(\iota, M, c)` factors through $`\alpha_c`).
+* {forward}`CategoryTheory.isExtEquivFor_relFreeMap_of_isZariskiLocallyTop`: for a morphism
+  $`u : E \longrightarrow Y` of set-valued functors and a subfunctor $`U \subseteq Y`, if
+  $`\operatorname{range}(u) \sqcup U` and the same-class locus
+  {name}`CategoryTheory.Subfunctor.sameClassLocus` of u and U on the fibre pair
+  $`\operatorname{fiberPairFunctor}(u)` are Zariski-locally everything, then the induced map
+  $`\mathbb{Z}[E] / \mathbb{Z}[u^{-1} U] \longrightarrow \mathbb{Z}[Y] / \mathbb{Z}[U]` is an
+  $`\operatorname{Ext}`-equivalence for $`F`.
+* {forward}`CategoryTheory.Abelian.TotalExt.isFiniteLerayHirsch_relFree_iff_of_isZariskiLocallyTop`:
+  excision for
+  {name (full := CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch)}`IsFiniteLerayHirsch` along a
+  Zariski-locally bijective map of pairs.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/Cohomology/Etale/RelativeChains.lean` (`New.Variety.cohomology_eq_zero_of_locallyZero`,
-`New.Variety.isCohomEquiv_of_locallyZero`) and `src/Lib/PadicComparison/Duality/GoodPairs.lean`
-(`New.Variety.sameClassLocus`, `New.Variety.isZariskiLocallyTop_sameClassLocus_of_injective`,
-`New.Variety.ComparedTheory.isFiniteLerayHirsch_iff_of_locally_bijective`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files
+[src/Lib/Cohomology/Etale/RelativeChains.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Cohomology/Etale/RelativeChains.lean)
+(the source's vanishing lemma for cohomology with locally zero coefficients,
+[New.Variety.isCohomEquiv_of_locallyZero][RelativeChains-187]) and
+[src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs] (the source's same-class locus, the
+source's lemma that the same-class locus is Zariski-locally top for injective maps, the source's
+Leray–Hirsch excision lemma for locally bijective maps of compared theories).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
+[RelativeChains-187]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean#L187
 -/
 
 public section
@@ -70,34 +88,34 @@ section ZariskiLocallyZero
 
 variable {C : Type u} [Category.{v} C] (ι : C ⥤ CommRingCat.{w'})
 
-/-- A functor `N : C ⥤ AddCommGrpCat` is *Zariski-locally zero* for `ι : C ⥤ CommRingCat` if
-every section `s ∈ N(c)` vanishes after inverting some element outside any given maximal ideal of
-`ι(c)`. -/
+/-- A functor {lean}`N : C ⥤ AddCommGrpCat` is _Zariski-locally zero_ for
+{lean}`ι : C ⥤ CommRingCat` if every section $`s \in N(c)` vanishes after inverting some element
+outside any given maximal ideal of $`\iota(c)`. -/
 def IsZariskiLocallyZero (N : C ⥤ AddCommGrpCat.{w}) : Prop :=
   ∀ (c : C) (s : N.obj c) (m : Ideal (ι.obj c)), m.IsMaximal →
     ∃ a ∉ m, ∀ (d : C) (f : c ⟶ d), IsUnit (ι.map f a) → N.map f s = 0
 
-/-- Unfolding `IsZariskiLocallyZero ι N` to its definition. -/
+/-- Unfolding {lean}`IsZariskiLocallyZero ι N` to its definition. -/
 theorem isZariskiLocallyZero_def (N : C ⥤ AddCommGrpCat.{w}) :
     IsZariskiLocallyZero ι N ↔
       ∀ (c : C) (s : N.obj c) (m : Ideal (ι.obj c)), m.IsMaximal →
         ∃ a ∉ m, ∀ (d : C) (f : c ⟶ d), IsUnit (ι.map f a) → N.map f s = 0 :=
   Iff.rfl
 
-/-- The subgroup of sections of `N(c)` whose annihilator subfunctor is Zariski-locally everything
-for `ι`. -/
+/-- The subgroup of sections of $`N(c)` whose annihilator subfunctor is Zariski-locally everything
+for {lean}`ι`. -/
 def zariskiLocallyZeroSubgroup (N : C ⥤ AddCommGrpCat.{w}) (c : C) : AddSubgroup (N.obj c) :=
   N.annihilatorSubgroup.{0} c (fun U ↦ U.IsZariskiLocallyTop ι) Subfunctor.isZariskiLocallyTop_top
     (fun _ _ ha hb ↦ ha.inf hb) (fun _ _ hle hU ↦ hU.mono hle)
 
-/-- Membership in `zariskiLocallyZeroSubgroup ι N c`. -/
+/-- Membership in {lean}`zariskiLocallyZeroSubgroup ι N c`. -/
 @[simp]
 theorem mem_zariskiLocallyZeroSubgroup_iff (N : C ⥤ AddCommGrpCat.{w}) (c : C) (s : N.obj c) :
     s ∈ zariskiLocallyZeroSubgroup ι N c ↔ (N.annihilatorSubfunctor.{0} s).IsZariskiLocallyTop ι :=
   Functor.mem_annihilatorSubgroup_iff ..
 
-/-- If `N` is Zariski-locally zero for `ι`, then the annihilator subfunctor of every section
-`s : N.obj c` is Zariski-locally everything. -/
+/-- If {lean}`N` is Zariski-locally zero for {lean}`ι`, then the annihilator subfunctor of every
+section {lean}`s : N.obj c` is Zariski-locally everything. -/
 theorem IsZariskiLocallyZero.isZariskiLocallyTop_annihilatorSubfunctor
     {ι : C ⥤ CommRingCat.{w'}} {N : C ⥤ AddCommGrpCat.{w}}
     (hN : IsZariskiLocallyZero ι N) (c : C) (s : N.obj c) :
@@ -108,8 +126,8 @@ theorem IsZariskiLocallyZero.isZariskiLocallyTop_annihilatorSubfunctor
     rw [uliftCoyoneda_obj_map_down, Functor.map_comp, ConcreteCategory.comp_apply]
     exact h d' g hg
 
-/-- `N` is Zariski-locally zero iff every section at every object lies in
-`zariskiLocallyZeroSubgroup ι N c`. -/
+/-- {lean}`N` is Zariski-locally zero iff every section at every object lies in
+{lean}`zariskiLocallyZeroSubgroup ι N` evaluated at c. -/
 theorem isZariskiLocallyZero_iff (N : C ⥤ AddCommGrpCat.{w}) :
     IsZariskiLocallyZero ι N ↔ ∀ (c : C) (s : N.obj c), s ∈ zariskiLocallyZeroSubgroup ι N c := by
   refine ⟨fun hN c s ↦ (mem_zariskiLocallyZeroSubgroup_iff ..).mpr
@@ -120,8 +138,9 @@ theorem isZariskiLocallyZero_iff (N : C ⥤ AddCommGrpCat.{w}) :
   have h0 := (N.mem_annihilatorSubfunctor_iff s _).mp (hf d f hfa)
   rwa [uliftCoyoneda_obj_map_down, Category.id_comp] at h0
 
-/-- If the quotient map `N(c) ⟶ N(c) ⧸ zariskiLocallyZeroSubgroup ι N c` is zero for every `c`,
-then `N` is Zariski-locally zero. -/
+/-- If the quotient map
+$`N(c) \longrightarrow N(c) / \operatorname{zariskiLocallyZeroSubgroup}(\iota, N, c)` is zero for
+every {lean}`c`, then {lean}`N` is Zariski-locally zero. -/
 private theorem isZariskiLocallyZero_of_forall_mk'_eq_zero {N : C ⥤ AddCommGrpCat.{w}}
     (h : ∀ c, AddCommGrpCat.ofHom (QuotientAddGroup.mk' (zariskiLocallyZeroSubgroup ι N c)) = 0) :
     IsZariskiLocallyZero ι N := by
@@ -147,7 +166,7 @@ theorem IsZariskiLocallyZero.of_epi {ι : C ⥤ CommRingCat.{w'}} {M N : C ⥤ A
     exact (mem_zariskiLocallyZeroSubgroup_iff ..).mpr <|
       (hM.isZariskiLocallyTop_annihilatorSubfunctor c t).mono (p.annihilatorSubfunctor_le_app t)
 
-/-- Restricting along `g : C' ⥤ C` preserves being Zariski-locally zero. -/
+/-- Restricting along {lean}`g : C' ⥤ C` preserves being Zariski-locally zero. -/
 theorem IsZariskiLocallyZero.whiskerLeft {ι : C ⥤ CommRingCat.{w'}}
     {C' : Type u'} [Category.{v'} C'] (g : C' ⥤ C) {N : C ⥤ AddCommGrpCat.{w}}
     (hN : IsZariskiLocallyZero ι N) :
@@ -155,8 +174,8 @@ theorem IsZariskiLocallyZero.whiskerLeft {ι : C ⥤ CommRingCat.{w'}}
   obtain ⟨a, ha, h⟩ := hN (g.obj c') s m hm
   exact ⟨a, ha, fun d' f hf ↦ h (g.obj d') (g.map f) hf⟩
 
-/-- If `N` is Zariski-locally zero for `ι` and `F` has Zariski descent, then `Extⁿ(N, F)` vanishes
-in every degree `n`. -/
+/-- If {lean}`N` is Zariski-locally zero for {lean}`ι` and {lean}`F` has Zariski descent, then
+$`\operatorname{Ext}^n(N, F)` vanishes in every degree {lean}`n`. -/
 theorem subsingleton_ext_of_isZariskiLocallyZero
     [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})]
     {F : C ⥤ AddCommGrpCat.{max u v w}} (hF : HasZariskiDescent.{t} ι F)
@@ -166,8 +185,9 @@ theorem subsingleton_ext_of_isZariskiLocallyZero
     (fun d s ↦ (hasZariskiDescent_iff ι F).mp hF _
       (hN.isZariskiLocallyTop_annihilatorSubfunctor d s)) n
 
-/-- If the kernel and cokernel of `α : M ⟶ N` are Zariski-locally zero for `ι`, then `α` is an
-`Ext`-equivalence for every coefficient functor `F` with Zariski descent. -/
+/-- If the kernel and cokernel of $`\alpha : M \longrightarrow N` are Zariski-locally zero for
+{lean}`ι`, then {lean}`α` is an {name}`Ext`-equivalence for every coefficient functor {lean}`F` with
+Zariski descent. -/
 theorem isExtEquivFor_of_isZariskiLocallyZero
     [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})]
     {F : C ⥤ AddCommGrpCat.{max u v w}} (hF : HasZariskiDescent.{t} ι F)
@@ -179,9 +199,10 @@ theorem isExtEquivFor_of_isZariskiLocallyZero
     (subsingleton_ext_of_isZariskiLocallyZero ι hF hker)
     (subsingleton_ext_of_isZariskiLocallyZero ι hF hcoker)
 
-/-- If a subfunctor `S : Subfunctor W` is Zariski-locally everything for `ι`, and a section
-`s : N.obj c` vanishes after every morphism `g : c ⟶ d` carrying a chosen `x : W.obj c` into
-`S.obj d`, then `s` lies in `zariskiLocallyZeroSubgroup ι N c`. -/
+/-- If a subfunctor {lean}`S : Subfunctor W` is Zariski-locally everything for {lean}`ι`, and a
+section {lean}`s : N.obj c` vanishes after every morphism $`g : c \longrightarrow d` carrying a
+chosen {lean}`x : W.obj c` into $`S(d)`, then {lean}`s` lies in
+{lean}`zariskiLocallyZeroSubgroup ι N c`. -/
 theorem mem_zariskiLocallyZeroSubgroup_of_isZariskiLocallyTop {W : C ⥤ Type w''}
     {N : C ⥤ AddCommGrpCat.{w}} {S : Subfunctor W} (hS : S.IsZariskiLocallyTop ι)
     {c : C} (x : W.obj c) (s : N.obj c)
@@ -195,9 +216,9 @@ theorem mem_zariskiLocallyZeroSubgroup_of_isZariskiLocallyTop {W : C ⥤ Type w'
   exact hzero d (f₀.down ≫ g)
     (by rw [Functor.map_comp, ConcreteCategory.comp_apply]; exact h d g hg)
 
-/-- If `π : Y ⋙ AddCommGrpCat.free ⟶ N` is an epimorphism and a Zariski-locally everything
-subfunctor `S : Subfunctor Y` consists of generators whose images under `π` lie in the range of `α`,
-then `cokernel α` is Zariski-locally zero. -/
+/-- If {lean}`π : Y ⋙ AddCommGrpCat.free ⟶ N` is an epimorphism and a Zariski-locally everything
+subfunctor {lean}`S : Subfunctor Y` consists of generators whose images under {lean}`π` lie in the
+range of {lean}`α`, then {lean}`cokernel α` is Zariski-locally zero. -/
 theorem isZariskiLocallyZero_cokernel_of_epi_free {Y : C ⥤ Type w}
     {M N : C ⥤ AddCommGrpCat.{w}} (α : M ⟶ N) (π : Y ⋙ AddCommGrpCat.free ⟶ N) [Epi π]
     (S : Subfunctor Y) (hS : S.IsZariskiLocallyTop ι)
@@ -217,10 +238,12 @@ theorem isZariskiLocallyZero_cokernel_of_epi_free {Y : C ⥤ Type w}
     rw [← hz]
     exact NatTrans.app_apply_eq_zero_of_comp_eq_zero (cokernel.condition α) d z
 
-/-- Given `u : E ⟶ Y` and `π : (E ⋙ AddCommGrpCat.free).obj c ⟶ M.obj c` whose differences on
-`u`-fibers lie in `zariskiLocallyZeroSubgroup ι M c`, there exists a homomorphism
-`ψ : (Y ⋙ AddCommGrpCat.free).obj c ⟶ M.obj c ⧸ zariskiLocallyZeroSubgroup ι M c` factoring
-`π ≫ mk'` through `ℤ[u].app c` and vanishing on generators outside the range of `u.app c`. -/
+/-- Given $`u : E \longrightarrow Y` and {lean}`π : (E ⋙ AddCommGrpCat.free).obj c ⟶ M.obj c` whose
+differences on {lean}`u`-fibers lie in {lean}`zariskiLocallyZeroSubgroup ι M c`, there exists a
+homomorphism $`\psi` of type
+{lean}`(Y ⋙ AddCommGrpCat.free).obj c ⟶ AddCommGrpCat.of (M.obj c ⧸ zariskiLocallyZeroSubgroup ι M c)`
+factoring $`\pi \gg mk'` through $`\mathbb{Z}[u]_c` and vanishing on generators outside the range of
+{lean}`u.app c`. -/
 theorem exists_freeDesc_mod_zariskiLocallyZero {E Y : C ⥤ Type w}
     {M : C ⥤ AddCommGrpCat.{w}} (u : E ⟶ Y) (c : C)
     (π : (E ⋙ AddCommGrpCat.free).obj c ⟶ M.obj c)
@@ -246,8 +269,10 @@ theorem exists_freeDesc_mod_zariskiLocallyZero {E Y : C ⥤ Type w}
   · rw [AddCommGrpCat.freeDesc_apply]
     exact Function.extend_apply' g z y hy
 
-/-- If at every object `c` the quotient map `M(c) ⟶ M(c) ⧸ zariskiLocallyZeroSubgroup ι M c`
-factors through `α.app c : M(c) ⟶ N(c)`, then `kernel α` is Zariski-locally zero. -/
+/-- If at every object {lean}`c` the quotient map
+$`M(c) \longrightarrow M(c) / \operatorname{zariskiLocallyZeroSubgroup}(\iota, M, c)` factors
+through {lean}`α.app c` $`: M(c) \longrightarrow N(c)`, then {lean}`kernel α` is Zariski-locally
+zero. -/
 theorem isZariskiLocallyZero_kernel_of_factor {M N : C ⥤ AddCommGrpCat.{w}} (α : M ⟶ N)
     (h : ∀ c, ∃ ψ : N.obj c ⟶ AddCommGrpCat.of (M.obj c ⧸ zariskiLocallyZeroSubgroup ι M c),
       α.app c ≫ ψ =
@@ -269,8 +294,8 @@ section Excision
 
 variable {C : Type u} [Category.{v} C]
 
-/-- If `Subfunctor.range u ⊔ U` is Zariski-locally everything, then the cokernel of
-`Subfunctor.relFreeMap u U` is Zariski-locally zero. -/
+/-- If {lean}`Subfunctor.range u ⊔ U` is Zariski-locally everything, then the cokernel of
+{lean}`Subfunctor.relFreeMap u U` is Zariski-locally zero. -/
 theorem isZariskiLocallyZero_cokernel_relFreeMap (ι : C ⥤ CommRingCat.{w'})
     {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y)
     (hsurj : (Subfunctor.range u ⊔ U).IsZariskiLocallyTop ι) :
@@ -282,8 +307,9 @@ theorem isZariskiLocallyZero_cokernel_relFreeMap (ι : C ⥤ CommRingCat.{w'})
       · exact ⟨_, Subfunctor.relFreeMap_app_cokernel_π_freeMk u U x⟩
       · exact ⟨0, by rw [map_zero, U.cokernel_π_free_app_freeMk_of_mem hU]⟩
 
-/-- If `Subfunctor.sameClassLocus u U` is Zariski-locally everything, then two generators of
-`ℤ[E(c)] / ℤ[(u⁻¹ U)(c)]` with the same image under `u` have Zariski-locally zero difference. -/
+/-- If {lean}`Subfunctor.sameClassLocus u U` is Zariski-locally everything, then two generators of
+$`\mathbb{Z}[E(c)] / \mathbb{Z}[(u^{-1} U)(c)]` with the same image under {lean}`u` have
+Zariski-locally zero difference. -/
 private theorem sub_mem_zariskiLocallyZeroSubgroup_of_sameClassLocus (ι : C ⥤ CommRingCat.{w'})
     {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y)
     (hinj : (Subfunctor.sameClassLocus u U).IsZariskiLocallyTop ι)
@@ -307,8 +333,9 @@ private theorem sub_mem_zariskiLocallyZeroSubgroup_of_sameClassLocus (ι : C ⥤
       · rw [(U.preimage u).cokernel_π_free_app_freeMk_of_mem h₁,
           (U.preimage u).cokernel_π_free_app_freeMk_of_mem h₂, sub_self]
 
-/-- If `Subfunctor.sameClassLocus u U` is Zariski-locally everything, then the quotient of
-`(ℤ[E] / ℤ[u⁻¹ U])(c)` by its Zariski-locally zero subgroup factors through `(ℤ[Y] / ℤ[U])(c)`. -/
+/-- If {lean}`Subfunctor.sameClassLocus u U` is Zariski-locally everything, then the quotient of
+$`(\mathbb{Z}[E] / \mathbb{Z}[u^{-1} U])(c)` by its Zariski-locally zero subgroup factors through
+$`(\mathbb{Z}[Y] / \mathbb{Z}[U])(c)`. -/
 private theorem exists_factor_relFreeMap_mod_zariskiLocallyZero (ι : C ⥤ CommRingCat.{w'})
     {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y)
     (hinj : (Subfunctor.sameClassLocus u U).IsZariskiLocallyTop ι) (c : C) :
@@ -351,8 +378,8 @@ private theorem exists_factor_relFreeMap_mod_zariskiLocallyZero (ι : C ⥤ Comm
     cokernel.π_desc]
   exact hfac
 
-/-- If `Subfunctor.sameClassLocus u U` is Zariski-locally everything, then the kernel of
-`Subfunctor.relFreeMap u U` is Zariski-locally zero. -/
+/-- If {lean}`Subfunctor.sameClassLocus u U` is Zariski-locally everything, then the kernel of
+{lean}`Subfunctor.relFreeMap u U` is Zariski-locally zero. -/
 theorem isZariskiLocallyZero_kernel_relFreeMap (ι : C ⥤ CommRingCat.{w'})
     {E Y : C ⥤ Type w} (u : E ⟶ Y) (U : Subfunctor Y)
     (hinj : (Subfunctor.sameClassLocus u U).IsZariskiLocallyTop ι) :
@@ -360,10 +387,13 @@ theorem isZariskiLocallyZero_kernel_relFreeMap (ι : C ⥤ CommRingCat.{w'})
   isZariskiLocallyZero_kernel_of_factor ι (Subfunctor.relFreeMap u U)
     (exists_factor_relFreeMap_mod_zariskiLocallyZero ι u U hinj)
 
-/-- **Zariski excision for relative functor cohomology.** If `Subfunctor.range u ⊔ U` and
-`Subfunctor.sameClassLocus u U` are Zariski-locally everything, then `Subfunctor.relFreeMap u U`
-is an `Ext`-equivalence for every coefficient functor `F` with Zariski descent. This is the map of
-`Subfunctor.IsDenseFor.isExtEquivFor_relativeFreeMap` (`relativeFreeMap_preimage_eq_relFreeMap`). -/
+/-- *Zariski excision for relative functor cohomology.* If {lean}`Subfunctor.range u ⊔ U` and
+{lean}`Subfunctor.sameClassLocus u U` are Zariski-locally everything, then
+{lean}`Subfunctor.relFreeMap u U` is an {name}`Ext`-equivalence for every coefficient functor
+{lean}`F` with Zariski descent. This is the map of
+{name (scope := "TauCeti.CategoryTheory.Abelian.FunctorCohomology.Excision")}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_relativeFreeMap`
+({name (scope := "TauCeti.CategoryTheory.Abelian.FunctorCohomology.Excision")}`CategoryTheory.Subfunctor.relativeFreeMap_preimage_eq_relFreeMap`).
+-/
 theorem isExtEquivFor_relFreeMap_of_isZariskiLocallyTop (ι : C ⥤ CommRingCat.{w'})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})]
     {F : C ⥤ AddCommGrpCat.{max u v w}} (hF : HasZariskiDescent.{t} ι F)
@@ -375,10 +405,12 @@ theorem isExtEquivFor_relFreeMap_of_isZariskiLocallyTop (ι : C ⥤ CommRingCat.
     (isZariskiLocallyZero_kernel_relFreeMap ι u U hinj)
     (isZariskiLocallyZero_cokernel_relFreeMap ι u U hsurj)
 
-/-- **Excision for the finite Leray–Hirsch property along a Zariski-local isomorphism.** Along a
-functor `g : C' ⥤ C` and a morphism `α : M ⟶ N` whose kernel and cokernel are Zariski-locally zero
-for `ι`, if `L` has Zariski descent along `ι` and `F` has Zariski descent along `g ⋙ ι`, then
-`IsFiniteLerayHirsch` holds for `M` if and only if it holds for `N`. -/
+/-- *Excision for the finite Leray–Hirsch property along a Zariski-local isomorphism.* Along a
+functor {lean}`g : C' ⥤ C` and a morphism $`\alpha : M \longrightarrow N` whose kernel and cokernel
+are Zariski-locally zero for {lean}`ι`, if {lean}`L` has Zariski descent along {lean}`ι` and
+{lean}`F` has Zariski descent along {lean}`g ⋙ ι`, then
+{name (full := CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch)}`IsFiniteLerayHirsch` holds for
+{lean}`M` if and only if it holds for {lean}`N`. -/
 theorem Abelian.TotalExt.isFiniteLerayHirsch_iff_of_isZariskiLocallyZero
     {C' : Type u'} [Category.{v'} C'] (g : C' ⥤ C) (ι : C ⥤ CommRingCat.{w'})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v u' v' w})]
@@ -408,10 +440,12 @@ theorem Abelian.TotalExt.isFiniteLerayHirsch_iff_of_isZariskiLocallyZero
   exact (TotalExt.isFiniteLerayHirsch_iff_of_bijective Φ θ (TotalExt.mk₀.{t} α) hLbij
     (by rwa [TotalExt.map_mk₀])).symm
 
-/-- **Excision for the finite Leray–Hirsch property.** Along a functor `g : C' ⥤ C` and a
-Zariski-locally bijective map of pairs `(E, u⁻¹ U) ⟶ (Y, U)`, if `L` has Zariski descent along `ι`
-and `F` has Zariski descent along `g ⋙ ι`, then `IsFiniteLerayHirsch` holds for
-`ℤ[E] / ℤ[u⁻¹ U]` if and only if it holds for `ℤ[Y] / ℤ[U]`. -/
+/-- *Excision for the finite Leray–Hirsch property.* Along a functor {lean}`g : C' ⥤ C` and a
+Zariski-locally bijective map of pairs $`(E, u^{-1} U) \longrightarrow (Y, U)`, if {lean}`L` has
+Zariski descent along {lean}`ι` and {lean}`F` has Zariski descent along {lean}`g ⋙ ι`, then
+{name (full := CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch)}`IsFiniteLerayHirsch` holds for
+$`\mathbb{Z}[E] / \mathbb{Z}[u^{-1} U]` if and only if it holds for
+$`\mathbb{Z}[Y] / \mathbb{Z}[U]`. -/
 theorem Abelian.TotalExt.isFiniteLerayHirsch_relFree_iff_of_isZariskiLocallyTop
     {C' : Type u'} [Category.{v'} C'] (g : C' ⥤ C) (ι : C ⥤ CommRingCat.{w'})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v u' v' w})]

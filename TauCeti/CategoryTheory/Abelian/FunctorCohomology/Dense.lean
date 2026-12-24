@@ -10,69 +10,104 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
 import TauCeti.CategoryTheory.Abelian.GrothendieckCategory.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The calculus of dense subfunctors
 
-Let `C` be a category and `F : C ⥤ AddCommGrpCat` a coefficient functor. A subfunctor `U` of
-`Y : C ⥤ Type w` is dense for `F` (`CategoryTheory.Subfunctor.IsDenseFor`) if, over every map
-`y : R ⟶ Y` from a corepresentable functor, the inclusion `ℤ[y⁻¹ U] ⟶ ℤ[R]` induces bijections on
-`Extⁿ(-, F)`. This file shows that density is a local-to-global condition: the inclusion
-`ℤ[U] ⟶ ℤ[Y]` itself is then an equivalence for `F`, and density is stable under the usual
-operations.
+Let $`C` be a category and $`F : C \longrightarrow \mathrm{AddCommGrpCat}` a coefficient functor. A
+subfunctor $`U` of $`Y : C \longrightarrow \operatorname{Type} w` is dense for $`F`
+({name}`CategoryTheory.Subfunctor.IsDenseFor`) if, over every map $`y : R \longrightarrow Y` from
+a corepresentable functor, the inclusion $`\mathbb{Z}[y^{-1} U] \longrightarrow \mathbb{Z}[R]`
+induces bijections on $`\operatorname{Ext}^n(-, F)`. This file shows that density is a
+local-to-global condition: the inclusion $`\mathbb{Z}[U] \longrightarrow \mathbb{Z}[Y]` itself is
+then an equivalence for $`F`, and density is stable under the usual operations.
 
-For `Y : C ⥤ Type w` in any universe, preimages of dense subfunctors are dense.
-The local-to-global statement, and the stability results deduced from it (`mono`, `inf`,
-`of_preimage_le`, `isExtEquivFor_homOfLe`, `trans` and `isExtEquivFor_of_fromPreimage`), assume
-that the functors and `F` take values in a universe containing `C` and its hom-sets,
-`Type (max u v w)`: the proof covers functors by coproducts of `ℤ[h_c] / ℤ[Ann s]` indexed by the
-sections, and this coproduct must exist in the universe of `F`.
+For $`Y : C \longrightarrow \operatorname{Type} w` in any universe, preimages of dense subfunctors
+are dense. The local-to-global statement, and the stability results deduced from it
+({forward (full := CategoryTheory.Subfunctor.IsDenseFor.mono)}`mono`,
+{forward (full := CategoryTheory.Subfunctor.IsDenseFor.inf)}`inf`,
+{forward (full := CategoryTheory.Subfunctor.IsDenseFor.of_preimage_le)}`of_preimage_le`,
+{forward}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_homOfLe`,
+{forward (full := CategoryTheory.Subfunctor.IsDenseFor.trans)}`trans` and
+{forward}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_of_fromPreimage`), assume that the
+functors and $`F` take values in a universe containing $`C` and its hom-sets,
+$`\operatorname{Type}(\max(u, v, w))`: the proof covers functors by coproducts of
+$`\mathbb{Z}[h_c] / \mathbb{Z}[\operatorname{Ann} s]` indexed by the sections, and this coproduct
+must exist in the universe of $`F`.
 
 ## Main results
 
-* `CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor`: the inclusion of a dense subfunctor induces
-  bijections `Extⁿ(ℤ[Y], F) ≃ Extⁿ(ℤ[U], F)` for all `n`.
-* `CategoryTheory.isExtEquivFor_of_isDenseFor_annihilatorSubfunctor`: a map whose kernel and
-  cokernel have only locally zero sections (with annihilators dense for `F`) is an equivalence.
-* `CategoryTheory.Subfunctor.IsDenseFor.preimage`, `CategoryTheory.Subfunctor.IsDenseFor.mono`,
-  `CategoryTheory.Subfunctor.IsDenseFor.inf`: density is preserved by preimages, by enlarging the
-  subfunctor and by finite intersections.
-* `CategoryTheory.Subfunctor.IsDenseFor.trans`: if `V` is dense in `Y` and `U ∩ V` is dense in `V`,
-  then `U` is dense in `Y`.
-* `CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_of_fromPreimage`: if `W ⊆ Y` is dense and
-  `u : X ⟶ Y` restricts to an equivalence `u⁻¹ W ⟶ W`, then `u` is an equivalence.
+* {forward}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor`: the inclusion of a dense
+  subfunctor induces bijections
+  $`\operatorname{Ext}^n(\mathbb{Z}[Y], F) \simeq \operatorname{Ext}^n(\mathbb{Z}[U], F)` for all
+  $`n`.
+* {forward}`CategoryTheory.isExtEquivFor_of_isDenseFor_annihilatorSubfunctor`: a map whose kernel
+  and cokernel have only locally zero sections (with annihilators dense for $`F`) is an
+  equivalence.
+* {forward}`CategoryTheory.Subfunctor.IsDenseFor.preimage`,
+  {forward}`CategoryTheory.Subfunctor.IsDenseFor.mono`,
+  {forward}`CategoryTheory.Subfunctor.IsDenseFor.inf`: density is preserved by preimages, by
+  enlarging the subfunctor and by finite intersections.
+* {forward}`CategoryTheory.Subfunctor.IsDenseFor.trans`: if $`V` is dense in $`Y` and $`U \cap V`
+  is dense in $`V`, then $`U` is dense in $`Y`.
+* {forward}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_of_fromPreimage`: if
+  $`W \subseteq Y` is dense and $`u : X \longrightarrow Y` restricts to an equivalence
+  $`u^{-1} W \longrightarrow W`, then $`u` is an equivalence.
 
 The local-to-global statement is proved by dévissage in each degree, adapting the annihilator
-argument of https://github.com/TauCetiProject/TauCeti/pull/55517. For a section `s ∈ N(c)` of a
-functor `N : C ⥤ AddCommGrpCat`, the maps `f : c ⟶ d` with `N(f)(s) = 0` form a subfunctor of the
-corepresentable functor of `c` (`CategoryTheory.Functor.annihilatorSubfunctor`). If the annihilator
-of every section of `N` is dense below degree `n`, then `Extᵏ(N, F)` vanishes for `k < n`: cover
-`N` by the relative free functors `ℤ[h_c] / ℤ[Ann s]` and pass to the kernel of the cover. Density
-below degree `n` is stable under enlarging and under finite intersections once the
-local-to-global statement holds below degree `n`, and the two statements are proved together by
-induction on `n`.
+argument of https://github.com/TauCetiProject/TauCeti/pull/55517. For a section $`s \in N(c)` of a
+functor $`N : C \longrightarrow \mathrm{AddCommGrpCat}`, the maps $`f : c \longrightarrow d` with
+$`N(f)(s) = 0` form a subfunctor of the corepresentable functor of $`c`
+({name}`CategoryTheory.Functor.annihilatorSubfunctor`). If the annihilator of every section of
+$`N` is dense below degree $`n`, then $`\operatorname{Ext}^k(N, F)` vanishes for $`k < n`: cover
+$`N` by the relative free functors $`\mathbb{Z}[h_c] / \mathbb{Z}[\operatorname{Ann} s]` and pass
+to the kernel of the cover. Density below degree $`n` is stable under enlarging and under finite
+intersections once the local-to-global statement holds below degree $`n`, and the two statements
+are proved together by induction on $`n`.
 
 ## References
 
-* [ShortProof]: `leanprover-community/riemann-hypothesis` at commit `bc0e48a9c6`, file
-  `src/Lib/Cohomology/Etale/DenseSubfunctors.lean` (declarations
-  `New.Variety.IsCohomDense.isCohomEquiv`, `New.Variety.IsCohomDense.preimage`,
-  `New.Variety.IsCohomDense.trans`,
-  `New.Variety.IsCohomDense.mono`, `New.Variety.IsCohomDense.of_preimage_le`,
-  `New.Variety.IsCohomDense.inf`, `New.Variety.isCohomEquiv_iff_range`,
-  `New.Variety.IsCohomDense.isCohomEquiv_of_fromPreimage`); Apache 2.0, descended from `grh-lean`
-  (https://github.com/lsernau/grh-lean), Copyright 2026 Anthropic, PBC. The statements are adapted
-  to Mathlib's Ext groups and corepresentable functors. The source deduces
-  `New.Variety.IsCohomDense.isCohomEquiv` from Čech descent; here it is proved by the dévissage
-  described above instead.
-* `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/Cohomology/Etale/RelativeChains.lean`: `New.Variety.isCohomEquiv_of_locallyZero`
-  is adapted as `CategoryTheory.isExtEquivFor_of_isDenseFor_annihilatorSubfunctor`.
+* ShortProof: leanprover-community/riemann-hypothesis
+  (https://github.com/leanprover-community/riemann-hypothesis) at commit bc0e48a9c6, file
+  [src/Lib/Cohomology/Etale/DenseSubfunctors.lean][DenseSubfunctors] (declarations
+  [New.Variety.IsCohomDense.isCohomEquiv][DenseSubfunctors-87],
+  [New.Variety.IsCohomDense.preimage][DenseSubfunctors-100],
+  [New.Variety.IsCohomDense.trans][DenseSubfunctors-113],
+  [New.Variety.IsCohomDense.mono][DenseSubfunctors-133],
+  [New.Variety.IsCohomDense.of_preimage_le][DenseSubfunctors-139],
+  [New.Variety.IsCohomDense.inf][DenseSubfunctors-145],
+  [New.Variety.isCohomEquiv_iff_range][DenseSubfunctors-73],
+  [New.Variety.IsCohomDense.isCohomEquiv_of_fromPreimage][DenseSubfunctors-505]); Apache 2.0,
+  descended from grh-lean (https://github.com/lsernau/grh-lean), Copyright 2026 Anthropic, PBC.
+  The statements are adapted to Mathlib's Ext groups and corepresentable functors. The source
+  deduces [New.Variety.IsCohomDense.isCohomEquiv][DenseSubfunctors-87] from Čech descent; here it
+  is proved by the dévissage described above instead.
+* grh-lean (https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [grh/src/Lib/Cohomology/Etale/RelativeChains.lean][RelativeChains]:
+  [New.Variety.isCohomEquiv_of_locallyZero][RelativeChains-187] is adapted as
+  {forward}`CategoryTheory.isExtEquivFor_of_isDenseFor_annihilatorSubfunctor`.
 * https://github.com/TauCetiProject/TauCeti/pull/55517 (Zariski excision for relative functor
-  cohomology and `IsFiniteLerayHirsch`): the annihilator-subfunctor dévissage of
-  `CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor` is adapted from its proof of Zariski
-  excision, which handles the case of Zariski-local vanishing.
+  cohomology and
+  {name (scope := "TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch") (full := CategoryTheory.Abelian.TotalExt.IsFiniteLerayHirsch)}`IsFiniteLerayHirsch`):
+  the annihilator-subfunctor dévissage of
+  {forward}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor` is adapted from its proof of
+  Zariski excision, which handles the case of Zariski-local vanishing.
+
+[DenseSubfunctors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean
+[DenseSubfunctors-87]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L87
+[DenseSubfunctors-100]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L100
+[DenseSubfunctors-113]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L113
+[DenseSubfunctors-133]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L133
+[DenseSubfunctors-139]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L139
+[DenseSubfunctors-145]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L145
+[DenseSubfunctors-73]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L73
+[DenseSubfunctors-505]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/DenseSubfunctors.lean#L505
+[RelativeChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean
+[RelativeChains-187]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean#L187
 -/
 
 public section
@@ -90,8 +125,9 @@ section Truncated
 variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   (F : C ⥤ AddCommGrpCat.{w})
 
-/-- A subfunctor `U` of `Y` is *dense for `F` below degree `n`* if over every map `y : R ⟶ Y` from a
-corepresentable functor the relative cohomology `Extᵏ(ℤ[R] / ℤ[y⁻¹ U], F)` vanishes for `k < n`. -/
+/-- A subfunctor {lean}`U` of {lean}`Y` is _dense for {lean}`F` below degree {lean}`n`_ if over
+every map $`y : R \longrightarrow Y` from a corepresentable functor the relative cohomology
+$`\operatorname{Ext}^k(\mathbb{Z}[R] / \mathbb{Z}[y^{-1} U], F)` vanishes for $`k < n`. -/
 private def DenseBelow (n : ℕ) {Y : C ⥤ Type w} (U : Subfunctor Y) : Prop :=
   ∀ ⦃R : C ⥤ Type w⦄ [R.IsCorepresentable] (y : R ⟶ Y), ∀ k < n,
     Subsingleton (Ext.{t} (cokernel (Functor.whiskerRight (U.preimage y).ι AddCommGrpCat.free)) F k)
@@ -104,12 +140,12 @@ private lemma isDenseFor_iff_forall_denseBelow {Y : C ⥤ Type w} (U : Subfuncto
   rw [Subfunctor.isDenseFor_iff_forall_subsingleton_ext]
   exact ⟨fun h n R _ y k _ ↦ h y k, fun h R _ y k ↦ h (k + 1) y k k.lt_succ_self⟩
 
-/-- Density below `n` passes to preimages. -/
+/-- Density below {lean}`n` passes to preimages. -/
 private lemma DenseBelow.preimage {E Y : C ⥤ Type w} {U : Subfunctor Y} (h : DenseBelow F n U)
     (p : E ⟶ Y) : DenseBelow F n (U.preimage p) :=
   fun _ _ y k hk ↦ (subsingleton_ext_cokernel_congr (U.preimage_comp y p) k).1 (h (y ≫ p) k hk)
 
-/-- Density below `n` implies density below any smaller degree. -/
+/-- Density below {lean}`n` implies density below any smaller degree. -/
 private lemma DenseBelow.of_le {m : ℕ} {Y : C ⥤ Type w} {U : Subfunctor Y} (h : DenseBelow F n U)
     (hm : m ≤ n) : DenseBelow F m U :=
   fun _ _ y k hk ↦ h y k (by lia)
@@ -118,7 +154,8 @@ private lemma DenseBelow.of_le {m : ℕ} {Y : C ⥤ Type w} {U : Subfunctor Y} (
 private lemma denseBelow_top (Y : C ⥤ Type w) : DenseBelow F n (⊤ : Subfunctor Y) :=
   (isDenseFor_iff_forall_denseBelow _).1 (Subfunctor.isDenseFor_top Y) n
 
-/-- Over a corepresentable point, density below `n` makes the inclusion an equivalence below `n`. -/
+/-- Over a corepresentable point, density below {lean}`n` makes the inclusion an equivalence below
+{lean}`n`. -/
 private lemma DenseBelow.isExtEquivForBelow_preimage {Y : C ⥤ Type w} {U : Subfunctor Y}
     (h : DenseBelow F n U) {R : C ⥤ Type w} [R.IsCorepresentable] (y : R ⟶ Y) :
     IsExtEquivForBelow F n (Functor.whiskerRight (U.preimage y).ι AddCommGrpCat.free) :=
@@ -133,14 +170,16 @@ section LocalToGlobal
 variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})]
   {F : C ⥤ AddCommGrpCat.{max u v w}} {n : ℕ}
 
-/-- The local-to-global statement for density below `n`: if `U` is dense below `n`, then the
-relative cohomology `Extᵏ(ℤ[Y] / ℤ[U], F)` vanishes for `k < n`. -/
+/-- The local-to-global statement for density below {lean}`n`: if $`U` is dense below {lean}`n`,
+then the relative cohomology $`\operatorname{Ext}^k(\mathbb{Z}[Y] / \mathbb{Z}[U], F)` vanishes for
+$`k < n`. -/
 private def LocalToGlobal (F : C ⥤ AddCommGrpCat.{max u v w}) (n : ℕ) : Prop :=
   ∀ ⦃Y : C ⥤ Type (max u v w)⦄ (U : Subfunctor Y), DenseBelow F n U → ∀ k < n,
     Subsingleton (Ext.{t} (cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free)) F k)
 
-/-- Given the local-to-global statement below `n`, the inclusion `A ⟶ B` of subfunctors is an
-equivalence below `n` when `A` is dense below `n` in `B`. -/
+/-- Given the local-to-global statement below {lean}`n`, the inclusion $`A \longrightarrow B` of
+subfunctors is an equivalence below {lean}`n` when {lean}`A` is dense below {lean}`n` in {lean}`B`.
+-/
 private lemma LocalToGlobal.isExtEquivForBelow_homOfLe (hL : LocalToGlobal.{t} F n)
     {Y : C ⥤ Type (max u v w)} {A B : Subfunctor Y} (h : A ≤ B)
     (hd : DenseBelow F n (A.preimage B.ι)) :
@@ -149,7 +188,7 @@ private lemma LocalToGlobal.isExtEquivForBelow_homOfLe (hL : LocalToGlobal.{t} F
   rw [← Subfunctor.isoOfRangeEq_hom_ι _ (Subfunctor.range_homOfLe h), Functor.whiskerRight_comp]
   exact (isExtEquivForBelow_of_isIso _).comp hι
 
-/-- Given the local-to-global statement below `n`, density below `n` passes to larger
+/-- Given the local-to-global statement below {lean}`n`, density below {lean}`n` passes to larger
 subfunctors. -/
 private lemma LocalToGlobal.denseBelow_mono (hL : LocalToGlobal.{t} F n)
     {Y : C ⥤ Type (max u v w)} {U W : Subfunctor Y} (hU : DenseBelow F n U) (hUW : U ≤ W) :
@@ -160,7 +199,8 @@ private lemma LocalToGlobal.denseBelow_mono (hL : LocalToGlobal.{t} F n)
   rw [← Functor.whiskerRight_comp, Subfunctor.homOfLe_ι]
   exact hU.isExtEquivForBelow_preimage y
 
-/-- Given the local-to-global statement below `n`, density below `n` passes to intersections. -/
+/-- Given the local-to-global statement below {lean}`n`, density below {lean}`n` passes to
+intersections. -/
 private lemma LocalToGlobal.denseBelow_inf (hL : LocalToGlobal.{t} F n)
     {Y : C ⥤ Type (max u v w)} {U V : Subfunctor Y} (hU : DenseBelow F n U)
     (hV : DenseBelow F n V) : DenseBelow F n (U ⊓ V) := fun R _ y ↦ by
@@ -174,23 +214,23 @@ private lemma LocalToGlobal.denseBelow_inf (hL : LocalToGlobal.{t} F n)
   have h := hβ.comp (hU.isExtEquivForBelow_preimage y)
   rwa [← Functor.whiskerRight_comp, Subfunctor.homOfLe_ι] at h
 
-/-- The corepresentable functor of `c` used to cover functors. -/
+/-- The corepresentable functor of {lean}`c` used to cover functors. -/
 private abbrev coyo (c : C) : C ⥤ Type (max u v w) := uliftCoyoneda.{max u w}.obj (Opposite.op c)
 
-/-- The corepresentation of `coyo c` by `c`. -/
+/-- The corepresentation of {lean}`coyo c` by {lean}`c`. -/
 private noncomputable abbrev coyoRepr (c : C) : (coyo.{w} c).CorepresentableBy c :=
   Functor.corepresentableByUliftFunctorEquiv.symm
     (Functor.CorepresentableBy.coyoneda (Opposite.op c))
 
-/-- Given the local-to-global statement below `n`, the sections of `N` at `d` whose annihilator is
-dense below `n` form a subgroup. -/
+/-- Given the local-to-global statement below {lean}`n`, the sections of {lean}`N` at {lean}`d`
+whose annihilator is dense below {lean}`n` form a subgroup. -/
 private def denseAnnihilatorSubgroup (hL : LocalToGlobal.{t} F n)
     (N : C ⥤ AddCommGrpCat.{max u v w}) (d : C) : AddSubgroup (N.obj d) :=
   N.annihilatorSubgroup.{max u w} d (DenseBelow F n) (denseBelow_top _)
     (fun _ _ ha hb ↦ hL.denseBelow_inf ha hb) (fun _ _ hle hU ↦ hL.denseBelow_mono hU hle)
 
-/-- If the annihilators of all sections of each `N j` are dense below `n`, the same holds for the
-coproduct, given the local-to-global statement below `n`. -/
+/-- If the annihilators of all sections of each $`N(j)` are dense below {lean}`n`, the same holds
+for the coproduct, given the local-to-global statement below {lean}`n`. -/
 private lemma denseBelow_annihilatorSubfunctor_sigma (hL : LocalToGlobal.{t} F n)
     {J : Type (max u v w)} (N : J → C ⥤ AddCommGrpCat.{max u v w})
     (hN : ∀ j d (s : (N j).obj d), DenseBelow F n ((N j).annihilatorSubfunctor.{max u w} s)) (d : C)
@@ -210,8 +250,9 @@ private lemma denseBelow_annihilatorSubfunctor_sigma (hL : LocalToGlobal.{t} F n
   exact (Functor.mem_annihilatorSubgroup_iff ..).1 <|
     (QuotientAddGroup.eq_zero_iff s).1 (congrArg (fun g ↦ g.hom s) h_mk)
 
-/-- If `U` is dense below `n`, the annihilator of every section of `ℤ[h_c] / ℤ[U]` is dense below
-`n`, given the local-to-global statement below `n`. -/
+/-- If {lean}`U` is dense below {lean}`n`, the annihilator of every section of
+$`\mathbb{Z}[h_c] / \mathbb{Z}[U]` is dense below {lean}`n`, given the local-to-global statement
+below {lean}`n`. -/
 private lemma denseBelow_annihilatorSubfunctor_cokernel (hL : LocalToGlobal.{t} F n)
     {c : C} {U : Subfunctor (coyo.{w} c)} (hU : DenseBelow F n U) (d : C)
     (s : (cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free)).obj d) :
@@ -227,10 +268,10 @@ private lemma denseBelow_annihilatorSubfunctor_cokernel (hL : LocalToGlobal.{t} 
   exact (Functor.mem_annihilatorSubgroup_iff ..).2 <|
     hL.denseBelow_mono (hU.preimage _) (U.preimage_le_annihilatorSubfunctor_cokernel f)
 
-/-- **The covering step.** Assume the local-to-global statement below `n`, and that every functor
-whose sections have annihilators dense below `n` has no cohomology below `n`. Let `N` be generated
-by sections `s j ∈ N(c j)` killed by subfunctors `U j` that are dense below `n + 1`. Then
-`Extᵏ(N, F)` vanishes for `k ≤ n`. -/
+/-- *The covering step.* Assume the local-to-global statement below {lean}`n`, and that every
+functor whose sections have annihilators dense below {lean}`n` has no cohomology below {lean}`n`.
+Let {lean}`N` be generated by sections $`s j \in N(c j)` killed by subfunctors $`U(j)` that are
+dense below $`n + 1`. Then $`\operatorname{Ext}^k(N, F)` vanishes for $`k \le n`. -/
 private lemma subsingleton_ext_of_cover (hL : LocalToGlobal.{t} F n)
     (hA : ∀ N : C ⥤ AddCommGrpCat.{max u v w},
       (∀ d (s : N.obj d), DenseBelow F n (N.annihilatorSubfunctor.{max u w} s)) →
@@ -309,16 +350,18 @@ private lemma localToGlobal_and_subsingleton_ext (n : ℕ) :
         (fun s ↦ N.annihilatorSubfunctor.{max u w} s.2) (fun s ↦ hN _ _) (fun _ ↦ le_rfl)
         fun d x ↦ AddSubgroup.subset_closure ⟨⟨d, x⟩, 𝟙 d, by simp⟩
 
-/-- **Local-to-global for density.** If the subfunctor `U` of `Y` is dense for `F`, then the
-inclusion `ℤ[U] ⟶ ℤ[Y]` induces bijections `Extⁿ(ℤ[Y], F) ≃ Extⁿ(ℤ[U], F)` for all `n`. -/
+/-- *Local-to-global for density.* If the subfunctor {lean}`U` of {lean}`Y` is dense for {lean}`F`,
+then the inclusion $`\mathbb{Z}[U] \longrightarrow \mathbb{Z}[Y]` induces bijections
+$`\operatorname{Ext}^n(\mathbb{Z}[Y], F) \simeq \operatorname{Ext}^n(\mathbb{Z}[U], F)` for all
+{lean}`n`. -/
 theorem Subfunctor.IsDenseFor.isExtEquivFor {Y : C ⥤ Type (max u v w)} {U : Subfunctor Y}
     (h : U.IsDenseFor.{t} F) : IsExtEquivFor.{t} F (Functor.whiskerRight U.ι AddCommGrpCat.free) :=
   (isExtEquivFor_iff_of_shortExact U.shortExact_free).2 fun k ↦
     (localToGlobal_and_subsingleton_ext (k + 1)).1 U
       ((isDenseFor_iff_forall_denseBelow U).1 h _) k k.lt_succ_self
 
-/-- If the annihilator of every section of `N` is dense for `F`, then `Extᵏ(N, F)` vanishes in
-every degree `k`. -/
+/-- If the annihilator of every section of {lean}`N` is dense for {lean}`F`, then
+$`\operatorname{Ext}^k(N, F)` vanishes in every degree {lean}`k`. -/
 lemma subsingleton_ext_of_forall_isDenseFor_annihilatorSubfunctor
     {N : C ⥤ AddCommGrpCat.{max u v w}}
     (h : ∀ d (s : N.obj d), (N.annihilatorSubfunctor.{max u w} s).IsDenseFor.{t} F) (k : ℕ) :
@@ -326,8 +369,9 @@ lemma subsingleton_ext_of_forall_isDenseFor_annihilatorSubfunctor
   (localToGlobal_and_subsingleton_ext (k + 1)).2 N
     (fun d s ↦ (isDenseFor_iff_forall_denseBelow _).1 (h d s) _) k k.lt_succ_self
 
-/-- If every section of the kernel and of the cokernel of `α : M ⟶ N` is locally zero for `F`,
-that is, its annihilator is dense for `F`, then `α` is an equivalence for `F`. -/
+/-- If every section of the kernel and of the cokernel of $`\alpha : M \longrightarrow N` is locally
+zero for {lean}`F`, that is, its annihilator is dense for {lean}`F`, then {lean}`α` is an
+equivalence for {lean}`F`. -/
 theorem isExtEquivFor_of_isDenseFor_annihilatorSubfunctor {M N : C ⥤ AddCommGrpCat.{max u v w}}
     (α : M ⟶ N) (hker : ∀ d (s : (kernel α).obj d),
       ((kernel α).annihilatorSubfunctor.{max u w} s).IsDenseFor.{t} F)
@@ -349,7 +393,8 @@ section Calculus
 variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {F : C ⥤ AddCommGrpCat.{w}}
 
-/-- The preimage of a dense subfunctor `U` of `Y` under any map `p : E ⟶ Y` is dense in `E`. -/
+/-- The preimage of a dense subfunctor {lean}`U` of {lean}`Y` under any map
+$`p : E \longrightarrow Y` is dense in {lean}`E`. -/
 lemma IsDenseFor.preimage {E Y : C ⥤ Type w} {U : Subfunctor Y} (h : U.IsDenseFor.{t} F)
     (p : E ⟶ Y) : (U.preimage p).IsDenseFor.{t} F :=
   (isDenseFor_iff_forall_denseBelow _).2 fun n ↦
@@ -374,23 +419,23 @@ lemma IsDenseFor.inf {U V : Subfunctor Y} (hU : U.IsDenseFor.{t} F) (hV : V.IsDe
     (localToGlobal_and_subsingleton_ext n).1.denseBelow_inf
       ((isDenseFor_iff_forall_denseBelow U).1 hU n) ((isDenseFor_iff_forall_denseBelow V).1 hV n)
 
-/-- A subfunctor of `E` containing the preimage of a dense subfunctor under `p : E ⟶ Y` is
-dense. -/
+/-- A subfunctor of {lean}`E` containing the preimage of a dense subfunctor under
+$`p : E \longrightarrow Y` is dense. -/
 lemma IsDenseFor.of_preimage_le {E : C ⥤ Type (max u v w)} {U : Subfunctor Y}
     (h : U.IsDenseFor.{t} F) (p : E ⟶ Y) {W : Subfunctor E} (hW : U.preimage p ≤ W) :
     W.IsDenseFor.{t} F :=
   (h.preimage p).mono hW
 
-/-- If `A ≤ B` are subfunctors of `Y` and `A` is dense in `B`, the inclusion `ℤ[A] ⟶ ℤ[B]` is an
-equivalence for `F`. -/
+/-- If $`A \le B` are subfunctors of {lean}`Y` and {lean}`A` is dense in {lean}`B`, the inclusion
+$`\mathbb{Z}[A] \longrightarrow \mathbb{Z}[B]` is an equivalence for {lean}`F`. -/
 lemma IsDenseFor.isExtEquivFor_homOfLe {A B : Subfunctor Y} (hAB : A ≤ B)
     (h : (A.preimage B.ι).IsDenseFor.{t} F) :
     IsExtEquivFor.{t} F (Functor.whiskerRight (homOfLe hAB) AddCommGrpCat.free) :=
   (isExtEquivFor_map_iff_of_range_eq ((Functor.whiskeringRight C _ _).obj AddCommGrpCat.free) _
     (range_homOfLe hAB)).2 h.isExtEquivFor
 
-/-- If `V` is dense in `Y` and the preimage of `U` in `V` is dense in `V`, then `U` is dense in
-`Y`. -/
+/-- If {lean}`V` is dense in {lean}`Y` and the preimage of {lean}`U` in {lean}`V` is dense in
+{lean}`V`, then {lean}`U` is dense in {lean}`Y`. -/
 lemma IsDenseFor.trans {U V : Subfunctor Y} (h : V.IsDenseFor.{t} F)
     (k : (U.preimage V.ι).IsDenseFor.{t} F) : U.IsDenseFor.{t} F := by
   refine (isDenseFor_iff_forall_isExtEquivFor U).2 fun R _ y ↦ ?_
@@ -411,8 +456,8 @@ lemma IsDenseFor.trans {U V : Subfunctor Y} (h : V.IsDenseFor.{t} F)
   refine (h_left_eqv.comp_iff_right _).1 ?_
   rwa [← Functor.whiskerRight_comp, homOfLe_ι]
 
-/-- Let `W` be dense in `Y`. If `u : X ⟶ Y` restricts to an equivalence `u⁻¹ W ⟶ W`, then `u` is
-an equivalence for `F`. -/
+/-- Let {lean}`W` be dense in {lean}`Y`. If $`u : X \longrightarrow Y` restricts to an equivalence
+$`u^{-1} W \longrightarrow W`, then {lean}`u` is an equivalence for {lean}`F`. -/
 lemma IsDenseFor.isExtEquivFor_of_fromPreimage {X : C ⥤ Type (max u v w)} {W : Subfunctor Y}
     {u : X ⟶ Y} (hd : W.IsDenseFor.{t} F)
     (h : IsExtEquivFor.{t} F (Functor.whiskerRight (W.fromPreimage u) AddCommGrpCat.free)) :

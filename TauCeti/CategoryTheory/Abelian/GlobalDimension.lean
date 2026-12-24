@@ -9,17 +9,19 @@ public import TauCeti.CategoryTheory.Abelian.Injective.Dimension.Basic
 
 import TauCeti.Algebra.Homology.Ext.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Global dimension of an abelian category
 
-The global dimension is the supremum of the projective dimensions of the objects. It is also
-the supremum of their injective dimensions, since both use the same vanishing bounds on all
-pairs of objects. The value is `⊥` exactly when every object is zero. Equivalences and
+The global dimension is the supremum of the projective dimensions of the objects. It is also the
+supremum of their injective dimensions, since both use the same vanishing bounds on all pairs of
+objects. The value is {lean}`(⊥ : WithBot ℕ∞)` exactly when every object is zero. Equivalences and
 opposition preserve the global dimension.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §9, p. 42.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §9, p. 42.
 -/
 
 public section
@@ -38,7 +40,8 @@ noncomputable def globalDimension : WithBot ℕ∞ :=
 /-- The supremum formula for global dimension. -/
 theorem globalDimension_def : globalDimension C = ⨆ X : C, projectiveDimension X := (rfl)
 
-/-- The global dimension is at most `d` iff every object has projective dimension at most `d`. -/
+/-- The global dimension is at most {lean}`d` iff every object has projective dimension at most
+{lean}`d`. -/
 theorem globalDimension_le_iff (d : WithBot ℕ∞) :
     globalDimension C ≤ d ↔ ∀ X : C, projectiveDimension X ≤ d :=
   iSup_le_iff
@@ -49,18 +52,20 @@ theorem projectiveDimension_le_globalDimension (X : C) :
     projectiveDimension X ≤ globalDimension C :=
   le_iSup (fun X : C ↦ projectiveDimension X) X
 
-/-- The global dimension is at most `n` iff all objects have projective dimension at most `n`. -/
+/-- The global dimension is at most {lean}`n` iff all objects have projective dimension at most
+{lean}`n`. -/
 theorem globalDimension_le_iff_hasProjectiveDimensionLE (n : ℕ) :
     globalDimension C ≤ n ↔ ∀ X : C, HasProjectiveDimensionLE X n := by
   simp only [globalDimension_le_iff, projectiveDimension_le_iff]
 
-/-- The global dimension is at most `n` iff all objects have injective dimension at most `n`. -/
+/-- The global dimension is at most {lean}`n` iff all objects have injective dimension at most
+{lean}`n`. -/
 theorem globalDimension_le_iff_hasInjectiveDimensionLE (n : ℕ) :
     globalDimension C ≤ n ↔ ∀ X : C, HasInjectiveDimensionLE X n :=
   (globalDimension_le_iff_hasProjectiveDimensionLE C n).trans
     (TauCeti.forall_hasProjectiveDimensionLE_iff_forall_hasInjectiveDimensionLE n)
 
-/-- The global dimension is `⊥` exactly when every object is zero. -/
+/-- The global dimension is {lean}`(⊥ : WithBot ℕ∞)` exactly when every object is zero. -/
 theorem globalDimension_eq_bot_iff :
     globalDimension C = ⊥ ↔ ∀ X : C, IsZero X := by
   simp only [globalDimension, iSup_eq_bot, projectiveDimension_eq_bot_iff]

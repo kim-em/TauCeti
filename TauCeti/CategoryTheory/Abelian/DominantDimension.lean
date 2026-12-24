@@ -13,27 +13,30 @@ public import TauCeti.CategoryTheory.Abelian.Injective.MinimalCoresolution
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 import TauCeti.CategoryTheory.Abelian.Injective.Basic
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant dimension
 
-An object `X` of an abelian category has a *projective-injective coresolution with `n` terms* when
+An object `X` of an abelian category has a _projective-injective coresolution with `n` terms_ when
 there is an exact sequence `0 → X → I⁰ → ⋯ → Iⁿ⁻¹`, exact at `X` and at `I⁰, …, Iⁿ⁻²`, whose terms
 are projective and injective (`CategoryTheory.HasProjectiveInjectiveCoresolution`). It is defined
 as being an `n`-th syzygy relative to the projective-injective objects
 (`CategoryTheory.ObjectProperty.IsSyzygy`), which in an abelian category is the same
-(`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`). The **dominant dimension**
+(`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`). The *dominant dimension*
 `dom.dim X ∈ ℕ∞` is the supremum of such `n` (`CategoryTheory.dominantDimension`). For `n = 0` the
 condition always holds, so `dom.dim X ≥ 0`, and `dom.dim X = ⊤` when `X` is itself projective and
 injective, through `0 → X → X → 0 → 0 → ⋯`.
 
-For the module category of an Artin algebra this is the dominant dimension of [ARS, §VI.5]: it is
+For the module category of an Artin algebra this is the dominant dimension of \[ARS, §VI.5\]: it is
 read off the minimal injective coresolution, whose first `n` terms are projective exactly when
 `n ≤ dom.dim X`
 (`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.natCast_le_dominantDimension_iff`).
 For modules over other rings it is a different number from the established one, which asks the
 terms of the minimal injective coresolution to be flat rather than projective (Hoshino; Xi calls
-this the *flat-dominant dimension*). The flat version is not defined here.
+this the _flat-dominant dimension_). The flat version is not defined here.
 
 Since projective-injective coresolutions are closed under extensions and retracts
 (`CategoryTheory.HasProjectiveInjectiveCoresolution.of_shortExact`,
@@ -82,10 +85,10 @@ categories.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §VI.5, p. 211.
-* M. Hoshino, *On dominant dimension of Noetherian rings*, Osaka J. Math. 26 (1989), 275–280.
-* C. Xi, *Frobenius bimodules and flat-dominant dimensions*, arXiv:1903.07921v1, §1.
+* M. Hoshino, _On dominant dimension of Noetherian rings_, Osaka J. Math. 26 (1989), 275–280.
+* C. Xi, _Frobenius bimodules and flat-dominant dimensions_, arXiv:1903.07921v1, §1.
 -/
 
 public section
@@ -102,11 +105,13 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-/-- `X` has a **projective-injective coresolution with `n` terms**: it is an `n`-th syzygy
-(`CategoryTheory.ObjectProperty.IsSyzygy`) relative to the projective and injective objects. In an
-abelian category this means an exact sequence `0 → X → I⁰ → ⋯ → Iⁿ⁻¹`, exact at `X` and at
-`I⁰, …, Iⁿ⁻²`, with every `Iⁱ` projective and injective
-(`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`). For `n = 0` this always holds. -/
+/-- {lean}`X` has a *projective-injective coresolution with {lean}`n` terms*: it is an {lean}`n`-th
+syzygy ({name}`CategoryTheory.ObjectProperty.IsSyzygy`) relative to the projective and injective
+objects. In an abelian category this means an exact sequence
+$`0 \to X \to I^0 \to \cdots \to I^{n-1}`, exact at {lean}`X` and at $`I^0, \ldots, I^{n-2}`, with
+every $`I^i` projective and injective
+({forward}`CategoryTheory.hasProjectiveInjectiveCoresolution_iff`). For $`n = 0` this always holds.
+-/
 def HasProjectiveInjectiveCoresolution (X : C) (n : ℕ) : Prop :=
   ObjectProperty.IsSyzygy (fun Y ↦ Projective Y ∧ Injective Y) n X
 
@@ -115,12 +120,13 @@ theorem hasProjectiveInjectiveCoresolution_iff_isSyzygy {X : C} {n : ℕ} :
       ObjectProperty.IsSyzygy (fun Y ↦ Projective Y ∧ Injective Y) n X :=
   Iff.rfl
 
-/-- The **dominant dimension** `dom.dim X` of an object `X`: the supremum in
-`ℕ∞` of the `n` for which `X` has a projective-injective coresolution with `n` terms.
+/-- The *dominant dimension* $`\operatorname{dom.dim}(X)` of an object {lean}`X`: the supremum in
+{lean}`ℕ∞` of the $`n` for which {lean}`X` has a projective-injective coresolution with $`n` terms.
 
-For a module over an Artin algebra this is the dominant dimension of [ARS, §VI.5]. Over other
+For a module over an Artin algebra this is the dominant dimension of \[ARS, §VI.5\]. Over other
 rings the established notion asks the terms of the minimal injective coresolution to be flat
-(Hoshino), which can give a different number: for `ℤ` this one is `0` while the flat one is `1`. -/
+(Hoshino), which can give a different number: for $`\mathbb{Z}` this one is $`0` while the flat one
+is $`1`. -/
 noncomputable def dominantDimension (X : C) : ℕ∞ :=
   ⨆ (n : ℕ) (_ : HasProjectiveInjectiveCoresolution X n), (n : ℕ∞)
 
@@ -128,8 +134,8 @@ theorem dominantDimension_def (X : C) :
     dominantDimension X = ⨆ (n : ℕ) (_ : HasProjectiveInjectiveCoresolution X n), (n : ℕ∞) := by
   rw [dominantDimension]
 
-/-- `dom.dim X ≤ d` exactly when every length of a projective-injective coresolution of `X` is at
-most `d`. -/
+/-- $`\operatorname{dom.dim}(X) \le d` exactly when every length of a projective-injective
+coresolution of {lean}`X` is at most {lean}`d`. -/
 theorem dominantDimension_le_iff {X : C} {d : ℕ∞} :
     dominantDimension X ≤ d ↔ ∀ n : ℕ, HasProjectiveInjectiveCoresolution X n → (n : ℕ∞) ≤ d :=
   iSup₂_le_iff
@@ -153,7 +159,8 @@ theorem dominantDimension_eq_of_iso {X Y : C} (e : X ≅ Y) :
 theorem hasProjectiveInjectiveCoresolution_zero (X : C) : HasProjectiveInjectiveCoresolution X 0 :=
   ObjectProperty.isSyzygy_zero _ X
 
-/-- **`n ≤ dom.dim X` exactly when `X` has a projective-injective coresolution with `n` terms.** -/
+/-- *$`n \le \operatorname{dom.dim}(X)` exactly when {lean}`X` has a projective-injective
+coresolution with {lean}`n` terms.* -/
 theorem natCast_le_dominantDimension_iff {X : C} {n : ℕ} :
     (n : ℕ∞) ≤ dominantDimension X ↔ HasProjectiveInjectiveCoresolution X n := by
   rw [dominantDimension_def]
@@ -165,15 +172,16 @@ theorem dominantDimension_eq_top_iff {X : C} :
   simp only [← natCast_le_dominantDimension_iff]
   exact ENat.eq_top_iff_forall_ge
 
-/-- `dom.dim X ≤ n` exactly when `X` has no projective-injective coresolution with `n + 1`
-terms. -/
+/-- $`\operatorname{dom.dim}(X) \le n` exactly when {lean}`X` has no projective-injective
+coresolution with $`n + 1` terms. -/
 theorem dominantDimension_le_natCast_iff {X : C} {n : ℕ} :
     dominantDimension X ≤ n ↔ ¬HasProjectiveInjectiveCoresolution X (n + 1) := by
   rw [← natCast_le_dominantDimension_iff, Nat.cast_add, Nat.cast_one,
     ENat.add_one_le_iff (ENat.natCast_ne_top n), not_lt]
 
-/-- **A projective and injective object has dominant dimension `⊤`**, through the coresolution
-`0 → X → X → 0 → 0 → ⋯`. In particular a left self-injective ring has dominant dimension `⊤`. -/
+/-- *A projective and injective object has dominant dimension {lean}`(⊤ : ℕ∞)`*, through the
+coresolution $`0 \to X \to X \to 0 \to 0 \to \cdots`. In particular a left self-injective ring has
+dominant dimension {lean}`(⊤ : ℕ∞)`. -/
 theorem dominantDimension_eq_top [HasZeroObject C] (X : C) [Projective X] [Injective X] :
     dominantDimension X = ⊤ :=
   dominantDimension_eq_top_iff.2 (ObjectProperty.isSyzygy_of_prop
@@ -186,7 +194,7 @@ theorem Limits.IsZero.hasProjectiveInjectiveCoresolution {Z : C} (hZ : IsZero Z)
   exact ObjectProperty.isSyzygy_of_prop ⟨(isZero_zero C).projective, (isZero_zero C).injective⟩
     ⟨hZ.projective, hZ.injective⟩ n
 
-/-- A zero object has dominant dimension `⊤`. -/
+/-- A zero object has dominant dimension {lean}`(⊤ : ℕ∞)`. -/
 theorem Limits.IsZero.dominantDimension_eq_top {Z : C} (hZ : IsZero Z) :
     dominantDimension Z = ⊤ :=
   dominantDimension_eq_top_iff.2 hZ.hasProjectiveInjectiveCoresolution
@@ -205,8 +213,8 @@ theorem HasProjectiveInjectiveCoresolution.map (F : C ⥤ D) [F.PreservesZeroMor
   ObjectProperty.IsSyzygy.map F hF
     (fun _ hY ↦ ⟨F.projective_obj_of_projective hY.1, F.injective_obj_of_injective hY.2⟩) h
 
-/-- **Exact functors preserving projective and injective objects do not lower the dominant
-dimension.** Here exactness means preserving homology, monomorphisms and epimorphisms, as do
+/-- *Exact functors preserving projective and injective objects do not lower the dominant
+dimension.* Here exactness means preserving homology, monomorphisms and epimorphisms, as do
 functors preserving finite limits and finite colimits. -/
 theorem Functor.dominantDimension_le_obj (F : C ⥤ D) [F.PreservesZeroMorphisms]
     [F.PreservesHomology] [F.PreservesMonomorphisms] [F.PreservesEpimorphisms]
@@ -217,7 +225,7 @@ theorem Functor.dominantDimension_le_obj (F : C ⥤ D) [F.PreservesZeroMorphisms
     have := hS.epi_g
     hS.map F) le_rfl
 
-/-- **Equivalences preserve the dominant dimension.** -/
+/-- *Equivalences preserve the dominant dimension.* -/
 @[simp]
 theorem Functor.dominantDimension_obj (F : C ⥤ D) [F.IsEquivalence] (X : C) :
     dominantDimension (F.obj X) = dominantDimension X :=
@@ -233,24 +241,24 @@ section Abelian
 
 variable [Abelian C]
 
-/-- **Projective-injective coresolutions.** In an abelian category, `X` has a projective-injective
-coresolution with `n` terms exactly when there is an exact sequence `0 → X → I⁰ → ⋯ → Iⁿ⁻¹` with
-every `Iⁱ` projective and injective. -/
+/-- *Projective-injective coresolutions.* In an abelian category, {lean}`X` has a
+projective-injective coresolution with {lean}`n` terms exactly when there is an exact sequence
+$`0 \to X \to I^0 \to \cdots \to I^{n-1}` with every $`I^i` projective and injective. -/
 theorem hasProjectiveInjectiveCoresolution_iff {X : C} {n : ℕ} :
     HasProjectiveInjectiveCoresolution X n ↔ ∃ S : ComposableArrows C (n + 1),
       S.IsCoresolution ∧ Nonempty (S.obj' 1 ≅ X) ∧
         ∀ (i : ℕ) (hi : i < n), Projective (S.obj' (i + 2)) ∧ Injective (S.obj' (i + 2)) :=
   ObjectProperty.isSyzygy_iff_exists_isCoresolution
 
-/-- Projective-injective coresolutions of a retract: if `Y` has one with `n` terms, so does every
-retract of `Y`. -/
+/-- Projective-injective coresolutions of a retract: if {lean}`Y` has one with {lean}`n` terms, so
+does every retract of {lean}`Y`. -/
 theorem HasProjectiveInjectiveCoresolution.of_retract {X Y : C} {n : ℕ} (r : Retract X Y)
     (h : HasProjectiveInjectiveCoresolution Y n) : HasProjectiveInjectiveCoresolution X n :=
   ObjectProperty.IsSyzygy.of_retract (fun _ h ↦ h.2)
     (fun A B ↦ projective_and_injective_biprod A B) r h
 
 /-- Projective-injective coresolutions of an extension: if the ends of a short exact sequence have
-projective-injective coresolutions with `n` terms, so does the middle. -/
+projective-injective coresolutions with {lean}`n` terms, so does the middle. -/
 theorem HasProjectiveInjectiveCoresolution.of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     {n : ℕ} (h₁ : HasProjectiveInjectiveCoresolution S.X₁ n)
     (h₃ : HasProjectiveInjectiveCoresolution S.X₃ n) : HasProjectiveInjectiveCoresolution S.X₂ n :=
@@ -258,8 +266,8 @@ theorem HasProjectiveInjectiveCoresolution.of_shortExact {S : ShortComplex C} (h
     (fun A B ↦ projective_and_injective_biprod A B) hS h₁ h₃
 
 /-- Projective-injective coresolutions along a projective-injective extension: if
-`0 → X → I → Z → 0` is short exact with `I` projective and injective, and `Z` has a
-projective-injective coresolution with `n` terms, then `X` has one with `n + 1` terms. -/
+$`0 \to X \to I \to Z \to 0` is short exact with $`I` projective and injective, and $`Z` has a
+projective-injective coresolution with {lean}`n` terms, then $`X` has one with $`n + 1` terms. -/
 theorem HasProjectiveInjectiveCoresolution.succ_of_shortExact {S : ShortComplex C}
     (hS : S.ShortExact) [Projective S.X₂] [Injective S.X₂] {n : ℕ}
     (h : HasProjectiveInjectiveCoresolution S.X₃ n) :
@@ -268,9 +276,9 @@ theorem HasProjectiveInjectiveCoresolution.succ_of_shortExact {S : ShortComplex 
   exact (ObjectProperty.isSyzygy_succ_iff _ n S.X₁).2
     ⟨S, hS, ⟨Iso.refl _⟩, ⟨inferInstance, inferInstance⟩, h⟩
 
-/-- An object of injective dimension at most `n` is projective and injective if it has an
-initial segment of a projective-injective coresolution with `n + 1` terms.
-Exactness is required only at the starting object and the first `n` projective-injective terms. -/
+/-- An object of injective dimension at most {lean}`n` is projective and injective if it has an
+initial segment of a projective-injective coresolution with $`n + 1` terms. Exactness is required
+only at the starting object and the first {lean}`n` projective-injective terms. -/
 theorem HasProjectiveInjectiveCoresolution.projective_and_injective_of_hasInjectiveDimensionLE
     {X : C} {n : ℕ} (h : HasProjectiveInjectiveCoresolution X (n + 1))
     (hdim : HasInjectiveDimensionLE X n) : Projective X ∧ Injective X := by
@@ -290,29 +298,29 @@ theorem HasProjectiveInjectiveCoresolution.projective_and_injective_of_hasInject
     let r : Retract X S.X₂ := e.retract.trans ⟨S.f, s.r, s.f_r⟩
     exact ⟨r.projective, r.injective⟩
 
-/-- If an object of injective dimension at most `n` is not both projective and injective,
-its dominant dimension is at most `n`. -/
+/-- If an object of injective dimension at most {lean}`n` is not both projective and injective,
+its dominant dimension is at most {lean}`n`. -/
 theorem dominantDimension_le_of_hasInjectiveDimensionLE {X : C} {n : ℕ}
     (hdim : HasInjectiveDimensionLE X n) (hX : ¬ (Projective X ∧ Injective X)) :
     dominantDimension X ≤ n :=
   dominantDimension_le_natCast_iff.mpr
     fun h ↦ hX (h.projective_and_injective_of_hasInjectiveDimensionLE hdim)
 
-/-- **The case `dom.dim X ≥ 1`.** It holds exactly when `X` embeds into a projective-injective
-object. -/
+/-- *The case $`\operatorname{dom.dim}(X) \ge 1`.* It holds exactly when {lean}`X` embeds into a
+projective-injective object. -/
 theorem one_le_dominantDimension_iff {X : C} :
     1 ≤ dominantDimension X ↔ ∃ (I : C) (ι : X ⟶ I), Mono ι ∧ Projective I ∧ Injective I := by
   rw [← Nat.cast_one, natCast_le_dominantDimension_iff, HasProjectiveInjectiveCoresolution,
     ObjectProperty.isSyzygy_one_iff]
 
-/-- **The case `dom.dim X = 0`.** It holds exactly when `X` embeds into no projective-injective
-object. -/
+/-- *The case $`\operatorname{dom.dim}(X) = 0`.* It holds exactly when {lean}`X` embeds into no
+projective-injective object. -/
 theorem dominantDimension_eq_zero_iff {X : C} :
     dominantDimension X = 0 ↔ ¬∃ (I : C) (ι : X ⟶ I), Mono ι ∧ Projective I ∧ Injective I := by
   rw [← one_le_dominantDimension_iff, Order.one_le_iff_ne_zero, not_not]
 
-/-- **The case `dom.dim X ≥ 2`.** It holds exactly when `X` has an injective copresentation
-`0 → X → I⁰ → I¹` by projective-injective objects. -/
+/-- *The case $`\operatorname{dom.dim}(X) \ge 2`.* It holds exactly when {lean}`X` has an injective
+copresentation $`0 \to X \to I^0 \to I^1` by projective-injective objects. -/
 theorem two_le_dominantDimension_iff {X : C} :
     2 ≤ dominantDimension X ↔
       ∃ (I₀ I₁ : C) (f : X ⟶ I₀) (g : I₀ ⟶ I₁) (w : f ≫ g = 0), Mono f ∧
@@ -323,9 +331,9 @@ theorem two_le_dominantDimension_iff {X : C} :
 
 namespace ComposableArrows.IsMinimalInjectiveCoresolution
 
-/-- **The dominant dimension from the minimal injective coresolution.** If `E` is a minimal
-injective coresolution of `X` with `n` terms, then `n ≤ dom.dim X` exactly when the terms of `E`
-are projective. -/
+/-- *The dominant dimension from the minimal injective coresolution.* If {lean}`E` is a minimal
+injective coresolution of {lean}`X` with {lean}`n` terms, then $`n \le \operatorname{dom.dim}(X)`
+exactly when the terms of {lean}`E` are projective. -/
 theorem natCast_le_dominantDimension_iff {n : ℕ} {E : ComposableArrows C (n + 1)}
     (hE : E.IsMinimalInjectiveCoresolution) {X : C} (e : E.obj' 1 ≅ X) :
     (n : ℕ∞) ≤ dominantDimension X ↔ ∀ (i : ℕ) (hi : i < n), Projective (E.obj' (i + 2)) := by
@@ -343,12 +351,13 @@ theorem natCast_le_dominantDimension_iff {n : ℕ} {E : ComposableArrows C (n + 
 
 end ComposableArrows.IsMinimalInjectiveCoresolution
 
-/-- **Retracts.** If `X` is a retract of `Y`, then `dom.dim Y ≤ dom.dim X`. -/
+/-- *Retracts.* If {lean}`X` is a retract of {lean}`Y`, then
+$`\operatorname{dom.dim}(Y) \le \operatorname{dom.dim}(X)`. -/
 theorem Retract.dominantDimension_le {X Y : C} (r : Retract X Y) :
     dominantDimension Y ≤ dominantDimension X :=
   iSup₂_le fun _ hn ↦ natCast_le_dominantDimension_iff.2 (hn.of_retract r)
 
-/-- **Extensions.** The dominant dimension of the middle term of a short exact sequence is at least
+/-- *Extensions.* The dominant dimension of the middle term of a short exact sequence is at least
 the minimum of those of its ends. -/
 theorem ShortComplex.ShortExact.min_dominantDimension_le {S : ShortComplex C} (hS : S.ShortExact) :
     min (dominantDimension S.X₁) (dominantDimension S.X₃) ≤ dominantDimension S.X₂ := by
@@ -356,15 +365,17 @@ theorem ShortComplex.ShortExact.min_dominantDimension_le {S : ShortComplex C} (h
   rw [le_min_iff, natCast_le_dominantDimension_iff, natCast_le_dominantDimension_iff] at hn
   exact natCast_le_dominantDimension_iff.2 (hn.1.of_shortExact hS hn.2)
 
-/-- **Projective-injective extensions.** If `0 → X → I → Z → 0` is short exact with `I` projective
-and injective, then `dom.dim Z ≥ n` implies `dom.dim X ≥ n + 1`. -/
+/-- *Projective-injective extensions.* If $`0 \to X \to I \to Z \to 0` is short exact with $`I`
+projective and injective, then $`\operatorname{dom.dim}(Z) \ge n` implies
+$`\operatorname{dom.dim}(X) \ge n + 1`. -/
 theorem ShortComplex.ShortExact.natCast_add_one_le_dominantDimension {S : ShortComplex C}
     (hS : S.ShortExact) [Projective S.X₂] [Injective S.X₂] {n : ℕ}
     (h : (n : ℕ∞) ≤ dominantDimension S.X₃) : ((n + 1 : ℕ) : ℕ∞) ≤ dominantDimension S.X₁ :=
   natCast_le_dominantDimension_iff.2
     ((natCast_le_dominantDimension_iff.1 h).succ_of_shortExact hS)
 
-/-- **Biproducts.** The dominant dimension of `X ⊞ Y` is the minimum of those of `X` and `Y`. -/
+/-- *Biproducts.* The dominant dimension of {lean}`X ⊞ Y` is the minimum of those of {lean}`X` and
+{lean}`Y`. -/
 @[simp]
 theorem dominantDimension_biprod (X Y : C) :
     dominantDimension (X ⊞ Y) = min (dominantDimension X) (dominantDimension Y) :=
@@ -372,7 +383,7 @@ theorem dominantDimension_biprod (X Y : C) :
     (Retract.dominantDimension_le ⟨biprod.inr, biprod.snd, by simp⟩))
     (ShortComplex.Splitting.ofHasBinaryBiproduct X Y).shortExact.min_dominantDimension_le
 
-/-- **Finite biproducts.** The dominant dimension of a finite biproduct is the infimum of those of
+/-- *Finite biproducts.* The dominant dimension of a finite biproduct is the infimum of those of
 its summands. -/
 @[simp]
 theorem dominantDimension_biproduct {J : Type w} [Finite J] (f : J → C) [HasBiproduct f] :

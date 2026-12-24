@@ -11,26 +11,30 @@ public import TauCeti.Algebra.Category.Grp.FunctorTensor
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat-valued projective presentations of functors to abelian groups
 
-Every functor `M : C ⥤ AddCommGrpCat` admits an epimorphism `∐_i ℤ[h_{c_i}] ⟶ M` from a
-coproduct of free abelian functors on corepresentable functors `uliftCoyoneda`
-(`CategoryTheory.Abelian.exists_epi_coproduct_free_uliftCoyoneda`). Together with
-coproduct preservation of whiskering by `AddCommGrpCat.free`, this yields both:
+Every functor $`M` from $`C` to {name}`AddCommGrpCat` admits an epimorphism
+$`\coprod_i \mathbb{Z}[h_{c_i}] \to M` from a coproduct of free abelian functors on corepresentable
+functors {name (full := CategoryTheory.uliftCoyoneda)}`uliftCoyoneda`
+({forward}`CategoryTheory.Abelian.exists_epi_coproduct_free_uliftCoyoneda`). Together with coproduct
+preservation of whiskering by {name}`AddCommGrpCat.free`, this yields both:
 
-* `CategoryTheory.Abelian.exists_free_coproduct_uliftCoyoneda_shortExact`: a short exact sequence
-  `0 → K → ℤ[∐_i h_{c_i}] → M → 0`;
-* `CategoryTheory.Abelian.exists_flat_projective_shortExact`: a short exact sequence
-  `0 → K → P → M → 0` with `P` projective and both `P` and `K` having flat values.
+* {forward}`CategoryTheory.Abelian.exists_free_coproduct_uliftCoyoneda_shortExact`: a short exact
+  sequence $`0 \to K \to \mathbb{Z}[\coprod_i h_{c_i}] \to M \to 0`;
+* {forward}`CategoryTheory.Abelian.exists_flat_projective_shortExact`: a short exact sequence
+  $`0 \to K \to P \to M \to 0` with $`P` projective and both $`P` and $`K` having flat values.
 
 ## References
 
-* `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  files `src/Lib/General/Algebra/LongExactSequences.lean` (`New.Variety.exists_acyclic_cover`) and
-  `src/Lib/Cohomology/TorsionTheories.lean` (the flat-kernel step of
-  `New.Variety.exists_isTensorClass`). Adapted and generalized from these declarations.
+* grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
+  files src/Lib/General/Algebra/LongExactSequences.lean (the source's acyclic cover lemma) and
+  src/Lib/Cohomology/TorsionTheories.lean (the flat-kernel step of
+  the source's tensor-class existence lemma). Adapted and generalized from these declarations.
 -/
 
 public section
@@ -41,8 +45,8 @@ universe w v u
 
 namespace CategoryTheory.Abelian
 
-/-- Every functor `M : C ⥤ AddCommGrpCat.{max u v w}` admits an epimorphism from a coproduct of
-free abelian functors on corepresentable functors `uliftCoyoneda`. -/
+/-- Every functor {lean}`M : C ⥤ AddCommGrpCat.{max u v w}` admits an epimorphism from a coproduct
+of free abelian functors on corepresentable functors {name}`uliftCoyoneda`. -/
 lemma exists_epi_coproduct_free_uliftCoyoneda {C : Type u} [Category.{v} C]
     (M : C ⥤ AddCommGrpCat.{max u v w}) :
     ∃ (ι : Type (max u v w)) (c : ι → C)
@@ -68,9 +72,9 @@ lemma exists_epi_coproduct_free_uliftCoyoneda {C : Type u} [Category.{v} C]
       AddCommGrpCat.id_apply]
   exact ⟨ι, Sigma.fst, p, NatTrans.epi_of_epi_app p⟩
 
-/-- Every functor `M : C ⥤ AddCommGrpCat.{max u v w}` fits into a short exact sequence
-`0 ⟶ K ⟶ ℤ[∐_i h_{c_i}] ⟶ M ⟶ 0` from the free abelian functor on a coproduct of corepresentable
-functors `uliftCoyoneda`. -/
+/-- Every functor {lean}`M : C ⥤ AddCommGrpCat.{max u v w}` fits into a short exact sequence
+$`0 \to K \to \mathbb{Z}[\coprod_i h_{c_i}] \to M \to 0` from the free abelian functor on a
+coproduct of corepresentable functors {name}`uliftCoyoneda`. -/
 theorem exists_free_coproduct_uliftCoyoneda_shortExact {C : Type u} [Category.{v} C]
     (M : C ⥤ AddCommGrpCat.{max u v w}) :
     ∃ (ι : Type (max u v w)) (c : ι → C) (S : ShortComplex (C ⥤ AddCommGrpCat.{max u v w})),
@@ -87,8 +91,8 @@ theorem exists_free_coproduct_uliftCoyoneda_shortExact {C : Type u} [Category.{v
   have : Epi p := epi_comp _ _
   exact ⟨ι, c, ShortComplex.kernelSequence p, TauCeti.kernelSequence_shortExact p, rfl, rfl⟩
 
-/-- Every functor `M : C ⥤ AddCommGrpCat` fits into a short exact sequence `0 → K → P → M → 0`
-with `P` projective and both `P` and `K` flat-valued. -/
+/-- Every functor {lean}`M : C ⥤ AddCommGrpCat` fits into a short exact sequence
+$`0 \to K \to P \to M \to 0` with $`P` projective and both $`P` and $`K` flat-valued. -/
 lemma exists_flat_projective_shortExact {C : Type u} [Category.{v} C]
     (M : C ⥤ AddCommGrpCat.{max u v w}) :
     ∃ (K P : C ⥤ AddCommGrpCat.{max u v w}) (f : K ⟶ P) (p : P ⟶ M) (hfp : f ≫ p = 0),

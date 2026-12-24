@@ -19,48 +19,57 @@ import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 import TauCeti.Algebra.Category.Grp.Preadditive
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 import TauCeti.AlgebraicTopology.ExtraDegeneracy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witnessed chains and cocycle classes in functor cohomology
 
-For functors `V, L : C ⥤ Type w` and a relation `R : Subfunctor (V ⊗ L)`,
-`CategoryTheory.Witnessed.functor R m` is the functor of points of `V` equipped with `m` witnesses
-`(x, l₁, …, lₘ)` with each `(x, lⱼ) ∈ R`. Reindexing witnesses assembles the positive-degree
-functors into an augmented simplicial object `CategoryTheory.Witnessed.augmented R` over `V`,
-whose alternating face map complex defines the boundary maps
-`CategoryTheory.Witnessed.boundary R m`. Pointwise over each object `A : C`, choosing a witness
-for each point in the image of `R` gives a pointwise extra degeneracy on the witnessed simplicial
-set, yielding exactness of the witnessed chain complex in positive degrees
-(`CategoryTheory.Witnessed.shortExact_boundaryFromCoker`).
+For functors $`V, L \colon C \to \mathrm{Type}_w`$ and a relation $`R`$, a
+{name (full := CategoryTheory.Subfunctor)}`Subfunctor` of $`V \otimes L`$,
+{forward_lean}`CategoryTheory.Witnessed.functor R m` is the functor of points of $`V`$ equipped
+with $`m`$ witnesses $`(x, l_1, \ldots, l_m)`$ with each $`(x, l_j) \in R`$. Reindexing witnesses
+assembles the positive-degree functors into an augmented simplicial object
+{forward_lean}`CategoryTheory.Witnessed.augmented R` over $`V`$, whose alternating face map complex
+defines the boundary maps {forward_lean}`CategoryTheory.Witnessed.boundary R m`. Pointwise over each
+object $`A`$ of $`C`$, choosing a witness for each point in the image of $`R`$ gives a pointwise
+extra degeneracy on the witnessed simplicial set, yielding exactness of the witnessed chain complex
+in positive degrees ({forward}`CategoryTheory.Witnessed.shortExact_boundaryFromCoker`).
 
-When every point of `U : Subfunctor V` admits a witness, splicing these short exact sequences
-gives a universal class `CategoryTheory.Witnessed.universalClass` in
-`Extⁿ(ℤ[V] / ℤ[U], coker(∂_n))` and assigns to every cocycle `y : coker(∂_n) ⟶ F` its class
-`CategoryTheory.Witnessed.cocycleClass`. Given an exact additive functor `Φ`, comparison maps on
-witnessed chains commuting with reindexing, and a map `α` compatible with `fromRelative`,
-`CategoryTheory.Witnessed.map_cocycleClass` identifies the transported class with the cocycle class
-of the induced morphism on `coker(∂'_n)`.
+When every point of a subfunctor $`U`$ of $`V`$ admits a witness, splicing these short exact
+sequences gives a universal class {forward}`CategoryTheory.Witnessed.universalClass` in
+$`\operatorname{Ext}^n(\mathbb{Z}[V] / \mathbb{Z}[U], \operatorname{coker}(\partial_n))`$ and
+assigns to every cocycle $`y \colon \operatorname{coker}(\partial_n) \to F`$ its class
+{forward}`CategoryTheory.Witnessed.cocycleClass`. Given an exact additive functor $`\Phi`$,
+comparison maps on witnessed chains commuting with reindexing, and a map $`\alpha`$ compatible with
+{forward}`CategoryTheory.Witnessed.fromRelative`,
+{forward}`CategoryTheory.Witnessed.map_cocycleClass` identifies the transported class with the
+cocycle class of the induced morphism on $`\operatorname{coker}(\partial'_n)`$.
 
-For graph relations `CategoryTheory.Subfunctor.graph q`, this file also provides:
+For the graph relation {name}`CategoryTheory.Subfunctor.graph` of a morphism $`q`$, this file also
+provides:
 
-* the base-point projection `CategoryTheory.Witnessed.fst`, the identification of one-witness
-  points with `L` (`CategoryTheory.Witnessed.functorOneGraphIso`), and the degree-0 isomorphism
-  `CategoryTheory.Witnessed.isIso_boundaryFromCoker_zero`; and
-* the comparison map `CategoryTheory.Functor.witnessedComparison` between witnessed functors along
-  relation-preserving maps, together with its pullback property for graph relations
-  (`CategoryTheory.Functor.isPullback_witnessedComparison_graph`).
+* the base-point projection {forward}`CategoryTheory.Witnessed.fst`, the identification of
+  one-witness points with $`L`$ ({forward}`CategoryTheory.Witnessed.functorOneGraphIso`), and the
+  degree-0 isomorphism {forward}`CategoryTheory.Witnessed.isIso_boundaryFromCoker_zero`; and
+* the comparison map {forward}`CategoryTheory.Functor.witnessedComparison` between witnessed
+  functors along relation-preserving maps, together with its pullback property for graph relations
+  ({forward}`CategoryTheory.Functor.isPullback_witnessedComparison_graph`).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/BijectiveComparisons.lean` (declarations `New.Variety.witnessed`,
-  `New.Variety.witnessed.reindexWitness`, `New.Variety.witnessed.boundary`,
-  `New.Variety.witnessed.boundary_comp_boundary`, `New.Variety.witnessed.boundaryFromCoker`,
-  `New.Variety.witnessed.noWitness`, `New.Variety.witnessed.shortExact_boundaryFromCoker`,
-  `New.Variety.witnessed.universalClass`, `New.Variety.witnessed.cocycleClass`,
-  `New.Variety.witnessed.map_cocycleClass`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  Adapted to Mathlib's `SimplicialObject.Augmented`, `ExtraDegeneracy`, `cokernel`,
-  `ShortComplex.ShortExact`, and `Abelian.Ext`.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/Etale/BijectiveComparisons.lean (the source's witnessed functor, its witness
+  reindexing, boundary maps and the identity that two consecutive boundaries compose to zero, the
+  boundary map from the cokernel, the no-witness case, the short exactness of the boundary
+  sequence, the universal class, the cocycle class and its transport along functors); Apache 2.0,
+  Copyright 2026 Anthropic, PBC. Adapted to Mathlib's
+  {name (full := CategoryTheory.SimplicialObject.Augmented)}`SimplicialObject.Augmented`,
+  {name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy)}`ExtraDegeneracy`,
+  {name (full := CategoryTheory.Limits.cokernel)}`cokernel`,
+  {name (full := CategoryTheory.ShortComplex.ShortExact)}`ShortComplex.ShortExact`, and
+  {name (full := CategoryTheory.Abelian.Ext)}`Abelian.Ext`.
 -/
 
 public section
@@ -74,35 +83,37 @@ namespace CategoryTheory.Witnessed
 
 variable {C : Type u} [Category.{v} C] {V L : C ⥤ Type w} (R : Subfunctor (V ⊗ L))
 
-/-- The functor of points of `V` together with `m` witnesses in `L` satisfying `R`. -/
+/-- The functor of points of {lean}`V` together with {lean}`m` witnesses in {lean}`L` satisfying
+{lean}`R`. -/
 @[expose] def functor (m : ℕ) : C ⥤ Type w where
   obj A := { t : V.obj A × (Fin m → L.obj A) // ∀ i : Fin m, (t.fst, t.snd i) ∈ R.obj A }
   map f := TypeCat.ofHom fun t ↦
     ⟨(V.map f t.val.fst, fun i ↦ L.map f (t.val.snd i)), fun i ↦ R.map f (t.property i)⟩
 
-/-- Mapping a witnessed point along `f : A ⟶ B` maps its underlying point of `V`. -/
+/-- Mapping a witnessed point along $`f : A \longrightarrow B` maps its underlying point of
+{lean}`V`. -/
 @[simp]
 lemma functor_map_apply_fst {m : ℕ} {A B : C} (f : A ⟶ B) (t : (functor R m).obj A) :
     ((functor R m).map f t).val.fst = V.map f t.val.fst :=
   (rfl)
 
-/-- Mapping a witnessed point along `f : A ⟶ B` maps each witness in `L`. -/
+/-- Mapping a witnessed point along $`f : A \longrightarrow B` maps each witness in {lean}`L`. -/
 @[simp]
 lemma functor_map_apply_snd {m : ℕ} {A B : C} (f : A ⟶ B) (t : (functor R m).obj A) (i : Fin m) :
     ((functor R m).map f t).val.snd i = L.map f (t.val.snd i) :=
   (rfl)
 
-/-- Reindex the witnesses of a point along `g : Fin m → Fin n`. -/
+/-- Reindex the witnesses of a point along {lean}`g : Fin m → Fin n`. -/
 def reindex {m n : ℕ} (g : Fin m → Fin n) : functor R n ⟶ functor R m where
   app _ := TypeCat.ofHom fun t ↦ ⟨(t.val.fst, t.val.snd ∘ g), fun i ↦ t.property (g i)⟩
 
-/-- Reindexing preserves the underlying point of `V`. -/
+/-- Reindexing preserves the underlying point of {lean}`V`. -/
 @[simp]
 lemma reindex_app_fst {m n : ℕ} (g : Fin m → Fin n) (A : C) (t : (functor R n).obj A) :
     ((reindex R g).app A t).val.fst = t.val.fst :=
   (rfl)
 
-/-- Reindexing composes the witness tuple with `g`. -/
+/-- Reindexing composes the witness tuple with {lean}`g`. -/
 @[simp]
 lemma reindex_app_snd {m n : ℕ} (g : Fin m → Fin n) (A : C) (t : (functor R n).obj A)
     (i : Fin m) :
@@ -120,36 +131,39 @@ lemma reindex_comp {k m n : ℕ} (f : Fin k → Fin m) (g : Fin m → Fin n) :
     reindex R g ≫ reindex R f = reindex R (g ∘ f) :=
   NatTrans.ext (funext fun _ ↦ ConcreteCategory.hom_ext _ _ fun _ ↦ Subtype.ext (Prod.ext rfl rfl))
 
-/-- The natural isomorphism from points with `0` witnesses to `V` forgetting the empty tuple. -/
+/-- The natural isomorphism from points with $`0` witnesses to {lean}`V` forgetting the empty tuple.
+-/
 def functorZeroIso : functor R 0 ≅ V :=
   NatIso.ofComponents fun A ↦
     ((Equiv.subtypeUnivEquiv fun _ ↦ nofun).trans
       (Equiv.prodUnique (V.obj A) (Fin 0 → L.obj A))).toIso
 
-/-- The forward map of `functorZeroIso` projects to the underlying point of `V`. -/
+/-- The forward map of {name}`functorZeroIso` projects to the underlying point of {lean}`V`. -/
 @[simp]
 lemma functorZeroIso_hom_app (A : C) (t : (functor R 0).obj A) :
     (functorZeroIso R).hom.app A t = t.val.fst :=
   (rfl)
 
-/-- The inverse map of `functorZeroIso` preserves the underlying point of `V`. -/
+/-- The inverse map of {name}`functorZeroIso` preserves the underlying point of {lean}`V`. -/
 @[simp]
 lemma functorZeroIso_inv_app_fst (A : C) (x : V.obj A) :
     ((functorZeroIso R).inv.app A x).val.fst = x :=
   (rfl)
 
-/-- The projection `functor R m ⟶ V` forgetting the `m` witnesses and keeping the base point. -/
+/-- The projection {lean}`functor R m ⟶ V` forgetting the {lean}`m` witnesses and keeping the base
+point. -/
 def fst (m : ℕ) : functor R m ⟶ V where
   app _ := TypeCat.ofHom fun t ↦ t.val.fst
 
-/-- Evaluating `Witnessed.fst R m` at `t` returns the underlying point `t.val.fst`. -/
+/-- Evaluating {lean}`Witnessed.fst R m` at {lean}`t` returns the underlying point
+{lean}`t.val.fst`. -/
 @[simp]
 lemma fst_app (m : ℕ) (A : C) (t : (functor R m).obj A) :
     (fst R m).app A t = t.val.fst :=
   (rfl)
 
-/-- For the graph relation `Subfunctor.graph q` of `q : L ⟶ V`, points with one witness are
-naturally isomorphic to `L`. -/
+/-- For the graph relation {lean}`Subfunctor.graph q` of $`q : L \longrightarrow V`, points with one
+witness are naturally isomorphic to {lean}`L`. -/
 def functorOneGraphIso {V L : C ⥤ Type w} (q : L ⟶ V) :
     functor (Subfunctor.graph q) 1 ≅ L :=
   NatIso.ofComponents (fun A ↦ Equiv.toIso
@@ -161,30 +175,31 @@ def functorOneGraphIso {V L : C ⥤ Type w} (q : L ⟶ V) :
     ext s
     rfl
 
-/-- The forward map of `functorOneGraphIso q` extracts the unique witness. -/
+/-- The forward map of {lean}`functorOneGraphIso q` extracts the unique witness. -/
 @[simp]
 lemma functorOneGraphIso_hom_app {V L : C ⥤ Type w} (q : L ⟶ V) (A : C)
     (s : (functor (Subfunctor.graph q) 1).obj A) :
     (functorOneGraphIso q).hom.app A s = s.val.snd 0 :=
   (rfl)
 
-/-- The inverse map of `functorOneGraphIso q` has base point `q.app A l`. -/
+/-- The inverse map of {lean}`functorOneGraphIso q` has base point {lean}`q.app A l`. -/
 @[simp]
 lemma functorOneGraphIso_inv_app_val_fst {V L : C ⥤ Type w} (q : L ⟶ V) (A : C) (l : L.obj A) :
     ((functorOneGraphIso q).inv.app A l).val.fst = q.app A l :=
   (rfl)
 
-/-- The inverse map of `functorOneGraphIso q` puts `l` in every witness slot. -/
+/-- The inverse map of {lean}`functorOneGraphIso q` puts {lean}`l` in every witness slot. -/
 @[simp]
 lemma functorOneGraphIso_inv_app_val_snd {V L : C ⥤ Type w} (q : L ⟶ V) (A : C) (l : L.obj A)
     (i : Fin 1) :
     ((functorOneGraphIso q).inv.app A l).val.snd i = l :=
   (rfl)
 
-/-- The augmented simplicial object of witnessed points `⦋k⦌ ↦ functor R (k + 1)` augmented over
-`V` via `functorZeroIso`. Marked `@[expose]` so that under `module`, the public morphism lemmas
-(`augmented_left_map`, `augmented_left_δ`, `augmented_left_σ`, `augmented_hom_app_zero`) typecheck
-without `eqToHom` casts. -/
+/-- The augmented simplicial object of witnessed points
+$`[k] \mapsto \operatorname{functor}(R, k + 1)` augmented over {lean}`V` via {name}`functorZeroIso`.
+Marked {attr}`@[expose]` so that under {tactic}`module`, the public morphism lemmas
+({forward}`augmented_left_map`, {forward}`augmented_left_δ`, {forward}`augmented_left_σ`,
+{forward}`augmented_hom_app_zero`) typecheck without {name}`eqToHom` casts. -/
 @[expose] def augmented : SimplicialObject.Augmented (C ⥤ Type w) :=
   SimplicialObject.augment
     { obj := fun k ↦ functor R (k.unop.len + 1)
@@ -199,69 +214,73 @@ without `eqToHom` casts. -/
       funext i
       exact Fin.elim0 i)
 
-/-- The object of `(augmented R).left` in simplicial degree `k` is `functor R (k.unop.len + 1)`. -/
+/-- The object of {lean}`(augmented R).left` in simplicial degree {lean}`k` is
+{lean}`functor R (k.unop.len + 1)`. -/
 @[simp]
 lemma augmented_left_obj (k : SimplexCategoryᵒᵖ) :
     (augmented R).left.obj k = functor R (k.unop.len + 1) :=
   (rfl)
 
-/-- Morphisms in `(augmented R).left` are given by `reindex`. -/
+/-- Morphisms in {lean}`(augmented R).left` are given by {name}`reindex`. -/
 @[simp]
 lemma augmented_left_map {k₁ k₂ : SimplexCategoryᵒᵖ} (f : k₁ ⟶ k₂) :
     (augmented R).left.map f = reindex R f.unop.toOrderHom :=
   (rfl)
 
-/-- The augmentation target of `augmented R` is `V`. -/
+/-- The augmentation target of {lean}`augmented R` is {lean}`V`. -/
 @[simp]
 lemma augmented_right : (augmented R).right = V :=
   (rfl)
 
-/-- The degree-`0` augmentation map of `augmented R` forgets the single witness via
-`functorZeroIso`. -/
+/-- The degree-$`0` augmentation map of {lean}`augmented R` forgets the single witness via
+{name}`functorZeroIso`. -/
 @[simp]
 lemma augmented_hom_app_zero :
     (augmented R).hom.app (op ⦋0⦌) = reindex R Fin.elim0 ≫ (functorZeroIso R).hom :=
   (rfl)
 
-/-- Face maps of `(augmented R).left` are given by `reindex` along `Fin.succAbove`. -/
+/-- Face maps of {lean}`(augmented R).left` are given by {name}`reindex` along
+{name}`Fin.succAbove`. -/
 @[simp]
 lemma augmented_left_δ {n : ℕ} (j : Fin (n + 2)) :
     (augmented R).left.δ j = reindex R j.succAbove :=
   (rfl)
 
-/-- Degeneracy maps of `(augmented R).left` are given by `reindex` along `Fin.predAbove`. -/
+/-- Degeneracy maps of {lean}`(augmented R).left` are given by {name}`reindex` along
+{name}`Fin.predAbove`. -/
 @[simp]
 lemma augmented_left_σ {n : ℕ} (i : Fin (n + 1)) :
     (augmented R).left.σ i = reindex R i.predAbove :=
   (rfl)
 
-/-- The augmented simplicial object of free abelian groups on witnessed points. Marked `@[expose]`
-so that under `module`, its public morphism lemmas typecheck without `eqToHom` casts. -/
+/-- The augmented simplicial object of free abelian groups on witnessed points. Marked
+{attr}`@[expose]` so that under {tactic}`module`, its public morphism lemmas typecheck without
+{name}`eqToHom` casts. -/
 @[expose] noncomputable def augmentedFree : SimplicialObject.Augmented (C ⥤ AddCommGrpCat.{w}) :=
   ((SimplicialObject.Augmented.whiskering _ _).obj
     ((Functor.whiskeringRight C (Type w) AddCommGrpCat.{w}).obj AddCommGrpCat.free)).obj
       (augmented R)
 
-/-- The object of `(augmentedFree R).left` in simplicial degree `k`. -/
+/-- The object of {lean}`(augmentedFree R).left` in simplicial degree {lean}`k`. -/
 @[simp]
 lemma augmentedFree_left_obj (k : SimplexCategoryᵒᵖ) :
     (augmentedFree R).left.obj k = functor R (k.unop.len + 1) ⋙ AddCommGrpCat.free :=
   (rfl)
 
-/-- Morphisms in `(augmentedFree R).left` are given by whiskering `reindex` with
-`AddCommGrpCat.free`. -/
+/-- Morphisms in {lean}`(augmentedFree R).left` are given by whiskering {name}`reindex` with
+{name}`AddCommGrpCat.free`. -/
 @[simp]
 lemma augmentedFree_left_map {k₁ k₂ : SimplexCategoryᵒᵖ} (f : k₁ ⟶ k₂) :
     (augmentedFree R).left.map f =
       Functor.whiskerRight (reindex R f.unop.toOrderHom) AddCommGrpCat.free :=
   (rfl)
 
-/-- The augmentation target of `augmentedFree R` is `V ⋙ AddCommGrpCat.free`. -/
+/-- The augmentation target of {lean}`augmentedFree R` is {lean}`V ⋙ AddCommGrpCat.free`. -/
 @[simp]
 lemma augmentedFree_right : (augmentedFree R).right = V ⋙ AddCommGrpCat.free :=
   (rfl)
 
-/-- The degree-`0` augmentation map of `augmentedFree R`. -/
+/-- The degree-$`0` augmentation map of {lean}`augmentedFree R`. -/
 @[simp]
 lemma augmentedFree_hom_app_zero :
     (augmentedFree R).hom.app (op ⦋0⦌) =
@@ -269,48 +288,51 @@ lemma augmentedFree_hom_app_zero :
   dsimp [augmentedFree]
   exact Category.comp_id _
 
-/-- Face maps of `(augmentedFree R).left` are given by whiskering `reindex R j.succAbove`. -/
+/-- Face maps of {lean}`(augmentedFree R).left` are given by whiskering
+{lean}`reindex R j.succAbove`. -/
 @[simp]
 lemma augmentedFree_left_δ {n : ℕ} (j : Fin (n + 2)) :
     (augmentedFree R).left.δ j =
       Functor.whiskerRight (reindex R j.succAbove) AddCommGrpCat.free :=
   (rfl)
 
-/-- Degeneracy maps of `(augmentedFree R).left` are given by whiskering
-`reindex R i.predAbove`. -/
+/-- Degeneracy maps of {lean}`(augmentedFree R).left` are given by whiskering
+{lean}`reindex R i.predAbove`. -/
 @[simp]
 lemma augmentedFree_left_σ {n : ℕ} (i : Fin (n + 1)) :
     (augmentedFree R).left.σ i =
       Functor.whiskerRight (reindex R i.predAbove) AddCommGrpCat.free :=
   (rfl)
 
-/-- The alternating-sum boundary map from chains with `m + 1` witnesses to chains with `m`
-witnesses, defined from the augmentation in degree `0` and the alternating face map complex of
-`augmentedFree R` in positive degrees. -/
+/-- The alternating-sum boundary map from chains with $`m + 1` witnesses to chains with {lean}`m`
+witnesses, defined from the augmentation in degree $`0` and the alternating face map complex of
+{lean}`augmentedFree R` in positive degrees. -/
 noncomputable def boundary : (m : ℕ) →
     functor R (m + 1) ⋙ AddCommGrpCat.free ⟶ functor R m ⋙ AddCommGrpCat.free
   | 0 => Functor.whiskerRight (reindex R Fin.elim0) AddCommGrpCat.free
   | m + 1 => AlternatingFaceMapComplex.objD (augmentedFree R).left m
 
-/-- In degree `0`, `boundary R 0` is whiskering `reindex R Fin.elim0` along `AddCommGrpCat.free`. -/
+/-- In degree $`0`, {lean}`boundary R 0` is whiskering {lean}`reindex R Fin.elim0` along
+{name}`AddCommGrpCat.free`. -/
 @[simp]
 lemma boundary_zero :
     boundary R 0 = Functor.whiskerRight (reindex R Fin.elim0) AddCommGrpCat.free :=
   (rfl)
 
-/-- In positive degrees, `boundary R (m + 1)` is `AlternatingFaceMapComplex.objD` of
-`(augmentedFree R).left`. -/
+/-- In positive degrees, {lean}`boundary R (m + 1)` is {name}`AlternatingFaceMapComplex.objD` of
+{lean}`(augmentedFree R).left`. -/
 lemma boundary_succ (m : ℕ) :
     boundary R (m + 1) = AlternatingFaceMapComplex.objD (augmentedFree R).left m :=
   (rfl)
 
-/-- In positive degrees, `boundary R (m + 1)` agrees with the differential `d (m + 1) m` of
-`AlternatingFaceMapComplex.obj (augmentedFree R).left`. -/
+/-- In positive degrees, {lean}`boundary R (m + 1)` agrees with the differential
+{lean}`(AlternatingFaceMapComplex.obj (augmentedFree R).left).d (m + 1) m` of
+{lean}`AlternatingFaceMapComplex.obj (augmentedFree R).left`. -/
 lemma boundary_succ_eq_alternatingFaceMapComplex_d (m : ℕ) :
     boundary R (m + 1) = (AlternatingFaceMapComplex.obj (augmentedFree R).left).d (m + 1) m := by
   rw [boundary_succ, AlternatingFaceMapComplex.obj_d_eq, AlternatingFaceMapComplex.objD]
 
-/-- Explicit alternating-sum formula for `boundary R m` in all degrees. -/
+/-- Explicit alternating-sum formula for {lean}`boundary R m` in all degrees. -/
 lemma boundary_eq_sum (m : ℕ) :
     boundary R m = ∑ j : Fin (m + 1), (-1 : ℤ) ^ j.val •
       Functor.whiskerRight (reindex R j.succAbove) AddCommGrpCat.free := by
@@ -346,21 +368,21 @@ noncomputable def boundaryFromCoker (m : ℕ) :
     cokernel (boundary R (m + 1)) ⟶ functor R m ⋙ AddCommGrpCat.free :=
   cokernel.desc (boundary R (m + 1)) (boundary R m) (boundary_comp_boundary R m)
 
-/-- Composing `cokernel.π (boundary R (m + 1))` with `boundaryFromCoker R m` recovers
-`boundary R m`. -/
+/-- Composing {lean}`cokernel.π (boundary R (m + 1))` with {lean}`boundaryFromCoker R m` recovers
+{lean}`boundary R m`. -/
 @[reassoc (attr := simp)]
 lemma cokernel_π_boundaryFromCoker (m : ℕ) :
     cokernel.π (boundary R (m + 1)) ≫ boundaryFromCoker R m = boundary R m :=
   cokernel.π_desc _ _ _
 
-/-- Composing `boundaryFromCoker R m` with `cokernel.π (boundary R m)` is zero. -/
+/-- Composing {lean}`boundaryFromCoker R m` with {lean}`cokernel.π (boundary R m)` is zero. -/
 @[reassoc (attr := simp)]
 lemma boundaryFromCoker_comp_cokernel_π (m : ℕ) :
     boundaryFromCoker R m ≫ cokernel.π (boundary R m) = 0 :=
   (cancel_epi (cokernel.π (boundary R (m + 1)))).mp (by simp [cokernel.condition])
 
-/-- Pointwise over `A : C`, the augmented simplicial set of witnessed points augmented over the
-subtype of points of `V.obj A` that admit a witness in `L.obj A`. -/
+/-- Pointwise over $`A : C`, the augmented simplicial set of witnessed points augmented over the
+subtype of points of {lean}`V.obj A` that admit a witness in {lean}`L.obj A`. -/
 private def augmentedPointwise (A : C) : SimplicialObject.Augmented (Type w) :=
   SimplicialObject.augment
     { obj := fun k ↦ (functor R (k.unop.len + 1)).obj A
@@ -371,21 +393,21 @@ private def augmentedPointwise (A : C) : SimplicialObject.Augmented (Type w) :=
     (TypeCat.ofHom fun t ↦ ⟨t.val.fst, _, t.property 0⟩)
     (fun _ _ _ ↦ ConcreteCategory.hom_ext _ _ fun _ ↦ Subtype.ext (by simp))
 
-/-- The object of `(augmentedPointwise R A).left` in simplicial degree `k`. -/
+/-- The object of {lean}`(augmentedPointwise R A).left` in simplicial degree {lean}`k`. -/
 @[simp]
 private lemma augmentedPointwise_left_obj (A : C) (k : SimplexCategoryᵒᵖ) :
     (augmentedPointwise R A).left.obj k = (functor R (k.unop.len + 1)).obj A :=
   (rfl)
 
-/-- The augmentation target of `augmentedPointwise R A` is the subtype of points of `V.obj A`
-admitting a witness. -/
+/-- The augmentation target of {lean}`augmentedPointwise R A` is the subtype of points of
+{lean}`V.obj A` admitting a witness. -/
 @[simp]
 private lemma augmentedPointwise_right (A : C) :
     (augmentedPointwise R A).right = { x : V.obj A // ∃ l : L.obj A, (x, l) ∈ R.obj A } :=
   (rfl)
 
-/-- The degree-`0` augmentation of `augmentedPointwise R A` forgets the witness while remembering
-its existence. -/
+/-- The degree-$`0` augmentation of {lean}`augmentedPointwise R A` forgets the witness while
+remembering its existence. -/
 @[simp]
 private lemma augmentedPointwise_hom_app_zero (A : C) :
     (augmentedPointwise R A).hom.app (op ⦋0⦌) =
@@ -393,19 +415,21 @@ private lemma augmentedPointwise_hom_app_zero (A : C) :
         (⟨t.val.fst, _, t.property 0⟩ : { x : V.obj A // ∃ l : L.obj A, (x, l) ∈ R.obj A }) :=
   (rfl)
 
-/-- Face maps of `augmentedPointwise R A` are given by `reindex` along `Fin.succAbove`. -/
+/-- Face maps of {lean}`augmentedPointwise R A` are given by {name}`reindex` along
+{name}`Fin.succAbove`. -/
 @[simp]
 private lemma augmentedPointwise_left_δ (A : C) {n : ℕ} (i : Fin (n + 2)) :
     (augmentedPointwise R A).left.δ i = (reindex R i.succAbove).app A :=
   (rfl)
 
-/-- Degeneracy maps of `augmentedPointwise R A` are given by `reindex` along `Fin.predAbove`. -/
+/-- Degeneracy maps of {lean}`augmentedPointwise R A` are given by {name}`reindex` along
+{name}`Fin.predAbove`. -/
 @[simp]
 private lemma augmentedPointwise_left_σ (A : C) {n : ℕ} (i : Fin (n + 1)) :
     (augmentedPointwise R A).left.σ i = (reindex R i.predAbove).app A :=
   (rfl)
 
-/-- Prepend the chosen witness for `t.val.fst` to a witnessed tuple `t`. -/
+/-- Prepend the chosen witness for {lean}`t.val.fst` to a witnessed tuple {lean}`t`. -/
 private noncomputable def consWitness (A : C) {n : ℕ} (t : (functor R (n + 1)).obj A) :
     (functor R (n + 2)).obj A :=
   let h : ∃ l, (t.val.fst, l) ∈ R.obj A := ⟨_, t.property 0⟩
@@ -451,8 +475,8 @@ private lemma consWitness_comp_reindex_predAbove_succ (A : C) {n : ℕ}
     | zero => simp [Fin.predAbove]
     | succ j => simp [Fin.succ_predAbove_succ]))
 
-/-- Choosing a witness for each point of `V.obj A` admitting one gives an extra degeneracy on
-`augmentedPointwise R A`. -/
+/-- Choosing a witness for each point of {lean}`V.obj A` admitting one gives an extra degeneracy on
+{lean}`augmentedPointwise R A`. -/
 private noncomputable def extraDegeneracyPointwise (A : C) :
     SimplicialObject.Augmented.ExtraDegeneracy (augmentedPointwise R A) where
   s' := TypeCat.ofHom fun x ↦ ⟨(x.val, fun _ ↦ x.property.choose), fun _ ↦ x.property.choose_spec⟩
@@ -467,8 +491,9 @@ private noncomputable def extraDegeneracyPointwise (A : C) :
   s_comp_σ _ i := ConcreteCategory.hom_ext _ _ (consWitness_comp_reindex_predAbove_succ R A i)
 
 open scoped Classical in
-/-- Pointwise contracting homotopy map `ℤ[functor R m](A) ⟶ ℤ[functor R (m + 1)](A)` induced by
-`extraDegeneracyPointwise R A`. -/
+/-- Pointwise contracting homotopy map
+$`\mathbb{Z}[\operatorname{functor}(R, m)](A) \longrightarrow \mathbb{Z}[\operatorname{functor}(R, m + 1)](A)`
+induced by {lean}`extraDegeneracyPointwise R A`. -/
 private noncomputable def pointwiseContraction (A : C) : (m : ℕ) →
     (functor R m ⋙ AddCommGrpCat.free).obj A ⟶ (functor R (m + 1) ⋙ AddCommGrpCat.free).obj A
   | 0 => AddCommGrpCat.ofHom <| FreeAddCommGroup.lift fun t ↦
@@ -478,14 +503,14 @@ private noncomputable def pointwiseContraction (A : C) : (m : ℕ) →
       else 0
   | m + 1 => ((extraDegeneracyPointwise R A).map AddCommGrpCat.free).s m
 
-/-- Defining equation of `pointwiseContraction` in positive degrees. -/
+/-- Defining equation of {name}`pointwiseContraction` in positive degrees. -/
 private lemma pointwiseContraction_succ (A : C) (k : ℕ) :
     pointwiseContraction R A (k + 1) =
       ((extraDegeneracyPointwise R A).map AddCommGrpCat.free).s k :=
   rfl
 
 /-- The differential of the pointwise alternating face map complex agrees with
-`(boundary R (k + 1)).app A`. -/
+{lean}`(boundary R (k + 1)).app A`. -/
 private lemma alternatingFaceMapComplex_pointwise_d (A : C) (k : ℕ) :
     (AlternatingFaceMapComplex.obj
       ((((SimplicialObject.Augmented.whiskering (Type w) AddCommGrpCat.{w}).obj
@@ -503,7 +528,7 @@ private lemma alternatingFaceMapComplex_pointwise_d (A : C) (k : ℕ) :
 
 variable {R}
 
-/-- Evaluating the boundary map on a generator `FreeAddCommGroup.of t`. -/
+/-- Evaluating the boundary map on a generator {lean}`FreeAddCommGroup.of t`. -/
 lemma boundary_app_of {m : ℕ} {A : C} (t : (functor R (m + 1)).obj A) :
     (boundary R m).app A (FreeAddCommGroup.of t) =
       ∑ j : Fin (m + 1), (-1 : ℤ) ^ j.val •
@@ -513,7 +538,7 @@ lemma boundary_app_of {m : ℕ} {A : C} (t : (functor R (m + 1)).obj A) :
   rw [NatTrans.app_zsmul, Functor.whiskerRight_app]
   exact congrArg ((-1 : ℤ) ^ j.val • ·) (FreeAddCommGroup.map_of_apply t)
 
-/-- A point of `V` admitting a witness maps to zero in `cokernel (boundary R 0)`. -/
+/-- A point of {lean}`V` admitting a witness maps to zero in {lean}`cokernel (boundary R 0)`. -/
 lemma cokernel_π_boundary_zero_of_exists {A : C} {t : (functor R 0).obj A}
     (h : ∃ l : L.obj A, (t.val.fst, l) ∈ R.obj A) :
     (cokernel.π (boundary R 0)).app A (FreeAddCommGroup.of t) = 0 := by
@@ -530,8 +555,8 @@ lemma cokernel_π_boundary_zero_of_exists {A : C} {t : (functor R 0).obj A}
     exact AddCommGrpCat.zero_apply _ _ _
   exact (congrArg ((cokernel.π (boundary R 0)).app A) h0.symm).trans hcond
 
-/-- In degree `0`, composing the augmentation of `augmentedPointwise R A` with the extra
-degeneracy section agrees with `(boundary R 0).app A ≫ pointwiseContraction R A 0`. -/
+/-- In degree $`0`, composing the augmentation of {lean}`augmentedPointwise R A` with the extra
+degeneracy section agrees with {lean}`(boundary R 0).app A ≫ pointwiseContraction R A 0`. -/
 private lemma boundary_zero_app_comp_pointwiseContraction (A : C) :
     (((SimplicialObject.Augmented.whiskering _ _).obj AddCommGrpCat.free).obj
       (augmentedPointwise R A)).hom.app (op ⦋0⦌) ≫
@@ -561,8 +586,8 @@ private lemma boundary_zero_app_comp_pointwiseContraction (A : C) :
     exact (FreeAddCommGroup.lift_apply_of _ _).trans (dite_eq_left h_wit)
   exact hL.trans hR.symm
 
-/-- `pointwiseContraction R A` is a contracting homotopy of the witnessed chain complex at `A`:
-`∂_m ≫ s_m + s_{m+1} ≫ ∂_{m+1} = 𝟙`. -/
+/-- {lean}`pointwiseContraction R A` is a contracting homotopy of the witnessed chain complex at
+{lean}`A`: $`\partial_m \gg s_m + s_{m+1} \gg \partial_{m+1} = \mathbb{1}`. -/
 private lemma boundary_app_comp_pointwiseContraction_add (A : C) (m : ℕ) :
     (boundary R m).app A ≫ pointwiseContraction R A m +
       pointwiseContraction R A (m + 1) ≫ (boundary R (m + 1)).app A = 𝟙 _ := by
@@ -578,7 +603,7 @@ private lemma boundary_app_comp_pointwiseContraction_add (A : C) (m : ℕ) :
       alternatingFaceMapComplex_pointwise_d R A (m + 1),
       ← pointwiseContraction_succ R A m, ← pointwiseContraction_succ R A (m + 1)] at h
 
-/-- The induced boundary map `boundaryFromCoker R m` is a monomorphism. -/
+/-- The induced boundary map {lean}`boundaryFromCoker R m` is a monomorphism. -/
 instance mono_boundaryFromCoker (m : ℕ) : Mono (boundaryFromCoker R m) := by
   have (A : C) : Mono ((boundaryFromCoker R m).app A) := by
     have h_fac : (boundaryFromCoker R m).app A ≫ pointwiseContraction R A m ≫
@@ -602,7 +627,8 @@ instance mono_boundaryFromCoker (m : ℕ) : Mono (boundaryFromCoker R m) := by
     exact mono_of_mono_fac h_fac
   exact NatTrans.mono_of_mono_app _
 
-/-- For every `m`, the sequence `0 ⟶ coker(∂_{m+1}) ⟶ ℤ[functor R m] ⟶ coker(∂_m) ⟶ 0`
+/-- For every {lean}`m`, the sequence
+$`0 \to \operatorname{coker}(\partial_{m+1}) \to \mathbb{Z}[\operatorname{functor}(R, m)] \to \operatorname{coker}(\partial_m) \to 0`
 is short exact. -/
 lemma shortExact_boundaryFromCoker (m : ℕ) :
     (ShortComplex.mk (boundaryFromCoker R m) (cokernel.π (boundary R m))
@@ -622,7 +648,8 @@ section CocycleClass
 
 variable {U : Subfunctor V}
 
-/-- When every point of `V` admits a witness in `R`, `boundaryFromCoker R 0` is an isomorphism. -/
+/-- When every point of {lean}`V` admits a witness in {lean}`R`, {lean}`boundaryFromCoker R 0` is an
+isomorphism. -/
 lemma isIso_boundaryFromCoker_zero (R : Subfunctor (V ⊗ L))
     (hR : ∀ (A : C) (v : V.obj A), ∃ l : L.obj A, (v, l) ∈ R.obj A) :
     IsIso (boundaryFromCoker R 0) :=
@@ -632,7 +659,8 @@ lemma isIso_boundaryFromCoker_zero (R : Subfunctor (V ⊗ L))
       simp only [NatTrans.app_zero, AddCommGrpCat.hom_zero]
       exact cokernel_π_boundary_zero_of_exists (R := R) (hR A t.val.fst)))
 
-/-- The canonical map `ℤ[V] / ℤ[U] ⟶ coker(∂_0)` when every point of `U` admits a witness. -/
+/-- The canonical map $`\mathbb{Z}[V] / \mathbb{Z}[U] \to \operatorname{coker}(\partial_0)` when
+every point of {lean}`U` admits a witness. -/
 noncomputable def fromRelative
     (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A) :
     cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free) ⟶ cokernel (boundary R 0) :=
@@ -644,8 +672,8 @@ noncomputable def fromRelative
       AddCommGrpCat.free_map]
     exact cokernel_π_boundary_zero_of_exists (R := R) (hU A x.val x.property)
 
-/-- Composing `cokernel.π` with `fromRelative` factors through `(functorZeroIso R).inv` and
-`cokernel.π (boundary R 0)`. -/
+/-- Composing {name}`cokernel.π` with {name}`fromRelative` factors through
+{lean}`(functorZeroIso R).inv` and {lean}`cokernel.π (boundary R 0)`. -/
 @[reassoc (attr := simp)]
 lemma cokernel_π_fromRelative (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A) :
     cokernel.π (Functor.whiskerRight U.ι AddCommGrpCat.free) ≫ fromRelative hU =
@@ -653,8 +681,8 @@ lemma cokernel_π_fromRelative (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj
         cokernel.π (boundary R 0) :=
   cokernel.π_desc _ _ _
 
-/-- Comparison maps `q` on witnessed chains commuting with reindexing commute with the boundary
-maps. -/
+/-- Comparison maps {lean}`q` on witnessed chains commuting with reindexing commute with the
+boundary maps. -/
 lemma boundary_comp_of_reindex {C' : Type u'} [Category.{v'} C']
     {V' L' : C' ⥤ Type w'} {R' : Subfunctor (V' ⊗ L')}
     (Φ : (C ⥤ AddCommGrpCat.{w}) ⥤ (C' ⥤ AddCommGrpCat.{w'})) [Φ.Additive]
@@ -668,8 +696,8 @@ lemma boundary_comp_of_reindex {C' : Type u'} [Category.{v'} C']
   simp only [boundary_eq_sum, Preadditive.sum_comp, Functor.map_sum, Preadditive.comp_sum,
     Preadditive.zsmul_comp, Functor.map_zsmul, Preadditive.comp_zsmul, h_reindex]
 
-/-- The map `coker(∂'_m) ⟶ Φ(coker(∂_m))` induced by comparison maps `q` on witnessed chains
-that commute with reindexing. -/
+/-- The map $`\operatorname{coker}(\partial'_m) \to \Phi(\operatorname{coker}(\partial_m))` induced
+by comparison maps {lean}`q` on witnessed chains that commute with reindexing. -/
 noncomputable def cokernelMap {C' : Type u'} [Category.{v'} C']
     {V' L' : C' ⥤ Type w'} {R' : Subfunctor (V' ⊗ L')}
     (Φ : (C ⥤ AddCommGrpCat.{w}) ⥤ (C' ⥤ AddCommGrpCat.{w'})) [Φ.Additive]
@@ -684,7 +712,8 @@ noncomputable def cokernelMap {C' : Type u'} [Category.{v'} C']
     rw [← Category.assoc, boundary_comp_of_reindex Φ q h_reindex m, Category.assoc, ← Φ.map_comp,
       cokernel.condition, Φ.map_zero, comp_zero]
 
-/-- Composing `cokernel.π` with `cokernelMap` recovers `q m ≫ Φ.map (cokernel.π (boundary R m))`.
+/-- Composing {name}`cokernel.π` with {name}`cokernelMap` recovers
+{lean}`q m ≫ Φ.map (cokernel.π (boundary R m))`.
 -/
 @[reassoc (attr := simp)]
 lemma cokernel_π_cokernelMap {C' : Type u'} [Category.{v'} C']
@@ -702,29 +731,31 @@ lemma cokernel_π_cokernelMap {C' : Type u'} [Category.{v'} C']
 
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
-/-- The universal cohomology class in `Extⁿ(ℤ[V] / ℤ[U], coker(∂_n))` obtained by splicing the
-short exact sequences `shortExact_boundaryFromCoker`. -/
+/-- The universal cohomology class in
+$`\operatorname{Ext}^n(\mathbb{Z}[V] / \mathbb{Z}[U], \operatorname{coker}(\partial_n))` obtained by
+splicing the short exact sequences {name}`shortExact_boundaryFromCoker`. -/
 noncomputable def universalClass (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A) :
     ∀ n : ℕ, Ext.{t} (cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free))
       (cokernel (boundary R n)) n
   | 0 => Ext.mk₀ (fromRelative hU)
   | n + 1 => (universalClass hU n).comp (shortExact_boundaryFromCoker (R := R) n).extClass rfl
 
-/-- In degree `0`, `universalClass hU 0` is `Ext.mk₀ (fromRelative hU)`. -/
+/-- In degree $`0`, {lean}`universalClass hU 0` is {lean}`Ext.mk₀ (fromRelative hU)`. -/
 @[simp]
 lemma universalClass_zero (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A) :
     universalClass hU 0 = Ext.mk₀ (fromRelative hU) :=
   (rfl)
 
-/-- In degree `n + 1`, `universalClass hU (n + 1)` splices `universalClass hU n` with the
-extension class of `shortExact_boundaryFromCoker n`. -/
+/-- In degree $`n + 1`, {lean}`universalClass hU (n + 1)` splices {lean}`universalClass hU n` with
+the extension class of {lean}`shortExact_boundaryFromCoker (R := R) n`. -/
 @[simp]
 lemma universalClass_succ (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A) (n : ℕ) :
     universalClass hU (n + 1) =
       (universalClass hU n).comp (shortExact_boundaryFromCoker (R := R) n).extClass rfl :=
   (rfl)
 
-/-- The cohomology class in `Extⁿ(ℤ[V] / ℤ[U], F)` of a cocycle `y : coker(∂_n) ⟶ F`. -/
+/-- The cohomology class in $`\operatorname{Ext}^n(\mathbb{Z}[V] / \mathbb{Z}[U], F)` of a cocycle
+$`y : \operatorname{coker}(\partial_n) \to F`. -/
 noncomputable def cocycleClass (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A)
     (F : C ⥤ AddCommGrpCat.{w}) (n : ℕ) :
     (cokernel (boundary R n) ⟶ F) →+
@@ -732,16 +763,16 @@ noncomputable def cocycleClass (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj
   AddMonoidHom.mk' (fun y ↦ (universalClass hU n).comp (Ext.mk₀ y) (add_zero n)) fun y₁ y₂ ↦ by
     rw [Ext.mk₀_add, Ext.comp_add]
 
-/-- The cocycle class of `y : coker(∂_n) ⟶ F` is the push-forward of `universalClass hU n` along
-`Ext.mk₀ y`. -/
+/-- The cocycle class of $`y : \operatorname{coker}(\partial_n) \to F` is the push-forward of
+{lean}`universalClass hU n` along {lean}`Ext.mk₀ y`. -/
 @[simp]
 lemma cocycleClass_apply (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A)
     (F : C ⥤ AddCommGrpCat.{w}) (n : ℕ) (y : cokernel (boundary R n) ⟶ F) :
     cocycleClass hU F n y = (universalClass hU n).comp (Ext.mk₀ y) (add_zero n) :=
   (rfl)
 
-/-- Compatibility of `universalClass` with an exact additive functor `Φ` and comparison maps `q`
-commuting with reindexing. -/
+/-- Compatibility of {name}`universalClass` with an exact additive functor {lean}`Φ` and comparison
+maps {lean}`q` commuting with reindexing. -/
 lemma map_universalClass {C' : Type u'} [Category.{v'} C']
     [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w'})]
     {V' L' : C' ⥤ Type w'} {R' : Subfunctor (V' ⊗ L')} {U' : Subfunctor V'}
@@ -783,12 +814,13 @@ lemma map_universalClass {C' : Type u'} [Category.{v'} C']
     rw [← Ext.comp_assoc _ _ _ (zero_add m) rfl (zero_add (m + 1)), ih,
       Ext.comp_assoc_of_second_deg_zero, ← h_nat, ← Ext.comp_assoc_of_third_deg_zero]
 
-/-- Given an exact additive functor `Φ`, comparison maps `q` on witnessed chains commuting with
-reindexing, a map `α` with `α ≫ Φ.map (fromRelative hU)` matching `q 0` (`h₀`), and any
-`β : Φ.obj F ⟶ F'`, transporting `cocycleClass hU F n y` along `Φ`, `α`, and `β` yields
-`cocycleClass hU' F' n (cokernelMap Φ q h_reindex n ≫ Φ.map y ≫ β)`, where
-`cokernelMap Φ q h_reindex n ≫ Φ.map y ≫ β` is the map induced on `coker(∂'_n)` by
-`q n ≫ Φ.map (cokernel.π (boundary R n) ≫ y) ≫ β`. -/
+/-- Given an exact additive functor {lean}`Φ`, comparison maps {lean}`q` on witnessed chains
+commuting with reindexing, a map {lean}`α` with {lean}`α ≫ Φ.map (fromRelative hU)` matching
+{lean}`q 0` ({lean}`h₀`), and any {lean}`β : Φ.obj F ⟶ F'`, transporting
+{lean}`cocycleClass hU F n y` along {lean}`Φ`, {lean}`α`, and {lean}`β` yields
+{lean}`cocycleClass hU' F' n (cokernelMap Φ q h_reindex n ≫ Φ.map y ≫ β)`, where
+{lean}`cokernelMap Φ q h_reindex n ≫ Φ.map y ≫ β` is the map induced on
+$`\operatorname{coker}(\partial'_n)` by {lean}`q n ≫ Φ.map (cokernel.π (boundary R n) ≫ y) ≫ β`. -/
 lemma map_cocycleClass {C' : Type u'} [Category.{v'} C'] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w'})]
     {V' L' : C' ⥤ Type w'} {R' : Subfunctor (V' ⊗ L')} {U' : Subfunctor V'}
     (hU : ∀ A : C, ∀ x ∈ U.obj A, ∃ l : L.obj A, (x, l) ∈ R.obj A)
@@ -825,8 +857,8 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
 
-/-- The map on `m`-witnessed points induced by `(v, v₁)` preserving the witness relations
-`R' ⊆ E' ⊗ L'` and `R ⊆ E ⊗ L`. -/
+/-- The map on {lean}`m`-witnessed points induced by $`(v, v_1)` preserving the witness relations
+$`R' \subseteq E' \otimes L'` and $`R \subseteq E \otimes L`. -/
 def witnessedComparison (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L' : C' ⥤ Type w}
     (R : Subfunctor (E ⊗ L)) (R' : Subfunctor (E' ⊗ L'))
     (v : E' ⟶ φ ⋙ E) (v₁ : L' ⟶ φ ⋙ L)
@@ -842,7 +874,7 @@ def witnessedComparison (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L' : C' ⥤ Typ
     · exact NatTrans.naturality_apply v g t.val.fst
     · exact NatTrans.naturality_apply v₁ g (t.val.snd i)
 
-/-- Evaluating `witnessedComparison` on a witnessed point maps the base point by `v`. -/
+/-- Evaluating {name}`witnessedComparison` on a witnessed point maps the base point by {lean}`v`. -/
 lemma witnessedComparison_app_val_fst (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L' : C' ⥤ Type w}
     (R : Subfunctor (E ⊗ L)) (R' : Subfunctor (E' ⊗ L'))
     (v : E' ⟶ φ ⋙ E) (v₁ : L' ⟶ φ ⋙ L)
@@ -852,7 +884,8 @@ lemma witnessedComparison_app_val_fst (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L
     ((witnessedComparison φ R R' v v₁ hrel m).app D s).val.fst = v.app D s.val.fst :=
   (rfl)
 
-/-- Evaluating `witnessedComparison` on a witnessed point maps the `i`-th witness by `v₁`. -/
+/-- Evaluating {name}`witnessedComparison` on a witnessed point maps the {lean}`i`-th witness by
+{lean}`v₁`. -/
 lemma witnessedComparison_app_val_snd (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L' : C' ⥤ Type w}
     (R : Subfunctor (E ⊗ L)) (R' : Subfunctor (E' ⊗ L'))
     (v : E' ⟶ φ ⋙ E) (v₁ : L' ⟶ φ ⋙ L)
@@ -862,10 +895,11 @@ lemma witnessedComparison_app_val_snd (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L
     ((witnessedComparison φ R R' v v₁ hrel m).app D s).val.snd i = v₁.app D (s.val.snd i) :=
   (rfl)
 
-/-- If `v₁ : L' ⟶ φ ⋙ L` is the pullback of `v : E' ⟶ φ ⋙ E` along `q : L ⟶ E` with
-projection `q' : L' ⟶ E'`, then for every `m` the comparison on `m`-witnessed points for
-`Subfunctor.graph q` and `Subfunctor.graph q'` is the pullback of `v` along the base-point
-projections `Witnessed.fst`. -/
+/-- If {lean}`v₁ : L' ⟶ φ ⋙ L` is the pullback of {lean}`v : E' ⟶ φ ⋙ E` along
+$`q : L \longrightarrow E` with projection $`q' : L' \longrightarrow E'`, then for every {lean}`m`
+the comparison on {lean}`m`-witnessed points for {lean}`Subfunctor.graph q` and
+{lean}`Subfunctor.graph q'` is the pullback of {lean}`v` along the base-point projections
+{name}`Witnessed.fst`. -/
 lemma isPullback_witnessedComparison_graph (φ : C' ⥤ C)
     {E L : C ⥤ Type w} {E' L' : C' ⥤ Type w} {v : E' ⟶ φ ⋙ E}
     {q : L ⟶ E} {q' : L' ⟶ E'} {v₁ : L' ⟶ φ ⋙ L}

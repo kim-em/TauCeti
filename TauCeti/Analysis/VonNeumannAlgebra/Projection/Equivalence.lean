@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Analysis.VonNeumannAlgebra.Polar
 public import TauCeti.Analysis.VonNeumannAlgebra.Projection.CentralSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Murray–von Neumann equivalence and Kaplansky's parallelogram law
 
-We define Murray–von Neumann equivalence `VonNeumannAlgebra.ProjectionEquivalent M p q` of
-projections in a concrete von Neumann algebra `M`, prove that it is an equivalence relation on star
-projections in `M` preserving central supports, show that the initial and final projections of any
-operator in `M` are equivalent via its polar factor
-(`VonNeumannAlgebra.projectionEquivalent_orthogonal_ker_topologicalClosure_range`), and establish
-**Kaplansky's parallelogram law** (`VonNeumannAlgebra.parallelogram_projectionEquivalent`,
-`VonNeumannAlgebra.parallelogram_projectionEquivalent'`):
-`ProjectionEquivalent M ((p ⊔ q : M.Projection) - p) (q - (p ⊓ q : M.Projection))`.
+We define Murray–von Neumann equivalence {forward}`VonNeumannAlgebra.ProjectionEquivalent` (with
+arguments $`M`, $`p`, $`q`) of projections in a concrete von Neumann algebra $`M`, prove that it is
+an equivalence relation on star projections in $`M` preserving central supports, show that the
+initial and final projections of any operator in $`M` are equivalent via its polar factor
+({forward}`VonNeumannAlgebra.projectionEquivalent_orthogonal_ker_topologicalClosure_range`), and
+establish *Kaplansky's parallelogram law*
+({forward}`VonNeumannAlgebra.parallelogram_projectionEquivalent`,
+{forward}`VonNeumannAlgebra.parallelogram_projectionEquivalent'`): $`(p \sqcup q) - p` and
+$`q - (p \sqcap q)` are Murray–von Neumann equivalent in $`M`.
 
-Murray–von Neumann subequivalence `VonNeumannAlgebra.ProjectionSubequivalent M p q`, written
-`p ≼ q`, says that `p` is equivalent to a projection under `q`. It is a preorder on the
-projections of `M` that is compatible with cutting down by central projections; the comparison
-theorem in `TauCeti.Analysis.VonNeumannAlgebra.Projection.Comparison` is stated with it.
+Murray–von Neumann subequivalence {forward}`VonNeumannAlgebra.ProjectionSubequivalent` (with
+arguments $`M`, $`p`, $`q`), written $`p \preceq q`, says that $`p` is equivalent to a projection
+under $`q`. It is a preorder on the projections of $`M` that is compatible with cutting down by
+central projections; the comparison theorem in
+{module -checked}`TauCeti.Analysis.VonNeumannAlgebra.Projection.Comparison` is stated with it.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.ProjectionEquivalent`, `VonNeumannAlgebra.projectionEquivalent_iff`,
-  `VonNeumannAlgebra.ProjectionEquivalent.of_isPartialIsometry`: Murray–von Neumann equivalence
-  of projections in `M`, witnessed by a partial isometry in `M`.
-* `VonNeumannAlgebra.ProjectionEquivalent.mono`: monotonicity of Murray–von Neumann equivalence
-  along inclusions `M ≤ N`.
-* `VonNeumannAlgebra.ProjectionEquivalent.refl`, `VonNeumannAlgebra.ProjectionEquivalent.symm`,
-  `VonNeumannAlgebra.ProjectionEquivalent.trans`, `VonNeumannAlgebra.ProjectionEquivalent.add`,
-  `VonNeumannAlgebra.ProjectionEquivalent.centralSupport_eq`: equivalence-relation properties,
-  orthogonal additivity, and central-support invariance.
-* `VonNeumannAlgebra.ProjectionEquivalent.mul_left`,
-  `VonNeumannAlgebra.ProjectionEquivalent.exists_le_projectionEquivalent_of_le`: cutting down by a
-  central projection, and restriction of an equivalence to subprojections.
-* `VonNeumannAlgebra.ProjectionSubequivalent`,
-  `VonNeumannAlgebra.projectionSubequivalent_iff_exists_projectionEquivalent`,
-  `VonNeumannAlgebra.projectionSubequivalent_iff`: Murray–von Neumann subequivalence, its
+* {forward}`VonNeumannAlgebra.ProjectionEquivalent`,
+  {forward}`VonNeumannAlgebra.projectionEquivalent_iff`,
+  {forward}`VonNeumannAlgebra.ProjectionEquivalent.of_isPartialIsometry`: Murray–von Neumann
+  equivalence of projections in $`M`, witnessed by a partial isometry in $`M`.
+* {forward}`VonNeumannAlgebra.ProjectionEquivalent.mono`: monotonicity of Murray–von Neumann
+  equivalence along inclusions $`M \le N`.
+* {forward}`VonNeumannAlgebra.ProjectionEquivalent.refl`,
+  {forward}`VonNeumannAlgebra.ProjectionEquivalent.symm`,
+  {forward}`VonNeumannAlgebra.ProjectionEquivalent.trans`,
+  {forward}`VonNeumannAlgebra.ProjectionEquivalent.add`,
+  {forward}`VonNeumannAlgebra.ProjectionEquivalent.centralSupport_eq`: equivalence-relation
+  properties, orthogonal additivity, and central-support invariance.
+* {forward}`VonNeumannAlgebra.ProjectionEquivalent.mul_left`,
+  {forward}`VonNeumannAlgebra.ProjectionEquivalent.exists_le_projectionEquivalent_of_le`: cutting
+  down by a central projection, and restriction of an equivalence to subprojections.
+* {forward}`VonNeumannAlgebra.ProjectionSubequivalent`,
+  {forward}`VonNeumannAlgebra.projectionSubequivalent_iff_exists_projectionEquivalent`,
+  {forward}`VonNeumannAlgebra.projectionSubequivalent_iff`: Murray–von Neumann subequivalence, its
   unfolding, and its characterization by a partial isometry.
-* `VonNeumannAlgebra.ProjectionSubequivalent.refl`,
-  `VonNeumannAlgebra.ProjectionSubequivalent.trans`,
-  `VonNeumannAlgebra.ProjectionSubequivalent.mul_left`: reflexivity, transitivity and cutting down
-  by a central projection.
-* `VonNeumannAlgebra.projectionEquivalent_orthogonal_ker_topologicalClosure_range`: equivalence of
-  initial and final projections via `x.polarFactor`.
-* `VonNeumannAlgebra.parallelogram_projectionEquivalent`,
-  `VonNeumannAlgebra.parallelogram_projectionEquivalent'`: Kaplansky's parallelogram law.
+* {forward}`VonNeumannAlgebra.ProjectionSubequivalent.refl`,
+  {forward}`VonNeumannAlgebra.ProjectionSubequivalent.trans`,
+  {forward}`VonNeumannAlgebra.ProjectionSubequivalent.mul_left`: reflexivity, transitivity and
+  cutting down by a central projection.
+* {forward}`VonNeumannAlgebra.projectionEquivalent_orthogonal_ker_topologicalClosure_range`:
+  equivalence of initial and final projections via {name}`ContinuousLinearMap.polarFactor` of $`x`.
+* {forward}`VonNeumannAlgebra.parallelogram_projectionEquivalent`,
+  {forward}`VonNeumannAlgebra.parallelogram_projectionEquivalent'`: Kaplansky's parallelogram law.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Proposition 6.1.8 and Theorem 6.1.7.
-* M. Takesaki, *Theory of Operator Algebras I*, Proposition V.1.6.
+* M. Takesaki, _Theory of Operator Algebras I_, Proposition V.1.6.
 -/
 
 public section
@@ -67,8 +75,9 @@ namespace VonNeumannAlgebra
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Murray–von Neumann equivalence `p ∼ q` in `M`, oriented from initial to final projection:
-some partial isometry `v ∈ M` has `star v * v = p` and `v * star v = q`. -/
+/-- Murray–von Neumann equivalence $`p \sim q` in {lean}`M`, oriented from initial to final
+projection: some partial isometry $`v \in M` has $`\operatorname{star}(v) \cdot v = p` and
+$`v \cdot \operatorname{star}(v) = q`. -/
 def ProjectionEquivalent (M : VonNeumannAlgebra H) (p q : H →L[ℂ] H) : Prop :=
   ∃ v : H →L[ℂ] H, v ∈ M ∧ v.IsPartialIsometry ∧ star v * v = p ∧ v * star v = q
 
@@ -76,8 +85,8 @@ namespace ProjectionEquivalent
 
 variable {M N : VonNeumannAlgebra H} {p q r : H →L[ℂ] H}
 
-/-- Introduce Murray–von Neumann equivalence from a partial isometry `v ∈ M` whose initial and
-final projections are `p` and `q`. -/
+/-- Introduce Murray–von Neumann equivalence from a partial isometry $`v \in M` whose initial and
+final projections are {lean}`p` and {lean}`q`. -/
 theorem of_isPartialIsometry {v : H →L[ℂ] H} (hvM : v ∈ M) (hv : v.IsPartialIsometry)
     (hvp : star v * v = p) (hvq : v * star v = q) : ProjectionEquivalent M p q :=
   ⟨v, hvM, hv, hvp, hvq⟩
@@ -100,20 +109,20 @@ theorem mem_right (h : ProjectionEquivalent M p q) : q ∈ M :=
   let ⟨_, hvM, _, _, hvq⟩ := h
   hvq ▸ mul_mem hvM (star_mem hvM)
 
-/-- Recover an implementing operator `v ∈ M` for a Murray–von Neumann equivalence
-`ProjectionEquivalent M p q`. -/
+/-- Recover an implementing operator $`v \in M` for a Murray–von Neumann equivalence
+{lean}`ProjectionEquivalent M p q`. -/
 theorem exists_mem (h : ProjectionEquivalent M p q) :
     ∃ v : H →L[ℂ] H, v ∈ M ∧ star v * v = p ∧ v * star v = q :=
   let ⟨v, hvM, _, hvp, hvq⟩ := h
   ⟨v, hvM, hvp, hvq⟩
 
-/-- Murray–von Neumann equivalence is monotone in the ambient von Neumann algebra: if `M ≤ N`,
-then projections equivalent in `M` are equivalent in `N`. -/
+/-- Murray–von Neumann equivalence is monotone in the ambient von Neumann algebra: if $`M \le N`,
+then projections equivalent in {lean}`M` are equivalent in {lean}`N`. -/
 theorem mono (hMN : M ≤ N) (h : ProjectionEquivalent M p q) : ProjectionEquivalent N p q :=
   let ⟨v, hvM, hv, hvp, hvq⟩ := h
   ⟨v, hMN hvM, hv, hvp, hvq⟩
 
-/-- Reflexivity of Murray–von Neumann equivalence on star projections in `M`. -/
+/-- Reflexivity of Murray–von Neumann equivalence on star projections in {lean}`M`. -/
 theorem refl (hp : IsStarProjection p) (hpM : p ∈ M) : ProjectionEquivalent M p p :=
   ⟨p, hpM,
     ContinuousLinearMap.isPartialIsometry_iff_isStarPartialIsometry.2 hp.isStarPartialIsometry,
@@ -159,7 +168,8 @@ theorem eq_zero_iff (h : ProjectionEquivalent M p q) : p = 0 ↔ q = 0 := by
     rwa [star_mul_self_eq_zero] at hv₁
   rw [← hv₂, hv₀, zero_mul]
 
-/-- Orthogonal sums of pairwise Murray–von Neumann equivalent projections in `M` are equivalent. -/
+/-- Orthogonal sums of pairwise Murray–von Neumann equivalent projections in {lean}`M` are
+equivalent. -/
 theorem add {p₁ p₂ q₁ q₂ : H →L[ℂ] H} (hp₁₂ : p₁ * p₂ = 0) (hq₁₂ : q₁ * q₂ = 0)
     (h₁ : ProjectionEquivalent M p₁ q₁) (h₂ : ProjectionEquivalent M p₂ q₂) :
     ProjectionEquivalent M (p₁ + p₂) (q₁ + q₂) := by
@@ -186,7 +196,7 @@ theorem add {p₁ p₂ q₁ q₂ : H →L[ℂ] H} (hp₁₂ : p₁ * p₂ = 0) (
       (isStarPartialIsometry_iff_isStarProjection_star_mul_self.2
         (hadd_p ▸ hp₁.add hp₂ hp₁₂)), hadd_p, hadd_q⟩
 
-/-- Equivalent projections in `M` have the same central support. -/
+/-- Equivalent projections in {lean}`M` have the same central support. -/
 theorem centralSupport_eq (h : ProjectionEquivalent M p q) :
     M.centralSupport p = M.centralSupport q := by
   suffices key : ∀ {e₁ e₂ : H →L[ℂ] H},
@@ -210,15 +220,15 @@ theorem centralSupport_eq (h : ProjectionEquivalent M p q) :
     _ = star v * (e₂ * v) := by rw [M.centralSupport_mul_self e₂]
     _ = e₁ := by rw [hqv, hv₁]
 
-/-- An operator `u ∈ M` whose initial projection `star u * u` is a star projection is a partial
-isometry, so it implements an equivalence between its initial and final projections. -/
+/-- An operator $`u \in M` whose initial projection {lean}`star u * u` is a star projection is a
+partial isometry, so it implements an equivalence between its initial and final projections. -/
 theorem of_isStarProjection_star_mul_self {u : H →L[ℂ] H} (hu : u ∈ M)
     (h : IsStarProjection (star u * u)) : ProjectionEquivalent M (star u * u) (u * star u) :=
   ⟨u, hu, ContinuousLinearMap.isPartialIsometry_iff_isStarPartialIsometry.2
     (isStarPartialIsometry_iff_isStarProjection_star_mul_self.2 h), rfl, rfl⟩
 
-/-- Cutting down by a central projection `z` preserves Murray–von Neumann equivalence:
-`p ∼ q` implies `z * p ∼ z * q`. -/
+/-- Cutting down by a central projection {lean}`z` preserves Murray–von Neumann equivalence:
+$`p \sim q` implies $`z \cdot p \sim z \cdot q`. -/
 theorem mul_left {z : H →L[ℂ] H} (hz : M.IsCentralProjection z) (h : ProjectionEquivalent M p q) :
     ProjectionEquivalent M (z * p) (z * q) := by
   have hp := h.isStarProjection_left
@@ -239,8 +249,8 @@ theorem mul_left {z : H →L[ℂ] H} (hz : M.IsCentralProjection z) (h : Project
     (hinit ▸ hz.isStarProjection.mul hp (hz.commute hpM))
   rwa [hinit, hfinal] at hu
 
-/-- Murray–von Neumann equivalence restricts to subprojections: if `p ∼ q` and `e ≤ p` is a
-projection of `M`, then `e` is equivalent to some projection `f ≤ q`. -/
+/-- Murray–von Neumann equivalence restricts to subprojections: if $`p \sim q` and $`e \le p` is a
+projection of {lean}`M`, then {lean}`e` is equivalent to some projection $`f \le q`. -/
 theorem exists_le_projectionEquivalent_of_le (h : ProjectionEquivalent M p q) {e : H →L[ℂ] H}
     (he : IsStarProjection e) (heM : e ∈ M) (hep : e ≤ p) :
     ∃ f, f ≤ q ∧ ProjectionEquivalent M e f := by
@@ -261,21 +271,22 @@ theorem exists_le_projectionEquivalent_of_le (h : ProjectionEquivalent M p q) {e
 
 end ProjectionEquivalent
 
-/-- Murray–von Neumann subequivalence `p ≼ q` in `M`: `q` is a projection of `M`, and `p` is
-Murray–von Neumann equivalent in `M` to a projection below `q`. -/
+/-- Murray–von Neumann subequivalence $`p \preceq q` in {lean}`M`: {lean}`q` is a projection of
+{lean}`M`, and {lean}`p` is Murray–von Neumann equivalent in {lean}`M` to a projection below
+{lean}`q`. -/
 def ProjectionSubequivalent (M : VonNeumannAlgebra H) (p q : H →L[ℂ] H) : Prop :=
   IsStarProjection q ∧ q ∈ M ∧ ∃ e, e ≤ q ∧ ProjectionEquivalent M p e
 
-/-- Unfolding of `VonNeumannAlgebra.ProjectionSubequivalent`: `p` is Murray–von Neumann equivalent
-in `M` to a projection `e ≤ q`, where `q` is a projection of `M`. -/
+/-- Unfolding of {name}`VonNeumannAlgebra.ProjectionSubequivalent`: {lean}`p` is Murray–von Neumann
+equivalent in {lean}`M` to a projection $`e \le q`, where {lean}`q` is a projection of {lean}`M`. -/
 theorem projectionSubequivalent_iff_exists_projectionEquivalent {M : VonNeumannAlgebra H}
     {p q : H →L[ℂ] H} :
     ProjectionSubequivalent M p q ↔
       IsStarProjection q ∧ q ∈ M ∧ ∃ e, e ≤ q ∧ ProjectionEquivalent M p e :=
   Iff.rfl
 
-/-- Characterization of `VonNeumannAlgebra.ProjectionSubequivalent` by an implementing partial
-isometry `v ∈ M` with initial projection `p` and final projection below `q`. -/
+/-- Characterization of {name}`VonNeumannAlgebra.ProjectionSubequivalent` by an implementing partial
+isometry $`v \in M` with initial projection {lean}`p` and final projection below {lean}`q`. -/
 theorem projectionSubequivalent_iff {M : VonNeumannAlgebra H} {p q : H →L[ℂ] H} :
     ProjectionSubequivalent M p q ↔ IsStarProjection q ∧ q ∈ M ∧
       ∃ v : H →L[ℂ] H, v ∈ M ∧ v.IsPartialIsometry ∧ star v * v = p ∧ v * star v ≤ q :=
@@ -287,7 +298,7 @@ theorem ProjectionEquivalent.projectionSubequivalent {M : VonNeumannAlgebra H} {
     (h : ProjectionEquivalent M p q) : ProjectionSubequivalent M p q :=
   ⟨h.isStarProjection_right, h.mem_right, q, le_rfl, h⟩
 
-/-- A projection of `M` is subequivalent to every larger projection of `M`. -/
+/-- A projection of {lean}`M` is subequivalent to every larger projection of {lean}`M`. -/
 theorem projectionSubequivalent_of_le {M : VonNeumannAlgebra H} {p q : H →L[ℂ] H}
     (hp : IsStarProjection p) (hpM : p ∈ M) (hq : IsStarProjection q) (hqM : q ∈ M)
     (hpq : p ≤ q) : ProjectionSubequivalent M p q :=
@@ -311,7 +322,7 @@ theorem mem_left (h : ProjectionSubequivalent M p q) : p ∈ M :=
 theorem mem_right (h : ProjectionSubequivalent M p q) : q ∈ M :=
   h.2.1
 
-/-- Reflexivity of Murray–von Neumann subequivalence on star projections in `M`. -/
+/-- Reflexivity of Murray–von Neumann subequivalence on star projections in {lean}`M`. -/
 theorem refl (hp : IsStarProjection p) (hpM : p ∈ M) : ProjectionSubequivalent M p p :=
   (ProjectionEquivalent.refl hp hpM).projectionSubequivalent
 
@@ -329,8 +340,8 @@ theorem trans (hpq : ProjectionSubequivalent M p q) (hqr : ProjectionSubequivale
     hqf.exists_le_projectionEquivalent_of_le hpe.isStarProjection_right hpe.mem_right heq
   exact ⟨hr, hrM, g, hgf.trans hfr, hpe.trans heg⟩
 
-/-- Cutting down by a central projection `z` preserves Murray–von Neumann subequivalence:
-`p ≼ q` implies `z * p ≼ z * q`. -/
+/-- Cutting down by a central projection {lean}`z` preserves Murray–von Neumann subequivalence:
+$`p \preceq q` implies $`z p \preceq z q`. -/
 theorem mul_left {z : H →L[ℂ] H} (hz : M.IsCentralProjection z)
     (h : ProjectionSubequivalent M p q) : ProjectionSubequivalent M (z * p) (z * q) := by
   obtain ⟨hq, hqM, e, heq, hpe⟩ := h
@@ -347,24 +358,26 @@ theorem mul_left {z : H →L[ℂ] H} (hz : M.IsCentralProjection z)
 
 end ProjectionSubequivalent
 
-/-- Characterization of Murray–von Neumann equivalence `VonNeumannAlgebra.ProjectionEquivalent` in
-terms of an implementing partial isometry in `M`. -/
+/-- Characterization of Murray–von Neumann equivalence
+{name}`VonNeumannAlgebra.ProjectionEquivalent` in terms of an implementing partial isometry in
+{lean}`M`. -/
 theorem projectionEquivalent_iff {M : VonNeumannAlgebra H} {p q : H →L[ℂ] H} :
     ProjectionEquivalent M p q ↔
       ∃ v : H →L[ℂ] H, v ∈ M ∧ v.IsPartialIsometry ∧ star v * v = p ∧ v * star v = q :=
   Iff.rfl
 
-/-- For any operator `x ∈ M`, its initial projection `x.kerᗮ.starProjection` and its final
-projection `x.range.topologicalClosure.starProjection` are Murray–von Neumann equivalent in `M`,
-witnessed by `x.polarFactor`. -/
+/-- For any operator $`x \in M`, its initial projection {lean}`x.kerᗮ.starProjection` and its final
+projection {lean}`x.range.topologicalClosure.starProjection` are Murray–von Neumann equivalent in
+{lean}`M`, witnessed by {lean}`x.polarFactor`. -/
 theorem projectionEquivalent_orthogonal_ker_topologicalClosure_range {M : VonNeumannAlgebra H}
     {x : H →L[ℂ] H} (hx : x ∈ M) :
     ProjectionEquivalent M x.kerᗮ.starProjection x.range.topologicalClosure.starProjection :=
   ProjectionEquivalent.of_isPartialIsometry (polarFactor_mem hx) x.isPartialIsometry_polarFactor
     x.star_polarFactor_mul_polarFactor x.polarFactor_mul_star_polarFactor
 
-/-- **Kaplansky's parallelogram law.** For any two projections `p, q : M.Projection` in a von
-Neumann algebra `M`, `(p ⊔ q) - p` and `q - (p ⊓ q)` are Murray–von Neumann equivalent in `M`. -/
+/-- *Kaplansky's parallelogram law.* For any two projections {lean}`p` and {lean}`q` of type
+{lean}`M.Projection` in a von Neumann algebra {lean}`M`, $`(p \sqcup q) - p` and $`q - (p \sqcap q)`
+are Murray–von Neumann equivalent in {lean}`M`. -/
 theorem parallelogram_projectionEquivalent {M : VonNeumannAlgebra H} (p q : M.Projection) :
     ProjectionEquivalent M ((p ⊔ q : M.Projection) - p) (q - (p ⊓ q : M.Projection)) := by
   set x : H →L[ℂ] H := (1 - (p : H →L[ℂ] H)) * q
@@ -387,8 +400,8 @@ theorem parallelogram_projectionEquivalent {M : VonNeumannAlgebra H} (p q : M.Pr
   rw [← hfinal, ← hinit]
   exact (projectionEquivalent_orthogonal_ker_topologicalClosure_range hx).symm
 
-/-- Symmetric form of **Kaplansky's parallelogram law** with `p` and `q` interchanged:
-`(p ⊔ q) - q` and `p - (p ⊓ q)` are Murray–von Neumann equivalent in `M`. -/
+/-- Symmetric form of *Kaplansky's parallelogram law* with {lean}`p` and {lean}`q` interchanged:
+$`(p \sqcup q) - q` and $`p - (p \sqcap q)` are Murray–von Neumann equivalent in {lean}`M`. -/
 theorem parallelogram_projectionEquivalent' {M : VonNeumannAlgebra H} (p q : M.Projection) :
     ProjectionEquivalent M ((p ⊔ q : M.Projection) - q) (p - (p ⊓ q : M.Projection)) := by
   rw [sup_comm, inf_comm]

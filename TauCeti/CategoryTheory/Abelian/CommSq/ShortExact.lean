@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Abelian.CommSq
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.BicartesianSq
 public import TauCeti.CategoryTheory.Abelian.CommSq.Basic
 
+set_option doc.verso true
+
 /-!
 # Short exact sequences of bicartesian squares
 

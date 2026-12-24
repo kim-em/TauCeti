@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.AInfinity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict units for A-infinity categories
 
-A strict unit in an `A∞` category is a degree-zero endomorphism `e X` of every object.  It is a
-two-sided identity for the binary composition, and every operation of arity other than two
+A strict unit in an $`A_\infty` category is a degree-zero endomorphism $`e(X)` of every object. It
+is a two-sided identity for the binary composition, and every operation of arity other than two
 vanishes when one of its inputs is one of the identities.
 
 The higher-operation condition is stated on the total morphism module used to store
-`TauCeti.AInfinityCategory`.  This form accepts arbitrary, not necessarily homogeneous, inputs
+{name}`TauCeti.AInfinityCategory`.  This form accepts arbitrary, not necessarily homogeneous, inputs
 and gives elimination lemmas without equality transports between hom modules.  The binary unit
 laws remain stated directly on individual hom modules.
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory.StrictUnit`: a chosen family of strict identities.
-* `TauCeti.AInfinityCategory.StrictlyUnital`: the existence of a strict identity family.
+* {forward}`TauCeti.AInfinityCategory.StrictUnit`: a chosen family of strict identities.
+* {forward}`TauCeti.AInfinityCategory.StrictlyUnital`: the existence of a strict identity family.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.StrictUnit.homDifferential_eq_zero`: strict identities are closed.
-* `TauCeti.AInfinityCategory.StrictUnit.eq`: a strict identity family is unique.
+* {forward}`TauCeti.AInfinityCategory.StrictUnit.homDifferential_eq_zero`: strict identities are
+  closed.
+* {forward}`TauCeti.AInfinityCategory.StrictUnit.eq`: a strict identity family is unique.
 
-The definition and interface adapt `TauCeti.AInfinityAlgebra.StrictUnit` from
-`TauCeti/Algebra/Homology/AInfinity/Algebra/Unit.lean` to the many-object setting.
+The definition and interface adapt
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.Unit")}`TauCeti.AInfinityAlgebra.StrictUnit`
+from {module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Unit` to the many-object setting.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
 -/
 
 public section
@@ -49,10 +54,10 @@ namespace AInfinityCategory
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
 
-/-- A family of **strict units** for an uncurved `A∞` category.
+/-- A family of *strict units* for an uncurved $`A_\infty` category.
 
-For every object `X`, the endomorphism `e X` has degree zero.  These endomorphisms are the
-left and right identities for `m₂`, and every operation of arity other than two vanishes on a
+For every object $`X`, the endomorphism $`e(X)` has degree zero.  These endomorphisms are the
+left and right identities for $`m_2`, and every operation of arity other than two vanishes on a
 tuple containing an included identity. -/
 structure StrictUnit (𝒞 : AInfinityCategory R C)
     (e : ∀ X : C, homModule (R := R) X X) : Prop where
@@ -70,7 +75,7 @@ structure StrictUnit (𝒞 : AInfinityCategory R C)
 
 attribute [simp] StrictUnit.binary_left StrictUnit.binary_right
 
-/-- An `A∞` category is strictly unital when it admits a family of strict identities. -/
+/-- An $`A_\infty` category is strictly unital when it admits a family of strict identities. -/
 @[expose]
 def StrictlyUnital (𝒞 : AInfinityCategory R C) : Prop :=
   ∃ e : ∀ X : C, homModule (R := R) X X, 𝒞.StrictUnit e
@@ -120,7 +125,7 @@ theorem homDifferential_eq_zero (h : 𝒞.StrictUnit e) (X : C) :
 
 /-! ### Uniqueness -/
 
-/-- A family of strict identities in an `A∞` category is unique. -/
+/-- A family of strict identities in an $`A_\infty` category is unique. -/
 theorem eq (h : 𝒞.StrictUnit e) (h' : 𝒞.StrictUnit e') : e = e' := by
   funext X
   calc

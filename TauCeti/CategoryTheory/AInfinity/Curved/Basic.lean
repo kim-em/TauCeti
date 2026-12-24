@@ -8,70 +8,78 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Curved.Algebra
 public import TauCeti.CategoryTheory.AInfinity.Basic
 public import TauCeti.CategoryTheory.AInfinity.Stasheff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curved A-infinity categories
 
-A curved nonunital **`A∞` category** on a graded linear quiver `C` over a commutative ring `R`
-has, besides the operations
+A curved nonunital *$`A_\infty` category* on a graded linear quiver $`C` over a commutative ring
+$`R` has, besides the operations
 
-`mₙ : Hom(Xₙ₋₁, Xₙ) ⊗ ⋯ ⊗ Hom(X₀, X₁) ⟶ Hom(X₀, Xₙ)`
+$`m_n : \operatorname{Hom}(X_{n-1}, X_n) \otimes \cdots \otimes \operatorname{Hom}(X_0, X_1) \longrightarrow \operatorname{Hom}(X_0, X_n)`
 
-of degree `2 - n` for `n ≥ 1`, a **curvature** `m₀(X) ∈ Hom(X, X)` of degree two for every object
-`X`. They satisfy the curved Stasheff identities on every composable string, the arity zero
-included. Write such a string in the input order of the operations, as objects `X 0, …, X n` and
-morphisms `xᵢ : X (i + 1) ⟶ X i`. The identity of arity `n` is the Stasheff identity
-`TauCeti.AInfinity.stasheffSum` of the operations of positive arity plus the curvature insertions
-`(-1) ^ p m_{n + 1}(x₀, …, x_{p - 1}, m₀(X p), x_p, …, x_{n - 1})`
-(`TauCeti.AInfinity.curvatureInsertionSum`), where `X p` is the object between the inputs
-`x_{p - 1}` and `x_p`. In arity zero the identity says that each curvature is a cycle,
-`m₁(m₀(X)) = 0`; in arity one it says that for `a : X ⟶ Y`
+of degree $`2 - n` for $`n \ge 1`, a *curvature* $`m_0(X) \in \operatorname{Hom}(X, X)` of degree
+two for every object $`X`. They satisfy the curved Stasheff identities on every composable string,
+the arity zero included. Write such a string in the input order of the operations, as objects
+$`X 0, \ldots, X n` and morphisms $`x_i : X (i + 1) \longrightarrow X i`. The identity of arity $`n`
+is the Stasheff identity {name}`TauCeti.AInfinity.stasheffSum` of the operations of positive arity
+plus the curvature insertions
+$`(-1)^p m_{n + 1}(x_0, \ldots, x_{p - 1}, m_0(X p), x_p, \ldots, x_{n - 1})`
+({name}`TauCeti.AInfinity.curvatureInsertionSum`), where $`X p` is the object between the inputs
+$`x_{p - 1}` and $`x_p`. In arity zero the identity says that each curvature is a cycle,
+$`m_1(m_0(X)) = 0`; in arity one it says that for $`a : X \longrightarrow Y`
 
-`m₁(m₁(a)) + m₂(m₀(Y), a) - m₂(a, m₀(X)) = 0`,
+$`m_1(m_1(a)) + m_2(m_0(Y), a) - m_2(a, m_0(X)) = 0`,
 
 so the unary operation squares to the difference of the curvatures acting on the two sides. The
-endomorphisms of each object form a curved `A∞` algebra (`TauCeti.CurvedAInfinityAlgebra`) with
-the curvature of the object. The Fukaya category of a symplectic manifold is a curved `A∞`
-category whose curvature counts holomorphic discs with boundary on a Lagrangian and no inputs.
+endomorphisms of each object form a curved $`A_\infty` algebra
+({name}`TauCeti.CurvedAInfinityAlgebra`) with the curvature of the object. The Fukaya category of a
+symplectic manifold is a curved $`A_\infty` category whose curvature counts holomorphic discs with
+boundary on a Lagrangian and no inputs.
 
-The curvature is a family of endomorphisms, one for each object, rather than a single element of
-the total module of morphisms `⨁ (X, Y), Hom(X, Y)`: with infinitely many objects their sum is
-not an element of the direct sum. So, unlike `TauCeti.AInfinityCategory`, a curved `A∞` category
-is not stored as a curved `A∞` algebra on the total module. Its operations of positive arity are
-stored on the total module and are path-compatible, and the curved Stasheff identities are
-imposed on composable strings `X₀ ⟵ X₁ ⟵ ⋯ ⟵ Xₙ` only. On a string of morphisms which is not
-composable, the Stasheff sum vanishes automatically.
+The curvature is a family of endomorphisms, one for each object, rather than a single element of the
+total module of morphisms $`\bigoplus (X, Y), \operatorname{Hom}(X, Y)`: with infinitely many
+objects their sum is not an element of the direct sum. So, unlike {name}`TauCeti.AInfinityCategory`,
+a curved $`A_\infty` category is not stored as a curved $`A_\infty` algebra on the total module. Its
+operations of positive arity are stored on the total module and are path-compatible, and the curved
+Stasheff identities are imposed on composable strings
+$`X_0 \longleftarrow X_1 \longleftarrow \cdots \longleftarrow X_n` only. On a string of morphisms
+which is not composable, the Stasheff sum vanishes automatically.
 
-The uncurved `A∞` categories are exactly the curved ones of zero curvature
-(`TauCeti.AInfinityCategory.equivCurvatureEqZero`). In the other direction, the curved
+The uncurved $`A_\infty` categories are exactly the curved ones of zero curvature
+({forward}`TauCeti.AInfinityCategory.equivCurvatureEqZero`). In the other direction, the curved
 identities on composable strings with zero curvature give the Stasheff identities on all inputs
-(`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_isPathCompatible`).
+({name}`TauCeti.GradedLinearQuiver.stasheffSum_eq_zero_of_isPathCompatible`).
 
 ## Main definitions
 
-* `TauCeti.CurvedAInfinityCategory`: a curved nonunital `A∞` category on a graded linear quiver.
-* `TauCeti.AInfinityCategory.toCurvedAInfinityCategory`: an uncurved `A∞` category as a curved one
-  of zero curvature.
-* `TauCeti.CurvedAInfinityCategory.endAlgebra`: the curved `A∞` algebra of endomorphisms of an
-  object.
-* `TauCeti.CurvedAInfinityCategory.toAInfinityCategory`: a curved `A∞` category of zero curvature
-  as an uncurved one.
-* `TauCeti.AInfinityCategory.equivCurvatureEqZero`: uncurved `A∞` categories are the curved ones
-  of zero curvature.
+* {forward}`TauCeti.CurvedAInfinityCategory`: a curved nonunital $`A_\infty` category on a graded
+  linear quiver.
+* {forward}`TauCeti.AInfinityCategory.toCurvedAInfinityCategory`: an uncurved $`A_\infty` category
+  as a curved one of zero curvature.
+* {forward}`TauCeti.CurvedAInfinityCategory.endAlgebra`: the curved $`A_\infty` algebra of
+  endomorphisms of an object.
+* {forward}`TauCeti.CurvedAInfinityCategory.toAInfinityCategory`: a curved $`A_\infty` category of
+  zero curvature as an uncurved one.
+* {forward}`TauCeti.AInfinityCategory.equivCurvatureEqZero`: uncurved $`A_\infty` categories are the
+  curved ones of zero curvature.
 
 ## Main results
 
-* `TauCeti.CurvedAInfinityCategory.m_one_curvature`: the arity-zero identity `m₁(m₀(X)) = 0`.
-* `TauCeti.CurvedAInfinityCategory.m_one_m_one`: the arity-one identity
-  `m₁(m₁(a)) = m₂(a, m₀(X)) - m₂(m₀(Y), a)` for `a : X ⟶ Y`.
+* {forward}`TauCeti.CurvedAInfinityCategory.m_one_curvature`: the arity-zero identity
+  $`m_1(m_0(X)) = 0`.
+* {forward}`TauCeti.CurvedAInfinityCategory.m_one_m_one`: the arity-one identity
+  $`m_1(m_1(a)) = m_2(a, m_0(X)) - m_2(m_0(Y), a)` for $`a : X \longrightarrow Y`.
 
 ## References
 
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
   obstruction, Part I*, AMS/IP Studies in Advanced Mathematics 46.1, 2009, Section 3.2, for curved
-  (filtered) `A∞` algebras.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1, for the
-  operations and signs of `A∞` categories.
+  (filtered) $`A_\infty` algebras.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1, for the
+  operations and signs of $`A_\infty` categories.
 -/
 
 public section
@@ -82,29 +90,31 @@ universe u v w
 
 open GradedLinearQuiver AInfinity
 
-/-- A curved nonunital **`A∞` category** on a graded linear quiver `C`: operations `m n` of degree
-`2 - n` for `n ≥ 1` on the total module of morphisms `⨁ (X, Y), Hom(X, Y)`, path-compatible, and a
-curvature `curvature X ∈ Hom(X, X)` of degree two for every object `X`, satisfying the curved
-Stasheff identities on every homogeneous composable string `xᵢ : X (i + 1) ⟶ X i`, `i < n`. -/
+/-- A curved nonunital *$`A_\infty` category* on a graded linear quiver {lean}`C`: operations $`m_n`
+of degree $`2 - n` for $`n \ge 1` on the total module of morphisms
+$`\bigoplus (X, Y), \operatorname{Hom}(X, Y)`, path-compatible, and a curvature
+$`\operatorname{curvature}(X) \in \operatorname{Hom}(X, X)` of degree two for every object $`X`,
+satisfying the curved Stasheff identities on every homogeneous composable string
+$`x_i : X (i + 1) \longrightarrow X i`, $`i < n`. -/
 structure CurvedAInfinityCategory (R : Type w) [CommRing R] (C : Type u)
     [GradedLinearQuiver.{u, v, w} R C] where
-  /-- The unsuspended arity-`n` operation on the total module of morphisms. -/
+  /-- The unsuspended arity-{lean}`n` operation on the total module of morphisms. -/
   m : ∀ n : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ TotalHom R C) (TotalHom R C)
   /-- The nullary operation on the total module vanishes: the curvature is the family
-  `curvature`. -/
+  {forward (full := TauCeti.CurvedAInfinityCategory.curvature)}`curvature`. -/
   m_zero : m 0 = 0
-  /-- The operation `m n` of positive arity has cohomological degree `2 - n`. -/
+  /-- The operation $`m_n` of positive arity has cohomological degree $`2 - n`. -/
   m_degree (n : ℕ) (hn : 0 < n) : MultilinearMap.IsHomogeneous (m n)
     (fun _ ↦ (totalGrading R C).piece) (totalGrading R C).piece (2 - n)
   /-- Every operation of positive arity sends composable strings to morphisms between their
   endpoints, and other strings to zero. -/
   isPathCompatible_m_of_pos (n : ℕ) (hn : 0 < n) : IsPathCompatible id (m n)
-  /-- The curvature `m₀(X)` of the object `X`. -/
+  /-- The curvature $`m_0(X)` of the object {lean}`X`. -/
   curvature (X : C) : homModule (R := R) X X
   /-- The curvature has degree two. -/
   curvature_mem (X : C) : curvature X ∈ (grading (R := R) X X).piece 2
   /-- The curved Stasheff identities on homogeneous composable strings: the curvature inserted
-  at position `p` is that of the object `X p` between the inputs `x (p - 1)` and `x p`. -/
+  at position $`p` is that of the object $`X p` between the inputs $`x(p - 1)` and $`x(p)`. -/
   stasheff (n : ℕ) (X : ℕ → C) (d : ℕ → ℤ) (x : ℕ → TotalHom R C) :
     (∀ i < n, x i ∈ LinearMap.range (homInclusion (R := R) (X (i + 1)) (X i))) →
       (∀ i < n, x i ∈ (totalGrading R C).piece (d i)) →
@@ -115,7 +125,7 @@ namespace CurvedAInfinityCategory
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
 
-/-- Curved `A∞` categories are determined by their operations and their curvature. -/
+/-- Curved $`A_\infty` categories are determined by their operations and their curvature. -/
 @[ext]
 theorem ext {𝒞 𝒞' : CurvedAInfinityCategory R C} (hm : 𝒞.m = 𝒞'.m)
     (hc : 𝒞.curvature = 𝒞'.curvature) : 𝒞 = 𝒞' := by
@@ -127,15 +137,16 @@ theorem ext {𝒞 𝒞' : CurvedAInfinityCategory R C} (hm : 𝒞.m = 𝒞'.m)
 
 variable (𝒞 : CurvedAInfinityCategory R C)
 
-/-- Every operation of a curved `A∞` category sends composable strings to morphisms between their
-endpoints, and other strings to zero. -/
+/-- Every operation of a curved $`A_\infty` category sends composable strings to morphisms between
+their endpoints, and other strings to zero. -/
 theorem isPathCompatible_m (n : ℕ) : IsPathCompatible id (𝒞.m n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rw [𝒞.m_zero]
     exact .zero
   · exact 𝒞.isPathCompatible_m_of_pos n hn
 
-/-- The operation `mₙ` sends inputs of degrees `dᵢ` to an element of degree `∑ dᵢ + 2 - n`. -/
+/-- The operation $`m_n` sends inputs of degrees $`d_i` to an element of degree $`\sum d_i + 2 - n`.
+-/
 theorem m_mem_totalGrading_piece {n : ℕ} (d : Fin n → ℤ) (x : Fin n → TotalHom R C)
     (hx : ∀ i, x i ∈ (totalGrading R C).piece (d i)) :
     𝒞.m n x ∈ (totalGrading R C).piece ((∑ i, d i) + (2 - n)) := by
@@ -143,15 +154,15 @@ theorem m_mem_totalGrading_piece {n : ℕ} (d : Fin n → ℤ) (x : Fin n → To
   · simp [𝒞.m_zero]
   · exact (𝒞.m_degree n hn).map_mem d x hx
 
-/-- **The arity-zero curved Stasheff identity**: the curvature of every object is a cycle,
-`m₁(m₀(X)) = 0`. -/
+/-- *The arity-zero curved Stasheff identity*: the curvature of every object is a cycle,
+$`m_1(m_0(X)) = 0`. -/
 @[simp]
 theorem m_one_curvature (X : C) : 𝒞.m 1 ![homInclusion X X (𝒞.curvature X)] = 0 := by
   simpa using 𝒞.stasheff 0 (fun _ ↦ X) 0 0 (fun _ h ↦ absurd h (Nat.not_lt_zero _))
     fun _ h ↦ absurd h (Nat.not_lt_zero _)
 
-/-- **The arity-one curved Stasheff identity**: for a morphism `a : X ⟶ Y`, the unary operation
-squares to `m₂(a, m₀(X)) - m₂(m₀(Y), a)`. -/
+/-- *The arity-one curved Stasheff identity*: for a morphism $`a : X \longrightarrow Y`, the unary
+operation squares to $`m_2(a, m_0(X)) - m_2(m_0(Y), a)`. -/
 theorem m_one_m_one {X Y : C} (f : homModule (R := R) X Y) :
     𝒞.m 1 ![𝒞.m 1 ![homInclusion X Y f]] =
       𝒞.m 2 ![homInclusion X Y f, homInclusion X X (𝒞.curvature X)] -
@@ -185,19 +196,20 @@ theorem m_one_m_one {X Y : C} (f : homModule (R := R) X Y) :
 
 /-! ### The endomorphism algebra of an object -/
 
-/-- The operations of the endomorphism algebra of `X`: the curvature of `X` in arity zero, and
-the operations on the constant string at `X` in positive arity. -/
+/-- The operations of the endomorphism algebra of {lean}`X`: the curvature of {lean}`X` in arity
+zero, and the operations on the constant string at {lean}`X` in positive arity. -/
 private noncomputable def endOperation (X : C) : ∀ n : ℕ,
     MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ homModule (R := R) X X) (homModule (R := R) X X)
   | 0 => MultilinearMap.constOfIsEmpty (RingHom.id R) _ (𝒞.curvature X)
   | n + 1 => (𝒞.m (n + 1)).restrictToPath id fun _ ↦ X
 
-/-- In arity zero, the operation of the endomorphism algebra of `X` is the curvature of `X`. -/
+/-- In arity zero, the operation of the endomorphism algebra of {lean}`X` is the curvature of
+{lean}`X`. -/
 private theorem endOperation_zero_apply (X : C) (v : Fin 0 → homModule (R := R) X X) :
     𝒞.endOperation X 0 v = 𝒞.curvature X := by
   simp [endOperation]
 
-/-- In positive arity, the operations of the endomorphism algebra of `X` are those of the
+/-- In positive arity, the operations of the endomorphism algebra of {lean}`X` are those of the
 category on the included endomorphisms. -/
 private theorem homInclusion_endOperation (X : C) {n : ℕ} (hn : 0 < n)
     (y : Fin n → homModule (R := R) X X) :
@@ -205,9 +217,10 @@ private theorem homInclusion_endOperation (X : C) {n : ℕ} (hn : 0 < n)
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn.ne'
   exact (𝒞.isPathCompatible_m (n + 1)).homInclusion_restrictToPath (fun _ ↦ X) y
 
-/-- The **endomorphism algebra** of an object `X` of a curved `A∞` category: the curved `A∞`
-algebra on the endomorphisms of `X` whose curvature is the curvature of `X` and whose operations
-of positive arity are those of the category on strings of endomorphisms of `X`. -/
+/-- The *endomorphism algebra* of an object {lean}`X` of a curved $`A_\infty` category: the curved
+$`A_\infty` algebra on the endomorphisms of {lean}`X` whose curvature is the curvature of {lean}`X`
+and whose operations of positive arity are those of the category on strings of endomorphisms of
+{lean}`X`. -/
 noncomputable def endAlgebra (X : C) : CurvedAInfinityAlgebra R (homModule (R := R) X X) where
   grading := grading (R := R) X X
   m := 𝒞.endOperation X
@@ -238,13 +251,13 @@ noncomputable def endAlgebra (X : C) : CurvedAInfinityAlgebra R (homModule (R :=
 @[simp]
 theorem endAlgebra_grading (X : C) : (𝒞.endAlgebra X).grading = grading (R := R) X X := (rfl)
 
-/-- The curvature of the endomorphism algebra of `X` is the curvature of `X`. -/
+/-- The curvature of the endomorphism algebra of {lean}`X` is the curvature of {lean}`X`. -/
 @[simp]
 theorem curvature_endAlgebra (X : C) : (𝒞.endAlgebra X).curvature = 𝒞.curvature X := by
   rw [← CurvedAInfinityAlgebra.m_zero_apply _ ![]]
   exact 𝒞.endOperation_zero_apply X ![]
 
-/-- In positive arity, the operations of the endomorphism algebra of `X` are those of the
+/-- In positive arity, the operations of the endomorphism algebra of {lean}`X` are those of the
 category on the included endomorphisms. -/
 theorem homInclusion_endAlgebra_m (X : C) {n : ℕ} (hn : 0 < n)
     (y : Fin n → homModule (R := R) X X) :
@@ -253,15 +266,15 @@ theorem homInclusion_endAlgebra_m (X : C) {n : ℕ} (hn : 0 < n)
 
 end CurvedAInfinityCategory
 
-/-! ### Comparison with uncurved `A∞` categories -/
+/-! ### Comparison with uncurved $`A_\infty` categories -/
 
 namespace AInfinityCategory
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   (𝒞 : AInfinityCategory R C)
 
-/-- An uncurved `A∞` category is a curved `A∞` category with the same operations and zero
-curvature: its curvature insertions vanish, and its curved Stasheff identities are its Stasheff
+/-- An uncurved $`A_\infty` category is a curved $`A_\infty` category with the same operations and
+zero curvature: its curvature insertions vanish, and its curved Stasheff identities are its Stasheff
 identities. -/
 def toCurvedAInfinityCategory : CurvedAInfinityCategory R C where
   m := 𝒞.m
@@ -276,7 +289,7 @@ def toCurvedAInfinityCategory : CurvedAInfinityCategory R C where
 @[simp]
 theorem toCurvedAInfinityCategory_m : 𝒞.toCurvedAInfinityCategory.m = 𝒞.m := (rfl)
 
-/-- An uncurved `A∞` category has zero curvature. -/
+/-- An uncurved $`A_\infty` category has zero curvature. -/
 @[simp]
 theorem curvature_toCurvedAInfinityCategory (X : C) :
     𝒞.toCurvedAInfinityCategory.curvature X = 0 := (rfl)
@@ -296,8 +309,8 @@ private theorem stasheffSum_eq_zero (h : ∀ X, 𝒞.curvature X = 0) (n : ℕ) 
   stasheffSum_eq_zero_of_isPathCompatible 𝒞.m_degree 𝒞.isPathCompatible_m_of_pos hn
     (fun X e y hy he ↦ by simpa [h] using 𝒞.stasheff n X e y hy he) d x hx
 
-/-- A curved `A∞` category of zero curvature is an uncurved `A∞` category with the same
-operations; its Taylor map is the suspension of the operations. -/
+/-- A curved $`A_\infty` category of zero curvature is an uncurved $`A_\infty` category with the
+same operations; its Taylor map is the suspension of the operations. -/
 noncomputable def toAInfinityCategory (h : ∀ X, 𝒞.curvature X = 0) : AInfinityCategory R C where
   toAInfinityAlgebra := AInfinityAlgebra.ofStasheff (totalGrading R C) 𝒞.m 𝒞.m_zero 𝒞.m_degree
     (AInfinity.suspensionTaylor _ _) (AInfinity.isSuspension_suspensionTaylor _ _)
@@ -329,7 +342,7 @@ theorem toAInfinityCategory_toCurvedAInfinityCategory (𝒞 : AInfinityCategory 
       𝒞.curvature_toCurvedAInfinityCategory = 𝒞 :=
   AInfinityCategory.ext (by simp)
 
-/-- **Uncurved `A∞` categories are the curved `A∞` categories of zero curvature.** -/
+/-- *Uncurved $`A_\infty` categories are the curved $`A_\infty` categories of zero curvature.* -/
 noncomputable def equivCurvatureEqZero :
     AInfinityCategory R C ≃ {𝒞 : CurvedAInfinityCategory R C // ∀ X, 𝒞.curvature X = 0} where
   toFun 𝒞 := ⟨𝒞.toCurvedAInfinityCategory, 𝒞.curvature_toCurvedAInfinityCategory⟩

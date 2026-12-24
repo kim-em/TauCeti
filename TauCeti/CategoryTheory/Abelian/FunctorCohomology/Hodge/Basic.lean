@@ -9,11 +9,13 @@ public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import TauCeti.Algebra.Category.CommAlgCat.HodgePair.Basic
 public import TauCeti.Algebra.Homology.DerivedCategory.Ext.WithAction
 
+set_option doc.verso true
+
 /-!
 # Hodge cohomology of functors on algebras
 
 Let `k` be a commutative ring and `N` a functor from commutative `k`-algebras to abelian groups.
-Its *Hodge cohomology* in degree `q` is
+Its _Hodge cohomology_ in degree `q` is
 ```
   H^q_Hdg(N) = Ext^q((A, A^ι) ↦ N(A ⊕ A^ι), (A, A^ι) ↦ ⋀_A A^ι),
 ```
@@ -51,7 +53,7 @@ made here.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean at commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean at commit
   `72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/Cohomology/Hodge/Site.lean`
   (declarations `New.Variety.hodgeCoeff`, `New.Variety.HodgeH`, `New.Variety.HodgeH.map`,
   `New.Variety.HodgeH.scale`); Apache 2.0, Copyright 2026 Anthropic, PBC. The `k`-module
@@ -78,16 +80,18 @@ variable {k : Type u} [CommRing k] [HasExt.{t} (HodgePair.{u} k ⥤ AddCommGrpCa
 
 namespace Functor
 
-/-- The *Hodge cohomology* `H^q_Hdg(N)` of a functor `N` from commutative `k`-algebras to abelian
-groups: the `Ext` group `Ext^q((A, A^ι) ↦ N(A ⊕ A^ι), (A, A^ι) ↦ ⋀_A A^ι)` in the category of
-functors from Hodge pairs over `k` to abelian groups, with the `k`-module structure induced by the
-action of `k` on the exterior algebras. -/
+/-- The _Hodge cohomology_ $`H^q_{\mathrm{Hdg}}(N)` of a functor {lean}`N` from commutative
+{lean}`k`-algebras to abelian groups: the {name}`Ext` group
+$`\operatorname{Ext}^q((A, A^\iota) \mapsto N(A \oplus A^\iota), (A, A^\iota) \mapsto {\textstyle\bigwedge_A} A^\iota)`
+in the category of functors from Hodge pairs over {lean}`k` to abelian groups, with the
+{lean}`k`-module structure induced by the action of {lean}`k` on the exterior algebras. -/
 abbrev HodgeCohomology (N : _root_.CommAlgCat.{u} k ⥤ AddCommGrpCat.{u}) (q : ℕ) : Type t :=
   ExtWithAction (HodgePair.exteriorAction (k := k)) (HodgePair.sqZeroExt ⋙ N) q
 
-/-- The *scaling* `s_c : H^q_Hdg(N) →ₗ[k] H^q_Hdg(N)` by `c : k`, induced by the natural
-endomorphism `(a, m) ↦ (a, c • m)` of the square-zero extensions, that is, by the scaling
-`TauCeti.CommAlgCat.HodgePair.scaleEnd c` of Hodge pairs. -/
+/-- The _scaling_ $`s_c`, a $`k`-linear map from $`H^q_{\mathrm{Hdg}}(N)` to
+$`H^q_{\mathrm{Hdg}}(N)`, by $`c : k`, induced by the natural endomorphism
+$`(a, m) \mapsto (a, c \cdot m)` of the square-zero extensions, that is, by the scaling
+{lean}`TauCeti.CommAlgCat.HodgePair.scaleEnd c` of Hodge pairs. -/
 noncomputable def hodgeCohomologyScale (N : _root_.CommAlgCat.{u} k ⥤ AddCommGrpCat.{u}) (c : k)
     (q : ℕ) : N.HodgeCohomology.{t} q →ₗ[k] N.HodgeCohomology.{t} q :=
   ExtWithAction.precompLinearMap _
@@ -103,12 +107,12 @@ lemma toExt_hodgeCohomologyScale (c : k) (x : N.HodgeCohomology.{t} q) :
         (ExtWithAction.toExt _ x) (zero_add q) :=
   ExtWithAction.toExt_precompLinearMap _ _ _ x
 
-/-- Scaling by `1` is the identity. -/
+/-- Scaling by $`1` is the identity. -/
 @[simp]
 lemma hodgeCohomologyScale_one (q : ℕ) : N.hodgeCohomologyScale.{t} 1 q = LinearMap.id := by
   simp [hodgeCohomologyScale]
 
-/-- Scaling by `c * d` is scaling by `c`, then by `d`. -/
+/-- Scaling by $`c \cdot d` is scaling by {lean}`c`, then by {lean}`d`. -/
 lemma hodgeCohomologyScale_mul (c d : k) (q : ℕ) :
     N.hodgeCohomologyScale.{t} (c * d) q =
       (N.hodgeCohomologyScale d q).comp (N.hodgeCohomologyScale c q) := by
@@ -120,14 +124,15 @@ namespace NatTrans
 
 variable {N N' N'' : _root_.CommAlgCat.{u} k ⥤ AddCommGrpCat.{u}} {q : ℕ}
 
-/-- The *pull-back* `H^q_Hdg(N) →ₗ[k] H^q_Hdg(N')` along a natural transformation `α : N' ⟶ N`:
-precomposition with `α` evaluated on the square-zero extensions. -/
+/-- The _pull-back_ (a $`k`-linear map from $`H^q_{\mathrm{Hdg}}(N)` to $`H^q_{\mathrm{Hdg}}(N')`)
+along a natural transformation $`\alpha : N' \longrightarrow N`: precomposition with {lean}`α`
+evaluated on the square-zero extensions. -/
 noncomputable def hodgeCohomologyPullback (α : N' ⟶ N) (q : ℕ) :
     N.HodgeCohomology.{t} q →ₗ[k] N'.HodgeCohomology.{t} q :=
   ExtWithAction.precompLinearMap _ (Ext.mk₀ (Functor.whiskerLeft HodgePair.sqZeroExt α))
     (zero_add q)
 
-/-- The pull-back is precomposition with `α` on the square-zero extensions. -/
+/-- The pull-back is precomposition with {lean}`α` on the square-zero extensions. -/
 @[simp]
 lemma toExt_hodgeCohomologyPullback (α : N' ⟶ N) (x : N.HodgeCohomology.{t} q) :
     ExtWithAction.toExt _ (hodgeCohomologyPullback α q x) =

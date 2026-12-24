@@ -8,62 +8,66 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra
 public import TauCeti.CategoryTheory.Graded.ComposableWords
 public import TauCeti.CategoryTheory.Graded.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A-infinity categories
 
-An uncurved nonunital **`A∞` category** on a graded linear quiver `C` over a commutative ring `R`
-has, for every composable string `X₀, …, Xₙ` of objects with `n ≥ 1`, an operation
+An uncurved nonunital *$`A_\infty` category* on a graded linear quiver $`C` over a commutative ring
+$`R` has, for every composable string $`X_0, \ldots, X_n` of objects with $`n \ge 1`, an operation
 
-`mₙ : Hom(Xₙ₋₁, Xₙ) ⊗ ⋯ ⊗ Hom(X₀, X₁) ⟶ Hom(X₀, Xₙ)`
+$`m_n : \operatorname{Hom}(X_{n-1}, X_n) \otimes \cdots \otimes \operatorname{Hom}(X_0, X_1) \longrightarrow \operatorname{Hom}(X_0, X_n)`
 
-of degree `2 - n`, subject to the Stasheff identities on every composable string.
+of degree $`2 - n`, subject to the Stasheff identities on every composable string.
 
-The structure is stored as an `A∞` algebra on the total module of morphisms
-`⨁ (X, Y), Hom(X, Y)` with its degreewise grading, whose operations are path-compatible
-along the identity of objects (`TauCeti.GradedLinearQuiver.IsPathCompatible`): they send a
-composable string to a morphism between its endpoints, and every other string to zero.  A
+The structure is stored as an $`A_\infty` algebra on the total module of morphisms
+$`\bigoplus (X, Y), \operatorname{Hom}(X, Y)` with its degreewise grading, whose operations are
+path-compatible along the identity of objects ({name}`TauCeti.GradedLinearQuiver.IsPathCompatible`):
+they send a composable string to a morphism between its endpoints, and every other string to zero. A
 path-compatible operation is determined by its values on composable strings, so this is exactly the
-data of the operations `mₙ` above.
-The stored law is therefore the square-zero law `b ∘ b = 0` of the suspended bar coderivation of
-the total module, as for `TauCeti.AInfinityAlgebra`.  On a word of morphisms which is not
-composable every term of the Stasheff identities vanishes, so these identities on the total module
-are exactly the Stasheff identities on composable strings.  Constructions on `A∞` algebras, such as
-the bar differential and the unsuspended Stasheff identities, apply to the total algebra
-directly.
+data of the operations $`m_n` above. The stored law is therefore the square-zero law
+$`b \circ b = 0` of the suspended bar coderivation of the total module, as for
+{name}`TauCeti.AInfinityAlgebra`. On a word of morphisms which is not composable every term of the
+Stasheff identities vanishes, so these identities on the total module are exactly the Stasheff
+identities on composable strings. Constructions on $`A_\infty` algebras, such as the bar
+differential and the unsuspended Stasheff identities, apply to the total algebra directly.
 
-The operation `mₙ` on a single composable string is
-`TauCeti.AInfinityCategory.pathOperation`, a `TauCeti.GradedLinearQuiver.PathOperation` of
-degree `2 - n`, with inputs in Keller's order `(aₙ, …, a₁)`.  The arity-one and arity-two
-operations are the differential `TauCeti.AInfinityCategory.homDifferential` of each hom module
-and the composition `TauCeti.AInfinityCategory.comp`, with `m₂(g, f) = g ∘ f`.  The
-differential squares to zero and satisfies the Leibniz rule
-`d (g ∘ f) = d g ∘ f + (-1)^{|g|} g ∘ d f`.
+The operation $`m_n` on a single composable string is
+{forward}`TauCeti.AInfinityCategory.pathOperation`, a
+{name}`TauCeti.GradedLinearQuiver.PathOperation` of degree $`2 - n`, with inputs in Keller's order
+$`(a_n, \ldots, a_1)`. The arity-one and arity-two operations are the differential
+{forward}`TauCeti.AInfinityCategory.homDifferential` of each hom module and the composition
+{forward}`TauCeti.AInfinityCategory.comp`, with $`m_2(g, f) = g \circ f`. The differential squares
+to zero and satisfies the Leibniz rule $`d (g \circ f) = d g \circ f + (-1)^{|g|} g \circ d f`.
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory`: an uncurved nonunital `A∞` category on a graded linear quiver.
-* `TauCeti.AInfinityCategory.pathOperation`: the operation `mₙ` on a composable string.
-* `TauCeti.AInfinityCategory.homDifferential`: the differential `m₁` of a hom module.
-* `TauCeti.AInfinityCategory.comp`: the composition `m₂`.
+* {forward}`TauCeti.AInfinityCategory`: an uncurved nonunital $`A_\infty` category on a graded
+  linear quiver.
+* {forward}`TauCeti.AInfinityCategory.pathOperation`: the operation $`m_n` on a composable string.
+* {forward}`TauCeti.AInfinityCategory.homDifferential`: the differential $`m_1` of a hom module.
+* {forward}`TauCeti.AInfinityCategory.comp`: the composition $`m_2`.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.homInclusion_pathOperation`: the operation on a composable string
-  is the total operation on the included morphisms.
-* `TauCeti.AInfinityCategory.ext_pathOperation`: an `A∞` category is determined by its
-  operations on composable strings.
-* `TauCeti.AInfinityCategory.homDifferential_homDifferential`: the differential squares to zero.
-* `TauCeti.AInfinityAlgebra.isWordPathCompatible_taylor_iff`: an `A∞` structure on the total
-  module of morphisms has path-compatible operations exactly when its Taylor map is path-compatible
-  on words.
-* `TauCeti.AInfinityCategory.homDifferential_comp`: the Leibniz rule.
-* `TauCeti.AInfinityCategory.comp_assoc_of_m_three_eq_zero`: composition is associative when the
-  ternary operation vanishes.
+* {forward}`TauCeti.AInfinityCategory.homInclusion_pathOperation`: the operation on a composable
+  string is the total operation on the included morphisms.
+* {forward}`TauCeti.AInfinityCategory.ext_pathOperation`: an $`A_\infty` category is determined by
+  its operations on composable strings.
+* {forward}`TauCeti.AInfinityCategory.homDifferential_homDifferential`: the differential squares to
+  zero.
+* {forward}`TauCeti.AInfinityAlgebra.isWordPathCompatible_taylor_iff`: an $`A_\infty` structure on
+  the total module of morphisms has path-compatible operations exactly when its Taylor map is
+  path-compatible on words.
+* {forward}`TauCeti.AInfinityCategory.homDifferential_comp`: the Leibniz rule.
+* {forward}`TauCeti.AInfinityCategory.comp_assoc_of_m_three_eq_zero`: composition is associative
+  when the ternary operation vanishes.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
 -/
 
 public section
@@ -76,17 +80,17 @@ universe u v w
 
 open GradedLinearQuiver
 
-/-- An uncurved nonunital **`A∞` category** on a graded linear quiver `C`: an `A∞` algebra on
-the total module of morphisms `⨁ (X, Y), Hom(X, Y)`, graded degreewise, whose operations are
-path-compatible.  Its operation `mₙ` on a composable string `X₀, …, Xₙ` is
-`TauCeti.AInfinityCategory.pathOperation`. -/
+/-- An uncurved nonunital *$`A_\infty` category* on a graded linear quiver {lean}`C`: an $`A_\infty`
+algebra on the total module of morphisms $`\bigoplus (X, Y), \operatorname{Hom}(X, Y)`, graded
+degreewise, whose operations are path-compatible. Its operation $`m_n` on a composable string
+$`X_0, \ldots, X_n` is {forward}`TauCeti.AInfinityCategory.pathOperation`. -/
 structure AInfinityCategory (R : Type w) [CommRing R] (C : Type u)
     [GradedLinearQuiver.{u, v, w} R C] extends AInfinityAlgebra R (TotalHom R C) where
   /-- The grading of the total algebra is the degreewise grading of the morphisms. -/
   grading_eq : grading = totalGrading R C
   /-- Every operation of positive arity sends composable strings to morphisms between their
   endpoints, and other strings to zero.  The nullary operation vanishes, so it is path-compatible
-  automatically (`TauCeti.AInfinityCategory.isPathCompatible_m`). -/
+  automatically ({forward}`TauCeti.AInfinityCategory.isPathCompatible_m`). -/
   isPathCompatible_m_of_pos (n : ℕ) (hn : 0 < n) : IsPathCompatible id (m n)
 
 namespace AInfinityAlgebra
@@ -94,8 +98,8 @@ namespace AInfinityAlgebra
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   {𝒜 : AInfinityAlgebra R (TotalHom R C)}
 
-/-- On words of length `n`, the Taylor map of an `A∞` structure on the total module of morphisms,
-graded degreewise, is `mₙ` after the Koszul twists of the suspension. -/
+/-- On words of length {lean}`n`, the Taylor map of an $`A_\infty` structure on the total module of
+morphisms, graded degreewise, is $`m_n` after the Koszul twists of the suspension. -/
 private theorem taylor_compMultilinearMap (h : 𝒜.grading = totalGrading R C) (n : ℕ)
     (hn : 0 < n) :
     (𝒜.taylor ∘ₗ ReducedTensorWords.of R _ ⟨n, hn⟩).compMultilinearMap
@@ -105,10 +109,10 @@ private theorem taylor_compMultilinearMap (h : 𝒜.grading = totalGrading R C) 
   rw [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, AInfinityAlgebra.taylor_of_tprod, h]
   rfl
 
-/-- **Path compatibility of the operations is path compatibility of the Taylor map on words.**  For
-an `A∞` structure on the total module of morphisms of a graded linear quiver, graded degreewise,
+/-- *Path compatibility of the operations is path compatibility of the Taylor map on words.* For an
+$`A_\infty` structure on the total module of morphisms of a graded linear quiver, graded degreewise,
 every operation of positive arity is path-compatible exactly when the Taylor map sends composable
-words from `X` to `Y` to morphisms `X ⟶ Y` and non-composable words to zero. -/
+words from $`X` to $`Y` to morphisms $`X \longrightarrow Y` and non-composable words to zero. -/
 theorem isWordPathCompatible_taylor_iff (h : 𝒜.grading = totalGrading R C) :
     IsWordPathCompatible id 𝒜.taylor ↔ ∀ n, 0 < n → IsPathCompatible id (𝒜.m n) := by
   rw [isWordPathCompatible_iff]
@@ -130,7 +134,7 @@ namespace AInfinityCategory
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
 
-/-- `A∞` categories on a graded linear quiver are determined by their operations. -/
+/-- $`A_\infty` categories on a graded linear quiver are determined by their operations. -/
 theorem ext {𝒞 𝒞' : AInfinityCategory R C} (h : 𝒞.m = 𝒞'.m) : 𝒞 = 𝒞' := by
   obtain ⟨𝒜, hG, hm⟩ := 𝒞
   obtain ⟨𝒜', hG', hm'⟩ := 𝒞'
@@ -139,7 +143,7 @@ theorem ext {𝒞 𝒞' : AInfinityCategory R C} (h : 𝒞.m = 𝒞'.m) : 𝒞 =
 
 variable (𝒞 : AInfinityCategory R C)
 
-/-- Every operation of an `A∞` category sends composable strings to morphisms between their
+/-- Every operation of an $`A_\infty` category sends composable strings to morphisms between their
 endpoints, and other strings to zero. -/
 theorem isPathCompatible_m (n : ℕ) : IsPathCompatible id (𝒞.m n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -147,13 +151,14 @@ theorem isPathCompatible_m (n : ℕ) : IsPathCompatible id (𝒞.m n) := by
     exact .zero
   · exact 𝒞.isPathCompatible_m_of_pos n hn
 
-/-- The Taylor map of an `A∞` category sends composable words from `X` to `Y` to morphisms
-`X ⟶ Y`, and non-composable words to zero. -/
+/-- The Taylor map of an $`A_\infty` category sends composable words from $`X` to $`Y` to morphisms
+$`X \longrightarrow Y`, and non-composable words to zero. -/
 theorem isWordPathCompatible_taylor : IsWordPathCompatible id 𝒞.taylor :=
   (AInfinityAlgebra.isWordPathCompatible_taylor_iff 𝒞.grading_eq).2 fun n _ ↦
     𝒞.isPathCompatible_m n
 
-/-- The operation `mₙ` sends inputs of degrees `dᵢ` to an element of degree `∑ dᵢ + 2 - n`. -/
+/-- The operation $`m_n` sends inputs of degrees $`d_i` to an element of degree $`\sum d_i + 2 - n`.
+-/
 theorem m_mem_totalGrading_piece {n : ℕ} (d : Fin n → ℤ) (x : Fin n → TotalHom R C)
     (hx : ∀ i, x i ∈ (totalGrading R C).piece (d i)) :
     𝒞.m n x ∈ (totalGrading R C).piece ((∑ i, d i) + (2 - n)) := by
@@ -162,8 +167,10 @@ theorem m_mem_totalGrading_piece {n : ℕ} (d : Fin n → ℤ) (x : Fin n → To
   · rw [← 𝒞.grading_eq] at hx ⊢
     exact (𝒞.m_degree n hn).map_mem d x hx
 
-/-- The operation `mₙ` on the composable string `X₀, …, Xₙ`: a multilinear map of degree `2 - n`
-from the homogeneous morphisms `Xₙ₋₁ ⟶ Xₙ, …, X₀ ⟶ X₁` to the morphisms `X₀ ⟶ Xₙ`. -/
+/-- The operation $`m_n` on the composable string $`X_0, \ldots, X_n`: a multilinear map of degree
+$`2 - n` from the homogeneous morphisms
+$`X_{n-1} \longrightarrow X_n, \ldots, X_0 \longrightarrow X_1` to the morphisms
+$`X_0 \longrightarrow X_n`. -/
 noncomputable def pathOperation {n : ℕ} (X : Fin (n + 1) → C) : PathOperation R X (2 - n) :=
   fun d ↦ MultilinearMap.codRestrict
     (((𝒞.m n).restrictToPath id X).compLinearMap fun i ↦
@@ -183,7 +190,7 @@ theorem coe_pathOperation_apply {n : ℕ} (X : Fin (n + 1) → C) (d : Fin n →
         (𝒞.m n fun i ↦ homInclusion (X i.rev.castSucc) (X i.rev.succ) (x i).val) := by
   exact MultilinearMap.restrictToPath_apply (𝒞.m n) id X fun i ↦ (x i).val
 
-/-- **The operation on a composable string is the total operation.** Including the value of the
+/-- *The operation on a composable string is the total operation.* Including the value of the
 operation on a composable string into the total module gives the total operation on the included
 morphisms. -/
 @[simp]
@@ -194,8 +201,8 @@ theorem homInclusion_pathOperation {n : ℕ} (X : Fin (n + 1) → C) (d : Fin n 
       𝒞.m n fun i ↦ homInclusion (X i.rev.castSucc) (X i.rev.succ) (x i).val := by
   exact (𝒞.isPathCompatible_m n).homInclusion_restrictToPath X fun i ↦ (x i).val
 
-/-- `A∞` categories on a graded linear quiver are determined by their operations on composable
-strings. -/
+/-- $`A_\infty` categories on a graded linear quiver are determined by their operations on
+composable strings. -/
 @[ext]
 theorem ext_pathOperation {𝒞 𝒞' : AInfinityCategory R C}
     (h : ∀ (n : ℕ) (X : Fin (n + 1) → C), 𝒞.pathOperation X = 𝒞'.pathOperation X) :
@@ -215,7 +222,7 @@ theorem ext_pathOperation {𝒞 𝒞' : AInfinityCategory R C}
 
 /-! ### The differential and the composition -/
 
-/-- The **differential** `m₁` of the morphisms `X ⟶ Y` of an `A∞` category. -/
+/-- The *differential* $`m_1` of the morphisms $`X \longrightarrow Y` of an $`A_\infty` category. -/
 noncomputable def homDifferential (X Y : C) :
     homModule (R := R) X Y →ₗ[R] homModule (R := R) X Y :=
   homProjection X Y ∘ₗ 𝒞.differential ∘ₗ homInclusion X Y
@@ -261,7 +268,7 @@ theorem homInclusion_homDifferential (X Y : C) (f : homModule (R := R) X Y) :
     rfl
   rwa [e] at h
 
-/-- The differential of an `A∞` category preserves every hom module. -/
+/-- The differential of an $`A_\infty` category preserves every hom module. -/
 theorem differential_mem_range {X Y : C} {u : TotalHom R C}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) X Y)) :
     𝒞.differential u ∈ LinearMap.range (homInclusion (R := R) X Y) := by
@@ -269,8 +276,8 @@ theorem differential_mem_range {X Y : C} {u : TotalHom R C}
   rw [← homInclusion_homDifferential]
   exact LinearMap.mem_range_self _ _
 
-/-- The differential of an `A∞` category, applied to the letter of a word, sends composable words
-from `X` to `Y` to morphisms `X ⟶ Y`, and non-composable words to zero. -/
+/-- The differential of an $`A_\infty` category, applied to the letter of a word, sends composable
+words from $`X` to $`Y` to morphisms $`X \longrightarrow Y`, and non-composable words to zero. -/
 theorem isWordPathCompatible_differential_comp_letter :
     IsWordPathCompatible id (𝒞.differential ∘ₗ ReducedTensorWords.letter R (TotalHom R C)) where
   mem_range_of_mem_composableWords hw :=
@@ -298,7 +305,7 @@ theorem homProjection_differential (X Y : C) (x : TotalHom R C) :
     simp only [homProjection_homInclusion]
   · rw [homProjection_homInclusion_of_ne h, homProjection_homInclusion_of_ne h, map_zero]
 
-/-- The differential of an `A∞` category raises the degree by one. -/
+/-- The differential of an $`A_\infty` category raises the degree by one. -/
 theorem homDifferential_mem_piece {X Y : C} {p : ℤ} {f : homModule (R := R) X Y}
     (hf : f ∈ (grading (R := R) X Y).piece p) :
     𝒞.homDifferential X Y f ∈ (grading (R := R) X Y).piece (p + 1) := by
@@ -307,8 +314,8 @@ theorem homDifferential_mem_piece {X Y : C} {p : ℤ} {f : homModule (R := R) X 
   simpa using 𝒞.m_mem_totalGrading_piece ![p] _
     (by simpa [Fin.forall_fin_one] using hf)
 
-/-- The differential of an `A∞` category commutes with taking homogeneous components, up to the
-shift of the degree by one. -/
+/-- The differential of an $`A_\infty` category commutes with taking homogeneous components, up to
+the shift of the degree by one. -/
 theorem homDifferential_decompose (X Y : C) (p : ℤ) (f : homModule (R := R) X Y) :
     𝒞.homDifferential X Y (DirectSum.decompose (grading (R := R) X Y).piece f p) =
       (DirectSum.decompose (grading (R := R) X Y).piece (𝒞.homDifferential X Y f) (p + 1) :
@@ -316,7 +323,7 @@ theorem homDifferential_decompose (X Y : C) (p : ℤ) (f : homModule (R := R) X 
   LinearMap.IsHomogeneous.map_decompose (r := 1)
     (LinearMap.isHomogeneous_def.mpr fun _ _ ↦ 𝒞.homDifferential_mem_piece) p f
 
-/-- **The differential of an `A∞` category squares to zero.** -/
+/-- *The differential of an $`A_\infty` category squares to zero.* -/
 @[simp]
 theorem homDifferential_homDifferential (X Y : C) (f : homModule (R := R) X Y) :
     𝒞.homDifferential X Y (𝒞.homDifferential X Y f) = 0 := by
@@ -325,14 +332,15 @@ theorem homDifferential_homDifferential (X Y : C) (f : homModule (R := R) X Y) :
     AInfinityAlgebra.differential_apply, AInfinityAlgebra.differential_apply]
   exact 𝒞.stasheff_arity_one _
 
-/-- The differential of an `A∞` category squares to zero, as an equation of linear maps. -/
+/-- The differential of an $`A_\infty` category squares to zero, as an equation of linear maps. -/
 @[simp]
 theorem homDifferential_comp_homDifferential (X Y : C) :
     𝒞.homDifferential X Y ∘ₗ 𝒞.homDifferential X Y = 0 :=
   LinearMap.ext (𝒞.homDifferential_homDifferential X Y)
 
-/-- The **composition** `m₂` of an `A∞` category: `𝒞.comp X Y Z g f` is the composite
-`g ∘ f : X ⟶ Z` of `g : Y ⟶ Z` and `f : X ⟶ Y`. -/
+/-- The *composition* $`m_2` of an $`A_\infty` category: {forward}`TauCeti.AInfinityCategory.comp`
+of {lean}`𝒞` applied to {lean}`X`, {lean}`Y`, {lean}`Z`, $`g` and $`f` is the composite
+$`g \circ f : X \longrightarrow Z` of $`g : Y \longrightarrow Z` and $`f : X \longrightarrow Y`. -/
 noncomputable def comp (X Y Z : C) :
     homModule (R := R) Y Z →ₗ[R] homModule (R := R) X Y →ₗ[R] homModule (R := R) X Z :=
   LinearMap.compr₂ (𝒞.mul.compl₁₂ (homInclusion Y Z) (homInclusion X Y)) (homProjection X Z)
@@ -377,7 +385,7 @@ theorem homInclusion_comp (X Y Z : C) (g : homModule (R := R) Y Z)
     fin_cases i <;> rfl
   rwa [e] at h
 
-/-- The composite of morphisms of degrees `p` and `q` has degree `p + q`. -/
+/-- The composite of morphisms of degrees {lean}`p` and {lean}`q` has degree $`p + q`. -/
 theorem comp_mem_piece {X Y Z : C} {p q : ℤ} {g : homModule (R := R) Y Z}
     {f : homModule (R := R) X Y} (hg : g ∈ (grading (R := R) Y Z).piece p)
     (hf : f ∈ (grading (R := R) X Y).piece q) :
@@ -386,8 +394,9 @@ theorem comp_mem_piece {X Y Z : C} {p q : ℤ} {g : homModule (R := R) Y Z}
   simpa using 𝒞.m_mem_totalGrading_piece ![p, q] _
     (by simpa [Fin.forall_fin_two] using ⟨hg, hf⟩)
 
-/-- **The Leibniz rule.** For `g : Y ⟶ Z` of degree `p` and `f : X ⟶ Y`, the differential of
-`g ∘ f` is `d g ∘ f + (-1)^p g ∘ d f`. -/
+/-- *The Leibniz rule.* For $`g : Y \longrightarrow Z` of degree {lean}`p` and
+$`f : X \longrightarrow Y`, the differential of $`g \circ f` is $`d g \circ f + (-1)^p g \circ d f`.
+-/
 theorem homDifferential_comp {X Y Z : C} {p : ℤ} {g : homModule (R := R) Y Z}
     (hg : g ∈ (grading (R := R) Y Z).piece p) (f : homModule (R := R) X Y) :
     𝒞.homDifferential X Z (𝒞.comp X Y Z g f) =
@@ -399,8 +408,9 @@ theorem homDifferential_comp {X Y Z : C} {p : ℤ} {g : homModule (R := R) Y Z}
     AInfinityAlgebra.differential_apply]
   exact 𝒞.stasheff_arity_two _ _ p (by rwa [𝒞.grading_eq, homInclusion_mem_totalGrading_piece_iff])
 
-/-- **Associativity of composition.** If the ternary operation vanishes, the arity-three Stasheff
-identity says that the composition `m₂` is associative: `(h ∘ g) ∘ f = h ∘ (g ∘ f)`. -/
+/-- *Associativity of composition.* If the ternary operation vanishes, the arity-three Stasheff
+identity says that the composition $`m_2` is associative:
+$`(h \circ g) \circ f = h \circ (g \circ f)`. -/
 theorem comp_assoc_of_m_three_eq_zero (h₃ : 𝒞.m 3 = 0) {W X Y Z : C}
     (h : homModule (R := R) Y Z) (g : homModule (R := R) X Y) (f : homModule (R := R) W X) :
     𝒞.comp W X Z (𝒞.comp X Y Z h g) f = 𝒞.comp W Y Z h (𝒞.comp W X Y g f) := by

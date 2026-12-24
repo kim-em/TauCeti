@@ -9,27 +9,33 @@ public import TauCeti.CategoryTheory.Abelian.Devissage
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.FlatPresentation
 
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dévissage from corepresentable functors on `C ⥤ AddCommGrpCat`
+# Dévissage from corepresentable functors on $`C \to \mathrm{AddCommGrpCat}`
 
-We specialize `CategoryTheory.Abelian.bijective_of_exists_shortExact` to functor categories
-`C ⥤ AddCommGrpCat`:
+We specialize {name}`CategoryTheory.Abelian.bijective_of_exists_shortExact` to functor categories
+$`C \to \mathrm{AddCommGrpCat}`:
 
-* `CategoryTheory.Abelian.bijective_of_free_coproduct_uliftCoyoneda`: if a graded family of maps
-  satisfies the four-lemma step on short exact sequences and is bijective in all degrees at
-  `ℤ[∐_i h_{c_i}]` for every family `(c_i)` of objects of `C`, then it is bijective in all degrees
-  at every functor `M`.
-* `CategoryTheory.Abelian.bijective_of_coproduct_free_uliftCoyoneda`: the equivalent form with
-  bijectivity assumed on coproducts `∐_i ℤ[h_{c_i}]` of free corepresentable functors.
+* {forward}`CategoryTheory.Abelian.bijective_of_free_coproduct_uliftCoyoneda`: if a graded family of
+  maps satisfies the four-lemma step on short exact sequences and is bijective in all degrees at
+  $`\mathbb{Z}[\coprod_i h_{c_i}]` for every family $`(c_i)` of objects of $`C`, then it is
+  bijective in all degrees at every functor $`M`.
+* {forward}`CategoryTheory.Abelian.bijective_of_coproduct_free_uliftCoyoneda`: the equivalent form
+  with bijectivity assumed on coproducts $`\coprod_i \mathbb{Z}[h_{c_i}]` of free corepresentable
+  functors.
 
 ## Provenance
 
-Adapted from `New.Variety.Devissage.allBijective_of_allBijective_sigma_reprBy`
-(`src/Lib/Cohomology/LerayHirsch.lean`) and `New.Variety.exists_acyclic_cover`
-(`src/Lib/General/Algebra/LongExactSequences.lean`) in `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
-Mathlib's `uliftCoyoneda` and `AddCommGrpCat.free`.
+Adapted from the source's dévissage lemma allBijective\_of\_allBijective\_sigma\_reprBy
+([src/Lib/Cohomology/LerayHirsch.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cohomology/LerayHirsch.lean))
+and the source's acyclic-cover lemma exists\_acyclic\_cover
+([src/Lib/General/Algebra/LongExactSequences.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Algebra/LongExactSequences.lean))
+in [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized to Mathlib's {name (full := CategoryTheory.uliftCoyoneda)}`uliftCoyoneda` and
+{name}`AddCommGrpCat.free`.
 -/
 
 public section
@@ -40,10 +46,10 @@ universe w v u u₁ u₂
 
 namespace CategoryTheory.Abelian
 
-/-- **Dévissage from free functors on disjoint unions of corepresentables.** If a graded family of
-maps `f` on `C ⥤ AddCommGrpCat` satisfies the four-lemma step on short exact sequences and is
-bijective in all degrees at `ℤ[∐_i h_{c_i}]` for every family `(c_i)` of objects of `C`, then it
-is bijective in all degrees at every functor `M`. -/
+/-- *Dévissage from free functors on disjoint unions of corepresentables.* If a graded family of
+maps {lean}`f` on {lean}`C ⥤ AddCommGrpCat` satisfies the four-lemma step on short exact sequences
+and is bijective in all degrees at $`\mathbb{Z}[\coprod_i h_{c_i}]` for every family $`(c_i)` of
+objects of {lean}`C`, then it is bijective in all degrees at every functor {lean}`M`. -/
 theorem bijective_of_free_coproduct_uliftCoyoneda {C : Type u} [Category.{v} C]
     {A : (C ⥤ AddCommGrpCat.{max u v w}) → ℕ → Type u₁}
     {B : (C ⥤ AddCommGrpCat.{max u v w}) → ℕ → Type u₂}
@@ -58,10 +64,10 @@ theorem bijective_of_free_coproduct_uliftCoyoneda {C : Type u} [Category.{v} C]
     obtain ⟨ι, c, S, hS, hX₃, hX₂⟩ := exists_free_coproduct_uliftCoyoneda_shortExact N
     exact ⟨S, hS, hX₃, hX₂ ▸ hsum ι c⟩) M n
 
-/-- **Dévissage from coproducts of free corepresentable functors.** If a graded family of maps `f`
-on `C ⥤ AddCommGrpCat` satisfies the four-lemma step on short exact sequences and is bijective in
-all degrees at every coproduct `∐_i ℤ[h_{c_i}]` of free corepresentable functors, then it is
-bijective in all degrees at every functor `M`. -/
+/-- *Dévissage from coproducts of free corepresentable functors.* If a graded family of maps
+{lean}`f` on {lean}`C ⥤ AddCommGrpCat` satisfies the four-lemma step on short exact sequences and is
+bijective in all degrees at every coproduct $`\coprod_i \mathbb{Z}[h_{c_i}]` of free corepresentable
+functors, then it is bijective in all degrees at every functor {lean}`M`. -/
 theorem bijective_of_coproduct_free_uliftCoyoneda {C : Type u} [Category.{v} C]
     {A : (C ⥤ AddCommGrpCat.{max u v w}) → ℕ → Type u₁}
     {B : (C ⥤ AddCommGrpCat.{max u v w}) → ℕ → Type u₂}

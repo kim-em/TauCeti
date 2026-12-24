@@ -9,17 +9,22 @@ public import TauCeti.Algebra.Homology.Ext.FunctorCocycle
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.ExternalProduct
 import TauCeti.Algebra.Homology.Ext.SignComm
 
+set_option doc.verso true
+
 /-!
 # Tensor product of functor 1-cocycles and projections on external products
 
-For 1-cocycles `D₁ : TauCeti.FunctorCocycle F₁ G₁` and `D₂ : TauCeti.FunctorCocycle F₂ G₂` on
-functors `C ⥤ AddCommGrpCat`, `TauCeti.FunctorCocycle.tensor D₁ D₂` is the 1-cocycle
-`F₁ ⊗ F₂ ⟶ (G₁ ⊗ F₂) ⊞ (F₁ ⊗ G₂)` with coordinates `D₁(f) ⊗ F₂(f)` and `F₁(f) ⊗ D₂(f)`.
-Projecting `externalProduct x y ≫ (D₁.tensor D₂).totalExtClass` to either summand applies `D₁`
-to `x` or `(-1) ^ a • D₂` to `y`.
+For 1-cocycles $`D_1`, a {name}`TauCeti.FunctorCocycle` from $`F_1` to $`G_1` and $`D_2`, a
+{name}`TauCeti.FunctorCocycle` from $`F_2` to $`G_2` on functors from $`C` to {name}`AddCommGrpCat`,
+{forward}`TauCeti.FunctorCocycle.tensor` applied to D₁ and D₂ is the 1-cocycle
+$`F_1 \otimes F_2 \longrightarrow (G_1 \otimes F_2) \boxplus (F_1 \otimes G_2)` with coordinates
+$`D_1(f) \otimes F_2(f)` and $`F_1(f) \otimes D_2(f)`. Projecting
+$`\operatorname{externalProduct}(x, y) \gg \operatorname{totalExtClass}(\operatorname{tensor}(D_1, D_2))`
+to either summand applies $`D_1` to $`x` or $`(-1)^a \cdot D_2` to $`y`.
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), `src/Lib/PadicComparison/HodgeTate/Map.lean`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC),
+[src/Lib/PadicComparison/HodgeTate/Map.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicComparison/HodgeTate/Map.lean).
 -/
 
 public section
@@ -31,8 +36,8 @@ namespace TauCeti.FunctorCocycle
 variable {C : Type u} [Category.{v} C] {F₁ G₁ F₂ G₂ : C ⥤ AddCommGrpCat.{w}}
 local notation "T" => objectwiseTensor C
 
-/-- Tensoring `D₂.extension` on the left with any `K` is short exact, since `D₂.extension` splits
-objectwise. -/
+/-- Tensoring {lean}`D₂.extension` on the left with any {lean}`K` is short exact, since
+{lean}`D₂.extension` splits objectwise. -/
 theorem shortExact_objectwiseTensor_extension (D₂ : FunctorCocycle F₂ G₂)
     (K : C ⥤ AddCommGrpCat.{w}) : (D₂.extension.map ((T).obj K)).ShortExact := by
   refine ShortComplex.shortExact_of_forall_evaluation _ fun c ↦ ?_
@@ -44,8 +49,9 @@ theorem shortExact_objectwiseTensor_extension (D₂ : FunctorCocycle F₂ G₂)
 
 variable (D₁ : FunctorCocycle F₁ G₁) (D₂ : FunctorCocycle F₂ G₂)
 
-/-- The tensor product of `D₁` and `D₂`: a 1-cocycle `F₁ ⊗ F₂ ⟶ (G₁ ⊗ F₂) ⊞ (F₁ ⊗ G₂)` with
-coordinates `D₁.component f ⊗ F₂.map f` and `F₁.map f ⊗ D₂.component f`. -/
+/-- The tensor product of {lean}`D₁` and {lean}`D₂`: a 1-cocycle
+$`F_1 \otimes F_2 \longrightarrow (G_1 \otimes F_2) \boxplus (F_1 \otimes G_2)` with coordinates
+$`D_1(f) \otimes F_2(f)` and $`F_1(f) \otimes D_2(f)`. -/
 noncomputable def tensor :
     FunctorCocycle (((T).obj F₁).obj F₂) ((((T).obj G₁).obj F₂) ⊞ (((T).obj F₁).obj G₂)) :=
   FunctorCocycle.biprodLift
@@ -62,7 +68,7 @@ noncomputable def tensor :
           (D₂.component (f ≫ g)) (D₂.component f) (D₂.component g) fun _ _ ↦ by
             simp [D₂.cocycle_comp, tmul_add] }
 
-/-- The component of `D₁.tensor D₂` on a morphism `f`. -/
+/-- The component of {lean}`D₁.tensor D₂` on a morphism {lean}`f`. -/
 theorem tensor_component {c d : C} (f : c ⟶ d) :
     (D₁.tensor D₂).component f =
       objectwiseTensor.mapHom (M := F₁) (N := F₂) (M' := G₁) (N' := F₂)
@@ -73,8 +79,8 @@ theorem tensor_component {c d : C} (f : c ⟶ d) :
         (biprod.inr : ((T).obj F₁).obj G₂ ⟶ _).app d :=
   biprodLift_component _ _ f
 
-/-- Projecting the component of `D₁.tensor D₂` to the first summand `G₁ ⊗ F₂` gives
-`D₁.component f ⊗ F₂.map f`. -/
+/-- Projecting the component of {lean}`D₁.tensor D₂` to the first summand $`G_1 \otimes F_2` gives
+{lean}`objectwiseTensor.mapHom (D₁.component f) (F₂.map f)`. -/
 @[reassoc (attr := simp)]
 theorem tensor_component_comp_fst {c d : C} (f : c ⟶ d) :
     (D₁.tensor D₂).component f ≫
@@ -83,8 +89,8 @@ theorem tensor_component_comp_fst {c d : C} (f : c ⟶ d) :
         (D₁.component f) (F₂.map f) :=
   biprodLift_component_comp_fst _ _ f
 
-/-- Projecting the component of `D₁.tensor D₂` to the second summand `F₁ ⊗ G₂` gives
-`F₁.map f ⊗ D₂.component f`. -/
+/-- Projecting the component of {lean}`D₁.tensor D₂` to the second summand $`F_1 \otimes G_2` gives
+{lean}`objectwiseTensor.mapHom (F₁.map f) (D₂.component f)`. -/
 @[reassoc (attr := simp)]
 theorem tensor_component_comp_snd {c d : C} (f : c ⟶ d) :
     (D₁.tensor D₂).component f ≫
@@ -95,10 +101,11 @@ theorem tensor_component_comp_snd {c d : C} (f : c ⟶ d) :
 
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
-/-- Shared compatibility step for projecting `(D₁.tensor D₂).extClass` onto a tensor factor:
-given an additive functor `Φ` whose action extends to an objectwise additive `lift f u` along
-morphisms `f : c ⟶ d`, projecting `(D₁.tensor D₂).extClass` along `proj` gives
-`(D.extension.map Φ).extClass`. -/
+/-- Shared compatibility step for projecting {lean}`(D₁.tensor D₂).extClass` onto a tensor factor:
+given an additive functor {lean}`Φ` whose action extends to an objectwise additive {lean}`lift`
+applied to $`f` and $`u` along morphisms $`f : c \longrightarrow d`, projecting
+{lean}`(D₁.tensor D₂).extClass` along {lean}`proj` gives {lean}`hS.extClass`, the class of
+{lean}`D.extension.map Φ` (extClass). -/
 private theorem tensor_extClass_comp_of_lift {F G : C ⥤ AddCommGrpCat.{w}}
     (D : FunctorCocycle F G) (Φ : (C ⥤ AddCommGrpCat.{w}) ⥤ C ⥤ AddCommGrpCat.{w})
     [Φ.Additive]
@@ -133,8 +140,8 @@ private theorem tensor_extClass_comp_of_lift {F G : C ⥤ AddCommGrpCat.{w}}
         Category.comp_id, hdom.hom.naturality_assoc, hlift_map, hlift_comp,
         Category.comp_id, ← Preadditive.comp_add, ← hlift_add, D.extensionInr_comp_map])
 
-/-- Projecting `(D₁.tensor D₂).extClass` to `G₁ ⊗ F₂` gives `D₁.extClass` tensored on the right
-with `F₂`. -/
+/-- Projecting {lean}`(D₁.tensor D₂).extClass` to $`G_1 \otimes F_2` gives {lean}`D₁.extClass`
+tensored on the right with {lean}`F₂`. -/
 @[simp]
 theorem tensor_extClass_comp_fst [F₂.HasFlatValues] :
     (D₁.tensor D₂).extClass.comp (Ext.mk₀ biprod.fst) (add_zero 1) =
@@ -152,16 +159,16 @@ theorem tensor_extClass_comp_fst [F₂.HasFlatValues] :
       rw [tensor_component_comp_fst, Iso.refl_hom, NatTrans.id_app, Category.id_comp])
   simpa only [Iso.refl_hom, Ext.mk₀_id_comp, extClass_def, Ext.mapExactFunctor_extClass] using h
 
-/-- Projecting `(D₁.tensor D₂).totalExtClass` to `G₁ ⊗ F₂` gives `D₁.totalExtClass` tensored on
-the right with `F₂`. -/
+/-- Projecting {lean}`(D₁.tensor D₂).totalExtClass` to $`G_1 \otimes F_2` gives
+{lean}`D₁.totalExtClass` tensored on the right with {lean}`F₂`. -/
 theorem tensor_totalExtClass_comp_fst [F₂.HasFlatValues] :
     TotalExt.comp (D₁.tensor D₂).totalExtClass (TotalExt.mk₀ biprod.fst) =
       TotalExt.map ((T).flip.obj F₂) D₁.totalExtClass := by
   simp only [totalExtClass_def, TotalExt.mk₀, TotalExt.comp_of_of _ _ (add_zero 1),
     tensor_extClass_comp_fst, Functor.flip_obj_obj, TotalExt.map_of]
 
-/-- Projecting `(D₁.tensor D₂).extClass` to `F₁ ⊗ G₂` gives the extension class of
-`D₂.extension` tensored on the left with `F₁`. -/
+/-- Projecting {lean}`(D₁.tensor D₂).extClass` to $`F_1 \otimes G_2` gives the extension class of
+{lean}`D₂.extension` tensored on the left with {lean}`F₁`. -/
 @[simp]
 theorem tensor_extClass_comp_snd :
     (D₁.tensor D₂).extClass.comp (Ext.mk₀ biprod.snd) (add_zero 1) =
@@ -179,8 +186,8 @@ theorem tensor_extClass_comp_snd :
       rw [tensor_component_comp_snd, Iso.refl_hom, NatTrans.id_app, Category.id_comp])
   simpa only [Iso.refl_hom, Ext.mk₀_id_comp] using h
 
-/-- Projecting `externalProduct x y ≫ (D₁.tensor D₂).totalExtClass` to `G₁ ⊗ F₂` applies
-`D₁.totalExtClass` to `x`. -/
+/-- Projecting {lean}`TotalExt.comp (TotalExt.externalProduct x y) (D₁.tensor D₂).totalExtClass` to
+$`G_1 \otimes F_2` applies {lean}`D₁.totalExtClass` to {lean}`x`. -/
 theorem externalProduct_comp_tensor_fst {M N : C ⥤ AddCommGrpCat.{w}} [M.HasFlatValues]
     [F₂.HasFlatValues] (x : TotalExt.{t} M F₁) (y : TotalExt.{t} N F₂) :
     TotalExt.comp (TotalExt.comp (TotalExt.externalProduct x y) (D₁.tensor D₂).totalExtClass)
@@ -189,8 +196,10 @@ theorem externalProduct_comp_tensor_fst {M N : C ⥤ AddCommGrpCat.{w}} [M.HasFl
   rw [TotalExt.externalProduct_apply, TotalExt.externalProduct_apply, TotalExt.comp_assoc,
     tensor_totalExtClass_comp_fst, TotalExt.comp_assoc, TotalExt.map_comp]
 
-/-- Projecting `externalProduct (DirectSum.of _ a x) y ≫ (D₁.tensor D₂).totalExtClass` to
-`F₁ ⊗ G₂` applies `D₂.totalExtClass` to `y` with the Koszul sign `(-1) ^ a`. -/
+/-- Projecting
+{lean}`TotalExt.comp (TotalExt.externalProduct (DirectSum.of _ a x) y) (D₁.tensor D₂).totalExtClass`
+to $`F_1 \otimes G_2` applies {lean}`D₂.totalExtClass` to {lean}`y` with the Koszul sign $`(-1)^a`.
+-/
 theorem externalProduct_comp_tensor_snd [EnoughInjectives (C ⥤ AddCommGrpCat.{w})]
     {M N : C ⥤ AddCommGrpCat.{w}} [M.HasFlatValues] [F₂.HasFlatValues] [G₂.HasFlatValues]
     {a : ℕ} (x : Ext.{t} M F₁ a) (y : TotalExt.{t} N F₂) :

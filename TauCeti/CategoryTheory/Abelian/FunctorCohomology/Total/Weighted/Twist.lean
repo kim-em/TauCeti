@@ -8,39 +8,54 @@ module
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Weighted.Basic
 
 import TauCeti.Algebra.Homology.Ext.YonedaPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endofunctor twists of weighted Ext comparison maps
 
-In `TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Weighted.Basic`, a comparison
-`(φ, β)` with `φ : C' ⥤ C` and `β : φ ⋙ F ⟶ F'`, a source map `α : N' ⟶ φ ⋙ N`, a degree-`d`
-class `κ : Ext F' F' d`, and `π : F' ⟶ S` define the weighted comparison map
-`weightedExtComparison φ β κ π α h q : Ext N F q →+ TotalExt N' S`.
+In {module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.Weighted.Basic`, a comparison
+$`(\varphi, \beta)` with a functor $`\varphi : C' \to C` and
+$`\beta : \varphi \ggg F \longrightarrow F'`, a source map
+$`\alpha : N' \longrightarrow \varphi \ggg N`, a degree-$`d` class
+$`\kappa : \operatorname{Ext} F' F' d`, and $`\pi : F' \longrightarrow S` define the weighted
+comparison map $`\operatorname{weightedExtComparison}(\varphi, \beta, \kappa, \pi, \alpha, h, q)`,
+an additive homomorphism from $`\operatorname{Ext}(N, F, q)` to $`\operatorname{TotalExt}(N', S)`.
 
-This file establishes how an endofunctor twist `(T', γS, τN')` on `C'` interacts with
-`weightedExtComparison` and with a second comparison `(ψ, γ, δ)` from a base category `D` to `C'`:
-when `T'` lifts a base endofunctor `T_D` along `e : ψ ⋙ T_D ⟶ T' ⋙ ψ`, twists `φ` via
-`σ : φ ⟶ T' ⋙ φ` into a scaling `sF'` followed by `twF'`, leaves `(of d κ) ^ h ≫ mk₀ π`
-invariant, and `sF'` scales `κ` with weight `h`, any class `ξ : TotalExt M G` whose image under
-`totalExtComparison ψ γ δ` agrees with `weightedExtComparison φ β κ π α h q x` satisfies a
-weight-`h` twist identity after applying `totalExtComparison ψ γ δ`.
+This file establishes how an endofunctor twist $`(T', \gamma_S, \tau_{N'})` on $`C'` interacts with
+{name}`CategoryTheory.Functor.weightedExtComparison` and with a second comparison
+$`(\psi, \gamma, \delta)` from a base category $`D` to $`C'`: when $`T'` lifts a base endofunctor
+$`T_D` along $`e : \psi \ggg T_D \longrightarrow T' \ggg \psi`, twists $`\varphi` via
+$`\sigma : \varphi \longrightarrow T' \ggg \varphi` into a scaling $`s_{F'}` followed by
+$`\mathrm{tw}_{F'}`, leaves $`(of d \kappa)^h \gg mk_0 \pi` invariant, and $`s_{F'}` scales
+$`\kappa` with weight $`h`, any class $`\xi : \operatorname{TotalExt}(M, G)` whose image under
+$`\operatorname{totalExtComparison}(\psi, \gamma, \delta)` agrees with
+$`\operatorname{weightedExtComparison}(\varphi, \beta, \kappa, \pi, \alpha, h, q, x)` satisfies a
+weight-$`h` twist identity after applying
+$`\operatorname{totalExtComparison}(\psi, \gamma, \delta)`.
 
 ## Main results
 
-* `CategoryTheory.Functor.totalExtComparison_weightedExtComparison_twist`: twisting
-  `weightedExtComparison φ β κ π α h q x` along `(T', γS, τN')` scales it on the right by
-  `TotalExt.mk₀ tS` and `(TotalExt.mk₀ mS) ^ h`.
-* `CategoryTheory.Functor.totalExtComparison_twist_eq_of_weightedExtComparison_eq`,
-  `CategoryTheory.Functor.totalExtComparison_twist_eq_comp_pow_of_weightedExtComparison_eq`:
-  weight-`h` twist identities for any class `ξ : TotalExt M G` whose comparison image agrees with
-  `weightedExtComparison φ β κ π α h q x`.
+* {forward}`CategoryTheory.Functor.totalExtComparison_weightedExtComparison_twist`: twisting
+  $`\operatorname{weightedExtComparison}(\varphi, \beta, \kappa, \pi, \alpha, h, q, x)` along
+  $`(T', \gamma_S, \tau_{N'})` scales it on the right by $`\operatorname{mk}_0(t_S)` and
+  $`(\operatorname{mk}_0(m_S))^h`.
+* {forward}`CategoryTheory.Functor.totalExtComparison_twist_eq_of_weightedExtComparison_eq`,
+  {forward}`CategoryTheory.Functor.totalExtComparison_twist_eq_comp_pow_of_weightedExtComparison_eq`:
+  weight-$`h` twist identities for any class $`\xi : \operatorname{TotalExt}(M, G)` whose comparison
+  image agrees with
+  $`\operatorname{weightedExtComparison}(\varphi, \beta, \kappa, \pi, \alpha, h, q, x)`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean`
-(`New.Variety.hodgeTateMap_galois_twist`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean)
+(the source's theorem on the Galois twist of the Hodge–Tate map).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,11 +73,12 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   {F N : C ⥤ AddCommGrpCat.{w}} {F' S N' : C' ⥤ AddCommGrpCat.{w}}
   (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') {d : ℕ} (κ : Ext.{t'} F' F' d) (π : F' ⟶ S)
 
-/-- **Endofunctor twist of a weighted Ext comparison map.** If `T' : C' ⥤ C'` twists `(φ, β, α)`
-via `σ : φ ⟶ T' ⋙ φ` into `sF' ≫ twF'`, leaves `(of d κ) ^ h ≫ mk₀ π` invariant along
-`(T', γS, twF')`, and `sF'` scales `κ` by a commuting `mF'` intertwining `π` with `tS` and `mS`,
-then twisting `weightedExtComparison φ β κ π α h q x` along `(T', γS, τN')` scales it on the right
-by `TotalExt.mk₀ tS` and `(TotalExt.mk₀ mS) ^ h`. -/
+/-- *Endofunctor twist of a weighted Ext comparison map.* If {lean}`T' : C' ⥤ C'` twists
+$`(\varphi, \beta, \alpha)` via {lean}`σ : φ ⟶ T' ⋙ φ` into $`s_{F'} \gg \mathrm{tw}_{F'}`, leaves
+$`(of d \kappa)^h \gg mk_0 \pi` invariant along $`(T', \gamma_S, \mathrm{tw}_{F'})`, and $`s_{F'}`
+scales {lean}`κ` by a commuting $`m_{F'}` intertwining {lean}`π` with $`t_S` and $`m_S`, then
+twisting {lean}`weightedExtComparison φ β κ π α h q x` along $`(T', \gamma_S, \tau_{N'})` scales it
+on the right by $`\operatorname{mk}_0(t_S)` and $`(\operatorname{mk}_0(m_S))^h`. -/
 theorem totalExtComparison_weightedExtComparison_twist (α : N' ⟶ φ ⋙ N)
     (T' : C' ⥤ C') (γ_S : T' ⋙ S ⟶ S) (τ_N' : N' ⟶ T' ⋙ N')
     (σ : φ ⟶ T' ⋙ φ) (tw_F' : F' ⟶ T' ⋙ F') {s_F' m_F' : F' ⟶ F'} {t_S m_S : S ⟶ S}
@@ -108,11 +124,13 @@ theorem totalExtComparison_weightedExtComparison_twist (α : N' ⟶ φ ⋙ N)
             (by rw [TotalExt.mk₀_comp_mk₀, TotalExt.mk₀_comp_mk₀, hmπ]) h]
         simp only [TotalExt.comp_assoc, y]
 
-/-- **Weight-`h` twist identity for a lifted class.** If `ξ : TotalExt M G` has the same image
-under `totalExtComparison ψ γ δ` as `weightedExtComparison φ β κ π α h q x`, and `(T_D, γ_G, τ_M)`
-lifts along `e : ψ ⋙ T_D ⟶ T' ⋙ ψ` to a twist `(T', γ_S, τ_N')` scaling `weightedExtComparison`
-by `t_S` and `m_S ^ h`, then pulling `ξ` back along `(T_D, γ_G, τ_M)` has the same image under
-`totalExtComparison ψ γ δ` as scaling `totalExtComparison ψ γ δ ξ` by `t_S` and `m_S ^ h`. -/
+/-- *Weight-{lean}`h` twist identity for a lifted class.* If {lean}`ξ : TotalExt M G` has the same
+image under {lean}`totalExtComparison ψ γ δ` as {lean}`weightedExtComparison φ β κ π α h q x`, and
+$`(T_D, \gamma_G, \tau_M)` lifts along {lean}`e : ψ ⋙ T_D ⟶ T' ⋙ ψ` to a twist
+$`(T', \gamma_S, \tau_N')` scaling {name}`weightedExtComparison` by {lean}`t_S` and $`m_S^h`, then
+pulling {lean}`ξ` back along $`(T_D, \gamma_G, \tau_M)` has the same image under
+{lean}`totalExtComparison ψ γ δ` as scaling {lean}`totalExtComparison ψ γ δ ξ` by {lean}`t_S` and
+$`m_S^h`. -/
 theorem totalExtComparison_twist_eq_of_weightedExtComparison_eq
     {D : Type u''} [Category.{v''} D] [HasExt.{t''} (D ⥤ AddCommGrpCat.{w})]
     {G M : D ⥤ AddCommGrpCat.{w}} (α : N' ⟶ φ ⋙ N)
@@ -142,9 +160,10 @@ theorem totalExtComparison_twist_eq_of_weightedExtComparison_eq
     totalExtComparison_weightedExtComparison_twist φ β κ π α T' γ_S τ_N' σ tw_F' hβ hα hκ_tw
       hsκ hmκ hsπ hmπ x]
 
-/-- Specialization of `totalExtComparison_twist_eq_of_weightedExtComparison_eq` when `s_F' ≫ π = π`
-and `m_S` lifts to `m_G : G ⟶ G` along `γ`: the twist of `ξ` has the same image under
-`totalExtComparison ψ γ δ` as `TotalExt.comp ξ ((TotalExt.mk₀ m_G) ^ h)`. -/
+/-- Specialization of {name}`totalExtComparison_twist_eq_of_weightedExtComparison_eq` when
+$`s_F' \gg \pi = \pi` and {lean}`m_S` lifts to $`m_G : G \longrightarrow G` along {lean}`γ`: the
+twist of {lean}`ξ` has the same image under {lean}`totalExtComparison ψ γ δ` as
+{lean}`TotalExt.comp ξ ((TotalExt.mk₀ m_G) ^ h)`. -/
 theorem totalExtComparison_twist_eq_comp_pow_of_weightedExtComparison_eq
     {D : Type u''} [Category.{v''} D] [HasExt.{t''} (D ⥤ AddCommGrpCat.{w})]
     {G M : D ⥤ AddCommGrpCat.{w}} (α : N' ⟶ φ ⋙ N)

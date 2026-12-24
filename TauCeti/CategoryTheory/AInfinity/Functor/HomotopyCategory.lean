@@ -9,55 +9,61 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hom.Cohomology
 public import TauCeti.CategoryTheory.AInfinity.Functor.Basic
 public import TauCeti.CategoryTheory.AInfinity.HomotopyCategory
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor on homotopy categories induced by an A-infinity functor
 
-An `A∞` functor `ℱ : ℬ ⟶ 𝒞` induces a functor `H⁰(ℱ) : H⁰(ℬ) ⥤ H⁰(𝒞)` between the homotopy
-categories of cohomologically unital `A∞` categories.  On objects it is the object map of `ℱ`,
-and it sends the class of a closed degree-zero morphism `f` to the class of `f₁(f)`, where `f₁` is
-the arity-one component of `ℱ` (`TauCeti.AInfinityFunctor.map`).
+An $`A_\infty` functor $`\mathcal{F} : \mathcal{B} \longrightarrow \mathcal{C}` induces a functor
+$`H^0(\mathcal{F}) : H^0(\mathcal{B}) \longrightarrow H^0(\mathcal{C})` between the homotopy
+categories of cohomologically unital $`A_\infty` categories. On objects it is the object map of
+$`\mathcal{F}`, and it sends the class of a closed degree-zero morphism $`f` to the class of
+$`f_1(f)`, where $`f_1` is the arity-one component of $`\mathcal{F}`
+({name}`TauCeti.AInfinityFunctor.map`).
 
-The arity-one component is a chain map for `m₁`, so it carries cycles to cycles and boundaries to
+The arity-one component is a chain map for $`m_1`, so it carries cycles to cycles and boundaries to
 boundaries, and hence descends to Hom classes.  It is not multiplicative on chains: the arity-two
-`A∞` functor equation says that on closed morphisms `g` and `f` the defect
-`f₁(m₂(g, f)) - m₂(f₁ g, f₁ f)` is the differential of the arity-two component `f₂(g, f)`
-(`TauCeti.AInfinityFunctor.map_comp_sub_comp_mem_range`).  So the induced map on classes
+$`A_\infty` functor equation says that on closed morphisms $`g` and $`f` the defect
+$`f_1(m_2(g, f)) - m_2(f_1 g, f_1 f)` is the differential of the arity-two component $`f_2(g, f)`
+({forward}`TauCeti.AInfinityFunctor.map_comp_sub_comp_mem_range`).  So the induced map on classes
 preserves composition.
 
-Preservation of identities is not automatic, because the units of `H⁰(ℬ)` and `H⁰(𝒞)` are only
-cohomological.  Following Lyubashenko, an `A∞` functor is *unital*
-(`TauCeti.AInfinityFunctor.IsUnital`) when `f₁` carries cohomological units of `ℬ` to cohomological
-units of `𝒞` modulo boundaries.  Unit classes are unique, so it suffices to check this for one
-choice of units on each side (`TauCeti.AInfinityFunctor.isUnital_iff`).  The identity `A∞` functor
-is unital.
+Preservation of identities is not automatic, because the units of $`H^0(\mathcal{B})` and
+$`H^0(\mathcal{C})` are only cohomological. Following Lyubashenko, an $`A_\infty` functor is
+_unital_ ({forward}`TauCeti.AInfinityFunctor.IsUnital`) when $`f_1` carries cohomological units of
+$`\mathcal{B}` to cohomological units of $`\mathcal{C}` modulo boundaries. Unit classes are unique,
+so it suffices to check this for one choice of units on each side
+({forward}`TauCeti.AInfinityFunctor.isUnital_iff`). The identity $`A_\infty` functor is unital.
 
 ## Main definitions
 
-* `TauCeti.AInfinityFunctor.homClassMap`: the linear map induced by an `A∞` functor on the Hom
-  classes of closed degree-zero morphisms.
-* `TauCeti.AInfinityFunctor.IsUnital`: an `A∞` functor which preserves cohomological units.
-* `TauCeti.AInfinityFunctor.mapHomotopyCategory`: the functor `H⁰(ℱ)` induced by a unital `A∞`
-  functor `ℱ`.  It is additive and linear over the ground ring.
-* `TauCeti.AInfinityFunctor.mapHomotopyCategoryIdIso`: `H⁰` of the identity `A∞` functor is the
-  identity functor.
+* {forward}`TauCeti.AInfinityFunctor.homClassMap`: the linear map induced by an $`A_\infty` functor
+  on the Hom classes of closed degree-zero morphisms.
+* {forward}`TauCeti.AInfinityFunctor.IsUnital`: an $`A_\infty` functor which preserves cohomological
+  units.
+* {forward}`TauCeti.AInfinityFunctor.mapHomotopyCategory`: the functor $`H^0(\mathcal{F})` induced
+  by a unital $`A_\infty` functor $`\mathcal{F}`. It is additive and linear over the ground ring.
+* {forward}`TauCeti.AInfinityFunctor.mapHomotopyCategoryIdIso`: $`H^0` of the identity $`A_\infty`
+  functor is the identity functor.
 
 ## Main results
 
-* `TauCeti.AInfinityFunctor.map_comp_sub_comp_mem_range`: an `A∞` functor preserves the
-  composition of closed morphisms up to a boundary.
-* `TauCeti.AInfinityFunctor.homClassMap_homClass`: the induced map sends the class of `f` to the
-  class of `f₁(f)`.
-* `TauCeti.AInfinityFunctor.isUnital_iff`: unitality can be checked on one choice of cohomological
-  units of the source and of the target.
-* `TauCeti.AInfinityFunctor.mapHomotopyCategory_map_homOf`: `H⁰(ℱ)` sends the class of a closed
-  morphism `f` to the class of `f₁(f)`.
+* {forward}`TauCeti.AInfinityFunctor.map_comp_sub_comp_mem_range`: an $`A_\infty` functor preserves
+  the composition of closed morphisms up to a boundary.
+* {forward}`TauCeti.AInfinityFunctor.homClassMap_homClass`: the induced map sends the class of $`f`
+  to the class of $`f_1(f)`.
+* {forward}`TauCeti.AInfinityFunctor.isUnital_iff`: unitality can be checked on one choice of
+  cohomological units of the source and of the target.
+* {forward}`TauCeti.AInfinityFunctor.mapHomotopyCategory_map_homOf`: $`H^0(\mathcal{F})` sends the
+  class of a closed morphism $`f` to the class of $`f_1(f)`.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 7.
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
-  (2003), for unital `A∞` functors.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 7.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
+  (2003), for unital $`A_\infty` functors.
 -/
 
 public section
@@ -79,23 +85,24 @@ variable {ℬ : AInfinityCategory R C} {𝒞 : AInfinityCategory R D} (ℱ : AIn
 
 /-! ### Cycles, boundaries and composition -/
 
-/-- The map of an `A∞` functor on a Hom module sends closed degree-zero morphisms to closed
+/-- The map of an $`A_\infty` functor on a Hom module sends closed degree-zero morphisms to closed
 degree-zero morphisms. -/
 theorem map_mem_homCyclesZero {X Y : C} {f : homModule (R := R) X Y}
     (hf : f ∈ ℬ.homCyclesZero X Y) : ℱ.map X Y f ∈ 𝒞.homCyclesZero (ℱ.obj X) (ℱ.obj Y) := by
   rw [AInfinityCategory.mem_homCyclesZero] at hf ⊢
   exact ⟨ℱ.map_mem X Y hf.1, by rw [← map_homDifferential, hf.2, map_zero]⟩
 
-/-- The map of an `A∞` functor on a Hom module sends boundaries to boundaries. -/
+/-- The map of an $`A_\infty` functor on a Hom module sends boundaries to boundaries. -/
 theorem map_mem_range_homDifferential {X Y : C} {f : homModule (R := R) X Y}
     (hf : f ∈ LinearMap.range (ℬ.homDifferential X Y)) :
     ℱ.map X Y f ∈ LinearMap.range (𝒞.homDifferential (ℱ.obj X) (ℱ.obj Y)) := by
   obtain ⟨h, rfl⟩ := hf
   exact ⟨ℱ.map X Y h, (ℱ.map_homDifferential X Y h).symm⟩
 
-/-- **An `A∞` functor preserves composition up to a boundary.**  For closed morphisms
-`g : Y ⟶ Z` and `f : X ⟶ Y`, the defect `f₁(m₂(g, f)) - m₂(f₁ g, f₁ f)` is a boundary: by the
-arity-two `A∞` functor equation it is the differential of the arity-two component `f₂(g, f)`. -/
+/-- *An $`A_\infty` functor preserves composition up to a boundary.* For closed morphisms
+$`g : Y \longrightarrow Z` and $`f : X \longrightarrow Y`, the defect
+$`f_1(m_2(g, f)) - m_2(f_1 g, f_1 f)` is a boundary: by the arity-two $`A_\infty` functor equation
+it is the differential of the arity-two component $`f_2(g, f)`. -/
 theorem map_comp_sub_comp_mem_range {X Y Z : C} {g : homModule (R := R) Y Z}
     {f : homModule (R := R) X Y} (hg : ℬ.homDifferential Y Z g = 0)
     (hf : ℬ.homDifferential X Y f = 0) :
@@ -118,7 +125,7 @@ theorem map_comp_sub_comp_mem_range {X Y Z : C} {g : homModule (R := R) Y Z}
 
 /-! ### The map on Hom classes -/
 
-/-- An `A∞` functor carries closed degree-zero morphisms with the same Hom class to closed
+/-- An $`A_\infty` functor carries closed degree-zero morphisms with the same Hom class to closed
 degree-zero morphisms with the same Hom class. -/
 private theorem homClass_map_eq_homClass_map {X Y : C} {f g : homModule (R := R) X Y}
     (hf : f ∈ ℬ.homCyclesZero X Y) (hg : g ∈ ℬ.homCyclesZero X Y)
@@ -142,8 +149,10 @@ private theorem homClassMapAux_homClass {X Y : C} (f : homModule (R := R) X Y)
   ℱ.homClass_map_eq_homClass_map _ _
     (ℬ.exists_homClass_eq (ℬ.homClass f hf)).choose_spec.choose_spec
 
-/-- The **map induced by an `A∞` functor on Hom classes** of closed degree-zero morphisms: the
-class of `f` goes to the class of `f₁(f)` (`TauCeti.AInfinityFunctor.homClassMap_homClass`). -/
+/-- The *map induced by an $`A_\infty` functor on Hom classes* of closed degree-zero morphisms: the
+class of $`f` goes to the class of $`f_1(f)`
+({forward}`TauCeti.AInfinityFunctor.homClassMap_homClass`).
+-/
 noncomputable def homClassMap (X Y : C) :
     ℬ.homCohomologyZero X Y →ₗ[R] 𝒞.homCohomologyZero (ℱ.obj X) (ℱ.obj Y) where
   toFun := ℱ.homClassMapAux X Y
@@ -159,8 +168,8 @@ noncomputable def homClassMap (X Y : C) :
     simp only [homClassMapAux_homClass, map_smul, RingHom.id_apply]
     exact 𝒞.homClass_smul r _ (ℱ.map_mem_homCyclesZero hf)
 
-/-- The map on Hom classes sends the class of a closed degree-zero morphism `f` to the class of
-`f₁(f)`. -/
+/-- The map on Hom classes sends the class of a closed degree-zero morphism {lean}`f` to the class
+of $`f_1(f)`. -/
 @[simp]
 theorem homClassMap_homClass {X Y : C} (f : homModule (R := R) X Y)
     (hf : f ∈ ℬ.homCyclesZero X Y) :
@@ -183,20 +192,20 @@ theorem homClassMap_homCohomologyComp {X Y Z : C} (a : ℬ.homCohomologyZero X Y
 
 /-! ### Unital functors -/
 
-/-- An `A∞` functor is **unital** if its arity-one component carries cohomological units of the
+/-- An $`A_\infty` functor is *unital* if its arity-one component carries cohomological units of the
 source to cohomological units of the target modulo boundaries: for all families of
-cohomological-unit representatives `e` of `ℬ` and `e'` of `𝒞`, every `f₁(e X) - e' (ℱ.obj X)` is
-a boundary.  Unit classes are unique, so it is enough to check this for one choice of `e` and `e'`
-(`TauCeti.AInfinityFunctor.isUnital_iff`). -/
+cohomological-unit representatives $`e` of {lean}`ℬ` and $`e'` of {lean}`𝒞`, every
+$`f_1(e(X)) - e'(\mathcal{F}(X))` is a boundary. Unit classes are unique, so it is enough to check
+this for one choice of $`e` and $`e'` ({forward}`TauCeti.AInfinityFunctor.isUnital_iff`). -/
 def IsUnital : Prop :=
   ∀ ⦃e : ∀ X : C, homModule (R := R) X X⦄ ⦃e' : ∀ Y : D, homModule (R := R) Y Y⦄,
     ℬ.CohomologicalUnits e → 𝒞.CohomologicalUnits e' → ∀ X : C,
       ℱ.map X X (e X) - e' (ℱ.obj X) ∈
         LinearMap.range (𝒞.homDifferential (ℱ.obj X) (ℱ.obj X))
 
-/-- An `A∞` functor is unital when it carries every family of cohomological-unit representatives
-of the source to every family of cohomological-unit representatives of the target, modulo
-boundaries. -/
+/-- An $`A_\infty` functor is unital when it carries every family of cohomological-unit
+representatives of the source to every family of cohomological-unit representatives of the target,
+modulo boundaries. -/
 theorem isUnital_def : ℱ.IsUnital ↔
     ∀ ⦃e : ∀ X : C, homModule (R := R) X X⦄ ⦃e' : ∀ Y : D, homModule (R := R) Y Y⦄,
       ℬ.CohomologicalUnits e → 𝒞.CohomologicalUnits e' → ∀ X : C,
@@ -204,9 +213,9 @@ theorem isUnital_def : ℱ.IsUnital ↔
           LinearMap.range (𝒞.homDifferential (ℱ.obj X) (ℱ.obj X)) :=
   Iff.rfl
 
-/-- **Unitality can be checked on one choice of units.**  Given cohomological-unit
-representatives `e` of `ℬ` and `e'` of `𝒞`, an `A∞` functor is unital exactly when it carries each
-`e X` to `e' (ℱ.obj X)` modulo boundaries. -/
+/-- *Unitality can be checked on one choice of units.* Given cohomological-unit representatives
+{lean}`e` of {lean}`ℬ` and {lean}`e'` of {lean}`𝒞`, an $`A_\infty` functor is unital exactly when it
+carries each $`e(X)` to $`e'(\mathcal{F}(X))` modulo boundaries. -/
 theorem isUnital_iff {e : ∀ X : C, homModule (R := R) X X} {e' : ∀ Y : D, homModule (R := R) Y Y}
     (he : ℬ.CohomologicalUnits e) (he' : 𝒞.CohomologicalUnits e') :
     ℱ.IsUnital ↔ ∀ X : C, ℱ.map X X (e X) - e' (ℱ.obj X) ∈
@@ -220,7 +229,7 @@ theorem isUnital_iff {e : ∀ X : C, homModule (R := R) X X} {e' : ∀ Y : D, ho
     exact h X
   exact (AInfinityCategory.homClass_eq_iff_sub_mem_range _ _ _).mp key
 
-/-- The identity `A∞` functor is unital. -/
+/-- The identity $`A_\infty` functor is unital. -/
 theorem isUnital_id : (AInfinityFunctor.id ℬ).IsUnital := fun e e' he he' X ↦ by
   simp only [id_map_apply]
   exact (ℬ.homClass_eq_iff_sub_mem_range (he.cycle X) (he'.cycle X)).mp (he.homClass_eq he' X)
@@ -229,9 +238,10 @@ theorem isUnital_id : (AInfinityFunctor.id ℬ).IsUnital := fun e e' he he' X �
 
 variable (hℬ : ℬ.CohomologicallyUnital) (h𝒞 : 𝒞.CohomologicallyUnital) {ℱ}
 
-/-- The **functor `H⁰(ℱ)` on homotopy categories** induced by a unital `A∞` functor `ℱ`.  On
-objects it is the object map of `ℱ`, and it sends the class of a closed degree-zero morphism `f`
-to the class of `f₁(f)` (`TauCeti.AInfinityFunctor.mapHomotopyCategory_map_homOf`). -/
+/-- The *functor $`H^0(\mathcal{F})` on homotopy categories* induced by a unital $`A_\infty` functor
+{lean}`ℱ`. On objects it is the object map of {lean}`ℱ`, and it sends the class of a closed
+degree-zero morphism $`f` to the class of $`f_1(f)`
+({forward}`TauCeti.AInfinityFunctor.mapHomotopyCategory_map_homOf`). -/
 -- Expose the object and morphism maps, so that the types of the characteristic lemmas reduce.
 @[expose]
 noncomputable def mapHomotopyCategory (hℱ : ℱ.IsUnital) :
@@ -248,18 +258,20 @@ noncomputable def mapHomotopyCategory (hℱ : ℱ.IsUnital) :
 
 variable (hℱ : ℱ.IsUnital)
 
-/-- `H⁰(ℱ)` sends an object `X` to the image of its underlying object under `ℱ`. -/
+/-- $`H^0(\mathcal{F})` sends an object {lean}`X` to the image of its underlying object under
+{lean}`ℱ`. -/
 @[simp]
 theorem mapHomotopyCategory_obj (X : AInfinityHomotopyCategory ℬ hℬ) :
     (mapHomotopyCategory hℬ h𝒞 hℱ).obj X = .of (ℱ.obj X.obj) :=
   (rfl)
 
-/-- `H⁰(ℱ)` acts on morphisms by the map induced by `ℱ` on Hom classes. -/
+/-- $`H^0(\mathcal{F})` acts on morphisms by the map induced by {lean}`ℱ` on Hom classes. -/
 theorem mapHomotopyCategory_map {X Y : AInfinityHomotopyCategory ℬ hℬ} (a : X ⟶ Y) :
     (mapHomotopyCategory hℬ h𝒞 hℱ).map a = ℱ.homClassMap X.obj Y.obj a :=
   (rfl)
 
-/-- `H⁰(ℱ)` sends the class of a closed degree-zero morphism `f` to the class of `f₁(f)`. -/
+/-- $`H^0(\mathcal{F})` sends the class of a closed degree-zero morphism {lean}`f` to the class of
+$`f_1(f)`. -/
 @[simp]
 theorem mapHomotopyCategory_map_homOf {X Y : C} (f : homModule (R := R) X Y)
     (hf : f ∈ ℬ.homCyclesZero X Y) :
@@ -275,7 +287,7 @@ instance : (mapHomotopyCategory hℬ h𝒞 hℱ).Additive where
 instance : (mapHomotopyCategory hℬ h𝒞 hℱ).Linear R where
   map_smul {X Y} a r := (ℱ.homClassMap X.obj Y.obj).map_smul r a
 
-/-- `H⁰` of the identity `A∞` functor is the identity functor. -/
+/-- $`H^0` of the identity $`A_\infty` functor is the identity functor. -/
 noncomputable def mapHomotopyCategoryIdIso :
     mapHomotopyCategory hℬ hℬ (isUnital_id (ℬ := ℬ)) ≅ 𝟭 (AInfinityHomotopyCategory ℬ hℬ) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun {X Y} a ↦ by

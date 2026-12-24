@@ -12,41 +12,46 @@ public import Mathlib.CategoryTheory.Simple
 public import TauCeti.CategoryTheory.Injective.Envelope
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 import Mathlib.CategoryTheory.Preadditive.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective envelopes in an abelian category
 
-An injective envelope `ι : A ⟶ E` (an essential monomorphism into an injective object,
-`TauCeti.IsEssentialMono`) is a retract of every monomorphism of `A` into an injective object
-(`TauCeti.IsEssentialMono.exists_comp_eq_and_isSplitMono`). In an abelian category this
-comparison passes to cokernels, which is the inductive step comparing a minimal injective
-coresolution with an arbitrary one: if `A` is a retract of `B` and `j : B ⟶ I` is a monomorphism
-into an injective object, then `E` is a retract of `I` and `cokernel ι` is a retract of
-`cokernel j` (`TauCeti.IsEssentialMono.nonempty_retract_and_nonempty_retract_cokernel`).
+An injective envelope $`\iota : A \longrightarrow E` (an essential monomorphism into an injective
+object, {name}`TauCeti.IsEssentialMono`) is a retract of every monomorphism of $`A` into an
+injective object ({name}`TauCeti.IsEssentialMono.exists_comp_eq_and_isSplitMono`). In an abelian
+category this comparison passes to cokernels, which is the inductive step comparing a minimal
+injective coresolution with an arbitrary one: if $`A` is a retract of $`B` and
+$`j : B \longrightarrow I` is a monomorphism into an injective object, then $`E` is a retract of
+$`I` and $`\operatorname{cokernel}(\iota)` is a retract of $`\operatorname{cokernel}(j)`
+({forward}`TauCeti.IsEssentialMono.nonempty_retract_and_nonempty_retract_cokernel`).
 
-The proof needs that adding a summand keeps a monomorphism essential: if `ι` is essential, so is
-`biprod.map ι (𝟙 K)` for every `K` (`TauCeti.IsEssentialMono.biprod_map_id`). For modules this is
-the familiar fact that `A ⊕ K` is essential in `E ⊕ K` when `A` is essential in `E`. More
-generally, a binary biproduct of essential monomorphisms is essential
-(`TauCeti.IsEssentialMono.biprod_map`).
+The proof needs that adding a summand keeps a monomorphism essential: if $`\iota` is essential, so
+is $`\iota \oplus \mathbb{1}_K` for every $`K` ({forward}`TauCeti.IsEssentialMono.biprod_map_id`).
+For modules this is the familiar fact that $`A \oplus K` is essential in $`E \oplus K` when $`A` is
+essential in $`E`. More generally, a binary biproduct of essential monomorphisms is essential
+({forward}`TauCeti.IsEssentialMono.biprod_map`).
 
 ## Main results
 
-* `TauCeti.IsEssentialMono.exists_comp_eq_of_mono`: every nonzero subobject of an object
+* {forward}`TauCeti.IsEssentialMono.exists_comp_eq_of_mono`: every nonzero subobject of an object
   with an essential simple socle has the same essential simple socle.
-* `TauCeti.IsEssentialMono.biprod_map_id`: `biprod.map ι (𝟙 K)` is an essential monomorphism
-  when `ι` is.
-* `TauCeti.IsEssentialMono.biprod_map`: `biprod.map ι₁ ι₂` is an essential monomorphism when `ι₁`
-  and `ι₂` are.
-* `TauCeti.IsEssentialMono.nonempty_retract_and_nonempty_retract_cokernel`: an injective envelope
-  `ι` of a retract of `B` is a retract of every injective object `I` containing `B`, and
-  `cokernel ι` is a retract of the cokernel of `B ⟶ I`.
+* {forward}`TauCeti.IsEssentialMono.biprod_map_id`: $`\iota \oplus \mathbb{1}_K` is an essential
+  monomorphism when $`\iota` is.
+* {forward}`TauCeti.IsEssentialMono.biprod_map`: $`\iota_1 \oplus \iota_2` is an essential
+  monomorphism when $`\iota_1` and $`\iota_2` are.
+* {forward}`TauCeti.IsEssentialMono.nonempty_retract_and_nonempty_retract_cokernel`: an injective
+  envelope $`\iota` of a retract of $`B` is a retract of every injective object $`I` containing
+  $`B`, and $`\operatorname{cokernel}(\iota)` is a retract of the cokernel of
+  $`B \longrightarrow I`.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, LMS Student Texts 65, CUP (2006), I.5.
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., Springer GTM 13
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., Springer GTM 13
   (1992), §18.
 -/
 
@@ -81,8 +86,8 @@ theorem exists_comp_eq_of_mono {S M X : C} [Simple S] {s : S ⟶ M} (hs : IsEsse
     infer_instance
   exact mono_of_mono_fac (pushout.condition (f := g) (g := f)).symm
 
-/-- **Adding a summand keeps a monomorphism essential.** If `ι : A ⟶ E` is an essential
-monomorphism, then so is `biprod.map ι (𝟙 K) : A ⊞ K ⟶ E ⊞ K`. -/
+/-- *Adding a summand keeps a monomorphism essential.* If $`\iota : A \longrightarrow E` is an
+essential monomorphism, then so is {lean}`biprod.map ι (𝟙 K) : A ⊞ K ⟶ E ⊞ K`. -/
 theorem biprod_map_id {A E : C} {ι : A ⟶ E} (hι : IsEssentialMono ι) (K : C) :
     IsEssentialMono (biprod.map ι (𝟙 K)) where
   mono := by
@@ -122,8 +127,8 @@ theorem biprod_map_id {A E : C} {ι : A ⟶ E} (hι : IsEssentialMono ι) (K : C
       rwa [← cancel_mono g₂, zero_comp]
     ext <;> simp [h₁, h₂]
 
-/-- **Binary biproducts of essential monomorphisms are essential.** If `ι₁` and `ι₂` are
-essential monomorphisms, then so is `biprod.map ι₁ ι₂`. -/
+/-- *Binary biproducts of essential monomorphisms are essential.* If {lean}`ι₁` and {lean}`ι₂` are
+essential monomorphisms, then so is {lean}`biprod.map ι₁ ι₂`. -/
 theorem biprod_map {A₁ E₁ A₂ E₂ : C} {ι₁ : A₁ ⟶ E₁} {ι₂ : A₂ ⟶ E₂} (h₁ : IsEssentialMono ι₁)
     (h₂ : IsEssentialMono ι₂) : IsEssentialMono (biprod.map ι₁ ι₂) := by
   rw [biprod_map_factor, ← biprod.braiding_map_braiding ι₂ (𝟙 E₁)]
@@ -131,13 +136,14 @@ theorem biprod_map {A₁ E₁ A₂ E₂ : C} {ι₁ : A₁ ⟶ E₁} {ι₂ : A�
   rw [isEssentialMono_isIso_comp_iff, isEssentialMono_comp_isIso_iff]
   exact h₂.biprod_map_id E₁
 
-/-- **An injective envelope of a retract is a retract, and so is its cokernel.** Let
-`ι : A ⟶ E` be an essential monomorphism into an injective object, `j : B ⟶ I` a monomorphism
-into an injective object, and `A` a retract of `B`. Then `E` is a retract of `I`, and
-`cokernel ι` is a retract of `cokernel j`.
+/-- *An injective envelope of a retract is a retract, and so is its cokernel.* Let
+$`\iota : A \longrightarrow E` be an essential monomorphism into an injective object,
+$`j : B \longrightarrow I` a monomorphism into an injective object, and {lean}`A` a retract of
+{lean}`B`. Then {lean}`E` is a retract of {lean}`I`, and {lean}`cokernel ι` is a retract of
+{lean}`cokernel j`.
 
-Taking `B = A`, this says that the injective envelope is a retract of every injective object
-containing `A`, and its cokernel a retract of the corresponding cokernel. -/
+Taking $`B = A`, this says that the injective envelope is a retract of every injective object
+containing {lean}`A`, and its cokernel a retract of the corresponding cokernel. -/
 theorem nonempty_retract_and_nonempty_retract_cokernel {A B E I : C} [Injective E] [Injective I]
     {ι : A ⟶ E} (hι : IsEssentialMono ι) {j : B ⟶ I} [Mono j] (h : Retract A B) :
     Nonempty (Retract E I) ∧ Nonempty (Retract (cokernel ι) (cokernel j)) := by

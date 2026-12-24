@@ -10,39 +10,52 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Line
 import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 import TauCeti.CategoryTheory.Functor.Whiskering
 
+set_option doc.verso true
+
 /-!
 # A Koszul criterion for lines
 
-Let `Y` be a functor on `TimesBNat C = C × Bℕ`, with restriction `Y₀ = incl C ⋙ Y` to `C` and with
-`γ : Y₀ ⟶ Y₀` the action of `1 ∈ ℕ` (`CategoryTheory.TimesBNat.actionOne`). The Wang sequence
-`0 ⟶ ind ℤ[Y₀] ⟶ ind ℤ[Y₀] ⟶ ℤ[Y] ⟶ 0` (`CategoryTheory.TimesBNat.shortExact_wangComplex`) and
-Shapiro's lemma for `ℕ` (`CategoryTheory.TimesBNat.isExtComparisonBijective_indProj`) compute the
-cohomology of `Y` on `C × Bℕ` from that of `Y₀` on `C` and the action of `γ`, as a two-term Koszul
-complex computes the continuous cohomology of `ℤ_p`.
+Let $`Y` be a functor on $`C \times B\mathbb{N}`
+({name (full := CategoryTheory.TimesBNat)}`TimesBNat`), with restriction
+$`Y_0 = Y \circ \operatorname{incl}_C` to $`C` and with $`\gamma \colon Y_0 \to Y_0` the action of
+$`1 \in \mathbb{N}` ({name}`CategoryTheory.TimesBNat.actionOne`). The Wang sequence
+$`0 \to \operatorname{ind} \mathbb{Z}[Y_0] \to \operatorname{ind} \mathbb{Z}[Y_0] \to \mathbb{Z}[Y] \to 0`
+({name}`CategoryTheory.TimesBNat.shortExact_wangComplex`) and Shapiro's lemma for $`\mathbb{N}`
+({name}`CategoryTheory.TimesBNat.isExtComparisonBijective_indProj`) compute the cohomology of $`Y`
+on $`C \times B\mathbb{N}` from that of $`Y_0` on $`C` and the action of $`\gamma`, as a two-term
+Koszul complex computes the continuous cohomology of $`\mathbb{Z}_p`.
 
-This gives a criterion for lines (`CategoryTheory.TimesBNat.IsLineFor.of_koszulExact`). Suppose
-that `Y₀` is `Hom(E, ψ -)` for a functor `ψ : C ⥤ C'`, that `γ` is precomposition with
-`g : E ⟶ E`, and that `q : Y ⟶ Hom(A, -)` is induced by `i : ψ A ⟶ E`. If `F'` is acyclic at `E`
-along `ψ` and `F'(i)`, `F'(g)` are *Koszul-exact* (`Function.KoszulExact`: `F'(i)` is injective,
-the fixed points of `F'(g)` lie in its range, and `F'(g) - 1` is onto), then `ℤ[Y]` has the
-cohomology of `Hom(A, -)` with coefficients `F' ∘ ψ`, namely `F'(ψ A)` in degree `0` and nothing
-above, and `q` is a line.
+This gives a criterion for lines ({forward}`CategoryTheory.TimesBNat.IsLineFor.of_koszulExact`).
+Suppose that $`Y_0` is $`\operatorname{Hom}(E, \psi(-))` for a functor $`\psi \colon C \to C'`,
+that $`\gamma` is precomposition with $`g \colon E \to E`, and that
+$`q \colon Y \to \operatorname{Hom}(A, -)` is induced by $`i \colon \psi(A) \to E`. If $`F'` is
+acyclic at $`E` along $`\psi` and $`F'(i)`, $`F'(g)` are _Koszul-exact_
+({name}`Function.KoszulExact`: $`F'(i)` is injective, the fixed points of $`F'(g)` lie in its
+range, and $`F'(g) - 1` is onto), then $`\mathbb{Z}[Y]` has the cohomology of
+$`\operatorname{Hom}(A, -)` with coefficients $`F' \circ \psi`, namely $`F'(\psi(A))` in degree
+$`0` and nothing above, and $`q` is a line.
 
 ## Main results
 
-* `CategoryTheory.TimesBNat.IsLineFor.of_koszulExact`: the criterion for lines.
+* {forward}`CategoryTheory.TimesBNat.IsLineFor.of_koszulExact`: the criterion for lines.
 
 ## References
 
-* G. Faltings, *p-adic Hodge theory*, J. Amer. Math. Soc. 1 (1988); P. Scholze, *p-adic Hodge
-  theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013), Lemmas 4.5 and 5.5; B. Bhatt,
-  M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Publ. Math. IHÉS 128 (2018), Lemma 7.3;
-  the Stacks Project, Tag 0EBS: Koszul complexes computing the continuous cohomology of `ℤ_p^d`,
-  which the Wang sequence replaces here one coordinate and one endomorphism at a time.
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/PadicComparison/ToricTower.lean`
-  (declaration `New.Variety.IsLine.of_acyclic`); Apache 2.0, Copyright 2026 Anthropic, PBC. The
+* G. Faltings, _p-adic Hodge theory_, J. Amer. Math. Soc. 1 (1988); P. Scholze, _p-adic Hodge
+  theory for rigid-analytic varieties_, Forum Math. Pi 1 (2013), Lemmas 4.5 and 5.5; B. Bhatt,
+  M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Publ. Math. IHÉS 128 (2018), Lemma 7.3;
+  the Stacks Project, Tag 0EBS: Koszul complexes computing the continuous cohomology of
+  $`\mathbb{Z}_p^d`, which the Wang sequence replaces here one coordinate and one endomorphism at
+  a time.
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+  [grh/src/Lib/PadicComparison/ToricTower.lean][ToricTower] (declaration
+  [New.Variety.IsLine.of\_acyclic][ToricTower-240]); Apache 2.0, Copyright 2026 Anthropic, PBC. The
   statement is adapted from this declaration, and the proof follows the same route.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ToricTower]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean
+[ToricTower-240]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean#L240
 -/
 
 public section
@@ -56,7 +69,8 @@ namespace CategoryTheory.TimesBNat
 variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C'] {ψ : C ⥤ C'}
   {F' : C' ⥤ AddCommGrpCat.{w}} {R : C' ⥤ Type w} {Y : TimesBNat C ⥤ Type w}
 
-/-- Under `e`, the action `γ` of `1 ∈ ℕ` is precomposition with `g`. -/
+/-- Under {lean}`e`, the action $`\gamma` of $`1 \in \mathbb{N}` is precomposition with {lean}`g`.
+-/
 private lemma actionOne_comp_hom {E : C'} (hR : R.CorepresentableBy E) (e : incl C ⋙ Y ≅ ψ ⋙ R)
     (g : E ⟶ E)
     (hg : ∀ (c : C) (y : (incl C ⋙ Y).obj c),
@@ -66,9 +80,9 @@ private lemma actionOne_comp_hom {E : C'} (hR : R.CorepresentableBy E) (e : incl
   ext c y
   exact (hR.homEquiv.symm_apply_eq.1 (hg c y)).trans (hR.precompEndo_app_apply g _ _).symm
 
-/-- In degree `0`: the element `a` of `F'(ψ A)`, pulled back along the restriction
-`(incl C).whiskerLeft q : Y₀ ⟶ Q` of `q`, is the element `F'(i) a` of `F'(E)`, restricted along
-`ψ` and pulled back along `e`. -/
+/-- In degree $`0`: the element {lean}`a` of $`F'(\psi A)`, pulled back along the restriction
+$`(\operatorname{incl} C) \triangleleft q : Y_0 \longrightarrow Q` of {lean}`q`, is the element
+$`F'(i)(a)` of $`F'(E)`, restricted along {lean}`ψ` and pulled back along {lean}`e`. -/
 private lemma whiskerRight_whiskerLeft_incl_comp {A : C} {E : C'} (hR : R.CorepresentableBy E)
     {Q : C ⥤ Type w} (hQ : Q.CorepresentableBy A) (e : incl C ⋙ Y ≅ ψ ⋙ R) (i : ψ.obj A ⟶ E)
     (q : Y ⟶ proj C ⋙ Q)
@@ -100,8 +114,10 @@ private lemma whiskerRight_whiskerLeft_incl_comp {A : C} {E : C'} (hR : R.Corepr
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (TimesBNat C ⥤ AddCommGrpCat.{w})]
   [HasExt.{t''} (C' ⥤ AddCommGrpCat.{w})]
 
-/-- The composite `Extⁿ(ℤ[R], F') ⟶ Extⁿ(ℤ[Y₀], F' ∘ ψ) ⟶ Extⁿ(ind ℤ[Y₀], F' ∘ ψ ∘ proj)` of the
-comparison along `ψ` and `ℤ[e]` and the comparison along `indProj` of Shapiro's lemma. -/
+/-- The composite
+$`\operatorname{Ext}^n(\mathbb{Z}[R], F') \longrightarrow \operatorname{Ext}^n(\mathbb{Z}[Y_0], F' \circ \psi) \longrightarrow \operatorname{Ext}^n(\operatorname{ind} \mathbb{Z}[Y_0], F' \circ \psi \circ \operatorname{proj})`
+of the comparison along {lean}`ψ` and $`\mathbb{Z}[e]` and the comparison along {name}`indProj` of
+Shapiro's lemma. -/
 private noncomputable def wangTheta (e : incl C ⋙ Y ≅ ψ ⋙ R) (n : ℕ) :
     Ext.{t''} (R ⋙ AddCommGrpCat.free) F' n →+
       Ext.{t'} ((ind C).obj (incl C ⋙ Y ⋙ AddCommGrpCat.free)) (proj C ⋙ ψ ⋙ F') n :=
@@ -131,8 +147,9 @@ private lemma wangTheta_bijective (e : incl C ⋙ Y ≅ ψ ⋙ R)
     ((hF'.comp (isExtComparisonBijective_id_of_isIso.{t} (𝟙 (ψ ⋙ F'))
       (whiskerRight e.hom AddCommGrpCat.free))).bijective n)
 
-/-- **Pull-back along the Wang differential.** Through `wangTheta`, pull-back along the first map
-of the Wang sequence is pull-back along `ℤ[hR.precompEndo g]` minus the identity. -/
+/-- *Pull-back along the Wang differential.* Through {name}`wangTheta`, pull-back along the first
+map of the Wang sequence is pull-back along $`\mathbb{Z}[\,\cdot\,]` applied to
+{lean}`hR.precompEndo g` minus the identity. -/
 private lemma mk₀_wangSub_comp_wangTheta {E : C'} (hR : R.CorepresentableBy E)
     (e : incl C ⋙ Y ≅ ψ ⋙ R) (g : E ⟶ E)
     (hg : actionOne Y ≫ e.hom = e.hom ≫ ψ.whiskerLeft (hR.precompEndo g)) {n : ℕ}
@@ -148,7 +165,7 @@ private lemma mk₀_wangSub_comp_wangTheta {E : C'} (hR : R.CorepresentableBy E)
   rw [mk₀_comp_extComparison (proj C) _ (wangSub_comp_indProj _), Ext.mk₀_sub, Ext.sub_comp,
     Ext.mk₀_id_comp, _root_.map_sub, mk₀_comp_extComparison ψ _ hγ]
 
-/-- `ind ℤ[Y₀]` has no cohomology in positive degrees. -/
+/-- $`\operatorname{ind} \mathbb{Z}[Y_0]` has no cohomology in positive degrees. -/
 private lemma ext_ind_eq_zero {E : C'} (hR : R.CorepresentableBy E) (e : incl C ⋙ Y ≅ ψ ⋙ R)
     (hF' : IsExtComparisonBijective.{t'', t} (N := R ⋙ AddCommGrpCat.free) ψ
       (𝟙 (ψ ⋙ F')) (𝟙 (ψ ⋙ R ⋙ AddCommGrpCat.free))) {n : ℕ}
@@ -158,7 +175,7 @@ private lemma ext_ind_eq_zero {E : C'} (hR : R.CorepresentableBy E) (e : incl C 
   obtain ⟨y, rfl⟩ := (wangTheta_bijective e hF' (n + 1)).2 z
   exact (congrArg (wangTheta e (n + 1)) (Ext.eq_zero_of_projective y)).trans (_root_.map_zero _)
 
-/-- In degree `0`, pull-back along the first map of the Wang sequence is onto. -/
+/-- In degree $`0`, pull-back along the first map of the Wang sequence is onto. -/
 private lemma exists_mk₀_wangSub_comp_eq {E : C'} (hR : R.CorepresentableBy E)
     (e : incl C ⋙ Y ≅ ψ ⋙ R) (g : E ⟶ E)
     (hg : actionOne Y ≫ e.hom = e.hom ≫ ψ.whiskerLeft (hR.precompEndo g))
@@ -178,9 +195,9 @@ private lemma exists_mk₀_wangSub_comp_eq {E : C'} (hR : R.CorepresentableBy E)
     AddEquiv.apply_symm_apply]
   exact hb
 
-/-- `ℤ[Y]` has no cohomology in positive degrees: by the Wang sequence, its cohomology in degree
-`n + 1` is cut out of that of `ind ℤ[Y₀]` in degree `n + 1` and the cokernel of pull-back along
-the first map of the Wang sequence in degree `n`. -/
+/-- $`\mathbb{Z}[Y]` has no cohomology in positive degrees: by the Wang sequence, its cohomology in
+degree $`n + 1` is cut out of that of $`\operatorname{ind} \mathbb{Z}[Y_0]` in degree $`n + 1` and
+the cokernel of pull-back along the first map of the Wang sequence in degree {lean}`n`. -/
 private lemma ext_free_eq_zero {E : C'} (hR : R.CorepresentableBy E)
     (e : incl C ⋙ Y ≅ ψ ⋙ R) (g : E ⟶ E)
     (hg : actionOne Y ≫ e.hom = e.hom ≫ ψ.whiskerLeft (hR.precompEndo g))
@@ -197,8 +214,9 @@ private lemma ext_free_eq_zero {E : C'} (hR : R.CorepresentableBy E)
     exact (shortExact_wangComplex _).extClass_comp_assoc w
   | succ n => rw [ext_ind_eq_zero hR e hF' x, Ext.comp_zero]
 
-/-- In degree `0`, the line map of `q` followed by pull-back along `ind ℤ[Y₀] ⟶ ℤ[Y]` is `F'(i)`,
-read through `wangTheta` and the additive Yoneda lemma for `R` and for `Q`. -/
+/-- In degree $`0`, the line map of {lean}`q` followed by pull-back along
+$`\operatorname{ind} \mathbb{Z}[Y_0] \longrightarrow \mathbb{Z}[Y]` is $`F'(i)`, read through
+{name}`wangTheta` and the additive Yoneda lemma for {lean}`R` and for {lean}`Q`. -/
 private lemma mk₀_wangPow_comp_extComparison {A : C} {E : C'}
     (hR : R.CorepresentableBy E) {Q : C ⥤ Type w} (hQ : Q.CorepresentableBy A)
     (e : incl C ⋙ Y ≅ ψ ⋙ R) (i : ψ.obj A ⟶ E) (q : Y ⟶ proj C ⋙ Q)
@@ -215,8 +233,9 @@ private lemma mk₀_wangPow_comp_extComparison {A : C} {E : C'}
     Ext.mk₀_comp_mk₀, wangTheta_apply, extComparison_mk₀ ψ, Category.comp_id,
     ← whiskerRight_left', whiskerRight_whiskerLeft_incl_comp hR hQ e i q hq a]
 
-/-- The pull-back to `ind ℤ[Y₀]` of a class of `ℤ[Y]` in degree `0` is fixed by `F'(g)`, read
-through `wangTheta` and the additive Yoneda lemma: the first map of the Wang sequence kills it. -/
+/-- The pull-back to $`\operatorname{ind} \mathbb{Z}[Y_0]` of a class of $`\mathbb{Z}[Y]` in degree
+$`0` is fixed by $`F'(g)`, read through {name}`wangTheta` and the additive Yoneda lemma: the first
+map of the Wang sequence kills it. -/
 private lemma map_extZeroAddEquiv_eq_of_wangTheta_eq {E : C'} (hR : R.CorepresentableBy E)
     (e : incl C ⋙ Y ≅ ψ ⋙ R) (g : E ⟶ E)
     (hg : actionOne Y ≫ e.hom = e.hom ≫ ψ.whiskerLeft (hR.precompEndo g))
@@ -232,13 +251,16 @@ private lemma map_extZeroAddEquiv_eq_of_wangTheta_eq {E : C'} (hR : R.Corepresen
   rw [← mk₀_wangSub_comp_wangTheta hR e g hg, hy, Ext.mk₀_comp_mk₀_assoc, wangSub_comp_wangPow,
     Ext.mk₀_zero, Ext.zero_comp]
 
-/-- **A criterion for lines.** Let `ψ : C ⥤ C'`, `A : C`, `E : C'`, `F' : C' ⥤ AddCommGrpCat`, and
-let `R` and `Q` be corepresented by `E` and `A`. Let `Y` be a functor on `C × Bℕ` whose restriction
-to `C` is identified by `e` with `R ∘ ψ = Hom(E, ψ -)`, the action `γ` of `1 ∈ ℕ` becoming
-precomposition with `g : E ⟶ E`, and let `q : Y ⟶ Q` be induced by `i : ψ A ⟶ E`, in the sense
-that `ψ (q y) = i ≫ y` for `y : E ⟶ ψ c`. If `F'` is acyclic at `E` along `ψ` (restriction along
-`ψ` is bijective on `Extⁿ(ℤ[R], F')` for every `n`) and `F'(i)`, `F'(g)` are Koszul-exact, then `q`
-is a line for `F' ∘ ψ`. -/
+/-- *A criterion for lines.* Let {lean}`ψ : C ⥤ C'`, $`A : C`, $`E : C'`,
+{lean}`F' : C' ⥤ AddCommGrpCat`, and let {lean}`R` and {lean}`Q` be corepresented by {lean}`E` and
+{lean}`A`. Let {lean}`Y` be a functor on $`C \times B\mathbb{N}` whose restriction to {lean}`C` is
+identified by {lean}`e` with $`R \circ \psi = \operatorname{Hom}(E, \psi -)`, the action $`\gamma`
+of $`1 \in \mathbb{N}` becoming precomposition with $`g : E \longrightarrow E`, and let
+$`q : Y \longrightarrow Q` be induced by $`i : \psi A \longrightarrow E`, in the sense that
+$`\psi(q(y)) = i \gg y` for $`y : E \longrightarrow \psi c`. If {lean}`F'` is acyclic at {lean}`E`
+along {lean}`ψ` (restriction along {lean}`ψ` is bijective on
+$`\operatorname{Ext}^n(\mathbb{Z}[R], F')` for every {lean}`n`) and $`F'(i)`, $`F'(g)` are
+Koszul-exact, then {lean}`q` is a line for $`F' \circ \psi`. -/
 theorem IsLineFor.of_koszulExact {A : C} {E : C'} (hR : R.CorepresentableBy E) {Q : C ⥤ Type w}
     (hQ : Q.CorepresentableBy A) (e : incl C ⋙ Y ≅ ψ ⋙ R) (g : E ⟶ E) (i : ψ.obj A ⟶ E)
     (hg : ∀ (c : C) (y : (incl C ⋙ Y).obj c),

@@ -24,30 +24,32 @@ set_option doc.verso true
 /-!
 # The power-sum map and continuous symmetric functions of real tuples
 
-The _power-sum map_ `TauCeti.powerSum M` sends a tuple `x : Fin M → R` to its first $`M` power sums,
-`(∑ i, x i, ∑ i, x i ^ 2, …, ∑ i, x i ^ M)`. Its algebra is in
+The _power-sum map_ {name}`TauCeti.powerSum` $`M` sends a tuple $`x : \operatorname{Fin}(M) \to R`
+to its first $`M` power sums, $`(\sum_i x_i, \sum_i x_i^2, \ldots, \sum_i x_i^M)`. Its algebra is in
 {module}`TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Tuple`: it is invariant under permuting
 the coordinates of $`x`, and in characteristic zero it separates the orbits
 ({name}`TauCeti.powerSum_eq_powerSum_iff`), so it is injective on nondecreasing tuples
 ({name}`TauCeti.injOn_powerSum_monotone`). This file adds its topology.
 
-Over $`\mathbb{R}` the power-sum map is moreover proper, since its second coordinate `∑ i, x i ^ 2`
-(its only coordinate `x 0` when $`M = 1`) bounds every `|x i|`. Restricted to the closed cone of
+Over $`\mathbb{R}` the power-sum map is moreover proper, since its second coordinate $`\sum_i x_i^2`
+(its only coordinate $`x_0` when $`M = 1`) bounds every $`|x_i|`. Restricted to the closed cone of
 nondecreasing tuples, which meets every orbit exactly once, it is therefore a closed embedding of
 the cone into $`\mathbb{R}^M`. The cone is a retract of $`\mathbb{R}^M` (by the running maximum), so
 Tietze's extension theorem extends the inverse of this embedding, as a map into the cone, to a
-continuous map $`s : \mathbb{R}^M \to \mathbb{R}^M` with `s (powerSum M x) = x ∘ Tuple.sort x` for
-every $`x`: the nondecreasing rearrangement of a tuple depends continuously on its power sums.
+continuous map $`s : \mathbb{R}^M \to \mathbb{R}^M` with
+{lean}`∀ (M : ℕ) (s : (Fin M → ℝ) → Fin M → ℝ) (x : Fin M → ℝ), s (TauCeti.powerSum M x) = x ∘ Tuple.sort x`
+for every $`x`: the nondecreasing rearrangement of a tuple depends continuously on its power sums.
 
 This is what lets continuous permutation-invariant functions be written through the power sums: a
 continuous invariant $`f : \mathbb{R}^M \to Y`, with values in any topological space, is
-`(f ∘ s) ∘ powerSum M`, that is, `ρ (∑ i, φ (x i))` with $`\varphi t = (t, t^2, \ldots, t^M)` and
-$`\rho = f \circ s` continuous. So $`M` latent dimensions suffice for the sum decomposition of every
-continuous function of a set of $`M` reals. In the same way, a continuous permutation-equivariant
-$`F : \mathbb{R}^n \to Y^n` has `F x i = ρ (x i, ∑ j ≠ i, (x j, x j ^ 2, …, x j ^ (n - 1)))`, with
-$`\rho (t, p)` the $`0`-th output of $`F` at the tuple with $`0`-th coordinate $`t` followed by
-`s p`: equivariance recovers every output from the $`0`-th one, which does not depend on the order
-of the other coordinates.
+$`(f \circ s) \circ \operatorname{powerSum}(M)`, that is, $`\rho(\sum_i \varphi(x_i))` with
+$`\varphi t = (t, t^2, \ldots, t^M)` and $`\rho = f \circ s` continuous. So $`M` latent dimensions
+suffice for the sum decomposition of every continuous function of a set of $`M` reals. In the same
+way, a continuous permutation-equivariant $`F : \mathbb{R}^n \to Y^n` has
+$`F(x)(i) = \rho(x_i, \sum_{j \ne i} (x_j, x_j^2, \ldots, x_j^{n - 1}))`, with $`\rho (t, p)` the
+$`0`-th output of $`F` at the tuple with $`0`-th coordinate $`t` followed by $`s(p)`: equivariance
+recovers every output from the $`0`-th one, which does not depend on the order of the other
+coordinates.
 
 ## Main results
 
@@ -61,14 +63,14 @@ of the other coordinates.
   $`\mathbb{R}^M` is permutation-invariant if and only if
   $`f = \rho \circ \operatorname{powerSum}(M)` for a continuous $`\rho`.
 * {forward}`TauCeti.equivariant_iff_exists_continuous`: a continuous $`F : \mathbb{R}^n \to Y^n` is
-  permutation-equivariant if and only if `F x i = ρ (x i, ∑ j ≠ i, (x j, …, x j ^ (n - 1)))` for
-  a continuous $`\rho`.
+  permutation-equivariant if and only if
+  $`F(x)(i) = \rho(x_i, \sum_{j \ne i} (x_j, \ldots, x_j^{n - 1}))` for a continuous $`\rho`.
 
 ## References
 
 * M. Zaheer, S. Kottur, S. Ravanbakhsh, B. Póczos, R. Salakhutdinov, A. Smola, _Deep sets_,
   NIPS 2017, [arXiv:1703.06114v3](https://arxiv.org/abs/1703.06114v3), Lemmas 4 and 6 and
-  Theorem 7 (there on the cube $`[0, 1]^M`, with the extra coordinate `∑ i, x i ^ 0`).
+  Theorem 7 (there on the cube $`[0, 1]^M`, with the extra coordinate $`\sum_i x_i^0`).
 * E. Wagstaff, F. B. Fuchs, M. Engelcke, I. Posner, M. A. Osborne, *On the limitations of
   representing functions on sets*, ICML 2019,
   [arXiv:1901.09006v2](https://arxiv.org/abs/1901.09006v2), Theorem 4.3.
@@ -158,7 +160,8 @@ instance instTietzeExtensionMonotone : TietzeExtension.{u} {x : Fin M → ℝ //
 
 /-- *A continuous inverse of the power sums.* There is a continuous map
 $`s : \mathbb{R}^M \to \mathbb{R}^M` that recovers from the power sums of any tuple $`x` its
-nondecreasing rearrangement `x ∘ Tuple.sort x`. -/
+nondecreasing rearrangement $`x \circ \sigma`, where $`\sigma` is the permutation
+{name}`Tuple.sort` applied to $`x`. -/
 theorem exists_continuous_apply_powerSum_eq_comp_sort (M : ℕ) :
     ∃ s : (Fin M → ℝ) → Fin M → ℝ, Continuous s ∧
       ∀ x, s (powerSum M x) = x ∘ Tuple.sort x := by
@@ -172,7 +175,7 @@ theorem exists_continuous_apply_powerSum_eq_comp_sort (M : ℕ) :
 /-- *Sum decomposition of continuous invariant functions.* A continuous function {lean}`f` on
 $`\mathbb{R}^M` is invariant under permutations of the coordinates if and only if
 $`f = \rho \circ \operatorname{powerSum}(M)` for a continuous $`\rho`, that is,
-`f x = ρ (∑ i, φ (x i))` with $`\varphi t = (t, t^2, \ldots, t^M)`. -/
+$`f(x) = \rho(\sum_i \varphi(x_i))` with $`\varphi t = (t, t^2, \ldots, t^M)`. -/
 theorem invariant_iff_exists_continuous_comp_powerSum {Y : Type*} [TopologicalSpace Y]
     {f : (Fin M → ℝ) → Y} (hf : Continuous f) :
     (∀ (σ : Equiv.Perm (Fin M)) (x : Fin M → ℝ), f (x ∘ σ) = f x) ↔
@@ -199,7 +202,7 @@ private theorem powerSum_tail_comp_swap {m : ℕ} (x : Fin (m + 1) → ℝ) (i :
 /-- *Continuous permutation-equivariant maps.* A continuous $`F : \mathbb{R}^n \to Y^n` commutes
 with permutations of the coordinates if and only if there is one continuous
 $`\rho : \mathbb{R} \times \mathbb{R}^{n - 1} \to Y` with
-`F x i = ρ (x i, ∑ j ≠ i, (x j, x j ^ 2, …, x j ^ (n - 1)))` for all $`x` and $`i`. -/
+$`F(x)(i) = \rho(x_i, \sum_{j \ne i} (x_j, x_j^2, \ldots, x_j^{n - 1}))` for all $`x` and $`i`. -/
 theorem equivariant_iff_exists_continuous {Y : Type*} [TopologicalSpace Y] [Nonempty Y] {n : ℕ}
     {F : (Fin n → ℝ) → Fin n → Y} (hF : Continuous F) :
     (∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → ℝ), F (x ∘ σ) = F x ∘ σ) ↔

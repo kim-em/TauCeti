@@ -9,51 +9,59 @@ public import TauCeti.Algebra.Homology.AInfinity.Algebra.Map
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Opposite
 public import TauCeti.CategoryTheory.AInfinity.SingleObj
 public import TauCeti.CategoryTheory.Graded.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The opposite of an A-infinity category
 
-The **opposite** of an `A∞` category `𝒞` on a graded linear quiver `C` is the `A∞` category on the
-opposite quiver `Cᵒᵖ`, whose morphisms `op X ⟶ op Y` are the morphisms `Y ⟶ X` of `𝒞`, and whose
-operations read their inputs in the reverse order.  On a composable string of homogeneous
-morphisms of degrees `d₀, …, dₙ₋₁` of `Cᵒᵖ`,
+The *opposite* of an $`A_\infty` category $`\mathcal{C}` on a graded linear quiver $`C` is the
+$`A_\infty` category on the opposite quiver $`C^{\mathrm{op}}`, whose morphisms
+$`op X \longrightarrow op Y` are the morphisms $`Y \longrightarrow X` of $`\mathcal{C}`, and whose
+operations read their inputs in the reverse order. On a composable string of homogeneous morphisms
+of degrees $`d_0, \ldots, d_{n-1}` of $`C^{\mathrm{op}}`,
 
-`mₙᵒᵖ(x₀, …, xₙ₋₁) = (-1) ^ (∑_{i < j} dᵢ dⱼ + (n - 1).choose 2) • mₙ(xₙ₋₁, …, x₀)`,
+$`m_n^{\mathrm{op}}(x_0, \ldots, x_{n-1}) = (-1)^{\sum_{i < j} d_i d_j + \binom{n-1}{2}} \cdot m_n(x_{n-1}, \ldots, x_0)`,
 
-the right-hand side being an operation of `𝒞` on the reversed string, which is composable in `C`.
-In particular `m₁ᵒᵖ = m₁`, and the composition of the opposite is the composition of `𝒞` in the
-reverse order with the Koszul sign: for `f : X ⟶ Y` of degree `p` and `g : Y ⟶ Z` of degree `q`
-in `𝒞`, read as morphisms `op Y ⟶ op X` and `op Z ⟶ op Y` of the opposite,
-`f ∘ᵒᵖ g = (-1) ^ (p * q) • g ∘ f`, the same sign as for the opposite of a DG category
-(`TauCeti.dgComp_op`).
+the right-hand side being an operation of $`\mathcal{C}` on the reversed string, which is composable
+in $`C`. In particular $`m_1^{\mathrm{op}} = m_1`, and the composition of the opposite is the
+composition of $`\mathcal{C}` in the reverse order with the Koszul sign: for
+$`f : X \longrightarrow Y` of degree $`p` and $`g : Y \longrightarrow Z` of degree $`q` in
+$`\mathcal{C}`, read as morphisms $`op Y \longrightarrow op X` and $`op Z \longrightarrow op Y` of
+the opposite, $`f \circ^{\mathrm{op}} g = (-1)^{p q} \cdot (g \circ f)`, the same sign as for the
+opposite of a DG category
+({name (scope := "TauCeti.CategoryTheory.DG.Opposite.Basic")}`TauCeti.dgComp_op`).
 
-The construction is the opposite `TauCeti.AInfinityAlgebra.op` of the total `A∞` algebra of `𝒞`,
-transported to the total module of morphisms of `Cᵒᵖ` along
-`TauCeti.GradedLinearQuiver.opTotalHomEquiv`.  The Stasheff identities are those of the opposite
-algebra, and the opposite operations are path-compatible on `Cᵒᵖ` because on homogeneous inputs
-they are, up to sign, the operations of `𝒞` with their inputs reversed
-(`TauCeti.GradedLinearQuiver.IsPathCompatible.reverse`).
+The construction is the opposite {name}`TauCeti.AInfinityAlgebra.op` of the total $`A_\infty`
+algebra of $`\mathcal{C}`, transported to the total module of morphisms of $`C^{\mathrm{op}}` along
+{name}`TauCeti.GradedLinearQuiver.opTotalHomEquiv`. The Stasheff identities are those of the
+opposite algebra, and the opposite operations are path-compatible on $`C^{\mathrm{op}}` because on
+homogeneous inputs they are, up to sign, the operations of $`\mathcal{C}` with their inputs reversed
+({name}`TauCeti.GradedLinearQuiver.IsPathCompatible.reverse`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory.op`: the opposite of an `A∞` category.
+* {forward}`TauCeti.AInfinityCategory.op`: the opposite of an $`A_\infty` category.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.op_m_apply`: the operations of the opposite on homogeneous morphisms
-  are the reversed operations of `𝒞`, with the opposite sign.
-* `TauCeti.AInfinityCategory.coe_pathOperation_op_apply`: the operation of the opposite on a
-  composable string is the operation of `𝒞` on the reversed string, with the opposite sign.
-* `TauCeti.AInfinityCategory.homDifferential_op`: the opposite has the same differential.
-* `TauCeti.AInfinityCategory.comp_op`: composition in the opposite is the Koszul-signed composition
-  of `𝒞` in the reverse order.
-* `TauCeti.AInfinitySingleObj.coe_pathOperation_op_aInfinityCategory_apply`: the opposite of the
-  one-object `A∞` category of an `A∞` algebra has the operations of the opposite algebra.
+* {forward}`TauCeti.AInfinityCategory.op_m_apply`: the operations of the opposite on homogeneous
+  morphisms are the reversed operations of $`\mathcal{C}`, with the opposite sign.
+* {forward}`TauCeti.AInfinityCategory.coe_pathOperation_op_apply`: the operation of the opposite on
+  a composable string is the operation of $`\mathcal{C}` on the reversed string, with the opposite
+  sign.
+* {forward}`TauCeti.AInfinityCategory.homDifferential_op`: the opposite has the same differential.
+* {forward}`TauCeti.AInfinityCategory.comp_op`: composition in the opposite is the Koszul-signed
+  composition of $`\mathcal{C}` in the reverse order.
+* {forward}`TauCeti.AInfinitySingleObj.coe_pathOperation_op_aInfinityCategory_apply`: the opposite
+  of the one-object $`A_\infty` category of an $`A_\infty` algebra has the operations of the
+  opposite algebra.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2,
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2,
   for the Koszul sign convention.
 -/
 
@@ -82,10 +90,11 @@ private theorem opMap_m_apply {n : ℕ} (d : ℕ → ℤ) (x : Fin n → TotalHo
   rw [𝒞.grading_eq, ← opTotalHomEquiv_mem_totalGrading_piece_iff, LinearEquiv.apply_symm_apply]
   exact hx i
 
-/-- The **opposite** of an `A∞` category: the `A∞` category on the opposite quiver `Cᵒᵖ` whose
-operation of arity `n` on homogeneous inputs of degrees `d` is `(-1) ^ opExp n d` times the
-operation of `𝒞` on the reversed inputs.  It is the opposite of the total `A∞` algebra of `𝒞`,
-transported to the total module of morphisms of `Cᵒᵖ`. -/
+/-- The *opposite* of an $`A_\infty` category: the $`A_\infty` category on the opposite quiver
+$`C^{\mathrm{op}}` whose operation of arity $`n` on homogeneous inputs of degrees $`d` is
+$`(-1)^{\operatorname{opExp}(n, d)}` times the operation of {lean}`𝒞` on the reversed inputs. It is
+the opposite of the total $`A_\infty` algebra of {lean}`𝒞`, transported to the total module of
+morphisms of $`C^{\mathrm{op}}`. -/
 noncomputable def op : AInfinityCategory R Cᵒᵖ where
   __ := 𝒞.toAInfinityAlgebra.op.map (opTotalHomEquiv R C)
   grading_eq := by
@@ -99,14 +108,14 @@ noncomputable def op : AInfinityCategory R Cᵒᵖ where
     · rw [𝒞.opMap_m_apply (fun k ↦ if h : k < n then d ⟨k, h⟩ else 0) _ fun i ↦ by simpa using hx i,
         hr.eq_zero_of_ne s t x i j hij hne, smul_zero]
 
-/-- The total `A∞` algebra of the opposite is the opposite of the total `A∞` algebra, transported
-to the total module of morphisms of the opposite quiver. -/
+/-- The total $`A_\infty` algebra of the opposite is the opposite of the total $`A_\infty` algebra,
+transported to the total module of morphisms of the opposite quiver. -/
 theorem toAInfinityAlgebra_op :
     𝒞.op.toAInfinityAlgebra = 𝒞.toAInfinityAlgebra.op.map (opTotalHomEquiv R C) :=
   (rfl)
 
-/-- **The operations of the opposite** on homogeneous morphisms of degrees `d`: the operation of
-`𝒞` on the reversed inputs, with the sign `(-1) ^ opExp n d`. -/
+/-- *The operations of the opposite* on homogeneous morphisms of degrees {lean}`d`: the operation of
+{lean}`𝒞` on the reversed inputs, with the sign $`(-1)^{\operatorname{opExp}(n, d)}`. -/
 theorem op_m_apply {n : ℕ} (d : ℕ → ℤ) (x : Fin n → TotalHom R Cᵒᵖ)
     (hx : ∀ i : Fin n, x i ∈ (totalGrading R Cᵒᵖ).piece (d i)) :
     𝒞.op.m n x = negOnePowCast R (AInfinity.opExp n d) •
@@ -114,10 +123,12 @@ theorem op_m_apply {n : ℕ} (d : ℕ → ℤ) (x : Fin n → TotalHom R Cᵒᵖ
   rw [← reverseOperation_apply]
   exact 𝒞.opMap_m_apply d x hx
 
-/-- **The operation of the opposite on a composable string** of homogeneous morphisms of degrees
-`d` of `Cᵒᵖ` is the operation of `𝒞` on the reversed string, with the sign `(-1) ^ opExp n d`.
-The `i`-th input of the reversed string is written with the objects at `i.rev.rev` rather than
-`i`, since `x (i.rev)` lives in the hom module between those objects. -/
+/-- *The operation of the opposite on a composable string* of homogeneous morphisms of degrees
+{lean}`d` of $`C^{\mathrm{op}}` is the operation of {lean}`𝒞` on the reversed string, with the sign
+$`(-1)^{\operatorname{opExp}(n, d)}`. The $`i`-th input of the reversed string is written with the
+objects at {name}`Fin.rev` applied twice to $`i` (that is, $`i.rev.rev`) rather than $`i`, since
+{lean}`x` applied to {name}`Fin.rev` of $`i` (that is, $`x (i.rev)`) lives in the hom module between
+those objects. -/
 theorem coe_pathOperation_op_apply {n : ℕ} (X : Fin (n + 1) → Cᵒᵖ) (d : Fin n → ℤ)
     (x : ∀ i, grHom R (X i.rev.castSucc) (X i.rev.succ) (d i)) :
     (𝒞.op.pathOperation X d x : homModule (R := R) (X 0) (X (Fin.last n))) =
@@ -130,8 +141,8 @@ theorem coe_pathOperation_op_apply {n : ℕ} (X : Fin (n + 1) → Cᵒᵖ) (d : 
     fun i ↦ by simp, map_smul, homProjection_opTotalHomEquiv]
   simp only [opTotalHomEquiv_symm_homInclusion]
 
-/-- **The opposite has the same differential**: the differential of `op Y ⟶ op X` is the
-differential of `X ⟶ Y`. -/
+/-- *The opposite has the same differential*: the differential of $`op Y \longrightarrow op X` is
+the differential of $`X \longrightarrow Y`. -/
 @[simp]
 theorem homDifferential_op (X Y : C) (f : homModule (R := R) X Y) :
     𝒞.op.homDifferential (Opposite.op Y) (Opposite.op X) f = 𝒞.homDifferential X Y f := by
@@ -142,9 +153,10 @@ theorem homDifferential_op (X Y : C) (f : homModule (R := R) X Y) :
   fin_cases i
   exact opTotalHomEquiv_symm_homInclusion _ _ f
 
-/-- **Composition in the opposite** is the composition of `𝒞` in the reverse order, with the
-Koszul sign: for `f : X ⟶ Y` of degree `p` and `g : Y ⟶ Z` of degree `q`, read as morphisms
-`op Y ⟶ op X` and `op Z ⟶ op Y`, their composite `op Z ⟶ op X` is `(-1) ^ (p * q) • g ∘ f`. -/
+/-- *Composition in the opposite* is the composition of {lean}`𝒞` in the reverse order, with the
+Koszul sign: for $`f : X \longrightarrow Y` of degree {lean}`p` and $`g : Y \longrightarrow Z` of
+degree {lean}`q`, read as morphisms $`op Y \longrightarrow op X` and $`op Z \longrightarrow op Y`,
+their composite $`op Z \longrightarrow op X` is $`(-1)^{p \cdot q} \cdot g \circ f`. -/
 theorem comp_op {X Y Z : C} {p q : ℤ} {f : homModule (R := R) X Y} {g : homModule (R := R) Y Z}
     (hf : f ∈ (grading (R := R) X Y).piece p) (hg : g ∈ (grading (R := R) Y Z).piece q) :
     𝒞.op.comp (Opposite.op Z) (Opposite.op Y) (Opposite.op X) f g =
@@ -168,8 +180,8 @@ namespace AInfinitySingleObj
 variable {R : Type w} [CommRing R] {A : Type v} [AddCommGroup A] [Module R A]
   (𝒜 : AInfinityAlgebra R A)
 
-/-- **The opposite of the one-object `A∞` category of an `A∞` algebra has the operations of the
-opposite algebra.** -/
+/-- *The opposite of the one-object $`A_\infty` category of an $`A_\infty` algebra has the
+operations of the opposite algebra.* -/
 @[simp]
 theorem coe_pathOperation_op_aInfinityCategory_apply {n : ℕ}
     (X : Fin (n + 1) → (AInfinitySingleObj 𝒜)ᵒᵖ) (d : Fin n → ℤ)

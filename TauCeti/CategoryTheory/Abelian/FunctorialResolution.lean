@@ -8,39 +8,52 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.CategoryTheory.Abelian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolution of a natural monomorphism into an endofunctor
 
-Let `C` be a category with cokernels, `G : C ⥤ C` a functor and `ι : 𝟭 C ⟶ G` a natural
-transformation. Iterating `ι` on cokernels gives a cochain complex, functorial in `X : C`,
-`G X ⟶ G (Z¹ X) ⟶ G (Z² X) ⟶ ⋯`, augmented by `ι_X : X ⟶ G X`. Here `Z⁰ X = X`,
-`Zⁿ⁺¹ X = coker (ι : Zⁿ X ⟶ G (Zⁿ X))` (`CategoryTheory.NatTrans.cosyzygyFunctor`), and the
-differential `G (Zⁿ X) ⟶ G (Zⁿ⁺¹ X)` is the cokernel projection followed by `ι`.
+Let $`C` be a category with cokernels, $`G : C \to C` a functor and $`\iota : 𝟭 C \longrightarrow G`
+a natural transformation. Iterating $`\iota` on cokernels gives a cochain complex, functorial in
+$`X : C`, $`G(X) \longrightarrow G(Z^1(X)) \longrightarrow G(Z^2(X)) \longrightarrow \cdots`,
+augmented by $`\iota_X : X \longrightarrow G X`. Here $`Z^0 X = X`,
+$`Z^{n+1}(X) = \operatorname{coker}(\iota : Z^n(X) \longrightarrow G(Z^n(X)))`
+({forward}`CategoryTheory.NatTrans.cosyzygyFunctor`), and the differential
+$`G(Z^n(X)) \longrightarrow G(Z^{n+1}(X))` is the cokernel projection followed by $`\iota`.
 
-When `C` is abelian and every component of `ι` is a monomorphism, this complex is a resolution of
-`X`: the augmentation from `X` placed in degree `0` is a quasi-isomorphism
-(`CategoryTheory.NatTrans.quasiIso_toResolution_app`). This is the construction of a canonical
-resolution from a functorial embedding: for `ι` the embedding of a sheaf into its sheaf of
-discontinuous sections it is the Godement resolution, whose terms are flasque. Unlike the injective
-resolutions of `CategoryTheory.InjectiveResolution.of`, which choose an injective object under each
-cokernel, it is a functor `C ⥤ CochainComplex C ℕ` on the nose.
+When $`C` is abelian and every component of $`\iota` is a monomorphism, this complex is a resolution
+of $`X`: the augmentation from $`X` placed in degree $`0` is a quasi-isomorphism
+({forward}`CategoryTheory.NatTrans.quasiIso_toResolution_app`). This is the construction of a
+canonical resolution from a functorial embedding: for $`\iota` the embedding of a sheaf into its
+sheaf of discontinuous sections it is the Godement resolution, whose terms are flasque. Unlike the
+injective resolutions of
+{name (scope := "Mathlib.CategoryTheory.Abelian.Injective.Resolution")}`CategoryTheory.InjectiveResolution.of`,
+which choose an injective object under each cokernel, it is a functor from $`C` to
+{name}`CochainComplex` $`C` $`\mathbb{N}` on the nose.
 
 ## Main definitions
 
-* `CategoryTheory.NatTrans.cokernelFunctor ι`: the functor `X ↦ coker (ι_X)`.
-* `CategoryTheory.NatTrans.cosyzygyFunctor ι n`: its `n`-th iterate `X ↦ Zⁿ X`, the cosyzygies.
-* `CategoryTheory.NatTrans.resolution ι`: the complex `G X ⟶ G (Z¹ X) ⟶ G (Z² X) ⟶ ⋯`.
-* `CategoryTheory.NatTrans.toResolution ι`: its augmentation, from `X` placed in degree `0`.
+* {forward}`CategoryTheory.NatTrans.cokernelFunctor` ι: the functor
+  $`X \mapsto \operatorname{coker}(\iota_X)`.
+* {forward}`CategoryTheory.NatTrans.cosyzygyFunctor` ι $`n`: its $`n`-th iterate $`X \mapsto Z^n X`,
+  the cosyzygies.
+* {forward}`CategoryTheory.NatTrans.resolution` ι: the complex
+  $`G(X) \longrightarrow G(Z^1(X)) \longrightarrow G(Z^2(X)) \longrightarrow \cdots`.
+* {forward}`CategoryTheory.NatTrans.toResolution` ι: its augmentation, from $`X` placed in degree
+  $`0`.
 
 ## Main results
 
-* `CategoryTheory.NatTrans.resolution_obj_exactAt_succ`: the complex is exact in positive degrees.
-* `CategoryTheory.NatTrans.quasiIso_toResolution_app`: the augmentation is a quasi-isomorphism.
+* {forward}`CategoryTheory.NatTrans.resolution_obj_exactAt_succ`: the complex is exact in positive
+  degrees.
+* {forward}`CategoryTheory.NatTrans.quasiIso_toResolution_app`: the augmentation is a
+  quasi-isomorphism.
 
 ## References
 
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Chapitre II, §4.3.
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Chapitre II, §4.3.
 * The Stacks Project, Cohomology of Sheaves, Section 20.30 (Godement resolution), tag 0FKR.
 -/
 
@@ -56,13 +69,15 @@ section Construction
 
 variable [HasZeroMorphisms C] [HasCokernels C] {G : C ⥤ C} (ι : 𝟭 C ⟶ G)
 
-/-- The functor `X ↦ coker (ι_X : X ⟶ G X)` for a natural transformation `ι : 𝟭 C ⟶ G`. -/
+/-- The functor $`X \mapsto \operatorname{coker}(\iota_X : X \longrightarrow G(X))` for a natural
+transformation $`\iota : 𝟭 C \longrightarrow G`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def cokernelFunctor : C ⥤ C where
   obj X := cokernel (ι.app X)
   map f := cokernel.map (ι.app _) (ι.app _) f (G.map f) (ι.naturality f)
 
-/-- The cokernel projections `G X ⟶ coker (ι_X)`, as a natural transformation. -/
+/-- The cokernel projections $`G(X) \longrightarrow \operatorname{coker}(\iota_X)`, as a natural
+transformation. -/
 noncomputable def toCokernelFunctor : G ⟶ ι.cokernelFunctor where
   app X := cokernel.π (ι.app X)
   naturality _ _ _ := (cokernel.π_desc _ _ _).symm
@@ -71,8 +86,9 @@ noncomputable def toCokernelFunctor : G ⟶ ι.cokernelFunctor where
 theorem toCokernelFunctor_app (X : C) : ι.toCokernelFunctor.app X = cokernel.π (ι.app X) := by
   simp [toCokernelFunctor]
 
-/-- The `n`-th iterate `X ↦ Zⁿ X` of `cokernelFunctor ι`, with `Z⁰ X = X` and
-`Zⁿ⁺¹ X = coker (ι : Zⁿ X ⟶ G (Zⁿ X))`: the cosyzygies of the resolution `ι.resolution`. -/
+/-- The $`n`-th iterate $`X \mapsto Z^n X` of {lean}`cokernelFunctor ι`, with $`Z^0 X = X` and
+$`Z^{n+1}(X) = \operatorname{coker}(\iota : Z^n(X) \longrightarrow G(Z^n(X)))`: the cosyzygies of
+the resolution {lean}`ι.resolution`. -/
 @[expose, implicit_reducible]
 noncomputable def cosyzygyFunctor : ℕ → C ⥤ C
   | 0 => 𝟭 C
@@ -101,8 +117,8 @@ theorem cosyzygyFunctor_succ_map (n : ℕ) {X Y : C} (f : X ⟶ Y) :
     (ι.cosyzygyFunctor (n + 1)).map f = ι.cokernelFunctor.map ((ι.cosyzygyFunctor n).map f) :=
   (rfl)
 
-/-- The differential `G (Zⁿ X) ⟶ G (Zⁿ⁺¹ X)` of `resolution ι`, natural in `X`: the cokernel
-projection `G (Zⁿ X) ⟶ Zⁿ⁺¹ X` followed by `ι`. -/
+/-- The differential $`G(Z^n(X)) \longrightarrow G(Z^{n+1}(X))` of {lean}`resolution ι`, natural in
+$`X`: the cokernel projection $`G(Z^n(X)) \longrightarrow Z^{n+1}(X)` followed by {lean}`ι`. -/
 noncomputable def resolutionD (n : ℕ) :
     ι.cosyzygyFunctor n ⋙ G ⟶ ι.cosyzygyFunctor (n + 1) ⋙ G :=
   Functor.whiskerLeft (ι.cosyzygyFunctor n)
@@ -121,9 +137,10 @@ theorem resolutionD_app_comp_resolutionD_app (n : ℕ) (X : C) :
     (ι.resolutionD n).app X ≫ (ι.resolutionD (n + 1)).app X = 0 := by
   simp [resolutionD_app]
 
-/-- The complex `G X ⟶ G (Z¹ X) ⟶ G (Z² X) ⟶ ⋯` obtained by iterating `ι : 𝟭 C ⟶ G` on
-cokernels, as a functor of `X`. Its degree `n` term is `G (Zⁿ X)` (`resolution_obj_X`) and its
-differentials are the cokernel projections followed by `ι` (`resolution_obj_d`). -/
+/-- The complex $`G(X) \longrightarrow G(Z^1(X)) \longrightarrow G(Z^2(X)) \longrightarrow \cdots`
+obtained by iterating $`\iota : 𝟭 C \longrightarrow G` on cokernels, as a functor of $`X`. Its
+degree $`n` term is $`G(Z^n(X))` ({forward}`resolution_obj_X`) and its differentials are the
+cokernel projections followed by {lean}`ι` ({forward}`resolution_obj_d`). -/
 @[expose, implicit_reducible]
 noncomputable def resolution : C ⥤ CochainComplex C ℕ where
   obj X := CochainComplex.of (fun n ↦ G.obj ((ι.cosyzygyFunctor n).obj X))
@@ -146,8 +163,8 @@ theorem resolution_map_f {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     (ι.resolution.map f).f n = G.map ((ι.cosyzygyFunctor n).map f) :=
   (rfl)
 
-/-- The augmentation `ι_X : X ⟶ G X` composes to zero with the first differential of
-`resolution ι`. -/
+/-- The augmentation $`\iota_X : X \longrightarrow G X` composes to zero with the first differential
+of {lean}`resolution ι`. -/
 @[reassoc]
 theorem app_comp_resolution_obj_d_zero_one (X : C) :
     ι.app X ≫ (ι.resolution.obj X).d 0 1 = 0 := by
@@ -156,8 +173,8 @@ theorem app_comp_resolution_obj_d_zero_one (X : C) :
 
 variable [HasZeroObject C]
 
-/-- The augmentation of `resolution ι`: the morphism `ι_X : X ⟶ G X` from `X` placed in
-degree `0`. -/
+/-- The augmentation of {lean}`resolution ι`: the morphism $`\iota_X : X \longrightarrow G X` from
+$`X` placed in degree $`0`. -/
 noncomputable def toResolution : CochainComplex.single₀ C ⟶ ι.resolution where
   app X := (CochainComplex.fromSingle₀Equiv _ X).symm
     ⟨ι.app X, ι.app_comp_resolution_obj_d_zero_one X⟩
@@ -198,7 +215,7 @@ section Abelian
 
 variable [Abelian C] {G : C ⥤ C} (ι : 𝟭 C ⟶ G) [∀ X, Mono (ι.app X)]
 
-/-- The complex `resolution ι` is exact in positive degrees. -/
+/-- The complex {lean}`resolution ι` is exact in positive degrees. -/
 theorem resolution_obj_exactAt_succ (X : C) (n : ℕ) :
     (ι.resolution.obj X).ExactAt (n + 1) := by
   rw [HomologicalComplex.exactAt_iff' _ n (n + 1) (n + 1 + 1) (by simp) (by simp)]
@@ -220,8 +237,8 @@ theorem resolution_obj_exactAt_succ (X : C) (n : ℕ) :
   exact ShortComplex.exact_of_g_is_cokernel _
     (isCokernelEpiComp (cokernelIsCokernel (ι.app Y)) _ (resolutionD_app ι n X))
 
-/-- The augmentation `X ⟶ resolution ι X` is a quasi-isomorphism: `resolution ι X` is a
-resolution of `X`. -/
+/-- The augmentation $`X \longrightarrow \operatorname{resolution}(\iota, X)` is a
+quasi-isomorphism: {lean}`(resolution ι).obj X` is a resolution of {lean}`X`. -/
 instance quasiIso_toResolution_app (X : C) : QuasiIso (ι.toResolution.app X) where
   quasiIsoAt n := by
     cases n with

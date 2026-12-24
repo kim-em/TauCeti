@@ -9,34 +9,47 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.ExternalPro
 
 import Mathlib.Data.Nat.Choose.Sum
 import TauCeti.Algebra.Homology.Ext.YonedaPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Leibniz binomial rule for Yoneda powers on total external products
 
-Given an endomorphism class `κ ∈ Ext¹(Λ, Λ)` on a flat-valued functor `Λ : C ⥤ AddCommGrpCat`
-equipped with a pairing `μ : Λ ⊗ Λ ⟶ Λ`, an augmentation `ε : Λ ⟶ S` multiplicative with respect
-to a pairing `m : S ⊗ S ⟶ S`, and a grade involution `σ : Λ ⟶ Λ` anticommuting with `κ` and
-preserving `ε`, suppose `κ` satisfies the graded Leibniz rule on `TotalExt.externalProduct`
-followed by `mk₀ μ`. Then the `l`-th Yoneda power `κ ^ l` followed by `mk₀ ε` satisfies the
-graded binomial rule
-`κ_l(x ∧ y) = ∑ h ∈ range (l + 1), l.choose h • (-1) ^ ((a + h) * (l - h)) • (κ_h(x) × κ_{l-h}(y))`
-for every homogeneous class `x ∈ Extᵃ(M, Λ)` (with `M` flat-valued) and total class
-`y ∈ TotalExt L Λ`.
+Given an endomorphism class $`\kappa \in \operatorname{Ext}^1(\Lambda, \Lambda)` on a flat-valued
+functor $`\Lambda : C \longrightarrow \operatorname{AddCommGrpCat}` equipped with a pairing
+$`\mu : \Lambda \otimes \Lambda \longrightarrow \Lambda`, an augmentation
+$`\varepsilon : \Lambda \longrightarrow S` multiplicative with respect to a pairing
+$`m : S \otimes S \longrightarrow S`, and a grade involution
+$`\sigma : \Lambda \longrightarrow \Lambda` anticommuting with $`\kappa` and preserving
+$`\varepsilon`, suppose $`\kappa` satisfies the graded Leibniz rule on
+{name (full := CategoryTheory.Abelian.TotalExt.externalProduct)}`TotalExt.externalProduct` followed
+by $`mk_0 \mu`. Then the $`l`-th Yoneda power $`\kappa^l` followed by $`mk_0 \varepsilon` satisfies
+the graded binomial rule
+$`\kappa_l(x \wedge y) = \sum_{h \in \operatorname{range}(l + 1)} \binom{l}{h} \cdot (-1)^{(a + h)(l - h)} \cdot (\kappa_h(x) \times \kappa_{l-h}(y))`
+for every homogeneous class $`x \in \operatorname{Ext}^a(M, \Lambda)` (with $`M` flat-valued) and
+total class $`y \in \operatorname{TotalExt}(L, \Lambda)`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_comp_pow_comp_mk₀`: the graded
-  Leibniz binomial rule for Yoneda powers of a degree-`1` class `κ : Ext Λ Λ 1` on
-  `TotalExt.externalProduct`.
-* `CategoryTheory.Abelian.TotalExt.of_externalProduct_comp_pow_comp_mk₀`: the homogeneous form for
-  `Ext.externalProduct μ x y h`.
+* {forward}`CategoryTheory.Abelian.TotalExt.externalProduct_comp_mk₀_comp_pow_comp_mk₀`: the graded
+  Leibniz binomial rule for Yoneda powers of a degree-$`1` class
+  $`\kappa : \operatorname{Ext} \Lambda \Lambda 1` on
+  {name (full := CategoryTheory.Abelian.TotalExt.externalProduct)}`TotalExt.externalProduct`.
+* {forward}`CategoryTheory.Abelian.TotalExt.of_externalProduct_comp_pow_comp_mk₀`: the homogeneous
+  form for {name (full := CategoryTheory.Abelian.Ext.externalProduct)}`Ext.externalProduct`
+  applied to a pairing $`\mu`, classes $`x`, $`y` and a degree equation $`h`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/PadicComparison/HodgeTate/Map.lean` (`New.Variety.HodgeTatePair.contractionPow_cup`,
-`New.Variety.hodgeTateMap_cup`).
+Adapted and generalized from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/PadicComparison/HodgeTate/Map.lean][Map] (the source's lemma on contraction powers
+and cup products for Hodge–Tate pairs, [`New.Variety.hodgeTateMap_cup`][Map-637]).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
+[Map-637]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean#L637
 -/
 
 public section
@@ -53,12 +66,15 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
 local notation "T" => objectwiseTensor C
 
-/-- **Graded Leibniz binomial rule for Yoneda powers on `TotalExt.externalProduct`.**
-If `κ ∈ Ext¹(Λ, Λ)` anticommutes with `σ : Λ ⟶ Λ`, `σ ≫ ε = ε`, `ε : Λ ⟶ S` is multiplicative
-for pairings `μ : Λ ⊗ Λ ⟶ Λ` and `m : S ⊗ S ⟶ S`, and `κ` satisfies the graded Leibniz rule on
-`externalProduct` followed by `mk₀ μ`, then for every homogeneous `x ∈ Extᵃ(M, Λ)` (with `M`
-flat-valued) and `y ∈ TotalExt L Λ`, the `l`-th Yoneda power `κ ^ l` followed by `mk₀ ε` expands
-by the signed binomial rule. -/
+/-- *Graded Leibniz binomial rule for Yoneda powers on {name}`TotalExt.externalProduct`.* If
+$`\kappa \in \operatorname{Ext}^1(\Lambda, \Lambda)` anticommutes with
+$`\sigma : \Lambda \longrightarrow \Lambda`, $`\sigma \gg \varepsilon = \varepsilon`,
+$`\varepsilon : \Lambda \longrightarrow S` is multiplicative for pairings
+$`\mu : \Lambda \otimes \Lambda \longrightarrow \Lambda` and $`m : S \otimes S \longrightarrow S`,
+and {lean}`κ` satisfies the graded Leibniz rule on {name}`externalProduct` followed by
+{lean}`mk₀ μ`, then for every homogeneous $`x \in \operatorname{Ext}^a(M, \Lambda)` (with {lean}`M`
+flat-valued) and $`y \in \operatorname{TotalExt}(L, \Lambda)`, the {lean}`l`-th Yoneda power
+$`\kappa^l` followed by {lean}`mk₀ ε` expands by the signed binomial rule. -/
 theorem externalProduct_comp_mk₀_comp_pow_comp_mk₀
     {Λ S : C ⥤ AddCommGrpCat.{w}} [Λ.HasFlatValues] [S.HasFlatValues]
     {μ : ((T).obj Λ).obj Λ ⟶ Λ} {m : ((T).obj S).obj S ⟶ S} {ε : Λ ⟶ S} {σ : Λ ⟶ Λ}
@@ -124,7 +140,8 @@ theorem externalProduct_comp_mk₀_comp_pow_comp_mk₀
       refine Finset.sum_congr rfl fun h _ ↦ ?_
       rw [← hxκ, comp_assoc, ← comp_assoc κ₁, ← hpow h, Nat.add_right_comm a 1 h, Nat.add_assoc]
 
-/-- Homogeneous form of `externalProduct_comp_mk₀_comp_pow_comp_mk₀` for `Ext.externalProduct`. -/
+/-- Homogeneous form of {name}`externalProduct_comp_mk₀_comp_pow_comp_mk₀` for
+{name}`Ext.externalProduct`. -/
 theorem of_externalProduct_comp_pow_comp_mk₀
     {Λ S : C ⥤ AddCommGrpCat.{w}} [Λ.HasFlatValues] [S.HasFlatValues]
     {μ : ((T).obj Λ).obj Λ ⟶ Λ} {m : ((T).obj S).obj S ⟶ S} {ε : Λ ⟶ S} {σ : Λ ⟶ Λ}

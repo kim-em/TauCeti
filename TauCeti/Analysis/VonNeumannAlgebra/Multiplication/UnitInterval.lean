@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Analysis.VonNeumannAlgebra.Multiplication.Basic
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication von Neumann algebras of standard Borel probability spaces
 
-Every atomless standard Borel probability space `(Ω, μ)` has multiplication von Neumann algebra
-unitarily conjugate to `VonNeumannAlgebra.multiplicationAlgebra (volume : Measure unitInterval)`
-(`exists_linearIsometryEquiv_mapLinearIsometryEquiv_multiplicationAlgebra_unitInterval`), using
-the mod-null measure-preserving equivalence provided by
-`MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`.
+Every atomless standard Borel probability space $`(\Omega, \mu)` has multiplication von Neumann
+algebra unitarily conjugate to
+{lean}`VonNeumannAlgebra.multiplicationAlgebra (MeasureTheory.volume : MeasureTheory.Measure unitInterval)`
+({forward (full := VonNeumannAlgebra.exists_linearIsometryEquiv_mapLinearIsometryEquiv_multiplicationAlgebra_unitInterval)}`exists_linearIsometryEquiv_mapLinearIsometryEquiv_multiplicationAlgebra_unitInterval`),
+using the mod-null measure-preserving equivalence provided by
+{name}`MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`.
 
 ## References
 
-* M. Takesaki, *Theory of Operator Algebras I*, Springer, 2002, Chapter III, §1.
-* R. V. Kadison and J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* M. Takesaki, _Theory of Operator Algebras I_, Springer, 2002, Chapter III, §1.
+* R. V. Kadison and J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Academic Press, 1983, Example 5.1.6.
 -/
 
@@ -31,9 +35,10 @@ open scoped unitInterval
 
 namespace VonNeumannAlgebra
 
-/-- For any atomless standard Borel probability space `(Ω, μ)`, there exists a unitary equivalence
-`U : Lp ℂ 2 μ ≃ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure unitInterval)` conjugating `multiplicationAlgebra μ`
-onto `multiplicationAlgebra (volume : Measure unitInterval)`. -/
+/-- For any atomless standard Borel probability space $`(\Omega, \mu)`, there exists a unitary
+equivalence $`U` of type {lean}`Lp ℂ 2 μ ≃ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure unitInterval)` conjugating
+{lean}`multiplicationAlgebra μ` onto {lean}`multiplicationAlgebra (volume : Measure unitInterval)`.
+-/
 theorem exists_linearIsometryEquiv_mapLinearIsometryEquiv_multiplicationAlgebra_unitInterval
     {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] [NullSingletonClass μ] :

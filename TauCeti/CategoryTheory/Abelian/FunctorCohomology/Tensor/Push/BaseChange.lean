@@ -13,6 +13,8 @@ import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.LinearAlgebra.TensorProduct.Along
 
+set_option doc.verso true
+
 /-!
 # Base change compatibility and faithfully flat descent for `tensorPush`
 
@@ -33,11 +35,11 @@ functor isomorphic to `tensorCoeff Φ V` (`CategoryTheory.Functor.scalarExtensio
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean (commit
   `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
   `src/Lib/PadicComparison/Descent/AlmostDescent.lean` (declarations
   `New.Variety.one_tmul_eq_zero_of_tensorPush`, `New.Variety.faithfullyFlat_descent`).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Sections 2.6 and 3.4.
 -/
 
@@ -52,8 +54,9 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {S : Type w} [CommRing S]
 
-/-- Natural isomorphism identifying the underlying abelian-group functor of `Φ.scalarExtension V`
-with `tensorCoeff Φ V`, sending `v ⊗ₜ[S, algebraMap S V] y` to `v ⊗ₜ[S] y`. -/
+/-- Natural isomorphism identifying the underlying abelian-group functor of
+{lean}`Φ.scalarExtension V` with {lean}`tensorCoeff Φ V`, sending
+$`v \otimes_{S, \operatorname{algebraMap}(S, V)} y` to $`v \otimes_S y`. -/
 noncomputable def scalarExtensionForgetIso (Φ : C ⥤ ModuleCat.{w} S) (V : Type w) [CommRing V]
     [Algebra S V] :
     Φ.scalarExtension V ⋙ forget₂ (ModuleCat.{w} V) AddCommGrpCat.{w} ≅ tensorCoeff Φ V :=
@@ -65,7 +68,7 @@ noncomputable def scalarExtensionForgetIso (Φ : C ⥤ ModuleCat.{w} S) (V : Typ
             (ModuleCat.restrictScalarsAlgebraMapIso (R := S) (S := V) V))
         (forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w}))
 
-/-- Evaluation of `scalarExtensionForgetIso` on a pure tensor. -/
+/-- Evaluation of {name}`scalarExtensionForgetIso` on a pure tensor. -/
 theorem scalarExtensionForgetIso_hom_app_tmul (Φ : C ⥤ ModuleCat.{w} S) (V : Type w) [CommRing V]
     [Algebra S V] (c : C) (v : V) (y : Φ.obj c) :
     (scalarExtensionForgetIso Φ V).hom.app c (v ⊗ₜ[S, algebraMap S V] y) = v ⊗ₜ[S] y := by
@@ -81,9 +84,10 @@ theorem scalarExtensionForgetIso_hom_app_tmul (Φ : C ⥤ ModuleCat.{w} S) (V : 
       (ModuleCat.restrictScalarsAlgebraMapIso (R := S) (S := V) V).hom (Φ.obj c) v y,
     ModuleCat.restrictScalarsAlgebraMapIso_hom_apply (R := S) (S := V) V v]
 
-/-- Natural isomorphism cancelling the intermediate base change `V`:
-`M ⊗[V] (Φ.scalarExtension V) ≅ M ⊗[S] Φ` as abelian-group functors, sending
-`m ⊗ₜ[V] (v ⊗ₜ[S, algebraMap S V] y)` to `(v • m) ⊗ₜ[S] y`. -/
+/-- Natural isomorphism cancelling the intermediate base change {lean}`V`:
+$`M \otimes_V \operatorname{scalarExtension}(\Phi, V) \cong M \otimes_S \Phi` as abelian-group
+functors, sending $`m \otimes_V (v \otimes_{S, \operatorname{algebraMap}(S, V)} y)` to
+$`(v \cdot m) \otimes_S y`. -/
 noncomputable def scalarExtensionTensorLeftForgetIso (Φ : C ⥤ ModuleCat.{w} S) (V : Type w)
     [CommRing V] [Algebra S V] (M : Type w) [AddCommGroup M] [Module V M] [Module S M]
     [IsScalarTower S V M] :
@@ -99,7 +103,7 @@ noncomputable def scalarExtensionTensorLeftForgetIso (Φ : C ⥤ ModuleCat.{w} S
             (ModuleCat.restrictScalarsAlgebraMapIso (R := S) (S := V) M))
         (forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w}))
 
-/-- Evaluation of `scalarExtensionTensorLeftForgetIso` on a nested pure tensor. -/
+/-- Evaluation of {name}`scalarExtensionTensorLeftForgetIso` on a nested pure tensor. -/
 theorem scalarExtensionTensorLeftForgetIso_hom_app_tmul (Φ : C ⥤ ModuleCat.{w} S) (V : Type w)
     [CommRing V] [Algebra S V] (M : Type w) [AddCommGroup M] [Module V M] [Module S M]
     [IsScalarTower S V M] (c : C) (m : M) (v : V) (y : Φ.obj c) :
@@ -117,8 +121,9 @@ theorem scalarExtensionTensorLeftForgetIso_hom_app_tmul (Φ : C ⥤ ModuleCat.{w
       (ModuleCat.restrictScalarsAlgebraMapIso (R := S) (S := V) M).hom (Φ.obj c) (v • m) y,
     ModuleCat.restrictScalarsAlgebraMapIso_hom_apply (R := S) (S := V) M (v • m)]
 
-/-- Tensoring on the left with `m : M` followed by cancelling `V` agrees with pushing forward along
-`v ↦ v • m : V →ₗ[S] M`. -/
+/-- Tensoring on the left with $`m : M` followed by cancelling {lean}`V` agrees with pushing forward
+along $`v \mapsto v \cdot m`, the $`S`-linear map
+{lean}`(LinearMap.toSpanSingleton V M m).restrictScalars S` from $`V` to $`M`. -/
 theorem tensorLeftMk_comp_scalarExtensionTensorLeftForgetIso (Φ : C ⥤ ModuleCat.{w} S) (V : Type w)
     [CommRing V] [Algebra S V] {M : Type w} [AddCommGroup M] [Module V M] [Module S M]
     [IsScalarTower S V M] (m : M) :
@@ -144,8 +149,10 @@ section Ext
 
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
-/-- Under `scalarExtensionForgetIso` and `scalarExtensionTensorLeftForgetIso`, `extBaseChange` on a
-pure tensor `m ⊗ₜ[V] x` agrees with `tensorPush` along `v ↦ v • m : V →ₗ[S] M`. -/
+/-- Under {name}`scalarExtensionForgetIso` and {name}`scalarExtensionTensorLeftForgetIso`,
+{name}`extBaseChange` on a pure tensor {lean}`m ⊗ₜ[V] x` agrees with {name}`tensorPush` along
+$`v \mapsto v \cdot m`, the $`S`-linear map
+{lean}`(LinearMap.toSpanSingleton V M m).restrictScalars S` from $`V` to $`M`. -/
 theorem extBaseChange_tmul_comp_scalarExtensionTensorLeftForgetIso (N : C ⥤ AddCommGrpCat.{w})
     (Φ : C ⥤ ModuleCat.{w} S) (V : Type w) [CommRing V] [Algebra S V]
     {M : Type w} [AddCommGroup M] [Module V M] [Module S M] [IsScalarTower S V M]
@@ -159,8 +166,8 @@ theorem extBaseChange_tmul_comp_scalarExtensionTensorLeftForgetIso (N : C ⥤ Ad
     Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Ext.mk₀_comp_mk₀,
     tensorLeftMk_comp_scalarExtensionTensorLeftForgetIso]
 
-/-- If `extBaseChange M N (Φ.scalarExtension V) n` is injective and `tensorPush` along `v ↦ v • m`
-kills the class corresponding to `x`, then `m ⊗ₜ[V] x = 0`. -/
+/-- If {lean}`extBaseChange M N (Φ.scalarExtension V) n` is injective and {name}`tensorPush` along
+$`v \mapsto v \cdot m` kills the class corresponding to {lean}`x`, then {lean}`m ⊗ₜ[V] x = 0`. -/
 theorem tmul_eq_zero_of_tensorPush_eq_zero {N : C ⥤ AddCommGrpCat.{w}}
     {Φ : C ⥤ ModuleCat.{w} S} {V : Type w} [CommRing V] [Algebra S V]
     {M : Type w} [AddCommGroup M] [Module V M] [Module S M] [IsScalarTower S V M]
@@ -180,9 +187,10 @@ theorem tmul_eq_zero_of_tensorPush_eq_zero {N : C ⥤ AddCommGrpCat.{w}}
     (fun z ↦ z.comp (Ext.mk₀ (scalarExtensionTensorLeftForgetIso Φ V M).inv) (add_zero n)) hcomp
   simpa [Ext.mk₀_comp_mk₀] using h0
 
-/-- Specialization of `tmul_eq_zero_of_tensorPush_eq_zero` to `m = 1` in a `V`-algebra `A`:
-if `extBaseChange A N (Φ.scalarExtension V) n` is injective and `tensorPush` along `V →ₐ[S] A`
-kills the class corresponding to `x`, then `(1 : A) ⊗ₜ[V] x = 0`. -/
+/-- Specialization of {name}`tmul_eq_zero_of_tensorPush_eq_zero` to $`m = 1` in a {lean}`V`-algebra
+{lean}`A`: if {lean}`extBaseChange A N (Φ.scalarExtension V) n` is injective and {name}`tensorPush`
+along {lean}`V →ₐ[S] A` kills the class corresponding to {lean}`x`, then
+{lean}`(1 : A) ⊗ₜ[V] x = 0`. -/
 theorem one_tmul_eq_zero_of_tensorPush_algebraMap {N : C ⥤ AddCommGrpCat.{w}}
     {Φ : C ⥤ ModuleCat.{w} S} {V A : Type w} [CommRing V] [Ring A]
     [Algebra S V] [Algebra V A] [Algebra S A] [IsScalarTower S V A]
@@ -197,9 +205,9 @@ theorem one_tmul_eq_zero_of_tensorPush_algebraMap {N : C ⥤ AddCommGrpCat.{w}}
     ext v; simp [Algebra.algebraMap_eq_smul_one]
   exact tmul_eq_zero_of_tensorPush_eq_zero.{t} hinj (1 : A) (hlin.symm ▸ hx)
 
-/-- Faithfully flat descent for `tensorPush`: if `A` is a faithfully flat `V`-algebra and
-`extBaseChange A N (Φ.scalarExtension V) n` is injective, then `tensorPush` along `V →ₐ[S] A` is
-injective. -/
+/-- Faithfully flat descent for {name}`tensorPush`: if {lean}`A` is a faithfully flat
+{lean}`V`-algebra and {lean}`extBaseChange A N (Φ.scalarExtension V) n` is injective, then
+{name}`tensorPush` along {lean}`V →ₐ[S] A` is injective. -/
 theorem tensorPush_algebraMap_injective {N : C ⥤ AddCommGrpCat.{w}}
     (Φ : C ⥤ ModuleCat.{w} S) (V A : Type w) [CommRing V] [Ring A]
     [Algebra S V] [Algebra V A] [Algebra S A] [IsScalarTower S V A]
@@ -218,8 +226,8 @@ theorem tensorPush_algebraMap_injective {N : C ⥤ AddCommGrpCat.{w}}
       (one_tmul_eq_zero_of_tensorPush_algebraMap.{t} hinj (hx_eq.symm ▸ hy))
   rw [← hx_eq, hx0, map_zero, Ext.zero_comp]
 
-/-- If `N` has flat base change and `A` is a faithfully flat `V`-algebra, then `tensorPush` along
-the structure map `V →ₐ[S] A` is injective in every degree. -/
+/-- If {lean}`N` has flat base change and {lean}`A` is a faithfully flat {lean}`V`-algebra, then
+{name}`tensorPush` along the structure map {lean}`V →ₐ[S] A` is injective in every degree. -/
 theorem HasFlatBaseChange.tensorPush_algebraMap_injective {N : C ⥤ AddCommGrpCat.{w}}
     (hN : HasFlatBaseChange.{t} N) (Φ : C ⥤ ModuleCat.{w} S) (V A : Type w) [CommRing V] [Ring A]
     [Algebra S V] [Algebra V A] [Algebra S A] [IsScalarTower S V A]

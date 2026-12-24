@@ -10,24 +10,27 @@ public import TauCeti.CategoryTheory.Graded.WordPathCochain
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Hochschild.Complex
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Positive-arity Hochschild cochains of an A-infinity category
 
 The Hochschild cochains of a graded linear quiver are supported on composable strings and take
 values in the Hom module between their endpoints. For an A-infinity category, this condition
 defines a subcomplex of the positive-arity suspended Hochschild complex of its total morphism
-algebra. The differential is `[m, -]`; it preserves path compatibility because braces do.
+algebra. The differential is $`[m, -]`; it preserves path compatibility because braces do.
 
 This file constructs that subcomplex and its injective comparison map, and restricts the brace
-to its homogeneous cochains. The degree is the suspended degree: an unsuspended arity-`n`
-operation of internal degree `r` has degree `r + n - 1`. Cochains may have arbitrary components
+to its homogeneous cochains. The degree is the suspended degree: an unsuspended arity-$`n`
+operation of internal degree $`r` has degree $`r + n - 1`. Cochains may have arbitrary components
 in all positive arities. Arity-zero cochains are not included, so this is not the full
 Hochschild complex. No units, finite object set, or characteristic-zero hypothesis are required.
 
-We consume the total-algebra Hochschild differential from
-`AInfinityAlgebra.PositiveHochschild`, the word-level path-compatibility calculus and its Koszul
-brace. The conventions follow Getzler--Jones, *A-infinity algebras and the cyclic bar complex*,
-Sections 1--2, and Keller, *Introduction to A-infinity algebras and modules*, Section 7.
+We consume the total-algebra Hochschild differential
+{name (full := TauCeti.AInfinityAlgebra.PositiveHochschild.d)}`AInfinityAlgebra.PositiveHochschild.d`,
+the word-level path-compatibility calculus and its Koszul
+brace. The conventions follow Getzler--Jones, _A-infinity algebras and the cyclic bar complex_,
+Sections 1--2, and Keller, _Introduction to A-infinity algebras and modules_, Section 7.
 -/
 
 public section
@@ -69,8 +72,8 @@ theorem brace_mem_cochains {p q n : ℤ} (h : p + q = n)
   rw [ReducedTensorWords.brace_def]
   exact ((mem_cochains 𝒞).mp hF).2.comp_gradedCoderiv ((mem_cochains 𝒞).mp hG).2 1 q
 
-/-- The brace of homogeneous path cochains of degrees `p` and `q`, landing in degree `n`
-for `h : p + q = n`. -/
+/-- The brace of homogeneous path cochains of degrees {lean}`p` and {lean}`q`, landing in degree
+{lean}`n` for $`h : p + q = n`. -/
 def brace {p q n : ℤ} (h : p + q = n) :
     cochains 𝒞 p →ₗ[R] cochains 𝒞 q →ₗ[R] cochains 𝒞 n :=
   let B : cochains 𝒞 p →ₗ[R] cochains 𝒞 q →ₗ[R]

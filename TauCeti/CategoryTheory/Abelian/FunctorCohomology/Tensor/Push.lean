@@ -15,44 +15,55 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # Pushing functor cohomology along linear maps on tensor coefficients
 
-For a functor `Φ : C ⥤ ModuleCat S` over a commutative ring `S` and an `S`-module `M`,
-`CategoryTheory.Functor.tensorCoeff Φ M : C ⥤ AddCommGrpCat` sends `c` to `M ⊗[S] Φ(c)`. An
-`S`-linear map `f : M →ₗ[S] M'` induces `CategoryTheory.Functor.tensorCoeffMap Φ f` objectwise
-by `f ⊗ id`, and hence a push-forward homomorphism
-`CategoryTheory.Functor.tensorPush K Φ n f : Extⁿ(K, M ⊗ Φ) →+ Extⁿ(K, M' ⊗ Φ)`.
+For a functor $`\Phi : C \to \mathrm{ModuleCat}(S)` over a commutative ring $`S` and an
+$`S`-module $`M`, the functor {forward}`CategoryTheory.Functor.tensorCoeff` $`\Phi\ M : C \to
+\mathrm{AddCommGrpCat}` sends $`c` to $`M \otimes_S \Phi(c)`. An $`S`-linear map
+$`f : M \to M'` induces {forward}`CategoryTheory.Functor.tensorCoeffMap` $`\Phi\ f` objectwise
+by $`f \otimes \mathrm{id}`, and hence a push-forward group homomorphism
+{forward}`CategoryTheory.Functor.tensorPush` $`K\ \Phi\ n\ f : \operatorname{Ext}^n(K, M \otimes
+\Phi) \to \operatorname{Ext}^n(K, M' \otimes \Phi)`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.tensorCoeff`, `CategoryTheory.Functor.tensorCoeff_map_tmul`: the
-  coefficient functor `c ↦ M ⊗[S] Φ(c)` and its action on pure tensors.
-* `CategoryTheory.Functor.tensorCoeffMap`, `CategoryTheory.Functor.coe_tensorCoeffMap_app`,
-  `CategoryTheory.Functor.tensorCoeffMap_app_tmul`, `CategoryTheory.Functor.tensorCoeffMap_id`,
-  `CategoryTheory.Functor.tensorCoeffMap_comp`, `CategoryTheory.Functor.tensorCoeffMap_zero`,
-  `CategoryTheory.Functor.tensorCoeffMap_add`: the induced natural transformation
-  `M ⊗ Φ ⟶ M' ⊗ Φ`, its components, functoriality, and additivity.
-* `CategoryTheory.Functor.isIso_tensorCoeffMap_of_bijective`,
-  `CategoryTheory.Functor.shortExact_tensorCoeffMap`: objectwise bijectivity yields an
-  isomorphism; exactness of `M → M' → M'' → 0` with objectwise injectivity of `f ⊗ Φ(c)` yields
-  a short exact sequence of coefficient functors.
-* `CategoryTheory.Functor.tensorPush`, `CategoryTheory.Functor.tensorPush_apply`,
-  `CategoryTheory.Functor.tensorPush_id`, `CategoryTheory.Functor.tensorPush_comp`,
-  `CategoryTheory.Functor.tensorPush_bijective_of_bijective`,
-  `CategoryTheory.Functor.tensorPush_injective_of_exact`: the biadditive push-forward on `Ext`,
-  bijectivity from objectwise bijectivity of `f ⊗ Φ(c)`, and injectivity from exactness of
-  `M → M' → M'' → 0`, objectwise injectivity of `f ⊗ Φ(c)`, and vanishing of
-  `Extᵐ(K, M'' ⊗ Φ)` for `m + 1 = n`.
+* {forward}`CategoryTheory.Functor.tensorCoeff`,
+  {forward}`CategoryTheory.Functor.tensorCoeff_map_tmul`: the coefficient functor
+  $`c \mapsto M \otimes_S \Phi(c)` and its action on pure tensors.
+* {forward}`CategoryTheory.Functor.tensorCoeffMap`,
+  {forward}`CategoryTheory.Functor.coe_tensorCoeffMap_app`,
+  {forward}`CategoryTheory.Functor.tensorCoeffMap_app_tmul`,
+  {forward}`CategoryTheory.Functor.tensorCoeffMap_id`,
+  {forward}`CategoryTheory.Functor.tensorCoeffMap_comp`,
+  {forward}`CategoryTheory.Functor.tensorCoeffMap_zero`,
+  {forward}`CategoryTheory.Functor.tensorCoeffMap_add`: the induced natural transformation
+  $`M \otimes \Phi \to M' \otimes \Phi`, its components, functoriality, and additivity.
+* {forward}`CategoryTheory.Functor.isIso_tensorCoeffMap_of_bijective`,
+  {forward}`CategoryTheory.Functor.shortExact_tensorCoeffMap`: objectwise bijectivity yields an
+  isomorphism; exactness of $`M \to M' \to M'' \to 0` with objectwise injectivity of
+  $`f \otimes \Phi(c)` yields a short exact sequence of coefficient functors.
+* {forward}`CategoryTheory.Functor.tensorPush`,
+  {forward}`CategoryTheory.Functor.tensorPush_apply`,
+  {forward}`CategoryTheory.Functor.tensorPush_id`,
+  {forward}`CategoryTheory.Functor.tensorPush_comp`,
+  {forward}`CategoryTheory.Functor.tensorPush_bijective_of_bijective`,
+  {forward}`CategoryTheory.Functor.tensorPush_injective_of_exact`: the biadditive push-forward
+  on {name}`CategoryTheory.Abelian.Ext`, bijectivity from objectwise bijectivity of
+  $`f \otimes \Phi(c)`, and injectivity from exactness of $`M \to M' \to M'' \to 0`, objectwise
+  injectivity of $`f \otimes \Phi(c)`, and vanishing of $`\operatorname{Ext}^m(K, M'' \otimes
+  \Phi)` for $`m + 1 = n`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (commit `cf8d57980d5`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (declarations `New.Variety.tensorCoeffMap`, `New.Variety.tensorPush`,
-  `New.Variety.tensorPush_apply`, `New.Variety.tensorPush_comp`,
-  `New.Variety.eq_of_tensorPush_eq`, `New.Variety.tensorPush_quotient_ne_zero`).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean (commit cf8d57980d5, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), file src/Lib/PadicComparison/Descent/AlmostDescent.lean (the
+  source's coefficient map and push-forward, with its lemmas on applying and composing the
+  push-forward, on equality after push-forward, and on non-vanishing of the push-forward to a
+  quotient).
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Sections 2.6 and 3.4.
 -/
 
@@ -66,8 +77,8 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {S : Type w} [CommRing S]
 
-/-- For a functor `Φ : C ⥤ ModuleCat S` and an `S`-module `M`, the coefficient functor
-`c ↦ M ⊗[S] Φ(c)` into abelian groups. -/
+/-- For a functor {lean}`Φ : C ⥤ ModuleCat S` and an {lean}`S`-module {lean}`M`, the coefficient
+functor $`c \mapsto M \otimes_{S} \Phi(c)` into abelian groups. -/
 @[expose] noncomputable def tensorCoeff (Φ : C ⥤ ModuleCat.{w} S) (M : Type w) [AddCommGroup M]
     [Module S M] : C ⥤ AddCommGrpCat.{w} :=
   Φ ⋙ MonoidalCategory.tensorLeft (ModuleCat.of S M) ⋙ forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w}
@@ -81,14 +92,15 @@ lemma tensorCoeff_map_tmul (Φ : C ⥤ ModuleCat.{w} S) {M : Type w} [AddCommGro
 variable {M M' M'' : Type w} [AddCommGroup M] [Module S M]
   [AddCommGroup M'] [Module S M'] [AddCommGroup M''] [Module S M'']
 
-/-- The natural transformation `M ⊗ Φ ⟶ M' ⊗ Φ` induced by an `S`-linear map `f : M →ₗ[S] M'`. -/
+/-- The natural transformation $`M \otimes \Phi \longrightarrow M' \otimes \Phi` induced by an
+{lean}`S`-linear map {lean}`f : M →ₗ[S] M'`. -/
 noncomputable def tensorCoeffMap (Φ : C ⥤ ModuleCat.{w} S) (f : M →ₗ[S] M') :
     tensorCoeff Φ M ⟶ tensorCoeff Φ M' :=
   Functor.whiskerLeft Φ
     (Functor.whiskerRight ((MonoidalCategory.tensoringLeft (ModuleCat.{w} S)).map
       (ModuleCat.ofHom f)) (forget₂ (ModuleCat.{w} S) AddCommGrpCat.{w}))
 
-/-- The component of `tensorCoeffMap Φ f` at `c` acts as `f.rTensor (Φ.obj c)`. -/
+/-- The component of {lean}`tensorCoeffMap Φ f` at {lean}`c` acts as {lean}`f.rTensor (Φ.obj c)`. -/
 lemma coe_tensorCoeffMap_app (Φ : C ⥤ ModuleCat.{w} S) (f : M →ₗ[S] M') (c : C) :
     ⇑((tensorCoeffMap Φ f).app c) = ⇑(f.rTensor (Φ.obj c)) := by
   rfl
@@ -120,8 +132,8 @@ lemma tensorCoeffMap_add (Φ : C ⥤ ModuleCat.{w} S) (f g : M →ₗ[S] M') :
     tensorCoeffMap Φ (f + g) = tensorCoeffMap Φ f + tensorCoeffMap Φ g := by
   ext c; simp [tensorCoeffMap]; rfl
 
-/-- If `f ⊗ id` is bijective on `M ⊗[S] Φ(c)` for every object `c`, then `tensorCoeffMap Φ f` is
-an isomorphism of functors. -/
+/-- If $`f \otimes id` is bijective on $`M \otimes_{S} \Phi(c)` for every object $`c`, then
+{lean}`tensorCoeffMap Φ f` is an isomorphism of functors. -/
 lemma isIso_tensorCoeffMap_of_bijective (Φ : C ⥤ ModuleCat.{w} S) (f : M →ₗ[S] M')
     (hf : ∀ c : C, Function.Bijective (f.rTensor (Φ.obj c))) :
     IsIso (tensorCoeffMap Φ f) := by
@@ -130,8 +142,9 @@ lemma isIso_tensorCoeffMap_of_bijective (Φ : C ⥤ ModuleCat.{w} S) (f : M →�
     exact hf c
   exact NatIso.isIso_of_isIso_app (tensorCoeffMap Φ f)
 
-/-- If `M → M' → M'' → 0` is exact via `f` and `g`, and `f ⊗ id` is injective on `M ⊗[S] Φ(c)` for
-every object `c`, then `0 → M ⊗ Φ → M' ⊗ Φ → M'' ⊗ Φ → 0` is short exact. -/
+/-- If $`M \to M' \to M'' \to 0` is exact via {lean}`f` and {lean}`g`, and $`f \otimes id` is
+injective on $`M \otimes_{S} \Phi(c)` for every object $`c`, then
+$`0 \to M \otimes \Phi \to M' \otimes \Phi \to M'' \otimes \Phi \to 0` is short exact. -/
 lemma shortExact_tensorCoeffMap (Φ : C ⥤ ModuleCat.{w} S) {f : M →ₗ[S] M'} {g : M' →ₗ[S] M''}
     (h_exact : Function.Exact f g) (h_surj : Function.Surjective g)
     (h_inj : ∀ c : C, Function.Injective (f.rTensor (Φ.obj c))) :
@@ -154,8 +167,9 @@ section Ext
 
 variable [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
-/-- The biadditive push-forward map sending an `S`-linear map `f : M →ₗ[S] M'` to the induced
-homomorphism `Extⁿ(K, M ⊗ Φ) →+ Extⁿ(K, M' ⊗ Φ)`. -/
+/-- The biadditive push-forward map sending an {lean}`S`-linear map $`f` : {lean}`M →ₗ[S] M'` to the
+induced homomorphism from $`\operatorname{Ext}^n(K, M \otimes \Phi)` to
+$`\operatorname{Ext}^n(K, M' \otimes \Phi)` of additive groups. -/
 noncomputable def tensorPush (K : C ⥤ AddCommGrpCat.{w}) (Φ : C ⥤ ModuleCat.{w} S) (n : ℕ) :
     (M →ₗ[S] M') →+ Ext.{t} K (tensorCoeff Φ M) n →+ Ext.{t} K (tensorCoeff Φ M') n where
   toFun f := (Ext.mk₀ (tensorCoeffMap Φ f)).postcomp K (add_zero n)
@@ -179,8 +193,8 @@ lemma tensorPush_comp (K : C ⥤ AddCommGrpCat.{w}) (Φ : C ⥤ ModuleCat.{w} S)
     tensorPush K Φ n (g ∘ₗ f) x = tensorPush K Φ n g (tensorPush K Φ n f x) := by
   simp [tensorPush_apply, Ext.comp_assoc _ _ _ (add_zero n) (zero_add 0) (add_zero n)]
 
-/-- If `f ⊗ id` is bijective on `M ⊗[S] Φ(c)` for every object `c`, then `tensorPush K Φ n f` is
-bijective in every degree `n`. -/
+/-- If $`f \otimes id` is bijective on $`M \otimes_{S} \Phi(c)` for every object $`c`, then
+{lean}`tensorPush K Φ n f` is bijective in every degree {lean}`n`. -/
 lemma tensorPush_bijective_of_bijective (K : C ⥤ AddCommGrpCat.{w}) (Φ : C ⥤ ModuleCat.{w} S)
     (n : ℕ) (f : M →ₗ[S] M') (hf : ∀ c : C, Function.Bijective (f.rTensor (Φ.obj c))) :
     Function.Bijective (tensorPush K Φ n f) := by
@@ -192,9 +206,10 @@ lemma tensorPush_bijective_of_bijective (K : C ⥤ AddCommGrpCat.{w}) (Φ : C �
   rw [h]
   exact (TauCeti.extAddEquivOfIso (Iso.refl K) (asIso (tensorCoeffMap Φ f)) n).bijective
 
-/-- If `M → M' → M'' → 0` is exact via `f` and `g`, `f ⊗ id` is injective on `M ⊗[S] Φ(c)` for
-every object `c`, and `Extᵐ(K, M'' ⊗ Φ)` is subsingleton whenever `m + 1 = n`, then
-`tensorPush K Φ n f` is injective (unconditionally for `n = 0`). -/
+/-- If $`M \to M' \to M'' \to 0` is exact via {lean}`f` and {lean}`g`, $`f \otimes id` is injective
+on $`M \otimes_{S} \Phi(c)` for every object $`c`, and $`\operatorname{Ext}^m(K, M'' \otimes \Phi)`
+is subsingleton whenever $`m + 1 = n`, then {lean}`tensorPush K Φ n f` is injective (unconditionally
+for $`n = 0`). -/
 lemma tensorPush_injective_of_exact (K : C ⥤ AddCommGrpCat.{w}) (Φ : C ⥤ ModuleCat.{w} S)
     {n : ℕ} {f : M →ₗ[S] M'} {g : M' →ₗ[S] M''} (h_exact : Function.Exact f g)
     (h_surj : Function.Surjective g) (h_inj : ∀ c : C, Function.Injective (f.rTensor (Φ.obj c)))

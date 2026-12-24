@@ -13,63 +13,73 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.Acyclic
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right derived functors from acyclic resolutions
 
-Let `F : C ⥤ D` be an additive functor between abelian categories, where `C` has enough
-injectives. Mathlib defines the right derived functors `RⁿF` through injective resolutions. This
-file shows that they may be computed from resolutions by objects of a class `P` adapted to `F`, in
-the following sense:
+Let $`F : C \longrightarrow D` be an additive functor between abelian categories, where $`C` has
+enough injectives. Mathlib defines the right derived functors $`R^nF` through injective resolutions.
+This file shows that they may be computed from resolutions by objects of a class $`P` adapted to
+$`F`, in the following sense:
 
-* every injective object lies in `P`, and `P` is closed under isomorphisms;
-* in a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` with `A` and `B` in `P`, also `C` lies in `P`;
-* `F` sends such a short exact sequence to a short exact sequence.
+* every injective object lies in $`P`, and $`P` is closed under isomorphisms;
+* in a short exact sequence
+  $`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0` with $`A` and $`B` in
+  $`P`, also $`C` lies in $`P`;
+* $`F` sends such a short exact sequence to a short exact sequence.
 
 For instance, flasque sheaves form such a class for the global sections functor. If
-`0 ⟶ X ⟶ K⁰ ⟶ K¹ ⟶ ⋯` is a resolution of `X` by objects of `P`, given as a quasi-isomorphism
-`ι : X[0] ⟶ K`, then `F` applied to a comparison map `K ⟶ I` to an injective resolution of `X` is
-a quasi-isomorphism (`CategoryTheory.InjectiveResolution.quasiIso_map_of_comp_eq`), so
-`RⁿF(X) ≅ Hⁿ(F(K))` (`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`).
+$`0 \longrightarrow X \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` is a
+resolution of $`X` by objects of $`P`, given as a quasi-isomorphism
+$`\iota : X[0] \longrightarrow K`, then $`F` applied to a comparison map $`K \longrightarrow I` to
+an injective resolution of $`X` is a quasi-isomorphism
+({forward}`CategoryTheory.InjectiveResolution.quasiIso_map_of_comp_eq`), so
+$`R^nF(X) \cong H^n(F(K))` ({forward}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`).
 
 The proof has three steps.
 
-* `F` sends acyclic complexes `0 ⟶ Q⁰ ⟶ Q¹ ⟶ ⋯` with terms in `P` to acyclic complexes
-  (`HomologicalComplex.Acyclic.map_of_shortExact`, in
-  `TauCeti/Algebra/Homology/HomologicalComplex/Acyclic.lean`).
-* A comparison map `φ : K ⟶ I` exists (`CategoryTheory.InjectiveResolution.descOfQuasiIso`, which
-  only uses the exactness of `K` and the injectivity of the terms of `I`) and is unique up to
-  homotopy (`CategoryTheory.InjectiveResolution.homotopyOfQuasiIso`); both are in
-  `TauCeti/CategoryTheory/Abelian/Injective/Resolution/Basic.lean`.
-* Adding to `I` a contractible complex `T` of injective objects with a morphism `χ : K ⟶ T` which
-  is a monomorphism in positive degrees, the map `(χ, φ) : K ⟶ T ⊞ I` becomes a degreewise
-  monomorphism and stays a quasi-isomorphism. Its cokernel `Q` is acyclic with terms in `P`, so
-  `F` keeps the short exact sequence of complexes `0 ⟶ K ⟶ T ⊞ I ⟶ Q ⟶ 0` exact and sends `Q`
-  to an acyclic complex. Hence `F(χ, φ)` is a quasi-isomorphism, and so is `F(φ)`, since `F(T)`
-  is contractible.
+* $`F` sends acyclic complexes $`0 \longrightarrow Q^0 \longrightarrow Q^1 \longrightarrow \cdots`
+  with terms in $`P` to acyclic complexes ({name}`HomologicalComplex.Acyclic.map_of_shortExact`, in
+  {module}`TauCeti.Algebra.Homology.HomologicalComplex.Acyclic`).
+* A comparison map $`\varphi : K \longrightarrow I` exists
+  ({name}`CategoryTheory.InjectiveResolution.descOfQuasiIso`, which only uses the exactness of $`K`
+  and the injectivity of the terms of $`I`) and is unique up to homotopy
+  ({name}`CategoryTheory.InjectiveResolution.homotopyOfQuasiIso`); both are in
+  {module}`TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic`.
+* Adding to $`I` a contractible complex $`T` of injective objects with a morphism
+  $`\chi : K \longrightarrow T` which is a monomorphism in positive degrees, the map
+  $`(\chi, \varphi) : K \longrightarrow T \oplus I` becomes a degreewise monomorphism and stays a
+  quasi-isomorphism. Its cokernel $`Q` is acyclic with terms in $`P`, so $`F` keeps the short exact
+  sequence of complexes
+  $`0 \longrightarrow K \longrightarrow T \oplus I \longrightarrow Q \longrightarrow 0` exact and
+  sends $`Q` to an acyclic complex. Hence $`F(\chi, \varphi)` is a quasi-isomorphism, and so is
+  $`F(\varphi)`, since $`F(T)` is contractible.
 
 ## Main definitions and results
 
-* `CategoryTheory.InjectiveResolution.quasiIso_map_of_comp_eq`: `F` applied to a comparison map
-  from a `P`-resolution to an injective resolution is a quasi-isomorphism.
-* `CategoryTheory.Functor.rightDerivedObjIsoOfResolution`: the isomorphism `RⁿF(X) ≅ Hⁿ(F(K))`
-  for a `P`-resolution `K` of `X`, and
-  `CategoryTheory.Functor.rightDerivedObjIsoOfResolution_hom_comp_homologyMap`, its
+* {forward}`CategoryTheory.InjectiveResolution.quasiIso_map_of_comp_eq`: $`F` applied to a
+  comparison map from a $`P`-resolution to an injective resolution is a quasi-isomorphism.
+* {forward}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`: the isomorphism
+  $`R^nF(X) \cong H^n(F(K))` for a $`P`-resolution $`K` of $`X`, and
+  {forward}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution_hom_comp_homologyMap`, its
   characterization through any injective resolution.
-* `CategoryTheory.Functor.rightDerivedObjIsoOfResolution_hom_naturality`: compatibility with
-  morphisms of augmented resolutions.
-* `CategoryTheory.Functor.toRightDerivedZero_app_comp_rightDerivedObjIsoOfResolution_hom`: in
-  degree `0`, the comparison is compatible with the canonical maps `F(X) ⟶ R⁰F(X)` and
-  `F(X) ⟶ H⁰(F(K))`.
-* `CategoryTheory.Functor.rightDerivedIsoOfResolution`: the natural isomorphism for a
+* {forward}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution_hom_naturality`: compatibility
+  with morphisms of augmented resolutions.
+* {forward}`CategoryTheory.Functor.toRightDerivedZero_app_comp_rightDerivedObjIsoOfResolution_hom`:
+  in degree $`0`, the comparison is compatible with the canonical maps
+  $`F(X) \longrightarrow R^0F(X)` and $`F(X) \longrightarrow H^0(F(K))`.
+* {forward}`CategoryTheory.Functor.rightDerivedIsoOfResolution`: the natural isomorphism for a
   functorial adapted resolution.
 
 ## References
 
 * The Stacks Project, Derived Categories, Lemma 13.15.6 (tag 05T8) and Lemma 13.16.7
   (tag 015E).
-* M. Kashiwara, P. Schapira, *Categories and Sheaves*, Grundlehren 332, Springer, 2006,
-  Definition 13.3.4 and Corollary 13.3.8, where such classes are called `F`-injective.
+* M. Kashiwara, P. Schapira, _Categories and Sheaves_, Grundlehren 332, Springer, 2006,
+  Definition 13.3.4 and Corollary 13.3.8, where such classes are called $`F`-injective.
 -/
 
 public section
@@ -88,17 +98,18 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Catego
 
 /-! ### A contractible complex of injective objects receiving a resolution
 
-For a complex `K`, let `Eⁿ` be an injective object containing `Kⁿ` for `n ≥ 1`, and `E⁰ = 0`.
-The complex `T` with `Tⁿ = Eⁿ⁺¹ ⊞ Eⁿ` and differential `(a, b) ↦ (0, a)` is contractible, and
-`k ↦ (dk, k)` is a morphism `K ⟶ T` which is a monomorphism in every positive degree. -/
+For a complex $`K`, let $`E^n` be an injective object containing $`K^n` for $`n \ge 1`, and
+$`E^0 = 0`. The complex $`T` with $`T^n = E^{n+1} \oplus E^n` and differential
+$`(a, b) \mapsto (0, a)` is contractible, and $`k \mapsto (dk, k)` is a morphism
+$`K \longrightarrow T` which is a monomorphism in every positive degree. -/
 
 section Embedding
 
 variable [EnoughInjectives C] (K : CochainComplex C ℕ)
 
 open ZeroObject in
-/-- The object `Eⁿ`: zero in degree `0`, and an injective object containing `Kⁿ` in degree
-`n ≥ 1`. -/
+/-- The object $`E^n`: zero in degree $`0`, and an injective object containing $`K^n` in degree
+$`n \ge 1`. -/
 private def embeddingTerm : ℕ → C
   | 0 => 0
   | n + 1 => Injective.under (K.X (n + 1))
@@ -106,8 +117,8 @@ private def embeddingTerm : ℕ → C
 private instance (n : ℕ) : Injective (embeddingTerm K n) := by
   cases n <;> dsimp [embeddingTerm] <;> infer_instance
 
-/-- The contractible complex `T`, with `Tⁿ = Eⁿ⁺¹ ⊞ Eⁿ` and differential `(a, b) ↦ (0, a)`. It is
-reducible so that its terms are seen as biproducts. -/
+/-- The contractible complex $`T`, with $`T^n = E^{n+1} \oplus E^n` and differential
+$`(a, b) \mapsto (0, a)`. It is reducible so that its terms are seen as biproducts. -/
 private abbrev embeddingComplex : CochainComplex C ℕ :=
   CochainComplex.of (fun n ↦ embeddingTerm K (n + 1) ⊞ embeddingTerm K n)
     (fun _ ↦ biprod.fst ≫ biprod.inr) (by simp)
@@ -120,7 +131,8 @@ private lemma embeddingComplex_d (n : ℕ) :
     (embeddingComplex K).d n (n + 1) = biprod.fst ≫ biprod.inr := by
   simp only [CochainComplex.of_d]
 
-/-- The components `(a, b) ↦ (b, 0)` of the contracting homotopy of `embeddingComplex K`. -/
+/-- The components $`(a, b) \mapsto (b, 0)` of the contracting homotopy of
+{lean}`embeddingComplex K`. -/
 private def embeddingComplexHomotopyHom :
     ∀ i j, (ComplexShape.up ℕ).Rel j i → ((embeddingComplex K).X i ⟶ (embeddingComplex K).X j)
   | _, _, rfl => biprod.snd ≫ biprod.inl
@@ -129,7 +141,7 @@ private lemma embeddingComplexHomotopyHom_succ (n : ℕ) (h : (ComplexShape.up �
     embeddingComplexHomotopyHom K (n + 1) n h = biprod.snd ≫ biprod.inl :=
   rfl
 
-/-- The complex `embeddingComplex K` is contractible. -/
+/-- The complex {lean}`embeddingComplex K` is contractible. -/
 private def embeddingComplexHomotopy : Homotopy (𝟙 (embeddingComplex K)) 0 :=
   (Homotopy.ofEq (by
     refine HomologicalComplex.hom_ext _ _ fun n ↦ ?_
@@ -149,12 +161,12 @@ private def embeddingComplexHomotopy : Homotopy (𝟙 (embeddingComplex K)) 0 :=
       · simp)).trans
     (Homotopy.nullHomotopy' (embeddingComplexHomotopyHom K))
 
-/-- The monomorphism `Kⁿ ⟶ Eⁿ` for `n ≥ 1`, which is zero for `n = 0`. -/
+/-- The monomorphism $`K^n \longrightarrow E^n` for $`n \ge 1`, which is zero for $`n = 0`. -/
 private def toEmbeddingTerm : ∀ n, K.X n ⟶ embeddingTerm K n
   | 0 => 0
   | n + 1 => Injective.ι (K.X (n + 1))
 
-/-- The morphism `k ↦ (dk, k)` from `K` to `embeddingComplex K`. -/
+/-- The morphism $`k \mapsto (dk, k)` from {lean}`K` to {lean}`embeddingComplex K`. -/
 private def toEmbeddingComplex : K ⟶ embeddingComplex K where
   f n := biprod.lift (K.d n (n + 1) ≫ toEmbeddingTerm K (n + 1)) (toEmbeddingTerm K n)
   comm' i j hij := by
@@ -181,7 +193,8 @@ private lemma toEmbeddingComplex_f_zero_fst :
     (toEmbeddingComplex K).f 0 ≫ biprod.fst = K.d 0 1 ≫ toEmbeddingTerm K 1 :=
   biprod.lift_fst _ _
 
-/-- The complex `F(embeddingComplex K)` is acyclic, since `embeddingComplex K` is contractible. -/
+/-- The complex $`F(\operatorname{embeddingComplex}(K))` is acyclic, since
+{lean}`embeddingComplex K` is contractible. -/
 private lemma acyclic_map_embeddingComplex (F : C ⥤ D) [F.Additive] :
     ((F.mapHomologicalComplex _).obj (embeddingComplex K)).Acyclic :=
   Homotopy.acyclic ((Homotopy.ofEq ((F.mapHomologicalComplex _).map_id _).symm).trans
@@ -199,8 +212,9 @@ variable [EnoughInjectives C] (F : C ⥤ D) [F.Additive] (P : ObjectProperty C)
   {X : C} {K : CochainComplex C ℕ} (ι : (single₀ C).obj X ⟶ K) [QuasiIso ι]
   (hK : ∀ n, P (K.X n))
 
-/-- The morphism `(χ, φ) : K ⟶ T ⊞ I` is a monomorphism, where `χ : K ⟶ T` is
-`toEmbeddingComplex K` and `φ : K ⟶ I` is compatible with `ι` and an injective resolution `I`. -/
+/-- The morphism $`(\chi, \varphi) : K \longrightarrow T \oplus I` is a monomorphism, where
+$`\chi : K \longrightarrow T` is {lean}`toEmbeddingComplex K` and $`\varphi : K \longrightarrow I`
+is compatible with {name}`ι` and an injective resolution {lean}`I`. -/
 private lemma mono_lift_toEmbeddingComplex {I : InjectiveResolution X} (φ : K ⟶ I.cocomplex)
     (hφ : ι ≫ φ = I.ι) : Mono (biprod.lift (toEmbeddingComplex K) φ) := by
   refine HomologicalComplex.mono_of_mono_f _ fun n ↦ ?_
@@ -226,11 +240,12 @@ private lemma mono_lift_toEmbeddingComplex {I : InjectiveResolution X} (φ : K �
     exact mono_of_mono _ ((biprod.fst : embeddingComplex K ⊞ I.cocomplex ⟶ _).f (n + 1))
 
 include hinj hP hF hK in
-/-- **Resolutions in an adapted class compute right derived functors.** Let `P` be a class of
+/-- *Resolutions in an adapted class compute right derived functors.* Let {lean}`P` be a class of
 objects containing the injective objects, closed under isomorphisms and under cokernels of
-monomorphisms, on whose short exact sequences `F` is exact. If `ι : X[0] ⟶ K` is a resolution of
-`X` by objects of `P` and `φ : K ⟶ I` is compatible with `ι` and an injective resolution `I` of
-`X`, then `F(φ) : F(K) ⟶ F(I)` is a quasi-isomorphism. -/
+monomorphisms, on whose short exact sequences {lean}`F` is exact. If
+$`\iota : X[0] \longrightarrow K` is a resolution of {name}`X` by objects of {lean}`P` and
+$`\varphi : K \longrightarrow I` is compatible with {name}`ι` and an injective resolution {lean}`I`
+of {name}`X`, then $`F(\varphi) : F(K) \longrightarrow F(I)` is a quasi-isomorphism. -/
 theorem quasiIso_map_of_comp_eq (I : InjectiveResolution X) (φ : K ⟶ I.cocomplex)
     (hφ : ι ≫ φ = I.ι) : QuasiIso ((F.mapHomologicalComplex _).map φ) := by
   -- `φ` factors as `K ⟶ T ⊞ I ⟶ I` through the degreewise monomorphism `ψ = (χ, φ)`
@@ -285,11 +300,12 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Catego
   (hK : ∀ n, P (K.X n))
 
 include hinj hP hF hK in
-/-- **Right derived functors from adapted resolutions.** For a resolution `ι : X[0] ⟶ K` of `X`
-by objects of a class `P` adapted to `F` (see
-`CategoryTheory.InjectiveResolution.quasiIso_map_of_comp_eq`), `RⁿF(X) ≅ Hⁿ(F(K))`. It is
-induced by `F` applied to the comparison map from `K` to any injective resolution of `X`
-(`CategoryTheory.Functor.rightDerivedObjIsoOfResolution_hom_comp_homologyMap`). -/
+/-- *Right derived functors from adapted resolutions.* For a resolution
+$`\iota : X[0] \longrightarrow K` of {name}`X` by objects of a class {lean}`P` adapted to {lean}`F`
+(see {name}`CategoryTheory.InjectiveResolution.quasiIso_map_of_comp_eq`),
+$`R^nF(X) \cong H^n(F(K))`. It is induced by {lean}`F` applied to the comparison map from {lean}`K`
+to any injective resolution of {name}`X`
+({forward}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution_hom_comp_homologyMap`). -/
 noncomputable def rightDerivedObjIsoOfResolution (n : ℕ) :
     (F.rightDerived n).obj X ≅
       (HomologicalComplex.homologyFunctor D _ n).obj ((F.mapHomologicalComplex _).obj K) :=
@@ -299,8 +315,9 @@ noncomputable def rightDerivedObjIsoOfResolution (n : ℕ) :
     (isoOfQuasiIsoAt ((F.mapHomologicalComplex _).map
       (InjectiveResolution.descOfQuasiIso (𝟙 X) (injectiveResolution X) ι)) n).symm
 
-/-- The isomorphism `rightDerivedObjIsoOfResolution` is compatible with the identification of
-`RⁿF(X)` through any injective resolution `I` of `X` and any comparison map `φ : K ⟶ I`. -/
+/-- The isomorphism {name}`rightDerivedObjIsoOfResolution` is compatible with the identification of
+$`R^nF(X)` through any injective resolution {lean}`I` of {name}`X` and any comparison map
+$`\varphi : K \longrightarrow I`. -/
 @[reassoc]
 lemma rightDerivedObjIsoOfResolution_hom_comp_homologyMap (n : ℕ) (I : InjectiveResolution X)
     (φ : K ⟶ I.cocomplex) (hφ : ι ≫ φ = I.ι) :
@@ -360,9 +377,9 @@ lemma rightDerivedObjIsoOfResolution_hom_naturality {Y : C} {L : CochainComplex 
   exact InjectiveResolution.isoRightDerivedObj_hom_naturality f I J c
     (InjectiveResolution.desc_commutes_zero f J I) F n
 
-/-- **Degree-zero normalization of the computation by adapted resolutions.** The canonical map
-`F(X) ⟶ R⁰F(X)` followed by `R⁰F(X) ≅ H⁰(F(K))` sends `F(X)` to the cohomology classes of its
-image in `F(K⁰)` under the augmentation `X ⟶ K⁰`. -/
+/-- *Degree-zero normalization of the computation by adapted resolutions.* The canonical map
+$`F(X) \longrightarrow R^0F(X)` followed by $`R^0F(X) \cong H^0(F(K))` sends $`F(X)` to the
+cohomology classes of its image in $`F(K^0)` under the augmentation $`X \longrightarrow K^0`. -/
 @[reassoc]
 lemma toRightDerivedZero_app_comp_rightDerivedObjIsoOfResolution_hom :
     F.toRightDerivedZero.app X ≫ (F.rightDerivedObjIsoOfResolution P hinj hP hF ι hK 0).hom =
@@ -392,9 +409,9 @@ lemma toRightDerivedZero_app_comp_rightDerivedObjIsoOfResolution_hom :
     simp [← F.map_comp, h₀]
   simp [hc]
 
-/-- A functorial resolution by objects of a class adapted to `F` computes `RⁿF`, naturally in
-its argument. The components are the comparisons through arbitrary injective resolutions given
-by `rightDerivedObjIsoOfResolution_hom_comp_homologyMap`. -/
+/-- A functorial resolution by objects of a class adapted to {lean}`F` computes $`R^nF`, naturally
+in its argument. The components are the comparisons through arbitrary injective resolutions given by
+{name}`rightDerivedObjIsoOfResolution_hom_comp_homologyMap`. -/
 noncomputable def rightDerivedIsoOfResolution (K : C ⥤ CochainComplex C ℕ)
     (ι : single₀ C ⟶ K) [∀ X, QuasiIso (ι.app X)] (hK : ∀ X n, P ((K.obj X).X n)) (n : ℕ) :
     F.rightDerived n ≅ K ⋙ F.mapHomologicalComplex _ ⋙ HomologicalComplex.homologyFunctor _ _ n :=

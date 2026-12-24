@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.CommSq
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushout and pullback squares from exact Mayer–Vietoris sequences
@@ -19,20 +22,21 @@ b        c
 v        v
 D --d--> Z
 ```
-in a preadditive category, Mathlib attaches two short complexes `P ⟶ B ⊞ D ⟶ Z`:
-`CategoryTheory.CommSq.shortComplex`, with maps `(a, -b)` and `(c, d)`, whose cokernel property
-is the pushout property (`CategoryTheory.CommSq.isColimitEquivIsColimitCokernelCofork`), and
-`CategoryTheory.CommSq.shortComplex'`, with maps `(a, b)` and
-`(c, -d)`, whose kernel property is the pullback property
-(`CategoryTheory.CommSq.isLimitEquivIsLimitKernelFork`). Changing the sign of the summand `D`
-identifies them (`CategoryTheory.CommSq.shortComplexIsoShortComplex'`).
+in a preadditive category, Mathlib attaches two short complexes
+$`P \longrightarrow B \boxplus D \longrightarrow Z`: {name}`CategoryTheory.CommSq.shortComplex`,
+with maps $`(a, -b)` and $`(c, d)`, whose cokernel property is the pushout property
+({name}`CategoryTheory.CommSq.isColimitEquivIsColimitCokernelCofork`), and
+{name}`CategoryTheory.CommSq.shortComplex'`, with maps $`(a, b)` and $`(c, -d)`, whose kernel
+property is the pullback property ({name}`CategoryTheory.CommSq.isLimitEquivIsLimitKernelFork`).
+Changing the sign of the summand $`D` identifies them
+({forward}`CategoryTheory.CommSq.shortComplexIsoShortComplex'`).
 
-Mayer–Vietoris sequences have the shape of `CategoryTheory.CommSq.shortComplex`. When this short
-complex is exact, the square is
+Mayer–Vietoris sequences have the shape of {name}`CategoryTheory.CommSq.shortComplex`. When this
+short complex is exact, the square is
 * a pushout if the second map is an epimorphism and the category is balanced
-  (`CategoryTheory.IsPushout.of_exact_shortComplex`),
+  ({forward}`CategoryTheory.IsPushout.of_exact_shortComplex`),
 * a pullback if the first map is a monomorphism and the category is abelian
-  (`CategoryTheory.IsPullback.of_exact_shortComplex`).
+  ({forward}`CategoryTheory.IsPullback.of_exact_shortComplex`).
 -/
 
 public section
@@ -45,9 +49,9 @@ section Preadditive
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- The two short complexes `P ⟶ B ⊞ D ⟶ Z` of a commutative square, with maps `(a, -b)`,
-`(c, d)` and with maps `(a, b)`, `(c, -d)`, are isomorphic through the sign change of the summand
-`D`. -/
+/-- The two short complexes $`P \longrightarrow B \boxplus D \longrightarrow Z` of a commutative
+square, with maps $`(a, -b)`, $`(c, d)` and with maps $`(a, b)`, $`(c, -d)`, are isomorphic through
+the sign change of the summand {lean}`D`. -/
 -- The body is exposed so that `simps!` can state its components, among them the sign change
 -- `biprod.map (𝟙 B) (-𝟙 D)` on the middle term, as definitional simp lemmas.
 @[expose, simps!]
@@ -64,9 +68,9 @@ noncomputable def CommSq.shortComplexIsoShortComplex' {P B D Z : C} {a : P ⟶ B
     (by dsimp [CommSq.shortComplex, CommSq.shortComplex']; apply biprod.hom_ext <;> simp)
     (by dsimp [CommSq.shortComplex, CommSq.shortComplex']; apply biprod.hom_ext' <;> simp)
 
-/-- **A pushout square from an exact Mayer–Vietoris sequence.** In a balanced preadditive
-category, a commutative square is a pushout if the sequence `P ⟶ B ⊞ D ⟶ Z` with maps
-`(a, -b)` and `(c, d)` is exact and ends in an epimorphism. -/
+/-- *A pushout square from an exact Mayer–Vietoris sequence.* In a balanced preadditive category, a
+commutative square is a pushout if the sequence $`P \longrightarrow B \boxplus D \longrightarrow Z`
+with maps $`(a, -b)` and $`(c, d)` is exact and ends in an epimorphism. -/
 theorem IsPushout.of_exact_shortComplex [Balanced C] {P B D Z : C} {a : P ⟶ B} {b : P ⟶ D}
     {c : B ⟶ Z} {d : D ⟶ Z} [HasBinaryBiproduct B D] (sq : CommSq a b c d)
     (hex : sq.shortComplex.Exact) [Epi sq.shortComplex.g] : IsPushout a b c d :=
@@ -78,9 +82,10 @@ namespace IsPullback
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- **A pullback square from an exact Mayer–Vietoris sequence.** A commutative square with sides
-`a`, `b`, `c` and `d` is a pullback square if the sequence `P ⟶ B ⊞ D ⟶ Z` with maps `(a, -b)` and
-`(c, d)` (`CategoryTheory.CommSq.shortComplex`) is exact and begins with a monomorphism. -/
+/-- *A pullback square from an exact Mayer–Vietoris sequence.* A commutative square with sides
+{lean}`a`, {lean}`b`, {lean}`c` and {lean}`d` is a pullback square if the sequence
+$`P \longrightarrow B \boxplus D \longrightarrow Z` with maps $`(a, -b)` and $`(c, d)`
+({name}`CategoryTheory.CommSq.shortComplex`) is exact and begins with a monomorphism. -/
 theorem of_exact_shortComplex {P B D Z : C} {a : P ⟶ B} {b : P ⟶ D} {c : B ⟶ Z} {d : D ⟶ Z}
     (sq : CommSq a b c d) (hex : sq.shortComplex.Exact) (hmono : Mono sq.shortComplex.f) :
     IsPullback a b c d := by

@@ -9,40 +9,50 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison.Corepr
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.WitnessCocycle
 public import TauCeti.CategoryTheory.Limits.Shapes.FunctorToTypes
 import TauCeti.CategoryTheory.Subfunctor.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre and universal-point criteria for bijective Ext comparisons
 
-Let `(φ, β)` be a comparison from `F : C ⥤ AddCommGrpCat` to `F' : C' ⥤ AddCommGrpCat`, and let
-`u : Y' ⟶ φ ⋙ Y` be a natural transformation of `Type`-valued functors. This file establishes
-the fibrewise and universal-point criteria for the comparison maps `extComparison φ β` on free
+Let $`(\varphi, \beta)` be a comparison from $`F \colon C \to \mathsf{AddCommGrpCat}` to
+$`F' \colon C' \to \mathsf{AddCommGrpCat}`, and let $`u \colon Y' \Rightarrow Y \circ \varphi` be a
+natural transformation of {lean}`Type`-valued functors. This file establishes the fibrewise and
+universal-point criteria for the comparison maps
+{name (full := CategoryTheory.Functor.extComparison)}`extComparison` of $`(\varphi, \beta)` on free
 abelian functors to be bijective in every degree:
 
-* `CategoryTheory.Functor.bijectiveUpTo_extComparison_free_of_witnessed`: Čech descent for
-  `extComparison` along a relation with everywhere-existent witnesses, via
-  `CategoryTheory.Witnessed`.
-* `CategoryTheory.Functor.isExtComparisonBijective_of_fibers`: if `v : E' ⟶ φ ⋙ E` is the
-  pullback of `u : Y' ⟶ φ ⋙ Y` along `t : E ⟶ Y` and the comparison is bijective along the fibre
-  projection of `u` over `t(x)` for every point `x` of `E`, then the comparison is bijective along
-  `v` in all degrees.
-* `CategoryTheory.Functor.HasUniversalPoints`: over every point `y ∈ Y(A)`, the fibre of `u` is
-  corepresented by a universal point `(B, x, s)` at which `F(A) → F(φ B) → F'(B)` is bijective.
-  Under this condition, the comparison is bijective along every pullback of `u`
-  (`HasUniversalPoints.isExtComparisonBijective_of_isPullback`), along `u` itself
-  (`HasUniversalPoints.isExtComparisonBijective`), and along the restriction of `u` over every
-  subfunctor of `Y` (`HasUniversalPoints.isExtComparisonBijective_subfunctor`).
+* {forward}`CategoryTheory.Functor.bijectiveUpTo_extComparison_free_of_witnessed`: Čech descent for
+  {name (full := CategoryTheory.Functor.extComparison)}`extComparison` along a relation with
+  everywhere-existent witnesses, via the witnessed-chain complexes
+  {name}`CategoryTheory.Witnessed.boundary`.
+* {forward}`CategoryTheory.Functor.isExtComparisonBijective_of_fibers`: if
+  $`v \colon E' \Rightarrow E \circ \varphi` is the pullback of
+  $`u \colon Y' \Rightarrow Y \circ \varphi` along $`t \colon E \Rightarrow Y` and the comparison is
+  bijective along the fibre projection of $`u` over $`t(x)` for every point $`x` of $`E`, then the
+  comparison is bijective along $`v` in all degrees.
+* {forward}`CategoryTheory.Functor.HasUniversalPoints`: over every point $`y \in Y(A)`, the fibre
+  of $`u` is corepresented by a universal point $`(B, x, s)` at which
+  $`F(A) \to F(\varphi(B)) \to F'(B)` is bijective. Under this condition, the comparison is
+  bijective along every pullback of $`u`
+  ({forward (full := CategoryTheory.Functor.HasUniversalPoints.isExtComparisonBijective_of_isPullback)}`HasUniversalPoints.isExtComparisonBijective_of_isPullback`),
+  along $`u` itself
+  ({forward (full := CategoryTheory.Functor.HasUniversalPoints.isExtComparisonBijective)}`HasUniversalPoints.isExtComparisonBijective`),
+  and along the restriction of $`u` over every subfunctor of $`Y`
+  ({forward (full := CategoryTheory.Functor.HasUniversalPoints.isExtComparisonBijective_subfunctor)}`HasUniversalPoints.isExtComparisonBijective_subfunctor`).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, commit
-  `36697131637956fc4f72f8b0c0155fdcc8b604e5`, file
-  `src/Lib/Cohomology/Etale/BijectiveComparisons.lean` (declarations
-  `isCohomComparisonBijective_of_fibers`, `IsUnivPoint`, `HasUniversalPoints`,
-  `HasUniversalPoints.isCohomComparisonBijective_of_pullback`,
-  `HasUniversalPoints.isCohomComparisonBijective`,
-  `HasUniversalPoints.isCohomComparisonBijective_subfunctor`); Apache 2.0, Copyright 2026
-  Anthropic, PBC. Adapted to general functor categories and `TauCeti`'s `extComparison` and
-  `Witnessed` API.
+* \[ShortProof\]: [grh-lean](https://github.com/lsernau/grh-lean), commit
+  36697131637956fc4f72f8b0c0155fdcc8b604e5, file
+  [src/Lib/Cohomology/Etale/BijectiveComparisons.lean](https://github.com/lsernau/grh-lean/blob/36697131637956fc4f72f8b0c0155fdcc8b604e5/src/Lib/Cohomology/Etale/BijectiveComparisons.lean)
+  (the source's fibre criterion for cohomology comparisons, its universal-point structure and
+  predicate, and its three universal-point bijectivity results: along pullbacks, along the map
+  itself, and along subfunctors); Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted to general
+  functor categories and Tau Ceti's
+  {name (full := CategoryTheory.Functor.extComparison)}`extComparison` and witnessed-chain API
+  ({module}`TauCeti.CategoryTheory.Abelian.FunctorCohomology.WitnessCocycle`).
 -/
 
 public section
@@ -78,10 +88,11 @@ lemma witnessedComparison_reindex (φ : C' ⥤ C) {E L : C ⥤ Type w} {E' L' : 
       rw [witnessedComparison_app_val_snd, Witnessed.reindex_app_snd,
         Witnessed.reindex_app_snd, witnessedComparison_app_val_snd]))
 
-/-- **Witnessed Čech descent for `extComparison`.** Given relations `R ⊆ E ⊗ L` and `R' ⊆ E' ⊗ L'`
-with everywhere-existent witnesses and maps `(v, v₁)` preserving the relation, if the comparison on
-`1`-witnessed points satisfies `BijectiveUpTo · (r + 1)` and on all `(m + 1)`-witnessed points
-satisfies `BijectiveUpTo · r`, then the comparison along `v` satisfies `BijectiveUpTo · (r + 1)`. -/
+/-- *Witnessed Čech descent for {name}`extComparison`.* Given relations $`R \subseteq E \otimes L`
+and $`R' \subseteq E' \otimes L'` with everywhere-existent witnesses and maps $`(v, v_1)` preserving
+the relation, if the comparison on $`1`-witnessed points satisfies {name}`BijectiveUpTo` with bound
+$`r + 1` and on all $`(m + 1)`-witnessed points satisfies {name}`BijectiveUpTo` with bound $`r`,
+then the comparison along {lean}`v` satisfies {name}`BijectiveUpTo` with bound $`r + 1`. -/
 theorem bijectiveUpTo_extComparison_free_of_witnessed
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})]
     {F : C ⥤ AddCommGrpCat.{w}} {F' : C' ⥤ AddCommGrpCat.{w}}
@@ -152,9 +163,9 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
   [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{max u v w})]
   {F : C ⥤ AddCommGrpCat.{max u v w}} {F' : C' ⥤ AddCommGrpCat.{max u v w}}
 
-/-- If `v : E' ⟶ φ ⋙ E` is the pullback of `u : Y' ⟶ φ ⋙ Y` along `t : E ⟶ Y` and the
-comparison is bijective along `fiberOverProj φ u (t.app A x)`, then it is bijective along
-`fiberOverProj φ v x`. -/
+/-- If {lean}`v : E' ⟶ φ ⋙ E` is the pullback of {lean}`u : Y' ⟶ φ ⋙ Y` along
+$`t : E \longrightarrow Y` and the comparison is bijective along
+{lean}`fiberOverProj φ u (t.app A x)`, then it is bijective along {lean}`fiberOverProj φ v x`. -/
 lemma isExtComparisonBijective_fiberOverProj_of_isPullback (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F')
     {Y E : C ⥤ Type (max u v w)} {Y' E' : C' ⥤ Type (max u v w)}
     {u : Y' ⟶ φ ⋙ Y} {v : E' ⟶ φ ⋙ E} {p' : E' ⟶ Y'} {t : E ⟶ Y}
@@ -176,10 +187,10 @@ lemma isExtComparisonBijective_fiberOverProj_of_isPullback (φ : C' ⥤ C) (β :
     (Functor.isoWhiskerRight (fiberOverIsoOfIsPullback φ hpb x) AddCommGrpCat.free) hsq).mpr
     (forall_bijective_iff_forall_bijectiveUpTo.mp hfib.bijective r)
 
-/-- **Fibre criterion for bijective Ext comparisons.** If `v : E' ⟶ φ ⋙ E` is the
-pullback of `u : Y' ⟶ φ ⋙ Y` along `t : E ⟶ Y` and the Ext comparison is bijective along the
-fibre projection `fiberOverProj φ u (t.app A x)` for every point `x : E.obj A`, then the Ext
-comparison is bijective along `v` in every degree. -/
+/-- *Fibre criterion for bijective Ext comparisons.* If {lean}`v : E' ⟶ φ ⋙ E` is the pullback of
+{lean}`u : Y' ⟶ φ ⋙ Y` along $`t : E \longrightarrow Y` and the Ext comparison is bijective along
+the fibre projection {lean}`fun (A : C) (x : E.obj A) => fiberOverProj φ u (t.app A x)` for every
+point $`x \in E(A)`, then the Ext comparison is bijective along {lean}`v` in every degree. -/
 theorem isExtComparisonBijective_of_fibers
     [EnoughInjectives (C ⥤ AddCommGrpCat.{max u v w})]
     [EnoughInjectives (C' ⥤ AddCommGrpCat.{max u v w})]
@@ -233,22 +244,24 @@ section UniversalPoints
 variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
   {F : C ⥤ AddCommGrpCat.{max u v w}} {F' : C' ⥤ AddCommGrpCat.{max u v w}}
 
-/-- A universal point over `y : Y.obj A` for `u : Y' ⟶ φ ⋙ Y`: a point `x : Y'.obj B` and a map
-`s : A ⟶ φ.obj B` with `u.app B x = Y.map s y`, universal among all such pairs `(z, f)` over `y`,
-such that `F.obj A → F.obj (φ.obj B) → F'.obj B` is bijective. -/
+/-- A universal point over {lean}`y : Y.obj A` for {lean}`u : Y' ⟶ φ ⋙ Y`: a point
+{lean}`x : Y'.obj B` and a map {lean}`s : A ⟶ φ.obj B` with {lean}`u.app B x = Y.map s y`, universal
+among all such pairs $`(z, f)` over {lean}`y`, such that
+{lean}`F.obj A → F.obj (φ.obj B) → F'.obj B` is bijective. -/
 structure IsUniversalPoint (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') {Y : C ⥤ Type (max u v w)}
     {Y' : C' ⥤ Type (max u v w)} (u : Y' ⟶ φ ⋙ Y) {A : C} (y : Y.obj A)
     {B : C'} (x : Y'.obj B) (s : A ⟶ φ.obj B) : Prop where
-  /-- The pair `(x, s)` lies over `y`. -/
+  /-- The pair $`(x, s)` lies over {lean}`y`. -/
   apply_eq_map : u.app B x = Y.map s y
-  /-- Every pair `(z, f)` lying over `y` factors through `(x, s)` via a unique `g : B ⟶ D`. -/
+  /-- Every pair $`(z, f)` lying over {lean}`y` factors through $`(x, s)` via a unique
+  $`g : B \longrightarrow D`. -/
   existsUnique_hom (D : C') (z : Y'.obj D) (f : A ⟶ φ.obj D) (hz : u.app D z = Y.map f y) :
     ∃! g : B ⟶ D, Y'.map g x = z ∧ s ≫ φ.map g = f
-  /-- The coefficient map `F.obj A → F.obj (φ.obj B) → F'.obj B` is bijective. -/
+  /-- The coefficient map {lean}`F.obj A → F.obj (φ.obj B) → F'.obj B` is bijective. -/
   coeff_bijective : Function.Bijective fun a : F.obj A ↦ β.app B (F.map s a)
 
-/-- A universal point `(B, x, s)` over `y : Y.obj A` exhibits `B` as corepresenting
-`fiberOver φ u y`. -/
+/-- A universal point $`(B, x, s)` over {lean}`y : Y.obj A` exhibits {lean}`B` as corepresenting
+{lean}`fiberOver φ u y`. -/
 noncomputable def IsUniversalPoint.corepresentableBy {φ : C' ⥤ C} {β : φ ⋙ F ⟶ F'}
     {Y : C ⥤ Type (max u v w)} {Y' : C' ⥤ Type (max u v w)} {u : Y' ⟶ φ ⋙ Y}
     {A : C} {y : Y.obj A} {B : C'} {x : Y'.obj B} {s : A ⟶ φ.obj B}
@@ -277,7 +290,8 @@ noncomputable def IsUniversalPoint.corepresentableBy {φ : C' ⥤ C} {β : φ �
           ((fiberOver.hom_mk _ _ _).trans hspec.right) }
   homEquiv_comp g h := fiberOver.ext (by simp) (by simp [Category.assoc])
 
-/-- Under `IsUniversalPoint.corepresentableBy`, the `Y'`-point of `homEquiv g` is `Y'.map g x`. -/
+/-- Under {name}`IsUniversalPoint.corepresentableBy`, the {lean}`Y'`-point of
+$`\operatorname{homEquiv}(g)` is {lean}`Y'.map g x`. -/
 @[simp]
 lemma IsUniversalPoint.fiberOverPt_corepresentableBy_homEquiv {φ : C' ⥤ C} {β : φ ⋙ F ⟶ F'}
     {Y : C ⥤ Type (max u v w)} {Y' : C' ⥤ Type (max u v w)} {u : Y' ⟶ φ ⋙ Y}
@@ -286,7 +300,8 @@ lemma IsUniversalPoint.fiberOverPt_corepresentableBy_homEquiv {φ : C' ⥤ C} {�
     fiberOver.pt (huniv.corepresentableBy.homEquiv g) = Y'.map g x :=
   fiberOver.pt_mk _ _ _
 
-/-- Under `IsUniversalPoint.corepresentableBy`, the morphism of `homEquiv g` is `s ≫ φ.map g`. -/
+/-- Under {name}`IsUniversalPoint.corepresentableBy`, the morphism of $`\operatorname{homEquiv}(g)`
+is {lean}`s ≫ φ.map g`. -/
 @[simp]
 lemma IsUniversalPoint.fiberOverHom_corepresentableBy_homEquiv {φ : C' ⥤ C} {β : φ ⋙ F ⟶ F'}
     {Y : C ⥤ Type (max u v w)} {Y' : C' ⥤ Type (max u v w)} {u : Y' ⟶ φ ⋙ Y}
@@ -295,14 +310,15 @@ lemma IsUniversalPoint.fiberOverHom_corepresentableBy_homEquiv {φ : C' ⥤ C} {
     fiberOver.hom (huniv.corepresentableBy.homEquiv g) = s ≫ φ.map g :=
   fiberOver.hom_mk _ _ _
 
-/-- The map `u : Y' ⟶ φ ⋙ Y` *has universal points* for `(φ, β)` if every point of `Y` admits a
-universal point (`IsUniversalPoint`) at which the coefficient map `F(A) → F'(B)` is bijective. -/
+/-- The map {lean}`u : Y' ⟶ φ ⋙ Y` _has universal points_ for $`(\varphi, \beta)` if every point of
+{lean}`Y` admits a universal point ({name}`IsUniversalPoint`) at which the coefficient map
+$`F(A) \to F'(B)` is bijective. -/
 def HasUniversalPoints (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') {Y : C ⥤ Type (max u v w)}
     {Y' : C' ⥤ Type (max u v w)} (u : Y' ⟶ φ ⋙ Y) : Prop :=
   ∀ (A : C) (y : Y.obj A), ∃ (B : C') (x : Y'.obj B) (s : A ⟶ φ.obj B),
     IsUniversalPoint φ β u y x s
 
-/-- Unfolding characterisation of `HasUniversalPoints`. -/
+/-- Unfolding characterisation of {name}`HasUniversalPoints`. -/
 theorem hasUniversalPoints_iff (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') {Y : C ⥤ Type (max u v w)}
     {Y' : C' ⥤ Type (max u v w)} (u : Y' ⟶ φ ⋙ Y) :
     HasUniversalPoints φ β u ↔
@@ -319,8 +335,9 @@ variable [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})]
   {φ : C' ⥤ C} {β : φ ⋙ F ⟶ F'}
   {Y : C ⥤ Type (max u v w)} {Y' : C' ⥤ Type (max u v w)} {u : Y' ⟶ φ ⋙ Y}
 
-/-- If `u : Y' ⟶ φ ⋙ Y` has universal points for `(φ, β)`, then the comparison is bijective in all
-degrees along every pullback `v : E' ⟶ φ ⋙ E` of `u` along `t : E ⟶ Y`. -/
+/-- If {lean}`u : Y' ⟶ φ ⋙ Y` has universal points for $`(\varphi, \beta)`, then the comparison is
+bijective in all degrees along every pullback {lean}`v : E' ⟶ φ ⋙ E` of {lean}`u` along
+$`t : E \longrightarrow Y`. -/
 theorem isExtComparisonBijective_of_isPullback (hu : HasUniversalPoints φ β u)
     {E : C ⥤ Type (max u v w)} {E' : C' ⥤ Type (max u v w)}
     {v : E' ⟶ φ ⋙ E} (p' : E' ⟶ Y') (t : E ⟶ Y)
@@ -339,14 +356,15 @@ theorem isExtComparisonBijective_of_isPullback (hu : HasUniversalPoints φ β u)
     simp [eA]
   simpa only [h2] using huniv.coeff_bijective
 
-/-- If `u : Y' ⟶ φ ⋙ Y` has universal points for `(φ, β)`, then the comparison is bijective in all
-degrees along `u`. -/
+/-- If {lean}`u : Y' ⟶ φ ⋙ Y` has universal points for $`(\varphi, \beta)`, then the comparison is
+bijective in all degrees along {lean}`u`. -/
 theorem isExtComparisonBijective (hu : HasUniversalPoints φ β u) :
     IsExtComparisonBijective.{t, t'} φ β (freeComparisonMap φ u) :=
   hu.isExtComparisonBijective_of_isPullback (𝟙 Y') (𝟙 Y) (IsPullback.of_id_snd (f := u))
 
-/-- If `u : Y' ⟶ φ ⋙ Y` has universal points for `(φ, β)`, then for every subfunctor `U` of `Y`
-the comparison is bijective in all degrees along the restricted map `u⁻¹(φ ⋙ U) ⟶ φ ⋙ U`. -/
+/-- If {lean}`u : Y' ⟶ φ ⋙ Y` has universal points for $`(\varphi, \beta)`, then for every
+subfunctor {lean}`U` of {lean}`Y` the comparison is bijective in all degrees along the restricted
+map $`u^{-1}(\varphi \ggg U) \longrightarrow \varphi \ggg U`. -/
 theorem isExtComparisonBijective_subfunctor (hu : HasUniversalPoints φ β u)
     (U : Subfunctor Y) :
     IsExtComparisonBijective.{t, t'} φ β

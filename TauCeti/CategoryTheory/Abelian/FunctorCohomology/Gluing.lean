@@ -9,33 +9,41 @@ public import TauCeti.Algebra.Homology.Ext.MayerVietoris
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Excision
 public import TauCeti.CategoryTheory.Subfunctor.RelativeFree.MayerVietoris
 
+set_option doc.verso true
+
 /-!
 # Gluing of relative classes
 
-For a subfunctor `U` of `V`, relative classes in `Hᵈ(W, U ∩ W; F)` glue over finite unions of
-subfunctors `W` of `V` in the lowest degree `d` where they may be nonzero.
+For a subfunctor $`U` of $`V`, relative classes in $`H^d(W, U \cap W; F)` glue over finite
+unions of subfunctors $`W` of $`V` in the lowest degree $`d` where they may be nonzero.
 
 ## Main results
 
-* `CategoryTheory.Subfunctor.existsUnique_relFreeInter_gluing` (**gluing**): let `S` be a set of
-  subfunctors of `V`, closed under finite intersections, with `Hⁿ(B, U ∩ B; F) = 0` for every
-  `B ∈ S` and `n < d`, and let `W i ∈ S` (`i ∈ s`, a finite set) with `⋃ W i ∪ U` dense in `V`.
-  Classes `x i ∈ Hᵈ(W i, U ∩ W i; F)` whose restrictions to the `W i ∩ W j` agree are the
-  restrictions of exactly one class in `Hᵈ(V, U; F)`.
+* {forward}`CategoryTheory.Subfunctor.existsUnique_relFreeInter_gluing` (_gluing_): let $`S` be
+  a set of subfunctors of $`V`, closed under finite intersections, with
+  $`H^n(B, U \cap B; F) = 0` for every $`B \in S` and $`n < d`, and let $`W_i \in S`
+  ($`i \in s`, a finite set) with $`\bigcup_i W_i \cup U` dense in $`V`. Classes
+  $`x_i \in H^d(W_i, U \cap W_i; F)` whose restrictions to the $`W_i \cap W_j` agree are the
+  restrictions of exactly one class in $`H^d(V, U; F)`.
 
 The proof combines the relative Mayer–Vietoris sequence
-(`CategoryTheory.Subfunctor.shortExact_relFreeInter_mayerVietoris`) with the lattice gluing
-`CategoryTheory.Functor.existsUnique_gluing_of_isExtEquivFor` and excision
-(`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_relativeFreeMap`).
+({name}`CategoryTheory.Subfunctor.shortExact_relFreeInter_mayerVietoris`) with the lattice gluing
+{name}`CategoryTheory.Functor.existsUnique_gluing_of_isExtEquivFor` and excision
+({name}`CategoryTheory.Subfunctor.IsDenseFor.isExtEquivFor_relativeFreeMap`).
 
 ## References
 
-* [ShortProof]: `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/Cohomology/Etale/RelativeChains.lean`
-  (`New.Variety.relFreeAb.eq_zero_and_exists_glued_of_iSup`,
-  `New.Variety.relFreeAb.exists_glued_class`). The lattice gluing used here is from
-  https://github.com/TauCetiProject/TauCeti/pull/54308 (weiwensangsang).
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [grh/src/Lib/Cohomology/Etale/RelativeChains.lean][RelativeChains]
+  ([New.Variety.relFreeAb.eq_zero_and_exists_glued_of_iSup][RelativeChains-390],
+  [New.Variety.relFreeAb.exists_glued_class][RelativeChains-459]). The lattice gluing used here
+  is from https://github.com/TauCetiProject/TauCeti/pull/54308 (weiwensangsang).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RelativeChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean
+[RelativeChains-390]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean#L390
+[RelativeChains-459]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean#L459
 -/
 
 public section
@@ -46,11 +54,11 @@ universe t w v u
 
 namespace CategoryTheory.Subfunctor
 
-/-- **Gluing of relative classes.** Let `S` be a set of subfunctors of `V`, closed under finite
-intersections, with `Hⁿ(B, U ∩ B; F) = 0` for every `B ∈ S` and `n < d`, and let `W i ∈ S` for `i`
-in a finite set `s`, with `⋃ W i ∪ U` dense in `V` for `F`. Classes `x i ∈ Hᵈ(W i, U ∩ W i; F)`
-whose restrictions to the `W i ∩ W j` agree are the restrictions of exactly one class in
-`Hᵈ(V, U; F)`. -/
+/-- *Gluing of relative classes.* Let {lean}`S` be a set of subfunctors of {lean}`V`, closed under
+finite intersections, with $`H^n(B, U \cap B; F) = 0` for every $`B \in S` and $`n < d`, and let
+$`W i \in S` for $`i` in a finite set {lean}`s`, with $`\bigcup W i \cup U` dense in {lean}`V` for
+{lean}`F`. Classes $`x i \in H^d(W i, U \cap W i; F)` whose restrictions to the $`W i \cap W j`
+agree are the restrictions of exactly one class in $`H^d(V, U; F)`. -/
 theorem existsUnique_relFreeInter_gluing {C : Type u} [Category.{v} C]
     [HasExt.{t} (C ⥤ AddCommGrpCat.{max u v w})] {V : C ⥤ Type (max u v w)} (U : Subfunctor V)
     {F : C ⥤ AddCommGrpCat.{max u v w}} {d : ℕ} (S : Set (Subfunctor V)) (hS : InfClosed S)

@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Generator.Presheaf
 
+set_option doc.verso true
+
 /-!
 # Functor categories into a Grothendieck abelian category
 
@@ -35,9 +37,9 @@ of `CommRingCat.{0}`, then Ext groups in `C ⥤ AddCommGrpCat.{1}` lie in `Type 
 
 ## References
 
-* A. Grothendieck, *Sur quelques points d'algèbre homologique*, Tôhoku Math. J. (2) 9 (1957),
+* A. Grothendieck, _Sur quelques points d'algèbre homologique_, Tôhoku Math. J. (2) 9 (1957),
   119–221, for Grothendieck abelian categories.
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
   `src/Lib/Cohomology/Etale/Basic.lean` (the anonymous instance
   `IsGrothendieckAbelian.{1} (AbFunctor C)` in section `Functoriality`, for functors from a small
   category to abelian groups); Apache 2.0, Copyright 2026 Anthropic, PBC. The instance here is
@@ -59,8 +61,8 @@ private lemma isGrothendieckAbelian_of_small (C : Type w) [SmallCategory C] :
   { ab5OfSize := { ofShape := fun _ ↦ inferInstance }
     hasSeparator := .of_equivalence (opOpEquivalence C).congrLeft }
 
-/-- Functors from a `w`-essentially small category into a Grothendieck abelian category, relative
-to the universe `w`, form a Grothendieck abelian category relative to `w`. -/
+/-- Functors from a $`w`-essentially small category into a Grothendieck abelian category, relative
+to the universe $`w`, form a Grothendieck abelian category relative to $`w`. -/
 instance isGrothendieckAbelian {C : Type u} [Category.{v} C] [EssentiallySmall.{w} C] :
     IsGrothendieckAbelian.{w} (C ⥤ A) :=
   have := isGrothendieckAbelian_of_small (SmallModel.{w} C) (A := A)

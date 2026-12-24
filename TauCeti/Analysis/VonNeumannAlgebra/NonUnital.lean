@@ -11,54 +11,65 @@ public import TauCeti.Analysis.LocallyConvex.WeakOperatorTopology
 public import TauCeti.Analysis.VonNeumannAlgebra.Adjoin
 public import TauCeti.Analysis.VonNeumannAlgebra.Density
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonunital star subalgebras of operators, essential subspaces, and operator closures
 
-A nonunital star subalgebra `A` of bounded operators on a Hilbert space `H` need not contain the
-identity operator on `H`, and its raw double commutant `A''` always contains `1` even when every
-operator in `A` vanishes on a nontrivial subspace. Separating the common annihilator from the
+A nonunital star subalgebra $`A` of bounded operators on a Hilbert space $`H` need not contain the
+identity operator on $`H`, and its raw double commutant $`A''` always contains $`1` even when every
+operator in $`A` vanishes on a nontrivial subspace. Separating the common annihilator from the
 essential subspace resolves this discrepancy.
 
-The essential subspace `A.essentialSubspace`, its identification with the orthogonal complement of
-the common annihilator `⨅ a ∈ A, ker a`, and the nondegenerate compression
-`A.restrictEssentialSubspace` with isometric isomorphism `A.restrictEssentialSubspaceEquiv` are
-developed in `TauCeti.Analysis.InnerProductSpace.EssentialSubspace`. The general nonunital von
-Neumann density theorems
-(`NonUnitalStarSubalgebra.apply_mem_closure_of_mem_centralizer_centralizer` and
-`NonUnitalStarSubalgebra.exists_forall_norm_sub_apply_lt_of_mem_centralizer_centralizer`) are
-proved in `TauCeti.Analysis.VonNeumannAlgebra.Density`. Here we develop the commutant,
-double-commutant, essential-projection approximation, and strong/weak operator closure theory on
-top of those results.
+The essential subspace {name}`NonUnitalStarSubalgebra.essentialSubspace` of $`A`, its identification
+with the orthogonal complement of the common annihilator $`\bigcap_{a \in A} \ker a`, and the
+nondegenerate compression {name}`NonUnitalStarSubalgebra.restrictEssentialSubspace` of $`A` with
+isometric isomorphism {name}`NonUnitalStarSubalgebra.restrictEssentialSubspaceEquiv` of $`A` are
+developed in {module}`TauCeti.Analysis.InnerProductSpace.EssentialSubspace`. The general nonunital
+von Neumann density theorems
+({name}`NonUnitalStarSubalgebra.apply_mem_closure_of_mem_centralizer_centralizer` and
+{name}`NonUnitalStarSubalgebra.exists_forall_norm_sub_apply_lt_of_mem_centralizer_centralizer`) are
+proved in {module}`TauCeti.Analysis.VonNeumannAlgebra.Density`. Here we develop the commutant,
+double-commutant, essential-projection approximation, and strong/weak operator closure theory on top
+of those results.
 
-Specializing nonunital density to `A.essentialSubspace.starProjection` approximates the essential
-projection on one or finitely many vectors
-(`NonUnitalStarSubalgebra.starProjection_essentialSubspace_apply_mem_closure`,
-`NonUnitalStarSubalgebra.exists_forall_norm_starProjection_essentialSubspace_sub_apply_lt`).
+Specializing nonunital density to the projection {name}`Submodule.starProjection` onto
+{name}`NonUnitalStarSubalgebra.essentialSubspace` of $`A` approximates the essential projection on
+one or finitely many vectors
+({forward}`NonUnitalStarSubalgebra.starProjection_essentialSubspace_apply_mem_closure`,
+{forward}`NonUnitalStarSubalgebra.exists_forall_norm_starProjection_essentialSubspace_sub_apply_lt`).
 
 Consequently:
 
-* On `A.essentialSubspace`, both the strong and weak operator closures of
-  `A.restrictEssentialSubspace` equal its unital double commutant `(A.restrictEssentialSubspace)''`
-  (`closure_image_toPointwiseConvergenceCLM_restrictEssentialSubspace`,
-  `closure_image_ofCLM_restrictEssentialSubspace`), packaging over `ℂ` into a concrete
-  `VonNeumannAlgebra A.essentialSubspace` (`NonUnitalStarSubalgebra.essentialVonNeumannAlgebra`).
-* On `H`, both the strong and weak operator closures of `A` equal the supported algebra
-  `{x ∈ A'' | ∀ ξ ∈ A.essentialSubspaceᗮ, x ξ = 0} =
-  A.essentialSubspace.extendByZero '' (A.restrictEssentialSubspace)''`, with two-sided identity
-  `A.essentialSubspace.starProjection` (`closure_image_toPointwiseConvergenceCLM`,
-  `closure_image_ofCLM`).
-* By contrast, the full double commutant `A''` splits as
-  `A.essentialSubspace.extendByZero '' (A.restrictEssentialSubspace)'' +
-  𝕜 • A.essentialSubspaceᗮ.starProjection` (`mem_centralizer_centralizer_iff`, and over `ℂ`
-  `coe_vonNeumannAlgebraAdjoin`), adjoining scalar multiples of the identity on the annihilator;
-  thus `1` belongs to the strong or weak operator closure of `A` (and those closures equal `A''`)
-  if and only if `A.essentialSubspace = ⊤`.
+* On {name}`NonUnitalStarSubalgebra.essentialSubspace` of $`A`, both the strong and weak operator
+  closures of $`\operatorname{restrictEssentialSubspace}(A)` equal its unital double commutant
+  $`\operatorname{restrictEssentialSubspace}(A)''`
+  ({forward (full := NonUnitalStarSubalgebra.closure_image_toPointwiseConvergenceCLM_restrictEssentialSubspace)}`closure_image_toPointwiseConvergenceCLM_restrictEssentialSubspace`,
+  {forward (full := NonUnitalStarSubalgebra.closure_image_ofCLM_restrictEssentialSubspace)}`closure_image_ofCLM_restrictEssentialSubspace`),
+  packaging over $`\mathbb{C}` into a concrete {name}`VonNeumannAlgebra` on
+  {name}`NonUnitalStarSubalgebra.essentialSubspace` of $`A`
+  ({forward}`NonUnitalStarSubalgebra.essentialVonNeumannAlgebra`).
+* On $`H`, both the strong and weak operator closures of $`A` equal the supported algebra
+  $`\{x \in A'' \mid \forall \xi \in \operatorname{essentialSubspace}(A)^\perp,\ x(\xi) = 0\} = \operatorname{extendByZero}(\operatorname{restrictEssentialSubspace}(A)'')`,
+  with two-sided identity the projection {name}`Submodule.starProjection` onto
+  {name}`NonUnitalStarSubalgebra.essentialSubspace` of $`A`
+  ({forward (full := NonUnitalStarSubalgebra.closure_image_toPointwiseConvergenceCLM)}`closure_image_toPointwiseConvergenceCLM`,
+  {forward (full := NonUnitalStarSubalgebra.closure_image_ofCLM)}`closure_image_ofCLM`).
+* By contrast, the full double commutant $`A''` splits as
+  $`\operatorname{extendByZero}(\operatorname{restrictEssentialSubspace}(A)'') + \Bbbk \cdot \operatorname{starProjection}(\operatorname{essentialSubspace}(A)^\perp)`
+  ({forward (full := NonUnitalStarSubalgebra.mem_centralizer_centralizer_iff)}`mem_centralizer_centralizer_iff`,
+  and over $`\mathbb{C}`
+  {forward (full := NonUnitalStarSubalgebra.coe_vonNeumannAlgebraAdjoin)}`coe_vonNeumannAlgebraAdjoin`),
+  adjoining scalar multiples of the identity on the annihilator; thus $`1` belongs to the strong or
+  weak operator closure of $`A` (and those closures equal $`A''`) if and only if
+  {name}`NonUnitalStarSubalgebra.essentialSubspace` of $`A` equals $`\top`.
 
 ## References
 
-* Jacques Dixmier, *Von Neumann Algebras*, Part I, Chapter I, Section 3, Corollary 1.
-* Richard V. Kadison and John R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* Jacques Dixmier, _Von Neumann Algebras_, Part I, Chapter I, Section 3, Corollary 1.
+* Richard V. Kadison and John R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Section 5.3, Remark 5.3.2.
 -/
 
@@ -75,15 +86,16 @@ section Commutant
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   {A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)}
 
-/-- The orthogonal projection onto `A.essentialSubspace` belongs to the commutant of `A`. -/
+/-- The orthogonal projection onto {lean}`A.essentialSubspace` belongs to the commutant of
+{lean}`A`. -/
 theorem starProjection_essentialSubspace_mem_centralizer
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.essentialSubspace.starProjection ∈ (A : Set (H →L[𝕜] H)).centralizer :=
   fun _ ha => (A.mul_starProjection_essentialSubspace ha).trans
     (A.starProjection_essentialSubspace_mul ha).symm
 
-/-- Every operator on `A.essentialSubspaceᗮ` extended by zero on `A.essentialSubspace` belongs to
-the commutant of `A`. -/
+/-- Every operator on {lean}`A.essentialSubspaceᗮ` extended by zero on {lean}`A.essentialSubspace`
+belongs to the commutant of {lean}`A`. -/
 theorem extendByZero_orthogonal_mem_centralizer (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H))
     (Q : A.essentialSubspaceᗮ →L[𝕜] A.essentialSubspaceᗮ) :
     A.essentialSubspaceᗮ.extendByZero Q ∈ (A : Set (H →L[𝕜] H)).centralizer := by
@@ -91,7 +103,7 @@ theorem extendByZero_orthogonal_mem_centralizer (A : NonUnitalStarSubalgebra �
   rintro _ ⟨S, -, rfl⟩
   exact A.essentialSubspace.commute_extendByZero_extendByZero_orthogonal S Q
 
-/-- `A.essentialSubspace` reduces every operator in the commutant of `A`. -/
+/-- {lean}`A.essentialSubspace` reduces every operator in the commutant of {lean}`A`. -/
 theorem isReducing_essentialSubspace_of_mem_centralizer {y : H →L[𝕜] H}
     (hy : y ∈ (A : Set (H →L[𝕜] H)).centralizer) :
     A.essentialSubspace.IsReducing (y : Module.End 𝕜 H) := by
@@ -110,14 +122,16 @@ theorem isReducing_essentialSubspace_of_mem_centralizer {y : H →L[𝕜] H}
     simpa only [_root_.mul_apply_eq_comp,
       A.apply_eq_zero_of_mem_orthogonal_essentialSubspace hξ ha, map_zero] using hcomm
 
-/-- Every operator in the commutant of `A` commutes with `A.essentialSubspace.starProjection`. -/
+/-- Every operator in the commutant of {lean}`A` commutes with
+{lean}`A.essentialSubspace.starProjection`. -/
 theorem commute_starProjection_essentialSubspace_of_mem_centralizer {y : H →L[𝕜] H}
     (hy : y ∈ (A : Set (H →L[𝕜] H)).centralizer) :
     Commute A.essentialSubspace.starProjection y :=
   Submodule.isReducing_coe_iff_commute_starProjection.1
     (A.isReducing_essentialSubspace_of_mem_centralizer hy)
 
-/-- The orthogonal projection onto `A.essentialSubspace` belongs to the double commutant `A''`. -/
+/-- The orthogonal projection onto {lean}`A.essentialSubspace` belongs to the double commutant
+$`A''`. -/
 theorem starProjection_essentialSubspace_mem_centralizer_centralizer
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.essentialSubspace.starProjection ∈ (A : Set (H →L[𝕜] H)).centralizer.centralizer :=
@@ -130,8 +144,8 @@ section DoubleCommutant
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   {A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)}
 
-/-- `A.essentialSubspace.extendByZero R` commutes with `A` on `H` if and only if `R` commutes with
-`A.restrictEssentialSubspace` on `A.essentialSubspace`. -/
+/-- {lean}`A.essentialSubspace.extendByZero R` commutes with {lean}`A` on {lean}`H` if and only if
+{lean}`R` commutes with {lean}`A.restrictEssentialSubspace` on {lean}`A.essentialSubspace`. -/
 theorem extendByZero_mem_centralizer_iff
     {R : A.essentialSubspace →L[𝕜] A.essentialSubspace} :
     A.essentialSubspace.extendByZero R ∈ (A : Set (H →L[𝕜] H)).centralizer ↔
@@ -140,8 +154,8 @@ theorem extendByZero_mem_centralizer_iff
   simp only [Set.mem_centralizer_iff, Set.forall_mem_image, ← map_mul,
     A.essentialSubspace.extendByZero_injective.eq_iff]
 
-/-- Compressing an element of `A'` to `A.essentialSubspace` yields an element of
-`(A.restrictEssentialSubspace)'`. -/
+/-- Compressing an element of $`A'` to {lean}`A.essentialSubspace` yields an element of
+$`\operatorname{restrictEssentialSubspace}(A)'`. -/
 theorem orthogonalProjectionOnto_comp_mem_centralizer_restrictEssentialSubspace {y : H →L[𝕜] H}
     (hy : y ∈ (A : Set (H →L[𝕜] H)).centralizer) :
     A.essentialSubspace.orthogonalProjectionOnto ∘L y ∘L A.essentialSubspace.subtypeL ∈
@@ -152,8 +166,9 @@ theorem orthogonalProjectionOnto_comp_mem_centralizer_restrictEssentialSubspace 
   exact (A.essentialSubspace.commute_extendByZero_iff_of_commute
     (A.commute_starProjection_essentialSubspace_of_mem_centralizer hy) S).1 hcomm
 
-/-- `A.essentialSubspace.extendByZero S` belongs to `A''` on `H` if and only if `S` belongs to
-`(A.restrictEssentialSubspace)''` on `A.essentialSubspace`. -/
+/-- {lean}`A.essentialSubspace.extendByZero S` belongs to $`A''` on {lean}`H` if and only if
+{lean}`S` belongs to $`\operatorname{restrictEssentialSubspace}(A)''` on
+{lean}`A.essentialSubspace`. -/
 theorem extendByZero_mem_centralizer_centralizer_iff
     {S : A.essentialSubspace →L[𝕜] A.essentialSubspace} :
     A.essentialSubspace.extendByZero S ∈ (A : Set (H →L[𝕜] H)).centralizer.centralizer ↔
@@ -169,8 +184,8 @@ theorem extendByZero_mem_centralizer_centralizer_iff
       (hS _ (A.orthogonalProjectionOnto_comp_mem_centralizer_restrictEssentialSubspace hy)).symm
     exact ((A.essentialSubspace.commute_extendByZero_iff_of_commute hy_comm S).2 hSR).symm.eq
 
-/-- Compressing an element of `A''` to `A.essentialSubspace` yields an element of
-`(A.restrictEssentialSubspace)''`. -/
+/-- Compressing an element of $`A''` to {lean}`A.essentialSubspace` yields an element of
+$`\operatorname{restrictEssentialSubspace}(A)''`. -/
 theorem orthogonalProjectionOnto_comp_mem_centralizer_centralizer_restrictEssentialSubspace
     {x : H →L[𝕜] H} (hx : x ∈ (A : Set (H →L[𝕜] H)).centralizer.centralizer) :
     A.essentialSubspace.orthogonalProjectionOnto ∘L x ∘L A.essentialSubspace.subtypeL ∈
@@ -182,10 +197,10 @@ theorem orthogonalProjectionOnto_comp_mem_centralizer_centralizer_restrictEssent
     hx _ (A.extendByZero_mem_centralizer_iff.2 hR)
   exact (A.essentialSubspace.commute_extendByZero_iff_of_commute hx_comm R).1 hRx
 
-/-- **Decomposition of the double commutant of a nonunital star subalgebra.** Every operator in
-`A''` decomposes into an element of `(A.restrictEssentialSubspace)''` extended by zero on
-`A.essentialSubspaceᗮ` plus a scalar multiple of the orthogonal projection onto the common
-annihilator `A.essentialSubspaceᗮ`. -/
+/-- *Decomposition of the double commutant of a nonunital star subalgebra.* Every operator in $`A''`
+decomposes into an element of $`\operatorname{restrictEssentialSubspace}(A)''` extended by zero on
+{lean}`A.essentialSubspaceᗮ` plus a scalar multiple of the orthogonal projection onto the common
+annihilator {lean}`A.essentialSubspaceᗮ`. -/
 theorem mem_centralizer_centralizer_iff {x : H →L[𝕜] H} :
     x ∈ (A : Set (H →L[𝕜] H)).centralizer.centralizer ↔
       ∃ S ∈ (A.restrictEssentialSubspace : Set _).centralizer.centralizer,
@@ -227,8 +242,9 @@ theorem mem_centralizer_centralizer_iff {x : H →L[𝕜] H} :
         (A.commute_starProjection_essentialSubspace_of_mem_centralizer hy)).symm.eq
     exact Set.add_mem_centralizer hS' (Set.smul_mem_centralizer c hp_orth)
 
-/-- Extending `(A.restrictEssentialSubspace)''` by zero on `A.essentialSubspaceᗮ` cuts out
-precisely the operators in `A''` that vanish on the common annihilator `A.essentialSubspaceᗮ`. -/
+/-- Extending $`\operatorname{restrictEssentialSubspace}(A)''` by zero on
+{lean}`A.essentialSubspaceᗮ` cuts out precisely the operators in $`A''` that vanish on the common
+annihilator {lean}`A.essentialSubspaceᗮ`. -/
 theorem image_extendByZero_centralizer_centralizer (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     A.essentialSubspace.extendByZero ''
       (A.restrictEssentialSubspace : Set _).centralizer.centralizer =
@@ -254,8 +270,8 @@ section Density
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- For every vector `v : H`, `A.essentialSubspace.starProjection v` lies in the closure of the
-orbit `A v`. -/
+/-- For every vector $`v : H`, {lean}`A.essentialSubspace.starProjection v` lies in the closure of
+the orbit $`A v`. -/
 theorem starProjection_essentialSubspace_apply_mem_closure
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) (v : H) :
     A.essentialSubspace.starProjection v ∈ closure ((fun a : H →L[𝕜] H => a v) '' A) :=
@@ -263,8 +279,8 @@ theorem starProjection_essentialSubspace_apply_mem_closure
     A.starProjection_essentialSubspace_mem_centralizer_centralizer
     (fun _ hξ => A.essentialSubspace.starProjection_apply_eq_zero_iff.2 hξ) v
 
-/-- The orthogonal projection onto `A.essentialSubspace` can be approximated simultaneously on any
-finite family of vectors in `H` by elements of `A`. -/
+/-- The orthogonal projection onto {lean}`A.essentialSubspace` can be approximated simultaneously on
+any finite family of vectors in {lean}`H` by elements of {lean}`A`. -/
 theorem exists_forall_norm_starProjection_essentialSubspace_sub_apply_lt
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) {ι : Type*} [Finite ι]
     (v : ι → H) {ε : ℝ} (hε : 0 < ε) :
@@ -279,7 +295,7 @@ section Closures
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- Every operator in `A` lies in `A''` and annihilates `A.essentialSubspaceᗮ`. -/
+/-- Every operator in {lean}`A` lies in $`A''` and annihilates {lean}`A.essentialSubspaceᗮ`. -/
 private theorem subset_supported (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     (A : Set (H →L[𝕜] H)) ⊆
       {x ∈ (A : Set (H →L[𝕜] H)).centralizer.centralizer |
@@ -287,7 +303,8 @@ private theorem subset_supported (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜]
   fun _ ha => ⟨Set.subset_centralizer_centralizer ha, fun _ hξ =>
     A.apply_eq_zero_of_mem_orthogonal_essentialSubspace hξ ha⟩
 
-/-- The set of operators in `A''` vanishing on `A.essentialSubspaceᗮ` is weak-operator closed. -/
+/-- The set of operators in $`A''` vanishing on {lean}`A.essentialSubspaceᗮ` is weak-operator
+closed. -/
 private theorem isClosed_image_ofCLM_supported
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     IsClosed (ContinuousLinearMapWOT.ofCLM ''
@@ -311,9 +328,9 @@ private theorem isClosed_image_ofCLM_supported
     isClosed_biInter fun ξ _ => isClosed_iInter fun ψ =>
       isClosed_eq (ContinuousLinearMapWOT.continuous_dual_apply ξ ψ) continuous_const
 
-/-- **Supported strong-operator closure of a nonunital star subalgebra.** The strong operator
-closure of `A` consists of those operators in `A''` that vanish on the common annihilator
-`A.essentialSubspaceᗮ`. -/
+/-- *Supported strong-operator closure of a nonunital star subalgebra.* The strong operator
+closure of {lean}`A` consists of those operators in $`A''` that vanish on the common annihilator
+{lean}`A.essentialSubspaceᗮ`. -/
 theorem closure_image_toPointwiseConvergenceCLM (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H ''
       (A : Set (H →L[𝕜] H))) =
@@ -331,9 +348,9 @@ theorem closure_image_toPointwiseConvergenceCLM (A : NonUnitalStarSubalgebra �
     hx hker (fun v : F₀ => (v : H)) hε
   exact ⟨a, ha, fun v hv => happrox ⟨v, hv⟩⟩
 
-/-- **Supported weak-operator closure of a nonunital star subalgebra.** The weak operator closure
-of `A` consists of those operators in `A''` that vanish on the common annihilator
-`A.essentialSubspaceᗮ`. -/
+/-- *Supported weak-operator closure of a nonunital star subalgebra.* The weak operator closure
+of {lean}`A` consists of those operators in $`A''` that vanish on the common annihilator
+{lean}`A.essentialSubspaceᗮ`. -/
 theorem closure_image_ofCLM (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) =
       ContinuousLinearMapWOT.ofCLM ''
@@ -343,8 +360,9 @@ theorem closure_image_ofCLM (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) 
     (subset_supported A) (isClosed_image_ofCLM_supported A)
     A.closure_image_toPointwiseConvergenceCLM.superset
 
-/-- The strong operator closure of `A` on `H` is the zero extension from `A.essentialSubspace` of
-the unital double commutant `(A.restrictEssentialSubspace)''`. -/
+/-- The strong operator closure of {lean}`A` on {lean}`H` is the zero extension from
+{lean}`A.essentialSubspace` of the unital double commutant
+$`\operatorname{restrictEssentialSubspace}(A)''`. -/
 theorem closure_image_toPointwiseConvergenceCLM_eq_image_extendByZero
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H ''
@@ -354,8 +372,9 @@ theorem closure_image_toPointwiseConvergenceCLM_eq_image_extendByZero
           (A.restrictEssentialSubspace : Set _).centralizer.centralizer) := by
   rw [A.closure_image_toPointwiseConvergenceCLM, A.image_extendByZero_centralizer_centralizer]
 
-/-- The weak operator closure of `A` on `H` is the zero extension from `A.essentialSubspace` of
-the unital double commutant `(A.restrictEssentialSubspace)''`. -/
+/-- The weak operator closure of {lean}`A` on {lean}`H` is the zero extension from
+{lean}`A.essentialSubspace` of the unital double commutant
+$`\operatorname{restrictEssentialSubspace}(A)''`. -/
 theorem closure_image_ofCLM_eq_image_extendByZero (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) =
       ContinuousLinearMapWOT.ofCLM ''
@@ -363,8 +382,8 @@ theorem closure_image_ofCLM_eq_image_extendByZero (A : NonUnitalStarSubalgebra �
           (A.restrictEssentialSubspace : Set _).centralizer.centralizer) := by
   rw [A.closure_image_ofCLM, A.image_extendByZero_centralizer_centralizer]
 
-/-- The orthogonal projection onto `A.essentialSubspace` belongs to the strong operator closure of
-`A`. -/
+/-- The orthogonal projection onto {lean}`A.essentialSubspace` belongs to the strong operator
+closure of {lean}`A`. -/
 theorem toPointwiseConvergenceCLM_starProjection_essentialSubspace_mem_closure
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H
@@ -376,8 +395,8 @@ theorem toPointwiseConvergenceCLM_starProjection_essentialSubspace_mem_closure
     ⟨A.starProjection_essentialSubspace_mem_centralizer_centralizer, fun _ hξ =>
       A.essentialSubspace.starProjection_apply_eq_zero_iff.2 hξ⟩, rfl⟩
 
-/-- The orthogonal projection onto `A.essentialSubspace` belongs to the weak operator closure of
-`A`. -/
+/-- The orthogonal projection onto {lean}`A.essentialSubspace` belongs to the weak operator closure
+of {lean}`A`. -/
 theorem ofCLM_starProjection_essentialSubspace_mem_closure
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     ContinuousLinearMapWOT.ofCLM A.essentialSubspace.starProjection ∈
@@ -387,8 +406,8 @@ theorem ofCLM_starProjection_essentialSubspace_mem_closure
     ⟨A.starProjection_essentialSubspace_mem_centralizer_centralizer, fun _ hξ =>
       A.essentialSubspace.starProjection_apply_eq_zero_iff.2 hξ⟩, rfl⟩
 
-/-- For a nondegenerate nonunital star subalgebra (`A.essentialSubspace = ⊤`), its strong operator
-closure is its unital double commutant `A''`. -/
+/-- For a nondegenerate nonunital star subalgebra ({lean}`A.essentialSubspace = ⊤`), its strong
+operator closure is its unital double commutant $`A''`. -/
 theorem closure_image_toPointwiseConvergenceCLM_of_essentialSubspace_eq_top
     {A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)} (hA : A.essentialSubspace = ⊤) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H ''
@@ -400,8 +419,8 @@ theorem closure_image_toPointwiseConvergenceCLM_of_essentialSubspace_eq_top
   ext x
   simp
 
-/-- For a nondegenerate nonunital star subalgebra (`A.essentialSubspace = ⊤`), its weak operator
-closure is its unital double commutant `A''`. -/
+/-- For a nondegenerate nonunital star subalgebra ({lean}`A.essentialSubspace = ⊤`), its weak
+operator closure is its unital double commutant $`A''`. -/
 theorem closure_image_ofCLM_of_essentialSubspace_eq_top
     {A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)} (hA : A.essentialSubspace = ⊤) :
     closure (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) =
@@ -411,10 +430,10 @@ theorem closure_image_ofCLM_of_essentialSubspace_eq_top
   ext x
   simp
 
-/-- **Unitality on the essential subspace (strong operator topology).** The strong operator closure
-of `A.restrictEssentialSubspace` on `A.essentialSubspace` is its unital double commutant
-`(A.restrictEssentialSubspace)''`, which contains `1 : A.essentialSubspace →L[𝕜]
-A.essentialSubspace`. -/
+/-- *Unitality on the essential subspace (strong operator topology).* The strong operator closure of
+{lean}`A.restrictEssentialSubspace` on {lean}`A.essentialSubspace` is its unital double commutant
+$`\operatorname{restrictEssentialSubspace}(A)''`, which contains
+{lean}`(1 : A.essentialSubspace →L[𝕜] A.essentialSubspace)`. -/
 theorem closure_image_toPointwiseConvergenceCLM_restrictEssentialSubspace
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜)
@@ -427,10 +446,10 @@ theorem closure_image_toPointwiseConvergenceCLM_restrictEssentialSubspace
   closure_image_toPointwiseConvergenceCLM_of_essentialSubspace_eq_top
     A.essentialSubspace_restrictEssentialSubspace
 
-/-- **Unitality on the essential subspace (weak operator topology).** The weak operator closure of
-`A.restrictEssentialSubspace` on `A.essentialSubspace` is its unital double commutant
-`(A.restrictEssentialSubspace)''`, which contains `1 : A.essentialSubspace →L[𝕜]
-A.essentialSubspace`. -/
+/-- *Unitality on the essential subspace (weak operator topology).* The weak operator closure of
+{lean}`A.restrictEssentialSubspace` on {lean}`A.essentialSubspace` is its unital double commutant
+$`\operatorname{restrictEssentialSubspace}(A)''`, which contains
+{lean}`(1 : A.essentialSubspace →L[𝕜] A.essentialSubspace)`. -/
 theorem closure_image_ofCLM_restrictEssentialSubspace
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMapWOT.ofCLM ''
@@ -440,8 +459,8 @@ theorem closure_image_ofCLM_restrictEssentialSubspace
           Set (A.essentialSubspace →L[𝕜] A.essentialSubspace)).centralizer.centralizer :=
   closure_image_ofCLM_of_essentialSubspace_eq_top A.essentialSubspace_restrictEssentialSubspace
 
-/-- The ambient identity operator `1 : H →L[𝕜] H` lies in the weak operator closure of `A` if and
-only if `A.essentialSubspace = ⊤`. -/
+/-- The ambient identity operator {lean}`1 : H →L[𝕜] H` lies in the weak operator closure of
+{lean}`A` if and only if {lean}`A.essentialSubspace = ⊤`. -/
 theorem one_mem_closure_image_ofCLM_iff (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     ContinuousLinearMapWOT.ofCLM (1 : H →L[𝕜] H) ∈
       closure (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) ↔
@@ -450,8 +469,8 @@ theorem one_mem_closure_image_ofCLM_iff (A : NonUnitalStarSubalgebra 𝕜 (H →
   simp only [Set.one_mem_centralizer, true_and, one_apply_eq_self, ← Submodule.eq_bot_iff,
     Submodule.orthogonal_eq_bot_iff]
 
-/-- The ambient identity operator `1 : H →L[𝕜] H` lies in the strong operator closure of `A` if and
-only if `A.essentialSubspace = ⊤`. -/
+/-- The ambient identity operator {lean}`1 : H →L[𝕜] H` lies in the strong operator closure of
+{lean}`A` if and only if {lean}`A.essentialSubspace = ⊤`. -/
 theorem one_mem_closure_image_toPointwiseConvergenceCLM_iff
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H (1 : H →L[𝕜] H) ∈
@@ -463,9 +482,9 @@ theorem one_mem_closure_image_toPointwiseConvergenceCLM_iff
   simp only [Set.one_mem_centralizer, true_and, one_apply_eq_self, ← Submodule.eq_bot_iff,
     Submodule.orthogonal_eq_bot_iff]
 
-/-- The weak operator closure of `A` equals the full double commutant `A''` on `H` if and only if
-`A.essentialSubspace = ⊤`; otherwise `A''` strictly enlarges the closure by adjoining scalars on
-the common annihilator. -/
+/-- The weak operator closure of {lean}`A` equals the full double commutant $`A''` on {lean}`H` if
+and only if {lean}`A.essentialSubspace = ⊤`; otherwise $`A''` strictly enlarges the closure by
+adjoining scalars on the common annihilator. -/
 theorem closure_image_ofCLM_eq_centralizer_centralizer_iff
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) =
@@ -476,8 +495,8 @@ theorem closure_image_ofCLM_eq_centralizer_centralizer_iff
   rw [h]
   exact ⟨1, Set.one_mem_centralizer, rfl⟩
 
-/-- The strong operator closure of `A` equals the full double commutant `A''` on `H` if and only if
-`A.essentialSubspace = ⊤`. -/
+/-- The strong operator closure of {lean}`A` equals the full double commutant $`A''` on {lean}`H` if
+and only if {lean}`A.essentialSubspace = ⊤`. -/
 theorem closure_image_toPointwiseConvergenceCLM_eq_centralizer_centralizer_iff
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H ''
@@ -490,9 +509,9 @@ theorem closure_image_toPointwiseConvergenceCLM_eq_centralizer_centralizer_iff
   rw [h]
   exact ⟨1, Set.one_mem_centralizer, rfl⟩
 
-/-- **Supported bicommutant criterion (weak operator topology).** A nonunital star subalgebra `A`
-is weak operator closed if and only if it equals the set of operators in `A''` vanishing on
-`A.essentialSubspaceᗮ`. -/
+/-- *Supported bicommutant criterion (weak operator topology).* A nonunital star subalgebra
+{lean}`A` is weak operator closed if and only if it equals the set of operators in $`A''` vanishing
+on {lean}`A.essentialSubspaceᗮ`. -/
 theorem isClosed_image_ofCLM_iff (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     IsClosed (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) ↔
       (A : Set (H →L[𝕜] H)) =
@@ -501,9 +520,9 @@ theorem isClosed_image_ofCLM_iff (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜]
   rw [← closure_eq_iff_isClosed, A.closure_image_ofCLM,
     (Set.image_injective.2 ContinuousLinearMapWOT.ofCLM_injective).eq_iff, eq_comm]
 
-/-- **Supported bicommutant criterion (strong operator topology).** A nonunital star subalgebra `A`
-is strong operator closed if and only if it equals the set of operators in `A''` vanishing on
-`A.essentialSubspaceᗮ`. -/
+/-- *Supported bicommutant criterion (strong operator topology).* A nonunital star subalgebra
+{lean}`A` is strong operator closed if and only if it equals the set of operators in $`A''`
+vanishing on {lean}`A.essentialSubspaceᗮ`. -/
 theorem isClosed_image_toPointwiseConvergenceCLM_iff
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     IsClosed (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H ''
@@ -515,8 +534,8 @@ theorem isClosed_image_toPointwiseConvergenceCLM_iff
     (Set.image_injective.2 ContinuousLinearMap.toPointwiseConvergenceCLM_injective).eq_iff,
     eq_comm]
 
-/-- A nonunital star subalgebra of bounded operators on `H` is weak operator closed if and only if
-it is strong operator closed. -/
+/-- A nonunital star subalgebra of bounded operators on {lean}`H` is weak operator closed if and
+only if it is strong operator closed. -/
 theorem isClosed_image_ofCLM_iff_isClosed_image_toPointwiseConvergenceCLM
     (A : NonUnitalStarSubalgebra 𝕜 (H →L[𝕜] H)) :
     IsClosed (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[𝕜] H))) ↔
@@ -550,23 +569,25 @@ section Complex
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The **essential von Neumann algebra** of a nonunital star subalgebra `A` on a complex Hilbert
-space `H`: the von Neumann algebra on `A.essentialSubspace` generated by
-`A.restrictEssentialSubspace`, whose underlying operators are the strong and weak operator closures
-of `A.restrictEssentialSubspace`. -/
+/-- The *essential von Neumann algebra* of a nonunital star subalgebra {lean}`A` on a complex
+Hilbert space {lean}`H`: the von Neumann algebra on {lean}`A.essentialSubspace` generated by
+{lean}`A.restrictEssentialSubspace`, whose underlying operators are the strong and weak operator
+closures of {lean}`A.restrictEssentialSubspace`. -/
 def essentialVonNeumannAlgebra (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     VonNeumannAlgebra A.essentialSubspace :=
   VonNeumannAlgebra.adjoin
     (A.restrictEssentialSubspace : Set (A.essentialSubspace →L[ℂ] A.essentialSubspace))
 
-/-- Unfolding formula for `NonUnitalStarSubalgebra.essentialVonNeumannAlgebra`. -/
+/-- Unfolding formula for {name}`NonUnitalStarSubalgebra.essentialVonNeumannAlgebra`. -/
 theorem essentialVonNeumannAlgebra_def (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     A.essentialVonNeumannAlgebra =
       VonNeumannAlgebra.adjoin
         (A.restrictEssentialSubspace : Set (A.essentialSubspace →L[ℂ] A.essentialSubspace)) :=
   (rfl)
 
-/-- The underlying set of `A.essentialVonNeumannAlgebra` is `(A.restrictEssentialSubspace)''`. -/
+/-- The underlying set of {lean}`A.essentialVonNeumannAlgebra` is
+$`\operatorname{restrictEssentialSubspace}(A)''`.
+-/
 @[simp]
 theorem coe_essentialVonNeumannAlgebra (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     (A.essentialVonNeumannAlgebra : Set (A.essentialSubspace →L[ℂ] A.essentialSubspace)) =
@@ -574,14 +595,14 @@ theorem coe_essentialVonNeumannAlgebra (A : NonUnitalStarSubalgebra ℂ (H →L[
         Set (A.essentialSubspace →L[ℂ] A.essentialSubspace)).centralizer.centralizer :=
   VonNeumannAlgebra.coe_adjoin_of_star_subset (StarMemClass.star_coe_eq _).subset
 
-/-- `A.restrictEssentialSubspace` is contained in `A.essentialVonNeumannAlgebra`. -/
+/-- {lean}`A.restrictEssentialSubspace` is contained in {lean}`A.essentialVonNeumannAlgebra`. -/
 theorem subset_essentialVonNeumannAlgebra (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     (A.restrictEssentialSubspace : Set (A.essentialSubspace →L[ℂ] A.essentialSubspace)) ⊆
       A.essentialVonNeumannAlgebra :=
   VonNeumannAlgebra.subset_adjoin _
 
-/-- `A.essentialVonNeumannAlgebra` is the smallest von Neumann algebra on `A.essentialSubspace`
-containing `A.restrictEssentialSubspace`. -/
+/-- {lean}`A.essentialVonNeumannAlgebra` is the smallest von Neumann algebra on
+{lean}`A.essentialSubspace` containing {lean}`A.restrictEssentialSubspace`. -/
 @[simp]
 theorem essentialVonNeumannAlgebra_le_iff {A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)}
     {M : VonNeumannAlgebra A.essentialSubspace} :
@@ -589,7 +610,8 @@ theorem essentialVonNeumannAlgebra_le_iff {A : NonUnitalStarSubalgebra ℂ (H �
       (A.restrictEssentialSubspace : Set (A.essentialSubspace →L[ℂ] A.essentialSubspace)) ⊆ M :=
   VonNeumannAlgebra.adjoin_le_iff
 
-/-- The commutant of `A.essentialVonNeumannAlgebra` is `(A.restrictEssentialSubspace)'`. -/
+/-- The commutant of {lean}`A.essentialVonNeumannAlgebra` is
+$`\operatorname{restrictEssentialSubspace}(A)'`. -/
 theorem coe_commutant_essentialVonNeumannAlgebra (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     (A.essentialVonNeumannAlgebra.commutant :
       Set (A.essentialSubspace →L[ℂ] A.essentialSubspace)) =
@@ -598,8 +620,9 @@ theorem coe_commutant_essentialVonNeumannAlgebra (A : NonUnitalStarSubalgebra �
   rw [essentialVonNeumannAlgebra_def, VonNeumannAlgebra.coe_commutant_adjoin,
     Set.union_eq_left.2 (StarMemClass.star_coe_eq A.restrictEssentialSubspace).subset]
 
-/-- An operator on `A.essentialSubspace` belongs to `A.essentialVonNeumannAlgebra` if and only if
-its extension by zero on `A.essentialSubspaceᗮ` belongs to `VonNeumannAlgebra.adjoin A`. -/
+/-- An operator on {lean}`A.essentialSubspace` belongs to {lean}`A.essentialVonNeumannAlgebra` if
+and only if its extension by zero on {lean}`A.essentialSubspaceᗮ` belongs to
+{lean}`VonNeumannAlgebra.adjoin (A : Set (H →L[ℂ] H))`. -/
 theorem mem_essentialVonNeumannAlgebra {A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)}
     {S : A.essentialSubspace →L[ℂ] A.essentialSubspace} :
     S ∈ A.essentialVonNeumannAlgebra ↔
@@ -608,8 +631,8 @@ theorem mem_essentialVonNeumannAlgebra {A : NonUnitalStarSubalgebra ℂ (H →L[
     VonNeumannAlgebra.coe_adjoin_of_star_subset (StarMemClass.star_coe_eq _).subset,
     A.extendByZero_mem_centralizer_centralizer_iff]
 
-/-- `A.essentialVonNeumannAlgebra` is the weak operator closure of `A.restrictEssentialSubspace` on
-`A.essentialSubspace`. -/
+/-- {lean}`A.essentialVonNeumannAlgebra` is the weak operator closure of
+{lean}`A.restrictEssentialSubspace` on {lean}`A.essentialSubspace`. -/
 theorem image_ofCLM_essentialVonNeumannAlgebra_eq_closure
     (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     ContinuousLinearMapWOT.ofCLM ''
@@ -618,8 +641,8 @@ theorem image_ofCLM_essentialVonNeumannAlgebra_eq_closure
         (A.restrictEssentialSubspace : Set (A.essentialSubspace →L[ℂ] A.essentialSubspace))) := by
   rw [coe_essentialVonNeumannAlgebra, A.closure_image_ofCLM_restrictEssentialSubspace]
 
-/-- `A.essentialVonNeumannAlgebra` is the strong operator closure of `A.restrictEssentialSubspace`
-on `A.essentialSubspace`. -/
+/-- {lean}`A.essentialVonNeumannAlgebra` is the strong operator closure of
+{lean}`A.restrictEssentialSubspace` on {lean}`A.essentialSubspace`. -/
 theorem image_toPointwiseConvergenceCLM_essentialVonNeumannAlgebra_eq_closure
     (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ)
@@ -631,8 +654,8 @@ theorem image_toPointwiseConvergenceCLM_essentialVonNeumannAlgebra_eq_closure
   rw [coe_essentialVonNeumannAlgebra,
     A.closure_image_toPointwiseConvergenceCLM_restrictEssentialSubspace]
 
-/-- On `H`, the weak operator closure of `A` is `A.essentialVonNeumannAlgebra` extended by zero on
-the common annihilator `A.essentialSubspaceᗮ`. -/
+/-- On {lean}`H`, the weak operator closure of {lean}`A` is {lean}`A.essentialVonNeumannAlgebra`
+extended by zero on the common annihilator {lean}`A.essentialSubspaceᗮ`. -/
 theorem closure_image_ofCLM_eq_image_extendByZero_essentialVonNeumannAlgebra
     (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (ContinuousLinearMapWOT.ofCLM '' (A : Set (H →L[ℂ] H))) =
@@ -642,8 +665,8 @@ theorem closure_image_ofCLM_eq_image_extendByZero_essentialVonNeumannAlgebra
             Set (A.essentialSubspace →L[ℂ] A.essentialSubspace))) := by
   rw [A.closure_image_ofCLM_eq_image_extendByZero, coe_essentialVonNeumannAlgebra]
 
-/-- On `H`, the strong operator closure of `A` is `A.essentialVonNeumannAlgebra` extended by zero
-on the common annihilator `A.essentialSubspaceᗮ`. -/
+/-- On {lean}`H`, the strong operator closure of {lean}`A` is {lean}`A.essentialVonNeumannAlgebra`
+extended by zero on the common annihilator {lean}`A.essentialSubspaceᗮ`. -/
 theorem closure_image_toPointwiseConvergenceCLM_eq_image_extendByZero_essentialVonNeumannAlgebra
     (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     closure (ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) H H ''
@@ -655,9 +678,10 @@ theorem closure_image_toPointwiseConvergenceCLM_eq_image_extendByZero_essentialV
   rw [A.closure_image_toPointwiseConvergenceCLM_eq_image_extendByZero,
     coe_essentialVonNeumannAlgebra]
 
-/-- The unital von Neumann algebra `VonNeumannAlgebra.adjoin A` on `H` splits as the supported
-closure `A.essentialSubspace.extendByZero '' A.essentialVonNeumannAlgebra` plus complex scalar
-multiples of the identity on the common annihilator `A.essentialSubspaceᗮ`. -/
+/-- The unital von Neumann algebra {lean}`VonNeumannAlgebra.adjoin (A : Set (H →L[ℂ] H))` on
+{lean}`H` splits as the supported closure
+{lean}`A.essentialSubspace.extendByZero '' A.essentialVonNeumannAlgebra` plus complex scalar
+multiples of the identity on the common annihilator {lean}`A.essentialSubspaceᗮ`. -/
 theorem coe_vonNeumannAlgebraAdjoin (A : NonUnitalStarSubalgebra ℂ (H →L[ℂ] H)) :
     (VonNeumannAlgebra.adjoin (A : Set (H →L[ℂ] H)) : Set (H →L[ℂ] H)) =
       {x | ∃ S ∈ A.essentialVonNeumannAlgebra, ∃ c : ℂ,
@@ -675,8 +699,8 @@ namespace Submodule
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- For any complete subspace `U` of `H`, the full supported algebra
-`NonUnitalStarAlgHom.range U.extendByZero` is weak operator closed on `H`. -/
+/-- For any complete subspace {lean}`U` of {lean}`H`, the full supported algebra
+{lean}`NonUnitalStarAlgHom.range U.extendByZero` is weak operator closed on {lean}`H`. -/
 theorem isClosed_image_ofCLM_range_extendByZero (U : Submodule 𝕜 H) [CompleteSpace U] :
     IsClosed (ContinuousLinearMapWOT.ofCLM ''
       (NonUnitalStarAlgHom.range U.extendByZero : Set (H →L[𝕜] H))) := by
@@ -691,8 +715,8 @@ theorem isClosed_image_ofCLM_range_extendByZero (U : Submodule 𝕜 H) [Complete
       fun x hx => A.essentialSubspace.extendByZero_apply_of_mem_orthogonal S
         (Submodule.orthogonal_le hU.le hx)⟩
 
-/-- For any complete subspace `U` of `H`, the full supported algebra
-`NonUnitalStarAlgHom.range U.extendByZero` is strong operator closed on `H`. -/
+/-- For any complete subspace {lean}`U` of {lean}`H`, the full supported algebra
+{lean}`NonUnitalStarAlgHom.range U.extendByZero` is strong operator closed on {lean}`H`. -/
 theorem isClosed_image_toPointwiseConvergenceCLM_range_extendByZero
     (U : Submodule 𝕜 H) [CompleteSpace U] :
     IsClosed (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H ''

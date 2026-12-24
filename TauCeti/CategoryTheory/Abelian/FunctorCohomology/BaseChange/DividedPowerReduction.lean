@@ -13,34 +13,48 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import TauCeti.Algebra.Category.CommAlgCat.BaseChange
 import TauCeti.RingTheory.DividedPowers.RationalPreEnvelope.Envelope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change for functors of points modulo divided powers
 
-For a nonzero natural number `p`, a commutative ring `S`, and a ring homomorphism
-`r : R →+* S ⧸ factorialDvdPowIdeal S`, we prove flat base change for the free abelian functor on
-`B ↦ V(B ⧸ 𝔡(B))` on `TauCeti.CompleteTorsionFreeAlg p S`.
+For a nonzero natural number $`p`, a commutative ring $`S`, and a ring homomorphism $`r` from $`R`
+to the quotient of $`S` by {name}`TauCeti.factorialDvdPowIdeal` of $`S`, we prove flat base change
+for the free abelian functor on $`B \mapsto V(B / \mathfrak{d}(B))` on
+{name}`TauCeti.CompleteTorsionFreeAlg` of $`p` and $`S`.
 
 ## Main results
 
-* `CategoryTheory.Functor.hasFlatBaseChange_free_factorialDvdPowQuotient_coyoneda`: for
-  `[NeZero p]` and any `G : CommAlgCat (S ⧸ 𝔡(S))`, the free abelian functor on
-  `B ↦ Hom_{S/𝔡(S)}(G, B ⧸ 𝔡(B))` has flat base change. The proof applies Čech descent
-  (`CategoryTheory.Functor.hasFlatBaseChange_free_of_witnessed`) to elementwise lifts `G → B`,
-  corepresenting the `(m + 1)`-witness functor by `TauCeti.completedPDEnvelope p`.
-* `CategoryTheory.Functor.hasFlatBaseChange_free_factorialDvdPowReduction`: for any functor
-  `V : CommAlgCat R ⥤ Type (max u w)` whose free abelian functor belongs to every closed class
-  containing the free abelian functors of all corepresentables (in particular, any charting
-  subfunctor built from affine charts), the free abelian functor on `B ↦ V(B ⧸ 𝔡(B))` on
-  `CompleteTorsionFreeAlg p S` has flat base change.
+* {forward}`CategoryTheory.Functor.hasFlatBaseChange_free_factorialDvdPowQuotient_coyoneda`: for
+  {name}`NeZero` of $`p` and any $`G` an object of {name}`CommAlgCat` over $`S / \mathfrak{d}(S)`,
+  the free abelian functor on
+  $`B \mapsto \operatorname{Hom}_{S/\mathfrak{d}(S)}(G, B / \mathfrak{d}(B))` has flat base change.
+  The proof applies Čech descent
+  ({name}`CategoryTheory.Functor.hasFlatBaseChange_free_of_witnessed`) to elementwise lifts
+  $`G \to B`, corepresenting the $`(m + 1)`-witness functor by {name}`TauCeti.completedPDEnvelope`
+  applied to $`p`.
+* {forward}`CategoryTheory.Functor.hasFlatBaseChange_free_factorialDvdPowReduction`: for any functor
+  $`V` from {name}`CommAlgCat` over $`R` to $`\operatorname{Type}(\max(u, w))` whose free abelian
+  functor belongs to every closed class containing the free abelian functors of all corepresentables
+  (in particular, any charting subfunctor built from affine charts), the free abelian functor on
+  $`B \mapsto V(B / \mathfrak{d}(B))` on
+  {name (full := TauCeti.CompleteTorsionFreeAlg)}`CompleteTorsionFreeAlg` of $`p` and $`S` has flat
+  base change.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.HasFlatBaseChange.pdReduction_reprBy` and
-`New.Variety.hasFlatBaseChange_freeAb_pdReduction_of_isCharting` in
-`src/Lib/PadicComparison/Crystalline/ComparisonMap.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on flat base change for divided-power reductions
+with a corepresented witness functor and the source's lemma on flat base change for the free abelian
+functor of a divided-power reduction of a charting functor in
+[src/Lib/PadicComparison/Crystalline/ComparisonMap.lean][ComparisonMap] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[ComparisonMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Crystalline/ComparisonMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -248,8 +262,8 @@ namespace CategoryTheory.Functor
 
 open TauCeti
 
-/-- Flat base change for maps from an `S ⧸ factorialDvdPowIdeal S`-algebra `G` into reductions
-modulo `factorialDvdPowIdeal` on `CompleteTorsionFreeAlg p S`. -/
+/-- Flat base change for maps from an {lean}`S ⧸ factorialDvdPowIdeal S`-algebra {lean}`G` into
+reductions modulo {name}`factorialDvdPowIdeal` on {lean}`CompleteTorsionFreeAlg p S`. -/
 theorem hasFlatBaseChange_free_factorialDvdPowQuotient_coyoneda (p : ℕ) [NeZero p]
     {S : Type u} [CommRing S] [HasExt.{t} (CompleteTorsionFreeAlg p S ⥤ AddCommGrpCat.{max u w})]
     (G : CommAlgCat.{u} (S ⧸ factorialDvdPowIdeal S)) :
@@ -263,12 +277,14 @@ theorem hasFlatBaseChange_free_factorialDvdPowQuotient_coyoneda (p : ℕ) [NeZer
   have := isCorepresentable_witnessed_factorialDvdPowLiftRel.{w} p G m
   exact hasFlatBaseChange_free.{t}
 
-/-- **Flat base change for functors of points modulo divided powers.** Let `p` be a nonzero natural
-number, `S` and `R` commutative rings, and `r : R →+* S ⧸ factorialDvdPowIdeal S`. For any functor
-`V : CommAlgCat.{u} R ⥤ Type (max u w)` whose free abelian functor lies in every closed class
-containing the free abelian point functors of all `R`-algebras (in particular, any charting
-subfunctor built from affine charts), the free abelian functor on `B ↦ V(B ⧸ 𝔡(B))` on
-`p`-complete `p`-torsion-free `S`-algebras has flat base change. -/
+/-- *Flat base change for functors of points modulo divided powers.* Let {lean}`p` be a nonzero
+natural number, {lean}`S` and {lean}`R` commutative rings, and
+{lean}`r : R →+* S ⧸ factorialDvdPowIdeal S`. For any functor
+{lean}`V : CommAlgCat.{u} R ⥤ Type (max u w)` whose free abelian functor lies in every closed class
+containing the free abelian point functors of all {lean}`R`-algebras (in particular, any charting
+subfunctor built from affine charts), the free abelian functor on
+$`B \mapsto V(B / \mathfrak{d}(B))` on {lean}`p`-complete {lean}`p`-torsion-free {lean}`S`-algebras
+has flat base change. -/
 theorem hasFlatBaseChange_free_factorialDvdPowReduction (p : ℕ) [NeZero p]
     {S R : Type u} [CommRing S] [CommRing R] (r : R →+* S ⧸ factorialDvdPowIdeal S)
     [HasExt.{t} (CompleteTorsionFreeAlg p S ⥤ AddCommGrpCat.{max u w})]

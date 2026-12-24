@@ -9,48 +9,65 @@ public import TauCeti.Algebra.Category.Grp.Adjunctions
 public import TauCeti.Algebra.Category.Ring.Projective.Line
 public import TauCeti.Algebra.Category.Ring.Units
 public import TauCeti.Algebra.Homology.Ext.FunctorCocycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `𝒪(1)` 1-cocycle and extension class on the projective line
+# The $`\mathcal{O}(1)` 1-cocycle and extension class on the projective line
 
-For a ring-valued functor `g : C ⥤ CommRingCat.{w}`, the transition units
-`TauCeti.projLine.rowUnit` of the chosen unimodular rows of `TauCeti.projLine` assemble into a
-1-cocycle `TauCeti.projLineCocycle g` from `ℤ[g ⋙ projLine]` to `g ⋙ CommRingCat.additiveUnits`,
-independently of any Kummer or divisibility assumption. Its extension class
-`TauCeti.projLineO1Class g ∈ Ext¹(ℤ[g ⋙ projLine], g ⋙ G_m)` is compatible with restriction along
-any functor `φ : C' ⥤ C` and vanishes upon pullback along any map `b : Y ⟶ g ⋙ projLine`
-admitting a unit trivialization (in particular, along any equivariant coordinate that is a unit,
-including the first or second coordinate of `unimodularRow`, and on the standard affine and
-infinity charts `projLine.affineChart` and `projLine.inftyChart`).
+For a ring-valued functor $`g` from $`C` to {name}`CommRingCat`, the transition units
+{name}`TauCeti.projLine.rowUnit` of the chosen unimodular rows of {name}`TauCeti.projLine` assemble
+into a 1-cocycle {forward}`TauCeti.projLineCocycle` $`g` from
+$`\mathbb{Z}[g \ggg \operatorname{projLine}]` to $`g` composed with
+{name}`CommRingCat.additiveUnits`, independently of any Kummer or divisibility assumption. Its
+extension class
+$`\operatorname{projLineO1Class}(g) \in \operatorname{Ext}^1(\mathbb{Z}[g \ggg \operatorname{projLine}], g \ggg G_m)`
+is compatible with restriction along any functor $`\varphi : C' \to C` and vanishes upon pullback
+along any map $`b : Y \longrightarrow g \ggg \operatorname{projLine}` admitting a unit
+trivialization (in particular, along any equivariant coordinate that is a unit, including the first
+or second coordinate of {name (full := TauCeti.projLine.unimodularRow)}`unimodularRow`, and on the
+standard affine and infinity charts
+{name (full := TauCeti.projLine.affineChart)}`projLine.affineChart` and
+{name (full := TauCeti.projLine.inftyChart)}`projLine.inftyChart`).
 
 ## Main definitions
 
-* `TauCeti.projLineCocycle`: the 1-cocycle of `𝒪(1)` from `ℤ[g ⋙ projLine]` to
-  `g ⋙ CommRingCat.additiveUnits`, with `TauCeti.projLineCocycle_component`,
-  `TauCeti.projLineCocycle_component_freeMk`, and `TauCeti.projLineCocycle_whiskerLeft`.
-* `TauCeti.projLineO1Class`: the extension class of `projLineCocycle g` in
-  `Ext¹(ℤ[g ⋙ projLine], g ⋙ CommRingCat.additiveUnits)`, with `TauCeti.projLineO1Class_def`.
+* {forward}`TauCeti.projLineCocycle`: the 1-cocycle of $`\mathcal{O}(1)` from
+  $`\mathbb{Z}[g \ggg \operatorname{projLine}]` to $`g` composed with
+  {name}`CommRingCat.additiveUnits`, with
+  {forward}`TauCeti.projLineCocycle_component`, {forward}`TauCeti.projLineCocycle_component_freeMk`,
+  and {forward}`TauCeti.projLineCocycle_whiskerLeft`.
+* {forward}`TauCeti.projLineO1Class`: the extension class of {forward}`TauCeti.projLineCocycle` $`g`
+  in $`\mathrm{Ext}^1(\mathbb{Z}[g \ggg \mathrm{projLine}], g \ggg \mathrm{additiveUnits})`,
+  with
+  {forward}`TauCeti.projLineO1Class_def`.
 
 ## Main results
 
-* `TauCeti.mapExactFunctor_projLineO1Class_whiskeringLeft`: compatibility of `o` with restriction
-  along `φ : C' ⥤ C`.
-* `TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_units`,
-  `TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_coord`,
-  `TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_isUnit_fst`,
-  `TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_isUnit_snd`,
-  `TauCeti.mk₀_comp_projLineO1Class_affineChart_eq_zero`, and
-  `TauCeti.mk₀_comp_projLineO1Class_inftyChart_eq_zero`: vanishing of `o` under unit
-  trivializations, unit coordinates, and on the standard charts of `projLine`.
+* {forward}`TauCeti.mapExactFunctor_projLineO1Class_whiskeringLeft`: compatibility of $`o` with
+  restriction along $`\varphi : C' \to C`.
+* {forward}`TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_units`,
+  {forward}`TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_coord`,
+  {forward}`TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_isUnit_fst`,
+  {forward}`TauCeti.mk₀_comp_projLineO1Class_eq_zero_of_isUnit_snd`,
+  {forward}`TauCeti.mk₀_comp_projLineO1Class_affineChart_eq_zero`, and
+  {forward}`TauCeti.mk₀_comp_projLineO1Class_inftyChart_eq_zero`: vanishing of $`o` under unit
+  trivializations, unit coordinates, and on the standard charts of
+  {forward_lean (ns := TauCeti)}`projLine`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/ProjectiveLine/ChernClass.lean` (`New.Variety.projLine.cocycle` and
-`New.Variety.pullbackAlong_etaClass_eq_zero_of_isUnit`), generalized from `TestOver A` to
-arbitrary functors `g : C ⥤ CommRingCat.{w}` and built directly on `TauCeti.projLine` and
-`TauCeti.FunctorCocycle`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/Cohomology/ProjectiveLine/ChernClass.lean][ChernClass] (the source's cocycle of
+the projective line and the source's lemma on the vanishing of the pulled-back eta class at units),
+generalized from the source's category of test objects over $`A` to arbitrary functors $`g` from
+$`C` to {name}`CommRingCat` and built directly on {name}`TauCeti.projLine` and
+{name}`TauCeti.FunctorCocycle`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ChernClass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean
 -/
 
 public section
@@ -63,9 +80,9 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
 
-/-- The 1-cocycle of `𝒪(1)` from `ℤ[g ⋙ projLine]` to `g ⋙ CommRingCat.additiveUnits`, sending
-a generator `q ∈ projLine(g(c))` along `f : c ⟶ d` to
-`Additive.ofMul (projLine.rowUnit (g.map f) q)`. -/
+/-- The 1-cocycle of $`\mathcal{O}(1)` from $`\mathbb{Z}[g \ggg \operatorname{projLine}]` to
+{lean}`g ⋙ CommRingCat.additiveUnits`, sending a generator $`q \in \operatorname{projLine}(g(c))`
+along $`f : c \longrightarrow d` to $`\operatorname{ofMul}(\operatorname{rowUnit}(g(f), q))`. -/
 noncomputable def projLineCocycle (g : C ⥤ CommRingCat.{w}) :
     FunctorCocycle (g ⋙ projLine ⋙ AddCommGrpCat.free) (g ⋙ CommRingCat.additiveUnits) where
   component {c d} f :=
@@ -83,7 +100,8 @@ noncomputable def projLineCocycle (g : C ⥤ CommRingCat.{w}) :
     -- Reconciles `+` on `(g ⋙ CommRingCat.additiveUnits).obj e` and `additiveUnits.obj (g.obj e)`.
     rfl
 
-/-- Explicit formula for the component of `projLineCocycle g` along `f : c ⟶ d`. -/
+/-- Explicit formula for the component of {lean}`projLineCocycle g` along
+$`f : c \longrightarrow d`. -/
 theorem projLineCocycle_component (g : C ⥤ CommRingCat.{w}) {c d : C} (f : c ⟶ d) :
     (projLineCocycle g).component f =
       AddCommGrpCat.freeDesc fun q ↦
@@ -91,15 +109,16 @@ theorem projLineCocycle_component (g : C ⥤ CommRingCat.{w}) {c d : C} (f : c �
           (Additive.ofMul (projLine.rowUnit (g.map f) q)) := by
   rfl
 
-/-- Evaluating `projLineCocycle g` on a generator `AddCommGrpCat.freeMk q` yields
-`CommRingCat.additiveUnitsEquiv (g.obj d) (Additive.ofMul (projLine.rowUnit (g.map f) q))`. -/
+/-- Evaluating {lean}`projLineCocycle g` on a generator {lean}`AddCommGrpCat.freeMk q` yields
+{lean}`CommRingCat.additiveUnitsEquiv (g.obj d) (Additive.ofMul (projLine.rowUnit (g.map f) q))`. -/
 theorem projLineCocycle_component_freeMk (g : C ⥤ CommRingCat.{w}) {c d : C} (f : c ⟶ d)
     (q : projLine.obj (g.obj c)) :
     (projLineCocycle g).component f (AddCommGrpCat.freeMk q) =
       CommRingCat.additiveUnitsEquiv (g.obj d) (Additive.ofMul (projLine.rowUnit (g.map f) q)) := by
   rw [projLineCocycle_component, AddCommGrpCat.freeDesc_apply]
 
-/-- Restricting `projLineCocycle g` along `φ : C' ⥤ C` yields `projLineCocycle (φ ⋙ g)`. -/
+/-- Restricting {lean}`projLineCocycle g` along {lean}`φ : C' ⥤ C` yields
+{lean}`projLineCocycle (φ ⋙ g)`. -/
 @[simp]
 theorem projLineCocycle_whiskerLeft (φ : C' ⥤ C) (g : C ⥤ CommRingCat.{w}) :
     (projLineCocycle g).whiskerLeft φ = projLineCocycle (φ ⋙ g) := by
@@ -109,18 +128,20 @@ theorem projLineCocycle_whiskerLeft (φ : C' ⥤ C) (g : C ⥤ CommRingCat.{w}) 
   -- Both sides are `freeDesc` of the same function into `CommRingCat.additiveUnits.obj _`.
   rfl
 
-/-- The extension class of `𝒪(1)` in `Ext¹(ℤ[g ⋙ projLine], g ⋙ CommRingCat.additiveUnits)`. -/
+/-- The extension class of $`\mathcal{O}(1)` in
+{lean}`Ext (g ⋙ projLine ⋙ AddCommGrpCat.free) (g ⋙ CommRingCat.additiveUnits) 1`. -/
 noncomputable def projLineO1Class (g : C ⥤ CommRingCat.{w})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :
     Ext.{t} (g ⋙ projLine ⋙ AddCommGrpCat.free) (g ⋙ CommRingCat.additiveUnits) 1 :=
   (projLineCocycle g).extClass
 
-/-- Defining equation of `TauCeti.projLineO1Class`. -/
+/-- Defining equation of {name}`TauCeti.projLineO1Class`. -/
 theorem projLineO1Class_def (g : C ⥤ CommRingCat.{w}) [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :
     projLineO1Class.{t} g = (projLineCocycle g).extClass := by
   rfl
 
-/-- Restricting `projLineO1Class g` along `φ : C' ⥤ C` yields `projLineO1Class (φ ⋙ g)`. -/
+/-- Restricting {lean}`projLineO1Class g` along {lean}`φ : C' ⥤ C` yields
+{lean}`projLineO1Class (φ ⋙ g)`. -/
 @[simp]
 theorem mapExactFunctor_projLineO1Class_whiskeringLeft (φ : C' ⥤ C) (g : C ⥤ CommRingCat.{w})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})] :
@@ -130,9 +151,11 @@ theorem mapExactFunctor_projLineO1Class_whiskeringLeft (φ : C' ⥤ C) (g : C �
   rw [projLineO1Class_def, projLineO1Class_def,
     FunctorCocycle.mapExactFunctor_extClass_whiskeringLeft, projLineCocycle_whiskerLeft]
 
-/-- The `𝒪(1)` class `projLineO1Class g` pulls back to zero along `b : Y ⟶ g ⋙ projLine` whenever
-there is a family of units `v c x : (g.obj c)ˣ` satisfying the twisted naturality identity
-`Units.map (g.map f) (v c x) = projLine.rowUnit (g.map f) (b.app c x) * v d (Y.map f x)`. -/
+/-- The $`\mathcal{O}(1)` class {lean}`projLineO1Class g` pulls back to zero along
+{lean}`b : Y ⟶ g ⋙ projLine` whenever there is a family of units $`v(c, x) : g(c)^\times` satisfying
+the twisted naturality identity
+{lean}`∀ {c d : C} (f : c ⟶ d) (x : Y.obj c), Units.map (g.map f).hom.toMonoidHom (v c x) = projLine.rowUnit (g.map f) (b.app c x) * v d (Y.map f x)`.
+-/
 theorem mk₀_comp_projLineO1Class_eq_zero_of_units {g : C ⥤ CommRingCat.{w}}
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] {Y : C ⥤ Type w} (b : Y ⟶ g ⋙ projLine)
     (v : ∀ c : C, Y.obj c → (g.obj c)ˣ)
@@ -154,9 +177,9 @@ theorem mk₀_comp_projLineO1Class_eq_zero_of_units {g : C ⥤ CommRingCat.{w}}
     Functor.comp_map (F := g)]
   rw [CommRingCat.additiveUnits_map_additiveUnitsEquiv, hv f x, ofMul_mul, map_add]
 
-/-- The `𝒪(1)` class `projLineO1Class g` pulls back to zero along `b : Y ⟶ g ⋙ projLine` whenever
-an equivariant coordinate `coord` of `projLine` (transforming by `projLine.rowUnit`) takes unit
-values on the image of `b`. -/
+/-- The $`\mathcal{O}(1)` class {lean}`projLineO1Class g` pulls back to zero along
+{lean}`b : Y ⟶ g ⋙ projLine` whenever an equivariant coordinate {lean}`coord` of {name}`projLine`
+(transforming by {name}`projLine.rowUnit`) takes unit values on the image of {lean}`b`. -/
 theorem mk₀_comp_projLineO1Class_eq_zero_of_coord {g : C ⥤ CommRingCat.{w}}
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] {Y : C ⥤ Type w}
     (coord : ∀ {R : CommRingCat.{w}}, projLine.obj R → R)
@@ -173,8 +196,9 @@ theorem mk₀_comp_projLineO1Class_eq_zero_of_coord {g : C ⥤ CommRingCat.{w}}
   simpa only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
     IsUnit.unit_spec, ← hnat] using hcoord (g.map f) (b.app c x)
 
-/-- The `𝒪(1)` class `projLineO1Class g` pulls back to zero along any map `b : Y ⟶ g ⋙ projLine`
-whose image lands in the locus where the first coordinate of `unimodularRow` is a unit. -/
+/-- The $`\mathcal{O}(1)` class {lean}`projLineO1Class g` pulls back to zero along any map
+{lean}`b : Y ⟶ g ⋙ projLine` whose image lands in the locus where the first coordinate of
+{name (full := TauCeti.projLine.unimodularRow)}`unimodularRow` is a unit. -/
 theorem mk₀_comp_projLineO1Class_eq_zero_of_isUnit_fst {g : C ⥤ CommRingCat.{w}}
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] {Y : C ⥤ Type w} (b : Y ⟶ g ⋙ projLine)
     (hunit : ∀ (c : C) (x : Y.obj c), IsUnit (projLine.unimodularRow (b.app c x)).fst) :
@@ -184,8 +208,9 @@ theorem mk₀_comp_projLineO1Class_eq_zero_of_isUnit_fst {g : C ⥤ CommRingCat.
   mk₀_comp_projLineO1Class_eq_zero_of_coord (fun q ↦ (projLine.unimodularRow q).fst)
     (fun φ q ↦ projLine.fst_unimodularRow_map φ q) b hunit
 
-/-- The `𝒪(1)` class `projLineO1Class g` pulls back to zero along any map `b : Y ⟶ g ⋙ projLine`
-whose image lands in the locus where the second coordinate of `unimodularRow` is a unit. -/
+/-- The $`\mathcal{O}(1)` class {lean}`projLineO1Class g` pulls back to zero along any map
+{lean}`b : Y ⟶ g ⋙ projLine` whose image lands in the locus where the second coordinate of
+{name (full := TauCeti.projLine.unimodularRow)}`unimodularRow` is a unit. -/
 theorem mk₀_comp_projLineO1Class_eq_zero_of_isUnit_snd {g : C ⥤ CommRingCat.{w}}
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] {Y : C ⥤ Type w} (b : Y ⟶ g ⋙ projLine)
     (hunit : ∀ (c : C) (x : Y.obj c), IsUnit (projLine.unimodularRow (b.app c x)).snd) :
@@ -195,8 +220,9 @@ theorem mk₀_comp_projLineO1Class_eq_zero_of_isUnit_snd {g : C ⥤ CommRingCat.
   mk₀_comp_projLineO1Class_eq_zero_of_coord (fun q ↦ (projLine.unimodularRow q).snd)
     (fun φ q ↦ projLine.snd_unimodularRow_map φ q) b hunit
 
-/-- The `𝒪(1)` class `projLineO1Class g` restricts to zero on the standard affine chart
-`projLine.affineChart` (where the first coordinate of `unimodularRow` is a unit). -/
+/-- The $`\mathcal{O}(1)` class {lean}`projLineO1Class g` restricts to zero on the standard affine
+chart {name}`projLine.affineChart` (where the first coordinate of
+{name (full := TauCeti.projLine.unimodularRow)}`unimodularRow` is a unit). -/
 @[simp]
 theorem mk₀_comp_projLineO1Class_affineChart_eq_zero (g : C ⥤ CommRingCat.{w})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :
@@ -206,8 +232,9 @@ theorem mk₀_comp_projLineO1Class_affineChart_eq_zero (g : C ⥤ CommRingCat.{w
   mk₀_comp_projLineO1Class_eq_zero_of_isUnit_fst (g.whiskerLeft projLine.affineChart.ι)
     fun _ x ↦ (projLine.mem_affineChart_iff x.val).mp x.property
 
-/-- The `𝒪(1)` class `projLineO1Class g` restricts to zero on the standard infinity chart
-`projLine.inftyChart` (where the second coordinate of `unimodularRow` is a unit). -/
+/-- The $`\mathcal{O}(1)` class {lean}`projLineO1Class g` restricts to zero on the standard infinity
+chart {name}`projLine.inftyChart` (where the second coordinate of
+{name (full := TauCeti.projLine.unimodularRow)}`unimodularRow` is a unit). -/
 @[simp]
 theorem mk₀_comp_projLineO1Class_inftyChart_eq_zero (g : C ⥤ CommRingCat.{w})
     [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] :

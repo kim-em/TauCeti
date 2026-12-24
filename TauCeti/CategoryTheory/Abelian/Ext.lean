@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 public import Mathlib.CategoryTheory.Linear.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ext` in degree zero, as modules
+# $`\operatorname{Ext}` in degree zero, as modules
 
-In a `k`-linear abelian category `C`, Mathlib's `Ext X Y 0` is `Hom(X, Y)`, `k`-linearly
-(`CategoryTheory.Abelian.Ext.linearEquiv₀`). This file packages that identification as an
-isomorphism in `ModuleCat k` and records that it is natural in both variables, for the functor
-`CategoryTheory.Abelian.linearExtFunctor k C 0 : Cᵒᵖ ⥤ C ⥤ ModuleCat k` on one side and the linear
-Yoneda functors on the other. Mathlib's local cohomology (`localCohomology`) is the colimit of a
+In a $`k`-linear abelian category $`C`, Mathlib's $`\operatorname{Ext}(X, Y, 0)` is
+$`\operatorname{Hom}(X, Y)`, $`k`-linearly ({name}`CategoryTheory.Abelian.Ext.linearEquiv₀`). This
+file packages that identification as an isomorphism in {name}`ModuleCat` over $`k` and records that
+it is natural in both variables, for the functor {name}`CategoryTheory.Abelian.linearExtFunctor`
+in degree $`0` (a functor $`C^{\mathrm{op}} \to (C \to \operatorname{ModuleCat}(k))`) on one side
+and the linear Yoneda functors on the other. Mathlib's local cohomology
+({name (scope := "Mathlib.Algebra.Homology.LocalCohomology")}`localCohomology`) is the colimit of a
 diagram of these functors.
 
 ## Main declarations
 
-* `CategoryTheory.extZeroIso`: the isomorphism `Ext⁰(X, Y) ≅ Hom(X, Y)` of `k`-modules, sending a
-  class to the morphism it represents (`CategoryTheory.extZeroIso_hom_apply`), with inverse
-  `CategoryTheory.Abelian.Ext.mk₀` (`CategoryTheory.extZeroIso_inv_apply`).
-* `CategoryTheory.extZeroIso_hom_naturality_left` and
-  `CategoryTheory.extZeroIso_hom_naturality_right`: it is natural in both variables.
+* {forward}`CategoryTheory.extZeroIso`: the isomorphism
+  $`\operatorname{Ext}^0(X, Y) \cong \operatorname{Hom}(X, Y)` of $`k`-modules, sending a class to
+  the morphism it represents ({forward}`CategoryTheory.extZeroIso_hom_apply`), with inverse
+  {name}`CategoryTheory.Abelian.Ext.mk₀` ({forward}`CategoryTheory.extZeroIso_inv_apply`).
+* {forward}`CategoryTheory.extZeroIso_hom_naturality_left` and
+  {forward}`CategoryTheory.extZeroIso_hom_naturality_right`: it is natural in both variables.
 -/
 
 public section
@@ -41,19 +47,21 @@ section Ring
 
 variable {k : Type t} [Ring k] [Linear k C]
 
-/-- The isomorphism `Ext⁰(X, Y) ≅ Hom(X, Y)` of `k`-modules: Mathlib's `Ext.linearEquiv₀`, as an
-isomorphism in `ModuleCat k`. -/
+/-- The isomorphism $`\operatorname{Ext}^0(X, Y) \cong \operatorname{Hom}(X, Y)` of
+{lean}`k`-modules: Mathlib's {name}`Ext.linearEquiv₀`, as an isomorphism in {lean}`ModuleCat k`. -/
 noncomputable def extZeroIso (X Y : C) :
     ModuleCat.of k (Ext.{v} X Y 0) ≅ ModuleCat.of k (X ⟶ Y) :=
   (Ext.linearEquiv₀ (R := k)).toModuleIso
 
-/-- `Ext⁰(X, Y) ≅ Hom(X, Y)` sends a class to the morphism it represents. -/
+/-- $`\operatorname{Ext}^0(X, Y) \cong \operatorname{Hom}(X, Y)` sends a class to the morphism it
+represents. -/
 @[simp]
 theorem extZeroIso_hom_apply {X Y : C} (x : Ext.{v} X Y 0) :
     (extZeroIso (k := k) X Y).hom x = Ext.addEquiv₀ x :=
   (rfl)
 
-/-- The inverse of `Ext⁰(X, Y) ≅ Hom(X, Y)` sends a morphism `f` to its class `Ext.mk₀ f`. -/
+/-- The inverse of $`\operatorname{Ext}^0(X, Y) \cong \operatorname{Hom}(X, Y)` sends a morphism
+{lean}`f` to its class {lean}`Ext.mk₀ f`. -/
 @[simp]
 theorem extZeroIso_inv_apply {X Y : C} (f : X ⟶ Y) :
     (extZeroIso (k := k) X Y).inv f = Ext.mk₀ f :=
@@ -65,8 +73,9 @@ section CommRing
 
 variable {k : Type t} [CommRing k] [Linear k C]
 
-/-- The isomorphism `Ext⁰(X, Y) ≅ Hom(X, Y)` is natural in `X`: precomposition with `f : X' ⟶ X`
-on `Hom(-, Y)` corresponds to the action of `linearExtFunctor k C 0` on `f`. -/
+/-- The isomorphism $`\operatorname{Ext}^0(X, Y) \cong \operatorname{Hom}(X, Y)` is natural in
+{lean}`X`: precomposition with $`f : X' \longrightarrow X` on $`\operatorname{Hom}(-, Y)`
+corresponds to the action of {lean}`linearExtFunctor k C 0` on {lean}`f`. -/
 @[reassoc]
 theorem extZeroIso_hom_naturality_left {X X' : C} (f : X' ⟶ X) (Y : C) :
     ((linearExtFunctor.{v} k C 0).map f.op).app Y ≫ (extZeroIso X' Y).hom =
@@ -77,8 +86,9 @@ theorem extZeroIso_hom_naturality_left {X X' : C} (f : X' ⟶ X) (Y : C) :
     Ext.mk₀ (f ≫ Ext.addEquiv₀ x)
   rw [Ext.mk₀_addEquiv₀_apply, ← Ext.mk₀_comp_mk₀, Ext.mk₀_addEquiv₀_apply]
 
-/-- The isomorphism `Ext⁰(X, Y) ≅ Hom(X, Y)` is natural in `Y`: postcomposition with `g : Y ⟶ Y'`
-on `Hom(X, -)` corresponds to the action of `linearExtFunctor k C 0` on `g`. -/
+/-- The isomorphism $`\operatorname{Ext}^0(X, Y) \cong \operatorname{Hom}(X, Y)` is natural in
+{lean}`Y`: postcomposition with $`g : Y \longrightarrow Y'` on $`\operatorname{Hom}(X, -)`
+corresponds to the action of {lean}`linearExtFunctor k C 0` on {lean}`g`. -/
 @[reassoc]
 theorem extZeroIso_hom_naturality_right (X : C) {Y Y' : C} (g : Y ⟶ Y') :
     ((linearExtFunctor.{v} k C 0).obj (op X)).map g ≫ (extZeroIso X Y').hom =

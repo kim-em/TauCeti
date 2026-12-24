@@ -9,6 +9,8 @@ public import TauCeti.Analysis.VonNeumannAlgebra.Affiliated
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral.Conj
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Basic
 
+set_option doc.verso true
+
 /-!
 # Spectral affiliation of self-adjoint partial operators
 
@@ -18,14 +20,14 @@ equivalent to membership of every canonical spectral projection in the algebra.
 These assertions concern the full partial operators and their original domains.
 
 The affiliation predicate requires a dense domain, but not graph closedness.
-Spectral integrals are closed by `TauCeti.ProjValMeasure.isClosed_spectralIntegral`;
-self-adjoint operators are closed by `IsSelfAdjoint.isClosed`.
+Spectral integrals are closed by {name}`TauCeti.ProjValMeasure.isClosed_spectralIntegral`;
+self-adjoint operators are closed by {name}`IsSelfAdjoint.isClosed`.
 
 ## References
 
-* F. J. Murray and J. von Neumann, *On rings of operators*, Annals of Mathematics
+* F. J. Murray and J. von Neumann, _On rings of operators_, Annals of Mathematics
   37 (1936), 116–229.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Section 5.5.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Section 5.5.
 -/
 
 public section

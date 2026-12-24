@@ -14,43 +14,49 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.Algebra.Category.CommAlgCat.Away.Points
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Basic
 public import TauCeti.CategoryTheory.Subfunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski descent and partitions for functors on categories of rings
 
-Let `C` be a category whose objects carry commutative rings through a functor
-`ι : C ⥤ CommRingCat`, as the test rings of a cohomology theory of functors do. This file states
-the two conditions on a coefficient functor `F : C ⥤ AddCommGrpCat` that relate the cohomology of
-functors on `C` to the Zariski topology of the rings `ι A`.
+Let $`C` be a category whose objects carry commutative rings through a functor
+$`\iota \colon C \to \mathsf{CommRingCat}`, as the test rings of a cohomology theory of functors
+do. This file states the two conditions on a coefficient functor
+$`F \colon C \to \mathsf{AddCommGrpCat}` that relate the cohomology of functors on $`C` to the
+Zariski topology of the rings $`\iota(A)`.
 
-* `CategoryTheory.Subfunctor.IsZariskiLocallyTop ι U`: a subfunctor `U` of `Y : C ⥤ Type w` is
-  *Zariski-locally everything*: for every point `y ∈ Y(A)` and every maximal ideal `m` of `ι A`
-  there is `a ∉ m` such that `y` lands in `U` along every map `f : A ⟶ B` for which `ι f` makes `a`
-  a unit.
-* `CategoryTheory.HasZariskiDescent ι F`: every Zariski-locally everything subfunctor is dense
-  for `F` (`CategoryTheory.Subfunctor.IsDenseFor`).
-* `CategoryTheory.HasPartitions ι F`: an object can be cut along each idempotent `e ≠ 1` of its
-  ring, by a universal map killing `e` whose ring map is the quotient by `e`; and whenever two maps
-  out of `A` identify `ι A` with a product of rings, they identify `F A` with the product of the
-  corresponding groups.
+* {forward}`CategoryTheory.Subfunctor.IsZariskiLocallyTop`: a subfunctor $`U` of a functor
+  $`Y \colon C \to \mathsf{Type}_w` is _Zariski-locally everything_ (relative to $`\iota`): for
+  every point $`y \in Y(A)` and every maximal ideal $`m` of $`\iota(A)` there is $`a \notin m`
+  such that $`y` lands in $`U` along every map $`f \colon A \to B` for which $`\iota(f)` makes
+  $`a` a unit.
+* {forward}`CategoryTheory.HasZariskiDescent` (for $`\iota` and $`F`): every Zariski-locally
+  everything subfunctor is dense for $`F` ({name}`CategoryTheory.Subfunctor.IsDenseFor`).
+* {forward}`CategoryTheory.HasPartitions` (for $`\iota` and $`F`): an object can be cut along each
+  idempotent $`e \neq 1` of its ring, by a universal map killing $`e` whose ring map is the
+  quotient by $`e`; and whenever two maps out of $`A` identify $`\iota(A)` with a product of rings,
+  they identify $`F(A)` with the product of the corresponding groups.
 
 The whole functor is Zariski-locally everything, and such subfunctors are stable under enlarging,
-under finite intersections, and under restriction along a functor `φ : C' ⥤ C`
-(`CategoryTheory.Subfunctor.whiskerLeft`). Over local rings
+under finite intersections, and under restriction along a functor $`\varphi \colon C' \to C`
+({name}`CategoryTheory.Subfunctor.whiskerLeft`). Over local rings
 they contain every point, so every coefficient functor has Zariski descent when all the rings
-`ι A` are local (`CategoryTheory.hasZariskiDescent_of_isLocalRing`). A coefficient functor with
-partitions vanishes on objects whose ring is zero (`CategoryTheory.HasPartitions.subsingleton`).
-Furthermore, a cover of `Spec B` by basic opens `D(a i)` makes the supremum of the basic-open
-subfunctors `TauCeti.CommAlgCat.basicOpen g (a i)` Zariski-locally everything
-(`TauCeti.CommAlgCat.isZariskiLocallyTop_iSup_basicOpen`).
+$`\iota(A)` are local ({forward}`CategoryTheory.hasZariskiDescent_of_isLocalRing`). A coefficient
+functor with partitions vanishes on objects whose ring is zero
+({forward}`CategoryTheory.HasPartitions.subsingleton`). Furthermore, a cover of
+$`\operatorname{Spec} B` by basic opens $`D(a_i)` makes the supremum of the basic-open subfunctors
+$`\operatorname{basicOpen}(g, a_i)` ({name}`TauCeti.CommAlgCat.basicOpen`) Zariski-locally
+everything ({forward}`TauCeti.CommAlgCat.isZariskiLocallyTop_iSup_basicOpen`).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/Basic.lean` (declarations `New.Variety.IsZariskiLocallyTop`,
-  `New.Variety.HasZariskiDescent`, `New.Variety.HasPartitions`,
-  `New.Variety.IsQuotientByElem`, `New.Variety.IsZariskiLocallyTop.whisker`); Apache 2.0,
-  Copyright 2026 Anthropic, PBC. The definitions are adapted from these declarations.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/Etale/Basic.lean (the source's definitions of Zariski-locally everything
+  subfunctors, of Zariski descent, of partitions and of quotients by an element, and its lemma
+  that Zariski-locally everything subfunctors are stable under whiskering); Apache 2.0, Copyright
+  2026 Anthropic, PBC. The definitions are adapted from these declarations.
 -/
 
 public section
@@ -63,44 +69,46 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] (ι : C ⥤ CommRingCat.{w'})
 
-/-- A subfunctor `U` of `Y : C ⥤ Type w` is *Zariski-locally everything* for the rings `ι A`: for
-every `y ∈ Y(A)` and every maximal ideal `m` of `ι A` there is `a ∉ m` such that `Y(f)(y) ∈ U(B)`
-for every `f : A ⟶ B` for which `ι f` sends `a` to a unit. -/
+/-- A subfunctor {lean}`U` of {lean}`Y : C ⥤ Type w` is _Zariski-locally everything_ for the rings
+$`\iota A`: for every $`y \in Y(A)` and every maximal ideal $`m` of $`\iota A` there is
+$`a \notin m` such that $`Y(f)(y) \in U(B)` for every $`f : A \longrightarrow B` for which
+$`\iota f` sends $`a` to a unit. -/
 def Subfunctor.IsZariskiLocallyTop {Y : C ⥤ Type w} (U : Subfunctor Y) : Prop :=
   ∀ (A : C) (y : Y.obj A) (m : Ideal (ι.obj A)), m.IsMaximal →
     ∃ a ∉ m, ∀ (B : C) (f : A ⟶ B), IsUnit (ι.map f a) → Y.map f y ∈ U.obj B
 
-/-- Unfolding characterization of `Subfunctor.IsZariskiLocallyTop`. -/
+/-- Unfolding characterization of {name}`Subfunctor.IsZariskiLocallyTop`. -/
 lemma Subfunctor.isZariskiLocallyTop_iff {Y : C ⥤ Type w} (U : Subfunctor Y) :
     U.IsZariskiLocallyTop ι ↔
       ∀ (A : C) (y : Y.obj A) (m : Ideal (ι.obj A)), m.IsMaximal →
         ∃ a ∉ m, ∀ (B : C) (f : A ⟶ B), IsUnit (ι.map f a) → Y.map f y ∈ U.obj B :=
   Iff.rfl
 
-/-- A coefficient functor `F` has *Zariski descent* for the rings `ι A` if every subfunctor that is
-Zariski-locally everything is dense for `F`. -/
+/-- A coefficient functor {lean}`F` has _Zariski descent_ for the rings $`\iota A` if every
+subfunctor that is Zariski-locally everything is dense for {lean}`F`. -/
 def HasZariskiDescent [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] (F : C ⥤ AddCommGrpCat.{w}) : Prop :=
   ∀ ⦃Y : C ⥤ Type w⦄ (U : Subfunctor Y), U.IsZariskiLocallyTop ι → U.IsDenseFor.{t} F
 
-/-- Unfolding characterization of `HasZariskiDescent`. -/
+/-- Unfolding characterization of {name}`HasZariskiDescent`. -/
 lemma hasZariskiDescent_iff [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] (F : C ⥤ AddCommGrpCat.{w}) :
     HasZariskiDescent.{t} ι F ↔
       ∀ ⦃Y : C ⥤ Type w⦄ (U : Subfunctor Y), U.IsZariskiLocallyTop ι → U.IsDenseFor.{t} F :=
   Iff.rfl
 
-/-- A coefficient functor `F` has *partitions* for the rings `ι A` if
-(i) every idempotent `e ≠ 1` of `ι A` is killed by a map `π : A ⟶ B` through which every map
-killing `e` factors uniquely, and `ι π` is onto with kernel inside the ideal `(e)`; and
-(ii) whenever two maps `π₁ : A ⟶ B₁` and `π₂ : A ⟶ B₂` identify `ι A` with `ι B₁ × ι B₂`, they
-identify `F A` with `F B₁ × F B₂`. -/
+/-- A coefficient functor {lean}`F` has _partitions_ for the rings $`\iota A` if (i) every
+idempotent $`e \ne 1` of $`\iota A` is killed by a map $`\pi : A \longrightarrow B` through which
+every map killing $`e` factors uniquely, and $`\iota \pi` is onto with kernel inside the ideal
+$`(e)`; and (ii) whenever two maps $`\pi_1 : A \longrightarrow B_1` and
+$`\pi_2 : A \longrightarrow B_2` identify $`\iota A` with $`\iota B_1 \times \iota B_2`, they
+identify $`F A` with $`F B_1 \times F B_2`. -/
 structure HasPartitions (F : C ⥤ AddCommGrpCat.{w}) : Prop where
-  /-- Every idempotent `e ≠ 1` of `ι A` has a universal map killing it, whose ring map is the
-  quotient by `e`. -/
+  /-- Every idempotent $`e \ne 1` of $`\iota A` has a universal map killing it, whose ring map is
+  the quotient by {lean}`e`. -/
   exists_quotient {A : C} {e : ι.obj A} (he : IsIdempotentElem e) (h1 : e ≠ 1) :
     ∃ (B : C) (π : A ⟶ B), ι.map π e = 0 ∧ Function.Surjective (ι.map π) ∧
       RingHom.ker (ι.map π).hom ≤ Ideal.span {e} ∧
       ∀ ⦃B' : C⦄ (f : A ⟶ B'), ι.map f e = 0 → ∃! g : B ⟶ B', π ≫ g = f
-  /-- Two maps that split the ring of `A` as a product split the group `F A` as a product. -/
+  /-- Two maps that split the ring of {lean}`A` as a product split the group $`F A` as a product. -/
   bijective_prod {A B₁ B₂ : C} (π₁ : A ⟶ B₁) (π₂ : A ⟶ B₂) :
     Function.Bijective (fun x : ι.obj A ↦ (ι.map π₁ x, ι.map π₂ x)) →
       Function.Bijective (fun x : F.obj A ↦ (F.map π₁ x, F.map π₂ x))
@@ -132,8 +140,8 @@ lemma IsZariskiLocallyTop.inf {U V : Subfunctor Y} (hU : U.IsZariskiLocallyTop �
   rw [map_mul] at hf
   exact ⟨hU B f (isUnit_of_mul_isUnit_left hf), hV B f (isUnit_of_mul_isUnit_right hf)⟩
 
-/-- Restricting along `φ : C' ⥤ C` preserves being Zariski-locally everything, for the rings
-`ι (φ A')`. -/
+/-- Restricting along {lean}`φ : C' ⥤ C` preserves being Zariski-locally everything, for the rings
+$`\iota (\varphi A')`. -/
 lemma IsZariskiLocallyTop.whiskerLeft {C' : Type u'} [Category.{v'} C'] (φ : C' ⥤ C)
     {U : Subfunctor Y} (hU : U.IsZariskiLocallyTop ι) :
     (U.whiskerLeft φ).IsZariskiLocallyTop (φ ⋙ ι) := fun A y m hm ↦ by
@@ -150,7 +158,7 @@ lemma IsZariskiLocallyTop.mem_of_isLocalRing {U : Subfunctor Y} (hU : U.IsZarisk
 
 end Subfunctor
 
-/-- If every ring `ι A` is local, every coefficient functor has Zariski descent: a
+/-- If every ring $`\iota A` is local, every coefficient functor has Zariski descent: a
 Zariski-locally everything subfunctor is then the whole functor. -/
 lemma hasZariskiDescent_of_isLocalRing [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
     [∀ A, IsLocalRing (ι.obj A)] (F : C ⥤ AddCommGrpCat.{w}) : HasZariskiDescent.{t} ι F :=
@@ -160,7 +168,8 @@ lemma hasZariskiDescent_of_isLocalRing [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
 
 variable {ι} in
 /-- A coefficient functor with partitions vanishes on every object whose ring is zero: the two
-copies of the identity split the zero ring as a product, so they split `F A` as `F A × F A`. -/
+copies of the identity split the zero ring as a product, so they split $`F A` as $`F A \times F A`.
+-/
 lemma HasPartitions.subsingleton {F : C ⥤ AddCommGrpCat.{w}} (hF : HasPartitions ι F) {A : C}
     [Subsingleton (ι.obj A)] : Subsingleton (F.obj A) := by
   have h := (hF.bijective_prod (𝟙 A) (𝟙 A)
@@ -174,8 +183,10 @@ end CategoryTheory
 
 namespace TauCeti.CommAlgCat
 
-/-- A cover of `Spec B` by basic opens `PrimeSpectrum.basicOpen (a i)` gives a Zariski-locally
-everything supremum of basic open subfunctors `basicOpen g (a i)`. -/
+/-- A cover of $`\operatorname{Spec} B` by basic opens {name}`PrimeSpectrum.basicOpen` of $`a(i)`
+gives a Zariski-locally everything supremum of basic open subfunctors
+$`\operatorname{basicOpen}(g, a(i))`.
+-/
 theorem isZariskiLocallyTop_iSup_basicOpen {C : Type u'} [Category.{v'} C]
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (g : C ⥤ CommAlgCat.{u} A) {ι' : Sort*} (a : ι' → B)

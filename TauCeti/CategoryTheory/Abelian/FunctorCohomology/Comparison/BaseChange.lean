@@ -8,29 +8,37 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ScalarUnitIso
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.BaseChange
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base-change transport for `Ext` comparison maps
+# Base-change transport for $`\operatorname{Ext}` comparison maps
 
-This file proves base-change transport principles for `IsExtComparisonBijective` used in passing
-from mod-`p`/almost coefficients to completed period coefficients:
+This file proves base-change transport principles for
+{name (full := CategoryTheory.Functor.IsExtComparisonBijective)}`IsExtComparisonBijective` used in
+passing from mod-$`p`/almost coefficients to completed period coefficients:
 
-* `CategoryTheory.Functor.extComparisonLinearMap_comp_extBaseChange` and
-  `CategoryTheory.Functor.IsExtComparisonBijective.tensorLeft`: `extComparisonLinearMap` commutes
-  with `extBaseChange`, so comparison bijectivity passes to `M ⊗[S] -` whenever `extBaseChange M`
-  is bijective on source and target.
-* `CategoryTheory.Functor.IsExtComparisonBijective.tensorLeft_of_comp_eq_smul_id`: combining base
-  change with `ModuleCat.tensorLeftIsoOfCompEqSmul`, if `u : P ⟶ B` admits componentwise maps
-  `v b` composing with `u.app b` to `τ • 𝟙` in both orders, `algebraMap S K τ` is a unit, and
-  `extBaseChange K` is bijective on source and target for `P ⋙ Q`, then `Ext` comparison
-  bijectivity transports from `P ⋙ Q` to `B ⋙ Q ⋙ tensorLeft (ModuleCat.of S K)`.
+* {forward}`CategoryTheory.Functor.extComparisonLinearMap_comp_extBaseChange` and
+  {forward}`CategoryTheory.Functor.IsExtComparisonBijective.tensorLeft`:
+  {name (full := CategoryTheory.Functor.extComparisonLinearMap)}`extComparisonLinearMap` commutes
+  with {name (full := CategoryTheory.Functor.extBaseChange)}`extBaseChange`, so comparison
+  bijectivity passes to $`M \otimes_{S} -` whenever $`\operatorname{extBaseChange}(M)` is bijective
+  on source and target.
+* {forward}`CategoryTheory.Functor.IsExtComparisonBijective.tensorLeft_of_comp_eq_smul_id`:
+  combining base change with {name}`ModuleCat.tensorLeftIsoOfCompEqSmul`, if
+  $`u : P \longrightarrow B` admits componentwise maps $`v(b)` composing with the component
+  {name}`CategoryTheory.NatTrans.app` of $`u` at $`b` to $`\tau \cdot 𝟙` in both orders,
+  $`\operatorname{algebraMap}(S, K, \tau)` is a unit, and $`\operatorname{extBaseChange}(K)` is
+  bijective on source and target for $`P \ggg Q`, then $`\operatorname{Ext}` comparison bijectivity
+  transports from $`P \ggg Q` to $`B \ggg Q \ggg (K \otimes_{S} -)`.
 
 ## References
 
-* `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean`
-  (`New.Variety.CoeffCompBijective.periodAlg_of_almostCoeff`).
+* grh-lean (https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
+  Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean (the source's theorem transporting
+  coefficient comparison bijectivity from almost coefficients to the period algebra).
 -/
 
 public section
@@ -46,7 +54,7 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C']
   [HasExt.{t} (C ⥤ AddCommGrpCat.{w})] [HasExt.{t'} (C' ⥤ AddCommGrpCat.{w})]
   {N : C ⥤ AddCommGrpCat.{w}} {N' : C' ⥤ AddCommGrpCat.{w}} {φ : C' ⥤ C}
 
-/-- `extComparisonLinearMap` commutes with the base-change map `extBaseChange`. -/
+/-- {name}`extComparisonLinearMap` commutes with the base-change map {name}`extBaseChange`. -/
 theorem extComparisonLinearMap_comp_extBaseChange
     {S : Type w} [CommRing S] (M : Type w) [AddCommGroup M] [Module S M]
     {Φ : C ⥤ ModuleCat.{w} S} {Φ' : C' ⥤ ModuleCat.{w} S}
@@ -63,8 +71,9 @@ theorem extComparisonLinearMap_comp_extBaseChange
   exact extComparison_comp_mk₀ φ (whiskerLeft_tensorLeftMk_comp_moduleCoeffMap m β) α
     (ExtWithAction.toExt _ x)
 
-/-- If the `Ext` comparison map for `β` is bijective and `extBaseChange M` is bijective on source
-and target, then the `Ext` comparison map for `M ⊗[S] β` is bijective. -/
+/-- If the $`\operatorname{Ext}` comparison map for {lean}`β` is bijective and
+$`\operatorname{extBaseChange}(M)` is bijective on source and target, then the $`\operatorname{Ext}`
+comparison map for $`M \otimes_{S} \beta` is bijective. -/
 theorem IsExtComparisonBijective.tensorLeft
     {S : Type w} [CommRing S] (M : Type w) [AddCommGroup M] [Module S M]
     {Φ : C ⥤ ModuleCat.{w} S} {Φ' : C' ⥤ ModuleCat.{w} S}
@@ -84,10 +93,11 @@ theorem IsExtComparisonBijective.tensorLeft
   simp only [LinearMap.coe_comp] at heq
   exact ((hN n).of_comp_iff _).mp (heq.symm ▸ (hN' n).comp hten)
 
-/-- Combining base change and scalar-unit inversion: if `Ext` comparison is bijective for `P ⋙ Q`,
-`extBaseChange K` is bijective on source and target for `P ⋙ Q`, and `u : P ⟶ B` has componentwise
-inverses up to `τ` with `algebraMap S K τ` a unit, then `Ext` comparison is bijective for
-`B ⋙ Q ⋙ tensorLeft (ModuleCat.of S K)`. -/
+/-- Combining base change and scalar-unit inversion: if $`\operatorname{Ext}` comparison is
+bijective for {lean}`P ⋙ Q`, $`\operatorname{extBaseChange}(K)` is bijective on source and target
+for {lean}`P ⋙ Q`, and $`u : P \longrightarrow B` has componentwise inverses up to {lean}`τ` with
+{lean}`algebraMap S K τ` a unit, then $`\operatorname{Ext}` comparison is bijective for
+{lean}`B ⋙ Q ⋙ tensorLeft (ModuleCat.of S K)`. -/
 theorem IsExtComparisonBijective.tensorLeft_of_comp_eq_smul_id
     {D : Type uD} [Category.{vD} D] {S K : Type w} [CommRing S] [Ring K] [Algebra S K]
     {τ : S} (hτ : IsUnit (algebraMap S K τ))

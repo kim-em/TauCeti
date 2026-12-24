@@ -8,49 +8,56 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Algebra.Map
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.CategoryTheory.AInfinity.HomotopyCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of the Hom complexes of an A-infinity category
 
-Let `𝒞` be an `A∞` category on a graded linear quiver `C`.  Every operation of the total algebra of
-morphisms sends a string of morphisms `X ⟶ Y` back to a morphism `X ⟶ Y`: a string of length at
-least two is composable only when `X = Y`, and is sent to zero otherwise
-(`TauCeti.AInfinityCategory.m_homInclusion_mem_range`).  So each hom module is a sub-`A∞` algebra
-of the total algebra, `TauCeti.AInfinityCategory.homAlgebra`, whose unary operation is the Hom
-differential `m₁`.  For `X = Y` it is the endomorphism `A∞` algebra of `X`; for `X ≠ Y` its
-operations of arity at least two vanish.  Its cohomology is the cohomology `H(Hom(X, Y), m₁)` of
-the Hom complex, in all degrees at once, and the `A∞` algebra API (cycles, boundaries, cohomology
-classes, the grading of cohomology, and over a field the cohomology contraction) applies to it.
+Let $`\mathcal{C}` be an $`A_\infty` category on a graded linear quiver $`C`. Every operation of the
+total algebra of morphisms sends a string of morphisms $`X \longrightarrow Y` back to a morphism
+$`X \longrightarrow Y`: a string of length at least two is composable only when $`X = Y`, and is
+sent to zero otherwise ({forward}`TauCeti.AInfinityCategory.m_homInclusion_mem_range`). So each hom
+module is a sub-$`A_\infty` algebra of the total algebra,
+{forward}`TauCeti.AInfinityCategory.homAlgebra`, whose unary operation is the Hom differential
+$`m_1`. For $`X = Y` it is the endomorphism $`A_\infty` algebra of $`X`; for $`X \ne Y` its
+operations of arity at least two vanish. Its cohomology is the cohomology
+$`H(\operatorname{Hom}(X, Y), m_1)` of the Hom complex, in all degrees at once, and the $`A_\infty`
+algebra API (cycles, boundaries, cohomology classes, the grading of cohomology, and over a field the
+cohomology contraction) applies to it.
 
 The composite of two closed morphisms is closed, and its class depends only on the classes of the
-factors (`TauCeti.AInfinityCategory.cohomologyClass_comp_congr`).  The Hom cohomologies are the hom
-modules of the **cohomology quiver** `TauCeti.AInfinityCategory.CohomologyQuiver`, which has one
-object for each object of `C`.  This quiver carries the minimal model of `𝒞`
-(`TauCeti/CategoryTheory/AInfinity/Transfer/Cohomology.lean`).
+factors ({forward}`TauCeti.AInfinityCategory.cohomologyClass_comp_congr`). The Hom cohomologies are
+the hom modules of the *cohomology quiver* {forward}`TauCeti.AInfinityCategory.CohomologyQuiver`,
+which has one object for each object of $`C`. This quiver carries the minimal model of
+$`\mathcal{C}` ({module -checked}`TauCeti.CategoryTheory.AInfinity.Transfer.Cohomology`).
 
 ## Main definitions
 
-* `TauCeti.AInfinityCategory.homAlgebra`: the hom module `X ⟶ Y` as a sub-`A∞` algebra of the
-  total algebra of morphisms.
-* `TauCeti.AInfinityCategory.CohomologyQuiver`: the graded linear quiver of Hom cohomologies.
-* `TauCeti.AInfinityCategory.cohomologyQuiverEquiv`: its objects are the objects of `C`.
+* {forward}`TauCeti.AInfinityCategory.homAlgebra`: the hom module $`X \longrightarrow Y` as a
+  sub-$`A_\infty` algebra of the total algebra of morphisms.
+* {forward}`TauCeti.AInfinityCategory.CohomologyQuiver`: the graded linear quiver of Hom
+  cohomologies.
+* {forward}`TauCeti.AInfinityCategory.cohomologyQuiverEquiv`: its objects are the objects of $`C`.
 
 ## Main results
 
-* `TauCeti.AInfinityCategory.m_homInclusion_mem_range`: the operations preserve every hom module.
-* `TauCeti.AInfinityCategory.homAlgebra_differential`: the unary operation of a hom module is the
-  Hom differential.
-* `TauCeti.AInfinityCategory.mem_homAlgebra_cycles` and
-  `TauCeti.AInfinityCategory.homAlgebra_boundaries`: its cycles are the closed morphisms and its
-  boundaries the exact ones.
-* `TauCeti.AInfinityCategory.homAlgebraCohomologyEquiv`: its cohomology is the cohomology
-  `ker m₁ ⧸ im m₁` of the Hom complex.
-* `TauCeti.AInfinityCategory.cohomologyClass_comp_congr`: composition is well defined on Hom
-  cohomology.
+* {forward}`TauCeti.AInfinityCategory.m_homInclusion_mem_range`: the operations preserve every hom
+  module.
+* {forward}`TauCeti.AInfinityCategory.homAlgebra_differential`: the unary operation of a hom module
+  is the Hom differential.
+* {forward}`TauCeti.AInfinityCategory.mem_homAlgebra_cycles` and
+  {forward}`TauCeti.AInfinityCategory.homAlgebra_boundaries`: its cycles are the closed morphisms
+  and its boundaries the exact ones.
+* {forward}`TauCeti.AInfinityCategory.homAlgebraCohomologyEquiv`: its cohomology is the cohomology
+  $`\ker m_1 / im m_1` of the Hom complex.
+* {forward}`TauCeti.AInfinityCategory.cohomologyClass_comp_congr`: composition is well defined on
+  Hom cohomology.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.
 -/
 
 public section
@@ -66,11 +73,11 @@ namespace AInfinityCategory
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   (𝒞 : AInfinityCategory R C)
 
-/-! ### Hom modules as sub-`A∞` algebras -/
+/-! ### Hom modules as sub-$`A_\infty` algebras -/
 
-/-- **Every operation of positive arity sends morphisms `X ⟶ Y` to a morphism `X ⟶ Y`.**  A
-string of morphisms `X ⟶ Y` of length at least two is composable only when `X = Y`, and is sent to
-zero otherwise. -/
+/-- *Every operation of positive arity sends morphisms $`X \longrightarrow Y` to a morphism
+$`X \longrightarrow Y`.* A string of morphisms $`X \longrightarrow Y` of length at least two is
+composable only when $`X = Y`, and is sent to zero otherwise. -/
 theorem m_homInclusion_mem_range (X Y : C) {n : ℕ} (hn : 0 < n)
     (x : Fin n → homModule (R := R) X Y) :
     𝒞.m n (fun i ↦ homInclusion X Y (x i)) ∈ LinearMap.range (homInclusion (R := R) X Y) := by
@@ -86,28 +93,31 @@ theorem m_homInclusion_mem_range (X Y : C) {n : ℕ} (hn : 0 < n)
       ⟨1, by omega⟩ rfl fun e ↦ h.2 e.symm]
     exact zero_mem _
 
-/-- The hom module `X ⟶ Y` of an `A∞` category, as a **sub-`A∞` algebra** of the total algebra of
-morphisms (`m_homInclusion_mem_range`).  Its unary operation is the Hom differential
-(`homAlgebra_differential`), so its cohomology is the cohomology of the Hom complex.  For `X ≠ Y`
-its operations of arity at least two vanish; for `X = Y` it is the endomorphism `A∞` algebra
-of `X`. -/
+/-- The hom module $`X \longrightarrow Y` of an $`A_\infty` category, as a *sub-$`A_\infty` algebra*
+of the total algebra of morphisms ({name}`m_homInclusion_mem_range`). Its unary operation is the Hom
+differential ({forward}`homAlgebra_differential`), so its cohomology is the cohomology of the Hom
+complex. For $`X \ne Y` its operations of arity at least two vanish; for $`X = Y` it is the
+endomorphism $`A_\infty` algebra of {lean}`X`. -/
 noncomputable def homAlgebra (X Y : C) : AInfinityAlgebra R (homModule (R := R) X Y) :=
   𝒞.toAInfinityAlgebra.comap (grading (R := R) X Y) (homInclusion X Y) (homInclusion_injective X Y)
     (fun p f ↦ by rw [𝒞.grading_eq, homInclusion_mem_totalGrading_piece_iff])
     (fun _ hn x ↦ 𝒞.m_homInclusion_mem_range X Y hn x)
 
-/-- The grading of the sub-`A∞` algebra of morphisms `X ⟶ Y` is the grading of the hom module. -/
+/-- The grading of the sub-$`A_\infty` algebra of morphisms $`X \longrightarrow Y` is the grading of
+the hom module. -/
 @[simp]
 theorem homAlgebra_grading (X Y : C) : (𝒞.homAlgebra X Y).grading = grading (R := R) X Y :=
   AInfinityAlgebra.comap_grading ..
 
-/-- The operations of the sub-`A∞` algebra of morphisms `X ⟶ Y` are those of the total algebra. -/
+/-- The operations of the sub-$`A_\infty` algebra of morphisms $`X \longrightarrow Y` are those of
+the total algebra. -/
 @[simp]
 theorem homInclusion_m_homAlgebra (X Y : C) (n : ℕ) (x : Fin n → homModule (R := R) X Y) :
     homInclusion X Y ((𝒞.homAlgebra X Y).m n x) = 𝒞.m n fun i ↦ homInclusion X Y (x i) :=
   AInfinityAlgebra.map_m_comap ..
 
-/-- The unary operation of the sub-`A∞` algebra of morphisms `X ⟶ Y` is the Hom differential. -/
+/-- The unary operation of the sub-$`A_\infty` algebra of morphisms $`X \longrightarrow Y` is the
+Hom differential. -/
 @[simp]
 theorem homAlgebra_differential (X Y : C) :
     (𝒞.homAlgebra X Y).differential = 𝒞.homDifferential X Y := by
@@ -120,30 +130,33 @@ theorem homAlgebra_differential (X Y : C) :
   fin_cases i
   rfl
 
-/-- The unary operation of the sub-`A∞` algebra of morphisms `X ⟶ Y` is the Hom differential,
-evaluated at a morphism. -/
+/-- The unary operation of the sub-$`A_\infty` algebra of morphisms $`X \longrightarrow Y` is the
+Hom differential, evaluated at a morphism. -/
 theorem homAlgebra_differential_apply (X Y : C) (f : homModule (R := R) X Y) :
     (𝒞.homAlgebra X Y).differential f = 𝒞.homDifferential X Y f := by
   rw [homAlgebra_differential]
 
-/-- A morphism is a cycle of the sub-`A∞` algebra of morphisms exactly when it is closed. -/
+/-- A morphism is a cycle of the sub-$`A_\infty` algebra of morphisms exactly when it is closed. -/
 theorem mem_homAlgebra_cycles {X Y : C} {f : homModule (R := R) X Y} :
     f ∈ (𝒞.homAlgebra X Y).cycles ↔ 𝒞.homDifferential X Y f = 0 := by
   rw [AInfinityAlgebra.cycles_def, homAlgebra_differential, LinearMap.mem_ker]
 
-/-- The boundaries of the sub-`A∞` algebra of morphisms are the exact morphisms. -/
+/-- The boundaries of the sub-$`A_\infty` algebra of morphisms are the exact morphisms. -/
 theorem homAlgebra_boundaries (X Y : C) :
     (𝒞.homAlgebra X Y).boundaries = LinearMap.range (𝒞.homDifferential X Y) := by
   rw [AInfinityAlgebra.boundaries_def, homAlgebra_differential]
 
-/-- The cycles of the sub-`A∞` algebra of morphisms are the kernel of the Hom differential. -/
+/-- The cycles of the sub-$`A_\infty` algebra of morphisms are the kernel of the Hom differential.
+-/
 theorem homAlgebra_cycles (X Y : C) :
     (𝒞.homAlgebra X Y).cycles = LinearMap.ker (𝒞.homDifferential X Y) := by
   rw [AInfinityAlgebra.cycles_def, homAlgebra_differential]
 
-/-- The cohomology of the sub-`A∞` algebra of morphisms `X ⟶ Y` is the cohomology
-`ker m₁ ⧸ im m₁` of the Hom complex, the source of the maps induced by `A∞` functors on Hom
-cohomology (`TauCeti.AInfinityFunctor.homCohomologyMap`). -/
+/-- The cohomology of the sub-$`A_\infty` algebra of morphisms $`X \longrightarrow Y` is the
+cohomology $`\ker m_1 / im m_1` of the Hom complex, the source of the maps induced by $`A_\infty`
+functors on Hom cohomology
+({name (scope := "TauCeti.CategoryTheory.AInfinity.Functor.QuasiEquivalence")}`TauCeti.AInfinityFunctor.homCohomologyMap`).
+-/
 noncomputable def homAlgebraCohomologyEquiv (X Y : C) :
     (𝒞.homAlgebra X Y).Cohomology ≃ₗ[R]
       (𝒞.homDifferential X Y).homology (𝒞.homDifferential_comp_homDifferential X Y) :=
@@ -169,7 +182,7 @@ theorem homAlgebraCohomologyEquiv_cohomologyClass {X Y : C} {f : homModule (R :=
   -- `LinearEquiv.ofEq` keeps the underlying morphism and only changes the membership proof.
   rfl
 
-/-- The composite of two cycles of the sub-`A∞` algebras of morphisms is a cycle. -/
+/-- The composite of two cycles of the sub-$`A_\infty` algebras of morphisms is a cycle. -/
 theorem comp_mem_homAlgebra_cycles {X Y Z : C} {g : homModule (R := R) Y Z}
     {f : homModule (R := R) X Y} (hg : g ∈ (𝒞.homAlgebra Y Z).cycles)
     (hf : f ∈ (𝒞.homAlgebra X Y).cycles) : 𝒞.comp X Y Z g f ∈ (𝒞.homAlgebra X Z).cycles := by
@@ -197,16 +210,17 @@ theorem cohomologyClass_comp_congr {X Y Z : C} {g g' : homModule (R := R) Y Z}
 
 /-! ### The cohomology quiver -/
 
-/-- The objects of the **cohomology quiver** of an `A∞` category `𝒞` on `C`: one object for each
-object of `C`.  Its hom module from `X` to `Y` is the cohomology of the Hom complex of `𝒞` from
-`X.obj` to `Y.obj`, with its grading by degree. -/
+/-- The objects of the *cohomology quiver* of an $`A_\infty` category {lean}`𝒞` on {lean}`C`: one
+object for each object of {lean}`C`. Its hom module from $`X` to $`Y` is the cohomology of the Hom
+complex of {lean}`𝒞` from {forward}`TauCeti.AInfinityCategory.CohomologyQuiver.obj` of $`X` to
+{forward}`TauCeti.AInfinityCategory.CohomologyQuiver.obj` of $`Y`, with its grading by degree. -/
 @[ext]
 structure CohomologyQuiver (𝒞 : AInfinityCategory R C) where
-  /-- The underlying object of `C`. -/
+  /-- The underlying object of {lean}`C`. -/
   obj : C
 
-/-- The cohomology quiver of an `A∞` category is a graded linear quiver, with the cohomology of the
-Hom complexes as its hom modules. -/
+/-- The cohomology quiver of an $`A_\infty` category is a graded linear quiver, with the cohomology
+of the Hom complexes as its hom modules. -/
 noncomputable instance : GradedLinearQuiver.{u, v, w} R 𝒞.CohomologyQuiver where
   homModule X Y := ModuleCat.of R (𝒞.homAlgebra X.obj Y.obj).Cohomology
   grading X Y := (𝒞.homAlgebra X.obj Y.obj).cohomologyGrading
@@ -221,7 +235,7 @@ the cohomology by degree. -/
 theorem grading_cohomologyQuiver (X Y : 𝒞.CohomologyQuiver) :
     grading (R := R) X Y = (𝒞.homAlgebra X.obj Y.obj).cohomologyGrading := (rfl)
 
-/-- The objects of the cohomology quiver are the objects of `C`. -/
+/-- The objects of the cohomology quiver are the objects of {lean}`C`. -/
 def cohomologyQuiverEquiv : 𝒞.CohomologyQuiver ≃ C where
   toFun X := X.obj
   invFun X := ⟨X⟩
@@ -232,8 +246,8 @@ object. -/
 theorem cohomologyQuiverEquiv_apply (X : 𝒞.CohomologyQuiver) : 𝒞.cohomologyQuiverEquiv X = X.obj :=
   (rfl)
 
-/-- The inverse identification of objects sends an object of `C` to the corresponding object of
-the cohomology quiver. -/
+/-- The inverse identification of objects sends an object of {lean}`C` to the corresponding object
+of the cohomology quiver. -/
 @[simp]
 theorem cohomologyQuiverEquiv_symm_apply (X : C) : 𝒞.cohomologyQuiverEquiv.symm X = ⟨X⟩ :=
   (rfl)

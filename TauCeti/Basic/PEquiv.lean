@@ -8,16 +8,20 @@ module
 public import Mathlib.Basic.PEquiv
 public import Mathlib.Basic.Opposite
 
+set_option doc.verso true
+
 /-!
 # Partial equivalences: composition and opposite types
 
-The composite `f.trans g` of partial equivalences sends `a` to `(f a).bind g`: to `none` when `f`
-leaves `a` unmatched, and to `g b` when `f a = some b`.
+The composite $`\operatorname{trans}(f, g)` of partial equivalences sends $`a` to
+{name}`Option.bind` of $`f(a)` and $`g`: to {name}`none` when $`f` leaves $`a` unmatched, and to
+$`g(b)` when $`f(a) = \operatorname{some}(b)`.
 
-A partial equivalence `f : α ≃. β` induces the partial equivalence `f.op : αᵒᵖ ≃. βᵒᵖ`, which acts
-as `f` on the underlying elements. It is the partial bijection of vertices carried by the opposite
-of a quiver with a partial translation: there arrows are reversed, and the vertices are relabelled
-along `Opposite.op`.
+A partial equivalence $`f : \alpha \simeq. \beta` induces the partial equivalence
+$`\operatorname{op}(f) : \alpha^{\mathrm{op}} \simeq. \beta^{\mathrm{op}}`, which acts as $`f` on
+the underlying elements. It is the partial bijection of vertices carried by the opposite of a quiver
+with a partial translation: there arrows are reversed, and the vertices are relabelled along
+{name}`Opposite.op`.
 -/
 
 public section
@@ -28,7 +32,8 @@ open Opposite
 
 variable {α β γ : Type*}
 
-/-- The partial equivalence `αᵒᵖ ≃. βᵒᵖ` which acts as `f` on the underlying elements. -/
+/-- The partial equivalence {lean}`αᵒᵖ ≃. βᵒᵖ` which acts as {lean}`f` on the underlying elements.
+-/
 protected def op (f : α ≃. β) : αᵒᵖ ≃. βᵒᵖ where
   toFun a := (f (unop a)).map op
   invFun b := (f.symm (unop b)).map op
@@ -44,7 +49,8 @@ protected def op (f : α ≃. β) : αᵒᵖ ≃. βᵒᵖ where
 theorem op_apply (f : α ≃. β) (a : αᵒᵖ) : f.op a = (f (unop a)).map op :=
   (rfl)
 
-/-- `f.op` sends `a` to `b` exactly when `f` sends `unop a` to `unop b`. -/
+/-- {lean}`f.op` sends {lean}`a` to {lean}`b` exactly when {lean}`f` sends {lean}`unop a` to
+{lean}`unop b`. -/
 theorem op_eq_some (f : α ≃. β) {a : αᵒᵖ} {b : βᵒᵖ} :
     f.op a = some b ↔ f (unop a) = some (unop b) := by
   rw [op_apply, Option.map_eq_some_iff]
@@ -73,16 +79,17 @@ theorem op_bot : (⊥ : α ≃. β).op = ⊥ := by
   ext
   simp
 
-/-- The composite `f.trans g` sends `a` to `(f a).bind g`. -/
+/-- The composite {lean}`f.trans g` sends {lean}`a` to {lean}`(f a).bind g`. -/
 theorem trans_apply (f : α ≃. β) (g : β ≃. γ) (a : α) : f.trans g a = (f a).bind g :=
   (rfl)
 
-/-- The composite `f.trans g` leaves unmatched every point that `f` leaves unmatched. -/
+/-- The composite {lean}`f.trans g` leaves unmatched every point that {lean}`f` leaves unmatched. -/
 theorem trans_apply_of_eq_none (f : α ≃. β) (g : β ≃. γ) {a : α} (h : f a = none) :
     f.trans g a = none := by
   rw [trans_apply, h, Option.bind_none]
 
-/-- The composite `f.trans g` sends a point that `f` sends to `b` to `g b`. -/
+/-- The composite {lean}`f.trans g` sends a point that {lean}`f` sends to {lean}`b` to {lean}`g b`.
+-/
 theorem trans_apply_of_eq_some (f : α ≃. β) (g : β ≃. γ) {a : α} {b : β} (h : f a = some b) :
     f.trans g a = g b := by
   rw [trans_apply, h, Option.bind_some]

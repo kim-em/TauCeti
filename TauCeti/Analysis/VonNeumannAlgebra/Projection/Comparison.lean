@@ -9,50 +9,56 @@ public import TauCeti.Analysis.VonNeumannAlgebra.Projection.Equivalence
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.VonNeumannAlgebra.Projection.StrongConvergence
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for projections
 
-For projections `p, q` of a concrete von Neumann algebra `M`, the **comparison theorem**
-(`VonNeumannAlgebra.exists_isCentralProjection_projectionSubequivalent`) produces a central
-projection `z` of `M` with `z * p ≼ z * q` and `(1 - z) * q ≼ (1 - z) * p`, where `≼` is
-Murray–von Neumann subequivalence `VonNeumannAlgebra.ProjectionSubequivalent`. In a factor the
-only central projections are `0` and `1`, so any two projections are comparable
-(`VonNeumannAlgebra.IsFactor.projectionSubequivalent_or`).
+For projections $`p, q` of a concrete von Neumann algebra $`M`, the *comparison theorem*
+({forward}`VonNeumannAlgebra.exists_isCentralProjection_projectionSubequivalent`) produces a central
+projection $`z` of $`M` with $`z p \preceq z q` and $`(1 - z) q \preceq (1 - z) p`, where $`\preceq`
+is Murray–von Neumann subequivalence {name}`VonNeumannAlgebra.ProjectionSubequivalent`. In a factor
+the only central projections are $`0` and $`1`, so any two projections are comparable
+({forward}`VonNeumannAlgebra.IsFactor.projectionSubequivalent_or`).
 
 The theorem is the base of the comparison theory of projections: the Schröder–Bernstein theorem
 for projections, the finite/properly infinite decomposition and the halving lemma all start from
 it.
 
 Two projections fail to have nonzero equivalent subprojections exactly when their central supports
-are orthogonal. The central supports of `p` and `q` are orthogonal exactly when `q * x * p = 0`
-for every `x ∈ M` (`VonNeumannAlgebra.centralSupport_mul_centralSupport_eq_zero_iff`). Otherwise
-the polar factor of some nonzero `q * x * p` links a nonzero subprojection of `p` to one of `q`
-(`VonNeumannAlgebra.exists_projectionEquivalent_of_centralSupport_mul_ne_zero`).
+are orthogonal. The central supports of $`p` and $`q` are orthogonal exactly when
+$`q \cdot x \cdot p = 0` for every $`x \in M`
+({name}`VonNeumannAlgebra.centralSupport_mul_centralSupport_eq_zero_iff`). Otherwise the polar
+factor of some nonzero $`q \cdot x \cdot p` links a nonzero subprojection of $`p` to one of $`q`
+({forward}`VonNeumannAlgebra.exists_projectionEquivalent_of_centralSupport_mul_ne_zero`).
 
-The comparison theorem then follows by exhaustion. Partial isometries `v ∈ M` with initial
-projection under `p` and final projection under `q` are preordered by extension,
-`w * (star v * v) = v`. Every chain has an upper bound: its strong limit, which exists because
-the initial projections increase strongly to their supremum
-(`VonNeumannAlgebra.exists_partialIsometry_tendsto_of_extends`). By Zorn's lemma there is a maximal
-`v`. The remainders `p - star v * v` and `q - v * star v` then have orthogonal central supports,
-since otherwise `v` would extend. The central support of the first remainder splits the identity
-as the theorem requires.
+The comparison theorem then follows by exhaustion. Partial isometries $`v \in M` with initial
+projection under $`p` and final projection under $`q` are preordered by extension,
+$`w \cdot (\operatorname{star}(v) \cdot v) = v`. Every chain has an upper bound: its strong limit,
+which exists because the initial projections increase strongly to their supremum
+({name}`VonNeumannAlgebra.exists_partialIsometry_tendsto_of_extends`). By Zorn's lemma there is a
+maximal $`v`. The remainders $`p - \operatorname{star}(v) \cdot v` and
+$`q - v \cdot \operatorname{star}(v)` then have orthogonal central supports, since otherwise $`v`
+would extend. The central support of the first remainder splits the identity as the theorem
+requires.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.exists_projectionEquivalent_of_centralSupport_mul_ne_zero`: projections
-  whose central supports are not orthogonal have nonzero equivalent subprojections.
-* `VonNeumannAlgebra.exists_isCentralProjection_projectionSubequivalent`: the comparison theorem.
-* `VonNeumannAlgebra.IsFactor.projectionSubequivalent_or`: projections of a factor are
+* {forward}`VonNeumannAlgebra.exists_projectionEquivalent_of_centralSupport_mul_ne_zero`:
+  projections whose central supports are not orthogonal have nonzero equivalent subprojections.
+* {forward}`VonNeumannAlgebra.exists_isCentralProjection_projectionSubequivalent`: the comparison
+  theorem.
+* {forward}`VonNeumannAlgebra.IsFactor.projectionSubequivalent_or`: projections of a factor are
   comparable.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras II*,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras II_,
   Proposition 6.1.8 and Theorem 6.2.7.
-* M. Takesaki, *Theory of Operator Algebras I*, Theorem V.1.8.
-* C. Anantharaman, S. Popa, *An introduction to II₁ factors*, Theorem 2.4.8.
+* M. Takesaki, _Theory of Operator Algebras I_, Theorem V.1.8.
+* C. Anantharaman, S. Popa, _An introduction to II₁ factors_, Theorem 2.4.8.
 -/
 
 public section
@@ -64,8 +70,8 @@ namespace VonNeumannAlgebra
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {M : VonNeumannAlgebra H}
 
-/-- Projections `p, q` of `M` whose central supports are not orthogonal have nonzero
-Murray–von Neumann equivalent subprojections `e ≤ p` and `f ≤ q`. -/
+/-- Projections $`p, q` of {lean}`M` whose central supports are not orthogonal have nonzero
+Murray–von Neumann equivalent subprojections $`e \le p` and $`f \le q`. -/
 theorem exists_projectionEquivalent_of_centralSupport_mul_ne_zero {p q : H →L[ℂ] H}
     (hp : IsStarProjection p) (hpM : p ∈ M) (hq : IsStarProjection q) (hqM : q ∈ M)
     (h : M.centralSupport p * M.centralSupport q ≠ 0) :
@@ -88,26 +94,26 @@ theorem exists_projectionEquivalent_of_centralSupport_mul_ne_zero {p q : H →L[
 
 /-! ### Maximal partial isometries between two projections -/
 
-/-- Partial isometries `v ∈ M` with initial projection under `p` and final projection under `q`,
-in multiplicative form: the carrier of the exhaustion in the comparison theorem. -/
+/-- Partial isometries $`v \in M` with initial projection under {lean}`p` and final projection under
+{lean}`q`, in multiplicative form: the carrier of the exhaustion in the comparison theorem. -/
 private structure PartialIsometryBetween (M : VonNeumannAlgebra H) (p q : H →L[ℂ] H) where
   /-- The underlying operator. -/
   val : H →L[ℂ] H
-  /-- The operator lies in `M`. -/
+  /-- The operator lies in {lean}`M`. -/
   mem : val ∈ M
   /-- Its initial projection is a star projection, so it is a partial isometry. -/
   isStarProjection : IsStarProjection (star val * val)
-  /-- Its initial projection lies under `p`. -/
+  /-- Its initial projection lies under {lean}`p`. -/
   mul_right : val * p = val
-  /-- Its final projection lies under `q`. -/
+  /-- Its final projection lies under {lean}`q`. -/
   mul_left : q * val = val
 
 private theorem PartialIsometryBetween.isStarPartialIsometry {p q : H →L[ℂ] H}
     (a : PartialIsometryBetween M p q) : IsStarPartialIsometry a.val :=
   isStarPartialIsometry_iff_isStarProjection_star_mul_self.2 a.isStarProjection
 
-/-- Partial isometries between `p` and `q` are preordered by extension: `a ≤ b` when
-`b * (star a * a) = a`. -/
+/-- Partial isometries between {lean}`p` and {lean}`q` are preordered by extension: $`a \le b` when
+$`b \cdot (\operatorname{star}(a) \cdot a) = a`. -/
 private instance {p q : H →L[ℂ] H} : Preorder (PartialIsometryBetween M p q) where
   le a b := b.val * (star a.val * a.val) = a.val
   le_refl a := a.isStarPartialIsometry.mul_star_mul_self_assoc
@@ -117,13 +123,13 @@ private instance {p q : H →L[ℂ] H} : Preorder (PartialIsometryBetween M p q)
       a.isStarPartialIsometry.star_mul_self_mul_star_mul_self_of_mul_eq b.isStarPartialIsometry hab
     exact (congrArg (c.val * ·) h.symm).trans (by rw [← mul_assoc, hbc, hab])
 
-/-- The extension preorder unfolded: `a ≤ b` when `b` extends `a`. -/
+/-- The extension preorder unfolded: $`a \le b` when {lean}`b` extends {lean}`a`. -/
 private theorem PartialIsometryBetween.le_iff {p q : H →L[ℂ] H}
     {a b : PartialIsometryBetween M p q} : a ≤ b ↔ b.val * (star a.val * a.val) = a.val :=
   Iff.rfl
 
-/-- Every chain of partial isometries between `p` and `q`, preordered by extension, is bounded
-above: by `0` if it is empty, and otherwise by its strong limit. -/
+/-- Every chain of partial isometries between {lean}`p` and {lean}`q`, preordered by extension, is
+bounded above: by $`0` if it is empty, and otherwise by its strong limit. -/
 private theorem PartialIsometryBetween.bddAbove_of_isChain {p q : H →L[ℂ] H}
     {c : Set (PartialIsometryBetween M p q)} (hc : IsChain (· ≤ ·) c) : BddAbove c := by
   rcases c.eq_empty_or_nonempty with rfl | hne
@@ -148,8 +154,8 @@ private theorem PartialIsometryBetween.bddAbove_of_isChain {p q : H →L[ℂ] H}
     rwa [ContinuousLinearMap.comp_id, ← ContinuousLinearMap.mul_def] at h
   exact ⟨⟨w, hwM, hw, hwp, hqw⟩, fun a ha => le_iff.2 (hwP ⟨a, ha⟩)⟩
 
-/-- There is a partial isometry `v ∈ M` with initial projection under `p` and final projection
-under `q` that no other such partial isometry properly extends. -/
+/-- There is a partial isometry $`v \in M` with initial projection under {lean}`p` and final
+projection under {lean}`q` that no other such partial isometry properly extends. -/
 private theorem exists_maximal_partialIsometry (p q : H →L[ℂ] H) :
     ∃ v ∈ M, IsStarProjection (star v * v) ∧ v * p = v ∧ q * v = v ∧
       ∀ u ∈ M, IsStarProjection (star u * u) → u * p = u → q * u = u →
@@ -160,9 +166,9 @@ private theorem exists_maximal_partialIsometry (p q : H →L[ℂ] H) :
     PartialIsometryBetween.le_iff.1 <| hm (b := ⟨u, huM, hu, hup, hqu⟩) <|
       PartialIsometryBetween.le_iff.2 hmu⟩
 
-/-- A maximal partial isometry `v ∈ M` with `v * p = v` and `q * v = v` leaves no room for a
-nonzero partial isometry `u ∈ M` from the remainder `p - star v * v` into the remainder
-`q - v * star v`: otherwise `v + u` would properly extend `v`. -/
+/-- A maximal partial isometry $`v \in M` with $`v \cdot p = v` and $`q \cdot v = v` leaves no room
+for a nonzero partial isometry $`u \in M` from the remainder {lean}`p - star v * v` into the
+remainder {lean}`q - v * star v`: otherwise $`v + u` would properly extend {lean}`v`. -/
 private theorem eq_zero_of_maximal {p q v u : H →L[ℂ] H} (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hv : IsStarProjection (star v * v)) (hvM : v ∈ M)
     (hvp : v * p = v) (hqv : q * v = v)
@@ -202,8 +208,8 @@ private theorem eq_zero_of_maximal {p q v u : H →L[ℂ] H} (hp : IsStarProject
     rw [← hPI.mul_star_mul_self_assoc, mul_assoc, hee', mul_zero]
   rwa [hsum, mul_add, hPI.mul_star_mul_self_assoc, hve', add_zero, left_eq_add] at hback
 
-/-- **Comparison theorem.** For projections `p, q` of a von Neumann algebra `M` there is a central
-projection `z` of `M` with `z * p ≼ z * q` and `(1 - z) * q ≼ (1 - z) * p`. -/
+/-- *Comparison theorem.* For projections $`p, q` of a von Neumann algebra {lean}`M` there is a
+central projection $`z` of {lean}`M` with $`z p \preceq z q` and $`(1 - z) q \preceq (1 - z) p`. -/
 theorem exists_isCentralProjection_projectionSubequivalent (p q : M.Projection) :
     ∃ z, M.IsCentralProjection z ∧ ProjectionSubequivalent M (z * p) (z * q) ∧
       ProjectionSubequivalent M ((1 - z) * q) ((1 - z) * p) := by
@@ -253,8 +259,8 @@ theorem exists_isCentralProjection_projectionSubequivalent (p q : M.Projection) 
     exact (hequiv.symm.projectionSubequivalent.trans
       (projectionSubequivalent_of_le hv heM hp p.coe_mem hep)).mul_left hc.one_sub.one_sub
 
-/-- **Comparability of projections in a factor.** Any two projections `p, q` of a factor satisfy
-`p ≼ q` or `q ≼ p`. -/
+/-- *Comparability of projections in a factor.* Any two projections $`p, q` of a factor satisfy
+$`p \preceq q` or $`q \preceq p`. -/
 theorem IsFactor.projectionSubequivalent_or (hM : M.IsFactor) (p q : M.Projection) :
     ProjectionSubequivalent M p q ∨ ProjectionSubequivalent M q p := by
   obtain ⟨z, hz, hpq, hqp⟩ := exists_isCentralProjection_projectionSubequivalent p q

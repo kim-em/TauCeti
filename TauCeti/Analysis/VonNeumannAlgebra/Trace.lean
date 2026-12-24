@@ -12,23 +12,27 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Topology.Order.MonotoneConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal traces on the positive cone
 
-A normal trace takes values in `ℝ≥0∞` on the positive elements of a concrete von Neumann
-algebra. It is additive, positively homogeneous and tracial, and preserves increasing strong
-operator limits. Values may be infinite, including at the identity. Faithfulness and
-semifiniteness are separate properties, so in particular the zero trace is semifinite.
+A normal trace takes values in $`\mathbb{R}\ge0\infty` on the positive elements of a concrete von
+Neumann algebra. It is additive, positively homogeneous and tracial, and preserves increasing strong
+operator limits. Values may be infinite, including at the identity. Faithfulness and semifiniteness
+are separate properties, so in particular the zero trace is semifinite.
 
-`NormalTrace.ofLinearMap` connects normal positive tracial complex linear functionals to this
-positive-cone formulation. Finite trace at the identity implies finiteness everywhere and
-semifiniteness. This formulation allows spectral projections to be measured by an unbounded
-trace when defining noncommutative distribution functions.
+{forward (full := VonNeumannAlgebra.NormalTrace.ofLinearMap)}`NormalTrace.ofLinearMap` connects
+normal positive tracial complex linear functionals to this positive-cone formulation. Finite trace
+at the identity implies finiteness everywhere and semifiniteness. This formulation allows spectral
+projections to be measured by an unbounded trace when defining noncommutative distribution
+functions.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Definition 8.3.1.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Definition 8.3.1.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace VonNeumannAlgebra
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- An extended nonnegative trace on the positive cone, normal for increasing strong operator
-limits. Index types use the universe of `H`, as in `IsNormalFunctional`. -/
+limits. Index types use the universe of {lean}`H`, as in {name}`IsNormalFunctional`. -/
 structure NormalTrace (M : VonNeumannAlgebra H) extends (Nonneg M.toStarSubalgebra →+ ℝ≥0∞) where
   map_nnreal_smul' (c : ℝ≥0) (x : Nonneg M.toStarSubalgebra) :
     toAddMonoidHom ⟨(c : ℝ) • (x : M.toStarSubalgebra), smul_nonneg c.val_nonneg x.val_nonneg⟩ =
@@ -82,13 +86,13 @@ theorem toAddMonoidHom_apply (τ : NormalTrace M) (x : Nonneg M.toStarSubalgebra
     τ.toAddMonoidHom x = τ x :=
   (rfl)
 
-/-- Positive homogeneity, including the extended-real convention `0 * ∞ = 0`. -/
+/-- Positive homogeneity, including the extended-real convention $`0 \cdot \infty = 0`. -/
 theorem map_nnreal_smul (τ : NormalTrace M) (c : ℝ≥0) (x : Nonneg M.toStarSubalgebra) :
     τ ⟨(c : ℝ) • (x : M.toStarSubalgebra), smul_nonneg c.val_nonneg x.val_nonneg⟩ =
       (c : ℝ≥0∞) * τ x :=
   τ.map_nnreal_smul' c x
 
-/-- The trace takes equal values on `x⋆x` and `xx⋆`. -/
+/-- The trace takes equal values on {lean}`star x * x` and $`x x^\star`. -/
 theorem map_star_mul_self (τ : NormalTrace M) (x : M.toStarSubalgebra) :
     τ ⟨star x * x, star_mul_self_nonneg x⟩ = τ ⟨x * star x, mul_star_self_nonneg x⟩ :=
   τ.map_star_mul_self' x

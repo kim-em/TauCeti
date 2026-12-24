@@ -7,40 +7,44 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 public import TauCeti.Analysis.VonNeumannAlgebra.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary generation of von Neumann algebras
 
-Every concrete von Neumann algebra `M` on a complex Hilbert space `H` is a unital C⋆-algebra via
-`M.toStarSubalgebra`, so every `x ∈ M` is a linear combination of four unitaries in `M` with
-coefficients bounded in norm by `‖x‖ / 2` (`VonNeumannAlgebra.exists_sum_four_unitary`). In
-particular, the complex linear span of the unitaries in `M` is `M` itself
-(`VonNeumannAlgebra.coe_span_inter_unitary`).
+Every concrete von Neumann algebra $`M` on a complex Hilbert space $`H` is a unital C⋆-algebra via
+{name}`VonNeumannAlgebra.toStarSubalgebra` of $`M`, so every $`x \in M` is a linear combination of
+four unitaries in $`M` with coefficients bounded in norm by $`\|x\| / 2`
+({forward}`VonNeumannAlgebra.exists_sum_four_unitary`). In particular, the complex linear span of
+the unitaries in $`M` is $`M` itself ({forward}`VonNeumannAlgebra.coe_span_inter_unitary`).
 
-Consequently, `M` is generated as a von Neumann algebra by its unitary elements
-(`VonNeumannAlgebra.adjoin_inter_unitary`), membership in `M.commutant` is tested by commuting
-with unitaries in `M` (`VonNeumannAlgebra.mem_commutant_iff_forall_mem_unitary`), and membership in
-`M` is tested by commuting with — or being invariant under conjugation by — unitaries in
-`M.commutant`.
+Consequently, $`M` is generated as a von Neumann algebra by its unitary elements
+({forward}`VonNeumannAlgebra.adjoin_inter_unitary`), membership in the commutant
+{name}`VonNeumannAlgebra.commutant` of $`M` is tested by commuting with unitaries in $`M`
+({forward}`VonNeumannAlgebra.mem_commutant_iff_forall_mem_unitary`), and membership in $`M` is
+tested by commuting with — or being invariant under conjugation by — unitaries in the commutant
+{name}`VonNeumannAlgebra.commutant` of $`M`.
 
 ## Main declarations
 
-* `VonNeumannAlgebra.exists_sum_four_unitary`: every `x ∈ M` is a linear combination of four
-  unitaries in `M` with coefficient norms at most `‖x‖ / 2`.
-* `VonNeumannAlgebra.coe_span_inter_unitary`: `M` is the complex linear span of its unitary
-  elements.
-* `VonNeumannAlgebra.adjoin_inter_unitary`: `M` is generated as a von Neumann algebra by its
+* {forward}`VonNeumannAlgebra.exists_sum_four_unitary`: every $`x \in M` is a linear combination of
+  four unitaries in $`M` with coefficient norms at most $`\|x\| / 2`.
+* {forward}`VonNeumannAlgebra.coe_span_inter_unitary`: $`M` is the complex linear span of its
   unitary elements.
-* `VonNeumannAlgebra.mem_commutant_iff_forall_mem_unitary`,
-  `VonNeumannAlgebra.mem_iff_forall_commutant_mem_unitary`,
-  `VonNeumannAlgebra.mem_iff_forall_commutant_unitary_conj`: unitary tests for membership in
-  `M.commutant` and `M`.
+* {forward}`VonNeumannAlgebra.adjoin_inter_unitary`: $`M` is generated as a von Neumann algebra by
+  its unitary elements.
+* {forward}`VonNeumannAlgebra.mem_commutant_iff_forall_mem_unitary`,
+  {forward}`VonNeumannAlgebra.mem_iff_forall_commutant_mem_unitary`,
+  {forward}`VonNeumannAlgebra.mem_iff_forall_commutant_unitary_conj`: unitary tests for membership
+  in the commutant {name}`VonNeumannAlgebra.commutant` of $`M` and $`M`.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Theorem 4.1.7.
-* M. Takesaki, *Theory of Operator Algebras I*, Proposition II.3.9.
+* M. Takesaki, _Theory of Operator Algebras I_, Proposition II.3.9.
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace VonNeumannAlgebra
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Every operator `x` in a von Neumann algebra `M` is a linear combination of four unitaries in
-`M`, with each coefficient bounded in norm by `‖x‖ / 2`. -/
+/-- Every operator {lean}`x` in a von Neumann algebra {lean}`M` is a linear combination of four
+unitaries in {lean}`M`, with each coefficient bounded in norm by $`\|x\| / 2`. -/
 theorem exists_sum_four_unitary {M : VonNeumannAlgebra H} {x : H →L[ℂ] H} (hx : x ∈ M) :
     ∃ u : Fin 4 → H →L[ℂ] H, ∃ c : Fin 4 → ℂ,
       (∀ i, u i ∈ M ∧ u i ∈ unitary (H →L[ℂ] H)) ∧
@@ -64,7 +68,8 @@ theorem exists_sum_four_unitary {M : VonNeumannAlgebra H} {x : H →L[ℂ] H} (h
   simpa only [StarSubalgebra.coe_subtype, map_sum, map_smul] using
     congrArg M.toStarSubalgebra.subtype hsum
 
-/-- The complex linear span of the unitary operators in a von Neumann algebra `M` equals `M`. -/
+/-- The complex linear span of the unitary operators in a von Neumann algebra {lean}`M` equals
+{lean}`M`. -/
 @[simp]
 theorem coe_span_inter_unitary (M : VonNeumannAlgebra H) :
     (Submodule.span ℂ ((M : Set (H →L[ℂ] H)) ∩ unitary (H →L[ℂ] H)) : Set (H →L[ℂ] H)) = M := by
@@ -87,22 +92,23 @@ theorem adjoin_inter_unitary (M : VonNeumannAlgebra H) :
   adjoin_eq_of_subset_closure_span Set.inter_subset_left fun _ hx =>
     subset_closure (by rwa [M.coe_span_inter_unitary])
 
-/-- An operator lies in `M.commutant` if and only if it commutes with every unitary in `M`. -/
+/-- An operator lies in {lean}`M.commutant` if and only if it commutes with every unitary in
+{lean}`M`. -/
 theorem mem_commutant_iff_forall_mem_unitary {M : VonNeumannAlgebra H} {y : H →L[ℂ] H} :
     y ∈ M.commutant ↔ ∀ u ∈ M, u ∈ unitary (H →L[ℂ] H) → Commute u y := by
   simpa only [Set.mem_inter_iff, SetLike.mem_coe, and_imp] using
     mem_commutant_iff_of_adjoin_eq M.adjoin_inter_unitary (star_inter_unitary_subset M) (y := y)
 
-/-- An operator belongs to a von Neumann algebra `M` if and only if it commutes with every unitary
-in `M.commutant`. -/
+/-- An operator belongs to a von Neumann algebra {lean}`M` if and only if it commutes with every
+unitary in {lean}`M.commutant`. -/
 theorem mem_iff_forall_commutant_mem_unitary {M : VonNeumannAlgebra H} {x : H →L[ℂ] H} :
     x ∈ M ↔ ∀ u ∈ M.commutant, u ∈ unitary (H →L[ℂ] H) → Commute x u := by
   simpa only [Set.mem_inter_iff, SetLike.mem_coe, and_imp] using
     mem_iff_of_adjoin_eq_commutant M.commutant.adjoin_inter_unitary
       (star_inter_unitary_subset M.commutant) (x := x)
 
-/-- An operator belongs to a von Neumann algebra `M` if and only if it is fixed under conjugation by
-every unitary in `M.commutant`. -/
+/-- An operator belongs to a von Neumann algebra {lean}`M` if and only if it is fixed under
+conjugation by every unitary in {lean}`M.commutant`. -/
 theorem mem_iff_forall_commutant_unitary_conj {M : VonNeumannAlgebra H} {x : H →L[ℂ] H} :
     x ∈ M ↔ ∀ u ∈ M.commutant, u ∈ unitary (H →L[ℂ] H) → u * x * star u = x := by
   rw [mem_iff_forall_commutant_mem_unitary]
