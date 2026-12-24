@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Triangulated.Karoubi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retracts of distinguished triangles and uniqueness of pretriangulations
 
-In a pretriangulated category `C`, a retract (in the category of triangles) of a distinguished
-triangle is distinguished. Mapped to the idempotent completion `Karoubi C`, whose distinguished
-triangles are by definition closed under retracts, the retract becomes distinguished there, and
-the embedding `toKaroubi C` reflects distinguished triangles.
+In a pretriangulated category $`C`, a retract (in the category of triangles) of a distinguished
+triangle is distinguished. Mapped to the idempotent completion
+{name}`CategoryTheory.Idempotents.Karoubi` of $`C`, whose distinguished triangles are by definition
+closed under retracts, the retract becomes distinguished there, and the embedding
+$`\operatorname{toKaroubi}(C)` reflects distinguished triangles.
 
 A pretriangulation is determined by any smaller one: if every triangle distinguished for a
-pretriangulation `P₁` of `C` is distinguished for a pretriangulation `P₂` with the same shift, then
-`P₁ = P₂`. Indeed a triangle distinguished for `P₂` is isomorphic to the triangle of `P₁` on its
-first morphism, as two distinguished triangles on the same morphism are isomorphic. With the
-first result, this shows that the pretriangulation of the idempotent completion is unique
-(`TauCeti/CategoryTheory/Triangulated/Karoubi/Triangulated.lean`).
+pretriangulation $`P_1` of $`C` is distinguished for a pretriangulation $`P_2` with the same shift,
+then $`P_1 = P_2`. Indeed a triangle distinguished for $`P_2` is isomorphic to the triangle of
+$`P_1` on its first morphism, as two distinguished triangles on the same morphism are isomorphic.
+With the first result, this shows that the pretriangulation of the idempotent completion is unique
+({module -checked}`TauCeti.CategoryTheory.Triangulated.Karoubi.Triangulated`).
 
 ## Main results
 
-* `CategoryTheory.Pretriangulated.distinguished_of_retract`: retracts of distinguished triangles
-  are distinguished.
-* `CategoryTheory.Pretriangulated.ext_of_subset`: a pretriangulation whose distinguished triangles
-  are distinguished for a second pretriangulation equals it.
+* {forward}`CategoryTheory.Pretriangulated.distinguished_of_retract`: retracts of distinguished
+  triangles are distinguished.
+* {forward}`CategoryTheory.Pretriangulated.ext_of_subset`: a pretriangulation whose distinguished
+  triangles are distinguished for a second pretriangulation equals it.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, J. Algebra
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, J. Algebra
   236 (2001), Lemma 1.6 (the summands of a distinguished direct sum of triangles are
   distinguished) and the proof of Theorem 1.5 (1.18).
 -/
@@ -49,8 +53,9 @@ section
 
 variable [Pretriangulated C]
 
-/-- **Retracts of distinguished triangles** are distinguished: if a triangle `T` is a retract of a
-distinguished triangle `T'`, in the category of triangles, then `T` is distinguished. -/
+/-- *Retracts of distinguished triangles* are distinguished: if a triangle {lean}`T` is a retract of
+a distinguished triangle {lean}`T'`, in the category of triangles, then {lean}`T` is distinguished.
+-/
 theorem distinguished_of_retract {T T' : Triangle C} (r : Retract T T') (hT' : T' ∈ distTriang C) :
     T ∈ distTriang C := by
   rw [← (Idempotents.toKaroubi C).map_distinguished_iff]
@@ -63,9 +68,9 @@ theorem distinguished_of_retract {T T' : Triangle C} (r : Retract T T') (hT' : T
 
 end
 
-/-- **A pretriangulation is determined by any smaller one**: if every triangle distinguished for
-a pretriangulation `P₁` of `C` is distinguished for a pretriangulation `P₂` (for the same shift),
-then `P₁ = P₂`. -/
+/-- *A pretriangulation is determined by any smaller one*: if every triangle distinguished for a
+pretriangulation {lean}`P₁` of {lean}`C` is distinguished for a pretriangulation {lean}`P₂` (for the
+same shift), then $`P_1 = P_2`. -/
 theorem ext_of_subset {P₁ P₂ : Pretriangulated C}
     (h : P₁.distinguishedTriangles ⊆ P₂.distinguishedTriangles) : P₁ = P₂ := by
   suffices h' : P₂.distinguishedTriangles ⊆ P₁.distinguishedTriangles by

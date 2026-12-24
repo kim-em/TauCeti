@@ -9,36 +9,42 @@ public import TauCeti.Combinatorics.ButcherTree.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Basic.Finite.Sigma
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orderings of rooted trees
 
-A rooted tree `t` is represented by finitely many ordered trees, its *orderings*: the ordered
-trees `τ` with `mk τ = t`. Their number `ν(t)` is tied to the symmetry `σ(t)` by
-`σ(t) ν(t) = ∏_v (number of children of v)!`, the ordered weight of `t`. This identity converts a
-sum over ordered trees with weight `1 / ∏_v (number of children of v)!`, the form in which
-Taylor expansions over ordered trees arise, into a sum over rooted trees with weight `1 / σ(t)`,
-the normalization of B-series.
+A rooted tree $`t` is represented by finitely many ordered trees, its _orderings_: the ordered trees
+$`\tau` with $`mk \tau = t`. Their number $`\nu(t)` is tied to the symmetry $`\sigma(t)` by
+$`\sigma(t) \nu(t) = \prod_v (\text{number of children of } v)!`, the ordered weight of $`t`. This
+identity converts a sum over ordered trees with weight
+$`1 / \prod_v (\text{number of children of } v)!`, the form in which Taylor expansions over ordered
+trees arise, into a sum over rooted trees with weight $`1 / \sigma(t)`, the normalization of
+B-series.
 
-The orderings of `[t₁, …, t_m]` are obtained by arranging the multiset `t₁, …, t_m` along
-`Fin m` and choosing an ordering of each entry. There are `m! / ∏ᵤ μᵤ!` arrangements, where `μᵤ`
-is the number of children equal to `u`; this factor is the one the symmetry `σ` accounts for.
+The orderings of $`[t_1, \ldots, t_m]` are obtained by arranging the multiset $`t_1, \ldots, t_m`
+along {forward_lean}`Fin m` and choosing an ordering of each entry. There are $`m! / \prod_u \mu_u!`
+arrangements, where $`\mu_u` is the number of children equal to $`u`; this factor is the one the
+symmetry $`\sigma` accounts for.
 
 ## Main declarations
 
-* `TauCeti.ButcherTree.orderingCount t`: the number `ν(t)` of orderings of `t`.
+* {forward_lean}`TauCeti.ButcherTree.orderingCount t`: the number $`\nu(t)` of orderings of $`t`.
 
 ## Main results
 
-* `TauCeti.ButcherTree.finite_mk_eq`: a rooted tree has finitely many orderings.
-* `TauCeti.ButcherTree.orderingCount_pos`: and at least one.
-* `TauCeti.ButcherTree.orderingCount_node_mul_prod_factorial`: the recursion
-  `ν([t₁, …, t_m]) ∏ᵤ μᵤ! = m! ν(t₁) ⋯ ν(t_m)`.
-* `TauCeti.ButcherTree.symmetry_mul_orderingCount`: `σ(t) ν(t)` is the ordered weight of `t`.
+* {forward}`TauCeti.ButcherTree.finite_mk_eq`: a rooted tree has finitely many orderings.
+* {forward}`TauCeti.ButcherTree.orderingCount_pos`: and at least one.
+* {forward}`TauCeti.ButcherTree.orderingCount_node_mul_prod_factorial`: the recursion
+  $`\nu([t_1, \ldots, t_m]) \prod_u \mu_u! = m! \, \nu(t_1) \cdots \nu(t_m)`.
+* {forward}`TauCeti.ButcherTree.symmetry_mul_orderingCount`: $`\sigma(t) \nu(t)` is the ordered
+  weight of $`t`.
 
 ## References
 
-* E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, 2nd ed., Springer,
+* E. Hairer, C. Lubich and G. Wanner, _Geometric Numerical Integration_, 2nd ed., Springer,
   2006, Section III.1.4, (1.30)–(1.32), p. 60.
 -/
 
@@ -52,17 +58,18 @@ namespace ButcherTree
 
 open OrderedTree
 
-/-- The number `ν(t)` of orderings of a rooted tree `t`: the number of ordered trees `τ` with
-`mk τ = t`. -/
+/-- The number $`\nu(t)` of orderings of a rooted tree {lean}`t`: the number of ordered trees
+$`\tau` with $`mk \tau = t`. -/
 noncomputable def orderingCount (t : ButcherTree) : ℕ := Nat.card {τ : OrderedTree // mk τ = t}
 
-/-- Unfolds `TauCeti.ButcherTree.orderingCount`. -/
+/-- Unfolds {name}`TauCeti.ButcherTree.orderingCount`. -/
 theorem orderingCount_def (t : ButcherTree) :
     t.orderingCount = Nat.card {τ : OrderedTree // mk τ = t} :=
   (rfl)
 
-/-- An ordered tree with `m` children whose rooted trees form the multiset `s` is a family of
-`m` ordered trees: `OrderedTree.node m` is a bijection onto the orderings of `[s]`. -/
+/-- An ordered tree with {lean}`m` children whose rooted trees form the multiset {lean}`s` is a
+family of {lean}`m` ordered trees: {lean}`OrderedTree.node m` is a bijection onto the orderings of
+$`[s]`. -/
 private theorem bijective_node {m : ℕ} {s : Multiset ButcherTree}
     (hm : Multiset.card s = m) :
     Function.Bijective fun ch : {ch : Fin m → OrderedTree //
@@ -76,8 +83,8 @@ private theorem bijective_node {m : ℕ} {s : Multiset ButcherTree}
     obtain rfl : m' = m := by simpa [← hm] using congrArg Multiset.card h
     exact ⟨⟨ch, by rw [Fin.univ_val_map, h]⟩, rfl⟩
 
-/-- The orderings of `[s]` are the arrangements `f` of `s` along `Fin (card s)` together with an
-ordering of each entry `f i`. -/
+/-- The orderings of $`[s]` are the arrangements $`f` of {lean}`s` along
+{forward_lean}`Fin (card s)` together with an ordering of each entry $`f(i)`. -/
 private noncomputable def mkEqNodeEquiv (s : Multiset ButcherTree) :
     {τ : OrderedTree // mk τ = node s} ≃
       Σ f : {f : Fin (Multiset.card s) → ButcherTree // Finset.univ.val.map f = s},
@@ -98,13 +105,13 @@ instance finite_mk_eq (t : ButcherTree) : Finite {τ : OrderedTree // mk τ = t}
       ih _ <| by simpa only [f.property] using Multiset.mem_map_of_mem f.val (mem_univ_val i)
     exact Finite.of_equiv _ (mkEqNodeEquiv s).symm
 
-/-- A rooted tree has at least one ordering, its representative `t.out`. -/
+/-- A rooted tree has at least one ordering, its representative {lean}`t.out`. -/
 theorem orderingCount_pos (t : ButcherTree) : 0 < t.orderingCount :=
   Nat.card_pos_iff.2 ⟨⟨⟨t.out, mk_out t⟩⟩, inferInstance⟩
 
-/-- The number of orderings of `[t₁, …, t_m]` satisfies
-`ν([t₁, …, t_m]) ∏ᵤ μᵤ! = m! ν(t₁) ⋯ ν(t_m)`, where `μᵤ` is the number of children equal to
-`u`. -/
+/-- The number of orderings of $`[t_1, \ldots, t_m]` satisfies
+$`\nu([t_1, \ldots, t_m]) \prod_u \mu_u! = m! \, \nu(t_1) \cdots \nu(t_m)`, where $`\mu_u` is the
+number of children equal to $`u`. -/
 theorem orderingCount_node_mul_prod_factorial (s : Multiset ButcherTree) :
     (node s).orderingCount * ∏ u ∈ s.toFinset, (s.count u).factorial =
       (Multiset.card s).factorial * (s.map orderingCount).prod := by
@@ -125,7 +132,7 @@ theorem orderingCount_node_mul_prod_factorial (s : Multiset ButcherTree) :
   ring
 
 /-- The symmetry and the number of orderings of a rooted tree multiply to its ordered weight:
-`σ(t) ν(t) = ∏_v (number of children of v)!`. -/
+$`\sigma(t) \nu(t) = \prod_v (\text{number of children of } v)!`. -/
 theorem symmetry_mul_orderingCount (t : ButcherTree) :
     t.symmetry * t.orderingCount = t.orderedWeight := by
   induction t using induction_on with

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.Grp.Limits
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic
 
+set_option doc.verso true
+
 /-!
 # Automorphisms of an abelian torsor
 
@@ -16,7 +18,7 @@ compatible global sections of the group sheaf with the automorphism group of the
 No global section of the torsor or terminal object of the site is needed: the displacement
 of an equivariant automorphism is invariant under translation, and descends by the sheaf axiom.
 
-This is the translation description used in Milne, *Étale Cohomology*, IV §2.
+This is the translation description used in Milne, _Étale Cohomology_, IV §2.
 -/
 
 public noncomputable section
@@ -64,7 +66,8 @@ def translation : (G.obj ⋙ forget GrpCat).sections →* Aut P where
   map_one' := by ext1; exact Iso.ext P.translationHom_one
   map_mul' s t := by ext U p; simp [translationHom, mul_smul]
 
-/-- The arrow underlying the automorphism `P.translation s` is positive translation by `s`. -/
+/-- The arrow underlying the automorphism {lean}`P.translation s` is positive translation by
+{lean}`s`. -/
 @[simp]
 lemma translation_asIso_hom (s : (G.obj ⋙ forget GrpCat).sections) :
     (P.translation s).asIso.hom = P.translationHom s := (rfl)
@@ -74,8 +77,8 @@ lemma translation_hom_app (s : (G.obj ⋙ forget GrpCat).sections) (U : Cᵒᵖ)
       GrpCat.sectionsπMonoidHom G.obj U s • p := by
   rw [translation_asIso_hom, translationHom_hom_app]
 
-/-- Conjugation by an isomorphism of torsors `e : P ≅ Q` sends the translation of `P` by a
-compatible global section to the translation of `Q` by the same section. -/
+/-- Conjugation by an isomorphism of torsors $`e : P \cong Q` sends the translation of {lean}`P` by
+a compatible global section to the translation of {lean}`Q` by the same section. -/
 @[simp]
 lemma autMulEquivOfIso_translation {Q : Torsor G} (e : P ≅ Q)
     (s : (G.obj ⋙ forget GrpCat).sections) :
@@ -85,7 +88,8 @@ lemma autMulEquivOfIso_translation {Q : Torsor G} (e : P ≅ Q)
   simp [translationHom_naturality]
 
 omit [∀ U, IsMulCommutative (G.obj.obj U)] in
-/-- The displacement of a local section `p` under `f`: the difference of `f p` and `p`. -/
+/-- The displacement of a local section {lean}`p` under {lean}`f`: the difference of $`f(p)` and
+{lean}`p`. -/
 def displacement (f : P ⟶ P) (U : Cᵒᵖ) (p : P.sheaf.obj.obj U) : G.obj.obj U :=
   P.sdiv (f.hom.hom.app U p) p
 

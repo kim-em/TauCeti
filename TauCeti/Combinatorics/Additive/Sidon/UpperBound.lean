@@ -8,35 +8,39 @@ module
 public import TauCeti.Combinatorics.Additive.Sidon.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Group.Int.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Erdős–Turán–Lindström bound
 
-A Sidon set `A ⊆ {1, …, N}` of natural numbers has fewer than `√N + N^(1/4) + 1` elements
-(`Finset.IsSidon.card_lt_sqrt_add_rpow_add_one`). Counting all positive differences only gives
-`|A| (|A| - 1) ≤ 2 (N - 1)`, that is about `√(2N)` elements; the bound here is sharper by the
-factor `√2`, and Singer's perfect difference sets show that its leading term `√N` is optimal.
+A Sidon set $`A \subseteq \{1, \ldots, N\}` of natural numbers has fewer than
+$`\sqrt{N} + N^{1/4} + 1` elements ({forward}`Finset.IsSidon.card_lt_sqrt_add_rpow_add_one`).
+Counting all positive differences only gives $`|A| (|A| - 1) \le 2 (N - 1)`, that is about
+$`\sqrt{2N}` elements; the bound here is sharper by the factor $`\sqrt{2}`, and Singer's perfect
+difference sets show that its leading term $`\sqrt{N}` is optimal.
 
 The argument, due to Erdős and Turán and simplified by Lindström, counts only the differences of
-nearby elements. List `A` as `a₀ < ⋯ < a_{r-1}` and fix `u ≤ r`. The differences
-`a_{i+j} - a_i` with `1 ≤ j ≤ u` and `i + j < r` are `D = r u - u (u + 1) / 2` distinct positive
-integers, because `A` is a Sidon set, so their sum is at least `D (D + 1) / 2`. For fixed `j` the
-differences telescope to the sum of the `j` largest elements minus the sum of the `j` smallest,
-at most `j (N - 1)`, so the sum is at most `(N - 1) u (u + 1) / 2`. Hence
-`D (D + 1) ≤ (N - 1) u (u + 1)`, and the choice `u = ⌈N^(1/4)⌉` gives the bound.
+nearby elements. List $`A` as $`a_0 < \cdots < a_{r-1}` and fix $`u \le r`. The differences
+$`a_{i+j} - a_i` with $`1 \le j \le u` and $`i + j < r` are $`D = r u - u (u + 1) / 2` distinct
+positive integers, because $`A` is a Sidon set, so their sum is at least $`D(D + 1) / 2`. For fixed
+$`j` the differences telescope to the sum of the $`j` largest elements minus the sum of the $`j`
+smallest, at most $`j(N - 1)`, so the sum is at most $`(N - 1) u (u + 1) / 2`. Hence
+$`D (D + 1) \le (N - 1) u (u + 1)`, and the choice $`u = \lceil N^{1/4}\rceil` gives the bound.
 
 ## Main results
 
-* `Finset.IsSidon.card_lt_sqrt_add_rpow_add_one`: a Sidon set `A ⊆ {1, …, N}` has
-  `|A| < √N + N^(1/4) + 1`.
+* {forward}`Finset.IsSidon.card_lt_sqrt_add_rpow_add_one`: a Sidon set
+  $`A \subseteq \{1, \ldots, N\}` has $`|A| < \sqrt{N} + N^{1/4} + 1`.
 
 ## References
 
-* K. O'Bryant, *A complete annotated bibliography of work related to Sidon sequences*, Electron.
+* K. O'Bryant, _A complete annotated bibliography of work related to Sidon sequences_, Electron.
   J. Combin., Dynamic Survey DS11 (2004), Theorem 5 and the first part of its proof.
 * P. Erdős and P. Turán, *On a problem of Sidon in additive number theory, and on some related
   problems*, J. London Math. Soc. 16 (1941), 212–215.
-* B. Lindström, *An inequality for B₂-sequences*, J. Combin. Theory 6 (1969), 211–212.
+* B. Lindström, _An inequality for B₂-sequences_, J. Combin. Theory 6 (1969), 211–212.
 -/
 
 public section
@@ -45,9 +49,9 @@ open Real
 
 namespace Finset
 
-/-- The lower half of the Erdős–Turán–Lindström argument. Let `a 0 < ⋯ < a (r - 1)` lie in a
-Sidon set. The differences `a (j + 1 + i) - a i` of elements `j + 1 ≤ u` places apart are
-distinct positive integers, so their sum is at least `1 + 2 + ⋯ + D`, where `D` is their
+/-- The lower half of the Erdős–Turán–Lindström argument. Let $`a 0 < \cdots < a (r - 1)` lie in a
+Sidon set. The differences $`a(j + 1 + i) - a(i)` of elements $`j + 1 \le u` places apart are
+distinct positive integers, so their sum is at least $`1 + 2 + \cdots + D`, where $`D` is their
 number. -/
 private theorem IsSidon.sum_range_add_one_le_sum {A : Finset ℕ} (hA : IsSidon A) {r u : ℕ}
     {a : ℕ → ℕ} (ha_mem : ∀ i < r, a i ∈ A) (ha_lt : ∀ i j, i < j → j < r → a i < a j) :
@@ -85,10 +89,10 @@ private theorem IsSidon.sum_range_add_one_le_sum {A : Finset ℕ} (hA : IsSidon 
   rw [sum_image hf_inj, card_image_of_injOn hf_inj] at h
   simpa only [add_comm (1 : ℤ)] using h
 
-/-- The upper half of the Erdős–Turán–Lindström argument. If `a 0, …, a (r - 1)` lie in
-`{1, …, N}` and `u ≤ r`, then for each `j < u` the differences `a (j + 1 + i) - a i` telescope to
-the sum of `j + 1` values of `a` minus the sum of `j + 1` others, at most `(j + 1) (N - 1)`, so
-their total is at most `(1 + 2 + ⋯ + u) (N - 1)`. -/
+/-- The upper half of the Erdős–Turán–Lindström argument. If $`a 0, \ldots, a (r - 1)` lie in
+$`\{1, \ldots, N\}` and $`u \le r`, then for each $`j < u` the differences $`a(j + 1 + i) - a(i)`
+telescope to the sum of $`j + 1` values of {lean}`a` minus the sum of $`j + 1` others, at most
+$`(j + 1)(N - 1)`, so their total is at most $`(1 + 2 + \cdots + u) (N - 1)`. -/
 private theorem sum_le_sum_range_add_one_mul {N r u : ℕ} {a : ℕ → ℕ}
     (ha : ∀ i < r, 1 ≤ a i ∧ a i ≤ N) (hu : u ≤ r) :
     ∑ p ∈ (range u).sigma fun j => range (r - (j + 1)), ((a (p.1 + 1 + p.2) : ℤ) - a p.2) ≤
@@ -122,10 +126,10 @@ private theorem sum_le_sum_range_add_one_mul {N r u : ℕ} {a : ℕ → ℕ}
   rw [sum_sigma]
   exact sum_le_sum hrow
 
-/-- The key inequality of the Erdős–Turán–Lindström argument: if `A ⊆ {1, …, N}` is a Sidon set
-of `r` natural numbers and `u ≤ r`, then the number `D` of pairs of elements at most `u` places
-apart in increasing order, which satisfies `2 D + u (u + 1) = 2 r u`, has
-`D (D + 1) ≤ (N - 1) u (u + 1)`. -/
+/-- The key inequality of the Erdős–Turán–Lindström argument: if $`A \subseteq \{1, \ldots, N\}` is
+a Sidon set of $`r` natural numbers and $`u \le r`, then the number $`D` of pairs of elements at
+most {lean}`u` places apart in increasing order, which satisfies $`2 D + u (u + 1) = 2 r u`, has
+$`D (D + 1) \le (N - 1) u (u + 1)`. -/
 private theorem IsSidon.exists_mul_add_one_le {N : ℕ} {A : Finset ℕ} (hA : IsSidon A)
     (hAN : A ⊆ Icc 1 N) {u : ℕ} (hu : u ≤ #A) :
     ∃ D : ℕ, 2 * D + u * (u + 1) = 2 * #A * u ∧
@@ -161,8 +165,8 @@ private theorem IsSidon.exists_mul_add_one_le {N : ℕ} {A : Finset ℕ} (hA : I
     have := hgauss u
     nlinarith
 
-/-- The Erdős–Turán–Lindström bound: a Sidon set `A ⊆ {1, …, N}` of natural numbers has fewer
-than `√N + N^(1/4) + 1` elements. -/
+/-- The Erdős–Turán–Lindström bound: a Sidon set $`A \subseteq \{1, \ldots, N\}` of natural numbers
+has fewer than $`\sqrt{N} + N^{1/4} + 1` elements. -/
 theorem IsSidon.card_lt_sqrt_add_rpow_add_one {N : ℕ} {A : Finset ℕ} (hA : IsSidon A)
     (hAN : A ⊆ Icc 1 N) : (#A : ℝ) < √(N : ℝ) + (N : ℝ) ^ ((1 : ℝ) / 4) + 1 := by
   set t := (N : ℝ) ^ ((1 : ℝ) / 4) with ht_def

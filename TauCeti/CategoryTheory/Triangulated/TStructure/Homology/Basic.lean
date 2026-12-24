@@ -9,48 +9,65 @@ public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Heart
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
 public import TauCeti.CategoryTheory.Triangulated.TStructure.Heart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Zeroth homology of a `t`-structure
+# Zeroth homology of a $`t`-structure
 
-The Mathlib composite truncation `t.truncGELE 0 0` takes values in the heart `t.heart`.
-We lift it to the full subcategory as `TStructure.homologyZero` and identify its
-composition with the inclusion via `TStructure.homologyZeroCompHeartιIso`. In particular `H⁰ X`
-is zero exactly when `(t.truncGELE 0 0).obj X` is (`TStructure.isZero_homologyZero_obj_iff`).
-Restricted to the heart, `t.homologyZero` is naturally the identity
-(`TStructure.heartιCompHomologyZeroIso`).
+The Mathlib composite truncation $`\tau_{\ge 0}\tau_{\le 0}` takes values in the heart
+{name (scope := "Mathlib.CategoryTheory.Triangulated.TStructure.Heart")}`CategoryTheory.Triangulated.TStructure.heart`
+of $`t`. We lift it to the full subcategory as
+{forward (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero` and
+identify its composition with the inclusion via
+{forward (full := CategoryTheory.Triangulated.TStructure.homologyZeroCompHeartιIso)}`TStructure.homologyZeroCompHeartιIso`.
+In particular $`H^0 X` is zero exactly when $`\tau_{\ge 0}\tau_{\le 0} X` is
+({forward (full := CategoryTheory.Triangulated.TStructure.isZero_homologyZero_obj_iff)}`TStructure.isZero_homologyZero_obj_iff`).
+Restricted to the heart,
+{forward (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero`
+is naturally the identity
+({forward (full := CategoryTheory.Triangulated.TStructure.heartιCompHomologyZeroIso)}`TStructure.heartιCompHomologyZeroIso`).
 
-When `C` satisfies the octahedral axiom, the heart is abelian
-(`TStructure.instAbelianHeartFullSubcategory`), and `t.homologyZero` is a homological functor to
-it (`TStructure.isHomological_homologyZero`): a distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` gives
-an exact sequence `H⁰ X ⟶ H⁰ Y ⟶ H⁰ Z` in the heart. This is what produces the long exact
-sequence of `t`-cohomology objects of a distinguished triangle. The proof follows BBD 1.3.6: when
-`X` and `Y` are `≤ 0`, `H⁰` agrees with `τ_{≥0}`, and the cokernel of `H⁰ X ⟶ H⁰ Y` is reached
-through morphisms out of `Y`; when `X` and `Z` are `≥ 0`, `H⁰` agrees with `τ_{≤0}`, and
-`H⁰ X ⟶ H⁰ Y` is a monomorphism, tested by morphisms into `X`. The octahedral axiom reduces the
-general case to these two. Along the way, `H⁰` inverts the truncation morphisms
-`τ_{≤0} X ⟶ X` and `X ⟶ τ_{≥0} X`.
+When $`C` satisfies the octahedral axiom, the heart is abelian
+({name (full := CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory)}`TStructure.instAbelianHeartFullSubcategory`),
+and
+{forward (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero`
+is a homological functor to it
+({forward (full := CategoryTheory.Triangulated.TStructure.isHomological_homologyZero)}`TStructure.isHomological_homologyZero`):
+a distinguished triangle $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` gives an
+exact sequence $`H^0 X \longrightarrow H^0 Y \longrightarrow H^0 Z` in the heart. This is what
+produces the long exact sequence of $`t`-cohomology objects of a distinguished triangle. The proof
+follows BBD 1.3.6: when $`X` and $`Y` are $`\le 0`, $`H^0` agrees with $`\tau_{\ge0}`, and the
+cokernel of $`H^0 X \longrightarrow H^0 Y` is reached through morphisms out of $`Y`; when $`X` and
+$`Z` are $`\ge 0`, $`H^0` agrees with $`\tau_{\le0}`, and $`H^0 X \longrightarrow H^0 Y` is a
+monomorphism, tested by morphisms into $`X`. The octahedral axiom reduces the general case to these
+two. Along the way, $`H^0` inverts the truncation morphisms $`\tau_{\le0} X \longrightarrow X` and
+$`X \longrightarrow \tau_{\ge0} X`.
 
 ## Main results
 
-* `CategoryTheory.Triangulated.TStructure.heartιCompHomologyZeroIso`: on the heart,
-  `t.homologyZero` is naturally isomorphic to the identity functor.
-* `CategoryTheory.Triangulated.TStructure.isHomological_homologyZero`: `t.homologyZero` is a
-  homological functor.
-* `CategoryTheory.Triangulated.TStructure.mono_homologyZero_map_mor₁_of_isGE`: for a
-  distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` with `Z` in `t.ge 0`, the morphism `H⁰ X ⟶ H⁰ Y` is
-  a monomorphism.
-* `CategoryTheory.Triangulated.TStructure.epi_homologyZero_map_mor₂_of_isLE`: for a
-  distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` with `X` in `t.le 0`, the morphism `H⁰ Y ⟶ H⁰ Z` is
-  an epimorphism.
-* `CategoryTheory.Triangulated.TStructure.isIso_homologyZero_map_of_isIso_truncLE_map` and
-  `CategoryTheory.Triangulated.TStructure.isIso_homologyZero_map_of_isIso_truncGE_map`:
-  `t.homologyZero` inverts the morphisms which `t.truncLE 0` (resp., when `C` satisfies the
-  octahedral axiom, `t.truncGE 0`) inverts.
+* {forward}`CategoryTheory.Triangulated.TStructure.heartιCompHomologyZeroIso`: on the heart,
+  {forward (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero`
+  is naturally isomorphic to the identity functor.
+* {forward}`CategoryTheory.Triangulated.TStructure.isHomological_homologyZero`:
+  {forward (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero`
+  is a homological functor.
+* {forward}`CategoryTheory.Triangulated.TStructure.mono_homologyZero_map_mor₁_of_isGE`: for a
+  distinguished triangle $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` with $`Z` in
+  $`\ge 0`, the morphism $`H^0 X \longrightarrow H^0 Y` is a monomorphism.
+* {forward}`CategoryTheory.Triangulated.TStructure.epi_homologyZero_map_mor₂_of_isLE`: for a
+  distinguished triangle $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` with $`X` in
+  $`\le 0`, the morphism $`H^0 Y \longrightarrow H^0 Z` is an epimorphism.
+* {forward}`CategoryTheory.Triangulated.TStructure.isIso_homologyZero_map_of_isIso_truncLE_map` and
+  {forward}`CategoryTheory.Triangulated.TStructure.isIso_homologyZero_map_of_isIso_truncGE_map`:
+  {forward (full := CategoryTheory.Triangulated.TStructure.homologyZero)}`TStructure.homologyZero`
+  inverts the morphisms which $`\tau_{\le 0}` (resp., when $`C` satisfies the octahedral axiom,
+  $`\tau_{\ge 0}`) inverts.
 
 ## References
 
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982], 1.3.6
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_], 1.3.6
 -/
 
 public section
@@ -63,8 +80,8 @@ variable {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasShift C 
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
   (t : TStructure C)
 
-/-- The zeroth homology functor of `t`, obtained by lifting `t.truncGELE 0 0`
-to the heart ([BBD][bbd-1982], 1.3.6). -/
+/-- The zeroth homology functor of {lean}`t`, obtained by lifting {lean}`t.truncGELE 0 0`
+to the heart ({cite "bbd-1982"}[BBD], 1.3.6). -/
 noncomputable def homologyZero : C ⥤ t.heart.FullSubcategory :=
   t.heart.lift (t.truncGELE 0 0) fun X ↦ by
     refine (t.mem_heart_iff _).2 ⟨?_, inferInstance⟩
@@ -76,17 +93,18 @@ noncomputable def homologyZero : C ⥤ t.heart.FullSubcategory :=
       t.isLE_shift _ 1 1 0
     exact t.isLE₂ _ (rot_of_distTriang _ (t.triangleLTGE_distinguished 0 Y)) 0 hY hShift
 
-/-- After inclusion in `C`, the zeroth homology functor is naturally isomorphic
-to the composite truncation `t.truncGELE 0 0`. -/
+/-- After inclusion in {lean}`C`, the zeroth homology functor is naturally isomorphic
+to the composite truncation {lean}`t.truncGELE 0 0`. -/
 noncomputable def homologyZeroCompHeartιIso : t.homologyZero ⋙ t.heart.ι ≅ t.truncGELE 0 0 :=
   t.heart.liftCompιIso _ _
 
-/-- The underlying object of `t.homologyZero.obj X` is the composite truncation of `X`. -/
+/-- The underlying object of {lean}`t.homologyZero.obj X` is the composite truncation of {lean}`X`.
+-/
 @[simp]
 lemma homologyZero_obj_obj (X : C) : (t.homologyZero.obj X).obj = (t.truncGELE 0 0).obj X :=
   (rfl)
 
-/-- The underlying morphism of `t.homologyZero.map f` is the composite truncation map
+/-- The underlying morphism of {lean}`t.homologyZero.map f` is the composite truncation map
 transported along the underlying object equalities. -/
 @[simp]
 lemma homologyZero_map_hom {X Y : C} (f : X ⟶ Y) :
@@ -95,13 +113,13 @@ lemma homologyZero_map_hom {X Y : C} (f : X ⟶ Y) :
         eqToHom (t.homologyZero_obj_obj Y).symm :=
   ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The forward comparison at `X` is induced by the underlying object equality. -/
+/-- The forward comparison at {lean}`X` is induced by the underlying object equality. -/
 @[simp]
 lemma homologyZeroCompHeartιIso_hom_app (X : C) :
     t.homologyZeroCompHeartιIso.hom.app X = eqToHom (t.homologyZero_obj_obj X) :=
   (rfl)
 
-/-- The inverse comparison at `X` is induced by the reverse underlying object equality. -/
+/-- The inverse comparison at {lean}`X` is induced by the reverse underlying object equality. -/
 @[simp]
 lemma homologyZeroCompHeartιIso_inv_app (X : C) :
     t.homologyZeroCompHeartιIso.inv.app X = eqToHom (t.homologyZero_obj_obj X).symm :=
@@ -111,13 +129,13 @@ instance : t.homologyZero.Additive := by
   dsimp only [homologyZero]
   infer_instance
 
-/-- `t.homologyZero` inverts exactly the morphisms which `t.truncGELE 0 0` inverts. -/
+/-- {lean}`t.homologyZero` inverts exactly the morphisms which {lean}`t.truncGELE 0 0` inverts. -/
 lemma isIso_homologyZero_map_iff {X Y : C} (f : X ⟶ Y) :
     IsIso (t.homologyZero.map f) ↔ IsIso ((t.truncGELE 0 0).map f) :=
   (isIso_iff_of_reflects_iso _ t.heart.ι).symm.trans
     (NatIso.isIso_map_iff t.homologyZeroCompHeartιIso f)
 
-/-- `t.homologyZero` inverts every morphism which `t.truncLE 0` inverts. -/
+/-- {lean}`t.homologyZero` inverts every morphism which {lean}`t.truncLE 0` inverts. -/
 lemma isIso_homologyZero_map_of_isIso_truncLE_map {X Y : C} (f : X ⟶ Y)
     [IsIso ((t.truncLE 0).map f)] : IsIso (t.homologyZero.map f) := by
   rw [isIso_homologyZero_map_iff, Functor.comp_map]
@@ -139,9 +157,9 @@ lemma isZero_homologyZero_obj_iff (X : C) :
   exact ⟨t.heart.ι.map_isZero,
     IsZero.of_full_of_faithful_of_isZero t.heart.ι _⟩
 
-/-- Restricted to the heart, zeroth cohomology is naturally the identity: on an object `X` of
-the heart, it is `τ_{≥0}` of the invertible truncation map `τ_{≤0} X ⟶ X`, followed by the inverse
-of the invertible truncation map `X ⟶ τ_{≥0} X`. -/
+/-- Restricted to the heart, zeroth cohomology is naturally the identity: on an object $`X` of the
+heart, it is $`\tau_{\ge0}` of the invertible truncation map $`\tau_{\le0} X \longrightarrow X`,
+followed by the inverse of the invertible truncation map $`X \longrightarrow \tau_{\ge0} X`. -/
 noncomputable def heartιCompHomologyZeroIso :
     t.heart.ι ⋙ t.homologyZero ≅ 𝟭 t.heart.FullSubcategory :=
   NatIso.ofComponents (fun X ↦
@@ -182,7 +200,7 @@ section Homological
 
 variable [IsTriangulated C]
 
-/-- `t.homologyZero` inverts every morphism which `t.truncGE 0` inverts. -/
+/-- {lean}`t.homologyZero` inverts every morphism which {lean}`t.truncGE 0` inverts. -/
 lemma isIso_homologyZero_map_of_isIso_truncGE_map {X Y : C} (f : X ⟶ Y)
     [IsIso ((t.truncGE 0).map f)] : IsIso (t.homologyZero.map f) := by
   rw [isIso_homologyZero_map_iff, NatIso.isIso_map_iff (t.truncGELEIsoLEGE 0 0), Functor.comp_map]
@@ -192,9 +210,9 @@ instance isIso_homologyZero_map_truncGEπ_app (X : C) :
     IsIso (t.homologyZero.map ((t.truncGEπ 0).app X)) :=
   t.isIso_homologyZero_map_of_isIso_truncGE_map _
 
-/-- The case of `mono_homologyZero_map_mor₁_of_isGE` where all three vertices are `≥ 0`: then
-`t.homologyZero` agrees with `t.truncLE 0`, and morphisms from an object of the heart to
-`(t.truncLE 0).obj X` are morphisms to `X`. -/
+/-- The case of {forward}`mono_homologyZero_map_mor₁_of_isGE` where all three vertices are $`\ge 0`:
+then {lean}`t.homologyZero` agrees with {lean}`t.truncLE 0`, and morphisms from an object of the
+heart to $`\tau_{\le 0} X` are morphisms to $`X`. -/
 private lemma mono_homologyZero_map_mor₁_of_isGE_of_isGE (T : Triangle C)
     (hT : T ∈ distTriang C) (h₁ : t.IsGE T.obj₁ 0) (h₃ : t.IsGE T.obj₃ 0) :
     Mono (t.homologyZero.map T.mor₁) := by
@@ -229,8 +247,8 @@ private lemma mono_homologyZero_map_mor₁_of_isGE_of_isGE (T : Triangle C)
   have hφ'0 : φ' = 0 := by simpa using this
   exact hφ'0
 
-/-- If `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` is a distinguished triangle with `Z` in `t.ge 0`, then
-`H⁰ X ⟶ H⁰ Y` is a monomorphism. -/
+/-- If $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` is a distinguished triangle
+with $`Z` in {lean}`t.ge 0`, then $`H^0 X \longrightarrow H^0 Y` is a monomorphism. -/
 lemma mono_homologyZero_map_mor₁_of_isGE (T : Triangle C) (hT : T ∈ distTriang C)
     (h₃ : t.IsGE T.obj₃ 0) : Mono (t.homologyZero.map T.mor₁) := by
   -- Since `T.obj₃ ≥ 0`, the truncations `τ_{<0}` of `T.obj₁` and `T.obj₂` agree, and the
@@ -249,9 +267,9 @@ lemma mono_homologyZero_map_mor₁_of_isGE (T : Triangle C) (hT : T ∈ distTria
     rw [← Functor.map_comp, ← Functor.map_comp, o.comm₁]
   exact mono_of_mono_fac e
 
-/-- The case of `isHomological_homologyZero` where `X` and `Y` are `≤ 0`: then
-`t.homologyZero` agrees with `t.truncGE 0`, and morphisms from `(t.truncGE 0).obj X` to an object
-of the heart are morphisms from `X`. -/
+/-- The case of {forward}`isHomological_homologyZero` where $`X` and $`Y` are $`\le 0`: then
+{lean}`t.homologyZero` agrees with {lean}`t.truncGE 0`, and morphisms from $`\tau_{\ge 0} X` to
+an object of the heart are morphisms from $`X`. -/
 private lemma exact_homologyZero_of_isLE_of_isLE (T : Triangle C) (hT : T ∈ distTriang C)
     (h₁ : t.IsLE T.obj₁ 0) (h₂ : t.IsLE T.obj₂ 0) :
     ((shortComplexOfDistTriangle T hT).map t.homologyZero).Exact := by
@@ -293,7 +311,7 @@ private lemma exact_homologyZero_of_isLE_of_isLE (T : Triangle C) (hT : T ∈ di
   have : IsSplitMono (cokernel.desc S.f S.g S.zero) := IsSplitMono.mk' ⟨r, this⟩
   infer_instance
 
-/-- The case of `isHomological_homologyZero` where `X` is in `t.le 0`. -/
+/-- The case of {forward}`isHomological_homologyZero` where $`X` is in {lean}`t.le 0`. -/
 private lemma exact_homologyZero_of_isLE (T : Triangle C) (hT : T ∈ distTriang C)
     (h₁ : t.IsLE T.obj₁ 0) :
     ((shortComplexOfDistTriangle T hT).map t.homologyZero).Exact := by
@@ -321,9 +339,10 @@ private lemma exact_homologyZero_of_isLE (T : Triangle C) (hT : T ∈ distTriang
   exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).1
     (t.exact_homologyZero_of_isLE_of_isLE _ h₁₂ h₁ (by dsimp; infer_instance))
 
-/-- **The zeroth cohomology functor of a `t`-structure is homological** ([BBD][bbd-1982],
-Théorème 1.3.6): it sends a distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` to an exact sequence
-`H⁰ X ⟶ H⁰ Y ⟶ H⁰ Z` of the abelian heart. -/
+/-- *The zeroth cohomology functor of a {lean}`t`-structure is homological* ({cite "bbd-1982"}[BBD],
+Théorème 1.3.6): it sends a distinguished triangle
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` to an exact sequence
+$`H^0 X \longrightarrow H^0 Y \longrightarrow H^0 Z` of the abelian heart. -/
 instance isHomological_homologyZero : t.homologyZero.IsHomological where
   exact T hT := by
     -- The octahedral axiom for `τ_{≤0} X ⟶ X ⟶ Y` gives distinguished triangles
@@ -346,8 +365,8 @@ instance isHomological_homologyZero : t.homologyZero.IsHomological where
     exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).1
       (t.exact_homologyZero_of_isLE _ h₁₃ (by dsimp; infer_instance))
 
-/-- If `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` is a distinguished triangle with `X` in `t.le 0`, then
-`H⁰ Y ⟶ H⁰ Z` is an epimorphism. -/
+/-- If $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` is a distinguished triangle
+with $`X` in {lean}`t.le 0`, then $`H^0 Y \longrightarrow H^0 Z` is an epimorphism. -/
 lemma epi_homologyZero_map_mor₂_of_isLE (T : Triangle C) (hT : T ∈ distTriang C)
     (h₁ : t.IsLE T.obj₁ 0) : Epi (t.homologyZero.map T.mor₂) := by
   -- In the exact sequence `H⁰ Y ⟶ H⁰ Z ⟶ H⁰ (X⟦1⟧)` of the rotated triangle, the last object

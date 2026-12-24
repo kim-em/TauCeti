@@ -9,50 +9,55 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ExtendScalars
 public import TauCeti.CategoryTheory.Monoidal.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor-automorphism group functor of a fibre functor
 
-Let `ω : C ⥤ ModuleCat K` be a lax monoidal functor from a monoidal category to modules over a
-commutative ring `K`. The main example is a fibre functor `w : C ⥤ FGModuleCat K` of a neutral
-Tannakian category followed by the inclusion `forget₂ (FGModuleCat K) (ModuleCat K)`; nothing
-below uses finiteness. For a commutative `K`-algebra `R`, the scalar extension
-`CategoryTheory.Functor.scalarExtension ω R` is `ω` followed by Mathlib's monoidal extension of
-scalars `R ⊗[K] -` (`ModuleCat.extendScalars`); see
-`TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp`. This file assembles the monoidal natural
-automorphisms of these scalar extensions into a group-valued functor
+Let $`\omega : C \to \operatorname{ModuleCat}(K)` be a lax monoidal functor from a monoidal category
+to modules over a commutative ring $`K`. The main example is a fibre functor
+$`w : C \to \operatorname{FGModuleCat}(K)` of a neutral Tannakian category followed by the inclusion
+{name}`CategoryTheory.forget₂` from {name}`FGModuleCat` $`K` to {name}`ModuleCat` $`K`; nothing
+below uses finiteness. For a commutative $`K`-algebra $`R`, the scalar extension
+$`\operatorname{scalarExtension}(\omega, R)` is $`\omega` followed by Mathlib's monoidal extension
+of scalars $`R \otimes_{K} -` ({name}`ModuleCat.extendScalars`); see
+{module}`TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp`. This file assembles the monoidal
+natural automorphisms of these scalar extensions into a group-valued functor
 
-```text
+```
 CommAlgCat K ⥤ GrpCat,    R ↦ Aut^⊗(ω_R),
 ```
 
-`CategoryTheory.Functor.tensorAutFunctor ω`, whose value at `R` is the group of `R`-points of the
-group of tensor automorphisms of `ω`. A morphism of algebras `f : R →ₐ[K] S` acts by base change
-of components (`CategoryTheory.Functor.tensorAutMapValue`): it whiskers with extension of scalars
-along `f` and identifies `ω_R ⋙ S ⊗[R] -` with `ω_S` through the composition isomorphism of
-extension of scalars (`CategoryTheory.Functor.scalarExtensionCompIso`). The functor laws are the
-unit and associativity coherences of these isomorphisms.
+$`\operatorname{tensorAutFunctor}(\omega)`, whose value at $`R` is the group of $`R`-points of the
+group of tensor automorphisms of $`\omega`. A morphism of $`K`-algebras $`f : R \to S` acts by
+base change of components ({forward}`CategoryTheory.Functor.tensorAutMapValue`): it whiskers with
+extension of scalars along $`f` and identifies $`\omega_R \ggg (S \otimes_{R} -)` with $`\omega_S`
+through the composition isomorphism of extension of scalars
+({name}`CategoryTheory.Functor.scalarExtensionCompIso`). The functor laws are the unit and
+associativity coherences of these isomorphisms.
 
-The group functor depends on the fibre functor only up to monoidal equivalence: for an
-equivalence `e : C ≌ D` whose functor is strong monoidal, a lax monoidal
-`ω' : D ⥤ ModuleCat K` and a monoidal natural isomorphism `ι : e.functor ⋙ ω' ≅ ω`, the two
-tensor-automorphism functors are isomorphic
-(`CategoryTheory.Functor.tensorAutFunctorIsoOfIso`).
+The group functor depends on the fibre functor only up to monoidal equivalence: for an equivalence
+$`e : C \simeq D` whose functor is strong monoidal, a lax monoidal
+$`\omega' : D \to \operatorname{ModuleCat}(K)` and a monoidal natural isomorphism
+$`\iota : e.\mathrm{functor} \ggg \omega' \cong \omega`, the two tensor-automorphism functors are
+isomorphic ({forward}`CategoryTheory.Functor.tensorAutFunctorIsoOfIso`).
 
 ## Main declarations
 
-* `CategoryTheory.Functor.tensorAutMapValue`: base change of monoidal natural automorphisms of
-  scalar extension, with its identity and composition laws.
-* `CategoryTheory.Functor.tensorAutFunctor`: the tensor-automorphism group functor.
-* `CategoryTheory.Functor.tensorAutEquivOfIso` and
-  `CategoryTheory.Functor.tensorAutFunctorIsoOfIso`: transport along a monoidal equivalence and a
-  monoidal isomorphism of fibre functors.
+* {forward}`CategoryTheory.Functor.tensorAutMapValue`: base change of monoidal natural automorphisms
+  of scalar extension, with its identity and composition laws.
+* {forward}`CategoryTheory.Functor.tensorAutFunctor`: the tensor-automorphism group functor.
+* {forward}`CategoryTheory.Functor.tensorAutEquivOfIso` and
+  {forward}`CategoryTheory.Functor.tensorAutFunctorIsoOfIso`: transport along a monoidal equivalence
+  and a monoidal isomorphism of fibre functors.
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian categories*, in *Hodge cycles, motives, and Shimura
+* P. Deligne, J. S. Milne, _Tannakian categories_, in *Hodge cycles, motives, and Shimura
   varieties*, Lecture Notes in Math. 900 (1982), §2, Theorem 2.11.
-* J. S. Milne, *Algebraic Groups* (2017), §9.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §9.4.
 -/
 
 public section
@@ -72,7 +77,7 @@ variable {R S T : Type u} [CommRing R] [Algebra K R] [CommRing S] [Algebra K S] 
   [Algebra K T]
 
 /-- Base change of the monoidal natural automorphisms of scalar extension along a morphism of
-`K`-algebras: extend the scalars of each component. -/
+{lean}`K`-algebras: extend the scalars of each component. -/
 noncomputable def tensorAutMapValue (f : R →ₐ[K] S) :
     Aut (LaxMonoidalFunctor.of (ω.scalarExtension R)) →*
       Aut (LaxMonoidalFunctor.of (ω.scalarExtension S)) :=
@@ -120,9 +125,10 @@ theorem tensorAutMapValue_comp (f : R →ₐ[K] S) (g : S →ₐ[K] T)
   simp only [tensorAutMapValue_apply_asIso_hom_hom_app]
   exact ModuleCat.extendScalarsComp'_conj_comp f g _ _
 
-/-- The tensor-automorphism group functor of `ω`: a commutative `K`-algebra `R` is sent to the
-group of monoidal natural automorphisms of the scalar extension `ω.scalarExtension R`, and a
-morphism of algebras acts by base change of components (`tensorAutMapValue`). -/
+/-- The tensor-automorphism group functor of {lean}`ω`: a commutative {lean}`K`-algebra $`R` is sent
+to the group of monoidal natural automorphisms of the scalar extension {lean}`ω.scalarExtension`
+applied to $`R`, and a morphism of algebras acts by base change of components
+({name}`tensorAutMapValue`). -/
 -- `@[expose]` matches `TauCeti.GeneralLinear.scalarExtensionAutomorphismsFunctor`: natural
 -- transformations out of this functor need its object part to unfold across modules.
 @[expose] noncomputable def tensorAutFunctor : CommAlgCat.{u} K ⥤ GrpCat.{max u u₁} where
@@ -151,8 +157,8 @@ variable (e : C ≌ D) [e.functor.Monoidal]
 variable {ω} {ω' : D ⥤ ModuleCat.{u} K} [ω'.LaxMonoidal] (ι : e.functor ⋙ ω' ≅ ω)
   [NatTrans.IsMonoidal ι.hom]
 
-/-- Transport of monoidal automorphisms of scalar extension along a monoidal equivalence `e`
-and a monoidal isomorphism `ι : e.functor ⋙ ω' ≅ ω` of fibre functors. -/
+/-- Transport of monoidal automorphisms of scalar extension along a monoidal equivalence {lean}`e`
+and a monoidal isomorphism {lean}`ι : e.functor ⋙ ω' ≅ ω` of fibre functors. -/
 noncomputable def tensorAutEquivOfIso (R : Type u) [CommRing R] [Algebra K R] :
     Aut (LaxMonoidalFunctor.of (ω'.scalarExtension R)) ≃*
       Aut (LaxMonoidalFunctor.of (ω.scalarExtension R)) :=
@@ -163,7 +169,7 @@ noncomputable def tensorAutEquivOfIso (R : Type u) [CommRing R] [Algebra K R] :
       (inferInstanceAs (NatTrans.IsMonoidal (scalarExtensionIsoOfIso e.functor ι R).hom))))
 
 /-- The components of a transported monoidal automorphism are the components at the image under
-`e.functor`, conjugated by the scalar extension of `ι`. -/
+{lean}`e.functor`, conjugated by the scalar extension of {lean}`ι`. -/
 @[simp]
 theorem tensorAutEquivOfIso_apply_asIso_hom_hom_app (R : Type u) [CommRing R] [Algebra K R]
     (η : Aut (LaxMonoidalFunctor.of (ω'.scalarExtension R))) (X : C) :
@@ -197,7 +203,8 @@ noncomputable def tensorAutFunctorIsoOfIso : ω'.tensorAutFunctor ≅ ω.tensorA
     refine GrpCat.hom_ext (MonoidHom.ext fun η ↦ ?_)
     exact tensorAutEquivOfIso_tensorAutMapValue e ι φ.hom η
 
-/-- The components of `tensorAutFunctorIsoOfIso` are the transports `tensorAutEquivOfIso`. -/
+/-- The components of {name}`tensorAutFunctorIsoOfIso` are the transports
+{name}`tensorAutEquivOfIso`. -/
 @[simp]
 theorem tensorAutFunctorIsoOfIso_hom_app (R : CommAlgCat.{u} K) :
     (tensorAutFunctorIsoOfIso e ι).hom.app R = (tensorAutEquivOfIso e ι R).toGrpIso.hom :=

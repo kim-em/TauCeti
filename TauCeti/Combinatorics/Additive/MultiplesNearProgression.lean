@@ -13,55 +13,60 @@ public import TauCeti.Combinatorics.Additive.GeneralizedProgression
 import TauCeti.Algebra.Order.Group.SmallestGap
 import TauCeti.Analysis.Normed.Group.Cover
 import TauCeti.Analysis.Normed.Module.CoveringNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements with many multiples near a progression have small metric entropy
 
-Let `Q` be a symmetric generalized arithmetic progression of rank `r` in a real seminormed space
-`E` of finite dimension `d`, for instance the plane `ℂ`, where `d = 2`. Its *dispersion* is
-`D(Q) = #Q / #(Q ∩ B(0, 1))`, where `B(0, ρ)` is the closed ball of radius `ρ`. For a point `z`
-and a natural number `k`, let `L(z)` be the set of integers `j` with `|j| ≤ 2 k` such that `j z`
-lies within distance `2` of a point of `Q`. This file proves that the points `z` for which `L(z)`
-has at least `m ≥ 2` elements form a set of small metric entropy: it has a `24`-net of at most
-`1 + 21 ^ d 11 ^ r I ^ (d + 1) D(Q) / m` points, where `I = ⌊4 k / (m - 1)⌋`.
+Let $`Q` be a symmetric generalized arithmetic progression of rank $`r` in a real seminormed space
+$`E` of finite dimension $`d`, for instance the plane $`\mathbb{C}`, where $`d = 2`. Its
+_dispersion_ is $`D(Q) = \#Q / \#(Q \cap B(0, 1))`, where $`B(0, \rho)` is the closed ball of radius
+$`\rho`. For a point $`z` and a natural number $`k`, let $`L(z)` be the set of integers $`j` with
+$`|j| \le 2 k` such that $`j z` lies within distance $`2` of a point of $`Q`. This file proves that
+the points $`z` for which $`L(z)` has at least $`m \ge 2` elements form a set of small metric
+entropy: it has a $`24`-net of at most $`1 + 21^d 11^r I^{d + 1} D(Q) / m` points, where
+$`I = \lfloor4 k / (m - 1)\rfloor`.
 
 This is the second half of Tao and Vu's proof that the weak elements of a progression have small
 metric entropy (Lemma 9.1 of their paper on the circular law), which feeds their inverse
-Littlewood–Offord theorem behind the polynomial lower bound for the least singular value of a
-random matrix. The first half of their proof, estimate (26), shows that every weak element `z`
-(one with `D(Q + {-k z, …, k z}) < l D(Q)`) has `≫_r k / l` multiples `j z` with `|j| ≤ 2 k`
-within distance `2` of the progression `2 Q` with doubled dimensions, and a variant of their
-argument gives the same count near `Q` itself. With `m ≍ k / l`, the bound here becomes their
-`1 + O_r(l ^ 4 k⁻¹ D(Q))` in the plane. Their count near `2 Q` is the case of the progression
-`2 Q`, whose dispersion is at most `2 ^ r D(Q)`.
+Littlewood–Offord theorem behind the polynomial lower bound for the least singular value of a random
+matrix. The first half of their proof, estimate (26), shows that every weak element $`z` (one with
+$`D(Q + \{-k z, \dots, k z\}) < l D(Q)`) has $`\gg_r k / l` multiples $`j z` with $`|j| \le 2 k`
+within distance $`2` of the progression $`2 Q` with doubled dimensions, and a variant of their
+argument gives the same count near $`Q` itself. With $`m \asymp k / l`, the bound here becomes their
+$`1 + O_r(l^4 k^{-1} D(Q))` in the plane. Their count near $`2 Q` is the case of the progression
+$`2 Q`, whose dispersion is at most $`2^r D(Q)`.
 
 ## Main results
 
-* `TauCeti.exists_finset_isCover_setOf_le_card_zsmul_near_symmetricGAP`: if `1 < m`, the set of
-  points `z` with `m ≤ #L(z)` has a `24`-net `Y` with
-  `#Y ≤ 1 + 21 ^ d 11 ^ r I ^ (d + 1) #Q / (m #(Q ∩ B(0, 1)))`.
+* {forward}`TauCeti.exists_finset_isCover_setOf_le_card_zsmul_near_symmetricGAP`: if $`1 < m`, the
+  set of points $`z` with $`m \le \#L(z)` has a $`24`-net $`Y` with
+  $`\#Y \le 1 + 21^d 11^r I^{d + 1} \#Q / (m \#(Q \cap B(0, 1)))`.
 
 ## Implementation notes
 
-The proof follows Tao and Vu. Choose the least radius `R₀` among `10 · 2 ^ t`, `t ∈ ℕ`, such that
-`#(11 Q) < m #(10 Q ∩ B(0, R₀))`, or such that `10 Q ⊆ B(0, R₀)`. Tao and Vu take `R₀` minimal
-among all radii; the dyadic choice gives the same estimates up to constants, and the second
-alternative makes `R₀` exist for every `m`. If `‖z‖ > 2 R₀ + 4` and `#L(z) ≥ m`, the translates
-of `10 Q ∩ B(0, R₀)` by points of `Q` near the multiples `j z`, `j ∈ L(z)`, are disjoint
-(`Metric.IsSeparated.card_add_eq_mul_card`) and lie in `11 Q`, which is impossible; so
-`‖z‖ ≤ 2 R₀ + 4`. If `R₀ = 10`, every such `z` lies within
-`24` of `0`. Otherwise the minimality of `R₀` gives `m #(10 Q ∩ B(0, R₀ / 2)) ≤ #(11 Q)`. Two
-elements of `L(z)` at distance `i ≤ I` (`Finset.exists_lt_card_sub_one_nsmul_sub_le`) give a
-multiple `i z` within distance `4` of a point of `2 Q` of norm `O(I R₀)`. A `2`-net `W` of these
-points has `#W #(Q ∩ B(0, 1)) ≤ #(3 Q ∩ B(0, O(I R₀)))`
-(`Finset.exists_isCover_card_mul_card_le_card_add`), and the pigeonhole principle for differences
-(`Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall`) bounds the right-hand side by
-`(21 I) ^ d #(10 Q ∩ B(0, R₀ / 2))`. The points `w / i` with `w ∈ W` and `1 ≤ i ≤ I` form the
-net.
+The proof follows Tao and Vu. Choose the least radius $`R_0` among $`10 \cdot 2^t`,
+$`t \in \mathbb{N}`, such that $`\#(11 Q) < m \#(10 Q \cap B(0, R_0))`, or such that
+$`10 Q \subseteq B(0, R_0)`. Tao and Vu take $`R_0` minimal among all radii; the dyadic choice gives
+the same estimates up to constants, and the second alternative makes $`R_0` exist for every $`m`. If
+$`\|z\| > 2 R_0 + 4` and $`\#L(z) \ge m`, the translates of $`10 Q \cap B(0, R_0)` by points of $`Q`
+near the multiples $`j z`, $`j \in L(z)`, are disjoint
+({name}`Metric.IsSeparated.card_add_eq_mul_card`) and lie in $`11 Q`, which is impossible; so
+$`\|z\| \le 2 R_0 + 4`. If $`R_0 = 10`, every such $`z` lies within $`24` of $`0`. Otherwise the
+minimality of $`R_0` gives $`m \#(10 Q \cap B(0, R_0 / 2)) \le \#(11 Q)`. Two elements of $`L(z)` at
+distance $`i \le I` ({name}`Finset.exists_lt_card_sub_one_nsmul_sub_le`) give a multiple $`i z`
+within distance $`4` of a point of $`2 Q` of norm $`O(I R_0)`. A $`2`-net $`W` of these points has
+$`\#W \#(Q \cap B(0, 1)) \le \#(3 Q \cap B(0, O(I R_0)))`
+({name}`Finset.exists_isCover_card_mul_card_le_card_add`), and the pigeonhole principle for
+differences ({name}`Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall`) bounds the
+right-hand side by $`(21 I)^d \#(10 Q \cap B(0, R_0 / 2))`. The points $`w / i` with $`w \in W` and
+$`1 \le i \le I` form the net.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, https://arxiv.org/abs/0708.2895, proof of Lemma 9.1.
 -/
 
@@ -74,9 +79,9 @@ namespace TauCeti
 
 variable {E ι : Type*} [SeminormedAddCommGroup E] [DecidableEq E] [Fintype ι] [DecidableEq ι]
 
-/-- **Disjoint translates.** The translates of `10 Q ∩ B(0, R)` by points `ζ i` of `Q` that are
-pairwise more than `2 R` apart are disjoint subsets of `11 Q`, so
-`#L #(10 Q ∩ B(0, R)) ≤ #(11 Q)` for the index set `L` of these points. -/
+/-- *Disjoint translates.* The translates of $`10 Q \cap B(0, R)` by points $`\zeta i` of $`Q` that
+are pairwise more than $`2 R` apart are disjoint subsets of $`11 Q`, so
+$`\#L \#(10 Q \cap B(0, R)) \le \#(11 Q)` for the index set {lean}`L` of these points. -/
 private theorem card_mul_card_filter_le_card (v : ι → E) (N : ι → ℕ) {R : ℝ} {α : Type*}
     {L : Finset α} {ζ : α → E} (hζ : ∀ i ∈ L, ζ i ∈ symmetricGAP v N)
     (hsep : ∀ i ∈ L, ∀ j ∈ L, i ≠ j → 2 * R < ‖ζ i - ζ j‖) :
@@ -111,11 +116,12 @@ private theorem card_mul_card_filter_le_card (v : ι → E) (N : ι → ℕ) {R 
     omega
   exact symmetricGAP_mono v hle
 
-/-- Let `R` be a radius such that either `#(11 Q) < m #(10 Q ∩ B(0, R))` or `10 Q ⊆ B(0, R)`. If at
-least `m > 1` integers `j` with `|j| ≤ 2 k` have `j z` within distance `2` of a point of `Q`, then
-`‖z‖ ≤ 2 R + 4`. In the first case, the points of `Q` near the multiples `j z` would otherwise be
-more than `2 R` apart, so their translates of `10 Q ∩ B(0, R)` would be disjoint subsets of
-`11 Q`; in the second case, `‖z‖ ≤ ‖j z‖ ≤ R + 2` for a nonzero such `j`. -/
+/-- Let {lean}`R` be a radius such that either $`\#(11 Q) < m \#(10 Q \cap B(0, R))` or
+$`10 Q \subseteq B(0, R)`. If at least $`m > 1` integers $`j` with $`|j| \le 2 k` have $`j z` within
+distance $`2` of a point of $`Q`, then $`\|z\| \le 2 R + 4`. In the first case, the points of $`Q`
+near the multiples $`j z` would otherwise be more than $`2 R` apart, so their translates of
+$`10 Q \cap B(0, R)` would be disjoint subsets of $`11 Q`; in the second case,
+$`\|z\| \le \|j z\| \le R + 2` for a nonzero such $`j`. -/
 private theorem norm_le_two_mul_add_four [NormedSpace ℝ E] (v : ι → E) (N : ι → ℕ) {k m : ℕ}
     {R : ℝ} {z : E} (hm : 1 < m)
     (hR : #(symmetricGAP v (11 • N)) < m * #{x ∈ symmetricGAP v (10 • N) | ‖x‖ ≤ R} ∨
@@ -149,9 +155,10 @@ private theorem norm_le_two_mul_add_four [NormedSpace ℝ E] (v : ι → E) (N :
     _ ≤ ‖ζ j‖ + ‖j • z - ζ j‖ := norm_le_norm_add_norm_sub' _ _
     _ ≤ 2 * R + 4 := by linarith [hζ j hj]
 
-/-- If at least `m > 1` integers `j` with `|j| ≤ 2 k` have `j z` within distance `2` of a point
-of `Q`, then two of them are at distance `i` with `0 < i ≤ 4 k / (m - 1)`, so the multiple `i z`
-lies within distance `4` of a point of `Q - Q`, the progression with doubled dimensions. -/
+/-- If at least $`m > 1` integers $`j` with $`|j| \le 2 k` have $`j z` within distance $`2` of a
+point of $`Q`, then two of them are at distance $`i` with $`0 < i \le 4 k / (m - 1)`, so the
+multiple $`i z` lies within distance $`4` of a point of $`Q - Q`, the progression with doubled
+dimensions. -/
 private theorem exists_nsmul_norm_sub_le_four (v : ι → E) (N : ι → ℕ) {k m : ℕ} {z : E}
     (hm : 1 < m)
     (hz : m ≤ #{j ∈ Icc (-(2 * k : ℤ)) (2 * k) | ∃ q ∈ symmetricGAP v N, ‖j • z - q‖ ≤ 2}) :
@@ -180,10 +187,10 @@ private theorem exists_nsmul_norm_sub_le_four (v : ι → E) (N : ι → ℕ) {k
       _ ≤ 2 + 2 := add_le_add hbq hap
       _ = 4 := by norm_num
 
-/-- There is a dyadic radius `R₀ = 10 · 2 ^ t` such that every point `z` for which at least
-`m > 1` integers `j` with `|j| ≤ 2 k` have `j z` within distance `2` of `Q` satisfies
-`‖z‖ ≤ 2 R₀ + 4`, and either `t = 0` or `m #(10 Q ∩ B(0, R₀ / 2)) ≤ #(11 Q)`. Take the least `t`
-with `#(11 Q) < m #(10 Q ∩ B(0, R₀))` or `10 Q ⊆ B(0, R₀)`. -/
+/-- There is a dyadic radius $`R_0 = 10 \cdot 2^t` such that every point $`z` for which at least
+$`m > 1` integers $`j` with $`|j| \le 2 k` have $`j z` within distance $`2` of $`Q` satisfies
+$`\|z\| \le 2 R_0 + 4`, and either $`t = 0` or $`m \#(10 Q \cap B(0, R_0 / 2)) \le \#(11 Q)`. Take
+the least $`t` with $`\#(11 Q) < m \#(10 Q \cap B(0, R_0))` or $`10 Q \subseteq B(0, R_0)`. -/
 private theorem exists_dyadic_radius [NormedSpace ℝ E] (v : ι → E) (N : ι → ℕ) (k : ℕ) {m : ℕ}
     (hm : 1 < m) :
     ∃ t : ℕ, (∀ z : E,
@@ -210,9 +217,11 @@ private theorem exists_dyadic_radius [NormedSpace ℝ E] (v : ι → E) (N : ι 
   simp only [P, not_or, not_lt] at this
   exact Or.inr this.1
 
-/-- The pigeonhole step: if `R = 10 · 2 ^ t` and `I ≥ 1`, the points of `3 Q` of the form `a + s`,
-with `a ∈ 2 Q` of norm at most `I (4 R + 4) + 4` and `s ∈ Q ∩ B(0, 1)`, number at most
-`(21 I) ^ d #(10 Q ∩ B(0, R))`, by the pigeonhole principle for differences at scale `R / 2`. -/
+/-- The pigeonhole step: if $`R = 10 \cdot 2^t` and $`I \ge 1`, the points of $`3 Q` of the form
+$`a + s`, with $`a \in 2 Q` of norm at most $`I (4 R + 4) + 4` and $`s \in Q \cap B(0, 1)`, number
+at most $`(21 I)^d \#(10 Q \cap B(0, R))`, by the pigeonhole principle for differences at scale
+$`R / 2`.
+-/
 private theorem card_add_le_mul_card [NormedSpace ℝ E] [FiniteDimensional ℝ E] (v : ι → E)
     (N : ι → ℕ) {I t : ℕ} (hI : 0 < I) :
     (#({x ∈ symmetricGAP v (N + N) | ‖x‖ ≤ (I : ℝ) * (40 * 2 ^ t + 4) + 4} +
@@ -254,11 +263,11 @@ private theorem card_add_le_mul_card [NormedSpace ℝ E] [FiniteDimensional ℝ 
   exact hpig.trans (mul_le_mul (pow_le_pow_left₀ (by positivity) hfac _)
     (by exact_mod_cast card_le_card hsubF) (by positivity) (by positivity))
 
-/-- Let `R = 10 · 2 ^ t` and let `W` be a `2`-net of the points of `2 Q` of norm at most
-`I (4 R + 4) + 4`. A point `z` with `‖z‖ ≤ 4 R + 4` for which at least `m > 1` integers `j` with
-`|j| ≤ 2 k` have `j z` within distance `2` of `Q` lies within `6` of a point `w / i` with `w ∈ W`
-and `1 ≤ i ≤ I`: a short multiple `i z` is within `4` of a point of `2 Q`, which is within `2` of
-a point of `W`. -/
+/-- Let $`R = 10 \cdot 2^t` and let {lean}`W` be a $`2`-net of the points of $`2 Q` of norm at most
+$`I (4 R + 4) + 4`. A point {lean}`z` with $`\|z\| \le 4 R + 4` for which at least $`m > 1` integers
+$`j` with $`|j| \le 2 k` have $`j z` within distance $`2` of $`Q` lies within $`6` of a point
+$`w / i` with $`w \in W` and $`1 \le i \le I`: a short multiple $`i z` is within $`4` of a point of
+$`2 Q`, which is within $`2` of a point of {lean}`W`. -/
 private theorem exists_norm_sub_inv_smul_le [NormedSpace ℝ E] (v : ι → E) (N : ι → ℕ) (k : ℕ)
     {m t : ℕ} (hm : 1 < m) {W : Finset E}
     (hW : IsCover 2 (({x ∈ symmetricGAP v (N + N) |
@@ -287,10 +296,11 @@ private theorem exists_norm_sub_inv_smul_le [NormedSpace ℝ E] (v : ι → E) (
         exact (norm_sub_le_norm_sub_add_norm_sub _ x _).trans (add_le_add hzx hxw')
     _ = 6 := by norm_num
 
-/-- The net in the case `R₀ = 2 R` with `R = 10 · 2 ^ t`: if every point `z` of the set has
-`‖z‖ ≤ 4 R + 4` and `m #(10 Q ∩ B(0, R)) ≤ #(11 Q)`, then the points `w / i`, where `1 ≤ i ≤ I`
-and `w` runs over a `2`-net `W` of the points of `2 Q` of norm at most `I (4 R + 4) + 4`, form a
-`24`-net of at most `21 ^ d 11 ^ r I ^ (d + 1) #Q / (m #(Q ∩ B(0, 1)))` points. -/
+/-- The net in the case $`R_0 = 2 R` with $`R = 10 \cdot 2^t`: if every point $`z` of the set has
+$`\|z\| \le 4 R + 4` and $`m \#(10 Q \cap B(0, R)) \le \#(11 Q)`, then the points $`w / i`, where
+$`1 \le i \le I` and $`w` runs over a $`2`-net $`W` of the points of $`2 Q` of norm at most
+$`I (4 R + 4) + 4`, form a $`24`-net of at most $`21^d 11^r I^{d + 1} \#Q / (m \#(Q \cap B(0, 1)))`
+points. -/
 private theorem exists_finset_isCover_of_norm_le [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (v : ι → E) (N : ι → ℕ) (k : ℕ) {m t : ℕ} (hm : 1 < m)
     (hnorm : ∀ z : E,
@@ -344,16 +354,17 @@ private theorem exists_finset_isCover_of_norm_le [NormedSpace ℝ E] [FiniteDime
       mul_le_mul_of_nonneg_left hF (by positivity)
     _ = _ := by ring
 
-/-- **Elements with many multiples near a progression have small metric entropy**, the second half
-of Tao and Vu's proof of their Lemma 9.1. Let `Q` be a symmetric progression of rank `r` in a real
-seminormed space of finite dimension `d`, let `k` be a natural number and `1 < m`, and let
-`I = ⌊4 k / (m - 1)⌋`. The set of points `z` for which at least `m` integers `j` with `|j| ≤ 2 k`
-have `‖j z - q‖ ≤ 2` for some `q ∈ Q` has a `24`-net `Y` with
-`#Y ≤ 1 + 21 ^ d 11 ^ r I ^ (d + 1) #Q / (m #(Q ∩ B(0, 1)))`, where `B(0, 1)` is the closed unit
-ball. For the weak elements `z`, those with `D(Q + {-k z, …, k z}) < l D(Q)` for the dispersion
-`D(Q) = #Q / #(Q ∩ B(0, 1))`, estimate (26) of Tao and Vu gives `m ≫_r k / l` multiples near the
-progression `2 Q` with doubled dimensions, whose dispersion is at most `2 ^ r D(Q)`. Applied to
-`2 Q`, the bound becomes their `1 + O_r(l ^ 4 k⁻¹ D(Q))` in the plane, where `d = 2`. -/
+/-- *Elements with many multiples near a progression have small metric entropy*, the second half of
+Tao and Vu's proof of their Lemma 9.1. Let $`Q` be a symmetric progression of rank $`r` in a real
+seminormed space of finite dimension $`d`, let {lean}`k` be a natural number and $`1 < m`, and let
+$`I = \lfloor4 k / (m - 1)\rfloor`. The set of points $`z` for which at least {lean}`m` integers
+$`j` with $`|j| \le 2 k` have $`\|j z - q\| \le 2` for some $`q \in Q` has a $`24`-net $`Y` with
+$`\#Y \le 1 + 21^d 11^r I^{d + 1} \#Q / (m \#(Q \cap B(0, 1)))`, where $`B(0, 1)` is the closed unit
+ball. For the weak elements $`z`, those with $`D(Q + \{-k z, \dots, k z\}) < l D(Q)` for the
+dispersion $`D(Q) = \#Q / \#(Q \cap B(0, 1))`, estimate (26) of Tao and Vu gives $`m \gg_r k / l`
+multiples near the progression $`2 Q` with doubled dimensions, whose dispersion is at most
+$`2^r D(Q)`. Applied to $`2 Q`, the bound becomes their $`1 + O_r(l^4 k^{-1} D(Q))` in the plane,
+where $`d = 2`. -/
 theorem exists_finset_isCover_setOf_le_card_zsmul_near_symmetricGAP [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (v : ι → E) (N : ι → ℕ) (k : ℕ) {m : ℕ} (hm : 1 < m) :
     ∃ Y : Finset E, IsCover 24

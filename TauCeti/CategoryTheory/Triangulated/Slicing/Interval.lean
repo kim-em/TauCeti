@@ -8,23 +8,26 @@ module
 public import TauCeti.CategoryTheory.Triangulated.Slicing.Shift
 public import TauCeti.CategoryTheory.Triangulated.Slicing.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Interval subcategories of a slicing
 
-For a slicing `s`, the subcategory `s.interval I` consists of objects whose Harder–Narasimhan
-phases lie in `I`. For an interval it suffices to test the two extreme phases of a nonzero
-object. This gives extension closure, and for intervals of length at most one it also
-bounds the phases of the outer vertices of a distinguished triangle (Bridgeland's Lemma 3.4).
+For a slicing $`s`, the subcategory {name}`TauCeti.Slicing.interval` of $`s` and $`I` consists of
+objects whose Harder–Narasimhan phases lie in $`I`. For an interval it suffices to test the two
+extreme phases of a nonzero object. This gives extension closure, and for intervals of length at
+most one it also bounds the phases of the outer vertices of a distinguished triangle (Bridgeland's
+Lemma 3.4).
 
 Cutting the phases along an upper set gives a distinguished triangle whose first term has
-phases in the upper set and whose last term has phases outside it. Cutting at `a`, with
-phases above `a` and at most `a`, is the decomposition needed for the t-structure at `a`.
+phases in the upper set and whose last term has phases outside it. Cutting at $`a`, with
+phases above $`a` and at most $`a`, is the decomposition needed for the t-structure at $`a`.
 Only this decomposition uses the octahedral axiom, through associativity of the extension
 product.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, §3, the paragraph
+* Tom Bridgeland, _Stability conditions on triangulated categories_, §3, the paragraph
   before Lemma 3.4 and Lemma 3.4.
 -/
 
@@ -38,7 +41,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
   (s : Slicing C) {I J : Set ℝ} {E : C}
 
-/-- The objects admitting a Harder–Narasimhan filtration with all phases in `I`. -/
+/-- The objects admitting a Harder–Narasimhan filtration with all phases in {lean}`I`. -/
 def interval (I : Set ℝ) : ObjectProperty C :=
   fun E ↦ ∃ F : HNFiltration s.P E, ∀ i, F.phase i ∈ I
 
@@ -85,7 +88,7 @@ theorem interval_inter (I J : Set ℝ) : s.interval (I ∩ J) = s.interval I ⊓
   ext E
   simp [s.interval_iff_forall_phase_mem (s.hnFiltration E), forall_and]
 
-/-- The two extreme phases of a nonzero object in `P(I)` lie in `I`. -/
+/-- The two extreme phases of a nonzero object in $`P(I)` lie in {lean}`I`. -/
 theorem phiMinus_mem_and_phiPlus_mem (hE : ¬ IsZero E) (h : s.interval I E) :
     s.phiMinus E ∈ I ∧ s.phiPlus E ∈ I := by
   obtain ⟨F, hF⟩ := s.interval_iff.mp h
@@ -93,7 +96,7 @@ theorem phiMinus_mem_and_phiPlus_mem (hE : ¬ IsZero E) (h : s.interval I E) :
   rw [s.phiMinus_eq_phase F, s.phiPlus_eq_phase F]
   exact ⟨hF _, hF _⟩
 
-/-- Every object lies in `P([φ⁻(E), φ⁺(E)])`, a zero object included. -/
+/-- Every object lies in $`P([\varphi^-(E), \varphi^+(E)])`, a zero object included. -/
 theorem interval_Icc_phiMinus_phiPlus (E : C) : s.interval (Icc (s.phiMinus E) (s.phiPlus E)) E :=
   s.interval_iff.mpr ⟨s.hnFiltration E, s.phase_mem_Icc _⟩
 
@@ -103,7 +106,8 @@ theorem interval_iff_of_ordConnected [hI : OrdConnected I] (hE : ¬ IsZero E) :
   ⟨s.phiMinus_mem_and_phiPlus_mem hE, fun h ↦
     s.interval_mono (hI.out h.1 h.2) _ (s.interval_Icc_phiMinus_phiPlus E)⟩
 
-/-- A nonzero object lies in `P([a, b])` exactly when `a ≤ φ⁻(E)` and `φ⁺(E) ≤ b`. -/
+/-- A nonzero object lies in $`P([a, b])` exactly when $`a \le \varphi^-(E)` and
+$`\varphi^+(E) \le b`. -/
 theorem interval_Icc_iff (hE : ¬ IsZero E) {a b : ℝ} :
     s.interval (Icc a b) E ↔ a ≤ s.phiMinus E ∧ s.phiPlus E ≤ b := by
   have h := s.phiMinus_le_phiPlus E
@@ -122,8 +126,8 @@ theorem interval_singleton (φ : ℝ) : s.interval {φ} = s.P φ := by
 theorem P_le_interval {φ : ℝ} (h : φ ∈ I) : s.P φ ≤ s.interval I :=
   (s.interval_singleton φ) ▸ s.interval_mono (singleton_subset_iff.mpr h)
 
-/-- For `φ ∈ I`, if every slice `s.P ψ` with `ψ ∈ I` and `ψ ≠ φ` consists of zero objects, the
-objects with phases in `I` form the slice `s.P φ`. -/
+/-- For $`\varphi \in I`, if every slice $`P(\psi)` with $`\psi \in I` and $`\psi \ne \varphi`
+consists of zero objects, the objects with phases in {lean}`I` form the slice {lean}`s.P φ`. -/
 theorem interval_eq_P_of_forall {φ : ℝ} (hφ : φ ∈ I)
     (h : ∀ ψ ∈ I, ∀ X, s.P ψ X → ¬ IsZero X → ψ = φ) : s.interval I = s.P φ := by
   refine le_antisymm (fun X hX ↦ ?_) (s.P_le_interval hφ)
@@ -132,8 +136,8 @@ theorem interval_eq_P_of_forall {φ : ℝ} (hφ : φ ∈ I)
   exact s.interval_iff.2 ⟨F, fun i ↦
     mem_singleton_iff.2 (h _ (hF i) _ (F.mem_factor i) (F.not_isZero_factor i))⟩
 
-/-- Shifting a slicing by `c` translates its interval subcategories by `c`,
-written in the normal form of `Set.image_add_right`. -/
+/-- Shifting a slicing by {lean}`c` translates its interval subcategories by {lean}`c`,
+written in the normal form of {name}`Set.image_add_right`. -/
 @[simp]
 theorem interval_shift (c : ℝ) (I : Set ℝ) :
     (s.shift c).interval I = s.interval ((· + -c) ⁻¹' I) := by
@@ -146,13 +150,13 @@ theorem interval_shift (c : ℝ) (I : Set ℝ) :
   simp only [HNFiltration.mapPhase_phase, mem_preimage, sub_eq_add_neg]
   exact (finCongr (F.mapPhase_n _ hf hQ)).forall_congr_right (q := fun i ↦ F.phase i + -c ∈ I)
 
-/-- Nested translation preimages on `s.interval` combine by adding their offsets. -/
+/-- Nested translation preimages on {lean}`s.interval` combine by adding their offsets. -/
 @[simp]
 theorem interval_preimage_add_preimage_add (a b : ℝ) (I : Set ℝ) :
     s.interval ((· + a) ⁻¹' ((· + b) ⁻¹' I)) = s.interval ((· + (a + b)) ⁻¹' I) := by
   simp [preimage_preimage, add_assoc]
 
-/-- Mathlib's shift of an object property is a preimage, so phases translate by `-n`. -/
+/-- Mathlib's shift of an object property is a preimage, so phases translate by $`-n`. -/
 @[simp]
 theorem shift_interval (I : Set ℝ) (n : ℤ) :
     (s.interval I).shift n = s.interval ((· + (n : ℝ)) ⁻¹' I) := by
@@ -193,8 +197,8 @@ instance (φ : ℝ) : (s.P φ).IsTriangulatedClosed₂ := by
   rw [← s.interval_singleton]
   infer_instance
 
-/-- For nonempty `I`, every isomorphism- and extension-closed property contains `P(I)`
-exactly when it contains all the slices indexed by `I`. Thus for intervals `P(I)` is
+/-- For nonempty {lean}`I`, every isomorphism- and extension-closed property contains $`P(I)`
+exactly when it contains all the slices indexed by {lean}`I`. Thus for intervals $`P(I)` is
 the smallest such property. -/
 theorem interval_le_iff (hI : I.Nonempty) {Q : ObjectProperty C}
     [Q.IsClosedUnderIsomorphisms] [Q.IsTriangulatedClosed₂] :
@@ -258,8 +262,8 @@ theorem hom_eq_zero_of_interval {A B : C} (h : ∀ x ∈ I, ∀ y ∈ J, y < x)
   obtain ⟨H, hH⟩ := s.interval_iff.mp hY
   exact s.rightOrthogonal_of_phase_lt H (fun j ↦ h _ (hF i) _ (hH j)) g (F.mem_factor i)
 
-/-- Cutting an interval along an upper set `U` of phases gives the extension product of its
-parts inside and outside `U`, in that order. In particular, taking the whole line gives a
+/-- Cutting an interval along an upper set {lean}`U` of phases gives the extension product of its
+parts inside and outside {lean}`U`, in that order. In particular, taking the whole line gives a
 truncation triangle for every object. -/
 theorem interval_eq_extensionProduct [IsTriangulated C] (I : Set ℝ) [OrdConnected I]
     {U : Set ℝ} (hU : IsUpperSet U) :
@@ -294,15 +298,15 @@ theorem interval_eq_extensionProduct [IsTriangulated C] (I : Set ℝ) [OrdConnec
           (extensionProduct_le_of_isTriangulatedClosed₂ le_rfl le_rfl) _ h
   exact (extensionProduct V L).prop_of_iso F.isoTop (step _)
 
-/-- For an upper set `U` of phases, every object admits a truncation triangle with phases in
-`U` on the left and in its complement on the right. -/
+/-- For an upper set {lean}`U` of phases, every object admits a truncation triangle with phases in
+{lean}`U` on the left and in its complement on the right. -/
 theorem extensionProduct_interval_compl [IsTriangulated C] {U : Set ℝ} (hU : IsUpperSet U) :
     extensionProduct (s.interval U) (s.interval Uᶜ) = ⊤ := by
   simpa only [s.interval_univ, univ_inter] using
     (s.interval_eq_extensionProduct univ hU).symm
 
-/-- Every object admits a truncation triangle with phases above `a` on the left
-and at most `a` on the right. -/
+/-- Every object admits a truncation triangle with phases above {lean}`a` on the left
+and at most {lean}`a` on the right. -/
 theorem extensionProduct_interval_Ioi_Iic [IsTriangulated C] (a : ℝ) :
     extensionProduct (s.interval (Ioi a)) (s.interval (Iic a)) = ⊤ := by
   simpa only [compl_Ioi] using s.extensionProduct_interval_compl (IsUpperSet.Ioi a)

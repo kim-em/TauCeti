@@ -12,59 +12,71 @@ public import TauCeti.CategoryTheory.Abelian.RightDerived
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.HigherDirectImage
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.LongExactSequence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge map of the Leray spectral sequence
 
-Let `pb : Sheaf J Ab ⥤ Sheaf K Ab` be an exact additive functor between categories of abelian
-sheaves on sites `(C, J)` and `(D, K)` with a right adjoint `pf`, and let `c : ℤ_K ⟶ pb ℤ_J` be a
-map between the constant sheaves `ℤ`. For a morphism of sites, `pb` is the inverse image `f⁻¹`,
-`pf` is the pushforward `f_*` and `c` is the canonical comparison of constant sheaves.
+Let $`pb : \operatorname{Sheaf}(J, \mathrm{Ab}) \to \operatorname{Sheaf}(K, \mathrm{Ab})` be an
+exact additive functor between categories of abelian sheaves on sites $`(C, J)` and $`(D, K)` with a
+right adjoint $`pf`, and let $`c : \mathbb{Z}_K \longrightarrow pb \mathbb{Z}_J` be a map between
+the constant sheaves $`\mathbb{Z}`. For a morphism of sites, $`pb` is the inverse image $`f^{-1}`,
+$`pf` is the pushforward $`f_*` and $`c` is the canonical comparison of constant sheaves.
 
-For an abelian sheaf `F` on `(D, K)`, the edge map `E₂^{n,0} = Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` of the
-Leray spectral sequence is the pullback `Sheaf.H.pullback pb c` of cohomology to
-`Hⁿ(D, f⁻¹ f_* F)` followed by the map induced by the counit `f⁻¹ f_* F ⟶ F`
-(Stacks, Lemma 21.14.5 (0732) and Remark 21.14.4 (08J6)). This file defines it
-(`Sheaf.H.lerayEdge`) and proves that it is natural in `F`, compatible with the connecting
-homomorphisms of short exact sequences that stay exact after pushforward, and in degree zero
-given by the adjunction; it is the identity for the identity morphism and compatible with
-composition of morphisms. When `c` is an isomorphism, it is bijective in degree zero and injective
-in degree one, the first map of the five-term exact sequence. Under this same hypothesis, by
-dimension shifting along the injective
-embeddings of `F`, if the higher direct images `Rᵠ f_* F` vanish for `0 < q < n`, the edge map is
-injective in degree `n`, and bijective if moreover `Rⁿ f_* F = 0`: in the Leray spectral sequence
-no differential reaches `E₂^{n,0}`. When all higher direct images of `F` vanish, for instance when
-`f_*` is exact, it is bijective in every degree: this is Leray's acyclicity theorem, also stated
-for a morphism of sites (`Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective`). It also
-records the input on which the Leray spectral sequence rests: `f_*` sends injective sheaves to
-injective sheaves, whose higher cohomology vanishes.
+For an abelian sheaf $`F` on $`(D, K)`, the edge map
+$`E_2^{n,0} = H^n(C, f_* F) \longrightarrow H^n(D, F)` of the Leray spectral sequence is the
+pullback {name (full := CategoryTheory.Sheaf.H.pullback)}`Sheaf.H.pullback` along $`pb` and $`c` of
+cohomology to $`H^n(D, f^{-1} f_* F)` followed by the map induced by the counit
+$`f^{-1} f_* F \longrightarrow F` (Stacks, Lemma 21.14.5 (0732) and Remark 21.14.4 (08J6)). This
+file defines it ({forward (full := CategoryTheory.Sheaf.H.lerayEdge)}`Sheaf.H.lerayEdge`) and proves
+that it is natural in $`F`, compatible with the connecting homomorphisms of short exact sequences
+that stay exact after pushforward, and in degree zero given by the adjunction; it is the identity
+for the identity morphism and compatible with composition of morphisms. When $`c` is an isomorphism,
+it is bijective in degree zero and injective in degree one, the first map of the five-term exact
+sequence. Under this same hypothesis, by dimension shifting along the injective embeddings of $`F`,
+if the higher direct images $`R^q f_* F` vanish for $`0 < q < n`, the edge map is injective in
+degree $`n`, and bijective if moreover $`R^n f_* F = 0`: in the Leray spectral sequence no
+differential reaches $`E_2^{n,0}`. When all higher direct images of $`F` vanish, for instance when
+$`f_*` is exact, it is bijective in every degree: this is Leray's acyclicity theorem, also stated
+for a morphism of sites
+({forward (full := CategoryTheory.Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective)}`Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective`).
+It also records the input on which the Leray spectral sequence rests: $`f_*` sends injective sheaves
+to injective sheaves, whose higher cohomology vanishes.
 
 These constructions and proofs are independent of spectral-sequence machinery; the identification
 with the edge of a filtered injective-resolution complex is a separate comparison.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.lerayEdge`: the edge map `Hⁿ(C, f_* F) →+ Hⁿ(D, F)`.
-* `CategoryTheory.Sheaf.H.lerayEdge_naturality`: naturality in `F`.
-* `CategoryTheory.Sheaf.H.lerayEdge_δ`: compatibility with connecting homomorphisms.
-* `CategoryTheory.Sheaf.H.lerayEdge_id`, `CategoryTheory.Sheaf.H.lerayEdge_comp_apply`: the edge
-  map of the identity is the identity, and edge maps compose along composite morphisms.
-* `CategoryTheory.Sheaf.H.addEquiv₀_lerayEdge`, `CategoryTheory.Sheaf.H.lerayEdge_zero_bijective`,
-  `CategoryTheory.Sheaf.H.lerayEdgeZeroEquiv`: the edge map in degree zero.
-* `CategoryTheory.Sheaf.H.lerayEdge_δ_cokernelSequence`: the edge map on the
-  connecting map of `0 ⟶ f_* F ⟶ f_* I ⟶ f_* I / f_* F ⟶ 0`.
-* `CategoryTheory.Sheaf.H.lerayEdge_one_injective`: the edge map is injective in degree one.
-* `CategoryTheory.Sheaf.H.lerayEdge_succ_injective`,
-  `CategoryTheory.Sheaf.H.lerayEdge_succ_surjective`: dimension shifting for the edge map.
-* `CategoryTheory.Sheaf.H.lerayEdge_injective_of_isZero_rightDerived`,
-  `CategoryTheory.Sheaf.H.lerayEdge_bijective_of_isZero_rightDerived`: the edge map in degree `n`
-  when the higher direct images vanish below degree `n`, respectively up to degree `n`.
-* `CategoryTheory.Sheaf.H.lerayEdge_bijective`: the edge map is bijective in every degree when
-  `f_*` is exact.
-* `CategoryTheory.Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective`: Leray's acyclicity
-  theorem for a morphism of sites.
-* `CategoryTheory.Sheaf.H.subsingleton_H_succ_obj_of_injective`: `Hⁿ⁺¹(C, f_* I) = 0` for an
-  injective sheaf `I`.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge`: the edge map
+  $`H^n(C, f_* F) \longrightarrow H^n(D, F)`, an additive homomorphism,.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_naturality`: naturality in $`F`.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_δ`: compatibility with connecting homomorphisms.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_id`,
+  {forward}`CategoryTheory.Sheaf.H.lerayEdge_comp_apply`: the edge map of the identity is the
+  identity, and edge maps compose along composite morphisms.
+* {forward}`CategoryTheory.Sheaf.H.addEquiv₀_lerayEdge`,
+  {forward}`CategoryTheory.Sheaf.H.lerayEdge_zero_bijective`,
+  {forward}`CategoryTheory.Sheaf.H.lerayEdgeZeroEquiv`: the edge map in degree zero.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_δ_cokernelSequence`: the edge map on the connecting map
+  of
+  $`0 \longrightarrow f_* F \longrightarrow f_* I \longrightarrow f_* I / f_* F \longrightarrow 0`.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_one_injective`: the edge map is injective in degree
+  one.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_succ_injective`,
+  {forward}`CategoryTheory.Sheaf.H.lerayEdge_succ_surjective`: dimension shifting for the edge map.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_injective_of_isZero_rightDerived`,
+  {forward}`CategoryTheory.Sheaf.H.lerayEdge_bijective_of_isZero_rightDerived`: the edge map in
+  degree $`n` when the higher direct images vanish below degree $`n`, respectively up to degree
+  $`n`.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_bijective`: the edge map is bijective in every degree
+  when $`f_*` is exact.
+* {forward}`CategoryTheory.Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective`: Leray's
+  acyclicity theorem for a morphism of sites.
+* {forward}`CategoryTheory.Sheaf.H.subsingleton_H_succ_obj_of_injective`: $`H^{n+1}(C, f_* I) = 0`
+  for an injective sheaf $`I`.
 
 ## References
 
@@ -107,10 +119,10 @@ variable {pb : Sheaf J AddCommGrpCat.{w} ⥤ Sheaf K AddCommGrpCat.{w}} [pb.Addi
 
 noncomputable section
 
-/-- The edge map `Hⁿ(C, f_* F) →+ Hⁿ(D, F)` of the Leray spectral sequence, for an exact functor
-`pb` with right adjoint `pf` and a comparison `c : ℤ_K ⟶ pb ℤ_J` of constant sheaves: the
-pullback of cohomology to `Hⁿ(D, pb (pf F))` followed by the map induced by the counit
-`pb (pf F) ⟶ F`. -/
+/-- The edge map $`H^n(C, f_* F) \longrightarrow H^n(D, F)`, an additive homomorphism, of the Leray
+spectral sequence, for an exact functor {lean}`pb` with right adjoint {lean}`pf` and a comparison
+$`c : \mathbb{Z}_K \longrightarrow pb \mathbb{Z}_J` of constant sheaves: the pullback of cohomology
+to $`H^n(D, pb(pf(F)))` followed by the map induced by the counit {lean}`pb.obj (pf.obj F) ⟶ F`. -/
 def lerayEdge (F : Sheaf K AddCommGrpCat.{w}) (n : ℕ) : H (pf.obj F) n →+ H F n :=
   (H.map (adj.counit.app F) n).comp (pullback pb c (pf.obj F) n)
 
@@ -125,8 +137,8 @@ lemma lerayEdge_naturality {F₁ F₂ : Sheaf K AddCommGrpCat.{w}} (φ : F₁ �
   simp only [lerayEdge_apply, pullback_naturality, ← H.map_comp_apply]
   rw [adj.counit_naturality φ]
 
-/-- The edge map commutes with the connecting homomorphisms of a short exact sequence `S` of
-abelian sheaves on `(D, K)` whose pushforward `pf S` is short exact. -/
+/-- The edge map commutes with the connecting homomorphisms of a short exact sequence {lean}`S` of
+abelian sheaves on $`(D, K)` whose pushforward $`\operatorname{pf}(S)` is short exact. -/
 lemma lerayEdge_δ [pf.PreservesZeroMorphisms] {S : ShortComplex (Sheaf K AddCommGrpCat.{w})}
     (hS : S.ShortExact) (hS' : (S.map pf).ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (x : H (pf.obj S.X₃) n₀) :
@@ -148,9 +160,11 @@ lemma lerayEdge_id (F : Sheaf K AddCommGrpCat.{w}) (n : ℕ) :
   exact H.map_id_apply x
 
 /-- The edge maps of two composable morphisms compose to the edge map of the composite: for
-`f : D ⟶ C` and `g : E ⟶ D`, the edge map `Hⁿ(C, f_* g_* F) ⟶ Hⁿ(E, F)` of `f ∘ g` is the edge
-map of `f` for `g_* F` followed by the edge map of `g`, for the composite comparison
-`ℤ ⟶ g⁻¹ ℤ ⟶ g⁻¹ f⁻¹ ℤ` of constant sheaves. -/
+$`f : D \longrightarrow C` and $`g : E \longrightarrow D`, the edge map
+$`H^n(C, f_* g_* F) \longrightarrow H^n(E, F)` of $`f \circ g` is the edge map of $`f` for $`g_* F`
+followed by the edge map of $`g`, for the composite comparison
+$`\mathbb{Z} \longrightarrow g^{-1} \mathbb{Z} \longrightarrow g^{-1} f^{-1} \mathbb{Z}` of constant
+sheaves. -/
 lemma lerayEdge_comp_apply {E : Type*} [Category* E] {L : GrothendieckTopology E}
     [HasSheafify L AddCommGrpCat.{w}] [HasExt.{w₃} (Sheaf L AddCommGrpCat.{w})]
     {pb₂ : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf L AddCommGrpCat.{w}} [pb₂.Additive]
@@ -165,15 +179,16 @@ lemma lerayEdge_comp_apply {E : Type*} [Category* E] {L : GrothendieckTopology E
     Adjunction.comp_counit_app, Functor.comp_obj]
   rw [pullback_comp_apply]
 
-/-- In degree zero, the edge map sends the class of a map `g : ℤ_J ⟶ f_* F` to its adjoint
-`ℤ_K ⟶ pb ℤ_J ⟶ F`, precomposed with `c`. -/
+/-- In degree zero, the edge map sends the class of a map $`g : \mathbb{Z}_J \longrightarrow f_* F`
+to its adjoint $`\mathbb{Z}_K \longrightarrow pb \mathbb{Z}_J \longrightarrow F`, precomposed with
+{lean}`c`. -/
 @[simp]
 lemma addEquiv₀_lerayEdge {F : Sheaf K AddCommGrpCat.{w}} (x : H (pf.obj F) 0) :
     Ext.addEquiv₀ (lerayEdge adj c F 0 x) = c ≫ (adj.homEquiv _ _).symm (Ext.addEquiv₀ x) := by
   simp [lerayEdge_apply, H.addEquiv₀_map, Adjunction.homEquiv_counit]
 
-/-- When the comparison `c` of constant sheaves is an isomorphism, as it is for a morphism of
-sites, the edge map is bijective in degree zero: both sides are the global sections of `F`. -/
+/-- When the comparison {lean}`c` of constant sheaves is an isomorphism, as it is for a morphism of
+sites, the edge map is bijective in degree zero: both sides are the global sections of {lean}`F`. -/
 lemma lerayEdge_zero_bijective [IsIso c] (F : Sheaf K AddCommGrpCat.{w}) :
     Function.Bijective (lerayEdge adj c F 0) := by
   rw [← (Ext.addEquiv₀ (X := (constantSheaf K AddCommGrpCat.{w}).obj (of (ULift ℤ)))
@@ -184,24 +199,24 @@ lemma lerayEdge_zero_bijective [IsIso c] (F : Sheaf K AddCommGrpCat.{w}) :
   exact h ▸ ((asIso c).homFromEquiv.symm.bijective.comp
     ((adj.homEquiv _ _).symm.bijective.comp Ext.addEquiv₀.bijective))
 
-/-- When the comparison `c` of constant sheaves is an isomorphism, the edge map in degree zero
-is an isomorphism `H⁰(C, f_* F) ≃+ H⁰(D, F)`. -/
+/-- When the comparison {lean}`c` of constant sheaves is an isomorphism, the edge map in degree zero
+is an isomorphism $`H^0(C, f_* F) \simeq_{+} H^0(D, F)`. -/
 def lerayEdgeZeroEquiv [IsIso c] (F : Sheaf K AddCommGrpCat.{w}) : H (pf.obj F) 0 ≃+ H F 0 :=
   AddEquiv.ofBijective (lerayEdge adj c F 0) (lerayEdge_zero_bijective adj c F)
 
-/-- `lerayEdgeZeroEquiv` is the edge map in degree zero. -/
+/-- {name}`lerayEdgeZeroEquiv` is the edge map in degree zero. -/
 @[simp]
 lemma lerayEdgeZeroEquiv_apply [IsIso c] {F : Sheaf K AddCommGrpCat.{w}} (x : H (pf.obj F) 0) :
     lerayEdgeZeroEquiv adj c F x = lerayEdge adj c F 0 x :=
   (rfl)
 
-/-- The inverse of `lerayEdgeZeroEquiv` undoes the edge map in degree zero. -/
+/-- The inverse of {name}`lerayEdgeZeroEquiv` undoes the edge map in degree zero. -/
 @[simp]
 lemma lerayEdgeZeroEquiv_symm_lerayEdge [IsIso c] {F : Sheaf K AddCommGrpCat.{w}}
     (x : H (pf.obj F) 0) : (lerayEdgeZeroEquiv adj c F).symm (lerayEdge adj c F 0 x) = x :=
   (lerayEdgeZeroEquiv adj c F).symm_apply_apply x
 
-/-- The edge map in degree zero undoes the inverse of `lerayEdgeZeroEquiv`. -/
+/-- The edge map in degree zero undoes the inverse of {name}`lerayEdgeZeroEquiv`. -/
 @[simp]
 lemma lerayEdge_lerayEdgeZeroEquiv_symm [IsIso c] {F : Sheaf K AddCommGrpCat.{w}} (y : H F 0) :
     lerayEdge adj c F 0 ((lerayEdgeZeroEquiv adj c F).symm y) = y :=
@@ -209,10 +224,11 @@ lemma lerayEdge_lerayEdgeZeroEquiv_symm [IsIso c] {F : Sheaf K AddCommGrpCat.{w}
 
 end
 
-/-- For a short exact sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` of abelian sheaves on `(D, K)` and a left exact
-`f_*`, the edge map on a class `δ v`, for the short exact sequence
-`0 ⟶ f_* F ⟶ f_* I ⟶ f_* I / f_* F ⟶ 0`, is `δ` of the edge map on the image of
-`v` in the cohomology of `f_* Q`. -/
+/-- For a short exact sequence
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` of abelian sheaves on
+$`(D, K)` and a left exact $`f_*`, the edge map on a class $`\delta v`, for the short exact sequence
+$`0 \longrightarrow f_* F \longrightarrow f_* I \longrightarrow f_* I / f_* F \longrightarrow 0`, is
+{name}`δ` of the edge map on the image of {lean}`v` in the cohomology of $`f_* Q`. -/
 lemma lerayEdge_δ_cokernelSequence [pf.Additive] [PreservesFiniteLimits pf]
     {S : ShortComplex (Sheaf K AddCommGrpCat.{w})} (hS : S.ShortExact)
     (n : ℕ) (v : H (cokernel (pf.map S.f)) n) :
@@ -235,9 +251,9 @@ lemma lerayEdge_δ_cokernelSequence [pf.Additive] [PreservesFiniteLimits pf]
   rw [lerayEdge_apply adj c (F := S.X₃), pullback_naturality, ← H.map_comp_apply]
   exact map_pullback_δ pb c (TauCeti.cokernelSequence_shortExact (pf.map S.f)) hS φ n (n + 1) rfl v
 
-/-- When the comparison `c` of constant sheaves is an isomorphism, the edge map is injective in
-degree one: `H¹(C, f_* F) ⟶ H¹(D, F)` is the first map of the five-term exact sequence of the
-Leray spectral sequence (Stacks, Lemma 21.14.5 (0732)). -/
+/-- When the comparison {lean}`c` of constant sheaves is an isomorphism, the edge map is injective
+in degree one: $`H^1(C, f_* F) \longrightarrow H^1(D, F)` is the first map of the five-term exact
+sequence of the Leray spectral sequence (Stacks, Lemma 21.14.5 (0732)). -/
 lemma lerayEdge_one_injective [IsIso c] [EnoughInjectives (Sheaf K AddCommGrpCat.{w})]
     (F : Sheaf K AddCommGrpCat.{w}) : Function.Injective (lerayEdge adj c F 1) := by
   have := adj.rightAdjoint_preservesLimits
@@ -264,8 +280,9 @@ lemma lerayEdge_one_injective [IsIso c] [EnoughInjectives (Sheaf K AddCommGrpCat
   exact (exact_map_δ hT 0 1 rfl).apply_apply_eq_zero z
 
 /-- Dimension shifting for the edge map, surjectivity: for a short exact sequence
-`0 ⟶ F ⟶ I ⟶ Q ⟶ 0` with `I` injective whose pushforward is short exact, if the edge map of `Q`
-is surjective in degree `n`, that of `F` is surjective in degree `n + 1`, as `Hⁿ⁺¹(I) = 0`. -/
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective
+whose pushforward is short exact, if the edge map of $`Q` is surjective in degree {lean}`n`, that of
+$`F` is surjective in degree $`n + 1`, as $`H^{n+1}(I) = 0`. -/
 lemma lerayEdge_succ_surjective [pf.PreservesZeroMorphisms]
     {S : ShortComplex (Sheaf K AddCommGrpCat.{w})} (hS : S.ShortExact) (hT : (S.map pf).ShortExact)
     [Injective S.X₂] {n : ℕ} (hQ : Function.Surjective (lerayEdge adj c S.X₃ n)) :
@@ -276,9 +293,11 @@ lemma lerayEdge_succ_surjective [pf.PreservesZeroMorphisms]
   exact ⟨H.δ hT n (n + 1) rfl y, lerayEdge_δ adj c hS hT n (n + 1) rfl y⟩
 
 /-- Dimension shifting for the edge map, injectivity: for a short exact sequence
-`0 ⟶ F ⟶ I ⟶ Q ⟶ 0` with `I` injective whose pushforward is short exact, if the edge map of `I`
-is surjective and that of `Q` injective in degree `n`, the edge map of `F` is injective in degree
-`n + 1`, as `Hⁿ⁺¹(C, f_* I) = 0`. -/
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective
+whose pushforward is short exact, if the edge map of $`I` is surjective and that of $`Q` injective
+in degree {lean}`n`, the edge map of $`F` is injective in degree $`n + 1`, as
+$`H^{n+1}(C, f_* I) = 0`.
+-/
 lemma lerayEdge_succ_injective [pf.PreservesZeroMorphisms]
     {S : ShortComplex (Sheaf K AddCommGrpCat.{w})} (hS : S.ShortExact) (hT : (S.map pf).ShortExact)
     [Injective S.X₂] {n : ℕ} (hI : Function.Surjective (lerayEdge adj c S.X₂ n))
@@ -294,9 +313,10 @@ lemma lerayEdge_succ_injective [pf.PreservesZeroMorphisms]
   obtain rfl : H.map (pf.map S.g) n z = y := hQ ((lerayEdge_naturality adj c _ z).trans hz)
   exact congr($((longSequence_exact hT n (n + 1) rfl).zero 1) z)
 
-/-- When the comparison `c` of constant sheaves is an isomorphism and the higher direct images of
-`F` vanish in degrees `1, …, n`, the edge map `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` is bijective
-(Stacks, Lemma 21.14.6 (0733) when all of them vanish). -/
+/-- When the comparison {lean}`c` of constant sheaves is an isomorphism and the higher direct images
+of {lean}`F` vanish in degrees $`1, \ldots, n`, the edge map
+$`H^n(C, f_* F) \longrightarrow H^n(D, F)` is bijective (Stacks, Lemma 21.14.6 (0733) when all of
+them vanish). -/
 lemma lerayEdge_bijective_of_isZero_rightDerived [IsIso c]
     [EnoughInjectives (Sheaf K AddCommGrpCat.{w})] [pf.Additive] {F : Sheaf K AddCommGrpCat.{w}}
     {n : ℕ} (hF : ∀ q < n, IsZero ((pf.rightDerived (q + 1)).obj F)) :
@@ -313,9 +333,10 @@ lemma lerayEdge_bijective_of_isZero_rightDerived [IsIso c]
     exact ⟨lerayEdge_succ_injective adj c hS hT hI.2 hQ.1,
       lerayEdge_succ_surjective adj c hS hT hQ.2⟩
 
-/-- When the comparison `c` of constant sheaves is an isomorphism and the higher direct images of
-`F` vanish in degrees `1, …, n - 1`, the edge map `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` is injective: in the
-Leray spectral sequence, no differential reaches `E₂^{n,0}`. -/
+/-- When the comparison {lean}`c` of constant sheaves is an isomorphism and the higher direct images
+of {lean}`F` vanish in degrees $`1, \ldots, n - 1`, the edge map
+$`H^n(C, f_* F) \longrightarrow H^n(D, F)` is injective: in the Leray spectral sequence, no
+differential reaches $`E_2^{n,0}`. -/
 lemma lerayEdge_injective_of_isZero_rightDerived [IsIso c]
     [EnoughInjectives (Sheaf K AddCommGrpCat.{w})] [pf.Additive] {F : Sheaf K AddCommGrpCat.{w}}
     {n : ℕ} (hF : ∀ q, q + 1 < n → IsZero ((pf.rightDerived (q + 1)).obj F)) :
@@ -334,8 +355,9 @@ lemma lerayEdge_injective_of_isZero_rightDerived [IsIso c]
         fun q _ ↦ pf.isZero_rightDerived_obj_injective_succ q S.X₂).2
       (ih fun q hq ↦ (pf.isZero_rightDerived_obj_X₃_iff hS q).2 (hF (q + 1) (by lia)))
 
-/-- When the comparison `c` of constant sheaves is an isomorphism and the pushforward `pf` is
-exact, its edge map `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` is bijective in every degree. -/
+/-- When the comparison {lean}`c` of constant sheaves is an isomorphism and the pushforward
+{lean}`pf` is exact, its edge map $`H^n(C, f_* F) \longrightarrow H^n(D, F)` is bijective in every
+degree. -/
 lemma lerayEdge_bijective [IsIso c] [EnoughInjectives (Sheaf K AddCommGrpCat.{w})]
     [pf.PreservesEpimorphisms] (F : Sheaf K AddCommGrpCat.{w}) (n : ℕ) :
     Function.Bijective (lerayEdge adj c F n) := by
@@ -346,11 +368,12 @@ lemma lerayEdge_bijective [IsIso c] [EnoughInjectives (Sheaf K AddCommGrpCat.{w}
 
 end Adjunction
 
-/-- **Leray acyclicity for a morphism of sites.** For a morphism of sites given by `u : C ⥤ D`,
-with pushforward `f_* = u.sheafPushforwardContinuous` and exact inverse image
-`f⁻¹ = u.sheafPullback`, if an abelian sheaf `F` on `D` has no higher direct images,
-`Rᵠ f_* F = 0` for `q > 0`, then the edge map `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` is bijective in every
-degree (Stacks, Lemma 21.14.6 (0733)). -/
+/-- *Leray acyclicity for a morphism of sites.* For a morphism of sites given by {lean}`u : C ⥤ D`,
+with pushforward $`f_*`, given by {lean}`u.sheafPushforwardContinuous AddCommGrpCat.{w} J K` and
+exact inverse image $`f^{-1}`, given by {lean}`u.sheafPullback AddCommGrpCat.{w} J K`, if an abelian
+sheaf {lean}`F` on {lean}`D` has no higher direct images, $`R^q f_* F = 0` for $`q > 0`, then the
+edge map $`H^n(C, f_* F) \longrightarrow H^n(D, F)` is bijective in every degree (Stacks, Lemma
+21.14.6 (0733)). -/
 theorem lerayEdge_sheafAdjunctionContinuous_bijective
     (u : C ⥤ D) [u.IsContinuous J K]
     [(u.sheafPushforwardContinuous AddCommGrpCat.{w} J K).IsRightAdjoint] [u.Final]

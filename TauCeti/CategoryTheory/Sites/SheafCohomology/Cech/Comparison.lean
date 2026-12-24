@@ -9,54 +9,62 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 public import TauCeti.Algebra.Homology.ShortComplex.Limit
 public import TauCeti.CategoryTheory.Limits.Shapes.BinaryProducts
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the Čech acyclicity of two families
 
-Let `C` be a category with finite products and a terminal object `T`, and let `P` be a presheaf
-on `C` with values in an abelian category with exact products. For two families `U` and `V` of
-objects, suppose that the restriction of `V` to every finite product of members of `U` is acyclic
-for `P`, and that the restriction of `U` to every finite product of members of `V` is acyclic.
-Then `U` is acyclic for `P` exactly when `V` is
-(`quasiIso_cechAugmentation_iff_of_quasiIso_prod`). Here a family `U` is acyclic for `P` when the
-augmented Čech complex `0 ⟶ P(T) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is exact, and its restriction to an
-object `X` is the family `U` with the presheaf `P(X × -)`.
+Let $`C` be a category with finite products and a terminal object $`T`, and let $`P` be a presheaf
+on $`C` with values in an abelian category with exact products. For two families $`U` and $`V` of
+objects, suppose that the restriction of $`V` to every finite product of members of $`U` is acyclic
+for $`P`, and that the restriction of $`U` to every finite product of members of $`V` is acyclic.
+Then $`U` is acyclic for $`P` exactly when $`V` is
+({forward (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_quasiIso_prod)}`quasiIso_cechAugmentation_iff_of_quasiIso_prod`).
+Here a family $`U` is acyclic for $`P` when the augmented Čech complex
+$`0 \to P(T) \to \check{C}^0(U, P) \to \check{C}^1(U, P) \to \cdots` is exact, and its restriction
+to an object $`X` is the family $`U` with the presheaf $`P(X \times -)`.
 
 For open covers of a space this is the classical comparison of the Čech cohomology of two covers
-each of which is acyclic on the finite intersections of members of the other. Its main use is for
-a cover `U` with a refinement `V`: then the restriction of `U` to every finite intersection of
-members of `V` has a member containing everything, so it is acyclic, and acyclicity passes from
-`V` to `U` as soon as `V` is acyclic on the finite intersections of members of `U`
-(`quasiIso_cechAugmentation_of_quasiIso_prod_of_hom`). This is how acyclicity passes from
-standard covers, which refine every finite cover of an affinoid by rational subsets, to all such
-covers in the proof of Tate's acyclicity theorem.
+each of which is acyclic on the finite intersections of members of the other. Its main use is for a
+cover $`U` with a refinement $`V`: then the restriction of $`U` to every finite intersection of
+members of $`V` has a member containing everything, so it is acyclic, and acyclicity passes from
+$`V` to $`U` as soon as $`V` is acyclic on the finite intersections of members of $`U`
+({forward (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_quasiIso_prod_of_hom)}`quasiIso_cechAugmentation_of_quasiIso_prod_of_hom`).
+This is how acyclicity passes from standard covers, which refine every finite cover of an affinoid
+by rational subsets, to all such covers in the proof of Tate's acyclicity theorem.
 
-The proof resolves `P` by the presheaves `Y ↦ Čᵏ(V, P(Y × -))`. This resolution is exact at `T`
-and at the finite products of members of `U`, by the hypotheses on `V`. Each term is a product of
-restrictions of `P` to finite products of members of `V`, hence acyclic for `U`
-(`quasiIso_cechAugmentation_pi`), so `quasiIso_cechAugmentation_of_resolution` applies. This
-replaces the usual double complex argument by dimension shifting along the resolution.
+The proof resolves $`P` by the presheaves $`Y \mapsto \check{C}^k(V, P(Y \times -))`. This
+resolution is exact at $`T` and at the finite products of members of $`U`, by the hypotheses on
+$`V`. Each term is a product of restrictions of $`P` to finite products of members of $`V`, hence
+acyclic for $`U`
+({forward (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_pi)}`quasiIso_cechAugmentation_pi`),
+so
+{name (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_resolution)}`quasiIso_cechAugmentation_of_resolution`
+applies. This replaces the usual double complex argument by dimension shifting along the resolution.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_limit`: a limit of acyclic presheaves is
-  acyclic, when limits of that shape are exact.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_pi`: a product of acyclic presheaves is
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_limit`: a limit of acyclic presheaves
+  is acyclic, when limits of that shape are exact.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_pi`: a product of acyclic presheaves is
   acyclic, when products of that shape are exact.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_retract_pi`: a presheaf which is a retract
-  of the product of its restrictions to the members of a family is acyclic for that family; this
-  is the Čech acyclicity of fine sheaves.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_quasiIso_prod`: two families each
-  acyclic on the finite products of members of the other are acyclic together.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_quasiIso_prod_of_hom`: in a thin category,
-  a family is acyclic if some acyclic refinement of it is acyclic on the finite products of its
-  members.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_retract_pi`: a presheaf which is a
+  retract of the product of its restrictions to the members of a family is acyclic for that family;
+  this is the Čech acyclicity of fine sheaves.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_quasiIso_prod`: two families
+  each acyclic on the finite products of members of the other are acyclic together.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_quasiIso_prod_of_hom`: in a thin
+  category, a family is acyclic if some acyclic refinement of it is acyclic on the finite products
+  of its members.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Appendix A, for acyclic covers,
-  and the proof of Theorem 8.28, which passes from standard covers to arbitrary rational covers.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, Springer, 1984, §8.1.4, for the
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Appendix A, for acyclic
+  covers, and the proof of Theorem 8.28, which passes from standard covers to arbitrary rational
+  covers.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, Springer, 1984, §8.1.4, for the
   comparison of the Čech cohomology of a covering and a refinement, as used in rigid geometry.
 -/
 
@@ -76,9 +84,9 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
 
 /-! ### Limits of acyclic presheaves -/
 
-/-- **Limits of acyclic presheaves are acyclic.** If limits of shape `J` are exact in `A`, a limit
-of a `J`-shaped diagram of presheaves whose augmented Čech complexes for `U` are exact has an exact
-augmented Čech complex for `U`. -/
+/-- *Limits of acyclic presheaves are acyclic.* If limits of shape {lean}`J` are exact in {lean}`A`,
+a limit of a {lean}`J`-shaped diagram of presheaves whose augmented Čech complexes for {lean}`U` are
+exact has an exact augmented Čech complex for {lean}`U`. -/
 theorem quasiIso_cechAugmentation_limit {J : Type*} [Category J] [HasLimitsOfShape J A]
     [HasExactLimitsOfShape J A] (F : J ⥤ Cᵒᵖ ⥤ A)
     (hF : ∀ j, QuasiIso (cechAugmentation U hT (F.obj j))) :
@@ -96,23 +104,25 @@ theorem quasiIso_cechAugmentation_limit {J : Type*} [Category J] [HasLimitsOfSha
   exact quasiIso_limMap _ fun j ↦ by
     simpa only [Functor.whiskerLeft_app, cechAugmentationNatTrans_app] using hF j
 
-/-- **Products of acyclic presheaves are acyclic.** If products indexed by `J` are exact in `A`,
-a product of presheaves whose augmented Čech complexes for `U` are exact has an exact augmented
-Čech complex for `U`. -/
+/-- *Products of acyclic presheaves are acyclic.* If products indexed by {lean}`J` are exact in
+{lean}`A`, a product of presheaves whose augmented Čech complexes for {lean}`U` are exact has an
+exact augmented Čech complex for {lean}`U`. -/
 theorem quasiIso_cechAugmentation_pi {J : Type w} [HasExactLimitsOfShape (Discrete J) A]
     (G : J → Cᵒᵖ ⥤ A) (hG : ∀ j, QuasiIso (cechAugmentation U hT (G j))) :
     QuasiIso (cechAugmentation U hT (∏ᶜ G)) :=
   quasiIso_cechAugmentation_limit U hT (Discrete.functor G) fun j ↦ hG j.as
 
-/-- **Retracts of products of restrictions are acyclic.** Let `C` be thin. If products indexed by
-`ι` are exact in `A` and `P` is a retract of the product `∏ᵢ P(U i × -)` of its restrictions to
-the members of `U`, then the augmented Čech complex of `P` for `U` is exact. Each `P(U i × -)` is
-acyclic for `U`, since `U i` is itself a member of `U` (`quasiIso_cechAugmentation_prod_of_hom`).
+/-- *Retracts of products of restrictions are acyclic.* Let {lean}`C` be thin. If products indexed
+by {lean}`ι` are exact in {lean}`A` and {lean}`P` is a retract of the product
+$`\prod_i P(U(i) \times -)` of its restrictions to the members of {lean}`U`, then the augmented Čech
+complex of {lean}`P` for {lean}`U` is exact. Each $`P(U i \times -)` is acyclic for {lean}`U`, since
+$`U(i)` is itself a member of {lean}`U` ({name}`quasiIso_cechAugmentation_prod_of_hom`).
 
-This is the Čech form of the acyclicity of fine sheaves. For an open cover `U` of a space and a
-sheaf of modules over a sheaf of rings with a partition of unity `ψ i` subordinate to `U`, the
-restrictions `P ⟶ ∏ᵢ P(U i ∩ -)` and the map `∏ᵢ P(U i ∩ -) ⟶ P` sending `(sᵢ)ᵢ` to the locally
-finite sum `∑ᵢ ψ i • sᵢ`, each term extended by zero off the support of `ψ i`, exhibit such a
+This is the Čech form of the acyclicity of fine sheaves. For an open cover {lean}`U` of a space and
+a sheaf of modules over a sheaf of rings with a partition of unity $`\psi i` subordinate to
+{lean}`U`, the restrictions $`P \to \prod_i P(U(i) \cap -)` and the map
+$`\prod_i P(U(i) \cap -) \to P` sending $`(s_i)_i` to the locally finite sum
+$`\sum_i \psi(i) \cdot s_i`, each term extended by zero off the support of $`\psi i`, exhibit such a
 retract. -/
 theorem quasiIso_cechAugmentation_of_retract_pi [Quiver.IsThin C]
     [HasExactLimitsOfShape (Discrete ι) A]
@@ -123,21 +133,21 @@ theorem quasiIso_cechAugmentation_of_retract_pi [Quiver.IsThin C]
 
 /-! ### Comparing two families
 
-The proof that acyclicity passes from `V` to `U` resolves `P` by the Čech complexes of the
-restricted presheaves `P(Y × -)` for `V`: in degree `k` this is the presheaf
-`Y ↦ ∏_b P(Y × V (b 0) × ⋯ × V (b k))`, which is acyclic for `U` by the hypothesis on `U`, and the
-resolution is exact at `T` and on the finite products of members of `U` by the hypotheses on `V`.
-`quasiIso_cechAugmentation_of_resolution` then applies. -/
+The proof that acyclicity passes from $`V` to $`U` resolves $`P` by the Čech complexes of the
+restricted presheaves $`P(Y \times -)` for $`V`: in degree $`k` this is the presheaf
+$`Y \mapsto \prod_b P(Y \times V(b(0)) \times \cdots \times V(b(k)))`, which is acyclic for $`U` by
+the hypothesis on $`U`, and the resolution is exact at $`T` and on the finite products of members of
+$`U` by the hypotheses on $`V`. {name}`quasiIso_cechAugmentation_of_resolution` then applies. -/
 
 section Comparison
 
 variable (P : Cᵒᵖ ⥤ A)
 
-/-- The presheaves `P(Y × -)`, as a presheaf in `Y`. -/
+/-- The presheaves $`P(Y \times -)`, as a presheaf in $`Y`. -/
 private abbrev restrictionFunctor : Cᵒᵖ ⥤ Cᵒᵖ ⥤ A :=
   prod.functor.op ⋙ Functor.opHom C C ⋙ (Functor.whiskeringRight Cᵒᵖ Cᵒᵖ A).obj P
 
-/-- The isomorphism `P(Y × T) ≅ P(Y)` of presheaves in `Y`. -/
+/-- The isomorphism $`P(Y \times T) \cong P(Y)` of presheaves in $`Y`. -/
 private def restrictionFunctorTerminalIso :
     restrictionFunctor P ⋙ (evaluation Cᵒᵖ A).obj (op T) ≅ P :=
   -- evaluating `P(Y × -)` at `T` is `P(- × T)` by unfolding the composite
@@ -145,12 +155,13 @@ private def restrictionFunctorTerminalIso :
     Functor.isoWhiskerRight (Functor.opId C) P ≪≫ Functor.leftUnitor P :
       (prod.functor.flip.obj T).op ⋙ P ≅ P)
 
-/-- The isomorphism `P(T × X) ≅ P(X)` of presheaves in `X`. -/
+/-- The isomorphism $`P(T \times X) \cong P(X)` of presheaves in $`X`. -/
 private def terminalRestrictionIso : (prod.functor.obj T).op ⋙ P ≅ P :=
   Functor.isoWhiskerRight (NatIso.op hT.prodLeftUnitor).symm P ≪≫
     Functor.isoWhiskerRight (Functor.opId C) P ≪≫ Functor.leftUnitor P
 
-/-- The isomorphism `P(Y × X) ≅ P(X × Y)` of presheaves in `Y` induced by the braiding. -/
+/-- The isomorphism $`P(Y \times X) \cong P(X \times Y)` of presheaves in $`Y` induced by the
+braiding. -/
 private def restrictionBraidingIso (X : C) :
     (prod.functor.flip.obj X).op ⋙ P ≅ (prod.functor.obj X).op ⋙ P :=
   Functor.isoWhiskerRight (NatIso.op (NatIso.ofComponents (fun Y ↦ prod.braiding X Y)
@@ -158,8 +169,9 @@ private def restrictionBraidingIso (X : C) :
 
 variable {κ : Type w} (V : κ → C)
 
-/-- In degree `k`, the Čech complex of `P(Y × -)` for `V` is the product, over
-`b : Fin (k + 1) → κ`, of the presheaves `P(Y × V (b 0) × ⋯ × V (b k))` in `Y`. -/
+/-- In degree {lean}`k`, the Čech complex of $`P(Y \times -)` for {lean}`V` is the product, over
+$`b` in {lean}`Fin (k + 1) → κ`, of the presheaves
+$`P(Y \times V(b(0)) \times \cdots \times V(b(k)))` in $`Y`. -/
 private def cechTermIso (k : ℕ) :
     (restrictionFunctor P ⋙ cechComplexFunctor V) ⋙ HomologicalComplex.eval A _ k ≅
       ∏ᶜ fun b : Fin (k + 1) → κ ↦ (prod.functor.flip.obj (∏ᶜ fun j ↦ V (b j))).op ⋙ P :=
@@ -183,9 +195,9 @@ private def cechTermIso (k : ℕ) :
 variable [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A]
   [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → κ)) A]
 
-/-- If `V` is acyclic for `P`, the restriction of `V` to every finite product of members of `U`
-is acyclic, and the restriction of `U` to every finite product of members of `V` is acyclic, then
-`U` is acyclic for `P`. -/
+/-- If {lean}`V` is acyclic for {lean}`P`, the restriction of {lean}`V` to every finite product of
+members of {lean}`U` is acyclic, and the restriction of {lean}`U` to every finite product of members
+of {lean}`V` is acyclic, then {lean}`U` is acyclic for {lean}`P`. -/
 private lemma quasiIso_cechAugmentation_of_quasiIso_prod
     (hV : QuasiIso (cechAugmentation V hT P))
     (hVU : ∀ (n : ℕ) (a : Fin (n + 1) → ι),
@@ -208,13 +220,13 @@ private lemma quasiIso_cechAugmentation_of_quasiIso_prod
     exact quasiIso_cechAugmentation_pi U hT _ fun b ↦
       (quasiIso_cechAugmentation_iff_of_iso U hT _ (restrictionBraidingIso P _)).2 (hUV k b)
 
-/-- **Comparison of the Čech acyclicity of two families.** In a category with finite products and
-a terminal object `T`, let `P` be a presheaf with values in an abelian category with exact
-products, and let `U` and `V` be two families. Suppose that `V` is acyclic for `P(X × -)` for
-every product `X` of finitely many members of `U`, and that `U` is acyclic for `P(X × -)` for
-every product `X` of finitely many members of `V`; for open covers, the restriction of each cover
-to every finite intersection of members of the other is acyclic. Then `U` is acyclic for `P` if
-and only if `V` is. -/
+/-- *Comparison of the Čech acyclicity of two families.* In a category with finite products and a
+terminal object {lean}`T`, let {lean}`P` be a presheaf with values in an abelian category with exact
+products, and let {lean}`U` and {lean}`V` be two families. Suppose that {lean}`V` is acyclic for
+$`P(X \times -)` for every product $`X` of finitely many members of {lean}`U`, and that {lean}`U` is
+acyclic for $`P(X \times -)` for every product $`X` of finitely many members of {lean}`V`; for open
+covers, the restriction of each cover to every finite intersection of members of the other is
+acyclic. Then {lean}`U` is acyclic for {lean}`P` if and only if {lean}`V` is. -/
 theorem quasiIso_cechAugmentation_iff_of_quasiIso_prod
     (hVU : ∀ (n : ℕ) (a : Fin (n + 1) → ι),
       QuasiIso (cechAugmentation V hT ((prod.functor.obj (∏ᶜ fun j ↦ U (a j))).op ⋙ P)))
@@ -224,11 +236,12 @@ theorem quasiIso_cechAugmentation_iff_of_quasiIso_prod
   ⟨fun hU ↦ quasiIso_cechAugmentation_of_quasiIso_prod V hT P U hU hUV hVU,
     fun hV ↦ quasiIso_cechAugmentation_of_quasiIso_prod U hT P V hV hVU hUV⟩
 
-/-- **Acyclicity from an acyclic refinement.** In a thin category with finite products and a
-terminal object `T`, let `P` be a presheaf with values in an abelian category with exact
-products, and let `V` be a family each of whose members maps to a member of the family `U`; for
-open covers, `V` refines `U`. If `V` is acyclic for `P`, and the restriction of `V` to every
-finite product of members of `U` is acyclic, then `U` is acyclic for `P`. -/
+/-- *Acyclicity from an acyclic refinement.* In a thin category with finite products and a terminal
+object {lean}`T`, let {lean}`P` be a presheaf with values in an abelian category with exact
+products, and let {lean}`V` be a family each of whose members maps to a member of the family
+{lean}`U`; for open covers, {lean}`V` refines {lean}`U`. If {lean}`V` is acyclic for {lean}`P`, and
+the restriction of {lean}`V` to every finite product of members of {lean}`U` is acyclic, then
+{lean}`U` is acyclic for {lean}`P`. -/
 theorem quasiIso_cechAugmentation_of_quasiIso_prod_of_hom [Quiver.IsThin C]
     (hV : QuasiIso (cechAugmentation V hT P))
     (hVU : ∀ (n : ℕ) (a : Fin (n + 1) → ι),

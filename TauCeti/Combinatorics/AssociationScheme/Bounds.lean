@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.AssociationScheme.Eigenmatrices
 import TauCeti.Analysis.Matrix.Normed
 
+set_option doc.verso true
+
 /-!
 # Bounds on the eigenmatrices of an association scheme
 
@@ -16,7 +18,7 @@ all entries. For the first eigenmatrix this controls the eigenvalues of each cla
 matrix by its valency. Dividing the dual bound by the number of points shows that
 each primitive idempotent has entries bounded in absolute value by its common diagonal entry.
 
-See A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Theorem 11.2.1 (iv), p. 167.
+See A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Theorem 11.2.1 (iv), p. 167.
 -/
 
 public section

@@ -21,42 +21,56 @@ import Mathlib.CategoryTheory.Limits.Types.Multicoequalizer
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Lattice
 import TauCeti.CategoryTheory.Subfunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris short exact sequence for subfunctors
 
-For a functor `F : C ⥤ Type w`, write `ℤ[F]` for `F ⋙ AddCommGrpCat.free`, and for a subfunctor
-`U : Subfunctor Y`, write `ℤ[U]` for `ℤ[U.toFunctor]`. For subfunctors `U, V : Subfunctor Y`, the
-pointwise pushout square `U ⊓ V → U, V → U ⊔ V` is preserved by `AddCommGrpCat.free`, giving the
-Mayer–Vietoris short exact sequence `0 ⟶ ℤ[U ⊓ V] ⟶ ℤ[U] ⊞ ℤ[V] ⟶ ℤ[U ⊔ V] ⟶ 0`.
-Consequently, any closed class `P : ObjectProperty (C ⥤ AddCommGrpCat.{w})` containing `ℤ[U]`
-for every `U` in a family closed under binary intersections also contains `ℤ[⨆ i, U i]` for
-every finite family `U` of members.
+For a functor $`F \colon C \to \mathrm{Type}_w`, write $`\mathbb{Z}[F]` for $`F` composed with
+{name}`AddCommGrpCat.free`, and for a subfunctor $`U` a {name}`CategoryTheory.Subfunctor` of $`Y`,
+write $`\mathbb{Z}[U]` for $`\mathbb{Z}[\,\cdot\,]` of the functor
+{name}`CategoryTheory.Subfunctor.toFunctor` of $`U`. For subfunctors
+$`U, V \colon \operatorname{Subfunctor}(Y)`, the pointwise pushout square
+$`U \sqcap V \to U, V \to U \sqcup V` is preserved by {name}`AddCommGrpCat.free`, giving the
+Mayer–Vietoris short exact sequence
+$`0 \longrightarrow \mathbb{Z}[U \sqcap V] \longrightarrow \mathbb{Z}[U] \boxplus \mathbb{Z}[V] \longrightarrow \mathbb{Z}[U \sqcup V] \longrightarrow 0`.
+Consequently, any closed class $`P`, a {name}`CategoryTheory.ObjectProperty` of the category of
+functors from $`C` to {name}`AddCommGrpCat` (in universe $`w`) containing $`\mathbb{Z}[U]` for every
+$`U` in a family closed under binary intersections also contains $`\mathbb{Z}[\bigsqcup_{i} U(i)]`
+for every finite family $`U` of members.
 
 ## Main results
 
-* `CategoryTheory.Subfunctor.isPushout_free`: the free abelian group functor sends the
-  intersection-union square of `U, V : Subfunctor Y` to a pushout square.
-* `CategoryTheory.Subfunctor.mayerVietorisShortComplex`: the Mayer–Vietoris short complex
-  `ℤ[U ⊓ V] ⟶ ℤ[U] ⊞ ℤ[V] ⟶ ℤ[U ⊔ V]` with maps `x ↦ (x, -x)` and `(a, b) ↦ a + b`.
-* `CategoryTheory.Subfunctor.shortExact_mayerVietorisShortComplex`: the Mayer–Vietoris short
-  complex is short exact.
-* `CategoryTheory.Subfunctor.isZero_free_bot`: `ℤ[⊥]` is a zero object.
-* `CategoryTheory.ObjectProperty.IsClosedClass.prop_free_sup`: a closed class containing
-  `ℤ[U ⊓ V]`, `ℤ[U]`, and `ℤ[V]` contains `ℤ[U ⊔ V]`.
-* `CategoryTheory.ObjectProperty.IsClosedClass.prop_free_finset_sup`: a closed class containing
-  `ℤ[U]` for all `U` in an intersection-closed family `S` contains `ℤ[s.sup id]` for every
-  finite `s ⊆ S`.
-* `CategoryTheory.ObjectProperty.IsClosedClass.prop_free_iSup`: indexed finite-family version
-  for `[Finite ι]`.
+* {forward}`CategoryTheory.Subfunctor.isPushout_free`: the free abelian group functor sends the
+  intersection-union square of $`U, V \colon \operatorname{Subfunctor}(Y)` to a pushout square.
+* {forward}`CategoryTheory.Subfunctor.mayerVietorisShortComplex`: the Mayer–Vietoris short complex
+  $`\mathbb{Z}[U \sqcap V] \longrightarrow \mathbb{Z}[U] \boxplus \mathbb{Z}[V] \longrightarrow \mathbb{Z}[U \sqcup V]`
+  with maps $`x \mapsto (x, -x)` and $`(a, b) \mapsto a + b`.
+* {forward}`CategoryTheory.Subfunctor.shortExact_mayerVietorisShortComplex`: the Mayer–Vietoris
+  short complex is short exact.
+* {forward}`CategoryTheory.Subfunctor.isZero_free_bot`: $`\mathbb{Z}[\bot]` is a zero object.
+* {forward}`CategoryTheory.ObjectProperty.IsClosedClass.prop_free_sup`: a closed class containing
+  $`\mathbb{Z}[U \sqcap V]`, $`\mathbb{Z}[U]`, and $`\mathbb{Z}[V]` contains
+  $`\mathbb{Z}[U \sqcup V]`.
+* {forward}`CategoryTheory.ObjectProperty.IsClosedClass.prop_free_finset_sup`: a closed class
+  containing $`\mathbb{Z}[U]` for all $`U` in an intersection-closed family $`S` contains
+  $`\mathbb{Z}[\bigsqcup_{U \in s} U]` for every finite $`s \subseteq S`.
+* {forward}`CategoryTheory.ObjectProperty.IsClosedClass.prop_free_iSup`: indexed finite-family
+  version for {forward_lean}`[Finite ι]`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `grh/src/Lib/Cohomology/Etale/DenseSubfunctors.lean`
-(`New.Variety.mayer_vietoris_shortExact` and `New.Variety.IsClosedClass.freeAb_iSup`).
-Built on Mathlib's `CommSq.shortComplex` for the Mayer–Vietoris complex and
-`IsPushout.exact_shortComplex` for exactness.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[grh/src/Lib/Cohomology/Etale/DenseSubfunctors.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/Cohomology/Etale/DenseSubfunctors.lean)
+(the source's Mayer–Vietoris short exactness theorem and the source's indexed-supremum lemma for
+closed classes). Built on Mathlib's
+{name (full := CategoryTheory.CommSq.shortComplex)}`CommSq.shortComplex` for the Mayer–Vietoris
+complex and
+{name (full := CategoryTheory.IsPushout.exact_shortComplex)}`IsPushout.exact_shortComplex` for
+exactness.
 -/
 
 public section
@@ -70,7 +84,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] {Y : C ⥤ Type w}
 
 /-- The free abelian group functor sends the intersection-union square of two subfunctors
-`U, V : Subfunctor Y` to a pushout square in `C ⥤ AddCommGrpCat.{w}`. -/
+$`U, V \colon \operatorname{Subfunctor}(Y)` to a pushout square in {lean}`C ⥤ AddCommGrpCat.{w}`. -/
 theorem Subfunctor.isPushout_free (U V : Subfunctor Y) :
     IsPushout
       (Functor.whiskerRight (Subfunctor.homOfLe (inf_le_left : U ⊓ V ≤ U)) AddCommGrpCat.free)
@@ -82,8 +96,10 @@ theorem Subfunctor.isPushout_free (U V : Subfunctor Y) :
       ⟨Subfunctor.max_obj U V c, Subfunctor.min_obj U V c⟩
     exact (Types.isPushout_of_bicartSq hsq).map AddCommGrpCat.free
 
-/-- The Mayer–Vietoris short complex `ℤ[U ⊓ V] ⟶ ℤ[U] ⊞ ℤ[V] ⟶ ℤ[U ⊔ V]` for two subfunctors
-`U, V` of `Y`, with maps `x ↦ (x, -x)` and `(a, b) ↦ a + b`. -/
+/-- The Mayer–Vietoris short complex
+$`\mathbb{Z}[U \sqcap V] \longrightarrow \mathbb{Z}[U] \boxplus \mathbb{Z}[V] \longrightarrow \mathbb{Z}[U \sqcup V]`
+for two subfunctors $`U, V` of {lean}`Y`, with maps $`x \mapsto (x, -x)` and
+$`(a, b) \mapsto a + b`. -/
 @[expose, simps! X₁ X₂ X₃ f g]
 noncomputable def Subfunctor.mayerVietorisShortComplex (U V : Subfunctor Y) :
     ShortComplex (C ⥤ AddCommGrpCat.{w}) :=
@@ -93,14 +109,16 @@ instance (U V : Subfunctor Y) : Mono (U.mayerVietorisShortComplex V).f := by
   dsimp only [Subfunctor.mayerVietorisShortComplex, CommSq.shortComplex_f]
   infer_instance
 
-/-- **Mayer–Vietoris**: for two subfunctors `U, V` of `Y`, the sequence
-`0 ⟶ ℤ[U ⊓ V] ⟶ ℤ[U] ⊞ ℤ[V] ⟶ ℤ[U ⊔ V] ⟶ 0` is short exact. -/
+/-- *Mayer–Vietoris*: for two subfunctors $`U, V` of {lean}`Y`, the sequence
+$`0 \longrightarrow \mathbb{Z}[U \sqcap V] \longrightarrow \mathbb{Z}[U] \boxplus \mathbb{Z}[V] \longrightarrow \mathbb{Z}[U \sqcup V] \longrightarrow 0`
+is short exact. -/
 theorem Subfunctor.shortExact_mayerVietorisShortComplex (U V : Subfunctor Y) :
     (U.mayerVietorisShortComplex V).ShortExact :=
   ShortComplex.ShortExact.mk' (U.isPushout_free V).exact_shortComplex
     inferInstance (U.isPushout_free V).epi_shortComplex_g
 
-/-- The free abelian functor `ℤ[⊥]` on the bottom subfunctor of `Y` is a zero object. -/
+/-- The free abelian functor $`\mathbb{Z}[\bot]` on the bottom subfunctor of {lean}`Y` is a zero
+object. -/
 theorem Subfunctor.isZero_free_bot :
     IsZero ((⊥ : Subfunctor Y).toFunctor ⋙ AddCommGrpCat.free) :=
   Functor.isZero _ fun c ↦ by
@@ -110,8 +128,8 @@ theorem Subfunctor.isZero_free_bot :
     exact (IsInitial.isInitialObj AddCommGrpCat.free _
       ((Types.initial_iff_empty _).mpr hEmpty).some).isZero
 
-/-- A closed class of functors `C ⥤ AddCommGrpCat.{w}` containing `ℤ[U ⊓ V]`, `ℤ[U]`, and `ℤ[V]`
-also contains `ℤ[U ⊔ V]`. -/
+/-- A closed class of functors {lean}`C ⥤ AddCommGrpCat.{w}` containing $`\mathbb{Z}[U \sqcap V]`,
+$`\mathbb{Z}[U]`, and $`\mathbb{Z}[V]` also contains $`\mathbb{Z}[U \sqcup V]`. -/
 theorem ObjectProperty.IsClosedClass.prop_free_sup
     {P : ObjectProperty (C ⥤ AddCommGrpCat.{w})} [P.IsClosedClass] {U V : Subfunctor Y}
     (hinf : P ((U ⊓ V).toFunctor ⋙ AddCommGrpCat.free))
@@ -121,9 +139,10 @@ theorem ObjectProperty.IsClosedClass.prop_free_sup
   (ObjectProperty.IsClosedClass.prop_X₂_iff_prop_X₃
     (U.shortExact_mayerVietorisShortComplex V) hinf).mp (P.prop_biprod hU hV)
 
-/-- If `P` is a closed class of functors `C ⥤ AddCommGrpCat.{w}` and `S` is a family of
-subfunctors of `Y` closed under binary intersections with `ℤ[U] ∈ P` for every `U ∈ S`, then
-`ℤ[s.sup id] ∈ P` for every finite subfamily `s ⊆ S`. -/
+/-- If {lean}`P` is a closed class of functors {lean}`C ⥤ AddCommGrpCat.{w}` and {lean}`S` is a
+family of subfunctors of {lean}`Y` closed under binary intersections with $`\mathbb{Z}[U] \in P` for
+every $`U \in S`, then $`\mathbb{Z}[\bigsqcup_{U \in s} U] \in P` for every finite subfamily
+$`s \subseteq S`. -/
 theorem ObjectProperty.IsClosedClass.prop_free_finset_sup
     {P : ObjectProperty (C ⥤ AddCommGrpCat.{w})} [P.IsClosedClass]
     {S : Set (Subfunctor Y)} (hS_inf : ∀ U ∈ S, ∀ V ∈ S, U ⊓ V ∈ S)
@@ -155,9 +174,10 @@ theorem ObjectProperty.IsClosedClass.prop_free_finset_sup
       intro V hV
       exact hS_inf U (hs hU) V (ht_sub hV)
 
-/-- If `P` is a closed class of functors `C ⥤ AddCommGrpCat.{w}` and `S` is a family of
-subfunctors of `Y` closed under binary intersections with `ℤ[U] ∈ P` for every `U ∈ S`, then
-`ℤ[⨆ i, U i] ∈ P` for every finite family `U : ι → Subfunctor Y` in `S`. -/
+/-- If {lean}`P` is a closed class of functors {lean}`C ⥤ AddCommGrpCat.{w}` and {lean}`S` is a
+family of subfunctors of {lean}`Y` closed under binary intersections with $`\mathbb{Z}[U] \in P` for
+every $`U \in S`, then $`\mathbb{Z}[\bigsqcup_{i} U(i)] \in P` for every finite family
+{lean}`U : ι → Subfunctor Y` in {lean}`S`. -/
 theorem ObjectProperty.IsClosedClass.prop_free_iSup
     {P : ObjectProperty (C ⥤ AddCommGrpCat.{w})} [P.IsClosedClass]
     {S : Set (Subfunctor Y)} (hS_inf : ∀ U ∈ S, ∀ V ∈ S, U ⊓ V ∈ S)

@@ -29,9 +29,9 @@ $`P \times Q \longrightarrow R` equivariant in each variable.
 The contracted product is functorial in the two torsors, associative and commutative by specified
 isomorphisms, and has the trivial torsor as unit. These satisfy the coherence conditions, so the
 contracted product makes the groupoid of $`G`-torsors a symmetric monoidal category, and the
-pointed set `NonabelianH1 G` of torsor classes a commutative monoid. Its multiplication is the
-group law of the first cohomology of an abelian sheaf, written multiplicatively; inverses are not
-constructed here.
+pointed set {name (full := CategoryTheory.Sheaf.NonabelianH1)}`NonabelianH1` of $`G`-torsor
+classes a commutative monoid. Its multiplication is the group law of the first cohomology of an
+abelian sheaf, written multiplicatively; inverses are not constructed here.
 
 ## Main declarations
 

@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Set.Insert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sum-free sets
 
-This file defines `Set.IsSumFree` for a type with addition, using the convention of
-Green–Ruzsa, *Sum-free sets in abelian groups*, §1: the sum of two elements of the set must
+This file defines {forward}`Set.IsSumFree` for a type with addition, using the convention of
+Green–Ruzsa, _Sum-free sets in abelian groups_, §1: the sum of two elements of the set must
 lie outside it, even when the elements coincide.
 
-`Set.IsSumFree.add_notMem` applies this condition to two members, `Set.IsSumFree.mono`
-restricts it to subsets, and `Set.IsSumFree.preimage` pulls it back along additive maps. The
-empty set and singletons are handled by `Set.isSumFree_empty` and
-`Set.isSumFree_singleton_iff`. Mathlib's bounded quantifier instances make the predicate
-decidable on sets coerced from finsets.
+{forward}`Set.IsSumFree.add_notMem` applies this condition to two members,
+{forward}`Set.IsSumFree.mono` restricts it to subsets, and {forward}`Set.IsSumFree.preimage` pulls
+it back along additive maps. The empty set and singletons are handled by
+{forward}`Set.isSumFree_empty` and {forward}`Set.isSumFree_singleton_iff`. Mathlib's bounded
+quantifier instances make the predicate decidable on sets coerced from finsets.
 -/
 
 public section
@@ -29,12 +32,13 @@ namespace Set
 
 variable {G : Type*} [Add G] {s t : Set G} {x y : G}
 
-/-- A set `s` is sum-free if `x + y ∉ s` whenever `x, y ∈ s`, including when `x = y`. -/
+/-- A set {lean}`s` is sum-free if $`x + y \notin s` whenever $`x, y \in s`, including when
+$`x = y`. -/
 def IsSumFree (s : Set G) : Prop :=
   ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x + y ∉ s
 
-/-- A set `s` is sum-free exactly when every sum of two members lies outside `s`.
-This is not a simp lemma: simplification should preserve `IsSumFree` on arbitrary sets
+/-- A set {lean}`s` is sum-free exactly when every sum of two members lies outside {lean}`s`.
+This is not a simp lemma: simplification should preserve {name}`IsSumFree` on arbitrary sets
 and use the specialized rules for the empty set and singletons. -/
 theorem isSumFree_iff : IsSumFree s ↔ ∀ x ∈ s, ∀ y ∈ s, x + y ∉ s :=
   Iff.rfl
@@ -58,11 +62,11 @@ theorem IsSumFree.preimage {H F : Type*} [Add H] [FunLike F G H] [AddHomClass F 
   isSumFree_iff.mpr fun _ hx _ hy hxy ↦
     hs.add_notMem hx hy (by rwa [mem_preimage, map_add] at hxy)
 
-/-- The empty set is sum-free (`IsSumFree`). -/
+/-- The empty set is sum-free ({name}`IsSumFree`). -/
 @[simp] theorem isSumFree_empty : IsSumFree (∅ : Set G) :=
   isSumFree_iff.mpr fun x hx ↦ (notMem_empty x hx).elim
 
-/-- The singleton `{a}` is sum-free exactly when `a + a ≠ a`. -/
+/-- The singleton {lean}`({a} : Set G)` is sum-free exactly when $`a + a \ne a`. -/
 @[simp] theorem isSumFree_singleton_iff (a : G) : IsSumFree ({a} : Set G) ↔ a + a ≠ a := by
   simp only [isSumFree_iff, mem_singleton_iff, forall_eq]
 

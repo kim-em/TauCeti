@@ -11,33 +11,37 @@ public import TauCeti.Combinatorics.Additive.Fourier.CharSum
 import Mathlib.Algebra.Module.ZMod
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.NumberTheory.AddCharacter.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bogolyubov's lemma
 
-For a nonempty finite subset `A` of a finite abelian group `G`, the fourfold sumset
-`A + A - A - A` contains a Bohr set of few characters: there is a set `R` of characters with
-`|R| · |A|² < |G|²` such that every `x` at which all characters of `R` have nonnegative real part
-lies in `A + A - A - A`. In a finite vector space `V` over `ℤ/p` the characters are trivial on the
-kernels of linear functionals, so `A + A - A - A` contains a subspace of codimension `c` with
-`c · |A|² < |V|²`, that is, of codimension less than `α⁻²` for the density `α = |A| / |V|`.
+For a nonempty finite subset $`A` of a finite abelian group $`G`, the fourfold sumset
+$`A + A - A - A` contains a Bohr set of few characters: there is a set $`R` of characters with
+$`|R| \cdot |A|^2 < |G|^2` such that every $`x` at which all characters of $`R` have nonnegative
+real part lies in $`A + A - A - A`. In a finite vector space $`V` over $`\mathbb{Z}/p` the
+characters are trivial on the kernels of linear functionals, so $`A + A - A - A` contains a subspace
+of codimension $`c` with $`c \cdot |A|^2 < |V|^2`, that is, of codimension less than $`\alpha^{-2}`
+for the density $`\alpha = |A| / |V|`.
 
-The proof writes the number of representations `x = a₁ + a₂ - a₃ - a₄` with `aᵢ ∈ A` as a sum
-over characters of `‖charSum A ψ‖ ^ 4 ψ(-x)`, and bounds the contribution of the characters
-outside `R` by Parseval's identity.
+The proof writes the number of representations $`x = a_1 + a_2 - a_3 - a_4` with $`a_i \in A` as a
+sum over characters of $`\|\operatorname{charSum}(A, \psi)\|^4 \psi(-x)`, and bounds the
+contribution of the characters outside $`R` by Parseval's identity.
 
 ## Main results
 
-* `Finset.card_mul_card_filter_eq_sum_norm_charSum_pow_four_mul`: `|G|` times the number of
-  quadruples `(a₁, a₂, a₃, a₄) ∈ A⁴` with `a₁ + a₂ - a₃ - a₄ = x` is
-  `∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)`.
-* `Finset.exists_bohr_subset_add_sub`: Bogolyubov's lemma in a finite abelian group.
-* `Finset.exists_submodule_subset_add_sub`: Bogolyubov's lemma in a finite vector space over
-  `ZMod p`.
+* {forward}`Finset.card_mul_card_filter_eq_sum_norm_charSum_pow_four_mul`: $`|G|` times the number
+  of quadruples $`(a_1, a_2, a_3, a_4) \in A^4` with $`a_1 + a_2 - a_3 - a_4 = x` is
+  $`\sum_{\psi} \|\operatorname{charSum}(A, \psi)\|^4 \psi(-x)`.
+* {forward}`Finset.exists_bohr_subset_add_sub`: Bogolyubov's lemma in a finite abelian group.
+* {forward}`Finset.exists_submodule_subset_add_sub`: Bogolyubov's lemma in a finite vector space
+  over {forward_lean}`ZMod p`.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Theorems 7.8.3 and 7.8.5.
 -/
 
@@ -49,9 +53,9 @@ namespace Finset
 
 variable {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
 
-/-- **The representation count of `A + A - A - A` as a character sum**: `|G|` times the number
-of quadruples `(a₁, a₂, a₃, a₄) ∈ A⁴` with `a₁ + a₂ - a₃ - a₄ = x` equals
-`∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)`. -/
+/-- *The representation count of $`A + A - A - A` as a character sum*: $`|G|` times the number
+of quadruples $`(a_1, a_2, a_3, a_4) \in A^4` with $`a_1 + a_2 - a_3 - a_4 = x` equals
+{lean}`∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)`. -/
 theorem card_mul_card_filter_eq_sum_norm_charSum_pow_four_mul (A : Finset G) (x : G) :
     (Fintype.card G : ℂ) *
         #{t ∈ A ×ˢ A ×ˢ A ×ˢ A | t.1 + t.2.1 - t.2.2.1 - t.2.2.2 = x} =
@@ -70,8 +74,8 @@ theorem card_mul_card_filter_eq_sum_norm_charSum_pow_four_mul (A : Finset G) (x 
   simp only [sub_eq_zero]
 
 omit [DecidableEq G] in
-/-- The nontrivial characters `ψ` with `|A|³ < |G| ‖charSum A ψ‖²` number fewer than
-`|G|² / |A|²`, by Parseval's identity. -/
+/-- The nontrivial characters $`\psi` with $`|A|^3 < |G| \, \|\operatorname{charSum}(A, \psi)\|^2`
+number fewer than $`|G|^2 / |A|^2`, by Parseval's identity. -/
 private theorem card_filter_mul_lt (A : Finset G) (hA : A.Nonempty) :
     #{ψ ∈ univ.erase (0 : AddChar G ℂ) |
         (#A : ℝ) ^ 3 < Fintype.card G * ‖charSum A ψ‖ ^ 2} * #A ^ 2 < Fintype.card G ^ 2 := by
@@ -93,9 +97,9 @@ private theorem card_filter_mul_lt (A : Finset G) (hA : A.Nonempty) :
   exact_mod_cast hcast
 
 omit [Fintype G] [DecidableEq G] in
-/-- The term of a character `ψ` in `∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)`, scaled by `N ≥ 0`,
-has real part at least `-a³ ‖charSum A ψ‖²` when either `N ‖charSum A ψ‖² ≤ a³` or
-`0 ≤ Re ψ(x)`. -/
+/-- The term of a character {lean}`ψ` in {lean}`∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)`, scaled by
+$`N \ge 0`, has real part at least $`-a^3 \|\operatorname{charSum}(A, \psi)\|^2` when either
+$`N \|\operatorname{charSum}(A, \psi)\|^2 \le a^3` or $`0 \le \operatorname{Re} \psi(x)`. -/
 private theorem neg_le_mul_re_norm_charSum_pow_four_mul [Finite G] (A : Finset G)
     (ψ : AddChar G ℂ) (x : G) {N a : ℝ} (hN : 0 ≤ N) (ha : 0 ≤ a)
     (h : N * ‖charSum A ψ‖ ^ 2 ≤ a ^ 3 ∨ 0 ≤ (ψ x).re) :
@@ -118,9 +122,10 @@ private theorem neg_le_mul_re_norm_charSum_pow_four_mul [Finite G] (A : Finset G
   · have : 0 ≤ N * (‖charSum A ψ‖ ^ 4 * (ψ x).re) := by positivity
     linarith
 
-/-- If every nontrivial character `ψ` with `|A|³ < |G| ‖charSum A ψ‖²` has `0 ≤ Re ψ(x)`, then
-`x ∈ A + A - A - A`: in `∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)` the trivial character contributes
-`|A|⁴`, which by Parseval's identity outweighs the other characters. -/
+/-- If every nontrivial character $`\psi` with
+$`|A|^3 < |G| \, \|\operatorname{charSum}(A, \psi)\|^2` has $`0 \le \operatorname{Re} \psi(x)`, then
+$`x \in A + A - A - A`: in {lean}`∑ ψ, ‖charSum A ψ‖ ^ 4 * ψ (-x)` the trivial character contributes
+$`|A|^4`, which by Parseval's identity outweighs the other characters. -/
 private theorem mem_add_sub_of_forall_re_nonneg (A : Finset G) (hA : A.Nonempty) {x : G}
     (hx : ∀ ψ ∈ {ψ ∈ univ.erase (0 : AddChar G ℂ) |
         (#A : ℝ) ^ 3 < Fintype.card G * ‖charSum A ψ‖ ^ 2}, 0 ≤ (ψ x).re) :
@@ -159,17 +164,17 @@ private theorem mem_add_sub_of_forall_re_nonneg (A : Finset G) (hA : A.Nonempty)
   rw [hs] at hsum
   linarith [pow_pos ha 5]
 
-/-- **Bogolyubov's lemma** in a finite abelian group: for a nonempty finite subset `A` of `G`,
-there is a set `R` of characters with `|R| · |A|² < |G|²` such that every `x` at which all
-characters of `R` have nonnegative real part lies in `A + A - A - A`. -/
+/-- *Bogolyubov's lemma* in a finite abelian group: for a nonempty finite subset {lean}`A` of
+{lean}`G`, there is a set $`R` of characters with $`|R| \cdot |A|^2 < |G|^2` such that every $`x` at
+which all characters of $`R` have nonnegative real part lies in $`A + A - A - A`. -/
 theorem exists_bohr_subset_add_sub (A : Finset G) (hA : A.Nonempty) :
     ∃ R : Finset (AddChar G ℂ), #R * #A ^ 2 < Fintype.card G ^ 2 ∧
       ∀ x : G, (∀ ψ ∈ R, 0 ≤ (ψ x).re) → x ∈ A + A - A - A :=
   ⟨_, card_filter_mul_lt A hA, fun _ hx ↦ mem_add_sub_of_forall_re_nonneg A hA hx⟩
 
-/-- **Bogolyubov's lemma** in a finite vector space over `ZMod p`: for a nonempty finite subset `A`
-of `V`, the set `A + A - A - A` contains a subspace `W` whose codimension `c` satisfies
-`c · |A|² < |V|²`. -/
+/-- *Bogolyubov's lemma* in a finite vector space over {lean}`ZMod p`: for a nonempty finite subset
+{lean}`A` of {lean}`V`, the set $`A + A - A - A` contains a subspace $`W` whose codimension $`c`
+satisfies $`c \cdot |A|^2 < |V|^2`. -/
 theorem exists_submodule_subset_add_sub {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V]
     [Module (ZMod p) V] [Fintype V] [DecidableEq V] (A : Finset V) (hA : A.Nonempty) :
     ∃ W : Submodule (ZMod p) V, (W : Set V) ⊆ ↑(A + A - A - A) ∧

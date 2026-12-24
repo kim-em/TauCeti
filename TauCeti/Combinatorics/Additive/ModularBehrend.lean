@@ -9,20 +9,27 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.ModEq
 import TauCeti.Combinatorics.Additive.NoRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative modular Behrend sets
 
 Choose the side length in Behrend's digit construction to obtain many exponents avoiding
 weighted means modulo a prescribed order. The estimate controls the loss of cardinality when
-these exponents are used to select points in a cyclic orbit. For `1 ≤ L`, `L^n ≤ W`, and
-`W ≤ o`, the box with side `H` and base `L * H` fits below `o` if `H^n ≤ o / W`;
-the inequality `o / W < (2H)^n` bounds the rounding loss.
+these exponents are used to select points in a cyclic orbit. For $`1 \le L`, $`L^n \le W`, and
+$`W \le o`, the box with side $`H` and base $`L \cdot H` fits below $`o` if $`H^n \le o / W`;
+the inequality $`o / W < (2H)^n` bounds the rounding loss.
 
-The size estimate follows the parameter choice in `New.Parameters.exists_isSparse`,
-`grh/src/New/Reduction/Data/Existence.lean` in lsernau/grh-lean (`72fead1`), rounding the side
-length to a power of two using `exists_dyadic_digit_bound`.
-Source: https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC).
+The size estimate follows the parameter choice in the source's lemma on the existence of sparse
+parameters, [grh/src/New/Reduction/Data/Existence.lean][Existence] in lsernau/grh-lean
+([72fead1][grhlean-72fead1]), rounding the side length to a power of two using
+{forward (full := TauCeti.exists_dyadic_digit_bound)}`exists_dyadic_digit_bound`. Source:
+https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,9 +38,9 @@ open scoped Finset
 
 namespace TauCeti
 
-/-- Suppose `0 < n`, `1 ≤ W`, `B ^ n ≤ o`, `o ≤ W ^ (n + 1)`, and `B ^ n ≤ W`.
-Then there is a side length `H = 2 ^ k` with `0 < H`, `(B * H) ^ n ≤ o`, `H ≤ W`,
-and the coverage bound `o < W * (2 * H) ^ n`. -/
+/-- Suppose $`0 < n`, $`1 \le W`, $`B^n \le o`, $`o \le W^{n + 1}`, and $`B^n \le W`.
+Then there is a side length $`H = 2^k` with $`0 < H`, $`(B \cdot H)^n \le o`, $`H \le W`,
+and the coverage bound $`o < W \cdot (2 \cdot H)^n`. -/
 theorem exists_dyadic_digit_bound {n B o : ℕ} {W : ℝ} (hn : 0 < n)
     (hW : 1 ≤ W) (hmod : B ^ n ≤ o) (ho : (o : ℝ) ≤ W ^ (n + 1))
     (hbase : (B : ℝ) ^ n ≤ W) :
@@ -67,9 +74,9 @@ theorem exists_dyadic_digit_bound {n B o : ℕ} {W : ℝ} (hn : 0 < n)
     exact (lt_of_not_ge hWo).trans_le (le_mul_of_one_le_right (zero_le_one.trans hW)
       (one_le_pow₀ (by norm_num)))
 
-/-- A large set of exponents in `[0, o)` avoiding nonconstant mean relations of total weight at
-most `L` modulo `o`. Here `n` is the digit dimension, while `W` bounds the size of the weights
-raised to `n` and controls the loss of cardinality. -/
+/-- A large set of exponents in $`[0, o)` avoiding nonconstant mean relations of total weight at
+most {lean}`L` modulo {lean}`o`. Here {lean}`n` is the digit dimension, while {lean}`W` bounds the
+size of the weights raised to {lean}`n` and controls the loss of cardinality. -/
 theorem exists_large_modular_behrend_set {n L o : ℕ} {W : ℝ} (hn : n ≠ 0)
     (hL : (L : ℝ) ^ n ≤ W) (ho : (o : ℝ) ≤ W ^ (n + 1)) :
     ∃ S : Finset ℕ, (∀ e ∈ S, e < o) ∧ (o : ℝ) ≤ #S * ((n : ℝ) * 2 ^ n * W ^ 3) ∧

@@ -8,26 +8,38 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Subfunctor.Equalizer
 public import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equalizer of two natural maps between corepresentable functors
 
-For two natural maps `u v : F ⟶ G` of functors `C ⥤ Type w`, the subfunctor
-`Subfunctor.equalizer (⊤.ι ≫ u) (⊤.ι ≫ v)` of `F` consists of the elements `x : F.obj A`
-with `u.app A x = v.app A x`. Suppose that `F` is corepresented by `X` and `G` by `Y`.
-The maps `u` and `v` then correspond to two morphisms `p q : Y ⟶ X`, and a colimit cofork of
-`p` and `q` corepresents this subfunctor. The coequalizer of `p` and `q` is the special case of
-the coequalizer cofork.
+For two natural maps $`u v : F \longrightarrow G` of functors
+$`C \rightsquigarrow \operatorname{Type}_w`, the subfunctor
+{name (full := CategoryTheory.Subfunctor.equalizer)}`Subfunctor.equalizer` of
+$`\top.\iota \gg u` and $`\top.\iota \gg v` of $`F` consists of the elements $`x \in F(A)` with
+$`u_A(x) = v_A(x)`. Suppose that $`F` is corepresented by $`X` and $`G` by $`Y`. The maps $`u` and
+$`v` then correspond to two morphisms $`p q : Y \longrightarrow X`, and a colimit cofork of $`p` and
+$`q` corepresents this subfunctor. The coequalizer of $`p` and $`q` is the special case of the
+coequalizer cofork.
 
 ## Main results
 
-* `CategoryTheory.Subfunctor.mem_equalizer_top_iff`: the elements of the equalizer subfunctor.
-* `CategoryTheory.Functor.CorepresentableBy.equalizerOfIsColimit`: if `p` and `q` classify `u` and
-  `v` through the universal element of `F`, then a colimit cofork of `p` and `q` corepresents the
-  equalizer subfunctor of `u` and `v`. The lemmas `equalizerOfIsColimit_homEquiv_coe` and
-  `π_comp_equalizerOfIsColimit_homEquiv_symm` describe the bijection and its inverse.
-* `CategoryTheory.Functor.CorepresentableBy.equalizer`: the corollary for the coequalizer of
-  `p` and `q`, with the lemmas `equalizer_homEquiv_coe` and `π_comp_equalizer_homEquiv_symm`.
+* {forward}`CategoryTheory.Subfunctor.mem_equalizer_top_iff`: the elements of the equalizer
+  subfunctor.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.equalizerOfIsColimit`: if $`p` and $`q`
+  classify $`u` and $`v` through the universal element of $`F`, then a colimit cofork of $`p` and
+  $`q` corepresents the equalizer subfunctor of $`u` and $`v`. The lemmas
+  {forward (full := CategoryTheory.Functor.CorepresentableBy.equalizerOfIsColimit_homEquiv_coe)}`equalizerOfIsColimit_homEquiv_coe`
+  and
+  {forward (full := CategoryTheory.Functor.CorepresentableBy.π_comp_equalizerOfIsColimit_homEquiv_symm)}`π_comp_equalizerOfIsColimit_homEquiv_symm`
+  describe the bijection and its inverse.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.equalizer`: the corollary for the coequalizer
+  of $`p` and $`q`, with the lemmas
+  {forward (full := CategoryTheory.Functor.CorepresentableBy.equalizer_homEquiv_coe)}`equalizer_homEquiv_coe`
+  and
+  {forward (full := CategoryTheory.Functor.CorepresentableBy.π_comp_equalizer_homEquiv_symm)}`π_comp_equalizer_homEquiv_symm`.
 -/
 
 public section
@@ -42,8 +54,8 @@ namespace Subfunctor
 
 variable {C : Type*} [Category* C] {F G : C ⥤ Type t} {u v : F ⟶ G}
 
-/-- An element of `F` lies in the equalizer subfunctor of `u` and `v` if and only if `u` and `v`
-agree on it. -/
+/-- An element of {lean}`F` lies in the equalizer subfunctor of {lean}`u` and {lean}`v` if and only
+if {lean}`u` and {lean}`v` agree on it. -/
 @[simp]
 theorem mem_equalizer_top_iff {A : C} (x : F.obj A) :
     x ∈ (Subfunctor.equalizer ((⊤ : Subfunctor F).ι ≫ u) ((⊤ : Subfunctor F).ι ≫ v)).obj A ↔
@@ -61,9 +73,10 @@ variable {C : Type*} [Category* C] {F G : C ⥤ Type t} {X Y : C}
   (hq : e'.homEquiv q = v.app X (e.homEquiv (𝟙 X)))
   {c : Cofork p q} (hc : IsColimit c)
 
-/-- Let `F` be corepresented by `X` and `G` by `Y`, and let `p q : Y ⟶ X` classify `u v : F ⟶ G`
-at the universal element of `F`. Then a colimit cofork of `p` and `q` corepresents the subfunctor
-of `F` where `u` and `v` agree. -/
+/-- Let {lean}`F` be corepresented by {lean}`X` and {lean}`G` by {lean}`Y`, and let
+$`p q : Y \longrightarrow X` classify $`u v : F \longrightarrow G` at the universal element of
+{lean}`F`. Then a colimit cofork of {lean}`p` and {lean}`q` corepresents the subfunctor of {lean}`F`
+where {lean}`u` and {lean}`v` agree. -/
 def equalizerOfIsColimit :
     (Subfunctor.equalizer ((⊤ : Subfunctor F).ι ≫ u)
       ((⊤ : Subfunctor F).ι ≫ v)).toFunctor.CorepresentableBy c.pt where
@@ -81,8 +94,9 @@ def equalizerOfIsColimit :
     apply Subtype.ext
     exact (congrArg e.homEquiv (Category.assoc _ _ _).symm).trans (e.homEquiv_comp g (c.π ≫ f))
 
-/-- The element of `F` that a morphism `f` out of the point of the cofork classifies is the
-element that `f` composed with the cofork map classifies under the corepresentation of `F`. -/
+/-- The element of {lean}`F` that a morphism {lean}`f` out of the point of the cofork classifies is
+the element that {lean}`f` composed with the cofork map classifies under the corepresentation of
+{lean}`F`. -/
 @[simp]
 theorem equalizerOfIsColimit_homEquiv_coe {A : C} (f : c.pt ⟶ A) :
     Subtype.val (DFunLike.coe (F := (c.pt ⟶ A) ≃ (Subfunctor.equalizer ((⊤ : Subfunctor F).ι ≫ u)
@@ -90,9 +104,9 @@ theorem equalizerOfIsColimit_homEquiv_coe {A : C} (f : c.pt ⟶ A) :
       e.homEquiv (c.π ≫ f) := by
   simp [equalizerOfIsColimit]
 
-/-- The inverse of the bijection of `equalizerOfIsColimit` sends an element `x` of the equalizer
-subfunctor to the morphism that classifies the underlying element of `F` and that factors through
-the cofork map. -/
+/-- The inverse of the bijection of {name}`equalizerOfIsColimit` sends an element {lean}`x` of the
+equalizer subfunctor to the morphism that classifies the underlying element of {lean}`F` and that
+factors through the cofork map. -/
 @[reassoc (attr := simp)]
 theorem π_comp_equalizerOfIsColimit_homEquiv_symm {A : C}
     (x : (Subfunctor.equalizer ((⊤ : Subfunctor F).ι ≫ u) ((⊤ : Subfunctor F).ι ≫ v)).obj A) :
@@ -103,9 +117,10 @@ theorem π_comp_equalizerOfIsColimit_homEquiv_symm {A : C}
   rw [Equiv.apply_symm_apply, ← equalizerOfIsColimit_homEquiv_coe e e' hp hq hc,
     Equiv.apply_symm_apply]
 
-/-- Let `F` be corepresented by `X` and `G` by `Y`, and let `p q : Y ⟶ X` classify `u v : F ⟶ G`
-at the universal element of `F`. If `p` and `q` have a coequalizer, then it corepresents the
-subfunctor of `F` where `u` and `v` agree. -/
+/-- Let {lean}`F` be corepresented by {lean}`X` and {lean}`G` by {lean}`Y`, and let
+$`p q : Y \longrightarrow X` classify $`u v : F \longrightarrow G` at the universal element of
+{lean}`F`. If {lean}`p` and {lean}`q` have a coequalizer, then it corepresents the subfunctor of
+{lean}`F` where {lean}`u` and {lean}`v` agree. -/
 noncomputable def equalizer [HasCoequalizer p q] :
     (Subfunctor.equalizer ((⊤ : Subfunctor F).ι ≫ u)
       ((⊤ : Subfunctor F).ι ≫ v)).toFunctor.CorepresentableBy (Limits.coequalizer p q) :=
@@ -113,8 +128,9 @@ noncomputable def equalizer [HasCoequalizer p q] :
     (c := Cofork.ofπ (Limits.coequalizer.π p q) (Limits.coequalizer.condition p q))
     (coequalizerIsCoequalizer p q)
 
-/-- The element of `F` that a morphism `f` out of the coequalizer classifies is the element that
-`f` composed with the coequalizer map classifies under the corepresentation of `F`. -/
+/-- The element of {lean}`F` that a morphism {lean}`f` out of the coequalizer classifies is the
+element that {lean}`f` composed with the coequalizer map classifies under the corepresentation of
+{lean}`F`. -/
 @[simp]
 theorem equalizer_homEquiv_coe [HasCoequalizer p q] {A : C} (f : Limits.coequalizer p q ⟶ A) :
     Subtype.val (DFunLike.coe (F := (Limits.coequalizer p q ⟶ A) ≃
@@ -123,9 +139,9 @@ theorem equalizer_homEquiv_coe [HasCoequalizer p q] {A : C} (f : Limits.coequali
       e.homEquiv (Limits.coequalizer.π p q ≫ f) :=
   equalizerOfIsColimit_homEquiv_coe e e' hp hq (coequalizerIsCoequalizer p q) f
 
-/-- The inverse of the bijection of `equalizer` sends an element `x` of the equalizer
-subfunctor to the morphism out of the coequalizer that classifies the underlying element of `F`
-and that factors through the coequalizer map. -/
+/-- The inverse of the bijection of {name}`equalizer` sends an element {lean}`x` of the equalizer
+subfunctor to the morphism out of the coequalizer that classifies the underlying element of
+{lean}`F` and that factors through the coequalizer map. -/
 @[reassoc (attr := simp)]
 theorem π_comp_equalizer_homEquiv_symm [HasCoequalizer p q] {A : C}
     (x : (Subfunctor.equalizer ((⊤ : Subfunctor F).ι ≫ u) ((⊤ : Subfunctor F).ι ≫ v)).obj A) :

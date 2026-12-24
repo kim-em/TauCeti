@@ -10,19 +10,24 @@ public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.Combinatorics.Additive.Polynomial.MonomialCount.Basic
 import TauCeti.RingTheory.MvPolynomial.Box
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of reduced bounded-degree polynomial spaces
 
-This file relates `monomialCount` to the `R`-rank of multivariate polynomials with both individual
-and total degree bounds, sizing the space of reduced bounded-degree polynomials when constructing
-vanishing polynomials in polynomial-method arguments such as the Ellenberg–Gijswijt theorem:
+This file relates {forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`monomialCount` to
+the $`R`-rank of multivariate polynomials with both individual and total degree bounds, sizing the
+space of reduced bounded-degree polynomials when constructing vanishing polynomials in
+polynomial-method arguments such as the Ellenberg–Gijswijt theorem:
 
-* `finrank_restrictDegree_inf_restrictTotalDegree_eq_monomialCount` (in namespace
-  `TauCeti.Combinatorics.Additive.Polynomial`): for any finite `σ`, commutative semiring `R` with
-  the strong rank condition, `0 < q`, and `d : ℕ`,
-  `MvPolynomial.restrictDegree σ R (q - 1) ⊓ MvPolynomial.restrictTotalDegree σ R d` has `finrank`
-  equal to `monomialCount q (Nat.card σ) d`.
+* {forward (full := TauCeti.Combinatorics.Additive.Polynomial.finrank_restrictDegree_inf_restrictTotalDegree_eq_monomialCount)}`finrank_restrictDegree_inf_restrictTotalDegree_eq_monomialCount`
+  (in namespace TauCeti.Combinatorics.Additive.Polynomial): for any finite $`\sigma`, commutative
+  semiring $`R` with the strong rank condition, $`0 < q`, and $`d : \mathbb{N}`,
+  {forward_lean}`MvPolynomial.restrictDegree σ R (q - 1) ⊓ MvPolynomial.restrictTotalDegree σ R d`
+  has {name (full := Module.finrank)}`finrank` equal to
+  {forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`monomialCount q (Nat.card σ) d`.
 -/
 
 public section
@@ -31,9 +36,10 @@ open Finset
 
 namespace TauCeti.Combinatorics.Additive.Polynomial
 
-/-- For any finite type `σ`, commutative semiring `R` satisfying the strong rank condition, and
-`0 < q`, the polynomials in `σ`-indexed variables of partial degree at most `q - 1` and total
-degree at most `d` have `R`-rank equal to `monomialCount q (Nat.card σ) d`. -/
+/-- For any finite type {lean}`σ`, commutative semiring {lean}`R` satisfying the strong rank
+condition, and $`0 < q`, the polynomials in {lean}`σ`-indexed variables of partial degree at most
+$`q - 1` and total degree at most {lean}`d` have {lean}`R`-rank equal to
+{lean}`monomialCount q (Nat.card σ) d`. -/
 theorem finrank_restrictDegree_inf_restrictTotalDegree_eq_monomialCount (σ R : Type*) [Finite σ]
     [CommSemiring R] [StrongRankCondition R] {q : ℕ} (hq : 0 < q) (d : ℕ) :
     Module.finrank R

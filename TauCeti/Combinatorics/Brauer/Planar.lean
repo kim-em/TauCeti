@@ -10,73 +10,82 @@ public import TauCeti.Combinatorics.NoncrossingPartition.PerfectMatching
 public import TauCeti.Combinatorics.PlanarMatching.TLDiagram
 public import TauCeti.Data.Finset.Sum
 public import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar Brauer diagrams and Temperley–Lieb diagrams
 
-A Brauer diagram on `k` strands matches the bottom points `Sum.inl i` and the top points
-`Sum.inr j` of a rectangle, both rows read from left to right. A Temperley–Lieb diagram `k → k`
-numbers the same `k + k` boundary points counterclockwise: `0, …, k - 1` along the bottom from
-left to right, then `k, …, 2k - 1` along the top from right to left. The equivalence
-`TauCeti.finSumFinRevEquiv k k (k + k) rfl : Fin k ⊕ Fin k ≃ Fin (k + k)`, which keeps the first
-block in order and reverses the second, passes from the first labelling to the second: it sends
-the bottom point `Sum.inl i` to `i` and the top point `Sum.inr j` to `k + (k - 1 - j)`.
+A Brauer diagram on $`k` strands matches the bottom points {forward_lean}`Sum.inl i` and the top
+points {forward_lean}`Sum.inr j` of a rectangle, both rows read from left to right. A Temperley–Lieb
+diagram $`k \to k` numbers the same $`k + k` boundary points counterclockwise: $`0, \ldots, k - 1`
+along the bottom from left to right, then $`k, \ldots, 2k - 1` along the top from right to left. The
+equivalence
+{forward_lean}`(TauCeti.finSumFinRevEquiv k k (k + k) rfl : Fin k ⊕ Fin k ≃ Fin (k + k))`, which
+keeps the first block in order and reverses the second, passes from the first labelling to the
+second: it sends the bottom point {forward_lean}`Sum.inl i` to $`i` and the top point
+{forward_lean}`Sum.inr j` to $`k + (k - 1 - j)`.
 
-A Brauer diagram is **planar** (`TauCeti.BrauerDiagram.IsPlanar`) when, read in the
-counterclockwise numbering, no two of its arcs interleave; these are the diagrams whose arcs can
-be drawn inside the rectangle without crossing. Transport along the numbering identifies the
-planar matchings of `k + k` points with the planar Brauer diagrams on `k` strands
-(`TauCeti.PlanarMatching.brauerDiagramEquiv`). So a Temperley–Lieb diagram `k → k` has an
-underlying Brauer diagram (`TauCeti.TLDiagram.toBrauerDiagram`, which forgets the closed
+A Brauer diagram is *planar* ({forward}`TauCeti.BrauerDiagram.IsPlanar`) when, read in the
+counterclockwise numbering, no two of its arcs interleave; these are the diagrams whose arcs can be
+drawn inside the rectangle without crossing. Transport along the numbering identifies the planar
+matchings of $`k + k` points with the planar Brauer diagrams on $`k` strands
+({forward}`TauCeti.PlanarMatching.brauerDiagramEquiv`). So a Temperley–Lieb diagram $`k \to k` has
+an underlying Brauer diagram ({forward}`TauCeti.TLDiagram.toBrauerDiagram`, which forgets the closed
 circles), two diagrams have the same underlying Brauer diagram exactly when they have the same
-matching, and the Brauer diagrams that arise are exactly the planar ones. Under this comparison
-the identity diagram is the identity permutation diagram, vertical reflection is
-`TauCeti.BrauerDiagram.flip`, and horizontal reflection relabels both rows by `Fin.rev`.
+matching, and the Brauer diagrams that arise are exactly the planar ones. Under this comparison the
+identity diagram is the identity permutation diagram, vertical reflection is
+{name}`TauCeti.BrauerDiagram.flip`, and horizontal reflection relabels both rows by {name}`Fin.rev`.
 
-Stacking planar diagrams gives a planar diagram (`TauCeti.BrauerDiagram.IsPlanar.composeDiagram`),
-so the Brauer diagrams of Temperley–Lieb diagrams `k → k` are closed under
-`TauCeti.composeDiagram`. The proof is a parity count. If an arc `{y, y'}` of the composite
-crossed the arc `{x, x'}`, then the strand from `y` to `y'` would have to cross the strand from
-`x` to `x'` inside one of the two diagrams. Counting, modulo `2`, the points of the strand from
-`x` that precede a point of either diagram detects such a crossing: by planarity of the two
-diagrams the count does not change along the strand from `y`, although it is odd at `y` and even
-at `y'`.
+Stacking planar diagrams gives a planar diagram
+({forward}`TauCeti.BrauerDiagram.IsPlanar.composeDiagram`), so the Brauer diagrams of Temperley–Lieb
+diagrams $`k \to k` are closed under {name}`TauCeti.composeDiagram`. The proof is a parity count. If
+an arc $`\{y, y'\}` of the composite crossed the arc $`\{x, x'\}`, then the strand from $`y` to
+$`y'` would have to cross the strand from $`x` to $`x'` inside one of the two diagrams. Counting,
+modulo $`2`, the points of the strand from $`x` that precede a point of either diagram detects such
+a crossing: by planarity of the two diagrams the count does not change along the strand from $`y`,
+although it is odd at $`y` and even at $`y'`.
 
-Two classes of Brauer diagrams are sorted by planarity. A permutation diagram is planar only for
-the identity permutation (`TauCeti.BrauerDiagram.isPlanar_permToBrauer_iff`): two through
-strands that swap their order cross. A cap-cup diagram `TauCeti.capCup a b` with `a ≠ b` is
-planar exactly when `a` and `b` are adjacent (`TauCeti.BrauerDiagram.isPlanar_capCup_iff`),
-since a strand starting strictly between them crosses the cap.
+Two classes of Brauer diagrams are sorted by planarity. A permutation diagram is planar only for the
+identity permutation ({forward}`TauCeti.BrauerDiagram.isPlanar_permToBrauer_iff`): two through
+strands that swap their order cross. A cap-cup diagram {forward_lean}`TauCeti.capCup a b` with
+$`a \ne b` is planar exactly when $`a` and $`b` are adjacent
+({forward}`TauCeti.BrauerDiagram.isPlanar_capCup_iff`), since a strand starting strictly between
+them crosses the cap.
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.IsPlanar`: no two arcs interleave in the counterclockwise numbering.
-* `TauCeti.PlanarMatching.brauerDiagramEquiv k`: planar matchings of `k + k` points are planar
-  Brauer diagrams on `k` strands.
-* `TauCeti.TLDiagram.toBrauerDiagram`: the Brauer diagram underlying a Temperley–Lieb diagram
-  `k → k`.
+* {forward}`TauCeti.BrauerDiagram.IsPlanar`: no two arcs interleave in the counterclockwise
+  numbering.
+* {forward_lean}`TauCeti.PlanarMatching.brauerDiagramEquiv k`: planar matchings of $`k + k` points
+  are planar Brauer diagrams on $`k` strands.
+* {forward}`TauCeti.TLDiagram.toBrauerDiagram`: the Brauer diagram underlying a Temperley–Lieb
+  diagram $`k \to k`.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.isPlanar_iff`: planarity in terms of the arcs of the diagram.
-* `TauCeti.TLDiagram.toBrauerDiagram_eq_toBrauerDiagram_iff`,
-  `TauCeti.TLDiagram.exists_toBrauerDiagram_eq_iff`:
+* {forward}`TauCeti.BrauerDiagram.isPlanar_iff`: planarity in terms of the arcs of the diagram.
+* {forward}`TauCeti.TLDiagram.toBrauerDiagram_eq_toBrauerDiagram_iff`,
+  {forward}`TauCeti.TLDiagram.exists_toBrauerDiagram_eq_iff`:
   the comparison is injective on matchings, with image the planar Brauer diagrams.
-* `TauCeti.BrauerDiagram.card_isPlanar`: there are `catalan k` planar Brauer diagrams on `k`
-  strands.
-* `TauCeti.BrauerDiagram.IsPlanar.composeDiagram`: the composite of two planar Brauer diagrams is
-  planar.
-* `TauCeti.TLDiagram.toBrauerDiagram_id`, `TauCeti.TLDiagram.toBrauerDiagram_verticalReflect`,
-  `TauCeti.TLDiagram.toBrauerDiagram_reflect`: the comparison carries the identity and the two
-  reflections to their Brauer counterparts.
-* `TauCeti.BrauerDiagram.isPlanar_permToBrauer_iff`, `TauCeti.BrauerDiagram.isPlanar_capCup_iff`:
-  the planar permutation diagrams and the planar cap-cup diagrams.
+* {forward}`TauCeti.BrauerDiagram.card_isPlanar`: there are {forward_lean}`catalan k` planar Brauer
+  diagrams on $`k` strands.
+* {forward}`TauCeti.BrauerDiagram.IsPlanar.composeDiagram`: the composite of two planar Brauer
+  diagrams is planar.
+* {forward}`TauCeti.TLDiagram.toBrauerDiagram_id`,
+  {forward}`TauCeti.TLDiagram.toBrauerDiagram_verticalReflect`,
+  {forward}`TauCeti.TLDiagram.toBrauerDiagram_reflect`: the comparison carries the identity and the
+  two reflections to their Brauer counterparts.
+* {forward}`TauCeti.BrauerDiagram.isPlanar_permToBrauer_iff`,
+  {forward}`TauCeti.BrauerDiagram.isPlanar_capCup_iff`: the planar permutation diagrams and the
+  planar cap-cup diagrams.
 
 ## References
 
-* T. Halverson, A. Ram, *Partition algebras*, European J. Combin. 26 (2005), 869–921
+* T. Halverson, A. Ram, _Partition algebras_, European J. Combin. 26 (2005), 869–921
   (the Temperley–Lieb algebra as the planar part of the Brauer algebra).
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -91,8 +100,8 @@ variable {k : ℕ}
 
 /-! ### Planar Brauer diagrams -/
 
-/-- A Brauer diagram is **planar** when its arcs can be drawn inside the rectangle without
-crossing: numbering the boundary points counterclockwise by `TauCeti.finSumFinRevEquiv` (the
+/-- A Brauer diagram is *planar* when its arcs can be drawn inside the rectangle without
+crossing: numbering the boundary points counterclockwise by {name}`TauCeti.finSumFinRevEquiv` (the
 bottom row from left to right, then the top row from right to left), no two arcs interleave. -/
 def IsPlanar (D : BrauerDiagram k) : Prop :=
   (PerfectMatching.congr (finSumFinRevEquiv k k (k + k) rfl) D).val.IsNoncrossingMatching
@@ -101,9 +110,9 @@ instance (D : BrauerDiagram k) : Decidable D.IsPlanar :=
   inferInstanceAs (Decidable
     (PerfectMatching.congr (finSumFinRevEquiv k k (k + k) rfl) D).val.IsNoncrossingMatching)
 
-/-- **Planarity on the arcs**: a Brauer diagram is planar when there are no two arcs
-`{x, D x}` and `{y, D y}` whose endpoints come in the counterclockwise order
-`x < y < D x < D y`. -/
+/-- *Planarity on the arcs*: a Brauer diagram is planar when there are no two arcs
+$`\{x, D(x)\}` and $`\{y, D(y)\}` whose endpoints come in the counterclockwise order
+$`x < y < D(x) < D(y)`. -/
 theorem isPlanar_iff {D : BrauerDiagram k} :
     D.IsPlanar ↔ ∀ ⦃x y : Fin k ⊕ Fin k⦄,
       finSumFinRevEquiv k k (k + k) rfl x < finSumFinRevEquiv k k (k + k) rfl y →
@@ -135,9 +144,9 @@ namespace PlanarMatching
 
 open BrauerDiagram
 
-/-- **Planar matchings of `k + k` points are planar Brauer diagrams on `k` strands**: transport
+/-- *Planar matchings of $`k + k` points are planar Brauer diagrams on {lean}`k` strands*: transport
 from the counterclockwise numbering of the boundary to the bottom and top rows, along the inverse
-of `TauCeti.finSumFinRevEquiv`. -/
+of {name}`TauCeti.finSumFinRevEquiv`. -/
 def brauerDiagramEquiv (k : ℕ) :
     PlanarMatching (k + k) ≃ {D : BrauerDiagram k // D.IsPlanar} :=
   (PerfectMatching.congr (finSumFinRevEquiv k k (k + k) rfl).symm).subtypeEquiv fun D => by
@@ -159,8 +168,8 @@ end PlanarMatching
 
 namespace BrauerDiagram
 
-/-- **There are `catalan k` planar Brauer diagrams on `k` strands**, as many as planar
-matchings of `2k` points. -/
+/-- *There are {lean}`catalan k` planar Brauer diagrams on {lean}`k` strands*, as many as planar
+matchings of $`2k` points. -/
 theorem card_isPlanar (k : ℕ) : Fintype.card {D : BrauerDiagram k // D.IsPlanar} = catalan k := by
   rw [← Fintype.card_congr (PlanarMatching.brauerDiagramEquiv k), ← Nat.card_eq_fintype_card]
   exact PerfectMatching.card_isNoncrossingMatching_eq_catalan (by simp [two_mul])
@@ -184,14 +193,14 @@ open BrauerDiagram
 
 variable {n : ℕ}
 
-/-- **The Brauer diagram of a Temperley–Lieb diagram** `n → n`: its matching, transported from
+/-- *The Brauer diagram of a Temperley–Lieb diagram* $`n \to n`: its matching, transported from
 the counterclockwise numbering of the boundary to the bottom and top rows. The closed circles
 are forgotten. -/
 def toBrauerDiagram (x : TLDiagram n n) : BrauerDiagram n :=
   PlanarMatching.brauerDiagramEquiv n x.matching
 
-/-- The Brauer diagram of `x` joins two boundary points exactly when `x` joins their positions
-in the counterclockwise numbering. -/
+/-- The Brauer diagram of {lean}`x` joins two boundary points exactly when {lean}`x` joins their
+positions in the counterclockwise numbering. -/
 @[simp]
 theorem finSumFinRevEquiv_toBrauerDiagram_val (x : TLDiagram n n) (y : Fin n ⊕ Fin n) :
     finSumFinRevEquiv n n (n + n) rfl (x.toBrauerDiagram.val y) =
@@ -204,14 +213,14 @@ theorem finSumFinRevEquiv_toBrauerDiagram_val (x : TLDiagram n n) (y : Fin n ⊕
 theorem isPlanar_toBrauerDiagram (x : TLDiagram n n) : x.toBrauerDiagram.IsPlanar :=
   (PlanarMatching.brauerDiagramEquiv n x.matching).property
 
-/-- **The comparison is injective on matchings**: two Temperley–Lieb diagrams `n → n` have the
+/-- *The comparison is injective on matchings*: two Temperley–Lieb diagrams $`n \to n` have the
 same Brauer diagram exactly when they have the same matching. -/
 @[simp]
 theorem toBrauerDiagram_eq_toBrauerDiagram_iff {x y : TLDiagram n n} :
     x.toBrauerDiagram = y.toBrauerDiagram ↔ x.matching = y.matching := by
   rw [toBrauerDiagram, toBrauerDiagram, ← Subtype.ext_iff, Equiv.apply_eq_iff_eq]
 
-/-- **The image of the comparison is the planar Brauer diagrams**. -/
+/-- *The image of the comparison is the planar Brauer diagrams*. -/
 theorem exists_toBrauerDiagram_eq_iff {D : BrauerDiagram n} :
     (∃ x : TLDiagram n n, x.toBrauerDiagram = D) ↔ D.IsPlanar := by
   refine ⟨fun ⟨x, hx⟩ => hx ▸ x.isPlanar_toBrauerDiagram, fun hD => ?_⟩
@@ -225,7 +234,8 @@ theorem toBrauerDiagram_id (n : ℕ) : (id n).toBrauerDiagram = permToBrauer 1 :
     ← finSumFinRevEquiv_swap]
   rcases y with i | j <;> simp [Equiv.Perm.one_def]
 
-/-- **Vertical reflection is the reflection `TauCeti.BrauerDiagram.flip`** of Brauer diagrams. -/
+/-- *Vertical reflection is the reflection {name}`TauCeti.BrauerDiagram.flip`* of Brauer diagrams.
+-/
 @[simp]
 theorem toBrauerDiagram_verticalReflect (x : TLDiagram n n) :
     (verticalReflect n n x).toBrauerDiagram = x.toBrauerDiagram.flip := by
@@ -234,7 +244,7 @@ theorem toBrauerDiagram_verticalReflect (x : TLDiagram n n) :
     finSumFinRevEquiv_toBrauerDiagram_val, finSumFinRevEquiv_swap]
   simp
 
-/-- **Horizontal reflection relabels both rows by `Fin.rev`**: the mirror image of a diagram in
+/-- *Horizontal reflection relabels both rows by {name}`Fin.rev`*: the mirror image of a diagram in
 the vertical axis of the rectangle. -/
 @[simp]
 theorem toBrauerDiagram_reflect (x : TLDiagram n n) :
@@ -255,8 +265,8 @@ end TLDiagram
 
 namespace BrauerDiagram
 
-/-- **The only planar permutation diagram is the identity**: if `σ` moves some point then it
-reverses the order of two points `i < i'`, and the through strands from `i` and `i'` cross. -/
+/-- *The only planar permutation diagram is the identity*: if {lean}`σ` moves some point then it
+reverses the order of two points $`i < i'`, and the through strands from $`i` and $`i'` cross. -/
 @[simp]
 theorem isPlanar_permToBrauer_iff {σ : Perm (Fin k)} : (permToBrauer σ).IsPlanar ↔ σ = 1 := by
   refine ⟨fun h => ?_, ?_⟩
@@ -302,7 +312,7 @@ private theorem finSumFinRevEquiv_capCup_val {a b : Fin k} (hab : a ≠ b) (x : 
       simp [capCup_val_inr_right hab, hab'.symm]
     simp [capCup_val_inr_of_ne hja hjb, Fin.val_ne_iff.mpr hja, Fin.val_ne_iff.mpr hjb]
 
-/-- `isPlanar_capCup_iff` for a pair `a < b`. -/
+/-- {forward}`isPlanar_capCup_iff` for a pair $`a < b`. -/
 private theorem isPlanar_capCup_iff_of_lt {a b : Fin k} (hab : a < b) :
     (capCup a b).IsPlanar ↔ (a : ℕ) + 1 = b := by
   rw [isPlanar_iff]
@@ -321,9 +331,9 @@ private theorem isPlanar_capCup_iff_of_lt {a b : Fin k} (hab : a < b) :
         finSumFinRevEquiv_inr_val, Sum.elim_inl, Sum.elim_inr]
       split_ifs <;> omega
 
-/-- **A cap-cup diagram is planar exactly on adjacent pairs**: for `a ≠ b`, the cap-cup diagram
-on `{a, b}` is planar exactly when `a` and `b` are adjacent. Otherwise a strand starting strictly
-between `a` and `b` crosses the cap. -/
+/-- *A cap-cup diagram is planar exactly on adjacent pairs*: for $`a \ne b`, the cap-cup diagram on
+{lean}`({a, b} : Finset (Fin k))` is planar exactly when {lean}`a` and {lean}`b` are adjacent.
+Otherwise a strand starting strictly between {lean}`a` and {lean}`b` crosses the cap. -/
 @[simp]
 theorem isPlanar_capCup_iff {a b : Fin k} (hab : a ≠ b) :
     (capCup a b).IsPlanar ↔ (a : ℕ) + 1 = b ∨ (b : ℕ) + 1 = a := by
@@ -336,27 +346,27 @@ end BrauerDiagram
 
 /-! ### Stacking planar diagrams
 
-The composite of two planar diagrams is planar. Suppose that the arc `{x, x'}` of the composite
-interleaved the arc `{y, y'}`. Collect the strand from `x` to `x'` into a set `P` of points of the
-two stacked diagrams, closed under the arcs of both. For a point `z` of either diagram outside
-`P`, count the points of `P` of that diagram preceding `z` in its counterclockwise numbering. Since
-each diagram is planar, the parity of this count is the same at both ends of each of its arcs
-outside `P` (`Equiv.Perm.IsNoncrossingMatching.card_filter_lt_apply_modEq`), and at a middle
-point the counts in the two diagrams add up to a number depending on `P` alone. So, suitably
-normalised, the parity is constant along the strand from `y` to `y'`, which avoids `P`. On the
-outer boundary it counts the points of `{x, x'}` preceding a point, which is odd at `y` and even
-at `y'`. -/
+The composite of two planar diagrams is planar. Suppose that the arc $`\{x, x'\}` of the composite
+interleaved the arc $`\{y, y'\}`. Collect the strand from $`x` to $`x'` into a set $`P` of points of
+the two stacked diagrams, closed under the arcs of both. For a point $`z` of either diagram outside
+$`P`, count the points of $`P` of that diagram preceding $`z` in its counterclockwise numbering.
+Since each diagram is planar, the parity of this count is the same at both ends of each of its arcs
+outside $`P` ({name}`Equiv.Perm.IsNoncrossingMatching.card_filter_lt_apply_modEq`), and at a middle
+point the counts in the two diagrams add up to a number depending on $`P` alone. So, suitably
+normalised, the parity is constant along the strand from $`y` to $`y'`, which avoids $`P`. On the
+outer boundary it counts the points of $`\{x, x'\}` preceding a point, which is odd at $`y` and even
+at $`y'`. -/
 
 namespace BrauerDiagram
 
 open Finset Relation
 
-/-- The number of points of `s` preceding the boundary point `z` in the counterclockwise
+/-- The number of points of {lean}`s` preceding the boundary point {lean}`z` in the counterclockwise
 numbering. -/
 private def countBefore (s : Finset (Fin k ⊕ Fin k)) (z : Fin k ⊕ Fin k) : ℕ :=
   {x ∈ s | finSumFinRevEquiv k k (k + k) rfl x < finSumFinRevEquiv k k (k + k) rfl z}.card
 
-/-- Count separately the points of the bottom and of the top row preceding `z`. -/
+/-- Count separately the points of the bottom and of the top row preceding {lean}`z`. -/
 private theorem countBefore_eq (s : Finset (Fin k ⊕ Fin k)) (z : Fin k ⊕ Fin k) :
     countBefore s z =
       {i ∈ s.toLeft | finSumFinRevEquiv k k (k + k) rfl (Sum.inl i) <
@@ -365,8 +375,8 @@ private theorem countBefore_eq (s : Finset (Fin k ⊕ Fin k)) (z : Fin k ⊕ Fin
           finSumFinRevEquiv k k (k + k) rfl z}.card := by
   rw [countBefore, ← card_toLeft_add_card_toRight, toLeft_filter, toRight_filter]
 
-/-- In a planar diagram, the parity of the number of points of a union `s` of arcs preceding a
-point is the same at both ends of an arc outside `s`. -/
+/-- In a planar diagram, the parity of the number of points of a union {lean}`s` of arcs preceding a
+point is the same at both ends of an arc outside {lean}`s`. -/
 private theorem IsPlanar.countBefore_val_mod_two {D : BrauerDiagram k} (hD : D.IsPlanar)
     {s : Finset (Fin k ⊕ Fin k)} (hs : ∀ x ∈ s, D.val x ∈ s) {z : Fin k ⊕ Fin k} (hz : z ∉ s) :
     countBefore s (D.val z) % 2 = countBefore s z % 2 := by
@@ -389,9 +399,10 @@ private theorem val_notMem {D : BrauerDiagram k} {s : Finset (Fin k ⊕ Fin k)}
 
 variable {X : Finset (Fin k ⊕ Fin k)} {M : Finset (Fin k)}
 
-/-- At a middle point `a` outside `M`, the points of the lower diagram preceding `a` are the
-bottom points in `X` and the middle points of `M` to the right of `a`, and the points of the upper
-diagram preceding `a` are the middle points of `M` to the left of `a`. -/
+/-- At a middle point {lean}`a` outside {lean}`M`, the points of the lower diagram preceding
+{lean}`a` are the bottom points in {lean}`X` and the middle points of {lean}`M` to the right of
+{lean}`a`, and the points of the upper diagram preceding {lean}`a` are the middle points of
+{lean}`M` to the left of {lean}`a`. -/
 private theorem countBefore_disjSum_add_countBefore_disjSum {a : Fin k} (ha : a ∉ M) :
     countBefore (X.toLeft.disjSum M) (Sum.inr a) + countBefore (M.disjSum X.toRight) (Sum.inl a) =
       X.toLeft.card + M.card := by
@@ -405,7 +416,7 @@ private theorem countBefore_disjSum_add_countBefore_disjSum {a : Fin k} (ha : a 
 
 /-- The normalised count along a strand avoiding the union of strands, at an outer point: the
 count in the lower diagram at a bottom point, and the count in the upper diagram, shifted by a
-number depending only on `X` and `M`, at a top point. -/
+number depending only on {lean}`X` and {lean}`M`, at a top point. -/
 private def outerCount (X : Finset (Fin k ⊕ Fin k)) (M : Finset (Fin k)) (y : Fin k ⊕ Fin k) :
     ℕ :=
   Sum.elim (fun i => countBefore (X.toLeft.disjSum M) (Sum.inl i))
@@ -416,8 +427,8 @@ private def outerCount (X : Finset (Fin k ⊕ Fin k)) (M : Finset (Fin k)) (y : 
 private def middleCount (X : Finset (Fin k ⊕ Fin k)) (M : Finset (Fin k)) (a : Fin k) : ℕ :=
   countBefore (X.toLeft.disjSum M) (Sum.inr a)
 
-/-- On the outer boundary, the normalised count is the number of points of `X` preceding the
-point, modulo `2`. -/
+/-- On the outer boundary, the normalised count is the number of points of {lean}`X` preceding the
+point, modulo $`2`. -/
 private theorem outerCount_mod_two (y : Fin k ⊕ Fin k) :
     outerCount X M y % 2 = countBefore X y % 2 := by
   rcases y with i | j
@@ -428,8 +439,8 @@ private theorem outerCount_mod_two (y : Fin k ⊕ Fin k) :
 variable (D₁ D₂ : BrauerDiagram k)
 
 open Classical in
-/-- The middle points of the strand of the stack of `D₁` above `D₂` that starts at the outer
-point `w`. -/
+/-- The middle points of the strand of the stack of {lean}`D₁` above {lean}`D₂` that starts at the
+outer point {lean}`w`. -/
 private noncomputable def strandMiddle (w : Fin k ⊕ Fin k) : Finset (Fin k) :=
   {a | ∃ s t, stackStart D₁ D₂ w = Sum.inr s ∧
     ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s t ∧ middlePoint t = a}
@@ -441,14 +452,14 @@ private theorem mem_strandMiddle {w : Fin k ⊕ Fin k} {a : Fin k} :
       ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s t ∧ middlePoint t = a := by
   simp [strandMiddle]
 
-/-- The middle point of each middle state reached by the strand from `w` is on it. -/
+/-- The middle point of each middle state reached by the strand from {lean}`w` is on it. -/
 private theorem middlePoint_mem_strandMiddle {w s t : Fin k ⊕ Fin k}
     (hs : stackStart D₁ D₂ w = Sum.inr s)
     (hst : ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s t) :
     middlePoint t ∈ strandMiddle D₁ D₂ w :=
   mem_strandMiddle.mpr ⟨s, t, hs, hst, rfl⟩
 
-/-- The lower diagram matches the bottom end `w` of a strand with a point of that strand. -/
+/-- The lower diagram matches the bottom end {lean}`w` of a strand with a point of that strand. -/
 private theorem lower_val_inl_mem {w : Fin k ⊕ Fin k}
     (hw' : (composeDiagram D₁ D₂).val w ∈ X) (hM : strandMiddle D₁ D₂ w ⊆ M) {i : Fin k}
     (hi : Sum.inl i = w) : D₂.val (Sum.inl i) ∈ X.toLeft.disjSum M := by
@@ -486,7 +497,7 @@ private theorem lower_val_inr_mem {w : Fin k ⊕ Fin k} (hw : w ∈ X)
       exact inr_mem_disjSum.mpr
         (hM (by simpa using middlePoint_mem_strandMiddle hs (hst.tail hstep)))
 
-/-- The upper diagram matches the top end `w` of a strand with a point of that strand. -/
+/-- The upper diagram matches the top end {lean}`w` of a strand with a point of that strand. -/
 private theorem upper_val_inr_mem {w : Fin k ⊕ Fin k}
     (hw' : (composeDiagram D₁ D₂).val w ∈ X) (hM : strandMiddle D₁ D₂ w ⊆ M) {j : Fin k}
     (hj : Sum.inr j = w) : D₁.val (Sum.inr j) ∈ M.disjSum X.toRight := by
@@ -524,8 +535,8 @@ private theorem upper_val_inl_mem {w : Fin k ⊕ Fin k} (hw : w ∈ X)
       rw [hc, inl_mem_disjSum]
       exact hM (by simpa using middlePoint_mem_strandMiddle hs hsu)
 
-/-- A union of strands, given by outer points `X` closed under the composite and middle points
-`M` lying exactly on the strands from `X`, is closed under the lower diagram. -/
+/-- A union of strands, given by outer points {lean}`X` closed under the composite and middle points
+{lean}`M` lying exactly on the strands from {lean}`X`, is closed under the lower diagram. -/
 private theorem lower_mapsTo
     (hX : ∀ w ∈ X, (composeDiagram D₁ D₂).val w ∈ X ∧ strandMiddle D₁ D₂ w ⊆ M)
     (hM : ∀ a ∈ M, ∃ w ∈ X, a ∈ strandMiddle D₁ D₂ w) :
@@ -536,8 +547,8 @@ private theorem lower_mapsTo
   · obtain ⟨w, hw, ha⟩ := hM a (inr_mem_disjSum.mp hz)
     exact lower_val_inr_mem hw (hX w hw).1 (hX w hw).2 ha
 
-/-- A union of strands, given by outer points `X` closed under the composite and middle points
-`M` lying exactly on the strands from `X`, is closed under the upper diagram. -/
+/-- A union of strands, given by outer points {lean}`X` closed under the composite and middle points
+{lean}`M` lying exactly on the strands from {lean}`X`, is closed under the upper diagram. -/
 private theorem upper_mapsTo
     (hX : ∀ w ∈ X, (composeDiagram D₁ D₂).val w ∈ X ∧ strandMiddle D₁ D₂ w ⊆ M)
     (hM : ∀ a ∈ M, ∃ w ∈ X, a ∈ strandMiddle D₁ D₂ w) :
@@ -556,7 +567,7 @@ variable (h₁ : D₁.IsPlanar) (h₂ : D₂.IsPlanar)
 include h₁ h₂ hlow hup
 
 /-- A strand outside the union of strands that leaves the stack along its first arc keeps the
-normalised count modulo `2`. -/
+normalised count modulo $`2`. -/
 private theorem outerCount_mod_two_of_stackStart_eq_inl {y y' : Fin k ⊕ Fin k} (hy : y ∉ X)
     (h : stackStart D₁ D₂ y = Sum.inl y') : outerCount X M y' % 2 = outerCount X M y % 2 := by
   rcases y with i | j
@@ -577,7 +588,7 @@ private theorem outerCount_mod_two_of_stackStart_eq_inl {y y' : Fin k ⊕ Fin k}
     omega
 
 /-- A strand outside the union of strands that crosses into the middle along its first arc
-reaches a middle point outside `M` with the same normalised count modulo `2`. -/
+reaches a middle point outside {lean}`M` with the same normalised count modulo $`2`. -/
 private theorem middleCount_mod_two_of_stackStart_eq_inr {y s : Fin k ⊕ Fin k} (hy : y ∉ X)
     (h : stackStart D₁ D₂ y = Sum.inr s) :
     middlePoint s ∉ M ∧ middleCount X M (middlePoint s) % 2 = outerCount X M y % 2 := by
@@ -605,7 +616,7 @@ private theorem middleCount_mod_two_of_stackStart_eq_inr {y s : Fin k ⊕ Fin k}
     exact ⟨ha, by omega⟩
 
 /-- A strand outside the union of strands that stays in the middle keeps the normalised count
-modulo `2`. -/
+modulo $`2`. -/
 private theorem middleCount_mod_two_of_stackStep_eq_inr {u v : Fin k ⊕ Fin k}
     (hu : middlePoint u ∉ M) (h : stackStep D₁ D₂ u = Sum.inr v) :
     middlePoint v ∉ M ∧ middleCount X M (middlePoint v) % 2 = middleCount X M (middlePoint u) % 2
@@ -631,7 +642,7 @@ private theorem middleCount_mod_two_of_stackStep_eq_inr {u v : Fin k ⊕ Fin k}
     exact ⟨by simpa using hnot, hpar⟩
 
 /-- A strand outside the union of strands that leaves the middle keeps the normalised count
-modulo `2`. -/
+modulo $`2`. -/
 private theorem outerCount_mod_two_of_stackStep_eq_inl {u y : Fin k ⊕ Fin k}
     (hu : middlePoint u ∉ M) (h : stackStep D₁ D₂ u = Sum.inl y) :
     outerCount X M y % 2 = middleCount X M (middlePoint u) % 2 := by
@@ -655,8 +666,8 @@ private theorem outerCount_mod_two_of_stackStep_eq_inl {u y : Fin k ⊕ Fin k}
     rw [hD] at hpar
     simpa [outerCount, middleCount] using hpar
 
-/-- **The normalised count is constant along a strand** outside the union of strands, modulo
-`2`. -/
+/-- *The normalised count is constant along a strand* outside the union of strands, modulo
+$`2`. -/
 private theorem outerCount_composeDiagram_val_mod_two {y : Fin k ⊕ Fin k} (hy : y ∉ X) :
     outerCount X M ((composeDiagram D₁ D₂).val y) % 2 = outerCount X M y % 2 := by
   rcases (composeDiagram_val_eq_iff D₁ D₂).mp rfl with h | ⟨s, t, hs, hst, ht⟩
@@ -673,7 +684,7 @@ private theorem outerCount_composeDiagram_val_mod_two {y : Fin k ⊕ Fin k} (hy 
 
 end Parity
 
-/-- **Stacking planar diagrams gives a planar diagram**: the arcs of the composite of two planar
+/-- *Stacking planar diagrams gives a planar diagram*: the arcs of the composite of two planar
 Brauer diagrams can again be drawn inside the rectangle without crossing. -/
 theorem IsPlanar.composeDiagram (h₁ : D₁.IsPlanar) (h₂ : D₂.IsPlanar) :
     (TauCeti.composeDiagram D₁ D₂).IsPlanar := by

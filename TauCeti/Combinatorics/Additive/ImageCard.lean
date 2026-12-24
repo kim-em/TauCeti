@@ -10,33 +10,38 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Data.Set.Card
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting a finite subset of a group through the fibres of a map
 
-Let `s` be a finite subset of a group and `g` any map out of the group. If any two elements of
-`s` with the same image under `g` have quotient in a finite set `t`, then dividing each fibre of
-`g` on `s` by one of its elements maps that fibre injectively into `t`, so
-`#s ≤ #t · #(g '' s)`.
+Let $`s` be a finite subset of a group and $`g` any map out of the group. If any two elements of
+$`s` with the same image under $`g` have quotient in a finite set $`t`, then dividing each fibre of
+$`g` on $`s` by one of its elements maps that fibre injectively into $`t`, so
+$`\#s \le \#t \cdot \#(g(s))`.
 
-Let `S` be a finite subset of a group `A`, and let `f` and `g` be homomorphisms out of `A`. Two
-elements of `S` with the same image under `g` have quotient in `(S / S) ∩ ker g`. So `f '' S` is
-covered by the right translates of `f '' ((S / S) ∩ ker g)` by the images under `f` of one
-representative of each fibre of `g` on `S`, and
+Let $`S` be a finite subset of a group $`A`, and let $`f` and $`g` be homomorphisms out of $`A`. Two
+elements of $`S` with the same image under $`g` have quotient in $`(S / S) \cap \ker g`. So
+$`f '' S` is covered by the right translates of $`f '' ((S / S) \cap \ker g)` by the images under
+$`f` of one representative of each fibre of $`g` on $`S`, and
 
-`#(f '' S) ≤ #(g '' S) · #(f '' ((S / S) ∩ ker g))`.
+$`\#f(S) \le \#g(S) \cdot \#f((S / S) \cap \ker g)`.
 
-The additive form, with `S - S` in place of `S / S`, is obtained by `to_additive`. For additive
-quotient maps `f = π_{V'}` and `g = π_V` modulo subspaces `V'` and `V`, this bounds the
-number of classes of the differences of `S` lying in `V` from below by `#π_{V'}(S) / #π_V(S)`.
+The additive form, with $`S - S` in place of $`S / S`, is obtained by
+{name (full := Mathlib.Tactic.ToAdditive.to_additive)}`to_additive`. For additive quotient maps
+$`f = \pi_{V'}` and $`g = \pi_V` modulo subspaces $`V'` and $`V`, this bounds the number of classes
+of the differences of $`S` lying in $`V` from below by $`\#\pi_{V'}(S) / \#\pi_V(S)`.
 
 ## Main results
 
-* `Finset.card_le_card_mul_card_image_of_div_mem`: the fibre bound `#s ≤ #t · #(s.image g)`.
-* `Finset.card_le_card_mul_card_image_of_sub_mem`: its additive form, with differences in place
-  of quotients.
-* `MonoidHom.ncard_image_le_mul_ncard_image_div_inter_ker`: the inequality above.
-* `AddMonoidHom.ncard_image_le_mul_ncard_image_sub_inter_ker`: its additive form.
+* {forward}`Finset.card_le_card_mul_card_image_of_div_mem`: the fibre bound
+  $`\#s \le \#t \cdot \#(g(s))`.
+* {forward}`Finset.card_le_card_mul_card_image_of_sub_mem`: its additive form, with differences in
+  place of quotients.
+* {forward}`MonoidHom.ncard_image_le_mul_ncard_image_div_inter_ker`: the inequality above.
+* {forward}`AddMonoidHom.ncard_image_le_mul_ncard_image_sub_inter_ker`: its additive form.
 -/
 
 public section
@@ -46,9 +51,9 @@ open scoped Pointwise
 
 namespace Finset
 
-/-- If any two elements of `s` with the same image under `g` have quotient in `t`, then `s` has at
-most `#t * #(s.image g)` elements: dividing a fibre of `g` on `s` by one of its elements maps it
-injectively into `t`. -/
+/-- If any two elements of {lean}`s` with the same image under {lean}`g` have quotient in {lean}`t`,
+then {lean}`s` has at most {lean}`#t * #(s.image g)` elements: dividing a fibre of {lean}`g` on
+{lean}`s` by one of its elements maps it injectively into {lean}`t`. -/
 @[to_additive card_le_card_mul_card_image_of_sub_mem
 /-- If any two elements of `s` with the same image under `g` have difference in `t`, then `s` has
 at most `#t * #(s.image g)` elements: subtracting one of its elements from a fibre of `g` on `s`
@@ -70,9 +75,10 @@ namespace MonoidHom
 
 variable {A B C : Type*} [Group A] [MulOneClass B] [MulOneClass C]
 
-/-- The image of a finite set `S` under `f` has at most `#(g '' S) · #(f '' ((S / S) ∩ ker g))`
-elements: each element of `S` is a quotient of elements of `S` lying in `ker g` times a
-representative of its fibre under `g`. -/
+/-- The image of a finite set {lean}`S` under {lean}`f` has at most
+{lean}`(g '' S).ncard * (f '' ((S / S) ∩ g.ker)).ncard` elements: each element of {lean}`S` is a
+quotient of elements of {lean}`S` lying in {lean}`ker g` times a representative of its fibre under
+{lean}`g`. -/
 @[to_additive ncard_image_le_mul_ncard_image_sub_inter_ker
 /-- The image of a finite set `S` under `f` has at most
 `#(g '' S) · #(f '' ((S - S) ∩ ker g))` elements: each element of `S` is a difference of elements

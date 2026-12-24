@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Combinatorics.AssociationScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius projection onto the Bose–Mesner algebra
 
-Using the adjacency matrices and valencies from `AssociationScheme.Basic` and the
-inner product from `Matrix.frobeniusInnerProductSpace`,
-`TauCeti.starProjection_bmAlgebra_eq_sum` computes the Frobenius orthogonal
-projection onto `bmAlgebra`.
+Using the adjacency matrices and valencies from
+{module}`TauCeti.Combinatorics.AssociationScheme.Basic` and the inner product from
+{name}`Matrix.frobeniusInnerProductSpace`, {forward}`TauCeti.starProjection_bmAlgebra_eq_sum`
+computes the Frobenius orthogonal projection onto {forward_lean (ns := TauCeti)}`bmAlgebra`.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace TauCeti
 
 variable {X : Type*} [Fintype X] {d : ℕ}
 
-/-- The Frobenius inner products of `adjMat` are zero across distinct classes and equal to
-`|X|` times the valency on the diagonal. -/
+/-- The Frobenius inner products of {name}`adjMat` are zero across distinct classes and equal to
+$`|X|` times the valency on the diagonal. -/
 theorem inner_adjMat_adjMat (rel : X → X → Fin (d + 1)) (i j : Fin (d + 1)) :
     ⟪adjMat rel i, adjMat rel j⟫ =
       if i = j then (Fintype.card X : ℝ) * valency rel i else 0 := by
@@ -44,8 +47,8 @@ theorem inner_adjMat_adjMat (rel : X → X → Fin (d + 1)) (i j : Fin (d + 1)) 
     simp only [adjMat_apply, ite_zero_mul_ite_zero]
     exact ite_eq_right fun h ↦ hij (h.1.symm.trans h.2)
 
-/-- The Frobenius projection onto `bmAlgebra rel` in adjacency coordinates
-(Godsil, *Association Schemes*, Theorem 3.2.1). This formula also holds for a class function
+/-- The Frobenius projection onto {lean}`bmAlgebra rel` in adjacency coordinates
+(Godsil, _Association Schemes_, Theorem 3.2.1). This formula also holds for a class function
 with empty classes, whose adjacency matrices vanish. -/
 theorem starProjection_bmAlgebra_eq_sum (rel : X → X → Fin (d + 1))
     (M : Matrix X X ℝ) :

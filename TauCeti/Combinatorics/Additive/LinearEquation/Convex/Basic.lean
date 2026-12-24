@@ -9,43 +9,49 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.MulExpLtOne
 import TauCeti.Combinatorics.Additive.AP.Three.Behrend
 import TauCeti.Combinatorics.Additive.LinearEquation.Convex.Bound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Behrend's construction for convex linear equations
 
-Let `a₁, …, a_k` be positive integers with sum `b`. The equation `a₁ x₁ + ⋯ + a_k x_k = b y`
-expresses `y` as a weighted mean of `x₁, …, x_k`, and Behrend's sphere construction gives large
-sets of integers in which it has only the trivial solutions `x₁ = ⋯ = x_k = y`.
+Let $`a_1, \ldots, a_k` be positive integers with sum $`b`. The equation
+$`a_1 x_1 + \cdots + a_k x_k = b y` expresses $`y` as a weighted mean of $`x_1, \ldots, x_k`, and
+Behrend's sphere construction gives large sets of integers in which it has only the trivial
+solutions $`x_1 = \cdots = x_k = y`.
 
-The points `v` of `{0, …, d - 1}ⁿ` with `∑ⱼ vⱼ² = R` (`Behrend.sphere n d R`) are read as base-`D`
-digits by `Behrend.map D`, where `b (d - 1) < D`. If `∑ aᵢ xᵢ = b y` for the readings `xᵢ` of `vᵢ`
-and `y` of `w`, then every `vᵢ = w` (`Behrend.eq_of_sum_mul_map_eq`): both sides are readings of
-digit vectors with entries at most `b (d - 1) < D`, so `∑ aᵢ vᵢ = b w`, and then
-`∑ aᵢ ‖vᵢ - w‖² = b R - 2 b R + b R = 0`. A sphere with at least `dⁿ / (n d²)` points
-(`Behrend.exists_large_sphere`) gives the combinatorial form
-`TauCeti.exists_forall_eq_of_sum_mul_eq_of_mul_lt`. The choice of `n` and `d` in
-`TauCeti.exists_mul_sub_one_add_one_pow_le_and_mul_exp_le` then gives the bound
-`|A| ≥ N exp (-3 √(2 log (2 b)) √(log N))` for `A ⊆ [0, N)`; when `log N < (3 √(2 log (2 b)))²` this
-bound is at most `1`, and when `b < 2` the equation is `x₁ = y` (or empty), so all of `[0, N)`
-qualifies.
+The points $`v` of $`\{0, \ldots, d - 1\}^n` with $`\sum_j v_j^2 = R`
+({forward_lean}`Behrend.sphere n d R`) are read as base-$`D` digits by
+{forward_lean}`Behrend.map D`, where $`b(d - 1) < D`. If $`\sum_i a_i x_i = b y` for the readings
+$`x_i` of $`v_i` and $`y` of $`w`, then every $`v_i = w` ({name}`Behrend.eq_of_sum_mul_map_eq`):
+both sides are readings of digit vectors with entries at most $`b(d - 1) < D`, so
+$`\sum_i a_i v_i = b w`, and then $`\sum_i a_i \|v_i - w\|^2 = b R - 2 b R + b R = 0`. A sphere with
+at least $`d^n / (n d^2)` points ({name}`Behrend.exists_large_sphere`) gives the combinatorial form
+{forward}`TauCeti.exists_forall_eq_of_sum_mul_eq_of_mul_lt`. The choice of $`n` and $`d` in
+{name}`TauCeti.exists_mul_sub_one_add_one_pow_le_and_mul_exp_le` then gives the bound
+$`|A| \ge N \exp(-3 \sqrt{2 \log(2 b)} \sqrt{\log N})` for $`A \subseteq [0, N)`; when
+$`\log N < (3 \sqrt{2 \log(2 b)})^2` this bound is at most $`1`, and when $`b < 2` the equation is
+$`x_1 = y` (or empty), so all of $`[0, N)` qualifies.
 
 ## Main declarations
 
-* `TauCeti.exists_forall_eq_of_sum_mul_eq_of_mul_lt`: for `k ≠ 0` and `(∑ aᵢ) (d - 1) < D`, some
-  `A ⊆ [0, Dⁿ)` with `|A| ≥ dⁿ / (n d²)` in which `∑ aᵢ xᵢ = (∑ aᵢ) y` forces every `xᵢ = y`.
-* `TauCeti.exists_forall_eq_of_sum_mul_eq`: for every `N`, such a set `A ⊆ [0, N)` with
-  `|A| ≥ N exp (-3 √(2 log (2 ∑ aᵢ)) √(log N))`.
+* {forward}`TauCeti.exists_forall_eq_of_sum_mul_eq_of_mul_lt`: for $`k \ne 0` and
+  $`(\sum_i a_i)(d - 1) < D`, some $`A \subseteq [0, D^n)` with $`|A| \ge d^n / (n d^2)` in which
+  $`\sum_i a_i x_i = (\sum_i a_i) y` forces every $`x_i = y`.
+* {forward}`TauCeti.exists_forall_eq_of_sum_mul_eq`: for every $`N`, such a set
+  $`A \subseteq [0, N)` with $`|A| \ge N \exp(-3 \sqrt{2 \log(2 \sum_i a_i)} \sqrt{\log N})`.
 
 ## References
 
-* F. A. Behrend, *On sets of integers which contain no three terms in arithmetical progression*,
+* F. A. Behrend, _On sets of integers which contain no three terms in arithmetical progression_,
   Proc. Nat. Acad. Sci. 32 (1946), 331–332.
 * T. Schoen and O. Sisask, *Roth's theorem for four variables and additive structures in sums of
   sparse sets*, arXiv:1408.2568v1 (2014), §1, after (1.1): the extension of Behrend's argument
   to these equations.
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
-  Cambridge University Press (2023), Theorem 2.5.1 and its proof (the equation `x + z = 2 y`)
-  and Exercise 2.5.4 (the equation `x + y + z = 3 w`).
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
+  Cambridge University Press (2023), Theorem 2.5.1 and its proof (the equation $`x + z = 2 y`)
+  and Exercise 2.5.4 (the equation $`x + y + z = 3 w`).
 -/
 
 public section
@@ -54,10 +60,10 @@ open Finset
 
 namespace TauCeti
 
-/-- **Behrend's construction for convex equations**, combinatorial form. Let `a₁, …, a_k` be
-positive integers, `k ≠ 0`, with sum `b`, and let `b (d - 1) < D`. Some `A ⊆ [0, Dⁿ)` with
-`|A| ≥ dⁿ / (n d²)` has the property that `a₁ x₁ + ⋯ + a_k x_k = b y` with all variables in `A`
-forces `x₁ = ⋯ = x_k = y`. -/
+/-- *Behrend's construction for convex equations*, combinatorial form. Let $`a_1, \ldots, a_k` be
+positive integers, $`k \ne 0`, with sum $`b`, and let $`b(d - 1) < D`. Some $`A \subseteq [0, D^n)`
+with $`|A| \ge d^n / (n d^2)` has the property that $`a_1 x_1 + \cdots + a_k x_k = b y` with all
+variables in $`A` forces $`x_1 = \cdots = x_k = y`. -/
 theorem exists_forall_eq_of_sum_mul_eq_of_mul_lt {k n d D : ℕ} (a : Fin k → ℕ)
     (ha : ∀ i, 0 < a i) (hk : k ≠ 0) (hD : (∑ i, a i) * (d - 1) < D) :
     ∃ A ⊆ range (D ^ n),
@@ -83,8 +89,8 @@ theorem exists_forall_eq_of_sum_mul_eq_of_mul_lt {k n d D : ℕ} (a : Fin k → 
   rw [← hvx i]
   exact congrArg _ (Behrend.eq_of_sum_mul_map_eq ha hD hv hw (by simpa only [hvx] using h) i)
 
-/-- With positive coefficients of sum `b < 2` (so `k ≤ 1`), the equation
-`a₁ x₁ + ⋯ + a_k x_k = b y` forces every `xᵢ = y`. -/
+/-- With positive coefficients of sum $`b < 2` (so $`k \le 1`), the equation
+$`a_1 x_1 + \cdots + a_k x_k = b y` forces every $`x_i = y`. -/
 private theorem forall_eq_of_sum_lt_two {k : ℕ} {a : Fin k → ℕ} (ha : ∀ i, 0 < a i)
     (hb : ∑ i, a i < 2) (x : Fin k → ℕ) (y : ℕ) (h : ∑ i, a i * x i = (∑ i, a i) * y) (i : Fin k) :
     x i = y := by
@@ -98,9 +104,10 @@ private theorem forall_eq_of_sum_lt_two {k : ℕ} {a : Fin k → ℕ} (ha : ∀ 
     Fintype.sum_eq_single i fun j hj => (hsub j hj).elim] at h
   exact Nat.eq_of_mul_eq_mul_left (ha i) h
 
-/-- **Behrend's construction for convex equations.** Let `a₁, …, a_k` be positive integers with
-sum `b`. For every `N` there is `A ⊆ [0, N)` in which `a₁ x₁ + ⋯ + a_k x_k = b y` forces
-`x₁ = ⋯ = x_k = y`, with `|A| ≥ N exp (-3 √(2 log (2 b)) √(log N))`. -/
+/-- *Behrend's construction for convex equations.* Let $`a_1, \ldots, a_k` be positive integers with
+sum $`b`. For every {lean}`N` there is $`A \subseteq [0, N)` in which
+$`a_1 x_1 + \cdots + a_k x_k = b y` forces $`x_1 = \cdots = x_k = y`, with
+$`|A| \ge N \exp(-3 \sqrt{2 \log(2 b)} \sqrt{\log N})`. -/
 theorem exists_forall_eq_of_sum_mul_eq {k : ℕ} (a : Fin k → ℕ) (ha : ∀ i, 0 < a i) (N : ℕ) :
     ∃ A ⊆ range N,
       (∀ x : Fin k → ℕ, ∀ y ∈ A, (∀ i, x i ∈ A) →

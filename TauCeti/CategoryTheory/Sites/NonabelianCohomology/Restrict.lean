@@ -7,31 +7,41 @@ module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Restrict
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of classes of torsors along a cocontinuous functor
 
-Let `u : C ⥤ D` be a functor between sites `(C, J)` and `(D, K)` that is continuous and
-cocontinuous, and let `G` be a sheaf of groups on `D`. The restriction of `G`-torsors to
-`u_* G`-torsors, `CategoryTheory.Sheaf.Torsor.restrict J u`, is defined in
-`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Restrict`. This file studies the map
-`NonabelianH1.restrict J u : H¹(G) → H¹(u_* G)` that it induces on classes of torsors.
+Let $`u \colon C \to D` be a functor between sites $`(C, J)` and $`(D, K)` that is continuous and
+cocontinuous, and let $`G` be a sheaf of groups on $`D`. The restriction of $`G`-torsors to
+$`u_* G`-torsors, {name}`CategoryTheory.Sheaf.Torsor.restrict` applied to $`J` and $`u`, is defined
+in {module}`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Restrict`. This file studies
+the map $`H^1(G) \to H^1(u_* G)` that it induces on classes of torsors,
+{forward}`CategoryTheory.Sheaf.NonabelianH1.restrict` applied to $`J` and $`u`.
 
-When `u` is moreover representably flat, so that it defines a morphism of sites, restriction is
-inverse to the pullback of torsors along the identity of `u_* G`
-(`CategoryTheory.Sheaf.NonabelianH1.pullback`): the class of a torsor is determined by its
-restriction (`NonabelianH1.restrictEquiv J u G : H¹(G) ≃ H¹(u_* G)`). This applies to the inclusion
+When $`u` is moreover representably flat, so that it defines a morphism of sites, restriction is
+inverse to the pullback of torsors along the identity of $`u_* G`
+({name}`CategoryTheory.Sheaf.NonabelianH1.pullback`): the class of a torsor is determined by its
+restriction ({forward}`CategoryTheory.Sheaf.NonabelianH1.restrictEquiv` applied to $`J`, $`u` and
+$`G`, a bijection $`H^1(G) \simeq H^1(u_* G)`). This applies to the inclusion
 of a dense subsite whose inclusion functor is representably flat (for instance, one that preserves
-finite limits, such as `TauCeti.FiniteEtaleScheme.toEtale`), and to an equivalence of sites.
+finite limits, such as
+{name (scope := "TauCeti.AlgebraicGeometry.FiniteEtale.Sheaf.Basic")}`TauCeti.FiniteEtaleScheme.toEtale`),
+and to an equivalence of sites.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.Torsor.restrictPullbackIso`: a `u_* G`-torsor is isomorphic to the
-  restriction of its pullback along the identity of `u_* G`.
-* `CategoryTheory.Sheaf.NonabelianH1.restrict J u`: the induced map `H¹(G) → H¹(u_* G)`.
-* `CategoryTheory.Sheaf.NonabelianH1.restrict_one`: restriction preserves the trivial class.
-* `CategoryTheory.Sheaf.NonabelianH1.restrictEquiv J u G`: for `u` moreover representably flat, the
-  bijection `H¹(G) ≃ H¹(u_* G)`, inverse to `NonabelianH1.pullback (𝟙 (u_* G))`.
+* {forward}`CategoryTheory.Sheaf.Torsor.restrictPullbackIso`: a $`u_* G`-torsor is isomorphic to the
+  restriction of its pullback along the identity of $`u_* G`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.restrict` applied to $`J` and $`u`: the induced map
+  $`H^1(G) \to H^1(u_* G)`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.restrict_one`: restriction preserves the trivial
+  class.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.restrictEquiv` applied to $`J`, $`u` and $`G`: for
+  $`u` moreover representably flat, the bijection $`H^1(G) \simeq H^1(u_* G)`, inverse to
+  {name}`CategoryTheory.Sheaf.NonabelianH1.pullback` along the identity $`\mathbb{1}_{u_* G}`.
 
 ## References
 
@@ -55,8 +65,8 @@ namespace Torsor
 
 variable [RepresentablyFlat u] [HasWeakSheafify K (Type w)] [K.WEqualsLocallyBijective (Type w)]
 
-/-- A torsor under `u_* G` is isomorphic to the restriction of its pullback along the
-identity of `u_* G`, by the equivariant pullback map. -/
+/-- A torsor under $`u_* G` is isomorphic to the restriction of its pullback along the
+identity of $`u_* G`, by the equivariant pullback map. -/
 def restrictPullbackIso
     (P : Torsor ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G)) :
     P ≅ (P.pullback (𝟙 ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G))).restrict J u :=
@@ -75,8 +85,8 @@ end Torsor
 
 namespace NonabelianH1
 
-/-- The map `H¹(G) → H¹(u_* G)` sending the class of a `G`-torsor to the class of its restriction
-along a continuous and cocontinuous functor `u`. -/
+/-- The map $`H^1(G) \to H^1(u_* G)` sending the class of a {lean}`G`-torsor to the class of its
+restriction along a continuous and cocontinuous functor {lean}`u`. -/
 def restrict :
     NonabelianH1 G → NonabelianH1 ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G) :=
   lift (fun Q ↦ mk (Q.restrict J u)) fun _ _ f ↦ mk_eq_mk_of_hom (Torsor.restrictMap J u f)
@@ -93,8 +103,8 @@ lemma restrict_one : restrict J u (1 : NonabelianH1 G) = 1 := by
 
 variable [RepresentablyFlat u] [HasWeakSheafify K (Type w)] [K.WEqualsLocallyBijective (Type w)]
 
-/-- Pulling back the restriction of a `G`-torsor `Q` along the identity of `u_* G` gives back the
-class of `Q`: the identity of `u_* Q` is equivariant. -/
+/-- Pulling back the restriction of a {lean}`G`-torsor $`Q` along the identity of $`u_* G` gives
+back the class of $`Q`: the identity of $`u_* Q` is equivariant. -/
 lemma pullback_restrict (x : NonabelianH1 G) :
     pullback (𝟙 ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G)) (restrict J u x) = x := by
   induction x using NonabelianH1.ind with
@@ -102,8 +112,9 @@ lemma pullback_restrict (x : NonabelianH1 G) :
     rw [restrict_mk]
     exact pullback_mk_eq_mk (𝟙 _) fun _ _ _ ↦ rfl
 
-/-- Restricting the pullback of a `u_* G`-torsor `P` along the identity of `u_* G` gives back the
-class of `P`, through the equivariant morphism `P ⟶ u_* (P.pullback (𝟙 _))`. -/
+/-- Restricting the pullback of a $`u_* G`-torsor $`P` along the identity of $`u_* G` gives back the
+class of $`P`, through the equivariant morphism $`P \to u_*(P')`, where $`P'` is the pullback of
+$`P` along the identity. -/
 lemma restrict_pullback
     (x : NonabelianH1 ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G)) :
     restrict J u (pullback (𝟙 ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G)) x) = x := by
@@ -113,8 +124,9 @@ lemma restrict_pullback
     exact (mk_eq_mk_of_hom (Torsor.restrictPullbackIso J u P).hom).symm
 
 variable (G) in
-/-- For a continuous, cocontinuous and representably flat functor `u`, restriction of torsors is a
-bijection `H¹(G) ≃ H¹(u_* G)`, with inverse the pullback along the identity of `u_* G`. -/
+/-- For a continuous, cocontinuous and representably flat functor {lean}`u`, restriction of torsors
+is a bijection $`H^1(G) \simeq H^1(u_* G)`, with inverse the pullback along the identity of
+$`u_* G`. -/
 def restrictEquiv :
     NonabelianH1 G ≃ NonabelianH1 ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G) where
   toFun := restrict J u

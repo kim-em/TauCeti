@@ -6,39 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.ButcherTree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bushy and tall trees
 
 Two families of rooted trees carry the simplest order conditions of a Runge–Kutta method.
 
-* The *bushy tree* `[•, …, •]` is a root with `q` leaves. It has order `q + 1` and density
-  `q + 1`; its order condition is `∑ b_j (∑_l a_jl)^q = 1 / (q + 1)`. Under the row-sum
-  condition `c = A 𝟙`, this is the quadrature condition `∑ b_i c_i^q = 1 / (q + 1)`.
-* The *tall tree* `[[⋯[•]⋯]]` is a path. The tall tree with `k` edges has order `k + 1` and
-  density `(k + 1)!`; its order condition is `bᵀ A^k 𝟙 = 1 / (k + 1)!`.
+* The _bushy tree_ $`[\bullet, \ldots, \bullet]` is a root with $`q` leaves. It has order $`q + 1`
+  and density $`q + 1`; its order condition is
+  $`\sum b_j \left(\sum_l a_{jl}\right)^q = 1 / (q + 1)`. Under the row-sum condition
+  $`c = A \mathbb{1}`, this is the quadrature condition $`\sum b_i c_i^q = 1 / (q + 1)`.
+* The _tall tree_ $`[[\cdots[\bullet]\cdots]]` is a path. The tall tree with $`k` edges has order
+  $`k + 1` and density $`(k + 1)!`; its order condition is $`b^T A^k 𝟙 = 1 / (k + 1)!`.
 
 Both families are indexed by the number of edges, so that every index gives a tree: the single
-vertex is `bushy 0 = tall 0`, and `bushy 1 = tall 1` is the tree `[•]` with two vertices.
+vertex is {forward_lean (ns := TauCeti.ButcherTree)}`bushy 0 = tall 0`, and
+{forward_lean (ns := TauCeti.ButcherTree)}`bushy 1 = tall 1` is the tree $`[\bullet]` with two
+vertices.
 
 ## Main declarations
 
-* `TauCeti.ButcherTree.bushy q`: the root with `q` leaves.
-* `TauCeti.ButcherTree.tall k`: the path with `k` edges.
+* {forward_lean}`TauCeti.ButcherTree.bushy q`: the root with $`q` leaves.
+* {forward_lean}`TauCeti.ButcherTree.tall k`: the path with $`k` edges.
 
 ## Main results
 
-* `TauCeti.ButcherTree.order_bushy`, `TauCeti.ButcherTree.density_bushy`: `|bushy q| = q + 1` and
-  `γ(bushy q) = q + 1`.
-* `TauCeti.ButcherTree.order_tall`, `TauCeti.ButcherTree.density_tall`: `|tall k| = k + 1` and
-  `γ(tall k) = (k + 1)!`.
-* `TauCeti.ButcherTree.order_eq_two_iff`: the only tree of order two is `tall 1`.
+* {forward}`TauCeti.ButcherTree.order_bushy`, {forward}`TauCeti.ButcherTree.density_bushy`:
+  $`|\operatorname{bushy}(q)| = q + 1` and $`\gamma(\operatorname{bushy}(q)) = q + 1`.
+* {forward}`TauCeti.ButcherTree.order_tall`, {forward}`TauCeti.ButcherTree.density_tall`:
+  $`|\operatorname{tall}(k)| = k + 1` and $`\gamma(\operatorname{tall}(k)) = (k + 1)!`.
+* {forward}`TauCeti.ButcherTree.order_eq_two_iff`: the only tree of order two is
+  {forward_lean (ns := TauCeti.ButcherTree)}`tall 1`.
 
 ## References
 
-* E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I*, 2nd ed.,
+* E. Hairer, S. P. Nørsett and G. Wanner, _Solving Ordinary Differential Equations I_, 2nd ed.,
   Springer, 1993, Section II.7, p. 208.
-* J. C. Butcher, *Numerical Methods for Ordinary Differential Equations*, 3rd ed., Wiley, 2016,
+* J. C. Butcher, _Numerical Methods for Ordinary Differential Equations_, 3rd ed., Wiley, 2016,
   proof of Theorem 324A, p. 200.
 -/
 
@@ -48,15 +55,15 @@ namespace TauCeti
 
 namespace ButcherTree
 
-/-- The bushy tree `[•, …, •]`: a root with `q` children, all of them leaves. It has `q + 1`
-vertices. -/
+/-- The bushy tree $`[\bullet, \ldots, \bullet]`: a root with {lean}`q` children, all of them
+leaves. It has $`q + 1` vertices. -/
 noncomputable def bushy (q : ℕ) : ButcherTree := node (Multiset.replicate q (node 0))
 
-/-- Unfolds `TauCeti.ButcherTree.bushy`. -/
+/-- Unfolds {name}`TauCeti.ButcherTree.bushy`. -/
 theorem bushy_def (q : ℕ) : bushy q = node (Multiset.replicate q (node 0)) := (rfl)
 
-/-- The tall tree `[[⋯[•]⋯]]`: the path with `k` edges, rooted at one end. It has `k + 1`
-vertices. -/
+/-- The tall tree $`[[\cdots[\bullet]\cdots]]`: the path with $`k` edges, rooted at one end. It has
+$`k + 1` vertices. -/
 noncomputable def tall : ℕ → ButcherTree
   | 0 => node 0
   | k + 1 => node {tall k}
@@ -66,7 +73,7 @@ noncomputable def tall : ℕ → ButcherTree
 theorem tall_zero : tall 0 = node 0 := by
   rw [tall]
 
-/-- The tall tree with `k + 1` edges is a root with the one child `tall k`. -/
+/-- The tall tree with $`k + 1` edges is a root with the one child {lean}`tall k`. -/
 theorem tall_succ (k : ℕ) : tall (k + 1) = node {tall k} := by
   rw [tall]
 
@@ -79,18 +86,18 @@ theorem bushy_zero : bushy 0 = node 0 := by
 theorem bushy_one : bushy 1 = tall 1 := by
   rw [bushy_def, Multiset.replicate_one, tall_succ, tall_zero]
 
-/-- The bushy tree with `q` leaves below the root has `q + 1` vertices. -/
+/-- The bushy tree with {lean}`q` leaves below the root has $`q + 1` vertices. -/
 @[simp]
 theorem order_bushy (q : ℕ) : (bushy q).order = q + 1 := by
   simp [bushy_def, add_comm]
 
-/-- The density of the bushy tree with `q` leaves below the root is `q + 1`. -/
+/-- The density of the bushy tree with {lean}`q` leaves below the root is $`q + 1`. -/
 @[simp]
 theorem density_bushy (q : ℕ) : (bushy q).density = q + 1 := by
   rw [bushy_def, density_node, ← bushy_def, order_bushy]
   simp
 
-/-- The tall tree with `k` edges has `k + 1` vertices. -/
+/-- The tall tree with {lean}`k` edges has $`k + 1` vertices. -/
 @[simp]
 theorem order_tall (k : ℕ) : (tall k).order = k + 1 := by
   induction k with
@@ -98,7 +105,7 @@ theorem order_tall (k : ℕ) : (tall k).order = k + 1 := by
   | succ k ih =>
     rw [tall_succ, order_node, Multiset.map_singleton, Multiset.sum_singleton, ih, add_comm]
 
-/-- The density of the tall tree with `k` edges is `(k + 1)!`. -/
+/-- The density of the tall tree with {lean}`k` edges is $`(k + 1)!`. -/
 @[simp]
 theorem density_tall (k : ℕ) : (tall k).density = (k + 1).factorial := by
   induction k with
@@ -107,7 +114,7 @@ theorem density_tall (k : ℕ) : (tall k).density = (k + 1).factorial := by
     rw [tall_succ, density_node, ← tall_succ, order_tall, Multiset.map_singleton,
       Multiset.prod_singleton, ih, ← Nat.factorial_succ]
 
-/-- The only rooted tree of order two is the tall tree `[•]`. -/
+/-- The only rooted tree of order two is the tall tree $`[\bullet]`. -/
 theorem order_eq_two_iff {t : ButcherTree} : t.order = 2 ↔ t = tall 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, order_tall]⟩
   rw [← node_children t, order_node] at h

@@ -8,32 +8,39 @@ module
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 public import TauCeti.CategoryTheory.Sites.Equivalence
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of categories of torsors
 
 This file gives two equivalences between categories of torsors under sheaves of groups.
 
-* An isomorphism `α : G ≅ G'` of sheaves of groups gives an equivalence
-  `CategoryTheory.Sheaf.Torsor.congr α` between `G`-torsors and `G'`-torsors. It keeps the
-  underlying sheaf and lets a section `g'` of `G'` act through `α⁻¹ g'`. Unlike the extension of
-  the structure group `Torsor.map`, which is defined by a contracted product and a
-  sheafification, it keeps the underlying sheaf unchanged, so that its sections and its action
-  are computed definitionally.
-* For an equivalence `e : C ≌ D` of sites along whose inverse `D` is a dense subsite of `C` (so
-  both functors are continuous and cocontinuous), restriction along `e.functor`
-  (`CategoryTheory.Sheaf.Torsor.restrictFunctor`) is an equivalence from torsors under a sheaf of
-  groups `H` on `D` to torsors under its restriction to `C` (the instance
-  `Torsor.isEquivalence_restrictFunctor`, and `Torsor.isEquivalence_restrictFunctor_inverse` for
-  `e.inverse`). It is fully faithful because restriction of sheaves along `e.functor` is an
-  equivalence and equivariance can be checked over the objects `e.functor.obj X`, which exhaust `D`
-  up to isomorphism. A torsor `P'` on `C` is the restriction of the torsor
-  `Torsor.restrictInverse P'`: its restriction along `e.inverse`, on which `H` acts through the
-  counit of `e`.
+* An isomorphism $`\alpha : G \cong G'` of sheaves of groups gives an equivalence
+  {forward}`CategoryTheory.Sheaf.Torsor.congr` applied to α between $`G`-torsors and $`G'`-torsors.
+  It keeps the underlying sheaf and lets a section $`g'` of $`G'` act through $`\alpha^{-1} g'`.
+  Unlike the extension of the structure group {forward}`CategoryTheory.Sheaf.Torsor.map`, which is
+  defined by a contracted product and a sheafification, it keeps the underlying sheaf unchanged, so
+  that its sections and its action are computed definitionally.
+* For an equivalence $`e : C \simeq D` of sites along whose inverse $`D` is a dense subsite of $`C`
+  (so both functors are continuous and cocontinuous), restriction along
+  {name}`CategoryTheory.Equivalence.functor` of $`e`
+  ({name}`CategoryTheory.Sheaf.Torsor.restrictFunctor`) is an equivalence from torsors under a sheaf
+  of groups $`H` on $`D` to torsors under its restriction to $`C` (the instance
+  {forward (full := CategoryTheory.Sheaf.Torsor.isEquivalence_restrictFunctor)}`Torsor.isEquivalence_restrictFunctor`,
+  and
+  {forward (full := CategoryTheory.Sheaf.Torsor.isEquivalence_restrictFunctor_inverse)}`Torsor.isEquivalence_restrictFunctor_inverse`
+  for {name}`CategoryTheory.Equivalence.inverse` of $`e`). It is fully faithful because restriction
+  of sheaves along {name}`CategoryTheory.Equivalence.functor` of $`e` is an equivalence and
+  equivariance can be checked over the objects $`e.\operatorname{functor}(X)` for $`X` in $`C`,
+  which exhaust $`D` up to isomorphism. A torsor $`P'` on $`C` is the restriction of the torsor
+  {forward}`CategoryTheory.Sheaf.Torsor.restrictInverse` of $`P'`: its restriction along
+  {name}`CategoryTheory.Equivalence.inverse` of $`e`, on which $`H` acts through the counit of $`e`.
 
 These equivalences compare the fibres of the stack of torsors
-`CategoryTheory.Sheaf.torsorPseudofunctor`, which are torsors on iterated slice sites, with
-torsors on equivalent sites.
+{name (scope := "TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Over")}`CategoryTheory.Sheaf.torsorPseudofunctor`,
+which are torsors on iterated slice sites, with torsors on equivalent sites.
 -/
 
 public section
@@ -49,11 +56,11 @@ section Congr
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {G G' : Sheaf J GrpCat.{w}}
 
-/-- The torsor under `G'` with the same sheaf as a `G`-torsor `P`, on which a section `g'` of `G'`
-acts through `α.inv g'`.
+/-- The torsor under {lean}`G'` with the same sheaf as a {lean}`G`-torsor {lean}`P`, on which a
+section $`g'` of {lean}`G'` acts through {lean}`α.inv` applied to $`g'`.
 
-The body is exposed because the sheaf of `ofIso α P` is, by definition, the sheaf of `P`:
-statements about it, such as `ofIso_smul`, use sections of `P`. -/
+The body is exposed because the sheaf of {lean}`ofIso α P` is, by definition, the sheaf of
+{lean}`P`: statements about it, such as {forward}`ofIso_smul`, use sections of {lean}`P`. -/
 @[expose]
 def ofIso (α : G ≅ G') (P : Torsor G) : Torsor G' where
   sheaf := P.sheaf
@@ -75,15 +82,17 @@ def ofIso (α : G ≅ G') (P : Torsor G) : Torsor G' where
 lemma ofIso_sheaf (α : G ≅ G') (P : Torsor G) : (ofIso α P).sheaf = P.sheaf :=
   (rfl)
 
-/-- A section `g'` of `G'` acts on `ofIso α P` through `α.inv g'`. -/
+/-- A section $`g'` of {lean}`G'` acts on {lean}`ofIso α P` through {lean}`α.inv` applied to $`g'`.
+-/
 lemma ofIso_smul (α : G ≅ G') (P : Torsor G) {U : Cᵒᵖ} (g : G'.obj.obj U)
     (p : (ofIso α P).sheaf.obj.obj U) :
     g • p = α.inv.hom.app U g • (show P.sheaf.obj.obj U from p) :=
   (rfl)
 
-/-- The functor from `G`-torsors to `G'`-torsors given by an isomorphism `α : G ≅ G'`: it keeps the
-underlying sheaves and morphisms, and lets `G'` act through `α⁻¹`. The body is exposed so that
-`ofIsoFunctor_map_hom` can state that the underlying morphism of sheaves is unchanged. -/
+/-- The functor from {lean}`G`-torsors to {lean}`G'`-torsors given by an isomorphism
+$`\alpha : G \cong G'`: it keeps the underlying sheaves and morphisms, and lets {lean}`G'` act
+through $`\alpha^{-1}`. The body is exposed so that {forward}`ofIsoFunctor_map_hom` can state that
+the underlying morphism of sheaves is unchanged. -/
 @[expose, simps obj]
 def ofIsoFunctor (α : G ≅ G') : Torsor G ⥤ Torsor G' where
   obj := ofIso α
@@ -94,15 +103,16 @@ lemma ofIsoFunctor_map_hom (α : G ≅ G') {P Q : Torsor G} (f : P ⟶ Q) :
     ((ofIsoFunctor α).map f).hom = f.hom :=
   (rfl)
 
-/-- Changing the group along `α` and then along `α.symm` gives back the action of `G`. -/
+/-- Changing the group along {lean}`α` and then along {lean}`α.symm` gives back the action of
+{lean}`G`. -/
 lemma ofIso_symm_ofIso_smul (α : G ≅ G') (P : Torsor G) {U : Cᵒᵖ} (g : G.obj.obj U)
     (p : P.sheaf.obj.obj U) :
     (g • (show (ofIso α.symm (ofIso α P)).sheaf.obj.obj U from p)) = g • p := by
   rw [ofIso_smul, ofIso_smul]
   exact congrArg (· • p) (congrArg (fun φ : G ⟶ G ↦ φ.hom.app U g) α.hom_inv_id)
 
-/-- Changing the group along `α` and then back along `α.symm` gives a torsor isomorphic to `P`,
-by the identity of the underlying sheaf. -/
+/-- Changing the group along {lean}`α` and then back along {lean}`α.symm` gives a torsor isomorphic
+to {lean}`P`, by the identity of the underlying sheaf. -/
 def ofIsoSymmOfIsoIso (α : G ≅ G') (P : Torsor G) : ofIso α.symm (ofIso α P) ≅ P :=
   isoMk (Iso.refl P.sheaf) fun _ g p ↦ ofIso_symm_ofIso_smul α P g p
 
@@ -116,20 +126,21 @@ lemma ofIsoSymmOfIsoIso_inv_hom (α : G ≅ G') (P : Torsor G) :
     (ofIsoSymmOfIsoIso α P).inv.hom = 𝟙 P.sheaf :=
   isoMk_inv_hom _ _
 
-/-- `ofIsoSymmOfIsoIso α P` is natural in `P`, because its underlying morphisms of sheaves are
-identities and the functors `ofIsoFunctor` keep the underlying morphisms. -/
+/-- {lean}`ofIsoSymmOfIsoIso α P` is natural in {lean}`P`, because its underlying morphisms of
+sheaves are identities and the functors {name}`ofIsoFunctor` keep the underlying morphisms. -/
 lemma ofIsoSymmOfIsoIso_hom_naturality (α : G ≅ G') {P Q : Torsor G} (f : P ⟶ Q) :
     (ofIsoFunctor α.symm).map ((ofIsoFunctor α).map f) ≫ (ofIsoSymmOfIsoIso α Q).hom =
       (ofIsoSymmOfIsoIso α P).hom ≫ f :=
   isoMk_hom_naturality _ _ _ _ ((Category.comp_id _).trans (Category.id_comp _).symm)
 
-/-- **Change of group along an isomorphism.** An isomorphism `α : G ≅ G'` of sheaves of groups
-induces an equivalence between `G`-torsors and `G'`-torsors, which keeps the underlying sheaves
-and lets `G'` act through `α⁻¹`.
+/-- *Change of group along an isomorphism.* An isomorphism $`\alpha : G \cong G'` of sheaves of
+groups induces an equivalence between {lean}`G`-torsors and {lean}`G'`-torsors, which keeps the
+underlying sheaves and lets {lean}`G'` act through $`\alpha^{-1}`.
 
-The body is exposed so that its functor and inverse are `ofIsoFunctor α` and `ofIsoFunctor α.symm`
-by definition, as `congr_functor` and `congr_inverse` state: functors built from them, such as the
-comparisons of fibres of the stack of torsors, are compared object by object through them. -/
+The body is exposed so that its functor and inverse are {lean}`ofIsoFunctor α` and
+{lean}`ofIsoFunctor α.symm` by definition, as {forward}`congr_functor` and {forward}`congr_inverse`
+state: functors built from them, such as the comparisons of fibres of the stack of torsors, are
+compared object by object through them. -/
 @[expose]
 def congr (α : G ≅ G') : Torsor G ≌ Torsor G' :=
   Equivalence.mk (ofIsoFunctor α) (ofIsoFunctor α.symm)
@@ -144,13 +155,13 @@ lemma congr_functor (α : G ≅ G') : (congr α).functor = ofIsoFunctor α :=
 lemma congr_inverse (α : G ≅ G') : (congr α).inverse = ofIsoFunctor α.symm :=
   (rfl)
 
-/-- The functor of `congr α` keeps the underlying morphisms of sheaves. -/
+/-- The functor of {lean}`congr α` keeps the underlying morphisms of sheaves. -/
 @[simp]
 lemma congr_functor_map_hom (α : G ≅ G') {P Q : Torsor G} (f : P ⟶ Q) :
     ((congr α).functor.map f).hom = f.hom :=
   (rfl)
 
-/-- The inverse of `congr α` keeps the underlying morphisms of sheaves. -/
+/-- The inverse of {lean}`congr α` keeps the underlying morphisms of sheaves. -/
 @[simp]
 lemma congr_inverse_map_hom (α : G ≅ G') {P Q : Torsor G'} (f : P ⟶ Q) :
     ((congr α).inverse.map f).hom = f.hom :=
@@ -176,8 +187,9 @@ instance faithful_restrictFunctor : (restrictFunctor J e.functor H).Faithful whe
     simp only [restrictFunctor_map, restrictMap_hom] at h'
     exact hom_ext ((e.functor.sheafPushforwardContinuous (Type w) J K).map_injective h')
 
-/-- A morphism of sheaves between `H`-torsors on `D` is equivariant if it is so over the objects
-`e.functor.obj X`, which exhaust `D` up to isomorphism. -/
+/-- A morphism of sheaves between {lean}`H`-torsors on {lean}`D` is equivariant if it is so over the
+images under {lean}`e.functor` of the objects of {lean}`C`, which exhaust {lean}`D` up to
+isomorphism. -/
 private lemma map_smul_of_restrict {P Q : Torsor H} (f : P.sheaf ⟶ Q.sheaf)
     (hf : ∀ (X : Cᵒᵖ) (g : H.obj.obj (e.functor.op.obj X))
       (p : P.sheaf.obj.obj (e.functor.op.obj X)), f.hom.app _ (g • p) = g • f.hom.app _ p)
@@ -205,12 +217,14 @@ end Functor
 
 variable [e.inverse.IsDenseSubsite K J] {J e H}
 
-/-- The torsor on `D` whose restriction along `e.functor` is a given torsor `P'` on `C`: the
-restriction of `P'` along `e.inverse`, on which `H` acts through the counit of `e`.
+/-- The torsor on {lean}`D` whose restriction along {lean}`e.functor` is a given torsor {lean}`P'`
+on {lean}`C`: the restriction of {lean}`P'` along {lean}`e.inverse`, on which {lean}`H` acts through
+the counit of {lean}`e`.
 
-The body is exposed because the sheaf of `restrictInverse P'` is, by definition, the restriction of
-the sheaf of `P'` along `e.inverse`: the statements of `restrictInverse_smul` and of the components
-of `restrictRestrictInverseIso` rely on it. -/
+The body is exposed because the sheaf of {lean}`restrictInverse P'` is, by definition, the
+restriction of the sheaf of {lean}`P'` along {lean}`e.inverse`: the statements of
+{forward}`restrictInverse_smul` and of the components of {forward}`restrictRestrictInverseIso` rely
+on it. -/
 @[expose]
 def restrictInverse (P' : Torsor ((e.functor.sheafPushforwardContinuous GrpCat.{w} J K).obj H)) :
     Torsor H :=
@@ -222,8 +236,8 @@ lemma restrictInverse_sheaf
     (restrictInverse P').sheaf = (e.inverse.sheafPushforwardContinuous (Type w) K J).obj P'.sheaf :=
   (rfl)
 
-/-- A section `g` of `H` acts on `restrictInverse P'` through its image under the counit of `e`,
-on the restriction of `P'` along `e.inverse`. -/
+/-- A section {lean}`g` of {lean}`H` acts on {lean}`restrictInverse P'` through its image under the
+counit of {lean}`e`, on the restriction of {lean}`P'` along {lean}`e.inverse`. -/
 lemma restrictInverse_smul
     (P' : Torsor ((e.functor.sheafPushforwardContinuous GrpCat.{w} J K).obj H)) {Y : Dᵒᵖ}
     (g : H.obj.obj Y) (p : (restrictInverse P').sheaf.obj.obj Y) :
@@ -233,8 +247,8 @@ lemma restrictInverse_smul
       (show (P'.restrict K e.inverse).sheaf.obj.obj Y from p) :=
   (rfl)
 
-/-- A torsor `P'` on `C` is the restriction along `e.functor` of `restrictInverse P'`: the
-isomorphism is induced by the unit of `e`. -/
+/-- A torsor {lean}`P'` on {lean}`C` is the restriction along {lean}`e.functor` of
+{lean}`restrictInverse P'`: the isomorphism is induced by the unit of {lean}`e`. -/
 def restrictRestrictInverseIso
     (P' : Torsor ((e.functor.sheafPushforwardContinuous GrpCat.{w} J K).obj H)) :
     P' ≅ (restrictInverse P').restrict J e.functor :=
@@ -246,8 +260,8 @@ def restrictRestrictInverseIso
       (congrArg (fun φ : e.functor.obj (e.inverse.obj (e.functor.obj U.unop)) ⟶
         e.functor.obj U.unop ↦ H.obj.map φ.op g) (e.counit_app_functor U.unop).symm)
 
-/-- Over `U`, the isomorphism `restrictRestrictInverseIso P'` restricts sections of `P'` along the
-inverse of the unit of `e`. -/
+/-- Over {lean}`U`, the isomorphism {lean}`restrictRestrictInverseIso P'` restricts sections of
+{lean}`P'` along the inverse of the unit of {lean}`e`. -/
 @[simp]
 lemma restrictRestrictInverseIso_hom_hom_app
     (P' : Torsor ((e.functor.sheafPushforwardContinuous GrpCat.{w} J K).obj H)) (U : Cᵒᵖ) :
@@ -257,8 +271,8 @@ lemma restrictRestrictInverseIso_hom_hom_app
   (congrArg (fun φ : P'.sheaf ⟶ ((restrictInverse P').restrict J e.functor).sheaf ↦ φ.hom.app U)
     (isoMk_hom_hom _ _)).trans (rfl)
 
-/-- Over `U`, the inverse of `restrictRestrictInverseIso P'` restricts sections of `P'` along the
-unit of `e`. -/
+/-- Over {lean}`U`, the inverse of {lean}`restrictRestrictInverseIso P'` restricts sections of
+{lean}`P'` along the unit of {lean}`e`. -/
 @[simp]
 lemma restrictRestrictInverseIso_inv_hom_app
     (P' : Torsor ((e.functor.sheafPushforwardContinuous GrpCat.{w} J K).obj H)) (U : Cᵒᵖ) :
@@ -267,16 +281,17 @@ lemma restrictRestrictInverseIso_inv_hom_app
     (isoMk_inv_hom _ _)).trans (rfl)
 
 /-- Restriction of torsors along the functor of an equivalence of sites is essentially
-surjective: a torsor `P'` on `C` is the restriction of `restrictInverse P'`. -/
+surjective: a torsor $`P'` on {lean}`C` is the restriction of
+{name}`restrictInverse` of $`P'`. -/
 instance essSurj_restrictFunctor : (restrictFunctor J e.functor H).EssSurj where
   mem_essImage P' := ⟨restrictInverse P', ⟨(restrictRestrictInverseIso P').symm⟩⟩
 
-/-- **Restriction of torsors along an equivalence of sites** is an equivalence of categories. -/
+/-- *Restriction of torsors along an equivalence of sites* is an equivalence of categories. -/
 instance isEquivalence_restrictFunctor : (restrictFunctor J e.functor H).IsEquivalence where
 
 /-- Restriction of torsors along the inverse of an equivalence of sites is an equivalence of
-categories: this is `isEquivalence_restrictFunctor` for the inverse equivalence `e.symm`, whose
-inverse `e.functor` gives a dense subsite. -/
+categories: this is {name}`isEquivalence_restrictFunctor` for the inverse equivalence
+{lean}`e.symm`, whose inverse {lean}`e.functor` gives a dense subsite. -/
 instance isEquivalence_restrictFunctor_inverse (H' : Sheaf J GrpCat.{w}) :
     (restrictFunctor K e.inverse H').IsEquivalence :=
   letI : e.symm.inverse.IsDenseSubsite J K := inferInstanceAs (e.functor.IsDenseSubsite J K)

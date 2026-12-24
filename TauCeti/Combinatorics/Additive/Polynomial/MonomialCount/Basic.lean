@@ -10,24 +10,35 @@ public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-degree monomial counts
 
-`monomialCount` counts exponent vectors valued in `Fin q` by total degree. Over a field
-with `q` elements, these index the monomials spanning the reduced polynomials of degree at most
-the cutoff, for dimension bounds in polynomial-method arguments.
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount)}`monomialCount` counts
+exponent vectors valued in {forward_lean}`Fin q` by total degree. Over a field with $`q` elements,
+these index the monomials spanning the reduced polynomials of degree at most the cutoff, for
+dimension bounds in polynomial-method arguments.
 
-`monomialCount_mono` gives monotonicity in the real cutoff. The endpoint formulas are
-`monomialCount_eq_zero_of_neg`, `monomialCount_eq_one_of_lt_one`, and
-`monomialCount_eq_pow_of_sub_one_mul_le`. Additional utilities include the upper bound
-`monomialCount_le_pow`, floor invariance `monomialCount_natFloor` for nonnegative cutoffs, and the
-complement bound `pow_sub_monomialCount_le`.
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount_mono)}`monomialCount_mono`
+gives monotonicity in the real cutoff. The endpoint formulas are
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount_eq_zero_of_neg)}`monomialCount_eq_zero_of_neg`,
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount_eq_one_of_lt_one)}`monomialCount_eq_one_of_lt_one`,
+and
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount_eq_pow_of_sub_one_mul_le)}`monomialCount_eq_pow_of_sub_one_mul_le`.
+Additional utilities include the upper bound
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount_le_pow)}`monomialCount_le_pow`,
+floor invariance
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.monomialCount_natFloor)}`monomialCount_natFloor`
+for nonnegative cutoffs, and the complement bound
+{forward (full := TauCeti.Combinatorics.Additive.Polynomial.pow_sub_monomialCount_le)}`pow_sub_monomialCount_le`.
 
 ## References
 
-* J. S. Ellenberg and D. Gijswijt, *On large subsets of `𝔽_qⁿ` with no three-term arithmetic
-  progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Theorem 4.
+* J. S. Ellenberg and D. Gijswijt, *On large subsets of $`\mathbb{F}_q^n` with no three-term
+  arithmetic progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Theorem 4.
 -/
 
 public section
@@ -37,27 +48,27 @@ open scoped BigOperators
 namespace TauCeti.Combinatorics.Additive.Polynomial
 
 open Classical in
-/-- The number of exponent vectors in `Fin n → Fin q` of total degree at most `d`.
-For positive `q`, these represent the monomials with each exponent at most `q - 1`. -/
+/-- The number of exponent vectors in {lean}`Fin n → Fin q` of total degree at most {lean}`d`.
+For positive {lean}`q`, these represent the monomials with each exponent at most $`q - 1`. -/
 noncomputable def monomialCount (q n : ℕ) (d : ℝ) : ℕ :=
   (Finset.univ.filter fun e : Fin n → Fin q ↦ ((∑ i, (e i : ℕ) : ℕ) : ℝ) ≤ d).card
 
 open Classical in
-/-- `monomialCount` is the cardinality of the set of exponent vectors that satisfy the
+/-- {name}`monomialCount` is the cardinality of the set of exponent vectors that satisfy the
 total degree bound. -/
 theorem monomialCount_eq_card_filter (q n : ℕ) (d : ℝ) :
     monomialCount q n d =
       (Finset.univ.filter fun e : Fin n → Fin q ↦ ((∑ i, (e i : ℕ) : ℕ) : ℝ) ≤ d).card := by
   rfl
 
-/-- Increasing the degree cutoff cannot decrease `monomialCount`. -/
+/-- Increasing the degree cutoff cannot decrease {name}`monomialCount`. -/
 theorem monomialCount_mono (q n : ℕ) : Monotone (monomialCount q n) := by
   classical
   intro a b hab
   simp only [monomialCount_eq_card_filter]
   exact Finset.card_le_card (Finset.monotone_filter_right _ fun _ _ he ↦ he.trans hab)
 
-/-- At a negative cutoff, no exponent vector is counted, so `monomialCount` is zero. -/
+/-- At a negative cutoff, no exponent vector is counted, so {name}`monomialCount` is zero. -/
 @[simp] theorem monomialCount_eq_zero_of_neg {q n : ℕ} {d : ℝ} (hd : d < 0) :
     monomialCount q n d = 0 := by
   classical
@@ -66,7 +77,7 @@ theorem monomialCount_mono (q n : ℕ) : Monotone (monomialCount q n) := by
   exact he.not_gt (hd.trans_le (Nat.cast_nonneg _))
 
 /-- At a nonnegative cutoff below one, the constant monomial is the only one counted by
-`monomialCount`, provided `q` is positive. -/
+{name}`monomialCount`, provided {lean}`q` is positive. -/
 @[simp] theorem monomialCount_eq_one_of_lt_one {q n : ℕ} {d : ℝ} (hq : 0 < q)
     (hd₀ : 0 ≤ d) (hd₁ : d < 1) : monomialCount q n d = 1 := by
   classical
@@ -87,8 +98,8 @@ theorem monomialCount_mono (q n : ℕ) : Monotone (monomialCount q n) := by
   · rintro rfl
     simpa using hd₀
 
-/-- A cutoff of at least `(q - 1) * n` counts all `q ^ n` exponent vectors,
-including when `q` is zero. -/
+/-- A cutoff of at least $`(q - 1) \cdot n` counts all $`q^n` exponent vectors,
+including when {lean}`q` is zero. -/
 @[simp] theorem monomialCount_eq_pow_of_sub_one_mul_le {q n : ℕ} {d : ℝ}
     (hd : ((q : ℝ) - 1) * n ≤ d) : monomialCount q n d = q ^ n := by
   classical
@@ -108,14 +119,14 @@ section
 
 open Finset
 
-/-- `monomialCount q n d` is at most `q ^ n`. -/
+/-- {lean}`monomialCount q n d` is at most $`q^n`. -/
 theorem monomialCount_le_pow (q n : ℕ) (d : ℝ) : monomialCount q n d ≤ q ^ n := by
   classical
   rw [monomialCount_eq_card_filter]
   exact (card_filter_le _ _).trans_eq (by simp)
 
-/-- For a nonnegative real degree bound `d`, `monomialCount` does not change when `d` is replaced
-by `⌊d⌋₊`. -/
+/-- For a nonnegative real degree bound {lean}`d`, {name}`monomialCount` does not change when
+{lean}`d` is replaced by $`\lfloor d\rfloor_+`. -/
 @[simp]
 theorem monomialCount_natFloor {q n : ℕ} {d : ℝ} (hd : 0 ≤ d) :
     monomialCount q n (Nat.floor d) = monomialCount q n d := by
@@ -125,8 +136,8 @@ theorem monomialCount_natFloor {q n : ℕ} {d : ℝ} (hd : 0 ≤ d) :
   ext e
   simp only [mem_filter, mem_univ, true_and, Nat.cast_le, Nat.le_floor_iff hd]
 
-/-- Complement bound for `monomialCount`:
-`q ^ n - monomialCount q n d ≤ monomialCount q n (((q : ℝ) - 1) * n - d)`. -/
+/-- Complement bound for {name}`monomialCount`:
+{lean}`q ^ n - monomialCount q n d ≤ monomialCount q n (((q : ℝ) - 1) * n - d)`. -/
 theorem pow_sub_monomialCount_le (q n : ℕ) (d : ℝ) :
     q ^ n - monomialCount q n d ≤ monomialCount q n (((q : ℝ) - 1) * n - d) := by
   classical

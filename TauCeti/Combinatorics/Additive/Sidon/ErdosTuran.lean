@@ -10,37 +10,46 @@ public import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Erdős–Turán Sidon set
 
-For a prime `p`, the `p` natural numbers `2 p k + (k² mod p)` with `0 ≤ k < p` form a Sidon set
-contained in `{0, …, 2p² - 1}` (`TauCeti.isSidon_erdosTuranSet`, `TauCeti.card_erdosTuranSet`,
-`TauCeti.erdosTuranSet_subset_range`). So for `N = 2p²` the set `{0, …, N - 1}` contains a
-Sidon set of `√(N / 2)` elements: along these `N`, the order `√N` of the Erdős–Turán–Lindström
-upper bound is attained up to the factor `√2`.
+For a prime $`p`, the $`p` natural numbers $`2pk + (k^2 \bmod p)` with $`0 \le k < p` form a Sidon
+set contained in $`\{0, \ldots, 2p^2 - 1\}` ({forward}`TauCeti.isSidon_erdosTuranSet`,
+{forward}`TauCeti.card_erdosTuranSet`, {forward}`TauCeti.erdosTuranSet_subset_range`). So for
+$`N = 2p^2` the set $`\{0, \ldots, N - 1\}` contains a Sidon set of $`\sqrt{N / 2}` elements: along
+these $`N`, the order $`\sqrt{N}` of the Erdős–Turán–Lindström upper bound is attained up to the
+factor $`\sqrt{2}`.
 
-Write `r k = k² mod p`, so `0 ≤ r k < p`. If two sums of elements agree, then comparing quotients
-and remainders on division by `2p` gives `k₁ + k₂ = k₃ + k₄` and `r k₁ + r k₂ = r k₃ + r k₄`, so
-`k₁² + k₂² ≡ k₃² + k₄²` modulo `p`. For odd `p` these two relations force `k₁ k₂ ≡ k₃ k₄`, so
-`(k₁ - k₃) (k₁ - k₄) ≡ 0` and `{k₁, k₂} = {k₃, k₄}` modulo `p`, hence as natural numbers below
-`p`. For `p = 2` the set is `{0, 5}`.
+Write $`r(k) = k^2 \bmod p`, so $`0 \le r k < p`. If two sums of elements agree, then comparing
+quotients and remainders on division by $`2p` gives $`k_1 + k_2 = k_3 + k_4` and
+$`r k_1 + r k_2 = r k_3 + r k_4`, so $`k_1^2 + k_2^2 \equiv k_3^2 + k_4^2` modulo $`p`. For odd $`p`
+these two relations force $`k_1 k_2 \equiv k_3 k_4`, so $`(k_1 - k_3) (k_1 - k_4) \equiv 0` and
+$`\{k_1, k_2\} = \{k_3, k_4\}` modulo $`p`, hence as natural numbers below $`p`. For $`p = 2` the
+set is {lean}`({0, 5} : Finset ℕ)`.
 
-Primality is needed: for `p = 4` the set is `{0, 9, 16, 25}`, and `0 + 25 = 9 + 16`.
+Primality is needed: for $`p = 4` the set is {lean}`({0, 9, 16, 25} : Finset ℕ)`, and
+$`0 + 25 = 9 + 16`.
 
 ## Main definitions
 
-* `TauCeti.erdosTuranSet p`: the set `{2 p k + (k² mod p) : 0 ≤ k < p}`.
+* {forward_lean}`TauCeti.erdosTuranSet p`: the set $`\{2pk + (k^2 \bmod p) : 0 \le k < p\}`.
 
 ## Main results
 
-* `TauCeti.isSidon_erdosTuranSet`: for a prime `p`, `erdosTuranSet p` is a Sidon set.
-* `TauCeti.card_erdosTuranSet`: `erdosTuranSet p` has `p` elements.
-* `TauCeti.erdosTuranSet_subset_range`: the elements of `erdosTuranSet p` are less than `2p²`.
+* {forward}`TauCeti.isSidon_erdosTuranSet`: for a prime $`p`,
+  {forward_lean (ns := TauCeti)}`erdosTuranSet p` is a Sidon set.
+* {forward}`TauCeti.card_erdosTuranSet`: {forward_lean (ns := TauCeti)}`erdosTuranSet p` has $`p`
+  elements.
+* {forward}`TauCeti.erdosTuranSet_subset_range`: the elements of
+  {forward_lean (ns := TauCeti)}`erdosTuranSet p` are less than $`2p^2`.
 
 ## References
 
-* K. O'Bryant, *A complete annotated bibliography of work related to Sidon sequences*, Electron.
+* K. O'Bryant, _A complete annotated bibliography of work related to Sidon sequences_, Electron.
   J. Combin., Dynamic Survey DS11 (2004), §3.5 and the annotation of Erdős–Turán 1941.
 * P. Erdős and P. Turán, *On a problem of Sidon in additive number theory, and on some related
   problems*, J. London Math. Soc. 16 (1941), 212–215.
@@ -52,8 +61,8 @@ open Finset
 
 namespace TauCeti
 
-/-- The Erdős–Turán set `{2 p k + (k² mod p) : 0 ≤ k < p}`. For a prime `p` it is a Sidon set of
-`p` natural numbers, all less than `2p²`. -/
+/-- The Erdős–Turán set $`\{2pk + (k^2 \bmod p) : 0 \le k < p\}`. For a prime {lean}`p` it is a
+Sidon set of {lean}`p` natural numbers, all less than $`2p^2`. -/
 def erdosTuranSet (p : ℕ) : Finset ℕ :=
   (range p).image fun k => 2 * p * k + k ^ 2 % p
 
@@ -63,7 +72,7 @@ theorem mem_erdosTuranSet {p n : ℕ} :
     n ∈ erdosTuranSet p ↔ ∃ k < p, 2 * p * k + k ^ 2 % p = n := by
   simp [erdosTuranSet]
 
-/-- The Erdős–Turán set has `p` elements, for every `p`. -/
+/-- The Erdős–Turán set has {lean}`p` elements, for every {lean}`p`. -/
 @[simp]
 theorem card_erdosTuranSet (p : ℕ) : #(erdosTuranSet p) = p := by
   rw [erdosTuranSet, card_image_of_injOn, card_range]
@@ -73,7 +82,7 @@ theorem card_erdosTuranSet (p : ℕ) : #(erdosTuranSet p) = p := by
   simpa [Nat.mul_add_div (by omega : 0 < 2 * p), Nat.div_eq_of_lt hr] using
     congrArg (· / (2 * p)) h
 
-/-- The elements of the Erdős–Turán set are less than `2p²`. -/
+/-- The elements of the Erdős–Turán set are less than $`2p^2`. -/
 theorem erdosTuranSet_subset_range (p : ℕ) : erdosTuranSet p ⊆ range (2 * p ^ 2) := by
   intro n hn
   obtain ⟨k, hk, rfl⟩ := mem_erdosTuranSet.1 hn
@@ -81,7 +90,8 @@ theorem erdosTuranSet_subset_range (p : ℕ) : erdosTuranSet p ⊆ range (2 * p 
   rw [mem_range]
   nlinarith
 
-/-- For a prime `p`, the Erdős–Turán set `{2 p k + (k² mod p) : 0 ≤ k < p}` is a Sidon set. -/
+/-- For a prime {lean}`p`, the Erdős–Turán set $`\{2pk + (k^2 \bmod p) : 0 \le k < p\}` is a Sidon
+set. -/
 theorem isSidon_erdosTuranSet {p : ℕ} (hp : p.Prime) : IsSidon (erdosTuranSet p) := by
   obtain rfl | hodd := hp.eq_two_or_odd
   · decide

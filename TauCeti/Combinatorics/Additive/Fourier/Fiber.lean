@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.GroupTheory.FiniteAbelian.CosetLaw
 import Mathlib.Algebra.Group.TypeTags.Finite
 
+set_option doc.verso true
+
 /-!
 # A large character sum forces a large fiber
 
@@ -21,11 +23,11 @@ density on a hyperplane coset.
 The estimate follows by subtracting the largest fiber size from all fiber sizes:
 the character sums to zero, and all the resulting coefficients have the same sign.
 The comparison of character sums with fiber counts uses
-`MonoidHom.norm_sum_comp_sub_card_mul_sum_le`.
+{name}`MonoidHom.norm_sum_comp_sub_card_mul_sum_le`.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Lemmas 6.2.7–6.2.8, for the density increment argument.
 -/
 

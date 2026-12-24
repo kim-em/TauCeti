@@ -7,36 +7,42 @@ module
 
 public import TauCeti.Algebra.Homology.ShortComplex.Opposite
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.FirstDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of the Čech-to-cohomology spectral sequence
 
-Let `U` be a family of objects of a site and `F` an abelian sheaf with an injective resolution
-`R`. The first page (numbered `2`) of the Čech-to-cohomology spectral sequence has the Čech
-cochains `Čᵖ(U, Hᵏ(F))` of the cohomology presheaf `V ↦ Hᵏ(V, F)` as objects, and its
-differential is, up to the sign `(-1)^k`, the Čech differential
-(`TauCeti.CategoryTheory.cechToCohomologySpectralSequence_page_two_d`). This file identifies the
-objects of the next page (numbered `3`) with the Čech cohomology groups `Hᵖ(Č(U, Hᵏ(F)))`, the
-cohomology in degree `p` of the Čech complex `Č(U, Hᵏ(F))`
-(`TauCeti.CategoryTheory.cechToCohomologySecondPageXIso`, Stacks, Lemma 21.10.6 (03AZ)).
+Let $`U` be a family of objects of a site and $`F` an abelian sheaf with an injective resolution
+$`R`. The first page (numbered $`2`) of the Čech-to-cohomology spectral sequence has the Čech
+cochains $`\check{C}^p(U, H^k(F))` of the cohomology presheaf $`V \mapsto H^k(V, F)` as objects, and
+its differential is, up to the sign $`(-1)^k`, the Čech differential
+({name}`TauCeti.CategoryTheory.cechToCohomologySpectralSequence_page_two_d`). This file identifies
+the objects of the next page (numbered $`3`) with the Čech cohomology groups
+$`H^p(\check{C}(U, H^k(F)))`, the cohomology in degree $`p` of the Čech complex
+$`\check{C}(U, H^k(F))` ({forward}`TauCeti.CategoryTheory.cechToCohomologySecondPageXIso`, Stacks,
+Lemma 21.10.6 (03AZ)).
 
-As for the first differential, this is first done for any cochain complex `I` of presheaves with
-values in an abelian category with exact products, and a presheaf `P` isomorphic to the cohomology
-presheaf `Hᵏ(I)` (`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequenceSecondPageXIso`):
-the object of the second page is the homology of the first page at the same place, which is
-computed from the first differentials into and out of it. Since the spectral sequence lives in the
-opposite category `Aᵒᵖ`, the differential into the object at Čech degree `p` comes from Čech degree
-`p + 1`, and the one out of it goes to Čech degree `p - 1`; in Čech degree `0` the latter has a
-zero target, the first page vanishing in negative Čech degrees.
+As for the first differential, this is first done for any cochain complex $`I` of presheaves with
+values in an abelian category with exact products, and a presheaf $`P` isomorphic to the cohomology
+presheaf $`H^k(I)`
+({forward}`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequenceSecondPageXIso`): the
+object of the second page is the homology of the first page at the same place, which is computed
+from the first differentials into and out of it. Since the spectral sequence lives in the opposite
+category $`A^{\mathrm{op}}`, the differential into the object at Čech degree $`p` comes from Čech
+degree $`p + 1`, and the one out of it goes to Čech degree $`p - 1`; in Čech degree $`0` the latter
+has a zero target, the first page vanishing in negative Čech degrees.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequenceSecondPageXIso`,
-  `TauCeti.CategoryTheory.cechToCohomologySecondPageXIso`: the second page is Čech cohomology.
-* `TauCeti.CategoryTheory.homologyπ_cechToCohomologySecondPageXIso_hom_homologyπ_op`: on the class
-  of a cycle of the first page, this identification is the class of the corresponding Čech
-  cocycle, under the identification `TauCeti.CategoryTheory.cechToCohomologyFirstPageXIso` of the
-  first page with Čech cochains.
+* {forward}`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequenceSecondPageXIso`,
+  {forward}`TauCeti.CategoryTheory.cechToCohomologySecondPageXIso`: the second page is Čech
+  cohomology.
+* {forward}`TauCeti.CategoryTheory.homologyπ_cechToCohomologySecondPageXIso_hom_homologyπ_op`: on
+  the class of a cycle of the first page, this identification is the class of the corresponding Čech
+  cocycle, under the identification {name}`TauCeti.CategoryTheory.cechToCohomologyFirstPageXIso` of
+  the first page with Čech cochains.
 
 ## References
 
@@ -60,10 +66,10 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {A : Type*} [Catego
   [Abelian A] [HasProducts.{w} A] {ι : Type w} (U : ι → C)
   (I : CochainComplex (Cᵒᵖ ⥤ A) ℕ) (k : ℕ) {P : Cᵒᵖ ⥤ A} (e : I.homology k ≅ P)
 
-/-- The morphism from the short complex of the first page at `(-k - 2p, p)` to the opposite of
-the short complex of the Čech complex of `P` at degree `p`, given the component `τ₃` on the target
-of the outgoing differential, for `q` the Čech degree before `p`. Its first component is `(-1)^k`
-times an isomorphism, its second is an isomorphism. -/
+/-- The morphism from the short complex of the first page at $`(-k - 2p, p)` to the opposite of the
+short complex of the Čech complex of {lean}`P` at degree {lean}`p`, given the component {lean}`τ₃`
+on the target of the outgoing differential, for {lean}`q` the Čech degree before {lean}`p`. Its
+first component is $`(-1)^k` times an isomorphism, its second is an isomorphism. -/
 @[simps]
 private def presheafCechDoubleComplexSpectralSequenceFirstPageShortComplexHom (p q : ℕ)
     [HasExactLimitsOfShape (Discrete (Fin (p + 1) → ι)) A]
@@ -88,9 +94,10 @@ private def presheafCechDoubleComplexSpectralSequenceFirstPageShortComplexHom (p
     dsimp only [shortComplexFunctor'_obj_g, ShortComplex.op_g, shortComplexFunctor'_obj_f]
     exact hg.symm
 
-/-- The object of the second page at `(-k - 2p, p)` is the opposite of the Čech cohomology, given
-the target `j` of the outgoing first differential and a monomorphism `τ₃` from it compatible with
-the Čech differential into degree `p`, from the degree `q` before `p`. -/
+/-- The object of the second page at $`(-k - 2p, p)` is the opposite of the Čech cohomology, given
+the target {lean}`j` of the outgoing first differential and a monomorphism {lean}`τ₃` from it
+compatible with the Čech differential into degree {lean}`p`, from the degree {lean}`q` before
+{lean}`p`. -/
 private def presheafCechDoubleComplexSpectralSequenceSecondPageXIsoOfHom (p q : ℕ)
     [HasExactLimitsOfShape (Discrete (Fin (p + 1) → ι)) A]
     [HasExactLimitsOfShape (Discrete (Fin (p + 1 + 1) → ι)) A] (j : ℤ × ℤ)
@@ -119,10 +126,10 @@ private def presheafCechDoubleComplexSpectralSequenceSecondPageXIsoOfHom (p q : 
     (((cechComplexFunctor U).obj P).sc' q p (p + 1)).homologyOpIso ≪≫
     (((cechComplexFunctor U).obj P).homologyIsoSc' q p (p + 1) hq (by simp)).op
 
-/-- `presheafCechDoubleComplexSpectralSequenceSecondPageXIsoOfHom` is characterized on cycles: a
-cycle of the first page at `(-k - 2p, p)`, sent to the second page and then to the opposite of
-the Čech cohomology `Hᵖ(Č(U, P))`, is the Čech cochain it corresponds to under
-`presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso`, as a Čech cocycle. -/
+/-- {name}`presheafCechDoubleComplexSpectralSequenceSecondPageXIsoOfHom` is characterized on cycles:
+a cycle of the first page at $`(-k - 2p, p)`, sent to the second page and then to the opposite of
+the Čech cohomology $`H^p(\check{C}(U, P))`, is the Čech cochain it corresponds to under
+{name}`presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso`, as a Čech cocycle. -/
 private lemma
     homologyπ_presheafCechDoubleComplexSpectralSequenceSecondPageXIsoOfHom_hom_homologyπ_op
     (p q : ℕ) [HasExactLimitsOfShape (Discrete (Fin (p + 1) → ι)) A]
@@ -148,7 +155,7 @@ private lemma
   simp [presheafCechDoubleComplexSpectralSequenceSecondPageXIsoOfHom, ← op_comp]
   simp
 
-/-- The zero morphism to the Čech cochains of degree `0` from the object at `(-k + 2, -1)` of the
+/-- The zero morphism to the Čech cochains of degree $`0` from the object at $`(-k + 2, -1)` of the
 first page is a monomorphism: that object is zero, the first page vanishing in negative Čech
 degrees. -/
 private lemma presheafCechDoubleComplexSpectralSequence_mono_zero :
@@ -157,10 +164,10 @@ private lemma presheafCechDoubleComplexSpectralSequence_mono_zero :
   ⟨fun _ _ _ ↦ ((presheafCechDoubleComplex U I).flip.isZero_rowFiltrationSpectralSequence_page_X
     2 le_rfl _ _ (Or.inl (by norm_num))).eq_of_tgt _ _⟩
 
-/-- **The second page of the spectral sequence of the Čech double complex.** With exact products,
-its object at `(-k - 2p, p)` (the first page being numbered `2`) is the opposite of the Čech
-cohomology `Hᵖ(Č(U, P))` of a presheaf `P` isomorphic to the cohomology presheaf `Hᵏ(I)`: the
-cohomology in degree `p` of the Čech complex `Č(U, P)`. -/
+/-- *The second page of the spectral sequence of the Čech double complex.* With exact products, its
+object at $`(-k - 2p, p)` (the first page being numbered $`2`) is the opposite of the Čech
+cohomology $`H^p(\check{C}(U, P))` of a presheaf {lean}`P` isomorphic to the cohomology presheaf
+$`H^k(I)`: the cohomology in degree {lean}`p` of the Čech complex $`\check{C}(U, P)`. -/
 def presheafCechDoubleComplexSpectralSequenceSecondPageXIso
     [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A] : (p : ℕ) →
     ((presheafCechDoubleComplexSpectralSequence U I).page 3).X (-(k : ℤ) - 2 * p, p) ≅
@@ -180,10 +187,10 @@ def presheafCechDoubleComplexSpectralSequenceSecondPageXIso
         rw [presheafCechDoubleComplexSpectralSequence_page_two_d_comp_iso]
         simp [smul_smul, ← mul_pow])
 
-/-- `presheafCechDoubleComplexSpectralSequenceSecondPageXIso` is characterized on cycles: a cycle of
-the first page at `(-k - 2p, p)`, sent to the second page and then to the opposite of the Čech
-cohomology `Hᵖ(Č(U, P))`, is the Čech cochain it corresponds to under
-`presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso`, as a Čech cocycle. -/
+/-- {name}`presheafCechDoubleComplexSpectralSequenceSecondPageXIso` is characterized on cycles: a
+cycle of the first page at $`(-k - 2p, p)`, sent to the second page and then to the opposite of the
+Čech cohomology $`H^p(\check{C}(U, P))`, is the Čech cochain it corresponds to under
+{name}`presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso`, as a Čech cocycle. -/
 lemma homologyπ_presheafCechDoubleComplexSpectralSequenceSecondPageXIso_hom_homologyπ_op
     [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A] (p : ℕ) :
     ((presheafCechDoubleComplexSpectralSequence U I).page 2).homologyπ (-(k : ℤ) - 2 * p, p) ≫
@@ -211,9 +218,10 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {J : GrothendieckTo
   {F : Sheaf J AddCommGrpCat.{v}} (R : InjectiveResolution F)
   [HasExt.{v} (Sheaf J AddCommGrpCat.{v})]
 
-/-- **The second page of the Čech-to-cohomology spectral sequence.** Its object at `(-k - 2p, p)`
-(the first page being numbered `2`) is the opposite of the Čech cohomology group `Hᵖ(Č(U, Hᵏ(F)))`,
-the cohomology in degree `p` of the Čech complex of the cohomology presheaf `V ↦ Hᵏ(V, F)`. -/
+/-- *The second page of the Čech-to-cohomology spectral sequence.* Its object at $`(-k - 2p, p)`
+(the first page being numbered $`2`) is the opposite of the Čech cohomology group
+$`H^p(\check{C}(U, H^k(F)))`, the cohomology in degree {lean}`p` of the Čech complex of the
+cohomology presheaf $`V \mapsto H^k(V, F)`. -/
 def cechToCohomologySecondPageXIso (p k : ℕ) :
     ((cechToCohomologySpectralSequence U R).page 3).X (-(k : ℤ) - 2 * p, p) ≅
       op (((cechComplexFunctor U).obj (F.cohomologyPresheaf k)).homology p) :=
@@ -222,10 +230,10 @@ def cechToCohomologySecondPageXIso (p k : ℕ) :
       R.ι_f_zero_comp_complex_d R.exact₀ R.cocomplex_exactAt_succ
       (fun _ j k ↦ Abelian.Ext.subsingleton_of_injective _ (R.cocomplex.X j) k) k) p
 
-/-- `cechToCohomologySecondPageXIso` is characterized on cycles: a cycle of the first page at
-`(-k - 2p, p)`, sent to the second page and then to the opposite of the Čech cohomology group
-`Hᵖ(Č(U, Hᵏ(F)))`, is the Čech cochain it corresponds to under `cechToCohomologyFirstPageXIso`, as
-a Čech cocycle. -/
+/-- {name}`cechToCohomologySecondPageXIso` is characterized on cycles: a cycle of the first page at
+$`(-k - 2p, p)`, sent to the second page and then to the opposite of the Čech cohomology group
+$`H^p(\check{C}(U, H^k(F)))`, is the Čech cochain it corresponds to under
+{name}`cechToCohomologyFirstPageXIso`, as a Čech cocycle. -/
 lemma homologyπ_cechToCohomologySecondPageXIso_hom_homologyπ_op (p k : ℕ) :
     ((cechToCohomologySpectralSequence U R).page 2).homologyπ (-(k : ℤ) - 2 * p, p) ≫
         ((cechToCohomologySpectralSequence U R).iso 2 3 (-(k : ℤ) - 2 * p, p)).hom ≫

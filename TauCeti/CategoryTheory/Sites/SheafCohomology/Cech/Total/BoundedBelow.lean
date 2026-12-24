@@ -11,15 +11,18 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 
 import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-below Čech totalization
 
-A common strict lower bound on the coefficient complexes makes each total degree contain
-only finitely many nonzero Čech summands. Termwise acyclic augmented Čech complexes then
-make the canonical total augmentation a quasi-isomorphism. In a thin category this applies to the
-restriction `P(Y × -)` of a presheaf of complexes to an object `Y` mapping to a member of the family
-(`TauCeti.CategoryTheory.quasiIso_cechTotalComplexAugmentation_prod_of_hom`).
+A common strict lower bound on the coefficient complexes makes each total degree contain only
+finitely many nonzero Čech summands. Termwise acyclic augmented Čech complexes then make the
+canonical total augmentation a quasi-isomorphism. In a thin category this applies to the restriction
+$`P(Y \times -)` of a presheaf of complexes to an object $`Y` mapping to a member of the family
+({forward}`TauCeti.CategoryTheory.quasiIso_cechTotalComplexAugmentation_prod_of_hom`).
 
 ## References
 
@@ -85,8 +88,8 @@ lemma isZero_cechComplexFunctor_extend_X (b : ℤ)
             (i := p.toNat) (by simpa using Int.toNat_of_nonneg hp)))
     · exact hz (by omega)
 
-/-- On total degree `n`, the nonzero terms of the zero-extended Čech bicomplex have Čech
-degree in `[0, n - b]`. In particular the support is empty when `n < b`. -/
+/-- On total degree {lean}`n`, the nonzero terms of the zero-extended Čech bicomplex have Čech
+degree in $`[0, n - b]`. In particular the support is empty when $`n < b`. -/
 lemma cechComplexFunctor_extend_support_subset (b : ℤ)
     (hP : ∀ X q, q < b → IsZero ((P.obj X).X q)) (n : ℤ) :
     {p : ℤ | ¬ IsZero (((((cechComplexFunctor U).obj P).extend
@@ -179,10 +182,11 @@ theorem quasiIso_cechTotalComplexAugmentation (b : ℤ)
   rw [cechTotalComplexAugmentation_def]
   exact quasiIso_totalCoaugmentationUpInt _ _ _ hfin hr
 
-/-- **Restriction to an object mapping to a member has an acyclic augmented total Čech complex.**
-In a thin category, if `Y` maps to a member of the family `U`, the augmentation of the total Čech
-complex of `P(Y × -)` for `U` is a quasi-isomorphism, for a presheaf of complexes `P` vanishing
-below a common degree. This is the total-complex form of `quasiIso_cechAugmentation_prod_of_hom`.
+/-- *Restriction to an object mapping to a member has an acyclic augmented total Čech complex.* In a
+thin category, if {lean}`Y` maps to a member of the family {lean}`U`, the augmentation of the total
+Čech complex of $`P(Y \times -)` for {lean}`U` is a quasi-isomorphism, for a presheaf of complexes
+{lean}`P` vanishing below a common degree. This is the total-complex form of
+{name}`quasiIso_cechAugmentation_prod_of_hom`.
 -/
 theorem quasiIso_cechTotalComplexAugmentation_prod_of_hom [Quiver.IsThin C] (b : ℤ)
     (hP : ∀ X q, q < b → IsZero ((P.obj X).X q)) (Y : C) {i₀ : ι} (g : Y ⟶ U i₀) :

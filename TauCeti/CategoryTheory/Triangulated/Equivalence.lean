@@ -6,15 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulated equivalences from triangle functors
 
-If `E : C ≌ D` is an equivalence between pretriangulated categories whose forward functor equals a
-triangle functor `F : C ⥤ D` (for example `E = F.asEquivalence`), transporting `F`'s shift
-compatibility along `eqToIso (h : E.functor = F).symm` equips `E` with compatible shift structures
-and proves `E.IsTriangulated` (`CategoryTheory.Equivalence.isTriangulated_of_functor_eq` and
-`CategoryTheory.Functor.asEquivalence_isTriangulated`).
+If $`E : C \simeq D` is an equivalence between pretriangulated categories whose forward functor
+equals a triangle functor $`F : C \to D` (for example $`E` equal to
+{name}`CategoryTheory.Functor.asEquivalence` applied to $`F`), transporting $`F`'s shift
+compatibility along {name}`CategoryTheory.eqToIso` of {name}`Eq.symm` $`h`, where $`h` proves that
+{name}`CategoryTheory.Equivalence.functor` of $`E` equals $`F` equips $`E` with compatible shift
+structures and proves {name}`CategoryTheory.Equivalence.IsTriangulated` for $`E`
+({forward}`CategoryTheory.Equivalence.isTriangulated_of_functor_eq` and
+{forward}`CategoryTheory.Functor.asEquivalence_isTriangulated`).
 -/
 
 public section
@@ -30,8 +36,9 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [∀ n : ℤ, (shiftFunctor D n).Additive]
   [Pretriangulated C] [Pretriangulated D]
 
-/-- If `E : C ≌ D` between pretriangulated categories has `E.functor = F` for a triangle functor
-`F`, transporting `F`'s shift compatibility along `h` makes `E` a triangulated equivalence. -/
+/-- If {lean}`E : C ≌ D` between pretriangulated categories has {lean}`E.functor = F` for a triangle
+functor {lean}`F`, transporting {lean}`F`'s shift compatibility along {lean}`h` makes {lean}`E` a
+triangulated equivalence. -/
 theorem Equivalence.isTriangulated_of_functor_eq (E : C ≌ D) {F : C ⥤ D} [F.CommShift ℤ]
     [F.IsTriangulated] (h : E.functor = F) :
     letI : E.functor.CommShift ℤ := Functor.CommShift.ofIso (eqToIso h.symm) ℤ
@@ -45,7 +52,8 @@ theorem Equivalence.isTriangulated_of_functor_eq (E : C ≌ D) {F : C ⥤ D} [F.
   have := Functor.CommShift.ofIso_compatibility e ℤ
   exact Equivalence.IsTriangulated.mk' _ (Functor.isTriangulated_of_iso e)
 
-/-- If a triangle functor `F : C ⥤ D` is an equivalence, `F.asEquivalence` is triangulated. -/
+/-- If a triangle functor {lean}`F : C ⥤ D` is an equivalence, {lean}`F.asEquivalence` is
+triangulated. -/
 theorem Functor.asEquivalence_isTriangulated (F : C ⥤ D) [F.IsEquivalence] [F.CommShift ℤ]
     [F.IsTriangulated] :
     letI : F.asEquivalence.functor.CommShift ℤ :=

@@ -9,37 +9,42 @@ public import Mathlib.CategoryTheory.Sites.PreservesLimits
 public import TauCeti.CategoryTheory.EquivalenceRelation
 public import TauCeti.CategoryTheory.Sites.Canonical
 public import TauCeti.CategoryTheory.Sites.QuotientSheaf.Represented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an equivalence relation along a covering
 
-Let `J` be a subcanonical Grothendieck topology on a category `C`, let `s t : R ⟶ U` be an
-equivalence relation on `U` (Mathlib's `IsEquivalenceRelation t s`) and let `g : U' ⟶ U` be a
-morphism whose singleton sieve is `J`-covering. The restriction
-`R' = R ×_{U × U} (U' × U')` of the relation along `g`
-(`TauCeti.CategoryTheory.restrictRel g t s`) is an equivalence relation on `U'`, and its quotient
-sheaf is the quotient sheaf of the original relation: `U'/R' ≅ U/R`
-(`TauCeti.CategoryTheory.quotientSheaf.restrictIso`; for schemes and the fppf topology, Stacks,
-Lemma 39.20.5 (045Z), there for pre-equivalence relations).
+Let $`J` be a subcanonical Grothendieck topology on a category $`C`, let
+$`s t : R \longrightarrow U` be an equivalence relation on $`U` (Mathlib's
+$`\operatorname{IsEquivalenceRelation}(t, s)`) and let $`g : U' \longrightarrow U` be a morphism
+whose singleton sieve is $`J`-covering. The restriction $`R' = R \times_{U \times U} (U' \times U')`
+of the relation along $`g` ({name}`TauCeti.CategoryTheory.restrictRel` of $`g`, $`t` and $`s`) is an
+equivalence relation on $`U'`, and its quotient sheaf is the quotient sheaf of the original
+relation: $`U'/R' \cong U/R` ({forward}`TauCeti.CategoryTheory.quotientSheaf.restrictIso`; for
+schemes and the fppf topology, Stacks, Lemma 39.20.5 (045Z), there for pre-equivalence relations).
 
-The equivalence-relation hypothesis is used to identify `R` with the kernel pair of the projection
-`π : h_U ⟶ U/R` (`TauCeti.CategoryTheory.quotientSheaf.kernelPair`); without it the statement
-fails (for the empty pre-relation on a point and a two-point covering of it).
+The equivalence-relation hypothesis is used to identify $`R` with the kernel pair of the projection
+$`\pi : h_U \longrightarrow U/R` ({name}`TauCeti.CategoryTheory.quotientSheaf.kernelPair`); without
+it the statement fails (for the empty pre-relation on a point and a two-point covering of it).
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quotientSheaf.isKernelPair_restrictRel`: for an equivalence relation,
-  `h_{R'} ⇉ h_{U'}` is the kernel pair of `h_{U'} ⟶ h_U ⟶ U/R`.
-* `TauCeti.CategoryTheory.quotientSheaf.restrictIso`: the isomorphism `U'/R' ≅ U/R`, induced by
-  `g`.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isKernelPair_restrictRel`: for an equivalence
+  relation, $`h_{R'} \rightrightarrows h_{U'}` is the kernel pair of
+  $`h_{U'} \longrightarrow h_U \longrightarrow U/R`.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.restrictIso`: the isomorphism $`U'/R' \cong U/R`,
+  induced by $`g`.
 
 ## Implementation notes
 
-The proof is categorical. Since `Sheaf J (Type _)` is a regular epi category, the epimorphism
-`p : h_{U'} ⟶ h_U ⟶ U/R` is the coequaliser of its kernel pair
-(`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_epi`), which is `h_{R'} ⇉ h_{U'}`: it is
-obtained by pasting the images under `J.uliftYoneda` (which preserves limits) of the two
-pullback squares defining `R'` onto the kernel pair square of `π`.
+The proof is categorical. Since $`\operatorname{Sheaf}(J, \mathrm{Type})` is a regular epi category,
+the epimorphism $`p : h_{U'} \longrightarrow h_U \longrightarrow U/R` is the coequaliser of its
+kernel pair ({name}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_epi`), which is
+$`h_{R'} \rightrightarrows h_{U'}`: it is obtained by pasting the images under
+{name}`CategoryTheory.GrothendieckTopology.uliftYoneda` of $`J` (which preserves limits) of the two
+pullback squares defining $`R'` onto the kernel pair square of $`\pi`.
 
 ## References
 
@@ -61,8 +66,9 @@ section Restrict
 variable [HasSheafify J (Type (max v w))] {R U U' : C} (s t : R ⟶ U) (g : U' ⟶ U)
   [HasPullback g t] [HasPullback (pullback.snd g t ≫ s) g]
 
-/-- For an equivalence relation `(t, s)` on `U` and a morphism `g : U' ⟶ U`, the restricted
-relation `h_{R'} ⇉ h_{U'}` is the kernel pair of `h_{U'} ⟶ h_U ⟶ U/R`. -/
+/-- For an equivalence relation $`(t, s)` on {lean}`U` and a morphism $`g : U' \longrightarrow U`,
+the restricted relation $`h_{R'} \rightrightarrows h_{U'}` is the kernel pair of
+$`h_{U'} \longrightarrow h_U \longrightarrow U/R`. -/
 theorem quotientSheaf.isKernelPair_restrictRel [IsEquivalenceRelation t s] :
     IsKernelPair (J.uliftYoneda.{w}.map g ≫ quotientSheaf.π J s t)
       (J.uliftYoneda.{w}.map (restrictRel.fst g t s))
@@ -77,10 +83,11 @@ theorem quotientSheaf.isKernelPair_restrictRel [IsEquivalenceRelation t s] :
 
 variable {g}
 
-/-- **Restriction along a covering** (for schemes and the fppf topology, Stacks, Lemma 39.20.5
-(045Z)). For an equivalence relation `(t, s)` on `U` and a morphism `g : U' ⟶ U` whose singleton
-sieve is `J`-covering, the factorisation through `U'/R'` of `h_{U'} ⟶ h_U ⟶ U/R` is an
-isomorphism, where `R'` is the restriction of the relation along `g`. -/
+/-- *Restriction along a covering* (for schemes and the fppf topology, Stacks, Lemma 39.20.5
+(045Z)). For an equivalence relation $`(t, s)` on {lean}`U` and a morphism
+$`g : U' \longrightarrow U` whose singleton sieve is {lean}`J`-covering, the factorisation through
+$`U'/R'` of $`h_{U'} \longrightarrow h_U \longrightarrow U/R` is an isomorphism, where $`R'` is the
+restriction of the relation along {lean}`g`. -/
 theorem quotientSheaf.isIso_desc_restrictRel [IsEquivalenceRelation t s]
     (hg : Sieve.generate (Presieve.singleton g) ∈ J U) :
     IsIso (quotientSheaf.desc (J.uliftYoneda.{w}.map g ≫ quotientSheaf.π J s t)
@@ -89,10 +96,11 @@ theorem quotientSheaf.isIso_desc_restrictRel [IsEquivalenceRelation t s]
     (Sheaf.isLocallySurjective_uliftYoneda_map_of_mem hg)
   exact quotientSheaf.isIso_desc_of_isKernelPair _ (quotientSheaf.isKernelPair_restrictRel s t g)
 
-/-- **Restriction along a covering** (for schemes and the fppf topology, Stacks, Lemma 39.20.5
-(045Z)): for an equivalence relation `(t, s)` on `U` and a morphism `g : U' ⟶ U` whose singleton
-sieve is `J`-covering, the quotient sheaf of the restriction `R' = R ×_{U × U} (U' × U')` of the
-relation along `g` is the quotient sheaf of the relation, `U'/R' ≅ U/R`. -/
+/-- *Restriction along a covering* (for schemes and the fppf topology, Stacks, Lemma 39.20.5
+(045Z)): for an equivalence relation $`(t, s)` on {lean}`U` and a morphism
+$`g : U' \longrightarrow U` whose singleton sieve is {lean}`J`-covering, the quotient sheaf of the
+restriction $`R' = R \times_{U \times U} (U' \times U')` of the relation along {lean}`g` is the
+quotient sheaf of the relation, $`U'/R' \cong U/R`. -/
 noncomputable def quotientSheaf.restrictIso [IsEquivalenceRelation t s]
     (hg : Sieve.generate (Presieve.singleton g) ∈ J U) :
     quotientSheaf.{w} J (restrictRel.snd g t s) (restrictRel.fst g t s) ≅
@@ -101,7 +109,8 @@ noncomputable def quotientSheaf.restrictIso [IsEquivalenceRelation t s]
   asIso (quotientSheaf.desc (J.uliftYoneda.{w}.map g ≫ quotientSheaf.π J s t)
     (quotientSheaf.restrictRel_condition J s t g))
 
-/-- The projection onto `U'/R'`, followed by `U'/R' ≅ U/R`, is `h_{U'} ⟶ h_U ⟶ U/R`. -/
+/-- The projection onto $`U'/R'`, followed by $`U'/R' \cong U/R`, is
+$`h_{U'} \longrightarrow h_U \longrightarrow U/R`. -/
 @[reassoc (attr := simp)]
 theorem quotientSheaf.π_restrictIso_hom [IsEquivalenceRelation t s]
     (hg : Sieve.generate (Presieve.singleton g) ∈ J U) :
@@ -110,8 +119,8 @@ theorem quotientSheaf.π_restrictIso_hom [IsEquivalenceRelation t s]
       J.uliftYoneda.{w}.map g ≫ quotientSheaf.π J s t :=
   quotientSheaf.π_desc _ _
 
-/-- The map `h_{U'} ⟶ h_U ⟶ U/R`, followed by the inverse of `U'/R' ≅ U/R`, is the projection
-onto `U'/R'`. -/
+/-- The map $`h_{U'} \longrightarrow h_U \longrightarrow U/R`, followed by the inverse of
+$`U'/R' \cong U/R`, is the projection onto $`U'/R'`. -/
 @[reassoc (attr := simp)]
 theorem quotientSheaf.uliftYoneda_map_π_restrictIso_inv [IsEquivalenceRelation t s]
     (hg : Sieve.generate (Presieve.singleton g) ∈ J U) :

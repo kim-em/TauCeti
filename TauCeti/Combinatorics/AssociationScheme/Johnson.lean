@@ -15,54 +15,59 @@ import TauCeti.Combinatorics.SetFamily.ConstantWeight
 import TauCeti.Data.Finset.Card
 import TauCeti.Data.Finset.Equiv
 import TauCeti.Data.Set.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Johnson association scheme
 
-The Johnson relations on the `k`-element subsets of a ground type classify a pair by
-`k - |A ∩ B|`, the number of replacements needed to turn one subset into the other.
-If the finite ground type has at least `2 * k` elements, these relations form a symmetric
-association scheme with `k` classes. Its class `i` has valency
-`k.choose i * (Fintype.card α - k).choose i`.
+The Johnson relations on the $`k`-element subsets of a ground type classify a pair by
+$`k - |A \cap B|`, the number of replacements needed to turn one subset into the other.
+If the finite ground type has at least $`2 \cdot k` elements, these relations form a symmetric
+association scheme with $`k` classes. Its class $`i` has valency
+$`\binom{k}{i} \binom{\operatorname{card}(\alpha) - k}{i}`.
 
 Permutations of the ground type preserve the relations and act transitively on pairs in
 each class; this makes the intersection counts independent of the chosen pair. These
 relations provide the adjacency matrices whose spectra are the Eberlein values.
 
-The eigenspaces come from the filtration `U_0 ⊆ U_1 ⊆ ⋯ ⊆ U_k` of the functions on the
-`k`-sets, where `U_j` is spanned by the indicators `T.containsVec k` of the `k`-sets containing
-a `j`-set `T`. The value of `A_i (T.containsVec k)` at `B` counts the `k`-sets containing `T` in
-class `i` from `B`, and by symmetry this count depends only on `#(T ∩ B)`. Expanding a function of
-`T ∩ B` over the subsets of `T` shows that every adjacency matrix `A_i` maps each `U_j` into
-itself and acts on `U_(j + 1) / U_j` as multiplication by a scalar that depends only on `i` and
-`j`.
+The eigenspaces come from the filtration $`U_0 \subseteq U_1 \subseteq \cdots \subseteq U_k` of the
+functions on the $`k`-sets, where $`U_j` is spanned by the indicators {name}`Finset.containsVec`
+$`T` $`k` of the $`k`-sets containing a $`j`-set $`T`. The value of
+$`A_i(\operatorname{containsVec}(T, k))` at $`B` counts the $`k`-sets containing $`T` in class $`i`
+from $`B`, and by symmetry this count depends only on $`\#(T \cap B)`. Expanding a function of
+$`T \cap B` over the subsets of $`T` shows that every adjacency matrix $`A_i` maps each $`U_j` into
+itself and acts on $`U_{j + 1} / U_j` as multiplication by a scalar that depends only on $`i` and
+$`j`.
 
 That scalar is the Eberlein value
-`eberlein n k i j = ∑_(h ≤ i) (-1)^h C(j, h) C(k - j, i - h) C(n - k - j, i - h)` on
-`U_j / U_(j - 1)`, for `1 ≤ j ≤ k` and `j + k ≤ n`. To compute it, take `j` pairs
-`{a_r, b_r}` of distinct points and the function `w(B) = ∏_r ([a_r ∈ B] - [b_r ∈ B])`, which lies
-in `U_j` and is orthogonal to `U_(j - 1)`. As `A_i` is symmetric and preserves `U_(j - 1)`, `w`
-is an eigenvector of `A_i`; evaluating `A_i w` at a `k`-set that contains every `a_r` and no
-`b_r` counts, with signs, the `k`-sets in class `i` from it by how many points `b_r` they
-contain.
+$`\operatorname{eberlein}(n, k, i, j) = \sum_{h \le i} (-1)^h C(j, h) C(k - j, i - h) C(n - k - j, i - h)`
+on $`U_j / U_{j - 1}`, for $`1 \le j \le k` and $`j + k \le n`. To compute it, take $`j` pairs
+$`\{a_r, b_r\}` of distinct points and the function $`w(B) = \prod_r ([a_r \in B] - [b_r \in B])`,
+which lies in $`U_j` and is orthogonal to $`U_{j - 1}`. As $`A_i` is symmetric and preserves
+$`U_{j - 1}`, $`w` is an eigenvector of $`A_i`; evaluating $`A_i w` at a $`k`-set that contains
+every $`a_r` and no $`b_r` counts, with signs, the $`k`-sets in class $`i` from it by how many
+points $`b_r` they contain.
 
 ## Main results
 
-* `TauCeti.isAssocScheme_johnsonRel_iff`: the Johnson relations on the `k`-sets form a scheme
-  exactly when the ground type has at least `2 * k` elements.
-* `TauCeti.valency_johnsonRel`: the valencies are `C(k, i) C(n - k, i)`.
-* `TauCeti.adjMat_johnsonRel_mulVec_mem_span_containsVec`: each `A_i` maps `U_j` into itself.
-* `TauCeti.exists_adjMat_johnsonRel_mulVec_sub_smul_mem_span_containsVec`: each `A_i` acts on
-  `U_(j + 1) / U_j` as a scalar.
-* `TauCeti.eberlein`: the Eberlein values, with their values for the classes `0`, `1` and `k`
-  and for `j = 0`.
-* `TauCeti.adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec`: that scalar on
-  `U_(j + 1) / U_j` is `eberlein n k i (j + 1)`.
+* {forward}`TauCeti.isAssocScheme_johnsonRel_iff`: the Johnson relations on the $`k`-sets form a
+  scheme exactly when the ground type has at least $`2 \cdot k` elements.
+* {forward}`TauCeti.valency_johnsonRel`: the valencies are $`C(k, i) C(n - k, i)`.
+* {forward}`TauCeti.adjMat_johnsonRel_mulVec_mem_span_containsVec`: each $`A_i` maps $`U_j` into
+  itself.
+* {forward}`TauCeti.exists_adjMat_johnsonRel_mulVec_sub_smul_mem_span_containsVec`: each $`A_i` acts
+  on $`U_{j + 1} / U_j` as a scalar.
+* {forward}`TauCeti.eberlein`: the Eberlein values, with their values for the classes $`0`, $`1` and
+  $`k` and for $`j = 0`.
+* {forward}`TauCeti.adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec`: that scalar on
+  $`U_{j + 1} / U_j` is {forward_lean (ns := TauCeti)}`eberlein n k i (j + 1)`.
 
 ## References
 
-* C. Godsil, *Association Schemes*, lecture notes, 2010, Example 1.1.1.
-* P. Delsarte, *An algebraic approach to the association schemes of coding theory*, Philips Res.
+* C. Godsil, _Association Schemes_, lecture notes, 2010, Example 1.1.1.
+* P. Delsarte, _An algebraic approach to the association schemes of coding theory_, Philips Res.
   Rep. Suppl. 10 (1973), §4.2.
 -/
 
@@ -74,8 +79,8 @@ namespace TauCeti
 
 variable {α β : Type*} [DecidableEq α] [DecidableEq β] {k : ℕ}
 
-/-- The Johnson class of two `k`-element subsets is the number of elements to replace,
-`k - |A ∩ B|`. The definition makes sense without any bound on the ground type. -/
+/-- The Johnson class of two {lean}`k`-element subsets is the number of elements to replace,
+$`k - |A \cap B|`. The definition makes sense without any bound on the ground type. -/
 def johnsonRel (A B : Set.powersetCard α k) : Fin (k + 1) :=
   ⟨k - #(A.val ∩ B.val), Nat.lt_succ_of_le (Nat.sub_le _ _)⟩
 
@@ -141,7 +146,7 @@ theorem exists_perm_map_eq_of_johnsonRel_eq
   exact ⟨σ, Subtype.ext hA, Subtype.ext hB⟩
 
 /-- The adjacency matrices of the Johnson relations are symmetric, with no bound on the ground
-type; `IsAssocScheme.transpose_adjMat` gives this only when the relations form a scheme. -/
+type; {name}`IsAssocScheme.transpose_adjMat` gives this only when the relations form a scheme. -/
 @[simp]
 theorem transpose_adjMat_johnsonRel (i : Fin (k + 1)) :
     (adjMat (johnsonRel (α := α) (k := k)) i)ᵀ = adjMat johnsonRel i := by
@@ -164,7 +169,7 @@ theorem card_filter_johnsonRel (A : Set.powersetCard α k) (i : Fin (k + 1)) :
     card_filter_powersetCard_card_sdiff_eq_choose_mul_choose
     (subset_univ _) A.property, card_univ]
 
-/-- If there is room for two disjoint `k`-sets, every class occurs in every row. -/
+/-- If there is room for two disjoint {lean}`k`-sets, every class occurs in every row. -/
 theorem exists_johnsonRel_eq (hn : 2 * k ≤ Fintype.card α)
     (A : Set.powersetCard α k) (i : Fin (k + 1)) : ∃ B, johnsonRel A B = i := by
   have hi : i.val ≤ k := Nat.le_of_lt_succ i.isLt
@@ -183,7 +188,7 @@ theorem card_filter_johnsonRel_and_eq_of_johnsonRel_eq (i j : Fin (k + 1))
   rw [eq_comm, ← Set.powersetCard.card_filter_map_equiv k σ]
   simp only [← hA, ← hB, johnsonRel_map]
 
-/-- The Johnson relations form a symmetric association scheme whenever `2 * k ≤ |α|`. -/
+/-- The Johnson relations form a symmetric association scheme whenever $`2 \cdot k \le |\alpha|`. -/
 theorem isAssocScheme_johnsonRel (hn : 2 * k ≤ Fintype.card α) :
     IsAssocScheme (johnsonRel (α := α) (k := k)) where
   rel_eq_zero_iff := johnsonRel_eq_zero_iff
@@ -198,7 +203,7 @@ theorem isAssocScheme_johnsonRel (hn : 2 * k ≤ Fintype.card α) :
   card_eq := card_filter_johnsonRel_and_eq_of_johnsonRel_eq
 
 /-- The Johnson relations form a scheme exactly when the ground type has at least
-`2 * k` elements. -/
+$`2 \cdot k` elements. -/
 @[simp]
 theorem isAssocScheme_johnsonRel_iff :
     IsAssocScheme (johnsonRel (α := α) (k := k)) ↔ 2 * k ≤ Fintype.card α := by
@@ -211,7 +216,7 @@ theorem isAssocScheme_johnsonRel_iff :
   simp only [Nat.sub_self] at hinter
   omega
 
-/-- The averaged Johnson valencies are the sphere sizes as soon as a `k`-subset exists;
+/-- The averaged Johnson valencies are the sphere sizes as soon as a {lean}`k`-subset exists;
 the relation need not have all its classes nonempty. -/
 theorem valency_johnsonRel (hk : k ≤ Fintype.card α) (i : Fin (k + 1)) :
     valency (johnsonRel (α := α) (k := k)) i =
@@ -221,8 +226,8 @@ theorem valency_johnsonRel (hk : k ≤ Fintype.card α) (i : Fin (k + 1)) :
     exact Nat.choose_pos hk
   exact valency_eq_of_forall_card_filter_eq _ fun A ↦ by simp [card_filter_johnsonRel]
 
-/-- The value of `A_i (T.containsVec k)` at `B` is the number of `k`-sets containing `T` in
-Johnson class `i` from `B`. -/
+/-- The value of $`A_i(\operatorname{containsVec}(T, k))` at {lean}`B` is the number of
+{lean}`k`-sets containing {lean}`T` in Johnson class {lean}`i` from {lean}`B`. -/
 theorem adjMat_johnsonRel_mulVec_containsVec_apply (i : Fin (k + 1)) (T : Finset α)
     (B : Set.powersetCard α k) :
     (adjMat johnsonRel i *ᵥ T.containsVec k) B =
@@ -230,8 +235,8 @@ theorem adjMat_johnsonRel_mulVec_containsVec_apply (i : Fin (k + 1)) (T : Finset
   simp only [mulVec, dotProduct, adjMat_apply, containsVec_apply, ite_zero_mul_ite_zero, mul_one]
   rw [← sum_boole]
 
-/-- The number of `k`-sets containing `T` in a given Johnson class from `B` depends only on `#T`
-and `#(T ∩ B)`. -/
+/-- The number of {lean}`k`-sets containing {lean}`T` in a given Johnson class from {lean}`B`
+depends only on {lean}`#T` and {lean}`#(T ∩ B)`. -/
 theorem card_filter_johnsonRel_and_subset_eq_of_card_inter_eq (i : Fin (k + 1))
     {T T' : Finset α} {B B' : Set.powersetCard α k} (hT : #T = #T')
     (h : #(T ∩ B.val) = #(T' ∩ B'.val)) :
@@ -242,8 +247,8 @@ theorem card_filter_johnsonRel_and_subset_eq_of_card_inter_eq (i : Fin (k + 1))
   rw [eq_comm, ← Set.powersetCard.card_filter_map_equiv k σ]
   simp only [← hB, johnsonRel_map, ← hT', Set.powersetCard.val_map, map_subset_map]
 
-/-- `A_i (T.containsVec k)` is a function of `#(T ∩ B)` alone, the same function for every
-`j`-set `T`. -/
+/-- $`A_i(\operatorname{containsVec}(T, k))` is a function of $`\#(T \cap B)` alone, the same
+function for every {lean}`j`-set $`T`. -/
 private theorem exists_adjMat_johnsonRel_mulVec_containsVec_eq (i : Fin (k + 1)) (j : ℕ) :
     ∃ f : ℕ → ℝ, ∀ (T : Set.powersetCard α j) (B : Set.powersetCard α k),
       (adjMat johnsonRel i *ᵥ T.val.containsVec k) B = f #(T.val ∩ B.val) := by
@@ -256,8 +261,9 @@ private theorem exists_adjMat_johnsonRel_mulVec_containsVec_eq (i : Fin (k + 1))
       ((Set.powersetCard.card_eq p.1).trans (Set.powersetCard.card_eq q.1).symm) h]
   exact ⟨Function.extend κ g 0, fun T B => (hg.extend_apply 0 (T, B)).symm⟩
 
-/-- `A_i` sends the indicator `T.containsVec k` of a `j`-set `T` to a multiple of itself, the same
-multiple for every `T`, plus a combination of the indicators of the proper subsets of `T`. -/
+/-- $`A_i` sends the indicator {name}`Finset.containsVec` $`T` $`k` of a {lean}`j`-set $`T` to a
+multiple of itself, the same multiple for every $`T`, plus a combination of the indicators of the
+proper subsets of $`T`. -/
 private theorem exists_adjMat_johnsonRel_mulVec_containsVec_sub_smul_mem_span
     (i : Fin (k + 1)) (j : ℕ) :
     ∃ c : ℝ, ∀ T : Set.powersetCard α j,
@@ -271,9 +277,9 @@ private theorem exists_adjMat_johnsonRel_mulVec_containsVec_sub_smul_mem_span
   rw [funext (hf T), ← hc]
   exact apply_inter_sub_smul_containsVec_mem_span (fun R => f #R) T.val k
 
-/-- **The Johnson matrices preserve the filtration.** Every adjacency matrix `A_i` of the Johnson
-relations on the `k`-sets maps `U_j`, the span of the indicators `T.containsVec k` of the `j`-sets
-`T`, into itself. -/
+/-- *The Johnson matrices preserve the filtration.* Every adjacency matrix $`A_i` of the Johnson
+relations on the {lean}`k`-sets maps $`U_j`, the span of the indicators {name}`Finset.containsVec`
+$`T` $`k` of the {lean}`j`-sets $`T`, into itself. -/
 theorem adjMat_johnsonRel_mulVec_mem_span_containsVec (i : Fin (k + 1)) {j : ℕ}
     {v : Set.powersetCard α k → ℝ}
     (hv : v ∈ Submodule.span ℝ (Set.range fun T : Set.powersetCard α j => T.val.containsVec k)) :
@@ -294,10 +300,11 @@ theorem adjMat_johnsonRel_mulVec_mem_span_containsVec (i : Fin (k + 1)) {j : ℕ
     · simp [containsVec_eq_zero_of_lt_card ((Set.powersetCard.card_eq T).symm ▸ hjk)]
   simpa using key hv
 
-/-- **The Johnson matrices act on the layers of the filtration by scalars.** For each class `i`
-and each `j` there is a real `c` such that `A_i v - c • v ∈ U_j` for every `v ∈ U_(j + 1)`, where
-`U_j` is the span of the indicators `T.containsVec k` of the `j`-sets `T`: on `U_(j + 1) / U_j`
-the adjacency matrix `A_i` of the Johnson relations is multiplication by `c`. -/
+/-- *The Johnson matrices act on the layers of the filtration by scalars.* For each class {lean}`i`
+and each {lean}`j` there is a real $`c` such that $`A_i v - c \cdot v \in U_j` for every
+$`v \in U_{j + 1}`, where $`U_j` is the span of the indicators {name}`Finset.containsVec` $`T` $`k`
+of the {lean}`j`-sets $`T`: on $`U_{j + 1} / U_j` the adjacency matrix $`A_i` of the Johnson
+relations is multiplication by $`c`. -/
 theorem exists_adjMat_johnsonRel_mulVec_sub_smul_mem_span_containsVec (i : Fin (k + 1)) (j : ℕ) :
     ∃ c : ℝ, ∀ v ∈ Submodule.span ℝ
         (Set.range fun T : Set.powersetCard α (j + 1) => T.val.containsVec k),
@@ -321,13 +328,15 @@ end Finite
 
 /-! ### The Eberlein values -/
 
-/-- The **Eberlein value** `∑_(h ≤ i) (-1)^h C(j, h) C(k - j, i - h) C(n - k - j, i - h)`. For
-`1 ≤ j ≤ k` and `j + k ≤ n` it is the scalar by which the adjacency matrix of class `i` of the
-Johnson relations on the `k`-subsets of an `n`-set acts on `U_j / U_(j - 1)`, where `U_j` is
-spanned by the indicators `T.containsVec k` of the `j`-sets `T`
-(`TauCeti.adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec`); for `j = 0` it is
-the valency `C(k, i) C(n - k, i)` of class `i` (`TauCeti.eberlein_zero_right`). The subtractions
-are natural-number subtractions, the true differences for `j ≤ k` and `j + k ≤ n`. -/
+/-- The *Eberlein value* $`\sum_{h \le i} (-1)^h C(j, h) C(k - j, i - h) C(n - k - j, i - h)`. For
+$`1 \le j \le k` and $`j + k \le n` it is the scalar by which the adjacency matrix of class
+{lean}`i` of the Johnson relations on the {lean}`k`-subsets of an {lean}`n`-set acts on
+$`U_j / U_{j - 1}`, where $`U_j` is spanned by the indicators {name}`Finset.containsVec` $`T` $`k`
+of the {lean}`j`-sets $`T`
+({forward}`TauCeti.adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec`); for $`j = 0`
+it is the valency $`C(k, i) C(n - k, i)` of class {lean}`i`
+({forward}`TauCeti.eberlein_zero_right`). The subtractions are natural-number subtractions, the true
+differences for $`j \le k` and $`j + k \le n`. -/
 def eberlein (n k i j : ℕ) : ℤ :=
   ∑ h ∈ range (i + 1),
     (-1) ^ h * (j.choose h * (k - j).choose (i - h) * (n - k - j).choose (i - h) : ℕ)
@@ -338,12 +347,12 @@ theorem eberlein_def (n k i j : ℕ) :
       (-1 : ℤ) ^ h * (j.choose h * (k - j).choose (i - h) * (n - k - j).choose (i - h) : ℕ) :=
   (rfl)
 
-/-- Class `0`, the identity matrix, has Eberlein value `1`. -/
+/-- Class $`0`, the identity matrix, has Eberlein value $`1`. -/
 @[simp]
 theorem eberlein_zero_left (n k j : ℕ) : eberlein n k 0 j = 1 := by
   simp [eberlein_def]
 
-/-- For `j = 0` the Eberlein value is the valency `C(k, i) C(n - k, i)` of class `i`. -/
+/-- For $`j = 0` the Eberlein value is the valency $`C(k, i) C(n - k, i)` of class {lean}`i`. -/
 @[simp]
 theorem eberlein_zero_right (n k i : ℕ) :
     eberlein n k i 0 = (k.choose i * (n - k).choose i : ℕ) := by
@@ -351,7 +360,7 @@ theorem eberlein_zero_right (n k i : ℕ) :
     (Nat.pos_of_ne_zero hh)]) (fun h => absurd (mem_range.mpr i.succ_pos) h)]
   simp
 
-/-- The Eberlein values of class `1`, the Johnson graph: `(k - j)(n - k - j) - j`. -/
+/-- The Eberlein values of class $`1`, the Johnson graph: $`(k - j)(n - k - j) - j`. -/
 theorem eberlein_one_left (n k j : ℕ) :
     eberlein n k 1 j = (k - j : ℕ) * (n - k - j : ℕ) - j := by
   rw [eberlein_def, sum_range_succ, sum_range_one]
@@ -359,7 +368,7 @@ theorem eberlein_one_left (n k j : ℕ) :
   push_cast
   ring
 
-/-- The Eberlein values of class `k`, the Kneser graph: `(-1)^j C(n - k - j, k - j)`. -/
+/-- The Eberlein values of class {lean}`k`, the Kneser graph: $`(-1)^j C(n - k - j, k - j)`. -/
 theorem eberlein_self {n k j : ℕ} (hj : j ≤ k) :
     eberlein n k k j = (-1) ^ j * ((n - k - j).choose (k - j) : ℕ) := by
   rw [eberlein_def, sum_eq_single j (fun h _ hh => ?_) (fun h => absurd (mem_range.mpr
@@ -373,26 +382,29 @@ theorem eberlein_self {n k j : ℕ} (hj : j ≤ k) :
 
 /-! ### The Johnson matrices act on the layers by the Eberlein values
 
-Fix `j` pairs `{a_r, b_r}` of distinct points, given as an embedding `p : ι ⊕ ι ↪ α` with
-`a_r = p (inl r)` and `b_r = p (inr r)`, and let `w(B) = ∏_r ([a_r ∈ B] - [b_r ∈ B])` on the
-`k`-sets. Expanding the product shows `w ∈ U_j`; exchanging `a_r` and `b_r` for a pair avoided by
-a set `T` with fewer than `j` points shows `w ⊥ U_(j - 1)`. As `A_i` is symmetric and preserves
-`U_(j - 1)`, the scalar `c` of `exists_adjMat_johnsonRel_mulVec_sub_smul_mem_span_containsVec`
-satisfies `A_i w = c • w`. At a `k`-set `B₀` containing every `a_r` and no `b_r`, `w(B₀) = 1`,
-while `(A_i w)(B₀)` counts with sign `(-1)^h` the `k`-sets in class `i` from `B₀` that meet the
-pairs in `h` points `b_r` and `j - h` points `a_r`; there are
-`C(j, h) C(k - j, i - h) C(n - k - j, i - h)` of them. -/
+Fix $`j` pairs $`\{a_r, b_r\}` of distinct points, given as an embedding
+$`p : \iota \oplus \iota \hookrightarrow \alpha` with $`a_r = p(\operatorname{inl}(r))` and
+$`b_r = p(\operatorname{inr}(r))`, and let $`w(B) = \prod_r ([a_r \in B] - [b_r \in B])` on the
+$`k`-sets. Expanding the product shows $`w \in U_j`; exchanging $`a_r` and $`b_r` for a pair avoided
+by a set $`T` with fewer than $`j` points shows $`w \bot U_{j - 1}`. As $`A_i` is symmetric and
+preserves $`U_{j - 1}`, the scalar $`c` of
+{forward}`exists_adjMat_johnsonRel_mulVec_sub_smul_mem_span_containsVec` satisfies
+$`A_i w = c \cdot w`. At a $`k`-set $`B_0` containing every $`a_r` and no $`b_r`, $`w(B_0) = 1`,
+while $`(A_i w)(B_0)` counts with sign $`(-1)^h` the $`k`-sets in class $`i` from $`B_0` that meet
+the pairs in $`h` points $`b_r` and $`j - h` points $`a_r`; there are
+$`C(j, h) C(k - j, i - h) C(n - k - j, i - h)` of them. -/
 
 section PairVec
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The function `w(B) = ∏_r ([a_r ∈ B] - [b_r ∈ B])` on the `k`-sets, for the pairs
-`a_r = p (inl r)`, `b_r = p (inr r)`. -/
+/-- The function $`w(B) = \prod_r ([a_r \in B] - [b_r \in B])` on the {lean}`k`-sets, for the pairs
+$`a_r = p(\operatorname{inl}(r))`, $`b_r = p(\operatorname{inr}(r))`. -/
 private def pairVec (p : ι ⊕ ι ↪ α) (k : ℕ) : Set.powersetCard α k → ℝ :=
   fun C => ∏ r, ((if p (.inl r) ∈ C.val then 1 else 0) - (if p (.inr r) ∈ C.val then 1 else 0))
 
-/-- The transversal of the pairs of `p` that takes `b_r` for `r ∈ t` and `a_r` otherwise. -/
+/-- The transversal of the pairs of {lean}`p` that takes $`b_r` for $`r \in t` and $`a_r` otherwise.
+-/
 private def transversal [DecidableEq ι] (p : ι ⊕ ι ↪ α) (t : Finset ι) : Finset α :=
   ((univ \ t).disjSum t).map p
 
@@ -412,7 +424,7 @@ private theorem union_transversal_sdiff_map [DecidableEq ι] (p : ι ⊕ ι ↪ 
   rw [union_sdiff_distrib, sdiff_eq_empty_iff_subset.mpr (transversal_subset_map p t),
     union_empty, sdiff_eq_self_of_disjoint hC]
 
-/-- `w` is a signed sum of the indicators of the `k`-sets containing a transversal. -/
+/-- $`w` is a signed sum of the indicators of the {lean}`k`-sets containing a transversal. -/
 private theorem pairVec_eq_sum [DecidableEq ι] (p : ι ⊕ ι ↪ α) (k : ℕ) :
     pairVec p k = ∑ t ∈ univ.powerset, (-1 : ℝ) ^ #t • (transversal p t).containsVec k := by
   ext C
@@ -431,7 +443,7 @@ private theorem pairVec_mem_span (p : ι ⊕ ι ↪ α) {m : ℕ} (hm : Fintype.
   exact Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ (Submodule.subset_span
     ⟨Set.powersetCard.ofCard ((card_transversal p t).trans hm), rfl⟩)
 
-/-- Exchanging the two points of a pair changes the sign of `w`. -/
+/-- Exchanging the two points of a pair changes the sign of $`w`. -/
 private theorem pairVec_map_swap (p : ι ⊕ ι ↪ α) (r : ι) (C : Set.powersetCard α k) :
     pairVec p k (Set.powersetCard.map k (Equiv.swap (p (.inl r)) (p (.inr r))).toEmbedding C) =
       -pairVec p k C := by
@@ -447,8 +459,8 @@ private theorem pairVec_map_swap (p : ι ⊕ ι ↪ α) (r : ι) (C : Set.powers
     Equiv.swap_apply_of_ne_of_ne (p.injective.ne (by simp))
       (p.injective.ne (by simpa using hsr))]
 
-/-- `w` is orthogonal to the indicator of the `k`-sets containing a set with fewer points than
-there are pairs. -/
+/-- $`w` is orthogonal to the indicator of the {lean}`k`-sets containing a set with fewer points
+than there are pairs. -/
 private theorem pairVec_dotProduct_containsVec (p : ι ⊕ ι ↪ α) [Fintype α] {T : Finset α}
     (hT : #T < Fintype.card ι) : pairVec p k ⬝ᵥ T.containsVec k = 0 := by
   obtain ⟨r, ha, hb⟩ := exists_inl_notMem_and_inr_notMem_of_card_lt p hT
@@ -483,8 +495,8 @@ private theorem pairVec_dotProduct_eq_zero_of_mem_span (p : ι ⊕ ι ↪ α) [F
   | add x y _ _ hx hy => simp [dotProduct_add, hx, hy]
   | smul a x _ hx => simp [dotProduct_smul, hx]
 
-/-- A set meets the pairs in the transversal of `t` exactly when it contains `a_r` and not `b_r`
-for `r ∉ t`, and `b_r` and not `a_r` for `r ∈ t`. -/
+/-- A set meets the pairs in the transversal of {lean}`t` exactly when it contains $`a_r` and not
+$`b_r` for $`r \notin t`, and $`b_r` and not $`a_r` for $`r \in t`. -/
 private theorem inter_map_eq_transversal_iff [DecidableEq ι] (p : ι ⊕ ι ↪ α) (t : Finset ι)
     (E : Finset α) :
     E ∩ univ.map p = transversal p t ↔
@@ -500,8 +512,8 @@ private theorem inter_map_eq_transversal_iff [DecidableEq ι] (p : ι ⊕ ι ↪
   rw [key, transversal, map_inj, Finset.ext_iff, Sum.forall]
   simp
 
-/-- `w(C)` is `(-1)^#t` if `C` meets the pairs in the transversal of `t`, and `0` if `C` meets
-some pair in both or in neither of its points. -/
+/-- $`w(C)` is {forward_lean}`(-1)^#t` if {lean}`C` meets the pairs in the transversal of $`t`, and
+$`0` if {lean}`C` meets some pair in both or in neither of its points. -/
 private theorem pairVec_eq_sum_inter [DecidableEq ι] (p : ι ⊕ ι ↪ α) (k : ℕ)
     (C : Set.powersetCard α k) :
     pairVec p k C = ∑ t ∈ univ.powerset,
@@ -527,8 +539,8 @@ private theorem pairVec_apply_eq_one (p : ι ⊕ ι ↪ α) {B : Set.powersetCar
     (ha : ∀ r, p (.inl r) ∈ B.val) (hb : ∀ r, p (.inr r) ∉ B.val) : pairVec p k B = 1 :=
   prod_eq_one fun r _ => by simp [ha r, hb r]
 
-/-- If `B` contains every `a_r` and no `b_r`, a set `E` meeting the pairs in the transversal
-of `t` has `#t` points outside `B` among the pairs. -/
+/-- If {lean}`B` contains every $`a_r` and no $`b_r`, a set {lean}`E` meeting the pairs in the
+transversal of {lean}`t` has {lean}`#t` points outside {lean}`B` among the pairs. -/
 private theorem card_sdiff_of_inter_map_eq_transversal [DecidableEq ι] (p : ι ⊕ ι ↪ α)
     {B : Finset α} (ha : ∀ r, p (.inl r) ∈ B) (hb : ∀ r, p (.inr r) ∉ B) {t : Finset ι}
     {E : Finset α} (hE : E ∩ univ.map p = transversal p t) :
@@ -562,8 +574,8 @@ private theorem card_sdiff_of_inter_map_eq_transversal [DecidableEq ι] (p : ι 
   · have : x ∉ transversal p t := fun h => hxP (hXP h)
     simp [hxP, this]
 
-/-- The `k`-sets meeting the pairs in the transversal of `t` correspond, by removing the pairs,
-to the `(k - j)`-sets avoiding the pairs. -/
+/-- The {lean}`k`-sets meeting the pairs in the transversal of {lean}`t` correspond, by removing the
+pairs, to the $`(k - j)`-sets avoiding the pairs. -/
 private theorem card_filter_inter_map_eq_transversal [Fintype α] [DecidableEq ι] (p : ι ⊕ ι ↪ α)
     (t : Finset ι) (hk : Fintype.card ι ≤ k) (q : Finset α → Prop) [DecidablePred q] :
     #{C : Set.powersetCard α k | C.val ∩ univ.map p = transversal p t ∧
@@ -599,7 +611,8 @@ private theorem card_filter_inter_map_eq_transversal [Fintype α] [DecidableEq �
     exact union_transversal_sdiff_map p t
       (disjoint_left.mpr fun x hx => mem_compl.mp (hC'.1.1 hx))
 
-/-- The number of `k`-sets in class `i` from `B` meeting the pairs in the transversal of `t`. -/
+/-- The number of {lean}`k`-sets in class {lean}`i` from {lean}`B` meeting the pairs in the
+transversal of {lean}`t`. -/
 private theorem card_filter_johnsonRel_and_inter_eq_transversal [Fintype α] [DecidableEq ι]
     (p : ι ⊕ ι ↪ α) {B : Set.powersetCard α k} (ha : ∀ r, p (.inl r) ∈ B.val)
     (hb : ∀ r, p (.inr r) ∉ B.val) (i : Fin (k + 1)) (t : Finset ι) :
@@ -639,8 +652,9 @@ private theorem card_filter_johnsonRel_and_inter_eq_transversal [Fintype α] [De
     intro C' _
     omega
 
-/-- **The value of `A_i w` at `B`.** If `B` contains every `a_r` and no `b_r`, then
-`(A_i w)(B)` is the Eberlein value `eberlein n k i j`, where `j` is the number of pairs. -/
+/-- *The value of $`A_i w` at {lean}`B`.* If {lean}`B` contains every $`a_r` and no $`b_r`, then
+$`(A_i w)(B)` is the Eberlein value {forward_lean}`eberlein n k i j`, where $`j` is the number of
+pairs. -/
 private theorem adjMat_johnsonRel_mulVec_pairVec_apply [Fintype α] (p : ι ⊕ ι ↪ α)
     {B : Set.powersetCard α k} (ha : ∀ r, p (.inl r) ∈ B.val) (hb : ∀ r, p (.inr r) ∉ B.val)
     (i : Fin (k + 1)) :
@@ -677,8 +691,8 @@ private theorem adjMat_johnsonRel_mulVec_pairVec_apply [Fintype α] (p : ι ⊕ 
     simp
   · ring
 
-/-- **The pair vector is an eigenvector.** If `A_i` acts on `U_(j + 1) / U_j` as the scalar
-`c`, then `A_i w = c • w` for every family of `j + 1` pairs. -/
+/-- *The pair vector is an eigenvector.* If $`A_i` acts on $`U_{j + 1} / U_j` as the scalar
+{lean}`c`, then $`A_i w = c \cdot w` for every family of $`j + 1` pairs. -/
 private theorem adjMat_johnsonRel_mulVec_pairVec [Fintype α] (i : Fin (k + 1)) {j : ℕ} {c : ℝ}
     (hc : ∀ v ∈ Submodule.span ℝ
         (Set.range fun T : Set.powersetCard α (j + 1) => T.val.containsVec k),
@@ -705,11 +719,12 @@ private theorem adjMat_johnsonRel_mulVec_pairVec [Fintype α] (i : Fin (k + 1)) 
 
 end PairVec
 
-/-- **The Johnson matrices act on the layers of the filtration by the Eberlein values.** The
-adjacency matrix `A_i` of the Johnson relations on the `k`-subsets of an `n`-set satisfies
-`A_i v - eberlein n k i (j + 1) • v ∈ U_j` for every `v ∈ U_(j + 1)`, where `U_j` is the span of
-the indicators `T.containsVec k` of the `j`-sets `T`. The content is the case
-`j + 1 ≤ k` and `j + 1 + k ≤ n`: otherwise `U_(j + 1) = 0` or `U_j` is everything. -/
+/-- *The Johnson matrices act on the layers of the filtration by the Eberlein values.* The adjacency
+matrix $`A_i` of the Johnson relations on the {lean}`k`-subsets of an $`n`-set satisfies
+$`A_i(v) - \operatorname{eberlein}(n, k, i, j + 1) \cdot v \in U_j` for every $`v \in U_{j + 1}`,
+where $`U_j` is the span of the indicators {name}`Finset.containsVec` $`T` $`k` of the
+{lean}`j`-sets $`T`. The content is the case $`j + 1 \le k` and $`j + 1 + k \le n`: otherwise
+$`U_{j + 1} = 0` or $`U_j` is everything. -/
 theorem adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec [Fintype α]
     (i : Fin (k + 1)) {j : ℕ} {v : Set.powersetCard α k → ℝ}
     (hv : v ∈ Submodule.span ℝ

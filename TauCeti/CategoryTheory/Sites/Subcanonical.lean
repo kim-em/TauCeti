@@ -7,23 +7,27 @@ module
 
 public import Mathlib.CategoryTheory.Sites.EffectiveEpimorphic
 public import Mathlib.CategoryTheory.Sites.Subcanonical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective epimorphisms and Yoneda evaluation in subcanonical sites
 
-In a subcanonical Grothendieck site `(C, J)`, every representable presheaf
-`CategoryTheory.yoneda.obj W` is a `J`-sheaf. Consequently, any morphism `f : U ⟶ V` whose
-singleton generates a `J`-covering sieve on `V` is an effective epimorphism
-(`CategoryTheory.GrothendieckTopology.effectiveEpi_of_generate_singleton_mem`), and evaluating
-`J.yoneda.map g` on a section `f` postcomposes `f` with `g`
-(`CategoryTheory.GrothendieckTopology.yoneda_map_hom_app_apply`).
+In a subcanonical Grothendieck site $`(C, J)`, every representable presheaf
+$`\operatorname{yoneda}(W)` is a $`J`-sheaf. Consequently, any morphism $`f : U \longrightarrow V`
+whose singleton generates a $`J`-covering sieve on $`V` is an effective epimorphism
+({forward}`CategoryTheory.GrothendieckTopology.effectiveEpi_of_generate_singleton_mem`), and
+evaluating $`\operatorname{yoneda}_J(g)` on a section $`f` postcomposes $`f` with $`g`
+({forward}`CategoryTheory.GrothendieckTopology.yoneda_map_hom_app_apply`).
 
-Every sheaf of types `F` is covered by representable sheaves: the family of all morphisms
-`J.uliftYoneda.obj U ⟶ F`, indexed by the sections of `F`, is an effective epimorphic family
-(`CategoryTheory.GrothendieckTopology.effectiveEpiFamily_uliftYonedaEquiv_symm`). A compatible
-family of maps out of these representables descends to `F` by the Yoneda lemma, since a morphism
-in the category of elements of `F` gives a pair of maps identified by the family. This is the
-form of the density of representables used to test finiteness conditions, such as
+Every sheaf of types $`F` is covered by representable sheaves: the family of all morphisms
+$`\operatorname{uliftYoneda}_J(U) \longrightarrow F`, indexed by the sections of $`F`, is an
+effective epimorphic family
+({forward}`CategoryTheory.GrothendieckTopology.effectiveEpiFamily_uliftYonedaEquiv_symm`). A
+compatible family of maps out of these representables descends to $`F` by the Yoneda lemma, since a
+morphism in the category of elements of $`F` gives a pair of maps identified by the family. This is
+the form of the density of representables used to test finiteness conditions, such as
 quasicompactness, on the covers of a sheaf.
 -/
 
@@ -46,8 +50,8 @@ theorem effectiveEpi_of_generate_singleton_mem {C : Type*} [Category* C]
   exact (Subcanonical.isSheaf_of_isRepresentable (J := J) (CategoryTheory.yoneda.obj W))
     (Sieve.generate (.singleton f)) hf
 
-/-- Evaluating the sheaf Yoneda morphism `J.yoneda.map g` on a section `f : W.unop ⟶ X`
-postcomposes `f` with `g`. -/
+/-- Evaluating the sheaf Yoneda morphism {lean}`J.yoneda.map g` on a section {lean}`f : W.unop ⟶ X`
+postcomposes {lean}`f` with {lean}`g`. -/
 @[simp]
 lemma yoneda_map_hom_app_apply {C : Type*} [Category* C] (J : GrothendieckTopology C)
     [J.Subcanonical] {X Y : C} (g : X ⟶ Y) (W : Cᵒᵖ) (f : W.unop ⟶ X) :
@@ -58,9 +62,9 @@ section Density
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [J.Subcanonical]
 
-/-- The descent data of the family of all maps from representable sheaves to a sheaf `F`: a
-compatible family of maps `J.uliftYoneda.obj U ⟶ W` corresponds, by the Yoneda lemma, to
-compatible elements of `W`, which form a morphism `F ⟶ W`. -/
+/-- The descent data of the family of all maps from representable sheaves to a sheaf {lean}`F`: a
+compatible family of maps $`\operatorname{uliftYoneda}_J(U) \longrightarrow W` corresponds, by the
+Yoneda lemma, to compatible elements of {name}`W`, which form a morphism $`F \longrightarrow W`. -/
 private noncomputable def effectiveEpiFamilyStructUliftYonedaEquivSymm
     (F : Sheaf J (Type (max v w))) :
     EffectiveEpiFamilyStruct (fun a : Σ U : C, F.obj.obj (op U) ↦ J.uliftYoneda.{w}.obj a.fst)
@@ -85,9 +89,9 @@ private noncomputable def effectiveEpiFamilyStructUliftYonedaEquivSymm
     rw [uliftYonedaEquiv_comp, Equiv.apply_symm_apply] at hx
     simpa using hx
 
-/-- In a subcanonical site, every sheaf of types `F` is covered by representable sheaves: the
-family of the morphisms `J.uliftYoneda.obj U ⟶ F` corresponding to the sections of `F` is an
-effective epimorphic family. -/
+/-- In a subcanonical site, every sheaf of types {lean}`F` is covered by representable sheaves: the
+family of the morphisms $`\operatorname{uliftYoneda}_J(U) \longrightarrow F` corresponding to the
+sections of {lean}`F` is an effective epimorphic family. -/
 theorem effectiveEpiFamily_uliftYonedaEquiv_symm (F : Sheaf J (Type (max v w))) :
     EffectiveEpiFamily (fun a : Σ U : C, F.obj.obj (op U) ↦ J.uliftYoneda.{w}.obj a.fst)
       (fun a ↦ J.uliftYonedaEquiv.symm a.snd) :=

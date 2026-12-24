@@ -10,30 +10,34 @@ public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import TauCeti.CategoryTheory.Exact.KernelCokernelPair
 public import TauCeti.CategoryTheory.Sites.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact sequences of abelian sheaves without sheafification
 
-Let `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` be a complex of sheaves of abelian groups on a site `(C, J)` in
-which `F₁ ⟶ F₂` is a kernel of `F₂ ⟶ F₃` and `F₂ ⟶ F₃` is locally surjective. This file shows
+Let $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` be a complex
+of sheaves of abelian groups on a site $`(C, J)` in which $`F_1 \longrightarrow F_2` is a kernel of
+$`F_2 \longrightarrow F_3` and $`F_2 \longrightarrow F_3` is locally surjective. This file shows
 that it is a short exact sequence of sheaves.
 
-When `J`-sheafification of abelian presheaves exists, the category of sheaves is abelian and this
-is standard. The point here is that no sheafification is needed: `F₂ ⟶ F₃` is a cokernel of
-`F₁ ⟶ F₂` in sheaves because a morphism `F₂ ⟶ G` to a sheaf killing `F₁` descends to `F₃` by
-gluing its values on local preimages, which are well defined because the kernel of `F₂ ⟶ F₃` is
-computed objectwise. This applies to large sites such as the big étale site of a scheme, where
-sheafification into abelian groups of the same universe is not available and the category of
-sheaves is not known to be abelian.
+When $`J`-sheafification of abelian presheaves exists, the category of sheaves is abelian and this
+is standard. The point here is that no sheafification is needed: $`F_2 \longrightarrow F_3` is a
+cokernel of $`F_1 \longrightarrow F_2` in sheaves because a morphism $`F_2 \longrightarrow G` to a
+sheaf killing $`F_1` descends to $`F_3` by gluing its values on local preimages, which are well
+defined because the kernel of $`F_2 \longrightarrow F_3` is computed objectwise. This applies to
+large sites such as the big étale site of a scheme, where sheafification into abelian groups of the
+same universe is not available and the category of sheaves is not known to be abelian.
 
 ## Main declarations
 
-* `CategoryTheory.ShortComplex.gIsCokernelOfIsLocallySurjective`: a locally surjective morphism
-  `F₂ ⟶ F₃` of abelian sheaves whose kernel is, on sections, the image of `F₁ ⟶ F₂` is a
-  cokernel of `F₁ ⟶ F₂`.
-* `CategoryTheory.ShortComplex.shortExact_of_isLocallySurjective`: a complex of abelian sheaves
-  whose first map is a kernel of the second and whose second map is locally surjective is short
-  exact.
+* {forward}`CategoryTheory.ShortComplex.gIsCokernelOfIsLocallySurjective`: a locally surjective
+  morphism $`F_2 \longrightarrow F_3` of abelian sheaves whose kernel is, on sections, the image of
+  $`F_1 \longrightarrow F_2` is a cokernel of $`F_1 \longrightarrow F_2`.
+* {forward}`CategoryTheory.ShortComplex.shortExact_of_isLocallySurjective`: a complex of abelian
+  sheaves whose first map is a kernel of the second and whose second map is locally surjective is
+  short exact.
 -/
 
 public section
@@ -47,8 +51,9 @@ namespace CategoryTheory.ShortComplex
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
 
-/-- If `S.f` is a kernel of `S.g` in sheaves, then on the sections over every object, every
-section killed by `S.g` comes from `S.X₁`: kernels of sheaves are computed objectwise. -/
+/-- If {lean}`S.f` is a kernel of {lean}`S.g` in sheaves, then on the sections over every object,
+every section killed by {lean}`S.g` comes from {lean}`S.X₁`: kernels of sheaves are computed
+objectwise. -/
 theorem exists_app_eq_of_isLimit (hS : IsLimit (KernelFork.ofι S.f S.zero)) (U : Cᵒᵖ)
     (x : S.X₂.obj.obj U) (hx : S.g.hom.app U x = 0) : ∃ y, S.f.hom.app U y = x := by
   let F := sheafToPresheaf J AddCommGrpCat.{w} ⋙ (evaluation Cᵒᵖ AddCommGrpCat.{w}).obj U
@@ -61,8 +66,8 @@ variable (hS : ∀ (U : Cᵒᵖ) (x : S.X₂.obj.obj U), S.g.hom.app U x = 0 →
   {G : Sheaf J AddCommGrpCat.{w}} (h : S.X₂ ⟶ G) (hh : S.f ≫ h = 0)
 
 include hS hh in
-/-- A morphism `h : S.X₂ ⟶ G` killing `S.X₁` takes the same value on two sections with the same
-image under `S.g`. -/
+/-- A morphism {lean}`h : S.X₂ ⟶ G` killing {lean}`S.X₁` takes the same value on two sections with
+the same image under {lean}`S.g`. -/
 private lemma app_eq_of_app_eq {U : Cᵒᵖ} {a b : S.X₂.obj.obj U}
     (hab : S.g.hom.app U a = S.g.hom.app U b) : h.hom.app U a = h.hom.app U b := by
   obtain ⟨y, hy⟩ := hS U (a - b) (by rw [map_sub, hab, sub_self])
@@ -72,8 +77,9 @@ private lemma app_eq_of_app_eq {U : Cᵒᵖ} {a b : S.X₂.obj.obj U}
 variable [Sheaf.IsLocallySurjective S.g]
 
 include hS hh in
-/-- A section `s` of `S.X₃` has an image in `G`: a section `d` of `G` whose restriction along
-every `φ : V ⟶ U` is the value of `h` on any local preimage of `s|_V` under `S.g`. -/
+/-- A section {lean}`s` of {lean}`S.X₃` has an image in {lean}`G`: a section $`d` of {lean}`G` whose
+restriction along every $`\varphi : V \longrightarrow U` is the value of {lean}`h` on any local
+preimage of $`s|_V` under {lean}`S.g`. -/
 private lemma exists_section (U : Cᵒᵖ) (s : S.X₃.obj.obj U) :
     ∃ d : G.obj.obj U, ∀ ⦃V : C⦄ (φ : V ⟶ U.unop) (t : S.X₂.obj.obj (Opposite.op V)),
       S.g.hom.app _ t = S.X₃.obj.map φ.op s → G.obj.map φ.op d = h.hom.app _ t := by
@@ -93,7 +99,8 @@ private lemma exists_section (U : Cᵒᵖ) (s : S.X₃.obj.obj U) :
   exact ⟨d, fun V φ t ht ↦ (hd φ ⟨t, ht⟩).trans
     (app_eq_of_app_eq hS h hh ((Presheaf.app_localPreimage _ _ _ _).trans ht.symm))⟩
 
-/-- The section of `G` obtained by gluing the values of `h` on local preimages of `s`. -/
+/-- The section of {lean}`G` obtained by gluing the values of {lean}`h` on local preimages of
+{lean}`s`. -/
 private noncomputable def descSection (U : Cᵒᵖ) (s : S.X₃.obj.obj U) : G.obj.obj U :=
   (exists_section hS h hh U s).choose
 
@@ -102,8 +109,8 @@ private lemma map_descSection {U : Cᵒᵖ} (s : S.X₃.obj.obj U) {V : C} (φ :
     G.obj.map φ.op (descSection hS h hh U s) = h.hom.app _ t :=
   (exists_section hS h hh U s).choose_spec φ t ht
 
-/-- The factorization of `h : S.X₂ ⟶ G` through the locally surjective `S.g`, defined by gluing
-the values of `h` on local preimages. -/
+/-- The factorization of {lean}`h : S.X₂ ⟶ G` through the locally surjective {lean}`S.g`, defined by
+gluing the values of {lean}`h` on local preimages. -/
 private noncomputable def desc : S.X₃ ⟶ G where
   hom :=
     { app U := AddCommGrpCat.ofHom
@@ -135,10 +142,10 @@ private lemma g_desc : S.g ≫ desc hS h hh = h := by
   ext U a
   simpa [desc_hom_app_apply] using map_descSection hS h hh (S.g.hom.app U a) (𝟙 U.unop) a (by simp)
 
-/-- **A locally surjective morphism of abelian sheaves is the cokernel of its kernel.** If
-`S.g : S.X₂ ⟶ S.X₃` is a locally surjective morphism of sheaves of abelian groups and every
-section of `S.X₂` killed by `S.g` comes from `S.X₁`, then `S.g` is a cokernel of `S.f`. No
-sheafification is needed. -/
+/-- *A locally surjective morphism of abelian sheaves is the cokernel of its kernel.* If
+{lean}`S.g : S.X₂ ⟶ S.X₃` is a locally surjective morphism of sheaves of abelian groups and every
+section of {lean}`S.X₂` killed by {lean}`S.g` comes from {lean}`S.X₁`, then {lean}`S.g` is a
+cokernel of {lean}`S.f`. No sheafification is needed. -/
 noncomputable def gIsCokernelOfIsLocallySurjective
     (hS : ∀ (U : Cᵒᵖ) (x : S.X₂.obj.obj U), S.g.hom.app U x = 0 → ∃ y, S.f.hom.app U y = x) :
     IsColimit (CokernelCofork.ofπ S.g S.zero) :=
@@ -147,9 +154,10 @@ noncomputable def gIsCokernelOfIsLocallySurjective
 
 end Cokernel
 
-/-- **Short exactness from local surjectivity.** A complex `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of
-abelian groups whose first map is a kernel of the second and whose second map is locally
-surjective is short exact. This holds on every site, without any sheafification. -/
+/-- *Short exactness from local surjectivity.* A complex
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves of
+abelian groups whose first map is a kernel of the second and whose second map is locally surjective
+is short exact. This holds on every site, without any sheafification. -/
 theorem shortExact_of_isLocallySurjective (hS : IsLimit (KernelFork.ofι S.f S.zero))
     [Sheaf.IsLocallySurjective S.g] : S.ShortExact := by
   have : HasZeroObject (Sheaf J AddCommGrpCat.{w}) := hasZeroObject_of_hasTerminal_object

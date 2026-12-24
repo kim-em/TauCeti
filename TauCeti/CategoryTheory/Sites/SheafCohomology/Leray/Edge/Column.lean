@@ -8,41 +8,48 @@ module
 public import TauCeti.Algebra.Homology.SpectralObject.ColumnEdge
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Degeneration
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Edge.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The edge map of the Leray spectral sequence onto the column `p = 0`
+# The edge map of the Leray spectral sequence onto the column $`p = 0`
 
-Let `pb : Sheaf J Ab ⥤ Sheaf K Ab` be an exact functor between categories of abelian sheaves on
-sites `(C, J)` and `(D, K)` with right adjoint `pf`, and `c : ℤ_K ≅ pb ℤ_J` an isomorphism of
-constant sheaves; for a morphism of sites, `pb = f⁻¹` and `pf = f_*`. For an abelian sheaf `F`
-on `(D, K)`, the Leray spectral sequence `E₂^{p,q} = Hᵖ(C, Rᵠ f_* F) ⇒ H^{p+q}(D, F)`
-(`CategoryTheory.Functor.leraySpectralSequence`) is first quadrant, so no differential reaches
-the column `p = 0`, and in total degree `n` it has the edge map
+Let $`pb : \operatorname{Sheaf}(J, \mathrm{Ab}) \to \operatorname{Sheaf}(K, \mathrm{Ab})` be an
+exact functor between categories of abelian sheaves on sites $`(C, J)` and $`(D, K)` with right
+adjoint $`pf`, and $`c : \mathbb{Z}_K \cong pb \mathbb{Z}_J` an isomorphism of constant sheaves; for
+a morphism of sites, $`pb = f^{-1}` and $`pf = f_*`. For an abelian sheaf $`F` on $`(D, K)`, the
+Leray spectral sequence $`E_2^{p,q} = H^p(C, R^q f_* F) \Rightarrow H^{p+q}(D, F)`
+({name}`CategoryTheory.Functor.leraySpectralSequence`) is first quadrant, so no differential reaches
+the column $`p = 0`, and in total degree $`n` it has the edge map
 
-`Hⁿ(D, F) ↠ E_∞^{0,n} ↪ E₂^{0,n} ≅ H⁰(C, Rⁿ f_* F)`
+$`H^n(D, F) \twoheadrightarrow E_\infty^{0,n} \hookrightarrow E_2^{0,n} \cong H^0(C, R^n f_* F)`
 
-(Stacks, Lemma 21.14.5 (0732)). This file defines it (`CategoryTheory.Sheaf.H.lerayColumnEdge`) as
-the edge map `CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX` of the Leray spectral
-object, read through the identification of the abutment with `Hⁿ(D, F)` and of `E₂^{0,n}` with
-`H⁰(C, Rⁿ f_* F)`, and proves that it is natural in `F`. Together with the edge map
-`Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` from the bottom row (`CategoryTheory.Sheaf.H.lerayEdge`), it gives an
-exact sequence
+(Stacks, Lemma 21.14.5 (0732)). This file defines it
+({forward}`CategoryTheory.Sheaf.H.lerayColumnEdge`) as the edge map
+{name}`CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX` of the Leray spectral object,
+read through the identification of the abutment with $`H^n(D, F)` and of $`E_2^{0,n}` with
+$`H^0(C, R^n f_* F)`, and proves that it is natural in $`F`. Together with the edge map
+$`H^n(C, f_* F) \to H^n(D, F)` from the bottom row ({name}`CategoryTheory.Sheaf.H.lerayEdge`), it
+gives an exact sequence
 
-`Hⁿ(C, f_* F) ⟶ Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)`
+$`H^n(C, f_* F) \to H^n(D, F) \to H^0(C, R^n f_* F)`
 
-for `n ≥ 1` as soon as `H^{n-q}(C, R^q f_* F) = 0` for `0 < q < n`
-(`CategoryTheory.Sheaf.H.exact_lerayEdge_lerayColumnEdge`). In degree `1` the condition is empty:
-the image of `H¹(C, f_* F)` in `H¹(D, F)` is the kernel of `H¹(D, F) ⟶ H⁰(C, R¹ f_* F)`, as in
-the five-term exact sequence of the Leray spectral sequence.
+for $`n \ge 1` as soon as $`H^{n-q}(C, R^q f_* F) = 0` for $`0 < q < n`
+({forward}`CategoryTheory.Sheaf.H.exact_lerayEdge_lerayColumnEdge`). In degree $`1` the condition is
+empty: the image of $`H^1(C, f_* F)` in $`H^1(D, F)` is the kernel of
+$`H^1(D, F) \to H^0(C, R^1 f_* F)`, as in the five-term exact sequence of the Leray spectral
+sequence.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.lerayColumnEdge`: the edge map `Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)`.
-* `CategoryTheory.Sheaf.H.lerayColumnEdge_naturality`: naturality in `F`.
-* `CategoryTheory.Sheaf.H.exact_lerayEdge_lerayColumnEdge`: exactness of
-  `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)` under the vanishing of the terms in between.
-* `CategoryTheory.Sheaf.H.lerayColumnEdge_injective`: under the same vanishing, the edge map onto
-  the column `p = 0` is injective when `Hⁿ(C, f_* F)` vanishes.
+* {forward}`CategoryTheory.Sheaf.H.lerayColumnEdge`: the edge map
+  $`H^n(D, F) \to H^0(C, R^n f_* F)`.
+* {forward}`CategoryTheory.Sheaf.H.lerayColumnEdge_naturality`: naturality in $`F`.
+* {forward}`CategoryTheory.Sheaf.H.exact_lerayEdge_lerayColumnEdge`: exactness of
+  $`H^n(C, f_* F) \to H^n(D, F) \to H^0(C, R^n f_* F)` under the vanishing of the terms in between.
+* {forward}`CategoryTheory.Sheaf.H.lerayColumnEdge_injective`: under the same vanishing, the edge
+  map onto the column $`p = 0` is injective when $`H^n(C, f_* F)` vanishes.
 
 ## References
 
@@ -74,19 +81,21 @@ variable {C D : Type*} [Category* C] [Category* D]
     pb.obj ((constantSheaf J AddCommGrpCat.{v}).obj (AddCommGrpCat.of (ULift ℤ))))
 
 omit [HasExt.{w} (Sheaf J AddCommGrpCat.{v})] [HasExt.{w} (Sheaf K AddCommGrpCat.{v})] in
-/-- The Leray spectral object is first quadrant, so `H^m(q + 1 ≤ ⊤)` vanishes for `m ≤ q`: these
-are the vanishing conditions of the edge map onto the column `p = 0` in total degree `q`. -/
+/-- The Leray spectral object is first quadrant, so $`H^m(q + 1 \le \top)` vanishes for $`m \le q`:
+these are the vanishing conditions of the edge map onto the column $`p = 0` in total degree
+{lean}`q`. -/
 private lemma isZero_leraySpectralObject_H (F : Sheaf K AddCommGrpCat.{v}) {m q : ℤ} (h : m ≤ q) :
     IsZero (((pf.leraySpectralObject F).H m).obj
       (mk₁ (homOfLE (le_top : ((q + 1 : ℤ) : EInt) ≤ ⊤)))) :=
   isZero₂_of_isFirstQuadrant _ _ _ _ _ (WithBotTop.coe_lt_coe.2 (by lia))
 
-/-- **The edge map of the Leray spectral sequence onto the column `p = 0`.** In total degree `n`,
-the map `Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)`: the identification of `Hⁿ(D, F)` with the abutment of the
-Leray spectral object, followed by its edge map `abutmentToFirstPageX` to `E₂^{0,n}` and by the
-identification of `E₂^{0,n}` with `H⁰(C, Rⁿ f_* F)`. By `abutmentToEInfty_EInftyToFirstPageX`,
-the edge map `abutmentToFirstPageX` is the projection onto `E_∞^{0,n}` followed by the embedding
-of `E_∞^{0,n}` into `E₂^{0,n}`. -/
+/-- *The edge map of the Leray spectral sequence onto the column $`p = 0`.* In total degree
+{lean}`n`, the map $`H^n(D, F) \to H^0(C, R^n f_* F)`: the identification of $`H^n(D, F)` with the
+abutment of the Leray spectral object, followed by its edge map {name}`abutmentToFirstPageX` to
+$`E_2^{0,n}` and by the identification of $`E_2^{0,n}` with $`H^0(C, R^n f_* F)`. By
+{name}`abutmentToEInfty_EInftyToFirstPageX`, the edge map {name}`abutmentToFirstPageX` is the
+projection onto $`E_{\infty}^{0,n}` followed by the embedding of $`E_{\infty}^{0,n}` into
+$`E_2^{0,n}`. -/
 noncomputable def lerayColumnEdge (F : Sheaf K AddCommGrpCat.{v}) (n : ℕ) :
     (Sheaf.functorH K n).obj F ⟶ (Sheaf.functorH J 0).obj ((pf.rightDerived n).obj F) :=
   (pf.leraySpectralObjectCohomologyAbutmentIso adj c F n).inv ≫
@@ -104,7 +113,7 @@ lemma lerayColumnEdge_def (F : Sheaf K AddCommGrpCat.{v}) (n : ℕ) :
           (isZero₂_of_isFirstQuadrant _ _ _ _ _ (WithBotTop.coe_lt_coe.2 (by lia))) ≫
         (pf.leraySpectralSequenceSecondPageXIso F 0 n).hom := (rfl)
 
-/-- **Naturality of the edge map onto the column `p = 0`** in the coefficient sheaf. -/
+/-- *Naturality of the edge map onto the column $`p = 0`* in the coefficient sheaf. -/
 @[reassoc]
 lemma lerayColumnEdge_naturality {F G : Sheaf K AddCommGrpCat.{v}} (φ : F ⟶ G) (n : ℕ) :
     (Sheaf.functorH K n).map φ ≫ lerayColumnEdge adj c G n =
@@ -124,11 +133,11 @@ lemma lerayColumnEdge_naturality {F G : Sheaf K AddCommGrpCat.{v}} (φ : F ⟶ G
   exacts [isZero_leraySpectralObject_H F (by lia), isZero_leraySpectralObject_H F le_rfl]
 
 attribute [local instance] isGE_rightDerivedFunctor_obj_singleFunctor_obj in
-/-- **Exactness of `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)`.** For `n ≥ 1`, if
-`H^{n-q}(C, R^q f_* F)` vanishes for `0 < q < n`, the image of the edge map
-`Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` from the bottom row (`lerayEdge`) is the kernel of the edge map
-`Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)` onto the column `p = 0` (`lerayColumnEdge`). In degree `n = 1` the
-vanishing condition is empty. -/
+/-- *Exactness of $`H^n(C, f_* F) \to H^n(D, F) \to H^0(C, R^n f_* F)`.* For $`n \ge 1`, if
+$`H^{n-q}(C, R^q f_* F)` vanishes for $`0 < q < n`, the image of the edge map
+$`H^n(C, f_* F) \to H^n(D, F)` from the bottom row ({name}`lerayEdge`) is the kernel of the edge map
+$`H^n(D, F) \to H^0(C, R^n f_* F)` onto the column $`p = 0` ({name}`lerayColumnEdge`). In degree
+$`n = 1` the vanishing condition is empty. -/
 theorem exact_lerayEdge_lerayColumnEdge [pb.Additive] [PreservesFiniteColimits pb]
     (F : Sheaf K AddCommGrpCat.{v}) {n : ℕ}
     (hn : 0 < n)
@@ -185,10 +194,10 @@ theorem exact_lerayEdge_lerayColumnEdge [pb.Additive] [PreservesFiniteColimits p
   rwa [show ⇑(lerayEdge adj c.hom F n) = ⇑(ConcreteCategory.hom B) from
     funext (ConcreteCategory.congr_hom hB)]
 
-/-- **The edge map onto the column `p = 0` is injective when `Hⁿ(C, f_* F)` vanishes.** If
-`H^{n-q}(C, R^q f_* F)` vanishes for `0 < q < n` and `Hⁿ(C, f_* F) = 0`, then the edge map
-`Hⁿ(D, F) ⟶ H⁰(C, Rⁿ f_* F)` is injective. In degrees `n ≤ 1` only the vanishing of
-`Hⁿ(C, f_* F)` is needed. -/
+/-- *The edge map onto the column $`p = 0` is injective when $`H^n(C, f_* F)` vanishes.* If
+$`H^{n-q}(C, R^q f_* F)` vanishes for $`0 < q < n` and $`H^n(C, f_* F) = 0`, then the edge map
+$`H^n(D, F) \to H^0(C, R^n f_* F)` is injective. In degrees $`n \le 1` only the vanishing of
+$`H^n(C, f_* F)` is needed. -/
 theorem lerayColumnEdge_injective (F : Sheaf K AddCommGrpCat.{v}) {n : ℕ}
     (hF : ∀ q : ℕ, 0 < q → q < n → Subsingleton (H ((pf.rightDerived q).obj F) (n - q)))
     (h : Subsingleton (H (pf.obj F) n)) :

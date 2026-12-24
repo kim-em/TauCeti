@@ -13,75 +13,85 @@ public import TauCeti.Algebra.Homology.Ext.AcyclicResolution
 public import TauCeti.Algebra.Homology.HomologicalComplex.FunctorCategory
 public import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of acyclic resolutions compute sheaf cohomology
 
-Let `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` be a resolution of a sheaf of abelian groups `F` on a site, and let
-`V` be an object of the site over which every term `Kʲ` has no cohomology in positive degrees,
-for instance because each `Kʲ` is injective, or flasque on a topological space. Then the complex
-of sections `K⁰(V) ⟶ K¹(V) ⟶ ⋯` computes the cohomology `Hⁿ(V, F)`: every section `s` of `Kⁿ`
-over `V` killed by the differential has a class `[s]` in `Hⁿ(V, F)`, additive in `s`
-(`CategoryTheory.Sheaf.H'.resolutionClass_add`, `CategoryTheory.Sheaf.H'.resolutionClass_zero`,
-`CategoryTheory.Sheaf.H'.resolutionClass_neg` and `CategoryTheory.Sheaf.H'.resolutionClass_sub`),
-every class is of this form
-(`CategoryTheory.Sheaf.H'.resolutionClass_surjective`), and `[s] = 0` exactly when `s` is the
-image of a section of `Kⁿ⁻¹` over `V`, respectively when `s = 0` in degree `0`
-(`CategoryTheory.Sheaf.H'.resolutionClass_succ_eq_zero_iff` and
-`CategoryTheory.Sheaf.H'.resolutionClass_zero_eq_zero_iff`).
-Packaged as an additive equivalence, `Hⁿ(V, F)` is the cohomology in degree `n` of the complex
-of sections (`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution`), naturally in `V`.
-Classes are compatible with restriction
-(`CategoryTheory.Sheaf.H'.cohomologyPresheaf_map_resolutionClass`). So when the terms
-of `K` are acyclic over every object, the homology of the complex of presheaves `K⁰ ⟶ K¹ ⟶ ⋯` is
-the cohomology presheaf `V ↦ Hⁿ(V, F)` (`CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf`).
-This is how higher direct images are computed from injective resolutions, and from resolutions of
-sheaves of modules, whose injective resolutions are flasque but not injective as abelian
-sheaves.
+Let $`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` be a
+resolution of a sheaf of abelian groups $`F` on a site, and let $`V` be an object of the site over
+which every term $`K^j` has no cohomology in positive degrees, for instance because each $`K^j` is
+injective, or flasque on a topological space. Then the complex of sections
+$`K^0(V) \longrightarrow K^1(V) \longrightarrow \cdots` computes the cohomology $`H^n(V, F)`: every
+section $`s` of $`K^n` over $`V` killed by the differential has a class $`[s]` in $`H^n(V, F)`,
+additive in $`s` ({forward}`CategoryTheory.Sheaf.H'.resolutionClass_add`,
+{forward}`CategoryTheory.Sheaf.H'.resolutionClass_zero`,
+{forward}`CategoryTheory.Sheaf.H'.resolutionClass_neg` and
+{forward}`CategoryTheory.Sheaf.H'.resolutionClass_sub`), every class is of this form
+({forward}`CategoryTheory.Sheaf.H'.resolutionClass_surjective`), and $`[s] = 0` exactly when $`s` is
+the image of a section of $`K^{n-1}` over $`V`, respectively when $`s = 0` in degree $`0`
+({forward}`CategoryTheory.Sheaf.H'.resolutionClass_succ_eq_zero_iff` and
+{forward}`CategoryTheory.Sheaf.H'.resolutionClass_zero_eq_zero_iff`). Packaged as an additive
+equivalence, $`H^n(V, F)` is the cohomology in degree $`n` of the complex of sections
+({forward}`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution`), naturally in $`V`. Classes are
+compatible with restriction
+({forward}`CategoryTheory.Sheaf.H'.cohomologyPresheaf_map_resolutionClass`). So when the terms of
+$`K` are acyclic over every object, the homology of the complex of presheaves
+$`K^0 \longrightarrow K^1 \longrightarrow \cdots` is the cohomology presheaf $`V \mapsto H^n(V, F)`
+({forward}`CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf`). This is how higher direct images
+are computed from injective resolutions, and from resolutions of sheaves of modules, whose injective
+resolutions are flasque but not injective as abelian sheaves.
 
-Here `Hⁿ(V, F)` is Mathlib's `CategoryTheory.Sheaf.H'`, the group `Extⁿ(ℤ_V, F)` out of the free
-abelian sheaf `ℤ_V` on `V`, and morphisms `ℤ_V ⟶ G` are the sections of `G` over `V`
-(`TauCeti.CategoryTheory.freeYonedaSheafSectionsEquiv`). So the complex of sections is the complex
-`Hom(ℤ_V, K)`, and the statement is the case `P = ℤ_V` of `CochainComplex.extMk`, which computes
-`Extⁿ(P, F)` from a resolution of `F` acyclic for `Hom(P, -)` by dimension shifting along the short
-exact sequences `0 ⟶ Zʲ ⟶ Kʲ ⟶ Zʲ⁺¹ ⟶ 0` of cycles. In particular, if `Hⁿ⁺¹(V, F) = 0`, then the
-complex of sections is exact in degree `n + 1`
-(`CategoryTheory.Sheaf.H'.exists_d_hom_app_eq_of_resolution`), which is how derived functors are
-shown to vanish.
+Here $`H^n(V, F)` is Mathlib's {name}`CategoryTheory.Sheaf.H'`, the group
+$`\operatorname{Ext}^n(\mathbb{Z}_V, F)` out of the free abelian sheaf $`\mathbb{Z}_V` on $`V`, and
+morphisms $`\mathbb{Z}_V \longrightarrow G` are the sections of $`G` over $`V`
+({name}`TauCeti.CategoryTheory.freeYonedaSheafSectionsEquiv`). So the complex of sections is the
+complex $`\operatorname{Hom}(\mathbb{Z}_V, K)`, and the statement is the case $`P = \mathbb{Z}_V` of
+{name}`CochainComplex.extMk`, which computes $`\operatorname{Ext}^n(P, F)` from a resolution of $`F`
+acyclic for $`\operatorname{Hom}(P, -)` by dimension shifting along the short exact sequences
+$`0 \longrightarrow Z^j \longrightarrow K^j \longrightarrow Z^{j+1} \longrightarrow 0` of cycles. In
+particular, if $`H^{n+1}(V, F) = 0`, then the complex of sections is exact in degree $`n + 1`
+({forward}`CategoryTheory.Sheaf.H'.exists_d_hom_app_eq_of_resolution`), which is how derived
+functors are shown to vanish.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H'.resolutionClass`: the class in `Hⁿ(V, F)` of a section of `Kⁿ` over `V`
-  killed by the differential.
-* `CategoryTheory.Sheaf.H'.resolutionClass_surjective`,
-  `CategoryTheory.Sheaf.H'.resolutionClass_zero_eq_zero_iff` and
-  `CategoryTheory.Sheaf.H'.resolutionClass_succ_eq_zero_iff`: the classes of sections exhaust
-  `Hⁿ(V, F)`, and the sections with zero class are exactly the boundaries.
-* `CategoryTheory.Sheaf.H'.cohomologyZeroSectionsEquiv_resolutionClass`: in degree `0`, the
-  class of the image of a section of `F` is that section, under the identification of `H⁰(V, F)`
-  with the sections of `F` over `V`.
-* `CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution`: the additive equivalence between
-  `Hⁿ(V, F)` and the cohomology of the complex of sections `K(V)`, sending `[s]` to the cohomology
-  class of `s` (`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution_resolutionClass`).
-* `CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution_naturality`: the equivalence is natural in
-  `V`: restriction in the cohomology presheaf corresponds to restriction of sections.
-* `CategoryTheory.Sheaf.H'.exists_d_hom_app_eq_of_resolution`: if `Hⁿ⁺¹(V, F) = 0` and the terms
-  of a resolution `K` of `F` are acyclic over `V`, then every cycle of `K(V)` in degree `n + 1` is
-  a boundary.
-* `CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf`: for a resolution `K` of `F` whose terms
-  are acyclic over every object, the homology of the underlying complex of presheaves is the
-  cohomology presheaf of `F`.
-* `CategoryTheory.Sheaf.H'.cohomologyPresheafFunctor_map_app_resolutionClass` and
-  `CategoryTheory.Sheaf.H'.homologyMap_comp_homologyIsoCohomologyPresheaf_hom`: classes of sections
-  and the comparison `homologyIsoCohomologyPresheaf` are natural in morphisms of resolutions.
-* `CategoryTheory.InjectiveResolution.presheafComplex`: the complex of presheaves underlying an
-  injective resolution of an abelian sheaf.
-* `CategoryTheory.InjectiveResolution.ι₀_comp_d_hom_app_apply`: on sections, the augmentation
-  `F ⟶ I⁰` of an injective resolution is killed by the differential.
+* {forward}`CategoryTheory.Sheaf.H'.resolutionClass`: the class in $`H^n(V, F)` of a section of
+  $`K^n` over $`V` killed by the differential.
+* {forward}`CategoryTheory.Sheaf.H'.resolutionClass_surjective`,
+  {forward}`CategoryTheory.Sheaf.H'.resolutionClass_zero_eq_zero_iff` and
+  {forward}`CategoryTheory.Sheaf.H'.resolutionClass_succ_eq_zero_iff`: the classes of sections
+  exhaust $`H^n(V, F)`, and the sections with zero class are exactly the boundaries.
+* {forward}`CategoryTheory.Sheaf.H'.cohomologyZeroSectionsEquiv_resolutionClass`: in degree $`0`,
+  the class of the image of a section of $`F` is that section, under the identification of
+  $`H^0(V, F)` with the sections of $`F` over $`V`.
+* {forward}`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution`: the additive equivalence between
+  $`H^n(V, F)` and the cohomology of the complex of sections $`K(V)`, sending $`[s]` to the
+  cohomology class of $`s`
+  ({forward}`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution_resolutionClass`).
+* {forward}`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution_naturality`: the equivalence is
+  natural in $`V`: restriction in the cohomology presheaf corresponds to restriction of sections.
+* {forward}`CategoryTheory.Sheaf.H'.exists_d_hom_app_eq_of_resolution`: if $`H^{n+1}(V, F) = 0` and
+  the terms of a resolution $`K` of $`F` are acyclic over $`V`, then every cycle of $`K(V)` in
+  degree $`n + 1` is a boundary.
+* {forward}`CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf`: for a resolution $`K` of $`F`
+  whose terms are acyclic over every object, the homology of the underlying complex of presheaves is
+  the cohomology presheaf of $`F`.
+* {forward}`CategoryTheory.Sheaf.H'.cohomologyPresheafFunctor_map_app_resolutionClass` and
+  {forward}`CategoryTheory.Sheaf.H'.homologyMap_comp_homologyIsoCohomologyPresheaf_hom`: classes of
+  sections and the comparison
+  {forward (full := CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf)}`homologyIsoCohomologyPresheaf`
+  are natural in morphisms of resolutions.
+* {forward}`CategoryTheory.InjectiveResolution.presheafComplex`: the complex of presheaves
+  underlying an injective resolution of an abelian sheaf.
+* {forward}`CategoryTheory.InjectiveResolution.ι₀_comp_d_hom_app_apply`: on sections, the
+  augmentation $`F \longrightarrow I^0` of an injective resolution is killed by the differential.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.1.2A.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition III.1.2A.
 * The Stacks Project, Cohomology of Sheaves, Lemma 20.12.3 (tag 09SY), for flasque resolutions.
 -/
 
@@ -107,18 +117,21 @@ variable [HasExt.{w} (Sheaf J AddCommGrpCat.{v})] (ι : F ⟶ K.X 0) [Mono ι] (
   (hι' : (ShortComplex.mk ι (K.d 0 1) hι).Exact) (hK : ∀ j, K.ExactAt (j + 1)) (V : C)
   (hKV : ∀ j k, Subsingleton ((K.X j).H' (k + 1) V))
 
-/-- The class `[s]` in `Hⁿ(V, F)` of a section `s` of `Kⁿ` over `V` killed by the differential,
-for a resolution `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯`. It is `CochainComplex.extMk` applied to the morphism
-from the free abelian sheaf on `V` corresponding to `s`, transported to `Hⁿ(V, F)` along
-`CategoryTheory.Sheaf.H'AddEquivExt`. -/
+/-- The class $`[s]` in $`H^n(V, F)` of a section {lean}`s` of $`K^n` over {lean}`V` killed by the
+differential, for a resolution
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots`. It is
+{name}`CochainComplex.extMk` applied to the morphism from the free abelian sheaf on {lean}`V`
+corresponding to {lean}`s`, transported to $`H^n(V, F)` along
+{name}`CategoryTheory.Sheaf.H'AddEquivExt`. -/
 noncomputable def resolutionClass {n : ℕ} (s : (K.X n).obj.obj (op V))
     (hs : (K.d n (n + 1)).hom.app (op V) s = 0) : F.H' n V :=
   (F.H'AddEquivExt n V).symm <| K.extMk ι hι hι' hK
     ((freeYonedaSheafSectionsEquiv J V (K.X n)).symm s)
     (by rw [freeYonedaSheafSectionsEquiv_symm_naturality_right, hs, map_zero])
 
-/-- `resolutionClass` is `CochainComplex.extMk` applied to the morphism from the free abelian sheaf
-on `V` corresponding to the section, transported along `CategoryTheory.Sheaf.H'AddEquivExt`. -/
+/-- {name}`resolutionClass` is {name}`CochainComplex.extMk` applied to the morphism from the free
+abelian sheaf on {lean}`V` corresponding to the section, transported along
+{name}`CategoryTheory.Sheaf.H'AddEquivExt`. -/
 lemma resolutionClass_def {n : ℕ} (s : (K.X n).obj.obj (op V))
     (hs : (K.d n (n + 1)).hom.app (op V) s = 0) :
     resolutionClass ι hι hι' hK V s hs =
@@ -161,9 +174,9 @@ theorem resolutionClass_sub {n : ℕ} (s t : (K.X n).obj.obj (op V))
   exact map_sub _ s t
 
 include hKV in
-/-- **Every class in `Hⁿ(V, F)` is the class of a section** of `Kⁿ` over `V` killed by the
-differential, when the terms of the resolution `K` of `F` have no cohomology over `V` in positive
-degrees. -/
+/-- *Every class in $`H^n(V, F)` is the class of a section* of $`K^n` over {lean}`V` killed by the
+differential, when the terms of the resolution {lean}`K` of {lean}`F` have no cohomology over
+{lean}`V` in positive degrees. -/
 theorem resolutionClass_surjective {n : ℕ} (x : F.H' n V) :
     ∃ (s : (K.X n).obj.obj (op V)) (hs : (K.d n (n + 1)).hom.app (op V) s = 0),
       resolutionClass ι hι hι' hK V s hs = x := by
@@ -175,8 +188,8 @@ theorem resolutionClass_surjective {n : ℕ} (x : F.H' n V) :
   congr 1
   exact AddEquiv.symm_apply_apply _ f
 
-/-- In degree `0` a section of `K⁰` over `V` killed by the differential has zero class only if it
-is zero. -/
+/-- In degree $`0` a section of $`K^0` over {lean}`V` killed by the differential has zero class only
+if it is zero. -/
 theorem resolutionClass_zero_eq_zero_iff (s : (K.X 0).obj.obj (op V))
     (hs : (K.d 0 (0 + 1)).hom.app (op V) s = 0) :
     resolutionClass ι hι hι' hK V s hs = 0 ↔ s = 0 := by
@@ -185,10 +198,10 @@ theorem resolutionClass_zero_eq_zero_iff (s : (K.X 0).obj.obj (op V))
     (freeYonedaSheafSectionsEquiv J V (K.X 0)).injective, AddEquiv.apply_symm_apply]
 
 include hKV in
-/-- **A section has zero class exactly when it is a boundary**: for a resolution `K` of `F`
-whose terms have no cohomology over `V` in positive degrees, the class in `Hⁿ⁺¹(V, F)` of a
-section `s` of `Kⁿ⁺¹` over `V` killed by the differential vanishes exactly when `s` is the image of
-a section of `Kⁿ` over `V`. -/
+/-- *A section has zero class exactly when it is a boundary*: for a resolution {lean}`K` of
+{lean}`F` whose terms have no cohomology over {lean}`V` in positive degrees, the class in
+$`H^{n+1}(V, F)` of a section {lean}`s` of $`K^{n+1}` over {lean}`V` killed by the differential
+vanishes exactly when {lean}`s` is the image of a section of $`K^n` over {lean}`V`. -/
 theorem resolutionClass_succ_eq_zero_iff {n : ℕ} (s : (K.X (n + 1)).obj.obj (op V))
     (hs : (K.d (n + 1) (n + 1 + 1)).hom.app (op V) s = 0) :
     resolutionClass ι hι hι' hK V s hs = 0 ↔
@@ -201,11 +214,13 @@ theorem resolutionClass_succ_eq_zero_iff {n : ℕ} (s : (K.X (n + 1)).obj.obj (o
   · rw [← freeYonedaSheafSectionsEquiv_naturality_right, hg, AddEquiv.apply_symm_apply]
   · rw [freeYonedaSheafSectionsEquiv_symm_naturality_right, ht]
 
-/-- **Sheaf cohomology from an acyclic resolution.** Let `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` be a resolution of
-a sheaf of abelian groups `F` whose terms have no cohomology in positive degrees over an object `V`
-of the site. Then `Hⁿ(V, F)` is the cohomology in degree `n` of the complex of sections
-`K⁰(V) ⟶ K¹(V) ⟶ ⋯`. The class `[s]` of a section corresponds to the cohomology class of `s`
-(`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution_resolutionClass`). -/
+/-- *Sheaf cohomology from an acyclic resolution.* Let
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` be a
+resolution of a sheaf of abelian groups {lean}`F` whose terms have no cohomology in positive degrees
+over an object {lean}`V` of the site. Then $`H^n(V, F)` is the cohomology in degree {lean}`n` of the
+complex of sections $`K^0(V) \longrightarrow K^1(V) \longrightarrow \cdots`. The class $`[s]` of a
+section corresponds to the cohomology class of $`s`
+({forward}`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution_resolutionClass`). -/
 noncomputable def addEquivHomologyOfResolution (n : ℕ) :
     F.H' n V ≃+ (((sheafToPresheaf J AddCommGrpCat.{v} ⋙
       (evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op V)).mapHomologicalComplex _).obj
@@ -215,9 +230,9 @@ noncomputable def addEquivHomologyOfResolution (n : ℕ) :
     (sheafToPresheaf J AddCommGrpCat.{v} ⋙ (evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op V))
     (freeYonedaSheafCorepresentableBy J V) n
 
-/-- `CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution` sends the class `[s]` in `Hⁿ(V, F)` of
-a section `s` of `Kⁿ` over `V` killed by the differential to the cohomology class of `s` in the
-complex of sections `K(V)`. -/
+/-- {name}`CategoryTheory.Sheaf.H'.addEquivHomologyOfResolution` sends the class $`[s]` in
+$`H^n(V, F)` of a section {lean}`s` of $`K^n` over {lean}`V` killed by the differential to the
+cohomology class of {lean}`s` in the complex of sections $`K(V)`. -/
 theorem addEquivHomologyOfResolution_resolutionClass {n : ℕ} (s : (K.X n).obj.obj (op V))
     (hs : (K.d n (n + 1)).hom.app (op V) s = 0)
     (c : (((sheafToPresheaf J AddCommGrpCat.{v} ⋙
@@ -235,9 +250,10 @@ theorem addEquivHomologyOfResolution_resolutionClass {n : ℕ} (s : (K.X n).obj.
   exact K.extAddEquivHomologyOfResolution_extMk ι hι hι' hK _ _ _ _ _ _
     (by rw [hc, freeYonedaSheafCorepresentableBy_homEquiv, AddEquiv.apply_symm_apply])
 
-/-- **Naturality of sheaf cohomology from an acyclic resolution** in the object of the site: for
-`i : V' ⟶ V`, the restriction map `Hⁿ(V, F) ⟶ Hⁿ(V', F)` of the cohomology presheaf corresponds
-to the map induced in cohomology by the restriction of sections `K(V) ⟶ K(V')`. -/
+/-- *Naturality of sheaf cohomology from an acyclic resolution* in the object of the site: for
+$`i : V' \longrightarrow V`, the restriction map $`H^n(V, F) \longrightarrow H^n(V', F)` of the
+cohomology presheaf corresponds to the map induced in cohomology by the restriction of sections
+$`K(V) \longrightarrow K(V')`. -/
 theorem addEquivHomologyOfResolution_naturality {V V' : C} (i : V' ⟶ V)
     (hKV : ∀ j k, Subsingleton ((K.X j).H' (k + 1) V))
     (hKV' : ∀ j k, Subsingleton ((K.X j).H' (k + 1) V')) (n : ℕ) (x : F.H' n V) :
@@ -261,18 +277,20 @@ theorem addEquivHomologyOfResolution_naturality {V V' : C} (i : V' ⟶ V)
       exact freeYonedaSheafSectionsEquiv_naturality_left J i _ f) n _
 
 include hι' hK hKV in
-/-- **Exactness of sections of an acyclic resolution**, in the form used to show that derived
-functors vanish. Let `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` be a resolution of a sheaf of abelian groups `F`
-whose terms have no cohomology in positive degrees over an object `V` of the site. If
-`Hⁿ⁺¹(V, F) = 0`, then every section of `Kⁿ⁺¹` over `V` killed by the differential is the image
-of a section of `Kⁿ` over `V`: the complex of sections `K(V)` is exact in degree `n + 1`. -/
+/-- *Exactness of sections of an acyclic resolution*, in the form used to show that derived functors
+vanish. Let $`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` be
+a resolution of a sheaf of abelian groups {lean}`F` whose terms have no cohomology in positive
+degrees over an object {lean}`V` of the site. If $`H^{n+1}(V, F) = 0`, then every section of
+$`K^{n+1}` over {lean}`V` killed by the differential is the image of a section of $`K^n` over
+{lean}`V`: the complex of sections $`K(V)` is exact in degree $`n + 1`. -/
 theorem exists_d_hom_app_eq_of_resolution (n : ℕ) (hF : Subsingleton (F.H' (n + 1) V))
     (s : (K.X (n + 1)).obj.obj (op V)) (hs : (K.d (n + 1) (n + 2)).hom.app (op V) s = 0) :
     ∃ t : (K.X n).obj.obj (op V), (K.d n (n + 1)).hom.app (op V) t = s :=
   (resolutionClass_succ_eq_zero_iff ι hι hι' hK V hKV s hs).1 (hF.elim _ _)
 
-/-- **Classes of sections are compatible with restriction**: restricting the class of a section
-`s` of `Kⁿ` over `V` along `i : U ⟶ V` gives the class of the restricted section. -/
+/-- *Classes of sections are compatible with restriction*: restricting the class of a section
+{lean}`s` of $`K^n` over {lean}`V` along $`i : U \longrightarrow V` gives the class of the
+restricted section. -/
 @[simp]
 theorem cohomologyPresheaf_map_resolutionClass {U : C} (i : U ⟶ V) {n : ℕ}
     (s : (K.X n).obj.obj (op V)) (hs : (K.d n (n + 1)).hom.app (op V) s = 0) :
@@ -295,9 +313,10 @@ variable {F' : Sheaf J AddCommGrpCat.{v}} {K' : CochainComplex (Sheaf J AddCommG
   {φ : F ⟶ F'} {ψ : K ⟶ K'} (hψ : ι ≫ ψ.f 0 = φ ≫ ι')
 
 include hψ in
-/-- **Classes of sections are natural in morphisms of resolutions**: for a chain map `ψ : K ⟶ K'`
-lifting `φ : F ⟶ F'`, the map `Hⁿ(V, F) ⟶ Hⁿ(V, F')` induced by `φ` sends the class of a section
-`s` of `Kⁿ` over `V` to the class of its image under `ψ`. -/
+/-- *Classes of sections are natural in morphisms of resolutions*: for a chain map
+$`\psi : K \longrightarrow K'` lifting $`\varphi : F \longrightarrow F'`, the map
+$`H^n(V, F) \longrightarrow H^n(V, F')` induced by {lean}`φ` sends the class of a section {lean}`s`
+of $`K^n` over {lean}`V` to the class of its image under {lean}`ψ`. -/
 theorem cohomologyPresheafFunctor_map_app_resolutionClass {n : ℕ} (s : (K.X n).obj.obj (op V))
     (hs : (K.d n (n + 1)).hom.app (op V) s = 0) :
     ((cohomologyPresheafFunctor J n).map φ).app (op V) (resolutionClass ι hι hι' hK V s hs) =
@@ -324,9 +343,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (hι' : (ShortComplex.mk ι (K.d 0 1) hι).Exact) (hK : ∀ j, K.ExactAt (j + 1))
   (hKV : ∀ V j k, Subsingleton ((K.X j).H' (k + 1) V)) (n : ℕ)
 
-/-- In degree `0`, a section `s` of `K⁰` over `V` which is the image under the augmentation
-`ι : F ⟶ K⁰` of a section `t` of `F` has class corresponding to `t` under the identification of
-`H⁰(V, F)` with the sections of `F` over `V`. -/
+/-- In degree $`0`, a section {lean}`s` of $`K^0` over {lean}`V` which is the image under the
+augmentation $`\iota : F \longrightarrow K^0` of a section {lean}`t` of {lean}`F` has class
+corresponding to {lean}`t` under the identification of $`H^0(V, F)` with the sections of {lean}`F`
+over {lean}`V`. -/
 lemma cohomologyZeroSectionsEquiv_resolutionClass (V : C) (t : F.obj.obj (op V))
     {s : (K.X 0).obj.obj (op V)} (hs : (K.d 0 (0 + 1)).hom.app (op V) s = 0)
     (hts : ι.hom.app (op V) t = s) :
@@ -349,8 +369,8 @@ private abbrev sectionsComplex (K : CochainComplex (Sheaf J AddCommGrpCat.{v}) �
   ((sheafToPresheaf J AddCommGrpCat.{v}).mapHomologicalComplex _).obj K
 
 omit [HasSheafify J AddCommGrpCat.{v}] [HasExt.{v} (Sheaf J AddCommGrpCat.{v})] in
-/-- A cycle in degree `n` of the complex of sections over `U` of a complex of sheaves `K` is a
-section of `Kⁿ` over `U` killed by the differential. -/
+/-- A cycle in degree {lean}`n` of the complex of sections over {lean}`U` of a complex of sheaves
+{lean}`K` is a section of $`K^n` over {lean}`U` killed by the differential. -/
 lemma d_hom_app_iCycles_app {U : Cᵒᵖ}
     (z : ((((sheafToPresheaf J AddCommGrpCat.{v}).mapHomologicalComplex _).obj K).cycles n).obj
       U) :
@@ -361,7 +381,7 @@ lemma d_hom_app_iCycles_app {U : Cᵒᵖ}
     ((((sheafToPresheaf J AddCommGrpCat.{v}).mapHomologicalComplex _).obj K).iCycles_d n (n + 1))
   simpa using h
 
-/-- The class in `Hⁿ(U, F)` of a cycle of the complex of sections over `U`. -/
+/-- The class in $`H^n(U, F)` of a cycle of the complex of sections over {lean}`U`. -/
 private noncomputable def cyclesToH' (U : Cᵒᵖ) :
     ((sectionsComplex K).cycles n).obj U →+ F.H' n U.unop :=
   AddMonoidHom.mk' (fun z ↦ resolutionClass ι hι hι' hK U.unop
@@ -451,18 +471,20 @@ private lemma isIso_homologyToCohomologyPresheaf :
     obtain ⟨z, rfl⟩ := (sectionsComplex K).exists_iCycles_app_eq (n + 1) (by simp) s hs
     exact ⟨((sectionsComplex K).homologyπ n).app U z, hfac z⟩
 
-/-- **The sections of an acyclic resolution compute sheaf cohomology.** For a resolution
-`0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` of an abelian sheaf `F` whose terms have no cohomology in positive degrees
-over any object of the site, the homology in degree `n` of the complex of presheaves
-`K⁰ ⟶ K¹ ⟶ ⋯` is the cohomology presheaf `U ↦ Hⁿ(U, F)`. -/
+/-- *The sections of an acyclic resolution compute sheaf cohomology.* For a resolution
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` of an abelian
+sheaf {lean}`F` whose terms have no cohomology in positive degrees over any object of the site, the
+homology in degree {lean}`n` of the complex of presheaves
+$`K^0 \longrightarrow K^1 \longrightarrow \cdots` is the cohomology presheaf $`U \mapsto H^n(U, F)`.
+-/
 noncomputable def homologyIsoCohomologyPresheaf :
     (((sheafToPresheaf J AddCommGrpCat.{v}).mapHomologicalComplex _).obj K).homology n ≅
       F.cohomologyPresheaf n :=
   haveI := isIso_homologyToCohomologyPresheaf ι hι hι' hK hKV n
   asIso (homologyToCohomologyPresheaf ι hι hι' hK hKV n)
 
-/-- Under `homologyIsoCohomologyPresheaf`, the homology class of a cycle `s ∈ Kⁿ(U)` is its class
-`resolutionClass` in `Hⁿ(U, F)`. -/
+/-- Under {name}`homologyIsoCohomologyPresheaf`, the homology class of a cycle $`s \in K^n(U)` is
+its class {name}`resolutionClass` in $`H^n(U, F)`. -/
 @[simp]
 lemma homologyIsoCohomologyPresheaf_hom_app_homologyπ_apply (U : Cᵒᵖ)
     (z : ((((sheafToPresheaf J AddCommGrpCat.{v}).mapHomologicalComplex _).obj K).cycles n).obj
@@ -485,9 +507,10 @@ variable {F' : Sheaf J AddCommGrpCat.{v}} {K' : CochainComplex (Sheaf J AddCommG
   {φ : F ⟶ F'} {ψ : K ⟶ K'} (hψ : ι ≫ ψ.f 0 = φ ≫ ι')
 
 include hψ in
-/-- `homologyIsoCohomologyPresheaf` is natural in morphisms of resolutions: for a chain map
-`ψ : K ⟶ K'` lifting `φ : F ⟶ F'`, the map induced by `ψ` on the homology of the complexes of
-presheaves corresponds to the map `Hⁿ(-, F) ⟶ Hⁿ(-, F')` induced by `φ`. -/
+/-- {name}`homologyIsoCohomologyPresheaf` is natural in morphisms of resolutions: for a chain map
+$`\psi : K \longrightarrow K'` lifting $`\varphi : F \longrightarrow F'`, the map induced by
+{lean}`ψ` on the homology of the complexes of presheaves corresponds to the map
+$`H^n(-, F) \longrightarrow H^n(-, F')` induced by {lean}`φ`. -/
 @[reassoc]
 lemma homologyMap_comp_homologyIsoCohomologyPresheaf_hom :
     HomologicalComplex.homologyMap
@@ -521,8 +544,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 abbrev presheafComplex (R : InjectiveResolution F) : CochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{v}) ℕ :=
   ((sheafToPresheaf J AddCommGrpCat.{v}).mapHomologicalComplex _).obj R.cocomplex
 
-/-- The differential `I⁰ ⟶ I¹` of an injective resolution kills the sections coming from the
-resolved sheaf: the elementwise form of `CategoryTheory.InjectiveResolution.ι₀_comp_d`. -/
+/-- The differential $`I^0 \longrightarrow I^1` of an injective resolution kills the sections coming
+from the resolved sheaf: the elementwise form of
+{name}`CategoryTheory.InjectiveResolution.ι₀_comp_d`. -/
 @[simp]
 theorem ι₀_comp_d_hom_app_apply (R : InjectiveResolution F) (U : Cᵒᵖ) (f : F.obj.obj U) :
     (R.cocomplex.d 0 1).hom.app U (R.ι₀.hom.app U f) = 0 := by

@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulated envelopes and exact functors
 
-For a class `P` of objects of a pretriangulated category, `P.triangEnvelope` is the triangulated
-envelope of `P`: the retracts of the objects that finitely many extensions build from shifts of
-objects of `P`. If the category is triangulated, the envelope is closed under cones. If moreover `P`
-is not empty, the envelope is the thick subcategory that `P` generates. The envelope of the empty
-class is empty. So it is not a thick subcategory, because a thick subcategory contains the zero
-objects.
+For a class $`P` of objects of a pretriangulated category,
+{name (scope := "Mathlib.CategoryTheory.Triangulated.Generators")}`CategoryTheory.ObjectProperty.triangEnvelope`
+of $`P` is the triangulated envelope of $`P`: the retracts of the objects that finitely many
+extensions build from shifts of objects of $`P`. If the category is triangulated, the envelope is
+closed under cones. If moreover $`P` is not empty, the envelope is the thick subcategory that $`P`
+generates. The envelope of the empty class is empty. So it is not a thick subcategory, because a
+thick subcategory contains the zero objects.
 
 This file proves that an exact functor respects triangulated envelopes. It also proves, for a
 triangulated target category, that the images of the objects of a generating class have the same
@@ -23,12 +27,12 @@ envelope as the image of the functor.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.triangEnvelope_bot`: the empty class has empty envelope.
-* `CategoryTheory.Functor.triangEnvelope_map_triangEnvelope`: taking the envelope before mapping
-  does not change the envelope of the image.
-* `CategoryTheory.Functor.triangEnvelope_essImage_eq_map`: if the target category is triangulated
-  and `P` is a classical generator of `C`, then the images of the objects of `P` have the same
-  triangulated envelope as the image of the functor.
+* {forward}`CategoryTheory.ObjectProperty.triangEnvelope_bot`: the empty class has empty envelope.
+* {forward}`CategoryTheory.Functor.triangEnvelope_map_triangEnvelope`: taking the envelope before
+  mapping does not change the envelope of the image.
+* {forward}`CategoryTheory.Functor.triangEnvelope_essImage_eq_map`: if the target category is
+  triangulated and $`P` is a classical generator of $`C`, then the images of the objects of $`P`
+  have the same triangulated envelope as the image of the functor.
 -/
 
 public section
@@ -72,8 +76,8 @@ theorem triangEnvelope_map_triangEnvelope [CategoryTheory.IsTriangulated D]
     exact (P.map F).le_triangEnvelope
   · rw [P.not_nonempty_iff_eq_bot.mp h, triangEnvelope_bot]
 
-/-- If the triangulated envelope of `P` is all of `C`, then the images of the objects of `P` under
-an exact functor have the same triangulated envelope as the image of the functor. -/
+/-- If the triangulated envelope of {lean}`P` is all of {lean}`C`, then the images of the objects of
+{lean}`P` under an exact functor have the same triangulated envelope as the image of the functor. -/
 theorem triangEnvelope_essImage_eq_map [CategoryTheory.IsTriangulated D] {P : ObjectProperty C}
     (hP : P.IsClassicalTriangulatedGenerator) :
     F.essImage.triangEnvelope = (P.map F).triangEnvelope := by

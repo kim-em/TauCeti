@@ -9,21 +9,25 @@ public import Mathlib.Algebra.Category.Grp.EpiMono
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.CategoryTheory.Subfunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilators of sections of abelian-group-valued functors
 
-For a section `s ∈ N(c)` of a functor `N : C ⥤ AddCommGrpCat`, the maps `f : c ⟶ d` with
-`N(f)(s) = 0` form a subfunctor of the corepresentable functor of `c`
-(`CategoryTheory.Functor.annihilatorSubfunctor`). The annihilator of `0` is `⊤`; annihilators are
-unchanged by negation, contain the intersection of the annihilators of two summands, grow along
-maps and are preserved by monomorphisms.
+For a section $`s \in N(c)` of a functor $`N` from $`C` to {name}`AddCommGrpCat`, the maps
+$`f : c \longrightarrow d` with $`N(f)(s) = 0` form a subfunctor of the corepresentable functor of
+$`c` ({forward}`CategoryTheory.Functor.annihilatorSubfunctor`). The annihilator of $`0` is $`\top`;
+annihilators are unchanged by negation, contain the intersection of the annihilators of two
+summands, grow along maps and are preserved by monomorphisms.
 
 ## References
 
 * https://github.com/TauCetiProject/TauCeti/pull/55517 (Zariski excision for relative functor
-  cohomology and `IsFiniteLerayHirsch`): `CategoryTheory.Functor.annihilatorSubfunctor` and
-  `CategoryTheory.Functor.mem_annihilatorSubfunctor_iff` are adapted from it.
+  cohomology and the finite Leray–Hirsch property):
+  {forward}`CategoryTheory.Functor.annihilatorSubfunctor` and
+  {forward}`CategoryTheory.Functor.mem_annihilatorSubfunctor_iff` are adapted from it.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Applying `(uliftCoyoneda.obj (Opposite.op c)).map f` postcomposes the underlying morphism with
-`f`. -/
+/-- Applying {lean}`(uliftCoyoneda.obj (Opposite.op c)).map f` postcomposes the underlying morphism
+with {lean}`f`. -/
 @[simp]
 lemma uliftCoyoneda_obj_map_down {c d d' : C} (f : d ⟶ d')
     (g : (uliftCoyoneda.{w}.obj (Opposite.op c)).obj d) :
@@ -46,8 +50,9 @@ lemma uliftCoyoneda_obj_map_down {c d d' : C} (f : d ⟶ d')
 
 namespace Functor
 
-/-- For a section `s ∈ N(c)` of `N : C ⥤ AddCommGrpCat`, the subfunctor of the corepresentable
-functor of `c` consisting of the maps `f : c ⟶ d` with `N(f)(s) = 0`. -/
+/-- For a section $`s \in N(c)` of {lean}`N : C ⥤ AddCommGrpCat`, the subfunctor of the
+corepresentable functor of {lean}`c` consisting of the maps $`f : c \longrightarrow d` with
+$`N(f)(s) = 0`. -/
 def annihilatorSubfunctor (N : C ⥤ AddCommGrpCat.{w'}) {c : C} (s : N.obj c) :
     Subfunctor (uliftCoyoneda.{w}.obj (Opposite.op c)) where
   obj d := {f | N.map f.down s = 0}
@@ -55,7 +60,7 @@ def annihilatorSubfunctor (N : C ⥤ AddCommGrpCat.{w'}) {c : C} (s : N.obj c) :
     simp only [Set.mem_preimage, Set.mem_ofPred_eq] at hf ⊢
     simp [hf]
 
-/-- Membership in `N.annihilatorSubfunctor s`. -/
+/-- Membership in {lean}`N.annihilatorSubfunctor s`. -/
 @[simp]
 lemma mem_annihilatorSubfunctor_iff (N : C ⥤ AddCommGrpCat.{w'}) {c : C} (s : N.obj c) {d : C}
     (f : (uliftCoyoneda.{w}.obj (Opposite.op c)).obj d) :
@@ -83,9 +88,9 @@ lemma annihilatorSubfunctor_neg (N : C ⥤ AddCommGrpCat.{w'}) {c : C} (s : N.ob
   ext d f
   simp only [mem_annihilatorSubfunctor_iff, _root_.map_neg, neg_eq_zero]
 
-/-- Given a predicate `P` on subfunctors of `uliftCoyoneda.{w}.obj (Opposite.op c)` holding for `⊤`
-and closed under binary intersection and enlargement, the sections of `N(c)` whose annihilator
-subfunctor satisfies `P` form an additive subgroup of `N(c)`. -/
+/-- Given a predicate {lean}`P` on subfunctors of {lean}`uliftCoyoneda.{w}.obj (Opposite.op c)`
+holding for $`\top` and closed under binary intersection and enlargement, the sections of $`N(c)`
+whose annihilator subfunctor satisfies {lean}`P` form an additive subgroup of $`N(c)`. -/
 def annihilatorSubgroup (N : C ⥤ AddCommGrpCat.{w'}) (c : C)
     (P : Subfunctor (uliftCoyoneda.{w}.obj (Opposite.op c)) → Prop)
     (htop : P ⊤) (hinf : ∀ ⦃U V⦄, P U → P V → P (U ⊓ V))
@@ -95,7 +100,7 @@ def annihilatorSubgroup (N : C ⥤ AddCommGrpCat.{w'}) (c : C)
   add_mem' ha hb := hmono (inf_le_annihilatorSubfunctor_add N _ _) (hinf ha hb)
   neg_mem' ha := hmono (annihilatorSubfunctor_neg N _).ge ha
 
-/-- Membership in `N.annihilatorSubgroup c P htop hinf hmono`. -/
+/-- Membership in {lean}`N.annihilatorSubgroup c P htop hinf hmono`. -/
 @[simp]
 lemma mem_annihilatorSubgroup_iff (N : C ⥤ AddCommGrpCat.{w'}) (c : C)
     (P : Subfunctor (uliftCoyoneda.{w}.obj (Opposite.op c)) → Prop)
@@ -108,14 +113,14 @@ end Functor
 
 namespace NatTrans
 
-/-- A map `p : N ⟶ N'` can only enlarge annihilators. -/
+/-- A map $`p : N \longrightarrow N'` can only enlarge annihilators. -/
 lemma annihilatorSubfunctor_le_app {N N' : C ⥤ AddCommGrpCat.{w'}} (p : N ⟶ N') {c : C}
     (s : N.obj c) :
     N.annihilatorSubfunctor.{w} s ≤ N'.annihilatorSubfunctor (p.app c s) := fun d f hf ↦ by
   simp only [Functor.mem_annihilatorSubfunctor_iff] at hf ⊢
   rw [← NatTrans.naturality_apply p f.down s, hf, _root_.map_zero]
 
-/-- A monomorphism `p : N ⟶ N'` preserves annihilators. -/
+/-- A monomorphism $`p : N \longrightarrow N'` preserves annihilators. -/
 @[simp]
 lemma annihilatorSubfunctor_app_of_mono {N N' : C ⥤ AddCommGrpCat.{w'}} (p : N ⟶ N') [Mono p]
     {c : C} (s : N.obj c) :

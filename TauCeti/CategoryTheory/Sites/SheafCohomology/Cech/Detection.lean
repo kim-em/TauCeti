@@ -13,6 +13,8 @@ import TauCeti.Algebra.Category.Grp.ForgetCorepresentable
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Leray
 
+set_option doc.verso true
+
 /-!
 # Detecting cohomology classes by a Čech cover
 
@@ -194,7 +196,7 @@ private theorem cechCokernel_exactAt
       (hI.eq_of_src _ _) (h.isZero_homology.eq_of_tgt _ _))
 
 /-- If lower positive cohomology vanishes on the intersections of a cover and the
-degree-`n + 1` Čech cohomology vanishes, a degree-`n + 1` derived cohomology class
+degree-$`n + 1` Čech cohomology vanishes, a degree-$`n + 1` derived cohomology class
 that restricts to zero on the cover is zero. -/
 theorem cohomologyPresheaf_eq_zero_of_cechExactAt
     (hU : J.CoversTop U) (n : ℕ) {F : Sheaf J AddCommGrpCat.{v}}

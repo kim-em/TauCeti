@@ -11,28 +11,33 @@ import TauCeti.Combinatorics.Additive.SumFree.ZMod
 import TauCeti.Data.ZMod.Icc
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.GroupTheory.Index.PrimeQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large sum-free sets in finite abelian groups
 
-Every finite abelian group `G` with at least two elements has a sum-free subset `A` with
-`2 * Nat.card G ≤ 7 * #A`, that is, with at least `2/7` of the elements of `G`. (For infinite `G`
-the bound holds trivially, as `Nat.card G = 0`.)
+Every finite abelian group $`G` with at least two elements has a sum-free subset $`A` with
+{forward_lean}`2 * Nat.card G ≤ 7 * Finset.card A`, that is, with at least $`2/7` of the elements of
+$`G`. (For infinite $`G` the bound holds trivially, as {forward_lean}`Nat.card G = 0`.)
 
-The route follows Green–Ruzsa. For a prime `p` dividing `Nat.card G`, `G` maps onto `ZMod p`,
-as every finite commutative group is nilpotent (`exists_surjective_hom_zmod_of_prime_dvd_card`).
-In `ZMod p` the residues of a suitable interval `a, …, b` form a sum-free set with at least
-`2p/7` elements, and its preimage is sum-free (`Set.IsSumFree.preimage`) with `Nat.card G / p`
-times as many elements (`AddMonoidHom.natCard_preimage_of_surjective`).
+The route follows Green–Ruzsa. For a prime $`p` dividing {forward_lean}`Nat.card G`, $`G` maps onto
+{forward_lean}`ZMod p`, as every finite commutative group is nilpotent
+({name (full := TauCeti.exists_surjective_hom_zmod_of_prime_dvd_card)}`exists_surjective_hom_zmod_of_prime_dvd_card`).
+In {forward_lean}`ZMod p` the residues of a suitable interval $`a, \ldots, b` form a sum-free set
+with at least $`2p/7` elements, and its preimage is sum-free ({name}`Set.IsSumFree.preimage`) with
+{forward_lean}`Nat.card G / p` times as many elements
+({name}`AddMonoidHom.natCard_preimage_of_surjective`).
 
 ## Main results
 
-* `TauCeti.exists_isSumFree_two_mul_card_le`: every nontrivial finite abelian group `G` has a
-  sum-free subset `A` with `2 * Nat.card G ≤ 7 * #A`.
+* {forward}`TauCeti.exists_isSumFree_two_mul_card_le`: every nontrivial finite abelian group $`G`
+  has a sum-free subset $`A` with {forward_lean}`2 * Nat.card G ≤ 7 * Finset.card A`.
 
 ## References
 
-* B. Green and I. Z. Ruzsa, *Sum-free sets in abelian groups*, Israel J. Math. 147 (2005)
+* B. Green and I. Z. Ruzsa, _Sum-free sets in abelian groups_, Israel J. Math. 147 (2005)
   157–188, §1.
 -/
 
@@ -42,10 +47,10 @@ open Finset
 
 namespace TauCeti
 
-/-- For a prime `p` there is an interval `a, …, b` satisfying the hypotheses of
-`isSumFree_image_natCast_Icc_of_lt` with at least `2p/7` elements: `a = b = 1` for `p = 2, 3`,
-and `p / 3 + 1, …, 2 * (p / 3) + 1` or `p / 3 + 1, …, 2 * (p / 3)` according as `p` is `2` or `1`
-modulo `3`. -/
+/-- For a prime {lean}`p` there is an interval $`a, \ldots, b` satisfying the hypotheses of
+{name}`isSumFree_image_natCast_Icc_of_lt` with at least $`2p/7` elements: $`a = b = 1` for
+$`p = 2, 3`, and $`p / 3 + 1, \ldots, 2 \cdot (p / 3) + 1` or $`p / 3 + 1, \ldots, 2 \cdot (p / 3)`
+according as {lean}`p` is $`2` or $`1` modulo $`3`. -/
 private lemma exists_Icc_of_prime {p : ℕ} (hp : p.Prime) :
     ∃ a b, b < 2 * a ∧ 2 * b < p + a ∧ 2 * p ≤ 7 * (b + 1 - a) := by
   have h2 := hp.two_le
@@ -58,8 +63,8 @@ private lemma exists_Icc_of_prime {p : ℕ} (hp : p.Prime) :
   · exact ⟨p / 3 + 1, 2 * (p / 3) + 1, by omega, by omega, by omega⟩
   · exact ⟨p / 3 + 1, 2 * (p / 3), by omega, by omega, by omega⟩
 
-/-- **Sum-free sets in finite abelian groups**: every finite abelian group `G` with at least two
-elements has a sum-free subset `A` with `2 * Nat.card G ≤ 7 * #A`. -/
+/-- *Sum-free sets in finite abelian groups*: every finite abelian group {lean}`G` with at least two
+elements has a sum-free subset $`A` with {forward_lean}`2 * Nat.card G ≤ 7 * #A`. -/
 theorem exists_isSumFree_two_mul_card_le {G : Type*} [AddCommGroup G] [Nontrivial G] :
     ∃ A : Finset G, (A : Set G).IsSumFree ∧ 2 * Nat.card G ≤ 7 * #A := by
   classical

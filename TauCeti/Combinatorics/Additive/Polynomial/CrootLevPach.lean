@@ -11,6 +11,9 @@ import TauCeti.Algebra.Group.Pow
 import TauCeti.Algebra.GroupWithZero.Units.Finite
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Croot–Lev–Pach lemma
@@ -22,19 +25,20 @@ bound in polynomial-method proofs for progression-free sets and cap sets.
 
 ## Main results
 
-* `TauCeti.cRank_matrix_eval_add_le_two_mul_monomialCount`: cardinal rank bound for the evaluation
-  matrix `(a, b) ↦ P (f a + g b)` over a finite semifield `F` and finite variable index type `σ`.
-* `Finset.card_filter_eval_add_ne_zero_le_two_mul_monomialCount`: diagonal evaluation bound for
-  `(a, b) ↦ P (f a + g b)` over a finite semifield `F`.
-* `Finset.card_filter_eval_ne_zero_le_two_mul_monomialCount`: the Croot–Lev–Pach lemma in the form
-  of Ellenberg and Gijswijt.
+* {forward}`TauCeti.cRank_matrix_eval_add_le_two_mul_monomialCount`: cardinal rank bound for the
+  evaluation matrix $`(a, b) \mapsto P(f(a) + g(b))` over a finite semifield $`F` and finite
+  variable index type $`\sigma`.
+* {forward}`Finset.card_filter_eval_add_ne_zero_le_two_mul_monomialCount`: diagonal evaluation bound
+  for $`(a, b) \mapsto P(f(a) + g(b))` over a finite semifield $`F`.
+* {forward}`Finset.card_filter_eval_ne_zero_le_two_mul_monomialCount`: the Croot–Lev–Pach lemma in
+  the form of Ellenberg and Gijswijt.
 
 ## References
 
-* J. S. Ellenberg and D. Gijswijt, *On large subsets of `𝔽_qⁿ` with no three-term arithmetic
-  progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Proposition 2.
-* E. Croot, V. F. Lev, and P. P. Pach, *Progression-free sets in `ℤ₄ⁿ` are exponentially small*,
-  Ann. of Math. 185 (2017), 331–337; arXiv:1605.01506v2, Lemma 1.
+* J. S. Ellenberg and D. Gijswijt, *On large subsets of $`\mathbb{F}_q^n` with no three-term
+  arithmetic progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Proposition 2.
+* E. Croot, V. F. Lev, and P. P. Pach, _Progression-free sets in $`\mathbb{Z}_4^n` are exponentially
+  small_, Ann. of Math. 185 (2017), 331–337; arXiv:1605.01506v2, Lemma 1.
 -/
 
 noncomputable section
@@ -146,10 +150,11 @@ private lemma exists_matrix_eval_eq_sum_vecMulVec {F ι κ : Type*} [Semifield F
       (fun e i => e (Sum.inr i)) hS₂ (g b) (fun e => Q.coeff e * ∏ i, f a i ^ e (Sum.inl i))).trans
       (sum_congr rfl fun _ _ => by ring)
 
-/-- Cardinal rank bound for the Croot–Lev–Pach evaluation matrix: for any polynomial `P` in
-`σ`-indexed variables (`σ` finite) over a finite semifield `F` and arbitrary maps `f : ι → σ → F`
-and `g : κ → σ → F`, the matrix `(a, b) ↦ P (f a + g b)` has cardinal rank at most
-`2 * monomialCount (Nat.card F) (Nat.card σ) ((P.totalDegree : ℝ) / 2)`. -/
+/-- Cardinal rank bound for the Croot–Lev–Pach evaluation matrix: for any polynomial {lean}`P` in
+{lean}`σ`-indexed variables ({lean}`σ` finite) over a finite semifield {lean}`F` and arbitrary maps
+$`f : \iota \to \sigma \to F` and $`g : \kappa \to \sigma \to F`, the matrix
+$`(a, b) \mapsto P(f(a) + g(b))` has cardinal rank at most
+{lean}`2 * monomialCount (Nat.card F) (Nat.card σ) ((P.totalDegree : ℝ) / 2)`. -/
 theorem cRank_matrix_eval_add_le_two_mul_monomialCount {F ι κ σ : Type*} [Semifield F] [Finite F]
     [Finite σ] (f : ι → σ → F) (g : κ → σ → F) (P : MvPolynomial σ F) :
     (Matrix.of fun a b => MvPolynomial.eval (f a + g b) P).cRank ≤
@@ -176,11 +181,12 @@ theorem cRank_matrix_eval_add_le_two_mul_monomialCount {F ι κ σ : Type*} [Sem
   gcongr
   exact monomialCount_mono _ _ (by gcongr; exact MvPolynomial.totalDegree_rename_le e P)
 
-/-- Diagonal evaluation form of the Croot–Lev–Pach lemma over a finite semifield `F`: for a finite
-variable index type `σ`, a finset `A : Finset ι`, maps `f g : ι → σ → F`, and a polynomial
-`P : MvPolynomial σ F` such that `P (f a + g b) = 0` for all distinct `a, b ∈ A`, the number of
-`a ∈ A` with `P (f a + g a) ≠ 0` is at most
-`2 * monomialCount (Nat.card F) (Nat.card σ) ((P.totalDegree : ℝ) / 2)`. -/
+/-- Diagonal evaluation form of the Croot–Lev–Pach lemma over a finite semifield {lean}`F`: for a
+finite variable index type {lean}`σ`, a finset {lean}`A : Finset ι`, maps
+$`f g : \iota \to \sigma \to F`, and a polynomial {lean}`P : MvPolynomial σ F` such that
+$`P(f(a) + g(b)) = 0` for all distinct $`a, b \in A`, the number of $`a \in A` with
+$`P(f(a) + g(a)) \ne 0` is at most
+{lean}`2 * monomialCount (Nat.card F) (Nat.card σ) ((P.totalDegree : ℝ) / 2)`. -/
 theorem _root_.Finset.card_filter_eval_add_ne_zero_le_two_mul_monomialCount {F ι σ : Type*}
     [Semifield F] [Finite F] [DecidableEq F] [Finite σ] (A : Finset ι) (f g : ι → σ → F)
     (P : MvPolynomial σ F)
@@ -203,11 +209,13 @@ theorem _root_.Finset.card_filter_eval_add_ne_zero_le_two_mul_monomialCount {F �
           (fun b : S => g b.val) P
   exact Nat.cast_le.mp hle
 
-/-- The Croot–Lev–Pach lemma in the form of Ellenberg and Gijswijt: over a finite field `F` of
-cardinality `q = Nat.card F` and a finite variable index type `σ`, let `A ⊆ σ → F` and let
-`α + β + γ = 0`. If `P (α • a + β • b) = 0` for all distinct `a, b ∈ A`, then `P (-γ • a) ≠ 0` for
-at most `2 * monomialCount (Nat.card F) (Nat.card σ) ((P.totalDegree : ℝ) / 2)` elements
-`a ∈ A`. -/
+/-- The Croot–Lev–Pach lemma in the form of Ellenberg and Gijswijt: over a finite field {lean}`F` of
+cardinality {forward_lean}`q = Nat.card F` and a finite variable index type {lean}`σ`, let
+$`A \subseteq \sigma \to F` and let $`\alpha + \beta + \gamma = 0`. If
+$`P (\alpha \cdot a + \beta \cdot b) = 0` for all distinct $`a, b \in A`, then
+$`P (-\gamma \cdot a) \ne 0` for at most
+{lean}`2 * monomialCount (Nat.card F) (Nat.card σ) ((P.totalDegree : ℝ) / 2)` elements $`a \in A`.
+-/
 theorem _root_.Finset.card_filter_eval_ne_zero_le_two_mul_monomialCount {F σ : Type*} [Field F]
     [Finite F] [DecidableEq F] [Finite σ] (A : Finset (σ → F)) {α β γ : F}
     (hsum : α + β + γ = 0) (P : MvPolynomial σ F)

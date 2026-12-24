@@ -8,18 +8,23 @@ module
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.AcyclicResolution
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback
 public import TauCeti.Algebra.Homology.Ext.Map.AcyclicResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of classes of sections of resolutions
 
-Let `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` be a resolution of an abelian sheaf `F` on a site `(C, J)`, and let
-`pb` be an exact functor to abelian sheaves on a site `(D, K)` with a comparison
-`c : ℤ[u(-)] ⟶ pb ℤ[-]` of free abelian sheaves. The pullback
-`CategoryTheory.Sheaf.H'.pullback pb c` sends the class `[s] ∈ Hⁿ(U, F)` of a section `s` of `Kⁿ`
-over `U` killed by the differential to the class of the corresponding section of `pb Kⁿ` in the
-resolution `pb F ⟶ pb K` (`CategoryTheory.Sheaf.H'.pullback_resolutionClass`). For the pullback
-`u^*` along a continuous functor `u`, that section is the image of `s` under the unit of
-`u^* ⊣ u_*` (`CategoryTheory.Sheaf.H'.pullback_sheafPullback_resolutionClass`).
+Let $`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` be a
+resolution of an abelian sheaf $`F` on a site $`(C, J)`, and let $`pb` be an exact functor to
+abelian sheaves on a site $`(D, K)` with a comparison
+$`c : \mathbb{Z}[u(-)] \longrightarrow pb \mathbb{Z}[-]` of free abelian sheaves. The pullback
+{forward}`CategoryTheory.Sheaf.H'.pullback` applied to $`pb` and $`c` sends the class
+$`[s] \in H^n(U, F)` of a section $`s` of $`K^n` over $`U` killed by the differential to the class
+of the corresponding section of $`pb K^n` in the resolution $`pb F \longrightarrow pb K`
+({forward}`CategoryTheory.Sheaf.H'.pullback_resolutionClass`). For the pullback $`u^*` along a
+continuous functor $`u`, that section is the image of $`s` under the unit of $`u^* \dashv u_*`
+({forward}`CategoryTheory.Sheaf.H'.pullback_sheafPullback_resolutionClass`).
 
 So when the sections of a resolution compute cohomology on both sides, pullback on cohomology is
 induced by pullback of sections.
@@ -52,8 +57,9 @@ variable (pb : Sheaf J AddCommGrpCat.{v} ⥤ Sheaf K AddCommGrpCat.{v}) [pb.Addi
 
 omit [HasExt.{v} (Sheaf J AddCommGrpCat.{v})] [HasExt.{v} (Sheaf K AddCommGrpCat.{v})]
   [PreservesFiniteLimits pb] [PreservesFiniteColimits pb] in
-/-- The section of `pb Rⁿ` over `V` corresponding to `ℤ[V] ⟶ ℤ[u(U)] ⟶ pb ℤ[U] ⟶ pb Rⁿ`, for a
-section of `Rⁿ` over `U` killed by the differential, is killed by the differential. -/
+/-- The section of $`pb R^n` over {lean}`V` corresponding to
+$`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow pb \mathbb{Z}[U] \longrightarrow pb R^n`,
+for a section of $`R^n` over {lean}`U` killed by the differential, is killed by the differential. -/
 lemma d_freeYonedaSheafSectionsEquiv_comp_map {n : ℕ} {U : C} {V : D} (ψ : V ⟶ u.obj U)
     (s : (R.X n).obj.obj (op U)) (hs : (R.d n (n + 1)).hom.app (op U) s = 0) :
     (((pb.mapHomologicalComplex _).obj R).d n (n + 1)).hom.app (op V)
@@ -66,9 +72,12 @@ lemma d_freeYonedaSheafSectionsEquiv_comp_map {n : ℕ} {U : C} {V : D} (ψ : V 
     Limits.comp_zero, Limits.comp_zero, map_zero]
 
 include hι' hR hpι' hpR in
-/-- **Pullback of classes of sections.** The pullback along `(pb, c)` and `ψ : V ⟶ u(U)` of the
-class of a section `s` of `Rⁿ` over `U` is the class, in the resolution `pb F ⟶ pb R`, of the
-section of `pb Rⁿ` over `V` corresponding to `ℤ[V] ⟶ ℤ[u(U)] ⟶ pb ℤ[U] ⟶ pb Rⁿ`. -/
+/-- *Pullback of classes of sections.* The pullback along {lean}`(pb, c)` and
+$`\psi : V \longrightarrow u(U)` of the class of a section {lean}`s` of $`R^n` over {lean}`U` is the
+class, in the resolution $`pb F \longrightarrow pb R`, of the section of $`pb R^n` over {lean}`V`
+corresponding to
+$`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow pb \mathbb{Z}[U] \longrightarrow pb R^n`.
+-/
 theorem pullback_resolutionClass {n : ℕ} {U : C} {V : D} (ψ : V ⟶ u.obj U)
     (s : (R.X n).obj.obj (op U)) (hs : (R.d n (n + 1)).hom.app (op U) s = 0) :
     pullback pb c F n ψ (resolutionClass ι hι hι' hR U s hs) =
@@ -108,10 +117,12 @@ variable (u : C ⥤ D) [u.IsContinuous J K]
 
 omit [HasExt.{v} (Sheaf J AddCommGrpCat.{v})] [HasExt.{v} (Sheaf K AddCommGrpCat.{v})]
   [PreservesFiniteLimits (u.sheafPullback AddCommGrpCat.{v} J K)] in
-/-- For the pullback `u^*` along a continuous functor `u`, the section of `u^* G` over `V`
-corresponding to `ℤ[V] ⟶ ℤ[u(U)] ⟶ u^* ℤ[U] ⟶ u^* G`, for the map `ℤ[U] ⟶ G` given by a section `s`
-of `G` over `U`, is the restriction along `ψ` of the image of `s` under the unit of
-`u^* ⊣ u_*`. -/
+/-- For the pullback $`u^*` along a continuous functor {lean}`u`, the section of $`u^* G` over
+{lean}`V` corresponding to
+$`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow u^* \mathbb{Z}[U] \longrightarrow u^* G`,
+for the map $`\mathbb{Z}[U] \longrightarrow G` given by a section {lean}`s` of {lean}`G` over
+{lean}`U`, is the restriction along {lean}`ψ` of the image of {lean}`s` under the unit of
+$`u^* \dashv u_*`. -/
 lemma freeYonedaSheafSectionsEquiv_freeYonedaSheafToSheafPullback_comp_map
     {G : Sheaf J AddCommGrpCat.{v}} {U : C} {V : D} (ψ : V ⟶ u.obj U) (s : G.obj.obj (op U)) :
     freeYonedaSheafSectionsEquiv K V ((u.sheafPullback AddCommGrpCat.{v} J K).obj G)
@@ -127,10 +138,10 @@ lemma freeYonedaSheafSectionsEquiv_freeYonedaSheafToSheafPullback_comp_map
     ((freeYonedaSheafSectionsEquiv J U G).symm s)]
 
 include hι' hR hpι' hpR in
-/-- **Inverse image of classes of sections.** For the pullback `u^*` along a continuous functor
-`u`, the pullback along `ψ : V ⟶ u(U)` of the class of a section `s` of `Rⁿ` over `U` is the class,
-in the resolution `u^* F ⟶ u^* R`, of the restriction along `ψ` of the image of `s` under the
-unit of `u^* ⊣ u_*`. -/
+/-- *Inverse image of classes of sections.* For the pullback $`u^*` along a continuous functor
+{lean}`u`, the pullback along $`\psi : V \longrightarrow u(U)` of the class of a section {lean}`s`
+of $`R^n` over {lean}`U` is the class, in the resolution $`u^* F \longrightarrow u^* R`, of the
+restriction along {lean}`ψ` of the image of {lean}`s` under the unit of $`u^* \dashv u_*`. -/
 theorem pullback_sheafPullback_resolutionClass {n : ℕ} {U : C} {V : D} (ψ : V ⟶ u.obj U)
     (s : (R.X n).obj.obj (op U)) (hs : (R.d n (n + 1)).hom.app (op U) s = 0) :
     pullback (u.sheafPullback AddCommGrpCat.{v} J K) (u.freeYonedaSheafToSheafPullback J K) F n ψ

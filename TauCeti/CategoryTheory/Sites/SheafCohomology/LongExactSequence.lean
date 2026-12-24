@@ -7,49 +7,66 @@ module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.ExactSequences
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of the long exact cohomology sequence of abelian sheaves
 
-Mathlib's `CategoryTheory.Sheaf.H.longSequence` is the long exact cohomology sequence
+Mathlib's {name}`CategoryTheory.Sheaf.H.longSequence` is the long exact cohomology sequence
 
-`⋯ ⟶ Hⁿ⁰(F₁) ⟶ Hⁿ⁰(F₂) ⟶ Hⁿ⁰(F₃) ⟶ Hⁿ¹(F₁) ⟶ Hⁿ¹(F₂) ⟶ Hⁿ¹(F₃) ⟶ ⋯`
+$`\cdots \longrightarrow H^{n0}(F_1) \longrightarrow H^{n0}(F_2) \longrightarrow H^{n0}(F_3) \longrightarrow H^{n1}(F_1) \longrightarrow H^{n1}(F_2) \longrightarrow H^{n1}(F_3) \longrightarrow \cdots`
 
-of a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of abelian sheaves on a site `(C, J)`, as a
-`ComposableArrows` in `AddCommGrpCat`. This file repackages the exactness of the three
-consecutive pairs as `Function.Exact` statements about the underlying additive maps, which is the
-form in which the sequence is used, and records the injectivity and vanishing consequences that
-follow from it.
+of a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of abelian
+sheaves on a site $`(C, J)`, as a {forward_lean (ns := CategoryTheory.Sheaf.H)}`ComposableArrows` in
+{name}`AddCommGrpCat`. This file repackages the exactness of the three consecutive pairs as
+{name}`Function.Exact` statements about the underlying additive maps, which is the form in which the
+sequence is used, and records the injectivity and vanishing consequences that follow from it.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.map_injective`, the injectivity of `H⁰(F₁) →+ H⁰(F₂)`, which is where
-  the sequence starts;
-* `CategoryTheory.Sheaf.H.map_bijective_of_isIso`, the bijectivity of `Hⁿ(f)` for an
-  isomorphism `f` of abelian sheaves;
-* `CategoryTheory.Sheaf.H.exact_map_map`, `H.exact_map_δ` and `H.exact_δ_map`, the exactness of
-  the sequence at `Hⁿ(F₂)`, at `Hⁿ⁰(F₃)` and at `Hⁿ¹(F₁)`;
-* `CategoryTheory.Sheaf.H.map_g_surjective`, `H.subsingleton_X₂`, `H.subsingleton_X₃` and
-  `H.subsingleton_X₁`, the vanishing consequences that the sequence is normally used for;
-* `CategoryTheory.Sheaf.H.δ_surjective` and `H.δ_bijective`, the connecting map is onto, or an
-  isomorphism, when the middle sheaf has no cohomology in the relevant degrees;
-* `CategoryTheory.Sheaf.H'.postcomp_g_surjective`, `H'.subsingleton_X₃` and
-  `H'.g_hom_app_surjective`, the corresponding statements for the cohomology `Hⁿ(V, -)` over an
-  object `V` of the site, read off from the long exact `Ext` sequence out of the free abelian sheaf
-  on `V`; the last is the degree zero case of the first, and says that
-  sections over `V` of `F₂` map onto those of `F₃` when `H¹(V, F₁) = 0`, so that the sequence
-  `0 ⟶ F₁(V) ⟶ F₂(V) ⟶ F₃(V) ⟶ 0` of sections is then short exact
-  (`H'.shortExact_map_sheafSections`, an instance of
-  `CategoryTheory.Sheaf.shortExact_map_sheafSections_of_surjective`);
-* `CategoryTheory.Sheaf.H'.subsingleton_X₁` and `H'.subsingleton_X₁_one`, the dimension-shifting
-  steps `Hⁿ(V, F₃) = 0 ⇒ Hⁿ⁺¹(V, F₁) = 0` and `F₂(V) ↠ F₃(V) ⇒ H¹(V, F₁) = 0` when `F₂` has no
-  cohomology on `V` in the next degree, both instances of
-  `H'.subsingleton_X₁_of_postcomp_g_surjective`.
+* {forward}`CategoryTheory.Sheaf.H.map_injective`, the injectivity of the additive map from
+  $`H^0(F_1)` to $`H^0(F_2)`, which is where the sequence starts;
+* {forward}`CategoryTheory.Sheaf.H.map_bijective_of_isIso`, the bijectivity of $`H^n(f)` for an
+  isomorphism $`f` of abelian sheaves;
+* {forward}`CategoryTheory.Sheaf.H.exact_map_map`,
+  {forward (full := CategoryTheory.Sheaf.H.exact_map_δ)}`H.exact_map_δ` and
+  {forward (full := CategoryTheory.Sheaf.H.exact_δ_map)}`H.exact_δ_map`, the exactness of the
+  sequence at $`H^n(F_2)`, at $`H^{n0}(F_3)` and at $`H^{n1}(F_1)`;
+* {forward}`CategoryTheory.Sheaf.H.map_g_surjective`,
+  {forward (full := CategoryTheory.Sheaf.H.subsingleton_X₂)}`H.subsingleton_X₂`,
+  {forward (full := CategoryTheory.Sheaf.H.subsingleton_X₃)}`H.subsingleton_X₃` and
+  {forward (full := CategoryTheory.Sheaf.H.subsingleton_X₁)}`H.subsingleton_X₁`, the vanishing
+  consequences that the sequence is normally used for;
+* {forward}`CategoryTheory.Sheaf.H.δ_surjective` and
+  {forward (full := CategoryTheory.Sheaf.H.δ_bijective)}`H.δ_bijective`, the connecting map is onto,
+  or an isomorphism, when the middle sheaf has no cohomology in the relevant degrees;
+* {forward}`CategoryTheory.Sheaf.H'.postcomp_g_surjective`,
+  {forward (full := CategoryTheory.Sheaf.H'.subsingleton_X₃)}`H'.subsingleton_X₃` and
+  {forward (full := CategoryTheory.Sheaf.H'.g_hom_app_surjective)}`H'.g_hom_app_surjective`, the
+  corresponding statements for the cohomology $`H^n(V, -)` over an object $`V` of the site, read off
+  from the long exact $`\operatorname{Ext}` sequence out of the free abelian sheaf on $`V`; the last
+  is the degree zero case of the first, and says that sections over $`V` of $`F_2` map onto those of
+  $`F_3` when $`H^1(V, F_1) = 0`, so that the sequence
+  $`0 \longrightarrow F_1(V) \longrightarrow F_2(V) \longrightarrow F_3(V) \longrightarrow 0` of
+  sections is then short exact
+  ({forward (full := CategoryTheory.Sheaf.H'.shortExact_map_sheafSections)}`H'.shortExact_map_sheafSections`,
+  an instance of {forward}`CategoryTheory.Sheaf.shortExact_map_sheafSections_of_surjective`);
+* {forward}`CategoryTheory.Sheaf.H'.subsingleton_X₁` and
+  {forward (full := CategoryTheory.Sheaf.H'.subsingleton_X₁_one)}`H'.subsingleton_X₁_one`, the
+  dimension-shifting steps $`H^n(V, F_3) = 0 \Rightarrow H^{n+1}(V, F_1) = 0` and
+  $`F_2(V) \twoheadrightarrow F_3(V) \Rightarrow H^1(V, F_1) = 0` when $`F_2` has no cohomology on
+  $`V` in the next degree, both instances of
+  {forward (full := CategoryTheory.Sheaf.H'.subsingleton_X₁_of_postcomp_g_surjective)}`H'.subsingleton_X₁_of_postcomp_g_surjective`.
 
-The underlying exactness statements are Mathlib's `CategoryTheory.Sheaf.H.longSequence_exact₁'`,
-`longSequence_exact₂'` and `longSequence_exact₃'`. Sheaf cohomology on the small Zariski site of a
-scheme is the cohomology of a sheaf of modules; the module-level form of the sequence is in
-`TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence`.
+The underlying exactness statements are Mathlib's
+{name}`CategoryTheory.Sheaf.H.longSequence_exact₁'`,
+{name (full := CategoryTheory.Sheaf.H.longSequence_exact₂')}`longSequence_exact₂'` and
+{name (full := CategoryTheory.Sheaf.H.longSequence_exact₃')}`longSequence_exact₃'`. Sheaf cohomology
+on the small Zariski site of a scheme is the cohomology of a sheaf of modules; the module-level form
+of the sequence is in {module -checked}`TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence`.
 -/
 
 public section
@@ -94,29 +111,30 @@ theorem map_bijective_of_isIso {F G : Sheaf J AddCommGrpCat.{w}} (f : F ⟶ G) [
 
 include hS
 
-/-- The long exact cohomology sequence is exact at `Hⁿ(F₂)`. -/
+/-- The long exact cohomology sequence is exact at $`H^n(F_2)`. -/
 theorem exact_map_map (n : ℕ) : Function.Exact (map S.f n) (map S.g n) := by
   have := longSequence_exact₂' hS n
   rwa [ShortComplex.ab_exact_iff_function_exact] at this
 
-/-- The long exact cohomology sequence is exact at `Hⁿ⁰(F₃)`. -/
+/-- The long exact cohomology sequence is exact at $`H^{n0}(F_3)`. -/
 theorem exact_map_δ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (map S.g n₀) (δ hS n₀ n₁ h) := by
   have := longSequence_exact₃' hS n₀ n₁ h
   rwa [ShortComplex.ab_exact_iff_function_exact] at this
 
-/-- The long exact cohomology sequence is exact at `Hⁿ¹(F₁)`. -/
+/-- The long exact cohomology sequence is exact at $`H^{n1}(F_1)`. -/
 theorem exact_δ_map (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (δ hS n₀ n₁ h) (map S.f n₁) := by
   have := longSequence_exact₁' hS n₀ n₁ h
   rwa [ShortComplex.ab_exact_iff_function_exact] at this
 
-/-- If `Hⁿ¹(F₁)` vanishes, then `Hⁿ⁰(F₂) →+ Hⁿ⁰(F₃)` is surjective. -/
+/-- If $`H^{n1}(F_1)` vanishes, then the additive map from $`H^{n0}(F_2)` to $`H^{n0}(F_3)` is
+surjective. -/
 theorem map_g_surjective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (_ : Subsingleton (H S.X₁ n₁)) :
     Function.Surjective (map S.g n₀) := fun x ↦
   (exact_map_δ hS n₀ n₁ h x).1 (Subsingleton.elim _ _)
 
-/-- If `Hⁿ(F₁)` and `Hⁿ(F₃)` vanish, then so does `Hⁿ(F₂)`. -/
+/-- If $`H^n(F_1)` and $`H^n(F_3)` vanish, then so does $`H^n(F_2)`. -/
 theorem subsingleton_X₂ (n : ℕ) (h₁ : Subsingleton (H S.X₁ n))
     (h₃ : Subsingleton (H S.X₃ n)) : Subsingleton (H S.X₂ n) := by
   refine ⟨fun x y ↦ ?_⟩
@@ -124,12 +142,12 @@ theorem subsingleton_X₂ (n : ℕ) (h₁ : Subsingleton (H S.X₁ n))
   obtain ⟨y₁, hy₁⟩ := (exact_map_map hS n y).1 (Subsingleton.elim _ _)
   rw [← hx₁, ← hy₁, Subsingleton.elim x₁ y₁]
 
-/-- If `Hⁿ⁰(F₂)` and `Hⁿ¹(F₁)` vanish, then so does `Hⁿ⁰(F₃)`. -/
+/-- If $`H^{n0}(F_2)` and $`H^{n1}(F_1)` vanish, then so does $`H^{n0}(F_3)`. -/
 theorem subsingleton_X₃ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (_ : Subsingleton (H S.X₂ n₀))
     (h₁ : Subsingleton (H S.X₁ n₁)) : Subsingleton (H S.X₃ n₀) :=
   (map_g_surjective hS n₀ n₁ h h₁).subsingleton
 
-/-- If `Hⁿ⁰(F₃)` and `Hⁿ¹(F₂)` vanish, then so does `Hⁿ¹(F₁)`. -/
+/-- If $`H^{n0}(F_3)` and $`H^{n1}(F_2)` vanish, then so does $`H^{n1}(F_1)`. -/
 theorem subsingleton_X₁ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (h₃ : Subsingleton (H S.X₃ n₀))
     (h₂ : Subsingleton (H S.X₂ n₁)) : Subsingleton (H S.X₁ n₁) := by
   refine ⟨fun x y ↦ ?_⟩
@@ -137,13 +155,14 @@ theorem subsingleton_X₁ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (h₃ : Subsin
   obtain ⟨y₃, hy₃⟩ := (exact_δ_map hS n₀ n₁ h y).1 (Subsingleton.elim _ _)
   rw [← hx₃, ← hy₃, Subsingleton.elim x₃ y₃]
 
-/-- If `Hⁿ¹(F₂)` vanishes, then the connecting map `Hⁿ⁰(F₃) →+ Hⁿ¹(F₁)` is surjective. -/
+/-- If $`H^{n1}(F_2)` vanishes, then the connecting map from $`H^{n0}(F_3)` to $`H^{n1}(F_1)` is
+surjective. -/
 theorem δ_surjective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (_ : Subsingleton (H S.X₂ n₁)) :
     Function.Surjective (δ hS n₀ n₁ h) := fun x ↦
   (exact_δ_map hS n₀ n₁ h x).1 (Subsingleton.elim _ _)
 
-/-- If `Hⁿ⁰(F₂)` and `Hⁿ¹(F₂)` vanish, then the connecting map `Hⁿ⁰(F₃) →+ Hⁿ¹(F₁)` is
-bijective. -/
+/-- If $`H^{n0}(F_2)` and $`H^{n1}(F_2)` vanish, then the connecting map from $`H^{n0}(F_3)` to
+$`H^{n1}(F_1)` is bijective. -/
 theorem δ_bijective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (_ : Subsingleton (H S.X₂ n₀))
     (h₁ : Subsingleton (H S.X₂ n₁)) : Function.Bijective (δ hS n₀ n₁ h) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, δ_surjective hS n₀ n₁ h h₁⟩
@@ -159,9 +178,12 @@ open Opposite
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{v}] {S : ShortComplex (Sheaf J AddCommGrpCat.{v})}
 
-/-- In a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of abelian sheaves, if every section of `F₃`
-over `V` lifts to a section of `F₂`, then the sequence of sections
-`0 ⟶ F₁(V) ⟶ F₂(V) ⟶ F₃(V) ⟶ 0` is short exact. -/
+/-- In a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of abelian
+sheaves, if every section of $`F_3` over {lean}`V` lifts to a section of $`F_2`, then the sequence
+of sections
+$`0 \longrightarrow F_1(V) \longrightarrow F_2(V) \longrightarrow F_3(V) \longrightarrow 0` is short
+exact. -/
 theorem shortExact_map_sheafSections_of_surjective (hS : S.ShortExact) (V : C)
     (hg : Function.Surjective (S.g.hom.app (op V))) :
     (S.map (sheafToPresheaf J AddCommGrpCat.{v} ⋙
@@ -185,9 +207,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 include hS
 
-/-- If `Hⁿ⁺¹(V, F₁)` vanishes, then `Hⁿ(V, F₂) ⟶ Hⁿ(V, F₃)` is surjective. Here `Hⁿ(V, -)` is
-`Ext` out of the free abelian sheaf on `V` (`TauCeti.CategoryTheory.sheafH'_eq`), and the map is
-postcomposition with `F₂ ⟶ F₃`. -/
+/-- If $`H^{n+1}(V, F_1)` vanishes, then $`H^n(V, F_2) \longrightarrow H^n(V, F_3)` is surjective.
+Here $`H^n(V, -)` is {name}`Ext` out of the free abelian sheaf on {lean}`V`
+({name}`TauCeti.CategoryTheory.sheafH'_eq`), and the map is postcomposition with
+$`F_2 \longrightarrow F_3`. -/
 theorem postcomp_g_surjective (V : C) (n : ℕ) (h : Subsingleton (S.X₁.H' (n + 1) V)) :
     Function.Surjective
       ((Ext.mk₀ S.g).postcomp ((freeYonedaSheafFunctor J).obj V) (add_zero n)) := by
@@ -195,14 +218,15 @@ theorem postcomp_g_surjective (V : C) (n : ℕ) (h : Subsingleton (S.X₁.H' (n 
     simpa only [sheafH'_eq] using h
   exact fun x₃ ↦ Ext.covariant_sequence_exact₃ _ hS x₃ rfl (Subsingleton.elim _ _)
 
-/-- If `Hⁿ(V, F₂)` and `Hⁿ⁺¹(V, F₁)` vanish, then so does `Hⁿ(V, F₃)`. -/
+/-- If $`H^n(V, F_2)` and $`H^{n+1}(V, F_1)` vanish, then so does $`H^n(V, F_3)`. -/
 theorem subsingleton_X₃ (V : C) (n : ℕ) (h₂ : Subsingleton (S.X₂.H' n V))
     (h₁ : Subsingleton (S.X₁.H' (n + 1) V)) : Subsingleton (S.X₃.H' n V) := by
   have : Subsingleton (Ext ((freeYonedaSheafFunctor J).obj V) S.X₂ n) := by
     simpa only [sheafH'_eq] using h₂
   simpa only [sheafH'_eq] using (postcomp_g_surjective hS V n h₁).subsingleton
 
-/-- If `H¹(V, F₁)` vanishes, then every section of `F₃` over `V` lifts to a section of `F₂`. -/
+/-- If $`H^1(V, F_1)` vanishes, then every section of $`F_3` over {lean}`V` lifts to a section of
+$`F_2`. -/
 theorem g_hom_app_surjective (V : C) (h : Subsingleton (S.X₁.H' 1 V)) :
     Function.Surjective (S.g.hom.app (op V)) := by
   intro s
@@ -215,8 +239,8 @@ theorem g_hom_app_surjective (V : C) (h : Subsingleton (S.X₁.H' 1 V)) :
       Ext.addEquiv₀.apply_symm_apply _
   rw [hx', AddEquiv.apply_symm_apply]
 
-/-- If `Hⁿ(V, F₂) ⟶ Hⁿ(V, F₃)` is surjective and `Hⁿ⁺¹(V, F₂)` vanishes, then so does
-`Hⁿ⁺¹(V, F₁)`. -/
+/-- If $`H^n(V, F_2) \longrightarrow H^n(V, F_3)` is surjective and $`H^{n+1}(V, F_2)` vanishes,
+then so does $`H^{n+1}(V, F_1)`. -/
 theorem subsingleton_X₁_of_postcomp_g_surjective (V : C) (n : ℕ)
     (hg : Function.Surjective
       ((Ext.mk₀ S.g).postcomp ((freeYonedaSheafFunctor J).obj V) (add_zero n)))
@@ -228,15 +252,15 @@ theorem subsingleton_X₁_of_postcomp_g_surjective (V : C) (n : ℕ)
   rw [AddMonoidHom.flip_apply, Ext.bilinearComp_apply_apply, Ext.comp_assoc_of_second_deg_zero,
     hS.comp_extClass, Ext.comp_zero]
 
-/-- If `Hⁿ(V, F₃)` and `Hⁿ⁺¹(V, F₂)` vanish, then so does `Hⁿ⁺¹(V, F₁)`. -/
+/-- If $`H^n(V, F_3)` and $`H^{n+1}(V, F_2)` vanish, then so does $`H^{n+1}(V, F_1)`. -/
 theorem subsingleton_X₁ (V : C) (n : ℕ) (h₃ : Subsingleton (S.X₃.H' n V))
     (h₂ : Subsingleton (S.X₂.H' (n + 1) V)) : Subsingleton (S.X₁.H' (n + 1) V) := by
   rw [sheafH'_eq] at h₃
   exact subsingleton_X₁_of_postcomp_g_surjective hS V n
     (fun _ ↦ ⟨0, Subsingleton.elim _ _⟩) h₂
 
-/-- If `H¹(V, F₂)` vanishes and every section of `F₃` over `V` lifts to a section of `F₂`, then
-`H¹(V, F₁)` vanishes. This is the converse of `g_hom_app_surjective`. -/
+/-- If $`H^1(V, F_2)` vanishes and every section of $`F_3` over {lean}`V` lifts to a section of
+$`F_2`, then $`H^1(V, F_1)` vanishes. This is the converse of {name}`g_hom_app_surjective`. -/
 theorem subsingleton_X₁_one (V : C) (hg : Function.Surjective (S.g.hom.app (op V)))
     (h₂ : Subsingleton (S.X₂.H' 1 V)) : Subsingleton (S.X₁.H' 1 V) := by
   refine subsingleton_X₁_of_postcomp_g_surjective hS V 0 (fun x₃ ↦ ?_) h₂
@@ -247,8 +271,9 @@ theorem subsingleton_X₁_one (V : C) (hg : Function.Surjective (S.g.hom.app (op
   congr 1
   rw [freeYonedaSheafSectionsEquiv_symm_naturality_right, ht, AddEquiv.symm_apply_apply]
 
-/-- If `H¹(V, F₁)` vanishes, then the sequence of sections `0 ⟶ F₁(V) ⟶ F₂(V) ⟶ F₃(V) ⟶ 0` is
-short exact. -/
+/-- If $`H^1(V, F_1)` vanishes, then the sequence of sections
+$`0 \longrightarrow F_1(V) \longrightarrow F_2(V) \longrightarrow F_3(V) \longrightarrow 0` is short
+exact. -/
 theorem shortExact_map_sheafSections (V : C) (h : Subsingleton (S.X₁.H' 1 V)) :
     (S.map (sheafToPresheaf J AddCommGrpCat.{v} ⋙
       (evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op V))).ShortExact :=

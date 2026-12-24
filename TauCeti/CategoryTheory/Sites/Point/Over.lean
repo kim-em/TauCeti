@@ -7,28 +7,36 @@ module
 
 public import Mathlib.CategoryTheory.Filtered.Final
 public import Mathlib.CategoryTheory.Sites.Point.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres at a point of restrictions
 
-Let `Φ` be a point of a site `(C, J)`, let `X : C` and let `x : Φ.fiber.obj X`. Mathlib's
-`CategoryTheory.GrothendieckTopology.Point.over` is the induced point `Φ.over x` of the site
-`(Over X, J.over X)`. This file shows that restricting a presheaf or a sheaf to `Over X` does not
-change its fibre: the fibre at `Φ.over x` of the restriction `F.over X` is the fibre of `F` at
-`Φ` (`CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso`). The reason is that the
-category of elements of the fibre functor of `Φ.over x` is the slice of the category of elements
-of `Φ.fiber` over `(X, x)` (Mathlib's `FunctorToTypes.fromOverFunctorElementsEquivalence`), and
-the projection from a slice of a cofiltered category is initial.
+Let $`\Phi` be a point of a site $`(C, J)`, let $`X : C` and let
+$`x : \operatorname{fiber}(\Phi)(X)`. Mathlib's
+{name}`CategoryTheory.GrothendieckTopology.Point.over` is the induced point
+$`\operatorname{over}(\Phi, x)` of the site $`(\operatorname{Over}(X), \operatorname{over}(J, X))`.
+This file shows that restricting a presheaf or a sheaf to $`\operatorname{Over}(X)` does not change
+its fibre: the fibre at $`\operatorname{over}(\Phi, x)` of the restriction
+$`\operatorname{over}(F, X)` is the fibre of $`F` at $`\Phi`
+({forward}`CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso`). The reason is that the
+category of elements of the fibre functor of $`\operatorname{over}(\Phi, x)` is the slice of the
+category of elements of $`\operatorname{fiber}(\Phi)` over $`(X, x)` (Mathlib's
+{name (full := CategoryTheory.FunctorToTypes.fromOverFunctorElementsEquivalence)}`FunctorToTypes.fromOverFunctorElementsEquivalence`),
+and the projection from a slice of a cofiltered category is initial.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.Point.presheafFiberOverNatIso`,
-  `CategoryTheory.GrothendieckTopology.Point.sheafFiberOverNatIso`: the fibre at `Φ.over x` of
-  the restriction to `Over X` is the fibre at `Φ`, naturally.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.presheafFiberOverNatIso`,
+  {forward}`CategoryTheory.GrothendieckTopology.Point.sheafFiberOverNatIso`: the fibre at
+  $`\operatorname{over}(\Phi, x)` of the restriction to $`\operatorname{Over}(X)` is the fibre at
+  $`\Phi`, naturally.
 
 ## References
 
-* A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IV, §6.8, for points of a localized topos.
+* A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IV, §6.8, for points of a localized topos.
 -/
 
 public section
@@ -42,19 +50,20 @@ namespace CategoryTheory.GrothendieckTopology.Point
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmall.{w} C]
   (Φ : Point.{w} J) {A : Type u'} [Category.{v'} A] {X : C} (x : Φ.fiber.obj X)
 
-/-- The functor from the category of elements of the fibre functor of `Φ.over x` to the category
-of elements of `Φ.fiber`, sending a point `y` of `Y : Over X` lying over `x` to the point `y` of
-`Y.left`. Under Mathlib's `FunctorToTypes.fromOverFunctorElementsEquivalence Φ.fiber x`, it
-corresponds to the projection `Over.forget (Φ.fiber.elementsMk X x)` from the slice over `(X, x)`;
-it is spelled out here because that equivalence is not exposed, so the composite does not reduce
-to `Φ.fiber.elementsMk Y.left y`. -/
+/-- The functor from the category of elements of the fibre functor of {lean}`Φ.over x` to the
+category of elements of {lean}`Φ.fiber`, sending a point $`y` of $`Y` in {lean}`Over X` lying over
+{lean}`x` to the point $`y` of $`\operatorname{left}(Y)`. Under Mathlib's
+{lean}`FunctorToTypes.fromOverFunctorElementsEquivalence Φ.fiber x`, it corresponds to the
+projection {lean}`Over.forget (Φ.fiber.elementsMk X x)` from the slice over $`(X, x)`; it is spelled
+out here because that equivalence is not exposed, so the composite does not reduce to
+{lean}`fun (Y : Over X) (y : Φ.fiber.obj Y.left) => Φ.fiber.elementsMk Y.left y`. -/
 @[simps]
 private def overElementsForget : (Φ.over x).fiber.Elements ⥤ Φ.fiber.Elements where
   obj u := Φ.fiber.elementsMk u.obj.left u.val.val
   map f := Functor.Elements.homMk f.hom.left (congrArg Subtype.val f.map_val)
 
-/-- The projection from the slice of the cofiltered category `Φ.fiber.Elements` over `(X, x)` is
-initial. -/
+/-- The projection from the slice of the cofiltered category {lean}`Φ.fiber.Elements` over $`(X, x)`
+is initial. -/
 private instance initial_overElementsForget : (Φ.overElementsForget x).Initial :=
   Functor.initial_of_exists_of_isCofiltered _
     (fun d ↦
@@ -76,14 +85,14 @@ private instance initial_overElementsForget : (Φ.overElementsForget x).Initial 
 
 variable [HasColimitsOfSize.{w, w} A]
 
-/-- The fibre at the point `Φ.over x` of the restriction of a presheaf `P` to `Over X` is the
-fibre of `P` at `Φ`. -/
+/-- The fibre at the point {lean}`Φ.over x` of the restriction of a presheaf {lean}`P` to
+{lean}`Over X` is the fibre of {lean}`P` at {lean}`Φ`. -/
 noncomputable def presheafFiberOverIso (P : Cᵒᵖ ⥤ A) :
     (Φ.over x).presheafFiber.obj ((Over.forget X).op ⋙ P) ≅ Φ.presheafFiber.obj P :=
   Functor.Final.colimitIso (Φ.overElementsForget x).op ((Functor.Elements.π Φ.fiber).op ⋙ P)
 
-/-- Under `presheafFiberOverIso`, the germ at `Φ.over x` of a section over `Y : Over X` is its
-germ at `Φ`. -/
+/-- Under {name}`presheafFiberOverIso`, the germ at {lean}`Φ.over x` of a section over
+{lean}`Y : Over X` is its germ at {lean}`Φ`. -/
 @[reassoc (attr := simp)]
 lemma toPresheafFiber_presheafFiberOverIso_hom (P : Cᵒᵖ ⥤ A) (Y : Over X)
     (y : (Φ.over x).fiber.obj Y) :
@@ -92,8 +101,8 @@ lemma toPresheafFiber_presheafFiberOverIso_hom (P : Cᵒᵖ ⥤ A) (Y : Over X)
   Functor.Final.ι_colimitIso_hom (Φ.overElementsForget x).op
     ((Functor.Elements.π Φ.fiber).op ⋙ P) (op ((Φ.over x).fiber.elementsMk Y y))
 
-/-- Under the inverse of `presheafFiberOverIso`, the germ at `Φ` of a section over `Y.left`,
-through a point `y` over `x`, is its germ at `Φ.over x`. -/
+/-- Under the inverse of {name}`presheafFiberOverIso`, the germ at {lean}`Φ` of a section over
+{lean}`Y.left`, through a point {lean}`y` over {lean}`x`, is its germ at {lean}`Φ.over x`. -/
 @[reassoc (attr := simp)]
 lemma toPresheafFiber_presheafFiberOverIso_inv (P : Cᵒᵖ ⥤ A) (Y : Over X)
     (y : (Φ.over x).fiber.obj Y) :
@@ -102,8 +111,8 @@ lemma toPresheafFiber_presheafFiberOverIso_inv (P : Cᵒᵖ ⥤ A) (Y : Over X)
   rw [Iso.comp_inv_eq, toPresheafFiber_presheafFiberOverIso_hom]
 
 variable (A) in
-/-- Restricting presheaves to `Over X` and taking the fibre at `Φ.over x` is the fibre functor of
-`Φ`. -/
+/-- Restricting presheaves to {lean}`Over X` and taking the fibre at {lean}`Φ.over x` is the fibre
+functor of {lean}`Φ`. -/
 noncomputable def presheafFiberOverNatIso :
     (Functor.whiskeringLeft _ _ A).obj (Over.forget X).op ⋙ (Φ.over x).presheafFiber ≅
       Φ.presheafFiber :=
@@ -121,8 +130,8 @@ lemma presheafFiberOverNatIso_inv_app (P : Cᵒᵖ ⥤ A) :
   (rfl)
 
 variable (A) in
-/-- **The fibre of a restriction.** Restricting sheaves to `Over X` and taking the fibre at
-`Φ.over x` is the fibre functor of `Φ`. -/
+/-- *The fibre of a restriction.* Restricting sheaves to {lean}`Over X` and taking the fibre at
+{lean}`Φ.over x` is the fibre functor of {lean}`Φ`. -/
 noncomputable def sheafFiberOverNatIso :
     J.overPullback A X ⋙ (Φ.over x).sheafFiber ≅ Φ.sheafFiber :=
   Functor.isoWhiskerLeft (sheafToPresheaf J A) (Φ.presheafFiberOverNatIso A x)
@@ -137,8 +146,8 @@ lemma sheafFiberOverNatIso_inv_app (F : Sheaf J A) :
     (Φ.sheafFiberOverNatIso A x).inv.app F = (Φ.presheafFiberOverIso x F.obj).inv :=
   (rfl)
 
-/-- The fibre at `Φ.over x` of the restriction `F.over X` of a sheaf is the fibre of `F` at
-`Φ`. -/
+/-- The fibre at {lean}`Φ.over x` of the restriction {lean}`F.over X` of a sheaf is the fibre of
+{lean}`F` at {lean}`Φ`. -/
 noncomputable abbrev sheafFiberOverIso (F : Sheaf J A) :
     (Φ.over x).sheafFiber.obj (F.over X) ≅ Φ.sheafFiber.obj F :=
   (Φ.sheafFiberOverNatIso A x).app F

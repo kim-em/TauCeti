@@ -11,28 +11,34 @@ public import TauCeti.Algebra.Homology.Ext.Map.AcyclicResolution
 public import TauCeti.CategoryTheory.Sites.Preadditive
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.AcyclicResolution
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaf cohomology along an equivalence of sites
 
-An equivalence of categories `e : C ≌ D`, compatible with Grothendieck topologies `J` on `C` and
-`K` on `D`, induces Mathlib's equivalence `e.sheafCongr J K` of categories of abelian sheaves,
-sending a sheaf `F` on `C` to the sheaf `V ↦ F(e.inverse V)` on `D`. This file shows that sheaf
-cohomology is invariant under this transport: the cohomology of the transported sheaf at `V` is
-the cohomology of `F` at `e.inverse V`.
+An equivalence of categories $`e : C \simeq D`, compatible with Grothendieck topologies $`J` on $`C`
+and $`K` on $`D`, induces Mathlib's equivalence {name}`CategoryTheory.Equivalence.sheafCongr`
+applied to $`e`, $`J` and $`K` of categories of abelian sheaves, sending a sheaf $`F` on $`C` to the
+sheaf $`V \mapsto F(e^{-1}(V))` on $`D`. This file shows that sheaf cohomology is invariant under
+this transport: the cohomology of the transported sheaf at $`V` is the cohomology of $`F` at
+{name}`CategoryTheory.Equivalence.inverse` of $`e` applied to $`V`.
 
-The comparison applies whenever `e.inverse` is a dense subsite. Its direction transports a sheaf
-from `C` to `D` and identifies its cohomology over `V : D` with the original sheaf's cohomology
-over `e.inverse.obj V`.
+The comparison applies whenever {name}`CategoryTheory.Equivalence.inverse` of $`e` is a dense
+subsite. Its direction transports a sheaf from $`C` to $`D` and identifies its cohomology over
+$`V : D` with the original sheaf's cohomology over {name}`CategoryTheory.Functor.obj` of
+{name}`CategoryTheory.Equivalence.inverse` of $`e` at $`V`.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.sheafCongrInverseFreeYonedaIso`: the transport back of the free abelian
-  sheaf on `V` is the free abelian sheaf on `e.inverse V`.
-* `TauCeti.CategoryTheory.cohomologyPresheafEvaluationIsoSheafCongr`: the comparison, natural in
-  the coefficient sheaf.
-* `TauCeti.CategoryTheory.cohomologyPresheafObjIsoSheafCongr`: the comparison
-  `Hⁿ(V, e_* F) ≅ Hⁿ(e.inverse V, F)` for a single sheaf `F`.
+* {forward}`TauCeti.CategoryTheory.sheafCongrInverseFreeYonedaIso`: the transport back of the free
+  abelian sheaf on $`V` is the free abelian sheaf on {name}`CategoryTheory.Equivalence.inverse` of
+  $`e` applied to $`V`.
+* {forward}`TauCeti.CategoryTheory.cohomologyPresheafEvaluationIsoSheafCongr`: the comparison,
+  natural in the coefficient sheaf.
+* {forward}`TauCeti.CategoryTheory.cohomologyPresheafObjIsoSheafCongr`: the comparison
+  $`H^n(V, e_* F) \cong H^n(e^{-1}(V), F)` for a single sheaf $`F`.
 
 Both directions of the site-equivalence comparison preserve resolution cocycle classes.
 -/
@@ -66,8 +72,8 @@ private def sheafCongrInverseFreeYonedaCorepresentation (V : D) :
       (freeYonedaSheafSectionsEquiv_naturality_right K _
         ((e.sheafCongr J K AddCommGrpCat.{v}).functor.map g))
 
-/-- Transporting the free abelian sheaf on `V : D` back along `e.sheafCongr J K` gives the free
-abelian sheaf on `e.inverse.obj V`. -/
+/-- Transporting the free abelian sheaf on $`V : D` back along {lean}`e.sheafCongr J K` gives the
+free abelian sheaf on {lean}`e.inverse.obj V`. -/
 def sheafCongrInverseFreeYonedaIso (V : D) :
     (e.sheafCongr J K AddCommGrpCat.{v}).inverse.obj ((freeYonedaSheafFunctor K).obj V) ≅
       (freeYonedaSheafFunctor J).obj (e.inverse.obj V) :=
@@ -76,9 +82,9 @@ def sheafCongrInverseFreeYonedaIso (V : D) :
 
 variable [HasExt.{v} (Sheaf J AddCommGrpCat.{v})] [HasExt.{v} (Sheaf K AddCommGrpCat.{v})]
 
-/-- Sheaf cohomology is invariant under an equivalence of sites: the cohomology at `V : D` of the
-sheaf transported along `e.sheafCongr J K` is the cohomology of the original sheaf at
-`e.inverse.obj V`, naturally in the coefficient sheaf. -/
+/-- Sheaf cohomology is invariant under an equivalence of sites: the cohomology at $`V : D` of the
+sheaf transported along {lean}`e.sheafCongr J K` is the cohomology of the original sheaf at
+{lean}`e.inverse.obj V`, naturally in the coefficient sheaf. -/
 def cohomologyPresheafEvaluationIsoSheafCongr (n : ℕ) (V : D) :
     (e.sheafCongr J K AddCommGrpCat.{v}).functor ⋙
         _root_.CategoryTheory.Sheaf.cohomologyPresheafFunctor K n ⋙
@@ -97,9 +103,9 @@ def cohomologyPresheafEvaluationIsoSheafCongr (n : ℕ) (V : D) :
         exact adj.extEquiv_symm_naturality_right₀ x f) ≪≫
     (Abelian.extFunctor n).mapIso (sheafCongrInverseFreeYonedaIso J K e V).symm.op
 
-/-- Sheaf cohomology is invariant under an equivalence of sites: the cohomology at `V : D` of the
-sheaf transported along `e.sheafCongr J K` is the cohomology of the original sheaf at
-`e.inverse.obj V`. -/
+/-- Sheaf cohomology is invariant under an equivalence of sites: the cohomology at $`V : D` of the
+sheaf transported along {lean}`e.sheafCongr J K` is the cohomology of the original sheaf at
+{lean}`e.inverse.obj V`. -/
 def cohomologyPresheafObjIsoSheafCongr (F : Sheaf J AddCommGrpCat.{v}) (n : ℕ) (V : D) :
     _root_.CategoryTheory.Sheaf.H'.{v} ((e.sheafCongr J K AddCommGrpCat.{v}).functor.obj F) n V ≅
       _root_.CategoryTheory.Sheaf.H'.{v} F n (e.inverse.obj V) :=

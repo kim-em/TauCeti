@@ -11,21 +11,24 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 public import TauCeti.Algebra.Homology.Functor.Resolution
 public import TauCeti.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact coefficient sequences and Čech acyclicity
 
-The Čech complex preserves short exact sequences of presheaves when the coefficient category
-has products and its products of the required sizes are exact. The exactness requirement is
-automatic for finite families in an abelian category, and for arbitrary families of abelian
-groups. Exactness is tested in the presheaf values before sheafification, only at the
-objects specified below. For finite families, the exact-product hypothesis is supplied by
-locally enabling `Abelian.hasFiniteBiproducts`.
+The Čech complex preserves short exact sequences of presheaves when the coefficient category has
+products and its products of the required sizes are exact. The exactness requirement is automatic
+for finite families in an abelian category, and for arbitrary families of abelian groups. Exactness
+is tested in the presheaf values before sheafification, only at the objects specified below. For
+finite families, the exact-product hypothesis is supplied by locally enabling
+{name (full := CategoryTheory.Abelian.hasFiniteBiproducts)}`Abelian.hasFiniteBiproducts`.
 
-Only the values at finite products of members matter: a sequence of presheaves that is short
-exact after evaluation at each such product has a short exact sequence of Čech complexes
-(`shortExact_map_cechComplexFunctor`). For an open cover, this asks for exactness only on the
-finite intersections of members.
+Only the values at finite products of members matter: a sequence of presheaves that is short exact
+after evaluation at each such product has a short exact sequence of Čech complexes
+({forward (full := TauCeti.CategoryTheory.shortExact_map_cechComplexFunctor)}`shortExact_map_cechComplexFunctor`).
+For an open cover, this asks for exactness only on the finite intersections of members.
 
 For a coefficient sequence that is short exact at the terminal object and at the finite
 products of members, acyclicity of its middle and right terms implies acyclicity of its left term.
@@ -33,36 +36,38 @@ This is the coefficient-sequence descent used when iterating
 Mayer-Vietoris sequences for Laurent covers: the middle term is the pair of restrictions and
 the right term is the restriction to the intersection.
 
-The comparison uses `HomologicalComplex.HomologySequence.quasiIso_τ₁` for the morphism of
+The comparison uses {name}`HomologicalComplex.HomologySequence.quasiIso_τ₁` for the morphism of
 short exact sequences induced by the augmentations.
 
 Shifting dimension along such sequences gives Čech acyclicity from a resolution. If
-`0 ⟶ P ⟶ K⁰ ⟶ K¹ ⟶ ⋯` is a sequence of presheaves which is exact at the terminal object and at the
-finite products of members, and every `Kᵏ` is acyclic, then `P` is acyclic
-(`quasiIso_cechAugmentation_of_resolution`). The resolution splits into sequences of presheaves
-of cycles, short exact at those objects, and in each of them the augmented Čech complexes of the
-left and right terms agree up to a shift of one degree, by the degreewise lemmas
-`HomologicalComplex.HomologySequence.isIso_homologyMap_τ₁` and
-`HomologicalComplex.HomologySequence.mono_homologyMap_τ₁`.
+$`0 \longrightarrow P \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` is a sequence
+of presheaves which is exact at the terminal object and at the finite products of members, and every
+$`K^k` is acyclic, then $`P` is acyclic
+({forward (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_resolution)}`quasiIso_cechAugmentation_of_resolution`).
+The resolution splits into sequences of presheaves of cycles, short exact at those objects, and in
+each of them the augmented Čech complexes of the left and right terms agree up to a shift of one
+degree, by the degreewise lemmas {name}`HomologicalComplex.HomologySequence.isIso_homologyMap_τ₁`
+and {name}`HomologicalComplex.HomologySequence.mono_homologyMap_τ₁`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.preservesLimitsOfShape_cechComplexFunctor`: the Čech complex functor
-  preserves every limit that exists in the coefficient category.
-* `TauCeti.CategoryTheory.shortExact_map_cechComplexFunctor`: a sequence of presheaves short exact
-  at the finite products of members has a short exact sequence of Čech complexes.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_shortExact`: for a coefficient sequence
-  short exact at the terminal object and at finite products of members, acyclicity of the middle
-  and right terms implies acyclicity of the left term.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_X₃_of_shortExact`: for such a coefficient
-  sequence, acyclicity of the left and middle terms implies acyclicity of the right term.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_resolution`: a presheaf with a resolution by
-  acyclic presheaves, exact at the terminal object and at the finite products of members, is
-  acyclic.
+* {forward}`TauCeti.CategoryTheory.preservesLimitsOfShape_cechComplexFunctor`: the Čech complex
+  functor preserves every limit that exists in the coefficient category.
+* {forward}`TauCeti.CategoryTheory.shortExact_map_cechComplexFunctor`: a sequence of presheaves
+  short exact at the finite products of members has a short exact sequence of Čech complexes.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_shortExact`: for a coefficient
+  sequence short exact at the terminal object and at finite products of members, acyclicity of the
+  middle and right terms implies acyclicity of the left term.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_X₃_of_shortExact`: for such a
+  coefficient sequence, acyclicity of the left and middle terms implies acyclicity of the right
+  term.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_resolution`: a presheaf with a
+  resolution by acyclic presheaves, exact at the terminal object and at the finite products of
+  members, is acyclic.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Appendix A and Lemma 8.34(i).
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Appendix A and Lemma 8.34(i).
 -/
 
 public section
@@ -81,8 +86,8 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   {A : Type u'} [Category.{v'} A] [Preadditive A] [HasProducts.{w} A]
   {ι : Type w} (U : ι → C)
 
-/-- Evaluation of the Čech complex in degree `n` is the product of the evaluations at
-`U (a 0) × ⋯ × U (a n)`. -/
+/-- Evaluation of the Čech complex in degree {lean}`n` is the product of the evaluations at
+$`U(a(0)) \times \cdots \times U(a(n))`. -/
 private def cechEvalIso (n : ℕ) :
     cechComplexFunctor U ⋙ HomologicalComplex.eval A (ComplexShape.up ℕ) n ≅
       (CategoryTheory.Functor.whiskeringLeft (Discrete (Fin (n + 1) → ι)) Cᵒᵖ A).obj
@@ -120,8 +125,8 @@ instance preservesFiniteLimits_cechComplexFunctor [HasFiniteLimits A] :
     PreservesFiniteLimits (cechComplexFunctor (A := A) U) where
   preservesFiniteLimits _ _ _ := inferInstance
 
-/-- With exact products of the shape of degree `n`, the degree `n` term of the Čech complex
-preserves finite colimits. -/
+/-- With exact products of the shape of degree {lean}`n`, the degree {lean}`n` term of the Čech
+complex preserves finite colimits. -/
 instance preservesFiniteColimits_cechComplexFunctor_comp_eval (n : ℕ) [HasFiniteColimits A]
     [HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A] :
     PreservesFiniteColimits
@@ -150,11 +155,11 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   {ι : Type w} (U : ι → C)
   [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A]
 
-/-- **The Čech complexes of a coefficient sequence that is short exact on the members.** If a
-sequence of presheaves becomes short exact after evaluation at every finite product
-`U (a 0) × ⋯ × U (a n)` of members of the family `U`, then its sequence of Čech complexes for `U`
-is short exact. No exactness is required at other objects: for an open cover, only the
-intersections of members matter. -/
+/-- *The Čech complexes of a coefficient sequence that is short exact on the members.* If a sequence
+of presheaves becomes short exact after evaluation at every finite product
+$`U(a(0)) \times \cdots \times U(a(n))` of members of the family {lean}`U`, then its sequence of
+Čech complexes for {lean}`U` is short exact. No exactness is required at other objects: for an open
+cover, only the intersections of members matter. -/
 theorem shortExact_map_cechComplexFunctor (S : ShortComplex (Cᵒᵖ ⥤ A))
     (hS : ∀ (n : ℕ) (a : Fin (n + 1) → ι),
       (S.map ((evaluation Cᵒᵖ A).obj (op (∏ᶜ fun j ↦ U (a j))))).ShortExact) :
@@ -181,10 +186,10 @@ private def cechAugmentationShortComplexHom (S : ShortComplex (Cᵒᵖ ⥤ A)) :
   comm₁₂ := cechAugmentation_naturality U hT S.X₁ S.f
   comm₂₃ := cechAugmentation_naturality U hT S.X₂ S.g
 
-/-- **Čech acyclicity descends to the kernel of a locally short exact coefficient sequence.**
-If a sequence of presheaves is short exact at the terminal object and at every finite product of
-members of `U`, and `U` is acyclic for the middle and right presheaves, then `U` is acyclic for the
-left presheaf as well. Exactness at other objects is not required. -/
+/-- *Čech acyclicity descends to the kernel of a locally short exact coefficient sequence.* If a
+sequence of presheaves is short exact at the terminal object and at every finite product of members
+of {lean}`U`, and {lean}`U` is acyclic for the middle and right presheaves, then {lean}`U` is
+acyclic for the left presheaf as well. Exactness at other objects is not required. -/
 theorem quasiIso_cechAugmentation_of_shortExact (S : ShortComplex (Cᵒᵖ ⥤ A))
     (hST : (S.map ((evaluation Cᵒᵖ A).obj (op T))).ShortExact)
     (hSU : ∀ (n : ℕ) (a : Fin (n + 1) → ι),
@@ -196,10 +201,10 @@ theorem quasiIso_cechAugmentation_of_shortExact (S : ShortComplex (Cᵒᵖ ⥤ A
     (hST.map_of_exact (HomologicalComplex.single A (ComplexShape.up ℕ) 0))
     (shortExact_map_cechComplexFunctor U S hSU) h₂ h₃
 
-/-- **Čech acyclicity passes to the cokernel of a locally short exact coefficient sequence.**
-If a sequence of presheaves is short exact at the terminal object and at every finite product of
-members of `U`, and `U` is acyclic for the left and middle presheaves, then `U` is acyclic for the
-right presheaf as well. Exactness at other objects is not required. -/
+/-- *Čech acyclicity passes to the cokernel of a locally short exact coefficient sequence.* If a
+sequence of presheaves is short exact at the terminal object and at every finite product of members
+of {lean}`U`, and {lean}`U` is acyclic for the left and middle presheaves, then {lean}`U` is acyclic
+for the right presheaf as well. Exactness at other objects is not required. -/
 theorem quasiIso_cechAugmentation_X₃_of_shortExact (S : ShortComplex (Cᵒᵖ ⥤ A))
     (hST : (S.map ((evaluation Cᵒᵖ A).obj (op T))).ShortExact)
     (hSU : ∀ (n : ℕ) (a : Fin (n + 1) → ι),
@@ -213,10 +218,11 @@ theorem quasiIso_cechAugmentation_X₃_of_shortExact (S : ShortComplex (Cᵒᵖ 
 
 /-! ### Acyclic resolutions
 
-For a sequence of presheaves `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` that is short exact at `T` and at the finite
-products of members, with `X₂` acyclic, the augmented Čech complexes of `X₁` and `X₃` agree up to a
-shift by one degree. Along the short exact sequences of cycles of a resolution by acyclic
-presheaves, this shows that the resolved presheaf is acyclic. -/
+For a sequence of presheaves
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` that is short
+exact at $`T` and at the finite products of members, with $`X_2` acyclic, the augmented Čech
+complexes of $`X_1` and $`X_3` agree up to a shift by one degree. Along the short exact sequences of
+cycles of a resolution by acyclic presheaves, this shows that the resolved presheaf is acyclic. -/
 
 section Resolution
 
@@ -226,7 +232,8 @@ variable {S : ShortComplex (Cᵒᵖ ⥤ A)}
     (S.map ((evaluation Cᵒᵖ A).obj (op (∏ᶜ fun j ↦ U (a j))))).ShortExact)
 
 include hST hSU in
-/-- The source and the target of the augmentation of `S` are short exact sequences of complexes. -/
+/-- The source and the target of the augmentation of {lean}`S` are short exact sequences of
+complexes. -/
 private lemma shortExact_map_single_and_cechComplexFunctor :
     (S.map ((evaluation Cᵒᵖ A).obj (op T) ⋙
       HomologicalComplex.single A (ComplexShape.up ℕ) 0)).ShortExact ∧
@@ -235,7 +242,7 @@ private lemma shortExact_map_single_and_cechComplexFunctor :
     shortExact_map_cechComplexFunctor U S hSU⟩
 
 include hST hSU in
-/-- In degree `0`, the augmentation of `X₁` is injective on cohomology if that of `X₂` is an
+/-- In degree $`0`, the augmentation of $`X_1` is injective on cohomology if that of $`X_2` is an
 isomorphism. -/
 private lemma mono_homologyMap_cechAugmentation_X₁_zero
     (h₂ : QuasiIsoAt (cechAugmentation U hT S.X₂) 0) :
@@ -248,8 +255,8 @@ private lemma mono_homologyMap_cechAugmentation_X₁_zero
     (fun _ hi ↦ absurd hi (by simp)) (fun _ hi ↦ absurd hi (by simp)) inferInstance
 
 include hST hSU in
-/-- In degree `0`, the augmentation of `X₁` is a quasi-isomorphism if that of `X₂` is, and that of
-`X₃` is injective on cohomology. -/
+/-- In degree $`0`, the augmentation of $`X_1` is a quasi-isomorphism if that of $`X_2` is, and that
+of $`X_3` is injective on cohomology. -/
 private lemma quasiIsoAt_cechAugmentation_X₁_zero
     (h₂ : QuasiIsoAt (cechAugmentation U hT S.X₂) 0)
     (h₃ : Mono (HomologicalComplex.homologyMap (cechAugmentation U hT S.X₃) 0)) :
@@ -263,9 +270,9 @@ private lemma quasiIsoAt_cechAugmentation_X₁_zero
       (fun _ hi ↦ absurd hi (by simp)) (fun _ hi ↦ absurd hi (by simp)) inferInstance h₃
 
 include hST hSU in
-/-- **Dimension shifting.** If the augmentation of `X₂` is a quasi-isomorphism, then the
-augmentation of `X₁` is a quasi-isomorphism in degree `n + 1` as soon as that of `X₃` is one in
-degree `n`. -/
+/-- *Dimension shifting.* If the augmentation of $`X_2` is a quasi-isomorphism, then the
+augmentation of $`X_1` is a quasi-isomorphism in degree $`n + 1` as soon as that of $`X_3` is one in
+degree {lean}`n`. -/
 private lemma quasiIsoAt_cechAugmentation_X₁_succ (h₂ : QuasiIso (cechAugmentation U hT S.X₂))
     {n : ℕ} (h₃ : QuasiIsoAt (cechAugmentation U hT S.X₃) n) :
     QuasiIsoAt (cechAugmentation U hT S.X₁) (n + 1) := by
@@ -285,11 +292,13 @@ private lemma quasiIsoAt_cechAugmentation_X₁_succ (h₂ : QuasiIso (cechAugmen
     exact mono_of_source_iso_zero _
       (CochainComplex.exactAt_succ_single_obj (S.X₃.obj (op T)) n).isZero_homology.isoZero
 
-/-- **Čech acyclicity from an acyclic resolution.** Let `ε : P ⋙ single₀ ⟶ K` be a morphism from
-a presheaf `P`, placed in degree `0`, to a presheaf of cochain complexes `K`, which is a
-quasi-isomorphism at `T` and at every finite product of members of the family `U`: for an open
-cover, the sequence `0 ⟶ P ⟶ K⁰ ⟶ K¹ ⟶ ⋯` is exact on the whole space and on every finite
-intersection of members. If every presheaf `Kᵏ` is acyclic for `U`, then so is `P`. -/
+/-- *Čech acyclicity from an acyclic resolution.* Let {lean}`(ε : P ⋙ CochainComplex.single₀ A ⟶ K)`
+be a morphism from a presheaf {lean}`P`, placed in degree $`0`, to a presheaf of cochain complexes
+{lean}`K`, which is a quasi-isomorphism at {lean}`T` and at every finite product of members of the
+family {lean}`U`: for an open cover, the sequence
+$`0 \longrightarrow P \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` is exact on
+the whole space and on every finite intersection of members. If every presheaf $`K^k` is acyclic for
+{lean}`U`, then so is {lean}`P`. -/
 theorem quasiIso_cechAugmentation_of_resolution {P : Cᵒᵖ ⥤ A} {K : Cᵒᵖ ⥤ CochainComplex A ℕ}
     (ε : P ⋙ CochainComplex.single₀ A ⟶ K) (hεT : QuasiIso (ε.app (op T)))
     (hεU : ∀ (n : ℕ) (a : Fin (n + 1) → ι), QuasiIso (ε.app (op (∏ᶜ fun j ↦ U (a j)))))

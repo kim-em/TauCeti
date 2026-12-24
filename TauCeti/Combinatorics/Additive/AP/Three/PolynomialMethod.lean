@@ -13,31 +13,38 @@ import TauCeti.Combinatorics.Additive.Polynomial.CrootLevPach
 import TauCeti.Combinatorics.Additive.Polynomial.MonomialCount.Bounds
 import TauCeti.Combinatorics.Additive.Polynomial.MonomialCount.Finrank
 import TauCeti.FieldTheory.Finite.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial method for three-term progressions and cap sets
 
-This file proves the Ellenberg–Gijswijt theorem for finite vector spaces `V` over arbitrary finite
-fields `F` of cardinality `q = Nat.card F`, the resulting bound for `ThreeAPFree` subsets `A ⊆ V`,
-the exponential Ellenberg–Gijswijt bound over `F`, and its specialization to cap sets in finite
-`ZMod 3`-vector spaces, with the explicit base `2.756`.
+This file proves the Ellenberg–Gijswijt theorem for finite vector spaces $`V` over arbitrary finite
+fields $`F` of cardinality {forward_lean}`q = Nat.card F`, the resulting bound for
+{name}`ThreeAPFree` subsets $`A \subseteq V`, the exponential Ellenberg–Gijswijt bound over $`F`,
+and its specialization to cap sets in finite {lean}`ZMod 3`-vector spaces, with the explicit base
+$`2.756`.
 
 ## Main results
 
-* `Finset.card_le_three_mul_monomialCount`: the Ellenberg–Gijswijt theorem.
-* `Finset.card_le_three_mul_monomialCount_of_threeAPFree`: the monomial-count bound for subsets of
-  a finite `F`-vector space `V` free of nontrivial three-term progressions.
-* `Finset.card_le_three_mul_sum_pow_pow_div`: the exponential Ellenberg–Gijswijt bound over `F`.
-* `Finset.card_le_three_mul_one_add_add_sq_pow_div_of_threeAPFree`: the exponential cap set bound
-  for subsets of a finite `ZMod 3`-vector space `V` free of nontrivial three-term progressions.
-* `Finset.card_le_three_mul_two_point_seven_five_six_pow_of_threeAPFree`: such a subset has at most
-  `3 * 2.756 ^ d` elements, where `d` is the dimension of `V`.
+* {forward}`Finset.card_le_three_mul_monomialCount`: the Ellenberg–Gijswijt theorem.
+* {forward}`Finset.card_le_three_mul_monomialCount_of_threeAPFree`: the monomial-count bound for
+  subsets of a finite $`F`-vector space $`V` free of nontrivial three-term progressions.
+* {forward}`Finset.card_le_three_mul_sum_pow_pow_div`: the exponential Ellenberg–Gijswijt bound over
+  $`F`.
+* {forward}`Finset.card_le_three_mul_one_add_add_sq_pow_div_of_threeAPFree`: the exponential cap set
+  bound for subsets of a finite {lean}`ZMod 3`-vector space $`V` free of nontrivial three-term
+  progressions.
+* {forward}`Finset.card_le_three_mul_two_point_seven_five_six_pow_of_threeAPFree`: such a subset has
+  at most $`3 \cdot 2.756^d` elements, where $`d` is the dimension of $`V`.
 
 ## References
 
-* J. S. Ellenberg and D. Gijswijt, *On large subsets of `𝔽_qⁿ` with no three-term arithmetic
-  progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Theorem 4 and Corollary 5.
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* J. S. Ellenberg and D. Gijswijt, *On large subsets of $`\mathbb{F}_q^n` with no three-term
+  arithmetic progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Theorem 4 and
+  Corollary 5.
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023 (author's June 18, 2024 version), Lemma 6.5.7 and Remark 6.5.8.
 -/
 
@@ -133,10 +140,12 @@ private lemma card_le_three_mul_monomialCount_fun {F : Type*} [Field F] [Finite 
         (monomialCount_mono _ _ (by dsimp only [D]; linarith))
     omega
 
-/-- The Ellenberg–Gijswijt theorem: over a finite field `F` of cardinality `q = Nat.card F`, let
-`V` be a finite `F`-vector space, let `A ⊆ V`, and let `α + β + γ = 0`. If the only solutions of
-`α • a₁ + β • a₂ + γ • a₃ = 0` in `A³` have `a₁ = a₂ = a₃`, then
-`#A ≤ 3 * monomialCount q (Module.finrank F V) (((q : ℝ) - 1) * Module.finrank F V / 3)`. -/
+/-- The Ellenberg–Gijswijt theorem: over a finite field {lean}`F` of cardinality
+{forward_lean}`q = Nat.card F`, let {lean}`V` be a finite {lean}`F`-vector space, let
+$`A \subseteq V`, and let $`\alpha + \beta + \gamma = 0`. If the only solutions of
+$`\alpha \cdot a_1 + \beta \cdot a_2 + \gamma \cdot a_3 = 0` in $`A^3` have $`a_1 = a_2 = a_3`, then
+$`\#A \le 3 \cdot \operatorname{monomialCount}\left(q, \operatorname{finrank}_F(V), \frac{(q - 1) \cdot \operatorname{finrank}_F(V)}{3}\right)`.
+-/
 theorem _root_.Finset.card_le_three_mul_monomialCount {F V : Type*} [Field F] [Finite F]
     [AddCommGroup V] [Module F V] [Finite V] (A : Finset V) {α β γ : F} (hsum : α + β + γ = 0)
     (hA : ∀ a₁ ∈ A, ∀ a₂ ∈ A, ∀ a₃ ∈ A, α • a₁ + β • a₂ + γ • a₃ = 0 → a₁ = a₂ ∧ a₂ = a₃) :
@@ -156,10 +165,11 @@ theorem _root_.Finset.card_le_three_mul_monomialCount {F V : Type*} [Field F] [F
     exact ⟨congrArg e h12, congrArg e h23⟩
   simpa only [B, card_map] using card_le_three_mul_monomialCount_fun B hsum hB
 
-/-- The bound for subsets `A ⊆ V` of a finite `F`-vector space free of nontrivial three-term
-progressions over a finite field `F` of cardinality `q = Nat.card F`, the case `α = β = 1`,
-`γ = -2` of `Finset.card_le_three_mul_monomialCount`:
-`#A ≤ 3 * monomialCount q (Module.finrank F V) (((q : ℝ) - 1) * Module.finrank F V / 3)`. -/
+/-- The bound for subsets $`A \subseteq V` of a finite {lean}`F`-vector space free of nontrivial
+three-term progressions over a finite field {lean}`F` of cardinality {forward_lean}`q = Nat.card F`,
+the case $`\alpha = \beta = 1`, $`\gamma = -2` of {name}`Finset.card_le_three_mul_monomialCount`:
+$`\#A \le 3 \cdot \operatorname{monomialCount}\left(q, \operatorname{finrank}_F(V), \frac{(q - 1) \cdot \operatorname{finrank}_F(V)}{3}\right)`.
+-/
 theorem _root_.Finset.card_le_three_mul_monomialCount_of_threeAPFree {F V : Type*} [Field F]
     [Finite F] [AddCommGroup V] [Module F V] [Finite V] (A : Finset V)
     (hA : ThreeAPFree (A : Set V)) :
@@ -172,11 +182,13 @@ end EllenbergGijswijt
 
 /-! ### Exponential cap set bounds -/
 
-/-- Exponential Ellenberg–Gijswijt bound over a finite field `F` of cardinality `q = Nat.card F`:
-for a finite `F`-vector space `V`, `A ⊆ V`, and scalars with `α + β + γ = 0`, if the only solutions
-of `α • a₁ + β • a₂ + γ • a₃ = 0` in `A³` have `a₁ = a₂ = a₃`, then for every `x > 0`,
-`#A ≤ 3 * (∑ j : Fin q, x ^ (j : ℕ)) ^ d / x ^ (((q : ℝ) - 1) * d / 3)` where
-`d = Module.finrank F V`. -/
+/-- Exponential Ellenberg–Gijswijt bound over a finite field {lean}`F` of cardinality
+{forward_lean}`q = Nat.card F`: for a finite {lean}`F`-vector space {lean}`V`, $`A \subseteq V`, and
+scalars with $`\alpha + \beta + \gamma = 0`, if the only solutions of
+$`\alpha \cdot a_1 + \beta \cdot a_2 + \gamma \cdot a_3 = 0` in $`A^3` have $`a_1 = a_2 = a_3`, then
+for every $`x > 0`,
+{forward_lean}`(#A : ℝ) ≤ 3 * (∑ j : Fin q, x ^ (j : ℕ)) ^ d / x ^ (((q : ℝ) - 1) * d / 3)` where
+$`d = \operatorname{finrank}_F(V)`. -/
 theorem _root_.Finset.card_le_three_mul_sum_pow_pow_div {F V : Type*} [Field F] [Finite F]
     [AddCommGroup V] [Module F V] [Finite V] (A : Finset V) {α β γ : F} (hsum : α + β + γ = 0)
     (hA : ∀ a₁ ∈ A, ∀ a₂ ∈ A, ∀ a₃ ∈ A, α • a₁ + β • a₂ + γ • a₃ = 0 → a₁ = a₂ ∧ a₂ = a₃)
@@ -199,9 +211,10 @@ theorem _root_.Finset.card_le_three_mul_sum_pow_pow_div {F V : Type*} [Field F] 
         mul_le_mul_of_nonneg_left (monomialCount_mul_rpow_le_of_le_sub_one_mul_div_two q n
           (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith) hx.le) (by norm_num)
 
-/-- The exponential cap set bound in a finite `ZMod 3`-vector space `V`: for every `x > 0`, a
-subset `A ⊆ V` free of nontrivial three-term progressions satisfies
-`#A ≤ 3 * (1 + x + x ^ 2) ^ d / x ^ ((2 * d : ℝ) / 3)` where `d = Module.finrank (ZMod 3) V`. -/
+/-- The exponential cap set bound in a finite {lean}`ZMod 3`-vector space {lean}`V`: for every
+$`x > 0`, a subset $`A \subseteq V` free of nontrivial three-term progressions satisfies
+{forward_lean}`(#A : ℝ) ≤ 3 * (1 + x + x ^ 2) ^ d / x ^ ((2 * d : ℝ) / 3)` where
+$`d = \operatorname{finrank}_{\operatorname{ZMod}(3)}(V)`. -/
 theorem _root_.Finset.card_le_three_mul_one_add_add_sq_pow_div_of_threeAPFree {V : Type*}
     [AddCommGroup V] [Module (ZMod 3) V] [Finite V] (A : Finset V)
     (hA : ThreeAPFree (A : Set V)) {x : ℝ} (hx : 0 < x) :
@@ -214,9 +227,10 @@ theorem _root_.Finset.card_le_three_mul_one_add_add_sq_pow_div_of_threeAPFree {V
   rw [Nat.card_zmod] at h
   simpa [Fin.sum_univ_three, hexp] using h
 
-/-- The numerical cap set bound in a finite `ZMod 3`-vector space `V`: a subset `A ⊆ V` free of
-nontrivial three-term progressions satisfies `#A ≤ 3 * 2.756 ^ d` where
-`d = Module.finrank (ZMod 3) V`. -/
+/-- The numerical cap set bound in a finite {lean}`ZMod 3`-vector space {lean}`V`: a subset
+$`A \subseteq V` free of nontrivial three-term progressions satisfies
+{forward_lean}`(#A : ℝ) ≤ 3 * 2.756 ^ d` where
+$`d = \operatorname{finrank}_{\operatorname{ZMod}(3)}(V)`. -/
 theorem _root_.Finset.card_le_three_mul_two_point_seven_five_six_pow_of_threeAPFree {V : Type*}
     [AddCommGroup V] [Module (ZMod 3) V] [Finite V] (A : Finset V)
     (hA : ThreeAPFree (A : Set V)) :

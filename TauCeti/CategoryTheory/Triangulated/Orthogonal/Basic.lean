@@ -8,25 +8,30 @@ module
 public import Mathlib.CategoryTheory.Triangulated.Orthogonal
 import TauCeti.CategoryTheory.ObjectProperty.Orthogonal
 import TauCeti.CategoryTheory.Triangulated.HomExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right orthogonality of third vertices of triangles
 
-Let `P` be a class of objects of a pretriangulated category, stable under shifts, and let
-`T : X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` be a distinguished triangle. If every morphism from an object of `P`
-to `X₂` factors uniquely through `X₁ ⟶ X₂`, then `X₃` is right orthogonal to `P`. This is the
-long exact sequence of `Hom(K, -)` for objects `K` of `P`: surjectivity at `K` kills the image of
-`Hom(K, X₂)` in `Hom(K, X₃)`, and injectivity at `K⟦-1⟧` kills the connecting map to
-`Hom(K, X₁⟦1⟧)`.
+Let $`P` be a class of objects of a pretriangulated category, stable under shifts, and let
+$`T : X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[\![1]\!]` be a distinguished
+triangle. If every morphism from an object of $`P` to $`X_2` factors uniquely through
+$`X_1 \longrightarrow X_2`, then $`X_3` is right orthogonal to $`P`. This is the long exact sequence
+of $`\operatorname{Hom}(K, -)` for objects $`K` of $`P`: surjectivity at $`K` kills the image of
+$`\operatorname{Hom}(K, X_2)` in $`\operatorname{Hom}(K, X_3)`, and injectivity at $`K[\![-1]\!]`
+kills the connecting map to $`\operatorname{Hom}(K, X_1[\![1]\!])`.
 
 This is how one shows that an object built as a cone is orthogonal to a class of objects
 satisfying a lifting property, as for curved modules with projective underlying graded module
 and totalizations of short exact sequences.
 
-Dually, `X₃` has no nonzero morphism to any shift of an object `M` if and only if precomposition
-with `X₁ ⟶ X₂` is a bijection `Hom(X₂, M⟦n⟧) → Hom(X₁, M⟦n⟧)` for every `n`
-(`CategoryTheory.Pretriangulated.forall_hom_shift_eq_zero_iff`), by the long exact sequence of
-`Hom(-, M)`.
+Dually, $`X_3` has no nonzero morphism to any shift of an object $`M` if and only if precomposition
+with $`X_1 \longrightarrow X_2` is a bijection
+$`\operatorname{Hom}(X_2, M[\![n]\!]) \to \operatorname{Hom}(X_1, M[\![n]\!])` for every $`n`
+({forward}`CategoryTheory.Pretriangulated.forall_hom_shift_eq_zero_iff`), by the long exact sequence
+of $`\operatorname{Hom}(-, M)`.
 -/
 
 public section
@@ -39,9 +44,10 @@ variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ] [Preadditi
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
   (P : ObjectProperty C) [P.IsStableUnderShift ℤ]
 
-/-- Let `T` be a distinguished triangle such that, for every object `K` of a shift-stable class
-`P`, composition with `T.mor₁` is a bijection from morphisms `K ⟶ T.obj₁` to morphisms
-`K ⟶ T.obj₂`. Then `T.obj₃` is right orthogonal to `P`. -/
+/-- Let {lean}`T` be a distinguished triangle such that, for every object $`K` of a shift-stable
+class {lean}`P`, composition with {lean}`T.mor₁` is a bijection from morphisms out of $`K` into
+{lean}`T.obj₁` to morphisms out of $`K` into {lean}`T.obj₂`. Then {lean}`T.obj₃` is right orthogonal
+to {lean}`P`. -/
 theorem rightOrthogonal_obj₃_of_bijective (T : Triangle C) (hT : T ∈ distTriang C)
     (H : ∀ K, P K → Function.Bijective fun f : K ⟶ T.obj₁ ↦ f ≫ T.mor₁) :
     P.rightOrthogonal T.obj₃ := by
@@ -71,9 +77,11 @@ open Limits
 variable {D : Type*} [Category* D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 
-/-- The third object of a distinguished triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` has no nonzero
-morphism to any shift of `M` if and only if precomposition with `X₁ ⟶ X₂` is a bijection
-`Hom(X₂, M⟦n⟧) → Hom(X₁, M⟦n⟧)` for every `n`. -/
+/-- The third object of a distinguished triangle
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[\![1]\!]` has no nonzero morphism
+to any shift of {lean}`M` if and only if precomposition with $`X_1 \longrightarrow X_2` is a
+bijection $`\operatorname{Hom}(X_2, M[\![n]\!]) \to \operatorname{Hom}(X_1, M[\![n]\!])` for every
+$`n`. -/
 theorem forall_hom_shift_eq_zero_iff {T : Triangle D} (hT : T ∈ distTriang D) (M : D) :
     (∀ (n : ℤ) (φ : T.obj₃ ⟶ M⟦n⟧), φ = 0) ↔
       ∀ n : ℤ, Function.Bijective fun g : T.obj₂ ⟶ M⟦n⟧ ↦ T.mor₁ ≫ g := by

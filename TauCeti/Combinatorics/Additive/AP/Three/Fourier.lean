@@ -7,39 +7,48 @@ module
 
 public import Mathlib.Combinatorics.Additive.AP.Three.Defs
 public import TauCeti.Combinatorics.Additive.Fourier.CharSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier counting of three-term arithmetic progressions
 
-For a finite subset `A` of a finite abelian group `G`, `Finset.threeAPCount A` (written
-`N₃(A)`) counts the triples `(x, y, z) ∈ A³` with `x + z = y + y` (including the trivial
-triples `x = y = z`). Expressing the indicator of `x + z - (y + y) = 0` via character
-orthogonality gives the counting identity, from which a nonnegative upper bound `M ≥ 0` on the
-modulus of nontrivial character sums forces `|A|³ ≤ |G| (N₃(A) + M |A|)`. Consequently, in a
-nontrivial finite abelian group, any `ThreeAPFree` subset `A` has a nontrivial character sum of
-modulus at least `|A|² / |G| - 1`.
+For a finite subset $`A` of a finite abelian group $`G`, {forward}`Finset.threeAPCount` applied to
+$`A` (written $`N_3(A)`) counts the triples $`(x, y, z) \in A^3` with $`x + z = y + y` (including
+the trivial triples $`x = y = z`). Expressing the indicator of $`x + z - (y + y) = 0` via character
+orthogonality gives the counting identity, from which a nonnegative upper bound $`M \ge 0` on the
+modulus of nontrivial character sums forces $`|A|^3 \le |G| (N_3(A) + M |A|)`. Consequently, in a
+nontrivial finite abelian group, any {name}`ThreeAPFree` subset $`A` has a nontrivial character sum
+of modulus at least $`|A|^2 / |G| - 1`.
 
 ## Main definitions
 
-* `Finset.threeAPCount`: the number of triples `(x, y, z) ∈ A³` with `x + z = y + y`.
+* {forward}`Finset.threeAPCount`: the number of triples $`(x, y, z) \in A^3` with $`x + z = y + y`.
 
 ## Main results
 
-* `Finset.threeAPCount_def`: defining formula for `threeAPCount`, with `threeAPCount_empty` and
-  `threeAPCount_singleton`.
-* `Finset.card_le_threeAPCount`: `#A ≤ threeAPCount A` via the trivial triples `(a, a, a)`.
-* `ThreeAPFree.threeAPCount_eq_card` and `Finset.threeAPCount_eq_card_iff`: `threeAPCount A = #A`
-  characterizes `ThreeAPFree` sets in left-cancellative additive monoids.
-* `Finset.card_mul_threeAPCount`: `|G| · N₃(A) = ∑ ψ, charSum A ψ ^ 2 * ∑ y ∈ A, ψ (-(y + y))`.
-* `Finset.card_pow_three_le_card_mul_threeAPCount_add`: if `‖charSum A ψ‖ ≤ M` for all `ψ ≠ 0` and
-  `0 ≤ M`, then `|A|³ ≤ |G| (N₃(A) + M |A|)`.
-* `Finset.exists_ne_zero_norm_charSum_ge_of_threeAPFree`: every `ThreeAPFree` subset `A` of a
-  nontrivial finite abelian group has a nontrivial character `ψ` with
-  `|A|² / |G| - 1 ≤ ‖charSum A ψ‖`.
+* {forward}`Finset.threeAPCount_def`: defining formula for
+  {forward (full := Finset.threeAPCount)}`threeAPCount`, with
+  {forward (full := Finset.threeAPCount_empty)}`threeAPCount_empty` and
+  {forward (full := Finset.threeAPCount_singleton)}`threeAPCount_singleton`.
+* {forward}`Finset.card_le_threeAPCount`: $`\#A \le \operatorname{threeAPCount}(A)` via the trivial
+  triples $`(a, a, a)`.
+* {forward}`ThreeAPFree.threeAPCount_eq_card` and {forward}`Finset.threeAPCount_eq_card_iff`:
+  $`\operatorname{threeAPCount}(A) = \#A` characterizes {name}`ThreeAPFree` sets in
+  left-cancellative additive monoids.
+* {forward}`Finset.card_mul_threeAPCount`:
+  $`|G| \cdot N_3(A) = \sum_{\psi} \operatorname{charSum}(A, \psi)^2 \sum_{y \in A} \psi(-(y + y))`.
+* {forward}`Finset.card_pow_three_le_card_mul_threeAPCount_add`: if
+  $`\|\operatorname{charSum}(A, \psi)\| \le M` for all $`\psi \ne 0` and $`0 \le M`, then
+  $`|A|^3 \le |G| (N_3(A) + M |A|)`.
+* {forward}`Finset.exists_ne_zero_norm_charSum_ge_of_threeAPFree`: every {name}`ThreeAPFree` subset
+  $`A` of a nontrivial finite abelian group has a nontrivial character $`\psi` with
+  $`|A|^2 / |G| - 1 \le \|\operatorname{charSum}(A, \psi)\|`.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Proposition 6.1.9, Lemma 6.2.4, and Lemma 6.2.6.
 -/
 
@@ -49,13 +58,13 @@ open scoped ComplexConjugate
 
 namespace Finset
 
-/-- The number of triples `(x, y, z) ∈ A³` with `x + z = y + y`, trivial ones included; when `G`
-is an additive commutative group, this equals the number of pairs `(x, d)` with
-`x, x + d, x + d + d ∈ A`. -/
+/-- The number of triples $`(x, y, z) \in A^3` with $`x + z = y + y`, trivial ones included; when
+{lean}`G` is an additive commutative group, this equals the number of pairs $`(x, d)` with
+$`x, x + d, x + d + d \in A`. -/
 def threeAPCount {G : Type*} [Add G] [DecidableEq G] (A : Finset G) : ℕ :=
   #{t ∈ A ×ˢ A ×ˢ A | t.1 + t.2.2 = t.2.1 + t.2.1}
 
-/-- Defining formula for `Finset.threeAPCount`. -/
+/-- Defining formula for {name}`Finset.threeAPCount`. -/
 theorem threeAPCount_def {G : Type*} [Add G] [DecidableEq G] (A : Finset G) :
     threeAPCount A = #{t ∈ A ×ˢ A ×ˢ A | t.1 + t.2.2 = t.2.1 + t.2.1} := by
   rfl
@@ -67,7 +76,8 @@ theorem threeAPCount_empty {G : Type*} [Add G] [DecidableEq G] :
   rw [threeAPCount_def]
   simp
 
-/-- A singleton `{a}` has only the trivial three-term progression `(a, a, a)`. -/
+/-- A singleton {lean}`({a} : Finset G)` has only the trivial three-term progression $`(a, a, a)`.
+-/
 @[simp]
 theorem threeAPCount_singleton {G : Type*} [Add G] [DecidableEq G] (a : G) :
     threeAPCount ({a} : Finset G) = 1 := by
@@ -87,14 +97,15 @@ private theorem diag_subset_threeAPFilter {G : Type*} [Add G] [DecidableEq G] (A
   rcases mem_map.mp ht with ⟨x, hx, rfl⟩
   simp [hx]
 
-/-- Every element `a ∈ A` contributes the trivial progression `(a, a, a)` to `threeAPCount A`. -/
+/-- Every element $`a \in A` contributes the trivial progression $`(a, a, a)` to
+{lean}`threeAPCount A`. -/
 theorem card_le_threeAPCount {G : Type*} [Add G] [DecidableEq G] (A : Finset G) :
     #A ≤ threeAPCount A := by
   rw [threeAPCount_def, ← A.card_map (diagTriple G)]
   exact card_le_card (diag_subset_threeAPFilter A)
 
-/-- A `ThreeAPFree` subset of a left-cancellative additive monoid has only trivial three-term
-progressions, so `threeAPCount A = #A`. -/
+/-- A {name}`ThreeAPFree` subset of a left-cancellative additive monoid has only trivial three-term
+progressions, so {lean}`threeAPCount A = #A`. -/
 theorem _root_.ThreeAPFree.threeAPCount_eq_card {G : Type*} [AddMonoid G] [IsLeftCancelAdd G]
     [DecidableEq G] {A : Finset G} (hA : ThreeAPFree (A : Set G)) :
     threeAPCount A = #A := by
@@ -107,8 +118,8 @@ theorem _root_.ThreeAPFree.threeAPCount_eq_card {G : Type*} [AddMonoid G] [IsLef
   have h13 : t.2.2 = t.1 := add_left_cancel (hteq.trans (by rw [h12]))
   exact mem_map.mpr ⟨t.1, h1, by rw [diagTriple_apply]; exact Prod.ext rfl (Prod.ext h12 h13.symm)⟩
 
-/-- In a left-cancellative additive monoid, `threeAPCount A = #A` if and only if `A` is free of
-nontrivial three-term progressions. -/
+/-- In a left-cancellative additive monoid, {lean}`threeAPCount A = #A` if and only if {lean}`A` is
+free of nontrivial three-term progressions. -/
 theorem threeAPCount_eq_card_iff {G : Type*} [AddMonoid G] [IsLeftCancelAdd G] [DecidableEq G]
     (A : Finset G) :
     threeAPCount A = #A ↔ ThreeAPFree (A : Set G) := by
@@ -126,8 +137,9 @@ theorem threeAPCount_eq_card_iff {G : Type*} [AddMonoid G] [IsLeftCancelAdd G] [
   have h2 := (Prod.ext_iff.mp (Prod.ext_iff.mp hx).2).1
   exact h1.symm.trans h2
 
-/-- **The counting identity for three-term progressions**:
-`|G| · threeAPCount A = ∑ ψ, charSum A ψ ^ 2 * ∑ y ∈ A, ψ (-(y + y))`. -/
+/-- *The counting identity for three-term progressions*:
+{lean}`(Fintype.card G : ℂ) * threeAPCount A = ∑ ψ : AddChar G ℂ, charSum A ψ ^ 2 * ∑ y ∈ A, ψ (-(y + y))`.
+-/
 theorem card_mul_threeAPCount {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
     (A : Finset G) :
     (Fintype.card G : ℂ) * threeAPCount A =
@@ -151,8 +163,8 @@ theorem card_mul_threeAPCount {G : Type*} [AddCommGroup G] [Fintype G] [Decidabl
   rw [AddChar.sum_sum_apply_eq_card_mul_card_filter, threeAPCount_def]
   simp only [sub_eq_zero]
 
-/-- **The counting lemma**: if every nontrivial character sum of `A` has modulus at most `M ≥ 0`,
-then `|A|³ ≤ |G| (threeAPCount A + M |A|)`. -/
+/-- *The counting lemma*: if every nontrivial character sum of {lean}`A` has modulus at most
+$`M \ge 0`, then $`|A|^3 \le |G| (\operatorname{threeAPCount}(A) + M |A|)`. -/
 theorem card_pow_three_le_card_mul_threeAPCount_add {G : Type*} [AddCommGroup G] [Fintype G]
     [DecidableEq G] (A : Finset G) {M : ℝ} (hM₀ : 0 ≤ M)
     (hM : ∀ ψ : AddChar G ℂ, ψ ≠ 0 → ‖charSum A ψ‖ ≤ M) :
@@ -203,7 +215,7 @@ theorem card_pow_three_le_card_mul_threeAPCount_add {G : Type*} [AddCommGroup G]
   linarith [hre, h0, hbound]
 
 /-- A set without nontrivial three-term progressions in a nontrivial finite abelian group has a
-nontrivial character sum of modulus at least `|A|² / |G| - 1`. -/
+nontrivial character sum of modulus at least $`|A|^2 / |G| - 1`. -/
 theorem exists_ne_zero_norm_charSum_ge_of_threeAPFree {G : Type*} [AddCommGroup G] [Fintype G]
     [Nontrivial G] (A : Finset G) (hA : ThreeAPFree (A : Set G)) :
     ∃ ψ : AddChar G ℂ, ψ ≠ 0 ∧ (#A : ℝ) ^ 2 / Fintype.card G - 1 ≤ ‖charSum A ψ‖ := by

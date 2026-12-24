@@ -9,56 +9,68 @@ public import Mathlib.CategoryTheory.ObjectProperty.Retract
 public import Mathlib.CategoryTheory.Triangulated.Functor
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 public import TauCeti.CategoryTheory.Triangulated.TriangleIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct summands and sums of triangles in a pretriangulated category
 
-Facts about binary biproducts in a pretriangulated category `C`.
+Facts about binary biproducts in a pretriangulated category $`C`.
 
-* A retract is a direct summand: if `X` is a retract of `Y`, then `Y ≅ X ⊞ Z` for some `Z`.
-  The pretriangulated category need not be idempotent complete; the complement `Z` is the cone of
-  the split monomorphism `X ⟶ Y`, whose distinguished triangle has zero connecting morphism.
-  Consequently, for an isomorphism-closed property `P`, an object `X` satisfies
-  `P.retractClosure` exactly when `X ⊞ Y` satisfies `P` for some `Y`. If `P` is dense, that is
-  `P.retractClosure = ⊤`, every object has such a complement `Y`.
-* Distinguished triangles are closed under binary direct sums: for distinguished `T₁` and `T₂`,
-  the triangle `T₁.biprod T₂`, whose vertices are the biproducts of the corresponding vertices and
-  whose morphisms are those of `T₁` and `T₂` on the summands, is distinguished. It is isomorphic
-  to the product triangle of the pair.
-* A distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` whose second morphism is invertible on one
-  summand identifies `K` with the other summand: it is isomorphic to a split triangle. The same
-  holds after applying a triangulated functor. This is how a glued object is identified with its
-  pieces.
+* A retract is a direct summand: if $`X` is a retract of $`Y`, then $`Y \cong X \oplus Z` for some
+  $`Z`. The pretriangulated category need not be idempotent complete; the complement $`Z` is the
+  cone of the split monomorphism $`X \longrightarrow Y`, whose distinguished triangle has zero
+  connecting morphism. Consequently, for an isomorphism-closed property $`P`, an object $`X`
+  satisfies
+  {name (scope := "Mathlib.CategoryTheory.ObjectProperty.Retract")}`CategoryTheory.ObjectProperty.retractClosure`
+  of $`P` exactly when $`X \oplus Y` satisfies $`P` for some $`Y`. If $`P` is dense, that is
+  {name (scope := "Mathlib.CategoryTheory.ObjectProperty.Retract")}`CategoryTheory.ObjectProperty.retractClosure`
+  of $`P` equals $`\top`, every object has such a complement $`Y`.
+* Distinguished triangles are closed under binary direct sums: for distinguished $`T_1` and $`T_2`,
+  the triangle $`T_1 \oplus T_2`, whose vertices are the biproducts of the corresponding vertices
+  and whose morphisms are those of $`T_1` and $`T_2` on the summands, is distinguished. It is
+  isomorphic to the product triangle of the pair.
+* A distinguished triangle
+  $`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` whose second morphism
+  is invertible on one summand identifies $`K` with the other summand: it is isomorphic to a split
+  triangle. The same holds after applying a triangulated functor. This is how a glued object is
+  identified with its pieces.
 
 The first two are used to manipulate objects up to direct summands in a dense triangulated
 subcategory, where every object is a summand of an object of the subcategory.
 
 ## Main definitions
 
-* `CategoryTheory.Pretriangulated.Triangle.biprod`: the vertexwise direct sum of two triangles.
+* {forward}`CategoryTheory.Pretriangulated.Triangle.biprod`: the vertexwise direct sum of two
+  triangles.
 
 ## Main results
 
-* `CategoryTheory.Pretriangulated.exists_iso_biprod_of_mono`: every monomorphism in a
+* {forward}`CategoryTheory.Pretriangulated.exists_iso_biprod_of_mono`: every monomorphism in a
   pretriangulated category splits as a binary biproduct summand.
-* `CategoryTheory.Retract.exists_iso_biprod`: a retract of `Y` is a biproduct summand of `Y`.
-* `CategoryTheory.ObjectProperty.prop_retractClosure_iff_exists_biprod`: the retract closure of
-  an isomorphism-closed property consists of the summands of its objects.
-* `CategoryTheory.ObjectProperty.exists_prop_biprod_of_retractClosure_eq_top`: for a dense
+* {forward}`CategoryTheory.Retract.exists_iso_biprod`: a retract of $`Y` is a biproduct summand of
+  $`Y`.
+* {forward}`CategoryTheory.ObjectProperty.prop_retractClosure_iff_exists_biprod`: the retract
+  closure of an isomorphism-closed property consists of the summands of its objects.
+* {forward}`CategoryTheory.ObjectProperty.exists_prop_biprod_of_retractClosure_eq_top`: for a dense
   isomorphism-closed property, every object has a complement whose biproduct with it lies in the
   property.
-* `CategoryTheory.Pretriangulated.Triangle.biprod_distinguished`: the direct sum of two
+* {forward}`CategoryTheory.Pretriangulated.Triangle.biprod_distinguished`: the direct sum of two
   distinguished triangles is distinguished.
-* `CategoryTheory.Pretriangulated.isIso_comp_biprod_fst`: in a distinguished triangle
-  `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` whose second morphism is invertible on `X₂`, the projection
-  `K ⟶ X₁` is an isomorphism; `CategoryTheory.Pretriangulated.isIso_comp_biprod_snd` is the
-  symmetric statement.
-* `CategoryTheory.Functor.map_distTriang_biprod`: the image under a triangulated functor of a
-  distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧`, with middle vertex rewritten to
-  `F X₁ ⊞ F X₂` through `F.mapBiprod`, is distinguished.
-* `CategoryTheory.Functor.isIso_map_comp_biprod_fst` and
-  `CategoryTheory.Functor.isIso_map_comp_biprod_snd`: the same after applying a triangulated
-  functor, when only the image of the second morphism is invertible on a summand.
+* {forward}`CategoryTheory.Pretriangulated.isIso_comp_biprod_fst`: in a distinguished triangle
+  $`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` whose second morphism
+  is invertible on $`X_2`, the projection $`K \longrightarrow X_1` is an isomorphism;
+  {forward}`CategoryTheory.Pretriangulated.isIso_comp_biprod_snd` is the symmetric statement.
+* {forward}`CategoryTheory.Functor.map_distTriang_biprod`: the image under a triangulated functor of
+  a distinguished triangle
+  $`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]`, with middle vertex
+  rewritten to $`F(X_1) \oplus F(X_2)` through
+  {name (scope := "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts")}`CategoryTheory.Functor.mapBiprod`
+  of $`F`, is distinguished.
+* {forward}`CategoryTheory.Functor.isIso_map_comp_biprod_fst` and
+  {forward}`CategoryTheory.Functor.isIso_map_comp_biprod_snd`: the same after applying a
+  triangulated functor, when only the image of the second morphism is invertible on a summand.
 -/
 
 public section
@@ -70,8 +82,9 @@ open Limits Pretriangulated
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- **Splitting of monomorphisms in a pretriangulated category**: every monomorphism `f : X ⟶ Y`
-identifies `Y` with a binary biproduct `X ⊞ Z` compatibly with `biprod.inl`. -/
+/-- *Splitting of monomorphisms in a pretriangulated category*: every monomorphism
+$`f : X \longrightarrow Y` identifies {lean}`Y` with a binary biproduct $`X \oplus Z` compatibly
+with {name}`biprod.inl`. -/
 theorem Pretriangulated.exists_iso_biprod_of_mono {X Y : C} (f : X ⟶ Y) [Mono f] :
     ∃ (Z : C) (e : Y ≅ X ⊞ Z), f ≫ e.hom = biprod.inl := by
   obtain ⟨Z, g, h, hT⟩ := distinguished_cocone_triangle f
@@ -79,16 +92,16 @@ theorem Pretriangulated.exists_iso_biprod_of_mono {X Y : C} (f : X ⟶ Y) [Mono 
     (Triangle.mor₃_eq_zero_of_mono₁ _ hT ‹_›)
   exact ⟨Z, e, he⟩
 
-/-- **A retract is a direct summand** in a pretriangulated category: if `X` is a retract of `Y`,
-then `Y` is isomorphic to `X ⊞ Z` for some object `Z`. -/
+/-- *A retract is a direct summand* in a pretriangulated category: if {lean}`X` is a retract of
+{lean}`Y`, then {lean}`Y` is isomorphic to $`X \oplus Z` for some object $`Z`. -/
 theorem Retract.exists_iso_biprod {X Y : C} (h : Retract X Y) :
     ∃ Z : C, Nonempty (Y ≅ X ⊞ Z) := by
   obtain ⟨Z, e, -⟩ := Pretriangulated.exists_iso_biprod_of_mono h.i
   exact ⟨Z, ⟨e⟩⟩
 
-/-- In a pretriangulated category, an object lies in the retract closure of an
-isomorphism-closed property `P` exactly when it becomes an object satisfying `P` after adding a
-direct summand. -/
+/-- In a pretriangulated category, an object lies in the retract closure of an isomorphism-closed
+property {lean}`P` exactly when it becomes an object satisfying {lean}`P` after adding a direct
+summand. -/
 theorem ObjectProperty.prop_retractClosure_iff_exists_biprod (P : ObjectProperty C)
     [P.IsClosedUnderIsomorphisms] (X : C) : P.retractClosure X ↔ ∃ Y : C, P (X ⊞ Y) := by
   refine ⟨fun ⟨Y, hY, ⟨r⟩⟩ => ?_, fun ⟨Y, hY⟩ => P.prop_retractClosure hY
@@ -97,7 +110,7 @@ theorem ObjectProperty.prop_retractClosure_iff_exists_biprod (P : ObjectProperty
   exact ⟨Z, P.prop_of_iso e hY⟩
 
 /-- In a pretriangulated category, every object has a complement for a dense isomorphism-closed
-property `P`: a summand whose biproduct with the object satisfies `P`. -/
+property {lean}`P`: a summand whose biproduct with the object satisfies {lean}`P`. -/
 theorem ObjectProperty.exists_prop_biprod_of_retractClosure_eq_top (P : ObjectProperty C)
     [P.IsClosedUnderIsomorphisms] (hP : P.retractClosure = ⊤) (X : C) : ∃ Y : C, P (X ⊞ Y) :=
   (P.prop_retractClosure_iff_exists_biprod X).1 (by rw [hP]; trivial)
@@ -105,9 +118,10 @@ theorem ObjectProperty.exists_prop_biprod_of_retractClosure_eq_top (P : ObjectPr
 namespace Pretriangulated
 
 omit [HasZeroObject C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C] in
-/-- The vertexwise direct sum of two triangles `T₁` and `T₂`: the triangle
-`T₁.obj₁ ⊞ T₂.obj₁ ⟶ T₁.obj₂ ⊞ T₂.obj₂ ⟶ T₁.obj₃ ⊞ T₂.obj₃ ⟶ (T₁.obj₁ ⊞ T₂.obj₁)⟦1⟧` whose
-morphisms are those of `T₁` and `T₂` on the summands. -/
+/-- The vertexwise direct sum of two triangles {lean}`T₁` and {lean}`T₂`: the triangle
+{lean}`T₁.obj₁ ⊞ T₂.obj₁` $`\longrightarrow` {lean}`T₁.obj₂ ⊞ T₂.obj₂` $`\longrightarrow`
+{lean}`T₁.obj₃ ⊞ T₂.obj₃` $`\longrightarrow` {lean}`(T₁.obj₁ ⊞ T₂.obj₁)⟦(1 : ℤ)⟧` whose morphisms
+are those of {lean}`T₁` and {lean}`T₂` on the summands. -/
 @[expose, simps!, implicit_reducible]
 noncomputable def Triangle.biprod [HasBinaryBiproducts C] (T₁ T₂ : Triangle C) : Triangle C :=
   Triangle.mk (Limits.biprod.map T₁.mor₁ T₂.mor₁) (Limits.biprod.map T₁.mor₂ T₂.mor₂)
@@ -116,7 +130,7 @@ noncomputable def Triangle.biprod [HasBinaryBiproducts C] (T₁ T₂ : Triangle 
 
 omit [HasZeroObject C] [Pretriangulated C] in
 /-- The first component of a morphism into a shifted biproduct assembled from the shifted
-inclusions, such as the third morphism of `Triangle.biprod`. -/
+inclusions, such as the third morphism of {name}`Triangle.biprod`. -/
 @[reassoc (attr := simp)]
 theorem biprod_desc_comp_shift_fst [HasBinaryBiproducts C] {Z₁ Z₂ X₁ X₂ : C}
     (a : Z₁ ⟶ X₁⟦(1 : ℤ)⟧) (b : Z₂ ⟶ X₂⟦(1 : ℤ)⟧) :
@@ -126,7 +140,7 @@ theorem biprod_desc_comp_shift_fst [HasBinaryBiproducts C] {Z₁ Z₂ X₁ X₂ 
 
 omit [HasZeroObject C] [Pretriangulated C] in
 /-- The second component of a morphism into a shifted biproduct assembled from the shifted
-inclusions, such as the third morphism of `Triangle.biprod`. -/
+inclusions, such as the third morphism of {name}`Triangle.biprod`. -/
 @[reassoc (attr := simp)]
 theorem biprod_desc_comp_shift_snd [HasBinaryBiproducts C] {Z₁ Z₂ X₁ X₂ : C}
     (a : Z₁ ⟶ X₁⟦(1 : ℤ)⟧) (b : Z₂ ⟶ X₂⟦(1 : ℤ)⟧) :
@@ -136,13 +150,13 @@ theorem biprod_desc_comp_shift_snd [HasBinaryBiproducts C] {Z₁ Z₂ X₁ X₂ 
 
 omit [Preadditive C] [HasZeroObject C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
   [Pretriangulated C] in
-/-- The pair of triangles `T₁`, `T₂` as a family indexed by `WalkingPair`. Unlike Mathlib's
-`CategoryTheory.Limits.pairFunction`, it is reducible, so that `simp` sees its values at `.left` and
-`.right` as `T₁` and `T₂`. -/
+/-- The pair of triangles {lean}`T₁`, {lean}`T₂` as a family indexed by {name}`WalkingPair`. Unlike
+Mathlib's {name}`CategoryTheory.Limits.pairFunction`, it is reducible, so that {tactic}`simp` sees
+its values at {tactic}`.left` and {tactic}`.right` as {lean}`T₁` and {lean}`T₂`. -/
 private abbrev pairTriangle (T₁ T₂ : Triangle C) : WalkingPair → Triangle C :=
   fun j ↦ WalkingPair.casesOn j T₁ T₂
 
-/-- **Direct sums of distinguished triangles** are distinguished. -/
+/-- *Direct sums of distinguished triangles* are distinguished. -/
 theorem Triangle.biprod_distinguished {T₁ T₂ : Triangle C} (h₁ : T₁ ∈ distTriang C)
     (h₂ : T₂ ∈ distTriang C) : T₁.biprod T₂ ∈ distTriang C := by
   -- A product over `WalkingPair` is the binary biproduct of its two factors.
@@ -160,10 +174,11 @@ theorem Triangle.biprod_distinguished {T₁ T₂ : Triangle C} (h₁ : T₁ ∈ 
     rw [← cancel_mono (piComparison _ _)]
     ext j <;> cases j <;> simp [← Functor.map_comp]
 
-/-- **A distinguished triangle with an invertible summand of its second morphism**: in a
-distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` whose second morphism is invertible on the
-summand `X₂`, the first morphism followed by the projection to `X₁` is an isomorphism
-`K ≅ X₁`. The triangle is isomorphic to the split triangle `X₁ ⟶ X₁ ⊞ X₂ ⟶ X₂ ⟶ X₁⟦1⟧`. -/
+/-- *A distinguished triangle with an invertible summand of its second morphism*: in a distinguished
+triangle $`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` whose second
+morphism is invertible on the summand {lean}`X₂`, the first morphism followed by the projection to
+{lean}`X₁` is an isomorphism $`K \cong X_1`. The triangle is isomorphic to the split triangle
+$`X_1 \longrightarrow X_1 \oplus X_2 \longrightarrow X_2 \longrightarrow X_1[1]`. -/
 theorem isIso_comp_biprod_fst {K X₁ X₂ Y : C} {k : K ⟶ X₁ ⊞ X₂} {Φ : X₁ ⊞ X₂ ⟶ Y}
     {δ : Y ⟶ K⟦(1 : ℤ)⟧} (hT : Triangle.mk k Φ δ ∈ distTriang C) [IsIso (biprod.inr ≫ Φ)] :
     IsIso (k ≫ biprod.fst) := by
@@ -194,10 +209,10 @@ theorem isIso_comp_biprod_fst {K X₁ X₂ Y : C} {k : K ⟶ X₁ ⊞ X₂} {Φ 
   rw [hfst]
   infer_instance
 
-/-- **A distinguished triangle with an invertible summand of its second morphism**: in a
-distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` whose second morphism is invertible on the
-summand `X₁`, the first morphism followed by the projection to `X₂` is an isomorphism
-`K ≅ X₂`. -/
+/-- *A distinguished triangle with an invertible summand of its second morphism*: in a distinguished
+triangle $`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` whose second
+morphism is invertible on the summand {lean}`X₁`, the first morphism followed by the projection to
+{lean}`X₂` is an isomorphism $`K \cong X_2`. -/
 theorem isIso_comp_biprod_snd {K X₁ X₂ Y : C} {k : K ⟶ X₁ ⊞ X₂} {Φ : X₁ ⊞ X₂ ⟶ Y}
     {δ : Y ⟶ K⟦(1 : ℤ)⟧} (hT : Triangle.mk k Φ δ ∈ distTriang C) [IsIso (biprod.inl ≫ Φ)] :
     IsIso (k ≫ biprod.snd) := by
@@ -222,18 +237,20 @@ variable {D : Type*} [Category* D] [Preadditive D] [HasZeroObject D] [HasShift D
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] (F : C ⥤ D) [F.CommShift ℤ]
   [F.IsTriangulated] {K X₁ X₂ Y : C} {k : K ⟶ X₁ ⊞ X₂} {Φ : X₁ ⊞ X₂ ⟶ Y} {δ : Y ⟶ K⟦(1 : ℤ)⟧}
 
-/-- The image of a distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` under a triangulated functor
-`F`, with middle vertex `F X₁ ⊞ F X₂`, is distinguished. -/
+/-- The image of a distinguished triangle
+$`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` under a triangulated
+functor {lean}`F`, with middle vertex $`F(X_1) \oplus F(X_2)`, is distinguished. -/
 theorem Functor.map_distTriang_biprod (hT : Triangle.mk k Φ δ ∈ distTriang C) :
     Triangle.mk (F.map k ≫ (F.mapBiprod X₁ X₂).hom) ((F.mapBiprod X₁ X₂).inv ≫ F.map Φ)
       (F.map δ ≫ (F.commShiftIso (1 : ℤ)).hom.app K) ∈ distTriang D := by
   simpa using distinguished_mk_of_iso (F.map_distinguished _ hT) (Iso.refl _) (F.mapBiprod _ _)
     (Iso.refl _)
 
-/-- **A triangulated functor and an invertible summand of the second morphism**: for a
-triangulated functor `F` and a distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` whose second
-morphism becomes invertible on the summand `X₂` after applying `F`, the image under `F` of the
-first morphism followed by the projection to `X₁` is an isomorphism `F K ≅ F X₁`. -/
+/-- *A triangulated functor and an invertible summand of the second morphism*: for a triangulated
+functor {lean}`F` and a distinguished triangle
+$`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` whose second morphism
+becomes invertible on the summand {lean}`X₂` after applying {lean}`F`, the image under {lean}`F` of
+the first morphism followed by the projection to {lean}`X₁` is an isomorphism $`F K \cong F X_1`. -/
 theorem Functor.isIso_map_comp_biprod_fst (hT : Triangle.mk k Φ δ ∈ distTriang C)
     [IsIso (F.map (biprod.inr ≫ Φ))] : IsIso (F.map (k ≫ biprod.fst)) := by
   have : IsIso (biprod.inr ≫ (F.mapBiprod X₁ X₂).inv ≫ F.map Φ) := by
@@ -241,10 +258,11 @@ theorem Functor.isIso_map_comp_biprod_fst (hT : Triangle.mk k Φ δ ∈ distTria
   simpa only [Category.assoc, mapBiprod_hom, biprod.lift_fst, ← F.map_comp] using
     isIso_comp_biprod_fst (F.map_distTriang_biprod hT)
 
-/-- **A triangulated functor and an invertible summand of the second morphism**: for a
-triangulated functor `F` and a distinguished triangle `K ⟶ X₁ ⊞ X₂ ⟶ Y ⟶ K⟦1⟧` whose second
-morphism becomes invertible on the summand `X₁` after applying `F`, the image under `F` of the
-first morphism followed by the projection to `X₂` is an isomorphism `F K ≅ F X₂`. -/
+/-- *A triangulated functor and an invertible summand of the second morphism*: for a triangulated
+functor {lean}`F` and a distinguished triangle
+$`K \longrightarrow X_1 \oplus X_2 \longrightarrow Y \longrightarrow K[1]` whose second morphism
+becomes invertible on the summand {lean}`X₁` after applying {lean}`F`, the image under {lean}`F` of
+the first morphism followed by the projection to {lean}`X₂` is an isomorphism $`F K \cong F X_2`. -/
 theorem Functor.isIso_map_comp_biprod_snd (hT : Triangle.mk k Φ δ ∈ distTriang C)
     [IsIso (F.map (biprod.inl ≫ Φ))] : IsIso (F.map (k ≫ biprod.snd)) := by
   have : IsIso (biprod.inl ≫ (F.mapBiprod X₁ X₂).inv ≫ F.map Φ) := by

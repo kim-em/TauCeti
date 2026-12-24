@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.MayerVietoris
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # First cohomology as a quotient of local sections
 
@@ -24,17 +26,17 @@ cover. Only vanishing in degree one on the two members is needed; neither vanish
 the intersection nor acyclicity in higher degrees is assumed. The class of a section
 is characterized by the Mayer–Vietoris connecting homomorphism, fixing its sign.
 
-The construction uses Mathlib's Mayer–Vietoris sequence and first isomorphism theorem
-for abelian groups, and `cohomologyPresheafZeroIso` to identify the degree-zero terms
-and their restriction maps with sections.
+The construction uses Mathlib's Mayer–Vietoris sequence and first isomorphism theorem for abelian
+groups, and {name}`TauCeti.CategoryTheory.cohomologyPresheafZeroIso` to identify the degree-zero
+terms and their restriction maps with sections.
 
-Use `TauCeti.CategoryTheory.mayerVietorisSectionsQuotientEquiv S F h₂ h₃` for the
-quotient comparison, where `S` is the square and `F` is the coefficient sheaf.
-Opening `TauCeti.CategoryTheory` makes the unqualified names available.
+Use {forward}`TauCeti.CategoryTheory.mayerVietorisSectionsQuotientEquiv` applied to S, F, h₂ and h₃
+for the quotient comparison, where $`S` is the square and $`F` is the coefficient sheaf. The
+command {lit}`open TauCeti.CategoryTheory` makes the unqualified names available.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, §4 (Čech cohomology).
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, §4 (Čech cohomology).
 -/
 
 public section

@@ -9,23 +9,26 @@ public import Mathlib.CategoryTheory.Conj
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Fiber
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Map
 
+set_option doc.verso true
+
 /-!
 # The positive band of the groupoid of lifts
 
-For a sequence `1 → A → B → D` exact at `A` and `B` with commutative `B`, the automorphism group of
-any lift of a `D`-torsor is the group of compatible global sections of `A`. The identification
-sends a section to positive translation through `A → B`. The statement applies to arbitrary
-sites, without a terminal object and without assuming that the lifted torsor has global sections.
+For a sequence $`1 \to A \to B \to D` exact at $`A` and $`B` with commutative $`B`, the automorphism
+group of any lift of a $`D`-torsor is the group of compatible global sections of $`A`. The
+identification sends a section to positive translation through $`A \to B`. The statement applies to
+arbitrary sites, without a terminal object and without assuming that the lifted torsor has global
+sections.
 
 The displacement of an automorphism descends from the cover where its underlying torsor
-has sections. Compatibility with the structure isomorphism kills its image in `D`, and
-exactness then gives the unique section of `A`. No local surjectivity of `B → D` is needed.
+has sections. Compatibility with the structure isomorphism kills its image in $`D`, and
+exactness then gives the unique section of $`A`. No local surjectivity of $`B \to D` is needed.
 The specialization to abelian sheaves is in
-`TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.AbelianBand`.
+{module -checked}`TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.AbelianBand`.
 
 ## References
 
-J. S. Milne, *Étale Cohomology*, IV §2, p. 9, for the lifting gerbe with its kernel band.
+J. S. Milne, _Étale Cohomology_, IV §2, p. 9, for the lifting gerbe with its kernel band.
 -/
 
 public noncomputable section
@@ -83,8 +86,8 @@ def kernelTranslation : (A.obj ⋙ forget GrpCat).sections →* Aut L where
   map_one' := by ext U p; simp
   map_mul' a b := by ext U p; simp [mul_smul]
 
-/-- The arrow underlying the automorphism `kernelTranslation hle L a` is positive translation by
-`a`. -/
+/-- The arrow underlying the automorphism {lean}`kernelTranslation hle L a` is positive translation
+by {lean}`a`. -/
 @[simp]
 lemma kernelTranslation_asIso_hom (a : (A.obj ⋙ forget GrpCat).sections) :
     (kernelTranslation hle L a).asIso.hom = kernelTranslationHom hle L a := (rfl)

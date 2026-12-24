@@ -9,13 +9,15 @@ public import TauCeti.CategoryTheory.Monoidal.SubquotientHull
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.SubquotientHull
 public import TauCeti.Algebra.AlgebraicGroup.Connected.HopfSubalgebra
 
+set_option doc.verso true
+
 /-!
 # The connectedness criterion in an equivalent tensor category
 
-Suppose `C` is monoidally equivalent to the finite comodules of a commutative Hopf algebra `B`
-over a field `K`. In characteristic zero, `Spec B` is connected exactly when every object of `C`
-which is not a finite sum of tensor units has a finite-sum and subquotient hull that fails to be
-closed under tensor products. Over any field, the hull condition still implies
+Suppose $`C` is monoidally equivalent to the finite comodules of a commutative Hopf algebra $`B`
+over a field $`K`. In characteristic zero, $`\operatorname{Spec} B` is connected exactly when every
+object of $`C` which is not a finite sum of tensor units has a finite-sum and subquotient hull that
+fails to be closed under tensor products. Over any field, the hull condition still implies
 connectedness. Neither statement requires finite type or a tensor generator.
 
 A neutral reconstruction theorem can supply the monoidal equivalence; the criterion itself
@@ -23,7 +25,7 @@ needs neither a choice of fibre functor nor a separate notion of neutral Tannaki
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, Corollary 2.22, with
+* P. Deligne and J. S. Milne, _Tannakian categories_, Corollary 2.22, with
   Propositions 2.20(a) and 2.21(a).
 -/
 
@@ -51,8 +53,8 @@ theorem forall_isHopfSubalgebra_eq_bot_iff_forall_not_tensorLE_subquotientHull
     (FGComoduleCat.exists_not_isSumOfUnits_tensorLE_subquotientHull_iff (K := K) (H := B))
   simpa only [not_exists, not_and, not_not] using (not_congr h).symm
 
-/-- **Connectedness criterion in characteristic zero.** Under a monoidal equivalence with
-finite comodules over `B`, its prime spectrum is connected exactly when every object outside
+/-- *Connectedness criterion in characteristic zero.* Under a monoidal equivalence with
+finite comodules over {lean}`B`, its prime spectrum is connected exactly when every object outside
 the finite sums of units has a hull that fails tensor closure. -/
 theorem connectedSpace_primeSpectrum_iff_forall_not_tensorLE_subquotientHull [CharZero K]
     (E : C ≌ FGComoduleCat.{u, u, u} K B) [E.functor.Monoidal] :
@@ -63,7 +65,7 @@ theorem connectedSpace_primeSpectrum_iff_forall_not_tensorLE_subquotientHull [Ch
     (forall_isHopfSubalgebra_eq_bot_iff_forall_not_tensorLE_subquotientHull K B E)
 
 /-- Over any field, the categorical hull criterion implies connectedness. The reverse
-implication can fail in positive characteristic, for example for `αₚ`. -/
+implication can fail in positive characteristic, for example for $`\alpha_p`. -/
 theorem connectedSpace_primeSpectrum_of_forall_not_tensorLE_subquotientHull
     (E : C ≌ FGComoduleCat.{u, u, u} K B) [E.functor.Monoidal]
     (h : ∀ X : C, ¬ IsSumOfUnits X →

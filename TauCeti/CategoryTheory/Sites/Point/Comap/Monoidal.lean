@@ -8,31 +8,38 @@ module
 public import TauCeti.CategoryTheory.Sites.Point.Comap
 public import TauCeti.CategoryTheory.Sites.Point.Monoidal
 public import TauCeti.CategoryTheory.Sites.Pullback.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of sheaves commutes with tensor products and units on stalks
 
-Let `A` be a monoidal category and `u : (C, J) ⥤ (D, K)` a continuous functor between sites whose
-sheaf pushforward `u_*` has a left adjoint, the pullback `u^*`. Equip `Sheaf J A` and `Sheaf K A`
-with the tensor product obtained by sheafifying the sectionwise tensor product
-(`CategoryTheory.Sheaf.monoidalCategory`), so that `u^*` is oplax monoidal
-(`CategoryTheory.Functor.sheafPullbackOplaxMonoidal`). This file shows that its tensor comparison
-`OplaxMonoidal.δ (u.sheafPullback A J K) F G : u^* (F ⊗ G) ⟶ u^* F ⊗ u^* G` is an isomorphism on
-the stalk at every point `Φ` of `(D, K)` whose fibre functor restricts along `u` to the fibre
-functor of a point `Ψ` of `(C, J)`; this is checked on germs, through the identification of the
-stalks of `u^* F` at `Φ` with the stalks of `F` at `Ψ`
-(`CategoryTheory.GrothendieckTopology.Point.sheafPullbackCompSheafFiberIso`). The same holds for
-the unit comparison `OplaxMonoidal.η (u.sheafPullback A J K) : u^* 𝟙_ ⟶ 𝟙_`. When such points
-jointly reflect isomorphisms of sheaves on `D`, both comparisons are isomorphisms.
+Let $`A` be a monoidal category and $`u : (C, J) \to (D, K)` a continuous functor between sites
+whose sheaf pushforward $`u_*` has a left adjoint, the pullback $`u^*`. Equip
+$`\operatorname{Sheaf}(J, A)` and $`\operatorname{Sheaf}(K, A)` with the tensor product obtained by
+sheafifying the sectionwise tensor product ({name}`CategoryTheory.Sheaf.monoidalCategory`), so that
+$`u^*` is oplax monoidal ({name}`CategoryTheory.Functor.sheafPullbackOplaxMonoidal`). This file
+shows that its tensor comparison
+{name (full := CategoryTheory.Functor.OplaxMonoidal.δ)}`OplaxMonoidal.δ` of
+{name}`CategoryTheory.Functor.sheafPullback` (for $`u`, $`A`, $`J`, $`K`) at $`F`, $`G`, a morphism
+$`u^*(F \otimes G) \to u^* F \otimes u^* G` is an isomorphism on the stalk at every point $`\Phi` of
+$`(D, K)` whose fibre functor restricts along $`u` to the fibre functor of a point $`\Psi` of
+$`(C, J)`; this is checked on germs, through the identification of the stalks of $`u^* F` at $`\Phi`
+with the stalks of $`F` at $`\Psi`
+({name}`CategoryTheory.GrothendieckTopology.Point.sheafPullbackCompSheafFiberIso`). The same holds
+for the unit comparison $`\eta : u^* \mathbb{1} \to \mathbb{1}`. When such points jointly reflect
+isomorphisms of sheaves on $`D`, both comparisons are isomorphisms.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.Point.isIso_sheafFiber_map_sheafPullback_δ`: the
-  comparison is an isomorphism on the stalk at a point `Φ` with `u ⋙ Φ.fiber ≅ Ψ.fiber`.
-* `CategoryTheory.Functor.isIso_sheafPullback_δ`: if such points jointly reflect isomorphisms,
-  the comparison is an isomorphism.
-* `CategoryTheory.GrothendieckTopology.Point.isIso_sheafFiber_map_sheafPullback_η`,
-  `CategoryTheory.Functor.isIso_sheafPullback_η`: the same for the unit comparison.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.isIso_sheafFiber_map_sheafPullback_δ`: the
+  comparison is an isomorphism on the stalk at a point $`\Phi` with
+  $`u \ggg \operatorname{fiber}(\Phi) \cong \operatorname{fiber}(\Psi)`.
+* {forward}`CategoryTheory.Functor.isIso_sheafPullback_δ`: if such points jointly reflect
+  isomorphisms, the comparison is an isomorphism.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.isIso_sheafFiber_map_sheafPullback_η`,
+  {forward}`CategoryTheory.Functor.isIso_sheafPullback_η`: the same for the unit comparison.
 -/
 
 public section
@@ -58,9 +65,10 @@ variable {C D : Type*} [Category* C] [Category* D] {J : GrothendieckTopology C}
   [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
 
 include e in
-/-- The stalk at `Φ` of the comparison `u^* (F ⊗ G) ⟶ u^* F ⊗ u^* G` is an isomorphism, given
-identifications `NF`, `NG`, `NT` of the stalks at `Φ` of the pullbacks with the stalks at `Ψ` and
-maps `ηF`, `ηG`, `ηT` on sections, compatible with germs and with the comparison. -/
+/-- The stalk at {lean}`Φ` of the comparison $`u^*(F \otimes G) \to u^* F \otimes u^* G` is an
+isomorphism, given identifications {lean}`NF`, {lean}`NG`, {lean}`NT` of the stalks at {lean}`Φ` of
+the pullbacks with the stalks at {lean}`Ψ` and maps {lean}`ηF`, {lean}`ηG`, {lean}`ηT` on sections,
+compatible with germs and with the comparison. -/
 private lemma isIso_presheafFiber_map_sheafPullback_δ_hom_of_germs {F G : Sheaf J A}
     (NF : Φ.presheafFiber.obj ((u.sheafPullback A J K).obj F).obj ≅ Ψ.presheafFiber.obj F.obj)
     (NG : Φ.presheafFiber.obj ((u.sheafPullback A J K).obj G).obj ≅ Ψ.presheafFiber.obj G.obj)
@@ -110,12 +118,13 @@ private lemma isIso_presheafFiber_map_sheafPullback_δ_hom_of_germs {F G : Sheaf
   exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ hg h
 
 include e in
-/-- **Stalks of the tensor comparison of sheaf pullback.** At a point `Φ` of `(D, K)` with
-`u ⋙ Φ.fiber ≅ Ψ.fiber` for a point `Ψ` of `(C, J)`, the stalk of the comparison
-`u^* (F ⊗ G) ⟶ u^* F ⊗ u^* G` is an isomorphism. This is checked on germs, using the
-identifications of the stalks of pullbacks at `Φ` with stalks at `Ψ`
-(`Point.sheafPullbackCompSheafFiberIso`) and of stalks of tensor products with tensor products
-of stalks (`OplaxMonoidal.δ` of the fibre functors). -/
+/-- *Stalks of the tensor comparison of sheaf pullback.* At a point {lean}`Φ` of $`(D, K)` with
+{lean}`u ⋙ Φ.fiber ≅ Ψ.fiber` for a point {lean}`Ψ` of $`(C, J)`, the stalk of the comparison
+$`u^*(F \otimes G) \to u^* F \otimes u^* G` is an isomorphism. This is checked on germs, using the
+identifications of the stalks of pullbacks at {lean}`Φ` with stalks at {lean}`Ψ`
+({name}`Point.sheafPullbackCompSheafFiberIso`) and of stalks of tensor products with tensor products
+of stalks ({name (full := CategoryTheory.Functor.OplaxMonoidal.δ)}`OplaxMonoidal.δ` of the fibre
+functors). -/
 theorem isIso_sheafFiber_map_sheafPullback_δ (F G : Sheaf J A) :
     IsIso (Φ.sheafFiber.map (δ (u.sheafPullback A J K) F G)) :=
   -- The germ lemma concludes `IsIso (Φ.presheafFiber.map (δ …).hom)`, which is this goal after
@@ -137,11 +146,13 @@ omit [LocallySmall.{w} C] [LocallySmall.{w} D]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)] in
 include e in
-/-- **Stalks of the unit comparison of sheaf pullback.** At a point `Φ` of `(D, K)` with
-`u ⋙ Φ.fiber ≅ Ψ.fiber` for a point `Ψ` of `(C, J)`, the stalk of the comparison
-`u^* 𝟙_ ⟶ 𝟙_` is an isomorphism. This is checked on germs, as for the tensor comparison
-(`Point.isIso_sheafFiber_map_sheafPullback_δ`), using the stalks of `Sheaf.toTensorUnit` and the
-unit comparisons `OplaxMonoidal.η` of the fibre functors on presheaves. -/
+/-- *Stalks of the unit comparison of sheaf pullback.* At a point {lean}`Φ` of $`(D, K)` with
+{lean}`u ⋙ Φ.fiber ≅ Ψ.fiber` for a point {lean}`Ψ` of $`(C, J)`, the stalk of the comparison
+$`u^* \mathbb{1} \to \mathbb{1}` is an isomorphism. This is checked on germs, as for the tensor
+comparison ({name}`Point.isIso_sheafFiber_map_sheafPullback_δ`), using the stalks of
+{name}`Sheaf.toTensorUnit` and the unit comparisons
+{name (full := CategoryTheory.Functor.OplaxMonoidal.η)}`OplaxMonoidal.η` of the fibre functors on
+presheaves. -/
 theorem isIso_sheafFiber_map_sheafPullback_η :
     IsIso (Φ.sheafFiber.map (η (u.sheafPullback A J K))) := by
   let N := (Φ.sheafPullbackCompSheafFiberIso u e A).app (𝟙_ (Sheaf J A))
@@ -190,10 +201,10 @@ variable {C D : Type*} [Category* C] [Category* D] (u : C ⥤ D) (A : Type*) [Ca
   [(K.W (A := A)).IsMonoidal] [u.IsContinuous J K]
   [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
 
-/-- **Pullback of sheaves commutes with tensor products.** If the stalk functors at a family of
-points `Φ i` of `(D, K)` jointly reflect isomorphisms, and each `u ⋙ (Φ i).fiber` is the fibre
-functor of a point `Ψ i` of `(C, J)`, then the comparison `u^* (F ⊗ G) ⟶ u^* F ⊗ u^* G` is an
-isomorphism. -/
+/-- *Pullback of sheaves commutes with tensor products.* If the stalk functors at a family of points
+$`\Phi i` of $`(D, K)` jointly reflect isomorphisms, and each $`u \ggg \operatorname{fiber}(\Phi i)`
+is the fibre functor of a point $`\Psi i` of $`(C, J)`, then the comparison
+$`u^*(F \otimes G) \to u^* F \otimes u^* G` is an isomorphism. -/
 theorem isIso_sheafPullback_δ {ι : Type*} (Φ : ι → GrothendieckTopology.Point.{w} K)
     (Ψ : ι → GrothendieckTopology.Point.{w} J) (e : ∀ i, u ⋙ (Φ i).fiber ≅ (Ψ i).fiber)
     (hΦ : JointlyReflectIsomorphisms fun i ↦ (Φ i).sheafFiber (A := A)) (F G : Sheaf J A) :
@@ -204,9 +215,10 @@ theorem isIso_sheafPullback_δ {ι : Type*} (Φ : ι → GrothendieckTopology.Po
 omit [LocallySmall.{w} C] [LocallySmall.{w} D]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)] in
-/-- **Pullback of sheaves preserves the unit.** If the stalk functors at a family of points `Φ i`
-of `(D, K)` jointly reflect isomorphisms, and each `u ⋙ (Φ i).fiber` is the fibre functor of a
-point `Ψ i` of `(C, J)`, then the comparison `u^* 𝟙_ ⟶ 𝟙_` is an isomorphism. -/
+/-- *Pullback of sheaves preserves the unit.* If the stalk functors at a family of points $`\Phi i`
+of $`(D, K)` jointly reflect isomorphisms, and each $`u \ggg \operatorname{fiber}(\Phi i)` is the
+fibre functor of a point $`\Psi i` of $`(C, J)`, then the comparison
+$`u^* \mathbb{1} \to \mathbb{1}` is an isomorphism. -/
 theorem isIso_sheafPullback_η {ι : Type*} (Φ : ι → GrothendieckTopology.Point.{w} K)
     (Ψ : ι → GrothendieckTopology.Point.{w} J) (e : ∀ i, u ⋙ (Φ i).fiber ≅ (Ψ i).fiber)
     (hΦ : JointlyReflectIsomorphisms fun i ↦ (Φ i).sheafFiber (A := A)) :

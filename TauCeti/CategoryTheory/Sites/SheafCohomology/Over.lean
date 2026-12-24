@@ -11,31 +11,35 @@ public import TauCeti.CategoryTheory.Sites.Over.Abelian
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Terminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology on a localized site
 
-Cohomology at an object agrees with cohomology of the restricted sheaf on the localized site
-because restriction and its left adjoint are exact. On a preorder site, this left adjoint is
-extension by zero to the ambient site. For the site of open subsets of a space, the comparison
-identifies cohomology on an open subset with cohomology of the restricted sheaf. More generally,
-for every `V : Over U`, cohomology at `V.left` agrees with the cohomology of the restricted sheaf
-at `V`, naturally in `V`: the cohomology presheaf of the restricted sheaf is the restriction to
-`Over U` of the cohomology presheaf.
+Cohomology at an object agrees with cohomology of the restricted sheaf on the localized site because
+restriction and its left adjoint are exact. On a preorder site, this left adjoint is extension by
+zero to the ambient site. For the site of open subsets of a space, the comparison identifies
+cohomology on an open subset with cohomology of the restricted sheaf. More generally, for every
+$`V : \operatorname{Over}(U)`, cohomology at {name}`CategoryTheory.Comma.left` of $`V` agrees with
+the cohomology of the restricted sheaf at $`V`, naturally in $`V`: the cohomology presheaf of the
+restricted sheaf is the restriction to {name}`CategoryTheory.Over` $`U` of the cohomology presheaf.
 
 The comparison uses the action of the left adjoint on free abelian representable sheaves and
-Mathlib's `CategoryTheory.Adjunction.extEquiv` for exact adjunctions.
+Mathlib's {name}`CategoryTheory.Adjunction.extEquiv` for exact adjunctions.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.sheafPullbackFreeYonedaIso`: extension on the source
+* {forward}`CategoryTheory.GrothendieckTopology.sheafPullbackFreeYonedaIso`: extension on the source
   objects defining cohomology on an object of the site.
-* `CategoryTheory.GrothendieckTopology.cohomologyPresheafFunctorOverIso`: the cohomology presheaf
-  of the restricted sheaf on `Over U` is the restriction of the cohomology presheaf, naturally in
-  the coefficient sheaf.
-* `CategoryTheory.GrothendieckTopology.cohomologyPresheafEvaluationIsoFunctorOverH`: the comparison
-  at `U`, natural in the coefficient sheaf.
-* `CategoryTheory.Sheaf.cohomologyPresheafObjIsoOverH`: `Hⁿ(U, F) ≅ Hⁿ(F.over U)`.
+* {forward}`CategoryTheory.GrothendieckTopology.cohomologyPresheafFunctorOverIso`: the cohomology
+  presheaf of the restricted sheaf on {name}`CategoryTheory.Over` $`U` is the restriction of the
+  cohomology presheaf, naturally in the coefficient sheaf.
+* {forward}`CategoryTheory.GrothendieckTopology.cohomologyPresheafEvaluationIsoFunctorOverH`: the
+  comparison at $`U`, natural in the coefficient sheaf.
+* {forward}`CategoryTheory.Sheaf.cohomologyPresheafObjIsoOverH`: $`H^n(U, F) \cong H^n(F')`, where
+  $`F'` is {name}`CategoryTheory.Sheaf.over` applied to $`F` and $`U`.
 
 This comparison transports acyclicity of the restricted sheaf to vanishing of cohomology on
 the corresponding object, for instance from affine acyclicity to local vanishing hypotheses.
@@ -44,8 +48,10 @@ The over-site comparison carries resolution cocycles to their actual transported
 
 ## References
 
-* The natural comparison `cohomologyPresheafFunctorOverIso` follows the
-  [lookahead development](https://github.com/roed-math/TauCeti-w2-fresh/tree/877ee6253118ae038b46aca137f48841db354fe9)
+* The natural comparison
+  {forward (full := CategoryTheory.GrothendieckTopology.cohomologyPresheafFunctorOverIso)}`cohomologyPresheafFunctorOverIso`
+  follows the [lookahead
+  development](https://github.com/roed-math/TauCeti-w2-fresh/tree/877ee6253118ae038b46aca137f48841db354fe9)
   of the Leray and Čech spectral sequences.
 
 * Stacks Project, Section 18.19, Localization (03DJ).
@@ -66,15 +72,15 @@ noncomputable section
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (U : C)
   [HasSheafify J AddCommGrpCat.{v}] [HasSheafify (J.over U) AddCommGrpCat.{v}]
 
-/-- Extension to the ambient site sends the free abelian sheaf on `V : Over U` to the free
-abelian sheaf on `V.left`: the inverse of the comparison
-`CategoryTheory.Functor.freeYonedaSheafToSheafPullback` for the forgetful functor. -/
+/-- Extension to the ambient site sends the free abelian sheaf on {lean}`V : Over U` to the free
+abelian sheaf on {lean}`V.left`: the inverse of the comparison
+{name}`CategoryTheory.Functor.freeYonedaSheafToSheafPullback` for the forgetful functor. -/
 def sheafPullbackFreeYonedaIso (V : Over U) :
     ((Over.forget U).sheafPullback AddCommGrpCat.{v} (J.over U) J).obj
       ((freeYonedaSheafFunctor (J.over U)).obj V) ≅ (freeYonedaSheafFunctor J).obj V.left :=
   (asIso (((Over.forget U).freeYonedaSheafToSheafPullback (J.over U) J).app V)).symm
 
-/-- The isomorphism `sheafPullbackFreeYonedaIso` is natural in `V : Over U`. -/
+/-- The isomorphism {name}`sheafPullbackFreeYonedaIso` is natural in {lean}`V : Over U`. -/
 @[reassoc]
 lemma sheafPullbackFreeYonedaIso_hom_naturality {V W : Over U} (g : V ⟶ W) :
     ((Over.forget U).sheafPullback AddCommGrpCat.{v} (J.over U) J).map
@@ -98,8 +104,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (U : C)
   [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
   [HasExt.{w} (Sheaf (J.over U) AddCommGrpCat.{v})]
 
-/-- Cohomology at `V.left` agrees with the cohomology at `V : Over U` of the restricted sheaf on
-the localized site, naturally in the coefficient sheaf. -/
+/-- Cohomology at {lean}`V.left` agrees with the cohomology at {lean}`V : Over U` of the restricted
+sheaf on the localized site, naturally in the coefficient sheaf. -/
 private def cohomologyPresheafEvaluationIsoOver (n : ℕ) (V : Over U) :
     _root_.CategoryTheory.Sheaf.cohomologyPresheafFunctor J n ⋙
       (evaluation Cᵒᵖ AddCommGrpCat.{w}).obj (op V.left) ≅
@@ -117,11 +123,12 @@ private def cohomologyPresheafEvaluationIsoOver (n : ℕ) (V : Over U) :
         let adj := (Over.forget U).sheafAdjunctionContinuous AddCommGrpCat.{v} (J.over U) J
         exact adj.extEquiv_naturality_right₀ x f)
 
-/-- **Cohomology on a localized site is the restriction of cohomology.** The cohomology presheaf
-`V ↦ Hⁿ(V, F|_U)` of the restriction of `F` to the
-localized site `J.over U` is the restriction to `Over U` of the cohomology presheaf
-`W ↦ Hⁿ(W, F)` of `F`, naturally in the abelian sheaf `F`
-(`CategoryTheory.GrothendieckTopology.cohomologyPresheafFunctorOverIso_hom_app_app_apply`). -/
+/-- *Cohomology on a localized site is the restriction of cohomology.* The cohomology presheaf
+$`V \mapsto H^n(V, F|_U)` of the restriction of $`F` to the localized site {lean}`J.over U` is the
+restriction to {lean}`Over U` of the cohomology presheaf $`W \mapsto H^n(W, F)` of $`F`, naturally
+in the abelian sheaf $`F`
+({forward}`CategoryTheory.GrothendieckTopology.cohomologyPresheafFunctorOverIso_hom_app_app_apply`).
+-/
 def cohomologyPresheafFunctorOverIso (n : ℕ) :
     _root_.CategoryTheory.Sheaf.cohomologyPresheafFunctor J n ⋙
       (Functor.whiskeringLeft _ _ AddCommGrpCat.{w}).obj (Over.forget U).op ≅
@@ -147,9 +154,10 @@ def cohomologyPresheafFunctorOverIso (n : ℕ) :
       ext V : 2
       exact (cohomologyPresheafEvaluationIsoOver J U n V.unop).hom.naturality f)
 
-/-- On a class written as `Ext` from the free abelian sheaf on `V.left`, the comparison
-`cohomologyPresheafFunctorOverIso` precomposes with `sheafPullbackFreeYonedaIso` and applies the
-bijection of `Ext` groups of the restriction adjunction. -/
+/-- On a class written as $`\operatorname{Ext}` from the free abelian sheaf on {lean}`V.left`, the
+comparison {name}`cohomologyPresheafFunctorOverIso` precomposes with
+{name}`sheafPullbackFreeYonedaIso` and applies the bijection of $`\operatorname{Ext}` groups of the
+restriction adjunction. -/
 lemma cohomologyPresheafFunctorOverIso_hom_app_app_apply (n : ℕ) (F : Sheaf J AddCommGrpCat.{v})
     (V : Over U) (x : F.H' n V.left) :
     (F.over U).H'AddEquivExt n V
@@ -159,7 +167,7 @@ lemma cohomologyPresheafFunctorOverIso_hom_app_app_apply (n : ℕ) (F : Sheaf J 
           (F.H'AddEquivExt n V.left x) (zero_add n)) :=
   (rfl)
 
-/-- Cohomology at `U` agrees with the cohomology of the restricted sheaf, naturally in the
+/-- Cohomology at {lean}`U` agrees with the cohomology of the restricted sheaf, naturally in the
 coefficient sheaf. -/
 def cohomologyPresheafEvaluationIsoFunctorOverH (n : ℕ) :
     _root_.CategoryTheory.Sheaf.cohomologyPresheafFunctor J n ⋙

@@ -10,41 +10,49 @@ public import Mathlib.Algebra.Category.FGModuleCat.Limits
 public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.CategoryTheory.Tannaka.Hull.Equivalence
 public import TauCeti.CategoryTheory.Tannaka.Reconstruction.Coalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstruction of an abelian category with a fibre functor as finite comodules
 
-Let `K` be a field, `C` an essentially small abelian `K`-linear category and
-`ω : C ⥤ ModuleCat K` a `K`-linear, exact and faithful functor with finite-dimensional values.
-This file proves that the lift `ω.toReconstructionComodule : C ⥤ FGComoduleCat K B` of `ω` to
-finite comodules over its coalgebra `B = ω.ReconstructionCoalgebra` is an equivalence of
-categories (`CategoryTheory.Functor.reconstructionEquivalence`). Its composite with the
-forgetful functor to vector spaces is `ω`
-(`CategoryTheory.Functor.toReconstructionComoduleCompForget₂Iso`).
-No tensor structure on `C`, and no semisimplicity, is used.
+Let $`K` be a field, $`C` an essentially small abelian $`K`-linear category and $`\omega` a functor
+from $`C` to {name}`ModuleCat` $`K` a $`K`-linear, exact and faithful functor with
+finite-dimensional values. This file proves that the lift $`\omega`, namely
+{name}`CategoryTheory.Functor.toReconstructionComodule` $`\omega` (a functor from $`C` to
+$`\operatorname{FGComoduleCat}(K, B)`) of $`\omega` to finite comodules over its coalgebra $`B` =
+{name}`CategoryTheory.Functor.ReconstructionCoalgebra` $`\omega` is an equivalence of categories
+({forward}`CategoryTheory.Functor.reconstructionEquivalence`). Its composite with the forgetful
+functor to vector spaces is $`\omega`
+({name}`CategoryTheory.Functor.toReconstructionComoduleCompForget₂Iso`). No tensor structure on
+$`C`, and no semisimplicity, is used.
 
-The proof combines the finite case with filtered descent. On the hull `⟨X_s⟩` of a stage, `ω`
-identifies `⟨X_s⟩` with finite modules over `A_s = ω.hullAlgebra X_s`
-(`CategoryTheory.Functor.hullEquivalence`), and `A_s`-modules are `A_s^∨`-comodules. A finite
-`B`-comodule descends to a comodule over some `A_s^∨`
-(`TauCeti.Comodule.exists_comoduleFactor_ofCoalgHom`), hence comes from an object of `⟨X_s⟩`;
-a morphism of `B`-comodules between objects of `⟨X_s⟩` is a morphism of `A_t^∨`-comodules for a
-larger stage `t` (`TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq`), hence comes from a
-morphism of `⟨X_t⟩`.
+The proof combines the finite case with filtered descent. On the hull $`\langle X_s\rangle` of a
+stage, $`\omega` identifies $`\langle X_s\rangle` with finite modules over $`A_s` =
+{name}`CategoryTheory.Functor.hullAlgebra` $`\omega` $`X_s`
+({name}`CategoryTheory.Functor.hullEquivalence`), and $`A_s`-modules are $`A_s^\vee`-comodules. A
+finite $`B`-comodule descends to a comodule over some $`A_s^\vee`
+({name}`TauCeti.Comodule.exists_comoduleFactor_ofCoalgHom`), hence comes from an object of
+$`\langle X_s\rangle`; a morphism of $`B`-comodules between objects of $`\langle X_s\rangle` is a
+morphism of $`A_t^\vee`-comodules for a larger stage $`t`
+({name}`TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq`), hence comes from a morphism of
+$`\langle X_t\rangle`.
 
-For a fibre functor `w : C ⥤ FGModuleCat K`, apply this to
-`w ⋙ forget₂ (FGModuleCat K) (ModuleCat K)`.
+For a fibre functor $`w` from $`C` to {name}`FGModuleCat` $`K`, apply this to
+$`w` composed with {name}`CategoryTheory.forget₂` from {name}`FGModuleCat` $`K` to
+{name}`ModuleCat` $`K`.
 
 ## Main results
 
-* `CategoryTheory.Functor.reconstructionEquivalence`: the equivalence
-  `C ≌ FGComoduleCat K ω.ReconstructionCoalgebra`, whose functor is
-  `CategoryTheory.Functor.toReconstructionComodule`.
+* {forward}`CategoryTheory.Functor.reconstructionEquivalence`: the equivalence between $`C` and
+  $`\operatorname{FGComoduleCat}(K, \operatorname{ReconstructionCoalgebra}(\omega))`, whose functor
+  is {name}`CategoryTheory.Functor.toReconstructionComodule`.
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian categories*, Proposition 2.14 and its proof.
-* A. Huber, S. Müller-Stach, *Periods and Nori motives*, Propositions 7.4.1–7.4.2.
+* P. Deligne, J. S. Milne, _Tannakian categories_, Proposition 2.14 and its proof.
+* A. Huber, S. Müller-Stach, _Periods and Nori motives_, Propositions 7.4.1–7.4.2.
 -/
 
 public section
@@ -62,13 +70,13 @@ variable {K : Type u} [Field K] {C : Type v} [Category.{w} C] [EssentiallySmall.
   [Abelian C] (ω : C ⥤ ModuleCat.{u} K) [ω.Additive] [PreservesFiniteLimits ω]
   [ω.PreservesEpimorphisms] [∀ X, Module.Finite K (ω.obj X)]
 
-/-- The lift of `ω` to comodules is faithful. -/
+/-- The lift of {lean}`ω` to comodules is faithful. -/
 instance [ω.Faithful] : ω.toReconstructionComodule.Faithful :=
   Functor.Faithful.of_comp_iso ω.toReconstructionComoduleCompForget₂Iso
 
 variable [CategoryTheory.Linear K C] [ω.Linear K] [ω.Faithful]
 
-/-- The lift of `ω` to comodules is full. -/
+/-- The lift of {lean}`ω` to comodules is full. -/
 instance : ω.toReconstructionComodule.Full where
   map_surjective {Y Y'} φ := by
     obtain ⟨s, h, h'⟩ := exists_subquotientHull_smallModelBiproduct Y Y'
@@ -91,8 +99,8 @@ instance : ω.toReconstructionComodule.Full where
     exact (ω.hullModuleFunctor_map_hom_hom_apply g y).symm.trans
       (congrArg (fun ψ ↦ ψ.hom.hom y) hg)
 
-/-- Every finite comodule over the coalgebra of `ω` is isomorphic to the comodule of an object
-of `C`. -/
+/-- Every finite comodule over the coalgebra of {lean}`ω` is isomorphic to the comodule of an object
+of {lean}`C`. -/
 instance : ω.toReconstructionComodule.EssSurj where
   mem_essImage M := by
     let := Module.addCommMonoidToAddCommGroup K (M := M)
@@ -132,23 +140,23 @@ instance : ω.toReconstructionComodule.EssSurj where
     rw [coact_toReconstructionComodule_obj, ← hσ, LinearMap.comp_assoc]
     exact ω.map_comp_reconstructionComodule_coact_of_stage Y.property σ key
 
-/-- The lift of `ω` to comodules is an equivalence of categories. -/
+/-- The lift of {lean}`ω` to comodules is an equivalence of categories. -/
 instance : ω.toReconstructionComodule.IsEquivalence where
 
-/-- **Reconstruction of an abelian category from a fibre functor.** For a field `K`, an
-essentially small abelian `K`-linear category `C` and a `K`-linear, exact and faithful functor
-`ω` from `C` to finite-dimensional vector spaces, `C` is equivalent to the category of finite
-comodules over the coalgebra `ω.ReconstructionCoalgebra`. The functor of the equivalence is
-`ω.toReconstructionComodule`, whose underlying vector spaces are the values of `ω`
-(`CategoryTheory.Functor.toReconstructionComoduleCompForget₂Iso`). The body is exposed so that
-the functor of the equivalence is definitionally `ω.toReconstructionComodule`, as the structures
-transported along the equivalence require. -/
+/-- *Reconstruction of an abelian category from a fibre functor.* For a field {lean}`K`, an
+essentially small abelian {lean}`K`-linear category {lean}`C` and a {lean}`K`-linear, exact and
+faithful functor {lean}`ω` from {lean}`C` to finite-dimensional vector spaces, {lean}`C` is
+equivalent to the category of finite comodules over the coalgebra {lean}`ω.ReconstructionCoalgebra`.
+The functor of the equivalence is {lean}`ω.toReconstructionComodule`, whose underlying vector spaces
+are the values of {lean}`ω` ({name}`CategoryTheory.Functor.toReconstructionComoduleCompForget₂Iso`).
+The body is exposed so that the functor of the equivalence is definitionally
+{lean}`ω.toReconstructionComodule`, as the structures transported along the equivalence require. -/
 @[expose]
 noncomputable def reconstructionEquivalence :
     C ≌ FGComoduleCat.{u, u, u} K ω.ReconstructionCoalgebra :=
   ω.toReconstructionComodule.asEquivalence
 
-/-- The functor of `reconstructionEquivalence` is the lift of `ω` to comodules. -/
+/-- The functor of {name}`reconstructionEquivalence` is the lift of {lean}`ω` to comodules. -/
 @[simp]
 theorem reconstructionEquivalence_functor :
     ω.reconstructionEquivalence.functor = ω.toReconstructionComodule :=

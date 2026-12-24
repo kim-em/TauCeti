@@ -8,41 +8,49 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.StableClasses
 public import TauCeti.CategoryTheory.Triangulated.FullSubcategory
 import TauCeti.CategoryTheory.Triangulated.Biproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense triangulated subcategories and stable object classes
 
-In a pretriangulated category `C`, if `P` is a strictly full triangulated subcategory and `X` lies
-in the retract closure `P.retractClosure`, then `X ⊞ X⟦1⟧` lies in `P`
-(`CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_retractClosure`), and for any
-distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` whose outer terms lie in `P.retractClosure`, the
-stabilized middle term `Y ⊞ (X⟦1⟧ ⊞ Z⟦1⟧)` lies in `P`
-(`CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_distTriang`).
+In a pretriangulated category $`C`, if $`P` is a strictly full triangulated subcategory and $`X`
+lies in the retract closure
+{name (scope := "Mathlib.CategoryTheory.ObjectProperty.Retract")}`CategoryTheory.ObjectProperty.retractClosure`
+of $`P`, then $`X \oplus X[1]` lies in $`P`
+({forward}`CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_retractClosure`), and for any
+distinguished triangle $`X \to Y \to Z \to X[1]` whose outer terms lie in
+{name (scope := "Mathlib.CategoryTheory.ObjectProperty.Retract")}`CategoryTheory.ObjectProperty.retractClosure`
+of $`P`, the stabilized middle term $`Y \oplus (X[1] \oplus Z[1])` lies in $`P`
+({forward}`CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_distTriang`).
 
-For a strictly full triangulated subcategory `A`, the zero-class criterion holds in
-`TauCeti.StableClasses A`: `StableClasses.mk A X = 0` if and only if `A X`
-(`TauCeti.StableClasses.mk_eq_zero_iff`). When `A` is moreover dense (`A.retractClosure = ⊤`), the
-shift `X ↦ X⟦1⟧` supplies additive inverses (`TauCeti.StableClasses.addCommGroup`) and the
-distinguished triangle relation `[Y] = [X] + [Z]` holds in `TauCeti.StableClasses A`
-(`TauCeti.StableClasses.mk_distTriang`).
+For a strictly full triangulated subcategory $`A`, the zero-class criterion holds in
+{name}`TauCeti.StableClasses` of $`A`: $`\operatorname{mk}(A, X) = 0` if and only if $`A(X)`
+({forward}`TauCeti.StableClasses.mk_eq_zero_iff`). When $`A` is moreover dense
+($`\operatorname{retractClosure}(A) = \top`), the shift $`X \mapsto X[1]` supplies additive inverses
+({forward}`TauCeti.StableClasses.addCommGroup`) and the distinguished triangle relation
+$`[Y] = [X] + [Z]` holds in {name}`TauCeti.StableClasses` of $`A`
+({forward}`TauCeti.StableClasses.mk_distTriang`).
 
 ## Main definitions
 
-* `TauCeti.StableClasses.addCommGroup`: the abelian group structure on `TauCeti.StableClasses A`
-  when `A` is a dense strictly full triangulated subcategory.
+* {forward}`TauCeti.StableClasses.addCommGroup`: the abelian group structure on
+  {name}`TauCeti.StableClasses` of $`A` when $`A` is a dense strictly full triangulated subcategory.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_retractClosure` and
-  `CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_distTriang`: Thomason's stabilization
-  lemmas for retracts of objects in a strictly full triangulated subcategory.
-* `TauCeti.StableClasses.mk_eq_zero_iff`: the zero-class criterion `mk A X = 0 ↔ A X`.
-* `TauCeti.StableClasses.mk_distTriang`: distinguished triangle additivity in
-  `TauCeti.StableClasses A`.
+* {forward}`CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_retractClosure` and
+  {forward}`CategoryTheory.ObjectProperty.prop_biprod_shift_one_of_distTriang`: Thomason's
+  stabilization lemmas for retracts of objects in a strictly full triangulated subcategory.
+* {forward}`TauCeti.StableClasses.mk_eq_zero_iff`: the zero-class criterion
+  $`mk A X = 0 \leftrightarrow A X`.
+* {forward}`TauCeti.StableClasses.mk_distTriang`: distinguished triangle additivity in
+  {name}`TauCeti.StableClasses` of $`A`.
 
 ## References
 
-* R. W. Thomason, *The classification of triangulated subcategories*, Compositio Math. **105**
+* R. W. Thomason, _The classification of triangulated subcategories_, Compositio Math. *105*
   (1997), no. 1, 1–27, Lemma 2.2.
 -/
 
@@ -59,8 +67,9 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Pread
   (P : ObjectProperty C) [P.IsTriangulatedClosed₂] [P.IsStableUnderShiftBy (1 : ℤ)]
   [P.IsClosedUnderIsomorphisms]
 
-/-- **Thomason's shift stabilization lemma**: if `X` is a retract of an object in a strictly full
-extension-closed subcategory `P` stable under `⟦1⟧`, then `X ⊞ X⟦1⟧` belongs to `P`. -/
+/-- *Thomason's shift stabilization lemma*: if {lean}`X` is a retract of an object in a strictly
+full extension-closed subcategory {lean}`P` stable under {lean}`⟦1⟧`, then {lean}`X ⊞ X⟦1⟧` belongs
+to {lean}`P`. -/
 theorem prop_biprod_shift_one_of_retractClosure {X : C} (hX : P.retractClosure X) :
     P (X ⊞ X⟦(1 : ℤ)⟧) := by
   obtain ⟨Z, hXZ⟩ := (P.prop_retractClosure_iff_exists_biprod X).1 hX
@@ -74,9 +83,9 @@ theorem prop_biprod_shift_one_of_retractClosure {X : C} (hX : P.retractClosure X
       (contractible_distinguished₂ Z) hXZ hXZ₁
   exact P.prop_of_iso (isoBiprodZero (isZero_zero C)).symm hmid
 
-/-- **Thomason's triangle stabilization lemma**: if `T` is a distinguished triangle whose outer
-terms lie in the retract closure of a strictly full extension-closed subcategory `P` stable under
-`⟦1⟧`, then `T.obj₂ ⊞ (T.obj₁⟦1⟧ ⊞ T.obj₃⟦1⟧)` belongs to `P`. -/
+/-- *Thomason's triangle stabilization lemma*: if {lean}`T` is a distinguished triangle whose outer
+terms lie in the retract closure of a strictly full extension-closed subcategory {lean}`P` stable
+under {lean}`⟦1⟧`, then {lean}`T.obj₂ ⊞ (T.obj₁⟦1⟧ ⊞ T.obj₃⟦1⟧)` belongs to {lean}`P`. -/
 theorem prop_biprod_shift_one_of_distTriang {T : Triangle C} (hT : T ∈ distTriang C)
     (h₁ : P.retractClosure T.obj₁) (h₃ : P.retractClosure T.obj₃) :
     P (T.obj₂ ⊞ (T.obj₁⟦(1 : ℤ)⟧ ⊞ T.obj₃⟦(1 : ℤ)⟧)) :=
@@ -92,8 +101,8 @@ namespace TauCeti.StableClasses
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- **Zero-class criterion**: in a pretriangulated category, an object has zero stable class modulo
-a strictly full triangulated subcategory `A` if and only if it belongs to `A`. -/
+/-- *Zero-class criterion*: in a pretriangulated category, an object has zero stable class modulo
+a strictly full triangulated subcategory {lean}`A` if and only if it belongs to {lean}`A`. -/
 @[simp, grind =]
 theorem mk_eq_zero_iff {A : ObjectProperty C} [A.Nonempty] [A.IsClosedUnderIsomorphisms]
     [A.IsClosedUnderBinaryProducts] [A.IsTriangulatedClosed₁] {X : C} :
@@ -107,16 +116,17 @@ theorem mk_eq_zero_iff {A : ObjectProperty C} [A.Nonempty] [A.IsClosedUnderIsomo
 
 variable {A : ObjectProperty C} [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
 
-/-- If `X` lies in the retract closure of a strictly full triangulated subcategory `A`, then
-`mk A X + mk A (X⟦1⟧) = 0`. -/
+/-- If {lean}`X` lies in the retract closure of a strictly full triangulated subcategory {lean}`A`,
+then {lean}`mk A X + mk A (X⟦1⟧) = 0`. -/
 theorem mk_add_mk_shift_one {X : C} (hX : A.retractClosure X) :
     mk A X + mk A (X⟦(1 : ℤ)⟧) = 0 := by
   rw [← mk_biprod]
   exact mk_eq_zero_of_prop (A.prop_biprod_shift_one_of_retractClosure hX)
 
-/-- **Distinguished triangle additivity in `TauCeti.StableClasses A`**: for a distinguished triangle
-`X ⟶ Y ⟶ Z ⟶ X⟦1⟧` whose outer terms lie in the retract closure of a strictly full triangulated
-subcategory `A`, `mk A Y = mk A X + mk A Z`. -/
+/-- *Distinguished triangle additivity in {lean}`TauCeti.StableClasses A`*: for a distinguished
+triangle $`X \to Y \to Z \to X[1]` whose outer terms lie in the retract closure of a strictly full
+triangulated subcategory {lean}`A`,
+$`\operatorname{mk}(A, Y) = \operatorname{mk}(A, X) + \operatorname{mk}(A, Z)`. -/
 theorem mk_distTriang {T : Triangle C} (hT : T ∈ distTriang C)
     (h₁ : A.retractClosure T.obj₁) (h₃ : A.retractClosure T.obj₃) :
     mk A T.obj₂ = mk A T.obj₁ + mk A T.obj₃ := by
@@ -131,12 +141,14 @@ theorem mk_distTriang {T : Triangle C} (hT : T ∈ distTriang C)
     rw [add_add_add_comm, h₁', h₃', zero_add]
 
 variable (A) in
-/-- **Abelian group structure on stable classes modulo a dense triangulated subcategory**
-(Thomason 1997, Lemma 2.2): when `A` is a dense strictly full triangulated subcategory of `C`,
-`TauCeti.StableClasses A` is an abelian group whose negation sends `mk A X` to `mk A (X⟦1⟧)`.
+/-- *Abelian group structure on stable classes modulo a dense triangulated subcategory* (Thomason
+1997, Lemma 2.2): when {lean}`A` is a dense strictly full triangulated subcategory of {lean}`C`,
+{lean}`TauCeti.StableClasses A` is an abelian group whose negation sends $`\operatorname{mk}(A, X)`
+to $`\operatorname{mk}(A, X[1])`.
 
-Exposed alongside `instance_reducible` so that downstream callers installing this instance locally
-get definitional agreement of its underlying `AddCommMonoid` with the global instance. -/
+Exposed alongside {attr}`instance_reducible` so that downstream callers installing this instance
+locally get definitional agreement of its underlying {name}`AddCommMonoid` with the global instance.
+-/
 @[expose, instance_reducible]
 noncomputable def addCommGroup (hdense : A.retractClosure = ⊤) : AddCommGroup (StableClasses A) :=
   let _ : Neg (StableClasses A) := ⟨shift (1 : ℤ)⟩
@@ -149,8 +161,8 @@ noncomputable def addCommGroup (hdense : A.retractClosure = ⊤) : AddCommGroup 
       induction x using induction_on with | h X =>
       simpa only [shift_mk, add_comm] using mk_add_mk_shift_one (hdense.ge X trivial) }
 
-/-- In the abelian group structure `TauCeti.StableClasses.addCommGroup`, negation sends the class
-of `X` to the class of `X⟦1⟧`. -/
+/-- In the abelian group structure {name}`TauCeti.StableClasses.addCommGroup`, negation sends the
+class of {lean}`X` to the class of {lean}`X⟦1⟧`. -/
 @[simp]
 theorem addCommGroup_neg_mk (hdense : A.retractClosure = ⊤) (X : C) :
     letI := addCommGroup A hdense;

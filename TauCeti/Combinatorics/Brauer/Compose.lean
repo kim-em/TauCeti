@@ -7,17 +7,20 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.Combinatorics.Brauer.Relabel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing Brauer diagrams
 
-Two Brauer diagrams on `k` strands are composed by **vertical stacking**: place `D₁` above `D₂`,
-identify the bottom boundary of `D₁` with the top boundary of `D₂`, and read off the matching
-induced on the outer boundary. A strand of the composite starts at an outer point, follows an
-arc of one diagram, crosses the middle boundary into the other diagram, and repeats until it
-emerges at another outer point; `TauCeti.composeDiagram` is the Brauer diagram of those strands.
-It is the multiplication of the Brauer algebra on the diagram basis, up to the power of `δ`
-counting the loops that close up in the middle.
+Two Brauer diagrams on $`k` strands are composed by *vertical stacking*: place $`D_1` above $`D_2`,
+identify the bottom boundary of $`D_1` with the top boundary of $`D_2`, and read off the matching
+induced on the outer boundary. A strand of the composite starts at an outer point, follows an arc of
+one diagram, crosses the middle boundary into the other diagram, and repeats until it emerges at
+another outer point; {forward}`TauCeti.composeDiagram` is the Brauer diagram of those strands. It is
+the multiplication of the Brauer algebra on the diagram basis, up to the power of $`\delta` counting
+the loops that close up in the middle.
 
 A strand is followed here by iterating a single permutation of the stacked boundary points -- the
 arcs of the two diagrams, followed by the gluing that identifies the two copies of the middle
@@ -29,52 +32,55 @@ followed by a fixed-point-free involution, so a strand cannot return to its own 
 Stacking a permutation diagram onto a diagram creates no new strand, because a permutation diagram
 has neither a cap nor a cup: it only renames the boundary points that the strands of the other
 diagram end at, that is, it relabels that boundary in the sense of
-`TauCeti.BrauerDiagram.relabel`. The main consequence is the multiplicativity
-`TauCeti.composeDiagram_permToBrauer`: stacking two permutation diagrams gives the permutation
-diagram of the product, so `σ ↦ permToBrauer σ` turns the group law of `Sₖ` into the
-multiplication of the Brauer algebra on the diagram basis. That is the sense in which the
-symmetric group sits inside the Brauer algebra: since no loop can close up in the middle when one
-of the two diagrams has only through strands, the loop-weighted multiplication of the Brauer
-algebra multiplies permutation diagrams as `Sₖ` multiplies permutations, so the group algebra of
-`Sₖ` maps into the Brauer algebra along `permToBrauer` (`TauCeti.BrauerAlgebra.ofPerm`). The
-middle-loop count itself is built in `TauCeti/Combinatorics/Brauer/LoopCount.lean`.
+{name}`TauCeti.BrauerDiagram.relabel`. The main consequence is the multiplicativity
+{forward}`TauCeti.composeDiagram_permToBrauer`: stacking two permutation diagrams gives the
+permutation diagram of the product, so $`\sigma \mapsto \operatorname{permToBrauer}(\sigma)` turns
+the group law of $`S_k` into the multiplication of the Brauer algebra on the diagram basis. That is
+the sense in which the symmetric group sits inside the Brauer algebra: since no loop can close up in
+the middle when one of the two diagrams has only through strands, the loop-weighted multiplication
+of the Brauer algebra multiplies permutation diagrams as $`S_k` multiplies permutations, so the
+group algebra of $`S_k` maps into the Brauer algebra along
+{forward_lean (ns := TauCeti.BrauerDiagram)}`permToBrauer`
+({name (scope := "TauCeti.Algebra.BrauerAlgebra.Basic")}`TauCeti.BrauerAlgebra.ofPerm`). The
+middle-loop count itself is built in {module -checked}`TauCeti.Combinatorics.Brauer.LoopCount`.
 
 ## Main definitions
 
-* `TauCeti.composeDiagram`: the composite of two Brauer diagrams, `D₁` stacked above `D₂`.
-* `TauCeti.stackStart`, `TauCeti.stackStep`: the first arc of a strand of the stack, and the arc
-  continuing it from a point of the middle boundary.
+* {forward}`TauCeti.composeDiagram`: the composite of two Brauer diagrams, $`D_1` stacked above
+  $`D_2`.
+* {forward}`TauCeti.stackStart`, {forward}`TauCeti.stackStep`: the first arc of a strand of the
+  stack, and the arc continuing it from a point of the middle boundary.
 
 ## Main results
 
-* `TauCeti.composeDiagram_val_eq_iff`: the composite matches two outer points exactly when a
-  strand joins them, that is, when following the arcs of the two diagrams from the one leads
+* {forward}`TauCeti.composeDiagram_val_eq_iff`: the composite matches two outer points exactly when
+  a strand joins them, that is, when following the arcs of the two diagrams from the one leads
   through finitely many points of the middle boundary to the other.
-* `TauCeti.composeDiagram_val_inl_eq_inl_of_cap_lower`,
-  `TauCeti.composeDiagram_val_inr_eq_inr_of_cup_upper`,
-  `TauCeti.composeDiagram_val_inl_eq_inr_of_through`,
-  `TauCeti.composeDiagram_val_inr_eq_inl_of_through`,
-  `TauCeti.composeDiagram_val_inl_eq_inl_of_cap_upper`,
-  `TauCeti.composeDiagram_val_inr_eq_inr_of_cup_lower`: the arcs of the composite along the
+* {forward}`TauCeti.composeDiagram_val_inl_eq_inl_of_cap_lower`,
+  {forward}`TauCeti.composeDiagram_val_inr_eq_inr_of_cup_upper`,
+  {forward}`TauCeti.composeDiagram_val_inl_eq_inr_of_through`,
+  {forward}`TauCeti.composeDiagram_val_inr_eq_inl_of_through`,
+  {forward}`TauCeti.composeDiagram_val_inl_eq_inl_of_cap_upper`,
+  {forward}`TauCeti.composeDiagram_val_inr_eq_inr_of_cup_lower`: the arcs of the composite along the
   strands that leave the middle boundary after at most two crossings.
-* `TauCeti.BrauerDiagram.composeDiagram_val_inl_eq_inr_throughEquiv`: a through strand of `D₂`
-  continued by a through strand of `D₁` is a through strand of the composite.
-* `TauCeti.BrauerDiagram.composeDiagram_val_inl_eq_inl_capMatching`,
-  `TauCeti.BrauerDiagram.composeDiagram_val_inr_eq_inr_cupMatching`: the caps of `D₂` are caps of
-  the composite, and the cups of `D₁` are cups of the composite.
-* `TauCeti.composeDiagram_permToBrauer_left` and
-  `TauCeti.composeDiagram_permToBrauer_right`: stacking a permutation diagram above or below a
-  diagram relabels that diagram's top or bottom boundary.
-* `TauCeti.composeDiagram_permToBrauer`: stacking permutation diagrams multiplies the
+* {forward}`TauCeti.BrauerDiagram.composeDiagram_val_inl_eq_inr_throughEquiv`: a through strand of
+  $`D_2` continued by a through strand of $`D_1` is a through strand of the composite.
+* {forward}`TauCeti.BrauerDiagram.composeDiagram_val_inl_eq_inl_capMatching`,
+  {forward}`TauCeti.BrauerDiagram.composeDiagram_val_inr_eq_inr_cupMatching`: the caps of $`D_2` are
+  caps of the composite, and the cups of $`D_1` are cups of the composite.
+* {forward}`TauCeti.composeDiagram_permToBrauer_left` and
+  {forward}`TauCeti.composeDiagram_permToBrauer_right`: stacking a permutation diagram above or
+  below a diagram relabels that diagram's top or bottom boundary.
+* {forward}`TauCeti.composeDiagram_permToBrauer`: stacking permutation diagrams multiplies the
   permutations.
-* `TauCeti.composeDiagram_permToBrauer_one_left` and
-  `TauCeti.composeDiagram_permToBrauer_one_right`: the identity diagram is a two-sided identity
-  for stacking.
+* {forward}`TauCeti.composeDiagram_permToBrauer_one_left` and
+  {forward}`TauCeti.composeDiagram_permToBrauer_one_right`: the identity diagram is a two-sided
+  identity for stacking.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 -/
 
 public section
@@ -83,11 +89,12 @@ namespace TauCeti
 
 variable {k : ℕ}
 
-/-- The boundary points of `D₁` stacked above `D₂`. The points `Sum.inl x` are the outer
-boundary of the composite: `Sum.inl (Sum.inl i)` is its bottom point `i`, a bottom point of `D₂`,
-and `Sum.inl (Sum.inr j)` its top point `j`, a top point of `D₁`. The points `Sum.inr x` are the
-middle boundary, taken twice: `Sum.inr (Sum.inl a)` is the middle point `a` seen as a top point
-of `D₂`, and `Sum.inr (Sum.inr a)` the same point seen as a bottom point of `D₁`. -/
+/-- The boundary points of $`D_1` stacked above $`D_2`. The points {forward_lean}`Sum.inl x` are the
+outer boundary of the composite: {forward_lean}`Sum.inl (Sum.inl i)` is its bottom point $`i`, a
+bottom point of $`D_2`, and {forward_lean}`Sum.inl (Sum.inr j)` its top point $`j`, a top point of
+$`D_1`. The points {forward_lean}`Sum.inr x` are the middle boundary, taken twice:
+{forward_lean}`Sum.inr (Sum.inl a)` is the middle point $`a` seen as a top point of $`D_2`, and
+{forward_lean}`Sum.inr (Sum.inr a)` the same point seen as a bottom point of $`D_1`. -/
 private abbrev StackPt (k : ℕ) := (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k)
 
 /-- The boundary of the lower diagram inside the stacked boundary. -/
@@ -196,7 +203,7 @@ private theorem glue_walk_pow (n : ℕ) (p : StackPt k) :
   | succ n ih =>
     rw [pow_succ', pow_succ', Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, glue_walk, ih]
 
-/-- Walking `j` steps from the far end of a strand retraces `j` of its steps. -/
+/-- Walking {lean}`j` steps from the far end of a strand retraces {lean}`j` of its steps. -/
 private theorem walk_pow_of_walk_pow {x y : Fin k ⊕ Fin k} {n j : ℕ} (hj : j ≤ n)
     (h : (walk D₁ D₂ ^ n) (Sum.inl x) = Sum.inl y) :
     (walk D₁ D₂ ^ j) (Sum.inl y) = glue ((walk D₁ D₂ ^ (n - j)) (Sum.inl x)) := by
@@ -216,7 +223,7 @@ private theorem exists_isLeft_walk_pow (x : Fin k ⊕ Fin k) :
   rw [Nat.sub_add_cancel (orderOf_pos _), pow_orderOf_eq_one]
   rfl
 
-/-- The number of times the strand starting at the outer point `x` crosses the middle
+/-- The number of times the strand starting at the outer point {lean}`x` crosses the middle
 boundary. -/
 private def exitTime (x : Fin k ⊕ Fin k) : ℕ := Nat.find (exists_isLeft_walk_pow D₁ D₂ x)
 
@@ -228,7 +235,7 @@ private theorem not_isLeft_walk_pow_of_lt (x : Fin k ⊕ Fin k) {m : ℕ}
     (hm : m < exitTime D₁ D₂ x) : ¬((walk D₁ D₂ ^ (m + 1)) (Sum.inl x)).isLeft :=
   Nat.find_min (exists_isLeft_walk_pow D₁ D₂ x) hm
 
-/-- The outer point at which the strand starting at the outer point `x` emerges. -/
+/-- The outer point at which the strand starting at the outer point {lean}`x` emerges. -/
 private def stackVal (x : Fin k ⊕ Fin k) : Fin k ⊕ Fin k :=
   ((walk D₁ D₂ ^ (exitTime D₁ D₂ x + 1)) (Sum.inl x)).getLeft (isLeft_walk_pow_exitTime D₁ D₂ x)
 
@@ -236,7 +243,7 @@ private theorem inl_stackVal (x : Fin k ⊕ Fin k) :
     Sum.inl (stackVal D₁ D₂ x) = (walk D₁ D₂ ^ (exitTime D₁ D₂ x + 1)) (Sum.inl x) :=
   Sum.inl_getLeft _ _
 
-/-- A strand that reaches the outer boundary for the first time after `n + 1` steps emerges
+/-- A strand that reaches the outer boundary for the first time after $`n + 1` steps emerges
 where those steps end. -/
 private theorem stackVal_eq_of_exit {x y : Fin k ⊕ Fin k} {n : ℕ}
     (hn : (walk D₁ D₂ ^ (n + 1)) (Sum.inl x) = Sum.inl y)
@@ -283,64 +290,66 @@ private theorem stackVal_ne (x : Fin k ⊕ Fin k) : stackVal D₁ D₂ x ≠ x :
 
 end BrauerDiagram
 
-/-- **Vertical stacking of Brauer diagrams.** `composeDiagram D₁ D₂` places `D₁` above `D₂`,
-identifies the bottom boundary of `D₁` with the top boundary of `D₂`, and matches two points of
-the outer boundary when a strand joins them: a strand follows an arc of one diagram, crosses the
-middle boundary into the other, and repeats until it reaches the outer boundary again. This is
-the multiplication of the Brauer algebra on the diagram basis, up to the power of `δ` counting
-the loops that close up in the middle. -/
+/-- *Vertical stacking of Brauer diagrams.* {lean}`composeDiagram D₁ D₂` places {lean}`D₁` above
+{lean}`D₂`, identifies the bottom boundary of {lean}`D₁` with the top boundary of {lean}`D₂`, and
+matches two points of the outer boundary when a strand joins them: a strand follows an arc of one
+diagram, crosses the middle boundary into the other, and repeats until it reaches the outer boundary
+again. This is the multiplication of the Brauer algebra on the diagram basis, up to the power of
+$`\delta` counting the loops that close up in the middle. -/
 def composeDiagram (D₁ D₂ : BrauerDiagram k) : BrauerDiagram k :=
   .ofInvolutive (BrauerDiagram.stackVal_involutive D₁ D₂)
     (BrauerDiagram.stackVal_ne D₁ D₂)
 
-/-- Following a strand of the stack of `D₁` above `D₂` one arc further, from a **middle state**:
-a point of the middle boundary together with the diagram the strand runs through next. The
-middle state `Sum.inl a` is the middle point `a` reached as a bottom point of the upper diagram
-`D₁`, so the strand next follows the arc of `D₁` at `Sum.inl a`; the middle state `Sum.inr a` is
-the middle point `a` reached as a top point of the lower diagram `D₂`, so the strand next follows
-the arc of `D₂` at `Sum.inr a`. The value is `Sum.inl y` when that arc leaves the stack at the
-outer point `y`, and `Sum.inr t` when it crosses the middle boundary again, at the middle state
-`t`. -/
+/-- Following a strand of the stack of {lean}`D₁` above {lean}`D₂` one arc further, from a *middle
+state*: a point of the middle boundary together with the diagram the strand runs through next. The
+middle state {forward_lean}`Sum.inl a` is the middle point $`a` reached as a bottom point of the
+upper diagram {lean}`D₁`, so the strand next follows the arc of {lean}`D₁` at
+{forward_lean}`Sum.inl a`; the middle state {forward_lean}`Sum.inr a` is the middle point $`a`
+reached as a top point of the lower diagram {lean}`D₂`, so the strand next follows the arc of
+{lean}`D₂` at {forward_lean}`Sum.inr a`. The value is {forward_lean}`Sum.inl y` when that arc leaves
+the stack at the outer point $`y`, and {forward_lean}`Sum.inr t` when it crosses the middle boundary
+again, at the middle state $`t`. -/
 def stackStep (D₁ D₂ : BrauerDiagram k) : Fin k ⊕ Fin k → (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k)
   | Sum.inl a =>
     (D₁.val (Sum.inl a)).elim (fun a' => Sum.inr (Sum.inr a')) fun j => Sum.inl (Sum.inr j)
   | Sum.inr a =>
     (D₂.val (Sum.inr a)).elim (fun i => Sum.inl (Sum.inl i)) fun a' => Sum.inr (Sum.inl a')
 
-/-- Following the strand of the stack of `D₁` above `D₂` that starts at the outer point `x` along
-its first arc, an arc of `D₂` at a bottom point `x = Sum.inl i` and an arc of `D₁` at a top point
-`x = Sum.inr j`. The value is `Sum.inl y` when that arc already leaves the stack, at the outer
-point `y`, and `Sum.inr s` when it crosses the middle boundary, at the middle state `s` of
-`TauCeti.stackStep`. -/
+/-- Following the strand of the stack of {lean}`D₁` above {lean}`D₂` that starts at the outer point
+$`x` along its first arc, an arc of {lean}`D₂` at a bottom point {forward_lean}`x = Sum.inl i` and
+an arc of {lean}`D₁` at a top point {forward_lean}`x = Sum.inr j`. The value is
+{forward_lean}`Sum.inl y` when that arc already leaves the stack, at the outer point $`y`, and
+{forward_lean}`Sum.inr s` when it crosses the middle boundary, at the middle state $`s` of
+{name}`TauCeti.stackStep`. -/
 def stackStart (D₁ D₂ : BrauerDiagram k) : Fin k ⊕ Fin k → (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k)
   | Sum.inl i =>
     (D₂.val (Sum.inl i)).elim (fun i' => Sum.inl (Sum.inl i')) fun a => Sum.inr (Sum.inl a)
   | Sum.inr j =>
     (D₁.val (Sum.inr j)).elim (fun a => Sum.inr (Sum.inr a)) fun j' => Sum.inl (Sum.inr j')
 
-/-- A strand at the middle point `a`, about to run up through `D₁`, follows the arc of `D₁`
-at `Sum.inl a`. -/
+/-- A strand at the middle point {lean}`a`, about to run up through {lean}`D₁`, follows the arc of
+{lean}`D₁` at {lean}`Sum.inl a`. -/
 @[simp]
 theorem stackStep_inl (D₁ D₂ : BrauerDiagram k) (a : Fin k) : stackStep D₁ D₂ (Sum.inl a) =
     (D₁.val (Sum.inl a)).elim (fun a' => Sum.inr (Sum.inr a')) fun j => Sum.inl (Sum.inr j) :=
   (rfl)
 
-/-- A strand at the middle point `a`, about to run down through `D₂`, follows the arc of `D₂`
-at `Sum.inr a`. -/
+/-- A strand at the middle point {lean}`a`, about to run down through {lean}`D₂`, follows the arc of
+{lean}`D₂` at {lean}`Sum.inr a`. -/
 @[simp]
 theorem stackStep_inr (D₁ D₂ : BrauerDiagram k) (a : Fin k) : stackStep D₁ D₂ (Sum.inr a) =
     (D₂.val (Sum.inr a)).elim (fun i => Sum.inl (Sum.inl i)) fun a' => Sum.inr (Sum.inl a') :=
   (rfl)
 
-/-- A strand starting at the bottom point `i` of the stack follows the arc of `D₂` at
-`Sum.inl i`. -/
+/-- A strand starting at the bottom point {lean}`i` of the stack follows the arc of {lean}`D₂` at
+{lean}`Sum.inl i`. -/
 @[simp]
 theorem stackStart_inl (D₁ D₂ : BrauerDiagram k) (i : Fin k) : stackStart D₁ D₂ (Sum.inl i) =
     (D₂.val (Sum.inl i)).elim (fun i' => Sum.inl (Sum.inl i')) fun a => Sum.inr (Sum.inl a) :=
   (rfl)
 
-/-- A strand starting at the top point `j` of the stack follows the arc of `D₁` at
-`Sum.inr j`. -/
+/-- A strand starting at the top point {lean}`j` of the stack follows the arc of {lean}`D₁` at
+{lean}`Sum.inr j`. -/
 @[simp]
 theorem stackStart_inr (D₁ D₂ : BrauerDiagram k) (j : Fin k) : stackStart D₁ D₂ (Sum.inr j) =
     (D₁.val (Sum.inr j)).elim (fun a => Sum.inr (Sum.inr a)) fun j' => Sum.inl (Sum.inr j') :=
@@ -351,7 +360,7 @@ section StackWalk
 variable {D₁ D₂ : BrauerDiagram k}
 
 /-- A strand that starts at a bottom point and crosses the middle boundary runs up a through
-strand of `D₂`. -/
+strand of {lean}`D₂`. -/
 theorem stackStart_inl_eq_inr_iff {i : Fin k} {s : Fin k ⊕ Fin k} :
     stackStart D₁ D₂ (Sum.inl i) = Sum.inr s ↔
       ∃ a, s = Sum.inl a ∧ D₂.val (Sum.inl i) = Sum.inr a := by
@@ -360,7 +369,8 @@ theorem stackStart_inl_eq_inr_iff {i : Fin k} {s : Fin k ⊕ Fin k} :
   · simp
   · simp [eq_comm]
 
-/-- A strand about to run up through `D₁` that stays in the middle follows a cap of `D₁`. -/
+/-- A strand about to run up through {lean}`D₁` that stays in the middle follows a cap of
+{lean}`D₁`. -/
 theorem stackStep_inl_eq_inr_iff {a : Fin k} {v : Fin k ⊕ Fin k} :
     stackStep D₁ D₂ (Sum.inl a) = Sum.inr v ↔
       ∃ b, v = Sum.inr b ∧ D₁.val (Sum.inl a) = Sum.inl b := by
@@ -369,7 +379,8 @@ theorem stackStep_inl_eq_inr_iff {a : Fin k} {v : Fin k ⊕ Fin k} :
   · simp [eq_comm]
   · simp
 
-/-- A strand about to run down through `D₂` that stays in the middle follows a cup of `D₂`. -/
+/-- A strand about to run down through {lean}`D₂` that stays in the middle follows a cup of
+{lean}`D₂`. -/
 theorem stackStep_inr_eq_inr_iff {a : Fin k} {v : Fin k ⊕ Fin k} :
     stackStep D₁ D₂ (Sum.inr a) = Sum.inr v ↔
       ∃ b, v = Sum.inl b ∧ D₂.val (Sum.inr a) = Sum.inr b := by
@@ -378,8 +389,8 @@ theorem stackStep_inr_eq_inr_iff {a : Fin k} {v : Fin k ⊕ Fin k} :
   · simp
   · simp [eq_comm]
 
-/-- A strand starts by running up to the middle point `a` from the bottom point `y` exactly when
-the arc of `D₂` at the top point `a` runs down to `y`. -/
+/-- A strand starts by running up to the middle point {lean}`a` from the bottom point {lean}`y`
+exactly when the arc of {lean}`D₂` at the top point {lean}`a` runs down to {lean}`y`. -/
 theorem stackStart_eq_inr_inl_iff {y : Fin k ⊕ Fin k} {a : Fin k} :
     stackStart D₁ D₂ y = Sum.inr (Sum.inl a) ↔ y.isLeft ∧ D₂.val (Sum.inr a) = y := by
   rcases y with i | j
@@ -388,8 +399,8 @@ theorem stackStart_eq_inr_inl_iff {y : Fin k ⊕ Fin k} {a : Fin k} :
   · rw [stackStart_inr]
     rcases D₁.val (Sum.inr j) with a' | j' <;> simp
 
-/-- A strand starts by running down to the middle point `a` from the top point `y` exactly when
-the arc of `D₁` at the bottom point `a` runs up to `y`. -/
+/-- A strand starts by running down to the middle point {lean}`a` from the top point {lean}`y`
+exactly when the arc of {lean}`D₁` at the bottom point {lean}`a` runs up to {lean}`y`. -/
 theorem stackStart_eq_inr_inr_iff {y : Fin k ⊕ Fin k} {a : Fin k} :
     stackStart D₁ D₂ y = Sum.inr (Sum.inr a) ↔ y.isRight ∧ D₁.val (Sum.inl a) = y := by
   rcases y with i | j
@@ -398,8 +409,8 @@ theorem stackStart_eq_inr_inr_iff {y : Fin k ⊕ Fin k} {a : Fin k} :
   · rw [stackStart_inr, D₁.apply_eq_comm (x := Sum.inl a)]
     rcases D₁.val (Sum.inr j) with a' | j' <;> simp
 
-/-- A strand reaches the middle state `Sum.inl a`, about to run up through `D₁` at `a`, exactly
-when it has just come up along a cup of `D₂` ending at `a`. -/
+/-- A strand reaches the middle state {lean}`Sum.inl a`, about to run up through {lean}`D₁` at
+{lean}`a`, exactly when it has just come up along a cup of {lean}`D₂` ending at {lean}`a`. -/
 theorem stackStep_eq_inr_inl_iff {w : Fin k ⊕ Fin k} {a : Fin k} :
     stackStep D₁ D₂ w = Sum.inr (Sum.inl a) ↔
       ∃ c, w = Sum.inr c ∧ D₂.val (Sum.inr a) = Sum.inr c := by
@@ -410,8 +421,8 @@ theorem stackStep_eq_inr_inl_iff {w : Fin k ⊕ Fin k} {a : Fin k} :
     rw [D₂.apply_eq_comm]
     rcases D₂.val (Sum.inr c) with i | c' <;> simp
 
-/-- A strand reaches the middle state `Sum.inr a`, about to run down through `D₂` at `a`, exactly
-when it has just come down along a cap of `D₁` ending at `a`. -/
+/-- A strand reaches the middle state {lean}`Sum.inr a`, about to run down through {lean}`D₂` at
+{lean}`a`, exactly when it has just come down along a cap of {lean}`D₁` ending at {lean}`a`. -/
 theorem stackStep_eq_inr_inr_iff {w : Fin k ⊕ Fin k} {a : Fin k} :
     stackStep D₁ D₂ w = Sum.inr (Sum.inr a) ↔
       ∃ c, w = Sum.inl c ∧ D₁.val (Sum.inl a) = Sum.inl c := by
@@ -432,8 +443,8 @@ private theorem composeDiagram_val (x : Fin k ⊕ Fin k) :
     (composeDiagram D₁ D₂).val x = stackVal D₁ D₂ x := by
   simp [composeDiagram]
 
-/-- The first step of the walk, read off the first arc of the strand. The middle state `s` sits
-at the stacked point `Sum.inr s.swap`. -/
+/-- The first step of the walk, read off the first arc of the strand. The middle state $`s` sits
+at the stacked point {name}`Sum.inr` applied to the swap of $`s`. -/
 private theorem walk_inl_eq (x : Fin k ⊕ Fin k) :
     walk D₁ D₂ (Sum.inl x) = (stackStart D₁ D₂ x).elim Sum.inl fun s => Sum.inr s.swap := by
   rcases x with i | j
@@ -451,8 +462,8 @@ private theorem walk_inr_swap (s : Fin k ⊕ Fin k) :
   · rcases h : D₂.val (Sum.inr a) with i | a' <;>
       simp [walk_inr_inl, stackStep_inr, h, glue, lowerPt]
 
-/-- A strand whose first arc crosses the middle boundary at the middle state `s` is walked from
-`s` on. -/
+/-- A strand whose first arc crosses the middle boundary at the middle state {lean}`s` is walked
+from {lean}`s` on. -/
 private theorem walk_pow_succ_inl {x s : Fin k ⊕ Fin k} (h : stackStart D₁ D₂ x = Sum.inr s)
     (m : ℕ) : (walk D₁ D₂ ^ (m + 1)) (Sum.inl x) = (walk D₁ D₂ ^ m) (Sum.inr s.swap) := by
   rw [pow_succ, Equiv.Perm.mul_apply, walk_inl_eq, h]
@@ -496,9 +507,10 @@ end BrauerDiagram
 
 variable (D₁ D₂ : BrauerDiagram k)
 
-/-- The middle leg of the strand. If the strand from `x` crosses the middle boundary at `s` and
-the stack exits at `y`, then it reaches some middle state `t` from which `stackStep` leaves at `y`.
-The exit time cannot be zero, because the first step lands in the middle. -/
+/-- The middle leg of the strand. If the strand from {lean}`x` crosses the middle boundary at
+{lean}`s` and the stack exits at {lean}`y`, then it reaches some middle state $`t` from which
+{name}`stackStep` leaves at {lean}`y`. The exit time cannot be zero, because the first step lands in
+the middle. -/
 private theorem exists_reflTransGen_stackStep_eq_inl_of_stackStart_eq_inr
     {x y s : Fin k ⊕ Fin k} (hstart : stackStart D₁ D₂ x = Sum.inr s)
     (hexit : (BrauerDiagram.walk D₁ D₂ ^ (BrauerDiagram.exitTime D₁ D₂ x + 1)) (Sum.inl x)
@@ -525,9 +537,9 @@ private theorem exists_reflTransGen_stackStep_eq_inl_of_stackStart_eq_inr
   · rw [hstep] at hexit
     exact absurd hexit (by simp)
 
-/-- Forward direction of `composeDiagram_val_eq_iff`: if the stack sends `x` to `y`, then the
-strand from `x` either leaves at `y` immediately or crosses the middle boundary, runs through
-finitely many middle states, and leaves at `y`. -/
+/-- Forward direction of {forward}`composeDiagram_val_eq_iff`: if the stack sends {lean}`x` to
+{lean}`y`, then the strand from {lean}`x` either leaves at {lean}`y` immediately or crosses the
+middle boundary, runs through finitely many middle states, and leaves at {lean}`y`. -/
 private theorem stackStart_eq_or_exists_reflTransGen_of_composeDiagram_val
     {x y : Fin k ⊕ Fin k} (hxy : (composeDiagram D₁ D₂).val x = y) :
     stackStart D₁ D₂ x = Sum.inl y ∨
@@ -549,8 +561,9 @@ private theorem stackStart_eq_or_exists_reflTransGen_of_composeDiagram_val
       exists_reflTransGen_stackStep_eq_inl_of_stackStart_eq_inr D₁ D₂ hstart hexit
     exact Or.inr ⟨s, t, rfl, hpath, hstep⟩
 
-/-- Backward direction of `composeDiagram_val_eq_iff`: a strand that leaves the stack at `y`,
-immediately or after finitely many middle states, witnesses that the stack sends `x` to `y`. -/
+/-- Backward direction of {forward}`composeDiagram_val_eq_iff`: a strand that leaves the stack at
+{lean}`y`, immediately or after finitely many middle states, witnesses that the stack sends
+{lean}`x` to {lean}`y`. -/
 private theorem composeDiagram_val_eq_of_stackStart_eq_or_exists_reflTransGen
     {x y : Fin k ⊕ Fin k}
     (h :
@@ -573,11 +586,11 @@ private theorem composeDiagram_val_eq_of_stackStart_eq_or_exists_reflTransGen
     · rw [hshift m]
       exact hmin m (by omega)
 
-/-- **The strands of a stack of two Brauer diagrams.** The composite of `D₁` above `D₂` matches
-the outer points `x` and `y` exactly when the strand starting at `x` emerges at `y`: either its
-first arc already leaves the stack at `y`, or it crosses the middle boundary at a middle state
-`s`, runs from there through finitely many further middle states to a middle state `t`, and
-leaves the stack at `y` from `t`. -/
+/-- *The strands of a stack of two Brauer diagrams.* The composite of {lean}`D₁` above {lean}`D₂`
+matches the outer points {lean}`x` and {lean}`y` exactly when the strand starting at {lean}`x`
+emerges at {lean}`y`: either its first arc already leaves the stack at {lean}`y`, or it crosses the
+middle boundary at a middle state $`s`, runs from there through finitely many further middle states
+to a middle state $`t`, and leaves the stack at {lean}`y` from $`t`. -/
 theorem composeDiagram_val_eq_iff {x y : Fin k ⊕ Fin k} :
     (composeDiagram D₁ D₂).val x = y ↔
       stackStart D₁ D₂ x = Sum.inl y ∨
@@ -587,20 +600,20 @@ theorem composeDiagram_val_eq_iff {x y : Fin k ⊕ Fin k} :
   ⟨stackStart_eq_or_exists_reflTransGen_of_composeDiagram_val D₁ D₂,
     composeDiagram_val_eq_of_stackStart_eq_or_exists_reflTransGen D₁ D₂⟩
 
-/-- **A cap of the lower diagram is a cap of the composite.** -/
+/-- *A cap of the lower diagram is a cap of the composite.* -/
 theorem composeDiagram_val_inl_eq_inl_of_cap_lower {i i' : Fin k}
     (h : D₂.val (Sum.inl i) = Sum.inl i') :
     (composeDiagram D₁ D₂).val (Sum.inl i) = Sum.inl i' :=
   (composeDiagram_val_eq_iff D₁ D₂).mpr <| Or.inl <| by rw [stackStart_inl, h, Sum.elim_inl]
 
-/-- **A cup of the upper diagram is a cup of the composite.** -/
+/-- *A cup of the upper diagram is a cup of the composite.* -/
 theorem composeDiagram_val_inr_eq_inr_of_cup_upper {j j' : Fin k}
     (h : D₁.val (Sum.inr j) = Sum.inr j') :
     (composeDiagram D₁ D₂).val (Sum.inr j) = Sum.inr j' :=
   (composeDiagram_val_eq_iff D₁ D₂).mpr <| Or.inl <| by rw [stackStart_inr, h, Sum.elim_inr]
 
-/-- **A through strand of the lower diagram continued by a through strand of the upper diagram
-is a through strand of the composite.** -/
+/-- *A through strand of the lower diagram continued by a through strand of the upper diagram
+is a through strand of the composite.* -/
 theorem composeDiagram_val_inl_eq_inr_of_through {i a j : Fin k}
     (h₂ : D₂.val (Sum.inl i) = Sum.inr a) (h₁ : D₁.val (Sum.inl a) = Sum.inr j) :
     (composeDiagram D₁ D₂).val (Sum.inl i) = Sum.inr j :=
@@ -608,7 +621,7 @@ theorem composeDiagram_val_inl_eq_inr_of_through {i a j : Fin k}
     ⟨Sum.inl a, Sum.inl a, by rw [stackStart_inl, h₂, Sum.elim_inr], .refl,
       by rw [stackStep_inl, h₁, Sum.elim_inr]⟩
 
-/-- **A through strand of the composite, read from its top endpoint.** -/
+/-- *A through strand of the composite, read from its top endpoint.* -/
 theorem composeDiagram_val_inr_eq_inl_of_through {i a j : Fin k}
     (h₁ : D₁.val (Sum.inr j) = Sum.inl a) (h₂ : D₂.val (Sum.inr a) = Sum.inl i) :
     (composeDiagram D₁ D₂).val (Sum.inr j) = Sum.inl i :=
@@ -616,8 +629,8 @@ theorem composeDiagram_val_inr_eq_inl_of_through {i a j : Fin k}
     ⟨Sum.inr a, Sum.inr a, by rw [stackStart_inr, h₁, Sum.elim_inl], .refl,
       by rw [stackStep_inr, h₂, Sum.elim_inl]⟩
 
-/-- **A cap of the upper diagram, reached by two through strands of the lower one, is a cap of
-the composite.** -/
+/-- *A cap of the upper diagram, reached by two through strands of the lower one, is a cap of
+the composite.* -/
 theorem composeDiagram_val_inl_eq_inl_of_cap_upper {i a a' i' : Fin k}
     (h₂ : D₂.val (Sum.inl i) = Sum.inr a) (h₁ : D₁.val (Sum.inl a) = Sum.inl a')
     (h₂' : D₂.val (Sum.inr a') = Sum.inl i') :
@@ -626,8 +639,8 @@ theorem composeDiagram_val_inl_eq_inl_of_cap_upper {i a a' i' : Fin k}
     ⟨Sum.inl a, Sum.inr a', by rw [stackStart_inl, h₂, Sum.elim_inr],
       .single (by rw [stackStep_inl, h₁, Sum.elim_inl]), by rw [stackStep_inr, h₂', Sum.elim_inl]⟩
 
-/-- **A cup of the lower diagram, reached by two through strands of the upper one, is a cup of
-the composite.** -/
+/-- *A cup of the lower diagram, reached by two through strands of the upper one, is a cup of
+the composite.* -/
 theorem composeDiagram_val_inr_eq_inr_of_cup_lower {j a a' j' : Fin k}
     (h₁ : D₁.val (Sum.inr j) = Sum.inl a) (h₂ : D₂.val (Sum.inr a) = Sum.inr a')
     (h₁' : D₁.val (Sum.inl a') = Sum.inr j') :
@@ -638,9 +651,9 @@ theorem composeDiagram_val_inr_eq_inr_of_cup_lower {j a a' j' : Fin k}
 
 namespace BrauerDiagram
 
-/-- **A through strand of `D₂` continued by a through strand of `D₁` is a through strand of the
-composite**: the composite joins the bottom endpoint of a through strand of `D₂` to the top
-endpoint of the through strand of `D₁` that continues it. -/
+/-- *A through strand of {lean}`D₂` continued by a through strand of {lean}`D₁` is a through strand
+of the composite*: the composite joins the bottom endpoint of a through strand of {lean}`D₂` to the
+top endpoint of the through strand of {lean}`D₁` that continues it. -/
 theorem composeDiagram_val_inl_eq_inr_throughEquiv
     (i : {i : Fin k // D₂.IsThrough (Sum.inl i)})
     (h : D₁.IsThrough (Sum.inl (D₂.throughEquiv i).val)) :
@@ -648,19 +661,19 @@ theorem composeDiagram_val_inl_eq_inr_throughEquiv
   composeDiagram_val_inl_eq_inr_of_through D₁ D₂ (D₂.inr_throughEquiv i).symm
     (D₁.inr_throughEquiv ⟨_, h⟩).symm
 
-/-- **The caps of `D₂` are caps of the composite**: the composite matches a capped bottom point
-of `D₂` with the other end of that cap. -/
+/-- *The caps of {lean}`D₂` are caps of the composite*: the composite matches a capped bottom point
+of {lean}`D₂` with the other end of that cap. -/
 theorem composeDiagram_val_inl_eq_inl_capMatching (i : {i : Fin k // D₂.IsCap (Sum.inl i)}) :
     (composeDiagram D₁ D₂).val (Sum.inl i.val) = Sum.inl (D₂.capMatching.val i).val :=
   composeDiagram_val_inl_eq_inl_of_cap_lower D₁ D₂ (D₂.inl_capMatching i).symm
 
-/-- **The cups of `D₁` are cups of the composite**: the composite matches a cupped top point of
-`D₁` with the other end of that cup. -/
+/-- *The cups of {lean}`D₁` are cups of the composite*: the composite matches a cupped top point of
+{lean}`D₁` with the other end of that cup. -/
 theorem composeDiagram_val_inr_eq_inr_cupMatching (j : {j : Fin k // D₁.IsCup (Sum.inr j)}) :
     (composeDiagram D₁ D₂).val (Sum.inr j.val) = Sum.inr (D₁.cupMatching.val j).val :=
   composeDiagram_val_inr_eq_inr_of_cup_upper D₁ D₂ (D₁.inr_cupMatching j).symm
 
-/-- Every capped bottom point of `D₂` is a capped bottom point of the composite. -/
+/-- Every capped bottom point of {lean}`D₂` is a capped bottom point of the composite. -/
 theorem bottomCap_subset_bottomCap_composeDiagram :
     D₂.bottomCap ⊆ (composeDiagram D₁ D₂).bottomCap := by
   intro i hi
@@ -670,7 +683,7 @@ theorem bottomCap_subset_bottomCap_composeDiagram :
   rw [isCap_def, composeDiagram_val_inl_eq_inl_of_cap_lower D₁ D₂ hi']
   exact ⟨rfl, rfl⟩
 
-/-- Every cupped top point of `D₁` is a cupped top point of the composite. -/
+/-- Every cupped top point of {lean}`D₁` is a cupped top point of the composite. -/
 theorem topCup_subset_topCup_composeDiagram : D₁.topCup ⊆ (composeDiagram D₁ D₂).topCup := by
   intro j hj
   rw [mem_topCup] at hj ⊢
@@ -680,7 +693,7 @@ theorem topCup_subset_topCup_composeDiagram : D₁.topCup ⊆ (composeDiagram D�
   exact ⟨rfl, rfl⟩
 
 /-- A bottom endpoint of a through strand of the composite is a bottom endpoint of a through
-strand of `D₂`. -/
+strand of {lean}`D₂`. -/
 theorem bottomThrough_composeDiagram_subset :
     (composeDiagram D₁ D₂).bottomThrough ⊆ D₂.bottomThrough := by
   intro i hi
@@ -692,7 +705,7 @@ theorem bottomThrough_composeDiagram_subset :
       (bottomCap_subset_bottomCap_composeDiagram D₁ D₂ ((mem_bottomCap _).mpr hcap))) hi
 
 /-- A top endpoint of a through strand of the composite is a top endpoint of a through strand of
-`D₁`. -/
+{lean}`D₁`. -/
 theorem topThrough_composeDiagram_subset :
     (composeDiagram D₁ D₂).topThrough ⊆ D₁.topThrough := by
   intro j hj
@@ -709,10 +722,10 @@ end BrauerDiagram
 variable (D : BrauerDiagram k) (σ τ : Equiv.Perm (Fin k))
 
 open BrauerDiagram in
-/-- **Stacking a permutation diagram on top relabels the top boundary.** No strand of `D` is
+/-- *Stacking a permutation diagram on top relabels the top boundary.* No strand of {lean}`D` is
 extended past the middle boundary, because the permutation diagram has no cap: a through strand of
-`D` ending at the middle point `a` is continued by the single strand of `permToBrauer σ` above it,
-which leaves at the top point `σ a`. -/
+{lean}`D` ending at the middle point $`a` is continued by the single strand of
+{lean}`permToBrauer σ` above it, which leaves at the top point $`\sigma a`. -/
 @[simp]
 theorem composeDiagram_permToBrauer_left : composeDiagram (permToBrauer σ) D = D.relabel 1 σ := by
   ext x
@@ -732,10 +745,10 @@ theorem composeDiagram_permToBrauer_left : composeDiagram (permToBrauer σ) D = 
       simp [h, Equiv.Perm.one_def]
 
 open BrauerDiagram in
-/-- **Stacking a permutation diagram underneath relabels the bottom boundary.** No strand of `D`
+/-- *Stacking a permutation diagram underneath relabels the bottom boundary.* No strand of {lean}`D`
 is extended past the middle boundary, because the permutation diagram has no cup: the strand of
-`permToBrauer τ` starting at the bottom point `i` reaches the middle point `τ i`, where the arc of
-`D` takes over. -/
+{lean}`permToBrauer τ` starting at the bottom point $`i` reaches the middle point $`\tau i`, where
+the arc of {lean}`D` takes over. -/
 @[simp]
 theorem composeDiagram_permToBrauer_right :
     composeDiagram D (permToBrauer τ) = D.relabel τ⁻¹ 1 := by
@@ -755,23 +768,24 @@ theorem composeDiagram_permToBrauer_right :
     · rw [composeDiagram_val_inr_eq_inr_of_cup_upper (D₁ := D) (D₂ := permToBrauer τ) h]
       simp [h, Equiv.Perm.inv_def, Equiv.Perm.one_def]
 
-/-- **Stacking permutation diagrams multiplies the permutations.** So the inclusion of the
+/-- *Stacking permutation diagrams multiplies the permutations.* So the inclusion of the
 symmetric group into the Brauer diagrams turns the group law into vertical stacking; no loop
 closes up in the middle, since a permutation diagram has neither a cap nor a cup.
 
-This and the two identity laws below are not `simp` lemmas: they are the special cases of
-`TauCeti.composeDiagram_permToBrauer_left` and `TauCeti.composeDiagram_permToBrauer_right` in
-which the relabelling is one that `simp` already carries out, so `simp` proves them and tagging
-them would leave them out of simp-normal form. -/
+This and the two identity laws below are not {tactic}`simp` lemmas: they are the special cases of
+{name}`TauCeti.composeDiagram_permToBrauer_left` and
+{name}`TauCeti.composeDiagram_permToBrauer_right` in which the relabelling is one that
+{tactic}`simp` already carries out, so {tactic}`simp` proves them and tagging them would leave them
+out of simp-normal form. -/
 theorem composeDiagram_permToBrauer :
     composeDiagram (permToBrauer σ) (permToBrauer τ) = permToBrauer (σ * τ) := by
   rw [composeDiagram_permToBrauer_left, BrauerDiagram.relabel_permToBrauer, inv_one, mul_one]
 
-/-- **The identity diagram is a left identity for stacking.** -/
+/-- *The identity diagram is a left identity for stacking.* -/
 theorem composeDiagram_permToBrauer_one_left : composeDiagram (permToBrauer 1) D = D := by
   rw [composeDiagram_permToBrauer_left, BrauerDiagram.relabel_one_one]
 
-/-- **The identity diagram is a right identity for stacking.** -/
+/-- *The identity diagram is a right identity for stacking.* -/
 theorem composeDiagram_permToBrauer_one_right : composeDiagram D (permToBrauer 1) = D := by
   rw [composeDiagram_permToBrauer_right, inv_one, BrauerDiagram.relabel_one_one]
 

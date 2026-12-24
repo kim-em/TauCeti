@@ -6,52 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Brauer.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The middle loops of a stack of three Brauer diagrams
 
-The Brauer algebra `B_k(δ)` multiplies its diagram basis by loop-weighted stacking,
-`D₁ * D₂ = δ ^ middleLoopCount D₁ D₂ • composeDiagram D₁ D₂`. Stacking itself is associative
-(`TauCeti.composeDiagram_assoc`), so this multiplication is associative exactly when the powers
-of `δ` agree as well:
+The Brauer algebra $`B_k(\delta)` multiplies its diagram basis by loop-weighted stacking,
+$`D_1 * D_2 = \delta^{\operatorname{middleLoopCount}(D_1, D_2)} \cdot \operatorname{composeDiagram}(D_1, D_2)`.
+Stacking itself is associative
+({name (scope := "TauCeti.Combinatorics.Brauer.Associativity")}`TauCeti.composeDiagram_assoc`), so
+this multiplication is associative exactly when the powers of $`\delta` agree as well:
 
-```text
+```
 middleLoopCount D₁ D₂ + middleLoopCount (D₁ ∘ D₂) D₃
   = middleLoopCount D₂ D₃ + middleLoopCount D₁ (D₂ ∘ D₃),
 ```
 
-writing `D₁ ∘ D₂` for `composeDiagram D₁ D₂`. This file proves that identity,
-`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`. Both sides count the closed loops
-of the stack of `D₁` above `D₂` above `D₃`.
+writing $`D_1 \circ D_2` for {forward_lean (ns := TauCeti.OnStrand)}`composeDiagram D₁ D₂`. This
+file proves that identity, {forward}`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`.
+Both sides count the closed loops of the stack of $`D_1` above $`D_2` above $`D_3`.
 
 ## Main results
 
-* `TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`: **the loop counts of the two
-  bracketings of a stack of three Brauer diagrams agree**, the loop-count half of the
+* {forward}`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`: *the loop counts of the two
+  bracketings of a stack of three Brauer diagrams agree*, the loop-count half of the
   associativity of the Brauer algebra.
 
 ## Implementation notes
 
-The stack of three diagrams has two middle boundaries, an upper one between `D₁` and `D₂` and a
-lower one between `D₂` and `D₃`, and its arcs that stay off the outer boundary form a graph on
-their points: the caps of `D₁` and the cups of `D₂` on the upper boundary, the caps of `D₂` and
-the cups of `D₃` on the lower one, and the through strands of `D₂` between them. A closed loop is
-a connected component of that graph all of whose points keep both of their arcs inside it; the
-components are counted as classes of the quotient by the graph. In the bracketing
-`(D₁ ∘ D₂) ∘ D₃`, the loops lying on the upper boundary alone are the middle loops of `D₁` above
-`D₂`, and the loops meeting the lower boundary are the middle loops of `D₁ ∘ D₂` above `D₃`: a
-cap of `D₁ ∘ D₂` is a cap of `D₂`, or else a strand running up through `D₂`, along the upper
-boundary, and down again.
+The stack of three diagrams has two middle boundaries, an upper one between $`D_1` and $`D_2` and a
+lower one between $`D_2` and $`D_3`, and its arcs that stay off the outer boundary form a graph on
+their points: the caps of $`D_1` and the cups of $`D_2` on the upper boundary, the caps of $`D_2`
+and the cups of $`D_3` on the lower one, and the through strands of $`D_2` between them. A closed
+loop is a connected component of that graph all of whose points keep both of their arcs inside it;
+the components are counted as classes of the quotient by the graph. In the bracketing
+$`(D_1 \circ D_2) \circ D_3`, the loops lying on the upper boundary alone are the middle loops of
+$`D_1` above $`D_2`, and the loops meeting the lower boundary are the middle loops of
+$`D_1 \circ D_2` above $`D_3`: a cap of $`D_1 \circ D_2` is a cap of $`D_2`, or else a strand
+running up through $`D_2`, along the upper boundary, and down again.
 
 Reflecting the stack in a horizontal line reverses it and exchanges its two middle boundaries
-(`TauCeti.flip_composeDiagram`, `TauCeti.middleLoopCount_flip`), so the count for the other
-bracketing `D₁ ∘ (D₂ ∘ D₃)` is the same count read upside down, and only one bracketing needs an
-argument. The stack of three and its loop count are private to this file.
+({name}`TauCeti.flip_composeDiagram`, {name}`TauCeti.middleLoopCount_flip`), so the count for the
+other bracketing $`D_1 \circ (D_2 \circ D_3)` is the same count read upside down, and only one
+bracketing needs an argument. The stack of three and its loop count are private to this file.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 -/
 
 public section
@@ -64,20 +68,21 @@ variable {k : ℕ}
 
 /-! ### The middle graph of a stack of three diagrams -/
 
-/-- **The middle graph of the stack of `D₁` above `D₂` above `D₃`.** Its vertices are the points
-of the two middle boundaries, `Sum.inl a` the point `a` of the upper one, between `D₁` and `D₂`,
-and `Sum.inr a` the point `a` of the lower one, between `D₂` and `D₃`. Two of them are adjacent
-when an arc joins them: on the upper boundary a cap of `D₁` or a cup of `D₂`, between the two
-boundaries a through strand of `D₂`, and on the lower boundary a cap of `D₂` or a cup of `D₃`. -/
+/-- *The middle graph of the stack of {lean}`D₁` above {lean}`D₂` above {lean}`D₃`.* Its vertices
+are the points of the two middle boundaries, {forward_lean}`Sum.inl a` the point $`a` of the upper
+one, between {lean}`D₁` and {lean}`D₂`, and {forward_lean}`Sum.inr a` the point $`a` of the lower
+one, between {lean}`D₂` and {lean}`D₃`. Two of them are adjacent when an arc joins them: on the
+upper boundary a cap of {lean}`D₁` or a cup of {lean}`D₂`, between the two boundaries a through
+strand of {lean}`D₂`, and on the lower boundary a cap of {lean}`D₂` or a cup of {lean}`D₃`. -/
 private def TripleAdj (D₁ D₂ D₃ : BrauerDiagram k) : Fin k ⊕ Fin k → Fin k ⊕ Fin k → Prop
   | Sum.inl a, Sum.inl b => MiddleAdj D₁ D₂ a b
   | Sum.inl a, Sum.inr b => D₂.val (Sum.inr a) = Sum.inl b
   | Sum.inr a, Sum.inl b => D₂.val (Sum.inl a) = Sum.inr b
   | Sum.inr a, Sum.inr b => MiddleAdj D₂ D₃ a b
 
-/-- Both arcs at a vertex of the middle graph of a stack of three diagrams stay in the middle:
-the arc of `D₂` always does, so this asks for a cap of `D₁` at an upper point and for a cup of
-`D₃` at a lower point. -/
+/-- Both arcs at a vertex of the middle graph of a stack of three diagrams stay in the middle: the
+arc of $`D_2` always does, so this asks for a cap of {lean}`D₁` at an upper point and for a cup of
+{lean}`D₃` at a lower point. -/
 private def IsTripleInterior (D₁ D₃ : BrauerDiagram k) : Fin k ⊕ Fin k → Prop
   | Sum.inl a => D₁.IsCap (Sum.inl a)
   | Sum.inr a => D₃.IsCup (Sum.inr a)
@@ -86,20 +91,20 @@ private def IsTripleInterior (D₁ D₃ : BrauerDiagram k) : Fin k ⊕ Fin k →
 private def OnTripleLoop (D₁ D₂ D₃ : BrauerDiagram k) (p : Fin k ⊕ Fin k) : Prop :=
   ∀ q, ReflTransGen (TripleAdj D₁ D₂ D₃) p q → IsTripleInterior D₁ D₃ q
 
-/-- The number of closed loops of the stack of `D₁` above `D₂` above `D₃`, counted as connected
-components of its middle graph, that is as classes of the quotient by it. -/
+/-- The number of closed loops of the stack of {lean}`D₁` above {lean}`D₂` above {lean}`D₃`, counted
+as connected components of its middle graph, that is as classes of the quotient by it. -/
 private noncomputable def tripleLoopCount (D₁ D₂ D₃ : BrauerDiagram k) : ℕ :=
   (Quot.mk (TripleAdj D₁ D₂ D₃) '' {p | OnTripleLoop D₁ D₂ D₃ p}).ncard
 
 variable {D₁ D₂ D₃ : BrauerDiagram k}
 
 /-- An arc of the stack of three from an upper point down to a lower point is a through strand of
-`D₂`. -/
+{lean}`D₂`. -/
 private theorem tripleAdj_inl_inr {a b : Fin k} :
     TripleAdj D₁ D₂ D₃ (Sum.inl a) (Sum.inr b) ↔ D₂.val (Sum.inr a) = Sum.inl b := Iff.rfl
 
 /-- An arc of the stack of three from a lower point up to an upper point is a through strand of
-`D₂`. -/
+{lean}`D₂`. -/
 private theorem tripleAdj_inr_inl {a b : Fin k} :
     TripleAdj D₁ D₂ D₃ (Sum.inr a) (Sum.inl b) ↔ D₂.val (Sum.inl a) = Sum.inr b := Iff.rfl
 
@@ -121,7 +126,8 @@ private theorem OnTripleLoop.reflTransGen {p q : Fin k ⊕ Fin k} (hp : OnTriple
     (hpq : ReflTransGen (TripleAdj D₁ D₂ D₃) p q) : OnTripleLoop D₁ D₂ D₃ q :=
   fun r hr => hp r (hpq.trans hr)
 
-/-- The upper boundary of the stack of three carries the middle graph of `D₁` above `D₂`. -/
+/-- The upper boundary of the stack of three carries the middle graph of {lean}`D₁` above
+{lean}`D₂`. -/
 private theorem reflTransGen_tripleAdj_inl {a b : Fin k}
     (h : ReflTransGen (MiddleAdj D₁ D₂) a b) :
     ReflTransGen (TripleAdj D₁ D₂ D₃) (Sum.inl a) (Sum.inl b) :=
@@ -150,9 +156,9 @@ private theorem reflTransGen_tripleAdj_flip (p q : Fin k ⊕ Fin k) :
   simpa [Function.onFun] using h.lift Sum.swap fun x y hxy =>
     (tripleAdj_flip x.swap y.swap).mpr (by rwa [Sum.swap_swap, Sum.swap_swap])
 
-/-- **Reflection preserves the loops of a stack of three**: turning the stack of `D₁` above `D₂`
-above `D₃` upside down gives the stack of the reflections in the reverse order, whose middle
-graph is the same graph with its two middle boundaries exchanged. -/
+/-- *Reflection preserves the loops of a stack of three*: turning the stack of {lean}`D₁` above
+{lean}`D₂` above {lean}`D₃` upside down gives the stack of the reflections in the reverse order,
+whose middle graph is the same graph with its two middle boundaries exchanged. -/
 private theorem tripleLoopCount_flip (D₁ D₂ D₃ : BrauerDiagram k) :
     tripleLoopCount D₃.flip D₂.flip D₁.flip = tripleLoopCount D₁ D₂ D₃ := by
   have hloop : ∀ p, OnTripleLoop D₃.flip D₂.flip D₁.flip p ↔ OnTripleLoop D₁ D₂ D₃ p.swap := by
@@ -176,16 +182,16 @@ private theorem tripleLoopCount_flip (D₁ D₂ D₃ : BrauerDiagram k) :
     exact ⟨_, ⟨p.swap, (hloop p.swap).mpr (by rwa [Sum.swap_swap]), rfl⟩,
       congrArg (Quot.mk _) (Sum.swap_swap p)⟩
 
-/-! ### The strands of the stack of `D₁` above `D₂` in the stack of three -/
+/-! ### The strands of the stack of $`D_1` above $`D_2` in the stack of three -/
 
-/-- The strand of the stack of `D₁` above `D₂` starting at the bottom point `i` reaches the
-middle state `t`. -/
+/-- The strand of the stack of {lean}`D₁` above {lean}`D₂` starting at the bottom point {lean}`i`
+reaches the middle state {lean}`t`. -/
 private def OnStrand (D₁ D₂ : BrauerDiagram k) (i : Fin k) (t : Fin k ⊕ Fin k) : Prop :=
   ∃ s, stackStart D₁ D₂ (Sum.inl i) = Sum.inr s ∧
     ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s t
 
-/-- A strand reaches the middle point `a` about to run down through `D₂` only along a cap of
-`D₁` ending at `a`. -/
+/-- A strand reaches the middle point {lean}`a` about to run down through {lean}`D₂` only along a
+cap of {lean}`D₁` ending at {lean}`a`. -/
 private theorem OnStrand.exists_of_inr {i a : Fin k} (ht : OnStrand D₁ D₂ i (Sum.inr a)) :
     ∃ b, OnStrand D₁ D₂ i (Sum.inl b) ∧ D₁.val (Sum.inl b) = Sum.inl a := by
   obtain ⟨s, hs, hpath⟩ := ht
@@ -194,8 +200,9 @@ private theorem OnStrand.exists_of_inr {i a : Fin k} (ht : OnStrand D₁ D₂ i 
   · obtain ⟨b, rfl, hb⟩ := stackStep_eq_inr_inr_iff.mp hstep
     exact ⟨b, ⟨s, hs, hu⟩, D₁.apply_eq_of_apply_eq hb⟩
 
-/-- **A strand runs through the whole upper component it enters**: an arc of the middle graph of
-`D₁` above `D₂` at a middle point of the strand leads to another middle point of the strand. -/
+/-- *A strand runs through the whole upper component it enters*: an arc of the middle graph of
+{lean}`D₁` above {lean}`D₂` at a middle point of the strand leads to another middle point of the
+strand. -/
 private theorem OnStrand.exists_of_middleAdj {i c : Fin k} {t : Fin k ⊕ Fin k}
     (ht : OnStrand D₁ D₂ i t) (h : MiddleAdj D₁ D₂ (middlePoint t) c) :
     ∃ t', OnStrand D₁ D₂ i t' ∧ middlePoint t' = c :=
@@ -203,9 +210,9 @@ private theorem OnStrand.exists_of_middleAdj {i c : Fin k} {t : Fin k ⊕ Fin k}
   let ⟨t', hpath', ht'⟩ := exists_reflTransGen_stackStep_of_middleAdj hs hpath h
   ⟨t', ⟨s, hs, hpath'⟩, ht'⟩
 
-/-- A through strand of `D₂` leaving a middle point of the strand from the bottom point `i` down to
-the bottom point `i'` either retraces the first arc of the strand or ends it: then `D₁ ∘ D₂` has a
-cap joining `i` to `i'`. -/
+/-- A through strand of {lean}`D₂` leaving a middle point of the strand from the bottom point
+{lean}`i` down to the bottom point {lean}`i'` either retraces the first arc of the strand or ends
+it: then $`D_1 \circ D_2` has a cap joining {lean}`i` to {lean}`i'`. -/
 private theorem OnStrand.eq_or_composeDiagram {i i' : Fin k} {t : Fin k ⊕ Fin k}
     (ht : OnStrand D₁ D₂ i t) (h : D₂.val (Sum.inr (middlePoint t)) = Sum.inl i') :
     i' = i ∨ (composeDiagram D₁ D₂).val (Sum.inl i) = Sum.inl i' :=
@@ -213,9 +220,9 @@ private theorem OnStrand.eq_or_composeDiagram {i i' : Fin k} {t : Fin k ⊕ Fin 
   (eq_or_composeDiagram_val_eq_inl_of_reflTransGen_stackStep hs hpath h).imp
     (fun h => Sum.inl_injective h) id
 
-/-- If `D₁ ∘ D₂` has a cap at the bottom point `i`, then every middle point the strand from `i`
-reaches carries a cap of `D₁`: a through strand of `D₁` there would carry the strand out of the
-top of the stack. -/
+/-- If $`D_1 \circ D_2` has a cap at the bottom point {lean}`i`, then every middle point the strand
+from {lean}`i` reaches carries a cap of {lean}`D₁`: a through strand of {lean}`D₁` there would carry
+the strand out of the top of the stack. -/
 private theorem OnStrand.isCap {i : Fin k} {t : Fin k ⊕ Fin k} (ht : OnStrand D₁ D₂ i t)
     (hcap : (composeDiagram D₁ D₂).IsCap (Sum.inl i)) : D₁.IsCap (Sum.inl (middlePoint t)) := by
   rcases t with a | a <;> simp only [middlePoint_inl, middlePoint_inr]
@@ -229,7 +236,7 @@ private theorem OnStrand.isCap {i : Fin k} {t : Fin k ⊕ Fin k} (ht : OnStrand 
   · obtain ⟨b, -, hba⟩ := ht.exists_of_inr
     simp [BrauerDiagram.isCap_def, D₁.apply_eq_of_apply_eq hba]
 
-/-- An arc of the middle graph of `D₁` above `D₂` traversed by a strand. -/
+/-- An arc of the middle graph of {lean}`D₁` above {lean}`D₂` traversed by a strand. -/
 private theorem middleAdj_of_stackStep {u v : Fin k ⊕ Fin k}
     (h : stackStep D₁ D₂ u = Sum.inr v) : MiddleAdj D₁ D₂ (middlePoint u) (middlePoint v) := by
   rcases u with a | a
@@ -240,8 +247,8 @@ private theorem middleAdj_of_stackStep {u v : Fin k ⊕ Fin k}
     rw [middlePoint_inl, middlePoint_inr, middleAdj_def]
     exact Or.inr hb
 
-/-- **A strand of the stack of `D₁` above `D₂` from a bottom point is a path in the stack of
-three**, from the corresponding lower point to the upper points it runs through. -/
+/-- *A strand of the stack of {lean}`D₁` above {lean}`D₂` from a bottom point is a path in the stack
+of three*, from the corresponding lower point to the upper points it runs through. -/
 private theorem OnStrand.reflTransGen_tripleAdj {i : Fin k} {t : Fin k ⊕ Fin k}
     (ht : OnStrand D₁ D₂ i t) :
     ReflTransGen (TripleAdj D₁ D₂ D₃) (Sum.inr i) (Sum.inl (middlePoint t)) := by
@@ -254,9 +261,10 @@ private theorem OnStrand.reflTransGen_tripleAdj {i : Fin k} {t : Fin k ⊕ Fin k
 
 /-! ### The loops of the stack of three meeting the lower boundary -/
 
-/-- **An arc of the middle graph of `D₁ ∘ D₂` above `D₃` is a path in the stack of three.** A
-cup of `D₃` is an arc of it already, and a cap of `D₁ ∘ D₂` is a cap of `D₂` or a strand of the
-stack of `D₁` above `D₂` running up through `D₂`, along the upper boundary, and down again. -/
+/-- *An arc of the middle graph of $`D_1 \circ D_2` above {lean}`D₃` is a path in the stack of
+three.* A cup of {lean}`D₃` is an arc of it already, and a cap of $`D_1 \circ D_2` is a cap of
+{lean}`D₂` or a strand of the stack of {lean}`D₁` above {lean}`D₂` running up through {lean}`D₂`,
+along the upper boundary, and down again. -/
 private theorem reflTransGen_tripleAdj_of_middleAdj {a b : Fin k}
     (h : MiddleAdj (composeDiagram D₁ D₂) D₃ a b) :
     ReflTransGen (TripleAdj D₁ D₂ D₃) (Sum.inr a) (Sum.inr b) := by
@@ -274,9 +282,9 @@ private theorem reflTransGen_tripleAdj_of_middleAdj {a b : Fin k}
         exact h₁.tail hc
   · exact .single ((middleAdj_def _ _ _ _).mpr (Or.inr h))
 
-/-- The points of the stack of three reachable from the lower point `a`: the lower points `b`
-reachable from `a` in the middle graph of `D₁ ∘ D₂` above `D₃`, and the upper points on the
-strands of the stack of `D₁` above `D₂` from those `b`. -/
+/-- The points of the stack of three reachable from the lower point {lean}`a`: the lower points $`b`
+reachable from {lean}`a` in the middle graph of $`D_1 \circ D_2` above {lean}`D₃`, and the upper
+points on the strands of the stack of {lean}`D₁` above {lean}`D₂` from those $`b`. -/
 private def TripleRegion (D₁ D₂ D₃ : BrauerDiagram k) (a : Fin k) : Fin k ⊕ Fin k → Prop
   | Sum.inl c => ∃ i t, ReflTransGen (MiddleAdj (composeDiagram D₁ D₂) D₃) a i ∧
       OnStrand D₁ D₂ i t ∧ middlePoint t = c
@@ -307,7 +315,7 @@ private theorem tripleRegion_of_reflTransGen {a : Fin k} {q : Fin k ⊕ Fin k}
   | tail _ hpq ih => exact tripleRegion_of_tripleAdj ih hpq
 
 /-- Two lower points are joined in the stack of three exactly when they are joined in the middle
-graph of `D₁ ∘ D₂` above `D₃`. -/
+graph of $`D_1 \circ D_2` above {lean}`D₃`. -/
 private theorem reflTransGen_tripleAdj_inr_iff {a b : Fin k} :
     ReflTransGen (TripleAdj D₁ D₂ D₃) (Sum.inr a) (Sum.inr b) ↔
       ReflTransGen (MiddleAdj (composeDiagram D₁ D₂) D₃) a b :=
@@ -315,7 +323,7 @@ private theorem reflTransGen_tripleAdj_inr_iff {a b : Fin k} :
     fun h => h.lift' Sum.inr fun _ _ h => reflTransGen_tripleAdj_of_middleAdj h⟩
 
 /-- A lower point lies on a loop of the stack of three exactly when it lies on a middle loop of
-`D₁ ∘ D₂` above `D₃`. -/
+$`D_1 \circ D_2` above {lean}`D₃`. -/
 private theorem onTripleLoop_inr_iff {a : Fin k} :
     OnTripleLoop D₁ D₂ D₃ (Sum.inr a) ↔ OnMiddleLoop (composeDiagram D₁ D₂) D₃ a := by
   refine ⟨fun h => (onMiddleLoop_def _ _ _).mpr fun b hab => (isMiddleVertex_def _ _ _).mpr
@@ -344,8 +352,8 @@ private theorem onTripleLoop_inr_iff {a : Fin k} :
 
 /-! ### The loops of the stack of three on the upper boundary alone -/
 
-/-- From a point of a middle loop of `D₁` above `D₂`, the stack of three reaches only points of
-that loop. -/
+/-- From a point of a middle loop of {lean}`D₁` above {lean}`D₂`, the stack of three reaches only
+points of that loop. -/
 private theorem OnMiddleLoop.reflTransGen_tripleAdj {c : Fin k} {q : Fin k ⊕ Fin k}
     (hc : OnMiddleLoop D₁ D₂ c) (h : ReflTransGen (TripleAdj D₁ D₂ D₃) (Sum.inl c) q) :
     ∃ c', q = Sum.inl c' ∧ ReflTransGen (MiddleAdj D₁ D₂) c c' := by
@@ -365,7 +373,7 @@ private theorem OnMiddleLoop.onTripleLoop {c : Fin k} (hc : OnMiddleLoop D₁ D�
   exact ((isMiddleVertex_def _ _ _).mp (hc.reflTransGen hcc').isMiddleVertex).1
 
 /-- An upper point on a loop of the stack of three whose component misses the lower boundary
-lies on a middle loop of `D₁` above `D₂`. -/
+lies on a middle loop of {lean}`D₁` above {lean}`D₂`. -/
 private theorem OnTripleLoop.onMiddleLoop {c : Fin k} (hc : OnTripleLoop D₁ D₂ D₃ (Sum.inl c))
     (hlow : ∀ a, ¬ReflTransGen (TripleAdj D₁ D₂ D₃) (Sum.inl c) (Sum.inr a)) :
     OnMiddleLoop D₁ D₂ c := by
@@ -378,8 +386,9 @@ private theorem OnTripleLoop.onMiddleLoop {c : Fin k} (hc : OnTripleLoop D₁ D�
 
 /-! ### Counting the loops of the stack of three -/
 
-/-- **The loops of the stack of three, read in the bracketing `(D₁ ∘ D₂) ∘ D₃`**: they are the
-middle loops of `D₁` above `D₂` together with the middle loops of `D₁ ∘ D₂` above `D₃`. -/
+/-- *The loops of the stack of three, read in the bracketing $`(D_1 \circ D_2) \circ D_3`*: they are
+the middle loops of {lean}`D₁` above {lean}`D₂` together with the middle loops of $`D_1 \circ D_2`
+above {lean}`D₃`. -/
 private theorem tripleLoopCount_eq (D₁ D₂ D₃ : BrauerDiagram k) :
     tripleLoopCount D₁ D₂ D₃ =
       middleLoopCount D₁ D₂ + middleLoopCount (composeDiagram D₁ D₂) D₃ := by
@@ -429,12 +438,14 @@ private theorem tripleLoopCount_eq (D₁ D₂ D₃ : BrauerDiagram k) :
     exact (mk_middleAdj_eq_mk_iff _ _).mpr hcc''
   rw [tripleLoopCount, ← hMdef, hsplit, Set.ncard_union_eq hdisj, hlower, hupper, add_comm]
 
-/-- **The loop counts of the two bracketings of a stack of three Brauer diagrams agree.**
-Stacking `D₁` above `D₂` and the composite above `D₃` closes up as many loops in the middle as
-stacking `D₂` above `D₃` and `D₁` above the composite. With `TauCeti.composeDiagram_assoc` this
+/-- *The loop counts of the two bracketings of a stack of three Brauer diagrams agree.* Stacking
+{lean}`D₁` above {lean}`D₂` and the composite above {lean}`D₃` closes up as many loops in the middle
+as stacking {lean}`D₂` above {lean}`D₃` and {lean}`D₁` above the composite. With
+{name (scope := "TauCeti.Combinatorics.Brauer.Associativity")}`TauCeti.composeDiagram_assoc` this
 makes the loop-weighted stacking
-`D₁ * D₂ = δ ^ middleLoopCount D₁ D₂ • composeDiagram D₁ D₂` associative, which is the
-associativity of the multiplication of the Brauer algebra on its diagram basis. -/
+$`D_1 * D_2 = \delta^{\operatorname{middleLoopCount}(D_1, D_2)} \cdot \operatorname{composeDiagram}(D_1, D_2)`
+associative, which is the associativity of the multiplication of the Brauer algebra on its diagram
+basis. -/
 theorem middleLoopCount_add_middleLoopCount_composeDiagram (D₁ D₂ D₃ : BrauerDiagram k) :
     middleLoopCount D₁ D₂ + middleLoopCount (composeDiagram D₁ D₂) D₃ =
       middleLoopCount D₂ D₃ + middleLoopCount D₁ (composeDiagram D₂ D₃) := by

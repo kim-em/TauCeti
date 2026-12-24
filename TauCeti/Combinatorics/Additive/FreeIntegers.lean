@@ -6,53 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free families of integers
 
-A family `e : ι → M` *has no small relations up to `B`* (`TauCeti.HasNoSmallRelations B e`) if
-two vectors `α, β : ι →₀ ℕ` with `degree α = degree β ≤ B` and `∑ α i • e i = ∑ β i • e i` are
-equal. For `ι = Fin N` and `B = (N + 1) ^ 2` these are the free integers `e 1, …, e N`.
+A family $`e : \iota \to M` _has no small relations up to $`B`_
+({forward}`TauCeti.HasNoSmallRelations` of $`B` and $`e`) if two vectors
+$`\alpha, \beta : \iota \to_0 \mathbb{N}` with
+$`\operatorname{degree}(\alpha) = \operatorname{degree}(\beta) \le B` and
+$`\sum_i \alpha(i) \cdot e(i) = \sum_i \beta(i) \cdot e(i)` are equal. For {forward_lean}`ι = Fin N`
+and $`B = (N + 1)^2` these are the free integers $`e 1, \ldots, e N`.
 
-For a decreasing family `y` of nonnegative integers with `B * y j < y i` whenever `i < j`, the
-weight `∑ α i * y i` is strictly increasing in `α` for the lexicographic order on vectors of a
-fixed degree `d ≤ B` (`Finsupp.weight_lt_weight_of_toLex_lt`). So such a family has no small
-relations up to `B`. Reversing the order gives the same for increasing families with
-`B * y i < y j` whenever `i < j`.
+For a decreasing family $`y` of nonnegative integers with $`B \cdot y(j) < y(i)` whenever $`i < j`,
+the weight $`\sum_i \alpha(i) \cdot y(i)` is strictly increasing in $`\alpha` for the lexicographic
+order on vectors of a fixed degree $`d \le B` ({name}`Finsupp.weight_lt_weight_of_toLex_lt`). So
+such a family has no small relations up to $`B`. Reversing the order gives the same for increasing
+families with $`B \cdot y(i) < y(j)` whenever $`i < j`.
 
 ## Main definitions
 
-* `TauCeti.HasNoSmallRelations B e`: vectors of the same degree at most `B` with the same
-  weight with respect to `e` are equal.
+* {forward}`TauCeti.HasNoSmallRelations` of $`B` and $`e`: vectors of the same degree at most $`B`
+  with the same weight with respect to $`e` are equal.
 
 ## Main results
 
-* `TauCeti.hasNoSmallRelations_iff`, `TauCeti.HasNoSmallRelations.eq`: the characterization of
-  the predicate by vectors `α, β` and its use to conclude `α = β`.
-* `TauCeti.HasNoSmallRelations.mono`: the predicate passes to smaller bounds.
-* `TauCeti.HasNoSmallRelations.injective`: up to a positive bound, the family is injective.
-* `TauCeti.hasNoSmallRelations_comp_iff`: it is invariant under composition with an injective
-  additive homomorphism; `TauCeti.hasNoSmallRelations_neg_iff` is the case of negation.
-* `TauCeti.hasNoSmallRelations_add_const_iff`: it is invariant under translation.
-* `TauCeti.hasNoSmallRelations_of_rapid_decrease`: rapidly decreasing nonnegative integers have
-  no small relations.
-* `TauCeti.hasNoSmallRelations_of_lacunary`: lacunary nonnegative integers have no small
+* {forward}`TauCeti.hasNoSmallRelations_iff`, {forward}`TauCeti.HasNoSmallRelations.eq`: the
+  characterization of the predicate by vectors $`\alpha, \beta` and its use to conclude
+  $`\alpha = \beta`.
+* {forward}`TauCeti.HasNoSmallRelations.mono`: the predicate passes to smaller bounds.
+* {forward}`TauCeti.HasNoSmallRelations.injective`: up to a positive bound, the family is injective.
+* {forward}`TauCeti.hasNoSmallRelations_comp_iff`: it is invariant under composition with an
+  injective additive homomorphism; {forward}`TauCeti.hasNoSmallRelations_neg_iff` is the case of
+  negation.
+* {forward}`TauCeti.hasNoSmallRelations_add_const_iff`: it is invariant under translation.
+* {forward}`TauCeti.hasNoSmallRelations_of_rapid_decrease`: rapidly decreasing nonnegative integers
+  have no small relations.
+* {forward}`TauCeti.hasNoSmallRelations_of_lacunary`: lacunary nonnegative integers have no small
   relations.
-* `TauCeti.hasNoSmallRelations_neg_sum_Ioo`: the shifted entries `-∑_{j < h < N} (κ h + 1)` of a
-  weight with rapidly decreasing column multiplicities `κ` have no small relations.
+* {forward}`TauCeti.hasNoSmallRelations_neg_sum_Ioo`: the shifted entries
+  $`-\sum_{j < h < N} (\kappa h + 1)` of a weight with rapidly decreasing column multiplicities
+  $`\kappa` have no small relations.
 
 ## Provenance
 
-The predicate is `New.HasNoSmallRelations` of the folder `grh` of
+The predicate is the source's predicate New.HasNoSmallRelations of the folder grh of
 https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-`Lib/General/LinearAlgebra/MatrixPolynomials`, with the bound `(n + 1) ^ 2` made a parameter. The
-lexicographic comparison follows `New.hasNoSmallRelations_of_lacunary` of
-`Lib/GaloisRep/WeightCongruence` there, under the weaker gap condition `B * y j < y i`.
-`TauCeti.hasNoSmallRelations_neg_sum_Ioo` is the gap-condition core of
-`New.hasNoSmallRelations_of_rapid_decrease` of `Lib/GaloisRep/WeightCongruence` there, which
-specializes it to the multiplicities `(n + 1) ^ (4 * (n - h))`.
-`TauCeti.HasNoSmallRelations.injective` is `New.HasNoSmallRelations.injective` of
-`Lib/GaloisRep/KillingPolynomials` there, for any positive bound.
+Lib/General/LinearAlgebra/MatrixPolynomials, with the bound $`(n + 1)^2` made a parameter. The
+lexicographic comparison follows the source's lemma for lacunary families of
+Lib/GaloisRep/WeightCongruence there, under the weaker gap condition $`B \cdot y(j) < y(i)`.
+{forward}`TauCeti.hasNoSmallRelations_neg_sum_Ioo` is the gap-condition core of the source's lemma
+for rapidly decreasing families of Lib/GaloisRep/WeightCongruence there, which specializes it to the
+multiplicities $`(n + 1)^{4 \cdot (n - h)}`. {forward}`TauCeti.HasNoSmallRelations.injective` is the
+source's lemma New.HasNoSmallRelations.injective of Lib/GaloisRep/KillingPolynomials there, for any
+positive bound.
 -/
 
 public section
@@ -61,13 +70,16 @@ namespace TauCeti
 
 variable {ι M M' : Type*}
 
-/-- The family `e` has no small relations up to `B`: two vectors `α, β : ι →₀ ℕ` with
-`degree α = degree β ≤ B` and `weight e α = weight e β` are equal. -/
+/-- The family {lean}`e` has no small relations up to {lean}`B`: two vectors $`\alpha, \beta` in
+{lean}`ι →₀ ℕ` with $`\operatorname{degree}(\alpha) = \operatorname{degree}(\beta) \le B` and
+$`\operatorname{weight}(e, \alpha) = \operatorname{weight}(e, \beta)` are equal. -/
 def HasNoSmallRelations [AddCommMonoid M] (B : ℕ) (e : ι → M) : Prop :=
   ∀ d ≤ B, {α : ι →₀ ℕ | α.degree = d}.InjOn (Finsupp.weight e)
 
-/-- A family has no small relations up to `B` if and only if two vectors `α, β : ι →₀ ℕ` with
-`degree α = degree β ≤ B` and the same weight are equal. -/
+/-- A family has no small relations up to {lean}`B` if and only if two vectors $`\alpha, \beta` in
+{lean}`ι →₀ ℕ` with $`\operatorname{degree}(\alpha) = \operatorname{degree}(\beta) \le B` and the
+same weight are equal.
+-/
 theorem hasNoSmallRelations_iff [AddCommMonoid M] {B : ℕ} {e : ι → M} :
     HasNoSmallRelations B e ↔ ∀ ⦃α β : ι →₀ ℕ⦄, α.degree = β.degree → β.degree ≤ B →
       Finsupp.weight e α = Finsupp.weight e β → α = β := by
@@ -75,8 +87,8 @@ theorem hasNoSmallRelations_iff [AddCommMonoid M] {B : ℕ} {e : ι → M} :
   simp only [Set.mem_ofPred_eq] at hα hβ
   exact he (hα.trans hβ.symm) (hβ ▸ hd) h
 
-/-- Two vectors of the same degree at most `B` with the same weight with respect to a family
-with no small relations up to `B` are equal. -/
+/-- Two vectors of the same degree at most {lean}`B` with the same weight with respect to a family
+with no small relations up to {lean}`B` are equal. -/
 theorem HasNoSmallRelations.eq [AddCommMonoid M] {B : ℕ} {e : ι → M}
     (he : HasNoSmallRelations B e) {α β : ι →₀ ℕ} (hdeg : α.degree = β.degree)
     (hB : β.degree ≤ B) (h : Finsupp.weight e α = Finsupp.weight e β) : α = β :=
@@ -88,7 +100,8 @@ theorem HasNoSmallRelations.mono [AddCommMonoid M] {B B' : ℕ} {e : ι → M}
   hasNoSmallRelations_iff.2 fun _ _ hdeg hB ↦ he.eq hdeg (hB.trans h)
 
 /-- A family with no small relations up to a positive bound is injective: compare the vectors
-`single i 1` and `single j 1` of degree `1`. -/
+{name (full := Finsupp.single)}`single` $`i` $`1` and {name (full := Finsupp.single)}`single` $`j`
+$`1` of degree $`1`. -/
 theorem HasNoSmallRelations.injective [AddCommMonoid M] {B : ℕ} {e : ι → M}
     (he : HasNoSmallRelations B e) (hB : 1 ≤ B) : Function.Injective e := fun i j h ↦
   Finsupp.single_left_injective one_ne_zero <| he.eq (by simp) (by simpa using hB)
@@ -115,8 +128,8 @@ theorem hasNoSmallRelations_add_const_iff [AddCancelCommMonoid M] {B : ℕ} {e :
   refine forall₂_congr fun α β ↦ forall_congr' fun hdeg ↦ ?_
   simp [hdeg]
 
-/-- Nonnegative integers `y i` with `B * y j < y i` whenever `i < j` (a rapidly decreasing
-family) have no small relations up to `B`. -/
+/-- Nonnegative integers $`y(i)` with $`B \cdot y(j) < y(i)` whenever $`i < j` (a rapidly decreasing
+family) have no small relations up to {lean}`B`. -/
 theorem hasNoSmallRelations_of_rapid_decrease [LinearOrder ι] {B : ℕ} {y : ι → ℤ}
     (hy : ∀ i, 0 ≤ y i) (h_gap : ∀ i j, i < j → B * y j < y i) : HasNoSmallRelations B y := by
   refine hasNoSmallRelations_iff.2 fun α β hdeg hB h ↦ ?_
@@ -125,16 +138,17 @@ theorem hasNoSmallRelations_of_rapid_decrease [LinearOrder ι] {B : ℕ} {y : ι
   · exact (Finsupp.weight_lt_weight_of_toLex_lt hy h_gap hdeg hB h_lt).ne h
   · exact (Finsupp.weight_lt_weight_of_toLex_lt hy h_gap hdeg.symm (hdeg ▸ hB) h_lt).ne' h
 
-/-- Nonnegative integers `y i` with `B * y i < y j` whenever `i < j` (a lacunary family) have
-no small relations up to `B`. -/
+/-- Nonnegative integers $`y(i)` with $`B \cdot y(i) < y(j)` whenever $`i < j` (a lacunary family)
+have no small relations up to {lean}`B`. -/
 theorem hasNoSmallRelations_of_lacunary [LinearOrder ι] {B : ℕ} {y : ι → ℤ}
     (hy : ∀ i, 0 ≤ y i) (h_gap : ∀ i j, i < j → B * y i < y j) : HasNoSmallRelations B y :=
   hasNoSmallRelations_of_rapid_decrease (ι := ιᵒᵈ) hy fun i j h ↦ h_gap j i h
 
 
-/-- **Free weight columns.** Let `κ h` be column multiplicities such that, for `0 < j < N`, the
-partial sum `∑_{j < h < N} (κ h + 1)` times `B` is less than `κ j + 1`. Then the shifted entries
-`-∑_{j < h < N} (κ h + 1)`, `j < N`, have no small relations up to `B`. -/
+/-- *Free weight columns.* Let $`\kappa h` be column multiplicities such that, for $`0 < j < N`, the
+partial sum $`\sum_{j < h < N} (\kappa h + 1)` times {lean}`B` is less than $`\kappa j + 1`. Then
+the shifted entries $`-\sum_{j < h < N} (\kappa h + 1)`, $`j < N`, have no small relations up to
+{lean}`B`. -/
 theorem hasNoSmallRelations_neg_sum_Ioo {N B : ℕ} {κ : ℕ → ℕ}
     (hκ : ∀ j, 0 < j → j < N → B * ∑ h ∈ Finset.Ioo j N, (κ h + 1) < κ j + 1) :
     HasNoSmallRelations B fun j : Fin N ↦ -((∑ h ∈ Finset.Ioo (j : ℕ) N, (κ h + 1) : ℕ) : ℤ) := by

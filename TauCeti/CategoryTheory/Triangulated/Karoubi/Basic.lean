@@ -9,66 +9,84 @@ public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import TauCeti.CategoryTheory.Idempotents.Karoubi
 public import TauCeti.CategoryTheory.Idempotents.Shift
 public import TauCeti.CategoryTheory.Triangulated.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idempotent completion of a pretriangulated category
 
-Let `C` be a pretriangulated category. Its idempotent completion `Karoubi C` carries the shift
-`(X, e)⟦n⟧ = (X⟦n⟧, e⟦n⟧')` (`TauCeti/CategoryTheory/Idempotents/Shift.lean`). Following Balmer and
-Schlichting, a triangle of `Karoubi C` is declared distinguished when it is a retract, in the
-category of triangles, of the image under `toKaroubi C` of a distinguished triangle of `C`. This
-is a pretriangulation of `Karoubi C`, for which `toKaroubi C` is a triangulated functor which
-reflects distinguished triangles.
+Let $`C` be a pretriangulated category. Its idempotent completion $`\operatorname{Karoubi}(C)`
+carries the shift $`(X, e)[\![n]\!] = (X[\![n]\!], e[\![n]\!]')`
+({module}`TauCeti.CategoryTheory.Idempotents.Shift`). Following Balmer and Schlichting, a triangle
+of $`\operatorname{Karoubi}(C)` is declared distinguished when it is a retract, in the category of
+triangles, of the image under $`\operatorname{toKaroubi}(C)` of a distinguished triangle of $`C`.
+This is a pretriangulation of $`\operatorname{Karoubi}(C)`, for which $`\operatorname{toKaroubi}(C)`
+is a triangulated functor which reflects distinguished triangles.
 
-Retracts make the isomorphism, rotation and morphism axioms formal consequences of those of `C`.
-For the existence of cones, let `f : (X, p) ⟶ (Y, q)`. Its underlying morphism lies on a
-distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` of `C`, and `(p, q)` extends to an idempotent
-endomorphism `(p, q, r)` of this triangle (`Pretriangulated.Triangle.exists_idempotent_hom₃`).
-The triangle `(X, p) ⟶ (Y, q) ⟶ (Z, r) ⟶ (X, p)⟦1⟧` it cuts out is then a retract of the image of
-the triangle of `C`.
+Retracts make the isomorphism, rotation and morphism axioms formal consequences of those of $`C`.
+For the existence of cones, let $`f : (X, p) \longrightarrow (Y, q)`. Its underlying morphism lies
+on a distinguished triangle $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[\![1]\!]` of
+$`C`, and $`(p, q)` extends to an idempotent endomorphism $`(p, q, r)` of this triangle
+({name (full := CategoryTheory.Pretriangulated.Triangle.exists_idempotent_hom₃)}`Pretriangulated.Triangle.exists_idempotent_hom₃`).
+The triangle $`(X, p) \longrightarrow (Y, q) \longrightarrow (Z, r) \longrightarrow (X, p)[\![1]\!]`
+it cuts out is then a retract of the image of the triangle of $`C`.
 
-Triangulated functors extend to idempotent completions. If `F : C ⥤ D` is a triangulated functor
-between pretriangulated categories, its extension `Karoubi C ⥤ Karoubi D` is triangulated: it
-carries a retract of the image of a distinguished triangle `T` of `C` to a retract of the image of
-the distinguished triangle `F.mapTriangle.obj T`. In particular, a fully faithful triangulated
-functor whose essential image is dense up to retracts induces a triangulated equivalence of
-idempotent completions. If `D` is moreover idempotent complete, then
-`toKaroubi D` is a triangulated equivalence, so the extension `Karoubi C ⥤ D` of `F` is
-triangulated as well.
+Triangulated functors extend to idempotent completions. If $`F : C \longrightarrow D` is a
+triangulated functor between pretriangulated categories, its extension
+$`\operatorname{Karoubi}(C) \longrightarrow \operatorname{Karoubi}(D)` is triangulated: it carries a
+retract of the image of a distinguished triangle $`T` of $`C` to a retract of the image of the
+distinguished triangle the image of $`T` under {name}`CategoryTheory.Functor.mapTriangle` of $`F`.
+In particular, a fully faithful triangulated functor whose essential image is dense up to retracts
+induces a triangulated equivalence of idempotent completions. If $`D` is moreover idempotent
+complete, then $`\operatorname{toKaroubi}(D)` is a triangulated equivalence, so the extension
+$`\operatorname{Karoubi}(C) \longrightarrow D` of $`F` is triangulated as well.
 
 ## Main definitions
 
-* `CategoryTheory.Idempotents.Karoubi.triangleOfIdempotent`: the triangle of `Karoubi C` cut out
-  of a triangle of `C` by an idempotent endomorphism, and `retractTriangleOfIdempotent`, which
-  exhibits it as a retract of the image of that triangle.
-* `CategoryTheory.Idempotents.Karoubi.distinguishedTriangles`: the retracts of images of
-  distinguished triangles of `C`.
-* The instance `Pretriangulated (Karoubi C)`, whose axioms are
-  `CategoryTheory.Idempotents.Karoubi.isomorphic_distinguished`, `contractible_distinguished`,
-  `distinguished_cocone_triangle`, `rotate_distinguished_triangle` and
-  `complete_distinguished_triangle_morphism`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.triangleOfIdempotent`: the triangle of
+  $`\operatorname{Karoubi}(C)` cut out of a triangle of $`C` by an idempotent endomorphism, and
+  {forward (full := CategoryTheory.Idempotents.Karoubi.retractTriangleOfIdempotent)}`retractTriangleOfIdempotent`,
+  which exhibits it as a retract of the image of that triangle.
+* {forward}`CategoryTheory.Idempotents.Karoubi.distinguishedTriangles`: the retracts of images of
+  distinguished triangles of $`C`.
+* The instance {name}`CategoryTheory.Pretriangulated` on {name}`CategoryTheory.Idempotents.Karoubi`
+  $`C`, whose axioms are {forward}`CategoryTheory.Idempotents.Karoubi.isomorphic_distinguished`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.contractible_distinguished)}`contractible_distinguished`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.distinguished_cocone_triangle)}`distinguished_cocone_triangle`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.rotate_distinguished_triangle)}`rotate_distinguished_triangle`
+  and
+  {forward (full := CategoryTheory.Idempotents.Karoubi.complete_distinguished_triangle_morphism)}`complete_distinguished_triangle_morphism`.
 
 ## Main results
 
-* `CategoryTheory.Idempotents.Karoubi.mem_distTriang_iff`: the distinguished triangles of
-  `Karoubi C` are the retracts of images of distinguished triangles of `C`.
-* `CategoryTheory.Idempotents.Karoubi.triangleOfIdempotent_distinguished`: the triangle cut out of
-  a distinguished triangle of `C` by an idempotent endomorphism is distinguished.
-* The instance `(toKaroubi C).IsTriangulated`. As `toKaroubi C` is fully faithful, Mathlib's
-  `CategoryTheory.Functor.map_distinguished_iff` then shows that a triangle of `C` is
-  distinguished exactly when its image in `Karoubi C` is.
-* The instance `((functorExtension₂ C D).obj F).IsTriangulated` for a triangulated functor `F`.
-* For a fully faithful triangulated functor `F : C ⥤ D` such that every object of `D` is a retract
-  of an object of its essential image, the instance `(hF.karoubiEquivalence h).IsTriangulated`:
-  the induced equivalence `Karoubi C ≌ Karoubi D` is a triangulated equivalence.
-* For an idempotent-complete pretriangulated `D`, the instances
-  `(toKaroubiEquivalence D).IsTriangulated` and `((functorExtension C D).obj F).IsTriangulated`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.mem_distTriang_iff`: the distinguished triangles of
+  $`\operatorname{Karoubi}(C)` are the retracts of images of distinguished triangles of $`C`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.triangleOfIdempotent_distinguished`: the triangle cut
+  out of a distinguished triangle of $`C` by an idempotent endomorphism is distinguished.
+* The instance {name}`CategoryTheory.Functor.IsTriangulated` for
+  {name}`CategoryTheory.Idempotents.toKaroubi` $`C`. As $`\operatorname{toKaroubi}(C)` is fully
+  faithful, Mathlib's {name}`CategoryTheory.Functor.map_distinguished_iff` then shows that a
+  triangle of $`C` is distinguished exactly when its image in $`\operatorname{Karoubi}(C)` is.
+* The instance {name}`CategoryTheory.Functor.IsTriangulated` for the image of a triangulated
+  functor $`F` under {name}`CategoryTheory.Idempotents.functorExtension₂` $`C` $`D`.
+* For a fully faithful triangulated functor $`F : C \longrightarrow D` such that every object of
+  $`D` is a retract of an object of its essential image, the instance
+  {name}`CategoryTheory.Functor.IsTriangulated` for
+  {name}`CategoryTheory.Functor.FullyFaithful.karoubiEquivalence` of hF and h: the induced
+  equivalence $`\operatorname{Karoubi}(C) \simeq \operatorname{Karoubi}(D)` is a triangulated
+  equivalence.
+* For an idempotent-complete pretriangulated $`D`, the instances
+  {name}`CategoryTheory.Functor.IsTriangulated` for
+  {name}`CategoryTheory.Idempotents.toKaroubiEquivalence` $`D` and
+  {name}`CategoryTheory.Functor.IsTriangulated` for the image (obj) of $`F` under
+  {name}`CategoryTheory.Idempotents.functorExtension` $`C` $`D`.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, J. Algebra
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, J. Algebra
   236 (2001), Definition 1.10 and Theorem 1.12.
-* M. Schlichting, *Negative K-theory of derived categories*, preprint (2003), Facts 1.2.
+* M. Schlichting, _Negative K-theory of derived categories_, preprint (2003), Facts 1.2.
 -/
 
 public section
@@ -97,8 +115,10 @@ private theorem idem₂ : e.hom₂ ≫ e.hom₂ = e.hom₂ := congr_arg Triangle
 @[reassoc]
 private theorem idem₃ : e.hom₃ ≫ e.hom₃ = e.hom₃ := congr_arg TriangleMorphism.hom₃ he
 
-/-- The triangle of `Karoubi C` cut out of a triangle `T` of `C` by an idempotent endomorphism `e`
-of `T`: its objects are `(T.objᵢ, e.homᵢ)` and its morphisms are those of `T`, cut down by `e`. -/
+/-- The triangle of {lean}`Karoubi C` cut out of a triangle {lean}`T` of {lean}`C` by an idempotent
+endomorphism {lean}`e` of {lean}`T`: its objects are
+$`(\operatorname{obj}_i(T), \operatorname{hom}_i(e))` and its morphisms are those of {lean}`T`, cut
+down by {lean}`e`. -/
 noncomputable abbrev triangleOfIdempotent : Triangle (Karoubi C) :=
   Triangle.mk (X := ⟨T.obj₁, e.hom₁, congr_arg TriangleMorphism.hom₁ he⟩)
     (Y := ⟨T.obj₂, e.hom₂, congr_arg TriangleMorphism.hom₂ he⟩)
@@ -106,7 +126,8 @@ noncomputable abbrev triangleOfIdempotent : Triangle (Karoubi C) :=
     ⟨e.hom₁ ≫ T.mor₁, by simp [idem₁_assoc T e he]⟩ ⟨e.hom₂ ≫ T.mor₂, by simp [idem₂_assoc T e he]⟩
     ⟨e.hom₃ ≫ T.mor₃, by simp only [shiftFunctor_obj_p, assoc, e.comm₃, idem₃_assoc T e he]⟩
 
-/-- The triangle cut out of `T` by an idempotent endomorphism is a retract of the image of `T`. -/
+/-- The triangle cut out of {lean}`T` by an idempotent endomorphism is a retract of the image of
+{lean}`T`. -/
 noncomputable def retractTriangleOfIdempotent :
     Retract (triangleOfIdempotent T e he) ((toKaroubi C).mapTriangle.obj T) where
   i := Triangle.homMk _ _ ⟨e.hom₁, by simp [idem₁ T e he]⟩ ⟨e.hom₂, by simp [idem₂ T e he]⟩
@@ -131,18 +152,19 @@ variable [Preadditive C] [HasZeroObject C] [∀ n : ℤ, (CategoryTheory.shiftFu
   [Pretriangulated C]
 
 /-- The distinguished triangles of the idempotent completion: the retracts of images of
-distinguished triangles of `C`. -/
+distinguished triangles of {lean}`C`. -/
 def distinguishedTriangles : Set (Triangle (Karoubi C)) :=
   {T | ∃ D ∈ distTriang C, Nonempty (Retract T ((toKaroubi C).mapTriangle.obj D))}
 
-/-- Distinguished triangles of `Karoubi C` are closed under isomorphism. -/
+/-- Distinguished triangles of {lean}`Karoubi C` are closed under isomorphism. -/
 theorem isomorphic_distinguished (T₁ : Triangle (Karoubi C))
     (h : T₁ ∈ distinguishedTriangles) (T₂ : Triangle (Karoubi C)) (e : T₂ ≅ T₁) :
     T₂ ∈ distinguishedTriangles := by
   obtain ⟨D, hD, ⟨r⟩⟩ := h
   exact ⟨D, hD, ⟨(Retract.ofIso e).trans r⟩⟩
 
-/-- The contractible triangle `P ⟶ P ⟶ 0 ⟶ P⟦1⟧` of `Karoubi C` is distinguished. -/
+/-- The contractible triangle $`P \longrightarrow P \longrightarrow 0 \longrightarrow P[\![1]\!]` of
+{lean}`Karoubi C` is distinguished. -/
 theorem contractible_distinguished (P : Karoubi C) :
     contractibleTriangle P ∈ distinguishedTriangles := by
   -- It is cut out of the contractible triangle on `P.X` by the idempotent endomorphism
@@ -161,7 +183,7 @@ theorem contractible_distinguished (P : Karoubi C) :
   ext
   simp [e]
 
-/-- Every morphism of `Karoubi C` is the first morphism of a distinguished triangle. -/
+/-- Every morphism of {lean}`Karoubi C` is the first morphism of a distinguished triangle. -/
 theorem distinguished_cocone_triangle {P Q : Karoubi C} (f : P ⟶ Q) :
     ∃ (Z : Karoubi C) (g : Q ⟶ Z) (h : Z ⟶ P⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distinguishedTriangles := by
@@ -181,7 +203,7 @@ theorem distinguished_cocone_triangle {P Q : Karoubi C} (f : P ⟶ Q) :
   -- `Triangle.mk T.mor₁ T.mor₂ T.mor₃` is `T` by structure eta.
   exact ⟨_, hD, ⟨retractTriangleOfIdempotent _ e he⟩⟩
 
-/-- A triangle of `Karoubi C` is distinguished exactly when its rotation is. -/
+/-- A triangle of {lean}`Karoubi C` is distinguished exactly when its rotation is. -/
 theorem rotate_distinguished_triangle (T : Triangle (Karoubi C)) :
     T ∈ distinguishedTriangles ↔ T.rotate ∈ distinguishedTriangles := by
   constructor
@@ -194,8 +216,8 @@ theorem rotate_distinguished_triangle (T : Triangle (Karoubi C)) :
         ((r.map (invRotate (Karoubi C))).trans
           (Retract.ofIso ((toKaroubi C).mapTriangleInvRotateIso.app D)))⟩⟩
 
-/-- A commutative square between the bases of two distinguished triangles of `Karoubi C` extends to
-a morphism of triangles. -/
+/-- A commutative square between the bases of two distinguished triangles of {lean}`Karoubi C`
+extends to a morphism of triangles. -/
 theorem complete_distinguished_triangle_morphism (T₁ T₂ : Triangle (Karoubi C))
     (h₁ : T₁ ∈ distinguishedTriangles) (h₂ : T₂ ∈ distinguishedTriangles)
     (a : T₁.obj₁ ⟶ T₂.obj₁) (b : T₁.obj₂ ⟶ T₂.obj₂) (comm : T₁.mor₁ ≫ b = a ≫ T₂.mor₁) :
@@ -226,7 +248,7 @@ theorem complete_distinguished_triangle_morphism (T₁ T₂ : Triangle (Karoubi 
   exact ⟨ψ.hom₃, hψ₂ ▸ ψ.comm₂, hψ₁ ▸ ψ.comm₃⟩
 
 /-- The idempotent completion of a pretriangulated category is pretriangulated: a triangle is
-distinguished when it is a retract of the image of a distinguished triangle of `C`. -/
+distinguished when it is a retract of the image of a distinguished triangle of {lean}`C`. -/
 instance instPretriangulated : Pretriangulated (Karoubi C) where
   distinguishedTriangles := distinguishedTriangles
   isomorphic_distinguished := isomorphic_distinguished
@@ -235,14 +257,14 @@ instance instPretriangulated : Pretriangulated (Karoubi C) where
   rotate_distinguished_triangle := rotate_distinguished_triangle
   complete_distinguished_triangle_morphism := complete_distinguished_triangle_morphism
 
-/-- The distinguished triangles of `Karoubi C` are the retracts of images of distinguished
-triangles of `C`. -/
+/-- The distinguished triangles of {lean}`Karoubi C` are the retracts of images of distinguished
+triangles of {lean}`C`. -/
 theorem mem_distTriang_iff (T : Triangle (Karoubi C)) :
     T ∈ distTriang (Karoubi C) ↔
       ∃ D ∈ distTriang C, Nonempty (Retract T ((toKaroubi C).mapTriangle.obj D)) :=
   Iff.rfl
 
-/-- The triangle cut out of a distinguished triangle of `C` by an idempotent endomorphism is
+/-- The triangle cut out of a distinguished triangle of {lean}`C` by an idempotent endomorphism is
 distinguished. -/
 theorem triangleOfIdempotent_distinguished {T : Triangle C} (hT : T ∈ distTriang C) (e : T ⟶ T)
     (he : e ≫ e = e) : triangleOfIdempotent T e he ∈ distTriang (Karoubi C) :=
@@ -274,21 +296,21 @@ instance (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated] :
         (Functor.mapTriangleCompIso F (toKaroubi D)).app T₀)
     exact ⟨T₁, hT₁, ⟨(r.map ((functorExtension₂ C D).obj F).mapTriangle).trans r'⟩⟩
 
-/-- **Cofinality for idempotent completions**: a fully faithful triangulated functor `F : C ⥤ D`
-such that every object of `D` is a retract of an object of the essential image of `F` induces a
-triangulated equivalence `hF.karoubiEquivalence h : Karoubi C ≌ Karoubi D`. -/
+/-- *Cofinality for idempotent completions*: a fully faithful triangulated functor {lean}`F : C ⥤ D`
+such that every object of {lean}`D` is a retract of an object of the essential image of {lean}`F`
+induces a triangulated equivalence {lean}`hF.karoubiEquivalence h : Karoubi C ≌ Karoubi D`. -/
 instance (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated] (hF : F.FullyFaithful)
     (h : F.essImage.retractClosure = ⊤) : (hF.karoubiEquivalence h).IsTriangulated :=
   Equivalence.IsTriangulated.mk' _ (inferInstanceAs ((functorExtension₂ C D).obj F).IsTriangulated)
 
 variable [IsIdempotentComplete D]
 
-/-- When `D` is idempotent complete, the embedding `toKaroubi D` is a triangulated equivalence:
-both `toKaroubiEquivalence D` and its inverse are triangulated. -/
+/-- When {lean}`D` is idempotent complete, the embedding {lean}`toKaroubi D` is a triangulated
+equivalence: both {lean}`toKaroubiEquivalence D` and its inverse are triangulated. -/
 instance : (toKaroubiEquivalence D).IsTriangulated :=
   Equivalence.IsTriangulated.mk' _ (inferInstanceAs (toKaroubi D).IsTriangulated)
 
-/-- The extension `Karoubi C ⥤ D` of a triangulated functor to an idempotent-complete
+/-- The extension {lean}`Karoubi C ⥤ D` of a triangulated functor to an idempotent-complete
 pretriangulated category is triangulated. -/
 instance (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated] :
     ((functorExtension C D).obj F).IsTriangulated :=

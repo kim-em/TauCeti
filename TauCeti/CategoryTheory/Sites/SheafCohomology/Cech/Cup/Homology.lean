@@ -8,39 +8,44 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.Bilinear
 public import TauCeti.Algebra.Homology.ModuleCat.Single
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product on the Čech cohomology of a family
 
-Let `C` be a category with finite products, `U : ι → C` a family of objects, for instance an open
-cover of a topological space, and `F` a presheaf of `R`-algebras on `C`, for instance the sheaf of
-locally constant functions with values in a commutative ring `R`. The cup product of Čech cochains
-(`TauCeti.CategoryTheory.cechCup`) obeys the Leibniz rule, so it descends to the Čech cohomology
-`Hᵖ(U, F)` of the family (`TauCeti.CategoryTheory.cechCupHomology`): the cup product of the classes
-of two cocycles is the class of their cup product
-(`TauCeti.CategoryTheory.cechCupHomology_homologyπ`). On cohomology:
+Let $`C` be a category with finite products, $`U : \iota \to C` a family of objects, for instance an
+open cover of a topological space, and $`F` a presheaf of $`R`-algebras on $`C`, for instance the
+sheaf of locally constant functions with values in a commutative ring $`R`. The cup product of Čech
+cochains ({name}`TauCeti.CategoryTheory.cechCup`) obeys the Leibniz rule, so it descends to the Čech
+cohomology $`H^p(U, F)` of the family ({forward}`TauCeti.CategoryTheory.cechCupHomology`): the cup
+product of the classes of two cocycles is the class of their cup product
+({forward}`TauCeti.CategoryTheory.cechCupHomology_homologyπ`). On cohomology:
 
-* the cup product is **associative** (`TauCeti.CategoryTheory.cechCupHomology_assoc`);
-* the class of the unit cochain `1` (`TauCeti.CategoryTheory.cechOneHomology`) is a two-sided
-  **unit** (`TauCeti.CategoryTheory.cechCupHomology_cechOneHomology`,
-  `TauCeti.CategoryTheory.cechOneHomology_cechCupHomology`);
-* a map of Čech complexes, possibly between families in different categories, that preserves
-  the cup product of cochains preserves the cup product of classes
-  (`TauCeti.CategoryTheory.homologyMap_cechCupHomology`). In particular the maps on cohomology
-  induced by morphisms of families, such as refinements of open covers, and by morphisms of
-  presheaves of algebras preserve the cup product and the unit
-  (`TauCeti.CategoryTheory.homologyMap_cechComplexMap_cechCupHomology`,
-  `TauCeti.CategoryTheory.homologyMap_cechComplexFunctor_map_cechCupHomology` and the
-  corresponding statements for `cechOneHomology`);
-* in degree `0`, for a terminal object `T`, the classes of the augmentations of sections over `T`
-  multiply as the sections do, and the section `1` gives the unit class
-  (`TauCeti.CategoryTheory.homologyMap_cechAugmentation_mul`,
-  `TauCeti.CategoryTheory.homologyMap_cechAugmentation_one`).
+* the cup product is *associative* ({forward}`TauCeti.CategoryTheory.cechCupHomology_assoc`);
+* the class of the unit cochain $`1` ({forward}`TauCeti.CategoryTheory.cechOneHomology`) is a
+  two-sided *unit* ({forward}`TauCeti.CategoryTheory.cechCupHomology_cechOneHomology`,
+  {forward}`TauCeti.CategoryTheory.cechOneHomology_cechCupHomology`);
+* a map of Čech complexes, possibly between families in different categories, that preserves the cup
+  product of cochains preserves the cup product of classes
+  ({forward}`TauCeti.CategoryTheory.homologyMap_cechCupHomology`). In particular the maps on
+  cohomology induced by morphisms of families, such as refinements of open covers, and by morphisms
+  of presheaves of algebras preserve the cup product and the unit
+  ({forward}`TauCeti.CategoryTheory.homologyMap_cechComplexMap_cechCupHomology`,
+  {forward}`TauCeti.CategoryTheory.homologyMap_cechComplexFunctor_map_cechCupHomology` and the
+  corresponding statements for
+  {forward (full := TauCeti.CategoryTheory.cechOneHomology)}`cechOneHomology`);
+* in degree $`0`, for a terminal object $`T`, the classes of the augmentations of sections over $`T`
+  multiply as the sections do, and the section $`1` gives the unit class
+  ({forward}`TauCeti.CategoryTheory.homologyMap_cechAugmentation_mul`,
+  {forward}`TauCeti.CategoryTheory.homologyMap_cechAugmentation_one`).
 
-So `⊕ₚ Hᵖ(U, F)` is an associative unital graded `R`-algebra, functorial in the family and in the
-presheaf. Since any two morphisms between two families induce the same map on cohomology, these
-are the compatibilities through which the product passes to Čech cohomology defined as a colimit
-over a directed system of covers (`TauCeti.CategoryTheory.cechCohomologyCup`).
+So $`\bigoplus_p H^p(U, F)` is an associative unital graded $`R`-algebra, functorial in the family
+and in the presheaf. Since any two morphisms between two families induce the same map on cohomology,
+these are the compatibilities through which the product passes to Čech cohomology defined as a
+colimit over a directed system of covers
+({name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Colimit")}`TauCeti.CategoryTheory.cechCohomologyCup`).
 
 ## References
 
@@ -62,16 +67,16 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {ι : Type w} {U : 
   {R : Type u'} [CommRing R] {F : Cᵒᵖ ⥤ AlgCat.{w} R}
 
 variable (U F) in
-/-- **The cup product on Čech cohomology** `Hᵖ(U, F) × H^q(U, F) → Hⁿ(U, F)`, for `p + q = n`, of
-a family `U` and a presheaf of algebras `F`: the class of the cup product of representing
-cocycles (`TauCeti.CategoryTheory.cechCupHomology_homologyπ`). -/
+/-- *The cup product on Čech cohomology* $`H^p(U, F) \times H^q(U, F) \to H^n(U, F)`, for
+$`p + q = n`, of a family {lean}`U` and a presheaf of algebras {lean}`F`: the class of the cup
+product of representing cocycles ({forward}`TauCeti.CategoryTheory.cechCupHomology_homologyπ`). -/
 def cechCupHomology (p q n : ℕ) (h : p + q = n) :
     (cechAlgebraComplex U F).homology p →ₗ[R] (cechAlgebraComplex U F).homology q →ₗ[R]
       (cechAlgebraComplex U F).homology n :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂ (fun p q n h ↦ cechCup p q n h)
     (fun _ _ _ h a b ↦ d_cechCup h a b) p q n h
 
-/-- **The cup product on classes**: the cup product of the classes of two cocycles is the class of
+/-- *The cup product on classes*: the cup product of the classes of two cocycles is the class of
 the cup product of the cocycles. -/
 @[simp]
 theorem cechCupHomology_homologyπ {p q n : ℕ} (h : p + q = n)
@@ -88,7 +93,7 @@ theorem cechCupHomology_homologyπ {p q n : ℕ} (h : p + q = n)
   apply moduleCat_iCycles_injective
   simp
 
-/-- **The cup product on classes of cochains**: the cup product of the classes of two cocycles
+/-- *The cup product on classes of cochains*: the cup product of the classes of two cocycles
 given as cochains is the class of their cup product. -/
 theorem cechCupHomology_homologyπ_moduleCatCyclesMk {p q n : ℕ} (h : p + q = n)
     (x : (cechAlgebraComplex U F).X p) (m₁ : ℕ) (hm₁ : (ComplexShape.up ℕ).next p = m₁)
@@ -107,7 +112,7 @@ theorem cechCupHomology_homologyπ_moduleCatCyclesMk {p q n : ℕ} (h : p + q = 
   TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ_moduleCatCyclesMk _ _ h x m₁ hm₁ hx y m₂
     hm₂ hy
 
-/-- **Associativity** of the cup product on Čech cohomology. -/
+/-- *Associativity* of the cup product on Čech cohomology. -/
 theorem cechCupHomology_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n)
     (h₃ : q + r = l) (h₄ : p + l = n) (α : (cechAlgebraComplex U F).homology p)
     (β : (cechAlgebraComplex U F).homology q) (γ : (cechAlgebraComplex U F).homology r) :
@@ -117,8 +122,8 @@ theorem cechCupHomology_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m +
     (cechCup_assoc h₁ h₂ h₃ h₄) α β γ
 
 variable (U F) in
-/-- The **unit class** of Čech cohomology: the class in `H⁰(U, F)` of the unit cocycle, all of
-whose factors are `1`. -/
+/-- The *unit class* of Čech cohomology: the class in $`H^0(U, F)` of the unit cocycle, all of
+whose factors are $`1`. -/
 def cechOneHomology : (cechAlgebraComplex U F).homology 0 :=
   ((cechAlgebraComplex U F).homologyπ 0).hom
     ((cechAlgebraComplex U F).moduleCatCyclesMk (cechOne U F) 1 (by simp) d_cechOne)
@@ -144,9 +149,10 @@ theorem cechCupHomology_cechOneHomology {p : ℕ} (α : (cechAlgebraComplex U F)
 
 section Naturality
 
-/-- **Cochain maps preserving cup products preserve them on cohomology.** A map of Čech complexes
-`φ : Č(U, F) ⟶ Č(V, G)`, for families `U` and `V` in possibly different categories, that preserves
-the cup product of cochains induces a map on cohomology that preserves the cup product of classes.
+/-- *Cochain maps preserving cup products preserve them on cohomology.* A map of Čech complexes
+$`\varphi : \check{C}(U, F) \to \check{C}(V, G)`, for families {lean}`U` and {lean}`V` in possibly
+different categories, that preserves the cup product of cochains induces a map on cohomology that
+preserves the cup product of classes.
 -/
 theorem homologyMap_cechCupHomology {C' : Type*} [Category C'] [HasFiniteProducts C']
     {κ : Type w} {V : κ → C'} {G : C'ᵒᵖ ⥤ AlgCat.{w} R}
@@ -160,9 +166,10 @@ theorem homologyMap_cechCupHomology {C' : Type*} [Category C'] [HasFiniteProduct
       cechCupHomology V G p q n h ((homologyMap φ p).hom α) ((homologyMap φ q).hom β) :=
   TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂ _ _ _ _ _ _ _ hφ p q n h α β
 
-/-- **Cochain maps preserving the unit cochain preserve the unit class.** A map of Čech complexes
-`φ : Č(U, F) ⟶ Č(V, G)`, for families `U` and `V` in possibly different categories, that sends the
-unit cochain to the unit cochain sends the unit class to the unit class. -/
+/-- *Cochain maps preserving the unit cochain preserve the unit class.* A map of Čech complexes
+$`\varphi : \check{C}(U, F) \to \check{C}(V, G)`, for families {lean}`U` and {lean}`V` in possibly
+different categories, that sends the unit cochain to the unit cochain sends the unit class to the
+unit class. -/
 theorem homologyMap_cechOneHomology {C' : Type*} [Category C'] [HasFiniteProducts C']
     {κ : Type w} {V : κ → C'} {G : C'ᵒᵖ ⥤ AlgCat.{w} R}
     (φ : cechAlgebraComplex U F ⟶ cechAlgebraComplex V G)
@@ -172,8 +179,9 @@ theorem homologyMap_cechOneHomology {C' : Type*} [Category C'] [HasFiniteProduct
   -- `congr 2` reduces to the equality of the cocycles, which is `hφ`
   congr 2
 
-/-- **Naturality under refinement.** The map on Čech cohomology `Hⁿ(V, F) ⟶ Hⁿ(U, F)` induced by a
-morphism of families `φ : U ⟶ V`, such as a refinement of open covers, preserves cup products. -/
+/-- *Naturality under refinement.* The map on Čech cohomology $`H^n(V, F) \longrightarrow H^n(U, F)`
+induced by a morphism of families $`\varphi : U \longrightarrow V`, such as a refinement of open
+covers, preserves cup products. -/
 @[simp]
 theorem homologyMap_cechComplexMap_cechCupHomology {κ : Type w} {V : κ → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) {p q n : ℕ} (h : p + q = n)
@@ -196,8 +204,8 @@ theorem homologyMap_cechComplexMap_cechOneHomology {κ : Type w} {V : κ → C}
       cechOneHomology U F :=
   homologyMap_cechOneHomology _ (cechComplexMap_cechOne φ)
 
-/-- **Naturality in the coefficients.** The map on Čech cohomology induced by a morphism of
-presheaves of algebras `α : F ⟶ G` preserves cup products. -/
+/-- *Naturality in the coefficients.* The map on Čech cohomology induced by a morphism of
+presheaves of algebras $`\alpha : F \longrightarrow G` preserves cup products. -/
 @[simp]
 theorem homologyMap_cechComplexFunctor_map_cechCupHomology {G : Cᵒᵖ ⥤ AlgCat.{w} R} (α : F ⟶ G)
     {p q n : ℕ} (h : p + q = n) (x : (cechAlgebraComplex U F).homology p)
@@ -229,7 +237,7 @@ section Augmentation
 
 variable {T : C} (hT : IsTerminal T)
 
-/-- The class in `H⁰(U, F)` of the augmentation of a section over the terminal object is the class
+/-- The class in $`H^0(U, F)` of the augmentation of a section over the terminal object is the class
 of the cycle that the augmentation maps it to. -/
 private lemma homologyMap_cechAugmentation_apply (s : F.obj (op T)) :
     (homologyMap (cechAugmentation U hT (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R))) 0).hom
@@ -242,9 +250,9 @@ private lemma homologyMap_cechAugmentation_apply (s : F.obj (op T)) :
   rw [← singleObjCyclesSelfIso_inv_homologyπ, ModuleCat.comp_apply,
     moduleCat_homologyMap_homologyπ]
 
-/-- **The cup product in degree zero is the product of sections.** For a terminal object `T`, the
-class in `H⁰(U, F)` of the augmentation of a product `s * t` of sections of `F` over `T` is the cup
-product of the classes of the augmentations of `s` and `t`. -/
+/-- *The cup product in degree zero is the product of sections.* For a terminal object {lean}`T`,
+the class in $`H^0(U, F)` of the augmentation of a product $`s \cdot t` of sections of {lean}`F`
+over {lean}`T` is the cup product of the classes of the augmentations of {lean}`s` and {lean}`t`. -/
 theorem homologyMap_cechAugmentation_mul (s t : F.obj (op T)) :
     (homologyMap (cechAugmentation U hT (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R))) 0).hom
         ((singleObjHomologySelfIso (ComplexShape.up ℕ) 0
@@ -264,8 +272,9 @@ theorem homologyMap_cechAugmentation_mul (s t : F.obj (op T)) :
     CochainComplex.iCycles_singleObjCyclesSelfIso_inv, cechFace_cechAugmentation_f_zero,
     cechComponent_cechAugmentation_f_zero, map_mul]
 
-/-- **The unit class in degree zero is the class of the unit section.** For a terminal object `T`,
-the class in `H⁰(U, F)` of the augmentation of the section `1` of `F` over `T` is the unit class. -/
+/-- *The unit class in degree zero is the class of the unit section.* For a terminal object
+{lean}`T`, the class in $`H^0(U, F)` of the augmentation of the section $`1` of {lean}`F` over
+{lean}`T` is the unit class. -/
 theorem homologyMap_cechAugmentation_one :
     (homologyMap (cechAugmentation U hT (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R))) 0).hom
         ((singleObjHomologySelfIso (ComplexShape.up ℕ) 0

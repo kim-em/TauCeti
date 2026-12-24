@@ -12,52 +12,62 @@ public import TauCeti.Algebra.Category.ModuleCat.NatEnd
 public import TauCeti.CategoryTheory.Tannaka.Hull.Algebra
 public import TauCeti.CategoryTheory.Tannaka.RepresentingObject
 import TauCeti.LinearAlgebra.LinearMap.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hull of an object is equivalent to finite modules over the fibre-endomorphism algebra
 
-Let `ω : C ⥤ ModuleCat K` be an exact faithful `K`-linear functor from a `K`-linear abelian
-category to vector spaces, and let `X : C` have finite-dimensional fibre. Write `⟨X⟩` for the
-full subcategory `TauCeti.subquotientHull X` of subquotients of finite direct sums of copies of
-`X`, and `A_X = End (⟨X⟩.ι ⋙ ω)` for the algebra of natural endomorphisms of the restricted fibre
-functor; it is finite-dimensional, and evaluation at `X` identifies it with
-`CategoryTheory.Functor.hullAlgebra` (`CategoryTheory.Functor.hullEndAlgEquiv`).
+Let $`\omega : C \to \operatorname{ModuleCat}(K)` be an exact faithful $`K`-linear functor from a
+$`K`-linear abelian category to vector spaces, and let $`X : C` have finite-dimensional fibre. Write
+$`\langle X\rangle` for the full subcategory $`\operatorname{subquotientHull}(X)` of subquotients of
+finite direct sums of copies of $`X`, and
+$`A_X = \operatorname{End}(\omega \circ \iota_{\langle X\rangle})` for the algebra of natural
+endomorphisms of the restricted fibre functor; it is finite-dimensional, and evaluation at $`X`
+identifies it with {name}`CategoryTheory.Functor.hullAlgebra`
+({name}`CategoryTheory.Functor.hullEndAlgEquiv`).
 
-Every fibre `ω Y` with `Y ∈ ⟨X⟩` is a module over `A_X`, and every `ω f` is `A_X`-linear. This
-file proves that the resulting functor `CategoryTheory.Functor.hullModuleFunctor` from `⟨X⟩` to
-finitely generated `A_X`-modules is an equivalence of categories
-(`CategoryTheory.Functor.hullEquivalence`). This is the finite case of the reconstruction of a
-category with an exact faithful fibre functor as the finite comodules over a coalgebra. The
-underlying type of the module attached to `Y` is `ω Y`, and the map attached to a morphism `g` is
-`ω g` (`CategoryTheory.Functor.hullModuleFunctor_obj_obj`,
-`CategoryTheory.Functor.hullModuleFunctor_map_hom_hom_apply`).
+Every fibre $`\omega Y` with $`Y \in \langle X\rangle` is a module over $`A_X`, and every
+$`\omega f` is $`A_X`-linear. This file proves that the resulting functor
+{forward}`CategoryTheory.Functor.hullModuleFunctor` from $`\langle X\rangle` to finitely generated
+$`A_X`-modules is an equivalence of categories ({forward}`CategoryTheory.Functor.hullEquivalence`).
+This is the finite case of the reconstruction of a category with an exact faithful fibre functor as
+the finite comodules over a coalgebra. The underlying type of the module attached to $`Y` is
+$`\omega Y`, and the map attached to a morphism $`g` is $`\omega g`
+({forward}`CategoryTheory.Functor.hullModuleFunctor_obj_obj`,
+{forward}`CategoryTheory.Functor.hullModuleFunctor_map_hom_hom_apply`).
 
-The proof uses the representing object `P = CategoryTheory.Functor.hullRepresenting ω X` of `ω`
-on `⟨X⟩`, with its point `p ∈ ω P`: evaluation at `p` identifies `P ⟶ Y` with `ω Y` for every
-`Y ∈ ⟨X⟩` (`CategoryTheory.Functor.hullEvalEquiv`). Each `q ∈ ω P` defines a natural
-endomorphism of `ω` on `⟨X⟩`, sending `ω f p` to `ω f q`; this identifies `A_X` with the
-regular module `ω P`. Consequently the `A_X`-submodules of `ω Y` are the images of morphisms from
-finite direct sums of copies of `P`. Fullness then follows by factoring through an epimorphism
-from such a direct sum, and every finitely generated `A_X`-module is the fibre of a cokernel of a
-morphism between such direct sums.
+The proof uses the representing object $`P = \operatorname{hullRepresenting}(\omega, X)` of
+$`\omega` on $`\langle X\rangle`, with its point $`p \in \omega P`: evaluation at $`p` identifies
+$`P \longrightarrow Y` with $`\omega Y` for every $`Y \in \langle X\rangle`
+({name}`CategoryTheory.Functor.hullEvalEquiv`). Each $`q \in \omega P` defines a natural
+endomorphism of $`\omega` on $`\langle X\rangle`, sending $`\omega f p` to $`\omega f q`; this
+identifies $`A_X` with the regular module $`\omega P`. Consequently the $`A_X`-submodules of
+$`\omega Y` are the images of morphisms from finite direct sums of copies of $`P`. Fullness then
+follows by factoring through an epimorphism from such a direct sum, and every finitely generated
+$`A_X`-module is the fibre of a cokernel of a morphism between such direct sums.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.hullModuleFunctor`: the functor `⟨X⟩ ⥤ FGModuleCat A_X`, defined for
-  a fibre functor to modules over a Noetherian ring that preserves monomorphisms and
-  epimorphisms.
-* `CategoryTheory.Functor.hullModuleFunctor_obj_obj`,
-  `CategoryTheory.Functor.hullModuleFunctor_map_hom_hom_apply`: it acts on objects and morphisms
-  as `ω`.
-* `CategoryTheory.Functor.hullModuleFunctorCompRestrictScalarsIso`: restricting scalars back to
-  the base ring, `hullModuleFunctor` recovers the restricted fibre functor `⟨X⟩.ι ⋙ ω`.
-* `CategoryTheory.Functor.hullEquivalence`: for an exact faithful linear functor to vector
-  spaces, `hullModuleFunctor` is an equivalence `⟨X⟩ ≌ FGModuleCat A_X`.
+* {forward}`CategoryTheory.Functor.hullModuleFunctor`: the functor
+  $`\langle X\rangle \to \operatorname{FGModuleCat}(A_X)`, defined for a fibre functor to modules
+  over a Noetherian ring that preserves monomorphisms and epimorphisms.
+* {forward}`CategoryTheory.Functor.hullModuleFunctor_obj_obj`,
+  {forward}`CategoryTheory.Functor.hullModuleFunctor_map_hom_hom_apply`: it acts on objects and
+  morphisms as $`\omega`.
+* {forward}`CategoryTheory.Functor.hullModuleFunctorCompRestrictScalarsIso`: restricting scalars
+  back to the base ring,
+  {forward (full := CategoryTheory.Functor.hullModuleFunctor)}`hullModuleFunctor` recovers the
+  restricted fibre functor $`\omega \circ \iota_{\langle X\rangle}`.
+* {forward}`CategoryTheory.Functor.hullEquivalence`: for an exact faithful linear functor to vector
+  spaces, {forward (full := CategoryTheory.Functor.hullModuleFunctor)}`hullModuleFunctor` is an
+  equivalence $`\langle X\rangle \simeq \operatorname{FGModuleCat}(A_X)`.
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian categories*, Lemma 2.13 and its proof.
-* A. Huber, S. Müller-Stach, *Periods and Nori motives*, §7.3 and Proposition 7.4.1.
+* P. Deligne, J. S. Milne, _Tannakian categories_, Lemma 2.13 and its proof.
+* A. Huber, S. Müller-Stach, _Periods and Nori motives_, §7.3 and Proposition 7.4.1.
 -/
 
 public section
@@ -80,9 +90,9 @@ variable {R : Type u'} [CommRing R] [IsNoetherianRing R] [Preadditive C] [HasFin
 
 variable (X)
 
-/-- The fibre functor on the hull of `X`, with each fibre `ω Y` regarded as a finitely generated
-module over the algebra `End (⟨X⟩.ι ⋙ ω)` of natural endomorphisms of the restricted fibre
-functor, acting through components. -/
+/-- The fibre functor on the hull of {lean}`X`, with each fibre $`\omega Y` regarded as a finitely
+generated module over the algebra {lean}`End ((subquotientHull X).ι ⋙ ω)` of natural endomorphisms
+of the restricted fibre functor, acting through components. -/
 @[expose] noncomputable def hullModuleFunctor :
     (subquotientHull X).FullSubcategory ⥤ FGModuleCat.{w} (End ((subquotientHull X).ι ⋙ ω)) :=
   ObjectProperty.lift _ ((subquotientHull X).ι ⋙ ω).toNatEndModule fun Y ↦
@@ -93,14 +103,14 @@ functor, acting through components. -/
 
 variable {X}
 
-/-- The module attached by `hullModuleFunctor` to `Y` is the fibre `ω Y`, with the action of
-`End (⟨X⟩.ι ⋙ ω)` through components. -/
+/-- The module attached by {name}`hullModuleFunctor` to {lean}`Y` is the fibre $`\omega Y`, with the
+action of {lean}`End ((subquotientHull X).ι ⋙ ω)` through components. -/
 @[simp]
 theorem hullModuleFunctor_obj_obj (Y : (subquotientHull X).FullSubcategory) :
     ((ω.hullModuleFunctor X).obj Y).obj = ((subquotientHull X).ι ⋙ ω).toNatEndModule.obj Y :=
   (rfl)
 
-/-- `hullModuleFunctor` acts on morphisms as `ω`. -/
+/-- {name}`hullModuleFunctor` acts on morphisms as {lean}`ω`. -/
 @[simp]
 theorem hullModuleFunctor_map_hom_hom_apply {Y Y' : (subquotientHull X).FullSubcategory}
     (g : Y ⟶ Y') (y : ω.obj Y.obj) :
@@ -108,8 +118,8 @@ theorem hullModuleFunctor_map_hom_hom_apply {Y Y' : (subquotientHull X).FullSubc
   (rfl)
 
 variable (X) in
-/-- Restricting scalars back to `R`, `hullModuleFunctor` recovers the fibre functor `ω` on the
-hull of `X`; the components are identities. -/
+/-- Restricting scalars back to {lean}`R`, {name}`hullModuleFunctor` recovers the fibre functor
+{lean}`ω` on the hull of {lean}`X`; the components are identities. -/
 noncomputable def hullModuleFunctorCompRestrictScalarsIso :
     ω.hullModuleFunctor X ⋙ (ModuleCat.isFG _).ι ⋙
         ModuleCat.restrictScalars (algebraMap R (End ((subquotientHull X).ι ⋙ ω))) ≅
@@ -117,13 +127,13 @@ noncomputable def hullModuleFunctorCompRestrictScalarsIso :
   (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight ((ModuleCat.isFG _).liftCompιIso _ _) _ ≪≫
     ((subquotientHull X).ι ⋙ ω).toNatEndModuleCompRestrictScalarsIso
 
-/-- The components of `hullModuleFunctorCompRestrictScalarsIso` are identities. -/
+/-- The components of {name}`hullModuleFunctorCompRestrictScalarsIso` are identities. -/
 theorem hullModuleFunctorCompRestrictScalarsIso_hom_app_hom_apply
     (Y : (subquotientHull X).FullSubcategory) (y : ω.obj Y.obj) :
     ((ω.hullModuleFunctorCompRestrictScalarsIso X).hom.app Y).hom y = y :=
   ((subquotientHull X).ι ⋙ ω).toNatEndModuleCompRestrictScalarsIso_hom_app_hom_apply Y y
 
-/-- The inverse components of `hullModuleFunctorCompRestrictScalarsIso` are identities. -/
+/-- The inverse components of {name}`hullModuleFunctorCompRestrictScalarsIso` are identities. -/
 theorem hullModuleFunctorCompRestrictScalarsIso_inv_app_hom_apply
     (Y : (subquotientHull X).FullSubcategory) (y : ω.obj Y.obj) :
     ((ω.hullModuleFunctorCompRestrictScalarsIso X).inv.app Y).hom y = y :=
@@ -139,8 +149,9 @@ variable [Abelian C] {K : Type w} [Field K] [CategoryTheory.Linear K C]
   (ω : C ⥤ ModuleCat.{w} K) [ω.Additive] [ω.Linear K] [ω.Faithful] [PreservesFiniteLimits ω]
   [ω.PreservesEpimorphisms] {X : C} [FiniteDimensional K (ω.obj X)]
 
-/-- The natural endomorphism of `ω` on the hull of `X` attached to `q ∈ ω P_X`: it sends `ω f p`
-to `ω f q` for every `f : P_X ⟶ Y`, where `p` is the point of `P_X`. -/
+/-- The natural endomorphism of {lean}`ω` on the hull of {lean}`X` attached to $`q \in \omega P_X`:
+it sends $`\omega f p` to $`\omega f q` for every $`f : P_X \longrightarrow Y`, where $`p` is the
+point of $`P_X`. -/
 private noncomputable def hullEndOfPoint :
     ω.obj (ω.hullRepresenting X : C) →+ End ((subquotientHull X).ι ⋙ ω) :=
   AddMonoidHom.mk' (fun q ↦ .of
@@ -161,7 +172,7 @@ private lemma hullEndOfPoint_smul (q : ω.obj (ω.hullRepresenting X : C))
     hullEndOfPoint ω q • y = (ω.map ((ω.hullEvalEquiv Y.property).symm y)).hom q :=
   (rfl)
 
-/-- The natural endomorphism attached to the point of `P_X` is the identity. -/
+/-- The natural endomorphism attached to the point of $`P_X` is the identity. -/
 private lemma hullEndOfPoint_point :
     hullEndOfPoint (X := X) ω (ω.fiberSpanPoint (ω.hullBasisPoint X)) = 1 := by
   refine End.ext (NatTrans.ext (funext fun Y ↦ ?_))
@@ -169,8 +180,8 @@ private lemma hullEndOfPoint_point :
   rw [← natEndModule_smul, hullEndOfPoint_smul]
   simp
 
-/-- `hullEndOfPoint` is `End (⟨X⟩.ι ⋙ ω)`-linear: it identifies the algebra with the regular
-module `ω P_X`. -/
+/-- {name}`hullEndOfPoint` is {lean}`End ((subquotientHull X).ι ⋙ ω)`-linear: it identifies the
+algebra with the regular module $`\omega P_X`. -/
 private lemma hullEndOfPoint_app (η : End ((subquotientHull X).ι ⋙ ω))
     (q : ω.obj (ω.hullRepresenting X : C)) :
     hullEndOfPoint ω ((η.asHom.app ⟨_, ω.subquotientHull_hullRepresenting X⟩).hom q) =
@@ -180,8 +191,8 @@ private lemma hullEndOfPoint_app (η : End ((subquotientHull X).ι ⋙ ω))
   simp only [← natEndModule_smul, mul_smul, hullEndOfPoint_smul]
   exact ω.map_hom_app_hom_apply η (Y := ⟨_, ω.subquotientHull_hullRepresenting X⟩) _ q
 
-/-- The value of a morphism out of a finite direct sum of copies of `P_X`, assembled from
-morphisms with prescribed values `y j` at the point of `P_X`. -/
+/-- The value of a morphism out of a finite direct sum of copies of $`P_X`, assembled from
+morphisms with prescribed values $`y(j)` at the point of $`P_X`. -/
 private lemma map_biproductDesc_apply {ι : Type} [Fintype ι]
     {Y : (subquotientHull X).FullSubcategory} (y : ι → ((subquotientHull X).ι ⋙ ω).obj Y)
     (v : ω.obj (⨁ fun _ : ι ↦ (ω.hullRepresenting X : C))) :
@@ -192,8 +203,8 @@ private lemma map_biproductDesc_apply {ι : Type} [Fintype ι]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [hullEndOfPoint_smul, map_biproductDesc_map_ι_apply]
 
-/-- Every `End (⟨X⟩.ι ⋙ ω)`-linear map between fibres of objects of the hull of `X` is `ω g` for
-some morphism `g`. -/
+/-- Every {lean}`End ((subquotientHull X).ι ⋙ ω)`-linear map between fibres of objects of the hull
+of {lean}`X` is $`\omega g` for some morphism $`g`. -/
 private lemma exists_map_eq {Y Y' : (subquotientHull X).FullSubcategory}
     (φ : ((subquotientHull X).ι ⋙ ω).obj Y →ₗ[End ((subquotientHull X).ι ⋙ ω)]
       ((subquotientHull X).ι ⋙ ω).obj Y') :
@@ -218,8 +229,9 @@ private lemma exists_map_eq {Y Y' : (subquotientHull X).FullSubcategory}
   obtain ⟨v, rfl⟩ := hsurj y
   rw [← ModuleCat.comp_apply, ← ω.map_comp, Abelian.comp_epiDesc, h₂]
 
-/-- Every `End (⟨X⟩.ι ⋙ ω)`-submodule of a fibre `ω Y`, for `Y` in the hull of `X`, is the image
-of `ω f` for a morphism `f` from a finite direct sum of copies of `P_X`. -/
+/-- Every {lean}`End ((subquotientHull X).ι ⋙ ω)`-submodule of a fibre $`\omega Y`, for {lean}`Y` in
+the hull of {lean}`X`, is the image of $`\omega f` for a morphism $`f` from a finite direct sum of
+copies of $`P_X`. -/
 private lemma exists_range_eq {Y : (subquotientHull X).FullSubcategory}
     (N : Submodule (End ((subquotientHull X).ι ⋙ ω)) (((subquotientHull X).ι ⋙ ω).obj Y)) :
     ∃ (n : ℕ) (f : (⨁ fun _ : Fin n ↦ (ω.hullRepresenting X : C)) ⟶ Y.obj),
@@ -238,8 +250,8 @@ private lemma exists_range_eq {Y : (subquotientHull X).FullSubcategory}
     rw [map_biproductDesc_apply]
     exact N.sum_mem fun j _ ↦ N.smul_mem _ (b j).property
 
-/-- The `End (⟨X⟩.ι ⋙ ω)`-linear map from the fibre of `n` copies of `P_X` to a module `M`
-sending the point of the `j`-th copy to `s j`. -/
+/-- The {lean}`End ((subquotientHull X).ι ⋙ ω)`-linear map from the fibre of {lean}`n` copies of
+$`P_X` to a module {lean}`M` sending the point of the $`j`-th copy to $`s(j)`. -/
 private noncomputable def biproductLinearMap {n : ℕ}
     {M : Type*} [AddCommGroup M] [Module (End ((subquotientHull X).ι ⋙ ω)) M] (s : Fin n → M) :
     ((subquotientHull X).ι ⋙ ω).obj
@@ -261,8 +273,8 @@ private lemma biproductLinearMap_map_ι {n : ℕ}
       ((ω.map (biproduct.ι _ j)).hom (ω.fiberSpanPoint (ω.hullBasisPoint X))) = s j := by
   simp [biproductLinearMap, map_π_map_ι_apply, apply_ite, ite_smul, hullEndOfPoint_point]
 
-/-- Every finitely generated `End (⟨X⟩.ι ⋙ ω)`-module is isomorphic to the fibre of an object of
-the hull of `X`. -/
+/-- Every finitely generated {lean}`End ((subquotientHull X).ι ⋙ ω)`-module is isomorphic to the
+fibre of an object of the hull of {lean}`X`. -/
 private lemma exists_iso (M : FGModuleCat.{w} (End ((subquotientHull X).ι ⋙ ω))) :
     ∃ Y, Nonempty (((subquotientHull X).ι ⋙ ω).toNatEndModule.obj Y ≅ M.obj) := by
   have : Module.Finite (End ((subquotientHull X).ι ⋙ ω)) M.obj := M.property
@@ -294,15 +306,15 @@ private lemma exists_iso (M : FGModuleCat.{w} (End ((subquotientHull X).ι ⋙ �
   exact ⟨⟨_, hY⟩, ⟨LinearEquiv.toModuleIso ((π.hom.quotKerEquivOfSurjective hπ).symm ≪≫ₗ
     Submodule.quotEquivOfEq _ _ hker ≪≫ₗ ρ.quotKerEquivOfSurjective hρ)⟩⟩
 
-/-- Every `End (⟨X⟩.ι ⋙ ω)`-linear map between fibres of objects of the hull of `X` is the image
-under `ω` of a morphism. -/
+/-- Every {lean}`End ((subquotientHull X).ι ⋙ ω)`-linear map between fibres of objects of the hull
+of {lean}`X` is the image under {lean}`ω` of a morphism. -/
 instance : (((subquotientHull X).ι ⋙ ω).toNatEndModule).Full where
   map_surjective {Y Y'} φ := by
     obtain ⟨g, hg⟩ := exists_map_eq ω φ.hom
     exact ⟨ObjectProperty.homMk g, ModuleCat.hom_ext (LinearMap.ext fun y ↦
       (toNatEndModule_map_hom_apply _ _ y).trans (hg y))⟩
 
-/-- `hullModuleFunctor` is an equivalence of categories. -/
+/-- {name}`hullModuleFunctor` is an equivalence of categories. -/
 instance : (ω.hullModuleFunctor X).IsEquivalence where
   faithful := Functor.Faithful.of_comp_iso ((ModuleCat.isFG _).liftCompιIso _ _)
   full := Functor.Full.of_comp_faithful_iso ((ModuleCat.isFG _).liftCompιIso _ _)
@@ -311,10 +323,11 @@ instance : (ω.hullModuleFunctor X).IsEquivalence where
     exact ⟨Y, ⟨(ModuleCat.isFG _).isoMk e⟩⟩
 
 variable (X) in
-/-- For an exact faithful `K`-linear functor `ω` to vector spaces and an object `X` with
-finite-dimensional fibre, the hull `⟨X⟩` of subquotients of finite direct sums of copies of `X`
-is equivalent, through `ω`, to the category of finitely generated modules over the algebra
-`End (⟨X⟩.ι ⋙ ω)` of natural endomorphisms of the restricted fibre functor. -/
+/-- For an exact faithful {lean}`K`-linear functor {lean}`ω` to vector spaces and an object
+{lean}`X` with finite-dimensional fibre, the hull $`\langle X\rangle` of subquotients of finite
+direct sums of copies of {lean}`X` is equivalent, through {lean}`ω`, to the category of finitely
+generated modules over the algebra {lean}`End ((subquotientHull X).ι ⋙ ω)` of natural endomorphisms
+of the restricted fibre functor. -/
 noncomputable def hullEquivalence :
     (subquotientHull X).FullSubcategory ≌ FGModuleCat.{w} (End ((subquotientHull X).ι ⋙ ω)) :=
   (ω.hullModuleFunctor X).asEquivalence

@@ -8,78 +8,84 @@ module
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Combinatorics.Brauer.Flip
 public import TauCeti.Combinatorics.Brauer.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labellings of Brauer diagrams that are constant on arcs
 
-Label the boundary points of a Brauer diagram `D` on `k` strands by elements of a type `ι`: a
-bottom labelling `u : Fin k → ι` and a top labelling `v : Fin k → ι`, assembled into
-`Sum.elim u v`. The labelling is **constant on arcs** (`TauCeti.BrauerDiagram.IsConstantOnArcs`)
-when the two endpoints of every arc carry the same label. These are the matrix entries of the
-action of the Brauer algebra on the tensor power of `V = ι → R` with its standard symmetric form:
-the coefficient of the output basis tensor `v` in the image of the input basis tensor `u` under `D`
-is `1` when `Sum.elim u v` is constant on the arcs of `D`, and `0` otherwise. A cap of `D`
-contracts two input slots through the form, which pairs equal coordinates; a cup expands two
-output slots through the copairing `∑ c, e_c ⊗ e_c`; and a through strand copies a coordinate.
+Label the boundary points of a Brauer diagram $`D` on $`k` strands by elements of a type $`\iota`: a
+bottom labelling {forward_lean}`(u : Fin k → ι)` and a top labelling
+{forward_lean}`(v : Fin k → ι)`, assembled into {forward_lean}`Sum.elim u v`. The labelling is
+*constant on arcs* ({forward}`TauCeti.BrauerDiagram.IsConstantOnArcs`) when the two endpoints of
+every arc carry the same label. These are the matrix entries of the action of the Brauer algebra on
+the tensor power of $`V = \iota \to R` with its standard symmetric form: the coefficient of the
+output basis tensor $`v` in the image of the input basis tensor $`u` under $`D` is $`1` when
+{forward_lean}`Sum.elim u v` is constant on the arcs of $`D`, and $`0` otherwise. A cap of $`D`
+contracts two input slots through the form, which pairs equal coordinates; a cup expands two output
+slots through the copairing $`\sum_c e_c \otimes e_c`; and a through strand copies a coordinate.
 
 The point of this file is that these entries multiply according to the loop rule of the Brauer
-algebra. Stack `D₁` above `D₂`, with bottom labels `u` and top labels `v`, and count the labellings
-`m` of the middle boundary for which both `Sum.elim m v` is constant on the arcs of `D₁` and
-`Sum.elim u m` on the arcs of `D₂`. There is such a middle labelling only if `Sum.elim u v` is
-constant on the arcs of the composite `TauCeti.composeDiagram D₁ D₂`, since a label is carried
-unchanged along each strand of the stack (`TauCeti.BrauerDiagram.IsConstantOnArcs.composeDiagram`).
-Conversely, when it is, the middle labels on the strands are forced while the label on each closed
-middle loop is free, so there are exactly `|ι| ^ c` of them with `c = TauCeti.middleLoopCount D₁ D₂`
-(`TauCeti.BrauerDiagram.natCard_middleLabelling`). That is the identity
-`M(D₁) * M(D₂) = |ι| ^ c • M(D₁ ∘ D₂)` for the matrices of the action, which makes it an action of
-the Brauer algebra `B_k(|ι|)`.
+algebra. Stack $`D_1` above $`D_2`, with bottom labels $`u` and top labels $`v`, and count the
+labellings $`m` of the middle boundary for which both {forward_lean}`Sum.elim m v` is constant on
+the arcs of $`D_1` and {forward_lean}`Sum.elim u m` on the arcs of $`D_2`. There is such a middle
+labelling only if {forward_lean}`Sum.elim u v` is constant on the arcs of the composite
+{forward_lean}`TauCeti.composeDiagram D₁ D₂`, since a label is carried unchanged along each strand
+of the stack ({forward}`TauCeti.BrauerDiagram.IsConstantOnArcs.composeDiagram`). Conversely, when it
+is, the middle labels on the strands are forced while the label on each closed middle loop is free,
+so there are exactly $`|\iota|^c` of them with {forward_lean}`c = TauCeti.middleLoopCount D₁ D₂`
+({forward}`TauCeti.BrauerDiagram.natCard_middleLabelling`). That is the identity
+$`M(D_1) \cdot M(D_2) = |\iota|^c \cdot M(D_1 \circ D_2)` for the matrices of the action, which
+makes it an action of the Brauer algebra $`B_k(|\iota|)`.
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.IsConstantOnArcs`: a labelling of the boundary points is constant on the
-  arcs of a diagram.
-* `TauCeti.BrauerDiagram.isConstantOnArcsEquiv`: a labelling constant on the arcs of a diagram is
-  the same as a free choice of one label per arc, read at the lower ends.
+* {forward}`TauCeti.BrauerDiagram.IsConstantOnArcs`: a labelling of the boundary points is constant
+  on the arcs of a diagram.
+* {forward}`TauCeti.BrauerDiagram.isConstantOnArcsEquiv`: a labelling constant on the arcs of a
+  diagram is the same as a free choice of one label per arc, read at the lower ends.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.isConstantOnArcs_permToBrauer_iff`: the labellings constant on the arcs
-  of a permutation diagram are those whose top labels are the bottom labels moved along the
+* {forward}`TauCeti.BrauerDiagram.isConstantOnArcs_permToBrauer_iff`: the labellings constant on the
+  arcs of a permutation diagram are those whose top labels are the bottom labels moved along the
   permutation.
-* `TauCeti.BrauerDiagram.isConstantOnArcs_capCup_iff`: the labellings constant on the arcs of a
-  cap-cup diagram.
-* `TauCeti.BrauerDiagram.isConstantOnArcs_flip_iff`: reflecting a diagram exchanges the bottom and
-  top labels.
-* `TauCeti.BrauerDiagram.isConstantOnArcs_congr_comp_symm_iff`: transporting a diagram along a
-  permutation of the boundary points transports the labellings constant on its arcs.
-* `TauCeti.BrauerDiagram.exists_forall_isConstantOnArcs_iff_eq`: with at least `k` labels, giving
-  the arcs of a diagram distinct labels produces a labelling constant on the arcs of that diagram
-  and of no other.
-* `TauCeti.BrauerDiagram.IsConstantOnArcs.composeDiagram`: a labelling of a stack constant on the
-  arcs of both diagrams restricts to the outer boundary as a labelling constant on the arcs of the
-  composite.
-* `TauCeti.BrauerDiagram.natCard_middleLabelling`: **the loop rule for labellings**; given a
+* {forward}`TauCeti.BrauerDiagram.isConstantOnArcs_capCup_iff`: the labellings constant on the arcs
+  of a cap-cup diagram.
+* {forward}`TauCeti.BrauerDiagram.isConstantOnArcs_flip_iff`: reflecting a diagram exchanges the
+  bottom and top labels.
+* {forward}`TauCeti.BrauerDiagram.isConstantOnArcs_congr_comp_symm_iff`: transporting a diagram
+  along a permutation of the boundary points transports the labellings constant on its arcs.
+* {forward}`TauCeti.BrauerDiagram.exists_forall_isConstantOnArcs_iff_eq`: with at least $`k` labels,
+  giving the arcs of a diagram distinct labels produces a labelling constant on the arcs of that
+  diagram and of no other.
+* {forward}`TauCeti.BrauerDiagram.IsConstantOnArcs.composeDiagram`: a labelling of a stack constant
+  on the arcs of both diagrams restricts to the outer boundary as a labelling constant on the arcs
+  of the composite.
+* {forward}`TauCeti.BrauerDiagram.natCard_middleLabelling`: *the loop rule for labellings*; given a
   labelling of the outer boundary constant on the arcs of the composite, its extensions to the
-  middle boundary number `|ι| ^ middleLoopCount D₁ D₂`.
+  middle boundary number $`|\iota|` to the power
+  {forward_lean (ns := TauCeti.BrauerDiagram)}`middleLoopCount D₁ D₂`.
 
 ## Implementation notes
 
 The count is proved by restricting a middle labelling to the least points of the closed middle
-loops, the points counted by `TauCeti.middleLoopCount`. That restriction is injective because every
-middle point off the loops is joined in the middle graph to a point carrying a through strand of
-one of the two diagrams, whose label is the label of an outer point. It is surjective because those
-forced labels are consistent: the middle points joined to the through strand at an outer point `y`
-all lie on the strand of the stack that starts at `y`, so the outer points whose labels they are
-forced to carry are `y` and the far end of that strand, which carry the same label once the outer
-labelling is constant on the arcs of the composite. The strand is followed with
-`TauCeti.stackStart` and `TauCeti.stackStep`, the walk through which
-`TauCeti.composeDiagram_val_eq_iff` describes the composite.
+loops, the points counted by {name}`TauCeti.middleLoopCount`. That restriction is injective because
+every middle point off the loops is joined in the middle graph to a point carrying a through strand
+of one of the two diagrams, whose label is the label of an outer point. It is surjective because
+those forced labels are consistent: the middle points joined to the through strand at an outer point
+$`y` all lie on the strand of the stack that starts at $`y`, so the outer points whose labels they
+are forced to carry are $`y` and the far end of that strand, which carry the same label once the
+outer labelling is constant on the arcs of the composite. The strand is followed with
+{name}`TauCeti.stackStart` and {name}`TauCeti.stackStep`, the walk through which
+{name}`TauCeti.composeDiagram_val_eq_iff` describes the composite.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -91,8 +97,8 @@ variable {k : ℕ} {ι : Type*}
 
 namespace BrauerDiagram
 
-/-- A labelling `ℓ` of the boundary points of the Brauer diagram `D` is **constant on arcs** when
-the two endpoints of every arc of `D` carry the same label. -/
+/-- A labelling {lean}`ℓ` of the boundary points of the Brauer diagram {lean}`D` is *constant on
+arcs* when the two endpoints of every arc of {lean}`D` carry the same label. -/
 def IsConstantOnArcs (D : BrauerDiagram k) (ℓ : Fin k ⊕ Fin k → ι) : Prop :=
   ∀ x, ℓ (D.val x) = ℓ x
 
@@ -105,8 +111,8 @@ instance [DecidableEq ι] (D : BrauerDiagram k) (ℓ : Fin k ⊕ Fin k → ι) :
     Decidable (D.IsConstantOnArcs ℓ) :=
   inferInstanceAs (Decidable (∀ x, ℓ (D.val x) = ℓ x))
 
-/-- **Labellings of a permutation diagram.** A labelling is constant on the arcs of the diagram of
-`σ` exactly when the top point `σ i` carries the label of the bottom point `i`. -/
+/-- *Labellings of a permutation diagram.* A labelling is constant on the arcs of the diagram of
+{lean}`σ` exactly when the top point $`\sigma i` carries the label of the bottom point $`i`. -/
 theorem isConstantOnArcs_permToBrauer_iff (σ : Equiv.Perm (Fin k)) (u v : Fin k → ι) :
     (permToBrauer σ).IsConstantOnArcs (Sum.elim u v) ↔ ∀ i, v (σ i) = u i := by
   refine ⟨fun h i => by simpa using h (Sum.inl i), fun h x => ?_⟩
@@ -114,7 +120,7 @@ theorem isConstantOnArcs_permToBrauer_iff (σ : Equiv.Perm (Fin k)) (u v : Fin k
   · simpa using h i
   · simpa using (h (σ.symm j)).symm
 
-/-- **Labellings of a cap-cup diagram.** A labelling is constant on the arcs of `capCup a b`
+/-- *Labellings of a cap-cup diagram.* A labelling is constant on the arcs of {lean}`capCup a b`
 exactly when the two capped bottom points carry the same label, the two cupped top points carry
 the same label, and every other top point carries the label of the bottom point below it. -/
 theorem isConstantOnArcs_capCup_iff {a b : Fin k} (hab : a ≠ b) (u v : Fin k → ι) :
@@ -140,8 +146,8 @@ theorem isConstantOnArcs_capCup_iff {a b : Fin k} (hab : a ≠ b) (u v : Fin k �
 
 section LowerEnd
 
-/-- A labelling constant on the arcs of `D` is the same as a free choice of a label at each lower
-end. -/
+/-- A labelling constant on the arcs of {lean}`D` is the same as a free choice of a label at each
+lower end. -/
 def isConstantOnArcsEquiv (D : BrauerDiagram k) :
     {m : Fin k ⊕ Fin k → ι // D.IsConstantOnArcs m} ≃ ({x // D.IsLowerEnd x} → ι) where
   toFun m x := m.val x
@@ -173,9 +179,9 @@ theorem isConstantOnArcsEquiv_symm_apply (D : BrauerDiagram k) (g : {x // D.IsLo
       else g ⟨D.val x, D.isLowerEnd_val_of_not_isLowerEnd h⟩ :=
   (rfl)
 
-/-- **A labelling that singles out a diagram.** With at least `k` labels, some labelling of the
-boundary points, one that gives the `k` arcs of `D` pairwise distinct labels, is constant on the
-arcs of `D` and of no other Brauer diagram. -/
+/-- *A labelling that singles out a diagram.* With at least {lean}`k` labels, some labelling of the
+boundary points, one that gives the {lean}`k` arcs of {lean}`D` pairwise distinct labels, is
+constant on the arcs of {lean}`D` and of no other Brauer diagram. -/
 theorem exists_forall_isConstantOnArcs_iff_eq [Fintype ι] (hk : k ≤ Fintype.card ι)
     (D : BrauerDiagram k) :
     ∃ ℓ : Fin k ⊕ Fin k → ι, ∀ D' : BrauerDiagram k, D'.IsConstantOnArcs ℓ ↔ D' = D := by
@@ -199,16 +205,16 @@ theorem exists_forall_isConstantOnArcs_iff_eq [Fintype ι] (hk : k ≤ Fintype.c
 
 end LowerEnd
 
-/-- **Reflecting a diagram exchanges the bottom and top labels**: a labelling is constant on the
-arcs of `D.flip` exactly when, read with its bottom and top points exchanged, it is constant on
-the arcs of `D`. -/
+/-- *Reflecting a diagram exchanges the bottom and top labels*: a labelling is constant on the arcs
+of {lean}`D.flip` exactly when, read with its bottom and top points exchanged, it is constant on the
+arcs of {lean}`D`. -/
 @[simp]
 theorem isConstantOnArcs_flip_iff (D : BrauerDiagram k) (ℓ : Fin k ⊕ Fin k → ι) :
     D.flip.IsConstantOnArcs ℓ ↔ D.IsConstantOnArcs (ℓ ∘ Sum.swap) := by
   simp only [isConstantOnArcs_def, flip_val, Function.comp_apply]
   exact ⟨fun h x => by simpa using h x.swap, fun h x => by simpa using h x.swap⟩
 
-/-- **Permuting the boundary points transports labellings.** A permutation of the boundary points
+/-- *Permuting the boundary points transports labellings.* A permutation of the boundary points
 carries a labelling constant on the arcs of a diagram to a labelling constant on the arcs of the
 permuted diagram. -/
 theorem isConstantOnArcs_congr_comp_symm_iff (π : Equiv.Perm (Fin k ⊕ Fin k))
@@ -225,8 +231,8 @@ section Stack
 
 variable {D₁ D₂ : BrauerDiagram k} {u v m : Fin k → ι}
 
-/-- The label of a point reached by `TauCeti.stackStart` or `TauCeti.stackStep`: an outer point
-carries its outer label, and a middle state carries the label of its middle point. -/
+/-- The label of a point reached by {name}`TauCeti.stackStart` or {name}`TauCeti.stackStep`: an
+outer point carries its outer label, and a middle state carries the label of its middle point. -/
 private def stateLabel (u v m : Fin k → ι) : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → ι :=
   Sum.elim (Sum.elim u v) fun s => m (middlePoint s)
 
@@ -250,10 +256,10 @@ private theorem stateLabel_stackStep (h₁ : D₁.IsConstantOnArcs (Sum.elim m v
   · have h := h₂ (Sum.inr a)
     rcases hD : D₂.val (Sum.inr a) with i | a' <;> simp_all [stateLabel]
 
-/-- **Labels are carried along strands.** If a labelling of the stack of `D₁` above `D₂` is
-constant on the arcs of both diagrams, its restriction to the outer boundary is constant on the
-arcs of the composite `TauCeti.composeDiagram D₁ D₂`: each strand carries one label from end to
-end. -/
+/-- *Labels are carried along strands.* If a labelling of the stack of {lean}`D₁` above {lean}`D₂`
+is constant on the arcs of both diagrams, its restriction to the outer boundary is constant on the
+arcs of the composite {lean}`TauCeti.composeDiagram D₁ D₂`: each strand carries one label from end
+to end. -/
 theorem IsConstantOnArcs.composeDiagram (h₁ : D₁.IsConstantOnArcs (Sum.elim m v))
     (h₂ : D₂.IsConstantOnArcs (Sum.elim u m)) :
     (composeDiagram D₁ D₂).IsConstantOnArcs (Sum.elim u v) := by
@@ -277,8 +283,8 @@ theorem IsConstantOnArcs.composeDiagram (h₁ : D₁.IsConstantOnArcs (Sum.elim 
 
 /-! ### Middle points with a through strand -/
 
-/-- The outer point `z` is reached from the middle point `b` along a through strand: of `D₁` up
-to the top point `z`, or of `D₂` down to the bottom point `z`. -/
+/-- The outer point {lean}`z` is reached from the middle point {lean}`b` along a through strand: of
+{lean}`D₁` up to the top point {lean}`z`, or of {lean}`D₂` down to the bottom point {lean}`z`. -/
 private def IsAttach (D₁ D₂ : BrauerDiagram k) (b : Fin k) (z : Fin k ⊕ Fin k) : Prop :=
   (z.isRight ∧ D₁.val (Sum.inl b) = z) ∨ (z.isLeft ∧ D₂.val (Sum.inr b) = z)
 
@@ -298,8 +304,8 @@ private theorem not_onMiddleLoop_of_isAttach {b : Fin k} {z : Fin k ⊕ Fin k}
   · exact not_onMiddleLoop_of_isThrough_left (by rcases z <;> simp_all [isThrough_def])
   · exact not_onMiddleLoop_of_isThrough_right (by rcases z <;> simp_all [isThrough_def])
 
-/-- The strand of the stack that starts at the outer end `y` of a through strand at the middle
-point `a` crosses the middle boundary at `a`. -/
+/-- The strand of the stack that starts at the outer end {lean}`y` of a through strand at the middle
+point {lean}`a` crosses the middle boundary at {lean}`a`. -/
 private theorem exists_stackStart_eq_inr {a : Fin k} {y : Fin k ⊕ Fin k}
     (hy : IsAttach D₁ D₂ a y) : ∃ s, stackStart D₁ D₂ y = Sum.inr s ∧ middlePoint s = a := by
   rcases hy with ⟨hy, h⟩ | ⟨hy, h⟩
@@ -314,8 +320,9 @@ private theorem exists_stackStart_eq_inr {a : Fin k} {y : Fin k ⊕ Fin k}
 private abbrev StackRel (D₁ D₂ : BrauerDiagram k) (s t : Fin k ⊕ Fin k) : Prop :=
   stackStep D₁ D₂ s = Sum.inr t
 
-/-- **The ends of a strand.** A through strand at a middle point visited by the strand of the
-stack starting at the outer point `y` leads back to `y` or on to the far end of that strand. -/
+/-- *The ends of a strand.* A through strand at a middle point visited by the strand of the stack
+starting at the outer point {lean}`y` leads back to {lean}`y` or on to the far end of that strand.
+-/
 private theorem eq_or_composeDiagram_val_eq_of_isAttach {y : Fin k ⊕ Fin k}
     {s₀ s : Fin k ⊕ Fin k} (h₀ : stackStart D₁ D₂ y = Sum.inr s₀)
     (hs : Relation.ReflTransGen (StackRel D₁ D₂) s₀ s) {z : Fin k ⊕ Fin k}
@@ -324,7 +331,7 @@ private theorem eq_or_composeDiagram_val_eq_of_isAttach {y : Fin k ⊕ Fin k}
   · exact eq_or_composeDiagram_val_eq_inr_of_reflTransGen_stackStep h₀ hs h
   · exact eq_or_composeDiagram_val_eq_inl_of_reflTransGen_stackStep h₀ hs h
 
-/-- **The forced labels are consistent.** If the outer labelling is constant on the arcs of the
+/-- *The forced labels are consistent.* If the outer labelling is constant on the arcs of the
 composite, then two through strands at middle points joined in the middle graph end at outer
 points with the same label. -/
 private theorem label_eq_of_isAttach (hC : (composeDiagram D₁ D₂).IsConstantOnArcs (Sum.elim u v))
@@ -462,13 +469,13 @@ private theorem restrictLoopMin_surjective
   exact ⟨⟨m, hm⟩, funext fun p => hloop ((isMiddleLoopMin_def D₁ D₂ _).mp p.property).1 p.property
       .refl⟩
 
-/-- **The loop rule for labellings.** Stack `D₁` above `D₂` and label the outer boundary by
-`Sum.elim u v`, constant on the arcs of the composite `TauCeti.composeDiagram D₁ D₂`. Its
-extensions by a labelling `m` of the middle boundary, constant on the arcs of both diagrams, number
-`|ι| ^ c` with `c = TauCeti.middleLoopCount D₁ D₂`: the labels on the strands are forced, and the
-label of each closed middle loop is free. No finiteness of `ι` is needed: for an infinite `ι` both
-sides are `1` when there is no loop and `0` (the value of `Nat.card` on infinite types) when there
-is one. -/
+/-- *The loop rule for labellings.* Stack {lean}`D₁` above {lean}`D₂` and label the outer boundary
+by {lean}`Sum.elim u v`, constant on the arcs of the composite {lean}`TauCeti.composeDiagram D₁ D₂`.
+Its extensions by a labelling $`m` of the middle boundary, constant on the arcs of both diagrams,
+number $`|\iota|^c` with {forward_lean}`c = TauCeti.middleLoopCount D₁ D₂`: the labels on the
+strands are forced, and the label of each closed middle loop is free. No finiteness of {lean}`ι` is
+needed: for an infinite {lean}`ι` both sides are $`1` when there is no loop and $`0` (the value of
+{name}`Nat.card` on infinite types) when there is one. -/
 theorem natCard_middleLabelling (hC : (composeDiagram D₁ D₂).IsConstantOnArcs (Sum.elim u v)) :
     Nat.card {m : Fin k → ι // D₁.IsConstantOnArcs (Sum.elim m v) ∧
       D₂.IsConstantOnArcs (Sum.elim u m)} = Nat.card ι ^ middleLoopCount D₁ D₂ := by

@@ -8,34 +8,38 @@ module
 public import TauCeti.Combinatorics.AssociationScheme.Basic
 
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect sets in an association scheme
 
-For a class function `rel : X → X → Fin (d + 1)` and a set `I` of classes, a set `Y` of points is
-`I`-perfect (`TauCeti.IsPerfectSet`) when every point lies in a class of `I` with exactly
-one point of `Y`; that is, the `I`-spheres `{x | rel y x ∈ I}` about the points `y ∈ Y` partition
-`X`. On an association scheme the `I`-sphere about every point has `∑_(i ∈ I) v_i` points, which
-gives the sphere-packing identity.
+For a class function $`\operatorname{rel} : X \to X \to \operatorname{Fin}(d + 1)` and a set $`I` of
+classes, a set $`Y` of points is $`I`-perfect ({forward}`TauCeti.IsPerfectSet`) when every point
+lies in a class of $`I` with exactly one point of $`Y`; that is, the $`I`-spheres
+$`\{x \mid \operatorname{rel}(y, x) \in I\}` about the points $`y \in Y` partition $`X`. On an
+association scheme the $`I`-sphere about every point has $`\sum_{i \in I} v_i` points, which gives
+the sphere-packing identity.
 
 ## Main definitions
 
-* `TauCeti.IsPerfectSet`: `Y` is `I`-perfect for `rel`.
+* {forward}`TauCeti.IsPerfectSet`: $`Y` is $`I`-perfect for {tactic}`rel`.
 
 ## Main results
 
-* `TauCeti.IsPerfectSet.card_mul_sum_valency`: on an association scheme an `I`-perfect
-  set `Y` has `|Y| ∑_(i ∈ I) v_i = |X|`.
+* {forward}`TauCeti.IsPerfectSet.card_mul_sum_valency`: on an association scheme an $`I`-perfect
+  set $`Y` has $`|Y| \sum_{i \in I} v_i = |X|`.
 
 ## References
 
-* A. E. Brouwer, A. M. Cohen, A. Neumaier, *Distance-Regular Graphs*, Ergebnisse der Mathematik
+* A. E. Brouwer, A. M. Cohen, A. Neumaier, _Distance-Regular Graphs_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete (3) 18, Springer, 1989, §2.5, p. 56.
 
-The definition and the counting argument are adapted from `IsPerfect` and
-`IsPerfect.card_mul_sum_valency` in
-`ASGT/AssociationSchemesAndDistanceRegularGraphs/PerfectCodes.lean` of lean-ASGT
-(https://github.com/bjbraams/lean-ASGT).
+The definition and the counting argument are adapted from the source's perfect-set definition and
+the source's counting lemma (the analogue of {forward}`TauCeti.IsPerfectSet.card_mul_sum_valency`)
+in the file PerfectCodes.lean of the directory ASGT/AssociationSchemesAndDistanceRegularGraphs
+of lean-ASGT (https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -46,19 +50,20 @@ namespace TauCeti
 
 variable {X : Type*} {d : ℕ}
 
-/-- A set `Y` of points is **`I`-perfect** for the class function `rel` when every point `x` is
-in a class of `I` with exactly one point of `Y`, that is, there is exactly one `y ∈ Y` with
-`rel y x ∈ I`. -/
+/-- A set {lean}`Y` of points is *{lean}`I`-perfect* for the class function {lean}`rel` when every
+point $`x` is in a class of {lean}`I` with exactly one point of {lean}`Y`, that is, there is exactly
+one $`y \in Y` with $`\operatorname{rel}(y, x) \in I`. -/
 def IsPerfectSet (rel : X → X → Fin (d + 1)) (I : Finset (Fin (d + 1))) (Y : Finset X) : Prop :=
   ∀ x, ∃! y, y ∈ Y ∧ rel y x ∈ I
 
-/-- Unfolds `IsPerfectSet`: every point is in a class of `I` with exactly one point of `Y`. -/
+/-- Unfolds {name}`IsPerfectSet`: every point is in a class of {lean}`I` with exactly one point of
+{lean}`Y`. -/
 theorem isPerfectSet_iff {rel : X → X → Fin (d + 1)} {I : Finset (Fin (d + 1))}
     {Y : Finset X} : IsPerfectSet rel I Y ↔ ∀ x, ∃! y, y ∈ Y ∧ rel y x ∈ I :=
   Iff.rfl
 
-/-- **Sphere packing in an association scheme.** If `Y` is an `I`-perfect set of an association
-scheme with valencies `v_i`, then `|Y| ∑_(i ∈ I) v_i = |X|`. -/
+/-- *Sphere packing in an association scheme.* If {lean}`Y` is an {lean}`I`-perfect set of an
+association scheme with valencies $`v_i`, then $`|Y| \sum_{i \in I} v_i = |X|`. -/
 theorem IsPerfectSet.card_mul_sum_valency [Fintype X] {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {I : Finset (Fin (d + 1))} {Y : Finset X}
     (hY : IsPerfectSet rel I Y) :

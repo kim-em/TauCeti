@@ -7,26 +7,32 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
 public import TauCeti.Algebra.Category.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of units
 
 This file constructs the sheaf of units of a sheaf of commutative rings. We regard the
-multiplicative group of units additively, so that the result takes values in `AddCommGrpCat` and
-can be used with kernels and cokernels in the abelian category of sheaves of abelian groups.
+multiplicative group of units additively, so that the result takes values in {name}`AddCommGrpCat`
+and can be used with kernels and cokernels in the abelian category of sheaves of abelian groups.
 
 The construction is pointwise: the units functor is a right adjoint and therefore preserves the
-limits in the sheaf condition. Thus a sheaf of commutative rings `F` gives a sheaf whose sections
-over `U` are `Additive (F(U)ˣ)`. The universe of the rings of sections is independent of
-the object and morphism universes of the site.
+limits in the sheaf condition. Thus a sheaf of commutative rings $`F` gives a sheaf whose sections
+over $`U` are $`\operatorname{Additive}(F(U)^\times)`. The universe of the rings of sections is
+independent of the object and morphism universes of the site.
 
 The sections and the restriction maps of the resulting sheaf are computed by
-`additiveUnitsFunctor_obj_obj` and `additiveUnitsFunctor_obj_map_apply`.
+{forward (full := CategoryTheory.Sheaf.additiveUnitsFunctor_obj_obj)}`additiveUnitsFunctor_obj_obj`
+and
+{forward (full := CategoryTheory.Sheaf.additiveUnitsFunctor_obj_map_apply)}`additiveUnitsFunctor_obj_map_apply`.
 
 This is the categorical input for the Cartier-divisor sheaf
-`𝒦_X^× / 𝒪_X^×` in `TauCeti/AlgebraicGeometry/CartierDivisor/Basic.lean`. No formalization is
-vendored; the construction composes Mathlib's `CommMonCat.units`, the multiplicative-to-additive
-equivalence, and `CategoryTheory.sheafCompose`.
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times` in
+{module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Basic`. No formalization is vendored; the
+construction composes Mathlib's {name}`CommMonCat.units`, the multiplicative-to-additive
+equivalence, and {name}`CategoryTheory.sheafCompose`.
 -/
 
 public section

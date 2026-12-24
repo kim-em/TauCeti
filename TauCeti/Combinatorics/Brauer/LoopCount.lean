@@ -8,69 +8,75 @@ module
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Finite.Lemmas
 public import TauCeti.Combinatorics.Brauer.Compose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The middle loops of a stack of two Brauer diagrams
 
-Stacking the Brauer diagram `D₁` above `D₂` identifies the bottom boundary of `D₁` with the top
-boundary of `D₂`; the arcs of the two diagrams that meet that middle boundary form strands, and
-`TauCeti.composeDiagram` reads off the matching those strands induce on the outer boundary. Some
-of the arcs do not reach the outer boundary at all: they close up into **loops** in the middle.
-The multiplication of the Brauer algebra on the diagram basis is the composite diagram weighted
-by `δ` raised to the number of those loops, so that number is what this file counts.
+Stacking the Brauer diagram $`D_1` above $`D_2` identifies the bottom boundary of $`D_1` with the
+top boundary of $`D_2`; the arcs of the two diagrams that meet that middle boundary form strands,
+and {name}`TauCeti.composeDiagram` reads off the matching those strands induce on the outer
+boundary. Some of the arcs do not reach the outer boundary at all: they close up into *loops* in the
+middle. The multiplication of the Brauer algebra on the diagram basis is the composite diagram
+weighted by $`\delta` raised to the number of those loops, so that number is what this file counts.
 
-Both arcs at a middle point `a` -- the arc of `D₁` at its bottom point `a`, and the arc of `D₂`
-at its top point `a` -- stay in the middle exactly when the first is a cap of `D₁` and the
-second a cup of `D₂` (`TauCeti.IsMiddleVertex`). Joining two middle points whenever an arc of
-either kind runs between them gives a graph on the middle boundary
-(`TauCeti.MiddleAdj`) in which every point carries at most one arc of each diagram, so a
+Both arcs at a middle point $`a` -- the arc of $`D_1` at its bottom point $`a`, and the arc of
+$`D_2` at its top point $`a` -- stay in the middle exactly when the first is a cap of $`D_1` and the
+second a cup of $`D_2` ({forward}`TauCeti.IsMiddleVertex`). Joining two middle points whenever an
+arc of either kind runs between them gives a graph on the middle boundary
+({forward}`TauCeti.MiddleAdj`) in which every point carries at most one arc of each diagram, so a
 connected component all of whose points carry both is a cycle: a closed middle loop. That is the
-definition used here: `TauCeti.OnMiddleLoop` says that every point reachable from `a` carries
-both of its arcs, and `TauCeti.middleLoopCount` counts the loops by counting their least points.
+definition used here: {forward}`TauCeti.OnMiddleLoop` says that every point reachable from $`a`
+carries both of its arcs, and {forward}`TauCeti.middleLoopCount` counts the loops by counting their
+least points.
 
-The count is honest in both directions. It is positive as soon as a cap of `D₁` and a cup of
-`D₂` join the same pair of middle points (`TauCeti.middleLoopCount_pos_of_val_eq`), which is the
-loop that makes the Brauer generator `e` satisfy `e * e = δ • e`; and it vanishes when either
-diagram is a permutation diagram (`TauCeti.middleLoopCount_permToBrauer_left` and
-`TauCeti.middleLoopCount_permToBrauer_right`), which is why the loop-weighted multiplication will
-restrict along `TauCeti.permToBrauer` to the group algebra of the symmetric group. Loops are also
-disjoint from the strands that `TauCeti.composeDiagram` reads: no strand starting at the outer
-boundary ever visits a point of a middle loop
-(`TauCeti.not_onMiddleLoop_of_reflTransGen_stackStep`), so the composite diagram and the loop
-count are independent pieces of the same multiplication.
+The count is honest in both directions. It is positive as soon as a cap of $`D_1` and a cup of
+$`D_2` join the same pair of middle points ({forward}`TauCeti.middleLoopCount_pos_of_val_eq`), which
+is the loop that makes the Brauer generator $`e` satisfy $`e \cdot e = \delta \cdot e`; and it
+vanishes when either diagram is a permutation diagram
+({forward}`TauCeti.middleLoopCount_permToBrauer_left` and
+{forward}`TauCeti.middleLoopCount_permToBrauer_right`), which is why the loop-weighted
+multiplication will restrict along {name}`TauCeti.permToBrauer` to the group algebra of the
+symmetric group. Loops are also disjoint from the strands that {name}`TauCeti.composeDiagram` reads:
+no strand starting at the outer boundary ever visits a point of a middle loop
+({forward}`TauCeti.not_onMiddleLoop_of_reflTransGen_stackStep`), so the composite diagram and the
+loop count are independent pieces of the same multiplication.
 
 ## Main definitions
 
-* `TauCeti.MiddleAdj`: the middle graph of the stack of `D₁` above `D₂`.
-* `TauCeti.IsMiddleVertex`: both arcs at a middle point stay in the middle.
-* `TauCeti.OnMiddleLoop`: a middle point lies on a closed middle loop.
-* `TauCeti.middleLoopCount`: the number of closed middle loops, the exponent of `δ` in the loop
-  rule of the Brauer algebra.
+* {forward}`TauCeti.MiddleAdj`: the middle graph of the stack of $`D_1` above $`D_2`.
+* {forward}`TauCeti.IsMiddleVertex`: both arcs at a middle point stay in the middle.
+* {forward}`TauCeti.OnMiddleLoop`: a middle point lies on a closed middle loop.
+* {forward}`TauCeti.middleLoopCount`: the number of closed middle loops, the exponent of $`\delta`
+  in the loop rule of the Brauer algebra.
 
 ## Main results
 
-* `TauCeti.middleLoopCount_eq_zero_iff`: the count vanishes exactly when no middle point lies on
-  a loop.
-* `TauCeti.middleLoopCount_eq_ncard_image`: the count is the number of connected components of
-  the middle graph made of points on closed loops, read as classes of the quotient by that graph.
-* `TauCeti.middleLoopCount_pos_of_val_eq`: a cap of `D₁` and a cup of `D₂` on the same pair of
-  middle points close up into a loop.
-* `TauCeti.middleLoopCount_permToBrauer_left`, `TauCeti.middleLoopCount_permToBrauer_right`:
-  stacking with a permutation diagram creates no loop.
-* `TauCeti.two_mul_middleLoopCount_le`: a loop uses at least two of the `k` middle points, so
-  there are at most `k / 2` loops.
-* `TauCeti.not_onMiddleLoop_of_reflTransGen_stackStep`: a strand of the stack never visits a
-  point of a middle loop.
-* `TauCeti.exists_reflTransGen_stackStep_of_middleAdj`: a strand of the stack visits every
+* {forward}`TauCeti.middleLoopCount_eq_zero_iff`: the count vanishes exactly when no middle point
+  lies on a loop.
+* {forward}`TauCeti.middleLoopCount_eq_ncard_image`: the count is the number of connected components
+  of the middle graph made of points on closed loops, read as classes of the quotient by that graph.
+* {forward}`TauCeti.middleLoopCount_pos_of_val_eq`: a cap of $`D_1` and a cup of $`D_2` on the same
+  pair of middle points close up into a loop.
+* {forward}`TauCeti.middleLoopCount_permToBrauer_left`,
+  {forward}`TauCeti.middleLoopCount_permToBrauer_right`: stacking with a permutation diagram creates
+  no loop.
+* {forward}`TauCeti.two_mul_middleLoopCount_le`: a loop uses at least two of the $`k` middle points,
+  so there are at most $`k / 2` loops.
+* {forward}`TauCeti.not_onMiddleLoop_of_reflTransGen_stackStep`: a strand of the stack never visits
+  a point of a middle loop.
+* {forward}`TauCeti.exists_reflTransGen_stackStep_of_middleAdj`: a strand of the stack visits every
   middle point adjacent to one it visits.
-* `TauCeti.eq_or_composeDiagram_val_eq_inr_of_reflTransGen_stackStep`,
-  `TauCeti.eq_or_composeDiagram_val_eq_inl_of_reflTransGen_stackStep`: a through strand at a
-  middle point a strand of the stack visits leads back to its start or on to its far end.
+* {forward}`TauCeti.eq_or_composeDiagram_val_eq_inr_of_reflTransGen_stackStep`,
+  {forward}`TauCeti.eq_or_composeDiagram_val_eq_inl_of_reflTransGen_stackStep`: a through strand at
+  a middle point a strand of the stack visits leads back to its start or on to its far end.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 -/
 
 public section
@@ -81,7 +87,7 @@ variable {k : ℕ}
 
 /-- The middle point at which a boundary point of one of the two stacked diagrams sits, read off
 by forgetting which of the two boundaries it lies on. Applied to a middle state of
-`TauCeti.stackStep` it is the middle point the strand has reached. -/
+{name}`TauCeti.stackStep` it is the middle point the strand has reached. -/
 def middlePoint : Fin k ⊕ Fin k → Fin k := Sum.elim id id
 
 /-- The middle point of a bottom boundary point is its index. -/
@@ -92,32 +98,33 @@ theorem middlePoint_inl (a : Fin k) : middlePoint (Sum.inl a) = a := (rfl)
 @[simp]
 theorem middlePoint_inr (a : Fin k) : middlePoint (Sum.inr a) = a := (rfl)
 
-/-- **The middle graph of a stack.** Two points `a` and `b` of the middle boundary of the stack
-of `D₁` above `D₂` are adjacent when a cap of `D₁` or a cup of `D₂` joins them: an arc that
-stays in the middle instead of running out to the outer boundary. -/
+/-- *The middle graph of a stack.* Two points {lean}`a` and {lean}`b` of the middle boundary of the
+stack of {lean}`D₁` above {lean}`D₂` are adjacent when a cap of {lean}`D₁` or a cup of {lean}`D₂`
+joins them: an arc that stays in the middle instead of running out to the outer boundary. -/
 def MiddleAdj (D₁ D₂ : BrauerDiagram k) (a b : Fin k) : Prop :=
   D₁.val (Sum.inl a) = Sum.inl b ∨ D₂.val (Sum.inr a) = Sum.inr b
 
-/-- Adjacency in the middle graph is a cap of `D₁` or a cup of `D₂` between the two points. -/
+/-- Adjacency in the middle graph is a cap of {lean}`D₁` or a cup of {lean}`D₂` between the two
+points. -/
 theorem middleAdj_def (D₁ D₂ : BrauerDiagram k) (a b : Fin k) :
     MiddleAdj D₁ D₂ a b ↔
       D₁.val (Sum.inl a) = Sum.inl b ∨ D₂.val (Sum.inr a) = Sum.inr b := (Iff.rfl)
 
-/-- **Both arcs at a middle point stay in the middle**: the arc of `D₁` at the bottom point `a`
-is a cap, and the arc of `D₂` at the top point `a` is a cup. These are exactly the middle points
-that a strand cannot leave the stack through. -/
+/-- *Both arcs at a middle point stay in the middle*: the arc of {lean}`D₁` at the bottom point
+{lean}`a` is a cap, and the arc of {lean}`D₂` at the top point {lean}`a` is a cup. These are exactly
+the middle points that a strand cannot leave the stack through. -/
 def IsMiddleVertex (D₁ D₂ : BrauerDiagram k) (a : Fin k) : Prop :=
   D₁.IsCap (Sum.inl a) ∧ D₂.IsCup (Sum.inr a)
 
-/-- Keeping both arcs in the middle is being capped by `D₁` and cupped by `D₂`. -/
+/-- Keeping both arcs in the middle is being capped by {lean}`D₁` and cupped by {lean}`D₂`. -/
 theorem isMiddleVertex_def (D₁ D₂ : BrauerDiagram k) (a : Fin k) :
     IsMiddleVertex D₁ D₂ a ↔ D₁.IsCap (Sum.inl a) ∧ D₂.IsCup (Sum.inr a) := (Iff.rfl)
 
-/-- **A middle point lies on a closed loop** of the stack of `D₁` above `D₂` when every middle
-point reachable from it in the middle graph keeps both of its arcs in the middle. Each point of
-the middle graph carries at most one arc of `D₁` and at most one arc of `D₂`, so such a
-connected component is a cycle alternating between caps of `D₁` and cups of `D₂`: a loop that
-closes up in the middle. -/
+/-- *A middle point lies on a closed loop* of the stack of {lean}`D₁` above {lean}`D₂` when every
+middle point reachable from it in the middle graph keeps both of its arcs in the middle. Each point
+of the middle graph carries at most one arc of {lean}`D₁` and at most one arc of {lean}`D₂`, so such
+a connected component is a cycle alternating between caps of {lean}`D₁` and cups of {lean}`D₂`: a
+loop that closes up in the middle. -/
 def OnMiddleLoop (D₁ D₂ : BrauerDiagram k) (a : Fin k) : Prop :=
   ∀ b, Relation.ReflTransGen (MiddleAdj D₁ D₂) a b → IsMiddleVertex D₁ D₂ b
 
@@ -127,7 +134,7 @@ theorem onMiddleLoop_def (D₁ D₂ : BrauerDiagram k) (a : Fin k) :
     OnMiddleLoop D₁ D₂ a ↔
       ∀ b, Relation.ReflTransGen (MiddleAdj D₁ D₂) a b → IsMiddleVertex D₁ D₂ b := (Iff.rfl)
 
-/-- `a` is the least middle point of the closed middle loop it lies on. Each loop has exactly
+/-- {lean}`a` is the least middle point of the closed middle loop it lies on. Each loop has exactly
 one such point, so these count the loops. -/
 def IsMiddleLoopMin (D₁ D₂ : BrauerDiagram k) (a : Fin k) : Prop :=
   OnMiddleLoop D₁ D₂ a ∧ ∀ b, Relation.ReflTransGen (MiddleAdj D₁ D₂) a b → a ≤ b
@@ -137,10 +144,12 @@ theorem isMiddleLoopMin_def (D₁ D₂ : BrauerDiagram k) (a : Fin k) :
     IsMiddleLoopMin D₁ D₂ a ↔
       OnMiddleLoop D₁ D₂ a ∧ ∀ b, Relation.ReflTransGen (MiddleAdj D₁ D₂) a b → a ≤ b := (Iff.rfl)
 
-/-- **The middle-loop count of a stack of two Brauer diagrams**: the number of loops that close
-up in the middle when `D₁` is stacked above `D₂`, counted by their least middle points. This is
-the exponent of `δ` in the loop rule that weights the multiplication of the Brauer algebra on
-the diagram basis, `D₁ * D₂ = δ ^ middleLoopCount D₁ D₂ • composeDiagram D₁ D₂`. -/
+/-- *The middle-loop count of a stack of two Brauer diagrams*: the number of loops that close up in
+the middle when {lean}`D₁` is stacked above {lean}`D₂`, counted by their least middle points. This
+is the exponent of $`\delta` in the loop rule that weights the multiplication of the Brauer algebra
+on the diagram basis,
+$`D_1 * D_2 = \delta^{\operatorname{middleLoopCount}(D_1, D_2)} \cdot \operatorname{composeDiagram}(D_1, D_2)`.
+-/
 noncomputable def middleLoopCount (D₁ D₂ : BrauerDiagram k) : ℕ :=
   {a : Fin k | IsMiddleLoopMin D₁ D₂ a}.ncard
 
@@ -152,7 +161,8 @@ variable {D₁ D₂ : BrauerDiagram k}
 
 /-! ### The middle graph -/
 
-/-- The middle graph is symmetric: an arc joining `a` to `b` joins `b` to `a`. -/
+/-- The middle graph is symmetric: an arc joining {lean}`a` to {lean}`b` joins {lean}`b` to
+{lean}`a`. -/
 theorem MiddleAdj.symm {a b : Fin k} (h : MiddleAdj D₁ D₂ a b) : MiddleAdj D₁ D₂ b a := by
   rcases h with h | h
   · exact Or.inl (D₁.apply_eq_of_apply_eq h)
@@ -173,15 +183,15 @@ theorem mk_middleAdj_eq_mk_iff (D₁ D₂ : BrauerDiagram k) {a b : Fin k} :
   have : Std.Symm (MiddleAdj D₁ D₂) := ⟨fun _ _ h => MiddleAdj.symm h⟩
   rw [Quot.eq, Relation.eqvGen_eq_reflTransGen]
 
-/-- A cap of `D₁` at the bottom middle point `a` lands at the middle point read off its far
-end, the point `BrauerDiagram.capMatching` pairs `a` with. -/
+/-- A cap of $`D_1` at the bottom middle point {lean}`a` lands at the middle point read off its far
+end, the point {name}`BrauerDiagram.capMatching` pairs {lean}`a` with. -/
 theorem BrauerDiagram.val_inl_eq_inl_middlePoint {D : BrauerDiagram k} {a : Fin k}
     (h : D.IsCap (Sum.inl a)) :
     D.val (Sum.inl a) = Sum.inl (middlePoint (D.val (Sum.inl a))) := by
   rw [← D.inl_capMatching ⟨a, h⟩, middlePoint_inl]
 
-/-- A cup of `D₂` at the top middle point `a` lands at the middle point read off its far end,
-the point `BrauerDiagram.cupMatching` pairs `a` with. -/
+/-- A cup of $`D_2` at the top middle point {lean}`a` lands at the middle point read off its far
+end, the point {name}`BrauerDiagram.cupMatching` pairs {lean}`a` with. -/
 theorem BrauerDiagram.val_inr_eq_inr_middlePoint {D : BrauerDiagram k} {a : Fin k}
     (h : D.IsCup (Sum.inr a)) :
     D.val (Sum.inr a) = Sum.inr (middlePoint (D.val (Sum.inr a))) := by
@@ -199,19 +209,19 @@ theorem OnMiddleLoop.reflTransGen {a b : Fin k} (ha : OnMiddleLoop D₁ D₂ a)
     (hab : Relation.ReflTransGen (MiddleAdj D₁ D₂) a b) : OnMiddleLoop D₁ D₂ b :=
   fun c hc => ha c (hab.trans hc)
 
-/-- The cap of `D₁` at a point of a closed middle loop runs to another point of the same
+/-- The cap of {lean}`D₁` at a point of a closed middle loop runs to another point of the same
 loop. -/
 theorem OnMiddleLoop.capPartner {a : Fin k} (h : OnMiddleLoop D₁ D₂ a) :
     OnMiddleLoop D₁ D₂ (middlePoint (D₁.val (Sum.inl a))) :=
   h.reflTransGen (.single (Or.inl (BrauerDiagram.val_inl_eq_inl_middlePoint h.isMiddleVertex.1)))
 
-/-- The cup of `D₂` at a point of a closed middle loop runs to another point of the same
+/-- The cup of {lean}`D₂` at a point of a closed middle loop runs to another point of the same
 loop. -/
 theorem OnMiddleLoop.cupPartner {a : Fin k} (h : OnMiddleLoop D₁ D₂ a) :
     OnMiddleLoop D₁ D₂ (middlePoint (D₂.val (Sum.inr a))) :=
   h.reflTransGen (.single (Or.inr (BrauerDiagram.val_inr_eq_inr_middlePoint h.isMiddleVertex.2)))
 
-/-- **A loop has a least point.** Every point of a closed middle loop reaches the least point of
+/-- *A loop has a least point.* Every point of a closed middle loop reaches the least point of
 that loop. -/
 theorem OnMiddleLoop.exists_isMiddleLoopMin {a : Fin k} (ha : OnMiddleLoop D₁ D₂ a) :
     ∃ m, IsMiddleLoopMin D₁ D₂ m ∧ Relation.ReflTransGen (MiddleAdj D₁ D₂) a m := by
@@ -219,7 +229,7 @@ theorem OnMiddleLoop.exists_isMiddleLoopMin {a : Fin k} (ha : OnMiddleLoop D₁ 
     {b : Fin k | Relation.ReflTransGen (MiddleAdj D₁ D₂) a b} id (Set.toFinite _) ⟨a, .refl⟩
   refine ⟨m, ⟨ha.reflTransGen hm, fun c hc => hmin c (hm.trans hc)⟩, hm⟩
 
-/-- **A loop has only one least point.** Two least points of closed middle loops joined in the
+/-- *A loop has only one least point.* Two least points of closed middle loops joined in the
 middle graph are equal. -/
 theorem IsMiddleLoopMin.eq_of_reflTransGen {p q : Fin k} (hp : IsMiddleLoopMin D₁ D₂ p)
     (hq : IsMiddleLoopMin D₁ D₂ q) (hpq : Relation.ReflTransGen (MiddleAdj D₁ D₂) p q) : p = q :=
@@ -227,7 +237,7 @@ theorem IsMiddleLoopMin.eq_of_reflTransGen {p q : Fin k} (hp : IsMiddleLoopMin D
 
 /-! ### The count -/
 
-/-- **No loop, no count.** The middle-loop count vanishes exactly when no middle point lies on a
+/-- *No loop, no count.* The middle-loop count vanishes exactly when no middle point lies on a
 closed loop. -/
 theorem middleLoopCount_eq_zero_iff :
     middleLoopCount D₁ D₂ = 0 ↔ ∀ a, ¬OnMiddleLoop D₁ D₂ a := by
@@ -241,7 +251,7 @@ theorem middleLoopCount_pos_of_onMiddleLoop {a : Fin k} (ha : OnMiddleLoop D₁ 
     0 < middleLoopCount D₁ D₂ :=
   Nat.pos_of_ne_zero fun h => (middleLoopCount_eq_zero_iff.mp h) a ha
 
-/-- **Loops are connected components.** The middle-loop count counts the closed middle loops as
+/-- *Loops are connected components.* The middle-loop count counts the closed middle loops as
 connected components of the middle graph, that is as classes of the quotient by it, rather than
 by their least points. -/
 theorem middleLoopCount_eq_ncard_image (D₁ D₂ : BrauerDiagram k) :
@@ -260,9 +270,9 @@ theorem middleLoopCount_eq_ncard_image (D₁ D₂ : BrauerDiagram k) :
     obtain ⟨m, hm, ham⟩ := (ha : OnMiddleLoop D₁ D₂ a).exists_isMiddleLoopMin
     exact ⟨m, hm, ((mk_middleAdj_eq_mk_iff D₁ D₂).mpr ham).symm⟩
 
-/-- **A cap of `D₁` matching a cup of `D₂` closes up into a loop.** If the middle points `a` and
-`b` are joined both by a cap of `D₁` and by a cup of `D₂`, then `a` lies on a closed middle
-loop, namely the two-point loop `{a, b}`. -/
+/-- *A cap of {lean}`D₁` matching a cup of {lean}`D₂` closes up into a loop.* If the middle points
+{lean}`a` and {lean}`b` are joined both by a cap of {lean}`D₁` and by a cup of {lean}`D₂`, then
+{lean}`a` lies on a closed middle loop, namely the two-point loop {lean}`({a, b} : Set (Fin k))`. -/
 theorem onMiddleLoop_of_val_eq {a b : Fin k} (h₁ : D₁.val (Sum.inl a) = Sum.inl b)
     (h₂ : D₂.val (Sum.inr a) = Sum.inr b) : OnMiddleLoop D₁ D₂ a := by
   have h₁' : D₁.val (Sum.inl b) = Sum.inl a := D₁.apply_eq_of_apply_eq h₁
@@ -287,35 +297,35 @@ theorem onMiddleLoop_of_val_eq {a b : Fin k} (h₁ : D₁.val (Sum.inl a) = Sum.
   · exact hverta
   · exact hvertb
 
-/-- **The two-point loop counts.** A cap of `D₁` and a cup of `D₂` joining the same pair of
-middle points force at least one closed middle loop. This is the loop behind the Brauer relation
-`e * e = δ • e`. -/
+/-- *The two-point loop counts.* A cap of {lean}`D₁` and a cup of {lean}`D₂` joining the same pair
+of middle points force at least one closed middle loop. This is the loop behind the Brauer relation
+$`e \cdot e = \delta \cdot e`. -/
 theorem middleLoopCount_pos_of_val_eq {a b : Fin k} (h₁ : D₁.val (Sum.inl a) = Sum.inl b)
     (h₂ : D₂.val (Sum.inr a) = Sum.inr b) : 0 < middleLoopCount D₁ D₂ :=
   middleLoopCount_pos_of_onMiddleLoop (onMiddleLoop_of_val_eq h₁ h₂)
 
 /-! ### Stacking with a permutation diagram -/
 
-/-- A middle point whose arc in `D₁` runs through to the outer boundary lies on no middle
+/-- A middle point whose arc in {lean}`D₁` runs through to the outer boundary lies on no middle
 loop. -/
 theorem not_onMiddleLoop_of_isThrough_left {a : Fin k} (h : D₁.IsThrough (Sum.inl a)) :
     ¬OnMiddleLoop D₁ D₂ a := fun ha =>
   D₁.not_isThrough_of_isCap (Sum.inl a) ha.isMiddleVertex.1 h
 
-/-- A middle point whose arc in `D₂` runs through to the outer boundary lies on no middle
+/-- A middle point whose arc in {lean}`D₂` runs through to the outer boundary lies on no middle
 loop. -/
 theorem not_onMiddleLoop_of_isThrough_right {a : Fin k} (h : D₂.IsThrough (Sum.inr a)) :
     ¬OnMiddleLoop D₁ D₂ a := fun ha =>
   D₂.not_isThrough_of_isCup (Sum.inr a) ha.isMiddleVertex.2 h
 
-/-- **A permutation diagram on top creates no loop.** -/
+/-- *A permutation diagram on top creates no loop.* -/
 @[simp]
 theorem middleLoopCount_permToBrauer_left (σ : Equiv.Perm (Fin k)) (D : BrauerDiagram k) :
     middleLoopCount (permToBrauer σ) D = 0 :=
   middleLoopCount_eq_zero_iff.mpr fun _ =>
     not_onMiddleLoop_of_isThrough_left (BrauerDiagram.isThrough_permToBrauer σ _)
 
-/-- **A permutation diagram underneath creates no loop.** -/
+/-- *A permutation diagram underneath creates no loop.* -/
 @[simp]
 theorem middleLoopCount_permToBrauer_right (D : BrauerDiagram k) (σ : Equiv.Perm (Fin k)) :
     middleLoopCount D (permToBrauer σ) = 0 :=
@@ -324,8 +334,8 @@ theorem middleLoopCount_permToBrauer_right (D : BrauerDiagram k) (σ : Equiv.Per
 
 /-! ### How many loops there can be -/
 
-/-- **A loop uses at least two middle points**, and distinct loops are disjoint, so there are at
-most `k / 2` closed middle loops on `k` strands. -/
+/-- *A loop uses at least two middle points*, and distinct loops are disjoint, so there are at
+most $`k / 2` closed middle loops on {lean}`k` strands. -/
 theorem two_mul_middleLoopCount_le (D₁ D₂ : BrauerDiagram k) :
     2 * middleLoopCount D₁ D₂ ≤ k := by
   set S : Set (Fin k) := {a | IsMiddleLoopMin D₁ D₂ a} with hSdef
@@ -355,7 +365,7 @@ theorem two_mul_middleLoopCount_le (D₁ D₂ : BrauerDiagram k) :
 
 /-! ### Loops are disjoint from the strands of the composite -/
 
-/-- **A strand entering the middle boundary enters at a point off every loop.** The first arc of
+/-- *A strand entering the middle boundary enters at a point off every loop.* The first arc of
 a strand of the stack crosses the middle boundary along a through strand of one of the two
 diagrams, so the middle point it reaches keeps one of its arcs out of the middle. -/
 theorem not_onMiddleLoop_of_stackStart (D₁ D₂ : BrauerDiagram k) {x s : Fin k ⊕ Fin k}
@@ -382,9 +392,9 @@ theorem not_onMiddleLoop_of_stackStart (D₁ D₂ : BrauerDiagram k) {x s : Fin 
       simp at hcap
     · rw [hv] at h; simp at h
 
-/-- **Loops are closed under following a strand backwards.** If the arc continuing a strand from
-the middle state `u` stays in the middle, at a middle state `v` sitting on a loop, then `u` sits
-on that same loop. -/
+/-- *Loops are closed under following a strand backwards.* If the arc continuing a strand from the
+middle state {lean}`u` stays in the middle, at a middle state {lean}`v` sitting on a loop, then
+{lean}`u` sits on that same loop. -/
 theorem onMiddleLoop_of_stackStep (D₁ D₂ : BrauerDiagram k) {u v : Fin k ⊕ Fin k}
     (h : stackStep D₁ D₂ u = Sum.inr v) (hv : OnMiddleLoop D₁ D₂ (middlePoint v)) :
     OnMiddleLoop D₁ D₂ (middlePoint u) := by
@@ -408,11 +418,11 @@ theorem onMiddleLoop_of_stackStep (D₁ D₂ : BrauerDiagram k) {u v : Fin k ⊕
       rw [middlePoint_inr]
       exact hv.reflTransGen (.single (Or.inr (D₂.apply_eq_of_apply_eq hd)))
 
-/-- **A strand of the stack never visits a middle loop.** Following the strand that starts at
-the outer point `x` through the middle boundary, every middle state it reaches sits at a middle
-point off every closed loop. Together with `TauCeti.composeDiagram_val_eq_iff`, which describes
-the arcs of the composite by exactly these strands, this is the sense in which the composite
-diagram and the middle-loop count record disjoint parts of the stack. -/
+/-- *A strand of the stack never visits a middle loop.* Following the strand that starts at the
+outer point {lean}`x` through the middle boundary, every middle state it reaches sits at a middle
+point off every closed loop. Together with {name}`TauCeti.composeDiagram_val_eq_iff`, which
+describes the arcs of the composite by exactly these strands, this is the sense in which the
+composite diagram and the middle-loop count record disjoint parts of the stack. -/
 theorem not_onMiddleLoop_of_reflTransGen_stackStep (D₁ D₂ : BrauerDiagram k)
     {x s t : Fin k ⊕ Fin k} (hstart : stackStart D₁ D₂ x = Sum.inr s)
     (hpath : Relation.ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s t) :
@@ -423,8 +433,8 @@ theorem not_onMiddleLoop_of_reflTransGen_stackStep (D₁ D₂ : BrauerDiagram k)
 
 /-! ### Strands are closed under the middle graph -/
 
-/-- **A strand is closed under the middle graph.** If a middle point is visited by the strand of
-the stack starting at the outer point `y`, so is every middle point adjacent to it: one arc at
+/-- *A strand is closed under the middle graph.* If a middle point is visited by the strand of
+the stack starting at the outer point {lean}`y`, so is every middle point adjacent to it: one arc at
 the point is the arc the strand continues along, and the other is the arc it arrived by. -/
 theorem exists_reflTransGen_stackStep_of_middleAdj {y s₀ s : Fin k ⊕ Fin k}
     (h₀ : stackStart D₁ D₂ y = Sum.inr s₀)
@@ -455,10 +465,10 @@ theorem exists_reflTransGen_stackStep_of_middleAdj {y s₀ s : Fin k ⊕ Fin k}
       exact ⟨Sum.inl b, hw, middlePoint_inl b⟩
   · exact ⟨Sum.inl b, hs.tail (by simp [h]), middlePoint_inl b⟩
 
-/-- **The ends of a strand, at the top.** A through strand of `D₁` from a middle point visited by
-the strand of the stack starting at the outer point `y` up to the top point `j` either retraces
-the first arc of the strand, so `y` is that top point, or ends it: then `D₁ ∘ D₂` joins `y` to
-`j`. -/
+/-- *The ends of a strand, at the top.* A through strand of {lean}`D₁` from a middle point visited
+by the strand of the stack starting at the outer point {lean}`y` up to the top point {lean}`j`
+either retraces the first arc of the strand, so {lean}`y` is that top point, or ends it: then
+$`D_1 \circ D_2` joins {lean}`y` to {lean}`j`. -/
 theorem eq_or_composeDiagram_val_eq_inr_of_reflTransGen_stackStep {y s₀ s : Fin k ⊕ Fin k}
     (h₀ : stackStart D₁ D₂ y = Sum.inr s₀)
     (hs : Relation.ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s₀ s) {j : Fin k}
@@ -471,10 +481,10 @@ theorem eq_or_composeDiagram_val_eq_inr_of_reflTransGen_stackStep {y s₀ s : Fi
     · obtain ⟨c, rfl, hc⟩ := stackStep_eq_inr_inr_iff.mp hstep
       simp [h] at hc
 
-/-- **The ends of a strand, at the bottom.** A through strand of `D₂` from a middle point visited
-by the strand of the stack starting at the outer point `y` down to the bottom point `i` either
-retraces the first arc of the strand, so `y` is that bottom point, or ends it: then `D₁ ∘ D₂`
-joins `y` to `i`. -/
+/-- *The ends of a strand, at the bottom.* A through strand of {lean}`D₂` from a middle point
+visited by the strand of the stack starting at the outer point {lean}`y` down to the bottom point
+{lean}`i` either retraces the first arc of the strand, so {lean}`y` is that bottom point, or ends
+it: then $`D_1 \circ D_2` joins {lean}`y` to {lean}`i`. -/
 theorem eq_or_composeDiagram_val_eq_inl_of_reflTransGen_stackStep {y s₀ s : Fin k ⊕ Fin k}
     (h₀ : stackStart D₁ D₂ y = Sum.inr s₀)
     (hs : Relation.ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s₀ s) {i : Fin k}

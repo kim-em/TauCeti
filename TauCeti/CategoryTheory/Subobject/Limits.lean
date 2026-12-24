@@ -10,10 +10,13 @@ public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
 public import Mathlib.CategoryTheory.Subobject.Limits
 import TauCeti.CategoryTheory.Limits.Shapes.NormalMono.Basic
 
+set_option doc.verso true
+
 /-!
 # Additional limit and colimit lemmas for subobjects
 
-Lemmas relating `Subobject` to kernels, cokernels, images, products, and coproducts.
+Lemmas relating {name (full := CategoryTheory.Subobject)}`Subobject` to kernels, cokernels, images,
+products, and coproducts.
 -/
 
 public section
@@ -26,13 +29,13 @@ namespace CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Equal morphisms have equal images, whatever the `HasImage` instances. -/
+/-- Equal morphisms have equal images, whatever the {name}`HasImage` instances. -/
 theorem imageSubobject_congr {X Y : C} {f g : X ⟶ Y} [HasImage f] [HasImage g] (h : f = g) :
     imageSubobject f = imageSubobject g := by
   subst h
   rfl
 
-/-- The kernel subobject of `f` is `⊤` if and only if `f = 0`. -/
+/-- The kernel subobject of {lean}`f` is {lean}`(⊤ : Subobject X)` if and only if $`f = 0`. -/
 @[simp]
 theorem kernelSubobject_eq_top_iff [HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) [HasKernel f] :
     kernelSubobject f = ⊤ ↔ f = 0 :=
@@ -42,7 +45,7 @@ theorem kernelSubobject_eq_top_iff [HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) 
     simp,
    fun h ↦ h ▸ kernelSubobject_zero⟩
 
-/-- The image subobject of `f` is `⊥` if and only if `f = 0`. -/
+/-- The image subobject of {lean}`f` is {lean}`(⊥ : Subobject X)` if and only if $`f = 0`. -/
 @[simp]
 theorem imageSubobject_eq_bot_iff [HasZeroMorphisms C] [HasZeroObject C] {X Y : C} (f : X ⟶ Y)
     [HasImage f] : imageSubobject f = ⊥ ↔ f = 0 :=
@@ -51,7 +54,8 @@ theorem imageSubobject_eq_bot_iff [HasZeroMorphisms C] [HasZeroObject C] {X Y : 
     rw [← imageSubobject_arrow_comp f, harrow, comp_zero],
    fun h ↦ h ▸ imageSubobject_zero⟩
 
-/-- For a normal monomorphism `f`, the kernel subobject of `cokernel.π f` is `mk f`. -/
+/-- For a normal monomorphism {lean}`f`, the kernel subobject of {lean}`cokernel.π f` is
+{lean}`Subobject.mk f`. -/
 @[simp]
 theorem kernelSubobject_cokernel_π [HasZeroMorphisms C] {X Y : C}
     (f : X ⟶ Y) [NormalMono f] [HasCokernel f] [HasKernel (cokernel.π f)] :
@@ -62,7 +66,8 @@ theorem kernelSubobject_cokernel_π [HasZeroMorphisms C] {X Y : C}
     (kernelSubobject (cokernel.π f)).arrow (kernelSubobject_arrow_comp _)
   exact Subobject.le_mk_of_comm l hl
 
-/-- In a normal-mono category, the kernel subobject of `cokernel.π f` for a mono `f` is `mk f`. -/
+/-- In a normal-mono category, the kernel subobject of {lean}`cokernel.π f` for a mono {lean}`f` is
+{lean}`Subobject.mk f`. -/
 @[simp]
 theorem kernelSubobject_cokernel_π_of_isNormalMonoCategory [HasZeroMorphisms C]
     [IsNormalMonoCategory C] {X Y : C} (f : X ⟶ Y) [Mono f] [HasCokernel f]
@@ -71,7 +76,8 @@ theorem kernelSubobject_cokernel_π_of_isNormalMonoCategory [HasZeroMorphisms C]
   let := normalMonoOfMono f
   kernelSubobject_cokernel_π f
 
-/-- An image subobject `imageSubobject f` lies below `S` if and only if `f` factors through `S`. -/
+/-- An image subobject {lean}`imageSubobject f` lies below {lean}`S` if and only if {lean}`f`
+factors through {lean}`S`. -/
 theorem imageSubobject_le_iff_factors {X Y : C} (f : X ⟶ Y) [HasImage f] (S : Subobject Y) :
     imageSubobject f ≤ S ↔ S.Factors f :=
   ⟨fun h ↦ Subobject.factors_of_le f h (by simpa using imageSubobject_factors_comp_self f (𝟙 _)),
@@ -83,21 +89,25 @@ namespace CategoryTheory.Subobject
 
 variable {C : Type u} [Category.{v} C]
 
-/-- If `(Subobject.exists f).obj S ≤ T`, then `S.arrow ≫ f` factors through `T`. -/
+/-- If {lean}`(Subobject.exists f).obj S ≤ T`, then {lean}`S.arrow ≫ f` factors through {lean}`T`.
+-/
 theorem factors_of_exists_le [HasImages C] {X Y : C} {f : X ⟶ Y}
     {S : Subobject X} {T : Subobject Y} (h : (Subobject.exists f).obj S ≤ T) :
     T.Factors (S.arrow ≫ f) :=
   factors_of_le _ h ((Subobject.imageFactorisation f S).F.fac ▸
     factors_comp_arrow (Subobject.imageFactorisation f S).F.e)
 
-/-- If `S.arrow ≫ f` factors through `T`, then `(Subobject.exists f).obj S ≤ T`. -/
+/-- If {lean}`S.arrow ≫ f` factors through {lean}`T`, then {lean}`(Subobject.exists f).obj S ≤ T`.
+-/
 theorem exists_le_of_factors [HasImages C] {X Y : C} {f : X ⟶ Y}
     {S : Subobject X} {T : Subobject Y} (h : T.Factors (S.arrow ≫ f)) :
     (Subobject.exists f).obj S ≤ T :=
   exists_le_of_comm f (T.factorThru _ h) (factorThru_arrow _ _ _)
 
-/-- When every `(S i).arrow` is a normal monomorphism having a cokernel, the kernel subobject of
-`A ⟶ ∏ᵢ cokernel (S i).arrow` is the greatest lower bound of `S : ι → Subobject A`. -/
+/-- When every {name}`CategoryTheory.Subobject.arrow` of $`S(i)` is a normal monomorphism having a
+cokernel, the kernel subobject of
+$`A \to \prod_i \operatorname{cokernel}(\operatorname{arrow}(S(i)))` is the greatest lower bound of
+{lean}`S : ι → Subobject A`. -/
 theorem isGLB_kernelSubobject_piLift [HasZeroMorphisms C] {A : C} {ι : Type*}
     (S : ι → Subobject A) [∀ i, NormalMono (S i).arrow] [∀ i, HasCokernel (S i).arrow]
     [HasProduct fun i ↦ cokernel (S i).arrow]
@@ -119,7 +129,8 @@ theorem isGLB_kernelSubobject_piLift [HasZeroMorphisms C] {A : C} {ι : Type*}
   exact le_kernelSubobject _ _ hcomp
 
 /-- In a normal-mono category with cokernels, the kernel subobject of
-`A ⟶ ∏ᵢ cokernel (S i).arrow` is the greatest lower bound of `S : ι → Subobject A`. -/
+$`A \to \prod_i \operatorname{cokernel}(\operatorname{arrow}(S(i)))` is the greatest lower bound of
+{lean}`S : ι → Subobject A`. -/
 theorem isGLB_kernelSubobject_piLift_of_isNormalMonoCategory [HasZeroMorphisms C]
     [IsNormalMonoCategory C] {A : C} {ι : Type*} (S : ι → Subobject A)
     [∀ i, HasCokernel (S i).arrow] [HasProduct fun i ↦ cokernel (S i).arrow]
@@ -144,7 +155,8 @@ theorem isLUB_imageSubobject_cofan {A : C} {ι : Type*} {B : ι → C} {c : Cofa
     rw [Cofan.IsColimit.fac_assoc]
     exact T.factorThru_arrow _ (h i)
 
-/-- The image subobject of `∐ᵢ (S i : C) ⟶ A` is the least upper bound of `S : ι → Subobject A`. -/
+/-- The image subobject of $`\coprod_i S(i) \to A` is the least upper bound of
+{lean}`S : ι → Subobject A`. -/
 theorem isLUB_imageSubobject_sigmaDesc {A : C} {ι : Type*} (S : ι → Subobject A)
     [HasCoproduct fun i ↦ (S i : C)] [HasImage (Sigma.desc fun i ↦ (S i).arrow)] :
     IsLUB (Set.range S) (imageSubobject (Sigma.desc fun i ↦ (S i).arrow)) := by

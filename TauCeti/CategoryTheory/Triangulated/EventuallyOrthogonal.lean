@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventually orthogonal objects
 
-Let `C` be a pretriangulated category and `S : ℤ → ObjectProperty C` a family of classes of
-objects. An object `Y` is *eventually right orthogonal* to `S` if it lies in the right orthogonal
-of `S n` for all `n` large enough, and *eventually left orthogonal* if it lies in the left
-orthogonal of `S n` for all `n` large enough.
+Let $`C` be a pretriangulated category and
+$`S \colon \mathbb{Z} \to \operatorname{ObjectProperty}(C)` a family of classes of objects. An
+object $`Y` is _eventually right orthogonal_ to $`S` if it lies in the right orthogonal of $`S(n)`
+for all $`n` large enough, and _eventually left orthogonal_ if it lies in the left orthogonal of
+$`S(n)` for all $`n` large enough.
 
 Both classes are closed under isomorphisms and retracts, contain the zero objects, and are closed
-under extensions in distinguished triangles (`IsTriangulatedClosed₂`), since each right or left
-orthogonal is and finitely many bounds have a maximum. If shifting moves `S n` into `S (n + c)`
-for some `c` depending on the shift, they are also stable under shifts, hence triangulated
-subcategories.
+under extensions in distinguished triangles
+({name}`CategoryTheory.ObjectProperty.IsTriangulatedClosed₂`), since each right or left orthogonal
+is and finitely many bounds have a maximum. If shifting moves $`S(n)` into $`S(n + c)` for some $`c`
+depending on the shift, they are also stable under shifts, hence triangulated subcategories.
 
-A typical family is given by the objects of an abelian category placed in degree `n` (or `-n`)
+A typical family is given by the objects of an abelian category placed in degree $`n` (or $`-n`)
 of its derived category: vanishing statements for morphisms to or from objects in sufficiently
 high (or low) degrees then pass from generators to the thick subcategory they generate.
 
 ## Main definitions
 
-* `CategoryTheory.ObjectProperty.eventuallyRightOrthogonal`: the objects in the right orthogonal
-  of `S n` for all large `n`.
-* `CategoryTheory.ObjectProperty.eventuallyLeftOrthogonal`: the objects in the left orthogonal of
-  `S n` for all large `n`.
+* {forward}`CategoryTheory.ObjectProperty.eventuallyRightOrthogonal`: the objects in the right
+  orthogonal of $`S(n)` for all large $`n`.
+* {forward}`CategoryTheory.ObjectProperty.eventuallyLeftOrthogonal`: the objects in the left
+  orthogonal of $`S(n)` for all large $`n`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isStableUnderShift_eventuallyRightOrthogonal` and
-  `CategoryTheory.ObjectProperty.isStableUnderShift_eventuallyLeftOrthogonal`: stability under
-  shifts, when shifts move the family along its index.
+* {forward}`CategoryTheory.ObjectProperty.isStableUnderShift_eventuallyRightOrthogonal` and
+  {forward}`CategoryTheory.ObjectProperty.isStableUnderShift_eventuallyLeftOrthogonal`: stability
+  under shifts, when shifts move the family along its index.
 -/
 
 public section
@@ -51,24 +55,24 @@ section ZeroMorphisms
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] (S : ℤ → ObjectProperty C)
 
-/-- The objects in the right orthogonal of `S n` for all `n` large enough. -/
+/-- The objects in the right orthogonal of $`S(n)` for all $`n` large enough. -/
 def eventuallyRightOrthogonal : ObjectProperty C :=
   fun Y ↦ ∃ n₀ : ℤ, ∀ n ≥ n₀, (S n).rightOrthogonal Y
 
-/-- The objects in the left orthogonal of `S n` for all `n` large enough. -/
+/-- The objects in the left orthogonal of $`S(n)` for all $`n` large enough. -/
 def eventuallyLeftOrthogonal : ObjectProperty C :=
   fun X ↦ ∃ n₀ : ℤ, ∀ n ≥ n₀, (S n).leftOrthogonal X
 
 variable {S}
 
-/-- An object is eventually right orthogonal to `S` if it is right orthogonal to `S n` for all
-large `n`. -/
+/-- An object is eventually right orthogonal to {lean}`S` if it is right orthogonal to $`S(n)` for
+all large $`n`. -/
 theorem eventuallyRightOrthogonal_iff {Y : C} :
     eventuallyRightOrthogonal S Y ↔ ∃ n₀ : ℤ, ∀ n ≥ n₀, (S n).rightOrthogonal Y :=
   Iff.rfl
 
-/-- An object is eventually left orthogonal to `S` if it is left orthogonal to `S n` for all large
-`n`. -/
+/-- An object is eventually left orthogonal to {lean}`S` if it is left orthogonal to $`S(n)` for all
+large $`n`. -/
 theorem eventuallyLeftOrthogonal_iff {X : C} :
     eventuallyLeftOrthogonal S X ↔ ∃ n₀ : ℤ, ∀ n ≥ n₀, (S n).leftOrthogonal X :=
   Iff.rfl
@@ -105,9 +109,9 @@ section Shift
 
 variable [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).PreservesZeroMorphisms]
 
-/-- **Shift stability of eventual right orthogonality**: if shifting by `-a` moves `S n` into
-`S (n + c)` for some `c`, then the objects eventually right orthogonal to `S` are stable under
-shifts. -/
+/-- *Shift stability of eventual right orthogonality*: if shifting by $`-a` moves $`S(n)` into
+$`S(n + c)` for some $`c`, then the objects eventually right orthogonal to {lean}`S` are stable
+under shifts. -/
 theorem isStableUnderShift_eventuallyRightOrthogonal
     (hS : ∀ a : ℤ, ∃ c : ℤ, ∀ n (X : C), S n X → S (n + c) (X⟦-a⟧)) :
     (eventuallyRightOrthogonal S).IsStableUnderShift ℤ where
@@ -119,8 +123,8 @@ theorem isStableUnderShift_eventuallyRightOrthogonal
       zero_comp]
     exact h (n + c) (by lia) _ (hc n X hX)⟩
 
-/-- **Shift stability of eventual left orthogonality**: if shifting by `-a` moves `S n` into
-`S (n + c)` for some `c`, then the objects eventually left orthogonal to `S` are stable under
+/-- *Shift stability of eventual left orthogonality*: if shifting by $`-a` moves $`S(n)` into
+$`S(n + c)` for some $`c`, then the objects eventually left orthogonal to {lean}`S` are stable under
 shifts. -/
 theorem isStableUnderShift_eventuallyLeftOrthogonal
     (hS : ∀ a : ℤ, ∃ c : ℤ, ∀ n (Y : C), S n Y → S (n + c) (Y⟦-a⟧)) :

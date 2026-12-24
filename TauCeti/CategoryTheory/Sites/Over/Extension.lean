@@ -10,13 +10,16 @@ public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Sites.Pullback
 
+set_option doc.verso true
+
 /-!
 # Extension from a localized site
 
-The left adjoint to restriction from `C` to `Over U` sends a presheaf `F` to the presheaf
-`X ↦ ∐ (f : X ⟶ U), F (Over.mk f)`. This only needs coproducts of the size of the hom types,
-even when the site is large. Sheafifying gives the left adjoint on sheaves. When coproducts
-are exact and sheafification is left exact, this left adjoint is exact.
+The left adjoint to restriction from $`C` to {name}`CategoryTheory.Over` $`U` sends a presheaf $`F`
+to the presheaf $`X \mapsto \coprod_{f \colon X \to U} F(\operatorname{Over.mk} f)`. This only
+needs coproducts of the size of the hom types, even when the site is large. Sheafifying gives the
+left adjoint on sheaves. When coproducts are exact and sheafification is left exact, this left
+adjoint is exact.
 
 ## References
 
@@ -70,7 +73,8 @@ private def extensionObj (F : (Over U)ᵒᵖ ⥤ A) : Cᵒᵖ ⥤ A where
       ← Over.homMk_comp]
     simp only [unop_comp]
 
-/-- Extension of presheaves from `Over U`, given at `X` by the coproduct over maps `X ⟶ U`. -/
+/-- Extension of presheaves from {lean}`Over U`, given at $`X` by the coproduct over maps
+$`X \longrightarrow U`. -/
 def presheafExtension : ((Over U)ᵒᵖ ⥤ A) ⥤ Cᵒᵖ ⥤ A where
   obj := extensionObj U
   map α :=
@@ -98,12 +102,12 @@ def presheafExtension : ((Over U)ᵒᵖ ⥤ A) ⥤ Cᵒᵖ ⥤ A where
     intro f
     simp
 
-/-- The coproduct injection into the extension indexed by a map `f : X ⟶ U`. -/
+/-- The coproduct injection into the extension indexed by a map $`f : X \longrightarrow U`. -/
 def presheafExtensionι (F : (Over U)ᵒᵖ ⥤ A) {X : C} (f : X ⟶ U) :
     F.obj (op (Over.mk f)) ⟶ ((presheafExtension U).obj F).obj (op X) :=
   Sigma.ι (fun f : X ⟶ U ↦ F.obj (op (Over.mk f))) f
 
-/-- Maps out of the extension at `X` agree if they agree on every coproduct summand. -/
+/-- Maps out of the extension at {lean}`X` agree if they agree on every coproduct summand. -/
 @[ext]
 lemma presheafExtension_hom_ext {F : (Over U)ᵒᵖ ⥤ A} {X : C} {Z : A}
     {φ ψ : ((presheafExtension U).obj F).obj (op X) ⟶ Z}
@@ -111,7 +115,7 @@ lemma presheafExtension_hom_ext {F : (Over U)ᵒᵖ ⥤ A} {X : C} {Z : A}
     φ = ψ :=
   Sigma.hom_ext _ _ h
 
-/-- Restriction in the extension sends the `f` summand to the `g ≫ f` summand. -/
+/-- Restriction in the extension sends the {lean}`f` summand to the $`g \gg f` summand. -/
 @[reassoc (attr := simp)]
 lemma presheafExtensionι_map (F : (Over U)ᵒᵖ ⥤ A) {X Y : C}
     (g : Y ⟶ X) (f : X ⟶ U) :
@@ -155,7 +159,7 @@ private def extendHom {F : (Over U)ᵒᵖ ⥤ A} {G : Cᵒᵖ ⥤ A}
     intro f
     simp [presheafExtension, extensionObj, extensionMap]
 
-/-- The coproduct extension of presheaves is left adjoint to restriction to `Over U`. -/
+/-- The coproduct extension of presheaves is left adjoint to restriction to {lean}`Over U`. -/
 def presheafExtensionAdjunction : presheafExtension (A := A) U ⊣
     (Functor.whiskeringLeft (Over U)ᵒᵖ Cᵒᵖ A).obj (Over.forget U).op :=
   Adjunction.mkOfHomEquiv
@@ -212,7 +216,7 @@ lemma presheafExtensionι_homEquiv_symm_app {F : (Over U)ᵒᵖ ⥤ A} {G : Cᵒ
   dsimp only [Equiv.symm, Equiv.coe_fn_mk, extendHom, presheafExtensionι]
   exact Sigma.ι_comp_desc _ _
 
-/-- Evaluating extension at `X` is the coproduct of evaluations at the objects `(X, f)`. -/
+/-- Evaluating extension at {lean}`X` is the coproduct of evaluations at the objects $`(X, f)`. -/
 def presheafExtensionEvaluationIso (X : C) :
     presheafExtension (A := A) U ⋙ (evaluation Cᵒᵖ A).obj (op X) ≅
       (Functor.whiskeringLeft _ _ A).obj
@@ -223,7 +227,7 @@ def presheafExtensionEvaluationIso (X : C) :
       dsimp [presheafExtension, extensionObj]
       cat_disch)
 
-/-- The evaluation isomorphism sends the `f` summand to the colimit injection at `f`. -/
+/-- The evaluation isomorphism sends the {lean}`f` summand to the colimit injection at {lean}`f`. -/
 @[reassoc (attr := simp)]
 lemma presheafExtensionι_evaluationIso_hom_app (F : (Over U)ᵒᵖ ⥤ A) {X : C} (f : X ⟶ U) :
     presheafExtensionι U F f ≫ (presheafExtensionEvaluationIso U X).hom.app F =
@@ -232,7 +236,8 @@ lemma presheafExtensionι_evaluationIso_hom_app (F : (Over U)ᵒᵖ ⥤ A) {X : 
   change colimit.ι _ _ ≫ (HasColimit.isoOfNatIso _).hom = _
   simp
 
-/-- The inverse evaluation isomorphism sends the colimit injection at `f` to the `f` summand. -/
+/-- The inverse evaluation isomorphism sends the colimit injection at {lean}`f` to the {lean}`f`
+summand. -/
 @[reassoc (attr := simp)]
 lemma ι_presheafExtensionEvaluationIso_inv_app (F : (Over U)ᵒᵖ ⥤ A) {X : C} (f : X ⟶ U) :
     colimit.ι (Discrete.functor (fun f : X ⟶ U ↦ op (Over.mk f)) ⋙ F) ⟨f⟩ ≫

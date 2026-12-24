@@ -17,75 +17,82 @@ import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Pi.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric generalized arithmetic progressions
 
-Given generators `v : ι → G` in an additive commutative group and dimensions `N : ι → ℕ`, the
-*symmetric generalized arithmetic progression* `TauCeti.symmetricGAP v N` is the finite set of
-sums `∑ i, nᵢ • vᵢ` over integer vectors `n` with `|nᵢ| ≤ Nᵢ` for every `i`. Its *rank* is the
-number of generators and its *volume* is `∏ i, (2 Nᵢ + 1)`, the number of coefficient vectors.
-The progression is *proper* (`TauCeti.IsProperGAP v N`) when distinct coefficient vectors give
-distinct sums, that is, when its cardinality equals its volume.
+Given generators $`v : \iota \to G` in an additive commutative group and dimensions
+$`N : \iota \to \mathbb{N}`, the _symmetric generalized arithmetic progression_
+{forward}`TauCeti.symmetricGAP` applied to $`v` and $`N` is the finite set of sums
+$`\sum_i n_i \cdot v_i` over integer vectors $`n` with $`|n_i| \le N_i` for every $`i`. Its _rank_
+is the number of generators and its _volume_ is $`\prod_i (2 N_i + 1)`, the number of coefficient
+vectors. The progression is _proper_ ({forward}`TauCeti.IsProperGAP` applied to $`v` and $`N`) when
+distinct coefficient vectors give distinct sums, that is, when its cardinality equals its volume.
 
-These progressions are the structured sets of the inverse Littlewood–Offord theory: if a random
-walk `∑ i, εᵢ vᵢ` with independent signs is too concentrated, then most of the steps `vᵢ` lie in
-a proper symmetric progression of bounded rank and polynomially bounded volume. That conclusion
-drives the polynomial lower bound for the least singular value of a random matrix.
+These progressions are the structured sets of the inverse Littlewood–Offord theory: if a random walk
+$`\sum_i \varepsilon_i v_i` with independent signs is too concentrated, then most of the steps
+$`v_i` lie in a proper symmetric progression of bounded rank and polynomially bounded volume. That
+conclusion drives the polynomial lower bound for the least singular value of a random matrix.
 
 ## Main definitions
 
-* `TauCeti.symmetricGAP v N`: the symmetric generalized arithmetic progression with generators
-  `v` and dimensions `N`.
-* `TauCeti.IsProperGAP v N`: distinct coefficient vectors give distinct elements.
+* {forward}`TauCeti.symmetricGAP` applied to $`v` and $`N`: the symmetric generalized arithmetic
+  progression with generators $`v` and dimensions $`N`.
+* {forward}`TauCeti.IsProperGAP` applied to $`v` and $`N`: distinct coefficient vectors give
+  distinct elements.
 
 ## Main results
 
-* `TauCeti.mem_symmetricGAP`: membership in terms of coefficient vectors.
-* `TauCeti.neg_mem_symmetricGAP`: the progression is symmetric.
-* `TauCeti.symmetricGAP_subsingleton`: a progression with a single generator `z` and dimension `k`
-  is the set of multiples `j • z` with `|j| ≤ k`.
-* `TauCeti.add_mem_symmetricGAP_add` and `TauCeti.symmetricGAP_add`: the sumset of two
-  progressions with the same generators is the progression with the summed dimensions.
-* `TauCeti.neg_symmetricGAP` and `TauCeti.symmetricGAP_sub`: the progression is invariant under
-  negation, so the difference set of two progressions with the same generators is the progression
-  with the summed dimensions.
-* `TauCeti.symmetricGAP_sumElim`: the progression with the generators of two progressions placed
-  side by side is their sumset.
-* `TauCeti.symmetricGAP_snoc`: adjoining a generator `z` with dimension `k` after the generators
-  of `Q` gives `Q + {-k z, …, k z}`.
-* `TauCeti.sum_zsmul_mem_symmetricGAP`: an integer combination `∑ₖ nₖ • xₖ` of elements of
-  progressions with dimensions `Mₖ` lies in the progression with dimensions `∑ₖ |nₖ| • Mₖ`.
-* `AddMonoidHom.image_symmetricGAP`: an additive homomorphism maps a progression to the
+* {forward}`TauCeti.mem_symmetricGAP`: membership in terms of coefficient vectors.
+* {forward}`TauCeti.neg_mem_symmetricGAP`: the progression is symmetric.
+* {forward}`TauCeti.symmetricGAP_subsingleton`: a progression with a single generator $`z` and
+  dimension $`k` is the set of multiples $`j \cdot z` with $`|j| \le k`.
+* {forward}`TauCeti.add_mem_symmetricGAP_add` and {forward}`TauCeti.symmetricGAP_add`: the sumset of
+  two progressions with the same generators is the progression with the summed dimensions.
+* {forward}`TauCeti.neg_symmetricGAP` and {forward}`TauCeti.symmetricGAP_sub`: the progression is
+  invariant under negation, so the difference set of two progressions with the same generators is
+  the progression with the summed dimensions.
+* {forward}`TauCeti.symmetricGAP_sumElim`: the progression with the generators of two progressions
+  placed side by side is their sumset.
+* {forward}`TauCeti.symmetricGAP_snoc`: adjoining a generator $`z` with dimension $`k` after the
+  generators of $`Q` gives $`Q + \{-k z, \ldots, k z\}`.
+* {forward}`TauCeti.sum_zsmul_mem_symmetricGAP`: an integer combination $`\sum_k n_k \cdot x_k` of
+  elements of progressions with dimensions $`M_k` lies in the progression with dimensions
+  $`\sum_k |n_k| \cdot M_k`.
+* {forward}`AddMonoidHom.image_symmetricGAP`: an additive homomorphism maps a progression to the
   progression with the image generators.
-* `TauCeti.card_symmetricGAP_le` and `TauCeti.card_symmetricGAP_eq_iff`: the cardinality is at
-  most the volume, with equality exactly for proper progressions.
-* `TauCeti.card_symmetricGAP_smul_le`: dilating the dimensions by `k ≥ 1` multiplies the volume
-  bound by at most `k ^ r`, where `r` is the rank.
-* `TauCeti.card_symmetricGAP_smul_le_pow_mul_card`: the doubling property (Tao–Vu, Lemma 6.3).
-  Dilating the dimensions by `k ≥ 1` multiplies the cardinality itself by at most `k ^ r`. The
-  bound is relative to the cardinality rather than the volume, so it stays informative for
+* {forward}`TauCeti.card_symmetricGAP_le` and {forward}`TauCeti.card_symmetricGAP_eq_iff`: the
+  cardinality is at most the volume, with equality exactly for proper progressions.
+* {forward}`TauCeti.card_symmetricGAP_smul_le`: dilating the dimensions by $`k \ge 1` multiplies the
+  volume bound by at most $`k^r`, where $`r` is the rank.
+* {forward}`TauCeti.card_symmetricGAP_smul_le_pow_mul_card`: the doubling property (Tao–Vu, Lemma
+  6.3). Dilating the dimensions by $`k \ge 1` multiplies the cardinality itself by at most $`k^r`.
+  The bound is relative to the cardinality rather than the volume, so it stays informative for
   improper progressions, whose volume can far exceed their cardinality.
-* `TauCeti.card_symmetricGAP_add_self_le`: the doubling property in sumset form. The sumset of a
-  progression with itself has at most `2 ^ r` times as many elements as the progression.
-* `TauCeti.card_symmetricGAP_le_pow_mul_card_div`: shrinking the dimensions by a factor `k ≥ 1`,
-  rounding down, divides the cardinality by at most `(3 k) ^ r`.
-* `LinearIndependent.isProperGAP`: progressions with `ℤ`-linearly independent generators are
-  proper.
+* {forward}`TauCeti.card_symmetricGAP_add_self_le`: the doubling property in sumset form. The sumset
+  of a progression with itself has at most $`2^r` times as many elements as the progression.
+* {forward}`TauCeti.card_symmetricGAP_le_pow_mul_card_div`: shrinking the dimensions by a factor
+  $`k \ge 1`, rounding down, divides the cardinality by at most $`(3 k)^r`.
+* {forward}`LinearIndependent.isProperGAP`: progressions with $`\mathbb{Z}`-linearly independent
+  generators are proper.
 
 ## Implementation notes
 
-The proofs of `TauCeti.symmetricGAP_add` and `TauCeti.card_symmetricGAP_smul_le_pow_mul_card`
-follow the ones posted by the GitHub user witeg4 in a review comment on Tau Ceti pull request
-52943. The doubling bound covers each coefficient interval `[-k Nᵢ, k Nᵢ]` by the `k` translates
-of `[-Nᵢ, Nᵢ]` centred at `(2 j - (k - 1)) Nᵢ` for `j < k`, and maps the resulting product
-cover by the generator sum, so the dilate is covered by `k ^ r` translates of the progression.
+The proofs of {forward}`TauCeti.symmetricGAP_add` and
+{forward}`TauCeti.card_symmetricGAP_smul_le_pow_mul_card` follow the ones posted by the GitHub user
+witeg4 in a review comment on Tau Ceti pull request
+52943. The doubling bound covers each coefficient interval $`[-k N_i, k N_i]` by the $`k` translates
+of $`[-N_i, N_i]` centred at $`(2 j - (k - 1)) N_i` for $`j < k`, and maps the resulting product
+cover by the generator sum, so the dilate is covered by $`k^r` translates of the progression.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, https://arxiv.org/abs/0708.2895.
-* T. Tao and V. Vu, *Additive Combinatorics*, Cambridge Stud. Adv. Math. 105 (2006).
+* T. Tao and V. Vu, _Additive Combinatorics_, Cambridge Stud. Adv. Math. 105 (2006).
 -/
 
 public section
@@ -97,14 +104,15 @@ namespace TauCeti
 variable {ι G H : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup G] [DecidableEq G]
   [AddCommGroup H] [DecidableEq H]
 
-/-- The **symmetric generalized arithmetic progression** with generators `v` and dimensions `N`:
-the finite set of sums `∑ i, nᵢ • vᵢ` over integer vectors `n` with `|nᵢ| ≤ Nᵢ` for every `i`. -/
+/-- The *symmetric generalized arithmetic progression* with generators {lean}`v` and dimensions
+{lean}`N`: the finite set of sums $`\sum_i n_i \cdot v_i` over integer vectors $`n` with
+$`|n_i| \le N_i` for every $`i`. -/
 def symmetricGAP (v : ι → G) (N : ι → ℕ) : Finset G :=
   (Icc (fun i ↦ -(N i : ℤ)) fun i ↦ (N i : ℤ)).image fun n ↦ ∑ i, n i • v i
 
-/-- The symmetric generalized arithmetic progression with generators `v` and dimensions `N` is
-**proper** if distinct integer coefficient vectors `n` with `|nᵢ| ≤ Nᵢ` give distinct sums
-`∑ i, nᵢ • vᵢ`. -/
+/-- The symmetric generalized arithmetic progression with generators {lean}`v` and dimensions
+{lean}`N` is *proper* if distinct integer coefficient vectors $`n` with $`|n_i| \le N_i` give
+distinct sums $`\sum_i n_i \cdot v_i`. -/
 def IsProperGAP (v : ι → G) (N : ι → ℕ) : Prop :=
   Set.InjOn (fun n : ι → ℤ ↦ ∑ i, n i • v i) {n | ∀ i, |n i| ≤ (N i : ℤ)}
 
@@ -114,24 +122,25 @@ theorem isProperGAP_iff (v : ι → G) (N : ι → ℕ) :
     IsProperGAP v N ↔ Set.InjOn (fun n : ι → ℤ ↦ ∑ i, n i • v i) {n | ∀ i, |n i| ≤ (N i : ℤ)} :=
   Iff.rfl
 
-/-- An element lies in a symmetric progression if and only if it is the sum `∑ i, nᵢ • vᵢ` for an
-integer coefficient vector `n` with `|nᵢ| ≤ Nᵢ` for every `i`. -/
+/-- An element lies in a symmetric progression if and only if it is the sum $`\sum_i n_i \cdot v_i`
+for an integer coefficient vector $`n` with $`|n_i| \le N_i` for every $`i`. -/
 theorem mem_symmetricGAP {v : ι → G} {N : ι → ℕ} {x : G} :
     x ∈ symmetricGAP v N ↔ ∃ n : ι → ℤ, (∀ i, |n i| ≤ (N i : ℤ)) ∧ ∑ i, n i • v i = x := by
   simp only [symmetricGAP, mem_image]
   exact exists_congr fun _ ↦ and_congr_left' mem_Icc_neg_iff_forall_abs_le
 
-/-- A symmetric progression contains `0`. -/
+/-- A symmetric progression contains $`0`. -/
 @[simp]
 theorem zero_mem_symmetricGAP (v : ι → G) (N : ι → ℕ) : 0 ∈ symmetricGAP v N :=
   mem_symmetricGAP.2 ⟨0, fun i ↦ by simp, by simp⟩
 
-/-- The symmetric progression with all dimensions zero is `{0}`. -/
+/-- The symmetric progression with all dimensions zero is {lean}`({0} : Finset G)`. -/
 @[simp]
 theorem symmetricGAP_zero (v : ι → G) : symmetricGAP v 0 = {0} := by
   simp [symmetricGAP]
 
-/-- A symmetric progression contains every multiple `k • vᵢ` of a generator with `|k| ≤ Nᵢ`. -/
+/-- A symmetric progression contains every multiple $`k \cdot v_i` of a generator with
+$`|k| \le N_i`. -/
 theorem zsmul_mem_symmetricGAP (v : ι → G) {N : ι → ℕ} {i : ι} {k : ℤ} (hk : |k| ≤ N i) :
     k • v i ∈ symmetricGAP v N := by
   refine mem_symmetricGAP.2 ⟨Pi.single i k, fun j ↦ ?_, ?_⟩
@@ -140,8 +149,9 @@ theorem zsmul_mem_symmetricGAP (v : ι → G) {N : ι → ℕ} {i : ι} {k : ℤ
     · simp [Pi.single_eq_of_ne hj]
   · rw [Fintype.sum_eq_single i fun j hj ↦ by simp [Pi.single_eq_of_ne hj], Pi.single_eq_same]
 
-/-- A symmetric progression with a single generator `z = u i` and dimension `k = M i`, indexed by a
-subsingleton type containing `i`, is the set of multiples `j • z` with `|j| ≤ k`. -/
+/-- A symmetric progression with a single generator $`z = u(i)` and dimension $`k = M(i)`, indexed
+by a subsingleton type containing {lean}`i`, is the set of multiples $`j \cdot z` with $`|j| \le k`.
+-/
 theorem symmetricGAP_subsingleton {κ : Type*} [Fintype κ] [DecidableEq κ] [Subsingleton κ]
     (u : κ → G) (M : κ → ℕ) (i : κ) :
     symmetricGAP u M = (Icc (-(M i : ℤ)) (M i)).image fun j ↦ j • u i := by
@@ -171,8 +181,8 @@ theorem symmetricGAP_mono (v : ι → G) {N M : ι → ℕ} (h : N ≤ M) :
   obtain ⟨n, hn, rfl⟩ := mem_symmetricGAP.1 hx
   exact mem_symmetricGAP.2 ⟨n, fun i ↦ (hn i).trans (by exact_mod_cast h i), rfl⟩
 
-/-- The sum of an element of the progression with dimensions `N` and one of the progression with
-dimensions `M` lies in the progression with dimensions `N + M`. -/
+/-- The sum of an element of the progression with dimensions {lean}`N` and one of the progression
+with dimensions {lean}`M` lies in the progression with dimensions $`N + M`. -/
 theorem add_mem_symmetricGAP_add {v : ι → G} {N M : ι → ℕ} {x y : G}
     (hx : x ∈ symmetricGAP v N) (hy : y ∈ symmetricGAP v M) :
     x + y ∈ symmetricGAP v (N + M) := by
@@ -204,8 +214,8 @@ theorem symmetricGAP_add (v : ι → G) (N M : ι → ℕ) :
 
 open scoped Pointwise in
 /-- Placing two families of generators side by side, over the disjoint union of their index
-types, gives the sumset of the two progressions. In particular, adjoining a new generator `z`
-with dimension `k` to a progression `Q` gives `Q + {-k z, …, k z}`. -/
+types, gives the sumset of the two progressions. In particular, adjoining a new generator $`z`
+with dimension $`k` to a progression $`Q` gives $`Q + \{-k z, \ldots, k z\}`. -/
 theorem symmetricGAP_sumElim {κ : Type*} [Fintype κ] [DecidableEq κ] (v : ι → G) (u : κ → G)
     (N : ι → ℕ) (M : κ → ℕ) :
     symmetricGAP (Sum.elim v u) (Sum.elim N M) = symmetricGAP v N + symmetricGAP u M := by
@@ -219,8 +229,8 @@ theorem symmetricGAP_sumElim {κ : Type*} [Fintype κ] [DecidableEq κ] (v : ι 
     exact ⟨Sum.elim n m, Sum.rec hn hm, by simp [Fintype.sum_sum_type]⟩
 
 open scoped Pointwise in
-/-- Adjoining a generator `z` with dimension `k` after a family of generators indexed by `Fin r`
-gives the sumset `Q + {-k z, …, k z}`. -/
+/-- Adjoining a generator {lean}`z` with dimension {lean}`k` after a family of generators indexed by
+{lean}`Fin r` gives the sumset $`Q + \{-k z, \ldots, k z\}`. -/
 theorem symmetricGAP_snoc {r : ℕ} (v : Fin r → G) (z : G) (N : Fin r → ℕ) (k : ℕ) :
     symmetricGAP (Fin.snoc v z : Fin (r + 1) → G) (Fin.snoc N k : Fin (r + 1) → ℕ) =
       symmetricGAP v N + symmetricGAP (fun _ : Unit ↦ z) fun _ ↦ k := by
@@ -251,8 +261,8 @@ theorem symmetricGAP_sub (v : ι → G) (N M : ι → ℕ) :
     symmetricGAP v N - symmetricGAP v M = symmetricGAP v (N + M) := by
   rw [sub_eq_add_neg, neg_symmetricGAP, symmetricGAP_add]
 
-/-- If `x` lies in the progression with dimensions `M`, then `k • x` lies in the progression with
-dimensions `|k| • M`. -/
+/-- If {lean}`x` lies in the progression with dimensions {lean}`M`, then $`k \cdot x` lies in the
+progression with dimensions $`|k| \cdot M`. -/
 theorem zsmul_mem_symmetricGAP_natAbs_smul {v : ι → G} {M : ι → ℕ} {x : G}
     (hx : x ∈ symmetricGAP v M) (k : ℤ) : k • x ∈ symmetricGAP v (k.natAbs • M) := by
   obtain ⟨n, hn, rfl⟩ := mem_symmetricGAP.1 hx
@@ -260,8 +270,8 @@ theorem zsmul_mem_symmetricGAP_natAbs_smul {v : ι → G} {M : ι → ℕ} {x : 
   simp only [Pi.smul_apply, smul_eq_mul, abs_mul, Nat.cast_mul, Int.natCast_natAbs]
   exact mul_le_mul_of_nonneg_left (hn i) (abs_nonneg k)
 
-/-- An integer combination `∑ₖ nₖ • xₖ` of elements `xₖ` of the progressions with dimensions `Mₖ`
-lies in the progression with dimensions `∑ₖ |nₖ| • Mₖ`. -/
+/-- An integer combination $`\sum_k n_k \cdot x_k` of elements $`x_k` of the progressions with
+dimensions $`M_k` lies in the progression with dimensions $`\sum_k |n_k| \cdot M_k`. -/
 theorem sum_zsmul_mem_symmetricGAP {κ : Type*} (s : Finset κ) {v : ι → G} {x : κ → G}
     {M : κ → ι → ℕ} (hx : ∀ k ∈ s, x k ∈ symmetricGAP v (M k)) (n : κ → ℤ) :
     ∑ k ∈ s, n k • x k ∈ symmetricGAP v (∑ k ∈ s, (n k).natAbs • M k) := by
@@ -274,8 +284,8 @@ theorem sum_zsmul_mem_symmetricGAP {κ : Type*} (s : Finset κ) {v : ι → G} {
       (zsmul_mem_symmetricGAP_natAbs_smul (hx a (mem_insert_self a s)) _)
       (ih fun k hk ↦ hx k (mem_insert_of_mem hk))
 
-/-- An additive homomorphism maps the progression with generators `v` onto the progression with
-generators `f ∘ v` and the same dimensions. -/
+/-- An additive homomorphism maps the progression with generators {lean}`v` onto the progression
+with generators $`f \circ v` and the same dimensions. -/
 theorem _root_.AddMonoidHom.image_symmetricGAP (f : G →+ H) (v : ι → G) (N : ι → ℕ) :
     (symmetricGAP v N).image f = symmetricGAP (f ∘ v) N := by
   simp only [symmetricGAP, image_image]
@@ -283,12 +293,12 @@ theorem _root_.AddMonoidHom.image_symmetricGAP (f : G →+ H) (v : ι → G) (N 
   ext n
   simp [map_sum, map_zsmul]
 
-/-- A symmetric progression has at most as many elements as its volume `∏ i, (2 Nᵢ + 1)`. -/
+/-- A symmetric progression has at most as many elements as its volume $`\prod_i (2 N_i + 1)`. -/
 theorem card_symmetricGAP_le (v : ι → G) (N : ι → ℕ) :
     #(symmetricGAP v N) ≤ ∏ i, (2 * N i + 1) :=
   card_image_le.trans_eq (Pi.card_Icc_neg_natCast N)
 
-/-- A symmetric progression has exactly as many elements as its volume `∏ i, (2 Nᵢ + 1)` if and
+/-- A symmetric progression has exactly as many elements as its volume $`\prod_i (2 N_i + 1)` if and
 only if it is proper. -/
 theorem card_symmetricGAP_eq_iff {v : ι → G} {N : ι → ℕ} :
     #(symmetricGAP v N) = ∏ i, (2 * N i + 1) ↔ IsProperGAP v N := by
@@ -296,9 +306,9 @@ theorem card_symmetricGAP_eq_iff {v : ι → G} {N : ι → ℕ} :
       {n | ∀ i, |n i| ≤ (N i : ℤ)} := Set.ext fun _ ↦ mem_Icc_neg_iff_forall_abs_le
   rw [symmetricGAP, ← Pi.card_Icc_neg_natCast N, card_image_iff, hbox, isProperGAP_iff]
 
-/-- Every integer `z` with `|z| ≤ (q + 1) n` lies within `n` of one of the `q + 1` centres
-`(2 j - q) n` with `j < q + 1`: the interval `[-(q + 1) n, (q + 1) n]` is covered by the `q + 1`
-translates of `[-n, n]` by these centres. -/
+/-- Every integer {lean}`z` with $`|z| \le (q + 1) n` lies within {lean}`n` of one of the $`q + 1`
+centres $`(2 j - q) n` with $`j < q + 1`: the interval $`[-(q + 1) n, (q + 1) n]` is covered by the
+$`q + 1` translates of $`[-n, n]` by these centres. -/
 private theorem exists_abs_sub_two_mul_sub_mul_le (n q : ℕ) (z : ℤ)
     (hz : |z| ≤ ((q : ℤ) + 1) * n) : ∃ j : Fin (q + 1), |z - (2 * (j : ℕ) - q : ℤ) * n| ≤ n := by
   induction q generalizing z with
@@ -318,9 +328,9 @@ private theorem exists_abs_sub_two_mul_sub_mul_le (n q : ℕ) (z : ℤ)
       push_cast
       constructor <;> nlinarith
 
-/-- **Doubling property** of symmetric progressions (Tao–Vu, Lemma 6.3): dilating the dimensions
-of a progression of rank `r` by a factor `k ≥ 1` multiplies its cardinality by at most `k ^ r`.
-Unlike `TauCeti.card_symmetricGAP_smul_le`, which bounds the dilate by `k ^ r` times the volume,
+/-- *Doubling property* of symmetric progressions (Tao–Vu, Lemma 6.3): dilating the dimensions of a
+progression of rank $`r` by a factor $`k \ge 1` multiplies its cardinality by at most $`k^r`. Unlike
+{forward}`TauCeti.card_symmetricGAP_smul_le`, which bounds the dilate by $`k^r` times the volume,
 this bound is relative to the cardinality of the progression itself, so it stays informative for
 improper progressions, whose volume can far exceed their cardinality. -/
 theorem card_symmetricGAP_smul_le_pow_mul_card (v : ι → G) (N : ι → ℕ) {k : ℕ} (hk : 1 ≤ k) :
@@ -341,25 +351,25 @@ theorem card_symmetricGAP_smul_le_pow_mul_card (v : ι → G) (N : ι → ℕ) {
   simp [card_product]
 
 open scoped Pointwise in
-/-- **Doubling property** of symmetric progressions, in sumset form: the sumset of a progression
-of rank `r` with itself has at most `2 ^ r` times as many elements as the progression. -/
+/-- *Doubling property* of symmetric progressions, in sumset form: the sumset of a progression
+of rank $`r` with itself has at most $`2^r` times as many elements as the progression. -/
 theorem card_symmetricGAP_add_self_le (v : ι → G) (N : ι → ℕ) :
     #(symmetricGAP v N + symmetricGAP v N) ≤ 2 ^ Fintype.card ι * #(symmetricGAP v N) := by
   simpa only [two_nsmul, symmetricGAP_add] using
     card_symmetricGAP_smul_le_pow_mul_card v N one_le_two
 
-/-- Dilating the dimensions of a progression of rank `r` by a factor `k ≥ 1` gives a progression
-with at most `k ^ r` times the volume of the original one. This follows from the doubling property
-`TauCeti.card_symmetricGAP_smul_le_pow_mul_card` and the volume bound
-`TauCeti.card_symmetricGAP_le`. -/
+/-- Dilating the dimensions of a progression of rank $`r` by a factor $`k \ge 1` gives a progression
+with at most $`k^r` times the volume of the original one. This follows from the doubling property
+{name}`TauCeti.card_symmetricGAP_smul_le_pow_mul_card` and the volume bound
+{name}`TauCeti.card_symmetricGAP_le`. -/
 theorem card_symmetricGAP_smul_le (v : ι → G) (N : ι → ℕ) {k : ℕ} (hk : 1 ≤ k) :
     #(symmetricGAP v (k • N)) ≤ k ^ Fintype.card ι * ∏ i, (2 * N i + 1) :=
   (card_symmetricGAP_smul_le_pow_mul_card v N hk).trans
     (Nat.mul_le_mul_left _ (card_symmetricGAP_le v N))
 
 open scoped Pointwise in
-/-- Shrinking the dimensions of a progression of rank `r` by a factor `k ≥ 1`, rounding down,
-divides its cardinality by at most `(3 k) ^ r`: the progression is covered by `(3 k) ^ r`
+/-- Shrinking the dimensions of a progression of rank $`r` by a factor $`k \ge 1`, rounding down,
+divides its cardinality by at most $`(3 k)^r`: the progression is covered by $`(3 k)^r`
 translates of the shrunk one. -/
 theorem card_symmetricGAP_le_pow_mul_card_div (v : ι → G) (N : ι → ℕ) {k : ℕ} (hk : 1 ≤ k) :
     #(symmetricGAP v N) ≤ (3 * k) ^ Fintype.card ι * #(symmetricGAP v fun i ↦ N i / k) := by
@@ -386,7 +396,7 @@ theorem IsProperGAP.mono {v : ι → G} {N M : ι → ℕ} (h : IsProperGAP v M)
   exact (hn i).trans (by exact_mod_cast hNM i)
 
 omit [DecidableEq ι] [DecidableEq G] in
-/-- A progression whose generators are linearly independent over `ℤ` is proper. -/
+/-- A progression whose generators are linearly independent over $`\mathbb{Z}` is proper. -/
 theorem _root_.LinearIndependent.isProperGAP {v : ι → G} (hv : LinearIndependent ℤ v)
     (N : ι → ℕ) : IsProperGAP v N :=
   (isProperGAP_iff v N).2 fun _ _ _ _ h ↦ funext (Fintype.linearIndependent_iffₛ.1 hv _ _ h)

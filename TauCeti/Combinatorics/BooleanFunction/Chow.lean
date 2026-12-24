@@ -9,33 +9,38 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Chow
 public import TauCeti.Analysis.Fourier.BooleanCube.DegreeOne
 public import TauCeti.Geometry.Neuromanifold.MLP.Neuron
 import TauCeti.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chow's theorem for the single neuron
 
-The single neuron `MLPSpec.neuron n`, read in the `±1` encoding, computes the function
-`neuronSign θ`: `neuronSign θ x` is `1` where the output of the neuron at the coordinates
-`walsh {i} x` is positive and `-1` elsewhere, including where the output is `0`. Lowering the bias
-by less than the least positive value of the output on the cube removes its zeros without
-changing `neuronSign θ`, so Chow's theorem in degree one (`TauCeti.eq_of_walshCoeff_eq`) applies:
-a linear threshold function is determined among all functions with values in `[-1, 1]` by its
-mean and its Walsh coefficients at the singletons.
+The single neuron {forward_lean (ns := TauCeti.Neuromanifold)}`MLPSpec.neuron n`, read in the
+$`\pm1` encoding, computes the function
+{forward_lean (ns := TauCeti)}`neuronSign θ`: {forward_lean (ns := TauCeti)}`neuronSign θ x` is $`1`
+where the output of the neuron at the coordinates {forward_lean (ns := TauCeti)}`walsh {i} x` is
+positive and $`-1` elsewhere, including where the output is $`0`. Lowering the bias by less than the
+least positive value of the output on the cube removes its zeros without changing
+{forward_lean (ns := TauCeti)}`neuronSign θ`, so Chow's theorem in degree one
+({name}`TauCeti.eq_of_walshCoeff_eq`) applies: a linear threshold function is determined among all
+functions with values in $`[-1, 1]` by its mean and its Walsh coefficients at the singletons.
 
 ## Main definitions
 
-* `TauCeti.neuronSign θ`: the `±1`-valued function on the cube computed by the neuron with
-  parameters `θ`, with output `0` read as `-1`.
+* {forward_lean}`TauCeti.neuronSign θ`: the $`\pm1`-valued function on the cube computed by the
+  neuron with parameters $`\theta`, with output $`0` read as $`-1`.
 
 ## Main results
 
-* `TauCeti.eq_neuronSign_of_walshCoeff_eq`: Chow's theorem for the single neuron, whose output
-  may vanish on the cube.
+* {forward}`TauCeti.eq_neuronSign_of_walshCoeff_eq`: Chow's theorem for the single neuron, whose
+  output may vanish on the cube.
 
 ## References
 
-* C. K. Chow, *On the characterization of threshold functions*, Proceedings of the Second
+* C. K. Chow, _On the characterization of threshold functions_, Proceedings of the Second
   Annual Symposium on Switching Circuit Theory and Logical Design (1961), 34–38.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 5.1: Theorem 5.1 (Chow's theorem) with the perturbation remark
   preceding it.
 -/
@@ -52,9 +57,9 @@ open Neuromanifold Neuromanifold.MLPSpec
 
 variable {n : ℕ}
 
-/-- The `±1`-valued function on the cube computed by the single neuron with parameters `θ`:
-`1` where the output at the coordinates `walsh {i} x` is positive, and `-1` elsewhere,
-including where the output is `0`. -/
+/-- The $`\pm1`-valued function on the cube computed by the single neuron with parameters {lean}`θ`:
+$`1` where the output at the coordinates {forward_lean}`walsh {i} x` is positive, and $`-1`
+elsewhere, including where the output is $`0`. -/
 noncomputable def neuronSign (θ : (neuron n : MLPSpec ℝ 1).Parameters) (x : Fin n → ZMod 2) :
     ℝ :=
   if 0 < neuronOutput θ (fun i ↦ walsh {i} x) then 1 else -1
@@ -62,7 +67,7 @@ noncomputable def neuronSign (θ : (neuron n : MLPSpec ℝ 1).Parameters) (x : F
 theorem neuronSign_def (θ : (neuron n : MLPSpec ℝ 1).Parameters) (x : Fin n → ZMod 2) :
     neuronSign θ x = if 0 < neuronOutput θ (fun i ↦ walsh {i} x) then 1 else -1 := (rfl)
 
-/-- The neuron outputs `1` exactly where its output is positive. -/
+/-- The neuron outputs $`1` exactly where its output is positive. -/
 @[simp]
 theorem neuronSign_eq_one_iff {θ : (neuron n : MLPSpec ℝ 1).Parameters} {x : Fin n → ZMod 2} :
     neuronSign θ x = 1 ↔ 0 < neuronOutput θ (fun i ↦ walsh {i} x) := by
@@ -71,7 +76,7 @@ theorem neuronSign_eq_one_iff {θ : (neuron n : MLPSpec ℝ 1).Parameters} {x : 
   · exact iff_of_true rfl h
   · exact iff_of_false (by norm_num) h
 
-/-- The neuron outputs `-1` exactly where its output is not positive. -/
+/-- The neuron outputs $`-1` exactly where its output is not positive. -/
 @[simp]
 theorem neuronSign_eq_neg_one_iff {θ : (neuron n : MLPSpec ℝ 1).Parameters}
     {x : Fin n → ZMod 2} :
@@ -81,12 +86,12 @@ theorem neuronSign_eq_neg_one_iff {θ : (neuron n : MLPSpec ℝ 1).Parameters}
   · exact iff_of_false (by norm_num) h.not_ge
   · exact iff_of_true rfl (not_lt.mp h)
 
-/-- Where the output of the neuron is positive, `neuronSign` is `1`. -/
+/-- Where the output of the neuron is positive, {name}`neuronSign` is $`1`. -/
 theorem neuronSign_of_pos {θ : (neuron n : MLPSpec ℝ 1).Parameters} {x : Fin n → ZMod 2}
     (h : 0 < neuronOutput θ (fun i ↦ walsh {i} x)) : neuronSign θ x = 1 :=
   neuronSign_eq_one_iff.mpr h
 
-/-- Where the output of the neuron is not positive, `neuronSign` is `-1`. -/
+/-- Where the output of the neuron is not positive, {name}`neuronSign` is $`-1`. -/
 theorem neuronSign_of_nonpos {θ : (neuron n : MLPSpec ℝ 1).Parameters} {x : Fin n → ZMod 2}
     (h : neuronOutput θ (fun i ↦ walsh {i} x) ≤ 0) : neuronSign θ x = -1 :=
   neuronSign_eq_neg_one_iff.mpr h
@@ -97,10 +102,10 @@ theorem neuronSign_eq_one_or_eq_neg_one (θ : (neuron n : MLPSpec ℝ 1).Paramet
   rw [neuronSign_def]
   split_ifs <;> simp
 
-/-- **Chow's theorem for the single neuron.** A function `g` on the cube with values in
-`[-1, 1]`, in particular a sign-valued one, whose mean and Walsh coefficients at the singletons
-agree with those of the function `neuronSign θ` computed by a neuron is `neuronSign θ`. The
-output of the neuron may vanish at points of the cube. -/
+/-- *Chow's theorem for the single neuron.* A function {lean}`g` on the cube with values in
+$`[-1, 1]`, in particular a sign-valued one, whose mean and Walsh coefficients at the singletons
+agree with those of the function {lean}`neuronSign θ` computed by a neuron is {lean}`neuronSign θ`.
+The output of the neuron may vanish at points of the cube. -/
 theorem eq_neuronSign_of_walshCoeff_eq (θ : (neuron n : MLPSpec ℝ 1).Parameters)
     {g : (Fin n → ZMod 2) → ℝ} (hg : ∀ x, |g x| ≤ 1)
     (hgθ : ∀ S : Finset (Fin n), #S ≤ 1 → walshCoeff g S = walshCoeff (neuronSign θ) S) :

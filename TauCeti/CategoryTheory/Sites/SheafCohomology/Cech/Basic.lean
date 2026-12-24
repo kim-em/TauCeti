@@ -12,94 +12,111 @@ public import TauCeti.AlgebraicTopology.CosimplicialObject.Homotopy
 public import TauCeti.CategoryTheory.Limits.FormalCoproducts.Cech
 public import TauCeti.CategoryTheory.Sites.IsSheafFor
 import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmented Čech complex of a presheaf
 
-Let `C` be a category with finite products and a terminal object `T`, let `U : ι → C` be a family
-of objects and let `P : Cᵒᵖ ⥤ A` be a presheaf with values in a preadditive category with
-products. Mathlib's `CategoryTheory.cechComplexFunctor U` sends `P` to its Čech complex
-`Č(U, P)`, whose degree `n` term is the product, over `a : Fin (n + 1) → ι`, of
-`P(U (a 0) × ⋯ × U (a n))`. This file constructs the augmentation `P(T) ⟶ Č⁰(U, P)`, as a map of
-cochain complexes from `P(T)` placed in degree `0`, and characterises when it is a
-quasi-isomorphism, that is, when the augmented Čech complex
-`0 ⟶ P(T) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is exact. The augmentation is Mathlib's
-`AlgebraicTopology.AlternatingFaceMapComplex.ε` for the augmented Čech object
-`FormalCoproduct.cech.augmentOfIsTerminal` evaluated at `P`, transported from `Aᵒᵖ` to `A`.
+Let $`C` be a category with finite products and a terminal object $`T`, let $`U : \iota \to C` be a
+family of objects and let $`P : C^{\mathrm{op}} \to A` be a presheaf with values in a preadditive
+category with products. Mathlib's {name}`CategoryTheory.cechComplexFunctor` applied to $`U` sends
+$`P` to its Čech complex $`\check{C}(U, P)`, whose degree $`n` term is the product, over
+$`a : \operatorname{Fin}(n + 1) \to \iota`, of $`P(U(a(0)) \times \cdots \times U(a(n)))`. This file
+constructs the augmentation $`P(T) \longrightarrow \check{C}^0(U, P)`, as a map of cochain complexes
+from $`P(T)` placed in degree $`0`, and characterises when it is a quasi-isomorphism, that is, when
+the augmented Čech complex
+$`0 \longrightarrow P(T) \longrightarrow \check{C}^0(U, P) \longrightarrow \check{C}^1(U, P) \longrightarrow \cdots`
+is exact. The augmentation is Mathlib's {name}`AlgebraicTopology.AlternatingFaceMapComplex.ε` for
+the augmented Čech object ({name}`CategoryTheory.SimplicialObject.augmentOfIsTerminal` applied to
+{name}`CategoryTheory.Limits.FormalCoproduct.cech`) evaluated at $`P`, transported from
+$`A^{\mathrm{op}}` to $`A`.
 
-For an open cover `U` of a topological space `X` and a presheaf of abelian groups `F` on `X`, this
-is Wedhorn's notion of an `F`-acyclic cover: the augmentation identifies `F(X)` with the degree `0`
-cohomology of `Č(U, F)`, and `Č(U, F)` has no cohomology in positive degrees. A cover of an open
-subset `W` fits this setting in the category `Over W`, which has finite products and the terminal
-object `Over.mk (𝟙 W)` (`CategoryTheory.Over.mkIdTerminal`).
+For an open cover $`U` of a topological space $`X` and a presheaf of abelian groups $`F` on $`X`,
+this is Wedhorn's notion of an $`F`-acyclic cover: the augmentation identifies $`F(X)` with the
+degree $`0` cohomology of $`\check{C}(U, F)`, and $`\check{C}(U, F)` has no cohomology in positive
+degrees. A cover of an open subset $`W` fits this setting in the category
+{name (full := CategoryTheory.Over)}`Over` $`W`, which has finite products and the terminal object
+{name (full := CategoryTheory.Over.mk)}`Over.mk` of the identity of $`W`
+({name}`CategoryTheory.Over.mkIdTerminal`).
 
-A morphism of families `U ⟶ V`, that is a morphism of formal coproducts, induces a map of Čech
-complexes `Č(V, P) ⟶ Č(U, P)` compatible with the augmentations, and any two morphisms `U ⟶ V`
-induce homotopic maps. For open covers this says that the map on Čech cohomology induced by a
-refinement does not depend on the refinement map; in particular, acyclicity of a cover only depends
-on the cover up to refinement in both directions, so that members contained in other members may
-be added or removed.
+A morphism of families $`U \longrightarrow V`, that is a morphism of formal coproducts, induces a
+map of Čech complexes $`\check{C}(V, P) \longrightarrow \check{C}(U, P)` compatible with the
+augmentations, and any two morphisms $`U \longrightarrow V` induce homotopic maps. For open covers
+this says that the map on Čech cohomology induced by a refinement does not depend on the refinement
+map; in particular, acyclicity of a cover only depends on the cover up to refinement in both
+directions, so that members contained in other members may be added or removed.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.cechXIso`: the canonical product coordinates on each Čech term.
+* {forward}`TauCeti.CategoryTheory.cechXIso`: the canonical product coordinates on each Čech term.
 
-* `TauCeti.CategoryTheory.cechAugmentation U hT P`: the augmentation of the Čech complex of `P`
-  for `U`; its degree `0` component restricts a section over `T` along each map to `T`
-  (`TauCeti.CategoryTheory.cechAugmentation_f_zero_comp_π`).
-* `TauCeti.CategoryTheory.cechComplexMap P φ`: the map of Čech complexes `Č(V, P) ⟶ Č(U, P)`
-  induced by a morphism of families `φ : U ⟶ V`.
-* `TauCeti.CategoryTheory.cechComplexHomologyMap A n φ`: the map on degree `n` Čech cohomology
-  induced by a morphism of families, as a natural transformation of functors of the presheaf.
+* {forward}`TauCeti.CategoryTheory.cechAugmentation` applied to $`U`, $`hT` and $`P`: the
+  augmentation of the Čech complex of $`P` for $`U`; its degree $`0` component restricts a section
+  over $`T` along each map to $`T`
+  ({forward}`TauCeti.CategoryTheory.cechAugmentation_f_zero_comp_π`).
+* {forward}`TauCeti.CategoryTheory.cechComplexMap` applied to $`P` and φ: the map of Čech complexes
+  $`\check{C}(V, P) \longrightarrow \check{C}(U, P)` induced by a morphism of families
+  $`\varphi : U \longrightarrow V`.
+* {forward}`TauCeti.CategoryTheory.cechComplexHomologyMap` applied to $`A`, $`n` and φ: the map on
+  degree $`n` Čech cohomology induced by a morphism of families, as a natural transformation of
+  functors of the presheaf.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quasiIsoAt_cechAugmentation_zero_iff`: the augmentation induces an
-  isomorphism in degree `0` exactly when `P` satisfies the sheaf condition for the family of
-  maps `U i ⟶ T`, in Mathlib's form for presheaves with values in `A`: every
-  `P ⋙ coyoneda.obj E` is a sheaf for `Presieve.ofArrows U`.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff`: the augmentation is a
-  quasi-isomorphism exactly when `P` satisfies that sheaf condition and the Čech complex is
+* {forward}`TauCeti.CategoryTheory.quasiIsoAt_cechAugmentation_zero_iff`: the augmentation induces
+  an isomorphism in degree $`0` exactly when $`P` satisfies the sheaf condition for the family of
+  maps $`U i \longrightarrow T`, in Mathlib's form for presheaves with values in $`A`: every
+  $`P \ggg \operatorname{coyoneda}(E)` is a sheaf for
+  {name (full := CategoryTheory.Presieve.ofArrows)}`Presieve.ofArrows` applied to $`U`.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff`: the augmentation is a
+  quasi-isomorphism exactly when $`P` satisfies that sheaf condition and the Čech complex is
   exact in every positive degree.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`: if some `U i₀` receives a map from
-  `T`, for instance if `U i₀ = T`, then the augmentation is a quasi-isomorphism. This comes from
-  Mathlib's extra degeneracy `CategoryTheory.Limits.FormalCoproduct.extraDegeneracyCech` of the
-  Čech object, which makes `ε` a homotopy equivalence
-  (`SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv`).
-* `TauCeti.CategoryTheory.cechComplexMapHomotopy`: any two morphisms of families `U ⟶ V`
-  induce homotopic maps of Čech complexes.
-* `TauCeti.CategoryTheory.cechComplexMapHomotopy_hom_π`: this homotopy is the prism homotopy:
-  its component `Čⁿ⁺¹(V, P) ⟶ Čⁿ(U, P)` is minus the alternating sum over `k` of the restrictions
-  from the factors indexed by `(φ (a 0), …, φ (a k), ψ (a k), …, ψ (a n))`. It is natural in the
-  presheaf (`TauCeti.CategoryTheory.cechComplexMapHomotopy_hom_naturality`) and compatible with
-  further refinements of either family (`TauCeti.CategoryTheory.cechComplexMapHomotopy_precomp_hom`
-  and `TauCeti.CategoryTheory.cechComplexMapHomotopy_postcomp_hom`).
-* `TauCeti.CategoryTheory.cechComplexHomologyMap_eq`: hence any two morphisms of families induce
-  the same map on Čech cohomology.
-* `TauCeti.CategoryTheory.cechComplexHomotopyEquiv`: families with morphisms `U ⟶ V` and
-  `V ⟶ U` have homotopy equivalent Čech complexes.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_congr`: for such families, the augmented Čech
-  complex of `P` for `U` is exact if and only if the one for `V` is.
-* `TauCeti.CategoryTheory.isIso_cechComplexMap`: a morphism of families that is the identity on
-  indices induces an isomorphism of Čech complexes when `P` inverts the induced maps of products.
-* `TauCeti.CategoryTheory.cechAugmentation_naturality`,
-  `TauCeti.CategoryTheory.cechAugmentationNatTrans`: the augmentation is natural in `P`.
-* `TauCeti.CategoryTheory.cechComplexMap_naturality`: the map induced by a morphism of families is
-  natural in `P`.
-  `TauCeti.CategoryTheory.cechComplexMap_f_cechComplexFunctor_map_f_apply` is the same statement
-  on elements, in a concrete category.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_iso`: acyclicity of a family is
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`: if some $`U i_0` receives a
+  map from $`T`, for instance if $`U i_0 = T`, then the augmentation is a quasi-isomorphism. This
+  comes from Mathlib's extra degeneracy
+  {name}`CategoryTheory.Limits.FormalCoproduct.extraDegeneracyCech` of the Čech object, which makes
+  $`\varepsilon` a homotopy equivalence
+  ({name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv)}`SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv`).
+* {forward}`TauCeti.CategoryTheory.cechComplexMapHomotopy`: any two morphisms of families
+  $`U \longrightarrow V` induce homotopic maps of Čech complexes.
+* {forward}`TauCeti.CategoryTheory.cechComplexMapHomotopy_hom_π`: this homotopy is the prism
+  homotopy: its component $`\check{C}^{n+1}(V, P) \longrightarrow \check{C}^n(U, P)` is minus the
+  alternating sum over $`k` of the restrictions from the factors indexed by
+  $`(\varphi(a(0)), \ldots, \varphi(a(k)), \psi(a(k)), \ldots, \psi(a(n)))`. It is natural in the
+  presheaf ({forward}`TauCeti.CategoryTheory.cechComplexMapHomotopy_hom_naturality`) and compatible
+  with further refinements of either family
+  ({forward}`TauCeti.CategoryTheory.cechComplexMapHomotopy_precomp_hom` and
+  {forward}`TauCeti.CategoryTheory.cechComplexMapHomotopy_postcomp_hom`).
+* {forward}`TauCeti.CategoryTheory.cechComplexHomologyMap_eq`: hence any two morphisms of families
+  induce the same map on Čech cohomology.
+* {forward}`TauCeti.CategoryTheory.cechComplexHomotopyEquiv`: families with morphisms
+  $`U \longrightarrow V` and $`V \longrightarrow U` have homotopy equivalent Čech complexes.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_congr`: for such families, the
+  augmented Čech complex of $`P` for $`U` is exact if and only if the one for $`V` is.
+* {forward}`TauCeti.CategoryTheory.isIso_cechComplexMap`: a morphism of families that is the
+  identity on indices induces an isomorphism of Čech complexes when $`P` inverts the induced maps of
+  products.
+* {forward}`TauCeti.CategoryTheory.cechAugmentation_naturality`,
+  {forward}`TauCeti.CategoryTheory.cechAugmentationNatTrans`: the augmentation is natural in $`P`.
+* {forward}`TauCeti.CategoryTheory.cechComplexMap_naturality`: the map induced by a morphism of
+  families is natural in $`P`.
+  {forward}`TauCeti.CategoryTheory.cechComplexMap_f_cechComplexFunctor_map_f_apply` is the same
+  statement on elements, in a concrete category.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_iso`: acyclicity of a family is
   invariant under isomorphisms of presheaves.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_retract`: acyclicity of a family passes to
-  retracts of presheaves.
-* `TauCeti.CategoryTheory.cechComplexFunctor_map_f`: a morphism of presheaves acts on the Čech
-  complexes factorwise; in particular `CategoryTheory.cechComplexFunctor U` is additive.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_retract`: acyclicity of a family
+  passes to retracts of presheaves.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctor_map_f`: a morphism of presheaves acts on the
+  Čech complexes factorwise; in particular {name}`CategoryTheory.cechComplexFunctor` applied to $`U`
+  is additive.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Appendix A: Definition A.1 and
-  the acyclicity of a cover having `X` as a member, stated after Remark A.2.
-* R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Appendix A: Definition A.1
+  and the acyclicity of a cover having $`X` as a member, stated after Remark A.2.
+* R. Hartshorne, _Algebraic Geometry_, Graduate Texts in Mathematics 52, Springer, 1977,
   Exercise III.4.4, for the independence of the map induced by a refinement from the refinement
   map.
 * The Stacks Project, Cohomology of Sheaves, §20.15 (tag 09UY) for refinement maps, and the
@@ -123,13 +140,13 @@ variable [Preadditive A] [HasProducts.{w} A]
 
 /-! ### Product coordinates
 
-The Čech complex functor is a composite of several functors. Its native tuple objects and
-explicit section products agree after unfolding, but their dependent indices block rewriting
-across module boundaries. The canonical `cechXIso` and its component laws provide the common
+The Čech complex functor is a composite of several functors. Its native tuple objects and explicit
+section products agree after unfolding, but their dependent indices block rewriting across module
+boundaries. The canonical {forward}`cechXIso` and its component laws provide the common
 product-coordinate API for differentials, presheaf maps and refinements. -/
 
-/-- The degree `n` term of the Čech complex is, up to unfolding, the product of the values of `P`
-on the `(n + 1)`-fold products of members. -/
+/-- The degree {lean}`n` term of the Čech complex is, up to unfolding, the product of the values of
+{lean}`P` on the $`(n + 1)`-fold products of members. -/
 def cechXIso (n : ℕ) :
     ((cechComplexFunctor U).obj P).X n ≅
       ∏ᶜ fun a : Fin (n + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j))) :=
@@ -157,11 +174,11 @@ lemma cechComplexFunctor_obj_X_ext {FA : A → A → Type*} {CA : A → Type max
     (Concrete.productEquiv _).injective <| funext fun a ↦ by
       rw [Concrete.productEquiv_apply_apply, Concrete.productEquiv_apply_apply, h a]
 
-/-! ### The Čech complex in degrees `0` and `1`
+/-! ### The Čech complex in degrees $`0` and $`1`
 
-A `0`-cochain is determined by its restrictions `restrict` to the members `U i`. It is killed by
-the differential exactly when these restrictions agree on pairwise products
-(`comp_d_eq_zero_iff`). -/
+A $`0`-cochain is determined by its restrictions {forward}`TauCeti.CategoryTheory.restrict` to the
+members $`U(i)`. It is killed by the differential exactly when these restrictions agree on pairwise
+products ({forward}`TauCeti.CategoryTheory.comp_d_eq_zero_iff`). -/
 
 private def cechδ (m : Fin 2) : ((cechComplexFunctor U).obj P).X 0 ⟶
     ((cechComplexFunctor U).obj P).X 1 :=
@@ -224,28 +241,33 @@ private lemma lift₀_comp_restrict {W : A} (x : ∀ i, W ⟶ P.obj (op (U i))) 
     lift₀ U P x ≫ restrict U P a = x (a default) := by
   simp [restrict, lift₀, ← P.map_comp, ← op_comp]
 
-/-! ### The augmented Čech object with values in `Aᵒᵖ`
+/-! ### The augmented Čech object with values in $`A^{\mathrm{op}}`
 
-Applying `P` to Mathlib's augmented Čech object `FormalCoproduct.cech.augmentOfIsTerminal`
-gives an augmented simplicial object in `Aᵒᵖ`, whose alternating face map complex is, after
-passing back to `A`, the Čech complex of `P`. Its augmentation `AlternatingFaceMapComplex.ε`,
-passed back to `A` in the same way (`singleIso`), is the augmentation of the Čech complex. -/
+Applying $`P` to Mathlib's augmented Čech object
+({name}`CategoryTheory.SimplicialObject.augmentOfIsTerminal` applied to
+{name}`CategoryTheory.Limits.FormalCoproduct.cech`) gives an augmented simplicial object in
+$`A^{\mathrm{op}}`, whose alternating face map complex is, after passing back to $`A`, the Čech
+complex of $`P`. Its augmentation {name}`AlternatingFaceMapComplex.ε`, passed back to $`A` in the
+same way ({forward}`TauCeti.CategoryTheory.singleIso`), is the augmentation of the Čech complex. -/
 
 private abbrev augmentedCech : SimplicialObject.Augmented Aᵒᵖ :=
   ((SimplicialObject.Augmented.whiskering _ _).obj ((FormalCoproduct.evalOp C A).obj P).rightOp).obj
     ((FormalCoproduct.mk _ U).cech.augmentOfIsTerminal (FormalCoproduct.isTerminalIncl _ hT))
 
-/-- The Čech cosimplicial object of `P`, whose alternating coface map complex is the Čech complex
-and whose opposite is the simplicial object `augmentedCech U hT P` augments. -/
+/-- The Čech cosimplicial object of {lean}`P`, whose alternating coface map complex is the Čech
+complex and whose opposite is the simplicial object {name}`augmentedCech` applied to $`U`, $`hT` and
+$`P` augments. -/
 private abbrev cechCosimplicial : CosimplicialObject A :=
   (FormalCoproduct.cosimplicialObjectFunctor (FormalCoproduct.mk _ U).cech).obj P
 
 /-! ### The differential -/
 
-/-- The differential of the Čech complex is the alternating sum of the restrictions along the
-coface maps: the factor of `((cechComplexFunctor U).obj P).d n (n + 1)` indexed by
-`k : Fin (n + 2) → ι` is the alternating sum over `m` of the factor indexed by `k ∘ m.succAbove`,
-restricted along the projection `U (k 0) × ⋯ × U (k (n + 1)) ⟶ ∏ⱼ U (k (m.succAbove j))`. -/
+/-- The differential of the Čech complex is the alternating sum of the restrictions along the coface
+maps: the factor of {lean}`((cechComplexFunctor U).obj P).d n (n + 1)` indexed by
+{lean}`k : Fin (n + 2) → ι` is the alternating sum over $`m` of the factor indexed by
+{lean}`fun m : Fin (n + 2) ↦ k ∘ m.succAbove`, restricted along the projection
+$`U(k(0)) \times \cdots \times U(k(n + 1)) \longrightarrow \prod_j U(k(\operatorname{succAbove}(m, j)))`.
+-/
 @[reassoc]
 theorem cechComplexFunctor_obj_d_comp_π (n : ℕ) (k : Fin (n + 2) → ι) :
     ((cechComplexFunctor U).obj P).d n (n + 1) ≫ Pi.π _ k =
@@ -261,9 +283,9 @@ theorem cechComplexFunctor_obj_d_comp_π (n : ℕ) (k : Fin (n + 2) → ι) :
 
 /-! ### Maps of presheaves -/
 
-/-- A morphism of presheaves `α : P ⟶ Q` acts on the Čech complexes factorwise: the factor of
-`((cechComplexFunctor U).map α).f n` indexed by `a` is the component of `α` at
-`U (a 0) × ⋯ × U (a n)`. -/
+/-- A morphism of presheaves $`\alpha : P \longrightarrow Q` acts on the Čech complexes factorwise:
+the factor of {lean}`((cechComplexFunctor U).map α).f n` indexed by {lean}`a` is the component of
+{lean}`α` at $`U(a(0)) \times \cdots \times U(a(n))`. -/
 @[reassoc]
 theorem cechComplexFunctor_map_f_π {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q) (n : ℕ) (a : Fin (n + 1) → ι) :
     ((cechComplexFunctor U).map α).f n ≫ Pi.π _ a =
@@ -291,8 +313,8 @@ lemma cechComplexFunctor_map_f_comp_cechXIso_hom_π (V : ι → C) {P P' : Cᵒ�
   (_ ≫= Category.id_comp _).trans <|
     (cechComplexFunctor_map_f_π V P α n a).trans (Category.id_comp _).symm
 
-/-- The degree `n` component of `(cechComplexFunctor U).map α` is the product of the components of
-`α` at the products `U (a 0) × ⋯ × U (a n)`. -/
+/-- The degree {lean}`n` component of {lean}`(cechComplexFunctor U).map α` is the product of the
+components of {lean}`α` at the products $`U(a(0)) \times \cdots \times U(a(n))`. -/
 theorem cechComplexFunctor_map_f {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q) (n : ℕ) :
     ((cechComplexFunctor U).map α).f n =
       Limits.Pi.map fun a : Fin (n + 1) → ι ↦ α.app (op (∏ᶜ fun j ↦ U (a j))) :=
@@ -321,35 +343,39 @@ lemma isZero_cechComplexFunctor_obj [IsEmpty ι] :
 
 /-! ### Maps of families
 
-A morphism `φ` from the family `U` to a family `V : κ → C`, as a morphism of formal coproducts,
-consists of a map `φ.f : ι → κ` of indices and morphisms `φ.φ i : U i ⟶ V (φ.f i)`; for open covers
-it is a refinement map. It induces a map of Čech complexes `Č(V, P) ⟶ Č(U, P)`
-(`cechComplexMap`). Any two morphisms `U ⟶ V` induce homotopic maps (`cechComplexMapHomotopy`),
-because they induce simplicially homotopic maps of Čech nerves
-(`CategoryTheory.Arrow.mapCechNerveHomotopy`). -/
+A morphism $`\varphi` from the family $`U` to a family $`V : \kappa \to C`, as a morphism of formal
+coproducts, consists of a map $`\varphi.f : \iota \to \kappa` of indices and morphisms
+$`U(i) \longrightarrow V(f(i))` ({name}`CategoryTheory.Limits.FormalCoproduct.Hom.φ` of $`\varphi`
+at $`i`); for open covers it is a refinement map. It induces a map of Čech complexes
+$`\check{C}(V, P) \longrightarrow \check{C}(U, P)` ({forward}`cechComplexMap`). Any two morphisms
+$`U \longrightarrow V` induce homotopic maps ({forward}`cechComplexMapHomotopy`), because they
+induce simplicially homotopic maps of Čech nerves
+({name}`CategoryTheory.Arrow.mapCechNerveHomotopy`). -/
 
 section Map
 
 variable {U} {κ : Type w} {V : κ → C}
 
-/-- The map of Čech complexes `Č(V, P) ⟶ Č(U, P)` induced by a morphism `φ` from the family `U`
-to the family `V`. In degree `n` it sends the factor `P(V (b 0) × ⋯ × V (b n))` indexed by
-`b = φ.f ∘ a` to the factor `P(U (a 0) × ⋯ × U (a n))` by restriction along the product of the
-`φ.φ (a j)` (`cechComplexMap_f_π`). -/
+/-- The map of Čech complexes $`\check{C}(V, P) \longrightarrow \check{C}(U, P)` induced by a
+morphism {lean}`φ` from the family {lean}`U` to the family {lean}`V`. In degree $`n` it sends the
+factor $`P(V(b(0)) \times \cdots \times V(b(n)))` indexed by $`b = \varphi.f \circ a` to the factor
+$`P(U(a(0)) \times \cdots \times U(a(n)))` by restriction along the product of the {lean}`φ.φ` at
+$`a(j)` ({forward}`cechComplexMap_f_π`). -/
 noncomputable def cechComplexMap (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
     (cechComplexFunctor V).obj P ⟶ (cechComplexFunctor U).obj P :=
   (alternatingCofaceMapComplex A).map (Functor.whiskerRight
     (NatTrans.rightOp (FormalCoproduct.cechFunctor.map φ)) ((FormalCoproduct.evalOp C A).obj P))
 
-/-- The factor of `(cechComplexMap P φ).f n` indexed by `a` is the factor of `Č(V, P)` indexed by
-`φ.f ∘ a`, restricted along the product of the morphisms `φ.φ (a j)`. -/
+/-- The factor of {lean}`(cechComplexMap P φ).f n` indexed by {lean}`a` is the factor of
+$`\check{C}(V, P)` indexed by {lean}`φ.f ∘ a`, restricted along the product of the morphisms
+{lean}`φ.φ` at $`a(j)`. -/
 theorem cechComplexMap_f_π (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (n : ℕ)
     (a : Fin (n + 1) → ι) :
     (cechComplexMap P φ).f n ≫ Pi.π _ a =
       Pi.π _ (φ.f ∘ a) ≫ P.map (Limits.Pi.map fun j ↦ φ.φ (a j)).op :=
   Pi.lift_comp_π _ _
 
-/-- `cechComplexMap_f_π` in the product coordinates `cechXIso`. -/
+/-- {name}`cechComplexMap_f_π` in the product coordinates {name}`cechXIso`. -/
 @[reassoc]
 lemma cechComplexMap_f_comp_cechXIso_hom_π (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (n : ℕ) (a : Fin (n + 1) → ι) :
@@ -358,8 +384,8 @@ lemma cechComplexMap_f_comp_cechXIso_hom_π (φ : FormalCoproduct.mk _ U ⟶ For
   -- `cechXIso` is the identity
   (_ ≫= Category.id_comp _).trans <| (cechComplexMap_f_π P φ n a).trans (Category.id_comp _).symm
 
-/-- The component `(cechComplexMap P φ).f n` is `P` applied to the map of `(n + 1)`-fold powers of
-formal coproducts induced by `φ`. -/
+/-- The component {lean}`(cechComplexMap P φ).f n` is {lean}`P` applied to the map of
+$`(n + 1)`-fold powers of formal coproducts induced by {lean}`φ`. -/
 private lemma cechComplexMap_f_eq (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (n : ℕ) :
     (cechComplexMap P φ).f n =
       ((FormalCoproduct.evalOp C A).obj P).map (FormalCoproduct.powerMap φ (Fin (n + 1))).op :=
@@ -375,7 +401,7 @@ theorem cechComplexMap_id : cechComplexMap P (𝟙 (FormalCoproduct.mk _ U)) = �
     Functor.whiskerRight_id']
   exact (alternatingCofaceMapComplex A).map_id _
 
-/-- `cechComplexMap` is contravariantly functorial in the morphism of families. -/
+/-- {name}`cechComplexMap` is contravariantly functorial in the morphism of families. -/
 @[simp]
 theorem cechComplexMap_comp {ι' : Type w} {W : ι' → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
@@ -385,8 +411,9 @@ theorem cechComplexMap_comp {ι' : Type w} {W : ι' → C}
     Functor.whiskerRight_comp]
   exact (alternatingCofaceMapComplex A).map_comp _ _
 
-/-- `cechComplexMap` is natural in the presheaf: for `α : P ⟶ Q`, applying `α` and then
-restricting along a morphism of families is restricting and then applying `α`. -/
+/-- {name}`cechComplexMap` is natural in the presheaf: for $`\alpha : P \longrightarrow Q`, applying
+{lean}`α` and then restricting along a morphism of families is restricting and then applying
+{lean}`α`. -/
 @[reassoc]
 theorem cechComplexMap_naturality {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q)
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -399,8 +426,8 @@ theorem cechComplexMap_naturality {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q)
   ext : 2
   exact (((FormalCoproduct.evalOp C A).map α).naturality _).symm
 
-/-- `cechComplexMap_naturality` on elements, in a concrete category: refining a Čech cochain along
-a morphism of families commutes with applying a morphism of presheaves `α`. -/
+/-- {name}`cechComplexMap_naturality` on elements, in a concrete category: refining a Čech cochain
+along a morphism of families commutes with applying a morphism of presheaves {lean}`α`. -/
 theorem cechComplexMap_f_cechComplexFunctor_map_f_apply {FA : A → A → Type*} {CA : A → Type*}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA] {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q)
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (k : ℕ)
@@ -411,8 +438,9 @@ theorem cechComplexMap_f_cechComplexFunctor_map_f_apply {FA : A → A → Type*}
     HomologicalComplex.comp_f, ConcreteCategory.comp_apply]
 
 /-- A morphism of families which is the identity on indices, given by morphisms
-`φ i : U i ⟶ W i`, induces an isomorphism of Čech complexes `Č(W, P) ⟶ Č(U, P)` as soon as `P`
-turns each induced morphism `U (a 0) × ⋯ × U (a n) ⟶ W (a 0) × ⋯ × W (a n)` into an
+$`\varphi i : U i \longrightarrow W i`, induces an isomorphism of Čech complexes
+$`\check{C}(W, P) \longrightarrow \check{C}(U, P)` as soon as {lean}`P` turns each induced morphism
+$`U(a(0)) \times \cdots \times U(a(n)) \longrightarrow W(a(0)) \times \cdots \times W(a(n))` into an
 isomorphism. -/
 theorem isIso_cechComplexMap {W : ι → C} (φ : ∀ i, U i ⟶ W i)
     (h : ∀ (n : ℕ) (a : Fin (n + 1) → ι), IsIso (P.map (Limits.Pi.map fun j ↦ φ (a j)).op)) :
@@ -434,15 +462,15 @@ theorem isIso_cechComplexMap {W : ι → C} (φ : ∀ i, U i ⟶ W i)
     exact Pi.map_isIso _
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- The morphism of arrows to the terminal object of `FormalCoproduct C` induced by a morphism of
-formal coproducts. -/
+/-- The morphism of arrows to the terminal object of {lean}`FormalCoproduct C` induced by a morphism
+of formal coproducts. -/
 private abbrev cechArrowHom {X Y : FormalCoproduct.{w} C} (φ : X ⟶ Y) :
     Arrow.mk ((FormalCoproduct.isTerminalIncl _ terminalIsTerminal).from X) ⟶
       Arrow.mk ((FormalCoproduct.isTerminalIncl _ terminalIsTerminal).from Y) :=
   Arrow.homMk' φ (𝟙 _)
 
 /-- Under the identification of the Čech object of a formal coproduct with the Čech nerve of its
-map to the terminal object, the map induced by `φ` is `Arrow.mapCechNerve`. -/
+map to the terminal object, the map induced by {lean}`φ` is {name}`Arrow.mapCechNerve`. -/
 private lemma cechFunctor_map_eq {X Y : FormalCoproduct.{w} C} (φ : X ⟶ Y) :
     (FormalCoproduct.cechFunctor.map φ : X.cech ⟶ Y.cech) =
       (X.cechIsoCechNerve terminalIsTerminal).hom ≫ Arrow.mapCechNerve (cechArrowHom φ) ≫
@@ -450,9 +478,10 @@ private lemma cechFunctor_map_eq {X Y : FormalCoproduct.{w} C} (φ : X ⟶ Y) :
   ((Iso.eq_comp_inv _).2 (FormalCoproduct.cechFunctor_map_comp_cechIsoCechNerve_hom _ φ)).trans
     (Category.assoc _ _ _)
 
-/-- **Any two morphisms of families induce homotopic maps of Čech complexes.** For morphisms
-`φ ψ` from the family `U` to the family `V`, for instance two refinement maps between open covers,
-the maps `Č(V, P) ⟶ Č(U, P)` they induce are homotopic. -/
+/-- *Any two morphisms of families induce homotopic maps of Čech complexes.* For morphisms
+$`\varphi \psi` from the family {lean}`U` to the family {lean}`V`, for instance two refinement maps
+between open covers, the maps $`\check{C}(V, P) \longrightarrow \check{C}(U, P)` they induce are
+homotopic. -/
 noncomputable def cechComplexMapHomotopy (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
     Homotopy (cechComplexMap P φ) (cechComplexMap P ψ) :=
   -- the simplicial homotopy between the maps of Čech nerves, carried to the Čech objects and
@@ -475,19 +504,25 @@ noncomputable def cechComplexMapHomotopy (φ ψ : FormalCoproduct.mk _ U ⟶ For
 
 /-! ### The prism homotopy
 
-The component `Čⁿ⁺¹(V, P) ⟶ Čⁿ(U, P)` of `cechComplexMapHomotopy P φ ψ` is the alternating sum
-over `k` of the restrictions from the factors indexed by the prism tuples
-`(φ (a 0), …, φ (a k), ψ (a k), …, ψ (a n))`, with an overall minus sign
-(`cechComplexMapHomotopy_hom_π`). As a homotopy from `cechComplexMap P φ` to
-`cechComplexMap P ψ` in Mathlib's convention `f - g = d h + h d`, it says that the alternating sum
-`h` of these restrictions, listing `φ` before `ψ`, satisfies `T_ψ - T_φ = δ h + h δ` for the maps
-`T_φ` and `T_ψ` induced by the two refinement maps. The homotopy is natural in the presheaf
-(`cechComplexMapHomotopy_hom_naturality`) and compatible with further refinements on both sides
-(`cechComplexMapHomotopy_precomp_hom` and `cechComplexMapHomotopy_postcomp_hom`). -/
+The component $`\check{C}^{n+1}(V, P) \longrightarrow \check{C}^n(U, P)` of
+{name}`TauCeti.CategoryTheory.cechComplexMapHomotopy` applied to $`P`, φ and ψ is the alternating
+sum over $`k` of the restrictions from the factors indexed by the prism tuples
+$`(\varphi(a(0)), \ldots, \varphi(a(k)), \psi(a(k)), \ldots, \psi(a(n)))`, with an overall minus
+sign ({forward}`cechComplexMapHomotopy_hom_π`). As a homotopy from
+{forward_lean (ns := TauCeti.CategoryTheory)}`cechComplexMap P φ` to
+{forward_lean (ns := TauCeti.CategoryTheory)}`cechComplexMap P ψ` in Mathlib's convention
+$`f - g = d h + h d`, it says that the alternating sum $`h` of these restrictions,
+listing $`\varphi` before $`\psi`, satisfies
+$`T_{\psi} - T_{\varphi} = \delta h + h \delta` for the maps $`T_{\varphi}` and $`T_{\psi}` induced
+by the two refinement maps. The homotopy is natural in the presheaf
+({forward}`cechComplexMapHomotopy_hom_naturality`) and compatible with further refinements on both
+sides ({forward}`cechComplexMapHomotopy_precomp_hom` and
+{forward}`cechComplexMapHomotopy_postcomp_hom`). -/
 
-/-- The morphism of formal coproducts underlying the `k`-th component of the homotopy
-`cechComplexMapHomotopy`: it sends a tuple `a` of indices of `U` to the tuple of indices of `V`
-listing `φ` applied to `a 0, …, a k` and then `ψ` applied to `a k, …, a n`. -/
+/-- The morphism of formal coproducts underlying the {lean}`k`-th component of the homotopy
+{name}`cechComplexMapHomotopy`: it sends a tuple $`a` of indices of {lean}`U` to the tuple of
+indices of {lean}`V` listing {lean}`φ` applied to $`a 0, \ldots, a k` and then {lean}`ψ` applied to
+$`a k, \ldots, a n`. -/
 private def prismHom (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) {n : ℕ}
     (k : Fin (n + 1)) :
     (FormalCoproduct.mk _ U).power (Fin (n + 1)) ⟶ (FormalCoproduct.mk _ V).power (Fin (n + 2))
@@ -523,8 +558,8 @@ private lemma prismHom_powerMap {κ' : Type w} {V' : κ' → C}
   rw [prismHom_powerπ_assoc]
   split_ifs <;> rfl
 
-/-- The `k`-th component of the simplicial homotopy underlying `cechComplexMapHomotopy`, read on
-Čech objects of formal coproducts, is `prismHom φ ψ k`. -/
+/-- The {lean}`k`-th component of the simplicial homotopy underlying {name}`cechComplexMapHomotopy`,
+read on Čech objects of formal coproducts, is {lean}`prismHom φ ψ k`. -/
 private lemma cechIsoCechNerve_hom_h_inv (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     {n : ℕ} (k : Fin (n + 1)) :
     ((FormalCoproduct.mk _ U).cechIsoCechNerve terminalIsTerminal).hom.app (op ⦋n⦌) ≫
@@ -541,15 +576,17 @@ private lemma cechIsoCechNerve_hom_h_inv (φ ψ : FormalCoproduct.mk _ U ⟶ For
     (FormalCoproduct.cechIsoCechNerveApp_hom_π_assoc _ _ _ _ _)).trans ?_
   split_ifs <;> rfl
 
-/-- The restriction `Čⁿ⁺¹(V, P) ⟶ Čⁿ(U, P)` along `prismHom φ ψ k`, typed as a morphism between
-the terms of the Čech complexes so that it composes with their maps. -/
+/-- The restriction $`\check{C}^{n+1}(V, P) \longrightarrow \check{C}^n(U, P)` along
+{lean}`prismHom φ ψ k`, typed as a morphism between the terms of the Čech complexes so that it
+composes with their maps. -/
 private noncomputable def prismComponent (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     {n : ℕ} (k : Fin (n + 1)) :
     ((cechComplexFunctor V).obj P).X (n + 1) ⟶ ((cechComplexFunctor U).obj P).X n :=
   ((FormalCoproduct.evalOp C A).obj P).map (prismHom φ ψ k).op
 
-/-- The component `Čⁿ⁺¹(V, P) ⟶ Čⁿ(U, P)` of `cechComplexMapHomotopy P φ ψ` is `P` applied to the
-alternating sum of the morphisms `prismHom φ ψ k`, with an overall minus sign. -/
+/-- The component $`\check{C}^{n+1}(V, P) \longrightarrow \check{C}^n(U, P)` of
+{lean}`cechComplexMapHomotopy P φ ψ` is {lean}`P` applied to the alternating sum of the morphisms
+{lean}`fun k : Fin (n + 1) ↦ prismHom φ ψ k`, with an overall minus sign. -/
 private lemma cechComplexMapHomotopy_hom_eq
     (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (n : ℕ) :
     (cechComplexMapHomotopy P φ ψ).hom (n + 1) n =
@@ -577,11 +614,13 @@ private lemma cechComplexMapHomotopy_hom_eq
   rw [cechIsoCechNerve_hom_h_inv]
   simp only [prismComponent, Functor.rightOp_map, Quiver.Hom.unop_op]
 
-/-- **The prism formula.** The factor indexed by `a : Fin (n + 1) → ι` of the component
-`Čⁿ⁺¹(V, P) ⟶ Čⁿ(U, P)` of the homotopy `cechComplexMapHomotopy P φ ψ` is minus the alternating
-sum over `k` of the factor of `Čⁿ⁺¹(V, P)` indexed by the prism tuple
-`(φ.f (a 0), …, φ.f (a k), ψ.f (a k), …, ψ.f (a n))`, restricted along the morphism of products
-given by `φ.φ` on its first `k + 1` factors and by `ψ.φ` on the others. -/
+/-- *The prism formula.* The factor indexed by {lean}`a : Fin (n + 1) → ι` of the component
+$`\check{C}^{n+1}(V, P) \longrightarrow \check{C}^n(U, P)` of the homotopy
+{lean}`cechComplexMapHomotopy P φ ψ` is minus the alternating sum over $`k` of the factor of
+$`\check{C}^{n+1}(V, P)` indexed by the prism tuple
+$`(\varphi(a(0)), \ldots, \varphi(a(k)), \psi(a(k)), \ldots, \psi(a(n)))`, applying the index maps
+{lean}`φ.f` and {lean}`ψ.f`, restricted along the morphism of products given by {lean}`φ.φ` on its
+first $`k + 1` factors and by {lean}`ψ.φ` on the others. -/
 @[reassoc]
 theorem cechComplexMapHomotopy_hom_π (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (n : ℕ) (a : Fin (n + 1) → ι) :
@@ -597,8 +636,9 @@ theorem cechComplexMapHomotopy_hom_π (φ ψ : FormalCoproduct.mk _ U ⟶ Formal
   refine (Preadditive.sum_comp _ _ _).trans (Finset.sum_congr rfl fun k _ ↦ ?_)
   exact (Preadditive.zsmul_comp _ _ _).trans (congrArg _ (Pi.lift_comp_π _ _))
 
-/-- The homotopy `cechComplexMapHomotopy` is natural in the presheaf: its components commute with
-the maps of Čech complexes induced by a morphism of presheaves `α : P ⟶ Q`. -/
+/-- The homotopy {name}`cechComplexMapHomotopy` is natural in the presheaf: its components commute
+with the maps of Čech complexes induced by a morphism of presheaves $`\alpha : P \longrightarrow Q`.
+-/
 @[reassoc]
 theorem cechComplexMapHomotopy_hom_naturality {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q)
     (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (i j : ℕ) :
@@ -613,9 +653,10 @@ theorem cechComplexMapHomotopy_hom_naturality {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q)
     rw [(cechComplexMapHomotopy Q φ ψ).zero i j hji, (cechComplexMapHomotopy P φ ψ).zero i j hji,
       comp_zero, zero_comp]
 
-/-- **Compatibility of the homotopy with a further refinement of the source.** For a morphism of
-families `χ : W ⟶ U`, the homotopy between the maps induced by `χ ≫ φ` and `χ ≫ ψ` is the homotopy
-between the maps induced by `φ` and `ψ`, followed by the map induced by `χ`. -/
+/-- *Compatibility of the homotopy with a further refinement of the source.* For a morphism of
+families $`\chi : W \longrightarrow U`, the homotopy between the maps induced by $`\chi \gg \varphi`
+and $`\chi \gg \psi` is the homotopy between the maps induced by {lean}`φ` and {lean}`ψ`, followed
+by the map induced by {lean}`χ`. -/
 @[simp]
 theorem cechComplexMapHomotopy_precomp_hom {ι' : Type w} {W : ι' → C}
     (χ : FormalCoproduct.mk _ W ⟶ FormalCoproduct.mk _ U)
@@ -632,9 +673,10 @@ theorem cechComplexMapHomotopy_precomp_hom {ι' : Type w} {W : ι' → C}
     rw [(cechComplexMapHomotopy P _ _).zero i j hji, (cechComplexMapHomotopy P φ ψ).zero i j hji,
       zero_comp]
 
-/-- **Compatibility of the homotopy with a further refinement of the target.** For a morphism of
-families `ω : V ⟶ V'`, the homotopy between the maps induced by `φ ≫ ω` and `ψ ≫ ω` is the map
-induced by `ω` followed by the homotopy between the maps induced by `φ` and `ψ`. -/
+/-- *Compatibility of the homotopy with a further refinement of the target.* For a morphism of
+families $`\omega : V \longrightarrow V'`, the homotopy between the maps induced by
+$`\varphi \gg \omega` and $`\psi \gg \omega` is the map induced by {lean}`ω` followed by the
+homotopy between the maps induced by {lean}`φ` and {lean}`ψ`. -/
 @[simp]
 theorem cechComplexMapHomotopy_postcomp_hom {κ' : Type w} {V' : κ' → C}
     (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
@@ -655,9 +697,11 @@ section Homology
 
 variable (A) [CategoryWithHomology A] (n : ℕ)
 
-/-- The map on degree `n` Čech cohomology induced by a morphism of families `φ : U ⟶ V`, for open
-covers a refinement map, as a natural transformation of functors of the presheaf: its component
-at `P` is the map `Hⁿ(Č(V, P)) ⟶ Hⁿ(Č(U, P))` induced by `cechComplexMap P φ`. -/
+/-- The map on degree {lean}`n` Čech cohomology induced by a morphism of families
+$`\varphi : U \longrightarrow V`, for open covers a refinement map, as a natural transformation of
+functors of the presheaf: its component at $`P` is the map
+$`H^n(\check{C}(V, P)) \longrightarrow H^n(\check{C}(U, P))` induced by
+{name}`TauCeti.CategoryTheory.cechComplexMap` applied to $`P` and φ. -/
 def cechComplexHomologyMap (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
     cechComplexFunctor V ⋙ HomologicalComplex.homologyFunctor A _ n ⟶
       cechComplexFunctor U ⋙ HomologicalComplex.homologyFunctor A _ n where
@@ -666,15 +710,15 @@ def cechComplexHomologyMap (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _
     rw [Functor.comp_map, Functor.comp_map, ← Functor.map_comp, ← Functor.map_comp,
       cechComplexMap_naturality]
 
-/-- The component of `cechComplexHomologyMap A n φ` at `P` is the map on homology induced by
-`cechComplexMap P φ`. -/
+/-- The component of {lean}`cechComplexHomologyMap A n φ` at {lean}`P` is the map on homology
+induced by {lean}`cechComplexMap P φ`. -/
 @[simp]
 theorem cechComplexHomologyMap_app (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (P : Cᵒᵖ ⥤ A) :
     (cechComplexHomologyMap A n φ).app P = HomologicalComplex.homologyMap (cechComplexMap P φ) n :=
   (rfl)
 
-/-- **Any two morphisms of families induce the same map on Čech cohomology.** For open covers:
+/-- *Any two morphisms of families induce the same map on Čech cohomology.* For open covers:
 the map on Čech cohomology induced by a refinement does not depend on the refinement map. -/
 theorem cechComplexHomologyMap_eq (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
     cechComplexHomologyMap A n φ = cechComplexHomologyMap A n ψ := by
@@ -689,7 +733,7 @@ theorem cechComplexHomologyMap_id :
   rw [cechComplexHomologyMap_app, cechComplexMap_id]
   exact HomologicalComplex.homologyMap_id _ n
 
-/-- `cechComplexHomologyMap` is contravariantly functorial in the morphism of families. -/
+/-- {name}`cechComplexHomologyMap` is contravariantly functorial in the morphism of families. -/
 @[simp]
 theorem cechComplexHomologyMap_comp {ι' : Type w} {W : ι' → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
@@ -702,10 +746,11 @@ theorem cechComplexHomologyMap_comp {ι' : Type w} {W : ι' → C}
 
 end Homology
 
-/-- **Families that map to each other have homotopy equivalent Čech complexes.** Given morphisms
-of families `φ : U ⟶ V` and `ψ : V ⟶ U`, for instance two open covers each refining the other, the
-induced maps `Č(V, P) ⟶ Č(U, P)` and `Č(U, P) ⟶ Č(V, P)` are mutually inverse homotopy
-equivalences. -/
+/-- *Families that map to each other have homotopy equivalent Čech complexes.* Given morphisms of
+families $`\varphi : U \longrightarrow V` and $`\psi : V \longrightarrow U`, for instance two open
+covers each refining the other, the induced maps $`\check{C}(V, P) \longrightarrow \check{C}(U, P)`
+and $`\check{C}(U, P) \longrightarrow \check{C}(V, P)` are mutually inverse homotopy equivalences.
+-/
 noncomputable def cechComplexHomotopyEquiv (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (ψ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U) :
     HomotopyEquiv ((cechComplexFunctor V).obj P) ((cechComplexFunctor U).obj P) where
@@ -716,13 +761,13 @@ noncomputable def cechComplexHomotopyEquiv (φ : FormalCoproduct.mk _ U ⟶ Form
   homotopyInvHomId := (Homotopy.ofEq (cechComplexMap_comp P φ ψ).symm).trans <|
     (cechComplexMapHomotopy P (φ ≫ ψ) (𝟙 _)).trans (Homotopy.ofEq (cechComplexMap_id P))
 
-/-- The forward map of `cechComplexHomotopyEquiv P φ ψ` is the map induced by `φ`. -/
+/-- The forward map of {lean}`cechComplexHomotopyEquiv P φ ψ` is the map induced by {lean}`φ`. -/
 @[simp]
 theorem cechComplexHomotopyEquiv_hom (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (ψ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U) :
     (cechComplexHomotopyEquiv P φ ψ).hom = cechComplexMap P φ := (rfl)
 
-/-- The backward map of `cechComplexHomotopyEquiv P φ ψ` is the map induced by `ψ`. -/
+/-- The backward map of {lean}`cechComplexHomotopyEquiv P φ ψ` is the map induced by {lean}`ψ`. -/
 @[simp]
 theorem cechComplexHomotopyEquiv_inv (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (ψ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U) :
@@ -745,24 +790,27 @@ private def singleIso : (CochainComplex.single₀ A).obj (P.obj (op T)) ≅
       simp only [HomologicalComplex.single_obj_d, HomologicalComplex.unop_d, unop_zero, zero_comp]
       exact comp_zero)
 
-/-- The augmentation of the Čech complex of `P` for the family `U`, as a map of cochain complexes
-from `P(T)` placed in degree `0`. It is Mathlib's augmentation `AlternatingFaceMapComplex.ε` of the
-augmented Čech object evaluated at `P`, passed from `Aᵒᵖ` back to `A`. Its degree `0` component
-`P(T) ⟶ Č⁰(U, P)` restricts a section over `T` along the maps to `T`
-(`cechAugmentation_f_zero_comp_π`). As for `CategoryTheory.InjectiveResolution.ι`, exactness of the
-augmented Čech complex `0 ⟶ P(T) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is expressed as
-`QuasiIso (cechAugmentation U hT P)`; `quasiIso_cechAugmentation_iff` unpacks it into the sheaf
-condition for the family `U i ⟶ T` and exactness of the Čech complex in positive degrees. -/
+/-- The augmentation of the Čech complex of {lean}`P` for the family {lean}`U`, as a map of cochain
+complexes from $`P(T)` placed in degree $`0`. It is Mathlib's augmentation
+{name}`AlternatingFaceMapComplex.ε` of the augmented Čech object evaluated at {lean}`P`, passed from
+$`A^{\mathrm{op}}` back to {lean}`A`. Its degree $`0` component
+$`P(T) \longrightarrow \check{C}^0(U, P)` restricts a section over {lean}`T` along the maps to
+{lean}`T` ({forward}`cechAugmentation_f_zero_comp_π`). As for
+the augmentation of an injective resolution in Mathlib, exactness of the augmented Čech complex
+$`0 \longrightarrow P(T) \longrightarrow \check{C}^0(U, P) \longrightarrow \check{C}^1(U, P) \longrightarrow \cdots`
+is expressed as {name}`QuasiIso` of {forward}`cechAugmentation` applied to $`U`, $`hT` and $`P`;
+{forward}`quasiIso_cechAugmentation_iff` unpacks it into the sheaf condition for the family
+$`U i \longrightarrow T` and exactness of the Čech complex in positive degrees. -/
 def cechAugmentation : (CochainComplex.single₀ A).obj (P.obj (op T)) ⟶
     (cechComplexFunctor U).obj P :=
   (singleIso U hT P).hom ≫ (HomologicalComplex.unopFunctor _ _).map
     (AlternatingFaceMapComplex.ε.app (augmentedCech U hT P)).op ≫
       (alternatingCofaceMapComplexIsoUnop (cechCosimplicial U P)).inv
 
-/-- The degree `0` component of the augmentation, followed by the projection of `Č⁰(U, P)` onto its
-factor indexed by `a : Fin 1 → ι`, is `P` applied to the map from `∏ᶜ fun j ↦ U (a j)` to the
-terminal object: the augmentation restricts a section over `T` to each member of the family, seen as
-a one-fold product. -/
+/-- The degree $`0` component of the augmentation, followed by the projection of
+$`\check{C}^0(U, P)` onto its factor indexed by {lean}`a : Fin 1 → ι`, is {lean}`P` applied to the
+map from {lean}`∏ᶜ fun j ↦ U (a j)` to the terminal object: the augmentation restricts a section
+over {lean}`T` to each member of the family, seen as a one-fold product. -/
 @[reassoc]
 theorem cechAugmentation_f_zero_comp_π (a : Fin 1 → ι) : (cechAugmentation U hT P).f 0 ≫ Pi.π _ a =
     P.map (hT.from (∏ᶜ fun j ↦ U (a j))).op := by
@@ -798,8 +846,8 @@ section Map
 variable {U} {κ : Type w} {V : κ → C}
 
 /-- The augmentations of the Čech complexes are compatible with the maps induced by morphisms of
-families: restricting a section over `T` to the members of `V` and then to the members of `U`
-restricts it to the members of `U`. -/
+families: restricting a section over {lean}`T` to the members of {lean}`V` and then to the members
+of {lean}`U` restricts it to the members of {lean}`U`. -/
 @[reassoc (attr := simp)]
 theorem cechAugmentation_comp_cechComplexMap
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -814,9 +862,9 @@ theorem cechAugmentation_comp_cechComplexMap
 
 end Map
 
-/-- The augmentation is natural in the presheaf: for `α : P ⟶ Q`, restricting a section of `P`
-over `T` to the members of the family and then applying `α` is applying `α` over `T` and then
-restricting. -/
+/-- The augmentation is natural in the presheaf: for $`\alpha : P \longrightarrow Q`, restricting a
+section of {lean}`P` over {lean}`T` to the members of the family and then applying {lean}`α` is
+applying {lean}`α` over {lean}`T` and then restricting. -/
 @[reassoc]
 theorem cechAugmentation_naturality {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q) :
     cechAugmentation U hT P ≫ (cechComplexFunctor U).map α =
@@ -830,28 +878,30 @@ theorem cechAugmentation_naturality {Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q) :
         ((by simp : _ = ((CochainComplex.single₀ A).map (α.app (op T)) ≫
           cechAugmentation U hT Q).f 0) =≫ _)
 
-/-- The augmentation `P(T) ⟶ Č(U, P)` of the Čech complex for `U`, as a natural transformation in
-the presheaf `P` (`TauCeti.CategoryTheory.cechAugmentation_naturality`). -/
+/-- The augmentation $`P(T) \longrightarrow \check{C}(U, P)` of the Čech complex for {lean}`U`, as a
+natural transformation in the presheaf $`P`
+({name}`TauCeti.CategoryTheory.cechAugmentation_naturality`). -/
 def cechAugmentationNatTrans :
     (evaluation Cᵒᵖ A).obj (op T) ⋙ CochainComplex.single₀ A ⟶ cechComplexFunctor (A := A) U where
   app Q := cechAugmentation U hT Q
   naturality _ _ α := (cechAugmentation_naturality U hT _ α).symm
 
-/-- The component of `cechAugmentationNatTrans` at `Q` is the augmentation of the Čech complex
-of `Q`. -/
+/-- The component of {name}`cechAugmentationNatTrans` at {lean}`Q` is the augmentation of the Čech
+complex of {lean}`Q`. -/
 @[simp]
 theorem cechAugmentationNatTrans_app (Q : Cᵒᵖ ⥤ A) :
     (cechAugmentationNatTrans U hT).app Q = cechAugmentation U hT Q :=
   (rfl)
 
-/-! ### The augmentation in degree `0`
+/-! ### The augmentation in degree $`0`
 
-The degree `0` component `cechAugmentation₀ : P(T) ⟶ Č⁰(U, P)` restricts along
-the maps to `T`. Since any family of sections over the `U i` defines a `0`-cochain (`lift₀`),
-which is killed by the Čech differential exactly when the family is compatible,
-`comp_d_eq_zero_iff` identifies `cechAugmentation₀` as a kernel of the differential exactly when
-`P` satisfies the sheaf condition for the family `U i ⟶ T`
-(`isLimit_kernelFork_iff_isSheafFor`). -/
+The degree $`0` component {forward}`TauCeti.CategoryTheory.cechAugmentation₀`
+$`: P(T) \longrightarrow \check{C}^0(U, P)` restricts along the maps to $`T`.
+Since any family of sections over the $`U(i)` defines a $`0`-cochain ({forward}`lift₀`), which is
+killed by the Čech differential exactly when the family is compatible,
+{forward}`TauCeti.CategoryTheory.comp_d_eq_zero_iff` identifies {forward}`cechAugmentation₀` as a
+kernel of the differential exactly when $`P` satisfies the sheaf condition for the family
+$`U i \longrightarrow T` ({forward}`isLimit_kernelFork_iff_isSheafFor`). -/
 
 /-- The map from sections at the terminal object to degree-zero Čech cochains. -/
 def cechAugmentation₀ : P.obj (op T) ⟶ ((cechComplexFunctor U).obj P).X 0 :=
@@ -921,12 +971,15 @@ lemma quasiIsoAt_cechAugmentation_zero_iff_isLimit :
       (t := KernelFork.ofι _ _)).symm.trans ?_
   exact (IsLimit.equivIsoLimit (Fork.ext _ (Iso.hom_inv_id_assoc _ _))).nonempty_congr
 
-/-- The augmentation identifies `P(T)` with the degree `0` cohomology of the Čech complex (that is,
-`0 ⟶ P(T) ⟶ Č⁰(U, P) ⟶ Č¹(U, P)` is exact) if and only if `P` satisfies the sheaf condition for the
-family of maps `U i ⟶ T`: for every `E`, the presheaf of types `P ⋙ coyoneda.obj E` is a sheaf for
-`Presieve.ofArrows U`. The condition holds when `P` is a sheaf (`Presheaf.IsSheaf J P`) for a
-topology `J` in which `Sieve.ofArrows U _` covers `T` (use `Presieve.isSheafFor_iff_generate`), and
-`Presheaf.isLimit_iff_isSheafFor_presieve` expresses it as a limit condition. -/
+/-- The augmentation identifies $`P(T)` with the degree $`0` cohomology of the Čech complex (that
+is, $`0 \longrightarrow P(T) \longrightarrow \check{C}^0(U, P) \longrightarrow \check{C}^1(U, P)` is
+exact) if and only if {lean}`P` satisfies the sheaf condition for the family of maps
+$`U i \longrightarrow T`: for every $`E`, the presheaf of types $`P \ggg \operatorname{coyoneda}(E)`
+is a sheaf for {lean}`Presieve.ofArrows U`. The condition holds when {lean}`P` is a sheaf
+({name (full := CategoryTheory.Presheaf.IsSheaf)}`Presheaf.IsSheaf` $`J` {lean}`P`) for a topology
+$`J` in which {lean}`Sieve.ofArrows U _` covers {lean}`T` (use
+{name}`Presieve.isSheafFor_iff_generate`), and {name}`Presheaf.isLimit_iff_isSheafFor_presieve`
+expresses it as a limit condition. -/
 @[stacks 03AN "The equivalence for a single covering, which is the content of the proof there."]
 theorem quasiIsoAt_cechAugmentation_zero_iff : QuasiIsoAt (cechAugmentation U hT P) 0 ↔
     ∀ E : Aᵒᵖ, (Presieve.ofArrows U fun i ↦ hT.from (U i)).IsSheafFor (P ⋙ coyoneda.obj E) :=
@@ -934,22 +987,25 @@ theorem quasiIsoAt_cechAugmentation_zero_iff : QuasiIsoAt (cechAugmentation U hT
     (isLimit_kernelFork_iff_isSheafFor U hT P)
 
 /-- The augmentation is a quasi-isomorphism, that is, the augmented Čech complex
-`0 ⟶ P(T) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is exact, if and only if `P` satisfies the sheaf condition
-for the family of maps `U i ⟶ T` and the Čech complex is exact in every positive degree, that is,
-the Čech cohomology of `P` for `U` vanishes in every positive degree. This unpacks acyclicity in the
-sense of [Wedhorn, *Adic Spaces*][wedhorn_adic], Definition A.1, so that it can be proved or used
-degree by degree; the degree `0` part alone is `quasiIsoAt_cechAugmentation_zero_iff`. -/
+$`0 \longrightarrow P(T) \longrightarrow \check{C}^0(U, P) \longrightarrow \check{C}^1(U, P) \longrightarrow \cdots`
+is exact, if and only if {lean}`P` satisfies the sheaf condition for the family of maps
+$`U i \longrightarrow T` and the Čech complex is exact in every positive degree, that is, the Čech
+cohomology of {lean}`P` for {lean}`U` vanishes in every positive degree. This unpacks acyclicity in
+the sense of {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Definition A.1, so that it can be proved
+or used degree by degree; the degree $`0` part alone is
+{name}`quasiIsoAt_cechAugmentation_zero_iff`. -/
 theorem quasiIso_cechAugmentation_iff : QuasiIso (cechAugmentation U hT P) ↔
     (∀ E : Aᵒᵖ, (Presieve.ofArrows U fun i ↦ hT.from (U i)).IsSheafFor (P ⋙ coyoneda.obj E)) ∧
       ∀ n, ((cechComplexFunctor U).obj P).ExactAt (n + 1) := by
   rw [quasiIso_iff, ← Nat.and_forall_add_one, quasiIsoAt_cechAugmentation_zero_iff]
   simp [quasiIsoAt_iff_exactAt, CochainComplex.exactAt_succ_single_obj]
 
-/-- If some member `U i₀` of the family receives a map `f : T ⟶ U i₀` from the terminal object,
-equivalently if `U i₀ ⟶ T` is a split epimorphism, then the augmentation of the Čech complex of
-every presheaf `P` for `U` is a quasi-isomorphism: the augmented Čech complex
-`0 ⟶ P(T) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is exact. For an open cover of `W`, viewed in `Over W`, such
-a map exists exactly when `W` is itself a member of the cover. -/
+/-- If some member {lean}`U i₀` of the family receives a map {lean}`f : T ⟶ U i₀` from the terminal
+object, equivalently if {lean}`U i₀ ⟶ T` is a split epimorphism, then the augmentation of the Čech
+complex of every presheaf {lean}`P` for {lean}`U` is a quasi-isomorphism: the augmented Čech complex
+$`0 \longrightarrow P(T) \longrightarrow \check{C}^0(U, P) \longrightarrow \check{C}^1(U, P) \longrightarrow \cdots`
+is exact. For an open cover of $`W`, viewed in {name (full := CategoryTheory.Over)}`Over` $`W`, such
+a map exists exactly when $`W` is itself a member of the cover. -/
 @[stacks 0G6S "exactness of the extended Čech complex"]
 theorem quasiIso_cechAugmentation_of_hom {i₀ : ι} (f : T ⟶ U i₀) :
     QuasiIso (cechAugmentation U hT P) := by
@@ -970,10 +1026,10 @@ section Map
 
 variable {U} {κ : Type w} {V : κ → C}
 
-/-- **Acyclicity of the Čech complex depends only on the family up to maps both ways.** If there
-are morphisms of families `U ⟶ V` and `V ⟶ U`, for instance if `U` and `V` are open covers each
-refining the other, then the augmented Čech complex of `P` for `U` is exact if and only if the one
-for `V` is. -/
+/-- *Acyclicity of the Čech complex depends only on the family up to maps both ways.* If there are
+morphisms of families $`U \longrightarrow V` and $`V \longrightarrow U`, for instance if {lean}`U`
+and {lean}`V` are open covers each refining the other, then the augmented Čech complex of {lean}`P`
+for {lean}`U` is exact if and only if the one for {lean}`V` is. -/
 theorem quasiIso_cechAugmentation_congr (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V)
     (ψ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U) :
     QuasiIso (cechAugmentation U hT P) ↔ QuasiIso (cechAugmentation V hT P) := by
@@ -983,16 +1039,17 @@ theorem quasiIso_cechAugmentation_congr (φ : FormalCoproduct.mk _ U ⟶ FormalC
 
 end Map
 
-/-- **Acyclicity of a family is invariant under isomorphisms of presheaves.** If `P ≅ Q`, then the
-augmented Čech complex of `P` for `U` is exact if and only if the one for `Q` is. -/
+/-- *Acyclicity of a family is invariant under isomorphisms of presheaves.* If $`P \cong Q`, then
+the augmented Čech complex of {lean}`P` for {lean}`U` is exact if and only if the one for {lean}`Q`
+is. -/
 theorem quasiIso_cechAugmentation_iff_of_iso {Q : Cᵒᵖ ⥤ A} (e : P ≅ Q) :
     QuasiIso (cechAugmentation U hT P) ↔ QuasiIso (cechAugmentation U hT Q) := by
   rw [← quasiIso_iff_comp_right _ ((cechComplexFunctor U).map e.hom), cechAugmentation_naturality]
   exact quasiIso_iff_comp_left _ _
 
-/-- **Acyclicity passes to retracts of presheaves.** If `P` is a retract of `Q` and the augmented
-Čech complex of `Q` for `U` is exact, then so is the one of `P`: by naturality, the augmentation of
-`P` is a retract of the augmentation of `Q`. -/
+/-- *Acyclicity passes to retracts of presheaves.* If {lean}`P` is a retract of {lean}`Q` and the
+augmented Čech complex of {lean}`Q` for {lean}`U` is exact, then so is the one of {lean}`P`: by
+naturality, the augmentation of {lean}`P` is a retract of the augmentation of {lean}`Q`. -/
 theorem quasiIso_cechAugmentation_of_retract {Q : Cᵒᵖ ⥤ A} (h : Retract P Q)
     (hQ : QuasiIso (cechAugmentation U hT Q)) : QuasiIso (cechAugmentation U hT P) :=
   -- the augmentation is natural in the presheaf, so retracts of presheaves give retracts of arrows

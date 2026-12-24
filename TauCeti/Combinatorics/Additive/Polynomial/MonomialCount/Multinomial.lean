@@ -9,28 +9,34 @@ public import Mathlib.Data.Nat.Choose.Multinomial
 public import TauCeti.Combinatorics.Additive.Polynomial.MonomialCount.Basic
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.Nat.Choose.Multinomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial counts as sums of multinomial coefficients
 
-An exponent vector `e : Fin n → Fin q` has a type `k : Fin q → ℕ`, where `k j` is the number of
-coordinates equal to `j`; the type sums to `n`, there are `n! / ∏ⱼ (k j)!` vectors of each type,
-and the total degree of `e` is `∑ⱼ j * k j`. Grouping the vectors counted by `monomialCount` by
-their type therefore expresses it as a sum of multinomial coefficients:
+An exponent vector $`e : \operatorname{Fin}(n) \to \operatorname{Fin}(q)` has a type
+$`k : \operatorname{Fin}(q) \to \mathbb{N}`, where $`k(j)` is the number of coordinates equal to
+$`j`; the type sums to $`n`, there are $`n! / \prod_j k(j)!` vectors of each type, and the total
+degree of $`e` is $`\sum_j j \cdot k(j)`. Grouping the vectors counted by
+{forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`monomialCount` by their type
+therefore expresses it as a sum of multinomial coefficients:
 
-* `TauCeti.Combinatorics.Additive.Polynomial.monomialCount_eq_sum_multinomial`:
-  `monomialCount q n d` is the sum of `Nat.multinomial univ k` over the `k : Fin q → ℕ` summing to
-  `n` with `∑ⱼ j * k j ≤ d`.
-* `TauCeti.Combinatorics.Additive.Polynomial.monomialCount_three_eq_sum_factorial_div`:
-  for `q = 3`, `monomialCount 3 n d` is the sum of the trinomial coefficients `n! / (a! b! c!)`
-  over `a + b + c = n` with `b + 2c ≤ d`. At `d = 2n/3` this is the count that bounds cap sets
-  in `𝔽₃ⁿ`.
+* {forward}`TauCeti.Combinatorics.Additive.Polynomial.monomialCount_eq_sum_multinomial`:
+  {forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`monomialCount q n d` is the sum
+  of {forward_lean}`Nat.multinomial (Finset.univ : Finset (Fin q)) k` over the
+  $`k : \operatorname{Fin}(q) \to \mathbb{N}` summing to $`n` with $`\sum_j j \cdot k(j) \le d`.
+* {forward}`TauCeti.Combinatorics.Additive.Polynomial.monomialCount_three_eq_sum_factorial_div`: for
+  $`q = 3`, {forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`monomialCount 3 n d` is
+  the sum of the trinomial coefficients $`n! / (a!\, b!\, c!)` over $`a + b + c = n` with
+  $`b + 2c \le d`. At $`d = 2n/3` this is the count that bounds cap sets in $`\mathbb{F}_3^n`.
 
-The number of vectors of a given type is `Finset.card_filter_forall_card_filter_eq`.
+The number of vectors of a given type is {name}`Finset.card_filter_forall_card_filter_eq`.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023 (author's June 18, 2024 version), Lemma 6.5.7.
 -/
 
@@ -41,10 +47,11 @@ open scoped Nat
 
 namespace TauCeti.Combinatorics.Additive.Polynomial
 
-/-- **Monomial counts as sums of multinomial coefficients.** The number of exponent vectors
-`e : Fin n → Fin q` of total degree at most `d` is the sum of the multinomial coefficients
-`n! / ∏ⱼ (k j)!` over the `k : Fin q → ℕ` with `∑ⱼ k j = n` and `∑ⱼ j * k j ≤ d`; here `k j`
-counts the coordinates of `e` equal to `j`. -/
+/-- *Monomial counts as sums of multinomial coefficients.* The number of exponent vectors
+$`e : \operatorname{Fin}(n) \to \operatorname{Fin}(q)` of total degree at most {lean}`d` is the sum
+of the multinomial coefficients $`n! / \prod_j k(j)!` over the
+$`k : \operatorname{Fin}(q) \to \mathbb{N}` with $`\sum_j k(j) = n` and
+$`\sum_j j \cdot k(j) \le d`; here $`k(j)` counts the coordinates of $`e` equal to $`j`. -/
 theorem monomialCount_eq_sum_multinomial (q n : ℕ) (d : ℝ) :
     monomialCount q n d =
       ∑ k ∈ (univ : Finset (Fin q)).piAntidiag n with ((∑ j : Fin q, (j : ℕ) * k j : ℕ) : ℝ) ≤ d,
@@ -74,10 +81,11 @@ theorem monomialCount_eq_sum_multinomial (q n : ℕ) (d : ℝ) :
     rintro e he rfl
     exact hd (by simpa [hdeg] using (mem_filter.mp he).2)
 
-/-- **Monomial counts in three letters as sums of trinomial coefficients.** The number of
-exponent vectors `e : Fin n → Fin 3` of total degree at most `d` is the sum of
-`n! / (a! b! c!)` over the triples `(a, b, c) = (k 0, k 1, k 2)` with `a + b + c = n` and
-`b + 2c ≤ d`. At `d = 2 * n / 3` this is the monomial count of the cap-set bound in `𝔽₃ⁿ`. -/
+/-- *Monomial counts in three letters as sums of trinomial coefficients.* The number of exponent
+vectors $`e : \operatorname{Fin}(n) \to \operatorname{Fin}(3)` of total degree at most {lean}`d` is
+the sum of $`n! / (a!\, b!\, c!)` over the triples $`(a, b, c) = (k(0), k(1), k(2))` with
+$`a + b + c = n` and $`b + 2c \le d`. At $`d = 2 \cdot n / 3` this is the monomial count of the
+cap-set bound in $`\mathbb{F}_3^n`. -/
 theorem monomialCount_three_eq_sum_factorial_div (n : ℕ) (d : ℝ) :
     monomialCount 3 n d =
       ∑ k ∈ (univ : Finset (Fin 3)).piAntidiag n with ((k 1 + 2 * k 2 : ℕ) : ℝ) ≤ d,

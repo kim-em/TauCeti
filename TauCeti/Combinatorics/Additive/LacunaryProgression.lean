@@ -13,73 +13,78 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Data.Fintype.Lattice
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lacunary sequences and symmetric progressions
 
-A finite sequence `w₀, …, w_{d-1}` in a real normed space is *lacunary with ratio `K`* if each
-term is at least `K` times longer than the next one: `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`. For `K > 1` the tail
-`∑_{j > i} ‖wⱼ‖` of such a sequence is at most `‖wᵢ‖ / (K - 1)`, so in an integer combination
-`∑ⱼ mⱼ wⱼ` with coefficients bounded by `M` the first term with a nonzero coefficient dominates
-the rest once `M < K - 1`. Consequently the symmetric progression with lacunary generators and
-dimensions `L` with `2 L + 1 < K` is proper, and its sums with the vectors of a set of short
-vectors are pairwise distinct, so that the sumset has exactly `(2 L + 1) ^ d` times as many
-elements as the set.
+A finite sequence $`w_0, \ldots, w_{d-1}` in a real normed space is _lacunary with ratio $`K`_ if
+each term is at least $`K` times longer than the next one: $`K \|w_{i+1}\| \le \|w_i\|`. For
+$`K > 1` the tail $`\sum_{j > i} \|w_j\|` of such a sequence is at most $`\|w_i\| / (K - 1)`, so in
+an integer combination $`\sum_j m_j w_j` with coefficients bounded by $`M` the first term with a
+nonzero coefficient dominates the rest once $`M < K - 1`. Consequently the symmetric progression
+with lacunary generators and dimensions $`L` with $`2 L + 1 < K` is proper, and its sums with the
+vectors of a set of short vectors are pairwise distinct, so that the sumset has exactly
+$`(2 L + 1)^d` times as many elements as the set.
 
-Conversely, Tao and Vu's *lacunarity lemma* finds a long lacunary sequence inside a symmetric
-progression `Q ⊆ ℂ` of rank `r`. For `K ≥ 1` and `R ≥ 0` there are primary vectors `wᵢ ∈ Q`,
-lacunary with ratio `K` and longer than `R`, and secondary vectors `wᵢ' ∈ Q` with
-`‖wᵢ'‖ ≤ ‖wᵢ‖`, such that `Q` has at most `∏ᵢ C K Kᵢ` times as many points as its points of
-norm at most `R`, where `Kᵢ = 1 + K |Im (wᵢ' / wᵢ)|` and `C` depends only on `r`. The
-secondary vectors record how far `Q` spreads across the direction of `wᵢ`; for a real
-progression one can take `wᵢ' = 0`. This lemma feeds the level set estimate (Tao–Vu,
-Lemma 6.7) behind the forward Littlewood–Offord theorem.
+Conversely, Tao and Vu's _lacunarity lemma_ finds a long lacunary sequence inside a symmetric
+progression $`Q \subseteq \mathbb{C}` of rank $`r`. For $`K \ge 1` and $`R \ge 0` there are primary
+vectors $`w_i \in Q`, lacunary with ratio $`K` and longer than $`R`, and secondary vectors
+$`w_i' \in Q` with $`\|w_i'\| \le \|w_i\|`, such that $`Q` has at most $`\prod_i C K K_i` times as
+many points as its points of norm at most $`R`, where
+$`K_i = 1 + K |\operatorname{Im} (w_i' / w_i)|` and $`C` depends only on $`r`. The secondary vectors
+record how far $`Q` spreads across the direction of $`w_i`; for a real progression one can take
+$`w_i' = 0`. This lemma feeds the level set estimate (Tao–Vu, Lemma 6.7) behind the forward
+Littlewood–Offord theorem.
 
 ## Main results
 
-* `TauCeti.sub_one_mul_sum_succ_le_of_lacunary`: a nonnegative sequence with
-  `K a_{i+1} ≤ aᵢ` satisfies `(K - 1) (a₁ + ⋯ + a_d) ≤ a₀`.
-* `TauCeti.exists_mul_norm_le_mul_norm_sum_zsmul_of_lacunary`: if `m ≠ 0` has coefficients
-  bounded by `M`, then some `i` with `mᵢ ≠ 0` satisfies
-  `(K - 1 - M) ‖wᵢ‖ ≤ (K - 1) ‖∑ⱼ mⱼ wⱼ‖`.
-* `TauCeti.isProperGAP_of_lacunary`: lacunary generators of ratio `K` and positive length give
-  a proper symmetric progression with dimension `L` whenever `2 L + 1 < K`.
-* `TauCeti.card_symmetricGAP_add_of_lacunary`: under the same hypotheses, if every vector `q` of
-  a finite set `S` satisfies `2 (K - 1) ‖q‖ < (K - 1 - 2 L) ρ`, where `ρ` is a lower bound for
-  the lengths of the generators, then the sumset of the progression and `S` has
-  `(2 L + 1) ^ d * #S` elements.
-* `TauCeti.exists_lacunary_card_symmetricGAP_le`: the lacunarity lemma (Tao–Vu, Lemma 7.1),
-  with the explicit constant `C = 2 ^ (2 (r + 5)²)` and the crude bound
-  `K ^ d (#(Q ∩ B(0, R)))² ≤ 324² K ^ (2 r + 1) (#Q)²` on the number `d` of primary vectors,
-  where `B(0, R)` is the closed ball of radius `R`.
+* {forward}`TauCeti.sub_one_mul_sum_succ_le_of_lacunary`: a nonnegative sequence with
+  $`K a_{i+1} \le a_i` satisfies $`(K - 1) (a_1 + \cdots + a_d) \le a_0`.
+* {forward}`TauCeti.exists_mul_norm_le_mul_norm_sum_zsmul_of_lacunary`: if $`m \ne 0` has
+  coefficients bounded by $`M`, then some $`i` with $`m_i \ne 0` satisfies
+  $`(K - 1 - M) \|w_i\| \le (K - 1) \|\sum_j m_j w_j\|`.
+* {forward}`TauCeti.isProperGAP_of_lacunary`: lacunary generators of ratio $`K` and positive length
+  give a proper symmetric progression with dimension $`L` whenever $`2 L + 1 < K`.
+* {forward}`TauCeti.card_symmetricGAP_add_of_lacunary`: under the same hypotheses, if every vector
+  $`q` of a finite set $`S` satisfies $`2 (K - 1) \|q\| < (K - 1 - 2 L) \rho`, where $`\rho` is a
+  lower bound for the lengths of the generators, then the sumset of the progression and $`S` has
+  $`(2 L + 1)^d \cdot \#S` elements.
+* {forward}`TauCeti.exists_lacunary_card_symmetricGAP_le`: the lacunarity lemma (Tao–Vu, Lemma 7.1),
+  with the explicit constant $`C = 2^{2 (r + 5)^2}` and the crude bound
+  $`K^d (\#(Q \cap B(0, R)))^2 \le 324^2 K^{2 r + 1} (\#Q)^2` on the number $`d` of primary vectors,
+  where $`B(0, R)` is the closed ball of radius $`R`.
 
 ## Implementation notes
 
-The lacunarity lemma follows Tao and Vu's algorithm. For a budget `n` it runs on the dyadic
-dilates `Aⱼ = 2 ^ j M` of the progression with dimensions `M = ⌊N / 2 ^ n⌋`, which satisfy
-`Aⱼ - Aⱼ = Aⱼ₊₁`. A step takes a longest point `wᵢ` of the current set `Tᵢ ⊆ Aᵢ` and a point
-`wᵢ'` of `Tᵢ` maximizing `|Im (wᵢ' / wᵢ)|`. Then `Tᵢ` lies in a thin rectangle aligned with
-`wᵢ`, and the grid cover with the pigeonhole principle
-(`Complex.card_le_card_filter_norm_le_mul_of_abs_im_div_le`) gives
-`#Tᵢ ≤ 24 K Kᵢ #Tᵢ₊₁` with `Tᵢ₊₁ = Aᵢ₊₁ ∩ B(0, ‖wᵢ‖ / K)`, where `B(0, ρ)` is the closed
-ball of radius `ρ`. The run stops when `Tᵢ` lies in
-`B(0, R)`. It cannot use up a budget of `n` steps once `(2 L + 1) ^ n #(Q ∩ B(0, R))` exceeds
-`324 (L + 2) ^ r #Q` for `L = ⌊(K - 1) / 4⌋`: by `TauCeti.card_symmetricGAP_add_of_lacunary`,
-the sums of the progression generated by the primary vectors with the short points of `2 Q` are
-distinct, and since `wᵢ ∈ 2 ^ i M` they lie in `(L + 2) Q`. The budget is the least such `n`.
-Covering `Q` by `(3 · 2 ^ n) ^ r` translates of `A₀` and the minimality of `n`, which gives
-`n ≤ 2 r + 3 + 6 d` for `K ≥ 2 ^ (3 r + 9)`, then absorb the covering loss into the product.
-A smaller ratio `K ≥ 1` is first raised to `max K 2 ^ (3 r + 9)`.
+The lacunarity lemma follows Tao and Vu's algorithm. For a budget $`n` it runs on the dyadic dilates
+$`A_j = 2^j M` of the progression with dimensions $`M = \lfloor N / 2^n\rfloor`, which satisfy
+$`A_j - A_j = A_{j+1}`. A step takes a longest point $`w_i` of the current set $`T_i \subseteq A_i`
+and a point $`w_i'` of $`T_i` maximizing $`|\operatorname{Im} (w_i' / w_i)|`. Then $`T_i` lies in a
+thin rectangle aligned with $`w_i`, and the grid cover with the pigeonhole principle
+({name}`Complex.card_le_card_filter_norm_le_mul_of_abs_im_div_le`) gives
+$`\#T_i \le 24 K K_i \#T_{i+1}` with $`T_{i+1} = A_{i+1} \cap B(0, \|w_i\| / K)`, where
+$`B(0, \rho)` is the closed ball of radius $`\rho`. The run stops when $`T_i` lies in $`B(0, R)`. It
+cannot use up a budget of $`n` steps once $`(2 L + 1)^n \#(Q \cap B(0, R))` exceeds
+$`324 (L + 2)^r \#Q` for $`L = \lfloor(K - 1) / 4\rfloor`: by
+{forward}`TauCeti.card_symmetricGAP_add_of_lacunary`, the sums of the progression generated by the
+primary vectors with the short points of $`2 Q` are distinct, and since $`w_i \in 2^i M` they lie in
+$`(L + 2) Q`. The budget is the least such $`n`. Covering $`Q` by $`(3 \cdot 2^n)^r` translates of
+$`A_0` and the minimality of $`n`, which gives $`n \le 2 r + 3 + 6 d` for $`K \ge 2^{3 r + 9}`, then
+absorb the covering loss into the product. A smaller ratio $`K \ge 1` is first raised to
+$`\max K 2^{3 r + 9}`.
 
-Tao and Vu assert that the run makes at least one step whenever `Q` is not contained in
-`B(0, R)`. This can fail when the initial dilate is tiny: for `Q = {0, ±v}` with `‖v‖ > R` the
-dilate `A₀` is `{0}`. In that case the bound on the budget gives
-`#Q ≤ 3 ^ r 2 ^ (r (2 r + 3)) #(Q ∩ B(0, R))`, and a single primary vector longer than `R`, with
-secondary vector equal to it, satisfies the conclusion.
+Tao and Vu assert that the run makes at least one step whenever $`Q` is not contained in $`B(0, R)`.
+This can fail when the initial dilate is tiny: for $`Q = \{0, \pm v\}` with $`\|v\| > R` the dilate
+$`A_0` is $`\{0\}`. In that case the bound on the budget gives
+$`\#Q \le 3^r 2^{r (2 r + 3)} \#(Q \cap B(0, R))`, and a single primary vector longer than $`R`,
+with secondary vector equal to it, satisfies the conclusion.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, §7 (Lemma 7.1 and its proof), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -92,10 +97,10 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {K : ℝ}
 
-/-- **Tail sums of a lacunary sequence.** A nonnegative sequence `a₀, a₁, …, a_d` in which
-every term is at least `K` times the next one, `K a_{i+1} ≤ aᵢ`, satisfies
-`(K - 1) (a₁ + ⋯ + a_d) ≤ a₀`, so for `1 < K` its tail sum `a₁ + ⋯ + a_d` is at most
-`a₀ / (K - 1)`. -/
+/-- *Tail sums of a lacunary sequence.* A nonnegative sequence $`a_0, a_1, \ldots, a_d` in which
+every term is at least {lean}`K` times the next one, $`K a_{i+1} \le a_i`, satisfies
+$`(K - 1) (a_1 + \cdots + a_d) \le a_0`, so for $`1 < K` its tail sum $`a_1 + \cdots + a_d` is at
+most $`a_0 / (K - 1)`. -/
 theorem sub_one_mul_sum_succ_le_of_lacunary :
     ∀ {d : ℕ} (a : Fin (d + 1) → ℝ), (∀ i, 0 ≤ a i) →
       (∀ i : Fin d, K * a i.succ ≤ a i.castSucc) → (K - 1) * ∑ j : Fin d, a j.succ ≤ a 0
@@ -108,10 +113,10 @@ theorem sub_one_mul_sum_succ_le_of_lacunary :
     simp only [Fin.succ_zero_eq_one, Fin.castSucc_zero] at ih h₀ ⊢
     linarith
 
-/-- **Integer combinations of a lacunary sequence are long.** Let `w₀, …, w_{d-1}` be lacunary
-with ratio `K ≥ 1`, that is `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`, and let `m ≠ 0` be an integer coefficient
-vector with `|mⱼ| ≤ M`. Then some index `i` with `mᵢ ≠ 0` satisfies
-`(K - 1 - M) ‖wᵢ‖ ≤ (K - 1) ‖∑ⱼ mⱼ wⱼ‖`. -/
+/-- *Integer combinations of a lacunary sequence are long.* Let $`w_0, \ldots, w_{d-1}` be lacunary
+with ratio $`K \ge 1`, that is $`K \|w_{i+1}\| \le \|w_i\|`, and let $`m \ne 0` be an integer
+coefficient vector with $`|m_j| \le M`. Then some index $`i` with $`m_i \ne 0` satisfies
+$`(K - 1 - M) \|w_i\| \le (K - 1) \|\sum_j m_j w_j\|`. -/
 theorem exists_mul_norm_le_mul_norm_sum_zsmul_of_lacunary (hK : 1 ≤ K) :
     ∀ {d : ℕ} {w : Fin d → E}, (∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) →
       ∀ {m : Fin d → ℤ} {M : ℝ}, (∀ j, |(m j : ℝ)| ≤ M) → m ≠ 0 →
@@ -156,9 +161,9 @@ theorem exists_mul_norm_le_mul_norm_sum_zsmul_of_lacunary (hK : 1 ≤ K) :
           gcongr
           linarith
 
-/-- Two distinct coefficient vectors with entries bounded by `L` give combinations of a
-lacunary sequence with ratio `K ≥ 1` whose difference `D` satisfies
-`(K - 1 - 2 L) ‖wᵢ‖ ≤ (K - 1) ‖D‖` for some `i`. -/
+/-- Two distinct coefficient vectors with entries bounded by {lean}`L` give combinations of a
+lacunary sequence with ratio $`K \ge 1` whose difference $`D` satisfies
+$`(K - 1 - 2 L) \|w_i\| \le (K - 1) \|D\|` for some $`i`. -/
 private theorem exists_mul_norm_le_mul_norm_sub_of_lacunary {d : ℕ} {w : Fin d → E}
     (hw : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) (hK : 1 ≤ K) {L : ℕ}
     {n n' : Fin d → ℤ} (hn : ∀ i, |n i| ≤ L) (hn' : ∀ i, |n' i| ≤ L) (hne : n ≠ n') :
@@ -170,10 +175,10 @@ private theorem exists_mul_norm_le_mul_norm_sub_of_lacunary {d : ℕ} {w : Fin d
     exists_mul_norm_le_mul_norm_sum_zsmul_of_lacunary hK hw hm (sub_ne_zero.2 hne)
   exact ⟨i, by simpa [sub_smul, sum_sub_distrib] using hle⟩
 
-/-- **Lacunary generators give proper progressions.** If the vectors `w₀, …, w_{d-1}` of
-positive length are lacunary with ratio `K`, that is `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`, and `2 L + 1 < K`,
-then the symmetric progression with generators `w` and every dimension equal to `L` is
-proper. -/
+/-- *Lacunary generators give proper progressions.* If the vectors $`w_0, \ldots, w_{d-1}` of
+positive length are lacunary with ratio {lean}`K`, that is $`K \|w_{i+1}\| \le \|w_i\|`, and
+$`2 L + 1 < K`, then the symmetric progression with generators {lean}`w` and every dimension equal
+to {lean}`L` is proper. -/
 theorem isProperGAP_of_lacunary {d : ℕ} {w : Fin d → E}
     (hw : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) (hw₀ : ∀ i, 0 < ‖w i‖) {L : ℕ}
     (hL : 2 * (L : ℝ) + 1 < K) : IsProperGAP w fun _ ↦ L := by
@@ -185,12 +190,14 @@ theorem isProperGAP_of_lacunary {d : ℕ} {w : Fin d → E}
   have hpos : 0 < (K - 1 - 2 * L) * ‖w i‖ := mul_pos (by linarith) (hw₀ i)
   linarith
 
-/-- **Sums of a lacunary progression with short vectors are distinct.** Let `w₀, …, w_{d-1}`
-be lacunary with ratio `K`, that is `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`, with lengths at least `ρ`, and let
-`2 L + 1 < K`. If every vector `q` of the finite set `S` satisfies
-`2 (K - 1) ‖q‖ < (K - 1 - 2 L) ρ`, then the sums `x + q` of an element `x` of the symmetric
-progression with generators `w` and dimension `L` and an element `q` of `S` are pairwise
-distinct, and the progression is proper, so the sumset has `(2 L + 1) ^ d * #S` elements. -/
+/-- *Sums of a lacunary progression with short vectors are distinct.* Let $`w_0, \ldots, w_{d-1}` be
+lacunary with ratio {lean}`K`, that is $`K \|w_{i+1}\| \le \|w_i\|`, with lengths at least
+{lean}`ρ`, and let $`2 L + 1 < K`. If every vector $`q` of the finite set {lean}`S` satisfies
+$`2 (K - 1) \|q\| < (K - 1 - 2 L) \rho`, then the sums $`x + q` of an element $`x` of the symmetric
+progression with generators {lean}`w` and dimension {lean}`L` and an element $`q` of {lean}`S` are
+pairwise distinct, and the progression is proper, so the sumset has $`(2 L + 1)^d \cdot \#S`
+elements.
+-/
 theorem card_symmetricGAP_add_of_lacunary [DecidableEq E] {d : ℕ} {w : Fin d → E}
     (hw : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) {L : ℕ}
     (hL : 2 * (L : ℝ) + 1 < K) {ρ : ℝ} (hρ : ∀ i, ρ ≤ ‖w i‖) {S : Finset E}
@@ -229,10 +236,11 @@ section Lacunarity
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- One step of the lacunarity algorithm. If some point of a finite set `T ⊆ ℂ` is longer than
-`R`, then a longest point `w` of `T` is longer than `R`, and for some `w' ∈ T` the set `T` has at
-most `24 K (1 + K |Im (w' / w)|)` times as many points as there are points of norm at most
-`‖w‖ / K` in any set `U` containing the differences of points of `T`. -/
+/-- One step of the lacunarity algorithm. If some point of a finite set $`T \subseteq \mathbb{C}` is
+longer than {lean}`R`, then a longest point $`w` of {lean}`T` is longer than {lean}`R`, and for some
+$`w' \in T` the set {lean}`T` has at most $`24 K (1 + K |\operatorname{Im} (w' / w)|)` times as many
+points as there are points of norm at most $`\|w\| / K` in any set {lean}`U` containing the
+differences of points of {lean}`T`. -/
 private theorem exists_lacunary_step {K R : ℝ} (hK : 1 ≤ K) {T U : Finset ℂ}
     (hTU : T - T ⊆ U) (hT : ∃ z ∈ T, R < ‖z‖) :
     ∃ w ∈ T, ∃ w' ∈ T, R < ‖w‖ ∧ (∀ z ∈ T, ‖z‖ ≤ ‖w‖) ∧
@@ -262,11 +270,12 @@ private theorem exists_lacunary_step {K R : ℝ} (hK : 1 ≤ K) {T U : Finset �
     _ ≤ #{x ∈ U | ‖x‖ ≤ ‖w‖ / K} * (24 * K * (1 + K * t)) := by gcongr
     _ = _ := mul_comm _ _
 
-/-- The lacunarity algorithm with a budget of `n` steps. Let `A₀, A₁, …` be finite sets of complex
-numbers with `Aⱼ - Aⱼ ⊆ Aⱼ₊₁`, and let `T ⊆ Aⱼ` be bounded by `ρ`. Then there are `d ≤ n`
-lacunary vectors `wᵢ ∈ Aⱼ₊ᵢ` longer than `R` with secondary vectors `wᵢ' ∈ Aⱼ₊ᵢ` such that either
-the budget is used up (`d = n`) or `#T` is at most `∏ᵢ 24 K (1 + K |Im (wᵢ' / wᵢ)|)` times the
-number of points of `Aⱼ₊d` of norm at most `R`. -/
+/-- The lacunarity algorithm with a budget of {lean}`n` steps. Let $`A_0, A_1, \ldots` be finite
+sets of complex numbers with $`A_j - A_j \subseteq A_{j+1}`, and let $`T \subseteq A_j` be bounded
+by {lean}`ρ`. Then there are $`d \le n` lacunary vectors $`w_i \in A_{j+i}` longer than {lean}`R`
+with secondary vectors $`w_i' \in A_{j+i}` such that either the budget is used up ($`d = n`) or
+{lean}`#T` is at most $`\prod_i 24 K (1 + K |\operatorname{Im} (w_i' / w_i)|)` times the number of
+points of $`A_{j+}d` of norm at most {lean}`R`. -/
 private theorem exists_lacunary_iterate {K R : ℝ} (hK : 1 ≤ K) {A : ℕ → Finset ℂ}
     (hA : ∀ j, A j - A j ⊆ A (j + 1)) (n : ℕ) :
     ∀ (j : ℕ) (T : Finset ℂ) (ρ : ℝ), T ⊆ A j → (∀ z ∈ T, ‖z‖ ≤ ρ) →
@@ -320,7 +329,7 @@ private theorem exists_lacunary_iterate {K R : ℝ} (hK : 1 ≤ K) {A : ℕ → 
       simp only [univ_eq_empty, prod_empty, one_mul, add_zero]
       exact_mod_cast card_le_card fun z hz ↦ mem_filter.2 ⟨hTA hz, hT z hz⟩
 
-/-- A symmetric progression has a point of norm at most `R` if and only if `R ≥ 0`. -/
+/-- A symmetric progression has a point of norm at most {lean}`R` if and only if $`R \ge 0`. -/
 private theorem card_filter_norm_le_pos_iff (v : ι → ℂ) (N : ι → ℕ) {R : ℝ} :
     0 < #{x ∈ symmetricGAP v N | ‖x‖ ≤ R} ↔ 0 ≤ R := by
   refine ⟨fun h ↦ ?_, fun hR ↦
@@ -328,9 +337,9 @@ private theorem card_filter_norm_le_pos_iff (v : ι → ℂ) (N : ι → ℕ) {R
   obtain ⟨x, hx⟩ := card_pos.1 h
   exact (norm_nonneg x).trans (mem_filter.1 hx).2
 
-/-- The points of norm at most `R` of a progression `Q` are at most `324` times as many as the
-points of norm at most `R / 4` of `Q - Q`, by covering the disc of radius `R` with `324` discs of
-radius `R / 8`. -/
+/-- The points of norm at most {lean}`R` of a progression $`Q` are at most $`324` times as many as
+the points of norm at most $`R / 4` of $`Q - Q`, by covering the disc of radius {lean}`R` with
+$`324` discs of radius $`R / 8`. -/
 private theorem card_filter_norm_le_le_mul_card_filter (v : ι → ℂ) (N : ι → ℕ) (R : ℝ) :
     #{x ∈ symmetricGAP v N | ‖x‖ ≤ R} ≤
       324 * #{x ∈ symmetricGAP v (N + N) | ‖x‖ ≤ R / 4} := by
@@ -357,9 +366,9 @@ private theorem card_filter_norm_le_le_mul_card_filter (v : ι → ℂ) (N : ι 
     h.trans (by rw [h324]; gcongr)
   exact_mod_cast h'.trans_eq (mul_comm _ _)
 
-/-- If `wᵢ` lies in the progression with dimensions `2 ^ i M` for `i < n` and `2 ^ n M ≤ N`, then
-the sums of the progression with generators `w` and dimension `L` with points of `Q - Q` lie in
-the progression with dimensions `(L + 2) N`. -/
+/-- If $`w_i` lies in the progression with dimensions $`2^i M` for $`i < n` and $`2^n M \le N`, then
+the sums of the progression with generators {lean}`w` and dimension {lean}`L` with points of
+$`Q - Q` lie in the progression with dimensions $`(L + 2) N`. -/
 private theorem symmetricGAP_add_subset_of_dyadic {v : ι → ℂ} {N M : ι → ℕ} {n L : ℕ}
     (hM : 2 ^ n • M ≤ N) {w : Fin n → ℂ} (hw : ∀ i : Fin n, w i ∈ symmetricGAP v (2 ^ (i : ℕ) • M))
     {S : Finset ℂ} (hS : S ⊆ symmetricGAP v (N + N)) :
@@ -382,11 +391,11 @@ private theorem symmetricGAP_add_subset_of_dyadic {v : ι → ℂ} {N M : ι →
     _ ≤ L * (M k * 2 ^ n) := by gcongr
     _ ≤ L * N k := by rw [mul_comm (M k)]; gcongr
 
-/-- **Termination of the lacunarity algorithm.** Let `Q` be the symmetric progression with
-generators `v` and dimensions `N`, and let `2 ^ n M ≤ N`. If `w₀, …, w_{n-1}` are lacunary with
-ratio `K > 1`, longer than `R ≥ 0`, and `wᵢ` lies in the progression with dimensions `2 ^ i M`,
-then for every `L` with `4 L ≤ K - 1` the number `(2 L + 1) ^ n` times the number of points of
-`Q` of norm at most `R` is at most `324 (L + 2) ^ r #Q`. -/
+/-- *Termination of the lacunarity algorithm.* Let $`Q` be the symmetric progression with generators
+{lean}`v` and dimensions {lean}`N`, and let $`2^n M \le N`. If $`w_0, \ldots, w_{n-1}` are lacunary
+with ratio $`K > 1`, longer than $`R \ge 0`, and $`w_i` lies in the progression with dimensions
+$`2^i M`, then for every {lean}`L` with $`4 L \le K - 1` the number $`(2 L + 1)^n` times the number
+of points of $`Q` of norm at most {lean}`R` is at most $`324 (L + 2)^r \#Q`. -/
 private theorem pow_mul_card_filter_le_of_lacunary {v : ι → ℂ} {N M : ι → ℕ} {n : ℕ}
     (hM : 2 ^ n • M ≤ N) {K R : ℝ} (hK : 1 < K) (hR : 0 ≤ R) {L : ℕ}
     (hL : 4 * (L : ℝ) ≤ K - 1) {w : Fin n → ℂ}
@@ -420,8 +429,8 @@ private theorem pow_mul_card_filter_le_of_lacunary {v : ι → ℂ} {N M : ι �
         gcongr
         exact card_symmetricGAP_smul_le_pow_mul_card v N (by omega)
 
-/-- Exponent bookkeeping for the budget of the lacunarity algorithm: if `K ≥ 2 ^ (3 r + 9)` and
-`(K / 4) ^ (n - 1) ≤ 324 K ^ r (3 · 2 ^ n) ^ r (48 K²) ^ d`, then `n ≤ 2 r + 3 + 6 d`. -/
+/-- Exponent bookkeeping for the budget of the lacunarity algorithm: if $`K \ge 2^{3 r + 9}` and
+$`(K / 4)^{n - 1} \le 324 K^r (3 \cdot 2^n)^r (48 K^2)^d`, then $`n \le 2 r + 3 + 6 d`. -/
 private theorem le_of_pow_le_mul_pow {K : ℝ} {r n d : ℕ} (hK : 2 ^ (3 * r + 9) ≤ K)
     (h : (K / 4) ^ (n - 1) ≤ 324 * K ^ r * (3 * 2 ^ n) ^ r * (48 * K ^ 2) ^ d) :
     n ≤ 2 * r + 3 + 6 * d := by
@@ -470,9 +479,9 @@ private theorem le_of_pow_le_mul_pow {K : ℝ} {r n d : ℕ} (hK : 2 ^ (3 * r + 
   have := (pow_le_pow_iff_right₀ (by linarith)).1 hpow
   omega
 
-/-- Exponent bookkeeping for the crude bound on the number `d ≤ n` of lacunary vectors: if
-`K ≥ 16`, `0 ≤ a ≤ b` and `(K / 4) ^ (n - 1) a ≤ 324 K ^ r b`, then
-`K ^ (d - (2 r + 1)) a² ≤ 324² b²`. -/
+/-- Exponent bookkeeping for the crude bound on the number $`d \le n` of lacunary vectors: if
+$`K \ge 16`, $`0 \le a \le b` and $`(K / 4)^{n - 1} a \le 324 K^r b`, then
+$`K^{d - (2 r + 1)} a^2 \le 324^2 b^2`. -/
 private theorem pow_sub_mul_sq_le {K a b : ℝ} {r n d : ℕ} (hK : 16 ≤ K) (hd : d ≤ n)
     (ha : 0 ≤ a) (hab : a ≤ b) (h : (K / 4) ^ (n - 1) * a ≤ 324 * K ^ r * b) :
     K ^ (d - (2 * r + 1)) * a ^ 2 ≤ 324 ^ 2 * b ^ 2 := by
@@ -495,10 +504,10 @@ private theorem pow_sub_mul_sq_le {K a b : ℝ} {r n d : ℕ} (hK : 16 ≤ K) (h
     _ ≤ (324 * K ^ r * b) ^ 2 := hsq
     _ = 324 ^ 2 * b ^ 2 * K ^ (2 * r) := by ring
 
-/-- The lacunarity algorithm with budget `n`, run on the dyadic dilates `2 ^ j M` of the
-progression with dimensions `M = ⌊N / 2 ^ n⌋`. If the termination bound rules out a run of `n`
-steps, it returns `d ≤ n` lacunary vectors with secondary vectors and the counting bound up to the
-covering factor `(3 · 2 ^ n) ^ r`. -/
+/-- The lacunarity algorithm with budget {lean}`n`, run on the dyadic dilates $`2^j M` of the
+progression with dimensions $`M = \lfloor N / 2^n\rfloor`. If the termination bound rules out a run
+of {lean}`n` steps, it returns $`d \le n` lacunary vectors with secondary vectors and the counting
+bound up to the covering factor $`(3 \cdot 2^n)^r`. -/
 private theorem exists_lacunary_dyadic (v : ι → ℂ) (N : ι → ℕ) {K R : ℝ} {L n : ℕ}
     (hL : 4 * (L : ℝ) ≤ K - 1)
     (hn : 324 * ((L + 2) ^ Fintype.card ι * #(symmetricGAP v N)) <
@@ -556,15 +565,15 @@ private theorem exists_lacunary_dyadic (v : ι → ℂ) (N : ι → ℕ) {K R : 
         simpa using hcount.trans (mul_le_mul_of_nonneg_left hfilt hprod)
     _ = _ := by ring
 
-/-- The ratio threshold `2 ^ (3 r + 9)` of the lacunarity algorithm is at least `512`. -/
+/-- The ratio threshold $`2^{3 r + 9}` of the lacunarity algorithm is at least $`512`. -/
 private theorem le_of_two_pow_le {K : ℝ} {r : ℕ} (hK : 2 ^ (3 * r + 9) ≤ K) : 512 ≤ K :=
   le_trans (by
     calc (512 : ℝ) = 2 ^ 9 := by norm_num
       _ ≤ 2 ^ (3 * r + 9) := pow_le_pow_right₀ (by norm_num) (by omega)) hK
 
-/-- The lacunarity algorithm with the least budget `n` that the termination bound rules out. For
-`K ≥ 2 ^ (3 r + 9)` it returns `d ≤ n` lacunary vectors with secondary vectors, together with the
-counting bound up to the covering factor `(3 · 2 ^ n) ^ r` and the minimality bound on `n`. -/
+/-- The lacunarity algorithm with the least budget $`n` that the termination bound rules out. For
+$`K \ge 2^{3 r + 9}` it returns $`d \le n` lacunary vectors with secondary vectors, together with
+the counting bound up to the covering factor $`(3 \cdot 2^n)^r` and the minimality bound on $`n`. -/
 private theorem exists_lacunary_run (v : ι → ℂ) (N : ι → ℕ) {K R : ℝ}
     (hK : 2 ^ (3 * Fintype.card ι + 9) ≤ K) (hR : 0 ≤ R) :
     ∃ n d, d ≤ n ∧ ∃ w w' : Fin d → ℂ,
@@ -618,9 +627,9 @@ private theorem exists_lacunary_run (v : ι → ℂ) (N : ι → ℕ) {K R : ℝ
     _ ≤ 324 * (K ^ r * #Q) := by gcongr
     _ = 324 * K ^ r * #Q := by ring
 
-/-- Absorbing the covering loss. If a run with budget `n` returned `d` lacunary vectors whose step
-factors have product `P ≤ (48 K²) ^ d`, then the minimality bound on `n` turns the covering factor
-`(3 · 2 ^ n) ^ r` into `3 ^ r 2 ^ (r (2 r + 3)) (2 ^ (6 r)) ^ d`. -/
+/-- Absorbing the covering loss. If a run with budget {lean}`n` returned {lean}`d` lacunary vectors
+whose step factors have product $`P \le (48 K^2)^d`, then the minimality bound on {lean}`n` turns
+the covering factor $`(3 \cdot 2^n)^r` into $`3^r 2^{r (2 r + 3)} (2^{6 r})^d`. -/
 private theorem le_mul_pow_of_run {K P cB cQ : ℝ} {r n d : ℕ} (hK : 2 ^ (3 * r + 9) ≤ K)
     (hcB : 0 < cB) (hP0 : 0 ≤ P) (hP : P ≤ (48 * K ^ 2) ^ d)
     (hcount : cQ ≤ (3 * 2 ^ n) ^ r * P * cB)
@@ -641,7 +650,7 @@ private theorem le_mul_pow_of_run {K P cB cQ : ℝ} {r n d : ℕ} (hK : 2 ^ (3 *
     _ ≤ _ := by gcongr
 
 /-- With secondary vectors no longer than the primary ones, each step factor
-`24 K (1 + K |Im (wᵢ' / wᵢ)|)` is at most `48 K²` for `K ≥ 1`. -/
+$`24 K (1 + K |\operatorname{Im} (w_i' / w_i)|)` is at most $`48 K^2` for $`K \ge 1`. -/
 private theorem prod_le_of_norm_le {K : ℝ} (hK : 1 ≤ K) {d : ℕ} {w w' : Fin d → ℂ}
     (hw : ∀ i, ‖w' i‖ ≤ ‖w i‖) :
     ∏ i, 24 * K * (1 + K * |(w' i / w i).im|) ≤ (48 * K ^ 2) ^ d := by
@@ -651,8 +660,8 @@ private theorem prod_le_of_norm_le {K : ℝ} (hK : 1 ≤ K) {d : ℕ} {w w' : Fi
           nlinarith [hs i, abs_nonneg (w' i / w i).im]
     _ = (48 * K ^ 2) ^ d := by simp
 
-/-- The lacunarity lemma for `K ≥ 2 ^ (3 r + 9)` and a progression not contained in the closed
-ball of radius `R`, with the factor `3 ^ r 2 ^ (r (2 r + 9))` in front of each term `24 K Kᵢ`. -/
+/-- The lacunarity lemma for $`K \ge 2^{3 r + 9}` and a progression not contained in the closed ball
+of radius {lean}`R`, with the factor $`3^r 2^{r (2 r + 9)}` in front of each term $`24 K K_i`. -/
 private theorem exists_lacunary_of_le (v : ι → ℂ) (N : ι → ℕ) {K R : ℝ}
     (hK : 2 ^ (3 * Fintype.card ι + 9) ≤ K) (hR : 0 ≤ R)
     (hQR : ∃ z ∈ symmetricGAP v N, R < ‖z‖) :
@@ -710,8 +719,8 @@ private theorem exists_lacunary_of_le (v : ι → ℂ) (N : ι → ℕ) {K R : �
           rw [h2]
           ring
 
-/-- Raising the ratio from `K ≥ 1` to `K' = max K 2 ^ (3 r + 9)` costs at most the factor
-`2 ^ (2 (r + 5)²) / (3 ^ r 2 ^ (r (2 r + 9)))` in each term `24 K' (1 + K' t)` with `t ≥ 0`. -/
+/-- Raising the ratio from $`K \ge 1` to $`K' = \max K 2^{3 r + 9}` costs at most the factor
+$`2^{2 (r + 5)^2} / (3^r 2^{r (2 r + 9)})` in each term $`24 K' (1 + K' t)` with $`t \ge 0`. -/
 private theorem mul_mul_max_le {K t : ℝ} {r : ℕ} (hK : 1 ≤ K) (ht : 0 ≤ t) :
     3 ^ r * 2 ^ (r * (2 * r + 9)) * (24 * max K (2 ^ (3 * r + 9)) *
       (1 + max K (2 ^ (3 * r + 9)) * t)) ≤ 2 ^ (2 * (r + 5) ^ 2) * K * (1 + K * t) := by
@@ -739,19 +748,19 @@ private theorem mul_mul_max_le {K t : ℝ} {r : ℕ} (hK : 1 ≤ K) (ht : 0 ≤ 
     _ = 3 ^ r * 2 ^ (r * (2 * r + 9)) * 24 * (2 ^ (3 * r + 9)) ^ 2 * K * (1 + K * t) := by ring
     _ ≤ 2 ^ (2 * (r + 5) ^ 2) * K * (1 + K * t) := by gcongr
 
-/-- **Lacunarity lemma** (Tao–Vu, Lemma 7.1). Let `Q` be the symmetric progression of rank `r`
-with generators `v : ι → ℂ` and dimensions `N`, let `K ≥ 1` and `R ≥ 0`. Then for some `d` there
-are *primary vectors* `w₀, …, w_{d-1}` and *secondary vectors* `w₀', …, w_{d-1}'` in `Q` such
-that
+/-- *Lacunarity lemma* (Tao–Vu, Lemma 7.1). Let $`Q` be the symmetric progression of rank $`r` with
+generators $`v : \iota \to \mathbb{C}` and dimensions {lean}`N`, let $`K \ge 1` and $`R \ge 0`. Then
+for some $`d` there are _primary vectors_ $`w_0, \ldots, w_{d-1}` and _secondary vectors_
+$`w_0', \ldots, w_{d-1}'` in $`Q` such that
 
-* the primary vectors are lacunary with ratio `K`: `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`;
-* `R < ‖wᵢ‖` and `‖wᵢ'‖ ≤ ‖wᵢ‖`;
-* with `Kᵢ = 1 + K |Im (wᵢ' / wᵢ)|`, which lies in `[1, 1 + K]`, the cardinality of `Q` is at
-  most `∏ᵢ C K Kᵢ` times the number of points of `Q` of norm at most `R`, where
-  `C = 2 ^ (2 (r + 5)²)` depends only on the rank;
-* `d` is not too large: with `B(0, R)` the closed ball of radius `R`,
-  `K ^ d (#(Q ∩ B(0, R)))² ≤ 324² K ^ (2 r + 1) (#Q)²`, so that
-  `d ≤ 2 r + 1 + 2 log (324 #Q / #(Q ∩ B(0, R))) / log K` for `K > 1`. -/
+* the primary vectors are lacunary with ratio {lean}`K`: $`K \|w_{i+1}\| \le \|w_i\|`;
+* $`R < \|w_i\|` and $`\|w_i'\| \le \|w_i\|`;
+* with $`K_i = 1 + K |\operatorname{Im} (w_i' / w_i)|`, which lies in $`[1, 1 + K]`, the cardinality
+  of $`Q` is at most $`\prod_i C K K_i` times the number of points of $`Q` of norm at most
+  {lean}`R`, where $`C = 2^{2 (r + 5)^2}` depends only on the rank;
+* $`d` is not too large: with $`B(0, R)` the closed ball of radius {lean}`R`,
+  $`K^d (\#(Q \cap B(0, R)))^2 \le 324^2 K^{2 r + 1} (\#Q)^2`, so that
+  $`d \le 2 r + 1 + 2 \log (324 \#Q / \#(Q \cap B(0, R))) / \log K` for $`K > 1`. -/
 theorem exists_lacunary_card_symmetricGAP_le (v : ι → ℂ) (N : ι → ℕ) {K R : ℝ} (hK : 1 ≤ K)
     (hR : 0 ≤ R) :
     ∃ d, ∃ w w' : Fin d → ℂ, (∀ i, w i ∈ symmetricGAP v N ∧ w' i ∈ symmetricGAP v N) ∧

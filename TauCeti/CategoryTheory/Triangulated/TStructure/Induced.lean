@@ -7,22 +7,27 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # t-exact functors into a subcategory with an induced t-structure
 
-Let `P` be a triangulated subcategory of a pretriangulated category `C` on which a t-structure `t`
-of `C` induces the t-structure `P.tStructure t`. A triangulated functor `F : C' ⥤ C` with values
-in `P` factors through `P` as `P.lift F hF`. Since an object of `P` is `≤ n` (resp. `≥ n`) for
-the induced t-structure exactly when it is so in `C`, this factorization is left, right or fully
-t-exact as soon as `F` is.
+Let $`P` be a triangulated subcategory of a pretriangulated category $`C` on which a t-structure
+$`t` of $`C` induces the t-structure {name}`CategoryTheory.ObjectProperty.tStructure` of $`P` and
+$`t`. A triangulated functor $`F : C' \to C` with values in $`P` factors through $`P` as
+{name}`CategoryTheory.ObjectProperty.lift` of $`P` applied to $`F` and $`hF`. Since an object of
+$`P` is $`\le n` (resp. $`\ge n`) for the induced t-structure exactly when it is so in $`C`, this
+factorization is left, right or fully t-exact as soon as $`F` is.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.leftTExact_lift`, `CategoryTheory.ObjectProperty.rightTExact_lift`
-  and `CategoryTheory.ObjectProperty.tExact_lift`: the factorization `P.lift F hF` of a left,
-  right or fully t-exact functor `F` with values in `P` is left, right or fully t-exact for the
-  induced t-structure.
+* {forward}`CategoryTheory.ObjectProperty.leftTExact_lift`,
+  {forward}`CategoryTheory.ObjectProperty.rightTExact_lift` and
+  {forward}`CategoryTheory.ObjectProperty.tExact_lift`: the factorization
+  {name}`CategoryTheory.ObjectProperty.lift` of a left, right or fully t-exact functor $`F` with
+  values in $`P` is left, right or fully t-exact for the induced t-structure.
 -/
 
 public section
@@ -38,18 +43,18 @@ variable {C C' : Type*} [Category* C] [Category* C'] [Preadditive C] [Preadditiv
   (P : ObjectProperty C) [P.IsTriangulated] (t : TStructure C) [P.HasInducedTStructure t]
   (t' : TStructure C') (F : C' ⥤ C) [F.CommShift ℤ] [F.IsTriangulated] (hF : ∀ X, P (F.obj X))
 
-/-- The factorization through `P` of a left t-exact functor with values in `P` is left t-exact
-for the induced t-structure on `P`. -/
+/-- The factorization through {lean}`P` of a left t-exact functor with values in {lean}`P` is left
+t-exact for the induced t-structure on {lean}`P`. -/
 instance leftTExact_lift [F.LeftTExact t' t] : (P.lift F hF).LeftTExact t' (P.tStructure t) :=
   .mk _ _ _ fun X _ ↦ (P.tStructure_isGE_iff t _ 0).2 (F.isGE_obj t' t X 0)
 
-/-- The factorization through `P` of a right t-exact functor with values in `P` is right t-exact
-for the induced t-structure on `P`. -/
+/-- The factorization through {lean}`P` of a right t-exact functor with values in {lean}`P` is right
+t-exact for the induced t-structure on {lean}`P`. -/
 instance rightTExact_lift [F.RightTExact t' t] : (P.lift F hF).RightTExact t' (P.tStructure t) :=
   .mk _ _ _ fun X _ ↦ (P.tStructure_isLE_iff t _ 0).2 (F.isLE_obj t' t X 0)
 
-/-- The factorization through `P` of a t-exact functor with values in `P` is t-exact for the
-induced t-structure on `P`. -/
+/-- The factorization through {lean}`P` of a t-exact functor with values in {lean}`P` is t-exact for
+the induced t-structure on {lean}`P`. -/
 instance tExact_lift [F.TExact t' t] : (P.lift F hF).TExact t' (P.tStructure t) := {}
 
 end CategoryTheory.ObjectProperty

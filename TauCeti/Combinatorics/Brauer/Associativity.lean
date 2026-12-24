@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Combinatorics.Brauer.Compose
 public import TauCeti.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stacking Brauer diagrams is associative
 
-Vertical stacking of Brauer diagrams, `TauCeti.composeDiagram`, is associative: stacking `D₁`
-above `D₂` and the result above `D₃` gives the same matching of the outer boundary as stacking
-`D₂` above `D₃` and `D₁` above that. This is the underlying-matching half of the associativity
-of the Brauer algebra, whose multiplication is the composite diagram weighted by `δ` raised to
-the middle-loop count of `TauCeti/Combinatorics/Brauer/LoopCount.lean`.
+Vertical stacking of Brauer diagrams, {name}`TauCeti.composeDiagram`, is associative: stacking
+$`D_1` above $`D_2` and the result above $`D_3` gives the same matching of the outer boundary as
+stacking $`D_2` above $`D_3` and $`D_1` above that. This is the underlying-matching half of the
+associativity of the Brauer algebra, whose multiplication is the composite diagram weighted by
+$`\delta` raised to the middle-loop count of
+{module -checked}`TauCeti.Combinatorics.Brauer.LoopCount`.
 
 Associativity is what makes the stacking of diagrams the multiplication of an associative
 algebra, so it is the law every consumer of the Brauer algebra rests on.
 
 ## Main results
 
-* `TauCeti.composeDiagram_assoc`: **stacking Brauer diagrams is associative.**
+* {forward}`TauCeti.composeDiagram_assoc`: *stacking Brauer diagrams is associative.*
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 -/
 
 public section
@@ -60,9 +64,9 @@ variable {k : ℕ}
 
 /-! ### The walk along a strand of a stack of two diagrams -/
 
-/-- The walk along a strand of the stack of `D₁` above `D₂`, as a **total** function on the
-positions `TauCeti.stackStep` takes its values in: an outer point at which the strand has
-already left the stack stays put, and a middle state is carried on by `TauCeti.stackStep`. -/
+/-- The walk along a strand of the stack of {lean}`D₁` above {lean}`D₂`, as a *total* function on
+the positions {name}`TauCeti.stackStep` takes its values in: an outer point at which the strand has
+already left the stack stays put, and a middle state is carried on by {name}`TauCeti.stackStep`. -/
 private def stackWalk (D₁ D₂ : BrauerDiagram k) :
     (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) :=
   Sum.elim Sum.inl (stackStep D₁ D₂)
@@ -71,11 +75,11 @@ private def stackWalk (D₁ D₂ : BrauerDiagram k) :
 private theorem stackWalk_inl (D₁ D₂ : BrauerDiagram k) (y : Fin k ⊕ Fin k) :
     stackWalk D₁ D₂ (Sum.inl y) = Sum.inl y := (rfl)
 
-/-- From a middle state the walk follows `TauCeti.stackStep`. -/
+/-- From a middle state the walk follows {name}`TauCeti.stackStep`. -/
 private theorem stackWalk_inr (D₁ D₂ : BrauerDiagram k) (s : Fin k ⊕ Fin k) :
     stackWalk D₁ D₂ (Sum.inr s) = stackStep D₁ D₂ s := (rfl)
 
-/-- A chain of `TauCeti.stackStep` steps between middle states is a run of the walk. -/
+/-- A chain of {name}`TauCeti.stackStep` steps between middle states is a run of the walk. -/
 private theorem exists_iterate_stackWalk_of_reflTransGen (D₁ D₂ : BrauerDiagram k)
     {s t : Fin k ⊕ Fin k}
     (h : Relation.ReflTransGen (fun u v => stackStep D₁ D₂ u = Sum.inr v) s t) :
@@ -86,9 +90,9 @@ private theorem exists_iterate_stackWalk_of_reflTransGen (D₁ D₂ : BrauerDiag
     obtain ⟨m, hm⟩ := ih
     exact ⟨m + 1, by rw [Function.iterate_succ_apply', hm, stackWalk_inr, hstep]⟩
 
-/-- **The composite reads off where the walk leaves the stack.** If the stack of `D₁` above `D₂`
-matches the outer point `x` with `y`, then the walk starting along the first arc of the strand at
-`x` leaves the stack at `y` after finitely many steps. -/
+/-- *The composite reads off where the walk leaves the stack.* If the stack of {lean}`D₁` above
+{lean}`D₂` matches the outer point {lean}`x` with {lean}`y`, then the walk starting along the first
+arc of the strand at {lean}`x` leaves the stack at {lean}`y` after finitely many steps. -/
 private theorem exists_iterate_stackWalk (D₁ D₂ : BrauerDiagram k) {x y : Fin k ⊕ Fin k}
     (h : (composeDiagram D₁ D₂).val x = y) :
     ∃ n, (stackWalk D₁ D₂)^[n] (stackStart D₁ D₂ x) = Sum.inl y := by
@@ -99,22 +103,23 @@ private theorem exists_iterate_stackWalk (D₁ D₂ : BrauerDiagram k) {x y : Fi
 
 /-! ### The walk along a strand of a stack of three diagrams -/
 
-/-- The positions of the walk along a strand of the stack of `D₁` above `D₂` above `D₃`.
+/-- The positions of the walk along a strand of the stack of $`D_1` above $`D_2` above $`D_3`.
 
-`Sum.inl y` records that the strand has left the stack at the outer point `y`, a bottom point of
-`D₃` or a top point of `D₁`. The remaining positions are the middle states, a point of one of the
-two middle boundaries together with the diagram the strand runs through next: on the **upper**
-middle boundary, between `D₁` and `D₂`, the strand runs up through `D₁` at
-`Sum.inr (Sum.inl (Sum.inl a))` and down through `D₂` at `Sum.inr (Sum.inl (Sum.inr a))`; on the
-**lower** one, between `D₂` and `D₃`, it runs up through `D₂` at
-`Sum.inr (Sum.inr (Sum.inl a))` and down through `D₃` at `Sum.inr (Sum.inr (Sum.inr a))`. -/
+{forward_lean}`Sum.inl y` records that the strand has left the stack at the outer point $`y`, a
+bottom point of $`D_3` or a top point of $`D_1`. The remaining positions are the middle states, a
+point of one of the two middle boundaries together with the diagram the strand runs through next: on
+the *upper* middle boundary, between $`D_1` and $`D_2`, the strand runs up through $`D_1` at
+{forward_lean}`Sum.inr (Sum.inl (Sum.inl a))` and down through $`D_2` at
+{forward_lean}`Sum.inr (Sum.inl (Sum.inr a))`; on the *lower* one, between $`D_2` and $`D_3`, it
+runs up through $`D_2` at {forward_lean}`Sum.inr (Sum.inr (Sum.inl a))` and down through $`D_3` at
+{forward_lean}`Sum.inr (Sum.inr (Sum.inr a))`. -/
 private abbrev TriplePos (k : ℕ) : Type :=
   (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k)
 
-/-- Following a strand of the stack of `D₁` above `D₂` above `D₃` one arc further. A strand that
-has left the stack stays put; otherwise the arc of the diagram named by the middle state either
-leaves the stack or arrives at a middle point, at which the strand turns into the next diagram
-along. -/
+/-- Following a strand of the stack of {lean}`D₁` above {lean}`D₂` above {lean}`D₃` one arc further.
+A strand that has left the stack stays put; otherwise the arc of the diagram named by the middle
+state either leaves the stack or arrives at a middle point, at which the strand turns into the next
+diagram along. -/
 private def tripleStep (D₁ D₂ D₃ : BrauerDiagram k) : TriplePos k → TriplePos k :=
   Sum.elim Sum.inl <|
     Sum.elim
@@ -129,9 +134,9 @@ private def tripleStep (D₁ D₂ D₃ : BrauerDiagram k) : TriplePos k → Trip
         fun a => (D₃.val (Sum.inr a)).elim (fun i => Sum.inl (Sum.inl i))
           fun a' => Sum.inr (Sum.inr (Sum.inl a')))
 
-/-- Following the strand of the stack of `D₁` above `D₂` above `D₃` that starts at the outer
-point `x` along its first arc, an arc of `D₃` at a bottom point and an arc of `D₁` at a top
-point. -/
+/-- Following the strand of the stack of {lean}`D₁` above $`D_2` above {lean}`D₃` that starts at the
+outer point $`x` along its first arc, an arc of {lean}`D₃` at a bottom point and an arc of
+{lean}`D₁` at a top point. -/
 private def tripleStart (D₁ D₃ : BrauerDiagram k) : (Fin k ⊕ Fin k) → TriplePos k :=
   Sum.elim
     (fun i => (D₃.val (Sum.inl i)).elim (fun i' => Sum.inl (Sum.inl i'))
@@ -148,7 +153,7 @@ private theorem iterate_tripleStep_inl (D₁ D₂ D₃ : BrauerDiagram k) (n : �
     (y : Fin k ⊕ Fin k) : (tripleStep D₁ D₂ D₃)^[n] (Sum.inl y) = Sum.inl y :=
   Function.iterate_fixed (tripleStep_inl D₁ D₂ D₃ y) n
 
-/-- **A strand leaves the three-fold stack at one point only.** The walk is a function, so two
+/-- *A strand leaves the three-fold stack at one point only.* The walk is a function, so two
 runs of it out of the same position that both leave the stack leave it at the same outer
 point. -/
 private theorem eq_of_iterate_tripleStep (D₁ D₂ D₃ : BrauerDiagram k) {p : TriplePos k}
@@ -164,10 +169,10 @@ private theorem eq_of_iterate_tripleStep (D₁ D₂ D₃ : BrauerDiagram k) {p :
 
 /-! ### The upper two diagrams inside the three-fold stack -/
 
-/-- The stack of `D₁` above `D₂` inside the stack of `D₁` above `D₂` above `D₃`. Its middle
-states are the two upper ones; a strand leaving it at one of its own bottom points arrives on the
-lower middle boundary and runs on down into `D₃`, and one leaving it at a top point has left the
-three-fold stack. -/
+/-- The stack of $`D_1` above $`D_2` inside the stack of $`D_1` above $`D_2` above $`D_3`. Its
+middle states are the two upper ones; a strand leaving it at one of its own bottom points arrives on
+the lower middle boundary and runs on down into $`D_3`, and one leaving it at a top point has left
+the three-fold stack. -/
 private def upperEmbed : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → TriplePos k :=
   Sum.elim (Sum.elim (fun a => Sum.inr (Sum.inr (Sum.inr a))) fun j => Sum.inl (Sum.inr j))
     fun s => Sum.inr (Sum.inl s)
@@ -201,10 +206,10 @@ private theorem upperEmbed_stackStart_inr (D₁ D₂ D₃ : BrauerDiagram k) (j 
 
 /-! ### The lower two diagrams inside the three-fold stack -/
 
-/-- The stack of `D₂` above `D₃` inside the stack of `D₁` above `D₂` above `D₃`. Its middle
-states are the two lower ones; a strand leaving it at one of its own top points arrives on the
-upper middle boundary and runs on up into `D₁`, and one leaving it at a bottom point has left the
-three-fold stack. -/
+/-- The stack of $`D_2` above $`D_3` inside the stack of $`D_1` above $`D_2` above $`D_3`. Its
+middle states are the two lower ones; a strand leaving it at one of its own top points arrives on
+the upper middle boundary and runs on up into $`D_1`, and one leaving it at a bottom point has left
+the three-fold stack. -/
 private def lowerEmbed : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → TriplePos k :=
   Sum.elim (Sum.elim (fun i => Sum.inl (Sum.inl i)) fun b => Sum.inr (Sum.inl (Sum.inl b)))
     fun s => Sum.inr (Sum.inr s)
@@ -238,7 +243,7 @@ private theorem lowerEmbed_stackStart_inr (D₁ D₂ D₃ : BrauerDiagram k) (b 
 
 /-! ### Both bracketings leave the three-fold stack at the same point -/
 
-/-- **An arc of the upper composite is a run of the three-fold walk.** -/
+/-- *An arc of the upper composite is a run of the three-fold walk.* -/
 private theorem exists_iterate_tripleStep_of_upper (D₁ D₂ D₃ : BrauerDiagram k)
     {w z : Fin k ⊕ Fin k} (h : (composeDiagram D₁ D₂).val w = z) :
     ∃ m, (tripleStep D₁ D₂ D₃)^[m] (upperEmbed (stackStart D₁ D₂ w)) = upperEmbed (Sum.inl z) := by
@@ -247,7 +252,7 @@ private theorem exists_iterate_tripleStep_of_upper (D₁ D₂ D₃ : BrauerDiagr
     (stackStart D₁ D₂ w)
   exact ⟨m, by rw [hm, hn]⟩
 
-/-- **An arc of the lower composite is a run of the three-fold walk.** -/
+/-- *An arc of the lower composite is a run of the three-fold walk.* -/
 private theorem exists_iterate_tripleStep_of_lower (D₁ D₂ D₃ : BrauerDiagram k)
     {w z : Fin k ⊕ Fin k} (h : (composeDiagram D₂ D₃).val w = z) :
     ∃ m, (tripleStep D₁ D₂ D₃)^[m] (lowerEmbed (stackStart D₂ D₃ w)) = lowerEmbed (Sum.inl z) := by
@@ -256,13 +261,13 @@ private theorem exists_iterate_tripleStep_of_lower (D₁ D₂ D₃ : BrauerDiagr
     (stackStart D₂ D₃ w)
   exact ⟨m, by rw [hm, hn]⟩
 
-/-- The stack of the upper composite above `D₃` inside the three-fold stack: its middle states
+/-- The stack of the upper composite above $`D_3` inside the three-fold stack: its middle states
 are the two lower ones, and it leaves the stack where the three-fold walk does. -/
 private def leftEmbed : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → TriplePos k :=
   Sum.elim Sum.inl fun s => Sum.inr (Sum.inr s)
 
-/-- One step of the walk of the stack of `D₁ ∘ D₂` above `D₃` is finitely many steps of the
-three-fold walk. -/
+/-- One step of the walk of the stack of $`D_1 \circ D_2` above {lean}`D₃` is finitely many steps of
+the three-fold walk. -/
 private theorem tripleStep_leftEmbed (D₁ D₂ D₃ : BrauerDiagram k)
     (p : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k)) :
     ∃ m, (tripleStep D₁ D₂ D₃)^[m] (leftEmbed p) =
@@ -283,13 +288,13 @@ private theorem tripleStep_leftEmbed (D₁ D₂ D₃ : BrauerDiagram k)
     rcases h : D₃.val (Sum.inr a) with i | a' <;>
       simp [stackWalk_inr, tripleStep, leftEmbed, h]
 
-/-- The stack of `D₁` above the lower composite inside the three-fold stack: its middle states
+/-- The stack of $`D_1` above the lower composite inside the three-fold stack: its middle states
 are the two upper ones, and it leaves the stack where the three-fold walk does. -/
 private def rightEmbed : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → TriplePos k :=
   Sum.elim Sum.inl fun s => Sum.inr (Sum.inl s)
 
-/-- One step of the walk of the stack of `D₁` above `D₂ ∘ D₃` is finitely many steps of the
-three-fold walk. -/
+/-- One step of the walk of the stack of {lean}`D₁` above $`D_2 \circ D_3` is finitely many steps of
+the three-fold walk. -/
 private theorem tripleStep_rightEmbed (D₁ D₂ D₃ : BrauerDiagram k)
     (p : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k)) :
     ∃ m, (tripleStep D₁ D₂ D₃)^[m] (rightEmbed p) =
@@ -310,7 +315,7 @@ private theorem tripleStep_rightEmbed (D₁ D₂ D₃ : BrauerDiagram k)
     rcases h : (composeDiagram D₂ D₃).val (Sum.inr b) with i | a <;>
       simp [stackWalk_inr, rightEmbed, lowerEmbed, h]
 
-/-- **The left bracketing leaves the three-fold stack where it says.** -/
+/-- *The left bracketing leaves the three-fold stack where it says.* -/
 private theorem exists_iterate_tripleStep_left (D₁ D₂ D₃ : BrauerDiagram k)
     (x : Fin k ⊕ Fin k) :
     ∃ m, (tripleStep D₁ D₂ D₃)^[m] (tripleStart D₁ D₃ x) =
@@ -333,7 +338,7 @@ private theorem exists_iterate_tripleStep_left (D₁ D₂ D₃ : BrauerDiagram k
     (stackStart (composeDiagram D₁ D₂) D₃ x)
   exact ⟨m₂ + m₁, by rw [Function.iterate_add_apply, h₁, h₂, hn]; rfl⟩
 
-/-- **The right bracketing leaves the three-fold stack where it says.** -/
+/-- *The right bracketing leaves the three-fold stack where it says.* -/
 private theorem exists_iterate_tripleStep_right (D₁ D₂ D₃ : BrauerDiagram k)
     (x : Fin k ⊕ Fin k) :
     ∃ m, (tripleStep D₁ D₂ D₃)^[m] (tripleStart D₁ D₃ x) =
@@ -356,8 +361,9 @@ private theorem exists_iterate_tripleStep_right (D₁ D₂ D₃ : BrauerDiagram 
     (stackStart D₁ (composeDiagram D₂ D₃) x)
   exact ⟨m₂ + m₁, by rw [Function.iterate_add_apply, h₁, h₂, hn]; rfl⟩
 
-/-- **Stacking Brauer diagrams is associative.** Stacking `D₁` above `D₂` and the composite above
-`D₃` matches the outer boundary in the same way as stacking `D₂` above `D₃` and `D₁` above that. -/
+/-- *Stacking Brauer diagrams is associative.* Stacking {lean}`D₁` above {lean}`D₂` and the
+composite above {lean}`D₃` matches the outer boundary in the same way as stacking {lean}`D₂` above
+{lean}`D₃` and {lean}`D₁` above that. -/
 theorem composeDiagram_assoc (D₁ D₂ D₃ : BrauerDiagram k) :
     composeDiagram (composeDiagram D₁ D₂) D₃ = composeDiagram D₁ (composeDiagram D₂ D₃) := by
   ext x

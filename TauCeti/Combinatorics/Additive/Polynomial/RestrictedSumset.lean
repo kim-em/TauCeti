@@ -17,25 +17,28 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
 import TauCeti.RingTheory.MvPolynomial.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial restrictions on sumsets
 
-For a family of finite sets, `MvPolynomial.polySumset` collects the sums of tuples
+For a family of finite sets, {forward}`MvPolynomial.polySumset` collects the sums of tuples
 on which a given polynomial does not vanish. The theorem of Alon, Nathanson and Ruzsa
-(`MvPolynomial.le_card_polySumset`) gives a lower bound on its size from a single
+({forward}`MvPolynomial.le_card_polySumset`) gives a lower bound on its size from a single
 coefficient. We use the Combinatorial Nullstellensatz to find a sum and remove it
 by adding one linear factor to the restriction.
 
 For distinct representatives, the Vandermonde product converts the restriction
-into injectivity. Combining `MvPolynomial.coeff_sum_X_pow_mul_vandermonde_mul_prod_factorial`
-with this criterion gives `TauCeti.le_card_restrictedSumset_of_injective` for sets of
+into injectivity. Combining {name}`MvPolynomial.coeff_sum_X_pow_mul_vandermonde_mul_prod_factorial`
+with this criterion gives {forward}`TauCeti.le_card_restrictedSumset_of_injective` for sets of
 distinct sizes modulo a prime. Choosing subsets of a single set then yields the
-Dias da Silva–Hamidoune theorem (`Finset.min_le_card_restrictedSumset_const`).
+Dias da Silva–Hamidoune theorem ({forward}`Finset.min_le_card_restrictedSumset_const`).
 
 ## References
 
-* Noga Alon, *Combinatorial Nullstellensatz*, Theorems 4.1 and 4.6 and Proposition 4.2.
+* Noga Alon, _Combinatorial Nullstellensatz_, Theorems 4.1 and 4.6 and Proposition 4.2.
 * N. Alon, M. B. Nathanson and I. Ruzsa, *The polynomial method and restricted sums
   of congruence classes*, J. Number Theory 56 (1996), 404–417.
 * J. A. Dias da Silva and Y. O. Hamidoune, *Cyclic spaces for Grassmann derivatives
@@ -54,7 +57,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- Sums of representatives of the sets `A i` on which `h` does not vanish. -/
+/-- Sums of representatives of the sets $`A(i)` on which {lean}`h` does not vanish. -/
 noncomputable def polySumset (h : MvPolynomial σ R) (A : σ → Finset R) : Finset R :=
   ((Fintype.piFinset A).filter fun x ↦ eval x h ≠ 0).image fun x ↦ ∑ i, x i
 
@@ -82,10 +85,10 @@ theorem polySumset_sum_X_sub_C_mul (h : MvPolynomial σ R) (A : σ → Finset R)
   exact ⟨fun ⟨x, hx, ⟨hne, hh⟩, he⟩ ↦ ⟨he ▸ hne, x, hx, hh, he⟩,
     fun ⟨hne, x, hx, hh, he⟩ ↦ ⟨x, hx, ⟨he.symm ▸ hne, hh⟩, he⟩⟩
 
-/-- **Alon–Nathanson–Ruzsa restricted-sum theorem** over an integral domain.
-A nonzero coefficient of the full expected degree in `(∑ i, X i) ^ m * h` gives
-at least `m + 1` distinct sums, provided each exponent is smaller than the
-corresponding set size. In particular one can take `t i = #(A i) - 1` for nonempty sets. -/
+/-- *Alon–Nathanson–Ruzsa restricted-sum theorem* over an integral domain. A nonzero coefficient of
+the full expected degree in {lean}`(∑ i, X i) ^ m * h` gives at least $`m + 1` distinct sums,
+provided each exponent is smaller than the corresponding set size. In particular one can take
+{lean}`∀ i, t i = #(A i) - 1` for nonempty sets. -/
 theorem le_card_polySumset (h : MvPolynomial σ R) (A : σ → Finset R) (m : ℕ)
     {t : σ →₀ ℕ} (ht : ∀ i, t i < #(A i)) (hm : m + h.totalDegree ≤ t.degree)
     (hc : ((∑ i, X i) ^ m * h).coeff t ≠ 0) :
@@ -147,8 +150,8 @@ theorem polySumset_vandermonde [IsDomain R] {r : ℕ} (A : Fin r → Finset R) :
   rw [← Matrix.det_vandermonde x, Matrix.det_vandermonde_ne_zero_iff]
 
 /-- A lower bound for sums of distinct representatives over a domain. The exponents
-`c i` must be distinct after casting to the domain, and their sum must exceed the
-Vandermonde degree by `m`, with `m!` nonzero in the domain. -/
+$`c(i)` must be distinct after casting to the domain, and their sum must exceed the
+Vandermonde degree by {lean}`m`, with $`m!` nonzero in the domain. -/
 theorem le_card_restrictedSumset [NoZeroDivisors R] (A : σ → Finset R) (c : σ → ℕ)
     (hc : ∀ i, c i < #(A i)) (hi : Function.Injective fun i ↦ (c i : R))
     {m : ℕ} (hm : ∑ i, c i = m + (Fintype.card σ).choose 2) (hf : (m.factorial : R) ≠ 0) :
@@ -175,9 +178,9 @@ theorem le_card_restrictedSumset [NoZeroDivisors R] (A : σ → Finset R) (c : �
 
 end Domain
 
-/-- **Alon–Nathanson–Ruzsa**, for nonempty subsets of the prime field with pairwise
-distinct sizes (Alon, Proposition 4.2). For `r` sets the lower bound is the sum of
-their sizes minus `(r + 1).choose 2` plus one, provided this does not exceed `p`. -/
+/-- *Alon–Nathanson–Ruzsa*, for nonempty subsets of the prime field with pairwise distinct sizes
+(Alon, Proposition 4.2). For $`r` sets the lower bound is the sum of their sizes minus
+{forward_lean}`(r + 1).choose 2` plus one, provided this does not exceed {lean}`p`. -/
 theorem le_card_restrictedSumset_of_injective {p : ℕ} [Fact p.Prime]
     (A : σ → Finset (ZMod p)) (hA : ∀ i, (A i).Nonempty)
     (hinj : Function.Injective fun i ↦ #(A i))
@@ -210,9 +213,9 @@ end TauCeti
 
 open TauCeti
 
-/-- **Dias da Silva–Hamidoune theorem** (Alon, Theorem 4.6). The sums of `s` distinct
-elements of `A` occupy at least `min p (s * #A + 1 - s ^ 2)` residue classes.
-For `s = 2` this gives the Erdős–Heilbronn bound. -/
+/-- *Dias da Silva–Hamidoune theorem* (Alon, Theorem 4.6). The sums of {lean}`s` distinct
+elements of {lean}`A` occupy at least {lean}`min p (s * #A + 1 - s ^ 2)` residue classes.
+For $`s = 2` this gives the Erdős–Heilbronn bound. -/
 theorem Finset.min_le_card_restrictedSumset_const {p : ℕ} [Fact p.Prime]
     (A : Finset (ZMod p)) (s : ℕ) :
     min p (s * #A + 1 - s ^ 2) ≤ #(restrictedSumset fun _ : Fin s ↦ A) := by

@@ -11,45 +11,50 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 
 import Mathlib.Algebra.Homology.ShortComplex.Ab
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree zero Čech cohomology for a covering of a site
 
-Let `(C, J)` be a site with finite products and a terminal object `T`, and let `U` be a family of
-objects covering the terminal object (`CategoryTheory.GrothendieckTopology.CoversTop`), so that
-their maps to `T` generate a covering sieve. For a sheaf `F`, the sheaf condition for this sieve
-says that the augmentation `F(T) ⟶ Č(U, F)` is a quasi-isomorphism in degree `0`: the degree
-`0` Čech cohomology `H⁰(U, F)` is the object of global sections. For an abelian sheaf this is also
-the degree `0` sheaf cohomology `H⁰(F)`, and the identification is natural in `F` and compatible
-with refinement of coverings. This is the base case of Leray's acyclicity theorem
-(`TauCeti.CategoryTheory.homologyCechComplexIsoH`).
+Let $`(C, J)` be a site with finite products and a terminal object $`T`, and let $`U` be a family of
+objects covering the terminal object ({name}`CategoryTheory.GrothendieckTopology.CoversTop`), so
+that their maps to $`T` generate a covering sieve. For a sheaf $`F`, the sheaf condition for this
+sieve says that the augmentation $`F(T) \longrightarrow \check{C}(U, F)` is a quasi-isomorphism in
+degree $`0`: the degree $`0` Čech cohomology $`H^0(U, F)` is the object of global sections. For an
+abelian sheaf this is also the degree $`0` sheaf cohomology $`H^0(F)`, and the identification is
+natural in $`F` and compatible with refinement of coverings. This is the base case of Leray's
+acyclicity theorem
+({name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Leray")}`TauCeti.CategoryTheory.homologyCechComplexIsoH`).
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quasiIsoAt_cechAugmentation_zero_of_coversTop`: for a sheaf and a
-  covering family, the augmentation of the Čech complex is a quasi-isomorphism in degree `0`;
-* `TauCeti.CategoryTheory.isIso_kernelLift_cechAugmentation₀_of_coversTop`: equivalently, the
-  degree `0` augmentation identifies the global sections with the chosen kernel of the Čech
-  differential from degree `0` to degree `1`;
-* `TauCeti.CategoryTheory.homologyZeroCechIso`: for an abelian sheaf and a covering family,
-  `H⁰(U, F) ≅ H⁰(F)`, induced by the augmentation
-  (`TauCeti.CategoryTheory.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom`), naturally
-  in `F`
-  (`TauCeti.CategoryTheory.homologyMap_comp_homologyZeroCechIso_hom`) and compatibly with
-  refinement maps
-  (`TauCeti.CategoryTheory.homologyMap_cechComplexMap_comp_homologyZeroCechIso_hom`).
+* {forward}`TauCeti.CategoryTheory.quasiIsoAt_cechAugmentation_zero_of_coversTop`: for a sheaf and a
+  covering family, the augmentation of the Čech complex is a quasi-isomorphism in degree $`0`;
+* {forward}`TauCeti.CategoryTheory.isIso_kernelLift_cechAugmentation₀_of_coversTop`: equivalently,
+  the degree $`0` augmentation identifies the global sections with the chosen kernel of the Čech
+  differential from degree $`0` to degree $`1`;
+* {forward}`TauCeti.CategoryTheory.homologyZeroCechIso`: for an abelian sheaf and a covering family,
+  $`H^0(U, F) \cong H^0(F)`, induced by the augmentation
+  ({forward}`TauCeti.CategoryTheory.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom`),
+  naturally in $`F` ({forward}`TauCeti.CategoryTheory.homologyMap_comp_homologyZeroCechIso_hom`) and
+  compatibly with refinement maps
+  ({forward}`TauCeti.CategoryTheory.homologyMap_cechComplexMap_comp_homologyZeroCechIso_hom`).
 
 ## References
 
-The formalization is adapted from split 6 of the
-[lookahead development](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/SchemeAndStackFoundations/leray-spectral-sequence),
-at commit `877ee62`
-(<https://github.com/roed-math/TauCeti-w2-fresh/tree/877ee6253118ae038b46aca137f48841db354fe9>),
-where it is part of the proof of Leray's acyclicity theorem; it is split off here so that the
-degree `0` comparison for open covers can use it.
+The formalization is adapted from split 6 of the [lookahead
+development](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/SchemeAndStackFoundations/leray-spectral-sequence),
+at commit [877ee62][TauCetiw2fresh-877ee62]
+({url}`https://github.com/roed-math/TauCeti-w2-fresh/tree/877ee6253118ae038b46aca137f48841db354fe9`),
+where it is part of the proof of Leray's acyclicity theorem; it is split off here so that the degree
+$`0` comparison for open covers can use it.
 
 * [Stacks: Tag 03AV](https://stacks.math.columbia.edu/tag/03AV), Section 21.10 on Čech cohomology
   and cohomology.
+
+[TauCetiw2fresh-877ee62]: https://github.com/roed-math/TauCeti-w2-fresh/tree/877ee6253118ae038b46aca137f48841db354fe9
 -/
 
 public section
@@ -76,7 +81,7 @@ theorem isSheafFor_ofArrows_of_coversTop {A : Type*} [Category* A] (F : Sheaf J 
   exact F.property E.unop (Sieve.ofArrows U _) (Sieve.ofArrows_eq_ofObjects hT U _ ▸ hU T)
 
 /-- For a sheaf and a family covering the terminal object, the augmentation of the Čech complex is
-a quasi-isomorphism in degree `0`: the degree `0` Čech cohomology is the object of global
+a quasi-isomorphism in degree $`0`: the degree $`0` Čech cohomology is the object of global
 sections. -/
 theorem quasiIsoAt_cechAugmentation_zero_of_coversTop {A : Type*} [Category* A] [Preadditive A]
     [HasProducts.{w} A] [HasZeroObject A] [CategoryWithHomology A] (F : Sheaf J A) :
@@ -108,8 +113,8 @@ theorem exists_global_of_cech_zero [HasProducts.{w} AddCommGrpCat.{w'}]
 variable [HasSheafify J AddCommGrpCat.{w'}] [HasExt.{w'} (Sheaf J AddCommGrpCat.{w'})]
   [HasProducts.{w} AddCommGrpCat.{w'}]
 
-/-- The degree `0` Čech cohomology of a sheaf for a covering family is the group of global
-sections, which is also the degree `0` sheaf cohomology. -/
+/-- The degree $`0` Čech cohomology of a sheaf for a covering family is the group of global
+sections, which is also the degree $`0` sheaf cohomology. -/
 def homologyZeroCechIso (F : Sheaf J AddCommGrpCat.{w'}) :
     ((cechComplexFunctor U).obj F.obj).homology 0 ≅
       AddCommGrpCat.of (_root_.CategoryTheory.Sheaf.H.{w'} F 0) :=
@@ -118,9 +123,9 @@ def homologyZeroCechIso (F : Sheaf J AddCommGrpCat.{w'}) :
     HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℕ) 0 _ ≪≫
       ((_root_.CategoryTheory.Sheaf.H.equiv₀ F hT).symm.toAddCommGrpIso)
 
-/-- The identification of degree `0` Čech cohomology with degree `0` sheaf cohomology is induced
-by the augmentation `F(T) ⟶ Č(U, F)`: composed with it, it is the identification of the global
-sections `F(T)` with `H⁰(F)`. -/
+/-- The identification of degree $`0` Čech cohomology with degree $`0` sheaf cohomology is induced
+by the augmentation $`F(T) \longrightarrow \check{C}(U, F)`: composed with it, it is the
+identification of the global sections $`F(T)` with $`H^0(F)`. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom (F : Sheaf J AddCommGrpCat.{w'}) :
     HomologicalComplex.homologyMap (cechAugmentation U hT F.obj) 0 ≫
@@ -130,7 +135,7 @@ theorem homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom (F : Sheaf J A
   have := quasiIsoAt_cechAugmentation_zero_of_coversTop U hT hU F
   simp only [homologyZeroCechIso, Iso.trans_hom, Iso.symm_hom, asIso_inv, IsIso.hom_inv_id_assoc]
 
-/-- The identification of degree `0` Čech cohomology with degree `0` sheaf cohomology is natural
+/-- The identification of degree $`0` Čech cohomology with degree $`0` sheaf cohomology is natural
 in the sheaf. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_comp_homologyZeroCechIso_hom {P Q : Sheaf J AddCommGrpCat.{w'}} (g : P ⟶ Q) :
@@ -149,7 +154,7 @@ theorem homologyMap_comp_homologyZeroCechIso_hom {P Q : Sheaf J AddCommGrpCat.{w
   ext x
   exact (_root_.CategoryTheory.Sheaf.H.equiv₀_symm_naturality hT g x).symm
 
-/-- Refinement maps commute with the identification of degree `0` Čech cohomology with the global
+/-- Refinement maps commute with the identification of degree $`0` Čech cohomology with the global
 sections. -/
 @[reassoc]
 theorem homologyMap_cechComplexMap_comp_homologyZeroCechIso_hom {κ : Type w} (V : κ → C)

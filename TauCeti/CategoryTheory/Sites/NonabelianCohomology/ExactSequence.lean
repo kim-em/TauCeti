@@ -19,17 +19,18 @@ sequence of pointed sets $`1 \to A(C) \to B(C) \to Q(C) \to H^1(A) \to H^1(B) \t
 where $`Q(C) \to H^1(A)` is the connecting map
 {name (full := CategoryTheory.Sheaf.NonabelianH1.connecting)}`NonabelianH1.connecting` sending a
 global section of $`Q` to its torsor of lifts. Exactness at $`A(C)` and $`B(C)` is
-`GrpCat.existsUnique_sections_iff` and exactness at $`Q(C)` is
+{name (scope := "TauCeti.Algebra.Category.Grp.Limits")}`GrpCat.existsUnique_sections_iff` and
+exactness at $`Q(C)` is
 {name (full := CategoryTheory.Sheaf.NonabelianH1.connecting_eq_one_iff)}`NonabelianH1.connecting_eq_one_iff`;
 this file adds the other positions.
 
 * At $`H^1(A)`: an $`A`-torsor $`P` becomes trivial as a $`B`-torsor if and only if it is a torsor
-  of lifts. A trivialisation of `P ×^A B` is an $`i`-equivariant morphism $`u : P \to B`, and
+  of lifts. A trivialisation of $`P \times^A B` is an $`i`-equivariant morphism $`u : P \to B`, and
   $`\pi \circ u` is constant on $`P`, so it is a global section $`q` of $`Q`; then $`u` identifies
   $`P` with the torsor of lifts of $`q`.
 * At $`H^1(B)`: a $`B`-torsor $`P` becomes trivial as a $`Q`-torsor if and only if it comes from an
-  $`A`-torsor. A trivialisation of `P ×^B Q` is a $`\pi`-equivariant morphism $`u : P \to Q`, and
-  the fibre $`u^{-1}(1)` is an $`A`-torsor whose contracted product along $`i` is $`P`.
+  $`A`-torsor. A trivialisation of $`P \times^B Q` is a $`\pi`-equivariant morphism $`u : P \to Q`,
+  and the fibre $`u^{-1}(1)` is an $`A`-torsor whose contracted product along $`i` is $`P`.
 
 ## Main declarations
 
@@ -60,7 +61,7 @@ namespace Torsor
 
 variable {P : Torsor B}
 
-/-- The subpresheaf of a {lean}`B`-torsor {lean}`P` of the sections $`p` with `u p = 1`, for a
+/-- The subpresheaf of a {lean}`B`-torsor {lean}`P` of the sections $`p` with $`u(p) = 1`, for a
 $`\pi`-equivariant morphism {lean}`u` from {lean}`P` to {lean}`Q`. -/
 private def fibreSubfunctor (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf) :
     Subfunctor P.sheaf.obj where

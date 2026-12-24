@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ShrinkYoneda
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+set_option doc.verso true
+
 /-! # Shrinking type-valued presheaves
 
 Shrinking the values of a presheaf preserves the sheaf condition.

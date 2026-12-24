@@ -12,29 +12,34 @@ public import TauCeti.Algebra.Category.ModuleCat.ULift
 public import TauCeti.CategoryTheory.Sites.Limits
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
 public import TauCeti.CategoryTheory.Sites.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting the universe of abelian group or module coefficients preserves sheafification
 
-On a small site `(C, J)`, the universe lift `AddCommGrpCat.uliftFunctor : AddCommGrpCat.{u} ⥤
-AddCommGrpCat.{max u w}` preserves sheafification, for any target universe `w`
-(`CategoryTheory.GrothendieckTopology.preservesSheafification_addCommGrpCat_uliftFunctor`): the
-plus construction is built from filtered colimits over the opposite categories of covering sieves
-and from multiequalizers, all `u`-small, and the universe lift preserves both. Through Mathlib's
-`CategoryTheory.GrothendieckTopology.PreservesSheafification.transport`, this extends to sites
-that are dense subsites of essentially small ones, such as the small étale site of a scheme.
-The same holds for modules over a ring `R : Type u`, with the universe lift
-`ModuleCat.uliftFunctor R`
-(`CategoryTheory.GrothendieckTopology.preservesSheafification_moduleCat_uliftFunctor`), which
-preserves filtered colimits (`ModuleCat.uliftFunctor_preservesFilteredColimitsOfSize`) and small
-limits.
+On a small site $`(C, J)`, the universe lift {name}`AddCommGrpCat.uliftFunctor`, a functor from
+$`\operatorname{AddCommGrpCat}_{u}` to $`\operatorname{AddCommGrpCat}_{\max(u, w)}` preserves
+sheafification, for any target universe $`w`
+({forward}`CategoryTheory.GrothendieckTopology.preservesSheafification_addCommGrpCat_uliftFunctor`):
+the plus construction is built from filtered colimits over the opposite categories of covering
+sieves and from multiequalizers, all $`u`-small, and the universe lift preserves both. Through
+Mathlib's {name}`CategoryTheory.GrothendieckTopology.PreservesSheafification.transport`, this
+extends to sites that are dense subsites of essentially small ones, such as the small étale site of
+a scheme. The same holds for modules over a ring $`R : \operatorname{Type} u`, with the universe
+lift {name}`ModuleCat.uliftFunctor` applied to $`R`
+({forward}`CategoryTheory.GrothendieckTopology.preservesSheafification_moduleCat_uliftFunctor`),
+which preserves filtered colimits ({name}`ModuleCat.uliftFunctor_preservesFilteredColimitsOfSize`)
+and small limits.
 
 On any site, lifting the universe of abelian group coefficients does not change whether a morphism
 is locally surjective
-(`CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_addCommGrpCat_uliftFunctor_iff`).
-Hence it carries a complex of abelian sheaves `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0`, whose first map is a kernel
-of the second and whose second map is locally surjective, to a short exact sequence
-(`CategoryTheory.ShortComplex.shortExact_map_sheafCompose_addCommGrpCat_uliftFunctor`). No
+({forward}`CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_addCommGrpCat_uliftFunctor_iff`).
+Hence it carries a complex of abelian sheaves
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0`, whose first map
+is a kernel of the second and whose second map is locally surjective, to a short exact sequence
+({forward}`CategoryTheory.ShortComplex.shortExact_map_sheafCompose_addCommGrpCat_uliftFunctor`). No
 sheafification is needed for this, so it applies on large sites such as the big fppf site of a
 scheme, where abelian sheaves in the universe of the morphisms are not known to form an abelian
 category but their universe lifts do.
@@ -59,7 +64,7 @@ end CategoryTheory.Sheaf
 namespace CategoryTheory.GrothendieckTopology
 
 /-- On a small site, the universe lift of abelian groups preserves sheafification: it preserves
-the `u`-small filtered colimits and multiequalizers of the plus construction. -/
+the $`u`-small filtered colimits and multiequalizers of the plus construction. -/
 instance preservesSheafification_addCommGrpCat_uliftFunctor {C : Type u} [SmallCategory C]
     (J : GrothendieckTopology C) :
     J.PreservesSheafification AddCommGrpCat.uliftFunctor.{w, u} :=
@@ -71,8 +76,8 @@ instance preservesSheafification_addCommGrpCat_uliftFunctor {C : Type u} [SmallC
     PreservesFilteredColimitsOfSize.preserves_filtered_colimits _
   instPreservesSheafification J AddCommGrpCat.uliftFunctor.{w, u}
 
-/-- On a small site, the universe lift of modules over a ring `R : Type u` preserves
-sheafification: it preserves the `u`-small filtered colimits and multiequalizers of the plus
+/-- On a small site, the universe lift of modules over a ring {lean}`R : Type u` preserves
+sheafification: it preserves the $`u`-small filtered colimits and multiequalizers of the plus
 construction. -/
 instance preservesSheafification_moduleCat_uliftFunctor {C : Type u} [SmallCategory C]
     (J : GrothendieckTopology C) (R : Type u) [Ring R] :
@@ -124,10 +129,10 @@ namespace CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
 
-/-- **Lifting the universe preserves short exact sequences of abelian sheaves.** If
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is a complex of abelian sheaves whose first map is a kernel of the second
-and whose second map is locally surjective, then its universe lift is short exact. No
-sheafification is needed. -/
+/-- *Lifting the universe preserves short exact sequences of abelian sheaves.* If
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is a complex of
+abelian sheaves whose first map is a kernel of the second and whose second map is locally
+surjective, then its universe lift is short exact. No sheafification is needed. -/
 theorem shortExact_map_sheafCompose_addCommGrpCat_uliftFunctor
     {S : ShortComplex (Sheaf J AddCommGrpCat.{u})} (hS : IsLimit (KernelFork.ofι S.f S.zero))
     [Sheaf.IsLocallySurjective S.g] :

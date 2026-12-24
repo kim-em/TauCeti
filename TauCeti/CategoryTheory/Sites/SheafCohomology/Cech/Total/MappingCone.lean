@@ -8,29 +8,38 @@ module
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShortExact
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.LongExactSequence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.CohomologyPresheaves
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cones and Čech hypercohomology
 
-Let `α : P ⟶ Q` be a morphism of presheaves of integer-graded complexes, and let `cone α` be its
-objectwise mapping cone `X ↦ mappingCone (α.app X)` (`CategoryTheory.NatTrans.mappingConeFunctor`).
-If `cone α` has zero Čech hypercohomology in every degree, then `α` induces isomorphisms on Čech
-hypercohomology in every degree
-(`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_of_isZero_mappingConeFunctor`), provided
-the values of `P` vanish below a common degree. This is how a morphism is shown to induce
+Let $`\alpha : P \longrightarrow Q` be a morphism of presheaves of integer-graded complexes, and let
+$`\operatorname{cone}(\alpha)` be its objectwise mapping cone
+$`X \mapsto \operatorname{mappingCone}(\alpha_X)`
+({name}`CategoryTheory.NatTrans.mappingConeFunctor`). If $`\operatorname{cone}(\alpha)` has zero
+Čech hypercohomology in every degree, then $`\alpha` induces isomorphisms on Čech hypercohomology in
+every degree
+({forward}`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_of_isZero_mappingConeFunctor`),
+provided the values of $`P` vanish below a common degree. This is how a morphism is shown to induce
 isomorphisms on Čech hypercohomology by a vanishing statement, for instance from the vanishing of
 the stalks of its mapping cone.
 
-The objectwise sequence `0 ⟶ Q ⟶ cone α ⟶ P⟦1⟧ ⟶ 0` is split in each degree
-(`CategoryTheory.NatTrans.shortExact_mappingConeInrShortComplex`), so it has a long exact sequence
-of Čech hypercohomology, and its connecting maps `Hⁿ(P⟦1⟧) ⟶ Hⁿ⁺¹(Q)` are isomorphisms
-(`TauCeti.CategoryTheory.isIso_cechHypercohomologyδ_of_isZero`). The same holds for the sequence
-`0 ⟶ P ⟶ cone (𝟙 P) ⟶ P⟦1⟧ ⟶ 0` of the identity, whose middle term is objectwise acyclic and
-bounded below, hence has zero hypercohomology
-(`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_isZero_cechCohomology`). The square
-`(𝟙 P, α)` maps the second sequence to the first, with the identity of `P⟦1⟧` on the right, so by
-naturality of the connecting maps `Hⁿ⁺¹(α)` is the composite of the inverse of one connecting
-isomorphism with the other. No sign has to be identified.
+The objectwise sequence
+$`0 \longrightarrow Q \longrightarrow \operatorname{cone}(\alpha) \longrightarrow P[1] \longrightarrow 0`
+is split in each degree ({name}`CategoryTheory.NatTrans.shortExact_mappingConeInrShortComplex`), so
+it has a long exact sequence of Čech hypercohomology, and its connecting maps
+$`H^n(P[1]) \longrightarrow H^{n+1}(Q)` are isomorphisms
+({name}`TauCeti.CategoryTheory.isIso_cechHypercohomologyδ_of_isZero`). The same holds for the
+sequence
+$`0 \longrightarrow P \longrightarrow \operatorname{cone}(\mathbb{1}_P) \longrightarrow P[1] \longrightarrow 0`
+of the identity, whose middle term is objectwise acyclic and bounded below, hence has zero
+hypercohomology
+({name}`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_isZero_cechCohomology`). The square
+$`(𝟙 P, \alpha)` maps the second sequence to the first, with the identity of $`P[1]` on the right,
+so by naturality of the connecting maps $`H^{n+1}(\alpha)` is the composite of the inverse of one
+connecting isomorphism with the other. No sign has to be identified.
 
 ## References
 
@@ -56,9 +65,9 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   [HasExactColimitsOfShape J A]
   [∀ (j : J) (n : ℕ), HasExactLimitsOfShape (Discrete (Fin (n + 1) → (E j).I)) A]
 
-/-- The mapping cone `X ↦ mappingCone (𝟙 (P.obj X))` of the identity of a presheaf of complexes
-whose values vanish below a common degree has zero Čech hypercohomology in every degree: its
-cohomology presheaves are zero. -/
+/-- The mapping cone {lean}`fun X => CochainComplex.mappingCone (𝟙 (P.obj X))` of the identity of a
+presheaf of complexes whose values vanish below a common degree has zero Čech hypercohomology in
+every degree: its cohomology presheaves are zero. -/
 private lemma isZero_cechHypercohomology_obj_mappingConeFunctor_id
     (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (b : ℤ) (hP : ∀ X q, q < b → IsZero ((P.obj X).X q)) (n : ℤ) :
     IsZero ((cechHypercohomology A E hE n).obj (NatTrans.mappingConeFunctor (𝟙 P))) := by
@@ -69,11 +78,12 @@ private lemma isZero_cechHypercohomology_obj_mappingConeFunctor_id
   exact ((CochainComplex.quasiIso_iff_acyclic_mappingCone (𝟙 (P.obj X))).1 inferInstance
     q).isZero_homology
 
-/-- **Čech hypercohomology inverts morphisms with acyclic cones.** Let `α : P ⟶ Q` be a morphism
-of presheaves of complexes, where the values of `P` vanish below a common degree `b`. If the
-objectwise mapping cone of `α` has zero Čech hypercohomology in every degree, then `α` induces
-isomorphisms on Čech hypercohomology in every degree, for any system of families with exact
-colimits, provided products of the Čech shapes are exact in the coefficient category. -/
+/-- *Čech hypercohomology inverts morphisms with acyclic cones.* Let $`\alpha : P \longrightarrow Q`
+be a morphism of presheaves of complexes, where the values of {lean}`P` vanish below a common degree
+{lean}`b`. If the objectwise mapping cone of {lean}`α` has zero Čech hypercohomology in every
+degree, then {lean}`α` induces isomorphisms on Čech hypercohomology in every degree, for any system
+of families with exact colimits, provided products of the Čech shapes are exact in the coefficient
+category. -/
 theorem isIso_cechHypercohomology_map_of_isZero_mappingConeFunctor
     {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P ⟶ Q) (b : ℤ)
     (hP : ∀ X q, q < b → IsZero ((P.obj X).X q))

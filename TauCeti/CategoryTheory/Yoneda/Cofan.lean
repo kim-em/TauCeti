@@ -7,27 +7,41 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.CategoryTheory.Limits.Shapes.FunctorToTypes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of corepresentable functors
 
-For a family of functors `F i : C ⥤ Type w` indexed by a type `I`, the functor `FunctorToTypes.pi F`
-sends an object `A` to the type `∀ i, (F i).obj A` of tuples of values. If each `F i` is
-corepresented by `X i`, then a tuple of values on `A` is a tuple of morphisms `X i ⟶ A`. A colimit
-cofan of the family `X` therefore corepresents `FunctorToTypes.pi F`. The coproduct `∐ X` is the
-special case of the coproduct cofan. For a constant family, `FunctorToTypes.pi` is the functor of
-`I`-indexed tuples of values of one functor.
+For a family of functors $`F(i)` from $`C` to $`\operatorname{Type} w` indexed by a type $`I`, the
+functor {name (full := CategoryTheory.FunctorToTypes.pi)}`FunctorToTypes.pi` applied to $`F` sends
+an object $`A` to the type $`\forall i,\ F(i)(A)` of tuples of values. If each $`F(i)` is
+corepresented by $`X(i)`, then a tuple of values on $`A` is a tuple of morphisms
+$`X i \longrightarrow A`. A colimit cofan of the family $`X` therefore corepresents
+{name (full := CategoryTheory.FunctorToTypes.pi)}`FunctorToTypes.pi` applied to $`F`. The coproduct
+$`\coprod X` is the special case of the coproduct cofan. For a constant family,
+{name (full := CategoryTheory.FunctorToTypes.pi)}`FunctorToTypes.pi` is the functor of $`I`-indexed
+tuples of values of one functor.
 
 ## Main results
 
-* `CategoryTheory.Functor.CorepresentableBy.cofan`: if each `F i` is corepresented by `X i` and
-  `c` is a colimit cofan of `X`, then `FunctorToTypes.pi F` is corepresented by `c.pt`.
-* `CategoryTheory.Functor.CorepresentableBy.cofan_homEquiv_apply`: the `i`-th entry of the tuple
-  of a morphism `f : c.pt ⟶ A` is the value of `F i` classified by `c.inj i ≫ f`.
-* `CategoryTheory.Functor.CorepresentableBy.cofan_homEquiv_symm_apply`: the inverse is the
-  morphism out of `c.pt` induced by the morphisms that classify the entries.
-* `CategoryTheory.Functor.CorepresentableBy.coproduct`: the corollary for the coproduct `∐ X`,
-  with the lemmas `coproduct_homEquiv_apply` and `coproduct_homEquiv_symm_apply`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.cofan`: if each $`F(i)` is corepresented by
+  $`X(i)` and $`c` is a colimit cofan of $`X`, then
+  {name (full := CategoryTheory.FunctorToTypes.pi)}`FunctorToTypes.pi` applied to $`F` is
+  corepresented by {name (full := CategoryTheory.Limits.Cocone.pt)}`Cocone.pt` of $`c`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.cofan_homEquiv_apply`: the $`i`-th entry of the
+  tuple of a morphism $`f` from {name (full := CategoryTheory.Limits.Cocone.pt)}`Cocone.pt` of $`c`
+  to $`A` is the value of $`F(i)` classified by the composite of
+  {name (full := CategoryTheory.Limits.Cofan.inj)}`Cofan.inj` of $`c` at $`i` with $`f`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.cofan_homEquiv_symm_apply`: the inverse is the
+  morphism out of {name (full := CategoryTheory.Limits.Cocone.pt)}`Cocone.pt` of $`c`
+  induced by the morphisms that classify the entries.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.coproduct`: the corollary for the coproduct
+  $`\coprod X`, with the lemmas
+  {forward (full := CategoryTheory.Functor.CorepresentableBy.coproduct_homEquiv_apply)}`coproduct_homEquiv_apply`
+  and
+  {forward (full := CategoryTheory.Functor.CorepresentableBy.coproduct_homEquiv_symm_apply)}`coproduct_homEquiv_symm_apply`.
 -/
 
 public section
@@ -45,8 +59,8 @@ namespace Functor.CorepresentableBy
 variable {F : I → C ⥤ Type w} {X : I → C} (e : ∀ i, (F i).CorepresentableBy (X i))
   (c : Cofan X) (hc : IsColimit c)
 
-/-- If each `F i` is corepresented by `X i` and `c` is a colimit cofan of `X`, then the functor
-of tuples of values of the `F i` is corepresented by the point of `c`. -/
+/-- If each $`F(i)` is corepresented by $`X(i)` and {lean}`c` is a colimit cofan of {lean}`X`, then
+the functor of tuples of values of the $`F(i)` is corepresented by the point of {lean}`c`. -/
 def cofan : (FunctorToTypes.pi F).CorepresentableBy c.pt where
   homEquiv {A} :=
     { toFun f i := (e i).homEquiv (c.inj i ≫ f)
@@ -58,35 +72,35 @@ def cofan : (FunctorToTypes.pi F).CorepresentableBy c.pt where
     (congrArg (e i).homEquiv (Category.assoc _ _ _).symm).trans
       ((e i).homEquiv_comp g (c.inj i ≫ f))
 
-/-- The `i`-th entry of the tuple of a morphism `f : c.pt ⟶ A` is the value of `F i` that `f`
-composed with the `i`-th injection of `c` classifies. -/
+/-- The $`i`-th entry of the tuple of a morphism {lean}`f : c.pt ⟶ A` is the value of $`F(i)` that
+{lean}`f` composed with the $`i`-th injection of {lean}`c` classifies. -/
 @[simp]
 theorem cofan_homEquiv_apply {A : C} (f : c.pt ⟶ A) :
     (cofan e c hc).homEquiv f = fun i => (e i).homEquiv (c.inj i ≫ f) :=
   (rfl)
 
-/-- The inverse of the classifying bijection of `cofan e c hc` is the morphism out of `c.pt`
-that classifies each entry of the tuple. -/
+/-- The inverse of the classifying bijection of {lean}`cofan e c hc` is the morphism out of
+{lean}`c.pt` that classifies each entry of the tuple. -/
 @[simp]
 theorem cofan_homEquiv_symm_apply {A : C} (x : ∀ i, (F i).obj A) :
     (cofan e c hc).homEquiv.symm x =
       Cofan.IsColimit.desc hc fun i => (e i).homEquiv.symm (x i) :=
   (rfl)
 
-/-- If each `F i` is corepresented by `X i` and `∐ X` exists, then the functor of tuples of
-values of the `F i` is corepresented by `∐ X`. -/
+/-- If each $`F(i)` is corepresented by $`X(i)` and {lean}`∐ X` exists, then the functor of tuples
+of values of the $`F(i)` is corepresented by {lean}`∐ X`. -/
 noncomputable def coproduct [HasCoproduct X] : (FunctorToTypes.pi F).CorepresentableBy (∐ X) :=
   cofan e _ (coproductIsCoproduct X)
 
-/-- The `i`-th entry of the tuple of a morphism `f : ∐ X ⟶ A` is the value of `F i` that
-`Sigma.ι X i ≫ f` classifies. -/
+/-- The $`i`-th entry of the tuple of a morphism {lean}`f : ∐ X ⟶ A` is the value of $`F(i)` that
+{lean}`Sigma.ι X` at $`i` composed with {lean}`f` classifies. -/
 @[simp]
 theorem coproduct_homEquiv_apply [HasCoproduct X] {A : C} (f : ∐ X ⟶ A) :
     (coproduct e).homEquiv f = fun i => (e i).homEquiv (Sigma.ι X i ≫ f) :=
   (rfl)
 
-/-- The inverse of the classifying bijection of `coproduct e` is the morphism out of `∐ X`
-that classifies each entry of the tuple. -/
+/-- The inverse of the classifying bijection of {lean}`coproduct e` is the morphism out of
+{lean}`∐ X` that classifies each entry of the tuple. -/
 @[simp]
 theorem coproduct_homEquiv_symm_apply [HasCoproduct X] {A : C} (x : ∀ i, (F i).obj A) :
     (coproduct e).homEquiv.symm x = Sigma.desc fun i => (e i).homEquiv.symm (x i) := by

@@ -8,21 +8,28 @@ module
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutative squares as functors out of `Fin 2 × Fin 2`
+# Commutative squares as functors out of {lean}`Fin 2 × Fin 2`
 
-A commutative square in a category `C` is the same as a functor `Fin 2 × Fin 2 ⥤ C`. The square
-of a functor `F` has corners `F (0, 0)`, `F (0, 1)`, `F (1, 0)` and `F (1, 1)`: its top and bottom
-sides are the images of the morphisms `(i, 0) ⟶ (i, 1)`, and its left and right sides the images of
-the morphisms `(0, j) ⟶ (1, j)`.
+A commutative square in a category $`C` is the same as a functor
+$`\operatorname{Fin} 2 \times \operatorname{Fin} 2 \rightsquigarrow C`. The square of a functor $`F`
+has corners $`F(0, 0)`, $`F(0, 1)`, $`F(1, 0)` and $`F(1, 1)`: its top and bottom sides are the
+images of the morphisms $`(i, 0) \longrightarrow (i, 1)`, and its left and right sides the images of
+the morphisms $`(0, j) \longrightarrow (1, j)`.
 
 ## Main declarations
 
-* `CategoryTheory.Square.ofFunctor`: the square of a functor `Fin 2 × Fin 2 ⥤ C`.
-* `CategoryTheory.Square.toFunctor`: the functor `Fin 2 × Fin 2 ⥤ C` of a square.
-* `CategoryTheory.Square.ofFunctor_toFunctor`, `CategoryTheory.Square.toFunctor_ofFunctor`: the
-  two constructions are inverse to each other.
+* {forward}`CategoryTheory.Square.ofFunctor`: the square of a functor
+  $`\operatorname{Fin} 2 \times \operatorname{Fin} 2 \rightsquigarrow C`.
+* {forward}`CategoryTheory.Square.toFunctor`: the functor
+  $`\operatorname{Fin} 2 \times \operatorname{Fin} 2 \rightsquigarrow C` of a square.
+* {forward}`CategoryTheory.Square.ofFunctor_toFunctor`,
+  {forward}`CategoryTheory.Square.toFunctor_ofFunctor`: the two constructions are inverse to each
+  other.
 -/
 
 public section
@@ -33,9 +40,10 @@ namespace CategoryTheory.Square
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The commutative square of a functor `F : Fin 2 × Fin 2 ⥤ C`, with corners `F (0, 0)`,
-`F (0, 1)`, `F (1, 0)` and `F (1, 1)`: its top and bottom sides are the images of the morphisms
-`(i, 0) ⟶ (i, 1)`, and its left and right sides the images of the morphisms `(0, j) ⟶ (1, j)`. -/
+/-- The commutative square of a functor {lean}`F : Fin 2 × Fin 2 ⥤ C`, with corners $`F(0, 0)`,
+$`F(0, 1)`, $`F(1, 0)` and $`F(1, 1)`: its top and bottom sides are the images of the morphisms
+$`(i, 0) \longrightarrow (i, 1)`, and its left and right sides the images of the morphisms
+$`(0, j) \longrightarrow (1, j)`. -/
 @[expose, simps]
 def ofFunctor (F : Fin 2 × Fin 2 ⥤ C) : Square C where
   f₁₂ := F.map ((𝟙 0, homOfLE (by decide : (0 : Fin 2) ≤ 1)) : ((0, 0) : Fin 2 × Fin 2) ⟶ (0, 1))
@@ -46,21 +54,22 @@ def ofFunctor (F : Fin 2 × Fin 2 ⥤ C) : Square C where
     rw [← F.map_comp, ← F.map_comp]
     exact congrArg F.map (Prod.ext (Subsingleton.elim _ _) (Subsingleton.elim _ _))
 
-/-- The square of the composite of a functor `Fin 2 × Fin 2 ⥤ C` with a functor `G` is the image
-under `G` of its square. -/
+/-- The square of the composite of a functor {lean}`Fin 2 × Fin 2 ⥤ C` with a functor {lean}`G` is
+the image under {lean}`G` of its square. -/
 @[simp]
 lemma ofFunctor_comp {D : Type u'} [Category.{v'} D] (F : Fin 2 × Fin 2 ⥤ C) (G : C ⥤ D) :
     ofFunctor (F ⋙ G) = (ofFunctor F).map G :=
   rfl
 
-/-- The functor `Fin 2 × Fin 2 ⥤ C` of a commutative square: the first coordinate selects the top
-or bottom side of the square, and the second coordinate the left or right corner of that side. -/
+/-- The functor {lean}`Fin 2 × Fin 2 ⥤ C` of a commutative square: the first coordinate selects the
+top or bottom side of the square, and the second coordinate the left or right corner of that side.
+-/
 @[expose]
 def toFunctor (sq : Square C) : Fin 2 × Fin 2 ⥤ C :=
   Functor.uncurry.obj (ComposableArrows.mk₁
     (ComposableArrows.homMk₁ (F := .mk₁ sq.f₁₂) (G := .mk₁ sq.f₃₄) sq.f₁₃ sq.f₂₄ sq.fac))
 
-/-- The functor of a square sends the corresponding morphism of `Fin 2 × Fin 2`
+/-- The functor of a square sends the corresponding morphism of {lean}`Fin 2 × Fin 2`
 to the top side. -/
 @[simp]
 lemma toFunctor_map_f₁₂ (sq : Square C) :
@@ -69,7 +78,7 @@ lemma toFunctor_map_f₁₂ (sq : Square C) :
       sq.f₁₂ := by
   simp [toFunctor]
 
-/-- The functor of a square sends the corresponding morphism of `Fin 2 × Fin 2`
+/-- The functor of a square sends the corresponding morphism of {lean}`Fin 2 × Fin 2`
 to the left side. -/
 @[simp]
 lemma toFunctor_map_f₁₃ (sq : Square C) :
@@ -78,7 +87,7 @@ lemma toFunctor_map_f₁₃ (sq : Square C) :
       sq.f₁₃ := by
   simp [toFunctor]
 
-/-- The functor of a square sends the corresponding morphism of `Fin 2 × Fin 2`
+/-- The functor of a square sends the corresponding morphism of {lean}`Fin 2 × Fin 2`
 to the right side. -/
 @[simp]
 lemma toFunctor_map_f₂₄ (sq : Square C) :
@@ -87,7 +96,7 @@ lemma toFunctor_map_f₂₄ (sq : Square C) :
       sq.f₂₄ := by
   simp [toFunctor]
 
-/-- The functor of a square sends the corresponding morphism of `Fin 2 × Fin 2`
+/-- The functor of a square sends the corresponding morphism of {lean}`Fin 2 × Fin 2`
 to the bottom side. -/
 @[simp]
 lemma toFunctor_map_f₃₄ (sq : Square C) :
@@ -96,13 +105,13 @@ lemma toFunctor_map_f₃₄ (sq : Square C) :
       sq.f₃₄ := by
   simp [toFunctor]
 
-/-- A commutative square is recovered from its functor `Fin 2 × Fin 2 ⥤ C`. -/
+/-- A commutative square is recovered from its functor {lean}`Fin 2 × Fin 2 ⥤ C`. -/
 @[simp]
 lemma ofFunctor_toFunctor (sq : Square C) : ofFunctor sq.toFunctor = sq := by
   cases sq
   simp [ofFunctor, toFunctor]
 
-/-- A functor `Fin 2 × Fin 2 ⥤ C` is recovered from its square. -/
+/-- A functor {lean}`Fin 2 × Fin 2 ⥤ C` is recovered from its square. -/
 @[simp]
 lemma toFunctor_ofFunctor (F : Fin 2 × Fin 2 ⥤ C) : (ofFunctor F).toFunctor = F := by
   -- After currying, both sides are arrows of `ComposableArrows C 1` between arrows of `C`. Their

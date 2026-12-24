@@ -8,25 +8,31 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.Combinatorics.Additive.Polynomial.MonomialCount.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating-function bounds for bounded-degree monomial counts
 
-This file establishes generating-function upper bounds for `monomialCount`, turning monomial-count
-bounds such as the Ellenberg–Gijswijt theorem into exponential bounds for every `x > 0` (with the
-second lemma extending past `x ≤ 1` when `D` is at most the midpoint `((q : ℝ) - 1) * n / 2`):
+This file establishes generating-function upper bounds for
+{forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`monomialCount`, turning
+monomial-count bounds such as the Ellenberg–Gijswijt theorem into exponential bounds for every
+$`x > 0` (with the second lemma extending past $`x \le 1` when $`D` is at most the midpoint
+$`((q : \mathbb{R}) - 1) \cdot n / 2`):
 
-* `TauCeti.Combinatorics.Additive.Polynomial.monomialCount_mul_rpow_le`:
-  `(monomialCount q n D : ℝ) * x ^ D ≤ (∑ j : Fin q, x ^ (j : ℕ)) ^ n` for `0 ≤ x ≤ 1`.
-* `TauCeti.Combinatorics.Additive.Polynomial.monomialCount_mul_rpow_le_of_le_sub_one_mul_div_two`:
-  the same bound for all `0 ≤ x` when `D ≤ ((q : ℝ) - 1) * n / 2`.
+* {forward}`TauCeti.Combinatorics.Additive.Polynomial.monomialCount_mul_rpow_le`:
+  {forward_lean (ns := TauCeti.Combinatorics.Additive.Polynomial)}`(monomialCount q n D : ℝ) * x ^ D ≤ (∑ j : Fin q, x ^ (j : ℕ)) ^ n`
+  for $`0 \le x \le 1`.
+* {forward}`TauCeti.Combinatorics.Additive.Polynomial.monomialCount_mul_rpow_le_of_le_sub_one_mul_div_two`:
+  the same bound for all $`0 \le x` when $`D \le ((q : \mathbb{R}) - 1) \cdot n / 2`.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023 (author's June 18, 2024 version), Lemma 6.5.7 and Remark 6.5.8.
-* J. S. Ellenberg and D. Gijswijt, *On large subsets of `𝔽_qⁿ` with no three-term arithmetic
-  progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Corollary 5.
+* J. S. Ellenberg and D. Gijswijt, *On large subsets of $`\mathbb{F}_q^n` with no three-term
+  arithmetic progression*, Ann. of Math. 185 (2017), 339–343; arXiv:1605.09223v1, Corollary 5.
 -/
 
 public section
@@ -35,8 +41,8 @@ open Finset
 
 namespace TauCeti.Combinatorics.Additive.Polynomial
 
-/-- For `0 ≤ x ≤ 1` and any real degree threshold `D`, the weighted monomial count
-`(monomialCount q n D : ℝ) * x ^ D` is bounded by `(∑ j : Fin q, x ^ (j : ℕ)) ^ n`. -/
+/-- For $`0 \le x \le 1` and any real degree threshold {lean}`D`, the weighted monomial count
+{lean}`(monomialCount q n D : ℝ) * x ^ D` is bounded by {lean}`(∑ j : Fin q, x ^ (j : ℕ)) ^ n`. -/
 theorem monomialCount_mul_rpow_le (q n : ℕ) (D : ℝ) {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1) :
     (monomialCount q n D : ℝ) * x ^ D ≤ (∑ j : Fin q, x ^ (j : ℕ)) ^ n := by
   classical
@@ -73,8 +79,9 @@ theorem monomialCount_mul_rpow_le (q n : ℕ) (D : ℝ) {x : ℝ} (hx : 0 ≤ x)
           (Fintype.prod_sum (fun (_ : Fin n) (j : Fin q) => x ^ (j : ℕ))).symm
       _ = (∑ j : Fin q, x ^ (j : ℕ)) ^ n := by simp
 
-/-- For `0 ≤ x` and any real degree threshold `D ≤ ((q : ℝ) - 1) * n / 2`, the weighted monomial
-count `(monomialCount q n D : ℝ) * x ^ D` is bounded by `(∑ j : Fin q, x ^ (j : ℕ)) ^ n`. -/
+/-- For $`0 \le x` and any real degree threshold $`D \le ((q : \mathbb{R}) - 1) \cdot n / 2`, the
+weighted monomial count {lean}`(monomialCount q n D : ℝ) * x ^ D` is bounded by
+{lean}`(∑ j : Fin q, x ^ (j : ℕ)) ^ n`. -/
 theorem monomialCount_mul_rpow_le_of_le_sub_one_mul_div_two (q n : ℕ) {D x : ℝ}
     (hD : D ≤ ((q : ℝ) - 1) * n / 2) (hx : 0 ≤ x) :
     (monomialCount q n D : ℝ) * x ^ D ≤ (∑ j : Fin q, x ^ (j : ℕ)) ^ n := by

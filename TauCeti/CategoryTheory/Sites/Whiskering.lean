@@ -8,18 +8,21 @@ module
 public import TauCeti.CategoryTheory.Sites.GlobalSections
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor induced on sheaves: global sections and sheaves of types
 
-On a site with a terminal object, applying any functor `F` to global sections agrees with taking
-global sections of the sheaf `sheafCompose J F` (`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ`),
-since both are the sections over the terminal object
-(`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ_hom_app`,
-`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ_hom_app_comp_ΓNatIsoSheafSections_hom_app`).
+On a site with a terminal object, applying any functor $`F` to global sections agrees with taking
+global sections of the sheaf $`\operatorname{sheafCompose}(J, F)`
+({forward}`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ`), since both are the sections over the
+terminal object ({forward}`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ_hom_app`,
+{forward}`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ_hom_app_comp_ΓNatIsoSheafSections_hom_app`).
 
 Applying a functor to types sectionwise turns a sheaf into a sheaf of types
-(`CategoryTheory.Sheaf.isSheaf_obj_comp`).
+({forward}`CategoryTheory.Sheaf.isSheaf_obj_comp`).
 -/
 
 public section
@@ -34,9 +37,9 @@ variable {C : Type*} [Category* C] (J : GrothendieckTopology C) {A B : Type*} [C
   [Category* B]
 
 variable {J} in
-/-- A sheaf with values in `A` becomes a sheaf of types, in the sense of `Presieve.IsSheaf`, after
-applying sectionwise a functor `s : A ⥤ Type w` along which sheaves compose, such as the forgetful
-functor of abelian groups. -/
+/-- A sheaf with values in {lean}`A` becomes a sheaf of types, in the sense of
+{name}`Presieve.IsSheaf`, after applying sectionwise a functor {lean}`s : A ⥤ Type w` along which
+sheaves compose, such as the forgetful functor of abelian groups. -/
 theorem isSheaf_obj_comp (P : Sheaf J A) (s : A ⥤ Type w) [J.HasSheafCompose s] :
     Presieve.IsSheaf J (P.obj ⋙ s) :=
   (isSheaf_iff_isSheaf_of_type J _).1 ((sheafCompose J s).obj P).property
@@ -44,17 +47,17 @@ theorem isSheaf_obj_comp (P : Sheaf J A) (s : A ⥤ Type w) [J.HasSheafCompose s
 variable (F : A ⥤ B) [J.HasSheafCompose F] [HasWeakSheafify J A] [HasWeakSheafify J B]
   [HasTerminal C] {T : C} (hT : IsTerminal T)
 
-/-- On a site with a terminal object, applying a functor `F` to global sections agrees with taking
-global sections of the sheaf obtained by applying `F` sectionwise. -/
+/-- On a site with a terminal object, applying a functor {lean}`F` to global sections agrees with
+taking global sections of the sheaf obtained by applying {lean}`F` sectionwise. -/
 noncomputable def ΓCompIsoSheafComposeCompΓ : Γ J A ⋙ F ≅ sheafCompose J F ⋙ Γ J B :=
   Functor.isoWhiskerRight (ΓNatIsoSheafSections J A hT) F ≪≫
     -- the sections over `T` of the sectionwise composite with `F` are `F` of the sections
     NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ by simp) ≪≫
     Functor.isoWhiskerLeft (sheafCompose J F) (ΓNatIsoSheafSections J B hT).symm
 
-/-- The comparison `ΓCompIsoSheafComposeCompΓ` is `F` applied to the identification of global
-sections with sections over the terminal object `T`, followed by the inverse identification for
-the sheaf `sheafCompose J F`. -/
+/-- The comparison {name}`ΓCompIsoSheafComposeCompΓ` is {lean}`F` applied to the identification of
+global sections with sections over the terminal object {lean}`T`, followed by the inverse
+identification for the sheaf {lean}`sheafCompose J F`. -/
 lemma ΓCompIsoSheafComposeCompΓ_hom_app (G : Sheaf J A) :
     (ΓCompIsoSheafComposeCompΓ J F hT).hom.app G =
       F.map ((ΓNatIsoSheafSections J A hT).hom.app G) ≫
@@ -67,9 +70,9 @@ lemma ΓCompIsoSheafComposeCompΓ_hom_app (G : Sheaf J A) :
     Functor.whiskerRight_app]
   exact congrArg (F.map ((ΓNatIsoSheafSections J A hT).hom.app G) ≫ ·) (Category.id_comp _)
 
-/-- Followed by the identification of the global sections of `sheafCompose J F` with its sections
-over the terminal object `T`, the comparison `ΓCompIsoSheafComposeCompΓ` is `F` applied to the
-identification of global sections with sections over `T`. -/
+/-- Followed by the identification of the global sections of {lean}`sheafCompose J F` with its
+sections over the terminal object {lean}`T`, the comparison {name}`ΓCompIsoSheafComposeCompΓ` is
+{lean}`F` applied to the identification of global sections with sections over {lean}`T`. -/
 @[reassoc, elementwise nosimp]
 lemma ΓCompIsoSheafComposeCompΓ_hom_app_comp_ΓNatIsoSheafSections_hom_app (G : Sheaf J A) :
     (ΓCompIsoSheafComposeCompΓ J F hT).hom.app G ≫

@@ -14,71 +14,78 @@ set_option doc.verso true
 # Contracted products of torsors with sheaves of sets with an action
 
 Let $`G` be a sheaf of groups on a site $`(C, J)`, $`P` a $`G`-torsor and $`X` a sheaf of sets with
-a left action of $`G`. The _contracted product_ `P ×^G X` is the sheafification of the presheaf
-$`U \mapsto (P(U) \times X(U)) / G(U)`, the quotient by the diagonal action
+a left action of $`G`. The _contracted product_ $`P \times^G X` is the sheafification of the
+presheaf $`U \mapsto (P(U) \times X(U)) / G(U)`, the quotient by the diagonal action
 $`g \cdot (p, x) = (g \cdot p, g \cdot x)`. It is the sheaf-theoretic form of the associated bundle
-of a principal bundle: a torsor $`P` twists $`X` into a sheaf `P ×^G X` which is locally isomorphic
-to $`X`, and which is $`X` itself when $`P` is trivial.
+of a principal bundle: a torsor $`P` twists $`X` into a sheaf $`P \times^G X` which is locally
+isomorphic to $`X`, and which is $`X` itself when $`P` is trivial.
 
 This file develops the contracted product of a torsor with a sheaf of sets with an action and
-characterizes it. The quotient map `P × X → P ×^G X` is universal among $`G`-invariant morphisms to
-sheaves of sets. Over any object $`U` over which $`P` has a section $`p`, the map
-$`x \mapsto [p, x]` is a bijection `X(U) ≃ (P ×^G X)(U)`; in particular two classes $`[p, x]` and
-$`[p', x']` over $`U` agree exactly when $`(p', x') = g \cdot (p, x)` for some $`g`. As a
-consequence:
+characterizes it. The quotient map $`P \times X \to P \times^G X` is universal among $`G`-invariant
+morphisms to sheaves of sets. Over any object $`U` over which $`P` has a section $`p`, the map
+$`x \mapsto [p, x]` is a bijection $`X(U) \simeq (P \times^G X)(U)`; in particular two classes
+$`[p, x]` and $`[p', x']` over $`U` agree exactly when $`(p', x') = g \cdot (p, x)` for some $`g`.
+As a consequence:
 
-* a global section of $`P` gives an isomorphism `X ≅ P ×^G X`, and for the trivial torsor
-  `G ×^G X ≅ X`;
-* if $`G` acts trivially on $`X`, then `P ×^G X ≅ X` for every torsor $`P`;
+* a global section of $`P` gives an isomorphism $`X \cong P \times^G X`, and for the trivial torsor
+  $`G \times^G X \cong X`;
+* if $`G` acts trivially on $`X`, then $`P \times^G X \cong X` for every torsor $`P`;
 * the contracted product is functorial in $`X`;
-* for a morphism $`\varphi : G \longrightarrow G'` of sheaves of groups, the torsor `Torsor.map φ P`
-  obtained by extending the structure group has underlying sheaf `P ×^G G'`, where $`G` acts on
-  $`G'` by $`g \cdot a = a \cdot \varphi(g)^{-1}`.
+* for a morphism $`\varphi : G \longrightarrow G'` of sheaves of groups, the torsor
+  {forward (full := CategoryTheory.Sheaf.Torsor.map)}`Torsor.map` applied to φ and P obtained by
+  extending the structure group has underlying sheaf $`P \times^G G'`, where $`G` acts on $`G'` by
+  $`g \cdot a = a \cdot \varphi(g)^{-1}`.
 
-The torsor `Torsor.map φ P` is itself built here from the same quotient presheaf, specialised to
-`MulActionSheaf.mulRight φ`: it carries an action of $`G'` by left multiplication on the second
-factor, and $`p \mapsto [p, 1]` is a $`\varphi`-equivariant morphism `P → P ×^G G'` which is
-universal among $`\varphi`-equivariant morphisms from $`P` to $`G'`-torsors. Extension is functorial
-in $`P`, and extension along the identity is naturally isomorphic to the identity functor. The
-induced map on $`H^1` is in `NonabelianCohomology.Map`.
+The torsor {forward (full := CategoryTheory.Sheaf.Torsor.map)}`Torsor.map` applied to φ and P is
+itself built here from the same quotient presheaf, specialised to
+{forward (full := CategoryTheory.Sheaf.MulActionSheaf.mulRight)}`MulActionSheaf.mulRight` φ: it
+carries an action of $`G'` by left multiplication on the second factor, and $`p \mapsto [p, 1]` is a
+$`\varphi`-equivariant morphism $`P \to P \times^G G'` which is universal among
+$`\varphi`-equivariant morphisms from $`P` to $`G'`-torsors. Extension is functorial in $`P`, and
+extension along the identity is naturally isomorphic to the identity functor. The induced map on
+$`H^1` is in {module -checked}`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Map`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.MulActionSheaf G`: a sheaf of sets with a left action of $`G`, and the
-  category of these, whose morphisms are the $`G`-equivariant morphisms of sheaves.
-* `CategoryTheory.Sheaf.MulActionSheaf.mulRight φ`: the sheaf $`G'` with $`G` acting through
-  $`\varphi : G \longrightarrow G'` by right multiplication with the inverse.
-* `CategoryTheory.Sheaf.MulActionSheaf.point G`: the terminal sheaf with the trivial action of $`G`.
-* `CategoryTheory.Sheaf.Torsor.contractedProduct P X`: the contracted product `P ×^G X`.
-* `CategoryTheory.Sheaf.Torsor.toContractedProduct P X`: the quotient map `P × X → P ×^G X`, with
+* {forward}`CategoryTheory.Sheaf.MulActionSheaf` G: a sheaf of sets with a left action of $`G`, and
+  the category of these, whose morphisms are the $`G`-equivariant morphisms of sheaves.
+* {forward}`CategoryTheory.Sheaf.MulActionSheaf.mulRight` φ: the sheaf $`G'` with $`G` acting
+  through $`\varphi : G \longrightarrow G'` by right multiplication with the inverse.
+* {forward}`CategoryTheory.Sheaf.MulActionSheaf.point` G: the terminal sheaf with the trivial action
+  of $`G`.
+* {forward}`CategoryTheory.Sheaf.Torsor.contractedProduct` P X: the contracted product
+  $`P \times^G X`.
+* {forward}`CategoryTheory.Sheaf.Torsor.toContractedProduct` P X: the quotient map
+  $`P \times X \to P \times^G X`, with
   {forward (full := CategoryTheory.Sheaf.Torsor.contractedProductDesc)}`Torsor.contractedProductDesc`
   and
   {forward (full := CategoryTheory.Sheaf.Torsor.contractedProduct_hom_ext)}`Torsor.contractedProduct_hom_ext`
   (the universal property).
-* `CategoryTheory.Sheaf.Torsor.contractedProductMk p x`: the class $`[p, x]`, with
+* {forward}`CategoryTheory.Sheaf.Torsor.contractedProductMk` p x: the class $`[p, x]`, with
   {forward (full := CategoryTheory.Sheaf.Torsor.contractedProductMk_smul)}`Torsor.contractedProductMk_smul`.
-* `CategoryTheory.Sheaf.Torsor.contractedProductObjEquiv p`: the bijection
-  `X(U) ≃ (P ×^G X)(U)`, $`x \mapsto [p, x]`, for a section $`p` of $`P` over $`U`.
+* {forward}`CategoryTheory.Sheaf.Torsor.contractedProductObjEquiv` p: the bijection
+  $`X(U) \simeq (P \times^G X)(U)`, $`x \mapsto [p, x]`, for a section $`p` of $`P` over $`U`.
 * {forward}`CategoryTheory.Sheaf.Torsor.contractedProductMk_eq_contractedProductMk_iff`: equality of
   classes.
 * {forward}`CategoryTheory.Sheaf.Torsor.contractedProductCompIsoOfSection`: compatible sections of
-  $`P` along a functor $`u` identify the restrictions of $`X` and of `P ×^G X` along $`u`.
+  $`P` along a functor $`u` identify the restrictions of $`X` and of $`P \times^G X` along $`u`.
 * {forward}`CategoryTheory.Sheaf.Torsor.contractedProductIsoOfSection`,
   {forward}`CategoryTheory.Sheaf.Torsor.contractedProductTrivialIso`,
   {forward}`CategoryTheory.Sheaf.Torsor.contractedProductIsoOfSMulEqSelf` and
   {forward}`CategoryTheory.Sheaf.Torsor.contractedProductMulRightIso`: the identifications above.
 * {forward}`CategoryTheory.Sheaf.Torsor.contractedProductMap` and
-  `CategoryTheory.Sheaf.Torsor.contractedProductFunctor P`: `X ↦ P ×^G X` as a functor.
-* `CategoryTheory.Sheaf.Torsor.map φ P`: the $`G'`-torsor `P ×^G G'` obtained by extending the
-  structure group along $`\varphi : G \longrightarrow G'`.
-* `CategoryTheory.Sheaf.Torsor.toMap φ P`: the $`\varphi`-equivariant morphism `P → P ×^G G'`, an
-  isomorphism when $`\varphi` is one
+  {forward}`CategoryTheory.Sheaf.Torsor.contractedProductFunctor` P: $`X \mapsto P \times^G X` as a
+  functor.
+* {forward}`CategoryTheory.Sheaf.Torsor.map` φ P: the $`G'`-torsor $`P \times^G G'` obtained by
+  extending the structure group along $`\varphi : G \longrightarrow G'`.
+* {forward}`CategoryTheory.Sheaf.Torsor.toMap` φ P: the $`\varphi`-equivariant morphism
+  $`P \to P \times^G G'`, an isomorphism when $`\varphi` is one
   ({forward (full := CategoryTheory.Sheaf.Torsor.isIso_toMap)}`Torsor.isIso_toMap`).
 * {forward}`CategoryTheory.Sheaf.Torsor.mapLift`: a $`\varphi`-equivariant morphism $`P \to R` to a
-  $`G'`-torsor induces a morphism of $`G'`-torsors `P ×^G G' ⟶ R`;
+  $`G'`-torsor induces a morphism of $`G'`-torsors $`P \times^G G' \longrightarrow R`;
   {forward (full := CategoryTheory.Sheaf.Torsor.map_hom_ext)}`Torsor.map_hom_ext` is its uniqueness.
-* `CategoryTheory.Sheaf.Torsor.mapFunctor φ`: extension of the structure group as a functor on
-  torsors, with identity comparison
+* {forward}`CategoryTheory.Sheaf.Torsor.mapFunctor` φ: extension of the structure group as a functor
+  on torsors, with identity comparison
   {forward (full := CategoryTheory.Sheaf.Torsor.mapIdIso)}`Torsor.mapIdIso`.
 
 ## References
@@ -237,15 +244,15 @@ private lemma bijective_mk {U : Cᵒᵖ} (p : P.sheaf.obj.obj U) :
 
 variable [HasWeakSheafify J (Type w)]
 
-/-- The contracted product `P ×^G X` of a {lean}`G`-torsor {lean}`P` with a sheaf of sets {lean}`X`
-with an action of {lean}`G`: the sheafification of the quotient of $`P \times X` by the diagonal
-action of {lean}`G`. Use {forward}`toContractedProduct`, {forward}`contractedProductMk`,
+/-- The contracted product $`P \times^G X` of a {lean}`G`-torsor {lean}`P` with a sheaf of sets
+{lean}`X` with an action of {lean}`G`: the sheafification of the quotient of $`P \times X` by the
+diagonal action of {lean}`G`. Use {forward}`toContractedProduct`, {forward}`contractedProductMk`,
 {forward}`contractedProductDesc`, {forward}`contractedProduct_hom_ext` and
 {forward}`contractedProductObjEquiv` rather than unfolding it. -/
 def contractedProduct : Sheaf J (Type w) :=
   (presheafToSheaf J (Type w)).obj (contractedPresheaf P X)
 
-/-- The quotient map `P × X → P ×^G X`, $`(p, x) \mapsto [p, x]`. -/
+/-- The quotient map $`P \times X \to P \times^G X`, $`(p, x) \mapsto [p, x]`. -/
 def toContractedProduct : P.sheaf ⊗ X.sheaf ⟶ P.contractedProduct X :=
   ObjectProperty.homMk (toContractedPresheaf P X ≫ toSheafify J (contractedPresheaf P X))
 
@@ -290,7 +297,7 @@ lemma contractedProduct_map_contractedProductMk {U V : Cᵒᵖ} (f : U ⟶ V)
   (NatTrans.naturality_apply (toSheafify J (contractedPresheaf P X)) f (Quot.mk _ (p, x))).symm
 
 /-- Morphisms out of the contracted product are determined by their composite with the
-quotient map `P × X → P ×^G X`. -/
+quotient map $`P \times X \to P \times^G X`. -/
 lemma contractedProduct_hom_ext {Y : Sheaf J (Type w)} {f f' : P.contractedProduct X ⟶ Y}
     (h : P.toContractedProduct X ≫ f = P.toContractedProduct X ≫ f') : f = f' := by
   refine ObjectProperty.hom_ext _ (sheafify_hom_ext J _ _ Y.property ?_)
@@ -344,8 +351,8 @@ private lemma whiskerLeft_toContractedProduct_smul {Y : MulActionSheaf G} (f : X
       (P.sheaf ◁ f.hom ≫ P.toContractedProduct Y).hom.app U (p, x) :=
   (congrArg (contractedProductMk (g • p)) (f.map_smul U g x)).trans (contractedProductMk_smul g p _)
 
-/-- The morphism of contracted products `P ×^G X ⟶ P ×^G Y`, $`[p, x] \mapsto [p, f x]`, induced by
-an equivariant morphism $`f : X \longrightarrow Y`. -/
+/-- The morphism of contracted products $`P \times^G X \longrightarrow P \times^G Y`,
+$`[p, x] \mapsto [p, f x]`, induced by an equivariant morphism $`f : X \longrightarrow Y`. -/
 def contractedProductMap {Y : MulActionSheaf G} (f : X ⟶ Y) :
     P.contractedProduct X ⟶ P.contractedProduct Y :=
   contractedProductDesc _ (whiskerLeft_toContractedProduct_smul f)
@@ -359,7 +366,7 @@ lemma toContractedProduct_contractedProductMap {Y : MulActionSheaf G} (f : X ⟶
   toContractedProduct_contractedProductDesc _ (whiskerLeft_toContractedProduct_smul f)
 
 /-- The morphism of contracted products induced by an equivariant $`f : X \longrightarrow Y` sends
-$`[p, x]` to `[p, f x]`. -/
+$`[p, x]` to $`[p, f(x)]`. -/
 @[simp]
 lemma contractedProductMap_hom_app_contractedProductMk {Y : MulActionSheaf G}
     (f : X ⟶ Y) {U : Cᵒᵖ} (p : P.sheaf.obj.obj U) (x : X.sheaf.obj.obj U) :
@@ -376,9 +383,9 @@ lemma contractedProductMap_comp {Y Z : MulActionSheaf G} (f : X ⟶ Y) (g : Y �
     contractedProductMap (P := P) (f ≫ g) = contractedProductMap f ≫ contractedProductMap g :=
   contractedProduct_hom_ext (by simp)
 
-/-- The contracted product `X ↦ P ×^G X` as a functor from sheaves of sets with an action of
-{lean}`G` to sheaves of sets, acting on morphisms by {name}`contractedProductMap`. Its body is
-exposed so that its values are {name}`contractedProduct` and {name}`contractedProductMap` by
+/-- The contracted product $`X \mapsto P \times^G X` as a functor from sheaves of sets with an
+action of {lean}`G` to sheaves of sets, acting on morphisms by {name}`contractedProductMap`. Its
+body is exposed so that its values are {name}`contractedProduct` and {name}`contractedProductMap` by
 definition. -/
 @[expose, simps]
 def contractedProductFunctor (P : Torsor G) : MulActionSheaf G ⥤ Sheaf J (Type w) where
@@ -431,9 +438,10 @@ private lemma surjective_toContractedProduct_app {U : Cᵒᵖ} (p : P.sheaf.obj.
   rw [← hx f hf, ← hy f hf]
   exact contractedProduct_map_contractedProductMk f.op p y
 
-/-- For a section {lean}`p` of {lean}`P` over {lean}`U`, the bijection `X(U) ≃ (P ×^G X)(U)`,
-$`x \mapsto [p, x]`. Together with {name}`contractedProduct_map_contractedProductMk`, it is the
-sectionwise form of the statement that the contracted product is locally isomorphic to {lean}`X`. -/
+/-- For a section {lean}`p` of {lean}`P` over {lean}`U`, the bijection
+$`X(U) \simeq (P \times^G X)(U)`, $`x \mapsto [p, x]`. Together with
+{name}`contractedProduct_map_contractedProductMk`, it is the sectionwise form of the statement that
+the contracted product is locally isomorphic to {lean}`X`. -/
 def contractedProductObjEquiv {U : Cᵒᵖ} (p : P.sheaf.obj.obj U) :
     X.sheaf.obj.obj U ≃ (P.contractedProduct X).obj.obj U :=
   Equiv.ofBijective _
@@ -467,7 +475,8 @@ lemma contractedProductMk_eq_contractedProductMk_iff {U : Cᵒᵖ} {p p' : P.she
     exact (contractedProductMk_smul g p x).symm
 
 variable (X) in
-/-- The morphism `X → P ×^G X`, $`x \mapsto [s, x]`, for a global section {lean}`s` of {lean}`P`. -/
+/-- The morphism $`X \to P \times^G X`, $`x \mapsto [s, x]`, for a global section {lean}`s` of
+{lean}`P`. -/
 private def ofSection (s : P.sheaf.obj.sections) : X.sheaf ⟶ P.contractedProduct X :=
   ObjectProperty.homMk
     { app U := ↾fun x ↦ contractedProductObjEquiv (s.val U) x
@@ -495,9 +504,9 @@ lemma contractedProductIsoOfSection_hom_hom_app (s : P.sheaf.obj.sections) {U : 
 variable (X) in
 /-- Compatible sections {lean}`s` of {lean}`P` along a functor {lean}`u : D ⥤ C` identify the
 restrictions of {lean}`X` and of the contracted product along {lean}`u`, by $`x \mapsto [s d, x]`
-over `u d`. This is the form, relative to {lean}`u`, of {name}`contractedProductIsoOfSection`: for
+over $`u(d)`. This is the form, relative to {lean}`u`, of {name}`contractedProductIsoOfSection`: for
 instance, a section of {lean}`P` over an object $`T` of a big site identifies {lean}`X` and
-`P ×^G X` over every object over $`T`. -/
+$`P \times^G X` over every object over $`T`. -/
 def contractedProductCompIsoOfSection {D : Type*} [Category D] (u : D ⥤ C)
     (s : ∀ d : D, P.sheaf.obj.obj (op (u.obj d)))
     (hs : ∀ ⦃d d' : D⦄ (f : d ⟶ d'), P.sheaf.obj.map (u.map f).op (s d') = s d) :
@@ -508,8 +517,8 @@ def contractedProductCompIsoOfSection {D : Type*} [Category D] (u : D ⥤ C)
       exact (congrArg (contractedProductMk · _) (hs f.unop)).symm.trans
         (contractedProduct_map_contractedProductMk _ _ _).symm
 
-/-- The isomorphism {name}`contractedProductCompIsoOfSection` sends {lean}`x` over `u d` to
-`[s d, x]`. -/
+/-- The isomorphism {name}`contractedProductCompIsoOfSection` sends {lean}`x` over $`u(d)` to
+$`[s(d), x]`. -/
 -- Apply before `Functor.comp_obj` and `Functor.op_obj` normalize the types of the component.
 @[simp↓]
 lemma contractedProductCompIsoOfSection_hom_app_apply {D : Type*} [Category D] (u : D ⥤ C)
@@ -520,13 +529,14 @@ lemma contractedProductCompIsoOfSection_hom_app_apply {D : Type*} [Category D] (
   (rfl)
 
 variable (X) in
-/-- The contracted product with the trivial torsor: `G ×^G X ≅ X`, $`[g, x] \mapsto g^{-1} \cdot x`.
+/-- The contracted product with the trivial torsor: $`G \times^G X \cong X`,
+$`[g, x] \mapsto g^{-1} \cdot x`.
 -/
 def contractedProductTrivialIso : (trivial G).contractedProduct X ≅ X.sheaf :=
   ((trivial G).contractedProductIsoOfSection X
     ⟨fun U ↦ (1 : G.obj.obj U), fun f ↦ map_one (G.obj.map f).hom⟩).symm
 
-/-- The isomorphism `G ×^G X ≅ X` sends $`[g, x]` to $`g^{-1} \cdot x`. -/
+/-- The isomorphism $`G \times^G X \cong X` sends $`[g, x]` to $`g^{-1} \cdot x`. -/
 @[simp]
 lemma contractedProductTrivialIso_hom_hom_app_contractedProductMk {U : Cᵒᵖ}
     (g : G.obj.obj U) (x : X.sheaf.obj.obj U) :
@@ -559,8 +569,8 @@ def contractedProductIsoOfSMulEqSelf
       exact contractedProductDesc_hom_app_contractedProductMk _ _ p x
   asIso f
 
-/-- If {lean}`G` acts trivially on {lean}`X`, the isomorphism `P ×^G X ≅ X` sends $`[p, x]` to
-{lean}`x`. -/
+/-- If {lean}`G` acts trivially on {lean}`X`, the isomorphism $`P \times^G X \cong X` sends
+$`[p, x]` to {lean}`x`. -/
 @[simp]
 lemma contractedProductIsoOfSMulEqSelf_hom_hom_app_contractedProductMk
     (hX : ∀ (U : Cᵒᵖ) (g : G.obj.obj U) (x : X.sheaf.obj.obj U), g • x = x) {U : Cᵒᵖ}
@@ -629,7 +639,7 @@ private lemma toContracted_smul {U : Cᵒᵖ} (g : G.obj.obj U) (p : P.sheaf.obj
 
 variable [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
 
-/-- The contracted product `P ×^G G'` of a {lean}`G`-torsor {lean}`P` along a morphism
+/-- The contracted product $`P \times^G G'` of a {lean}`G`-torsor {lean}`P` along a morphism
 $`\varphi : G \longrightarrow G'` of sheaves of groups: the {lean}`G'`-torsor obtained from
 {lean}`P` by extending its structure group along {lean}`φ`. Use {forward}`toMap`,
 {forward}`toMap_smul`, {forward}`mapLift`, {forward}`map_hom_ext` and
@@ -637,11 +647,11 @@ $`\varphi : G \longrightarrow G'` of sheaves of groups: the {lean}`G'`-torsor ob
 def map : Torsor G' :=
   (contracted φ P).sheafify
 
-/-- The morphism `P → P ×^G G'`, $`p \mapsto [p, 1]`. -/
+/-- The morphism $`P \to P \times^G G'`, $`p \mapsto [p, 1]`. -/
 def toMap : P.sheaf ⟶ (P.map φ).sheaf :=
   ObjectProperty.homMk (toContracted φ P ≫ (contracted φ P).toSheafify)
 
-/-- The morphism `P → P ×^G G'` is {lean}`φ`-equivariant. -/
+/-- The morphism $`P \to P \times^G G'` is {lean}`φ`-equivariant. -/
 @[simp]
 lemma toMap_smul {U : Cᵒᵖ} (g : G.obj.obj U) (p : P.sheaf.obj.obj U) :
     (P.toMap φ).hom.app U (g • p) = φ.hom.app U g • (P.toMap φ).hom.app U p :=
@@ -649,7 +659,7 @@ lemma toMap_smul {U : Cᵒᵖ} (g : G.obj.obj U) (p : P.sheaf.obj.obj U) :
     ((contracted φ P).toSheafify_smul (φ.hom.app U g) _)
 
 /-- Extending the structure group along an isomorphism does not change the underlying sheaf: the
-morphism `P → P ×^G G'` is then an isomorphism. -/
+morphism $`P \to P \times^G G'` is then an isomorphism. -/
 instance isIso_toMap [IsIso φ] : IsIso (P.toMap φ) := by
   have hφ (U : Cᵒᵖ) : Function.Bijective (φ.hom.app U) :=
     ConcreteCategory.bijective_of_isIso (φ.hom.app U)
@@ -662,8 +672,8 @@ instance isIso_toMap [IsIso φ] : IsIso (P.toMap φ) := by
 
 variable {φ P}
 
-/-- Morphisms of {lean}`G'`-torsors out of `P ×^G G'` are determined by their composite with the
-morphism `P → P ×^G G'`. -/
+/-- Morphisms of {lean}`G'`-torsors out of $`P \times^G G'` are determined by their composite with
+the morphism $`P \to P \times^G G'`. -/
 lemma map_hom_ext {R : Torsor G'} {f f' : P.map φ ⟶ R}
     (h : P.toMap φ ≫ f.hom = P.toMap φ ≫ f'.hom) : f = f' := by
   refine (contracted φ P).sheafify_hom_ext ?_
@@ -685,7 +695,7 @@ lemma map_hom_ext {R : Torsor G'} {f f' : P.map φ ⟶ R}
   exact (key f).trans ((congrArg _ h').trans (key f').symm)
 
 /-- A {lean}`φ`-equivariant morphism $`u : P \to R` to a {lean}`G'`-torsor induces a morphism of
-{lean}`G'`-torsors `P ×^G G' ⟶ R`, sending $`[p, a]` to $`a \cdot u p`. -/
+{lean}`G'`-torsors $`P \times^G G' \longrightarrow R`, sending $`[p, a]` to $`a \cdot u p`. -/
 def mapLift {R : Torsor G'} (u : P.sheaf ⟶ R.sheaf)
     (hu : ∀ (U : Cᵒᵖ) (g : G.obj.obj U) (p : P.sheaf.obj.obj U),
       u.hom.app U (g • p) = φ.hom.app U g • u.hom.app U p) :
@@ -709,7 +719,7 @@ def mapLift {R : Torsor G'} (u : P.sheaf ⟶ R.sheaf)
       exact mul_smul a b (u.hom.app U p)
 
 /-- The morphism induced by a {lean}`φ`-equivariant $`u : P \to R` restricts to {lean}`u` along
-`P → P ×^G G'`. -/
+$`P \to P \times^G G'`. -/
 @[reassoc (attr := simp)]
 lemma toMap_mapLift {R : Torsor G'} (u : P.sheaf ⟶ R.sheaf)
     (hu : ∀ (U : Cᵒᵖ) (g : G.obj.obj U) (p : P.sheaf.obj.obj U),
@@ -720,7 +730,8 @@ lemma toMap_mapLift {R : Torsor G'} (u : P.sheaf ⟶ R.sheaf)
 
 variable (φ P)
 
-/-- The {lean}`φ`-equivariant pairing `P × G' → Torsor.map φ P`, $`(p, a) \mapsto a \cdot [p, 1]`.
+/-- The {lean}`φ`-equivariant pairing $`P \times G'` → {lean}`Torsor.map φ P`,
+$`(p, a) \mapsto a \cdot [p, 1]`.
 -/
 def mulRightPairing :
     P.sheaf ⊗ (MulActionSheaf.mulRight φ).sheaf ⟶ (P.map φ).sheaf :=
@@ -748,7 +759,7 @@ private lemma mulRightPairing_smul (U : Cᵒᵖ) (g : G.obj.obj U)
 /-- Extending the structure group of {lean}`P` along $`\varphi : G \longrightarrow G'` is
 contracting {lean}`P` with {lean}`G'`, on which {lean}`G` acts by
 $`g \cdot a = a \cdot \varphi(g)^{-1}`: the underlying sheaf of {lean}`Torsor.map φ P` is
-`P ×^G G'`, by $`[p, a] \mapsto a \cdot [p, 1]`. -/
+$`P \times^G G'`, by $`[p, a] \mapsto a \cdot [p, 1]`. -/
 def contractedProductMulRightIso :
     P.contractedProduct (MulActionSheaf.mulRight φ) ≅ (P.map φ).sheaf :=
   letI f := contractedProductDesc _ (mulRightPairing_smul φ P)
@@ -781,7 +792,7 @@ instance isLocallySurjective_mulRightPairing : Sheaf.IsLocallySurjective (P.mulR
 
 variable {φ P}
 
-/-- The identification of `P ×^G G'` with {lean}`Torsor.map φ P` sends $`[p, a]` to
+/-- The identification of $`P \times^G G'` with {lean}`Torsor.map φ P` sends $`[p, a]` to
 $`a \cdot [p, 1]`. -/
 @[simp]
 lemma contractedProductMulRightIso_hom_hom_app_contractedProductMk {U : Cᵒᵖ}
@@ -798,7 +809,7 @@ namespace Torsor
 variable [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
 
 /-- Extension of the structure group along {lean}`φ`, as a functor on torsors. It carries the class
-$`[p, a]` to `[f p, a]` under an equivariant morphism $`f`. -/
+$`[p, a]` to $`[f(p), a]` under an equivariant morphism $`f`. -/
 -- Exposed for the object projection to compute to `P.map φ` in section types.
 @[expose] def mapFunctor (φ : G ⟶ G') : Torsor G ⥤ Torsor G' where
   obj P := P.map φ

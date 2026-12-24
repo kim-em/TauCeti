@@ -12,59 +12,65 @@ public import TauCeti.Algebra.Category.FGModuleCat.Rigid
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 public import TauCeti.Algebra.HopfAlgebra.OfRigidFiniteComodules
 public import TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra of a rigid neutral Tannakian category
 
-Let `K` be a field, `C` an essentially small abelian `K`-linear braided monoidal category in
-which every object has a left dual, and `ω : C ⥤ ModuleCat K` a `K`-linear, exact and faithful
-braided monoidal functor with finite-dimensional values. This file gives the commutative
-bialgebra `B = ω.ReconstructionCoalgebra` of `ω` an antipode, making it a commutative Hopf
-algebra. Together with the braided monoidal equivalence
-`ω.reconstructionEquivalence : C ≌ FGComoduleCat K B` and the monoidal comparison
-`ω.reconstructionFiberIso` of its fibre functor with `ω`, read in `SemimoduleCat K`, both from
-`TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`, the category `C` is equivalent to the
-category of finite comodules over the commutative Hopf algebra `B`, compatibly with the fibre
-functors.
+Let $`K` be a field, $`C` an essentially small abelian $`K`-linear braided monoidal category in
+which every object has a left dual, and $`\omega` a functor from $`C` to {name}`ModuleCat` over $`K`
+a $`K`-linear, exact and faithful braided monoidal functor with finite-dimensional values. This file
+gives the commutative bialgebra $`B`, the {name}`CategoryTheory.Functor.ReconstructionCoalgebra` of
+$`\omega` an antipode, making it a commutative Hopf algebra. Together with the braided monoidal
+equivalence $`\operatorname{reconstructionEquivalence}(\omega)` from $`C` to
+$`\operatorname{FGComoduleCat}(K, B)` and the monoidal comparison
+$`\operatorname{reconstructionFiberIso}(\omega)` of its fibre functor with $`\omega`, read in
+{name}`SemimoduleCat` over $`K`, both from
+{module}`TauCeti.CategoryTheory.Tannaka.Reconstruction.Bialgebra`, the category $`C` is equivalent
+to the category of finite comodules over the commutative Hopf algebra $`B`, compatibly with the
+fibre functors.
 
-The antipode comes from the duals of `C`. The monoidal inverse of the reconstruction equivalence
-transports the left duals of `C` to `FGComoduleCat K B` (Mathlib's
-`CategoryTheory.leftRigidCategoryOfEquivalence`), and `TauCeti.HopfAlgebra.ofLeftRigid` turns
-left duals of all finite comodules over a commutative bialgebra over a field into an antipode.
-No symmetry beyond the braiding of `C` is used, and the antipode uses only the left duals of
-`C`: no identification of the endomorphisms of the unit object with `K` is needed. Since an
-antipode is the convolution inverse of the identity, it does not depend on the choice of duals.
+The antipode comes from the duals of $`C`. The monoidal inverse of the reconstruction equivalence
+transports the left duals of $`C` to $`\operatorname{FGComoduleCat}(K, B)` (Mathlib's
+{name}`CategoryTheory.leftRigidCategoryOfEquivalence`), and {name}`TauCeti.HopfAlgebra.ofLeftRigid`
+turns left duals of all finite comodules over a commutative bialgebra over a field into an antipode.
+No symmetry beyond the braiding of $`C` is used, and the antipode uses only the left duals of $`C`:
+no identification of the endomorphisms of the unit object with $`K` is needed. Since an antipode is
+the convolution inverse of the identity, it does not depend on the choice of duals.
 
-As a check, for `FGModuleCat K` with its forgetful functor to `ModuleCat K`, the identity fibre,
-every matrix coefficient of the reconstructed bialgebra is a scalar, so `B` is `K` with its
-trivial Hopf algebra structure
-(`TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv` and
-`TauCeti.FGModuleCat.antipode_forget₂_reconstructionCoalgebra`). This uses the instances
-`FGModuleCat.forget₂Braided` and `FGModuleCat.finite_forget₂_obj` of
-`TauCeti.Algebra.Category.FGModuleCat.Basic`.
+As a check, for {name}`FGModuleCat` over $`K` with its forgetful functor to {name}`ModuleCat` over
+$`K`, the identity fibre, every matrix coefficient of the reconstructed bialgebra is a scalar, so
+$`B` is $`K` with its trivial Hopf algebra structure
+({forward}`TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv` and
+{forward}`TauCeti.FGModuleCat.antipode_forget₂_reconstructionCoalgebra`). This uses the instances
+{name}`FGModuleCat.forget₂Braided` and {name}`FGModuleCat.finite_forget₂_obj` of
+{module}`TauCeti.Algebra.Category.FGModuleCat.Basic`.
 
 ## Main definitions
 
-* The `HopfAlgebra` instance on `ω.ReconstructionCoalgebra`, extending its bialgebra structure
-  (`CategoryTheory.Functor.reconstructionCoalgebra_toBialgebra`).
-* `TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv`: the bialgebra of the identity fibre of
-  `FGModuleCat K` is `K`, by the counit (`Bialgebra.counitBialgEquivOfSurjective`).
+* The {name}`HopfAlgebra` instance on $`\operatorname{ReconstructionCoalgebra}(\omega)`, extending
+  its bialgebra structure ({forward}`CategoryTheory.Functor.reconstructionCoalgebra_toBialgebra`).
+* {forward}`TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv`: the bialgebra of the identity
+  fibre of {name}`FGModuleCat` over $`K` is $`K`, by the counit
+  ({name}`Bialgebra.counitBialgEquivOfSurjective`).
 
 ## Main results
 
-* `TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv_apply` and
-  `TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv_symm_apply`: this equivalence is the
-  counit, and its inverse is `algebraMap`.
-* `FGModuleCat.matrixCoefficient_forget₂_reconstructionCoalgebra`: for the identity fibre, a
-  matrix coefficient is the scalar given by the functional at the vector.
-* `TauCeti.FGModuleCat.algebraMap_forget₂_reconstructionCoalgebra_surjective`: for the identity
-  fibre, every element of the reconstructed bialgebra is a scalar.
-* `TauCeti.FGModuleCat.antipode_forget₂_reconstructionCoalgebra`: for the identity fibre, the
-  antipode is the identity.
+* {forward}`TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv_apply` and
+  {forward}`TauCeti.FGModuleCat.forget₂ReconstructionBialgEquiv_symm_apply`: this equivalence is the
+  counit, and its inverse is {name}`algebraMap`.
+* {forward}`FGModuleCat.matrixCoefficient_forget₂_reconstructionCoalgebra`: for the identity fibre,
+  a matrix coefficient is the scalar given by the functional at the vector.
+* {forward}`TauCeti.FGModuleCat.algebraMap_forget₂_reconstructionCoalgebra_surjective`: for the
+  identity fibre, every element of the reconstructed bialgebra is a scalar.
+* {forward}`TauCeti.FGModuleCat.antipode_forget₂_reconstructionCoalgebra`: for the identity fibre,
+  the antipode is the identity.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, in *Hodge cycles, motives, and Shimura
+* P. Deligne and J. S. Milne, _Tannakian categories_, in *Hodge cycles, motives, and Shimura
   varieties*, Lecture Notes in Math. 900 (1982), Theorem 2.11 and its proof, Proposition 2.16
   and Definition 2.19.
 -/
@@ -84,11 +90,12 @@ variable {K : Type u} [Field K] {C : Type v} [Category.{w} C] [EssentiallySmall.
   [CategoryTheory.Linear K C] [ω.Linear K] [ω.Faithful]
   [MonoidalCategory C] [BraidedCategory C] [ω.Braided] [LeftRigidCategory C]
 
-/-- **The Hopf algebra of a rigid neutral Tannakian category.** The bialgebra of `ω` has an
-antipode, constructed by `TauCeti.HopfAlgebra.ofLeftRigid` from the left duals of the finite
+/-- *The Hopf algebra of a rigid neutral Tannakian category.* The bialgebra of {lean}`ω` has an
+antipode, constructed by {name}`TauCeti.HopfAlgebra.ofLeftRigid` from the left duals of the finite
 comodules over it that the monoidal inverse of the reconstruction equivalence transports from the
-left duals of `C` (`CategoryTheory.leftRigidCategoryOfEquivalence`). Its bialgebra structure is
-the one of `ω.ReconstructionCoalgebra` (`reconstructionCoalgebra_toBialgebra`). -/
+left duals of {lean}`C` ({name}`CategoryTheory.leftRigidCategoryOfEquivalence`). Its bialgebra
+structure is the one of {lean}`ω.ReconstructionCoalgebra`
+({forward}`reconstructionCoalgebra_toBialgebra`). -/
 noncomputable instance : HopfAlgebra K ω.ReconstructionCoalgebra :=
   -- The transported duals are not made an instance: once `B` is a Hopf algebra, finite comodules
   -- over it have their own duals (`TauCeti.FGComoduleCat.instRigidCategory`).
@@ -97,7 +104,8 @@ noncomputable instance : HopfAlgebra K ω.ReconstructionCoalgebra :=
       ω.reconstructionEquivalence.symm.toAdjunction
   HopfAlgebra.ofLeftRigid K ω.ReconstructionCoalgebra
 
-/-- The Hopf algebra of `ω` has the bialgebra structure of `ω.ReconstructionCoalgebra`. -/
+/-- The Hopf algebra of {lean}`ω` has the bialgebra structure of {lean}`ω.ReconstructionCoalgebra`.
+-/
 theorem reconstructionCoalgebra_toBialgebra :
     (inferInstance : HopfAlgebra K ω.ReconstructionCoalgebra).toBialgebra =
       (inferInstance : Bialgebra K ω.ReconstructionCoalgebra) :=
@@ -118,9 +126,9 @@ namespace TauCeti.FGModuleCat
 variable (K : Type u) [Field K]
 
 variable {K} in
-/-- **Matrix coefficients of the identity fibre.** For the forgetful functor of `FGModuleCat K`,
-the matrix coefficient of a vector `x` and a functional `φ` is the scalar `φ x` of the bialgebra
-of the functor. -/
+/-- *Matrix coefficients of the identity fibre.* For the forgetful functor of {lean}`FGModuleCat K`,
+the matrix coefficient of a vector {lean}`x` and a functional {lean}`φ` is the scalar {lean}`φ x` of
+the bialgebra of the functor. -/
 @[simp]
 theorem _root_.FGModuleCat.matrixCoefficient_forget₂_reconstructionCoalgebra
     (X : FGModuleCat.{u} K) (φ : Module.Dual K
@@ -157,8 +165,8 @@ theorem _root_.FGModuleCat.matrixCoefficient_forget₂_reconstructionCoalgebra
     exact (map_smul φ (ψ z) x).trans (mul_comm _ _)
   rw [hφ, Comodule.matrixCoefficient_smul_functional, ← h1, Algebra.algebraMap_eq_smul_one, hf]
 
-/-- For the identity fibre of `FGModuleCat K`, every element of the reconstructed bialgebra is a
-scalar. -/
+/-- For the identity fibre of {lean}`FGModuleCat K`, every element of the reconstructed bialgebra is
+a scalar. -/
 theorem algebraMap_forget₂_reconstructionCoalgebra_surjective :
     Function.Surjective
       (algebraMap K (forget₂ (FGModuleCat.{u} K) (ModuleCat.{u} K)).ReconstructionCoalgebra) := by
@@ -172,14 +180,14 @@ theorem algebraMap_forget₂_reconstructionCoalgebra_surjective :
           ⟨φ x, (X.matrixCoefficient_forget₂_reconstructionCoalgebra φ x).symm⟩
   exact LinearMap.range_eq_top.1 h
 
-/-- **The bialgebra of the identity fibre is `K`.** For `FGModuleCat K` with its forgetful functor
-to `ModuleCat K`, the counit is an isomorphism of bialgebras from the reconstructed bialgebra to
-`K`, built by `Bialgebra.counitBialgEquivOfSurjective`. -/
+/-- *The bialgebra of the identity fibre is {lean}`K`.* For {lean}`FGModuleCat K` with its forgetful
+functor to {lean}`ModuleCat K`, the counit is an isomorphism of bialgebras from the reconstructed
+bialgebra to {lean}`K`, built by {name}`Bialgebra.counitBialgEquivOfSurjective`. -/
 noncomputable def forget₂ReconstructionBialgEquiv :
     (forget₂ (FGModuleCat.{u} K) (ModuleCat.{u} K)).ReconstructionCoalgebra ≃ₐc[K] K :=
   Bialgebra.counitBialgEquivOfSurjective (algebraMap_forget₂_reconstructionCoalgebra_surjective K)
 
-/-- The identification of the bialgebra of the identity fibre with `K` is the counit. -/
+/-- The identification of the bialgebra of the identity fibre with {lean}`K` is the counit. -/
 @[simp]
 theorem forget₂ReconstructionBialgEquiv_apply
     (x : (forget₂ (FGModuleCat.{u} K) (ModuleCat.{u} K)).ReconstructionCoalgebra) :
@@ -187,8 +195,8 @@ theorem forget₂ReconstructionBialgEquiv_apply
   rw [forget₂ReconstructionBialgEquiv]
   exact Bialgebra.counitBialgEquivOfSurjective_apply _ x
 
-/-- The inverse of the identification of the bialgebra of the identity fibre with `K` is
-`algebraMap`. -/
+/-- The inverse of the identification of the bialgebra of the identity fibre with {lean}`K` is
+{name}`algebraMap`. -/
 @[simp]
 theorem forget₂ReconstructionBialgEquiv_symm_apply (r : K) :
     (forget₂ReconstructionBialgEquiv K).symm r =
@@ -196,9 +204,9 @@ theorem forget₂ReconstructionBialgEquiv_symm_apply (r : K) :
   rw [forget₂ReconstructionBialgEquiv]
   exact Bialgebra.counitBialgEquivOfSurjective_symm_apply _ r
 
-/-- **The antipode of the identity fibre.** For `FGModuleCat K` with its forgetful functor to
-`ModuleCat K`, the antipode constructed from the duals of `FGModuleCat K` is the identity, the
-antipode of `K`. -/
+/-- *The antipode of the identity fibre.* For {lean}`FGModuleCat K` with its forgetful functor to
+{lean}`ModuleCat K`, the antipode constructed from the duals of {lean}`FGModuleCat K` is the
+identity, the antipode of {lean}`K`. -/
 theorem antipode_forget₂_reconstructionCoalgebra :
     HopfAlgebra.antipode K
         (A := (forget₂ (FGModuleCat.{u} K) (ModuleCat.{u} K)).ReconstructionCoalgebra) =

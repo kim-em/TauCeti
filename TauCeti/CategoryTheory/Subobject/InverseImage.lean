@@ -7,13 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.Lattice
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images along a fixed morphism
 
-Pullbacks of monomorphisms along a single morphism suffice to take inverse images of
-subobjects. This applies in particular to deflations in an exact category. The formula
-on representatives agrees with Mathlib’s `Subobject.pullback` when all pullbacks exist.
+Pullbacks of monomorphisms along a single morphism suffice to take inverse images of subobjects.
+This applies in particular to deflations in an exact category. The formula on representatives agrees
+with Mathlib’s {name (full := CategoryTheory.Subobject.pullback)}`Subobject.pullback` when all
+pullbacks exist.
 -/
 
 public section
@@ -24,8 +28,8 @@ open Limits
 
 variable {C : Type*} [Category* C] {X Y : C}
 
-/-- Supply the pullbacks required by `Subobject.pullbackAlong` from a morphism property.
-Only base changes along monomorphisms into `Y` are needed. -/
+/-- Supply the pullbacks required by {forward}`Subobject.pullbackAlong` from a morphism property.
+Only base changes along monomorphisms into {lean}`Y` are needed. -/
 lemma MorphismProperty.hasPullback_of_mem_of_mono (P : MorphismProperty C) {f : X ⟶ Y}
     [h : ∀ {A : C} (i : A ⟶ Y) [Mono i], P.HasPullbacksAlong i] (hp : P f) :
     ∀ {A : C} (i : A ⟶ Y) [Mono i], HasPullback f i :=

@@ -9,28 +9,38 @@ public import Mathlib.Data.Int.Interval
 public import TauCeti.CategoryTheory.Triangulated.TStructure.Bounds
 public import TauCeti.CategoryTheory.Triangulated.TStructure.Homology.Basic
 
+set_option doc.verso true
+
 /-!
 # Graded cohomology of a t-structure
 
-We equip `t.homologyZero` with Mathlib's tautological shift sequence. Thus
-`t.homologyZero.shift n` is the heart-valued cohomology in degree `n`, computed on `X`
-as zeroth cohomology of `X⟦n⟧`. The generic `Functor.shiftIso` supplies the coherent shift
-isomorphisms. When `C` also satisfies the octahedral axiom (`[IsTriangulated C]`), the heart is
-abelian and `t.homologyZero` is homological (`TStructure.isHomological_homologyZero`); then
-`Functor.homologySequenceδ` and `Functor.homologySequence_exact₁`,
-`Functor.homologySequence_exact₂`, `Functor.homologySequence_exact₃` supply the connecting maps
-and long exact sequence, without a second implementation.
+We equip
+{name (scope := "TauCeti.CategoryTheory.Triangulated.TStructure.Homology.Basic")}`CategoryTheory.Triangulated.TStructure.homologyZero`
+of $`t` with Mathlib's tautological shift sequence. Thus its
+{name (full := CategoryTheory.Functor.shift)}`Functor.shift` by $`n` is the heart-valued cohomology
+in degree $`n`, computed on $`X` as zeroth cohomology of $`X[n]`. The
+generic {name (full := CategoryTheory.Functor.shiftIso)}`Functor.shiftIso` supplies the coherent
+shift isomorphisms. When $`C` also satisfies the octahedral axiom
+({name}`CategoryTheory.IsTriangulated` for $`C`), the heart is abelian and
+{name (scope := "TauCeti.CategoryTheory.Triangulated.TStructure.Homology.Basic")}`CategoryTheory.Triangulated.TStructure.homologyZero`
+of $`t` is homological
+({name (full := CategoryTheory.Triangulated.TStructure.isHomological_homologyZero)}`TStructure.isHomological_homologyZero`);
+then {name (full := CategoryTheory.Functor.homologySequenceδ)}`Functor.homologySequenceδ` and
+{name (full := CategoryTheory.Functor.homologySequence_exact₁)}`Functor.homologySequence_exact₁`,
+{name (full := CategoryTheory.Functor.homologySequence_exact₂)}`Functor.homologySequence_exact₂`,
+{name (full := CategoryTheory.Functor.homologySequence_exact₃)}`Functor.homologySequence_exact₃`
+supply the connecting maps and long exact sequence, without a second implementation.
 
-The vanishing and detection results proved here hold for any pretriangulated `C`.
-Cohomology vanishes outside the t-bounds of an object, so a bounded object has cohomology in only
-finitely many degrees. Conversely, for an object bounded above,
-vanishing in degrees above `n` characterizes the aisle `t.le n`; the dual statement holds for
-objects bounded below. In particular, cohomology detects zero objects among bounded objects.
-No nondegeneracy assumption on the t-structure is required.
+The vanishing and detection results proved here hold for any pretriangulated $`C`. Cohomology
+vanishes outside the t-bounds of an object, so a bounded object has cohomology in only finitely many
+degrees. Conversely, for an object bounded above, vanishing in degrees above $`n` characterizes the
+aisle {name}`CategoryTheory.Triangulated.TStructure.le` of $`t` at $`n`; the dual statement holds
+for objects bounded below. In particular, cohomology detects zero objects among bounded objects. No
+nondegeneracy assumption on the t-structure is required.
 
 ## References
 
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982], 1.3.5–1.3.7.
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_], 1.3.5–1.3.7.
 -/
 
 public section
@@ -48,8 +58,8 @@ variable {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasShift C 
 instance homologyZeroShiftSequence : t.homologyZero.ShiftSequence ℤ :=
   Functor.ShiftSequence.tautological _ _
 
-/-- Cohomology in degree `n` vanishes exactly when the composite truncation `t.truncGELE 0 0`
-of the shifted object `X⟦n⟧` does. -/
+/-- Cohomology in degree {lean}`n` vanishes exactly when the composite truncation
+{lean}`t.truncGELE 0 0` of the shifted object {lean}`X⟦n⟧` does. -/
 lemma isZero_homologyZero_shift_obj_iff (X : C) (n : ℤ) :
     IsZero ((t.homologyZero.shift n).obj X) ↔ IsZero ((t.truncGELE 0 0).obj (X⟦n⟧)) :=
   ((t.homologyZero.isoShift n).app X).isZero_iff.symm.trans (t.isZero_homologyZero_obj_iff _)
@@ -70,14 +80,15 @@ lemma isZero_homologyZero_shift_obj_of_isGE (X : C) (a n : ℤ) [t.IsGE X a]
       ((t.truncGE 0).map_isZero (t.isZero_truncLE_obj_of_isGE 0 1 (by omega) Y))) X (a := a)
     (by omega)
 
-/-- An object which is both `≤ a` and `≥ a` has cohomology only in degree `a`. -/
+/-- An object which is both $`\le a` and $`\ge a` has cohomology only in degree {lean}`a`. -/
 lemma isZero_homologyZero_shift_obj_of_ne (X : C) (a n : ℤ) [t.IsLE X a] [t.IsGE X a]
     (h : n ≠ a) : IsZero ((t.homologyZero.shift n).obj X) := by
   rcases lt_or_gt_of_ne h with h | h
   · exact t.isZero_homologyZero_shift_obj_of_isGE X a n h
   · exact t.isZero_homologyZero_shift_obj_of_isLE X a n h
 
-/-- For an object bounded above by `n`, vanishing in degree `n` lowers that bound by one. -/
+/-- For an object bounded above by {lean}`n`, vanishing in degree {lean}`n` lowers that bound by
+one. -/
 lemma isLE_of_isZero_homologyZero_shift_obj (X : C) (n : ℤ) [t.IsLE X n]
     (h : IsZero ((t.homologyZero.shift n).obj X)) : t.IsLE X (n - 1) := by
   have : t.IsLE (X⟦n⟧) 0 := t.isLE_shift X n n 0
@@ -87,7 +98,8 @@ lemma isLE_of_isZero_homologyZero_shift_obj (X : C) (n : ℤ) [t.IsLE X n]
   have := (t.isLE_iff_isZero_truncGE_obj (-1) 0 (by omega) _).mpr hz'
   exact t.isLE_of_shift X (n - 1) n (-1)
 
-/-- For an object bounded below by `n`, vanishing in degree `n` raises that bound by one. -/
+/-- For an object bounded below by {lean}`n`, vanishing in degree {lean}`n` raises that bound by
+one. -/
 lemma isGE_of_isZero_homologyZero_shift_obj (X : C) (n : ℤ) [t.IsGE X n]
     (h : IsZero ((t.homologyZero.shift n).obj X)) : t.IsGE X (n + 1) := by
   have hY : t.IsGE (X⟦n⟧) 0 := t.isGE_shift X n n 0
@@ -101,7 +113,8 @@ lemma isGE_of_isZero_homologyZero_shift_obj (X : C) (n : ℤ) [t.IsGE X n]
   have := (t.isGE_iff_isZero_truncLE_obj 0 1 (by omega) _).mpr hz'
   exact t.isGE_of_shift X (n + 1) n 1
 
-/-- For a bounded-above object, vanishing above `n` characterizes the upper t-bound `n`. -/
+/-- For a bounded-above object, vanishing above {lean}`n` characterizes the upper t-bound {lean}`n`.
+-/
 lemma isLE_iff_isZero_homologyZero_shift_obj (X : C) (hX : t.minus X) (n : ℤ) :
     t.IsLE X n ↔ ∀ m : ℤ, n < m → IsZero ((t.homologyZero.shift m).obj X) := by
   refine ⟨fun _ m hm ↦ t.isZero_homologyZero_shift_obj_of_isLE X n m hm, fun h ↦ ?_⟩
@@ -117,7 +130,8 @@ lemma isLE_iff_isZero_homologyZero_shift_obj (X : C) (hX : t.minus X) (n : ℤ) 
       (h _ (by omega))
     exact ih (t.isLE_of_le X (n + (k + 1 : ℕ) - 1) (n + k) (by omega))
 
-/-- For a bounded-below object, vanishing below `n` characterizes the lower t-bound `n`. -/
+/-- For a bounded-below object, vanishing below {lean}`n` characterizes the lower t-bound {lean}`n`.
+-/
 lemma isGE_iff_isZero_homologyZero_shift_obj (X : C) (hX : t.plus X) (n : ℤ) :
     t.IsGE X n ↔ ∀ m : ℤ, m < n → IsZero ((t.homologyZero.shift m).obj X) := by
   refine ⟨fun _ m hm ↦ t.isZero_homologyZero_shift_obj_of_isGE X n m hm, fun h ↦ ?_⟩

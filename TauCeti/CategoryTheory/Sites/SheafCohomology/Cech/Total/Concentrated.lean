@@ -11,23 +11,27 @@ public import TauCeti.Algebra.Homology.TotalComplex.AcyclicAssembly
 public import TauCeti.Algebra.Homology.TotalComplex.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech hypercohomology of complexes concentrated in one degree
 
-Let `P` be a presheaf of integer-graded complexes whose values all vanish outside the degree `k`,
-for instance a presheaf `F` placed in degree `k`. Its total Čech complex on a family `U` is the
-Čech complex of the presheaf `P ⋙ eval k` of degree `k` terms, extended by zero to the integers
-and shifted by `-k` (`TauCeti.CategoryTheory.cechTotalComplexIsoOfIsZero`). These identifications
-commute with refinement maps, so for any system of families they induce
-`H^(k + m)(P) ≅ H^m(P ⋙ eval k)` between Čech hypercohomology and Čech cohomology
-(`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`). In degrees below `k` the Čech
-hypercohomology of `P` vanishes, by
-`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_lt`.
+Let $`P` be a presheaf of integer-graded complexes whose values all vanish outside the degree $`k`,
+for instance a presheaf $`F` placed in degree $`k`. Its total Čech complex on a family $`U` is the
+Čech complex of the presheaf $`P \ggg \operatorname{eval}(k)` of degree $`k` terms, extended by zero
+to the integers and shifted by $`-k`
+({forward}`TauCeti.CategoryTheory.cechTotalComplexIsoOfIsZero`). These identifications commute with
+refinement maps, so for any system of families they induce
+$`H^{k + m}(P) \cong H^m(P \ggg \operatorname{eval}(k))` between Čech hypercohomology and Čech
+cohomology ({forward}`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`). In degrees below $`k`
+the Čech hypercohomology of $`P` vanishes, by
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.QuasiIso")}`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_lt`.
 
 The comparison passes through the flip of the extended Čech bicomplex, which is concentrated in
-its column `k`. Its total complex is that column shifted by `-k`, the column being the Čech
-complex of the degree `k` terms.
+its column $`k`. Its total complex is that column shifted by $`-k`, the column being the Čech
+complex of the degree $`k` terms.
 
 ## References
 
@@ -56,7 +60,7 @@ variable {ι κ : Type w} (U : ι → C) {V : κ → C} (P : Cᵒᵖ ⥤ Cochain
 
 omit [HasCoproducts.{0} A] in
 include hP in
-/-- The rows of the zero-extended Čech bicomplex away from the degree `k` vanish. -/
+/-- The rows of the zero-extended Čech bicomplex away from the degree {lean}`k` vanish. -/
 private lemma isZero_flip_extend_cechComplexFunctor_obj_X (q : ℤ) (hq : q ≠ k) :
     IsZero (HomologicalComplex₂.flip
       (((cechComplexFunctor U).obj P).extend ComplexShape.embeddingUpNat) |>.X q) := by
@@ -64,10 +68,10 @@ private lemma isZero_flip_extend_cechComplexFunctor_obj_X (q : ℤ) (hq : q ≠ 
   apply (ComplexShape.embeddingUpNat.extendFunctor A).map_isZero
   exact (cechComplexFunctor U).map_isZero (Functor.isZero _ fun X ↦ hP X q hq)
 
-/-- **The total Čech complex of a complex concentrated in one degree.** If the values of a
-presheaf of complexes `P` vanish outside the degree `k`, its total Čech complex on a family `U`
-is the Čech complex of the presheaf of degree `k` terms, extended by zero to the integers and
-shifted by `-k`. -/
+/-- *The total Čech complex of a complex concentrated in one degree.* If the values of a presheaf of
+complexes {lean}`P` vanish outside the degree {lean}`k`, its total Čech complex on a family
+{lean}`U` is the Čech complex of the presheaf of degree {lean}`k` terms, extended by zero to the
+integers and shifted by $`-k`. -/
 def cechTotalComplexIsoOfIsZero :
     (cechTotalComplexFunctor U).obj P ≅
       (((cechComplexFunctor U).obj (P ⋙ HomologicalComplex.eval A (ComplexShape.up ℤ) k)).extend
@@ -79,7 +83,7 @@ def cechTotalComplexIsoOfIsZero :
         (isZero_flip_extend_cechComplexFunctor_obj_X U P k hP)).symm ≪≫
     (shiftFunctor _ (-k)).mapIso (extendedCechRowIso U P k)
 
-/-- The comparison `cechTotalComplexIsoOfIsZero` commutes with the maps induced by raw
+/-- The comparison {name}`cechTotalComplexIsoOfIsZero` commutes with the maps induced by raw
 refinements of families. -/
 @[reassoc]
 lemma cechTotalComplexMap_comp_cechTotalComplexIsoOfIsZero_hom
@@ -105,8 +109,8 @@ variable [CategoryWithHomology A] {J : Type t} [Preorder J] (E : J → FormalCop
   (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (k : ℤ) (hP : ∀ X q, q ≠ k → IsZero ((P.obj X).X q))
   (n : ℤ) (m : ℕ) (h : k + m = n)
 
-/-- The fixed-family comparison of total cohomology in degree `n = k + m` with Čech cohomology in
-degree `m`. -/
+/-- The fixed-family comparison of total cohomology in degree $`n = k + m` with Čech cohomology in
+degree {lean}`m`. -/
 private def homologyCechTotalComplexIsoOfIsZero {ι : Type w} (U : ι → C) :
     ((cechTotalComplexFunctor U).obj P).homology n ≅
       ((cechComplexFunctor U).obj (P ⋙ HomologicalComplex.eval A (ComplexShape.up ℤ) k)).homology
@@ -134,10 +138,10 @@ private lemma homologyMap_cechTotalComplexMap_comp_homologyCechTotalComplexIsoOf
     CochainComplex.homologyMap_shift_comp_homologyFunctor_shiftIso_hom_app_assoc,
     HomologicalComplex.extendHomologyIso_hom_naturality]
 
-/-- **Čech hypercohomology of a complex concentrated in one degree.** If the values of a
-presheaf of complexes `P` vanish outside the degree `k`, then for any system of families its
-degree `k + m` Čech hypercohomology is the degree `m` Čech cohomology of the presheaf
-`P ⋙ eval k` of its degree `k` terms. -/
+/-- *Čech hypercohomology of a complex concentrated in one degree.* If the values of a presheaf of
+complexes {lean}`P` vanish outside the degree {lean}`k`, then for any system of families its degree
+$`k + m` Čech hypercohomology is the degree {lean}`m` Čech cohomology of the presheaf
+$`P \ggg \operatorname{eval}(k)` of its degree {lean}`k` terms. -/
 def cechHypercohomologyIsoOfIsZero :
     (cechHypercohomology A E hE n).obj P ≅
       (cechCohomology A E hE m).obj (P ⋙ HomologicalComplex.eval A (ComplexShape.up ℤ) k) :=
@@ -150,9 +154,9 @@ def cechHypercohomologyIsoOfIsZero :
       exact homologyMap_cechTotalComplexMap_comp_homologyCechTotalComplexIsoOfIsZero_hom
         P k hP n m h _)
 
-/-- On the structure map of a family `E j`, `cechHypercohomologyIsoOfIsZero` is induced by
-`cechTotalComplexIsoOfIsZero` on cohomology, followed by the identifications of the cohomology of
-a shifted complex and of an extended complex. -/
+/-- On the structure map of a family {lean}`E j`, {name}`cechHypercohomologyIsoOfIsZero` is induced
+by {name}`cechTotalComplexIsoOfIsZero` on cohomology, followed by the identifications of the
+cohomology of a shifted complex and of an extended complex. -/
 @[reassoc (attr := simp)]
 lemma cechHypercohomologyι_app_cechHypercohomologyIsoOfIsZero_hom (j : J) :
     (cechHypercohomologyι E hE n j).app P ≫ (cechHypercohomologyIsoOfIsZero E hE P k hP n m h).hom =

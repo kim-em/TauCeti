@@ -12,33 +12,40 @@ public import Mathlib.CategoryTheory.Yoneda
 public import TauCeti.CategoryTheory.Subfunctor.Image
 
 import TauCeti.CategoryTheory.Subfunctor.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations of subfunctors
 
-This file records the compatibility of a representing equivalence with the underlying functor
-when the represented presheaf is a subfunctor. For subfunctors of a representable presheaf
-`yoneda.obj (op A)` on `Dᵒᵖ`, inclusion and equality are tested on the points `A ⟶ B`, and
-membership in the range of `yoneda.map q.op` is factorization through `q`.
+This file records the compatibility of a representing equivalence with the underlying functor when
+the represented presheaf is a subfunctor. For subfunctors of a representable presheaf
+$`\operatorname{yoneda.obj}(\operatorname{op} A)` on $`D^{\mathrm{op}}`, inclusion and equality
+are tested on the points $`A \longrightarrow B`, and membership in the range of
+$`\operatorname{yoneda.map}(q^{\mathrm{op}})` is factorization through $`q`.
 
-For a full and faithful functor `φ : C' ⥤ C` and a sieve `R : Subfunctor H_A` cut out uniquely
-by factoring through `q : φ.obj A ⟶ b`, `CategoryTheory.Subfunctor.quotientSieveIso` identifies
-`φ ⋙ H_b ≅ R.toFunctor`.
+For a full and faithful functor $`\varphi : C' \to C` and a sieve $`R`, a subfunctor of $`H_A`, cut
+out uniquely by factoring through $`q : \varphi(A) \longrightarrow b`,
+{forward}`CategoryTheory.Subfunctor.quotientSieveIso` identifies $`\varphi \ggg H_b \cong R`.
 
-It also gives a criterion for the inclusion of a subfunctor `U` of a functor `Y : C ⥤ Type` to be
-relatively representable with respect to `uliftCoyoneda`, that is, for its pull-back along every
-point `Hom(A, -) ⟶ Y` to be corepresentable over `Hom(A, -)`
-(`CategoryTheory.Subfunctor.relativelyRepresentable_ι_of_forall_exists_epi`): it suffices that for
-every point `y ∈ Y(A)` there is an epimorphism `φ : A ⟶ B` through which exactly the morphisms
-along which `y` lands in `U` factor. For functors on commutative rings, such inclusions are the
-affine ones; examples are the loci where given elements vanish (with `φ` a quotient map) or become
-units (with `φ` a localization).
+It also gives a criterion for the inclusion of a subfunctor $`U` of a functor
+$`Y : C \to \mathrm{Type}` to be relatively representable with respect to
+{name (full := CategoryTheory.uliftCoyoneda)}`uliftCoyoneda`, that is, for its pull-back along every
+point $`\operatorname{Hom}(A, -) \longrightarrow Y` to be corepresentable over
+$`\operatorname{Hom}(A, -)`
+({forward}`CategoryTheory.Subfunctor.relativelyRepresentable_ι_of_forall_exists_epi`): it suffices
+that for every point $`y \in Y(A)` there is an epimorphism $`\varphi : A \longrightarrow B` through
+which exactly the morphisms along which $`y` lands in $`U` factor. For functors on commutative
+rings, such inclusions are the affine ones; examples are the loci where given elements vanish (with
+$`\varphi` a quotient map) or become units (with $`\varphi` a localization).
 
 ## References
 
-* `quotientSieveIso` is adapted from `src/Lib/Cohomology/TorsionTheories.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  generalized to arbitrary `CorepresentableBy` functors.
+* {forward (full := CategoryTheory.Subfunctor.quotientSieveIso)}`quotientSieveIso` is adapted from
+  the file src/Lib/Cohomology/TorsionTheories.lean of [grh-lean](https://github.com/lsernau/grh-lean)
+  (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
+  arbitrary {name (full := CategoryTheory.Functor.CorepresentableBy)}`CorepresentableBy` functors.
 -/
 
 public section
@@ -59,40 +66,43 @@ section Yoneda
 
 variable {D : Type u} [Category.{v} D] {A : D}
 
-/-- Subfunctors of `yoneda.obj (op A)` are compared on their points `A ⟶ B`. -/
+/-- Subfunctors of {lean}`yoneda.obj (op A)` are compared on their points $`A \longrightarrow B`. -/
 theorem le_iff_forall_op_mem {G G' : Subfunctor (yoneda.obj (Opposite.op A))} :
     G ≤ G' ↔ ∀ (B : D) (φ : A ⟶ B),
       φ.op ∈ G.obj (Opposite.op (Opposite.op B)) → φ.op ∈ G'.obj (Opposite.op (Opposite.op B)) :=
   ⟨fun h _ _ hφ ↦ h _ hφ, fun h B φ hφ ↦ h B.unop.unop φ.unop hφ⟩
 
-/-- Subfunctors of `yoneda.obj (op A)` are equal when they have the same points `A ⟶ B`. -/
+/-- Subfunctors of {lean}`yoneda.obj (op A)` are equal when they have the same points
+$`A \longrightarrow B`. -/
 theorem eq_iff_forall_op_mem {G G' : Subfunctor (yoneda.obj (Opposite.op A))} :
     G = G' ↔ ∀ (B : D) (φ : A ⟶ B),
       φ.op ∈ G.obj (Opposite.op (Opposite.op B)) ↔ φ.op ∈ G'.obj (Opposite.op (Opposite.op B)) := by
   simp only [le_antisymm_iff, le_iff_forall_op_mem]
   exact ⟨fun h B φ ↦ ⟨h.1 B φ, h.2 B φ⟩, fun h ↦ ⟨fun B φ ↦ (h B φ).1, fun B φ ↦ (h B φ).2⟩⟩
 
-/-- A point `A ⟶ B` lies in the range of `yoneda.map q.op` exactly when it factors through
-`q`. -/
+/-- A point $`A \longrightarrow B` lies in the range of {lean}`yoneda.map q.op` exactly when it
+factors through {lean}`q`. -/
 theorem mem_range_yoneda_map_op_iff {A' : D} (q : A ⟶ A') {B : D} (φ : A ⟶ B) :
     φ.op ∈ (range (yoneda.map q.op)).obj (Opposite.op (Opposite.op B)) ↔
       ∃ ψ : A' ⟶ B, q ≫ ψ = φ := by
   refine ⟨fun ⟨ψ, hψ⟩ ↦ ⟨ψ.unop, Quiver.Hom.op_inj hψ⟩, fun ⟨ψ, hψ⟩ ↦ ⟨ψ.op, ?_⟩⟩
   simp [← hψ]
 
-/-- The action of `yoneda.obj (op A)` on a morphism, read on underlying arrows `A ⟶ B`. -/
+/-- The action of {lean}`yoneda.obj (op A)` on a morphism, read on underlying arrows
+$`A \longrightarrow B`. -/
 theorem unop_yoneda_obj_op_map {B C : Dᵒᵖᵒᵖ} (i : B ⟶ C)
     (φ : (yoneda.obj (Opposite.op A)).obj B) :
     ((yoneda.obj (Opposite.op A)).map i φ).unop = φ.unop ≫ i.unop.unop := by
   simp only [yoneda_obj_map, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, unop_comp]
 
-/-- Restricting the point `φ.op` of `yoneda.obj (op A)` along `v.op.op` gives `(φ ≫ v).op`. -/
+/-- Restricting the point {lean}`φ.op` of {lean}`yoneda.obj (op A)` along {lean}`v.op.op` gives
+{lean}`(φ ≫ v).op`. -/
 theorem yoneda_obj_map_op_op {B C : D} (φ : A ⟶ B) (v : B ⟶ C) :
     (yoneda.obj (Opposite.op A)).map v.op.op φ.op = (φ ≫ v).op :=
   Quiver.Hom.unop_inj (unop_yoneda_obj_op_map _ _)
 
-/-- An arrow `v.op` lies in the sieve of the point `φ.op` of `yoneda.obj (op A)` with respect to a
-subfunctor `G` exactly when `φ ≫ v` lies in `G`. -/
+/-- An arrow {lean}`v.op` lies in the sieve of the point {lean}`φ.op` of {lean}`yoneda.obj (op A)`
+with respect to a subfunctor {lean}`G` exactly when $`\varphi \gg v` lies in {lean}`G`. -/
 theorem mem_sieveOfSection_op_iff (G : Subfunctor (yoneda.obj (Opposite.op A))) {B C : D}
     (φ : A ⟶ B) (v : B ⟶ C) :
     G.sieveOfSection (U := Opposite.op (Opposite.op B)) φ.op v.op ↔
@@ -100,8 +110,8 @@ theorem mem_sieveOfSection_op_iff (G : Subfunctor (yoneda.obj (Opposite.op A))) 
   rw [← yoneda_obj_map_op_op]
   exact Iff.rfl
 
-/-- A point `φ : A' ⟶ B` lies in the preimage of `G` along `yoneda.map ψ.op` exactly when
-`ψ ≫ φ` lies in `G`. -/
+/-- A point $`\varphi : A' \longrightarrow B` lies in the preimage of {lean}`G` along
+{lean}`yoneda.map ψ.op` exactly when $`\psi \gg \varphi` lies in {lean}`G`. -/
 theorem op_mem_preimage_yoneda_map_op_iff {A' : D} (ψ : A ⟶ A')
     (G : Subfunctor (yoneda.obj (Opposite.op A))) {B : D} (φ : A' ⟶ B) :
     φ.op ∈ (G.preimage (yoneda.map ψ.op)).obj (Opposite.op (Opposite.op B)) ↔
@@ -118,9 +128,9 @@ variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C'] (φ : C
   {H_b : C ⥤ Type w} {b : C} (e_b : H_b.CorepresentableBy b)
   (q : φ.obj A ⟶ b)
 
-/-- Given a full and faithful functor `φ : C' ⥤ C` and a morphism `q : φ.obj A ⟶ b`,
-precomposition with `q` followed by lifting along `φ` defines a natural transformation
-`φ ⋙ H_b ⟶ H_A`. -/
+/-- Given a full and faithful functor {lean}`φ : C' ⥤ C` and a morphism {lean}`q : φ.obj A ⟶ b`,
+precomposition with {lean}`q` followed by lifting along {lean}`φ` defines a natural transformation
+{lean}`φ ⋙ H_b ⟶ H_A`. -/
 noncomputable def quotientSieveHom [φ.Full] [φ.Faithful] : (φ ⋙ H_b) ⟶ H_A where
   app d := TypeCat.ofHom fun x ↦ e_A.homEquiv (φ.preimage (q ≫ e_b.homEquiv.symm x))
   naturality {d d'} f := ConcreteCategory.hom_ext _ _ fun x ↦ by
@@ -129,8 +139,8 @@ noncomputable def quotientSieveHom [φ.Full] [φ.Faithful] : (φ ⋙ H_b) ⟶ H_
     rw [← e_A.homEquiv_comp, ← e_b.homEquiv_symm_comp, ← Category.assoc, φ.preimage_comp,
       φ.preimage_map]
 
-/-- Evaluating `quotientSieveHom` on `x : H_b.obj (φ.obj d)` lifts `q ≫ e_b.homEquiv.symm x`
-along `φ` and applies `e_A.homEquiv`. -/
+/-- Evaluating {name}`quotientSieveHom` on {lean}`x : H_b.obj (φ.obj d)` lifts
+{lean}`q ≫ e_b.homEquiv.symm x` along {lean}`φ` and applies {lean}`e_A.homEquiv`. -/
 @[simp]
 theorem quotientSieveHom_app_apply [φ.Full] [φ.Faithful] (d : C') (x : H_b.obj (φ.obj d)) :
     ConcreteCategory.hom (X := H_b.obj (φ.obj d)) (Y := H_A.obj d)
@@ -140,8 +150,8 @@ theorem quotientSieveHom_app_apply [φ.Full] [φ.Faithful] (d : C') (x : H_b.obj
 
 variable (R : Subfunctor H_A)
 
-/-- When `R` consists of morphisms whose images under `φ` factor uniquely through `q`,
-`quotientSieveHom` is a monomorphism. -/
+/-- When {lean}`R` consists of morphisms whose images under {lean}`φ` factor uniquely through
+{lean}`q`, {name}`quotientSieveHom` is a monomorphism. -/
 theorem mono_quotientSieveHom [φ.Full] [φ.Faithful]
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
       ∃! g : b ⟶ φ.obj d, q ≫ g = φ.map f)
@@ -161,8 +171,8 @@ theorem mono_quotientSieveHom [φ.Full] [φ.Faithful]
       exact e_b.homEquiv.symm.injective (h1.trans h2.symm)
   exact NatTrans.mono_of_mono_app _
 
-/-- When `R` consists of morphisms whose images under `φ` factor through `q`, the range
-of `quotientSieveHom` is `R`. -/
+/-- When {lean}`R` consists of morphisms whose images under {lean}`φ` factor through {lean}`q`, the
+range of {name}`quotientSieveHom` is {lean}`R`. -/
 theorem range_quotientSieveHom [φ.Full] [φ.Faithful]
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
       ∃ g : b ⟶ φ.obj d, q ≫ g = φ.map f)
@@ -180,9 +190,10 @@ theorem range_quotientSieveHom [φ.Full] [φ.Faithful]
       simp only [Functor.comp_obj, quotientSieveHom_app_apply, Equiv.symm_apply_apply, hg,
         φ.preimage_map, Equiv.apply_symm_apply])
 
-/-- When `φ : C' ⥤ C` is full and faithful and a sieve `R : Subfunctor H_A` consists of those
-morphisms `f : A ⟶ d` for which `φ.map f` factors uniquely through `q : φ.obj A ⟶ b`, composition
-with `q` identifies `φ ⋙ H_b` with `R.toFunctor`. -/
+/-- When {lean}`φ : C' ⥤ C` is full and faithful and a sieve {lean}`R : Subfunctor H_A` consists of
+those morphisms $`f : A \longrightarrow d` for which $`\varphi(f)` factors uniquely through
+{lean}`q : φ.obj A ⟶ b`, composition with {lean}`q` identifies {lean}`φ ⋙ H_b` with
+{lean}`R.toFunctor`. -/
 noncomputable def quotientSieveIso [φ.Full] [φ.Faithful]
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
       ∃! g : b ⟶ φ.obj d, q ≫ g = φ.map f)
@@ -193,7 +204,8 @@ noncomputable def quotientSieveIso [φ.Full] [φ.Faithful]
   isoOfRangeEq (quotientSieveHom φ e_A e_b q)
     (R.range_quotientSieveHom φ e_A e_b q (fun f hf ↦ (h_factor f hf).exists) h_mem)
 
-/-- Composing the forward map of `quotientSieveIso` with `R.ι` recovers `quotientSieveHom`. -/
+/-- Composing the forward map of {name}`quotientSieveIso` with {lean}`R.ι` recovers
+{name}`quotientSieveHom`. -/
 @[reassoc (attr := simp)]
 theorem quotientSieveIso_hom_ι [φ.Full] [φ.Faithful]
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
@@ -206,8 +218,8 @@ theorem quotientSieveIso_hom_ι [φ.Full] [φ.Faithful]
   isoOfRangeEq_hom_ι _
     (R.range_quotientSieveHom φ e_A e_b q (fun f hf ↦ (h_factor f hf).exists) h_mem)
 
-/-- Evaluating the forward map of `quotientSieveIso` on `x : H_b.obj (φ.obj d)` lifts
-`q ≫ e_b.homEquiv.symm x` along `φ` and applies `e_A.homEquiv`. -/
+/-- Evaluating the forward map of {name}`quotientSieveIso` on {lean}`x : H_b.obj (φ.obj d)` lifts
+{lean}`q ≫ e_b.homEquiv.symm x` along {lean}`φ` and applies {lean}`e_A.homEquiv`. -/
 @[simp]
 theorem quotientSieveIso_hom_app_apply [φ.Full] [φ.Faithful]
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
@@ -223,8 +235,9 @@ theorem quotientSieveIso_hom_app_apply [φ.Full] [φ.Faithful]
   simpa only [NatTrans.comp_app, ConcreteCategory.comp_apply, ι_app, TypeCat.hom_ofHom,
     TypeCat.Fun.coe_mk, Functor.comp_obj, quotientSieveHom_app_apply] using h
 
-/-- The inverse of `quotientSieveIso` at `y : R.toFunctor.obj d` sends `y` to the unique
-morphism `g : b ⟶ φ.obj d` factoring `φ.map (e_A.homEquiv.symm y.val)` through `q`. -/
+/-- The inverse of {name}`quotientSieveIso` at {lean}`y : R.toFunctor.obj d` sends {lean}`y` to the
+unique morphism $`g : b \longrightarrow \varphi(d)` factoring
+{lean}`φ.map (e_A.homEquiv.symm y.val)` through {lean}`q`. -/
 theorem quotientSieveIso_inv_app_spec [φ.Full] [φ.Faithful]
     (h_factor : ∀ {d : C'} (f : A ⟶ d), e_A.homEquiv f ∈ R.obj d →
       ∃! g : b ⟶ φ.obj d, q ≫ g = φ.map f)
@@ -247,10 +260,12 @@ theorem quotientSieveIso_inv_app_spec [φ.Full] [φ.Faithful]
 
 end QuotientSieve
 
-/-- The inclusion of a subfunctor `U` of `Y : C ⥤ Type` is relatively representable with respect to
-`uliftCoyoneda` as soon as, for every point `y ∈ Y(A)`, there is an epimorphism `φ : A ⟶ B` such
-that `y` lands in `U` along a morphism `g : A ⟶ D` exactly when `g` factors through `φ`: the
-pull-back of `U` along the point `Hom(A, -) ⟶ Y` given by `y` is then `Hom(B, -)`. -/
+/-- The inclusion of a subfunctor {lean}`U` of {lean}`Y : C ⥤ Type` is relatively representable with
+respect to {name}`uliftCoyoneda` as soon as, for every point $`y \in Y(A)`, there is an epimorphism
+$`\varphi : A \longrightarrow B` such that $`y` lands in {lean}`U` along a morphism
+$`g : A \longrightarrow D` exactly when {lean}`g` factors through $`\varphi`: the pull-back of
+{lean}`U` along the point $`\operatorname{Hom}(A, -) \longrightarrow Y` given by $`y` is then
+$`\operatorname{Hom}(B, -)`. -/
 theorem relativelyRepresentable_ι_of_forall_exists_epi {C : Type u} [Category.{v} C]
     {Y : C ⥤ Type (max w v)} (U : Subfunctor Y)
     (h : ∀ (A : C) (y : Y.obj A), ∃ (B : C) (φ : A ⟶ B), Epi φ ∧
@@ -287,15 +302,16 @@ section Yoneda
 variable {D : Type u} [Category.{v} D] {A : D} {G : Subfunctor (yoneda.obj (Opposite.op A))}
   {Y : Dᵒᵖ} (e : G.toFunctor.RepresentableBy Y)
 
-/-- The universal point `A ⟶ Y.unop` of a representation of a subfunctor of `yoneda.obj (op A)`.
+/-- The universal point {lean}`A ⟶ Y.unop` of a representation of a subfunctor of
+{lean}`yoneda.obj (op A)`.
 -/
 def universalPoint : A ⟶ Y.unop := (e.homEquiv (𝟙 Y)).val.unop
 
-/-- The universal point is the element of the subfunctor classified by `𝟙 Y`. -/
+/-- The universal point is the element of the subfunctor classified by {lean}`𝟙 Y`. -/
 theorem op_universalPoint : e.universalPoint.op = (e.homEquiv (𝟙 Y)).val := (rfl)
 
-/-- A representation of a subfunctor of `yoneda.obj (op A)` sends `v.op` to the point
-`universalPoint e ≫ v`. -/
+/-- A representation of a subfunctor of {lean}`yoneda.obj (op A)` sends {lean}`v.op` to the point
+{lean}`universalPoint e ≫ v`. -/
 theorem homEquiv_op_val {B : D} (v : Y.unop ⟶ B) :
     (e.homEquiv v.op).val = (e.universalPoint ≫ v).op := by
   rw [← Category.comp_id v.op, homEquiv_comp_val, ← op_universalPoint]

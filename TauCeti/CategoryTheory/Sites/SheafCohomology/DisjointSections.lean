@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.AcyclicResolution
 
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Detection of cohomology by disjoint restrictions
 
@@ -35,8 +37,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{v}] {F : Sheaf J AddCommGrpCat.{v}}
 
 /-- If the restriction maps of the resolution along a family of objects are surjective in degree
-`n` and injective in degree `n + 1`, the family detects zero
-cohomology classes in degree `n + 1`. -/
+{lean}`n` and injective in degree $`n + 1`, the family detects zero
+cohomology classes in degree $`n + 1`. -/
 theorem cohomologyPresheaf_eq_zero_of_restrict_eq_zero
     [HasExt.{v} (Sheaf J AddCommGrpCat.{v})] (R : InjectiveResolution F)
     (n : ℕ) {ι : Type*} {U : C} {V : ι → C} (f : ∀ i, V i ⟶ U)

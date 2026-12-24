@@ -9,42 +9,63 @@ public import Mathlib.CategoryTheory.Sites.CartesianMonoidal
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Sites.CoverLifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of sheafifications on slice sites
 
-Let `J` be a Grothendieck topology on `C` and `U` an object of `C`. This file studies the
-sections of the sheafification, for the slice topology `J.over U`, of a presheaf of types `P` on
-`Over U`.
+Let $`J` be a Grothendieck topology on $`C` and $`U` an object of $`C`. This file studies the
+sections of the sheafification, for the slice topology
+{name}`CategoryTheory.GrothendieckTopology.over` applied to $`J` and $`U`, of a presheaf of types
+$`P` on {name}`CategoryTheory.Over` $`U`.
 
-The sections over the terminal object `Over.mk (𝟙 U)` form a functor `J.sheafifySections U`,
-which preserves finite products and so is monoidal, and the unit of sheafification gives a
-monoidal natural transformation `J.toSheafifySections U` from evaluation at the terminal object.
+The sections over the terminal object $`\operatorname{Over.mk}(\mathbb{1}_U)` form a functor
+{forward}`CategoryTheory.GrothendieckTopology.sheafifySections` applied to $`J` and $`U`, which
+preserves finite products and so is monoidal, and the unit of sheafification gives a monoidal
+natural transformation {forward}`CategoryTheory.GrothendieckTopology.toSheafifySections` applied to
+$`J` and $`U` from evaluation at the terminal object.
 
-The sections over any `T : Over U` are the sections over the terminal object of the
-sheafification of the restriction of `P` to `Over T.left`, along `Over.map T.hom`
-(`J.restrictSectionsOver T`). This restricts along the isomorphism
-`(Over.map T.hom).obj (Over.mk (𝟙 T.left)) ≅ T` and then identifies the restriction of a
-sheafification with the sheafification of the restriction
-(`CategoryTheory.Functor.opCompSheafifyIso`). That identification needs that the morphisms
+The sections over any object $`T` of {name}`CategoryTheory.Over` $`U` are the sections over the
+terminal object of the sheafification of the restriction of $`P` to {name}`CategoryTheory.Over` of
+the object {name}`CategoryTheory.Comma.left` of $`T`, along {name}`CategoryTheory.Over.map` of the
+morphism {name}`CategoryTheory.Comma.hom` of $`T`
+({forward}`CategoryTheory.GrothendieckTopology.restrictSectionsOver` applied to $`J` and $`T`). This
+restricts along the isomorphism
+$`(\operatorname{Over.map}(T.\mathrm{hom}))(\operatorname{Over.mk}(\mathbb{1}_{T.\mathrm{left}})) \cong T`
+and then identifies the restriction of a sheafification with the sheafification of the restriction
+({name}`CategoryTheory.Functor.opCompSheafifyIso`). That identification needs that the morphisms
 inverted by sheafification are the locally bijective ones, on the slice sites involved
-(`CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective`), which holds automatically when the
-presheaves take values in `Type (max u v)` for `C : Type u` with `Category.{v} C`. In particular
-the sections over the terminal object of `Over U` restrict along any `f : V ⟶ U` to sections over
-the terminal object of `Over V` (`J.restrictSections f`). These restrictions are compatible with
-morphisms of `Over U` and with the identity of `U` (`restrictSectionsOver_comp`,
-`restrictSectionsOver_mkId`).
+({name}`CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective`), which holds automatically
+when the presheaves take values in {forward_lean}`Type (max u v)` for $`C : \operatorname{Type}_u`
+with {forward_lean (ns := CategoryTheory.GrothendieckTopology)}`Category.{v} C`. In particular the
+sections over the terminal object of {name}`CategoryTheory.Over` $`U` restrict along any
+$`f : V \longrightarrow U` to sections over the terminal object of {name}`CategoryTheory.Over` $`V`
+({forward}`CategoryTheory.GrothendieckTopology.restrictSections` applied to $`J` and $`f`). These
+restrictions are compatible with morphisms of {name}`CategoryTheory.Over` $`U` and with the identity
+of $`U`
+({forward (full := CategoryTheory.GrothendieckTopology.restrictSectionsOver_comp)}`restrictSectionsOver_comp`,
+{forward (full := CategoryTheory.GrothendieckTopology.restrictSectionsOver_mkId)}`restrictSectionsOver_mkId`).
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.sheafifySections`: sheafification followed by sections over
-  the terminal object, a monoidal functor, with the unit `toSheafifySections`.
-* `CategoryTheory.GrothendieckTopology.restrictSectionsOver`: the sections over `T` as sections
-  over the terminal object of the sheafification of the restriction to `Over T.left`, with the
-  computation rules `restrictSectionsOver_app_apply` and `restrictSectionsOver_app_toSheafify`.
-* `CategoryTheory.GrothendieckTopology.restrictSections`: the restriction along `f : V ⟶ U` of
-  sections over the terminal object, a monoidal natural transformation, with
-  `restrictSections_app_apply` and `restrictSections_app_toSheafifySections`.
+* {forward}`CategoryTheory.GrothendieckTopology.sheafifySections`: sheafification followed by
+  sections over the terminal object, a monoidal functor, with the unit
+  {forward (full := CategoryTheory.GrothendieckTopology.toSheafifySections)}`toSheafifySections`.
+* {forward}`CategoryTheory.GrothendieckTopology.restrictSectionsOver`: the sections over $`T` as
+  sections over the terminal object of the sheafification of the restriction to
+  {name}`CategoryTheory.Over` of the object {name}`CategoryTheory.Comma.left` of $`T`, with the
+  computation rules
+  {forward (full := CategoryTheory.GrothendieckTopology.restrictSectionsOver_app_apply)}`restrictSectionsOver_app_apply`
+  and
+  {forward (full := CategoryTheory.GrothendieckTopology.restrictSectionsOver_app_toSheafify)}`restrictSectionsOver_app_toSheafify`.
+* {forward}`CategoryTheory.GrothendieckTopology.restrictSections`: the restriction along
+  $`f : V \longrightarrow U` of sections over the terminal object, a monoidal natural
+  transformation, with
+  {forward (full := CategoryTheory.GrothendieckTopology.restrictSections_app_apply)}`restrictSections_app_apply`
+  and
+  {forward (full := CategoryTheory.GrothendieckTopology.restrictSections_app_toSheafifySections)}`restrictSections_app_toSheafifySections`.
 -/
 
 public section
@@ -63,8 +84,8 @@ section sheafifySections
 
 variable (U : C) [HasSheafify (J.over U) (Type v')]
 
-/-- The functor sending a presheaf of types on `Over U` to the sections of its sheafification
-over the terminal object `Over.mk (𝟙 U)`. -/
+/-- The functor sending a presheaf of types on {lean}`Over U` to the sections of its sheafification
+over the terminal object {lean}`Over.mk (𝟙 U)`. -/
 -- The body is exposed so that its values are the sections of a sheafification.
 @[expose] def sheafifySections : ((Over U)ᵒᵖ ⥤ Type v') ⥤ Type v' :=
   CategoryTheory.sheafification (J.over U) (Type v') ⋙ (evaluation _ _).obj (op (Over.mk (𝟙 U)))
@@ -74,7 +95,8 @@ instance preservesFiniteProducts_sheafifySections :
   dsimp [sheafifySections]
   infer_instance
 
-/-- The monoidal structure of `J.sheafifySections U`, from its preservation of finite products. -/
+/-- The monoidal structure of {lean}`J.sheafifySections U`, from its preservation of finite
+products. -/
 instance monoidalSheafifySections : (J.sheafifySections U).Monoidal := .ofChosenFiniteProducts _
 
 /-- The value at the terminal object of the unit of sheafification. -/
@@ -89,8 +111,9 @@ lemma toSheafifySections_app (P : (Over U)ᵒᵖ ⥤ Type v') :
 
 variable {J U}
 
-/-- The monoidal structure of `J.sheafifySections U` is compatible with the unit of
-sheafification: the pair of images of `x` and `y` corresponds to the image of `(x, y)`. -/
+/-- The monoidal structure of {lean}`J.sheafifySections U` is compatible with the unit of
+sheafification: the pair of images of {lean}`x` and {lean}`y` corresponds to the image of $`(x, y)`.
+-/
 lemma μ_toSheafifySections {P Q : (Over U)ᵒᵖ ⥤ Type v'} (x : P.obj (op (Over.mk (𝟙 U))))
     (y : Q.obj (op (Over.mk (𝟙 U)))) :
     μ (J.sheafifySections U) P Q ((J.toSheafifySections U).app P x,
@@ -115,8 +138,8 @@ lemma μ_toSheafifySections {P Q : (Over U)ᵒᵖ ⥤ Type v'} (x : P.obj (op (O
     ConcreteCategory.comp_apply] at this
   exact this.symm
 
-/-- The monoidal structure of `J.sheafifySections U` is compatible with the unit of
-sheafification: the unit `ε` is the image of the point of the terminal presheaf. -/
+/-- The monoidal structure of {lean}`J.sheafifySections U` is compatible with the unit of
+sheafification: the unit {name}`ε` is the image of the point of the terminal presheaf. -/
 lemma ε_toSheafifySections :
     ε (J.sheafifySections U) PUnit.unit =
       (J.toSheafifySections U).app (𝟙_ ((Over U)ᵒᵖ ⥤ Type v')) PUnit.unit := by
@@ -127,8 +150,9 @@ lemma ε_toSheafifySections :
   exact (ConcreteCategory.congr_hom (NatTrans.IsMonoidal.unit (τ := J.toSheafifySections U))
     PUnit.unit).symm
 
-/-- The image under `J.sheafifySections U` of a morphism `toUnit P ≫ y` that factors through the
-terminal presheaf is constant, with value the image of the global section given by `y`. -/
+/-- The image under {lean}`J.sheafifySections U` of a morphism $`\operatorname{toUnit}(P) \gg y`
+that factors through the terminal presheaf is constant, with value the image of the global section
+given by {lean}`y`. -/
 lemma sheafifySections_map_toUnit_comp {P Q : (Over U)ᵒᵖ ⥤ Type v'}
     (y : 𝟙_ ((Over U)ᵒᵖ ⥤ Type v') ⟶ Q) (a : (J.sheafifySections U).obj P) :
     (J.sheafifySections U).map (CartesianMonoidalCategory.toUnit P ≫ y) a =
@@ -139,14 +163,14 @@ lemma sheafifySections_map_toUnit_comp {P Q : (Over U)ᵒᵖ ⥤ Type v'}
 
 end sheafifySections
 
-/-- Sheafification on the slice site over `(Over.mk f).left`, which is the slice site over the
-source `Y` of `f`. -/
+/-- Sheafification on the slice site over {lean}`(Over.mk f).left`, which is the slice site over the
+source {lean}`Y` of {lean}`f`. -/
 instance hasSheafify_over_mk_left {X Y : C} (f : Y ⟶ X) [HasSheafify (J.over Y) (Type v')] :
     HasSheafify (J.over (Over.mk f).left) (Type v') :=
   inferInstanceAs (HasSheafify (J.over Y) (Type v'))
 
-/-- On the slice site over `(Over.mk f).left`, which is the slice site over the source `Y` of `f`,
-the morphisms inverted by sheafification are the locally bijective ones. -/
+/-- On the slice site over {lean}`(Over.mk f).left`, which is the slice site over the source
+{lean}`Y` of {lean}`f`, the morphisms inverted by sheafification are the locally bijective ones. -/
 instance wEqualsLocallyBijective_over_mk_left {X Y : C} (f : Y ⟶ X)
     [(J.over Y).WEqualsLocallyBijective (Type v')] :
     (J.over (Over.mk f).left).WEqualsLocallyBijective (Type v') :=
@@ -156,10 +180,10 @@ section restrictSections
 
 variable {U : C} [HasSheafify (J.over U) (Type v')] [(J.over U).WEqualsLocallyBijective (Type v')]
 
-/-- The sections over `T : Over U` of the sheafification of a presheaf `P` on `Over U`, as
-sections over the terminal object of the sheafification of the restriction of `P` to
-`Over T.left`. This is the restriction of sheafifications along `Over.map T.hom`
-(`Functor.opCompSheafifyIso`), evaluated at the terminal object. -/
+/-- The sections over {lean}`T : Over U` of the sheafification of a presheaf $`P` on {lean}`Over U`,
+as sections over the terminal object of the sheafification of the restriction of $`P` to
+{lean}`Over T.left`. This is the restriction of sheafifications along {lean}`Over.map T.hom`
+({name}`Functor.opCompSheafifyIso`), evaluated at the terminal object. -/
 def restrictSectionsOver (T : Over U) [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] :
     CategoryTheory.sheafification (J.over U) (Type v') ⋙ (evaluation _ _).obj (op T) ⟶
@@ -183,9 +207,9 @@ def restrictSectionsOver (T : Over U) [HasSheafify (J.over T.left) (Type v')]
           h).trans (Category.assoc _ _ _).symm)
 
 variable {J} in
-/-- The computation rule for `restrictSectionsOver`: a section over `T` is restricted along
-`Over.mapObjMkIdHom T`, and then the restriction of the sheafification is identified with the
-sheafification of the restriction. -/
+/-- The computation rule for {name}`restrictSectionsOver`: a section over {lean}`T` is restricted
+along {lean}`Over.mapObjMkIdHom T`, and then the restriction of the sheafification is identified
+with the sheafification of the restriction. -/
 lemma restrictSectionsOver_app_apply (T : Over U) [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] (P : (Over U)ᵒᵖ ⥤ Type v')
     (t : (CategoryTheory.sheafify (J.over U) P).obj (op T)) :
@@ -196,8 +220,8 @@ lemma restrictSectionsOver_app_apply (T : Over U) [HasSheafify (J.over T.left) (
   (rfl)
 
 variable {J} in
-/-- `restrictSectionsOver` sends the image of a section of `P` over `T` to the image of its
-restriction. -/
+/-- {name}`restrictSectionsOver` sends the image of a section of {lean}`P` over {lean}`T` to the
+image of its restriction. -/
 lemma restrictSectionsOver_app_toSheafify (T : Over U) [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] (P : (Over U)ᵒᵖ ⥤ Type v')
     (x : P.obj (op T)) :
@@ -212,9 +236,10 @@ lemma restrictSectionsOver_app_toSheafify (T : Over U) [HasSheafify (J.over T.le
     ((Over.map T.hom).whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom (J.over T.left) (J.over U)
       P) (op (Over.mk (𝟙 T.left)))) _
 
-/-- The component of `restrictSectionsOver` at `P` as an isomorphism: it restricts along the
-isomorphism `Over.mapMkIso (𝟙 T.left) _` from `(Over.map T.hom).obj (Over.mk (𝟙 T.left))` to
-`T`, and then applies the comparison isomorphism of sheafifications. -/
+/-- The component of {name}`restrictSectionsOver` at {lean}`P` as an isomorphism: it restricts along
+the isomorphism {lean}`Over.mapMkIso (𝟙 T.left) _` from
+{lean}`(Over.map T.hom).obj (Over.mk (𝟙 T.left))` to {lean}`T`, and then applies the comparison
+isomorphism of sheafifications. -/
 def restrictSectionsOverIso (T : Over U) [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] (P : (Over U)ᵒᵖ ⥤ Type v') :
     (CategoryTheory.sheafify (J.over U) P).obj (op T) ≅
@@ -224,7 +249,8 @@ def restrictSectionsOverIso (T : Over U) [HasSheafify (J.over T.left) (Type v')]
     ((Over.map T.hom).opCompSheafifyIso (J.over T.left) (J.over U) P).app
       (op (Over.mk (𝟙 T.left)))
 
-/-- The components of `restrictSectionsOver` are the isomorphisms `restrictSectionsOverIso`. -/
+/-- The components of {name}`restrictSectionsOver` are the isomorphisms
+{name}`restrictSectionsOverIso`. -/
 lemma restrictSectionsOver_app (T : Over U) [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] (P : (Over U)ᵒᵖ ⥤ Type v') :
     (J.restrictSectionsOver T).app P = (J.restrictSectionsOverIso T P).hom := (rfl)
@@ -239,8 +265,8 @@ variable {V : C} [HasSheafify (J.over V) (Type v')] [(J.over V).WEqualsLocallyBi
   (f : V ⟶ U)
 
 /-- Restricting the sections over the terminal object of the sheafification of a presheaf on
-`Over U` along `f : V ⟶ U`: the sections over `Over.mk (𝟙 V)` of the sheafification of the
-restriction of the presheaf to `Over V`. -/
+{lean}`Over U` along $`f : V \longrightarrow U`: the sections over {lean}`Over.mk (𝟙 V)` of the
+sheafification of the restriction of the presheaf to {lean}`Over V`. -/
 def restrictSections :
     J.sheafifySections U ⟶
       (Functor.whiskeringLeft _ _ (Type v')).obj (Over.map f).op ⋙ J.sheafifySections V :=
@@ -253,9 +279,9 @@ lemma restrictSections_app {P : (Over U)ᵒᵖ ⥤ Type v'} (s : (J.sheafifySect
       ((CategoryTheory.sheafify (J.over U) P).map (Over.mkIdTerminal.from (Over.mk f)).op s) :=
   (rfl)
 
-/-- The computation rule for `restrictSections`: a section over the terminal object is restricted
-to `(Over.map f).obj (Over.mk (𝟙 V))`, and then the restriction of the sheafification is
-identified with the sheafification of the restriction. -/
+/-- The computation rule for {name}`restrictSections`: a section over the terminal object is
+restricted to {lean}`(Over.map f).obj (Over.mk (𝟙 V))`, and then the restriction of the
+sheafification is identified with the sheafification of the restriction. -/
 lemma restrictSections_app_apply {P : (Over U)ᵒᵖ ⥤ Type v'} (s : (J.sheafifySections U).obj P) :
     (J.restrictSections f).app P s =
       ((Over.map f).opCompSheafifyIso (J.over V) (J.over U) P).hom.app (op (Over.mk (𝟙 V)))
@@ -274,8 +300,8 @@ lemma restrictSections_app_apply {P : (Over U)ᵒᵖ ⥤ Type v'} (s : (J.sheafi
   -- `(Over.mk f).left = V` and `(Over.mk f).hom = f`, so `h` is applied by `exact`.
   exact congrArg _ (h s).symm
 
-/-- `restrictSections` sends the image of a section of `P` over the terminal object to the image
-of its restriction. -/
+/-- {name}`restrictSections` sends the image of a section of {lean}`P` over the terminal object to
+the image of its restriction. -/
 lemma restrictSections_app_toSheafifySections (P : (Over U)ᵒᵖ ⥤ Type v')
     (x : P.obj (op (Over.mk (𝟙 U)))) :
     (J.restrictSections f).app P ((J.toSheafifySections U).app P x) =
@@ -292,9 +318,9 @@ lemma restrictSections_app_toSheafifySections (P : (Over U)ᵒᵖ ⥤ Type v')
       ((Over.map f).whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom (J.over V) (J.over U) P)
         (op (Over.mk (𝟙 V)))) _)
 
-/-- Restricting sections over `T` to the terminal object and then along `p.left` is restricting
-them along `p : T' ⟶ T` and then to the terminal object, up to the identification
-`Over.mapCompOfHom p` of the restrictions of `P`. -/
+/-- Restricting sections over {lean}`T` to the terminal object and then along {lean}`p.left` is
+restricting them along $`p : T' \longrightarrow T` and then to the terminal object, up to the
+identification {lean}`Over.mapCompOfHom p` of the restrictions of {lean}`P`. -/
 lemma restrictSectionsOver_comp {T T' : Over U} [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] [HasSheafify (J.over T'.left) (Type v')]
     [(J.over T'.left).WEqualsLocallyBijective (Type v')] (p : T' ⟶ T) (P : (Over U)ᵒᵖ ⥤ Type v')
@@ -344,8 +370,9 @@ lemma restrictSectionsOver_comp {T T' : Over U} [HasSheafify (J.over T.left) (Ty
   refine (ConcreteCategory.congr_hom hC _).symm.trans ?_
   exact congrArg (((Over.map T'.hom).opCompSheafifyIso (J.over T'.left) (J.over U) P).hom.app _) h₂
 
-/-- Restricting sections over the terminal object of `Over U` to the terminal object gives them
-back, up to the identification `Over.mapId U` of `Over.map (𝟙 U)` with the identity. -/
+/-- Restricting sections over the terminal object of {lean}`Over U` to the terminal object gives
+them back, up to the identification {lean}`Over.mapId U` of {lean}`Over.map (𝟙 U)` with the
+identity. -/
 lemma restrictSectionsOver_mkId (P : (Over U)ᵒᵖ ⥤ Type v')
     (s : (J.sheafifySections U).obj P) :
     (J.sheafifySections U).map (Functor.whiskerRight (NatTrans.op (Over.mapId U).inv) P)

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Triangulated.WeakKernels
 public import TauCeti.CategoryTheory.Limits.WeakLimits.WeakCokernels
 
+set_option doc.verso true
+
 /-!
 # Weak cokernels from distinguished triangles
 

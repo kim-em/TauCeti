@@ -12,23 +12,26 @@ public import TauCeti.Algebra.Homology.TotalComplex.Homotopy
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 
 import TauCeti.Algebra.Homology.Embedding.MapExtend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total Čech complexes and refinement homotopies
 
 For a presheaf of integer-graded cochain complexes, take its native tuple Čech complex,
 extend its nonnegative Čech grading by zero to the integers, and form the native direct-sum
-total complex. The total differential is `δ + (-1)^p d` on Čech degree `p`. No covering
+total complex. The total differential is $`\delta + (-1)^p d` on Čech degree $`p`. No covering
 condition or topological hypothesis is needed.
 
-Actual morphisms of indexed families induce contravariant maps of totals. Two such morphisms
-induce homotopic maps, by extending and totalizing the Čech prism. Consequently their maps on
-total cohomology agree. This is the refinement independence needed before taking a colimit of
-fixed-cover hypercohomology groups. The refinement maps form a natural transformation of functors
-of the coefficients (`TauCeti.CategoryTheory.cechTotalComplexNatTrans`), and the prism is natural
-in the coefficients too (`TauCeti.CategoryTheory.cechTotalComplexMapHomotopy_hom_naturality`).
-The construction allows unbounded coefficient complexes;
-no convergence or derived comparison is asserted for them.
+Actual morphisms of indexed families induce contravariant maps of totals. Two such morphisms induce
+homotopic maps, by extending and totalizing the Čech prism. Consequently their maps on total
+cohomology agree. This is the refinement independence needed before taking a colimit of fixed-cover
+hypercohomology groups. The refinement maps form a natural transformation of functors of the
+coefficients ({forward}`TauCeti.CategoryTheory.cechTotalComplexNatTrans`), and the prism is natural
+in the coefficients too
+({forward}`TauCeti.CategoryTheory.cechTotalComplexMapHomotopy_hom_naturality`). The construction
+allows unbounded coefficient complexes; no convergence or derived comparison is asserted for them.
 
 ## References
 
@@ -56,7 +59,7 @@ instance hasProducts_cochainComplex : HasProducts.{w} (CochainComplex A ℤ) whe
 
 variable (P : Cᵒᵖ ⥤ CochainComplex A ℤ)
 
-/-- Evaluation in internal degree `q` identifies a row of the zero-extended Čech bicomplex
+/-- Evaluation in internal degree {lean}`q` identifies a row of the zero-extended Čech bicomplex
 with the zero extension of the Čech complex of the evaluated coefficients. -/
 def extendedCechRowIso (q : ℤ) :
     (HomologicalComplex₂.flip
@@ -129,9 +132,9 @@ lemma extendedCechRowIso_hom_comp_cechComplexMap
 variable [HasCoproducts.{0} A]
 
 /-- The direct-sum total Čech complex of a presheaf of cochain complexes, functorial in its
-coefficients. The Čech grading is extended by zero from `ℕ` to `ℤ` before totalization.
-The composite functor is exposed with its object field given by the native total, so native
-total inclusions and maps also match simplification lemmas at implicit transparency. -/
+coefficients. The Čech grading is extended by zero from $`\mathbb{N}` to $`\mathbb{Z}` before
+totalization. The composite functor is exposed with its object field given by the native total, so
+native total inclusions and maps also match simplification lemmas at implicit transparency. -/
 @[expose, implicit_reducible]
 def cechTotalComplexFunctor :
     (Cᵒᵖ ⥤ CochainComplex A ℤ) ⥤ CochainComplex A ℤ :=
@@ -222,8 +225,8 @@ lemma cechTotalComplexMap_naturality {Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α 
     cechTotalComplexMap_def, cechTotalComplexMap_def]
   exact h
 
-/-- The totalized refinement prism. Its homotopy equation is `T_φ - T_ψ = DH + HD`,
-as for the native Čech prism. Swapping `φ` and `ψ` gives the opposite difference. -/
+/-- The totalized refinement prism. Its homotopy equation is $`T_\varphi - T_\psi = DH + HD`,
+as for the native Čech prism. Swapping {lean}`φ` and {lean}`ψ` gives the opposite difference. -/
 def cechTotalComplexMapHomotopy
     (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
     Homotopy (cechTotalComplexMap P φ) (cechTotalComplexMap P ψ) :=
@@ -231,7 +234,7 @@ def cechTotalComplexMapHomotopy
     (ComplexShape.up ℤ)
 
 /-- On each total summand the refinement prism is the extended Čech prism, with no extra
-sign. The inclusion on the right has bidegree `(p - 1,q)`. -/
+sign. The inclusion on the right has bidegree $`(p - 1,q)`. -/
 @[reassoc]
 lemma ι_cechTotalComplexMapHomotopy_hom
     (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (p q n : ℤ)
@@ -256,7 +259,7 @@ lemma homologyMap_cechTotalComplexMap_eq
 
 /-- The refinement maps of total Čech complexes induced by a morphism of families, as a natural
 transformation of functors of the presheaf of coefficient complexes. Its components are the
-refinement maps `cechTotalComplexMap` by definition, which the spectral objects of total Čech
+refinement maps {name}`cechTotalComplexMap` by definition, which the spectral objects of total Čech
 complexes use to compare homotopies of components. -/
 @[expose]
 def cechTotalComplexNatTrans (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -312,7 +315,8 @@ private lemma extendMap_comp_extend_cechComplexMapHomotopy_hom
       fun i hi ↦ hp ⟨i, hi⟩
 
 /-- The totalized refinement prism is natural in the presheaf of coefficient complexes: its
-components commute with the maps of total Čech complexes induced by a morphism `α : P ⟶ Q`. -/
+components commute with the maps of total Čech complexes induced by a morphism
+$`\alpha : P \longrightarrow Q`. -/
 @[reassoc]
 theorem cechTotalComplexMapHomotopy_hom_naturality {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ}
     (α : P ⟶ Q) (φ ψ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (n m : ℤ) :

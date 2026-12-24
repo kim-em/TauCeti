@@ -12,36 +12,46 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import TauCeti.Algebra.Homology.Ext.Basic
 
 import TauCeti.CategoryTheory.Sites.FreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free abelian sheaves on universe-lifted representables
 
-Let `C` be a site whose morphisms live in the universe `v`. Sheafification of presheaves of
-abelian groups of the universe `v` need not exist on a large site. The constructions here instead
-assume sheafification of presheaves of abelian groups of a universe `max w v`; choosing the
-coefficient universe large enough (for instance, containing the universe of the objects of `C`)
+Let $`C` be a site whose morphisms live in the universe $`v`. Sheafification of presheaves of
+abelian groups of the universe $`v` need not exist on a large site. The constructions here instead
+assume sheafification of presheaves of abelian groups of a universe $`\max(w, v)`; choosing the
+coefficient universe large enough (for instance, containing the universe of the objects of $`C`)
 provides it in the intended applications. Cohomology with coefficients in such universe-lifted
-sheaves is computed as `Ext` out of the sheafified free abelian sheaf on the universe lift of a
-representable presheaf, `ℤ[ULift (yoneda.obj U)]`.
+sheaves is computed as $`\operatorname{Ext}` out of the sheafified free abelian sheaf on the
+universe lift of a representable presheaf,
+$`\mathbb{Z}[\operatorname{ULift}(\operatorname{yoneda}(U))]`.
 
 This file records the universal property of that free sheaf: morphisms out of it into an abelian
-sheaf `F` are the sections of `F` over `U`, naturally in `U` and in `F`. In degree zero this
-identifies `Ext` from the free sheaf on `U` with the sections over `U`. It is the
-universe-lifted counterpart of `TauCeti.CategoryTheory.freeYonedaSheafSectionsEquiv` and
-`TauCeti.CategoryTheory.cohomologyZeroSectionsEquiv`, which treat values in the morphism
-universe `v` of the site. The universal property is the specialisation, to the free-forgetful
-adjunction of abelian groups, of `CategoryTheory.Adjunction.uliftFreeYonedaSectionsAddEquiv`,
-which composes the sheafification adjunction, the coefficient adjunction, and Mathlib's
-`CategoryTheory.uliftYonedaEquiv` in place of the Yoneda equivalence.
+sheaf $`F` are the sections of $`F` over $`U`, naturally in $`U` and in $`F`. In degree zero this
+identifies $`\operatorname{Ext}` from the free sheaf on $`U` with the sections over $`U`. It is the
+universe-lifted counterpart of
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda")}`TauCeti.CategoryTheory.freeYonedaSheafSectionsEquiv`
+and
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda")}`TauCeti.CategoryTheory.cohomologyZeroSectionsEquiv`,
+which treat values in the morphism universe $`v` of the site. The universal property is the
+specialisation, to the free-forgetful adjunction of abelian groups, of
+{name}`CategoryTheory.Adjunction.uliftFreeYonedaSectionsAddEquiv`, which composes the sheafification
+adjunction, the coefficient adjunction, and Mathlib's {name}`CategoryTheory.uliftYonedaEquiv` in
+place of the Yoneda equivalence.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.uliftFreeYonedaSheafFunctor J`: the functor `U ↦ ℤ[ULift (yoneda U)]`
-  into abelian sheaves of the universe `max w v`;
-* `TauCeti.CategoryTheory.uliftFreeYonedaSheafSectionsEquiv`: morphisms out of `ℤ[ULift (yoneda U)]`
-  are sections over `U`, with naturality in `U` and in the coefficient sheaf;
-* `TauCeti.CategoryTheory.extZeroUliftFreeYonedaSheafEquiv`: degree-zero `Ext` out of
-  `ℤ[ULift (yoneda U)]` is the group of sections over `U`, again naturally in both variables.
+* {forward}`TauCeti.CategoryTheory.uliftFreeYonedaSheafFunctor` applied to $`J`: the functor
+  $`U \mapsto \mathbb{Z}[\operatorname{ULift}(\operatorname{yoneda}(U))]` into abelian sheaves of
+  the universe $`\max(w, v)`;
+* {forward}`TauCeti.CategoryTheory.uliftFreeYonedaSheafSectionsEquiv`: morphisms out of
+  $`\mathbb{Z}[\operatorname{ULift}(\operatorname{yoneda}(U))]` are sections over $`U`, with
+  naturality in $`U` and in the coefficient sheaf;
+* {forward}`TauCeti.CategoryTheory.extZeroUliftFreeYonedaSheafEquiv`: degree-zero
+  $`\operatorname{Ext}` out of $`\mathbb{Z}[\operatorname{ULift}(\operatorname{yoneda}(U))]` is the
+  group of sections over $`U`, again naturally in both variables.
 -/
 
 public section
@@ -62,27 +72,29 @@ section Sections
 
 variable [HasWeakSheafify J AddCommGrpCat.{max w v}]
 
-/-- The sheafification of the free abelian presheaf on the universe lift of `yoneda.obj U`,
-functorial in `U`. Its values are abelian groups of the universe `max w v`.
+/-- The sheafification of the free abelian presheaf on the universe lift of
+$`\operatorname{yoneda}(U)`, functorial in $`U`. Its values are abelian groups of the universe
+$`\max(w, v)`.
 
-The body is exposed so that the characteristic lemmas of `uliftFreeYonedaSheafSectionsEquiv`,
-which pass through the sheafification adjunction at the presheaf it sheafifies, can be stated. -/
+The body is exposed so that the characteristic lemmas of
+{forward}`uliftFreeYonedaSheafSectionsEquiv`, which pass through the sheafification adjunction at
+the presheaf it sheafifies, can be stated. -/
 @[expose]
 def uliftFreeYonedaSheafFunctor : C ⥤ _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v} :=
   uliftYoneda.{w} ⋙ (Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free ⋙
     presheafToSheaf J AddCommGrpCat.{max w v}
 
-/-- Morphisms from the free abelian sheaf on the universe-lifted representable presheaf of `U`
-to an abelian sheaf `F` are additively equivalent to the sections of `F` over `U`. This is
-`CategoryTheory.Adjunction.uliftFreeYonedaSectionsAddEquiv` for the free-forgetful adjunction of
-abelian groups. -/
+/-- Morphisms from the free abelian sheaf on the universe-lifted representable presheaf of {lean}`U`
+to an abelian sheaf {lean}`F` are additively equivalent to the sections of {lean}`F` over {lean}`U`.
+This is {name}`CategoryTheory.Adjunction.uliftFreeYonedaSectionsAddEquiv` for the free-forgetful
+adjunction of abelian groups. -/
 def uliftFreeYonedaSheafSectionsEquiv (U : C)
     (F : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v}) :
     ((uliftFreeYonedaSheafFunctor.{w} J).obj U ⟶ F) ≃+ F.obj.obj (op U) :=
   AddCommGrpCat.adj.uliftFreeYonedaSectionsAddEquiv (A := 𝟭 AddCommGrpCat) J U F
 
-/-- The equivalence `uliftFreeYonedaSheafSectionsEquiv` evaluates the composite of the
-sheafification and free-forgetful adjunctions at the canonical element `ULift.up (𝟙 U)`. -/
+/-- The equivalence {name}`uliftFreeYonedaSheafSectionsEquiv` evaluates the composite of the
+sheafification and free-forgetful adjunctions at the canonical element {lean}`ULift.up (𝟙 U)`. -/
 lemma uliftFreeYonedaSheafSectionsEquiv_apply (U : C)
     (F : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v})
     (f : (uliftFreeYonedaSheafFunctor.{w} J).obj U ⟶ F) :
@@ -92,7 +104,8 @@ lemma uliftFreeYonedaSheafSectionsEquiv_apply (U : C)
   (AddCommGrpCat.adj.uliftFreeYonedaSectionsAddEquiv_apply (A := 𝟭 AddCommGrpCat) J U F f).trans
     (AddCommGrpCat.adj.uliftFreeYonedaSectionsEquiv_apply J U F f)
 
-/-- The equivalence `uliftFreeYonedaSheafSectionsEquiv` is natural in the coefficient sheaf. -/
+/-- The equivalence {name}`uliftFreeYonedaSheafSectionsEquiv` is natural in the coefficient sheaf.
+-/
 @[simp]
 lemma uliftFreeYonedaSheafSectionsEquiv_naturality_right {U : C}
     {F G : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v}}
@@ -102,8 +115,9 @@ lemma uliftFreeYonedaSheafSectionsEquiv_naturality_right {U : C}
   AddCommGrpCat.adj.uliftFreeYonedaSectionsAddEquiv_naturality_right
     (A := 𝟭 AddCommGrpCat) J f g
 
-/-- The equivalence `uliftFreeYonedaSheafSectionsEquiv` is natural in the object of the site:
-precomposing with the map induced by `i : U ⟶ V` is restricting sections along `i`. -/
+/-- The equivalence {name}`uliftFreeYonedaSheafSectionsEquiv` is natural in the object of the site:
+precomposing with the map induced by $`i : U \longrightarrow V` is restricting sections along
+{lean}`i`. -/
 lemma uliftFreeYonedaSheafSectionsEquiv_naturality_left {U V : C} (i : U ⟶ V)
     (F : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v})
     (f : (uliftFreeYonedaSheafFunctor.{w} J).obj V ⟶ F) :
@@ -112,7 +126,7 @@ lemma uliftFreeYonedaSheafSectionsEquiv_naturality_left {U V : C} (i : U ⟶ V)
   AddCommGrpCat.adj.uliftFreeYonedaSectionsAddEquiv_naturality_left
     (A := 𝟭 AddCommGrpCat) J i F f
 
-/-- The inverse of `uliftFreeYonedaSheafSectionsEquiv` is natural in the coefficient sheaf. -/
+/-- The inverse of {name}`uliftFreeYonedaSheafSectionsEquiv` is natural in the coefficient sheaf. -/
 @[simp]
 lemma uliftFreeYonedaSheafSectionsEquiv_symm_naturality_right {U : C}
     {F G : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v}} (s : F.obj.obj (op U))
@@ -122,8 +136,8 @@ lemma uliftFreeYonedaSheafSectionsEquiv_symm_naturality_right {U : C}
   rw [AddEquiv.eq_symm_apply, uliftFreeYonedaSheafSectionsEquiv_naturality_right,
     AddEquiv.apply_symm_apply]
 
-/-- A morphism sending a section on `U` to the restriction of a section on `V` induces the
-same map out of the free sheaf on `U` as precomposition along `i`. -/
+/-- A morphism sending a section on {lean}`U` to the restriction of a section on {lean}`V` induces
+the same map out of the free sheaf on {lean}`U` as precomposition along {lean}`i`. -/
 lemma uliftFreeYonedaSheafSectionsEquiv_symm_comp_eq_map_comp {U V : C} (i : U ⟶ V)
     {F G : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v}} (g : F ⟶ G)
     (q : F.obj.obj (op U)) (p : G.obj.obj (op V))
@@ -143,8 +157,8 @@ section Ext
 variable {J} [HasSheafify J AddCommGrpCat.{max w v}]
   [HasExt.{w'} (_root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v})]
 
-/-- Degree-zero `Ext` out of the free abelian sheaf on the universe-lifted representable presheaf
-of `U` is the group of sections over `U`. -/
+/-- Degree-zero $`\operatorname{Ext}` out of the free abelian sheaf on the universe-lifted
+representable presheaf of {lean}`U` is the group of sections over {lean}`U`. -/
 def extZeroUliftFreeYonedaSheafEquiv (F : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v})
     (U : C) :
     Abelian.Ext.{w'} ((uliftFreeYonedaSheafFunctor.{w} J).obj U) F 0 ≃+ F.obj.obj (op U) :=
@@ -159,7 +173,8 @@ lemma extZeroUliftFreeYonedaSheafEquiv_apply
       uliftFreeYonedaSheafSectionsEquiv J U F (Abelian.Ext.addEquiv₀ x) :=
   (rfl)
 
-/-- The degree-zero class of a section is the `Ext` class of the corresponding morphism. -/
+/-- The degree-zero class of a section is the $`\operatorname{Ext}` class of the corresponding
+morphism. -/
 lemma extZeroUliftFreeYonedaSheafEquiv_symm_apply
     (F : _root_.CategoryTheory.Sheaf J AddCommGrpCat.{max w v}) (U : C) (s : F.obj.obj (op U)) :
     (extZeroUliftFreeYonedaSheafEquiv.{w'} F U).symm s =

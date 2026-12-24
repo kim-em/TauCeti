@@ -8,13 +8,15 @@ module
 public import TauCeti.Combinatorics.AssociationScheme.Basic
 import Mathlib.Algebra.BigOperators.Field
 
+set_option doc.verso true
+
 /-!
 # Inner distributions of subsets of an association scheme
 
 The inner distribution counts ordered pairs by relation class, normalized by the size of the
 subset. The quadratic form of a class adjacency matrix on the subset's characteristic vector
 recovers the unnormalized count. These are the counting identities in the proof of Delsarte's
-inequalities (Brouwer and Haemers, *Spectra of Graphs*, Theorem 11.3.1).
+inequalities (Brouwer and Haemers, _Spectra of Graphs_, Theorem 11.3.1).
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti
 
 variable {X : Type*} {d : ℕ}
 
-/-- The number of ordered pairs in the subset in class `i`, divided by the subset size.
+/-- The number of ordered pairs in the subset in class {lean}`i`, divided by the subset size.
 For the empty set this is zero. -/
 def innerDistribution (rel : X → X → Fin (d + 1)) (Y : Finset X) (i : Fin (d + 1)) : ℝ :=
   (#{p ∈ Y ×ˢ Y | rel p.1 p.2 = i} : ℝ) / #Y

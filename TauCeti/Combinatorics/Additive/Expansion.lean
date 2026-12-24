@@ -8,41 +8,45 @@ module
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 public import Mathlib.Combinatorics.Hall.Basic
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion of finite sets under a finite set of acting elements
 
-Let a monoid `α` act on a type `β`, and let `D ⊆ α` be finite. We say that `D` expands finite
-sets by a factor `c` if
+Let a monoid $`\alpha` act on a type $`\beta`, and let $`D \subseteq \alpha` be finite. We say that
+$`D` expands finite sets by a factor $`c` if
 
-```text
+```
 c · |F| ≤ |D • F|        for every finite F ⊆ β.
 ```
 
 This file proves two consequences of such an expansion bound.
 
-* Expansion iterates: if `D` expands by `c ≥ 0`, then the pointwise power `D ^ n` expands by
-  `c ^ n`.
-* Expansion by a natural number `k` gives, by Hall's marriage theorem for an infinite index type
-  with finite neighbour sets, an injection `j : β × Fin k → β` moving each point by an element
-  of `D`: `j (x, i) = d • x` for some `d ∈ D`. Each point of `β` is thus sent to `k` distinct
-  points, in a way that is injective overall.
+* Expansion iterates: if $`D` expands by $`c \ge 0`, then the pointwise power $`D^n` expands by
+  $`c^n`.
+* Expansion by a natural number $`k` gives, by Hall's marriage theorem for an infinite index type
+  with finite neighbour sets, an injection $`j : \beta \times \operatorname{Fin}(k) \to \beta`
+  moving each point by an element of $`D`: $`j (x, i) = d \cdot x` for some $`d \in D`. Each point
+  of $`\beta` is thus sent to $`k` distinct points, in a way that is injective overall.
 
 For a group without Følner sets these give the finite set and the injection used to construct a
 paradoxical decomposition, the hard direction of Tarski's alternative.
 
 ## Main results
 
-* `Finset.pow_mul_card_le_card_pow_smul`: if `c · |F| ≤ |D • F|` for all finite `F` and `c ≥ 0`,
-  then `c ^ n · |F| ≤ |D ^ n • F|`.
-* `Finset.exists_injective_of_mul_card_le_card_smul`: if `k · |F| ≤ |D • F|` for all finite `F`,
-  there is an injective `j : β × Fin k → β` with `j (x, i) = d • x` for some `d ∈ D`.
+* {forward}`Finset.pow_mul_card_le_card_pow_smul`: if $`c \cdot |F| \le |D \cdot F|` for all finite
+  $`F` and $`c \ge 0`, then $`c^n \cdot |F| \le |D^n \cdot F|`.
+* {forward}`Finset.exists_injective_of_mul_card_le_card_smul`: if $`k \cdot |F| \le |D \cdot F|` for
+  all finite $`F`, there is an injective $`j : \beta \times \operatorname{Fin}(k) \to \beta` with
+  $`j (x, i) = d \cdot x` for some $`d \in D`.
 
 ## References
 
 * T. Ceccherini-Silberstein, R. Grigorchuk, P. de la Harpe, *Amenability and paradoxical
   decompositions for pseudogroups and for discrete metric spaces*, Theorem 35.
-* A. Garrido, *An introduction to amenable groups*, proof of Theorem 1.11.
+* A. Garrido, _An introduction to amenable groups_, proof of Theorem 1.11.
 -/
 
 public section
@@ -54,8 +58,8 @@ namespace Finset
 
 variable {α β : Type*}
 
-/-- **Iterated expansion.** If a finite set `D` of a monoid expands every finite set by a factor
-`c ≥ 0`, then its `n`-th pointwise power expands every finite set by the factor `c ^ n`. -/
+/-- *Iterated expansion.* If a finite set {lean}`D` of a monoid expands every finite set by a factor
+$`c \ge 0`, then its {lean}`n`-th pointwise power expands every finite set by the factor $`c^n`. -/
 theorem pow_mul_card_le_card_pow_smul [Monoid α] [MulAction α β] [DecidableEq α] [DecidableEq β]
     {D : Finset α} {c : ℝ} (hc : 0 ≤ c) (h : ∀ F : Finset β, c * #F ≤ #(D • F)) (n : ℕ)
     (F : Finset β) : c ^ n * #F ≤ #(D ^ n • F) := by
@@ -66,11 +70,14 @@ theorem pow_mul_card_le_card_pow_smul [Monoid α] [MulAction α β] [DecidableEq
     rw [pow_succ' c, pow_succ' D, mul_smul, mul_assoc]
     exact (mul_le_mul_of_nonneg_left (ih F) hc).trans (h _)
 
-/-- **Hall's theorem for expanding sets.** If a finite set `D` acting on `β` satisfies
-`k · |F| ≤ |D • F|` for every finite `F ⊆ β`, then there is an injective map
-`j : β × Fin k → β` moving each point by an element of `D`: `j (x, i) = d • x` for some `d ∈ D`.
+/-- *Hall's theorem for expanding sets.* If a finite set {lean}`D` acting on {lean}`β` satisfies
+$`k \cdot |F| \le |D \cdot F|` for every finite $`F \subseteq \beta`, then there is an injective map
+$`j : \beta \times \operatorname{Fin}(k) \to \beta` moving each point by an element of {lean}`D`:
+$`j (x, i) = d \cdot x` for some $`d \in D`.
 
-This applies Hall's marriage theorem to the neighbour sets `D • {x}` indexed by `β × Fin k`. -/
+This applies Hall's marriage theorem to the neighbour sets $`D \cdot \{x\}` indexed by
+{lean}`β × Fin k`.
+-/
 theorem exists_injective_of_mul_card_le_card_smul [SMul α β] [DecidableEq β] {D : Finset α}
     {k : ℕ} (h : ∀ F : Finset β, k * #F ≤ #(D • F)) :
     ∃ j : β × Fin k → β, Injective j ∧ ∀ p, ∃ d ∈ D, d • p.1 = j p := by

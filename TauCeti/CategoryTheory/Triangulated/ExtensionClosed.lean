@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension-closed properties of objects are closed under finite products
 
-Let `P` be a property of objects of a pretriangulated category `C` which is closed under
-extensions: whenever `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` is distinguished and `P X₁`, `P X₃` hold, so does
-`P X₂` (`ObjectProperty.IsTriangulatedClosed₂`). Since `X ⨯ Y` is the middle vertex of the split
-distinguished triangle `X ⟶ X ⨯ Y ⟶ Y ⟶ X⟦1⟧`, such a property is closed under binary products,
-and under finite products once it also contains a zero object.
+Let $`P` be a property of objects of a pretriangulated category $`C` which is closed under
+extensions: whenever $`X_1 \to X_2 \to X_3 \to X_1[1]` is distinguished and $`P X_1`, $`P X_3` hold,
+so does $`P X_2`
+({name (full := CategoryTheory.ObjectProperty.IsTriangulatedClosed₂)}`ObjectProperty.IsTriangulatedClosed₂`).
+Since $`X \times Y` is the middle vertex of the split distinguished triangle
+$`X \to X \times Y \to Y \to X[1]`, such a property is closed under binary products, and under
+finite products once it also contains a zero object.
 
-Mathlib records these facts for triangulated subcategories (`ObjectProperty.IsTriangulated`);
-here no stability under shifts is assumed. This applies, for instance, to the aisles and coaisles
-of a `t`-structure and to its heart. The proofs are Mathlib's instances for
-`ObjectProperty.IsTriangulated` in `Mathlib.CategoryTheory.Triangulated.Subcategory`, with the
-hypothesis weakened to `IsTriangulatedClosed₂`.
+Mathlib records these facts for triangulated subcategories
+({name (full := CategoryTheory.ObjectProperty.IsTriangulated)}`ObjectProperty.IsTriangulated`); here
+no stability under shifts is assumed. This applies, for instance, to the aisles and coaisles of a
+$`t`-structure and to its heart. The proofs are Mathlib's instances for
+{name (full := CategoryTheory.ObjectProperty.IsTriangulated)}`ObjectProperty.IsTriangulated` in
+{module}`Mathlib.CategoryTheory.Triangulated.Subcategory`, with the hypothesis weakened to
+{name (full := CategoryTheory.ObjectProperty.IsTriangulatedClosed₂)}`IsTriangulatedClosed₂`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_of_isTriangulatedClosed₂`
-* `CategoryTheory.ObjectProperty.isClosedUnderFiniteProducts_of_isTriangulatedClosed₂`
+* {forward}`CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_of_isTriangulatedClosed₂`
+* {forward}`CategoryTheory.ObjectProperty.isClosedUnderFiniteProducts_of_isTriangulatedClosed₂`
 -/
 
 public section

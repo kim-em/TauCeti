@@ -10,59 +10,72 @@ public import TauCeti.Algebra.Homology.TotalComplex.ExtendShift
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Augmentation
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Cofinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech hypercohomology commutes with shifts
 
-Let `P` be a presheaf of integer-graded cochain complexes and `y` an integer. Shifting the
-coefficients, `P[y] = P ⋙ shiftFunctor _ y` with the native convention `P[y]^q = P^(q+y)` and
-differential `(-1)^y d`, shifts the total Čech complex of every family `U`: there is an
-isomorphism `Tot Č(U, P[y]) ≅ (Tot Č(U, P))[y]` (`TauCeti.CategoryTheory.cechTotalComplexShiftIso`),
-natural in `P` and compatible with the maps induced by morphisms of families. The Čech complex of
-`P[y]` is the termwise shift of the Čech complex of `P`, so it is
-`HomologicalComplex₂.totalExtendShift₂Iso`, built from Mathlib's
-`HomologicalComplex₂.totalShift₂Iso`, for the Čech bicomplex of `P`: on the summand in Čech
-degree `p` it is the multiplication by `(-1)^(p y)`
-(`TauCeti.CategoryTheory.ι_cechTotalComplexShiftIso_hom_f`).
-These signs are needed because the internal differential of `P[y]` carries the sign `(-1)^y` while
-its Čech differential does not.
+Let $`P` be a presheaf of integer-graded cochain complexes and $`y` an integer. Shifting the
+coefficients, $`P[y] = P \ggg \operatorname{shiftFunctor}(\_, y)` with the native convention
+$`P[y]^q = P^{q+y}` and differential $`(-1)^y d`, shifts the total Čech complex of every family
+$`U`: there is an isomorphism
+$`\operatorname{Tot} \check{C}(U, P[y]) \cong (\operatorname{Tot} \check{C}(U, P))[y]`
+({forward}`TauCeti.CategoryTheory.cechTotalComplexShiftIso`), natural in $`P` and compatible with
+the maps induced by morphisms of families. The Čech complex of $`P[y]` is the termwise shift of the
+Čech complex of $`P`, so it is {name}`HomologicalComplex₂.totalExtendShift₂Iso`, built from
+Mathlib's {name}`HomologicalComplex₂.totalShift₂Iso`, for the Čech bicomplex of $`P`: on the summand
+in Čech degree $`p` it is the multiplication by $`(-1)^{p y}`
+({forward}`TauCeti.CategoryTheory.ι_cechTotalComplexShiftIso_hom_f`). These signs are needed because
+the internal differential of $`P[y]` carries the sign $`(-1)^y` while its Čech differential does
+not.
 
 Passing to cohomology and to the colimit over a system of families, Čech hypercohomology commutes
-with shifts: `Hⁿ(P[y]) ≅ Hⁿ'(P)` for `y + n = n'`, naturally in `P`
-(`TauCeti.CategoryTheory.cechHypercohomologyShiftIso`). This applies in particular to the Čech
-hypercohomology `TauCeti.Topology.cechHypercohomology` of a presheaf of complexes on a topological
-space, the colimit over point-neighborhood covers. For instance, the degree `n` hypercohomology of
-a presheaf placed in degree `-k` is the degree `n + k` hypercohomology of the same presheaf placed
-in degree `0`.
+with shifts: $`H^n(P[y]) \cong H^{n'}(P)` for $`y + n = n'`, naturally in $`P`
+({forward}`TauCeti.CategoryTheory.cechHypercohomologyShiftIso`). This applies in particular to the
+Čech hypercohomology
+{name (scope := "TauCeti.Topology.Sheaves.Cech.Hypercohomology")}`TauCeti.Topology.cechHypercohomology`
+of a presheaf of complexes on a topological space, the colimit over point-neighborhood covers. For
+instance, the degree $`n` hypercohomology of a presheaf placed in degree $`-k` is the degree
+$`n + k` hypercohomology of the same presheaf placed in degree $`0`.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.cechTotalComplexShiftIso`: `Tot Č(U, P[y]) ≅ (Tot Č(U, P))[y]`.
-* `TauCeti.CategoryTheory.cechHypercohomologyShiftIso`: `Hⁿ(P[y]) ≅ Hⁿ'(P)` for `y + n = n'`.
+* {forward}`TauCeti.CategoryTheory.cechTotalComplexShiftIso`:
+  $`\operatorname{Tot} \check{C}(U, P[y]) \cong (\operatorname{Tot} \check{C}(U, P))[y]`.
+* {forward}`TauCeti.CategoryTheory.cechHypercohomologyShiftIso`: $`H^n(P[y]) \cong H^{n'}(P)` for
+  $`y + n = n'`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.ι_cechTotalComplexShiftIso_hom_f`: on the summand in Čech degree `p`,
-  `cechTotalComplexShiftIso` is the identification of the terms up to the sign `(-1)^(p y)`.
-* `TauCeti.CategoryTheory.cechTotalComplexShiftIso_hom_naturality`: naturality in the presheaf.
-* `TauCeti.CategoryTheory.cechTotalComplexMap_comp_cechTotalComplexShiftIso_hom`: compatibility
-  with the maps induced by morphisms of families.
-* `TauCeti.CategoryTheory.cechTotalComplexAugmentation_comp_cechTotalComplexShiftIso_hom`:
+* {forward}`TauCeti.CategoryTheory.ι_cechTotalComplexShiftIso_hom_f`: on the summand in Čech degree
+  $`p`,
+  {forward (full := TauCeti.CategoryTheory.cechTotalComplexShiftIso)}`cechTotalComplexShiftIso` is
+  the identification of the terms up to the sign $`(-1)^{p y}`.
+* {forward}`TauCeti.CategoryTheory.cechTotalComplexShiftIso_hom_naturality`: naturality in the
+  presheaf.
+* {forward}`TauCeti.CategoryTheory.cechTotalComplexMap_comp_cechTotalComplexShiftIso_hom`:
+  compatibility with the maps induced by morphisms of families.
+* {forward}`TauCeti.CategoryTheory.cechTotalComplexAugmentation_comp_cechTotalComplexShiftIso_hom`:
   compatibility with the augmentations from sections over a terminal object.
-* `TauCeti.CategoryTheory.cechHypercohomologyι_app_cechHypercohomologyShiftIso_hom`: on the
+* {forward}`TauCeti.CategoryTheory.cechHypercohomologyι_app_cechHypercohomologyShiftIso_hom`: on the
   structure map of each family, the isomorphism on hypercohomology is the one induced by
-  `cechTotalComplexShiftIso` on cohomology.
-* `TauCeti.CategoryTheory.cechHypercohomologyShiftIso_hom_naturality`: naturality in the presheaf.
-* `TauCeti.CategoryTheory.toCechHypercohomology_app_comp_cechHypercohomologyShiftIso_hom`: on the
-  cohomology of the total Čech complex of any family refined by the system, the isomorphism is the
-  one induced by `cechTotalComplexShiftIso`.
+  {forward (full := TauCeti.CategoryTheory.cechTotalComplexShiftIso)}`cechTotalComplexShiftIso` on
+  cohomology.
+* {forward}`TauCeti.CategoryTheory.cechHypercohomologyShiftIso_hom_naturality`: naturality in the
+  presheaf.
+* {forward}`TauCeti.CategoryTheory.toCechHypercohomology_app_comp_cechHypercohomologyShiftIso_hom`:
+  on the cohomology of the total Čech complex of any family refined by the system, the isomorphism
+  is the one induced by
+  {forward (full := TauCeti.CategoryTheory.cechTotalComplexShiftIso)}`cechTotalComplexShiftIso`.
 
 ## References
 
 * The Stacks Project, Cohomology of Sheaves, §20.25 (total Čech complexes of complexes of
   presheaves).
-* The signs are those of Joël Riou's Mathlib construction `HomologicalComplex₂.totalShift₂Iso`
-  (`Mathlib.Algebra.Homology.TotalComplexShift`).
+* The signs are those of Joël Riou's Mathlib construction {name}`HomologicalComplex₂.totalShift₂Iso`
+  ({module}`Mathlib.Algebra.Homology.TotalComplexShift`).
 -/
 
 public section
@@ -84,12 +97,14 @@ section Total
 
 variable {ι κ : Type w} (U : ι → C) {V : κ → C} (y : ℤ)
 
-/-- **Total Čech complexes commute with shifting the coefficients.** For a presheaf `P` of
-cochain complexes, the total Čech complex of the shifted presheaf `P[y]` is the shift of the total
-Čech complex of `P`, naturally in `P` (`cechTotalComplexShiftIso_hom_naturality`). The shift is
-moved out of the Čech complex (`cechComplexFunctorMapIso`); on the resulting bicomplex this is
-`HomologicalComplex₂.totalExtendShift₂Iso` (`cechTotalComplexShiftIso_hom`), which multiplies
-the summand in Čech degree `p` by `(-1)^(p y)` (`ι_cechTotalComplexShiftIso_hom_f`). -/
+/-- *Total Čech complexes commute with shifting the coefficients.* For a presheaf {lean}`P` of
+cochain complexes, the total Čech complex of the shifted presheaf $`P[y]` is the shift of the total
+Čech complex of {lean}`P`, naturally in {lean}`P`
+({forward}`cechTotalComplexShiftIso_hom_naturality`). The shift is moved out of the Čech complex
+({name}`cechComplexFunctorMapIso`); on the resulting bicomplex this is
+{name}`HomologicalComplex₂.totalExtendShift₂Iso` ({forward}`cechTotalComplexShiftIso_hom`), which
+multiplies the summand in Čech degree $`p` by $`(-1)^{p y}`
+({forward}`ι_cechTotalComplexShiftIso_hom_f`). -/
 def cechTotalComplexShiftIso (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
     (cechTotalComplexFunctor U).obj (P ⋙ shiftFunctor (CochainComplex A ℤ) y) ≅
       ((cechTotalComplexFunctor U).obj P)⟦y⟧ :=
@@ -97,8 +112,9 @@ def cechTotalComplexShiftIso (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
       ((cechComplexFunctorMapIso U (shiftFunctor _ y)).app P).symm) _ ≪≫
     totalExtendShift₂Iso _ ((cechComplexFunctor U).obj P) y
 
-/-- `cechTotalComplexShiftIso` is the total map of the inverse of `cechComplexFunctorMapIso`,
-extended to `ℤ`, followed by `HomologicalComplex₂.totalExtendShift₂Iso`. -/
+/-- {name}`cechTotalComplexShiftIso` is the total map of the inverse of
+{name}`cechComplexFunctorMapIso`, extended to $`\mathbb{Z}`, followed by
+{name}`HomologicalComplex₂.totalExtendShift₂Iso`. -/
 lemma cechTotalComplexShiftIso_hom (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
     (cechTotalComplexShiftIso U y P).hom =
       total.map (HomologicalComplex.extendMap
@@ -107,10 +123,10 @@ lemma cechTotalComplexShiftIso_hom (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
         (totalExtendShift₂Iso _ ((cechComplexFunctor U).obj P) y).hom :=
   (rfl)
 
-/-- On the summand in degrees `(p, q)`, `cechTotalComplexShiftIso` is the identification of the
-terms of the Čech complexes of `P[y]` and `P`, multiplied by the sign `(-1)^(p y)`, followed by
-the inclusion of the summand in degrees `(p, q')` of the total Čech complex of `P`, where
-`q' = q + y`. -/
+/-- On the summand in degrees $`(p, q)`, {name}`cechTotalComplexShiftIso` is the identification of
+the terms of the Čech complexes of $`P[y]` and {lean}`P`, multiplied by the sign $`(-1)^{p y}`,
+followed by the inclusion of the summand in degrees $`(p, q')` of the total Čech complex of
+{lean}`P`, where $`q' = q + y`. -/
 @[reassoc]
 lemma ι_cechTotalComplexShiftIso_hom_f (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (p q n : ℤ)
     (hpq : p + q = n) (q' : ℤ) (hq' : q' = q + y) (n' : ℤ) (hn' : n' = n + y) :
@@ -131,10 +147,10 @@ lemma ι_cechTotalComplexShiftIso_hom_f (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (
     (Linear.comp_units_smul _ _ _)
 
 variable {U} in
-/-- The common step of the compatibilities of `cechTotalComplexShiftIso` with maps of Čech
-complexes: a map `f` of Čech complexes of shifted presheaves that corresponds to the shift of a
-map `g` under `cechComplexFunctorMapIso` induces, on total complexes, the shift of the map induced
-by `g`. -/
+/-- The common step of the compatibilities of {name}`cechTotalComplexShiftIso` with maps of Čech
+complexes: a map {lean}`f` of Čech complexes of shifted presheaves that corresponds to the shift of
+a map {lean}`g` under {name}`cechComplexFunctorMapIso` induces, on total complexes, the shift of the
+map induced by {lean}`g`. -/
 private lemma total_map_extendMap_comp_cechTotalComplexShiftIso_hom
     {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ}
     (f : (cechComplexFunctor V).obj (P ⋙ shiftFunctor (CochainComplex A ℤ) y) ⟶
@@ -152,7 +168,7 @@ private lemma total_map_extendMap_comp_cechTotalComplexShiftIso_hom
     ← HomologicalComplex.extendMap_comp, h, HomologicalComplex.extendMap_comp,
     total.map_comp_assoc, totalExtendShift₂Iso_hom_naturality, Category.assoc]
 
-/-- `cechTotalComplexShiftIso` is natural in the presheaf of complexes. -/
+/-- {name}`cechTotalComplexShiftIso` is natural in the presheaf of complexes. -/
 @[reassoc]
 lemma cechTotalComplexShiftIso_hom_naturality {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P ⟶ Q) :
     (cechTotalComplexFunctor U).map (Functor.whiskerRight α (shiftFunctor _ y)) ≫
@@ -168,9 +184,9 @@ lemma cechTotalComplexShiftIso_hom_naturality {P Q : Cᵒᵖ ⥤ CochainComplex 
   exact total_map_extendMap_comp_cechTotalComplexShiftIso_hom y _ _ h
 
 variable {U} in
-/-- **`cechTotalComplexShiftIso` commutes with refinement maps.** For a morphism of families `φ`
-from `U` to `V`, the map induced by `φ` on the total Čech complexes of `P[y]` corresponds to the
-shift of the map it induces on those of `P`. -/
+/-- *{name}`cechTotalComplexShiftIso` commutes with refinement maps.* For a morphism of families
+{lean}`φ` from {lean}`U` to {lean}`V`, the map induced by {lean}`φ` on the total Čech complexes of
+$`P[y]` corresponds to the shift of the map it induces on those of {lean}`P`. -/
 @[reassoc]
 theorem cechTotalComplexMap_comp_cechTotalComplexShiftIso_hom (P : Cᵒᵖ ⥤ CochainComplex A ℤ)
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -187,10 +203,11 @@ theorem cechTotalComplexMap_comp_cechTotalComplexShiftIso_hom (P : Cᵒᵖ ⥤ C
   rw [cechTotalComplexMap_def, cechTotalComplexMap_def]
   exact total_map_extendMap_comp_cechTotalComplexShiftIso_hom y _ _ h
 
-/-- **`cechTotalComplexShiftIso` commutes with the augmentations.** For a terminal object `T`, the
-augmentation `P[y](T) ⟶ Tot Č(U, P[y])` followed by `cechTotalComplexShiftIso` is the shift of the
-augmentation `P(T) ⟶ Tot Č(U, P)`: on the summand in Čech degree `0` the sign `(-1)^(0 y)` is
-`1`. -/
+/-- *{name}`cechTotalComplexShiftIso` commutes with the augmentations.* For a terminal object
+{lean}`T`, the augmentation $`P[y](T) \longrightarrow \operatorname{Tot} \check{C}(U, P[y])`
+followed by {name}`cechTotalComplexShiftIso` is the shift of the augmentation
+$`P(T) \longrightarrow \operatorname{Tot} \check{C}(U, P)`: on the summand in Čech degree $`0` the
+sign $`(-1)^{0 y}` is $`1`. -/
 @[reassoc]
 theorem cechTotalComplexAugmentation_comp_cechTotalComplexShiftIso_hom {T : C}
     (hT : IsTerminal T) (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
@@ -222,8 +239,8 @@ theorem cechTotalComplexAugmentation_comp_cechTotalComplexShiftIso_hom {T : C}
     Iso.refl_inv, Category.comp_id]
 
 variable {U} in
-/-- The inverse of `cechTotalComplexShiftIso` commutes with the maps induced by morphisms of
-families: this is `cechTotalComplexMap_comp_cechTotalComplexShiftIso_hom` for the inverses. -/
+/-- The inverse of {name}`cechTotalComplexShiftIso` commutes with the maps induced by morphisms of
+families: this is {name}`cechTotalComplexMap_comp_cechTotalComplexShiftIso_hom` for the inverses. -/
 @[reassoc]
 theorem shiftFunctor_map_cechTotalComplexMap_comp_cechTotalComplexShiftIso_inv
     (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -241,13 +258,13 @@ variable [CategoryWithHomology A] {J : Type t} [Preorder J] (E : J → FormalCop
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) (y n n' : ℤ) (h : y + n = n')
   [HasColimitsOfShape J A]
 
-/-- **Čech hypercohomology commutes with shifts.** For a system `E` of families and a presheaf
-`P` of cochain complexes, the degree `n` Čech hypercohomology of the shifted presheaf `P[y]` is
-the degree `n'` Čech hypercohomology of `P`, where `y + n = n'`. It is induced on the colimit by
-the isomorphisms `cechTotalComplexShiftIso` of the total Čech complexes of the families of `E`,
-followed by the identification of the cohomology of a shifted complex
-(`cechHypercohomologyι_app_cechHypercohomologyShiftIso_hom`), and it is natural in `P`
-(`cechHypercohomologyShiftIso_hom_naturality`). -/
+/-- *Čech hypercohomology commutes with shifts.* For a system {lean}`E` of families and a presheaf
+{lean}`P` of cochain complexes, the degree {lean}`n` Čech hypercohomology of the shifted presheaf
+$`P[y]` is the degree {lean}`n'` Čech hypercohomology of {lean}`P`, where $`y + n = n'`. It is
+induced on the colimit by the isomorphisms {name}`cechTotalComplexShiftIso` of the total Čech
+complexes of the families of {lean}`E`, followed by the identification of the cohomology of a
+shifted complex ({forward}`cechHypercohomologyι_app_cechHypercohomologyShiftIso_hom`), and it is
+natural in {lean}`P` ({forward}`cechHypercohomologyShiftIso_hom_naturality`). -/
 def cechHypercohomologyShiftIso (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
     (cechHypercohomology A E hE n).obj (P ⋙ shiftFunctor (CochainComplex A ℤ) y) ≅
       (cechHypercohomology A E hE n').obj P :=
@@ -266,9 +283,9 @@ def cechHypercohomologyShiftIso (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :
       rw [HomologicalComplex.homologyMap_comp_assoc,
         CochainComplex.homologyMap_shift_comp_homologyFunctor_shiftIso_hom_app, Category.assoc])
 
-/-- On the structure map of a family `E j`, `cechHypercohomologyShiftIso` is the map induced by
-`cechTotalComplexShiftIso` on cohomology, followed by the identification of the cohomology of a
-shifted complex. -/
+/-- On the structure map of a family {lean}`E j`, {name}`cechHypercohomologyShiftIso` is the map
+induced by {name}`cechTotalComplexShiftIso` on cohomology, followed by the identification of the
+cohomology of a shifted complex. -/
 @[reassoc (attr := simp)]
 lemma cechHypercohomologyι_app_cechHypercohomologyShiftIso_hom (P : Cᵒᵖ ⥤ CochainComplex A ℤ)
     (j : J) :
@@ -281,9 +298,9 @@ lemma cechHypercohomologyι_app_cechHypercohomologyShiftIso_hom (P : Cᵒᵖ ⥤
   rw [cechHypercohomologyι_app, cechHypercohomologyι_app]
   exact (HasColimit.ι_isoOfNatIso_hom _ j).trans (Category.assoc _ _ _)
 
-/-- On the structure map of a family `E j`, the inverse of `cechHypercohomologyShiftIso` is the
-identification of the cohomology of a shifted complex, followed by the map induced by the inverse
-of `cechTotalComplexShiftIso` on cohomology. -/
+/-- On the structure map of a family {lean}`E j`, the inverse of {name}`cechHypercohomologyShiftIso`
+is the identification of the cohomology of a shifted complex, followed by the map induced by the
+inverse of {name}`cechTotalComplexShiftIso` on cohomology. -/
 @[reassoc (attr := simp)]
 lemma cechHypercohomologyι_app_cechHypercohomologyShiftIso_inv (P : Cᵒᵖ ⥤ CochainComplex A ℤ)
     (j : J) :
@@ -295,7 +312,7 @@ lemma cechHypercohomologyι_app_cechHypercohomologyShiftIso_inv (P : Cᵒᵖ ⥤
   rw [cechHypercohomologyι_app, cechHypercohomologyι_app]
   exact (HasColimit.ι_isoOfNatIso_inv _ j).trans (Category.assoc _ _ _)
 
-/-- `cechHypercohomologyShiftIso` is natural in the presheaf of complexes. -/
+/-- {name}`cechHypercohomologyShiftIso` is natural in the presheaf of complexes. -/
 @[reassoc]
 lemma cechHypercohomologyShiftIso_hom_naturality {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P ⟶ Q) :
     (cechHypercohomology A E hE n).map (Functor.whiskerRight α (shiftFunctor _ y)) ≫
@@ -310,11 +327,12 @@ lemma cechHypercohomologyShiftIso_hom_naturality {P Q : Cᵒᵖ ⥤ CochainCompl
     cechTotalComplexShiftIso_hom_naturality, HomologicalComplex.homologyMap_comp_assoc,
     CochainComplex.homologyMap_shift_comp_homologyFunctor_shiftIso_hom_app_assoc]
 
-/-- **`toCechHypercohomology` commutes with shifts.** For a family `U` refined by a member of the
-system, the map from the cohomology of the total Čech complex of `U` to the Čech hypercohomology,
-at the shifted presheaf `P[y]`, followed by `cechHypercohomologyShiftIso`, is the map induced by
-`cechTotalComplexShiftIso` on cohomology, followed by the identification of the cohomology of a
-shifted complex and the map from the total Čech complex of `U` at `P`. -/
+/-- *{name}`toCechHypercohomology` commutes with shifts.* For a family {lean}`U` refined by a member
+of the system, the map from the cohomology of the total Čech complex of {lean}`U` to the Čech
+hypercohomology, at the shifted presheaf $`P[y]`, followed by {name}`cechHypercohomologyShiftIso`,
+is the map induced by {name}`cechTotalComplexShiftIso` on cohomology, followed by the identification
+of the cohomology of a shifted complex and the map from the total Čech complex of {lean}`U` at
+{lean}`P`. -/
 @[reassoc]
 theorem toCechHypercohomology_app_comp_cechHypercohomologyShiftIso_hom [IsDirectedOrder J]
     (U : FormalCoproduct.{w} C) (hU : ∃ j, Nonempty (E j ⟶ U)) (P : Cᵒᵖ ⥤ CochainComplex A ℤ) :

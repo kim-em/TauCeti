@@ -9,51 +9,59 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 public import TauCeti.CategoryTheory.Triangulated.Slicing.Uniqueness
 import TauCeti.CategoryTheory.Triangulated.Slicing.GrothendieckGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-stability conditions and the mass
 
-Let `C` be an essentially small pretriangulated category and `v : K₀(C) →+ Λ` an additive map from
-its triangulated Grothendieck group `TauCeti.TriangulatedK0 C`, the class map, to a type `Λ` with
-`[AddZero Λ]`: a zero and an addition, no laws needed. A
-*pre-stability condition* with respect to `v` (Bridgeland, Definition 5.1; Bayer, Definition 2.2)
-is a slicing `P` of `C` together with a central charge `Z : Λ →+ ℂ` such that every nonzero object
-`E` of a slice `P φ` has its central charge `Z(v[E])` on the open ray through `exp (iπφ)`. The
-nonzero objects of the slices are the semistable objects of the pre-stability condition.
+Let $`C` be an essentially small pretriangulated category and $`v` (from $`K_0(C)` to $`\Lambda`) an
+additive map from its triangulated Grothendieck group {name}`TauCeti.TriangulatedK0` of $`C`, the
+class map, to a type $`\Lambda` with {forward_lean}`[AddZero Λ]`: a zero and an addition, no laws
+needed. A _pre-stability condition_ with respect to $`v` (Bridgeland, Definition 5.1; Bayer,
+Definition 2.2) is a slicing $`P` of $`C` together with a central charge $`Z` (an additive map from
+$`\Lambda` to $`\mathbb{C}`) such that every nonzero object $`E` of a slice $`P \varphi` has its
+central charge $`Z(v[E])` on the open ray through $`\exp(i\pi\varphi)`. The nonzero objects of the
+slices are the semistable objects of the pre-stability condition.
 
-The *mass* of an object `E` is `|Z(v[A₀])| + ⋯ + |Z(v[Aₙ₋₁])|`, summed over the
-Harder–Narasimhan factors `Aᵢ` of `E` (Bridgeland, §5). By the uniqueness of Harder–Narasimhan
-filtrations it can be computed from any one of them. It bounds `|Z(v[E])|`, with equality for
+The _mass_ of an object $`E` is $`|Z(v[A_0])| + \cdots + |Z(v[A_{n-1}])|`, summed over the
+Harder–Narasimhan factors $`A_i` of $`E` (Bridgeland, §5). By the uniqueness of Harder–Narasimhan
+filtrations it can be computed from any one of them. It bounds $`|Z(v[E])|`, with equality for
 objects of a slice, it vanishes exactly on the zero objects, and it is invariant under isomorphisms
 and shifts. Bridgeland's generalized metric on stability conditions compares the masses of each
 nonzero object for two stability conditions (Bridgeland, Proposition 8.1).
 
 ## Main definitions
 
-* `TauCeti.PreStabilityCondition v`: pre-stability conditions with respect to `v`.
-* `TauCeti.PreStabilityCondition.mass`: the mass `σ.mass E` of an object.
+* {name}`TauCeti.PreStabilityCondition` of $`v`: pre-stability conditions with respect to $`v`.
+* {forward}`TauCeti.PreStabilityCondition.mass`: the mass $`\operatorname{mass}_\sigma(E)` of an
+  object.
 
 ## Main results
 
-* `TauCeti.PreStabilityCondition.Z_ne_zero_of_mem`: the central charge of a nonzero object of a
-  slice is nonzero.
-* `TauCeti.PreStabilityCondition.mass_eq_sum_factor`: the mass is the sum of the norms of the
-  central charges of the factors of any Harder–Narasimhan filtration of `E`.
-* `TauCeti.PreStabilityCondition.norm_Z_le_mass`: `|Z(v[E])| ≤ σ.mass E`.
-* `TauCeti.PreStabilityCondition.mass_eq_norm_Z_of_mem`: for an object of a slice,
-  `σ.mass E = |Z(v[E])|`.
-* `TauCeti.PreStabilityCondition.mass_eq_zero_iff`, `TauCeti.PreStabilityCondition.mass_pos_iff`:
-  the mass vanishes exactly on the zero objects.
-* `TauCeti.PreStabilityCondition.mass_congr`, `TauCeti.PreStabilityCondition.mass_shift`: the mass
-  is invariant under isomorphisms and shifts.
-* `TauCeti.PreStabilityCondition.isEmpty_zero_of_not_isZero`: a category with a nonzero object has
-  no pre-stability condition with respect to the zero class map.
+* {forward}`TauCeti.PreStabilityCondition.Z_ne_zero_of_mem`: the central charge of a nonzero object
+  of a slice is nonzero.
+* {forward}`TauCeti.PreStabilityCondition.mass_eq_sum_factor`: the mass is the sum of the norms of
+  the central charges of the factors of any Harder–Narasimhan filtration of $`E`.
+* {forward}`TauCeti.PreStabilityCondition.norm_Z_le_mass`:
+  $`|Z(v[E])| \le \operatorname{mass}_\sigma(E)`.
+* {forward}`TauCeti.PreStabilityCondition.mass_eq_norm_Z_of_mem`: for an object of a slice,
+  $`\operatorname{mass}_\sigma(E) = |Z(v[E])|`.
+* {forward}`TauCeti.PreStabilityCondition.mass_eq_zero_iff`,
+  {forward}`TauCeti.PreStabilityCondition.mass_pos_iff`: the mass vanishes exactly on the zero
+  objects.
+* {forward}`TauCeti.PreStabilityCondition.mass_congr`,
+  {forward}`TauCeti.PreStabilityCondition.mass_shift`: the mass is invariant under isomorphisms and
+  shifts.
+* {forward}`TauCeti.PreStabilityCondition.isEmpty_zero_of_not_isZero`: a category with a nonzero
+  object has no pre-stability condition with respect to the zero class map.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   Definition 5.1, the paragraph after Lemma 5.2, and Proposition 8.1.
-* Arend Bayer, *A short proof of the deformation property of Bridgeland stability conditions*,
+* Arend Bayer, _A short proof of the deformation property of Bridgeland stability conditions_,
   Math. Ann. 375 (2019), Definition 2.2.
 -/
 
@@ -70,14 +78,15 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C
   {Λ : Type*} [AddZero Λ]
 
 variable (v : TriangulatedK0.{w} C →+ Λ) in
-/-- A pre-stability condition with respect to the class map `v : K₀(C) →+ Λ` (Bridgeland,
-Definition 5.1; Bayer, Definition 2.2): a slicing of `C` and a central charge `Z : Λ →+ ℂ` such
-that every nonzero object `E` of the slice `P φ` has central charge `Z(v[E]) = m · exp (iπφ)` for
-some real `m > 0`. -/
+/-- A pre-stability condition with respect to the class map $`v` (from $`K_0(C)` to $`\Lambda`)
+(Bridgeland, Definition 5.1; Bayer, Definition 2.2): a slicing of {lean}`C` and a central charge
+$`Z` (an additive map from $`\Lambda` to $`\mathbb{C}`) such that every nonzero object $`E` of the
+slice $`P \varphi` has central charge $`Z(v[E]) = m \cdot \exp(i\pi\varphi)` for some real $`m > 0`.
+-/
 @[ext]
 structure PreStabilityCondition where
-  /-- The slicing, whose slices `P φ` are the semistable objects of phase `φ` together with the
-  zero objects. -/
+  /-- The slicing, whose slices $`P \varphi` are the semistable objects of phase $`\varphi` together
+  with the zero objects. -/
   slicing : Slicing C
   /-- The central charge. -/
   Z : Λ →+ ℂ
@@ -96,20 +105,20 @@ theorem Z_ne_zero_of_mem {φ : ℝ} (hE : σ.slicing.P φ E) (hE' : ¬ IsZero E)
   rw [h]
   exact mul_ne_zero (Complex.ofReal_ne_zero.2 hm.ne') (Complex.exp_ne_zero _)
 
-/-- The mass of an object `E` for a pre-stability condition `σ`: the sum of the norms
-`|Z(v[Aᵢ])|` of the central charges of the Harder–Narasimhan factors `Aᵢ` of `E`
-(Bridgeland, the paragraph after Lemma 5.2). It is `0` for a zero object, which has no factor. -/
+/-- The mass of an object {lean}`E` for a pre-stability condition {lean}`σ`: the sum of the norms
+$`|Z(v[A_i])|` of the central charges of the Harder–Narasimhan factors $`A_i` of {lean}`E`
+(Bridgeland, the paragraph after Lemma 5.2). It is $`0` for a zero object, which has no factor. -/
 noncomputable def mass (E : C) : ℝ :=
   ∑ i, ‖σ.Z (v (TriangulatedK0.of (σ.slicing.hnFactor E i)))‖
 
 /-- The mass is the sum of the norms of the central charges of the Harder–Narasimhan factors
-`σ.slicing.hnFactor E i`. -/
+{lean}`σ.slicing.hnFactor E` at each index $`i`. -/
 lemma mass_def (E : C) :
     σ.mass E = ∑ i, ‖σ.Z (v (TriangulatedK0.of (σ.slicing.hnFactor E i)))‖ :=
   (rfl)
 
-/-- The mass of `E` is the sum of the norms of the central charges of the factors of any
-Harder–Narasimhan filtration of `E` for the slicing of `σ`. -/
+/-- The mass of {lean}`E` is the sum of the norms of the central charges of the factors of any
+Harder–Narasimhan filtration of {lean}`E` for the slicing of {lean}`σ`. -/
 theorem mass_eq_sum_factor (F : HNFiltration σ.slicing.P E) :
     σ.mass E = ∑ i, ‖σ.Z (v (TriangulatedK0.of (F.factor i)))‖ := by
   have hn := σ.slicing.n_eq_n F (σ.slicing.hnFiltration E) (Iso.refl E)
@@ -129,13 +138,13 @@ theorem mass_nonneg (E : C) : 0 ≤ σ.mass E := by
   rw [mass_def]
   exact Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
 
-/-- A zero object has mass `0`. -/
+/-- A zero object has mass $`0`. -/
 @[simp]
 theorem mass_eq_zero_of_isZero (hE : IsZero E) : σ.mass E = 0 := by
   rw [σ.mass_eq_sum_factor (HNFiltration.ofIsZero hE)]
   exact Finset.sum_eq_zero fun i _ ↦ (i.cast (HNFiltration.ofIsZero_n hE)).elim0
 
-/-- The zero object has mass `0`. -/
+/-- The zero object has mass $`0`. -/
 @[simp]
 theorem mass_zero : σ.mass (0 : C) = 0 :=
   σ.mass_eq_zero_of_isZero (isZero_zero C)
@@ -149,19 +158,19 @@ theorem mass_pos_iff : 0 < σ.mass E ↔ ¬ IsZero E := by
   exact Finset.sum_pos (fun i _ ↦ norm_pos_iff.2 (σ.Z_ne_zero_of_mem (σ.slicing.mem_hnFactor i)
     (σ.slicing.not_isZero_hnFactor i))) Finset.univ_nonempty
 
-/-- **The mass vanishes exactly on the zero objects.** -/
+/-- *The mass vanishes exactly on the zero objects.* -/
 @[simp]
 theorem mass_eq_zero_iff : σ.mass E = 0 ↔ IsZero E := by
   rw [← not_iff_not, ← σ.mass_pos_iff, (σ.mass_nonneg E).lt_iff_ne', ne_eq]
 
-/-- **The mass bounds the central charge** (Bridgeland, the paragraph after Lemma 5.2):
-`|Z(v[E])| ≤ σ.mass E`. -/
+/-- *The mass bounds the central charge* (Bridgeland, the paragraph after Lemma 5.2):
+$`|Z(v[E])| \le \operatorname{mass}_\sigma(E)`. -/
 theorem norm_Z_le_mass (E : C) : ‖σ.Z (v (TriangulatedK0.of E))‖ ≤ σ.mass E := by
   rw [(σ.slicing.hnFiltration E).map_map_of_eq_sum_factor σ.Z v,
     σ.mass_eq_sum_factor (σ.slicing.hnFiltration E)]
   exact norm_sum_le _ _
 
-/-- The mass of an object of a slice `σ.slicing.P φ` is the norm of its central charge. -/
+/-- The mass of an object of a slice {lean}`σ.slicing.P φ` is the norm of its central charge. -/
 theorem mass_eq_norm_Z_of_mem {φ : ℝ} (hE : σ.slicing.P φ E) :
     σ.mass E = ‖σ.Z (v (TriangulatedK0.of E))‖ := by
   by_cases hE' : IsZero E
@@ -182,7 +191,7 @@ theorem mass_shift (E : C) (n : ℤ) : σ.mass (E⟦n⟧) = σ.mass E := by
 end PreStabilityCondition
 
 /-- A category with a nonzero object has no pre-stability condition with respect to the zero class
-map `0 : K₀(C) →+ M`. -/
+map $`0` from $`K_0(C)` to $`M`. -/
 theorem PreStabilityCondition.isEmpty_zero_of_not_isZero {M : Type*} [AddZeroClass M] {E : C}
     (hE : ¬ IsZero E) : IsEmpty (PreStabilityCondition (0 : TriangulatedK0.{w} C →+ M)) :=
   ⟨fun σ ↦ (σ.mass_pos_iff.2 hE).ne' (by simp [PreStabilityCondition.mass_def])⟩

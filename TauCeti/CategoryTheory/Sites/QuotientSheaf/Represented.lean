@@ -9,42 +9,52 @@ public import Mathlib.CategoryTheory.Sites.PreservesLimits
 public import Mathlib.CategoryTheory.Sites.RegularEpi
 public import TauCeti.CategoryTheory.Sites.Canonical
 public import TauCeti.CategoryTheory.Sites.QuotientSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of the quotient sheaf
 
-Let `J` be a subcanonical Grothendieck topology on a category `C`, let `s t : R ⟶ U` be a
-pre-relation on `U`, and let `q : U ⟶ M` be invariant, `t ≫ q = s ≫ q`. If `h_U ⟶ h_M` is
-`J`-locally surjective and `h_R ⟶ h_U ×_{h_M} h_U` is `J`-locally surjective, then the
-factorisation `U/R ⟶ h_M` of `q` through the quotient sheaf is an isomorphism (for schemes and the
+Let $`J` be a subcanonical Grothendieck topology on a category $`C`, let
+$`s t : R \longrightarrow U` be a pre-relation on $`U`, and let $`q : U \longrightarrow M` be
+invariant, $`t \gg q = s \gg q`. If $`h_U \longrightarrow h_M` is $`J`-locally surjective and
+$`h_R \longrightarrow h_U \times_{h_M} h_U` is $`J`-locally surjective, then the factorisation
+$`U/R \longrightarrow h_M` of $`q` through the quotient sheaf is an isomorphism (for schemes and the
 fppf topology, Stacks, Lemma 39.20.3 (03C5)).
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_isLocallySurjective`: under these
-  hypotheses, `quotientSheaf.desc (h q) : U/R ⟶ h_M` is an isomorphism.
-* `TauCeti.CategoryTheory.quotientSheaf.isoOfIsLocallySurjective`: the resulting isomorphism
-  `U/R ≅ h_M`.
-* `TauCeti.CategoryTheory.quotientSheaf.isIso_desc_kernelPair`: for `q` whose singleton sieve
-  covers `M`, the quotient sheaf of the kernel pair `U ×_M U ⇉ U` is `h_M`.
-* `TauCeti.CategoryTheory.quotientSheaf.exists_comp_eq_id_of_isSheaf`: if `U/R ≅ h_M` through
-  `q` and the presheaf quotient is already a sheaf, then `q` has a section; so for `q` without a
-  section the presheaf quotient is not a sheaf.
-* `TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_epi`: if `p : h_U ⟶ F` is an epimorphism to
-  a `J`-sheaf and `π : h_U ⟶ U/R` coequalises the kernel pair of `p`, then
-  `quotientSheaf.desc p : U/R ⟶ F` is an isomorphism.
-* `TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_isKernelPair`: if `p : h_U ⟶ F` is an
-  epimorphism to a `J`-sheaf with kernel pair `h_R ⇉ h_U`, then the factorisation `U/R ⟶ F` of `p`
-  through the quotient sheaf is an isomorphism.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_isLocallySurjective`: under these
+  hypotheses, {name}`TauCeti.CategoryTheory.quotientSheaf.desc` applied to $`h(q)`, a map
+  $`U/R \longrightarrow h_M`, is an isomorphism.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isoOfIsLocallySurjective`: the resulting
+  isomorphism $`U/R \cong h_M`.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_kernelPair`: for $`q` whose singleton
+  sieve covers $`M`, the quotient sheaf of the kernel pair $`U \times_M U \rightrightarrows U` is
+  $`h_M`.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.exists_comp_eq_id_of_isSheaf`: if $`U/R \cong h_M`
+  through $`q` and the presheaf quotient is already a sheaf, then $`q` has a section; so for $`q`
+  without a section the presheaf quotient is not a sheaf.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_epi`: if $`p : h_U \longrightarrow F`
+  is an epimorphism to a $`J`-sheaf and $`\pi : h_U \longrightarrow U/R` coequalises the kernel pair
+  of $`p`, then {name}`TauCeti.CategoryTheory.quotientSheaf.desc` applied to $`p`, a map
+  $`U/R \longrightarrow F`, is an isomorphism.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_isKernelPair`: if
+  $`p : h_U \longrightarrow F` is an epimorphism to a $`J`-sheaf with kernel pair
+  $`h_R \rightrightarrows h_U`, then the factorisation $`U/R \longrightarrow F` of $`p` through the
+  quotient sheaf is an isomorphism.
 
 ## Implementation notes
 
-The proof is categorical instead of the local argument of Stacks, Lemma 39.20.3. Since
-`Sheaf J (Type _)` is a regular epi category, the epimorphism `h q : h_U ⟶ h_M` is effective, so it
-is the coequaliser of its kernel pair `h_U ×_{h_M} h_U ⇉ h_U`. As `h_R ⟶ h_U ×_{h_M} h_U` is an
-epimorphism, the projection `π : h_U ⟶ U/R`, which coequalises `h_R ⇉ h_U`, also coequalises the
-kernel pair, and so descends along `h q`; the descended map is the inverse of
-`quotientSheaf.desc (h q)`.
+The proof is categorical instead of the local argument of Stacks, Lemma 39.20.3. Since the category
+{name}`CategoryTheory.Sheaf` of $`J`-sheaves with values in {lean}`Type _` is a regular epi
+category, the epimorphism $`h q : h_U \longrightarrow h_M` is effective, so it is the coequaliser of
+its kernel pair $`h_U \times_{h_M} h_U \rightrightarrows h_U`. As
+$`h_R \longrightarrow h_U \times_{h_M} h_U` is an epimorphism, the projection
+$`\pi : h_U \longrightarrow U/R`, which coequalises $`h_R \rightrightarrows h_U`, also coequalises
+the kernel pair, and so descends along $`h(q)`; the descended map is the inverse of
+{name}`TauCeti.CategoryTheory.quotientSheaf.desc` applied to $`h(q)`.
 
 ## References
 
@@ -63,28 +73,30 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 variable [J.Subcanonical] {R U M : C} {s t : R ⟶ U} {q : U ⟶ M}
 
-/-- An invariant map `q : U ⟶ M` induces an invariant map `h_U ⟶ h_M` of representable sheaves. -/
+/-- An invariant map $`q : U \longrightarrow M` induces an invariant map $`h_U \longrightarrow h_M`
+of representable sheaves. -/
 theorem quotientSheaf.uliftYoneda_map_condition (hq : t ≫ q = s ≫ q) :
     J.uliftYoneda.{w}.map t ≫ J.uliftYoneda.{w}.map q =
       J.uliftYoneda.{w}.map s ≫ J.uliftYoneda.{w}.map q := by
   rw [← Functor.map_comp, ← Functor.map_comp, hq]
 
 variable (J) in
-/-- The comparison map `h_R ⟶ h_U ×_{h_M} h_U` of a pre-relation `(t, s)` with an invariant map
-`q : U ⟶ M`, the pair `(h t, h s)` into the kernel pair of `h q`. -/
+/-- The comparison map $`h_R \longrightarrow h_U \times_{h_M} h_U` of a pre-relation $`(t, s)` with
+an invariant map $`q : U \longrightarrow M`, the pair $`(h(t), h(s))` into the kernel pair of
+$`h(q)`. -/
 noncomputable def quotientSheaf.toKernelPair (hq : t ≫ q = s ≫ q) :
     J.uliftYoneda.{w}.obj R ⟶
       pullback (J.uliftYoneda.{w}.map q) (J.uliftYoneda.{w}.map q) :=
   pullback.lift (J.uliftYoneda.{w}.map t) (J.uliftYoneda.{w}.map s)
     (quotientSheaf.uliftYoneda_map_condition hq)
 
-/-- The first component of `h_R ⟶ h_U ×_{h_M} h_U` is `h t`. -/
+/-- The first component of $`h_R \longrightarrow h_U \times_{h_M} h_U` is $`h(t)`. -/
 @[reassoc (attr := simp)]
 theorem quotientSheaf.toKernelPair_fst (hq : t ≫ q = s ≫ q) :
     quotientSheaf.toKernelPair.{w} J hq ≫ pullback.fst _ _ = J.uliftYoneda.{w}.map t :=
   pullback.lift_fst _ _ _
 
-/-- The second component of `h_R ⟶ h_U ×_{h_M} h_U` is `h s`. -/
+/-- The second component of $`h_R \longrightarrow h_U \times_{h_M} h_U` is $`h(s)`. -/
 @[reassoc (attr := simp)]
 theorem quotientSheaf.toKernelPair_snd (hq : t ≫ q = s ≫ q) :
     quotientSheaf.toKernelPair.{w} J hq ≫ pullback.snd _ _ = J.uliftYoneda.{w}.map s :=
@@ -92,9 +104,10 @@ theorem quotientSheaf.toKernelPair_snd (hq : t ≫ q = s ≫ q) :
 
 variable [HasSheafify J (Type (max v w))]
 
-/-- If `p : h_U ⟶ F` is an epimorphism to a `J`-sheaf and the projection `π : h_U ⟶ U/R`
-coequalises the kernel pair `h_U ×_F h_U ⇉ h_U` of `p`, then the factorisation `U/R ⟶ F` of `p`
-through the quotient sheaf is an isomorphism. -/
+/-- If $`p : h_U \longrightarrow F` is an epimorphism to a {lean}`J`-sheaf and the projection
+$`\pi : h_U \longrightarrow U/R` coequalises the kernel pair
+$`h_U \times_F h_U \rightrightarrows h_U` of {lean}`p`, then the factorisation
+$`U/R \longrightarrow F` of {lean}`p` through the quotient sheaf is an isomorphism. -/
 theorem quotientSheaf.isIso_desc_of_epi {F : Sheaf J (Type (max v w))}
     (p : J.uliftYoneda.{w}.obj U ⟶ F) [Epi p]
     (hp : J.uliftYoneda.{w}.map t ≫ p = J.uliftYoneda.{w}.map s ≫ p)
@@ -108,8 +121,9 @@ theorem quotientSheaf.isIso_desc_of_epi {F : Sheaf J (Type (max v w))}
   · rw [quotientSheaf.π_desc_assoc, hψ, Category.comp_id]
   · rw [← cancel_epi p, reassoc_of% hψ, quotientSheaf.π_desc, Category.comp_id]
 
-/-- If `p : h_U ⟶ F` is an epimorphism to a `J`-sheaf whose kernel pair is `h_R ⇉ h_U`, then the
-factorisation `U/R ⟶ F` of `p` through the quotient sheaf is an isomorphism. -/
+/-- If $`p : h_U \longrightarrow F` is an epimorphism to a {lean}`J`-sheaf whose kernel pair is
+$`h_R \rightrightarrows h_U`, then the factorisation $`U/R \longrightarrow F` of {lean}`p` through
+the quotient sheaf is an isomorphism. -/
 theorem quotientSheaf.isIso_desc_of_isKernelPair {F : Sheaf J (Type (max v w))}
     (p : J.uliftYoneda.{w}.obj U ⟶ F) [Epi p]
     (hk : IsKernelPair p (J.uliftYoneda.{w}.map t) (J.uliftYoneda.{w}.map s)) :
@@ -118,9 +132,10 @@ theorem quotientSheaf.isIso_desc_of_isKernelPair {F : Sheaf J (Type (max v w))}
   rw [← hk.isoPullback_inv_fst, ← hk.isoPullback_inv_snd, Category.assoc, Category.assoc,
     quotientSheaf.condition]
 
-/-- **Stacks, Lemma 39.20.3 (03C5).** Let `q : U ⟶ M` be invariant for the pre-relation `(t, s)`.
-If `h_U ⟶ h_M` and `h_R ⟶ h_U ×_{h_M} h_U` are `J`-locally surjective, then the factorisation
-`U/R ⟶ h_M` of `q` through the quotient sheaf is an isomorphism. -/
+/-- *Stacks, Lemma 39.20.3 (03C5).* Let $`q : U \longrightarrow M` be invariant for the pre-relation
+$`(t, s)`. If $`h_U \longrightarrow h_M` and $`h_R \longrightarrow h_U \times_{h_M} h_U` are
+{lean}`J`-locally surjective, then the factorisation $`U/R \longrightarrow h_M` of {lean}`q` through
+the quotient sheaf is an isomorphism. -/
 theorem quotientSheaf.isIso_desc_of_isLocallySurjective (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
     (hR : Sheaf.IsLocallySurjective (quotientSheaf.toKernelPair.{w} J hq)) :
@@ -130,9 +145,9 @@ theorem quotientSheaf.isIso_desc_of_isLocallySurjective (hq : t ≫ q = s ≫ q)
   rw [← cancel_epi (quotientSheaf.toKernelPair.{w} J hq), quotientSheaf.toKernelPair_fst_assoc,
     quotientSheaf.toKernelPair_snd_assoc, quotientSheaf.condition]
 
-/-- **Stacks, Lemma 39.20.3 (03C5).** For an invariant map `q : U ⟶ M` such that `h_U ⟶ h_M` and
-`h_R ⟶ h_U ×_{h_M} h_U` are `J`-locally surjective, the quotient sheaf `U/R` is the representable
-sheaf `h_M`. -/
+/-- *Stacks, Lemma 39.20.3 (03C5).* For an invariant map $`q : U \longrightarrow M` such that
+$`h_U \longrightarrow h_M` and $`h_R \longrightarrow h_U \times_{h_M} h_U` are {lean}`J`-locally
+surjective, the quotient sheaf $`U/R` is the representable sheaf $`h_M`. -/
 noncomputable def quotientSheaf.isoOfIsLocallySurjective (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
     (hR : Sheaf.IsLocallySurjective (quotientSheaf.toKernelPair.{w} J hq)) :
@@ -141,7 +156,8 @@ noncomputable def quotientSheaf.isoOfIsLocallySurjective (hq : t ≫ q = s ≫ q
   asIso (quotientSheaf.desc (J.uliftYoneda.{w}.map q)
     (quotientSheaf.uliftYoneda_map_condition hq))
 
-/-- The isomorphism `U/R ≅ h_M` is the factorisation of `q` through the quotient sheaf. -/
+/-- The isomorphism $`U/R \cong h_M` is the factorisation of {lean}`q` through the quotient sheaf.
+-/
 @[simp]
 theorem quotientSheaf.isoOfIsLocallySurjective_hom (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
@@ -151,7 +167,7 @@ theorem quotientSheaf.isoOfIsLocallySurjective_hom (hq : t ≫ q = s ≫ q)
         (quotientSheaf.uliftYoneda_map_condition hq) := by
   rfl
 
-/-- The projection onto the quotient sheaf, followed by `U/R ≅ h_M`, is the map `h q`. -/
+/-- The projection onto the quotient sheaf, followed by $`U/R \cong h_M`, is the map $`h(q)`. -/
 @[reassoc]
 theorem quotientSheaf.π_isoOfIsLocallySurjective_hom (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
@@ -160,8 +176,8 @@ theorem quotientSheaf.π_isoOfIsLocallySurjective_hom (hq : t ≫ q = s ≫ q)
       J.uliftYoneda.{w}.map q :=
   quotientSheaf.π_desc _ _
 
-/-- The map `h q : h_U ⟶ h_M`, followed by the inverse of `U/R ≅ h_M`, is the projection onto the
-quotient sheaf. -/
+/-- The map $`h q : h_U \longrightarrow h_M`, followed by the inverse of $`U/R \cong h_M`, is the
+projection onto the quotient sheaf. -/
 @[reassoc (attr := simp)]
 theorem quotientSheaf.uliftYoneda_map_isoOfIsLocallySurjective_inv (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
@@ -170,11 +186,12 @@ theorem quotientSheaf.uliftYoneda_map_isoOfIsLocallySurjective_inv (hq : t ≫ q
       quotientSheaf.π J s t :=
   (Iso.comp_inv_eq _).2 (quotientSheaf.π_isoOfIsLocallySurjective_hom hq hU hR).symm
 
-/-- **A presheaf quotient that is already a sheaf.** Let `q : U ⟶ M` be invariant for the
-pre-relation `(t, s)`, with factorisation `U/R ⟶ h_M` through the quotient sheaf an isomorphism.
-If the presheaf quotient `T ↦ U(T)/R(T)` is a `J`-sheaf, then it is its sheafification `U/R`, so
-its section over `M` lying over the identity is the class of a section of `q`. Contrapositively,
-if `q` has no section, the presheaf quotient is not a `J`-sheaf. -/
+/-- *A presheaf quotient that is already a sheaf.* Let $`q : U \longrightarrow M` be invariant for
+the pre-relation $`(t, s)`, with factorisation $`U/R \longrightarrow h_M` through the quotient sheaf
+an isomorphism. If the presheaf quotient $`T \mapsto U(T)/R(T)` is a {lean}`J`-sheaf, then it is its
+sheafification $`U/R`, so its section over {lean}`M` lying over the identity is the class of a
+section of {lean}`q`. Contrapositively, if {lean}`q` has no section, the presheaf quotient is not a
+{lean}`J`-sheaf. -/
 theorem quotientSheaf.exists_comp_eq_id_of_isSheaf (hq : t ≫ q = s ≫ q)
     [IsIso (quotientSheaf.desc (J.uliftYoneda.{w}.map q)
       (quotientSheaf.uliftYoneda_map_condition hq))]
@@ -198,9 +215,9 @@ theorem quotientSheaf.exists_comp_eq_id_of_isSheaf (hq : t ≫ q = s ≫ q)
   exact (quotientPresheaf.uliftDesc_app_apply _ _ _ a).symm
 
 variable (q) in
-/-- The quotient sheaf of the kernel pair `U ×_M U ⇉ U` of a morphism `q : U ⟶ M` whose singleton
-sieve is `J`-covering is the representable sheaf `h_M`: the factorisation of `q` through it is an
-isomorphism. -/
+/-- The quotient sheaf of the kernel pair $`U \times_M U \rightrightarrows U` of a morphism
+$`q : U \longrightarrow M` whose singleton sieve is {lean}`J`-covering is the representable sheaf
+$`h_M`: the factorisation of {lean}`q` through it is an isomorphism. -/
 theorem quotientSheaf.isIso_desc_kernelPair [HasPullback q q]
     (hq : Sieve.generate (Presieve.singleton q) ∈ J M) :
     IsIso (quotientSheaf.desc (J.uliftYoneda.{w}.map q)

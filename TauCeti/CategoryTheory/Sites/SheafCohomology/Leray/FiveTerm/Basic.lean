@@ -6,53 +6,73 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Edge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first terms of the five-term exact sequence of the Leray spectral sequence
 
-Let `pb : Sheaf J Ab ⥤ Sheaf K Ab` be an exact functor between categories of abelian sheaves on
-sites `(C, J)` and `(D, K)` with right adjoint `pf`, and `c : ℤ_K ⟶ pb ℤ_J` an isomorphism of
-constant sheaves; for a morphism of sites, `pb = f⁻¹`, `pf = f_*`. The Leray spectral sequence
-`E₂^{p,q} = Hᵖ(C, R^q f_* F) ⇒ H^{p+q}(D, F)` (Stacks, Lemma 21.14.5 (0732)) has the five-term
-exact sequence
+Let
+$`pb : \operatorname{Sheaf}(J, \mathrm{Ab}) \longrightarrow \operatorname{Sheaf}(K, \mathrm{Ab})` be
+an exact functor between categories of abelian sheaves on sites $`(C, J)` and $`(D, K)` with right
+adjoint $`pf`, and $`c : \mathbb{Z}_K \longrightarrow pb \mathbb{Z}_J` an isomorphism of constant
+sheaves; for a morphism of sites, $`pb = f^{-1}`, $`pf = f_*`. The Leray spectral sequence
+$`E_2^{p,q} = H^p(C, R^q f_* F) \Rightarrow H^{p+q}(D, F)` (Stacks, Lemma 21.14.5 (0732)) has the
+five-term exact sequence
 
-`0 ⟶ H¹(C, f_* F) ⟶ H¹(D, F) ⟶ H⁰(C, R¹ f_* F) ⟶ H²(C, f_* F) ⟶ H²(D, F)`.
+$`0 \longrightarrow H^1(C, f_* F) \longrightarrow H^1(D, F) \longrightarrow H^0(C, R^1 f_* F) \longrightarrow H^2(C, f_* F) \longrightarrow H^2(D, F)`.
 
-This file constructs the middle two maps from an injective presentation and proves exactness
-through `H²(C, f_* F)`. The outer maps are the edge maps `Sheaf.H.lerayEdge`, with the first
-injective by `Sheaf.H.lerayEdge_one_injective`.
+This file constructs the middle two maps from an injective presentation and proves exactness through
+$`H^2(C, f_* F)`. The outer maps are the edge maps
+{name (full := CategoryTheory.Sheaf.H.lerayEdge)}`Sheaf.H.lerayEdge`, with the first injective by
+{name (full := CategoryTheory.Sheaf.H.lerayEdge_one_injective)}`Sheaf.H.lerayEdge_one_injective`.
 
-The map is defined using a chosen short exact sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` with `I` injective.
-Then `H¹(I) = 0`, so every class of `H¹(D, F)` is `δ y` for a section `y` of `Q`, and `R¹ f_* F`
-is the cokernel of `f_* I ⟶ f_* Q` (`Functor.rightDerivedOneIsoCokernel`, for any left exact
-functor). The map sends `δ y` to the image in the cokernel of `y`, read as a section of `f_* Q`
-(`Sheaf.H.lerayFiveTermMap`). Naturality in the coefficient sheaf is in `FiveTerm/Naturality.lean`.
-Its agreement with the map of the spectral sequence is not proved here.
-Exactness at `H¹(D, F)` uses the short exact sequences
-`0 ⟶ f_* F ⟶ f_* I ⟶ f_* I / f_* F ⟶ 0` and
-`0 ⟶ f_* I / f_* F ⟶ f_* Q ⟶ coker (f_* I ⟶ f_* Q) ⟶ 0` on `C`, the second from left exactness of
-`f_*` (`Functor.shortExact_cokernelMapFToMapX₃`), and the compatibility of the edge map with the
-connecting maps (`Sheaf.H.lerayEdge_δ_cokernelSequence`). These same short exact sequences give
-the transgression `Sheaf.H.lerayTransgression` as a composite of connecting homomorphisms. The
-degree-one injectivity of the edge map for `Q` then identifies the kernel of the final edge map
-with the image of the transgression.
+The map is defined using a chosen short exact sequence
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective.
+Then $`H^1(I) = 0`, so every class of $`H^1(D, F)` is $`\delta y` for a section $`y` of $`Q`, and
+$`R^1 f_* F` is the cokernel of $`f_* I \longrightarrow f_* Q`
+({name (full := CategoryTheory.Functor.rightDerivedOneIsoCokernel)}`Functor.rightDerivedOneIsoCokernel`,
+for any left exact functor). The map sends $`\delta y` to the image in the cokernel of $`y`, read as
+a section of $`f_* Q`
+({forward (full := CategoryTheory.Sheaf.H.lerayFiveTermMap)}`Sheaf.H.lerayFiveTermMap`). Naturality
+in the coefficient sheaf is in
+{module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.FiveTerm.Naturality`. Its
+agreement with the map of the spectral sequence is not proved here. Exactness at $`H^1(D, F)` uses
+the short exact sequences
+$`0 \longrightarrow f_* F \longrightarrow f_* I \longrightarrow f_* I / f_* F \longrightarrow 0` and
+$`0 \longrightarrow f_* I / f_* F \longrightarrow f_* Q \longrightarrow \operatorname{coker}(f_* I \longrightarrow f_* Q) \longrightarrow 0`
+on $`C`, the second from left exactness of $`f_*`
+({name (full := CategoryTheory.Functor.shortExact_cokernelMapFToMapX₃)}`Functor.shortExact_cokernelMapFToMapX₃`),
+and the compatibility of the edge map with the connecting maps
+({name (full := CategoryTheory.Sheaf.H.lerayEdge_δ_cokernelSequence)}`Sheaf.H.lerayEdge_δ_cokernelSequence`).
+These same short exact sequences give the transgression
+{forward (full := CategoryTheory.Sheaf.H.lerayTransgression)}`Sheaf.H.lerayTransgression` as a
+composite of connecting homomorphisms. The degree-one injectivity of the edge map for $`Q` then
+identifies the kernel of the final edge map with the image of the transgression.
 
-For a morphism of sites given by `u : C ⥤ D`, with the hypotheses of
-`Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective`, these results apply to
-`adj := u.sheafAdjunctionContinuous AddCommGrpCat J K` and
-`c := (u.sheafPullbackConstantSheafIso AddCommGrpCat J K (of (ULift ℤ))).inv`; then `R¹ f_*` is
-the higher direct image `u.sheafHigherDirectImage AddCommGrpCat J K 1`.
+For a morphism of sites given by $`u : C \longrightarrow D`, with the hypotheses of
+{name (full := CategoryTheory.Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective)}`Sheaf.H.lerayEdge_sheafAdjunctionContinuous_bijective`,
+these results apply to
+$`adj := \operatorname{sheafAdjunctionContinuous}(u, \mathrm{AddCommGrpCat}, J, K)` and
+$`c` the inverse of
+{name (full := CategoryTheory.Functor.sheafPullbackConstantSheafIso)}`Functor.sheafPullbackConstantSheafIso`
+for $`u`, {name}`AddCommGrpCat`, $`J`, $`K` at {lean}`AddCommGrpCat.of (ULift ℤ)`; then
+$`R^1 f_*` is the higher direct image {name}`CategoryTheory.Functor.sheafHigherDirectImage` of
+$`u` at {name}`AddCommGrpCat`, $`J`, $`K` in degree $`1`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.lerayFiveTermMap`: a map `H¹(D, F) →+ H⁰(C, R¹ f_* F)`, defined using
-  the chosen injective `I`.
-* `CategoryTheory.Sheaf.H.exact_lerayEdge_one_lerayFiveTermMap`: exactness of
-  `H¹(C, f_* F) ⟶ H¹(D, F) ⟶ H⁰(C, R¹ f_* F)` at `H¹(D, F)`.
-* `CategoryTheory.Sheaf.H.lerayTransgression`: the map `H⁰(C, R¹ f_* F) →+ H²(C, f_* F)`.
-* `CategoryTheory.Sheaf.H.exact_lerayFiveTermMap_lerayTransgression` and
-  `CategoryTheory.Sheaf.H.exact_lerayTransgression_lerayEdge_two`: exactness at `H⁰(C, R¹ f_* F)`
-  and `H²(C, f_* F)`.
+* {forward}`CategoryTheory.Sheaf.H.lerayFiveTermMap`: a map
+  $`H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)`, an additive homomorphism,, defined using the
+  chosen injective $`I`.
+* {forward}`CategoryTheory.Sheaf.H.exact_lerayEdge_one_lerayFiveTermMap`: exactness of
+  $`H^1(C, f_* F) \longrightarrow H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)` at $`H^1(D, F)`.
+* {forward}`CategoryTheory.Sheaf.H.lerayTransgression`: the map
+  $`H^0(C, R^1 f_* F) \longrightarrow H^2(C, f_* F)`, an additive homomorphism.
+* {forward}`CategoryTheory.Sheaf.H.exact_lerayFiveTermMap_lerayTransgression` and
+  {forward}`CategoryTheory.Sheaf.H.exact_lerayTransgression_lerayEdge_two`: exactness at
+  $`H^0(C, R^1 f_* F)` and $`H^2(C, f_* F)`.
 
 ## References
 
@@ -86,23 +106,23 @@ noncomputable section
 
 variable [IsIso c]
 
-/-- For a short complex `F ⟶ I ⟶ Q`, the map
-`H⁰(D, Q) ≅ H⁰(C, f_* Q) ⟶ H⁰(C, coker (f_* I ⟶ f_* Q))`, through the inverse of the edge map in
-degree zero. -/
+/-- For a short complex $`F \longrightarrow I \longrightarrow Q`, the map
+$`H^0(D, Q) \cong H^0(C, f_* Q) \longrightarrow H^0(C, \operatorname{coker}(f_* I \longrightarrow f_* Q))`,
+through the inverse of the edge map in degree zero. -/
 def lerayFiveTermAux : H S.X₃ 0 →+ H (cokernel (pf.map S.g)) 0 :=
   (H.map (cokernel.π (pf.map S.g)) 0).comp (lerayEdgeZeroEquiv adj c S.X₃).symm.toAddMonoidHom
 
 omit [pf.Additive] [PreservesFiniteLimits pf] in
-/-- `lerayFiveTermAux` sends the edge-map image of a section `x` of `f_* Q` to the image of `x` in
-`coker (f_* I ⟶ f_* Q)`. -/
+/-- {name}`lerayFiveTermAux` sends the edge-map image of a section {lean}`x` of $`f_* Q` to the
+image of {lean}`x` in $`\operatorname{coker}(f_* I \longrightarrow f_* Q)`. -/
 @[simp]
 lemma lerayFiveTermAux_lerayEdge (x : H (pf.obj S.X₃) 0) :
     lerayFiveTermAux adj c (lerayEdge adj c S.X₃ 0 x) = H.map (cokernel.π (pf.map S.g)) 0 x := by
   simp [lerayFiveTermAux]
 
 include hS in
-/-- `lerayFiveTermAux` kills the image of `H⁰(D, I) ⟶ H⁰(D, Q)`, the kernel of
-`δ : H⁰(D, Q) ⟶ H¹(D, F)`. -/
+/-- {name}`lerayFiveTermAux` kills the image of $`H^0(D, I) \longrightarrow H^0(D, Q)`, the kernel
+of $`\delta : H^0(D, Q) \longrightarrow H^1(D, F)`. -/
 lemma ker_δ_le_ker_lerayFiveTermAux :
     (H.δ hS 0 1 rfl).ker ≤ (lerayFiveTermAux adj c (S := S)).ker := by
   intro y hy
@@ -115,21 +135,25 @@ lemma ker_δ_le_ker_lerayFiveTermAux :
 
 variable [Injective S.X₂]
 
-/-- A map `H¹(D, F) ⟶ H⁰(C, coker (f_* I ⟶ f_* Q))`, defined using the chosen short exact
-sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` with `I` injective: every class of `H¹(D, F)` is `δ y` for a section
-`y` of `Q`, sent to the image of `y` in the cokernel. -/
+/-- A map $`H^1(D, F) \longrightarrow H^0(C, \operatorname{coker}(f_* I \longrightarrow f_* Q))`,
+defined using the chosen short exact sequence
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective:
+every class of $`H^1(D, F)` is $`\delta y` for a section $`y` of $`Q`, sent to the image of $`y` in
+the cokernel. -/
 def lerayFiveTermCokernelMap : H S.X₁ 1 →+ H (cokernel (pf.map S.g)) 0 :=
   (H.δ hS 0 1 rfl).liftOfSurjective (δ_surjective hS 0 1 rfl inferInstance)
     ⟨lerayFiveTermAux adj c, ker_δ_le_ker_lerayFiveTermAux adj c hS⟩
 
-/-- `lerayFiveTermCokernelMap` sends `δ y`, for a section `y` of `Q`, to the image of `y` in
-`H⁰(C, coker (f_* I ⟶ f_* Q))`. -/
+/-- {name}`lerayFiveTermCokernelMap` sends $`\delta y`, for a section {lean}`y` of $`Q`, to the
+image of {lean}`y` in $`H^0(C, \operatorname{coker}(f_* I \longrightarrow f_* Q))`. -/
 @[simp]
 lemma lerayFiveTermCokernelMap_δ (y : H S.X₃ 0) :
     lerayFiveTermCokernelMap adj c hS (H.δ hS 0 1 rfl y) = lerayFiveTermAux adj c y :=
   AddMonoidHom.liftOfRightInverse_comp_apply _ _ _ _ y
 
-/-- **Exactness of `H¹(C, f_* F) ⟶ H¹(D, F) ⟶ H⁰(C, coker (f_* I ⟶ f_* Q))` at `H¹(D, F)`.** -/
+/-- *Exactness of
+$`H^1(C, f_* F) \longrightarrow H^1(D, F) \longrightarrow H^0(C, \operatorname{coker}(f_* I \longrightarrow f_* Q))`
+at $`H^1(D, F)`.* -/
 theorem exact_lerayEdge_one_lerayFiveTermCokernelMap :
     Function.Exact (lerayEdge adj c S.X₁ 1) (lerayFiveTermCokernelMap adj c hS) := by
   have := hS.mono_f
@@ -154,42 +178,48 @@ section HasInjectiveResolutions
 
 variable [HasInjectiveResolutions (Sheaf K AddCommGrpCat.{w})]
 
-/-- **A map `H¹(D, F) ⟶ H⁰(C, R¹ f_* F)` for the five-term exact sequence** of the Leray spectral
-sequence, defined using the chosen short exact sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` with `I` injective:
-the map `lerayFiveTermCokernelMap` to `H⁰(C, coker (f_* I ⟶ f_* Q))` followed by the identification
-`coker (f_* I ⟶ f_* Q) ≅ R¹ f_* F` (`Functor.rightDerivedOneIsoCokernel`). Its independence of `I`
-follows from `lerayFiveTermMap_naturality` applied to an identity morphism; its agreement with the
-map of the spectral sequence is not proved here. -/
+/-- *A map $`H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)` for the five-term exact sequence* of the
+Leray spectral sequence, defined using the chosen short exact sequence
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective:
+the map {name}`lerayFiveTermCokernelMap` to
+$`H^0(C, \operatorname{coker}(f_* I \longrightarrow f_* Q))` followed by the identification
+$`\operatorname{coker}(f_* I \longrightarrow f_* Q) \cong R^1 f_* F`
+({name}`Functor.rightDerivedOneIsoCokernel`). Its independence of $`I` follows from
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.FiveTerm.Naturality")}`CategoryTheory.Sheaf.H.lerayFiveTermMap_naturality`
+applied to an identity morphism; its agreement with the map of the spectral sequence is not proved
+here. -/
 def lerayFiveTermMap : H S.X₁ 1 →+ H ((pf.rightDerived 1).obj S.X₁) 0 :=
   (H.map (pf.rightDerivedOneIsoCokernel hS).inv 0).comp (lerayFiveTermCokernelMap adj c hS)
 
-/-- `lerayFiveTermMap`, the map `H¹(D, F) ⟶ H⁰(C, R¹ f_* F)` constructed from the injective
-presentation `hS`, is `lerayFiveTermCokernelMap` followed by the degree-zero comparison
-`coker (f_* I ⟶ f_* Q) ≅ R¹ f_* F`. -/
+/-- {name}`lerayFiveTermMap`, the map $`H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)` constructed
+from the injective presentation {lean}`hS`, is {name}`lerayFiveTermCokernelMap` followed by the
+degree-zero comparison $`\operatorname{coker}(f_* I \longrightarrow f_* Q) \cong R^1 f_* F`. -/
 lemma lerayFiveTermMap_apply_cokernel (x : H S.X₁ 1) :
     lerayFiveTermMap adj c hS x =
       H.map (pf.rightDerivedOneIsoCokernel hS).inv 0 (lerayFiveTermCokernelMap adj c hS x) := by
   simp only [lerayFiveTermMap, AddMonoidHom.comp_apply]
 
-/-- `lerayFiveTermMap` sends `δ y`, for a section `y` of `Q`, to the image of `y` in
-`H⁰(C, coker (f_* I ⟶ f_* Q)) ≅ H⁰(C, R¹ f_* F)`. -/
+/-- {name}`lerayFiveTermMap` sends $`\delta y`, for a section {lean}`y` of $`Q`, to the image of
+{lean}`y` in $`H^0(C, \operatorname{coker}(f_* I \longrightarrow f_* Q)) \cong H^0(C, R^1 f_* F)`.
+-/
 @[simp]
 lemma lerayFiveTermMap_δ (y : H S.X₃ 0) :
     lerayFiveTermMap adj c hS (H.δ hS 0 1 rfl y) =
       H.map (pf.rightDerivedOneIsoCokernel hS).inv 0 (lerayFiveTermAux adj c y) := by
   rw [lerayFiveTermMap_apply_cokernel, lerayFiveTermCokernelMap_δ]
 
-/-- **Exactness of `H¹(C, f_* F) ⟶ H¹(D, F) ⟶ H⁰(C, R¹ f_* F)` at `H¹(D, F)`**, when the
-comparison `c` of constant sheaves is an isomorphism: the image of the edge map is the kernel of
-`lerayFiveTermMap`. With `lerayEdge_one_injective`, this gives the exact sequence
-`0 ⟶ H¹(C, f_* F) ⟶ H¹(D, F) ⟶ H⁰(C, R¹ f_* F)`. -/
+/-- *Exactness of $`H^1(C, f_* F) \longrightarrow H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)` at
+$`H^1(D, F)`*, when the comparison {lean}`c` of constant sheaves is an isomorphism: the image of the
+edge map is the kernel of {name}`lerayFiveTermMap`. With {name}`lerayEdge_one_injective`, this gives
+the exact sequence
+$`0 \longrightarrow H^1(C, f_* F) \longrightarrow H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)`. -/
 theorem exact_lerayEdge_one_lerayFiveTermMap :
     Function.Exact (lerayEdge adj c S.X₁ 1) (lerayFiveTermMap adj c hS) :=
   (exact_lerayEdge_one_lerayFiveTermCokernelMap adj c hS).comp_injective _
     (H.map_injective (pf.rightDerivedOneIsoCokernel hS).inv) (map_zero _)
 
-/-- The transgression `H⁰(C, R¹ f_* F) ⟶ H²(C, f_* F)` in the five-term exact sequence,
-defined by composing the two connecting homomorphisms associated to the chosen injective
+/-- The transgression $`H^0(C, R^1 f_* F) \longrightarrow H^2(C, f_* F)` in the five-term exact
+sequence, defined by composing the two connecting homomorphisms associated to the chosen injective
 presentation. -/
 def lerayTransgression : H ((pf.rightDerived 1).obj S.X₁) 0 →+ H (pf.obj S.X₁) 2 :=
   have := hS.mono_f
@@ -208,7 +238,7 @@ lemma lerayTransgression_apply (x : H ((pf.rightDerived 1).obj S.X₁) 0) :
   (rfl)
 
 omit [HasExt.{w₂} (Sheaf K AddCommGrpCat.{w})] in
-/-- In the cokernel presentation of `R¹ f_* F`, the transgression is the composite of the
+/-- In the cokernel presentation of $`R^1 f_* F`, the transgression is the composite of the
 connecting homomorphisms of the two short exact sequences. -/
 @[simp]
 lemma lerayTransgression_map_inv (x : H (cokernel (pf.map S.g)) 0) :
@@ -221,7 +251,7 @@ lemma lerayTransgression_map_inv (x : H (cokernel (pf.map S.g)) 0) :
     rw [← H.map_comp_apply, e.inv_hom_id, H.map_id_apply]
   rw [lerayTransgression_apply, hx]
 
-/-- The five-term sequence is exact at `H⁰(C, R¹ f_* F)`. -/
+/-- The five-term sequence is exact at $`H^0(C, R^1 f_* F)`. -/
 theorem exact_lerayFiveTermMap_lerayTransgression :
     Function.Exact (lerayFiveTermMap adj c hS) (lerayTransgression hS) := by
   have := hS.mono_f
@@ -251,7 +281,7 @@ theorem exact_lerayFiveTermMap_lerayTransgression :
 
 end HasInjectiveResolutions
 
-/-- The five-term sequence is exact at `H²(C, f_* F)`. -/
+/-- The five-term sequence is exact at $`H^2(C, f_* F)`. -/
 theorem exact_lerayTransgression_lerayEdge_two [EnoughInjectives (Sheaf K AddCommGrpCat.{w})] :
     Function.Exact (lerayTransgression (pf := pf) hS) (lerayEdge adj c S.X₁ 2) := by
   have := hS.mono_f

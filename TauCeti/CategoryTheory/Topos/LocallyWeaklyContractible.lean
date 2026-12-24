@@ -8,49 +8,53 @@ module
 public import Mathlib.CategoryTheory.EffectiveEpi.Coproduct
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.CategoryTheory.Topos.Quasicompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally weakly contractible topoi
 
-An object `U` of a topos is *weakly contractible* when every epimorphism onto `U` splits. Since
-epimorphisms of a topos are stable under base change, these are exactly the projective objects,
-and we use Mathlib's `CategoryTheory.Projective`. A topos is *locally weakly contractible* when
-every object is covered by coherent (quasicompact and quasiseparated) weakly contractible
-objects. The pro-étale topos of a scheme is the motivating example.
+An object $`U` of a topos is _weakly contractible_ when every epimorphism onto $`U` splits. Since
+epimorphisms of a topos are stable under base change, these are exactly the projective objects, and
+we use Mathlib's {name}`CategoryTheory.Projective`. A topos is _locally weakly contractible_ when
+every object is covered by coherent (quasicompact and quasiseparated) weakly contractible objects.
+The pro-étale topos of a scheme is the motivating example.
 
 In a locally weakly contractible topos, sections over the coherent weakly contractible objects
-detect epimorphisms (`TauCeti.Topos.IsLocallyWeaklyContractible.epi_iff_exists_lift`). This is
-the hypothesis under which Bhatt and Scholze show that a topos is replete, so that inverse limits
+detect epimorphisms ({forward}`TauCeti.Topos.IsLocallyWeaklyContractible.epi_iff_exists_lift`). This
+is the hypothesis under which Bhatt and Scholze show that a topos is replete, so that inverse limits
 of sheaves behave as in the category of sets, and that the free abelian sheaves on its coherent
 weakly contractible objects compactly generate its derived category: sections over them are exact,
 and commute with direct sums by quasicompactness. Coherence is part of the definition for this
 second application; it is stronger than asking for a cover by weakly contractible objects alone.
 
-The definitions make sense in any category, in which covers are effective epimorphic families,
-as for `TauCeti.Topos.IsQuasicompact`. In a Grothendieck topos every epimorphism is effective, and
-a cover is the same as an epimorphism from a coproduct
-(`TauCeti.Topos.IsLocallyWeaklyContractible.exists_effectiveEpi_sigmaDesc`).
+The definitions make sense in any category, in which covers are effective epimorphic families, as
+for {name}`TauCeti.Topos.IsQuasicompact`. In a Grothendieck topos every epimorphism is effective,
+and a cover is the same as an epimorphism from a coproduct
+({forward}`TauCeti.Topos.IsLocallyWeaklyContractible.exists_effectiveEpi_sigmaDesc`).
 
 ## Main definitions
 
-* `TauCeti.Topos.IsLocallyWeaklyContractible C`: every object of `C` has an effective epimorphic
-  family from quasicompact, quasiseparated, projective objects.
+* {forward}`TauCeti.Topos.IsLocallyWeaklyContractible` $`C`: every object of $`C` has an effective
+  epimorphic family from quasicompact, quasiseparated, projective objects.
 
 ## Main results
 
-* `TauCeti.Topos.IsLocallyWeaklyContractible.exists_effectiveEpi_sigmaDesc`: every object is the
-  target of an effective epimorphism from a coproduct of such objects.
-* `TauCeti.Topos.IsLocallyWeaklyContractible.epi_iff_exists_lift`: a morphism is an epimorphism
-  if and only if every morphism to its target from a coherent weakly contractible object lifts.
-* `TauCeti.Topos.isLocallyWeaklyContractible_type`: the topos of sets is locally weakly
+* {forward}`TauCeti.Topos.IsLocallyWeaklyContractible.exists_effectiveEpi_sigmaDesc`: every object
+  is the target of an effective epimorphism from a coproduct of such objects.
+* {forward}`TauCeti.Topos.IsLocallyWeaklyContractible.epi_iff_exists_lift`: a morphism is an
+  epimorphism if and only if every morphism to its target from a coherent weakly contractible object
+  lifts.
+* {forward}`TauCeti.Topos.isLocallyWeaklyContractible_type`: the topos of sets is locally weakly
   contractible, every set being covered by its points.
 
-The topos of `G`-sets, covered by free transitive `G`-sets, is another example; see
-`TauCeti.CategoryTheory.Topos.Action`.
+The topos of $`G`-sets, covered by free transitive $`G`-sets, is another example; see
+{module -checked}`TauCeti.CategoryTheory.Topos.Action`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Definition 3.2.1, Example 3.2.2
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Definition 3.2.1, Example 3.2.2
   and Proposition 3.2.3.
 -/
 
@@ -64,7 +68,7 @@ namespace TauCeti.Topos
 
 variable (C : Type u) [Category.{v} C]
 
-/-- A category, meant to be a topos, is *locally weakly contractible* if every object is covered
+/-- A category, meant to be a topos, is _locally weakly contractible_ if every object is covered
 by coherent weakly contractible objects: it is the target of an effective epimorphic family whose
 sources are quasicompact, quasiseparated and projective. -/
 class IsLocallyWeaklyContractible : Prop where
@@ -86,9 +90,10 @@ theorem exists_effectiveEpi_sigmaDesc [HasCoproducts.{v} C] (X : C) :
   obtain ⟨ι, U, π, _, hU⟩ := exists_effectiveEpiFamily X
   exact ⟨ι, U, π, inferInstance, hU⟩
 
-/-- In a locally weakly contractible category, a morphism `f : X ⟶ Y` is an epimorphism if and
-only if every morphism to `Y` from a quasicompact, quasiseparated, projective object factors
-through `f`. Thus sections over the coherent weakly contractible objects detect epimorphisms. -/
+/-- In a locally weakly contractible category, a morphism $`f : X \longrightarrow Y` is an
+epimorphism if and only if every morphism to {lean}`Y` from a quasicompact, quasiseparated,
+projective object factors through {lean}`f`. Thus sections over the coherent weakly contractible
+objects detect epimorphisms. -/
 theorem epi_iff_exists_lift {X Y : C} (f : X ⟶ Y) :
     Epi f ↔ ∀ (U : C), IsQuasicompact U → IsQuasiseparated U → Projective U →
       ∀ g : U ⟶ Y, ∃ h : U ⟶ X, h ≫ f = g := by

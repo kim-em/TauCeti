@@ -7,14 +7,15 @@ module
 
 public import TauCeti.Combinatorics.ButcherTree.LeafCount
 
+set_option doc.verso true
+
 /-!
 # Height and finite balls of rooted trees
 
-Height counts edges from the root to a deepest leaf. It is the least radius at which
-the ball recovers the entire tree. In particular, finite rooted trees are separated by
-their balls, as needed for the local topology of Pagnard,
-[*Local limits of Markov Branching trees and their volume growth*](https://arxiv.org/abs/1608.06968),
-§2.1.
+Height counts edges from the root to a deepest leaf. It is the least radius at which the ball
+recovers the entire tree. In particular, finite rooted trees are separated by their balls, as needed
+for the local topology of Pagnard, [_Local limits of Markov Branching trees and their volume
+growth_](https://arxiv.org/abs/1608.06968), §2.1.
 -/
 
 public section

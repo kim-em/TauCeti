@@ -12,23 +12,26 @@ import TauCeti.Combinatorics.Additive.SumFree.ZMod
 import TauCeti.Data.ZMod.Icc
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.NumberTheory.LSeries.PrimesInAP
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Erdős's theorem on sum-free subsets
 
-Every nonempty finite set `A` of nonzero integers has a sum-free subset `B` with
-`#A + 1 ≤ 3 * #B`, that is, with more than `#A / 3` elements.
+Every nonempty finite set $`A` of nonzero integers has a sum-free subset $`B` with
+$`\#A + 1 \le 3 \cdot \#B`, that is, with more than $`\#A / 3` elements.
 
 ## Main results
 
-* `TauCeti.isSumFree_image_natCast_Icc`: for `p = 3j + 2`, the residues of `j + 1, …, 2j + 1`
-  form a sum-free subset of `ZMod p`.
-* `TauCeti.exists_isSumFree_card_add_one_le`: Erdős's theorem, with the bound `(#A + 1) / 3` that
-  Alon and Kleitman obtained from Erdős's argument.
+* {forward}`TauCeti.isSumFree_image_natCast_Icc`: for $`p = 3j + 2`, the residues of
+  $`j + 1, \ldots, 2j + 1` form a sum-free subset of {forward_lean}`ZMod p`.
+* {forward}`TauCeti.exists_isSumFree_card_add_one_le`: Erdős's theorem, with the bound
+  $`(\#A + 1) / 3` that Alon and Kleitman obtained from Erdős's argument.
 
 ## References
 
-* S. Eberhard, B. Green and F. Manners, *Sets of integers with no large sum-free subset*,
+* S. Eberhard, B. Green and F. Manners, _Sets of integers with no large sum-free subset_,
   arXiv:1301.4579v3, §1, p. 1.
 -/
 
@@ -38,15 +41,16 @@ open Finset
 
 namespace TauCeti
 
-/-- For `p = 3j + 2`, the middle third of `ZMod p`, the residues of `j + 1, …, 2j + 1`, is a
-sum-free set. -/
+/-- For $`p = 3j + 2`, the middle third of {lean}`ZMod p`, the residues of $`j + 1, \ldots, 2j + 1`,
+is a sum-free set. -/
 theorem isSumFree_image_natCast_Icc {p j : ℕ} (hpj : p = 3 * j + 2) :
     (((Icc (j + 1) (2 * j + 1)).image ((↑) : ℕ → ZMod p) : Finset (ZMod p)) :
       Set (ZMod p)).IsSumFree :=
   isSumFree_image_natCast_Icc_of_lt (by omega) (by omega)
 
-/-- **Erdős's theorem on sum-free subsets**, with the bound of Alon and Kleitman: a nonempty
-finite set `A` of nonzero integers has a sum-free subset `B` with `#A + 1 ≤ 3 * #B`. -/
+/-- *Erdős's theorem on sum-free subsets*, with the bound of Alon and Kleitman: a nonempty finite
+set {lean}`A` of nonzero integers has a sum-free subset $`B` with {forward_lean}`#A + 1 ≤ 3 * #B`.
+-/
 theorem exists_isSumFree_card_add_one_le {A : Finset ℤ} (hA : A.Nonempty) (h0 : (0 : ℤ) ∉ A) :
     ∃ B ⊆ A, (B : Set ℤ).IsSumFree ∧ #A + 1 ≤ 3 * #B := by
   classical

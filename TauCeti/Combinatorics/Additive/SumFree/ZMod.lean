@@ -9,14 +9,17 @@ public import TauCeti.Combinatorics.Additive.SumFree.Basic
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sum-free intervals of residues
 
 ## Main results
 
-* `TauCeti.isSumFree_image_natCast_Icc_of_lt`: the residues of `a, …, b` form a sum-free subset
-  of `ZMod p` when `b < 2 * a` and `2 * b < p + a`.
+* {forward}`TauCeti.isSumFree_image_natCast_Icc_of_lt`: the residues of $`a, \ldots, b` form a
+  sum-free subset of {forward_lean}`ZMod p` when $`b < 2 \cdot a` and $`2 \cdot b < p + a`.
 -/
 
 public section
@@ -25,8 +28,8 @@ open Finset
 
 namespace TauCeti
 
-/-- The residues of `a, …, b` form a sum-free subset of `ZMod p` when `b < 2 * a` and
-`2 * b < p + a`. -/
+/-- The residues of $`a, \ldots, b` form a sum-free subset of {lean}`ZMod p` when $`b < 2 \cdot a`
+and $`2 \cdot b < p + a`. -/
 theorem isSumFree_image_natCast_Icc_of_lt {p a b : ℕ} (hba : b < 2 * a) (hb : 2 * b < p + a) :
     (((Icc a b).image ((↑) : ℕ → ZMod p) : Finset (ZMod p)) : Set (ZMod p)).IsSumFree := by
   refine Set.isSumFree_iff.mpr fun x hx y hy hxy ↦ ?_

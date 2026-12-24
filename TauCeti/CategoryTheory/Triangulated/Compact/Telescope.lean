@@ -9,30 +9,35 @@ public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 public import TauCeti.CategoryTheory.Preadditive.Compact.Basic
 
 import Mathlib.CategoryTheory.Adjunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from a compact object to a sequential homotopy colimit
 
-Let `D : ℕ ⥤ C` be a sequential diagram in a triangulated category, and let `H` be a homotopy
-colimit of `D`. Thus `H` is the cone of the telescope map `∐ D.obj ⟶ ∐ D.obj`
-(`CategoryTheory.Functor.telescopeMap`), which is the identity minus the transition maps. Let `K` be
-a compact object. This file proves that the group of morphisms from `K` to `H` is the colimit of the
-groups of morphisms from `K` to the stages: each morphism `K ⟶ H` factors through a stage, and a
-morphism from `K` to a stage that becomes zero in `H` is zero in a later stage.
+Let $`D \colon \mathbb{N} \to C` be a sequential diagram in a triangulated category, and let
+$`H` be a homotopy colimit of $`D`. Thus $`H` is the cone of the telescope map
+$`\coprod_n D(n) \to \coprod_n D(n)` ({name}`CategoryTheory.Functor.telescopeMap`), which is the
+identity minus the transition maps. Let $`K` be a compact object. This file proves that the group
+of morphisms from $`K` to $`H` is the colimit of the groups of morphisms from $`K` to the stages:
+each morphism $`K \to H` factors through a stage, and a morphism from $`K` to a stage that becomes
+zero in $`H` is zero in a later stage.
 
 As a consequence, a compact homotopy colimit is a retract of a stage. Fargues and Scholze use this
 step to show that a resolution by generated objects can be replaced by a finite part of it.
 
 ## Main results
 
-* `TauCeti.IsCompactForCoproducts.exists_eq_comp_telescope`: the factorization through a stage.
-* `TauCeti.IsCompactForCoproducts.exists_comp_map_eq_zero`: the vanishing in a later stage.
-* `TauCeti.IsCompactForCoproducts.exists_retract_of_telescope`: a compact homotopy colimit is a
-  retract of a stage.
+* {forward}`TauCeti.IsCompactForCoproducts.exists_eq_comp_telescope`: the factorization through a
+  stage.
+* {forward}`TauCeti.IsCompactForCoproducts.exists_comp_map_eq_zero`: the vanishing in a later stage.
+* {forward}`TauCeti.IsCompactForCoproducts.exists_retract_of_telescope`: a compact homotopy colimit
+  is a retract of a stage.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Propositions VIII.5.8 and VIII.5.17](https://arxiv.org/abs/2102.13459)
 * [Stacks: Derived Categories, Section 13.33, Tag 0A5K](https://stacks.math.columbia.edu/tag/0A5K)
 -/
@@ -49,8 +54,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] {K : C} {D : ℕ ⥤ C} [
   [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
   [Pretriangulated C] {H : C} {p : ∐ D.obj ⟶ H} {δ : H ⟶ (∐ D.obj)⟦(1 : ℤ)⟧}
 
-/-- **Factorization through a stage.** Let `H` be a homotopy colimit of the sequential diagram `D`,
-and let `K` be a compact object. Then each morphism `K ⟶ H` factors through a stage. -/
+/-- *Factorization through a stage.* Let {lean}`H` be a homotopy colimit of the sequential diagram
+{lean}`D`, and let {lean}`K` be a compact object. Then each morphism $`K \longrightarrow H` factors
+through a stage. -/
 theorem exists_eq_comp_telescope (hK : IsCompactForCoproducts K)
     (hT : Triangle.mk D.telescopeMap p δ ∈ distTriang C) (g : K ⟶ H) :
     ∃ (n : ℕ) (h : K ⟶ D.obj n), g = h ≫ Sigma.ι D.obj n ≫ p := by
@@ -74,9 +80,9 @@ theorem exists_eq_comp_telescope (hK : IsCompactForCoproducts K)
     (comp_distTriang_mor_zero₁₂ _ hT) a
   exact ⟨n, h, hw.trans hn⟩
 
-/-- **Vanishing in a later stage.** Let `H` be a homotopy colimit of the sequential diagram `D`,
-and let `K` be a compact object. If a morphism from `K` to a stage is zero in `H`, then it is zero
-in a later stage. -/
+/-- *Vanishing in a later stage.* Let {lean}`H` be a homotopy colimit of the sequential diagram
+{lean}`D`, and let {lean}`K` be a compact object. If a morphism from {lean}`K` to a stage is zero in
+{lean}`H`, then it is zero in a later stage. -/
 theorem exists_comp_map_eq_zero (hK : IsCompactForCoproducts K)
     (hT : Triangle.mk D.telescopeMap p δ ∈ distTriang C) {n : ℕ} (h : K ⟶ D.obj n)
     (h₀ : h ≫ Sigma.ι D.obj n ≫ p = 0) :
@@ -108,7 +114,7 @@ theorem exists_comp_map_eq_zero (hK : IsCompactForCoproducts K)
   rw [Finset.mem_union, not_or, Finset.mem_range, not_lt, DFinsupp.notMem_support_iff] at hm
   exact ⟨m, hm.2, by rw [← hge m hm.2, sigmaComparisonAddHom_comp_π, hm.1]⟩
 
-/-- **A compact homotopy colimit is a retract of a stage.** -/
+/-- *A compact homotopy colimit is a retract of a stage.* -/
 theorem exists_retract_of_telescope (hH : IsCompactForCoproducts H)
     (hT : Triangle.mk D.telescopeMap p δ ∈ distTriang C) :
     ∃ n : ℕ, Nonempty (Retract H (D.obj n)) := by

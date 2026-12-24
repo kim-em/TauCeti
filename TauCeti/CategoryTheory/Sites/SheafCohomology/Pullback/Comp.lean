@@ -7,28 +7,32 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the pullback of cohomology over objects
 
-Let `pb : Sheaf J Ab ⥤ Sheaf K Ab` be an exact additive functor and
-`c : ℤ[u(-)] ⟶ pb ℤ[-]` a comparison of free abelian sheaves along `u : C ⥤ D`, so that
-`CategoryTheory.Sheaf.H'.pullback pb c G n ψ : Hⁿ(U, G) ⟶ Hⁿ(V, pb G)` is defined for
-`ψ : V ⟶ u(U)`. This file proves that these maps compose, and that they are compatible with a
-natural transformation between the exact functors:
+Let $`pb : \operatorname{Sheaf}(J, \mathrm{Ab}) \to \operatorname{Sheaf}(K, \mathrm{Ab})` be an
+exact additive functor and $`c : \mathbb{Z}[u(-)] \longrightarrow pb \mathbb{Z}[-]` a comparison of
+free abelian sheaves along $`u : C \to D`, so that
+$`\operatorname{pullback}(pb, c, G, n, \psi) : H^n(U, G) \longrightarrow H^n(V, pb(G))` is defined
+for $`\psi : V \longrightarrow u(U)`. This file proves that these maps compose, and that they are
+compatible with a natural transformation between the exact functors:
 
-* `CategoryTheory.Sheaf.H'.pullback_comp_pullback`: pulling back along `(pb₁, c₁)` and then along
-  `(pb₂, c₂)` is pulling back along `pb₁ ⋙ pb₂` with the composite comparison;
-* `CategoryTheory.Sheaf.H'.pullback_comp_map_app`: pulling back along `(pb, c)` followed by a
-  natural transformation `τ : pb ⟶ pb'` applied to the coefficients is pulling back along
-  `(pb', c ≫ τ)`.
+* {forward}`CategoryTheory.Sheaf.H'.pullback_comp_pullback`: pulling back along $`(pb_1, c_1)` and
+  then along $`(pb_2, c_2)` is pulling back along $`pb_1 \ggg pb_2` with the composite comparison;
+* {forward}`CategoryTheory.Sheaf.H'.pullback_comp_map_app`: pulling back along $`(pb, c)` followed
+  by a natural transformation $`\tau : pb \longrightarrow pb'` applied to the coefficients is
+  pulling back along $`(pb', c \gg \tau)`.
 
-For continuous functors `u : C ⥤ D` and `v : D ⥤ E`, the comparisons
-`CategoryTheory.Functor.freeYonedaSheafToSheafPullback` of `u`, `v` and `u ⋙ v` are compatible
-with the isomorphism `CategoryTheory.Functor.sheafPullbackComp` of sheaf pullbacks
-(`CategoryTheory.Functor.freeYonedaSheafToSheafPullback_comp`). Together, pullback of
+For continuous functors $`u : C \to D` and $`v : D \to E`, the comparisons
+{name}`CategoryTheory.Functor.freeYonedaSheafToSheafPullback` of $`u`, $`v` and $`u \ggg v` are
+compatible with the isomorphism {name}`CategoryTheory.Functor.sheafPullbackComp` of sheaf pullbacks
+({forward}`CategoryTheory.Functor.freeYonedaSheafToSheafPullback_comp`). Together, pullback of
 cohomology over objects along a composite of morphisms of sites is the composite of the pullbacks
-(`CategoryTheory.Sheaf.H'.pullback_comp_pullback_sheafPullback`).
+({forward}`CategoryTheory.Sheaf.H'.pullback_comp_pullback_sheafPullback`).
 -/
 
 public section
@@ -53,9 +57,10 @@ variable [HasSheafify J AddCommGrpCat.{v}] [HasSheafify K AddCommGrpCat.{v}]
   [(u₁.sheafPushforwardContinuous AddCommGrpCat.{v} J K).IsRightAdjoint]
   [(u₂.sheafPushforwardContinuous AddCommGrpCat.{v} K L).IsRightAdjoint]
 
-/-- The comparison `ℤ[u₂(u₁(U))] ⟶ (u₁ ⋙ u₂)^* ℤ[U]` of free abelian sheaves along `u₁ ⋙ u₂` is
-the comparison along `u₂` followed by the image under `u₂^*` of the comparison along `u₁` and the
-isomorphism `u₂^* u₁^* ≅ (u₁ ⋙ u₂)^*` of `sheafPullbackComp`. -/
+/-- The comparison $`\mathbb{Z}[u_2(u_1(U))] \longrightarrow (u_1 \ggg u_2)^* \mathbb{Z}[U]` of free
+abelian sheaves along {lean}`u₁ ⋙ u₂` is the comparison along {lean}`u₂` followed by the image under
+$`u_2^*` of the comparison along {lean}`u₁` and the isomorphism
+$`u_2^* u_1^* \cong (u_1 \ggg u_2)^*` of {name}`sheafPullbackComp`. -/
 lemma freeYonedaSheafToSheafPullback_comp :
     let := isContinuous_comp u₁ u₂ J K L
     have := isRightAdjoint_sheafPushforwardContinuous_comp u₁ u₂ AddCommGrpCat.{v} J K L
@@ -112,8 +117,10 @@ variable (pb₁ : Sheaf J AddCommGrpCat.{v} ⥤ Sheaf K AddCommGrpCat.{v}) [pb�
   [PreservesFiniteLimits pb₁] [PreservesFiniteColimits pb₁]
   {u₁ : C ⥤ D} (c₁ : u₁ ⋙ freeYonedaSheafFunctor K ⟶ freeYonedaSheafFunctor J ⋙ pb₁)
 
-/-- Pulling back along `(pb₁, c₁)` and then along `(pb₂, c₂)` is pulling back along `pb₁ ⋙ pb₂`
-with the composite comparison `ℤ[u₂(u₁(-))] ⟶ pb₂ ℤ[u₁(-)] ⟶ pb₂ (pb₁ ℤ[-])`. -/
+/-- Pulling back along $`(pb_1, c_1)` and then along $`(pb_2, c_2)` is pulling back along
+{lean}`pb₁ ⋙ pb₂` with the composite comparison
+$`\mathbb{Z}[u_2(u_1(-))] \longrightarrow pb_2 \mathbb{Z}[u_1(-)] \longrightarrow pb_2(pb_1 \mathbb{Z}[-])`.
+-/
 @[reassoc]
 lemma pullback_comp_pullback
     (pb₂ : Sheaf K AddCommGrpCat.{v} ⥤ Sheaf L AddCommGrpCat.{v}) [pb₂.Additive]
@@ -141,8 +148,9 @@ lemma pullback_comp_pullback
   dsimp only [Functor.comp_map] at h
   rw [reassoc_of% h]
 
-/-- Pulling back along `(pb₁, c₁)` followed by a natural transformation `τ : pb₁ ⟶ pb₁'`
-applied to the coefficient sheaf is pulling back along `(pb₁', c₁ ≫ τ)`. -/
+/-- Pulling back along $`(pb_1, c_1)` followed by a natural transformation
+$`\tau : pb_1 \longrightarrow pb_1'` applied to the coefficient sheaf is pulling back along
+$`(pb_1', c_1 \gg \tau)`. -/
 @[reassoc]
 lemma pullback_comp_map_app
     (pb₁' : Sheaf J AddCommGrpCat.{v} ⥤ Sheaf K AddCommGrpCat.{v}) [pb₁'.Additive]
@@ -174,8 +182,9 @@ variable (u₁ : C ⥤ D) (u₂ : D ⥤ E) [u₁.IsContinuous J K] [u₂.IsConti
   [PreservesFiniteLimits (u₁.sheafPullback AddCommGrpCat.{v} J K)]
   [PreservesFiniteLimits (u₂.sheafPullback AddCommGrpCat.{v} K L)]
 
-/-- Pullback of cohomology over objects along the morphisms of sites `u₁` and then `u₂`, followed
-by the isomorphism `u₂^* u₁^* ≅ (u₁ ⋙ u₂)^*` on coefficients, is pullback along `u₁ ⋙ u₂`. -/
+/-- Pullback of cohomology over objects along the morphisms of sites {lean}`u₁` and then {lean}`u₂`,
+followed by the isomorphism $`u_2^* u_1^* \cong (u_1 \ggg u_2)^*` on coefficients, is pullback along
+{lean}`u₁ ⋙ u₂`. -/
 lemma pullback_comp_pullback_sheafPullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U : C}
     {V : D} {W : E} (ψ₁ : V ⟶ u₁.obj U) (ψ₂ : W ⟶ u₂.obj V) :
     let := Functor.isContinuous_comp u₁ u₂ J K L

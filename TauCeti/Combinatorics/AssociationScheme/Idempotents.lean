@@ -16,61 +16,67 @@ import TauCeti.RingTheory.Idempotents.LinearIndependent
 import TauCeti.RingTheory.Idempotents.Primitive.Central
 import TauCeti.RingTheory.Idempotents.Primitive.Decomposition
 import TauCeti.RingTheory.Idempotents.Primitive.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive idempotents of the Bose–Mesner algebra
 
-The Bose–Mesner algebra of a symmetric association scheme with `d` classes on `X` has, besides
-the basis of adjacency matrices `A_0, …, A_d`, a second basis `E_0, …, E_d` of pairwise orthogonal
-idempotents summing to the identity, with `E_0 = J / |X|` for the all-ones matrix `J`
-(`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`). Writing each basis in terms of the
-other gives the eigenmatrices of the scheme, the eigenvalue of `A_j` on the column space of `E_i`
-and the values of `E_j` on the classes, and through them the Krein conditions and Delsarte's
+The Bose–Mesner algebra of a symmetric association scheme with $`d` classes on $`X` has, besides the
+basis of adjacency matrices $`A_0, \ldots, A_d`, a second basis $`E_0, \ldots, E_d` of pairwise
+orthogonal idempotents summing to the identity, with $`E_0 = J / |X|` for the all-ones matrix $`J`
+({forward}`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`). Writing each basis in terms of the
+other gives the eigenmatrices of the scheme, the eigenvalue of $`A_j` on the column space of $`E_i`
+and the values of $`E_j` on the classes, and through them the Krein conditions and Delsarte's
 linear-programming bounds.
 
-A family `E` with these properties is recorded by `TauCeti.IsPrimitiveIdempotents`: a complete
-family of orthogonal idempotents (Mathlib's `CompleteOrthogonalIdempotents`), all nonzero, all in
-the Bose–Mesner algebra, with `E 0 = |X|⁻¹ J`. Any such family is linearly independent and spans
-the Bose–Mesner algebra (`TauCeti.IsPrimitiveIdempotents.span_eq_bmAlgebra`), its members are
-primitive idempotents of that algebra, symmetric and positive semidefinite, and it is unique up to
-a permutation of `E_1, …, E_d` (`TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp`).
+A family $`E` with these properties is recorded by {forward}`TauCeti.IsPrimitiveIdempotents`: a
+complete family of orthogonal idempotents (Mathlib's {name}`CompleteOrthogonalIdempotents`), all
+nonzero, all in the Bose–Mesner algebra, with $`E(0) = |X|^{-1} J`. Any such family is linearly
+independent and spans the Bose–Mesner algebra
+({forward}`TauCeti.IsPrimitiveIdempotents.span_eq_bmAlgebra`), its members are primitive idempotents
+of that algebra, symmetric and positive semidefinite, and it is unique up to a permutation of
+$`E_1, \ldots, E_d` ({forward}`TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp`).
 
 ## Main definitions
 
-* `TauCeti.IsPrimitiveIdempotents rel E`: `E` is a family of primitive idempotents of the scheme
-  `rel`, the one of index `0` being `J / |X|`.
+* {forward}`TauCeti.IsPrimitiveIdempotents` applied to $`\mathrm{rel}` and $`E`: $`E` is a family of
+  primitive idempotents of the scheme {tactic}`rel`, the one of index $`0` being $`J / |X|`.
 
 ## Main results
 
-* `TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`: the Bose–Mesner algebra of a scheme with
-  `d` classes has a family of `d + 1` primitive idempotents with `E 0 = J / |X|`.
-* `TauCeti.IsPrimitiveIdempotents.linearIndependent`,
-  `TauCeti.IsPrimitiveIdempotents.span_eq_bmAlgebra`: such a family is a basis of the Bose–Mesner
-  algebra.
-* `TauCeti.IsPrimitiveIdempotents.completeOrthogonalIdempotents_bmSubalgebra`,
-  `TauCeti.IsPrimitiveIdempotents.isPrimitiveIdempotent`: its members are a complete family of
-  orthogonal idempotents of the Bose–Mesner algebra, each of them primitive.
-* `TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp`: two such families differ by a permutation
-  of the indices fixing `0`.
-* `TauCeti.IsPrimitiveIdempotents.transpose_eq_self`, `TauCeti.IsPrimitiveIdempotents.posSemidef`:
-  its members are symmetric and positive semidefinite.
-* `TauCeti.IsPrimitiveIdempotents.trace_apply_zero`, `TauCeti.IsPrimitiveIdempotents.sum_trace`:
-  the multiplicities `m_i = tr E_i` satisfy `m_0 = 1` and `∑ i, m_i = |X|`.
+* {forward}`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`: the Bose–Mesner algebra of a
+  scheme with $`d` classes has a family of $`d + 1` primitive idempotents with $`E(0) = J / |X|`.
+* {forward}`TauCeti.IsPrimitiveIdempotents.linearIndependent`,
+  {forward}`TauCeti.IsPrimitiveIdempotents.span_eq_bmAlgebra`: such a family is a basis of the
+  Bose–Mesner algebra.
+* {forward}`TauCeti.IsPrimitiveIdempotents.completeOrthogonalIdempotents_bmSubalgebra`,
+  {forward}`TauCeti.IsPrimitiveIdempotents.isPrimitiveIdempotent`: its members are a complete family
+  of orthogonal idempotents of the Bose–Mesner algebra, each of them primitive.
+* {forward}`TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp`: two such families differ by a
+  permutation of the indices fixing $`0`.
+* {forward}`TauCeti.IsPrimitiveIdempotents.transpose_eq_self`,
+  {forward}`TauCeti.IsPrimitiveIdempotents.posSemidef`: its members are symmetric and positive
+  semidefinite.
+* {forward}`TauCeti.IsPrimitiveIdempotents.trace_apply_zero`,
+  {forward}`TauCeti.IsPrimitiveIdempotents.sum_trace`: the multiplicities $`m_i = tr E_i` satisfy
+  $`m_0 = 1` and $`\sum_i m_i = |X|`.
 
 ## Implementation notes
 
 The existence proof runs as follows. The Bose–Mesner algebra is a commutative finite-dimensional
-real algebra, so `1` is a sum of finitely many orthogonal primitive idempotents of it. Each of its
+real algebra, so $`1` is a sum of finitely many orthogonal primitive idempotents of it. Each of its
 elements is a symmetric matrix, hence by the spectral theorem a combination of idempotents of the
 algebra it generates, and every idempotent of the algebra is a sum of primitive ones; so the
-primitive idempotents span the algebra, and there are `d + 1` of them. Finally `J / |X|` is an
+primitive idempotents span the algebra, and there are $`d + 1` of them. Finally $`J / |X|` is an
 idempotent of trace one, hence primitive, hence one of them.
 
 ## References
 
-* C. Godsil, *Association Schemes*, lecture notes, University of Waterloo, 2010, Theorem 1.4.1
-  (with the uniqueness argument in its proof), Theorem 1.5.1 and the choice of `E_0` on p. 11.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, §11.2.
+* C. Godsil, _Association Schemes_, lecture notes, University of Waterloo, 2010, Theorem 1.4.1
+  (with the uniqueness argument in its proof), Theorem 1.5.1 and the choice of $`E_0` on p. 11.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, §11.2.
 -/
 
 public section
@@ -83,20 +89,20 @@ variable {X : Type*} [Fintype X]
 
 variable [DecidableEq X] {d : ℕ}
 
-/-- A family of primitive idempotents of a scheme with class function `rel`: a complete family
-`E_0, …, E_d` of orthogonal idempotents, all nonzero and all in the Bose–Mesner algebra, the one of
-index `0` being `J / |X|` for the all-ones matrix `J`. On a scheme such a family exists
-(`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`) and is unique up to the order of
-`E_1, …, E_d` (`TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp`). -/
+/-- A family of primitive idempotents of a scheme with class function {lean}`rel`: a complete family
+$`E_0, \ldots, E_d` of orthogonal idempotents, all nonzero and all in the Bose–Mesner algebra, the
+one of index $`0` being $`J / |X|` for the all-ones matrix $`J`. On a scheme such a family exists
+({forward}`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`) and is unique up to the order of
+$`E_1, \ldots, E_d` ({forward}`TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp`). -/
 structure IsPrimitiveIdempotents (rel : X → X → Fin (d + 1)) (E : Fin (d + 1) → Matrix X X ℝ) :
     Prop where
-  /-- The `E i` are orthogonal idempotents summing to the identity. -/
+  /-- The $`E(i)` are orthogonal idempotents summing to the identity. -/
   complete : CompleteOrthogonalIdempotents E
-  /-- Every `E i` is nonzero. -/
+  /-- Every {lean}`E i` is nonzero. -/
   ne_zero : ∀ i, E i ≠ 0
-  /-- Every `E i` lies in the Bose–Mesner algebra. -/
+  /-- Every {lean}`E i` lies in the Bose–Mesner algebra. -/
   mem_bmAlgebra : ∀ i, E i ∈ bmAlgebra rel
-  /-- The idempotent of index `0` is `J / |X|`. -/
+  /-- The idempotent of index $`0` is $`J / |X|`. -/
   apply_zero : E 0 = (Fintype.card X : ℝ)⁻¹ • Matrix.of fun _ _ => 1
 
 namespace IsPrimitiveIdempotents
@@ -107,7 +113,7 @@ variable {rel : X → X → Fin (d + 1)} {E : Fin (d + 1) → Matrix X X ℝ}
 theorem linearIndependent (hE : IsPrimitiveIdempotents rel E) : LinearIndependent ℝ E :=
   hE.complete.toOrthogonalIdempotents.linearIndependent hE.ne_zero
 
-/-- The `d + 1` primitive idempotents span the Bose–Mesner algebra: they are a second basis of it,
+/-- The $`d + 1` primitive idempotents span the Bose–Mesner algebra: they are a second basis of it,
 besides the adjacency matrices. -/
 theorem span_eq_bmAlgebra (hE : IsPrimitiveIdempotents rel E) :
     Submodule.span ℝ (Set.range E) = bmAlgebra rel := by
@@ -123,7 +129,7 @@ theorem transpose_eq_self (h : IsAssocScheme rel) (hE : IsPrimitiveIdempotents r
   h.transpose_eq_self_of_mem_bmAlgebra (hE.mem_bmAlgebra i)
 
 /-- On a scheme, every primitive idempotent is positive semidefinite, being a symmetric
-idempotent: `E i = (E i)ᵀ * E i`. -/
+idempotent: {lean}`E i = (E i)ᵀ * E i`. -/
 theorem posSemidef (h : IsAssocScheme rel) (hE : IsPrimitiveIdempotents rel E)
     (i : Fin (d + 1)) : (E i).PosSemidef := by
   have hpsd := posSemidef_conjTranspose_mul_self (E i)
@@ -135,13 +141,13 @@ theorem trace_ne_zero (hE : IsPrimitiveIdempotents rel E)
     (i : Fin (d + 1)) : (E i).trace ≠ 0 :=
   fun htr => hE.ne_zero i ((Matrix.IsIdempotentElem.trace_eq_zero_iff (hE.complete.idem i)).1 htr)
 
-/-- The multiplicity of the idempotent `E 0 = J / |X|` is `1`. -/
+/-- The multiplicity of the idempotent $`E(0) = J / |X|` is $`1`. -/
 theorem trace_apply_zero (hE : IsPrimitiveIdempotents rel E) : (E 0).trace = 1 := by
   have : Nonempty X := not_isEmpty_iff.1 fun _ ↦ hE.ne_zero 0 (Subsingleton.elim _ _)
   rw [hE.apply_zero, ← TauCeti.Matrix.averaging_eq_inv_card_smul_of_one,
     TauCeti.Matrix.trace_averaging]
 
-/-- The multiplicities `tr E_i` of the primitive idempotents add up to `|X|`. -/
+/-- The multiplicities $`tr E_i` of the primitive idempotents add up to $`|X|`. -/
 theorem sum_trace (hE : IsPrimitiveIdempotents rel E) :
     ∑ i, (E i).trace = Fintype.card X := by
   rw [← trace_sum, hE.complete.complete, trace_one]
@@ -179,8 +185,8 @@ theorem isPrimitiveIdempotent (h : IsAssocScheme rel) (hE : IsPrimitiveIdempoten
   · exact Or.inl (Subtype.ext (by rw [hfi, h0, zero_smul, ZeroMemClass.coe_zero]))
   · exact Or.inr (Subtype.ext (by rw [hfi, h1, one_smul]))
 
-/-- **Uniqueness of the primitive idempotents.** On a scheme, two families of primitive
-idempotents differ by a permutation of the indices fixing `0`. -/
+/-- *Uniqueness of the primitive idempotents.* On a scheme, two families of primitive
+idempotents differ by a permutation of the indices fixing $`0`. -/
 theorem exists_perm_eq_comp (h : IsAssocScheme rel) {F : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) (hF : IsPrimitiveIdempotents rel F) :
     ∃ σ : Equiv.Perm (Fin (d + 1)), σ 0 = 0 ∧ F = E ∘ σ := by
@@ -219,9 +225,9 @@ private theorem span_setOf_isIdempotentElem_bmSubalgebra (h : IsAssocScheme rel)
     Algebra.adjoin_le (Set.singleton_subset_iff.2 b.property) hP
   exact ⟨⟨P, hPB⟩, Subtype.ext hPP.eq, rfl⟩
 
-/-- **The primitive idempotents of an association scheme.** The Bose–Mesner algebra of a
-symmetric association scheme with `d` classes has a family of `d + 1` primitive idempotents, the
-first being `J / |X|` (Godsil, Theorems 1.4.1 and 1.5.1). -/
+/-- *The primitive idempotents of an association scheme.* The Bose–Mesner algebra of a symmetric
+association scheme with {lean}`d` classes has a family of $`d + 1` primitive idempotents, the first
+being $`J / |X|` (Godsil, Theorems 1.4.1 and 1.5.1). -/
 theorem exists_isPrimitiveIdempotents (h : IsAssocScheme rel) :
     ∃ E, IsPrimitiveIdempotents rel E := by
   let := h.bmCommRing

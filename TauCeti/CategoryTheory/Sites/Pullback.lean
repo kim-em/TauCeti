@@ -16,39 +16,66 @@ public import Mathlib.CategoryTheory.Sites.Subcanonical
 public import TauCeti.CategoryTheory.Sites.ConstantSheaf
 public import TauCeti.CategoryTheory.Sites.Continuous
 import TauCeti.CategoryTheory.Adjunction.Representable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality, exactness, and existence of sheaf pullback
 
-This file develops basic properties of Mathlib's `CategoryTheory.Functor.sheafPullback`:
+This file develops basic properties of Mathlib's {name}`CategoryTheory.Functor.sheafPullback`:
 
-* **Sheafified left Kan extensions**: `sheafifiedLeftKanExtensionHomEquiv` combines the two
-  universal properties and is natural in the receiving sheaf.
-* **Colimits and additivity**: `isLeftAdjoint_sheafPullback` and `sheafPullback_additive`.
-* **Functoriality**: mate transport yields `sheafPullbackId`, `sheafPullbackComp`,
-  `sheafPullbackIso`, `sheafPullbackId'`, `sheafPullbackComp'`, and the coherence laws
-  `sheafPullback_id_comp`, `sheafPullback_comp_id`, and `sheafPullback_assoc`, with
-  `sheafPullbackComp'_assoc`, `sheafPullbackComp'_eq_isoWhiskerLeft_sheafPullbackId'` and
-  `sheafPullbackComp'_eq_isoWhiskerRight_sheafPullbackId'` for arbitrary composites;
-  `sheafPullbackId'_hom_app_constantSheaf` identifies `sheafPullbackId'` on a constant sheaf with
-  the constant-sheaf comparison `sheafPullbackConstantSheafHom`, and
-  `sheafPullbackComp'_hom_app_constantSheaf` shows that these comparisons are compatible with
-  `sheafPullbackComp'`;
-  `sheafAdjunctionContinuous_comp_unit_app` writes the unit of the adjunction for a composite
-  through `sheafPullbackComp`.
-* **Representables**: for a continuous functor `u : C ⥤ D` between subcanonical sites whose
-  sheaf pushforward `u.sheafPushforwardContinuous (Type v) J K` admits a left adjoint
-  (so `u.sheafPullback (Type v) J K` exists), `yonedaCompSheafPullbackIso` identifies
-  `J.yoneda ⋙ u.sheafPullback (Type v) J K` with `u ⋙ K.yoneda`.
-* **Adjoint continuous functors**: an adjunction `adj : F ⊣ G` between continuous functors yields
-  `CategoryTheory.Adjunction.sheafPullbackIso : G.sheafPullback A K J ≅
-  F.sheafPushforwardContinuous A J K`, which on representable sheaves of sets reduces to
-  `adj.compYonedaIso.symm` (`sheafPullbackIso_symm_trans_yonedaCompSheafPullbackIso_eq`) and
-  pointwise to `adj.homEquiv`.
-* **Existence via essentially small subsites**: `u.sheafPushforwardContinuous A J K` is a right
-  adjoint when `C` is `w`-essentially small, `D` is `w`-locally small, `A` has `w`-small colimits,
-  and `(D, K)` has weak sheafification, and existence descends along continuous functors whose
-  sheaf pushforward is an equivalence.
+* *Sheafified left Kan extensions*:
+  {forward (full := CategoryTheory.Functor.sheafifiedLeftKanExtensionHomEquiv)}`sheafifiedLeftKanExtensionHomEquiv`
+  combines the two universal properties and is natural in the receiving sheaf.
+* *Colimits and additivity*:
+  {forward (full := CategoryTheory.Functor.isLeftAdjoint_sheafPullback)}`isLeftAdjoint_sheafPullback`
+  and {forward (full := CategoryTheory.Functor.sheafPullback_additive)}`sheafPullback_additive`.
+* *Functoriality*: mate transport yields
+  {forward (full := CategoryTheory.Functor.sheafPullbackId)}`sheafPullbackId`,
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp)}`sheafPullbackComp`,
+  {forward}`CategoryTheory.Functor.sheafPullbackIso`,
+  {forward (full := CategoryTheory.Functor.sheafPullbackId')}`sheafPullbackId'`,
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp')}`sheafPullbackComp'`, and the
+  coherence laws
+  {forward (full := CategoryTheory.Functor.sheafPullback_id_comp)}`sheafPullback_id_comp`,
+  {forward (full := CategoryTheory.Functor.sheafPullback_comp_id)}`sheafPullback_comp_id`, and
+  {forward (full := CategoryTheory.Functor.sheafPullback_assoc)}`sheafPullback_assoc`, with
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp'_assoc)}`sheafPullbackComp'_assoc`,
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp'_eq_isoWhiskerLeft_sheafPullbackId')}`sheafPullbackComp'_eq_isoWhiskerLeft_sheafPullbackId'`
+  and
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp'_eq_isoWhiskerRight_sheafPullbackId')}`sheafPullbackComp'_eq_isoWhiskerRight_sheafPullbackId'`
+  for arbitrary composites;
+  {forward (full := CategoryTheory.Functor.sheafPullbackId'_hom_app_constantSheaf)}`sheafPullbackId'_hom_app_constantSheaf`
+  identifies {forward (full := CategoryTheory.Functor.sheafPullbackId')}`sheafPullbackId'` on a
+  constant sheaf with the constant-sheaf comparison
+  {forward}`CategoryTheory.Functor.sheafPullbackConstantSheafHom`, and
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp'_hom_app_constantSheaf)}`sheafPullbackComp'_hom_app_constantSheaf`
+  shows that these comparisons are compatible with
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp')}`sheafPullbackComp'`;
+  {forward (full := CategoryTheory.Functor.sheafAdjunctionContinuous_comp_unit_app)}`sheafAdjunctionContinuous_comp_unit_app`
+  writes the unit of the adjunction for a composite through
+  {forward (full := CategoryTheory.Functor.sheafPullbackComp)}`sheafPullbackComp`.
+* *Representables*: for a continuous functor $`u \colon C \to D` between subcanonical sites whose
+  sheaf pushforward {name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`u` (at
+  $`\operatorname{Type} v`, $`J`, $`K`) admits a left adjoint (so
+  {name}`CategoryTheory.Functor.sheafPullback` of $`u` (at $`\operatorname{Type} v`, $`J`, $`K`)
+  exists),
+  {forward (full := CategoryTheory.Functor.yonedaCompSheafPullbackIso)}`yonedaCompSheafPullbackIso`
+  identifies $`\operatorname{yoneda}_J \ggg u^*` with $`u \ggg \operatorname{yoneda}_K`.
+* *Adjoint continuous functors*: an adjunction $`\mathrm{adj} : F \dashv G` between continuous
+  functors yields {forward}`CategoryTheory.Adjunction.sheafPullbackIso`, an isomorphism from
+  {name}`CategoryTheory.Functor.sheafPullback` of $`G` (at $`A`, $`K`, $`J`) to
+  {name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`F` (at $`A`, $`J`, $`K`), which on
+  representable sheaves of sets reduces to the inverse ({name}`CategoryTheory.Iso.symm`) of
+  {name}`CategoryTheory.Adjunction.compYonedaIso` of $`\mathrm{adj}`
+  ({forward (full := CategoryTheory.Adjunction.sheafPullbackIso_symm_trans_yonedaCompSheafPullbackIso_eq)}`sheafPullbackIso_symm_trans_yonedaCompSheafPullbackIso_eq`)
+  and pointwise to {name}`CategoryTheory.Adjunction.homEquiv` of $`\mathrm{adj}`.
+* *Existence via essentially small subsites*:
+  {name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`u` (at $`A`, $`J`, $`K`) is a right
+  adjoint when $`C` is $`w`-essentially small, $`D` is $`w`-locally small, $`A` has $`w`-small
+  colimits, and $`(D, K)` has weak sheafification, and existence descends along continuous functors
+  whose sheaf pushforward is an equivalence.
 -/
 
 public section
@@ -207,8 +234,9 @@ lemma conjugateEquiv_sheafPullbackId'_hom :
       (sheafPushforwardContinuousId' e A J).inv := by
   simp [sheafPullbackId']
 
-/-- On a constant sheaf, the isomorphism `u₀^* ≅ 𝟭` induced by `e : u₀ ≅ 𝟭 C` is the comparison
-`sheafPullbackConstantSheafHom` of the pullback of a constant sheaf with the constant sheaf. -/
+/-- On a constant sheaf, the isomorphism $`u_0^* \cong \mathbb{1}` induced by $`e : u_0 \cong 𝟭 C`
+is the comparison {name}`sheafPullbackConstantSheafHom` of the pullback of a constant sheaf with the
+constant sheaf. -/
 lemma sheafPullbackId'_hom_app_constantSheaf [HasWeakSheafify J A] (X : A) :
     (sheafPullbackId' e A J).hom.app ((presheafToSheaf J A).obj ((Functor.const Cᵒᵖ).obj X)) =
       u₀.sheafPullbackConstantSheafHom A J J X := by
@@ -272,8 +300,9 @@ lemma conjugateEquiv_sheafPullbackComp_inv :
   have := isRightAdjoint_sheafPushforwardContinuous_comp u v A J K L
   simp [sheafPullbackComp]
 
-/-- The unit of `(u ⋙ v)^* ⊣ (u ⋙ v)_*` is the unit of `u^* ⊣ u_*`, followed by the unit of
-`v^* ⊣ v_*` and the isomorphism `v^* u^* ≅ (u ⋙ v)^*` of `sheafPullbackComp`. -/
+/-- The unit of $`(u \ggg v)^* \dashv (u \ggg v)_*` is the unit of $`u^* \dashv u_*`, followed by
+the unit of $`v^* \dashv v_*` and the isomorphism $`v^* u^* \cong (u \ggg v)^*` of
+{name}`sheafPullbackComp`. -/
 lemma sheafAdjunctionContinuous_comp_unit_app (G : Sheaf J A) :
     let := isContinuous_comp u v J K L
     have := isRightAdjoint_sheafPushforwardContinuous_comp u v A J K L
@@ -316,7 +345,8 @@ lemma sheafPullbackIso_refl : sheafPullbackIso (Iso.refl u) A J K = Iso.refl _ :
     NatTrans.id_app]
   rfl
 
-/-- Left-unit coherence for `sheafPullbackComp (𝟭 C) u`, `sheafPullbackId`, and `leftUnitor`. -/
+/-- Left-unit coherence for {lean}`sheafPullbackComp (𝟭 C) u`, {name}`sheafPullbackId`, and
+{name}`leftUnitor`. -/
 lemma sheafPullback_id_comp :
     sheafPullbackComp (𝟭 C) u A J J K =
       Functor.isoWhiskerRight (sheafPullbackId A J) (u.sheafPullback A J K) ≪≫
@@ -327,7 +357,8 @@ lemma sheafPullback_id_comp :
       whiskerLeft_app, rightUnitor_hom_app, Category.comp_id]
     rfl)
 
-/-- Right-unit coherence for `sheafPullbackComp u (𝟭 D)`, `sheafPullbackId`, and `rightUnitor`. -/
+/-- Right-unit coherence for {lean}`sheafPullbackComp u (𝟭 D)`, {name}`sheafPullbackId`, and
+{name}`rightUnitor`. -/
 lemma sheafPullback_comp_id :
     sheafPullbackComp u (𝟭 D) A J K K =
       Functor.isoWhiskerLeft (u.sheafPullback A J K) (sheafPullbackId A K) ≪≫
@@ -340,7 +371,8 @@ lemma sheafPullback_comp_id :
 
 end Coherence
 
-/-- Associativity coherence for `sheafPullbackComp` with respect to `Functor.associator`. -/
+/-- Associativity coherence for {name}`sheafPullbackComp` with respect to
+{name}`Functor.associator`. -/
 lemma sheafPullback_assoc {E' : Type*} [Category* E']
     (u : C ⥤ D) (v : D ⥤ E) (w : E ⥤ E') (A : Type*) [Category* A]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -380,8 +412,8 @@ variable {u : C ⥤ D} {v : D ⥤ E} {uv : C ⥤ E} (e : u ⋙ v ≅ uv) (A : Ty
   [(uv.sheafPushforwardContinuous A J L).IsRightAdjoint]
 
 include e in
-/-- When `u ⋙ v ≅ uv` is an isomorphism of continuous functors, the composite of the sheaf
-pullbacks along `u` and `v` identifies with the sheaf pullback along `uv`. -/
+/-- When {lean}`u ⋙ v ≅ uv` is an isomorphism of continuous functors, the composite of the sheaf
+pullbacks along {lean}`u` and {lean}`v` identifies with the sheaf pullback along {lean}`uv`. -/
 def sheafPullbackComp' :
     u.sheafPullback A J K ⋙ v.sheafPullback A K L ≅ uv.sheafPullback A J L :=
   Adjunction.leftAdjointCompIso
@@ -396,9 +428,9 @@ lemma conjugateEquiv_sheafPullbackComp'_inv :
       (sheafPushforwardContinuousComp' e A J K L).hom := by
   simp [sheafPullbackComp']
 
-/-- **The constant-sheaf comparisons compose.** For `e : u ⋙ v ≅ uv`, the comparison
-`uv^* (X_J) ⟶ X_L` after `sheafPullbackComp' e : v^* u^* (X_J) ≅ uv^* (X_J)` is `v^*` of the
-comparison `u^* (X_J) ⟶ X_K` followed by the comparison `v^* (X_K) ⟶ X_L`. -/
+/-- *The constant-sheaf comparisons compose.* For {lean}`e : u ⋙ v ≅ uv`, the comparison
+$`uv^*(X_J) \to X_L` after {name}`sheafPullbackComp'` of $`e`, $`v^* u^*(X_J) \cong uv^*(X_J)` is
+$`v^*` of the comparison $`u^*(X_J) \to X_K` followed by the comparison $`v^*(X_K) \to X_L`. -/
 theorem sheafPullbackComp'_hom_app_constantSheaf [HasWeakSheafify J A] [HasWeakSheafify K A]
     [HasWeakSheafify L A] (X : A) :
     (sheafPullbackComp' e A J K L).hom.app
@@ -443,9 +475,10 @@ theorem sheafPullbackComp'_hom_app_constantSheaf [HasWeakSheafify J A] [HasWeakS
 
 end Comp'
 
-/-- Associativity coherence for `sheafPullbackComp'` along arbitrary composites: if the two
-isomorphisms `u ⋙ v ⋙ w ≅ uvw` built from `e₁₂, e₁₃` and from `e₂₃, e₀` agree, so do the two
-isomorphisms `u^* ⋙ v^* ⋙ w^* ≅ uvw^*` built from the corresponding `sheafPullbackComp'`. -/
+/-- Associativity coherence for {name}`sheafPullbackComp'` along arbitrary composites: if the two
+isomorphisms {lean}`u ⋙ v ⋙ w ≅ uvw` built from $`e_{12}, e_{13}` and from $`e_{23}, e_0` agree, so
+do the two isomorphisms $`u^* \ggg v^* \ggg w^* \cong uvw^*` built from the corresponding
+{name}`sheafPullbackComp'`. -/
 lemma sheafPullbackComp'_assoc {E' : Type*} [Category* E']
     {u : C ⥤ D} {v : D ⥤ E} {w : E ⥤ E'} {uv : C ⥤ E} {vw : D ⥤ E'} {uvw : C ⥤ E'}
     (e₁₂ : u ⋙ v ≅ uv) (e₂₃ : v ⋙ w ≅ vw) (e₁₃ : uv ⋙ w ≅ uvw) (e₀ : u ⋙ vw ≅ uvw)
@@ -478,8 +511,9 @@ lemma sheafPullbackComp'_assoc {E' : Type*} [Category* E']
     simp only [op_comp, Functor.map_comp] at h'
     exact h')
 
-/-- Right-unit coherence for `sheafPullbackComp'`: if `e : u ⋙ v ≅ u` is induced by an
-isomorphism `e' : v ≅ 𝟭 D`, then `sheafPullbackComp' e` is induced by `sheafPullbackId' e'`. -/
+/-- Right-unit coherence for {name}`sheafPullbackComp'`: if {lean}`e : u ⋙ v ≅ u` is induced by an
+isomorphism $`e' : v \cong 𝟭 D`, then {lean}`sheafPullbackComp' e` is induced by
+{lean}`sheafPullbackId' e'`. -/
 lemma sheafPullbackComp'_eq_isoWhiskerLeft_sheafPullbackId' {u : C ⥤ D} {v : D ⥤ D}
     (e : u ⋙ v ≅ u) (e' : v ≅ 𝟭 D) (A : Type*) [Category* A]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -497,8 +531,9 @@ lemma sheafPullbackComp'_eq_isoWhiskerLeft_sheafPullbackId' {u : C ⥤ D} {v : D
       sheafPushforwardContinuousId'_hom_app_hom_app]
     rw [(Iso.comp_hom_eq_id (e'.app _)).mp (h X.unop), Iso.app_inv])
 
-/-- Left-unit coherence for `sheafPullbackComp'`: if `e : u ⋙ v ≅ v` is induced by an
-isomorphism `e' : u ≅ 𝟭 C`, then `sheafPullbackComp' e` is induced by `sheafPullbackId' e'`. -/
+/-- Left-unit coherence for {name}`sheafPullbackComp'`: if {lean}`e : u ⋙ v ≅ v` is induced by an
+isomorphism $`e' : u \cong 𝟭 C`, then {lean}`sheafPullbackComp' e` is induced by
+{lean}`sheafPullbackId' e'`. -/
 lemma sheafPullbackComp'_eq_isoWhiskerRight_sheafPullbackId' {u : C ⥤ C} {v : C ⥤ D}
     (e : u ⋙ v ≅ v) (e' : u ≅ 𝟭 C) (A : Type*) [Category* A]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -526,9 +561,9 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
   (u : C ⥤ D) (A : Type*) [Category* A]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D) [u.IsContinuous J K]
 
-/-- If `C` is `w`-essentially small, `D` is `w`-locally small, `A` has `w`-small colimits, and
-`(D, K)` admits weak sheafification in `A`, then `u.sheafPushforwardContinuous A J K` is a right
-adjoint. -/
+/-- If {lean}`C` is $`w`-essentially small, {lean}`D` is $`w`-locally small, {lean}`A` has
+$`w`-small colimits, and $`(D, K)` admits weak sheafification in {lean}`A`, then
+{lean}`u.sheafPushforwardContinuous A J K` is a right adjoint. -/
 lemma isRightAdjoint_sheafPushforwardContinuous_of_essentiallySmall
     [EssentiallySmall.{w} C] [LocallySmall.{w} D]
     [HasColimitsOfSize.{w, w} A] [HasWeakSheafify K A] :
@@ -538,8 +573,8 @@ lemma isRightAdjoint_sheafPushforwardContinuous_of_essentiallySmall
     infer_instance
   infer_instance
 
-/-- If `H : C₀ ⥤ C` is a continuous functor whose sheaf pushforward is an equivalence, and the
-composite `H ⋙ u` admits a sheaf pullback, then `u` also admits a sheaf pullback. -/
+/-- If {lean}`H : C₀ ⥤ C` is a continuous functor whose sheaf pushforward is an equivalence, and the
+composite {lean}`H ⋙ u` admits a sheaf pullback, then {lean}`u` also admits a sheaf pullback. -/
 lemma isRightAdjoint_sheafPushforwardContinuous_of_isEquivalence
     {C₀ : Type*} [Category* C₀] (J₀ : GrothendieckTopology C₀)
     (H : C₀ ⥤ C) [H.IsContinuous J₀ J]
@@ -604,10 +639,10 @@ private lemma homEquiv_yonedaCompSheafPullbackIsoComponent_hom (X : C) :
   refine (congrArg J.yonedaEquiv.symm h0).trans ?_
   exact congrArg J.yonedaEquiv.symm (K.yonedaEquiv_apply (𝟙 (K.yoneda.obj (u.obj X))))
 
-/-- When `u : C ⥤ D` is a continuous functor between subcanonical sites such that
-`u.sheafPushforwardContinuous (Type v) J K` admits a left adjoint, pulling back a representable
-sheaf of sets along `u` commutes with `u`:
-`J.yoneda ⋙ u.sheafPullback (Type v) J K ≅ u ⋙ K.yoneda`. -/
+/-- When {lean}`u : C ⥤ D` is a continuous functor between subcanonical sites such that
+{lean}`u.sheafPushforwardContinuous (Type v) J K` admits a left adjoint, pulling back a
+representable sheaf of sets along {lean}`u` commutes with {lean}`u`:
+{lean}`J.yoneda ⋙ u.sheafPullback (Type v) J K ≅ u ⋙ K.yoneda`. -/
 def yonedaCompSheafPullbackIso :
     J.yoneda ⋙ u.sheafPullback (Type v) J K ≅ u ⋙ K.yoneda :=
   NatIso.ofComponents (yonedaCompSheafPullbackIsoComponent u J K) fun {X Y} g ↦ by
@@ -625,8 +660,8 @@ def yonedaCompSheafPullbackIso :
       (𝟙 (u.obj X))).trans (congrArg J.yonedaEquiv.symm (Category.id_comp (u.map g)))
     exact hL.trans hR.symm
 
-/-- The forward component of `yonedaCompSheafPullbackIso` is the adjunction transpose of the
-identity section at `u.obj X`. -/
+/-- The forward component of {name}`yonedaCompSheafPullbackIso` is the adjunction transpose of the
+identity section at {lean}`u.obj X`. -/
 @[simp]
 lemma yonedaCompSheafPullbackIso_hom_app (X : C) :
     (yonedaCompSheafPullbackIso u J K).hom.app X =
@@ -638,8 +673,8 @@ lemma yonedaCompSheafPullbackIso_hom_app (X : C) :
   dsimp only [yonedaCompSheafPullbackIso, NatIso.ofComponents_hom_app, Functor.comp_obj]
   rw [homEquiv_yonedaCompSheafPullbackIsoComponent_hom, Equiv.apply_symm_apply]
 
-/-- The inverse component of `yonedaCompSheafPullbackIso` classifies the Yoneda-unit section at
-`u.obj X`. -/
+/-- The inverse component of {name}`yonedaCompSheafPullbackIso` classifies the Yoneda-unit section
+at {lean}`u.obj X`. -/
 @[simp]
 lemma yonedaCompSheafPullbackIso_inv_app (X : C) :
     (yonedaCompSheafPullbackIso u J K).inv.app X =
@@ -673,8 +708,8 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D} {G : 
   [hF : F.IsContinuous J K] [G.IsContinuous K J]
 
 include adj hF in
-/-- When `F ⊣ G` is an adjunction between continuous functors, `G.sheafPushforwardContinuous A K J`
-is a right adjoint. -/
+/-- When {lean}`F ⊣ G` is an adjunction between continuous functors,
+{lean}`G.sheafPushforwardContinuous A K J` is a right adjoint. -/
 lemma isRightAdjoint_sheafPushforwardContinuous :
     (G.sheafPushforwardContinuous A K J).IsRightAdjoint :=
   (adj.sheafPushforwardContinuous J K :
@@ -683,8 +718,8 @@ lemma isRightAdjoint_sheafPushforwardContinuous :
 variable [(G.sheafPushforwardContinuous A K J).IsRightAdjoint]
 
 include adj in
-/-- When `F ⊣ G` is an adjunction between continuous functors, the sheaf pullback along `G` is
-naturally isomorphic to the sheaf pushforward along `F`. -/
+/-- When {lean}`F ⊣ G` is an adjunction between continuous functors, the sheaf pullback along
+{lean}`G` is naturally isomorphic to the sheaf pushforward along {lean}`F`. -/
 def sheafPullbackIso : G.sheafPullback A K J ≅ F.sheafPushforwardContinuous A J K :=
   leftAdjointUniq (G.sheafAdjunctionContinuous A K J) (adj.sheafPushforwardContinuous J K)
 
@@ -800,8 +835,9 @@ private lemma homEquiv_preimageIso_compYonedaIso_symm_hom (X : D') :
 
 include adj' hF' in
 /-- On representable sheaves of sets, the composite of
-`(adj'.sheafPullbackIso (Type v) J' K').symm` and `Functor.yonedaCompSheafPullbackIso G' K' J'`
-agrees with `adj'.compYonedaIso.symm` on underlying presheaves. -/
+{lean}`(adj'.sheafPullbackIso (Type v) J' K').symm` and
+{lean}`Functor.yonedaCompSheafPullbackIso G' K' J'` agrees with {lean}`adj'.compYonedaIso.symm` on
+underlying presheaves. -/
 lemma sheafPullbackIso_symm_trans_yonedaCompSheafPullbackIso_eq (X : D') :
     ((adj'.sheafPullbackIso (Type v) J' K').app (K'.yoneda.obj X)).symm ≪≫
         (Functor.yonedaCompSheafPullbackIso G' K' J').app X =
@@ -816,9 +852,10 @@ lemma sheafPullbackIso_symm_trans_yonedaCompSheafPullbackIso_eq (X : D') :
     (homEquiv_preimageIso_compYonedaIso_symm_hom adj' J' K' X).symm
 
 include adj' hF' in
-/-- Under `adj' : F' ⊣ G'`, transferring a section of `(F'.sheafPushforwardContinuous ...).obj
-(K'.yoneda.obj X)` along `(adj'.sheafPullbackIso (Type v) J' K').inv` and
-`(Functor.yonedaCompSheafPullbackIso G' K' J').hom` applies `adj'.homEquiv`. -/
+/-- Under {lean}`adj' : F' ⊣ G'`, transferring a section of
+$`F'_*(\operatorname{yoneda}_{K'}(X))` along
+{lean}`(adj'.sheafPullbackIso (Type v) J' K').inv` and
+{lean}`(Functor.yonedaCompSheafPullbackIso G' K' J').hom` applies {lean}`adj'.homEquiv`. -/
 lemma sheafPullbackIso_inv_comp_yonedaCompSheafPullbackIso_hom_app_apply
     (X : D') (W : C') (s : F'.obj W ⟶ X) :
     (((adj'.sheafPullbackIso (Type v) J' K').inv.app (K'.yoneda.obj X) ≫
@@ -828,7 +865,7 @@ lemma sheafPullbackIso_inv_comp_yonedaCompSheafPullbackIso_hom_app_apply
     (sheafPullbackIso_symm_trans_yonedaCompSheafPullbackIso_eq adj' J' K' X)
 
 include adj' hF' in
-/-- Inverse of `sheafPullbackIso_inv_comp_yonedaCompSheafPullbackIso_hom_app_apply`. -/
+/-- Inverse of {name}`sheafPullbackIso_inv_comp_yonedaCompSheafPullbackIso_hom_app_apply`. -/
 lemma yonedaCompSheafPullbackIso_inv_comp_sheafPullbackIso_hom_app_apply
     (X : D') (W : C') (t : W ⟶ G'.obj X) :
     (((Functor.yonedaCompSheafPullbackIso G' K' J').inv.app X ≫

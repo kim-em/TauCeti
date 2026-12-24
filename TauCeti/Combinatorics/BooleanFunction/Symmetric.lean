@@ -10,24 +10,27 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Combinatorics.BooleanFunction.Symmetrization
 import TauCeti.FieldTheory.RealClosure.IVT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Threshold degree of symmetric Boolean functions
 
-A symmetric Boolean function takes a value `F k` on all inputs of Hamming weight `k`.
-Its threshold degree is exactly the number of changes between successive values of `F`
-on the attainable weights (`TauCeti.thresholdDegree_symmetric`). In particular, parity
+A symmetric Boolean function takes a value $`F(k)` on all inputs of Hamming weight $`k`.
+Its threshold degree is exactly the number of changes between successive values of $`F`
+on the attainable weights ({forward}`TauCeti.thresholdDegree_symmetric`). In particular, parity
 changes at every step, so no single neuron computes parity on two or more bits.
 
 For the upper bound, each change contributes a linear factor vanishing halfway between
 the two weights. For the lower bound, Minsky and Papert's symmetrization
-(`TauCeti.exists_natDegree_le_eval_mul_choose`) averages a sign-representing polynomial
+({name}`TauCeti.exists_natDegree_le_eval_mul_choose`) averages a sign-representing polynomial
 at each weight. The resulting univariate polynomial has a root strictly between each
 pair of successive weights with different values.
 
 ## References
 
-* M. Bun and J. Thaler, *Approximate degree in classical and quantum computing*,
+* M. Bun and J. Thaler, _Approximate degree in classical and quantum computing_,
   Foundations and Trends in Theoretical Computer Science 15 (2022), §§3.1 and 5.2,
   for the two bounds and the parity theorem of Minsky and Papert.
 -/

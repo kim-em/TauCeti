@@ -10,33 +10,37 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit
 import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of Čech cohomology over a system of families by refinement
 
-Let `E : J → FormalCoproduct C` be a system of families of objects of `C`, as in
-`TauCeti.CategoryTheory.cechCohomology`, and let `P` be a presheaf on `C` with values in a category
-`D` which has a faithful functor to abelian groups preserving zero morphisms, such as modules
-(through `forget₂`) or abelian groups themselves (through the identity). The Čech cohomology of
-`P` for the system is a colimit of the Čech cohomologies of the families, so it vanishes as soon as
-every class of every family of the system is killed by passing to a finer family.
+Let $`E \colon J \to \operatorname{FormalCoproduct}(C)` be a system of families of objects of $`C`,
+as in {name}`TauCeti.CategoryTheory.cechCohomology`, and let $`P` be a presheaf on $`C` with values
+in a category $`D` which has a faithful functor to abelian groups preserving zero morphisms, such as
+modules (through {name (full := CategoryTheory.forget₂)}`forget₂`) or abelian groups themselves
+(through the identity). The Čech cohomology of $`P` for the system is a colimit of the Čech
+cohomologies of the families, so it vanishes as soon as every class of every family of the system is
+killed by passing to a finer family.
 
 Forgetting the module structure commutes with forming Čech complexes, their cohomology, and
 colimits, so vanishing Čech cohomology of a presheaf of modules implies vanishing Čech cohomology
 of its underlying presheaf of abelian groups for any system of families.
-This is how vanishing results proved for sheaves of modules, such as the vanishing of `H¹` of the
+This is how vanishing results proved for sheaves of modules, such as the vanishing of $`H^1` of the
 holomorphic structure sheaf on discs, reach sheaf cohomology, which is defined for sheaves of
 abelian groups.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.isZero_cechCohomology_obj_of_forall_exists_homologyMap_eq_zero`: the
-  Čech cohomology vanishes if every cohomology class of every family of the system is killed by
+* {forward}`TauCeti.CategoryTheory.isZero_cechCohomology_obj_of_forall_exists_homologyMap_eq_zero`:
+  the Čech cohomology vanishes if every cohomology class of every family of the system is killed by
   passing to some finer member of the system.
-* `TauCeti.CategoryTheory.isZero_cechCohomology_obj_of_forall_exists_cechComplexMap_f_eq_zero`:
-  the Čech cohomology vanishes if every cochain of every family of the system is killed by
-  passing to some finer member of the system.
-* `TauCeti.CategoryTheory.isZero_cechCohomology_obj_comp_forget₂`: if the
+* {forward}`TauCeti.CategoryTheory.isZero_cechCohomology_obj_of_forall_exists_cechComplexMap_f_eq_zero`:
+  the Čech cohomology vanishes if every cochain of every family of the system is killed by passing
+  to some finer member of the system.
+* {forward}`TauCeti.CategoryTheory.isZero_cechCohomology_obj_comp_forget₂`: if the
   Čech cohomology of a presheaf of modules vanishes, so does that of its underlying presheaf of
   abelian groups.
 -/
@@ -55,11 +59,11 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   {J : Type t} [Preorder J] (E : J → FormalCoproduct.{w} C)
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) (n : ℕ)
 
-/-- **Vanishing by refinement.** Let `G` be a faithful functor from the coefficient category `D` to
-abelian groups which preserves zero morphisms. The Čech cohomology for the system of a presheaf `P`
-with values in `D` vanishes if every class in the degree `n` Čech cohomology of every family
-`E j`, seen as an element through `G`, is sent to zero by the map induced by some morphism of
-families `E k ⟶ E j` with `j ≤ k`. -/
+/-- *Vanishing by refinement.* Let {lean}`G` be a faithful functor from the coefficient category
+{lean}`D` to abelian groups which preserves zero morphisms. The Čech cohomology for the system of a
+presheaf {lean}`P` with values in {lean}`D` vanishes if every class in the degree {lean}`n` Čech
+cohomology of every family $`E(j)`, seen as an element through {lean}`G`, is sent to zero by the map
+induced by some morphism of families $`E k \longrightarrow E j` with $`j \le k`. -/
 theorem isZero_cechCohomology_obj_of_forall_exists_homologyMap_eq_zero {D : Type u'}
     [Category.{v'} D] [Preadditive D] [HasProducts.{w} D] [CategoryWithHomology D]
     [HasColimitsOfShape J D] (G : D ⥤ AddCommGrpCat.{w'}) [G.Faithful]
@@ -87,12 +91,12 @@ theorem isZero_cechCohomology_obj_of_forall_exists_homologyMap_eq_zero {D : Type
   exact (ConcreteCategory.congr_hom (G.map_comp _ _) z).trans
     ((congrArg (G.map ((cechCohomologyι E hE n k).app P)).hom hz).trans (map_zero _))
 
-/-- **Vanishing by refinement of cochains.** Let `G` be a faithful functor from the coefficient
-category `D` to abelian groups which preserves zero morphisms, epimorphisms and monomorphisms, such
-as `forget₂` from modules or the identity of abelian groups. The Čech cohomology for the system of
-a presheaf `P` with values in `D` vanishes if every degree `n` Čech cochain of every family `E j`,
-seen as an element through `G`, is sent to zero by the map induced by some morphism of families
-`E k ⟶ E j` with `j ≤ k`. -/
+/-- *Vanishing by refinement of cochains.* Let {lean}`G` be a faithful functor from the coefficient
+category {lean}`D` to abelian groups which preserves zero morphisms, epimorphisms and monomorphisms,
+such as {name}`forget₂` from modules or the identity of abelian groups. The Čech cohomology for the
+system of a presheaf {lean}`P` with values in {lean}`D` vanishes if every degree {lean}`n` Čech
+cochain of every family $`E(j)`, seen as an element through {lean}`G`, is sent to zero by the map
+induced by some morphism of families $`E k \longrightarrow E j` with $`j \le k`. -/
 theorem isZero_cechCohomology_obj_of_forall_exists_cechComplexMap_f_eq_zero {D : Type u'}
     [Category.{v'} D] [Preadditive D] [HasProducts.{w} D] [CategoryWithHomology D]
     [HasColimitsOfShape J D] (G : D ⥤ AddCommGrpCat.{w'}) [G.Faithful]
@@ -121,9 +125,9 @@ section Forget
 variable {J : Type w} [Preorder J] (E : J → FormalCoproduct.{w} C)
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) (n : ℕ) {R : Type w} [Ring R]
 
-/-- **Vanishing passes to the underlying abelian groups.** If the degree `n` Čech cohomology of a
-presheaf of modules `P` vanishes, then so does the degree `n` Čech cohomology of the underlying
-presheaf of abelian groups `P ⋙ forget₂`. -/
+/-- *Vanishing passes to the underlying abelian groups.* If the degree {lean}`n` Čech cohomology of
+a presheaf of modules {lean}`P` vanishes, then so does the degree {lean}`n` Čech cohomology of the
+underlying presheaf of abelian groups {lean}`P ⋙ forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w}`. -/
 theorem isZero_cechCohomology_obj_comp_forget₂ (P : Cᵒᵖ ⥤ ModuleCat.{w} R)
     (h : IsZero ((cechCohomology (ModuleCat.{w} R) E hE n).obj P)) :
     IsZero ((cechCohomology AddCommGrpCat.{w} E hE n).obj

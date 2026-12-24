@@ -8,15 +8,18 @@ module
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.ContractedProduct
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Automorphisms
 
+set_option doc.verso true
+
 /-!
 # Extension of translations along a homomorphism
 
-The extension functor `Torsor.mapFunctor` from `ContractedProduct` sends a translation to the
-identity exactly when the translating section lies in the kernel. This supplies the automorphisms
-in lifting fibres.
-The proof uses the naturality of `Torsor.toMap` and its equivariance.
+The extension functor {name (full := CategoryTheory.Sheaf.Torsor.mapFunctor)}`Torsor.mapFunctor`
+from the contracted product construction sends a translation to the identity exactly when the
+translating section lies in the kernel. This supplies the automorphisms in lifting fibres. The proof
+uses the naturality of {name (full := CategoryTheory.Sheaf.Torsor.toMap)}`Torsor.toMap` and its
+equivariance.
 
-The contracted product convention is that of Giraud, *Cohomologie non abélienne*, III §1.3.
+The contracted product convention is that of Giraud, _Cohomologie non abélienne_, III §1.3.
 -/
 
 public noncomputable section
@@ -31,7 +34,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
   {G H : Sheaf J GrpCat.{w}}
 
-/-- Translation by `s` extends to the identity exactly when `φ` kills `s`. -/
+/-- Translation by {lean}`s` extends to the identity exactly when {lean}`φ` kills {lean}`s`. -/
 lemma mapFunctor_map_translationHom_eq_id_iff [∀ U, IsMulCommutative (G.obj.obj U)]
     (φ : G ⟶ H) (P : Torsor G) (s : (G.obj ⋙ forget GrpCat).sections) :
     (mapFunctor φ).map (P.translationHom s) = 𝟙 (P.map φ) ↔ GrpCat.sectionsMap φ.hom s = 1 := by

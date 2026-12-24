@@ -8,24 +8,29 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameters for Behrend's construction for convex equations
 
-Behrend's construction for an equation `a₁x₁ + ⋯ + a_kx_k = b y` with positive coefficients of
-sum `b ≥ 2` takes the points of a large sphere in `{0, …, d - 1}ⁿ` and maps them to `ℕ` by the
-base-`D` digit map, `D = b (d - 1) + 1`. This file chooses `n` and `d`.
+Behrend's construction for an equation $`a_1 x_1 + \cdots + a_k x_k = b y` with positive
+coefficients of sum $`b \ge 2` takes the points of a large sphere in $`\{0, \ldots, d - 1\}^n` and
+maps them to $`\mathbb{N}` by the base-$`D` digit map, $`D = b(d - 1) + 1`. This file chooses $`n`
+and $`d`.
 
 ## Main results
 
-* `TauCeti.exists_mul_sub_one_add_one_pow_le_and_mul_exp_le`: for `b ≥ 2`, `β = log (2b)`,
-  `C = 3 √(2β)` and `log N ≥ C²`, there are `n` and `d` with `(b (d - 1) + 1)ⁿ ≤ N` and
-  `N exp (-C √(log N)) ≤ dⁿ / (n d²)`.
+* {forward}`TauCeti.exists_mul_sub_one_add_one_pow_le_and_mul_exp_le`: for $`b \ge 2`,
+  $`\beta = \log (2b)`, $`C = 3 \sqrt{2\beta}` and $`\log N \ge C^2`, there are $`n` and $`d` with
+  $`(b (d - 1) + 1)^n \le N` and $`N \exp (-C \sqrt{\log N}) \le d^n / (n d^2)`.
 
-The choice is `n = ⌈x⌉`, `x = √(2 log N / β)`, and `d = ⌊N^(1/n) / b⌋`. Then `n β ≤ log N`, so
-`N^(1/n) ≥ 2b`, hence `d ≥ N^(1/n) / (2b)` and `b (d - 1) + 1 ≤ b d ≤ N^(1/n)`. Writing
-`L = log N`, so that `β x² = 2L` and `C √L = 3 β x`, the bound follows from
-`L - 3 β x ≤ (n - 2) (L / n - β) - x` and `n ≤ exp x`.
+The choice is $`n = \lceil x\rceil`, $`x = \sqrt{2 \log N / \beta}`, and
+$`d = \lfloor N^{1/n} / b\rfloor`. Then $`n \beta \le \log N`, so $`N^{1/n} \ge 2b`, hence
+$`d \ge N^{1/n} / (2b)` and $`b (d - 1) + 1 \le b d \le N^{1/n}`. Writing $`L = \log N`, so that
+$`\beta x^2 = 2L` and $`C \sqrt{L} = 3 \beta x`, the bound follows from
+$`L - 3 \beta x \le (n - 2) (L / n - \beta) - x` and $`n \le \exp x`.
 -/
 
 public section
@@ -34,21 +39,21 @@ open Real
 
 namespace TauCeti
 
-/-- For `b ≥ 2`, `log (2 b) > 1`. -/
+/-- For $`b \ge 2`, {lean}`1 < Real.log (2 * b)`. -/
 private lemma one_lt_log_two_mul {b : ℕ} (hb : 2 ≤ b) : 1 < log (2 * b) := by
   have : (2 : ℝ) ≤ b := by exact_mod_cast hb
   rw [lt_log_iff_exp_lt (by positivity)]
   linarith [exp_one_lt_three]
 
-/-- `√(2β) √L = β √(2L/β)`. -/
+/-- $`\sqrt{2\beta} \sqrt{L} = \beta \sqrt{2L/\beta}`. -/
 private lemma sqrt_two_mul_mul_sqrt {β L : ℝ} (hβ : 0 < β) (hL : 0 ≤ L) :
     √(2 * β) * √L = β * √(2 * L / β) := by
   rw [← sq_eq_sq₀ (by positivity) (by positivity), mul_pow, mul_pow, sq_sqrt (by positivity),
     sq_sqrt hL, sq_sqrt (by positivity)]
   field_simp
 
-/-- The real inequality behind the bound: with `β x² = 2L` and `x ≤ n < x + 1`,
-`L - 3 β x ≤ (n - 2) (L / n - β) - x`. -/
+/-- The real inequality behind the bound: with $`\beta x^2 = 2L` and $`x \le n < x + 1`,
+$`L - 3 \beta x \le (n - 2) (L / n - \beta) - x`. -/
 private lemma sub_le_mul_sub_sub {β L x : ℝ} {n : ℕ} (hβ : 1 < β) (hx : 6 ≤ x)
     (hL : β * x ^ 2 = 2 * L) (hxn : x ≤ n) (hnx : (n : ℝ) < x + 1) :
     L - 3 * β * x ≤ ((n : ℝ) - 2) * (L / n - β) - x := by
@@ -61,16 +66,16 @@ private lemma sub_le_mul_sub_sub {β L x : ℝ} {n : ℕ} (hβ : 1 < β) (hx : 6
   rw [this]
   nlinarith
 
-/-- With `β x² = 2L`, `x ≥ 6` and `n < x + 1`, `n β ≤ L`. -/
+/-- With $`\beta x^2 = 2L`, $`x \ge 6` and $`n < x + 1`, $`n \beta \le L`. -/
 private lemma mul_le_of_lt_add_one {β L x : ℝ} {n : ℕ} (hβ : 0 < β) (hx : 6 ≤ x)
     (hL : β * x ^ 2 = 2 * L) (hnx : (n : ℝ) < x + 1) : n * β ≤ L := by
   nlinarith [mul_le_mul_of_nonneg_left (show x + 1 ≤ x ^ 2 / 2 by nlinarith) hβ.le]
 
-/-- If `6 ≤ x ≤ n`, then `2 ≤ n`. -/
+/-- If $`6 \le x \le n`, then $`2 \le n`. -/
 private lemma two_le_of_le_natCast {x : ℝ} {n : ℕ} (hx : 6 ≤ x) (hxn : x ≤ n) : 2 ≤ n := by
   exact_mod_cast (show (2 : ℝ) ≤ n by linarith)
 
-/-- If `exp (L / n - β) ≤ e`, then `exp (L - 3 β x) ≤ e ^ (n - 2) / n`. -/
+/-- If {lean}`exp (L / n - β) ≤ e`, then $`\exp(L - 3 \beta x) \le e^{n - 2} / n`. -/
 private lemma exp_le_pow_div {β L x e : ℝ} {n : ℕ} (hβ : 1 < β) (hx : 6 ≤ x)
     (hL : β * x ^ 2 = 2 * L) (hxn : x ≤ n) (hnx : (n : ℝ) < x + 1)
     (he : exp (L / n - β) ≤ e) : exp (L - 3 * β * x) ≤ e ^ (n - 2) / n := by
@@ -84,7 +89,8 @@ private lemma exp_le_pow_div {β L x e : ℝ} {n : ℕ} (hβ : 1 < β) (hx : 6 �
         gcongr
         linarith [add_one_le_exp x]
 
-/-- With `x = √(2L/β)` and `L ≥ (3 √(2β))²`: `x ≥ 6`, `β x² = 2L` and `3 √(2β) √L = 3 β x`. -/
+/-- With $`x = \sqrt{2L/\beta}` and $`L \ge (3 \sqrt{2\beta})^2`: $`x \ge 6`, $`\beta x^2 = 2L` and
+$`3 \sqrt{2\beta} \sqrt{L} = 3 \beta x`. -/
 private lemma sqrt_div_facts {β L : ℝ} (hβ : 0 < β) (hL : (3 * √(2 * β)) ^ 2 ≤ L) :
     6 ≤ √(2 * L / β) ∧ β * √(2 * L / β) ^ 2 = 2 * L ∧
       3 * √(2 * β) * √L = 3 * β * √(2 * L / β) := by
@@ -97,7 +103,7 @@ private lemma sqrt_div_facts {β L : ℝ} (hβ : 0 < β) (hL : (3 * √(2 * β))
     field_simp
   · rw [mul_assoc, sqrt_two_mul_mul_sqrt hβ hL0, mul_assoc]
 
-/-- If `b d ≤ y` and `y ^ n = N`, then `(b (d - 1) + 1) ^ n ≤ N`. -/
+/-- If $`b d \le y` and $`y^n = N`, then $`(b (d - 1) + 1)^n \le N`. -/
 private lemma pow_le_of_mul_le {b d n N : ℕ} {y : ℝ} (hb : 1 ≤ b) (hd : 1 ≤ d)
     (hy : (b : ℝ) * d ≤ y) (hyN : y ^ n = N) : (b * (d - 1) + 1) ^ n ≤ N := by
   have hbd : b * (d - 1) + 1 ≤ b * d := by
@@ -111,9 +117,9 @@ private lemma pow_le_of_mul_le {b d n N : ℕ} {y : ℝ} (hb : 1 ≤ b) (hd : 1 
   rw [hyN] at this
   exact_mod_cast this
 
-/-- **Parameters for Behrend's construction.** For `b ≥ 2` and `log N ≥ C²`, where
-`C = 3 √(2 log (2b))`, there are `n` and `d` with `(b (d - 1) + 1) ^ n ≤ N` and
-`N exp (-C √(log N)) ≤ dⁿ / (n d²)`. -/
+/-- *Parameters for Behrend's construction.* For $`b \ge 2` and $`\log N \ge C^2`, where
+$`C = 3 \sqrt{2 \log(2b)}`, there are $`n` and $`d` with $`(b (d - 1) + 1)^n \le N` and
+$`N \exp (-C \sqrt{\log N}) \le d^n / (n d^2)`. -/
 theorem exists_mul_sub_one_add_one_pow_le_and_mul_exp_le {b N : ℕ} (hb : 2 ≤ b)
     (hN : (3 * √(2 * Real.log (2 * b))) ^ 2 ≤ Real.log N) :
     ∃ n d : ℕ, (b * (d - 1) + 1) ^ n ≤ N ∧

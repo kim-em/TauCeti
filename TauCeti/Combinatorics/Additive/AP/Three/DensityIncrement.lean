@@ -10,23 +10,26 @@ public import TauCeti.Combinatorics.Additive.Fourier.Fiber
 public import Mathlib.LinearAlgebra.Dual.Defs
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.NumberTheory.AddCharacter.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperplane density increments for sets without three-term progressions
 
-Let `V` be a finite vector space over `ZMod p`, with `p` prime. A set `A` without
-nontrivial three-term progressions and with `2 |V| ≤ |A|²` has increased density on
-some hyperplane coset: if `α = |A| / |V|`, that density is at least `α + α²/4`.
+Let $`V` be a finite vector space over {forward_lean}`ZMod p`, with $`p` prime. A set $`A` without
+nontrivial three-term progressions and with $`2 |V| \le |A|^2` has increased density on
+some hyperplane coset: if $`\alpha = |A| / |V|`, that density is at least $`\alpha + \alpha^2/4`.
 This is the density increment used in the proof of Meshulam's theorem.
 
 The functional is obtained by factoring a large nontrivial character through the standard
-character of `ZMod p`. The large-fiber estimate then supplies the desired coset.
+character of {forward_lean}`ZMod p`. The large-fiber estimate then supplies the desired coset.
 The statement applies to arbitrary finite vector spaces, so it can be iterated on kernels
 without choosing coordinates.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Lemmas 6.2.6–6.2.8.
 -/
 
@@ -34,9 +37,10 @@ public section
 
 namespace Finset
 
-/-- **Hyperplane density increment.** A progression-free set of density `α` in a finite
-vector space over `ZMod p` has density at least `α + α²/4` on a hyperplane coset whenever
-`2 |V| ≤ |A|²`. The density on `{x | φ x = c}` is `p * #{a ∈ A | φ a = c} / |V|`.
+/-- *Hyperplane density increment.* A progression-free set of density $`\alpha` in a finite vector
+space over {lean}`ZMod p` has density at least $`\alpha + \alpha^2/4` on a hyperplane coset whenever
+$`2 |V| \le |A|^2`. The density on $`\{x \mid \varphi(x) = c\}` is
+$`p \cdot \#\{a \in A \mid \varphi(a) = c\} / |V|`.
 -/
 theorem exists_hyperplane_density_increment {p : ℕ} [Fact p.Prime] {V : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Fintype V] (A : Finset V)

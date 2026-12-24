@@ -7,26 +7,32 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of sheafified compositions at a point of a site
 
-Let `Φ` be a point of a site `(C, J)` and `F : A ⥤ B` a functor preserving filtered colimits.
-For a sheaf `G` with values in `A`, the composition `G ⋙ F` need not be a sheaf, and
-`CategoryTheory.Sheaf.composeAndSheafify J F` sends `G` to the sheafification of `G ⋙ F`. Its
-fibre at `Φ` is `F` applied to the fibre of `G`: sheafification does not change fibres
-(`CategoryTheory.GrothendieckTopology.Point.presheafToSheafCompSheafFiberIso`), and fibres of
-presheaves commute with `F` (`CategoryTheory.GrothendieckTopology.Point.presheafFiberCompIso`).
+Let $`\Phi` be a point of a site $`(C, J)` and $`F : A \to B` a functor preserving filtered
+colimits. For a sheaf $`G` with values in $`A`, the composition $`G \ggg F` need not be a sheaf, and
+{name}`CategoryTheory.Sheaf.composeAndSheafify` applied to $`J` and $`F` sends $`G` to the
+sheafification of $`G \ggg F`. Its fibre at $`\Phi` is $`F` applied to the fibre of $`G`:
+sheafification does not change fibres
+({name}`CategoryTheory.GrothendieckTopology.Point.presheafToSheafCompSheafFiberIso`), and fibres of
+presheaves commute with $`F`
+({name}`CategoryTheory.GrothendieckTopology.Point.presheafFiberCompIso`).
 
-For sheaves of modules and `F` the extension of scalars along a ring homomorphism, this says that
+For sheaves of modules and $`F` the extension of scalars along a ring homomorphism, this says that
 extension of scalars of sheaves commutes with stalks. Restriction of scalars preserves sheaves,
 and its compatibility with fibres is Mathlib's
-`CategoryTheory.GrothendieckTopology.Point.sheafFiberCompIso`.
+{name}`CategoryTheory.GrothendieckTopology.Point.sheafFiberCompIso`.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.Point.composeAndSheafifyCompSheafFiberIso`: the fibre of
-  `Sheaf.composeAndSheafify J F` at `Φ` is `F` applied to the fibre.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.composeAndSheafifyCompSheafFiberIso`: the
+  fibre of {name (full := CategoryTheory.Sheaf.composeAndSheafify)}`Sheaf.composeAndSheafify`
+  applied to $`J` and $`F` at $`\Phi` is $`F` applied to the fibre.
 -/
 
 public section
@@ -43,16 +49,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.
   [HasWeakSheafify J B]
   (F : A ⥤ B) [LocallySmall.{w} C] [PreservesFilteredColimitsOfSize.{w, w} F]
 
-/-- The fibre at a point of the sheafification of the composition of a sheaf with a functor `F`
-preserving filtered colimits is `F` applied to the fibre of the sheaf. -/
+/-- The fibre at a point of the sheafification of the composition of a sheaf with a functor
+{lean}`F` preserving filtered colimits is {lean}`F` applied to the fibre of the sheaf. -/
 noncomputable def composeAndSheafifyCompSheafFiberIso :
     Sheaf.composeAndSheafify J F ⋙ Φ.sheafFiber ≅ Φ.sheafFiber ⋙ F :=
   Functor.isoWhiskerLeft (sheafToPresheaf J A ⋙ (Functor.whiskeringRight _ _ _).obj F)
       (Φ.presheafToSheafCompSheafFiberIso B) ≪≫
     Functor.isoWhiskerLeft (sheafToPresheaf J A) (Φ.presheafFiberCompIso F)
 
-/-- Under `composeAndSheafifyCompSheafFiberIso`, the fibre of the sheafification map of `G ⋙ F`
-followed by the comparison is the comparison `presheafFiberCompIso` for the presheaf `G`. -/
+/-- Under {name}`composeAndSheafifyCompSheafFiberIso`, the fibre of the sheafification map of
+$`G \ggg F` followed by the comparison is the comparison {name}`presheafFiberCompIso` for the
+presheaf {lean}`G`. -/
 @[reassoc]
 lemma presheafFiber_map_toSheafify_composeAndSheafifyCompSheafFiberIso_hom_app (G : Sheaf J A) :
     Φ.presheafFiber.map (CategoryTheory.toSheafify J (G.obj ⋙ F)) ≫

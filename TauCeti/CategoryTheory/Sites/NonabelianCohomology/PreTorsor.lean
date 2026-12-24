@@ -8,37 +8,42 @@ module
 public import Mathlib.CategoryTheory.Sites.CartesianMonoidal
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafifying a presheaf torsor
 
-Let `G` be a sheaf of groups on a site `(C, J)`. A *pretorsor* under `G` is a presheaf of sets
-`F` with a left action of `G` which is locally nonempty and on whose sections `G` acts simply
-transitively, that is, `(g, x) ↦ (g • x, x)` is a bijection `G(U) × F(U) → F(U) × F(U)` for
-every `U`. It differs from a `G`-torsor only in that `F` need not be a sheaf. Torsors are often
-built as quotients of sheaves, such as the contracted product `P ×^G G'`, which are pretorsors
-but not sheaves.
+Let $`G` be a sheaf of groups on a site $`(C, J)`. A _pretorsor_ under $`G` is a presheaf of sets
+$`F` with a left action of $`G` which is locally nonempty and on whose sections $`G` acts simply
+transitively, that is, $`(g, x) \mapsto (g \cdot x, x)` is a bijection
+$`G(U) \times F(U) \to F(U) \times F(U)` for every $`U`. It differs from a $`G`-torsor only in that
+$`F` need not be a sheaf. Torsors are often built as quotients of sheaves, such as the contracted
+product $`P \times^{G} G'`, which are pretorsors but not sheaves.
 
-This file shows that the sheafification of a pretorsor is a `G`-torsor, and that it has the
-universal property of sheafification among `G`-torsors. These results assume that presheaves of
-sets on `C` with values in `Type w` can be sheafified and that the morphisms inverted by
-sheafification are the locally bijective ones (`HasWeakSheafify J (Type w)` and
-`J.WEqualsLocallyBijective (Type w)`); Mathlib provides both when `w = max u v`.
+This file shows that the sheafification of a pretorsor is a $`G`-torsor, and that it has the
+universal property of sheafification among $`G`-torsors. These results assume that presheaves of
+sets on $`C` with values in {forward_lean}`Type w` can be sheafified and that the morphisms inverted
+by sheafification are the locally bijective ones
+({name (full := CategoryTheory.HasWeakSheafify)}`HasWeakSheafify` and
+{name}`CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective`
+for $`J` and {forward_lean}`Type w`); Mathlib provides both when $`w = \max(u, v)`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.PreTorsor G`: a pretorsor under `G`.
-* `CategoryTheory.Sheaf.PreTorsor.sheafify`: the `G`-torsor obtained by sheafifying a pretorsor.
-  The action of `G` is the sheafification of the action map `G × F → F`, using that
-  sheafification commutes with the product with the sheaf `G`.
-* `CategoryTheory.Sheaf.PreTorsor.toSheafify_smul`: the map from a pretorsor to its
-  sheafification is `G`-equivariant.
-* `CategoryTheory.Sheaf.PreTorsor.sheafifyLift`: a `G`-equivariant morphism from a pretorsor to
-  a `G`-torsor induces a morphism of `G`-torsors from the sheafification.
+* {forward}`CategoryTheory.Sheaf.PreTorsor` $`G`: a pretorsor under $`G`.
+* {forward}`CategoryTheory.Sheaf.PreTorsor.sheafify`: the $`G`-torsor obtained by sheafifying a
+  pretorsor. The action of $`G` is the sheafification of the action map $`G \times F \to F`, using
+  that sheafification commutes with the product with the sheaf $`G`.
+* {forward}`CategoryTheory.Sheaf.PreTorsor.toSheafify_smul`: the map from a pretorsor to its
+  sheafification is $`G`-equivariant.
+* {forward}`CategoryTheory.Sheaf.PreTorsor.sheafifyLift`: a $`G`-equivariant morphism from a
+  pretorsor to a $`G`-torsor induces a morphism of $`G`-torsors from the sheafification.
 
 ## References
 
-* J. Giraud, *Cohomologie non abélienne*, Chapitre III, §1.4, for torsors as sheafifications of
+* J. Giraud, _Cohomologie non abélienne_, Chapitre III, §1.4, for torsors as sheafifications of
   presheaves with a simply transitive action.
 -/
 
@@ -52,13 +57,13 @@ namespace CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
-/-- A pretorsor under a sheaf of groups `G`: a presheaf of sets with a left action of `G` which
-is locally nonempty and on whose sections `G` acts simply transitively. Its sheafification is a
-`G`-torsor, see `PreTorsor.sheafify`. -/
+/-- A pretorsor under a sheaf of groups {lean}`G`: a presheaf of sets with a left action of
+{lean}`G` which is locally nonempty and on whose sections {lean}`G` acts simply transitively. Its
+sheafification is a {lean}`G`-torsor, see {forward}`PreTorsor.sheafify`. -/
 structure PreTorsor (G : Sheaf J GrpCat.{w}) where
   /-- The underlying presheaf of sets. -/
   presheaf : Cᵒᵖ ⥤ Type w
-  /-- The action of the sections of `G` on the sections of the presheaf. -/
+  /-- The action of the sections of {lean}`G` on the sections of the presheaf. -/
   [mulAction (U : Cᵒᵖ) : MulAction (G.obj.obj U) (presheaf.obj U)]
   /-- The action commutes with restriction. -/
   map_smul ⦃U V : Cᵒᵖ⦄ (f : U ⟶ V) (g : G.obj.obj U) (x : presheaf.obj U) :
@@ -66,7 +71,8 @@ structure PreTorsor (G : Sheaf J GrpCat.{w}) where
   /-- The presheaf is locally nonempty: the objects over which it has a section cover the
   site. -/
   coversTop : J.CoversTop fun U : {U : C // Nonempty (presheaf.obj (op U))} ↦ U.val
-  /-- The action is simply transitive: `(g, x) ↦ (g • x, x)` is a bijection on sections. -/
+  /-- The action is simply transitive: $`(g, x) \mapsto (g \cdot x, x)` is a bijection on sections.
+-/
   bijective (U : Cᵒᵖ) :
     Function.Bijective fun x : G.obj.obj U × presheaf.obj U ↦ (x.1 • x.2, x.2)
 
@@ -76,7 +82,7 @@ namespace PreTorsor
 
 variable {G : Sheaf J GrpCat.{w}} (F : PreTorsor G)
 
-/-- The action of `G` on a pretorsor, as a morphism of presheaves `G × F → F`. -/
+/-- The action of {lean}`G` on a pretorsor, as a morphism of presheaves $`G \times F \to F`. -/
 private def act : (G.obj ⋙ forget GrpCat) ⊗ F.presheaf ⟶ F.presheaf where
   app U := ↾fun x : G.obj.obj U × F.presheaf.obj U ↦ x.1 • x.2
   naturality U V f := by
@@ -85,14 +91,14 @@ private def act : (G.obj ⋙ forget GrpCat) ⊗ F.presheaf ⟶ F.presheaf where
 
 variable [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
 
-/-- The map from `G × F` to `G × F^#` is locally bijective, so it becomes an isomorphism after
-sheafification. -/
+/-- The map from $`G \times F` to $`G \times F^\#` is locally bijective, so it becomes an
+isomorphism after sheafification. -/
 private lemma W_whiskerLeft_toSheafify :
     J.W (𝟙 (G.obj ⋙ forget GrpCat) ⊗ₘ CategoryTheory.toSheafify J F.presheaf) :=
   J.W_of_isLocallyBijective _
 
-/-- The action of `G` on the sheafification of a pretorsor, as a morphism of presheaves: the
-unique extension of the action map along the map from `G × F` to `G × F^#`. -/
+/-- The action of {lean}`G` on the sheafification of a pretorsor, as a morphism of presheaves: the
+unique extension of the action map along the map from $`G \times F` to $`G \times F^\#`. -/
 private def sheafifyAct :
     (G.obj ⋙ forget GrpCat) ⊗ CategoryTheory.sheafify J F.presheaf ⟶
       CategoryTheory.sheafify J F.presheaf :=
@@ -106,7 +112,7 @@ private lemma sheafifyAct_spec :
   (F.W_whiskerLeft_toSheafify.homEquiv _
     ((presheafToSheaf J (Type w)).obj F.presheaf).property).apply_symm_apply _
 
-/-- The action of a section of `G` on a section of the sheafification of a pretorsor. -/
+/-- The action of a section of {lean}`G` on a section of the sheafification of a pretorsor. -/
 private def smul {U : Cᵒᵖ} (g : G.obj.obj U)
     (q : (CategoryTheory.sheafify J F.presheaf).obj U) :
     (CategoryTheory.sheafify J F.presheaf).obj U :=
@@ -137,8 +143,9 @@ private lemma mul_smul' {U : Cᵒᵖ} (g h : G.obj.obj U)
     rw [F.map_smul', F.map_smul', F.map_smul', map_mul, ← hx, smul_toSheafify, smul_toSheafify,
       smul_toSheafify, mul_smul]
 
-/-- The map `(g, q) ↦ (g • q, q)` on the sheafification is objectwise bijective: it is a locally
-bijective morphism of sheaves, because it extends the corresponding bijective map on `F`. -/
+/-- The map $`(g, q) \mapsto (g \cdot q, q)` on the sheafification is objectwise bijective: it is a
+locally bijective morphism of sheaves, because it extends the corresponding bijective map on
+{lean}`F`. -/
 private lemma bijective_sheafify (U : Cᵒᵖ) :
     Function.Bijective fun x : G.obj.obj U × (CategoryTheory.sheafify J F.presheaf).obj U ↦
       (F.smul x.1 x.2, x.2) := by
@@ -168,8 +175,8 @@ private lemma bijective_sheafify (U : Cᵒᵖ) :
     ⟨hinj, hsurj⟩
   exact (isIso_iff_bijective (s.hom.app U)).1 inferInstance
 
-/-- The sheafification of a pretorsor is a torsor. Use `toSheafify_smul` and `sheafifyLift`
-rather than unfolding it. -/
+/-- The sheafification of a pretorsor is a torsor. Use {forward}`toSheafify_smul` and
+{forward}`sheafifyLift` rather than unfolding it. -/
 def sheafify : Torsor G where
   sheaf := (presheafToSheaf J (Type w)).obj F.presheaf
   mulAction U :=
@@ -200,7 +207,7 @@ instance isLocallyInjective_toSheafify : Presheaf.IsLocallyInjective J F.toSheaf
 instance isLocallySurjective_toSheafify : Presheaf.IsLocallySurjective J F.toSheafify :=
   inferInstanceAs (Presheaf.IsLocallySurjective J (CategoryTheory.toSheafify J F.presheaf))
 
-/-- The map from a pretorsor to its sheafification is `G`-equivariant. -/
+/-- The map from a pretorsor to its sheafification is {lean}`G`-equivariant. -/
 @[simp]
 lemma toSheafify_smul {U : Cᵒᵖ} (g : G.obj.obj U) (x : F.presheaf.obj U) :
     F.toSheafify.app U (g • x) = g • F.toSheafify.app U x :=
@@ -213,8 +220,8 @@ lemma sheafify_hom_ext {R : Torsor G} {f f' : F.sheafify ⟶ R}
   Torsor.hom_ext (ObjectProperty.hom_ext _
     (CategoryTheory.sheafify_hom_ext J _ _ R.sheaf.property h))
 
-/-- A `G`-equivariant morphism from a pretorsor to (the underlying presheaf of) a torsor extends
-to a morphism of torsors from the sheafification of the pretorsor. -/
+/-- A {lean}`G`-equivariant morphism from a pretorsor to (the underlying presheaf of) a torsor
+extends to a morphism of torsors from the sheafification of the pretorsor. -/
 def sheafifyLift {R : Torsor G} (ρ : F.presheaf ⟶ R.sheaf.obj)
     (hρ : ∀ (U : Cᵒᵖ) (g : G.obj.obj U) (x : F.presheaf.obj U),
       ρ.app U (g • x) = g • ρ.app U x) :
@@ -231,8 +238,8 @@ def sheafifyLift {R : Torsor G} (ρ : F.presheaf ⟶ R.sheaf.obj)
       ← NatTrans.naturality_apply, F.sheafify.map_smul, ← hx, ← toSheafify_smul]
     exact (hρ' _ _).trans ((hρ _ _ _).trans (congrArg _ (hρ' _ _).symm))
 
-/-- The morphism induced by an equivariant `ρ : F → R` restricts to `ρ` along the map from `F`
-to its sheafification. -/
+/-- The morphism induced by an equivariant $`\rho : F \to R` restricts to {lean}`ρ` along the map
+from {lean}`F` to its sheafification. -/
 @[reassoc (attr := simp)]
 lemma toSheafify_sheafifyLift {R : Torsor G} (ρ : F.presheaf ⟶ R.sheaf.obj)
     (hρ : ∀ (U : Cᵒᵖ) (g : G.obj.obj U) (x : F.presheaf.obj U),
@@ -240,7 +247,7 @@ lemma toSheafify_sheafifyLift {R : Torsor G} (ρ : F.presheaf ⟶ R.sheaf.obj)
     F.toSheafify ≫ (F.sheafifyLift ρ hρ).hom.hom = ρ :=
   CategoryTheory.toSheafify_sheafifyLift J ρ R.sheaf.property
 
-/-- Elementwise form of `toSheafify_sheafifyLift`. -/
+/-- Elementwise form of {name}`toSheafify_sheafifyLift`. -/
 @[simp]
 lemma sheafifyLift_hom_app_toSheafify {R : Torsor G} (ρ : F.presheaf ⟶ R.sheaf.obj)
     (hρ : ∀ (U : Cᵒᵖ) (g : G.obj.obj U) (x : F.presheaf.obj U),

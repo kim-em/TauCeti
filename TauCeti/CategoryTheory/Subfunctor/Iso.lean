@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 import TauCeti.CategoryTheory.Subfunctor.Representable
 
+set_option doc.verso true
+
 /-!
 # Restricting natural isomorphisms to subfunctors
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 
+set_option doc.verso true
+
 /-!
 # Reindexing Čech complexes across universes
 
@@ -137,7 +139,7 @@ theorem cechAugmentation_comp_cechComplexReindexIso_hom_app
         ((cechAugmentation_f_zero_comp_π (U ∘ e) hT P a).trans
           (cechAugmentation_f_zero_comp_π U hT P (e ∘ a)).symm))
 
-/-- Reindexing commutes with refinements whose index and component maps agree under `e`. -/
+/-- Reindexing commutes with refinements whose index and component maps agree under {lean}`e`. -/
 @[reassoc]
 theorem cechComplexMap_comp_cechComplexReindexIso_hom_app {ρ : Type w₁} {τ : Type w₂}
     (e' : ρ ≃ τ) (V : τ → C) (U' : ι → C) (V' : ρ → C)

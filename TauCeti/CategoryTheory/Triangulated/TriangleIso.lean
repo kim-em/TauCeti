@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting distinguished triangles along isomorphisms of vertices
@@ -17,10 +20,10 @@ and replacing only the first vertex.
 
 ## Main results
 
-* `CategoryTheory.Pretriangulated.distinguished_mk_of_iso`: a triangle transported along
+* {forward}`CategoryTheory.Pretriangulated.distinguished_mk_of_iso`: a triangle transported along
   isomorphisms of its three vertices is distinguished.
-* `CategoryTheory.Pretriangulated.distinguished_mk_of_iso₁`: a triangle transported along an
-  isomorphism of its first vertex is distinguished.
+* {forward}`CategoryTheory.Pretriangulated.distinguished_mk_of_iso₁`: a triangle transported along
+  an isomorphism of its first vertex is distinguished.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace CategoryTheory.Pretriangulated
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- **Transport along vertex isomorphisms**: if `T` is distinguished and `eᵢ : T.objᵢ ≅ Aᵢ`, the
-triangle on `A₁, A₂, A₃` with the conjugated morphisms is distinguished. -/
+/-- *Transport along vertex isomorphisms*: if {lean}`T` is distinguished and $`e_i : T_i \cong A_i`,
+the triangle on $`A_1, A_2, A_3` with the conjugated morphisms is distinguished. -/
 theorem distinguished_mk_of_iso {T : Triangle C} (hT : T ∈ distTriang C) {A₁ A₂ A₃ : C}
     (e₁ : T.obj₁ ≅ A₁) (e₂ : T.obj₂ ≅ A₂) (e₃ : T.obj₃ ≅ A₃) :
     Triangle.mk (e₁.inv ≫ T.mor₁ ≫ e₂.hom) (e₂.inv ≫ T.mor₂ ≫ e₃.hom)
@@ -43,8 +46,8 @@ theorem distinguished_mk_of_iso {T : Triangle C} (hT : T ∈ distTriang C) {A₁
   isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ e₁.symm e₂.symm e₃.symm (by simp) (by simp)
     (by simp [← Functor.map_comp]))
 
-/-- **Transport along an isomorphism of the first vertex**: if `T` is distinguished and
-`e₁ : T.obj₁ ≅ A₁`, the triangle with first vertex `A₁` is distinguished. -/
+/-- *Transport along an isomorphism of the first vertex*: if {lean}`T` is distinguished and
+{lean}`e₁ : T.obj₁ ≅ A₁`, the triangle with first vertex {lean}`A₁` is distinguished. -/
 theorem distinguished_mk_of_iso₁ {T : Triangle C} (hT : T ∈ distTriang C) {A₁ : C}
     (e₁ : T.obj₁ ≅ A₁) :
     Triangle.mk (e₁.inv ≫ T.mor₁) T.mor₂ (T.mor₃ ≫ (shiftFunctor C (1 : ℤ)).map e₁.hom) ∈

@@ -10,34 +10,49 @@ public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Sites.Point.Comap
 public import TauCeti.CategoryTheory.Limits.FinallySmall
 public import TauCeti.CategoryTheory.Sites.Point.DirectImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of pullback and direct-image sheaves, and left exactness of pullback
 
-For a continuous functor `F : (C, J) ⥤ (D, K)` and points `Φ` of `(D, K)` and `Ψ` of `(C, J)` with
-`e : F ⋙ Φ.fiber ≅ Ψ.fiber`:
+For a continuous functor $`F : (C, J) \to (D, K)` and points $`\Phi` of $`(D, K)` and $`\Psi` of
+$`(C, J)` with $`e : F \ggg \operatorname{fiber}(\Phi) \cong \operatorname{fiber}(\Psi)`:
 
-* `Point.skyscraperSheafFunctorCompSheafPushforwardContinuousIso` and
-  `Point.sheafPullbackCompSheafFiberIso` identify stalks of `F^* G` at `Φ` with stalks of `G` at
-  `Ψ` (with action on germs `Point.toPresheafFiber_sheafPullbackCompSheafFiberIso_inv_app`,
-  `Point.unit_toPresheafFiber_sheafPullbackCompSheafFiberIso_hom_app`), without assuming
-  `RepresentablyFlat F` or `CoverPreserving J K F`.
-* When `F` is representably flat and cover-preserving, `Point.comapIsoOfFiberIso` yields
-  `Φ.comap F hF ≅ Ψ` and `Point.sheafPullbackCompSheafFiberIso_eq_sheafFiberComapIso` compares
-  with Mathlib's `sheafFiberComapIso`.
-* `Functor.preservesFiniteLimits_sheafPullback_of_jointlyReflectIsomorphisms` deduces left
-  exactness of `F.sheafPullback A J K` in an `AB5` category from a conservative family of points.
+* {forward (full := CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctorCompSheafPushforwardContinuousIso)}`Point.skyscraperSheafFunctorCompSheafPushforwardContinuousIso`
+  and
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPullbackCompSheafFiberIso)}`Point.sheafPullbackCompSheafFiberIso`
+  identify stalks of $`F^* G` at $`\Phi` with stalks of $`G` at $`\Psi` (with action on germs
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_sheafPullbackCompSheafFiberIso_inv_app)}`Point.toPresheafFiber_sheafPullbackCompSheafFiberIso_inv_app`,
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.unit_toPresheafFiber_sheafPullbackCompSheafFiberIso_hom_app)}`Point.unit_toPresheafFiber_sheafPullbackCompSheafFiberIso_hom_app`),
+  without assuming {name (full := CategoryTheory.RepresentablyFlat)}`RepresentablyFlat` for $`F` or
+  {name (full := CategoryTheory.CoverPreserving)}`CoverPreserving` for $`J`, $`K`, $`F`.
+* When $`F` is representably flat and cover-preserving,
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.comapIsoOfFiberIso)}`Point.comapIsoOfFiberIso`
+  yields $`\operatorname{comap}(\Phi, F, hF) \cong \Psi` and
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPullbackCompSheafFiberIso_eq_sheafFiberComapIso)}`Point.sheafPullbackCompSheafFiberIso_eq_sheafFiberComapIso`
+  compares with Mathlib's
+  {name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiberComapIso)}`Point.sheafFiberComapIso`.
+* {forward (full := CategoryTheory.Functor.preservesFiniteLimits_sheafPullback_of_jointlyReflectIsomorphisms)}`Functor.preservesFiniteLimits_sheafPullback_of_jointlyReflectIsomorphisms`
+  deduces left exactness of
+  {name (full := CategoryTheory.Functor.sheafPullback)}`Functor.sheafPullback` for $`F` (with $`A`,
+  $`J`, $`K`) in an {forward_lean (ns := CategoryTheory.GrothendieckTopology.Point)}`AB5` category
+  from a conservative family of points.
 
-The direct-image stalk map `Point.sheafPushforwardCompSheafFiber` of
-`TauCeti.CategoryTheory.Sites.Point.DirectImage` is defined for any natural fibre map
-`η : Ψ.fiber ⟶ F ⋙ Φ.fiber`. When `A` has products and direct image along `F` has a left adjoint,
-its value at `η = e.inv` is the inverse component of `Point.sheafPullbackCompSheafFiberIso`
+The direct-image stalk map
+{name (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber)}`Point.sheafPushforwardCompSheafFiber`
+of {module}`TauCeti.CategoryTheory.Sites.Point.DirectImage` is defined for any natural fibre map
+$`\eta : \operatorname{fiber}(\Psi) \to F \ggg \operatorname{fiber}(\Phi)`. When $`A` has products
+and direct image along $`F` has a left adjoint, its value at $`\eta = e^{-1}` is the inverse
+component of
+{forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPullbackCompSheafFiberIso)}`Point.sheafPullbackCompSheafFiberIso`
 followed by the stalk of the adjunction counit
-(`Point.sheafPushforwardCompSheafFiber_app_eq_inv_app_comp_map_counit`).
+({forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber_app_eq_inv_app_comp_map_counit)}`Point.sheafPushforwardCompSheafFiber_app_eq_inv_app_comp_map_counit`).
 
 ## References
 
-* A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IV, §3.2 and §6.2.
+* A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IV, §3.2 and §6.2.
 -/
 
 public section
@@ -60,9 +75,10 @@ section Skyscraper
 variable (e : F ⋙ Φ.fiber ≅ Ψ.fiber) (A : Type*) [Category* A] [HasProducts.{w} A]
   [F.IsContinuous J K]
 
-/-- Given a continuous functor `F : C ⥤ D` between sites `(C, J)` and `(D, K)`, points `Φ` of
-`(D, K)` and `Ψ` of `(C, J)`, and a natural isomorphism `e : F ⋙ Φ.fiber ≅ Ψ.fiber`, pushing
-forward skyscraper sheaves at `Φ` along `F` yields skyscraper sheaves at `Ψ`. -/
+/-- Given a continuous functor {lean}`F : C ⥤ D` between sites $`(C, J)` and $`(D, K)`, points
+{lean}`Φ` of $`(D, K)` and {lean}`Ψ` of $`(C, J)`, and a natural isomorphism
+{lean}`e : F ⋙ Φ.fiber ≅ Ψ.fiber`, pushing forward skyscraper sheaves at {lean}`Φ` along {lean}`F`
+yields skyscraper sheaves at {lean}`Ψ`. -/
 noncomputable def skyscraperSheafFunctorCompSheafPushforwardContinuousIso :
     Φ.skyscraperSheafFunctor ⋙ F.sheafPushforwardContinuous A J K ≅
       Ψ.skyscraperSheafFunctor :=
@@ -116,8 +132,9 @@ lemma skyscraperSheafFunctorCompSheafPushforwardContinuousIso_inv_app_hom_app_π
 
 variable [HasColimitsOfSize.{w, w} A] [(F.sheafPushforwardContinuous A J K).IsRightAdjoint]
 
-/-- When `F : (C, J) ⥤ (D, K)` is continuous and `e : F ⋙ Φ.fiber ≅ Ψ.fiber`, taking the stalk at
-`Φ` after sheaf pullback along `F` is naturally isomorphic to taking the stalk at `Ψ`. -/
+/-- When $`F : (C, J) \to (D, K)` is continuous and {lean}`e : F ⋙ Φ.fiber ≅ Ψ.fiber`, taking the
+stalk at {lean}`Φ` after sheaf pullback along {lean}`F` is naturally isomorphic to taking the stalk
+at {lean}`Ψ`. -/
 noncomputable def sheafPullbackCompSheafFiberIso :
     F.sheafPullback A J K ⋙ Φ.sheafFiber ≅ Ψ.sheafFiber :=
   ((conjugateIsoEquiv ((F.sheafAdjunctionContinuous A J K).comp Φ.skyscraperSheafAdjunction)
@@ -131,8 +148,9 @@ lemma conjugateEquiv_sheafPullbackCompSheafFiberIso_inv :
       (Φ.skyscraperSheafFunctorCompSheafPushforwardContinuousIso F e A).hom := by
   simp [sheafPullbackCompSheafFiberIso]
 
-/-- Under the inverse of `sheafPullbackCompSheafFiberIso`, the germ at `Ψ` of a section of `G` over
-`X` maps to the germ at `Φ` of its pullback along the adjunction unit. -/
+/-- Under the inverse of {name}`sheafPullbackCompSheafFiberIso`, the germ at {lean}`Ψ` of a section
+of {lean}`G` over {lean}`X` maps to the germ at {lean}`Φ` of its pullback along the adjunction unit.
+-/
 @[simp]
 lemma toPresheafFiber_sheafPullbackCompSheafFiberIso_inv_app
     (G : Sheaf J A) (X : C) (y : Ψ.fiber.obj X) :
@@ -176,8 +194,8 @@ lemma toPresheafFiber_sheafPullbackCompSheafFiberIso_inv_app_assoc
   erw [← Category.assoc, Φ.toPresheafFiber_sheafPullbackCompSheafFiberIso_inv_app, Category.assoc]
   rfl
 
-/-- Under `sheafPullbackCompSheafFiberIso`, the germ at `Φ` of the pullback of a section of `G`
-over `X` along the adjunction unit maps to its germ at `Ψ`. -/
+/-- Under {name}`sheafPullbackCompSheafFiberIso`, the germ at {lean}`Φ` of the pullback of a section
+of {lean}`G` over {lean}`X` along the adjunction unit maps to its germ at {lean}`Ψ`. -/
 @[simp]
 lemma unit_toPresheafFiber_sheafPullbackCompSheafFiberIso_hom_app
     (G : Sheaf J A) (X : C) (x : Φ.fiber.obj (F.obj X)) :
@@ -206,7 +224,8 @@ end Skyscraper
 
 variable [RepresentablyFlat F] (hF : CoverPreserving J K F)
 
-/-- When `F ⋙ Φ.fiber ≅ Ψ.fiber`, the inverse image point `Φ.comap F hF` is isomorphic to `Ψ`. -/
+/-- When {lean}`F ⋙ Φ.fiber ≅ Ψ.fiber`, the inverse image point $`\operatorname{comap}(\Phi, F, hF)`
+is isomorphic to {lean}`Ψ`. -/
 def comapIsoOfFiberIso (e : F ⋙ Φ.fiber ≅ Ψ.fiber) :
     letI := initiallySmall_elements_of_iso.{w} e
     Φ.comap F hF ≅ Ψ :=
@@ -227,8 +246,9 @@ lemma comapIsoOfFiberIso_inv_hom (e : F ⋙ Φ.fiber ≅ Ψ.fiber) :
   letI := initiallySmall_elements_of_iso.{w} e
   isoMk_inv_hom (Φ₁ := Φ.comap F hF) (Φ₂ := Ψ) e.symm
 
-/-- When `F` is representably flat and cover-preserving, `sheafPullbackCompSheafFiberIso` agrees
-with Mathlib's `sheafFiberComapIso` composed with `sheafFiberIso (comapIsoOfFiberIso ...)`. -/
+/-- When {lean}`F` is representably flat and cover-preserving,
+{name}`sheafPullbackCompSheafFiberIso` agrees with Mathlib's {name}`sheafFiberComapIso` composed
+with {name}`sheafFiberIso` applied to {name}`comapIsoOfFiberIso`. -/
 lemma sheafPullbackCompSheafFiberIso_eq_sheafFiberComapIso (e : F ⋙ Φ.fiber ≅ Ψ.fiber)
     (A : Type*) [Category* A] [HasProducts.{w} A] [HasColimitsOfSize.{w, w} A]
     [F.IsContinuous J K] [(F.sheafPushforwardContinuous A J K).IsRightAdjoint] :
@@ -269,10 +289,10 @@ variable {C D : Type*} [Category* C] [Category* D] {J : GrothendieckTopology C}
   {K : GrothendieckTopology D} (Φ : Point.{w} K) (F : C ⥤ D) {Ψ : Point.{w} J}
   (A : Type*) [Category* A] [HasColimitsOfSize.{w, w} A] [F.IsContinuous J K]
 
-/-- When `A` has products, direct image along `F` has a left adjoint and the fibre map is the
-inverse of a comparison isomorphism `e : F ⋙ Φ.fiber ≅ Ψ.fiber`, the direct-image stalk map is the
-inverse component of `Point.sheafPullbackCompSheafFiberIso` at the direct image, followed by the
-stalk of the adjunction counit. -/
+/-- When {lean}`A` has products, direct image along {lean}`F` has a left adjoint and the fibre map
+is the inverse of a comparison isomorphism {lean}`e : F ⋙ Φ.fiber ≅ Ψ.fiber`, the direct-image stalk
+map is the inverse component of {name}`Point.sheafPullbackCompSheafFiberIso` at the direct image,
+followed by the stalk of the adjunction counit. -/
 theorem sheafPushforwardCompSheafFiber_app_eq_inv_app_comp_map_counit
     [HasProducts.{w} A] [(F.sheafPushforwardContinuous A J K).IsRightAdjoint]
     (e : F ⋙ Φ.fiber ≅ Ψ.fiber)
@@ -310,11 +330,12 @@ end GrothendieckTopology.Point
 
 namespace Functor
 
-/-- **Left exactness of sheaf pullback from conservative points.** Let `F : (C, J) ⥤ (D, K)` be a
-continuous functor admitting a sheaf pullback into an `AB5` category `A`. If `Φ : ι → Point.{w} K`
-is a family of points whose sheaf fibre functors in `A` jointly reflect isomorphisms, and each
-`F ⋙ (Φ i).fiber` is isomorphic to `(Ψ i).fiber` for a point `Ψ i` of `(C, J)`, then
-`F.sheafPullback A J K` preserves finite limits. -/
+/-- *Left exactness of sheaf pullback from conservative points.* Let $`F : (C, J) \to (D, K)` be a
+continuous functor admitting a sheaf pullback into an {name}`AB5` category {lean}`A`. If
+{lean}`(Φ : ι → GrothendieckTopology.Point.{w} K)` is a family of points whose sheaf fibre functors
+in {lean}`A` jointly reflect isomorphisms, and each $`F \ggg \operatorname{fiber}(\Phi(i))` is
+isomorphic to $`\operatorname{fiber}(\Psi(i))` for a point $`\Psi i` of $`(C, J)`, then
+{lean}`F.sheafPullback A J K` preserves finite limits. -/
 lemma preservesFiniteLimits_sheafPullback_of_jointlyReflectIsomorphisms
     {C D : Type*} [Category* C] [Category* D] [LocallySmall.{w} C] [LocallySmall.{w} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}

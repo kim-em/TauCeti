@@ -14,33 +14,36 @@ import Mathlib.Algebra.Polynomial.Degree.Domain
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Metric and `P`-polynomial association schemes
+# Metric and $`P`-polynomial association schemes
 
-A symmetric association scheme `rel` with `d` classes is *metric* (for its class `1`) when the
-class of every pair is the graph distance in the class graph of class `1`,
-`TauCeti.classGraph rel {1}`, which joins two distinct points in class `1`. It is
-*`P`-polynomial* when there are real polynomials `f_k` with `deg f_k = k` and `f_k(A_1) = A_k` for
-every class `k`. The two notions agree (Brouwer–Haemers, Theorem 11.6.1), and both are
-characterized by the intersection numbers `p^k_1j`: they vanish for `k > j + 1` and are nonzero for
-`k = j + 1`.
+A symmetric association scheme {tactic}`rel` with $`d` classes is _metric_ (for its class $`1`) when
+the class of every pair is the graph distance in the class graph of class $`1`,
+{name}`TauCeti.classGraph` of rel and $`\{1\}`, which joins two distinct points in class $`1`. It is
+_$`P`-polynomial_ when there are real polynomials $`f_k` with $`\deg f_k = k` and $`f_k(A_1) = A_k`
+for every class $`k`. The two notions agree (Brouwer–Haemers, Theorem 11.6.1), and both are
+characterized by the intersection numbers $`p^k_{1j}`: they vanish for $`k > j + 1` and are nonzero
+for $`k = j + 1`.
 
 ## Main results
 
-* `TauCeti.IsAssocScheme.metric_iff_intersectionNumber`: a scheme is metric exactly when
-  `p^k_1j = 0` for `k > j + 1` and `p^(j+1)_1j ≠ 0`.
-* `TauCeti.IsAssocScheme.pPolynomial_iff_intersectionNumber`: a scheme is `P`-polynomial exactly
-  when the same two conditions hold.
-* `TauCeti.IsAssocScheme.metric_iff_pPolynomial`: a scheme is metric exactly when it is
-  `P`-polynomial.
+* {forward}`TauCeti.IsAssocScheme.metric_iff_intersectionNumber`: a scheme is metric exactly when
+  $`p^k_{1j} = 0` for $`k > j + 1` and $`p^{j+1}_{1j} \ne 0`.
+* {forward}`TauCeti.IsAssocScheme.pPolynomial_iff_intersectionNumber`: a scheme is $`P`-polynomial
+  exactly when the same two conditions hold.
+* {forward}`TauCeti.IsAssocScheme.metric_iff_pPolynomial`: a scheme is metric exactly when it is
+  $`P`-polynomial.
 
-When `d = 0` the class index `1` is `0`, and all three statements have both sides true.
+When $`d = 0` the class index $`1` is $`0`, and all three statements have both sides true.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, §11.6, Theorem 11.6.1.
-* C. Godsil, *Association Schemes*, lecture notes, University of Waterloo, 2010, §2.3.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, §11.6, Theorem 11.6.1.
+* C. Godsil, _Association Schemes_, lecture notes, University of Waterloo, 2010, §2.3.
 -/
 
 public section
@@ -55,8 +58,8 @@ variable {X : Type*} [Fintype X] {d : ℕ} {rel : X → X → Fin (d + 1)}
 
 /-! ### Metric schemes -/
 
-/-- If `p^k_1j = 0` whenever `k > j + 1`, a walk of length `m` in the class graph of class `1`
-joins only points of class at most `m`. -/
+/-- If $`p^k_{1j} = 0` whenever $`k > j + 1`, a walk of length $`m` in the class graph of class $`1`
+joins only points of class at most $`m`. -/
 private theorem rel_le_length (h : IsAssocScheme rel)
     (hA : ∀ j k : Fin (d + 1), (j : ℕ) + 1 < k → intersectionNumber rel 1 j k = 0) {x y : X}
     (w : (classGraph rel {1}).Walk x y) : (rel x y : ℕ) ≤ w.length := by
@@ -68,8 +71,8 @@ private theorem rel_le_length (h : IsAssocScheme rel)
     rw [Walk.length_cons]
     omega
 
-/-- If `p^(j+1)_1j ≠ 0` for every `j`, every pair of class `n` is joined by a walk of length `n` in
-the class graph of class `1`. -/
+/-- If $`p^{j+1}_{1j} \ne 0` for every $`j`, every pair of class {lean}`n` is joined by a walk of
+length {lean}`n` in the class graph of class $`1`. -/
 private theorem exists_walk_length_eq (h : IsAssocScheme rel)
     (hB : ∀ j k : Fin (d + 1), (k : ℕ) = j + 1 → intersectionNumber rel 1 j k ≠ 0) :
     ∀ (n : ℕ) (x y : X), (rel x y : ℕ) = n → ∃ w : (classGraph rel {1}).Walk x y, w.length = n
@@ -90,9 +93,9 @@ private theorem exists_walk_length_eq (h : IsAssocScheme rel)
     obtain ⟨w, hw⟩ := exists_walk_length_eq h hB n z y (by rw [hzy])
     exact ⟨.cons hadj w, by rw [Walk.length_cons, hw]⟩
 
-/-- **Metric schemes.** A scheme is metric, that is, the class of every pair is its distance in
-the class graph of class `1`, exactly when the intersection numbers `p^k_1j` vanish for
-`k > j + 1` and are nonzero for `k = j + 1`. -/
+/-- *Metric schemes.* A scheme is metric, that is, the class of every pair is its distance in
+the class graph of class $`1`, exactly when the intersection numbers $`p^k_{1j}` vanish for
+$`k > j + 1` and are nonzero for $`k = j + 1`. -/
 theorem metric_iff_intersectionNumber (h : IsAssocScheme rel) :
     (∀ x y, (classGraph rel {1}).dist x y = rel x y) ↔
       (∀ j k : Fin (d + 1), (j : ℕ) + 1 < k → intersectionNumber rel 1 j k = 0) ∧
@@ -125,9 +128,10 @@ theorem metric_iff_intersectionNumber (h : IsAssocScheme rel) :
     have := h.rel_le_length hA w'
     omega
 
-/-! ### `P`-polynomial schemes -/
+/-! ### $`P`-polynomial schemes -/
 
-/-- If `p^k_1j = 0` for `k > j + 1`, then `A_1 A_j = ∑_(l ≤ j) p^l_1j A_l + p^(j+1)_1j A_(j+1)`. -/
+/-- If $`p^k_{1j} = 0` for $`k > j + 1`, then
+$`A_1 A_j = \sum_{l \le j} p^l_{1j} A_l + p^{j+1}_{1j} A_{j+1}`. -/
 private theorem adjMat_one_mul_adjMat (h : IsAssocScheme rel)
     (hA : ∀ j k : Fin (d + 1), (j : ℕ) + 1 < k → intersectionNumber rel 1 j k = 0)
     (j k : Fin (d + 1)) (hjk : (k : ℕ) = j + 1) :
@@ -149,8 +153,8 @@ private theorem adjMat_one_mul_adjMat (h : IsAssocScheme rel)
 
 variable [DecidableEq X]
 
-/-- If `f_k(A_1) = A_k` with `deg f_k = k` for every class `k`, a polynomial of degree at most `n`
-in `A_1` vanishes on every pair of class larger than `n`. -/
+/-- If $`f_k(A_1) = A_k` with $`\deg f_k = k` for every class $`k`, a polynomial of degree at most
+{lean}`n` in $`A_1` vanishes on every pair of class larger than {lean}`n`. -/
 private theorem aeval_apply_eq_zero (h : IsAssocScheme rel) {f : Fin (d + 1) → ℝ[X]}
     (hf : ∀ k, (f k).natDegree = k ∧ aeval (adjMat rel 1) (f k) = adjMat rel k) :
     ∀ (n : ℕ) (q : ℝ[X]), q.natDegree ≤ n → ∀ x y, n < (rel x y : ℕ) →
@@ -167,8 +171,8 @@ private theorem aeval_apply_eq_zero (h : IsAssocScheme rel) {f : Fin (d + 1) →
     rw [map_sub, map_smul, (hf K).2, Matrix.sub_apply, Matrix.smul_apply, adjMat_apply] at hr
     simpa [hK] using hr
 
-/-- A `P`-polynomial scheme satisfies the conditions on `p^k_1j` of
-`TauCeti.IsAssocScheme.metric_iff_intersectionNumber`. -/
+/-- A $`P`-polynomial scheme satisfies the conditions on $`p^k_{1j}` of
+{name}`TauCeti.IsAssocScheme.metric_iff_intersectionNumber`. -/
 private theorem intersectionNumber_of_pPolynomial (h : IsAssocScheme rel)
     {f : Fin (d + 1) → ℝ[X]}
     (hf : ∀ k, (f k).natDegree = k ∧ aeval (adjMat rel 1) (f k) = adjMat rel k) :
@@ -196,8 +200,8 @@ private theorem intersectionNumber_of_pPolynomial (h : IsAssocScheme rel)
     rw [hr, coeff_X_mul, ← (hf j).1, coeff_natDegree]
     exact div_ne_zero (leadingCoeff_ne_zero.2 (hfj j)) (leadingCoeff_ne_zero.2 (hfj _))
 
-/-- If `p^k_1j = 0` for `k > j + 1` and `p^(j+1)_1j ≠ 0`, then for every `n` there are polynomials
-`f_l` with `deg f_l = l` and `f_l(A_1) = A_l` for the classes `l ≤ n`. -/
+/-- If $`p^k_{1j} = 0` for $`k > j + 1` and $`p^{j+1}_{1j} \ne 0`, then for every {lean}`n` there
+are polynomials $`f_l` with $`\deg f_l = l` and $`f_l(A_1) = A_l` for the classes $`l \le n`. -/
 private theorem exists_pPolynomial_le (h : IsAssocScheme rel)
     (hA : ∀ j k : Fin (d + 1), (j : ℕ) + 1 < k → intersectionNumber rel 1 j k = 0)
     (hB : ∀ j k : Fin (d + 1), (k : ℕ) = j + 1 → intersectionNumber rel 1 j k ≠ 0) :
@@ -250,9 +254,9 @@ private theorem exists_pPolynomial_le (h : IsAssocScheme rel)
     · simp only [hl', ↓reduceIte]
       exact hf l hl'
 
-/-- **`P`-polynomial schemes.** A scheme has polynomials `f_k` with `deg f_k = k` and
-`f_k(A_1) = A_k` for every class `k` exactly when the intersection numbers `p^k_1j` vanish for
-`k > j + 1` and are nonzero for `k = j + 1`. -/
+/-- *$`P`-polynomial schemes.* A scheme has polynomials $`f_k` with $`\deg f_k = k` and
+$`f_k(A_1) = A_k` for every class $`k` exactly when the intersection numbers $`p^k_{1j}` vanish for
+$`k > j + 1` and are nonzero for $`k = j + 1`. -/
 theorem pPolynomial_iff_intersectionNumber (h : IsAssocScheme rel) :
     (∃ f : Fin (d + 1) → ℝ[X], ∀ k,
         (f k).natDegree = k ∧ aeval (adjMat rel 1) (f k) = adjMat rel k) ↔
@@ -262,9 +266,9 @@ theorem pPolynomial_iff_intersectionNumber (h : IsAssocScheme rel) :
   obtain ⟨f, hf⟩ := h.exists_pPolynomial_le hA hB d
   exact ⟨f, fun k => hf k (by have := k.isLt; omega)⟩
 
-/-- **Metric and `P`-polynomial schemes** (Brouwer–Haemers, Theorem 11.6.1). The class of every
-pair of a scheme is its distance in the class graph of class `1` exactly when there are real
-polynomials `f_k` with `deg f_k = k` and `f_k(A_1) = A_k` for every class `k`. -/
+/-- *Metric and $`P`-polynomial schemes* (Brouwer–Haemers, Theorem 11.6.1). The class of every
+pair of a scheme is its distance in the class graph of class $`1` exactly when there are real
+polynomials $`f_k` with $`\deg f_k = k` and $`f_k(A_1) = A_k` for every class $`k`. -/
 theorem metric_iff_pPolynomial (h : IsAssocScheme rel) :
     (∀ x y, (classGraph rel {1}).dist x y = rel x y) ↔
       ∃ f : Fin (d + 1) → ℝ[X], ∀ k,

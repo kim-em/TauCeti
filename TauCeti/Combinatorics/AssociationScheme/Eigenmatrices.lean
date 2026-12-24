@@ -10,37 +10,42 @@ public import TauCeti.Combinatorics.AssociationScheme.Delsarte
 public import TauCeti.Combinatorics.AssociationScheme.Idempotents
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenmatrices of an association scheme
 
 The Bose–Mesner algebra of a symmetric association scheme has, besides the adjacency matrices
-`A_0, …, A_d`, a second basis of primitive idempotents `E_0, …, E_d`
-(`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`). Expanding each basis in the other gives
-the eigenmatrices `P` (`TauCeti.eigenmatrix`) and `Q` (`TauCeti.dualEigenmatrix`), with entries
-`P_ij = tr (A_j E_i) / tr E_i` and `Q_ij = (∑ x, ∑ y, (A_i)_xy (E_j)_xy) / v_i`.
+$`A_0, \ldots, A_d`, a second basis of primitive idempotents $`E_0, \ldots, E_d`
+({name}`TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents`). Expanding each basis in the other
+gives the eigenmatrices $`P` ({forward}`TauCeti.eigenmatrix`) and $`Q`
+({forward}`TauCeti.dualEigenmatrix`), with entries $`P_{ij} = tr(A_j(E_i)) / tr E_i` and
+$`Q_{ij} = \left(\sum_x \sum_y (A_i)_{xy} (E_j)_{xy}\right) / v_i`.
 
 ## Main definitions
 
-* `TauCeti.eigenmatrix`: the first eigenmatrix `P`.
-* `TauCeti.dualEigenmatrix`: the second eigenmatrix `Q`.
+* {forward}`TauCeti.eigenmatrix`: the first eigenmatrix $`P`.
+* {forward}`TauCeti.dualEigenmatrix`: the second eigenmatrix $`Q`.
 
-The intersection matrix `L_i`, with entries `p^k_(i,j)`, is defined in
-`TauCeti/Combinatorics/AssociationScheme/Basic.lean` next to the intersection numbers.
+The intersection matrix $`L_i`, with entries $`p^k_{i,j}`, is defined in
+{module}`TauCeti.Combinatorics.AssociationScheme.Basic` next to the intersection numbers.
 
 ## Main results
 
-* `TauCeti.adjMat_eq_sum_and_eq_sum_adjMat`: the two expansions
-  `A_j = ∑_i P_ij E_i` and `E_j = |X|⁻¹ ∑_i Q_ij A_i`.
-* `TauCeti.eigenmatrix_mul_dualEigenmatrix`: `P Q = Q P = |X| I` and the weighted orthogonality
-  relations `∑_i m_i P_ij P_ik = |X| v_j δ_jk`, with the multiplicities `m_i = tr E_i`.
-* `TauCeti.charpoly_intersectionMatrix`: the characteristic polynomial of `L_j` is
-  `∏_i (X - P_ij)`.
+* {forward}`TauCeti.adjMat_eq_sum_and_eq_sum_adjMat`: the two expansions
+  $`A_j = \sum_i P_{ij} E_i` and $`E_j = |X|^{-1} \sum_i Q_{ij} A_i`.
+* {forward}`TauCeti.eigenmatrix_mul_dualEigenmatrix`: $`P Q = Q P = |X| I` and the weighted
+  orthogonality relations $`\sum_i m_i P_{ij} P_{ik} = |X| v_j \delta_{jk}`, with the multiplicities
+  $`m_i = tr E_i`.
+* {forward}`TauCeti.charpoly_intersectionMatrix`: the characteristic polynomial of $`L_j` is
+  $`\prod_i (X - P_{ij})`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, §11.2–§11.3.
-* C. Godsil, *Association Schemes*, lecture notes, University of Waterloo, 2010, §2.1–§3.1.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, §11.2–§11.3.
+* C. Godsil, _Association Schemes_, lecture notes, University of Waterloo, 2010, §2.1–§3.1.
 -/
 
 public section
@@ -56,36 +61,36 @@ namespace TauCeti
 variable {X : Type*} [Fintype X] [DecidableEq X] {d : ℕ}
 
 /-- The first eigenmatrix of an association scheme, relative to a family of primitive
-idempotents: `P_ij = tr (A_j E_i) / tr E_i`, the eigenvalue of `A_j` on the column space of
-`E_i`. -/
+idempotents: $`P_{ij} = tr(A_j(E_i)) / tr E_i`, the eigenvalue of $`A_j` on the column space of
+$`E_i`. -/
 def eigenmatrix (rel : X → X → Fin (d + 1)) (E : Fin (d + 1) → Matrix X X ℝ) :
     Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ :=
   Matrix.of fun i j => (adjMat rel j * E i).trace / (E i).trace
 
 omit [DecidableEq X] in
-/-- The entries of the first eigenmatrix are `P_ij = tr (A_j E_i) / tr E_i`. -/
+/-- The entries of the first eigenmatrix are $`P_{ij} = tr(A_j(E_i)) / tr E_i`. -/
 theorem eigenmatrix_apply (rel : X → X → Fin (d + 1)) (E : Fin (d + 1) → Matrix X X ℝ)
     (i j : Fin (d + 1)) :
     eigenmatrix rel E i j = (adjMat rel j * E i).trace / (E i).trace :=
   (rfl)
 
-/-- The second eigenmatrix of an association scheme, relative to a family of primitive
-idempotents: `Q_ij = (∑ x, ∑ y, (A_i)_xy (E_j)_xy) / v_i`, which is `|X|` times the common
-value of `E_j` on the pairs of class `i`. -/
+/-- The second eigenmatrix of an association scheme, relative to a family of primitive idempotents:
+$`Q_{ij} = \left(\sum_x \sum_y (A_i)_{xy} (E_j)_{xy}\right) / v_i`, which is $`|X|` times the common
+value of $`E_j` on the pairs of class $`i`. -/
 def dualEigenmatrix (rel : X → X → Fin (d + 1)) (E : Fin (d + 1) → Matrix X X ℝ) :
     Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ :=
   Matrix.of fun i j => (∑ x, ∑ y, adjMat rel i x y * E j x y) / valency rel i
 
 omit [DecidableEq X] in
 /-- The entries of the second eigenmatrix are
-`Q_ij = (∑ x, ∑ y, (A_i)_xy (E_j)_xy) / v_i`. -/
+$`Q_{ij} = \left(\sum_x \sum_y (A_i)_{xy} (E_j)_{xy}\right) / v_i`. -/
 theorem dualEigenmatrix_apply (rel : X → X → Fin (d + 1)) (E : Fin (d + 1) → Matrix X X ℝ)
     (i j : Fin (d + 1)) :
     dualEigenmatrix rel E i j = (∑ x, ∑ y, adjMat rel i x y * E j x y) / valency rel i :=
   (rfl)
 
-/-- The eigenvalue property characterises the entries of the first eigenmatrix: a scalar `c` with
-`A_j E_i = c • E_i` is `P_ij`. -/
+/-- The eigenvalue property characterises the entries of the first eigenmatrix: a scalar {lean}`c`
+with $`A_j E_i = c \cdot E_i` is $`P_{ij}`. -/
 theorem eigenmatrix_eq_of_adjMat_mul_eq_smul {rel : X → X → Fin (d + 1)}
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
     {i j : Fin (d + 1)} {c : ℝ} (hc : adjMat rel j * E i = c • E i) :
@@ -121,8 +126,8 @@ theorem adjMat_eq_sum_and_eq_sum_adjMat {rel : X → X → Fin (d + 1)} (h : IsA
     congr 1
     field_simp [hcard, h.valency_ne_zero i]
 
-/-- The adjacency matrix `A_j` acts on the primitive idempotent `E_i` by the eigenvalue
-`P_ij`: `A_j E_i = P_ij E_i`. -/
+/-- The adjacency matrix $`A_j` acts on the primitive idempotent $`E_i` by the eigenvalue
+$`P_{ij}`: $`A_j E_i = P_{ij} E_i`. -/
 theorem adjMat_mul_eq_eigenmatrix_smul {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
     (j i : Fin (d + 1)) : adjMat rel j * E i = eigenmatrix rel E i j • E i := by
@@ -130,7 +135,7 @@ theorem adjMat_mul_eq_eigenmatrix_smul {rel : X → X → Fin (d + 1)} (h : IsAs
   simp [hE.complete.toOrthogonalIdempotents.mul_eq]
 
 /-- The eigenvalue property characterises the entries of the first eigenmatrix:
-`A_j E_i = c • E_i` if and only if `c = P_ij`. -/
+$`A_j E_i = c \cdot E_i` if and only if $`c = P_{ij}`. -/
 theorem adjMat_mul_eq_smul_iff {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
     (i j : Fin (d + 1)) (c : ℝ) :
@@ -139,7 +144,8 @@ theorem adjMat_mul_eq_smul_iff {rel : X → X → Fin (d + 1)} (h : IsAssocSchem
     rw [← hc]; exact adjMat_mul_eq_eigenmatrix_smul h hE j i⟩
 
 omit [DecidableEq X] in
-/-- For any family of matrices `E`, the trace identity is `tr (A_j E_i) = v_j Q_ji`. -/
+/-- For any family of matrices {lean}`E`, the trace identity is
+$`\operatorname{tr}(A_j E_i) = v_j Q_{ji}`. -/
 theorem trace_adjMat_mul_eq_valency_mul_dualEigenmatrix {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (j i : Fin (d + 1)) :
@@ -148,8 +154,8 @@ theorem trace_adjMat_mul_eq_valency_mul_dualEigenmatrix {rel : X → X → Fin (
     ← Matrix.frobenius_real_inner_eq_sum_mul, Matrix.frobenius_inner_eq_trace_conjTranspose_mul,
     conjTranspose_eq_transpose_of_trivial, (h.isSymm_adjMat j).eq]
 
-/-- The relation `m_i P_ij = v_j Q_ji` between the two eigenmatrices and the multiplicities
-`m_i = tr E_i`. -/
+/-- The relation $`m_i P_{ij} = v_j Q_{ji}` between the two eigenmatrices and the multiplicities
+$`m_i = tr E_i`. -/
 theorem trace_mul_eigenmatrix_apply {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
@@ -158,7 +164,7 @@ theorem trace_mul_eigenmatrix_apply {rel : X → X → Fin (d + 1)}
   rw [eigenmatrix_apply, trace_adjMat_mul_eq_valency_mul_dualEigenmatrix h j i]
   field_simp [hE.trace_ne_zero i]
 
-/-- The boundary values of the second eigenmatrix: `Q_i0 = 1`. -/
+/-- The boundary values of the second eigenmatrix: $`Q_{i0} = 1`. -/
 @[simp]
 theorem dualEigenmatrix_apply_zero_right {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
@@ -171,10 +177,10 @@ theorem dualEigenmatrix_apply_zero_right {rel : X → X → Fin (d + 1)} (h : Is
   field_simp
 
 omit [DecidableEq X] in
-/-- The boundary values of the second eigenmatrix: `Q_0j = m_j = tr E_j`. Not a `@[simp]`
-lemma: its left-hand side also matches `dualEigenmatrix_apply_zero_right` at the origin, and
-the reconciling `IsPrimitiveIdempotents.trace_apply_zero` cannot be `@[simp]` because `simp`
-cannot infer `rel` from `(E 0).trace`. -/
+/-- The boundary values of the second eigenmatrix: $`Q_{0j} = m_j = \operatorname{tr} E_j`. Not a
+{attr}`@[simp]` lemma: its left-hand side also matches {name}`dualEigenmatrix_apply_zero_right` at
+the origin, and the reconciling {name}`IsPrimitiveIdempotents.trace_apply_zero` cannot be
+{attr}`@[simp]` because {tactic}`simp` cannot infer {lean}`rel` from {lean}`(E 0).trace`. -/
 theorem dualEigenmatrix_apply_zero_left {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (j : Fin (d + 1)) :
     dualEigenmatrix rel E 0 j = (E j).trace := by
@@ -182,14 +188,14 @@ theorem dualEigenmatrix_apply_zero_left {rel : X → X → Fin (d + 1)} (h : IsA
   rw [dualEigenmatrix_apply, h.valency_zero, div_one, h.adjMat_zero]
   simp [Matrix.trace, Matrix.one_apply]
 
-/-- The boundary values of the first eigenmatrix: `P_i0 = 1`. -/
+/-- The boundary values of the first eigenmatrix: $`P_{i0} = 1`. -/
 @[simp]
 theorem eigenmatrix_apply_zero_right {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
     (i : Fin (d + 1)) : eigenmatrix rel E i 0 = 1 := by
   rw [eigenmatrix_apply, h.adjMat_zero, one_mul, div_self (hE.trace_ne_zero i)]
 
-/-- The boundary values of the first eigenmatrix: `P_0j = v_j`. -/
+/-- The boundary values of the first eigenmatrix: $`P_{0j} = v_j`. -/
 @[simp]
 theorem eigenmatrix_apply_zero_left {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E)
@@ -198,7 +204,7 @@ theorem eigenmatrix_apply_zero_left {rel : X → X → Fin (d + 1)} (h : IsAssoc
   rw [hE.trace_apply_zero, one_mul, dualEigenmatrix_apply_zero_right h hE j, mul_one] at h0
   exact h0
 
-/-- The inverse identity up to `|X|` is `P Q = |X| • 1`. -/
+/-- The inverse identity up to $`|X|` is $`P Q = |X| \cdot 1`. -/
 theorem eigenmatrix_mul_dualEigenmatrix_eq_card_smul_one {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) :
@@ -235,7 +241,7 @@ theorem eigenmatrix_mul_dualEigenmatrix_eq_card_smul_one {rel : X → X → Fin 
   simpa [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] using
     congrFun hc k
 
-/-- The scaled inverse identity `P (|X|⁻¹ • Q) = 1`. -/
+/-- The scaled inverse identity $`P (|X|^{-1} \bullet Q) = 1`. -/
 theorem eigenmatrix_mul_inv_card_smul_dualEigenmatrix {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) :
@@ -244,14 +250,14 @@ theorem eigenmatrix_mul_inv_card_smul_dualEigenmatrix {rel : X → X → Fin (d 
   have hcard := h.natCast_card_ne_zero
   simp [hcard]
 
-/-- The scaled inverse identity `(|X|⁻¹ • Q) P = 1`. -/
+/-- The scaled inverse identity $`(|X|^{-1} \bullet Q) P = 1`. -/
 theorem inv_card_smul_dualEigenmatrix_mul_eigenmatrix {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) :
     ((Fintype.card X : ℝ)⁻¹ • dualEigenmatrix rel E) * eigenmatrix rel E = 1 :=
   (mul_eq_one_comm).mp (eigenmatrix_mul_inv_card_smul_dualEigenmatrix h hE)
 
-/-- The inverse identity up to `|X|` is `Q P = |X| • 1`. -/
+/-- The inverse identity up to $`|X|` is $`Q P = |X| \cdot 1`. -/
 theorem dualEigenmatrix_mul_eigenmatrix_eq_card_smul_one {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) :
@@ -268,7 +274,7 @@ theorem dualEigenmatrix_mul_eigenmatrix_eq_card_smul_one {rel : X → X → Fin 
       rw [smul_mul_assoc]
     _ = _ := by rw [hleft]
 
-/-- The weighted orthogonality relations `∑_i m_i P_ij P_ik = |X| v_j δ_jk`. -/
+/-- The weighted orthogonality relations $`\sum_i m_i P_{ij} P_{ik} = |X| v_j \delta_{jk}`. -/
 theorem sum_trace_mul_eigenmatrix_apply_mul_eigenmatrix_apply {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) (j k : Fin (d + 1)) :
@@ -290,8 +296,8 @@ theorem sum_trace_mul_eigenmatrix_apply_mul_eigenmatrix_apply {rel : X → X →
       rw [hjk]
       by_cases hjk' : j = k <;> simp [hjk', mul_comm]
 
-/-- The eigenmatrices satisfy the inverse identities `P Q = Q P = |X| I` and the weighted
-orthogonality formula `∑_i m_i P_ij P_ik = |X| v_j δ_jk`, where `m_i = tr E_i`. -/
+/-- The eigenmatrices satisfy the inverse identities $`P Q = Q P = |X| I` and the weighted
+orthogonality formula $`\sum_i m_i P_{ij} P_{ik} = |X| v_j \delta_{jk}`, where $`m_i = tr E_i`. -/
 theorem eigenmatrix_mul_dualEigenmatrix {rel : X → X → Fin (d + 1)} (h : IsAssocScheme rel)
     {E : Fin (d + 1) → Matrix X X ℝ} (hE : IsPrimitiveIdempotents rel E) :
     eigenmatrix rel E * dualEigenmatrix rel E = (Fintype.card X : ℝ) • 1 ∧
@@ -302,7 +308,7 @@ theorem eigenmatrix_mul_dualEigenmatrix {rel : X → X → Fin (d + 1)} (h : IsA
   have hQP := dualEigenmatrix_mul_eigenmatrix_eq_card_smul_one h hE
   exact ⟨hPQ, hQP, sum_trace_mul_eigenmatrix_apply_mul_eigenmatrix_apply h hE⟩
 
-/-- The spectral identity `P_ij P_ik = ∑_l p^l_(j,k) P_il`. -/
+/-- The spectral identity $`P_{ij} P_{ik} = \sum_l p^l_{j,k} P_{il}`. -/
 theorem eigenmatrix_apply_mul_eigenmatrix_apply {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) (i j k : Fin (d + 1)) :
@@ -320,7 +326,7 @@ theorem eigenmatrix_apply_mul_eigenmatrix_apply {rel : X → X → Fin (d + 1)}
     rw [smul_mul_assoc, adjMat_mul_eq_eigenmatrix_smul h hE l i, smul_smul]
   exact smul_left_injective ℝ (hE.ne_zero i) (h₁.symm.trans h₂)
 
-/-- The matrix form of the spectral identity: `P L_j = diag(P_·j) P`. -/
+/-- The matrix form of the spectral identity: $`P L_j = \operatorname{diag}(P_{\cdot j}) P`. -/
 theorem eigenmatrix_mul_intersectionMatrix {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) (j : Fin (d + 1)) :
@@ -352,8 +358,8 @@ theorem charpoly_intersectionMatrix {rel : X → X → Fin (d + 1)} (h : IsAssoc
   have hcon := Matrix.charpoly_units_conj U (intersectionMatrix rel j)
   rw [← hcon, hUval, hsim, Matrix.charpoly_diagonal]
 
-/-- The entrywise meaning of the second eigenmatrix: `E j` takes the value
-`|X|⁻¹ Q_(rel x y, j)` on the pairs `(x, y)` of class `rel x y`. -/
+/-- The entrywise meaning of the second eigenmatrix: {lean}`E j` takes the value
+$`|X|^{-1} Q_{\operatorname{rel}(x, y), j}` on the pairs $`(x, y)` of class {lean}`rel x y`. -/
 theorem IsPrimitiveIdempotents.apply_eq_dualEigenmatrix {rel : X → X → Fin (d + 1)}
     (h : IsAssocScheme rel) {E : Fin (d + 1) → Matrix X X ℝ}
     (hE : IsPrimitiveIdempotents rel E) (j : Fin (d + 1)) (x y : X) :

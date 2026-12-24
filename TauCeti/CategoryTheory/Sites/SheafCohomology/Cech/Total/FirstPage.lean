@@ -8,53 +8,62 @@ module
 public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.LongExactSequence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.SpectralObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first page of the spectral sequences of total Čech complexes
 
-Let `Φ : EInt ⥤ (Cᵒᵖ ⥤ CochainComplex A ℤ)` be a diagram of presheaves of integer-graded
-complexes whose transition map `Φ_q ⟶ Φ_{q+1}` is a monomorphism, for instance the filtration of a
-presheaf of complexes `P` by internal degree (`TauCeti.CategoryTheory.presheafStupidFiltration`).
-On a fixed family `U`, the total Čech complexes of the cokernel sequence
-`Φ_q ⟶ Φ_{q+1} ⟶ Φ_{q+1}/Φ_q` are short exact, when the coefficient category has exact products of
-the Čech shapes and exact countable coproducts, as categories of modules do, so the total Čech
-complex of `Φ_{q+1}/Φ_q` is a cokernel (`TauCeti.CategoryTheory.cokernelCechTotalComplexIso`,
-proved alongside the long exact coefficient sequence). So the first page (numbered `2` in
-Mathlib's indexing) of the spectral sequence of the total Čech complexes of `Φ`
-is, at `(p, q)`, the total Čech cohomology in degree `p + q` of the graded piece `Φ_{q+1}/Φ_q`
-(`TauCeti.CategoryTheory.cechTotalSpectralObjectFirstPageXIso`), compatibly with refinement maps.
-For a preorder of families with exact colimits, the first page of the pagewise colimit of these
-spectral sequences is therefore the Čech hypercohomology of the graded piece
-(`TauCeti.CategoryTheory.cechTotalSpectralSequenceFirstPageXIso`).
+Let
+$`\Phi : \operatorname{EInt} \rightsquigarrow (C^{\mathrm{op}} \rightsquigarrow \operatorname{CochainComplex}(A, \mathbb{Z}))`
+be a diagram of presheaves of integer-graded complexes whose transition map
+$`\Phi_q \longrightarrow \Phi_{q+1}` is a monomorphism, for instance the filtration of a presheaf of
+complexes $`P` by internal degree ({name}`TauCeti.CategoryTheory.presheafStupidFiltration`). On a
+fixed family $`U`, the total Čech complexes of the cokernel sequence
+$`\Phi_q \longrightarrow \Phi_{q+1} \longrightarrow \Phi_{q+1}/\Phi_q` are short exact, when the
+coefficient category has exact products of the Čech shapes and exact countable coproducts, as
+categories of modules do, so the total Čech complex of $`\Phi_{q+1}/\Phi_q` is a cokernel
+({name}`TauCeti.CategoryTheory.cokernelCechTotalComplexIso`, proved alongside the long exact
+coefficient sequence). So the first page (numbered $`2` in Mathlib's indexing) of the spectral
+sequence of the total Čech complexes of $`\Phi` is, at $`(p, q)`, the total Čech cohomology in
+degree $`p + q` of the graded piece $`\Phi_{q+1}/\Phi_q`
+({forward}`TauCeti.CategoryTheory.cechTotalSpectralObjectFirstPageXIso`), compatibly with refinement
+maps. For a preorder of families with exact colimits, the first page of the pagewise colimit of
+these spectral sequences is therefore the Čech hypercohomology of the graded piece
+({forward}`TauCeti.CategoryTheory.cechTotalSpectralSequenceFirstPageXIso`).
 
-For the filtration by internal degree the graded piece `σ^{≥ -q-1} P / σ^{≥ -q} P` is the
-presheaf of degree `-q-1` terms of `P`, placed in that degree: its values vanish in every other
-degree (`TauCeti.CategoryTheory.isZero_cokernel_presheafStupidFiltration_map_obj_X`), and its
-presheaf of degree `-q-1` terms is that of `P`
-(`TauCeti.CategoryTheory.cokernelPresheafStupidFiltrationEvalIso`). Combined with the Čech
+For the filtration by internal degree the graded piece $`\sigma^{\ge -q-1} P / \sigma^{\ge -q} P` is
+the presheaf of degree $`-q-1` terms of $`P`, placed in that degree: its values vanish in every
+other degree ({name}`TauCeti.CategoryTheory.isZero_cokernel_presheafStupidFiltration_map_obj_X`),
+and its presheaf of degree $`-q-1` terms is that of $`P`
+({name}`TauCeti.CategoryTheory.cokernelPresheafStupidFiltrationEvalIso`). Combined with the Čech
 hypercohomology of a complex concentrated in one degree
-(`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`), this identifies the first page of the
-internal-degree spectral sequence with the Čech cohomology of the terms of `P`.
+({name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Concentrated")}`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`),
+this identifies the first page of the internal-degree spectral sequence with the Čech cohomology of
+the terms of $`P`.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.cechTotalSpectralObjectFirstPageXIso`: on a fixed family, the first page
-  at `(p, q)` is the total Čech cohomology in degree `p + q` of the graded piece `Φ_{q+1}/Φ_q`.
-* `TauCeti.CategoryTheory.cechTotalSpectralSequenceFirstPageXIso`: the first page of the colimit
-  spectral sequence at `(p, q)` is the degree `p + q` Čech hypercohomology of the graded piece.
+* {forward}`TauCeti.CategoryTheory.cechTotalSpectralObjectFirstPageXIso`: on a fixed family, the
+  first page at $`(p, q)` is the total Čech cohomology in degree $`p + q` of the graded piece
+  $`\Phi_{q+1}/\Phi_q`.
+* {forward}`TauCeti.CategoryTheory.cechTotalSpectralSequenceFirstPageXIso`: the first page of the
+  colimit spectral sequence at $`(p, q)` is the degree $`p + q` Čech hypercohomology of the graded
+  piece.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.cechTotalSpectralObjectFirstPageXIso_hom_naturality`: the
+* {forward}`TauCeti.CategoryTheory.cechTotalSpectralObjectFirstPageXIso_hom_naturality`: the
   fixed-family identification intertwines refinement maps.
-* `TauCeti.CategoryTheory.ι_cechTotalSpectralSequenceFirstPageXIso_hom`: the colimit
+* {forward}`TauCeti.CategoryTheory.ι_cechTotalSpectralSequenceFirstPageXIso_hom`: the colimit
   identification is induced by the fixed-family ones.
 
 ## References
 
 * The Stacks Project, Cohomology of Sheaves, §20.25: total Čech complexes of complexes of
   presheaves, filtered by internal degree.
-* J. McCleary, *A User's Guide to Spectral Sequences*, §2.2, for the first page of the spectral
+* J. McCleary, _A User's Guide to Spectral Sequences_, §2.2, for the first page of the spectral
   sequence of a filtered complex.
 -/
 
@@ -78,9 +87,10 @@ variable [HasFiniteProducts C] [HasProducts.{w} A] [HasCoproducts.{0} A] [AB4OfS
   {ι κ : Type w} (U : ι → C) {V : κ → C}
   [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A]
 
-/-- `mono_cechTotalComplexFunctor_map`, stated for the composite functor
-`Φ ⋙ cechTotalComplexFunctor U`, whose maps are those of `cechTotalComplexFunctor U` only up to
-unfolding the composite, so that instance search finds it in this form. -/
+/-- {name}`mono_cechTotalComplexFunctor_map`, stated for the composite functor
+{lean}`Φ ⋙ cechTotalComplexFunctor U`, whose maps are those of
+$`\operatorname{cechTotalComplexFunctor}(U)` only up to unfolding the composite, so that instance
+search finds it in this form. -/
 private lemma mono_comp_cechTotalComplexFunctor_map {ι' : Type*} [Category ι']
     (Φ : ι' ⥤ (Cᵒᵖ ⥤ CochainComplex A ℤ)) {a b : ι'} (f : a ⟶ b) [Mono (Φ.map f)] :
     Mono ((Φ ⋙ cechTotalComplexFunctor U).map f) :=
@@ -89,10 +99,10 @@ private lemma mono_comp_cechTotalComplexFunctor_map {ι' : Type*} [Category ι']
 variable (Φ : EInt ⥤ (Cᵒᵖ ⥤ CochainComplex A ℤ)) (p q n : ℤ) (hn : p + q = n)
   [Mono (Φ.map (TauCeti.eIntHomOfLE (lt_add_one q).le))]
 
-/-- **The first page on a fixed family.** If `Φ_q ⟶ Φ_{q+1}` is a monomorphism, the object at
-`(p, q)` of the first page (page `2` in Mathlib's numbering) of the spectral sequence of the total
-Čech complexes of `Φ` on the family `U` is the total Čech cohomology in degree `n = p + q` of the
-graded piece `Φ_{q+1}/Φ_q`. -/
+/-- *The first page on a fixed family.* If $`\Phi_q \longrightarrow \Phi_{q+1}` is a monomorphism,
+the object at $`(p, q)` of the first page (page $`2` in Mathlib's numbering) of the spectral
+sequence of the total Čech complexes of {lean}`Φ` on the family {lean}`U` is the total Čech
+cohomology in degree $`n = p + q` of the graded piece $`\Phi_{q+1}/\Phi_q`. -/
 def cechTotalSpectralObjectFirstPageXIso :
     (((cechTotalSpectralObject Φ U).E₂SpectralSequence).page 2).X (p, q) ≅
       ((cechTotalComplexFunctor U).obj
@@ -102,10 +112,10 @@ def cechTotalSpectralObjectFirstPageXIso :
       (q + 1) rfl rfl n hn.symm ≪≫
     (HomologicalComplex.homologyFunctor A _ n).mapIso (cokernelCechTotalComplexIso U _)
 
-/-- The identification `cechTotalSpectralObjectFirstPageXIso` of the first page with the total
+/-- The identification {name}`cechTotalSpectralObjectFirstPageXIso` of the first page with the total
 Čech cohomology of the graded piece is the identification of the first page with the cohomology of
 the cokernel of the transition map of the total Čech complexes, followed by the map on cohomology
-of `cokernelCechTotalComplexIso`. -/
+of {name}`cokernelCechTotalComplexIso`. -/
 lemma cechTotalSpectralObjectFirstPageXIso_hom :
     have : Mono ((Φ ⋙ cechTotalComplexFunctor U).map (TauCeti.eIntHomOfLE (lt_add_one q).le)) :=
       mono_cechTotalComplexFunctor_map U _
@@ -120,7 +130,7 @@ variable [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → κ)) A]
 open Abelian.SpectralObject in
 /-- The identification of the first page on a fixed family with the total Čech cohomology of the
 graded piece intertwines the morphism of spectral sequences induced by a morphism of families
-`φ : U ⟶ V` with the refinement map on total Čech cohomology. -/
+$`\varphi : U \longrightarrow V` with the refinement map on total Čech cohomology. -/
 @[reassoc]
 lemma cechTotalSpectralObjectFirstPageXIso_hom_naturality
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -162,10 +172,10 @@ variable [HasFiniteProducts C] [HasProducts.{w} A] [HasCoproducts.{0} A] [AB4OfS
   (p q n : ℤ) (hn : p + q = n) [Mono (Φ.map (TauCeti.eIntHomOfLE (lt_add_one q).le))]
 
 open Abelian.SpectralObject in
-/-- **The first page of the colimit spectral sequence.** If `Φ_q ⟶ Φ_{q+1}` is a monomorphism,
-the object at `(p, q)` of the first page (page `2` in Mathlib's numbering) of the colimit over a
-preorder of families of the spectral sequences of total Čech complexes of `Φ` is the Čech
-hypercohomology in degree `n = p + q` of the graded piece `Φ_{q+1}/Φ_q`. -/
+/-- *The first page of the colimit spectral sequence.* If $`\Phi_q \longrightarrow \Phi_{q+1}` is a
+monomorphism, the object at $`(p, q)` of the first page (page $`2` in Mathlib's numbering) of the
+colimit over a preorder of families of the spectral sequences of total Čech complexes of {lean}`Φ`
+is the Čech hypercohomology in degree $`n = p + q` of the graded piece $`\Phi_{q+1}/\Phi_q`. -/
 def cechTotalSpectralSequenceFirstPageXIso :
     ((cechTotalSpectralSequence Φ E hE).page 2).X (p, q) ≅
       (cechHypercohomology A E hE n).obj
@@ -180,8 +190,8 @@ def cechTotalSpectralSequenceFirstPageXIso :
           cechTotalSpectralSequenceDiagram_map Φ E hE f (hE (leOfHom f)).some]
         exact cechTotalSpectralObjectFirstPageXIso_hom_naturality _ Φ p q n hn _)
 
-/-- On the structure map of a family `E j`, the identification of the first page of the colimit
-spectral sequence with the Čech hypercohomology of the graded piece is the fixed-family
+/-- On the structure map of a family {lean}`E j`, the identification of the first page of the
+colimit spectral sequence with the Čech hypercohomology of the graded piece is the fixed-family
 identification followed by the structure map of Čech hypercohomology. -/
 @[reassoc]
 lemma ι_cechTotalSpectralSequenceFirstPageXIso_hom (j : J) :

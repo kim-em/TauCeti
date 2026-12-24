@@ -18,62 +18,69 @@ import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.Optimization.Replication
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.GroupTheory.Perm.FinThree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cross-degree pair costs, degree-3 baselines, fiber bounds, and lexicographic replication
 
-Given directed edges carrying permutations in `Equiv.Perm (Fin n)` and a vertex gauge taking values
-in `Equiv.Perm (Fin m)` of possibly different degree, the cross-degree pair cost sums
-`Equiv.Perm.distErr (α u v) (β u * (β v)⁻¹)` across edges `(u, v)`. This file establishes the
-combinatorial bounds and exact evaluations for these sums and their infima across gauge degrees:
+Given directed edges carrying permutations in {forward_lean}`Equiv.Perm (Fin n)` and a vertex gauge
+taking values in {forward_lean}`Equiv.Perm (Fin m)` of possibly different degree, the cross-degree
+pair cost sums `Equiv.Perm.distErr (α u v) (β u * (β v)⁻¹)` across edges $`(u, v)`. This file
+establishes the combinatorial bounds and exact evaluations for these sums and their infima across
+gauge degrees:
 
-* **Degree-`3` mismatch baselines** (`Equiv.Perm.one_div_three_le_distErr_three_two`,
-  `Equiv.Perm.one_div_four_le_distErr_three_of_four_le`,
-  `Equiv.Perm.two_div_five_le_distErr_three_of_five_le`,
-  `Equiv.Perm.one_div_four_le_distErr_three_of_ne`,
-  `Finset.card_div_four_le_sum_distErr_three_of_ne`,
-  `TauCeti.choose_two_div_three_le_sum_filter_lt_distErr_three_two`,
-  `TauCeti.choose_two_div_four_le_sum_filter_lt_distErr_three_of_ne`, and
-  `TauCeti.two_mul_div_three_lt_sum_filter_lt_distErr_three_of_ne`): explicit lower bounds comparing
-  permutations and complete-graph edge assignments in `Equiv.Perm (Fin 3)` against gauges of degree
-  `2`, `m ≥ 4`, `m ≥ 5`, or any `m ≠ 3`.
-* **Cross-degree gauge invariance for `n ≤ m`** (`Finset.ciInf_sum_distErr_inv_mul_mul_of_le`):
-  transforming `α` by two-sided vertex-gauge multiplication `(γ u)⁻¹ * α u v * γ v` in degree `n`
-  leaves the degree-`m` gauge-cost infimum unchanged whenever `n ≤ m`.
-* **Fiber decomposition and 4-vertex reduction**
-  (`Finset.sum_agreeCount_mul_inv_le_of_forall_option`,
-  `Finset.sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four`, and
-  `Finset.card_sub_four_mul_min_div_le_sum_distErr_mul_inv_of_card_eq_four_of_forall_le_four`):
+* *Degree-$`3` mismatch baselines* ({forward}`Equiv.Perm.one_div_three_le_distErr_three_two`,
+  {forward}`Equiv.Perm.one_div_four_le_distErr_three_of_four_le`,
+  {forward}`Equiv.Perm.two_div_five_le_distErr_three_of_five_le`,
+  {forward}`Equiv.Perm.one_div_four_le_distErr_three_of_ne`,
+  {forward}`Finset.card_div_four_le_sum_distErr_three_of_ne`,
+  {forward}`TauCeti.choose_two_div_three_le_sum_filter_lt_distErr_three_two`,
+  {forward}`TauCeti.choose_two_div_four_le_sum_filter_lt_distErr_three_of_ne`, and
+  {forward}`TauCeti.two_mul_div_three_lt_sum_filter_lt_distErr_three_of_ne`): explicit lower bounds
+  comparing permutations and complete-graph edge assignments in {lean}`Equiv.Perm (Fin 3)` against
+  gauges of degree $`2`, $`m \ge 4`, $`m \ge 5`, or any $`m \ne 3`.
+* *Cross-degree gauge invariance for $`n \le m`*
+  ({forward}`Finset.ciInf_sum_distErr_inv_mul_mul_of_le`): transforming $`\alpha` by two-sided
+  vertex-gauge multiplication `(γ u)⁻¹ * α u v * γ v` in degree $`n` leaves the degree-$`m`
+  gauge-cost infimum unchanged whenever $`n \le m`.
+* *Fiber decomposition and 4-vertex reduction*
+  ({forward}`Finset.sum_agreeCount_mul_inv_le_of_forall_option`,
+  {forward}`Finset.sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four`, and
+  {forward}`Finset.card_sub_four_mul_min_div_le_sum_distErr_mul_inv_of_card_eq_four_of_forall_le_four`):
   indexing agreements on `β u * (β v)⁻¹` by `y : Fin m` decomposes the total agreement count across
-  `m` partial vertex colourings `V → Option (Fin n)` of total domain size
+  $`m` partial vertex colourings {forward_lean}`V → Option (Fin n)` of total domain size
   `Fintype.card V * min n m`. On four linearly ordered vertices, partial colourings of domain size
-  `#S ≤ 3` satisfy at most `(#S).choose 2 ≤ #S` edges automatically, reducing the `4 * min n m`
-  agreement upper bound (and the `#E - 4 * min n m / max n m` pair-cost lower bound) for every `m`
-  to checking `≤ 4` compatible edges on total functions `V → Fin n`.
-* **Exact three-transposition optimization on `Fin 4`**
-  (`TauCeti.ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap` and
-  `TauCeti.ciInf₂_sum_distErr_fin_four_of_eq_setOf_isSwap`): when `α 0 v = 1` for `0 < v` and
-  `{α 1 2, α 1 3, α 2 3}` consists of the three transpositions of `Perm (Fin 3)`, the constant gauge
-  `1` is globally optimal in every degree `m : ℕ`, giving exact infimum
-  `6 - 4 * min 3 m / max 3 m` (`14 / 3` at `m = 1`, `10 / 3` at `m = 2`, `2` at `m = 3`, `3` at
-  `m = 4`, at least `18 / 5` for `m ≥ 5`, and global cross-degree infimum `2` over `m + 2 ≥ 2`).
-* **Lexicographic cluster replication** (`TauCeti.ciInf_sum_distErr_lex`,
-  `TauCeti.card_sq_mul_ciInf_le_ciInf_sum_distErr_lex`,
-  `TauCeti.ciInf_sum_distErr_lex_eq_card_sq_mul_ciInf`,
-  `TauCeti.ciInf₂_sum_distErr_lex_eq_card_sq_mul_ciInf_of_le_of_forall_le`, and
-  `TauCeti.ciInf₂_sum_distErr_lex_fin_four_of_eq_setOf_isSwap`): replicating vertices along `V ×ₗ ι`
-  with identity labels inside clusters adds `(Fintype.card V * (Fintype.card ι).choose 2) *
-  (1 - min n m / max n m)` to `Fintype.card ι ^ 2` times the base degree-`m` infimum. In
-  particular, replication multiplies the degree-`m` infimum by at least `Fintype.card ι ^ 2` for
-  every `m`, with equality in equal nonzero degree `m = n`, and multiplies the global infimum over
-  all gauge degrees `m + 2 ≥ 2` by `Fintype.card ι ^ 2` when the base labels have degree `n ≥ 2`
-  and attain that infimum at degree `n`.
+  `#S ≤ 3` satisfy at most `(#S).choose 2 ≤ #S` edges automatically, reducing the
+  {forward_lean}`4 * min n m` agreement upper bound (and the `#E - 4 * min n m / max n m` pair-cost
+  lower bound) for every $`m` to checking $`\le 4` compatible edges on total functions
+  {forward_lean}`V → Fin n`.
+* *Exact three-transposition optimization on {lean}`Fin 4`*
+  ({forward}`TauCeti.ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap` and
+  {forward}`TauCeti.ciInf₂_sum_distErr_fin_four_of_eq_setOf_isSwap`): when $`\alpha 0 v = 1` for
+  $`0 < v` and `{α 1 2, α 1 3, α 2 3}` consists of the three transpositions of
+  {forward_lean (ns := Equiv.Perm)}`Perm (Fin 3)`, the constant gauge $`1` is globally optimal in
+  every degree $`m : \mathbb{N}`, giving exact infimum {forward_lean}`6 - 4 * min 3 m / max 3 m`
+  ($`14 / 3` at $`m = 1`, $`10 / 3` at $`m = 2`, $`2` at $`m = 3`, $`3` at $`m = 4`, at least
+  $`18 / 5` for $`m \ge 5`, and global cross-degree infimum $`2` over $`m + 2 \ge 2`).
+* *Lexicographic cluster replication* ({forward}`TauCeti.ciInf_sum_distErr_lex`,
+  {forward}`TauCeti.card_sq_mul_ciInf_le_ciInf_sum_distErr_lex`,
+  {forward}`TauCeti.ciInf_sum_distErr_lex_eq_card_sq_mul_ciInf`,
+  {forward}`TauCeti.ciInf₂_sum_distErr_lex_eq_card_sq_mul_ciInf_of_le_of_forall_le`, and
+  {forward}`TauCeti.ciInf₂_sum_distErr_lex_fin_four_of_eq_setOf_isSwap`): replicating vertices along
+  {forward_lean}`V ×ₗ ι` with identity labels inside clusters adds
+  `(Fintype.card V * (Fintype.card ι).choose 2) * (1 - min n m / max n m)` to `Fintype.card ι ^ 2`
+  times the base degree-$`m` infimum. In particular, replication multiplies the degree-$`m` infimum
+  by at least `Fintype.card ι ^ 2` for every $`m`, with equality in equal nonzero degree $`m = n`,
+  and multiplies the global infimum over all gauge degrees $`m + 2 \ge 2` by `Fintype.card ι ^ 2`
+  when the base labels have degree $`n \ge 2` and attain that infimum at degree $`n`.
 
 ## References
 
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Section 3.
-* J. Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*,
+* J. Beasley, _The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4_,
   version 7, Lemma 6 and Proposition 10.
 -/
 
@@ -85,40 +92,40 @@ namespace Equiv.Perm
 
 variable {m : ℕ}
 
-/-! ### Degree-`3` mismatch baselines -/
+/-! ### Degree-$`3` mismatch baselines -/
 
-/-- Any permutation of degree `3` and any permutation of degree `2` have distance with errors at
-least `1 / 3`. -/
+/-- Any permutation of degree $`3` and any permutation of degree $`2` have distance with errors at
+least $`1 / 3`. -/
 theorem one_div_three_le_distErr_three_two (σ : Perm (Fin 3)) (τ : Perm (Fin 2)) :
     (1 : ℝ) / 3 ≤ distErr σ τ := by
   have h := one_sub_div_le_distErr_of_ge σ τ (by decide)
   norm_num at h ⊢
   exact h
 
-/-- Any permutation of degree `2` and any permutation of degree `3` have distance with errors at
-least `1 / 3`. -/
+/-- Any permutation of degree $`2` and any permutation of degree $`3` have distance with errors at
+least $`1 / 3`. -/
 theorem one_div_three_le_distErr_two_three (σ : Perm (Fin 2)) (τ : Perm (Fin 3)) :
     (1 : ℝ) / 3 ≤ distErr σ τ :=
   (one_div_three_le_distErr_three_two τ σ).trans_eq (distErr_comm τ σ)
 
-/-- Comparing a permutation of degree `3` with one of degree `m ≥ 4` gives distance with errors at
-least `1 / 4`. -/
+/-- Comparing a permutation of degree $`3` with one of degree $`m \ge 4` gives distance with errors
+at least $`1 / 4`. -/
 theorem one_div_four_le_distErr_three_of_four_le (σ : Perm (Fin 3)) (τ : Perm (Fin m))
     (hm : 4 ≤ m) : (1 : ℝ) / 4 ≤ distErr σ τ := by
   have h := one_sub_div_le_distErr_of_le_of_le σ τ (by decide : 3 ≤ 4) hm
   norm_num at h ⊢
   exact h
 
-/-- Comparing a permutation of degree `3` with one of degree `m ≥ 5` gives distance with errors at
-least `2 / 5`. -/
+/-- Comparing a permutation of degree $`3` with one of degree $`m \ge 5` gives distance with errors
+at least $`2 / 5`. -/
 theorem two_div_five_le_distErr_three_of_five_le (σ : Perm (Fin 3)) (τ : Perm (Fin m))
     (hm : 5 ≤ m) : (2 : ℝ) / 5 ≤ distErr σ τ := by
   have h := one_sub_div_le_distErr_of_le_of_le σ τ (by decide : 3 ≤ 5) hm
   norm_num at h ⊢
   exact h
 
-/-- Comparing a permutation of degree `3` with one of any unequal degree `m ≠ 3` gives distance
-with errors at least `1 / 4`. -/
+/-- Comparing a permutation of degree $`3` with one of any unequal degree $`m \ne 3` gives distance
+with errors at least $`1 / 4`. -/
 theorem one_div_four_le_distErr_three_of_ne (σ : Perm (Fin 3)) (τ : Perm (Fin m)) (hne : m ≠ 3) :
     (1 : ℝ) / 4 ≤ distErr σ τ := by
   have h := one_div_add_one_le_distErr_of_ne σ τ hne.symm
@@ -135,8 +142,8 @@ variable {ι V : Type*} {n m : ℕ}
 
 /-! ### Edge-sum baseline, cross-degree gauge invariance, and fiber counting -/
 
-/-- Comparing permutations of degree `3` against permutations of any unequal degree `m ≠ 3` over a
-finite set `s` has total distance with errors at least `#s / 4`. -/
+/-- Comparing permutations of degree $`3` against permutations of any unequal degree $`m \ne 3` over
+a finite set {lean}`s` has total distance with errors at least {lean}`#s / 4`. -/
 theorem card_div_four_le_sum_distErr_three_of_ne (s : Finset ι) (f : ι → Perm (Fin 3))
     (g : ι → Perm (Fin m)) (hne : m ≠ 3) :
     (#s : ℝ) / 4 ≤ ∑ x ∈ s, distErr (f x) (g x) := by
@@ -144,9 +151,9 @@ theorem card_div_four_le_sum_distErr_three_of_ne (s : Finset ι) (f : ι → Per
   norm_num at h
   exact h
 
-/-- When `n ≤ m`, transforming `α` by a degree-`n` vertex gauge `γ : V → Perm (Fin n)` via
-two-sided multiplication `(γ u)⁻¹ * α u v * γ v` preserves the infimum of the degree-`m`
-cross-degree pair cost over `E`. -/
+/-- When $`n \le m`, transforming {lean}`α` by a degree-{lean}`n` vertex gauge
+{lean}`γ : V → Perm (Fin n)` via two-sided multiplication `(γ u)⁻¹ * α u v * γ v` preserves the
+infimum of the degree-{lean}`m` cross-degree pair cost over {lean}`E`. -/
 theorem ciInf_sum_distErr_inv_mul_mul_of_le (E : Finset (V × V)) (α : V → V → Perm (Fin n))
     (γ : V → Perm (Fin n)) (hnm : n ≤ m) :
     (⨅ β : V → Perm (Fin m),
@@ -157,9 +164,9 @@ theorem ciInf_sum_distErr_inv_mul_mul_of_le (E : Finset (V × V)) (α : V → V 
       (distErr_inv_mul_mul_mul_inv (α e.1 e.2) (γ e.1) (γ e.2) (β e.1) (β e.2) hnm).symm
 
 /-- Indexing agreements by fibers `y : Fin m` bounds
-`∑ e ∈ E, agreeCount (α e.1 e.2) (β e.1 * (β e.2)⁻¹)` by `c * (Fintype.card V * min n m)` whenever
-every partial colouring `φ : V → Option (Fin n)` satisfies at most `c` times its domain size in
-edges of `E`. -/
+{lean}`∑ e ∈ E, agreeCount (α e.1 e.2) (β e.1 * (β e.2)⁻¹)` by
+{lean}`c * (Fintype.card V * min n m)` whenever every partial colouring `φ : V → Option (Fin n)`
+satisfies at most {lean}`c` times its domain size in edges of {lean}`E`. -/
 theorem sum_agreeCount_mul_inv_le_of_forall_option [Fintype V] (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (β : V → Perm (Fin m)) {c : ℕ}
     (hφ : ∀ φ : V → Option (Fin n),
@@ -207,7 +214,8 @@ theorem sum_agreeCount_mul_inv_le_of_forall_option [Fintype V] (E : Finset (V ×
   rw [hswap, ← hdom, mul_sum]
   exact sum_le_sum fun y _ => hφ (φ y)
 
-/-- Distance-with-errors consequence of `Finset.sum_agreeCount_mul_inv_le_of_forall_option`. -/
+/-- Distance-with-errors consequence of {name}`Finset.sum_agreeCount_mul_inv_le_of_forall_option`.
+-/
 theorem card_sub_div_le_sum_distErr_mul_inv_of_forall_option [Fintype V] (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (β : V → Perm (Fin m)) {c : ℕ}
     (hφ : ∀ φ : V → Option (Fin n),
@@ -219,9 +227,9 @@ theorem card_sub_div_le_sum_distErr_mul_inv_of_forall_option [Fintype V] (E : Fi
   gcongr
   exact_mod_cast E.sum_agreeCount_mul_inv_le_of_forall_option α β hφ
 
-/-- If `Fintype.card V = 4`, edges in `E` are strictly increasing, and every `f : V → Fin n`
-satisfies at most `4` edges of `E`, then the total agreement count across `E` is at most
-`4 * min n m`. -/
+/-- If {lean}`Fintype.card V = 4`, edges in {lean}`E` are strictly increasing, and every
+`f : V → Fin n` satisfies at most $`4` edges of {lean}`E`, then the total agreement count across
+{lean}`E` is at most {lean}`4 * min n m`. -/
 theorem sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four [Fintype V]
     [LinearOrder V] (E : Finset (V × V)) (α : V → V → Perm (Fin n)) (β : V → Perm (Fin m))
     (hV : Fintype.card V = 4) (hE : ∀ e ∈ E, e.1 < e.2)
@@ -259,7 +267,7 @@ theorem sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four
   simpa [hV] using hbound
 
 /-- Distance-with-errors consequence of
-`Finset.sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four`. -/
+{name}`Finset.sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four`. -/
 theorem card_sub_four_mul_min_div_le_sum_distErr_mul_inv_of_card_eq_four_of_forall_le_four
     [Fintype V] [LinearOrder V] (E : Finset (V × V)) (α : V → V → Perm (Fin n))
     (β : V → Perm (Fin m)) (hV : Fintype.card V = 4) (hE : ∀ e ∈ E, e.1 < e.2)
@@ -277,10 +285,10 @@ namespace TauCeti
 
 open Equiv Equiv.Perm
 
-/-! ### Complete-graph degree-`3` mismatch bounds -/
+/-! ### Complete-graph degree-$`3` mismatch bounds -/
 
-/-- Comparing any degree-`3` edge assignment on `V` against a degree-`2` gauge incurs total
-distance with errors at least `(Fintype.card V).choose 2 / 3`. -/
+/-- Comparing any degree-$`3` edge assignment on {lean}`V` against a degree-$`2` gauge incurs total
+distance with errors at least {lean}`(Fintype.card V).choose 2 / 3`. -/
 theorem choose_two_div_three_le_sum_filter_lt_distErr_three_two {V : Type*} [Fintype V]
     [LinearOrder V] (α : V → V → Perm (Fin 3)) (β : V → Perm (Fin 2)) :
     ((Fintype.card V).choose 2 : ℝ) / 3 ≤
@@ -292,8 +300,8 @@ theorem choose_two_div_three_le_sum_filter_lt_distErr_three_two {V : Type*} [Fin
     one_div_three_le_distErr_three_two (α e.1 e.2) (β e.1 * (β e.2)⁻¹)
   simpa [hcard, nsmul_eq_mul, div_eq_mul_inv] using h
 
-/-- Comparing any degree-`3` edge assignment on `V` against a gauge of any unequal degree `m ≠ 3`
-incurs total distance with errors at least `(Fintype.card V).choose 2 / 4`. -/
+/-- Comparing any degree-$`3` edge assignment on {lean}`V` against a gauge of any unequal degree
+$`m \ne 3` incurs total distance with errors at least {lean}`(Fintype.card V).choose 2 / 4`. -/
 theorem choose_two_div_four_le_sum_filter_lt_distErr_three_of_ne {V : Type*} [Fintype V]
     [LinearOrder V] {m : ℕ} (α : V → V → Perm (Fin 3)) (β : V → Perm (Fin m)) (hne : m ≠ 3) :
     ((Fintype.card V).choose 2 : ℝ) / 4 ≤
@@ -304,9 +312,9 @@ theorem choose_two_div_four_le_sum_filter_lt_distErr_three_of_ne {V : Type*} [Fi
   simpa [hcard] using E.card_div_four_le_sum_distErr_three_of_ne
     (fun e => α e.1 e.2) (fun e => β e.1 * (β e.2)⁻¹) hne
 
-/-- Whenever `8 * r < 3 * (Fintype.card V).choose 2`, every unequal-degree gauge
-`β : V → Perm (Fin m)` (`m ≠ 3`) has cross-degree cost strictly exceeding `2 * r / 3` against any
-degree-`3` edge assignment `α`. -/
+/-- Whenever {lean}`8 * r < 3 * (Fintype.card V).choose 2`, every unequal-degree gauge
+{lean}`β : V → Perm (Fin m)` ($`m \ne 3`) has cross-degree cost strictly exceeding $`2 \cdot r / 3`
+against any degree-$`3` edge assignment {lean}`α`. -/
 theorem two_mul_div_three_lt_sum_filter_lt_distErr_three_of_ne {V : Type*} [Fintype V]
     [LinearOrder V] {r m : ℕ} (α : V → V → Perm (Fin 3))
     (hr : 8 * r < 3 * (Fintype.card V).choose 2) (β : V → Perm (Fin m)) (hm : m ≠ 3) :
@@ -317,11 +325,12 @@ theorem two_mul_div_three_lt_sum_filter_lt_distErr_three_of_ne {V : Type*} [Fint
   have hr' : 8 * (r : ℝ) < 3 * ((Fintype.card V).choose 2 : ℝ) := by exact_mod_cast hr
   linarith
 
-/-! ### Exact cross-degree optimization for the three-transposition configuration on `Fin 4` -/
+/-! ### Exact cross-degree optimization for the three-transposition configuration on {lean}`Fin 4`
+-/
 
-/-- When the star of `0 : Fin 4` carries `1` and the opposite triangle `{1, 2, 3}` carries the three
-transpositions of `Perm (Fin 3)`, no function `f : Fin 4 → Fin 3` is compatible with more than `4`
-of the `6` edges `u < v`. -/
+/-- When the star of {lean}`0 : Fin 4` carries $`1` and the opposite triangle `{1, 2, 3}` carries
+the three transpositions of {lean}`Perm (Fin 3)`, no function {lean}`f : Fin 4 → Fin 3` is
+compatible with more than $`4` of the $`6` edges $`u < v`. -/
 theorem card_filter_lt_eq_apply_le_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap})
@@ -375,8 +384,8 @@ private theorem sum_isSwap_agreeCount_one (m : ℕ) :
   simp_rw [hpt, ← card_filter]
   exact Fin.card_filter_val_lt
 
-/-- Against the identity permutation of degree `m`, the three-transposition configuration on `Fin 4`
-has exactly `4 * min 3 m` agreements across the `6` edges `u < v`. -/
+/-- Against the identity permutation of degree {lean}`m`, the three-transposition configuration on
+{lean}`Fin 4` has exactly {lean}`4 * min 3 m` agreements across the $`6` edges $`u < v`. -/
 theorem sum_agreeCount_one_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) (m : ℕ) :
@@ -406,8 +415,8 @@ theorem sum_agreeCount_one_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 →
   rw [hsum_swaps, hfin, sum_isSwap_agreeCount_one]
   omega
 
-/-- Against the constant gauge `fun _ => 1` of degree `m`, the three-transposition configuration on
-`Fin 4` has cross-degree pair cost `6 - 4 * min 3 m / max 3 m`. -/
+/-- Against the constant gauge {lean}`fun _ => 1` of degree {lean}`m`, the three-transposition
+configuration on {lean}`Fin 4` has cross-degree pair cost {lean}`6 - 4 * min 3 m / max 3 m`. -/
 theorem sum_distErr_one_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) (m : ℕ) :
@@ -421,9 +430,9 @@ theorem sum_distErr_one_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Pe
   rw [hsum, hcard, sum_agreeCount_one_fin_four_of_eq_setOf_isSwap α h0 hswaps m]
   norm_num
 
-/-- Exact degree-`m` cross-degree pair-cost infimum for the three-transposition configuration on
-`Fin 4`: for every `m : ℕ`, the infimum over `β : Fin 4 → Perm (Fin m)` equals
-`6 - 4 * min 3 m / max 3 m`. -/
+/-- Exact degree-{lean}`m` cross-degree pair-cost infimum for the three-transposition configuration
+on {lean}`Fin 4`: for every $`m : \mathbb{N}`, the infimum over `β : Fin 4 → Perm (Fin m)` equals
+{lean}`6 - 4 * min 3 m / max 3 m`. -/
 theorem ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) (m : ℕ) :
@@ -448,8 +457,8 @@ theorem ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → 
   refine (ciInf_le hbdd (fun _ => (1 : Perm (Fin m)))).trans_eq ?_
   simpa using sum_distErr_one_fin_four_of_eq_setOf_isSwap α h0 hswaps m
 
-/-- In degree `1`, the three-transposition configuration on `Fin 4` has cross-degree pair-cost
-infimum `14 / 3`. -/
+/-- In degree $`1`, the three-transposition configuration on {lean}`Fin 4` has cross-degree
+pair-cost infimum $`14 / 3`. -/
 theorem ciInf_sum_distErr_fin_four_one_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) :
@@ -459,8 +468,8 @@ theorem ciInf_sum_distErr_fin_four_one_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 
   rw [ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap α h0 hswaps 1]
   norm_num
 
-/-- In degree `2`, the three-transposition configuration on `Fin 4` has cross-degree pair-cost
-infimum `10 / 3`. -/
+/-- In degree $`2`, the three-transposition configuration on {lean}`Fin 4` has cross-degree
+pair-cost infimum $`10 / 3`. -/
 theorem ciInf_sum_distErr_fin_four_two_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) :
@@ -470,8 +479,8 @@ theorem ciInf_sum_distErr_fin_four_two_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 
   rw [ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap α h0 hswaps 2]
   norm_num
 
-/-- In equal degree `3`, the three-transposition configuration on `Fin 4` has cross-degree pair-cost
-infimum `2`. -/
+/-- In equal degree $`3`, the three-transposition configuration on {lean}`Fin 4` has cross-degree
+pair-cost infimum $`2`. -/
 theorem ciInf_sum_distErr_fin_four_three_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) :
@@ -481,8 +490,8 @@ theorem ciInf_sum_distErr_fin_four_three_of_eq_setOf_isSwap (α : Fin 4 → Fin 
   rw [ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap α h0 hswaps 3]
   norm_num
 
-/-- In degree `4`, the three-transposition configuration on `Fin 4` has cross-degree pair-cost
-infimum `3`. -/
+/-- In degree $`4`, the three-transposition configuration on {lean}`Fin 4` has cross-degree
+pair-cost infimum $`3`. -/
 theorem ciInf_sum_distErr_fin_four_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) :
@@ -492,8 +501,8 @@ theorem ciInf_sum_distErr_fin_four_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4
   rw [ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap α h0 hswaps 4]
   norm_num
 
-/-- In every degree `m ≥ 5`, the three-transposition configuration on `Fin 4` has cross-degree
-pair-cost infimum at least `18 / 5`. -/
+/-- In every degree $`m \ge 5`, the three-transposition configuration on {lean}`Fin 4` has
+cross-degree pair-cost infimum at least $`18 / 5`. -/
 theorem eighteen_div_five_le_ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap_of_five_le
     (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
@@ -511,8 +520,8 @@ theorem eighteen_div_five_le_ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap_of_fi
     linarith
   linarith
 
-/-- Every gauge `β : Fin 4 → Perm (Fin m)` of every degree `m : ℕ` has cross-degree pair cost at
-least `2` against the three-transposition configuration on `Fin 4`. -/
+/-- Every gauge {lean}`β : Fin 4 → Perm (Fin m)` of every degree $`m : \mathbb{N}` has cross-degree
+pair cost at least $`2` against the three-transposition configuration on {lean}`Fin 4`. -/
 theorem two_le_sum_distErr_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap})
@@ -540,8 +549,8 @@ theorem two_le_sum_distErr_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 →
       linarith
     linarith
 
-/-- Across all gauge degrees `m + 2 ≥ 2`, the global cross-degree pair-cost infimum of the
-three-transposition configuration on `Fin 4` is `2`, attained at equal degree `3`. -/
+/-- Across all gauge degrees $`m + 2 \ge 2`, the global cross-degree pair-cost infimum of the
+three-transposition configuration on {lean}`Fin 4` is $`2`, attained at equal degree $`3`. -/
 theorem ciInf₂_sum_distErr_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) :
@@ -564,10 +573,11 @@ section Replication
 
 variable {V ι : Type*} [Fintype V] [LinearOrder V] [Fintype ι] [LinearOrder ι] {n : ℕ}
 
-/-- Exact degree-`m` cross-degree pair-cost infimum under lexicographic cluster replication along
-`V ×ₗ ι` with identity labels inside clusters: the `Fintype.card V * (Fintype.card ι).choose 2`
-intra-cluster edges contribute their baseline `1 - min n m / max n m`, while the inter-cluster
-edges contribute `Fintype.card ι ^ 2` times the base degree-`m` infimum. -/
+/-- Exact degree-{lean}`m` cross-degree pair-cost infimum under lexicographic cluster replication
+along {lean}`V ×ₗ ι` with identity labels inside clusters: the
+{lean}`Fintype.card V * (Fintype.card ι).choose 2` intra-cluster edges contribute their baseline
+{lean}`1 - min n m / max n m`, while the inter-cluster edges contribute {lean}`Fintype.card ι ^ 2`
+times the base degree-{lean}`m` infimum. -/
 theorem ciInf_sum_distErr_lex (α : V → V → Perm (Fin n)) (m : ℕ) :
     (⨅ β : (V ×ₗ ι) → Perm (Fin m),
         ∑ e ∈ ({p : (V ×ₗ ι) × (V ×ₗ ι) | p.1 < p.2} : Finset ((V ×ₗ ι) × (V ×ₗ ι))),
@@ -629,8 +639,9 @@ theorem ciInf_sum_distErr_lex (α : V → V → Perm (Fin n)) (m : ℕ) :
     EV.ciInf_add_sum_eq_card_sq_mul_ciInf_sum (fun _ he => ne_of_lt (mem_filter.mp he).2)
       (fun e g h => distErr (α e.1 e.2) (g * h⁻¹)) c hc hc_const]
 
-/-- Replicating `V` along `V ×ₗ ι` with identity labels inside each cluster multiplies the
-degree-`m` cross-degree pair-cost infimum by at least `Fintype.card ι ^ 2`, for every `m : ℕ`. -/
+/-- Replicating {lean}`V` along {lean}`V ×ₗ ι` with identity labels inside each cluster multiplies
+the degree-{lean}`m` cross-degree pair-cost infimum by at least {lean}`Fintype.card ι ^ 2`, for
+every $`m : \mathbb{N}`. -/
 theorem card_sq_mul_ciInf_le_ciInf_sum_distErr_lex (α : V → V → Perm (Fin n)) (m : ℕ) :
     (Fintype.card ι : ℝ) ^ 2 *
         (⨅ β₀ : V → Perm (Fin m),
@@ -643,9 +654,9 @@ theorem card_sq_mul_ciInf_le_ciInf_sum_distErr_lex (α : V → V → Perm (Fin n
   rw [ciInf_sum_distErr_lex α m, ← distErr_one_one]
   exact le_add_of_nonneg_left (mul_nonneg (Nat.cast_nonneg _) (distErr_nonneg 1 1))
 
-/-- In equal nonzero degree `n`, lexicographic cluster replication multiplies the cross-degree
-pair-cost infimum by `Fintype.card ι ^ 2` with equality, because cluster-constant gauges have zero
-intra-cluster distance with errors. -/
+/-- In equal nonzero degree {lean}`n`, lexicographic cluster replication multiplies the cross-degree
+pair-cost infimum by {lean}`Fintype.card ι ^ 2` with equality, because cluster-constant gauges have
+zero intra-cluster distance with errors. -/
 theorem ciInf_sum_distErr_lex_eq_card_sq_mul_ciInf [NeZero n] (α : V → V → Perm (Fin n)) :
     (⨅ β : (V ×ₗ ι) → Perm (Fin n),
         ∑ e ∈ ({p : (V ×ₗ ι) × (V ×ₗ ι) | p.1 < p.2} : Finset ((V ×ₗ ι) × (V ×ₗ ι))),
@@ -657,10 +668,10 @@ theorem ciInf_sum_distErr_lex_eq_card_sq_mul_ciInf [NeZero n] (α : V → V → 
             distErr (α e.1 e.2) (β₀ e.1 * (β₀ e.2)⁻¹) := by
   rw [ciInf_sum_distErr_lex α n, ← distErr_one_one, distErr_self, mul_zero, zero_add]
 
-/-- Whenever a degree-`n` edge assignment (`2 ≤ n`) on `V` attains its cross-degree pair-cost
-infimum over all gauge degrees `m + 2 ≥ 2` at its own degree `n`, its lexicographic replication on
-`V ×ₗ ι` also attains its cross-degree infimum at degree `n`, with value multiplied by
-`Fintype.card ι ^ 2`. -/
+/-- Whenever a degree-{lean}`n` edge assignment ($`2 \le n`) on {lean}`V` attains its cross-degree
+pair-cost infimum over all gauge degrees $`m + 2 \ge 2` at its own degree {lean}`n`, its
+lexicographic replication on {lean}`V ×ₗ ι` also attains its cross-degree infimum at degree
+{lean}`n`, with value multiplied by {lean}`Fintype.card ι ^ 2`. -/
 theorem ciInf₂_sum_distErr_lex_eq_card_sq_mul_ciInf_of_le_of_forall_le (α : V → V → Perm (Fin n))
     (hn : 2 ≤ n)
     (hmin : ∀ m : ℕ,
@@ -694,8 +705,9 @@ theorem ciInf₂_sum_distErr_lex_eq_card_sq_mul_ciInf_of_le_of_forall_le (α : V
 
 end Replication
 
-/-- Replicating the three-transposition configuration on `Fin 4` along `Fin 4 ×ₗ ι` yields exact
-cross-degree pair-cost infimum `2 * Fintype.card ι ^ 2` across all gauge degrees `m + 2 ≥ 2`. -/
+/-- Replicating the three-transposition configuration on {lean}`Fin 4` along {lean}`Fin 4 ×ₗ ι`
+yields exact cross-degree pair-cost infimum {lean}`2 * Fintype.card ι ^ 2` across all gauge degrees
+$`m + 2 \ge 2`. -/
 theorem ciInf₂_sum_distErr_lex_fin_four_of_eq_setOf_isSwap {ι : Type*} [Fintype ι] [LinearOrder ι]
     (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)

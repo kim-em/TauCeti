@@ -7,26 +7,29 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 public import Mathlib.RingTheory.Idempotents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent endomorphisms of distinguished triangles
 
-Let `T = (X, Y, Z, f, g, h)` be a distinguished triangle in a pretriangulated category, and let
-`e₁` and `e₂` be idempotent endomorphisms of `X` and `Y` with `f ≫ e₂ = e₁ ≫ f`. The morphism axiom
-extends `(e₁, e₂)` to an endomorphism `(e₁, e₂, c)` of `T`, but `c` need not be idempotent. It is
-idempotent up to a square-zero error: `n = c ≫ c - c` vanishes after `g` and before `h`, so it
-factors through `h` and `n ≫ n = 0`. An idempotent lifts along a square-zero ideal, here as the
-polynomial `1 - (1 - c²)²` in `c` (Mathlib's `isIdempotentElem_one_sub_one_sub_pow_pow`), and
-`(e₁, e₂, 1 - (1 - c²)²)` is again an endomorphism of `T`
-(`CategoryTheory.Pretriangulated.Triangle.exists_idempotent_hom₃`).
+Let $`T = (X, Y, Z, f, g, h)` be a distinguished triangle in a pretriangulated category, and let
+$`e_1` and $`e_2` be idempotent endomorphisms of $`X` and $`Y` with $`f \gg e_2 = e_1 \gg f`. The
+morphism axiom extends $`(e_1, e_2)` to an endomorphism $`(e_1, e_2, c)` of $`T`, but $`c` need not
+be idempotent. It is idempotent up to a square-zero error: $`n = c \gg c - c` vanishes after $`g`
+and before $`h`, so it factors through $`h` and $`n \gg n = 0`. An idempotent lifts along a
+square-zero ideal, here as the polynomial $`1 - (1 - c^2)^2` in $`c` (Mathlib's
+{name}`isIdempotentElem_one_sub_one_sub_pow_pow`), and $`(e_1, e_2, 1 - (1 - c^2)^2)` is again an
+endomorphism of $`T` ({forward}`CategoryTheory.Pretriangulated.Triangle.exists_idempotent_hom₃`).
 
 This is the key step in making the idempotent completion of a pretriangulated category
-pretriangulated (`TauCeti/CategoryTheory/Triangulated/Karoubi/Basic.lean`): it completes a morphism
-of the idempotent completion to a distinguished triangle.
+pretriangulated ({module -checked}`TauCeti.CategoryTheory.Triangulated.Karoubi.Basic`): it completes
+a morphism of the idempotent completion to a distinguished triangle.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, J. Algebra
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, J. Algebra
   236 (2001), Lemma 1.13.
 -/
 
@@ -43,8 +46,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
 
 namespace Pretriangulated
 
-/-- Idempotent endomorphisms `e₁` and `e₂` of the first two objects of a distinguished triangle
-which commute with its first morphism extend to an idempotent endomorphism of the triangle. -/
+/-- Idempotent endomorphisms {lean}`e₁` and {lean}`e₂` of the first two objects of a distinguished
+triangle which commute with its first morphism extend to an idempotent endomorphism of the triangle.
+-/
 theorem Triangle.exists_idempotent_hom₃ (T : Triangle C) (hT : T ∈ distTriang C)
     {e₁ : T.obj₁ ⟶ T.obj₁} {e₂ : T.obj₂ ⟶ T.obj₂} (he₁ : e₁ ≫ e₁ = e₁) (he₂ : e₂ ≫ e₂ = e₂)
     (comm : T.mor₁ ≫ e₂ = e₁ ≫ T.mor₁) :

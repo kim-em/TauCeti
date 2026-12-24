@@ -9,25 +9,32 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
 import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.Algebra.MvPolynomial.Funext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing polynomials and the degree of a Boolean function
 
-A real polynomial `p` in the variables of `ι` *(exactly) represents* a Boolean function
-`f : (ι → Bool) → Bool` when, at every point `x` of the cube, encoded in `ℝ^ι` by the `0`/`1`
-vector `bit x`, the value of `p` is `1` where `f` is `true` and `0` where `f` is `false`. The
-*(exact) degree* `deg(f)` of `f` is the least total degree of a polynomial that represents `f`.
-The word *exact* distinguishes these notions from sign representation and threshold degree
-(`TauCeti.SignRepresents`, `TauCeti.thresholdDegree`) and from approximate degree.
+A real polynomial $`p` in the variables of $`\iota` _(exactly) represents_ a Boolean function
+{forward_lean (ns := TauCeti)}`(f : (ι → Bool) → Bool)` when, at every point $`x` of the cube,
+encoded in $`\mathbb{R}^{\iota}` by the $`0`/$`1` vector
+{forward_lean (ns := TauCeti.ExactlyRepresents)}`bit x`, the value of $`p` is $`1` where $`f` is
+{name}`true` and $`0` where $`f` is {name}`false`. The _(exact) degree_ $`\deg(f)` of $`f` is the
+least total degree of a polynomial that represents $`f`. The word _exact_ distinguishes these
+notions from sign representation and threshold degree
+({name (scope := "TauCeti.Combinatorics.BooleanFunction.SignRepresentation")}`TauCeti.SignRepresents`,
+{name (scope := "TauCeti.Combinatorics.BooleanFunction.SignRepresentation")}`TauCeti.thresholdDegree`)
+and from approximate degree.
 
-Lowering every positive exponent of a polynomial to `1` does not change its values on the cube
-and does not raise its total degree, so every value of the degree is attained by a multilinear
-polynomial, that is one of degree at most `1` in each variable (Mathlib's
-`MvPolynomial.restrictDegree ι ℝ 1`). On a finite cube a multilinear polynomial is determined by
-its values there (by the combinatorial Nullstellensatz), so each Boolean function has exactly one
-multilinear representing polynomial, and the total degree of that polynomial is `deg(f)`. In
-particular `deg(f)` is at most the number of variables, and it vanishes exactly on the constant
-functions.
+Lowering every positive exponent of a polynomial to $`1` does not change its values on the cube and
+does not raise its total degree, so every value of the degree is attained by a multilinear
+polynomial, that is one of degree at most $`1` in each variable (Mathlib's
+{forward_lean}`MvPolynomial.restrictDegree ι ℝ 1`). On a finite cube a multilinear polynomial is
+determined by its values there (by the combinatorial Nullstellensatz), so each Boolean function has
+exactly one multilinear representing polynomial, and the total degree of that polynomial is
+$`\deg(f)`. In particular $`\deg(f)` is at most the number of variables, and it vanishes exactly on
+the constant functions.
 
 The degree is one of the complexity measures of Boolean functions that are polynomially related
 to the decision-tree complexity; the coefficients of the multilinear representative carry the
@@ -35,23 +42,24 @@ information used by the polynomial method.
 
 ## Main definitions
 
-* `TauCeti.ExactlyRepresents p f`: the polynomial `p` represents the Boolean function `f`.
-* `TauCeti.exactDegree f`: the least total degree of a polynomial representing `f`.
+* {forward_lean}`TauCeti.ExactlyRepresents p f`: the polynomial $`p` represents the Boolean function
+  $`f`.
+* {forward_lean}`TauCeti.exactDegree f`: the least total degree of a polynomial representing $`f`.
 
 ## Main results
 
-* `MvPolynomial.exists_mem_restrictDegree_totalDegree_le_eval_bit_eq`: every polynomial agrees on
-  the cube with a multilinear polynomial of no larger total degree.
-* `TauCeti.eq_zero_of_mem_restrictDegree_of_eval_bit_eq_zero`: a multilinear polynomial in
+* {forward}`MvPolynomial.exists_mem_restrictDegree_totalDegree_le_eval_bit_eq`: every polynomial
+  agrees on the cube with a multilinear polynomial of no larger total degree.
+* {forward}`TauCeti.eq_zero_of_mem_restrictDegree_of_eval_bit_eq_zero`: a multilinear polynomial in
   finitely many variables that vanishes on the cube is zero.
-* `TauCeti.existsUnique_exactlyRepresents`: on a finite cube exactly one multilinear polynomial
-  represents a given Boolean function.
-* `TauCeti.totalDegree_eq_exactDegree`: the total degree of the multilinear representing polynomial
-  of `f` is `deg(f)`.
-* `TauCeti.exactDegree_le_iff`, `TauCeti.exactDegree_le_card`,
-  `TauCeti.exactDegree_eq_zero_iff`: the degree is attained, is at most the number of variables,
-  and vanishes exactly on constant functions.
-* `TauCeti.exactDegree_not`: negating a Boolean function does not change its degree.
+* {forward}`TauCeti.existsUnique_exactlyRepresents`: on a finite cube exactly one multilinear
+  polynomial represents a given Boolean function.
+* {forward}`TauCeti.totalDegree_eq_exactDegree`: the total degree of the multilinear representing
+  polynomial of $`f` is $`\deg(f)`.
+* {forward}`TauCeti.exactDegree_le_iff`, {forward}`TauCeti.exactDegree_le_card`,
+  {forward}`TauCeti.exactDegree_eq_zero_iff`: the degree is attained, is at most the number of
+  variables, and vanishes exactly on constant functions.
+* {forward}`TauCeti.exactDegree_not`: negating a Boolean function does not change its degree.
 
 ## References
 
@@ -70,7 +78,7 @@ variable {ι : Type*}
 namespace MvPolynomial
 
 /-- Every real polynomial agrees on the cube with a multilinear polynomial of no larger total
-degree: the polynomial obtained by lowering every positive exponent to `1`. -/
+degree: the polynomial obtained by lowering every positive exponent to $`1`. -/
 theorem exists_mem_restrictDegree_totalDegree_le_eval_bit_eq (q : MvPolynomial ι ℝ) :
     ∃ p ∈ restrictDegree ι ℝ 1, p.totalDegree ≤ q.totalDegree ∧
       ∀ x, eval (TauCeti.bit x) p = eval (TauCeti.bit x) q := by
@@ -113,9 +121,9 @@ theorem eq_zero_of_mem_restrictDegree_of_eval_bit_eq_zero [Finite ι] {p : MvPol
 
 /-! ### Representing polynomials -/
 
-/-- A real polynomial `p` *exactly represents* a Boolean function `f` when at every point `x` of the
-cube the value of `p` at the `0`/`1` vector `bit x` is `1` if `f x` is `true` and `0` if `f x`
-is `false`. -/
+/-- A real polynomial {lean}`p` _exactly represents_ a Boolean function {lean}`f` when at every
+point $`x` of the cube the value of {lean}`p` at the $`0`/$`1` vector {forward_lean}`bit x` is $`1`
+if $`f(x)` is {name}`true` and $`0` if $`f(x)` is {name}`false`. -/
 def ExactlyRepresents (p : MvPolynomial ι ℝ) (f : (ι → Bool) → Bool) : Prop :=
   ∀ x, eval (bit x) p = if f x then 1 else 0
 
@@ -133,20 +141,20 @@ theorem eval_bit (h : ExactlyRepresents p f) (x : ι → Bool) :
     eval (bit x) p = if f x then 1 else 0 :=
   exactlyRepresents_iff.1 h x
 
-/-- A polynomial that agrees on the cube with a representing polynomial of `f` also represents
-`f`. -/
+/-- A polynomial that agrees on the cube with a representing polynomial of {lean}`f` also represents
+{lean}`f`. -/
 theorem of_eval_bit_eq (h : ExactlyRepresents q f) (hpq : ∀ x, eval (bit x) p = eval (bit x) q) :
     ExactlyRepresents p f :=
   exactlyRepresents_iff.2 fun x ↦ (hpq x).trans (h.eval_bit x)
 
-/-- Every Boolean function represented by `q` is also represented by a multilinear polynomial of
-total degree at most that of `q`. -/
+/-- Every Boolean function represented by {lean}`q` is also represented by a multilinear polynomial
+of total degree at most that of {lean}`q`. -/
 theorem exists_mem_restrictDegree_totalDegree_le (h : ExactlyRepresents q f) :
     ∃ p ∈ restrictDegree ι ℝ 1, p.totalDegree ≤ q.totalDegree ∧ ExactlyRepresents p f := by
   obtain ⟨p, hp, hpq, he⟩ := q.exists_mem_restrictDegree_totalDegree_le_eval_bit_eq
   exact ⟨p, hp, hpq, h.of_eval_bit_eq he⟩
 
-/-- If `p` represents `f`, then `1 - p` represents the negation of `f`. -/
+/-- If {lean}`p` represents {lean}`f`, then $`1 - p` represents the negation of {lean}`f`. -/
 theorem one_sub (h : ExactlyRepresents p f) : ExactlyRepresents (1 - p) fun x ↦ !f x :=
   exactlyRepresents_iff.2 fun x ↦ by
     rw [map_sub, map_one, h.eval_bit]
@@ -183,8 +191,8 @@ theorem exists_exactlyRepresents_totalDegree_le_card [Fintype ι] (f : (ι → B
   · simp only [map_sum, map_mul, eval_C, map_prod, eval_X]
     exact sum_pseudoBoolCoeff_mul_prod_bit g x
 
-/-- **Uniqueness of the multilinear representation.** On a finite cube exactly one multilinear
-polynomial, that is one of degree at most `1` in each variable, represents a given Boolean
+/-- *Uniqueness of the multilinear representation.* On a finite cube exactly one multilinear
+polynomial, that is one of degree at most $`1` in each variable, represents a given Boolean
 function. -/
 theorem existsUnique_exactlyRepresents [Finite ι] (f : (ι → Bool) → Bool) :
     ∃! p : MvPolynomial ι ℝ, p ∈ restrictDegree ι ℝ 1 ∧ ExactlyRepresents p f := by
@@ -195,13 +203,13 @@ theorem existsUnique_exactlyRepresents [Finite ι] (f : (ι → Bool) → Bool) 
 
 /-! ### The degree -/
 
-/-- The *exact degree* `deg(f)` of a Boolean function `f`: the least total degree of a real
-polynomial that represents `f`. On a finite cube such a polynomial exists
-(`TauCeti.exists_exactlyRepresents_totalDegree_le_card`), so the infimum is attained
-(`TauCeti.exists_totalDegree_eq_exactDegree`), by the multilinear representing polynomial
-(`TauCeti.totalDegree_eq_exactDegree`). If no polynomial represents `f`, which can happen only
-for infinite `ι`, the value is `0` by convention, so there `exactDegree f = 0` does not mean that
-`f` is constant. -/
+/-- The _exact degree_ $`\deg(f)` of a Boolean function {lean}`f`: the least total degree of a real
+polynomial that represents {lean}`f`. On a finite cube such a polynomial exists
+({name}`TauCeti.exists_exactlyRepresents_totalDegree_le_card`), so the infimum is attained
+({forward}`TauCeti.exists_totalDegree_eq_exactDegree`), by the multilinear representing polynomial
+({forward}`TauCeti.totalDegree_eq_exactDegree`). If no polynomial represents {lean}`f`, which can
+happen only for infinite {lean}`ι`, the value is $`0` by convention, so there
+{lean}`exactDegree f = 0` does not mean that {lean}`f` is constant. -/
 noncomputable def exactDegree (f : (ι → Bool) → Bool) : ℕ :=
   sInf {d | ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ d ∧ ExactlyRepresents p f}
 
@@ -218,16 +226,16 @@ theorem exists_totalDegree_eq_exactDegree [Finite ι] (f : (ι → Bool) → Boo
     p.totalDegree ≤ d ∧ ExactlyRepresents p f}) ⟨_, exists_exactlyRepresents_totalDegree_le_card f⟩
   exact ⟨p, le_antisymm hp (exactDegree_le_totalDegree h), h⟩
 
-/-- On a finite cube, `exactDegree f ≤ d` exactly when some polynomial of total degree at most `d`
-represents `f`. -/
+/-- On a finite cube, {lean}`exactDegree f ≤ d` exactly when some polynomial of total degree at most
+{lean}`d` represents {lean}`f`. -/
 theorem exactDegree_le_iff [Finite ι] {f : (ι → Bool) → Bool} {d : ℕ} :
     exactDegree f ≤ d ↔ ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ d ∧ ExactlyRepresents p f := by
   refine ⟨fun hd ↦ ?_, fun ⟨p, hp, h⟩ ↦ (exactDegree_le_totalDegree h).trans hp⟩
   obtain ⟨p, hp, h⟩ := exists_totalDegree_eq_exactDegree f
   exact ⟨p, hp.trans_le hd, h⟩
 
-/-- **The degree is the total degree of the multilinear representative.** On a finite cube, the
-multilinear polynomial that represents a Boolean function `f` has total degree `deg(f)`. -/
+/-- *The degree is the total degree of the multilinear representative.* On a finite cube, the
+multilinear polynomial that represents a Boolean function {lean}`f` has total degree $`\deg(f)`. -/
 theorem totalDegree_eq_exactDegree [Finite ι] {p : MvPolynomial ι ℝ} {f : (ι → Bool) → Bool}
     (hp : p ∈ restrictDegree ι ℝ 1) (hpf : ExactlyRepresents p f) :
     p.totalDegree = exactDegree f := by
@@ -247,13 +255,13 @@ theorem exists_mem_restrictDegree_totalDegree_eq_exactDegree [Finite ι] (f : (�
 theorem exactDegree_le_card [Fintype ι] (f : (ι → Bool) → Bool) : exactDegree f ≤ Fintype.card ι :=
   exactDegree_le_iff.2 (exists_exactlyRepresents_totalDegree_le_card f)
 
-/-- A constant Boolean function has degree `0`. -/
+/-- A constant Boolean function has degree $`0`. -/
 @[simp]
 theorem exactDegree_const (b : Bool) : exactDegree (fun _ : ι → Bool ↦ b) = 0 :=
   Nat.eq_zero_of_le_zero
     ((exactDegree_le_totalDegree (exactlyRepresents_C_ite b)).trans_eq (totalDegree_C _))
 
-/-- On a finite cube the degree of `f` is `0` exactly when `f` is constant. -/
+/-- On a finite cube the degree of {lean}`f` is $`0` exactly when {lean}`f` is constant. -/
 theorem exactDegree_eq_zero_iff [Finite ι] {f : (ι → Bool) → Bool} :
     exactDegree f = 0 ↔ ∃ b, f = fun _ ↦ b := by
   constructor

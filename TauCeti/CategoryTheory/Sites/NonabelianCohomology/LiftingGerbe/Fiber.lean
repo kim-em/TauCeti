@@ -6,29 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The groupoid of lifts of a torsor
 
-For a homomorphism `φ : B ⟶ D` of sheaves of groups and a `D`-torsor `P`,
-`Torsor.LiftingFiber φ P` is the groupoid of `B`-torsors equipped with an isomorphism from
-their extension of structure group to `P`. It is the costructured-arrow category of
-`Torsor.mapFunctor φ` at `P`; all its structure arrows are automatically invertible.
+For a homomorphism $`\varphi : B \longrightarrow D` of sheaves of groups and a $`D`-torsor $`P`,
+$`\operatorname{LiftingFiber}(\varphi, P)` is the groupoid of $`B`-torsors equipped with an
+isomorphism from their extension of structure group to $`P`. It is the costructured-arrow category
+of $`\operatorname{mapFunctor}(\varphi)` at $`P`; all its structure arrows are automatically
+invertible.
 
-The projection is `CostructuredArrow.proj _ P`. An arrow `f : L ⟶ M` has underlying
-`B`-torsor morphism `f.left`, and `CostructuredArrow.w f` states the compatibility with the
-structure isomorphisms. Use `CostructuredArrow.homMk` and `CostructuredArrow.isoMk` to
-construct arrows and isomorphisms. An isomorphism of target torsors induces the equivalence
-`CostructuredArrow.mapIso`.
+The projection is $`\operatorname{proj}(P)`. An arrow $`f : L \longrightarrow M` has underlying
+$`B`-torsor morphism {name}`CategoryTheory.CommaMorphism.left` of $`f`, and
+{name (full := CategoryTheory.CostructuredArrow.w)}`CostructuredArrow.w` applied to $`f` states the
+compatibility with the structure isomorphisms. Use
+{name (full := CategoryTheory.CostructuredArrow.homMk)}`CostructuredArrow.homMk` and
+{name (full := CategoryTheory.CostructuredArrow.isoMk)}`CostructuredArrow.isoMk` to construct arrows
+and isomorphisms. An isomorphism of target torsors induces the equivalence
+{name (full := CategoryTheory.CostructuredArrow.mapIso)}`CostructuredArrow.mapIso`.
 
-Nonemptiness is equivalent to the class of `P` belonging to the image on nonabelian `H¹`.
+Nonemptiness is equivalent to the class of $`P` belonging to the image on nonabelian $`H^1`.
 In particular the trivial torsor lifts, every torsor with a global section lifts, and every torsor
-lifts along a split homomorphism. Two lifts with global sections that have the same image in `P`
+lifts along a split homomorphism. Two lifts with global sections that have the same image in $`P`
 are isomorphic.
 
 ## References
 
-J. S. Milne, *Étale Cohomology*, IV §2, p. 9, and Olsson's stack lectures,
+J. S. Milne, _Étale Cohomology_, IV §2, p. 9, and Olsson's stack lectures,
 Remark 31.8, for the groupoid of lifts underlying a lifting gerbe.
 -/
 
@@ -44,8 +51,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
   {B D : Sheaf J GrpCat.{w}}
 
-/-- The groupoid of lifts of a `D`-torsor through `φ : B ⟶ D`: objects are `B`-torsors `Q`
-with an isomorphism `Q.map φ ≅ P`, and arrows are equivariant isomorphisms commuting with it. -/
+/-- The groupoid of lifts of a {lean}`D`-torsor through $`\varphi : B \longrightarrow D`: objects
+are {lean}`B`-torsors $`Q` with an isomorphism {lean}`(Q : Torsor B) → (Q.map φ ≅ P)`, and arrows
+are equivariant isomorphisms commuting with it. -/
 abbrev LiftingFiber (φ : B ⟶ D) (P : Torsor D) := CostructuredArrow (mapFunctor φ) P
 
 namespace LiftingFiber
@@ -76,11 +84,11 @@ theorem nonempty_iff :
     obtain ⟨α⟩ := NonabelianH1.mk_eq_mk_iff.mp ((NonabelianH1.map_mk φ Q).symm.trans hc)
     exact ⟨CostructuredArrow.mk α.hom⟩
 
-/-- The trivial torsor has the lift given by the trivial `B`-torsor.
+/-- The trivial torsor has the lift given by the trivial {lean}`B`-torsor.
 
 The body is exposed because the torsor underlying this lift is, by definition, the trivial
-`B`-torsor: the statement of `toMap_trivial_hom` relies on it. Use `trivial_left` and
-`toMap_trivial_hom` rather than unfolding it. -/
+{lean}`B`-torsor: the statement of {forward}`toMap_trivial_hom` relies on it. Use
+{forward}`trivial_left` and {forward}`toMap_trivial_hom` rather than unfolding it. -/
 @[expose] def trivial : LiftingFiber φ (Torsor.trivial D) :=
   CostructuredArrow.mk <| (Torsor.trivial B).mapLift
     ((sheafCompose J (forget GrpCat.{w})).map φ)
@@ -105,15 +113,15 @@ theorem nonempty_of_split (s : D ⟶ B) (hs : s ≫ φ = 𝟙 D) :
   rfl
 
 variable {P} in
-/-- Every torsor with a global section lifts, with no hypothesis on `φ`. -/
+/-- Every torsor with a global section lifts, with no hypothesis on {lean}`φ`. -/
 theorem nonempty_of_sections_nonempty (hP : P.sheaf.obj.sections.Nonempty) :
     Nonempty (LiftingFiber φ P) :=
   (nonempty_iff φ P).mpr ⟨1, (NonabelianH1.map_one φ).trans
     ((NonabelianH1.mk_eq_one_iff P).mpr hP).symm⟩
 
 variable {φ P} in
-/-- Global sections `q` and `r` of two lifts with the same image in `P` determine an arrow of lifts
-sending `q` to `r`. -/
+/-- Global sections {lean}`q` and {lean}`r` of two lifts with the same image in {lean}`P` determine
+an arrow of lifts sending {lean}`q` to {lean}`r`. -/
 theorem exists_hom_app_eq {L M : LiftingFiber φ P} (q : L.left.sheaf.obj.sections)
     (r : M.left.sheaf.obj.sections)
     (h : ∀ U, L.hom.hom.hom.app U ((L.left.toMap φ).hom.app U (q.val U)) =

@@ -9,35 +9,40 @@ public import Mathlib.Algebra.Torsor.Defs
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic
 public import TauCeti.CategoryTheory.Sites.Point.Basic
 public import TauCeti.CategoryTheory.Sites.Point.GrpStalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of torsors at a point of a site
 
-Let `Φ` be a point of a site `(C, J)`, `G` a sheaf of groups and `P` a `G`-torsor. The stalk
-`Φ.TorsorStalk P` of the sheaf of sets underlying `P` is a torsor under the group stalk
-`Φ.GrpStalk G.obj` (`CategoryTheory.GrothendieckTopology.Point.instTorsorTorsorStalk`).
+Let $`\Phi` be a point of a site $`(C, J)`, $`G` a sheaf of groups and $`P` a $`G`-torsor. The stalk
+$`\operatorname{TorsorStalk}_{\Phi}(P)` of the sheaf of sets underlying $`P` is a torsor under the
+group stalk $`\operatorname{GrpStalk}_{\Phi}(G)`
+({forward}`CategoryTheory.GrothendieckTopology.Point.instTorsorTorsorStalk`).
 
-The action is defined on germs, `[g] • [p] = [g • p]` for sections `g` and `p` over the same
-object (`CategoryTheory.GrothendieckTopology.Point.grpGerm_smul_toPresheafFiber`): the stalk of
-the presheaf of pairs `U ↦ G(U) × P(U)` (Mathlib's `CategoryTheory.FunctorToTypes.prod`) is the
-product of the two stalks (`CategoryTheory.GrothendieckTopology.Point.presheafFiberProdEquiv`),
-and the action is the map of stalks induced by the action map on pairs. The action is free and
-transitive because it is so on sections, and the stalk is nonempty because `P` has sections
-locally.
+The action is defined on germs, $`[g] \cdot [p] = [g \cdot p]` for sections $`g` and $`p` over the
+same object ({forward}`CategoryTheory.GrothendieckTopology.Point.grpGerm_smul_toPresheafFiber`): the
+stalk of the presheaf of pairs $`U \mapsto G(U) \times P(U)` (Mathlib's
+{name}`CategoryTheory.FunctorToTypes.prod`) is the product of the two stalks
+({name}`CategoryTheory.GrothendieckTopology.Point.presheafFiberProdEquiv`), and the action is the
+map of stalks induced by the action map on pairs. The action is free and transitive because it is so
+on sections, and the stalk is nonempty because $`P` has sections locally.
 
 ## Main definitions
 
-* `CategoryTheory.Sheaf.Torsor.pairsAct P`: the action map from the presheaf of pairs
-  `U ↦ G(U) × P(U)` to `P`.
-* `CategoryTheory.GrothendieckTopology.Point.TorsorStalk Φ P`: the stalk of a torsor.
+* {forward}`CategoryTheory.Sheaf.Torsor.pairsAct` of $`P`: the action map from the presheaf of pairs
+  $`U \mapsto G(U) \times P(U)` to $`P`.
+* $`\operatorname{TorsorStalk}(\Phi, P)`: the stalk of a torsor.
 
 ## Main results
 
-* `CategoryTheory.GrothendieckTopology.Point.grpGerm_smul_toPresheafFiber`: the action on germs.
-* `CategoryTheory.GrothendieckTopology.Point.presheafFiber_map_smul`: the map of stalks induced
-  by a morphism of torsors commutes with the action.
-* `CategoryTheory.GrothendieckTopology.Point.instTorsorTorsorStalk`: the stalk of a `G`-torsor
-  is a torsor under the stalk of `G`.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.grpGerm_smul_toPresheafFiber`: the action on
+  germs.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.presheafFiber_map_smul`: the map of stalks
+  induced by a morphism of torsors commutes with the action.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.instTorsorTorsorStalk`: the stalk of a
+  $`G`-torsor is a torsor under the stalk of $`G`.
 
 ## References
 
@@ -56,7 +61,8 @@ namespace CategoryTheory.Sheaf.Torsor
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {G : Sheaf J GrpCat.{w}}
   (P : Torsor G)
 
-/-- The action map `(g, p) ↦ g • p` from the presheaf of pairs `U ↦ G(U) × P(U)` to `P`. -/
+/-- The action map $`(g, p) \mapsto g \cdot p` from the presheaf of pairs
+$`U \mapsto G(U) \times P(U)` to {lean}`P`. -/
 @[expose, simps]
 def pairsAct : FunctorToTypes.prod (G.obj ⋙ forget GrpCat) P.sheaf.obj ⟶ P.sheaf.obj where
   app U := ↾fun a : G.obj.obj U × P.sheaf.obj.obj U ↦ a.1 • a.2
@@ -71,13 +77,13 @@ namespace CategoryTheory.GrothendieckTopology.Point
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (Φ : Point.{w} J) {G : Sheaf J GrpCat.{w}} (P : Sheaf.Torsor G)
 
-/-- The stalk at `Φ` of the sheaf of sets underlying a torsor. -/
+/-- The stalk at {lean}`Φ` of the sheaf of sets underlying a torsor. -/
 abbrev TorsorStalk : Type w := Φ.presheafFiber.obj P.sheaf.obj
 
 variable [LocallySmall.{w} C]
 
-/-- The action of the stalk of `G` on the stalk of a `G`-torsor, induced by the action map on
-pairs. -/
+/-- The action of the stalk of {lean}`G` on the stalk of a {lean}`G`-torsor, induced by the action
+map on pairs. -/
 noncomputable instance : SMul (Φ.GrpStalk G.obj) (Φ.TorsorStalk P) where
   smul g p := Φ.presheafFiber.map P.pairsAct
     ((Φ.presheafFiberProdEquiv (G.obj ⋙ forget GrpCat) P.sheaf.obj).symm (g, p))
@@ -89,7 +95,7 @@ theorem smul_torsorStalk_def (g : Φ.GrpStalk G.obj) (p : Φ.TorsorStalk P) :
       ((Φ.presheafFiberProdEquiv (G.obj ⋙ forget GrpCat) P.sheaf.obj).symm (g, p)) :=
   rfl
 
-/-- **The action on germs**: `[g] • [p] = [g • p]`. -/
+/-- *The action on germs*: $`[g] \cdot [p] = [g \cdot p]`. -/
 @[simp]
 theorem grpGerm_smul_toPresheafFiber (X : C) (x : Φ.fiber.obj X) (g : G.obj.obj (op X))
     (p : P.sheaf.obj.obj (op X)) :
@@ -105,8 +111,8 @@ theorem grpGerm_smul_toPresheafFiber (X : C) (x : Φ.fiber.obj X) (g : G.obj.obj
     Sheaf.Torsor.pairsAct_app]
   exact congrArg _ (TypeCat.ofHom_apply _ a)
 
-/-- An element of the stalk of `G` and an element of the stalk of a `G`-torsor are germs at a
-common point. -/
+/-- An element of the stalk of {lean}`G` and an element of the stalk of a {lean}`G`-torsor are germs
+at a common point. -/
 theorem exists_grpGerm_eq_toPresheafFiber_eq (g : Φ.GrpStalk G.obj) (p : Φ.TorsorStalk P) :
     ∃ (X : C) (x : Φ.fiber.obj X) (a : G.obj.obj (op X)) (b : P.sheaf.obj.obj (op X)),
       Φ.grpGerm G.obj X x a = g ∧ Φ.toPresheafFiber X x P.sheaf.obj b = p := by
@@ -116,7 +122,7 @@ theorem exists_grpGerm_eq_toPresheafFiber_eq (g : Φ.GrpStalk G.obj) (p : Φ.Tor
   exact ⟨Z, z, G.obj.map f₁.op a, P.sheaf.obj.map f₂.op b, Φ.grpGerm_map G.obj f₁ z a,
     Φ.toPresheafFiber_w_apply f₂ z P.sheaf.obj b⟩
 
-/-- Germs of sections of the trivial `G`-torsor are germs of sections of `G`. -/
+/-- Germs of sections of the trivial {lean}`G`-torsor are germs of sections of {lean}`G`. -/
 theorem toPresheafFiber_trivial (X : C) (x : Φ.fiber.obj X) (a : G.obj.obj (op X)) :
     Φ.toPresheafFiber X x (Sheaf.Torsor.trivial G).sheaf.obj a = Φ.grpGerm G.obj X x a :=
   -- The sheaf of sets underlying the trivial torsor is `G.obj ⋙ forget GrpCat`
@@ -125,7 +131,7 @@ theorem toPresheafFiber_trivial (X : C) (x : Φ.fiber.obj X) (a : G.obj.obj (op 
 
 variable {P} in
 /-- The map of stalks induced by a morphism of torsors commutes with the action of the stalk
-of `G`. -/
+of {lean}`G`. -/
 theorem presheafFiber_map_smul {Q : Sheaf.Torsor G} (f : P ⟶ Q) (g : Φ.GrpStalk G.obj)
     (p : Φ.TorsorStalk P) :
     Φ.presheafFiber.map f.hom.hom (g • p) = g • Φ.presheafFiber.map f.hom.hom p := by
@@ -133,7 +139,7 @@ theorem presheafFiber_map_smul {Q : Sheaf.Torsor G} (f : P ⟶ Q) (g : Φ.GrpSta
   rw [grpGerm_smul_toPresheafFiber, toPresheafFiber_naturality_apply,
     toPresheafFiber_naturality_apply, f.map_smul, grpGerm_smul_toPresheafFiber]
 
-/-- The stalk of `G` acts on the stalk of a `G`-torsor. -/
+/-- The stalk of {lean}`G` acts on the stalk of a {lean}`G`-torsor. -/
 noncomputable instance instMulActionTorsorStalk : MulAction (Φ.GrpStalk G.obj) (Φ.TorsorStalk P)
     where
   one_smul p := by
@@ -176,7 +182,7 @@ theorem nonempty_torsorStalk : Nonempty (Φ.TorsorStalk P) := by
   obtain ⟨s⟩ := i.property
   exact ⟨Φ.toPresheafFiber Y y P.sheaf.obj (P.sheaf.obj.map g.op s)⟩
 
-/-- **The stalk of a `G`-torsor is a torsor under the stalk of `G`.** -/
+/-- *The stalk of a {lean}`G`-torsor is a torsor under the stalk of {lean}`G`.* -/
 noncomputable instance instTorsorTorsorStalk : Torsor (Φ.GrpStalk G.obj) (Φ.TorsorStalk P) where
   nonempty := Φ.nonempty_torsorStalk P
   sdiv p q := (Φ.exists_smul_eq_torsorStalk P p q).choose

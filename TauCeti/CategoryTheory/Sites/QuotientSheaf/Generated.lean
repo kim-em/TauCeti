@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.QuotientSheaf.Represented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient sheaves of pre-relations that locally generate a kernel pair
 
-Let `s t : R ⟶ U` be a pre-relation on an object `U` of a site `(C, J)` and `q : U ⟶ M` an
-invariant morphism, `t ≫ q = s ≫ q`. The criterion
-`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_isLocallySurjective` (Stacks, Lemma 39.20.3
-(03C5)) asks that `h_R ⟶ h_U ×_{h_M} h_U` be locally surjective. For a pre-relation that is not
-reflexive, such as the pair `(𝟙, σ)` given by an automorphism `σ` of `U`, this fails: the diagonal
-points of `U ×_M U` do not come from `R`. The quotient sheaf nevertheless identifies them, since it
-identifies each point with itself.
+Let $`s t : R \longrightarrow U` be a pre-relation on an object $`U` of a site $`(C, J)` and
+$`q : U \longrightarrow M` an invariant morphism, $`t \gg q = s \gg q`. The criterion
+{name}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_isLocallySurjective` (Stacks, Lemma
+39.20.3 (03C5)) asks that $`h_R \longrightarrow h_U \times_{h_M} h_U` be locally surjective. For a
+pre-relation that is not reflexive, such as the pair $`(𝟙, \sigma)` given by an automorphism
+$`\sigma` of $`U`, this fails: the diagonal points of $`U \times_M U` do not come from $`R`. The
+quotient sheaf nevertheless identifies them, since it identifies each point with itself.
 
-This file proves the variant in which the points `(a, b)` of `U ×_M U` are only required to be,
-`J`-locally, either diagonal or related by `R` in one of the two directions: in terms of
-morphisms, the sieve `quotientSheaf.relSieve s t a b` of `g` with `g ≫ a = g ≫ b`, or
-`g ≫ a = r ≫ t` and `g ≫ b = r ≫ s` for some `r`, or the same with `a` and `b` exchanged, is
-`J`-covering whenever `a ≫ q = b ≫ q`. Under this hypothesis and the local surjectivity of
-`h_U ⟶ h_M`, the factorisation `U/R ⟶ h_M` of `q` is an isomorphism
-(`quotientSheaf.isIso_desc_of_relSieve_mem`).
+This file proves the variant in which the points $`(a, b)` of $`U \times_M U` are only required to
+be, $`J`-locally, either diagonal or related by $`R` in one of the two directions: in terms of
+morphisms, the sieve {forward_lean (ns := TauCeti.CategoryTheory)}`quotientSheaf.relSieve s t a b`
+of $`g` with $`g \gg a = g \gg b`, or
+$`g \gg a = r \gg t` and $`g \gg b = r \gg s` for some $`r`, or the same with $`a` and $`b`
+exchanged, is $`J`-covering whenever $`a \gg q = b \gg q`. Under this hypothesis and the local
+surjectivity of $`h_U \longrightarrow h_M`, the factorisation $`U/R \longrightarrow h_M` of $`q` is
+an isomorphism
+({forward (full := TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_relSieve_mem)}`quotientSheaf.isIso_desc_of_relSieve_mem`).
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.quotientSheaf.relSieve s t a b`: the sieve along which two points `a`,
-  `b` of `U` become equal or related by `R`.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.relSieve` $`s`, $`t`, $`a`, $`b`: the sieve along
+  which two points $`a`, $`b` of $`U` become equal or related by $`R`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quotientSheaf.uliftYoneda_map_π_eq_of_relSieve_mem`: if
-  `relSieve s t a b` is `J`-covering, the classes of `a` and `b` in `U/R` agree.
-* `TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_relSieve_mem`: the criterion above.
-* `TauCeti.CategoryTheory.quotientSheaf.isoOfRelSieveMem`: the resulting isomorphism
-  `U/R ≅ h_M`.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.uliftYoneda_map_π_eq_of_relSieve_mem`: if
+  {forward (full := TauCeti.CategoryTheory.quotientSheaf.relSieve)}`relSieve` of $`s`, $`t`, $`a`,
+  $`b` is $`J`-covering, the classes of $`a` and $`b` in $`U/R` agree.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isIso_desc_of_relSieve_mem`: the criterion above.
+* {forward}`TauCeti.CategoryTheory.quotientSheaf.isoOfRelSieveMem`: the resulting isomorphism
+  $`U/R \cong h_M`.
 -/
 
 public section
@@ -52,9 +58,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 variable {R U M : C} (s t : R ⟶ U)
 
-/-- The sieve of the morphisms `g : T' ⟶ T` along which two points `a b : T ⟶ U` become equal,
-`g ≫ a = g ≫ b`, or related by the pre-relation `(t, s)` in either direction: `g ≫ a = r ≫ t` and
-`g ≫ b = r ≫ s`, or `g ≫ b = r ≫ t` and `g ≫ a = r ≫ s`, for some `r : T' ⟶ R`. -/
+/-- The sieve of the morphisms $`g : T' \longrightarrow T` along which two points
+$`a b : T \longrightarrow U` become equal, $`g \gg a = g \gg b`, or related by the pre-relation
+$`(t, s)` in either direction: $`g \gg a = r \gg t` and $`g \gg b = r \gg s`, or
+$`g \gg b = r \gg t` and $`g \gg a = r \gg s`, for some $`r : T' \longrightarrow R`. -/
 def quotientSheaf.relSieve {T : C} (a b : T ⟶ U) : Sieve T where
   arrows T' g := g ≫ a = g ≫ b ∨ (∃ r : T' ⟶ R, r ≫ t = g ≫ a ∧ r ≫ s = g ≫ b) ∨
     ∃ r : T' ⟶ R, r ≫ t = g ≫ b ∧ r ≫ s = g ≫ a
@@ -64,7 +71,7 @@ def quotientSheaf.relSieve {T : C} (a b : T ⟶ U) : Sieve T where
     · exact Or.inr (Or.inl ⟨f ≫ r, by simp [h₁], by simp [h₂]⟩)
     · exact Or.inr (Or.inr ⟨f ≫ r, by simp [h₁], by simp [h₂]⟩)
 
-/-- Membership in `quotientSheaf.relSieve s t a b`. -/
+/-- Membership in {lean}`quotientSheaf.relSieve s t a b`. -/
 @[simp]
 theorem quotientSheaf.mem_relSieve {T T' : C} (a b : T ⟶ U) (g : T' ⟶ T) :
     quotientSheaf.relSieve s t a b g ↔ g ≫ a = g ≫ b ∨
@@ -72,8 +79,8 @@ theorem quotientSheaf.mem_relSieve {T T' : C} (a b : T ⟶ U) (g : T' ⟶ T) :
         ∃ r : T' ⟶ R, r ≫ t = g ≫ b ∧ r ≫ s = g ≫ a :=
   Iff.rfl
 
-/-- The pullback of `quotientSheaf.relSieve s t a b` along `g` is the sieve of the points `g ≫ a`
-and `g ≫ b`. -/
+/-- The pullback of {lean}`quotientSheaf.relSieve s t a b` along {lean}`g` is the sieve of the
+points $`g \gg a` and $`g \gg b`. -/
 @[simp]
 theorem quotientSheaf.pullback_relSieve {T T' : C} (a b : T ⟶ U) (g : T' ⟶ T) :
     Sieve.pullback g (quotientSheaf.relSieve s t a b) =
@@ -85,8 +92,9 @@ variable [J.Subcanonical] [HasSheafify J (Type (max v w))]
 
 variable {s t}
 
-/-- If the sieve along which two points `a b : T ⟶ U` become equal or related by the pre-relation
-is `J`-covering, then `a` and `b` have the same class in the quotient sheaf `U/R`. -/
+/-- If the sieve along which two points $`a b : T \longrightarrow U` become equal or related by the
+pre-relation is {lean}`J`-covering, then {lean}`a` and {lean}`b` have the same class in the quotient
+sheaf $`U/R`. -/
 theorem quotientSheaf.uliftYoneda_map_π_eq_of_relSieve_mem {T : C} {a b : T ⟶ U}
     (h : quotientSheaf.relSieve s t a b ∈ J T) :
     J.uliftYoneda.{w}.map a ≫ quotientSheaf.π J s t =
@@ -106,10 +114,12 @@ theorem quotientSheaf.uliftYoneda_map_π_eq_of_relSieve_mem {T : C} {a b : T ⟶
   · rw [key a b g r h₁ h₂]
   · rw [key b a g r h₁ h₂]
 
-/-- **Quotient by a pre-relation that locally generates the kernel pair.** Let `q : U ⟶ M` be
-invariant for the pre-relation `(t, s)`, with `h_U ⟶ h_M` `J`-locally surjective. If for any two
-points `a, b` of `U` with `a ≫ q = b ≫ q`, `J`-locally, `a = b` or `(a, b)` comes from `R` in one
-of the two directions, then the factorisation `U/R ⟶ h_M` of `q` is an isomorphism. -/
+/-- *Quotient by a pre-relation that locally generates the kernel pair.* Let
+$`q : U \longrightarrow M` be invariant for the pre-relation $`(t, s)`, with
+$`h_U \longrightarrow h_M` {lean}`J`-locally surjective. If for any two points $`a, b` of {lean}`U`
+with $`a \gg q = b \gg q`, {lean}`J`-locally, $`a = b` or $`(a, b)` comes from {lean}`R` in one of
+the two directions, then the factorisation $`U/R \longrightarrow h_M` of {lean}`q` is an
+isomorphism. -/
 theorem quotientSheaf.isIso_desc_of_relSieve_mem {q : U ⟶ M} (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
     (hR : ∀ ⦃T : C⦄ (a b : T ⟶ U), a ≫ q = b ≫ q → quotientSheaf.relSieve s t a b ∈ J T) :
@@ -127,8 +137,8 @@ theorem quotientSheaf.isIso_desc_of_relSieve_mem {q : U ⟶ M} (hq : t ≫ q = s
   rw [← Category.assoc, ← Category.assoc, ← ha, ← hb]
   exact quotientSheaf.uliftYoneda_map_π_eq_of_relSieve_mem (hR a b hab)
 
-/-- **Quotient by a pre-relation that locally generates the kernel pair.** Under the hypotheses of
-`quotientSheaf.isIso_desc_of_relSieve_mem`, the quotient sheaf `U/R` is `h_M`. -/
+/-- *Quotient by a pre-relation that locally generates the kernel pair.* Under the hypotheses of
+{name}`quotientSheaf.isIso_desc_of_relSieve_mem`, the quotient sheaf $`U/R` is $`h_M`. -/
 noncomputable def quotientSheaf.isoOfRelSieveMem {q : U ⟶ M} (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
     (hR : ∀ ⦃T : C⦄ (a b : T ⟶ U), a ≫ q = b ≫ q → quotientSheaf.relSieve s t a b ∈ J T) :
@@ -137,8 +147,8 @@ noncomputable def quotientSheaf.isoOfRelSieveMem {q : U ⟶ M} (hq : t ≫ q = s
   asIso (quotientSheaf.desc (J.uliftYoneda.{w}.map q)
     (quotientSheaf.uliftYoneda_map_condition hq))
 
-/-- The isomorphism `quotientSheaf.isoOfRelSieveMem` is the factorisation of `q` through the
-quotient sheaf. -/
+/-- The isomorphism {name}`quotientSheaf.isoOfRelSieveMem` is the factorisation of {lean}`q` through
+the quotient sheaf. -/
 @[simp]
 theorem quotientSheaf.isoOfRelSieveMem_hom {q : U ⟶ M} (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
@@ -148,8 +158,8 @@ theorem quotientSheaf.isoOfRelSieveMem_hom {q : U ⟶ M} (hq : t ≫ q = s ≫ q
         (quotientSheaf.uliftYoneda_map_condition hq) := by
   rfl
 
-/-- The projection onto the quotient sheaf, followed by `quotientSheaf.isoOfRelSieveMem`, is the
-map `h q`. -/
+/-- The projection onto the quotient sheaf, followed by {name}`quotientSheaf.isoOfRelSieveMem`, is
+the map $`h(q)`. -/
 @[reassoc]
 theorem quotientSheaf.π_isoOfRelSieveMem_hom {q : U ⟶ M} (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))
@@ -158,8 +168,8 @@ theorem quotientSheaf.π_isoOfRelSieveMem_hom {q : U ⟶ M} (hq : t ≫ q = s �
       J.uliftYoneda.{w}.map q :=
   quotientSheaf.π_desc _ _
 
-/-- The map `h q : h_U ⟶ h_M`, followed by the inverse of `quotientSheaf.isoOfRelSieveMem`, is the
-projection onto the quotient sheaf. -/
+/-- The map $`h q : h_U \longrightarrow h_M`, followed by the inverse of
+{name}`quotientSheaf.isoOfRelSieveMem`, is the projection onto the quotient sheaf. -/
 @[reassoc (attr := simp)]
 theorem quotientSheaf.uliftYoneda_map_isoOfRelSieveMem_inv {q : U ⟶ M} (hq : t ≫ q = s ≫ q)
     (hU : Sheaf.IsLocallySurjective (J.uliftYoneda.{w}.map q))

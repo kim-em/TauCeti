@@ -8,36 +8,48 @@ module
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cofinal
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Exact
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact coefficient sequence of Čech cohomology
 
-A sequence of presheaves whose Čech complexes are short exact on every chosen family gives
-a long exact sequence of Čech cohomology for any system of families with exact colimits.
-With exact products of the required sizes, `shortExact_map_cechComplexFunctor` supplies this
-hypothesis from short exactness on family intersections; no exactness at other objects is needed.
-For an objectwise short exact sequence `hS : S.ShortExact`, use
-`fun j ↦ hS.map_of_exact (cechComplexFunctor (E j).obj)` throughout the API below.
-In particular this applies to the point-neighborhood cover system and module coefficients on any
-topological space. A short exact sequence of sheaves need not be exact on sections.
+A sequence of presheaves whose Čech complexes are short exact on every chosen family gives a long
+exact sequence of Čech cohomology for any system of families with exact colimits. With exact
+products of the required sizes,
+{name (full := TauCeti.CategoryTheory.shortExact_map_cechComplexFunctor)}`shortExact_map_cechComplexFunctor`
+supplies this hypothesis from short exactness on family intersections; no exactness at other objects
+is needed. For an objectwise short exact sequence a proof hS that $`S` is short exact
+({name}`CategoryTheory.ShortComplex.ShortExact`), use throughout the API below, for each index
+$`j`, the proof
+{name (full := CategoryTheory.ShortComplex.ShortExact.map_of_exact)}`ShortExact.map_of_exact`
+for hS applied to the Čech complex functor {name}`CategoryTheory.cechComplexFunctor` of the
+family of objects underlying $`E(j)`. In particular this applies to the
+point-neighborhood cover system and module coefficients on any topological space. A short
+exact sequence of sheaves need not be exact on sections.
 
-The connecting map `cechCohomologyδ` is induced by the native connecting maps of the
-fixed-family complexes. `cechCohomologyι_app_δ` identifies it on every structure map, and
-`cechCohomologyδ_naturality` gives naturality in short exact coefficient sequences.
-`δ_comp_toCechCohomology_app` extends the identification to every family refined by the system
-on which the Čech complexes are short exact, through `toCechCohomology`.
-The three exactness lemmas describe all positions in the long exact sequence, whose
-initial map in degree zero is monic. With exact products, a morphism of coefficients whose kernel
-and cokernel have no Čech cohomology therefore induces isomorphisms on Čech cohomology
-(`isIso_cechCohomology_map_of_isZero_kernel_of_isZero_cokernel`), through its projection to the
-coimage and the inclusion of the image
-(`isIso_cechCohomology_map_coimage_π_of_isZero_kernel`,
-`isIso_cechCohomology_map_image_ι_of_isZero_cokernel`). This compares a presheaf with its
-sheafification using its locally zero kernel and cokernel.
+The connecting map {forward (full := TauCeti.CategoryTheory.cechCohomologyδ)}`cechCohomologyδ` is
+induced by the native connecting maps of the fixed-family complexes.
+{forward (full := TauCeti.CategoryTheory.cechCohomologyι_app_δ)}`cechCohomologyι_app_δ` identifies
+it on every structure map, and
+{forward (full := TauCeti.CategoryTheory.cechCohomologyδ_naturality)}`cechCohomologyδ_naturality`
+gives naturality in short exact coefficient sequences.
+{forward (full := TauCeti.CategoryTheory.δ_comp_toCechCohomology_app)}`δ_comp_toCechCohomology_app`
+extends the identification to every family refined by the system on which the Čech complexes are
+short exact, through {name (full := TauCeti.CategoryTheory.toCechCohomology)}`toCechCohomology`. The
+three exactness lemmas describe all positions in the long exact sequence, whose initial map in
+degree zero is monic. With exact products, a morphism of coefficients whose kernel and cokernel have
+no Čech cohomology therefore induces isomorphisms on Čech cohomology
+({forward (full := TauCeti.CategoryTheory.isIso_cechCohomology_map_of_isZero_kernel_of_isZero_cokernel)}`isIso_cechCohomology_map_of_isZero_kernel_of_isZero_cokernel`),
+through its projection to the coimage and the inclusion of the image
+({forward (full := TauCeti.CategoryTheory.isIso_cechCohomology_map_coimage_π_of_isZero_kernel)}`isIso_cechCohomology_map_coimage_π_of_isZero_kernel`,
+{forward (full := TauCeti.CategoryTheory.isIso_cechCohomology_map_image_ι_of_isZero_cokernel)}`isIso_cechCohomology_map_image_ι_of_isZero_cokernel`).
+This compares a presheaf with its sheafification using its locally zero kernel and cokernel.
 
-The construction follows the Stacks Project, Cohomology of Sheaves, §20.15 (tag 09UY).
-It uses Mathlib's `ShortComplex.ShortExact.δ` and its naturality, and exactness of colimits;
-there is no choice of cocycle lifts in the cover colimit.
+The construction follows the Stacks Project, Cohomology of Sheaves, §20.15 (tag 09UY). It uses
+Mathlib's {name (full := CategoryTheory.ShortComplex.ShortExact.δ)}`ShortComplex.ShortExact.δ` and
+its naturality, and exactness of colimits; there is no choice of cocycle lifts in the cover colimit.
 -/
 
 public section
@@ -137,9 +149,9 @@ theorem cechCohomologyδ_comp (n : ℕ) :
     exact (hS j).δ_comp n (n + 1) rfl
   exact (colim.map_comp _ _).symm.trans ((congrArg colim.map h).trans (colim.map_zero _ _))
 
-/-- **The connecting map on a refined family.** For a family `U` refined by a member of the
+/-- *The connecting map on a refined family.* For a family {lean}`U` refined by a member of the
 directed system, on which the sequence of Čech complexes is short exact, the connecting map of
-these Čech complexes is compatible with `cechCohomologyδ` through `toCechCohomology`. -/
+these Čech complexes is compatible with {name}`cechCohomologyδ` through {name}`toCechCohomology`. -/
 @[reassoc]
 theorem δ_comp_toCechCohomology_app [IsDirectedOrder J] (U : FormalCoproduct.{w} C)
     (hU : ∃ j, Nonempty (E j ⟶ U)) (hSU : (S.map (cechComplexFunctor U.obj)).ShortExact)
@@ -241,8 +253,9 @@ theorem isIso_cechCohomology_map_f_of_isZero
 
 variable [AB4StarOfSize.{w} A] {P Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q)
 
-/-- With exact products, the projection `P ⟶ coim α` induces isomorphisms on Čech cohomology if
-the kernel of `α` has zero Čech cohomology in every degree. -/
+/-- With exact products, the projection $`P \longrightarrow \operatorname{coim}(\alpha)` induces
+isomorphisms on Čech cohomology if the kernel of {lean}`α` has zero Čech cohomology in every degree.
+-/
 theorem isIso_cechCohomology_map_coimage_π_of_isZero_kernel
     (hK : ∀ n, IsZero ((cechCohomology A E hE n).obj (kernel α))) (n : ℕ) :
     IsIso ((cechCohomology A E hE n).map (Abelian.coimage.π α)) :=
@@ -251,8 +264,8 @@ theorem isIso_cechCohomology_map_coimage_π_of_isZero_kernel
     (fun _ ↦ ShortComplex.ShortExact.map_of_exact
       { exact := ShortComplex.cokernelSequence_exact _ } _) hK n
 
-/-- With exact products, the inclusion `im α ⟶ Q` induces isomorphisms on Čech cohomology if the
-cokernel of `α` has zero Čech cohomology in every degree. -/
+/-- With exact products, the inclusion $`im \alpha \longrightarrow Q` induces isomorphisms on Čech
+cohomology if the cokernel of {lean}`α` has zero Čech cohomology in every degree. -/
 theorem isIso_cechCohomology_map_image_ι_of_isZero_cokernel
     (hC : ∀ n, IsZero ((cechCohomology A E hE n).obj (cokernel α))) (n : ℕ) :
     IsIso ((cechCohomology A E hE n).map (Abelian.image.ι α)) :=
@@ -261,7 +274,7 @@ theorem isIso_cechCohomology_map_image_ι_of_isZero_cokernel
     (fun _ ↦ ShortComplex.ShortExact.map_of_exact
       { exact := ShortComplex.kernelSequence_exact _ } _) hC n
 
-/-- **Čech cohomology inverts morphisms with Čech-acyclic kernel and cokernel.** With exact
+/-- *Čech cohomology inverts morphisms with Čech-acyclic kernel and cokernel.* With exact
 products, a morphism of coefficients whose kernel and cokernel have zero Čech cohomology in every
 degree induces isomorphisms on Čech cohomology. -/
 theorem isIso_cechCohomology_map_of_isZero_kernel_of_isZero_cokernel

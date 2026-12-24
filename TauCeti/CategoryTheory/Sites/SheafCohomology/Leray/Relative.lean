@@ -8,40 +8,48 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Comp.SpectralSequenceAbutment
 public import TauCeti.CategoryTheory.Abelian.RightDerived
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.HigherDirectImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Leray spectral sequence
 
-Let `v : B ⥤ C` and `u : C ⥤ D` be continuous functors between sites `(B, I)`, `(C, J)` and
-`(D, K)`, and let `A` be an abelian category (for instance `A = AddCommGrpCat`, or modules over
-a ring). Write `g_* = v.sheafPushforwardContinuous` and `f_* = u.sheafPushforwardContinuous` for
-the direct images on `A`-valued sheaves, so that `(g ∘ f)_* = g_* ∘ f_*` is the direct image
-along `v ⋙ u`. For a sheaf `F` on `D`, the spectral sequence of the
-composite of the right derived functors of `f_*` and `g_*` has page two
-`E₂^{p,q} = Rᵖg_* Rᵠf_* F` (`CategoryTheory.Functor.relativeLeraySpectralSequenceSecondPageXIso`),
-natural in `F`, and strongly converges to the filtration of its abutment defined by the
-truncations of `Rf_* F[0]`
-(`CategoryTheory.Functor.relativeLeraySpectralSequenceStrongConvergence`).
-When `f_*` has an inverse image `f⁻¹ = u.sheafPullback` preserving finite limits, `f_*` sends
-K-injective complexes to K-injective complexes, and the abutment in degree `n` is the higher
-direct image `R^n(g ∘ f)_* F` along the composite
-(`CategoryTheory.Functor.relativeLeraySpectralObjectAbutmentIso`), naturally in `F`. This is the
-relative Leray spectral sequence `Rᵖg_* Rᵠf_* F ⇒ R^{p+q}(g ∘ f)_* F`.
+Let $`v \colon B \to C` and $`u \colon C \to D` be continuous functors between sites $`(B, I)`,
+$`(C, J)` and $`(D, K)`, and let $`A` be an abelian category (for instance
+{forward_lean}`A = AddCommGrpCat`, or modules over a ring). Write $`g_*` =
+{name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`v` and $`f_*` =
+{name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`u` for the direct images on
+$`A`-valued sheaves, so that $`(g \circ f)_* = g_* \circ f_*` is the direct image along $`v \ggg u`.
+For a sheaf $`F` on $`D`, the spectral sequence of the composite of the right derived functors of
+$`f_*` and $`g_*` has page two $`E_2^{p,q} = R^p g_* R^q f_* F`
+({forward}`CategoryTheory.Functor.relativeLeraySpectralSequenceSecondPageXIso`), natural in $`F`,
+and strongly converges to the filtration of its abutment defined by the truncations of $`Rf_* F[0]`
+({forward}`CategoryTheory.Functor.relativeLeraySpectralSequenceStrongConvergence`). When $`f_*` has
+an inverse image $`f^{-1}` = {name}`CategoryTheory.Functor.sheafPullback` of $`u` preserving finite
+limits, $`f_*` sends K-injective complexes to K-injective complexes, and the abutment in degree $`n`
+is the higher direct image $`R^n(g \circ f)_* F` along the composite
+({forward}`CategoryTheory.Functor.relativeLeraySpectralObjectAbutmentIso`), naturally in $`F`. This
+is the relative Leray spectral sequence $`R^p g_* R^q f_* F \Rightarrow R^{p+q}(g \circ f)_* F`.
 
-Everything is the instance `F = f_*`, `G = g_*` of the spectral sequence of a composite of right
-derived functors, `CategoryTheory.Functor.rightDerivedCompSpectralSequence`, with the abutment
-`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction` transported along
-`(g ∘ f)_* ≅ g_* ∘ f_*` (`CategoryTheory.Functor.sheafPushforwardContinuousComp`).
+Everything is the instance $`F = f_*`, $`G = g_*` of the spectral sequence of a composite of right
+derived functors, {name}`CategoryTheory.Functor.rightDerivedCompSpectralSequence`, with the abutment
+{name}`CategoryTheory.Functor.rightDerivedCompSpectralObjectAbutmentIsoOfAdjunction` transported
+along $`(g \circ f)_* \cong g_* \circ f_*`
+({name}`CategoryTheory.Functor.sheafPushforwardContinuousComp`).
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.relativeLeraySpectralSequence`: the relative Leray spectral sequence,
-  first quadrant, with `relativeLeraySpectralSequenceStrongConvergence`.
-* `CategoryTheory.Functor.relativeLeraySpectralSequenceSecondPageXIso`: page two is
-  `Rᵖg_* Rᵠf_* F`, with its naturality in `F`.
-* `CategoryTheory.Functor.relativeLeraySpectralObjectAbutmentIso`: the abutment in degree `n` is
-  `Rⁿ(g ∘ f)_* F` when `u.sheafPullback` preserves finite limits, with its explicit form
-  (`relativeLeraySpectralObjectAbutmentIso_hom`) and its naturality in `F`.
+* {forward}`CategoryTheory.Functor.relativeLeraySpectralSequence`: the relative Leray spectral
+  sequence, first quadrant, with
+  {forward (full := CategoryTheory.Functor.relativeLeraySpectralSequenceStrongConvergence)}`relativeLeraySpectralSequenceStrongConvergence`.
+* {forward}`CategoryTheory.Functor.relativeLeraySpectralSequenceSecondPageXIso`: page two is
+  $`R^p g_* R^q f_* F`, with its naturality in $`F`.
+* {forward}`CategoryTheory.Functor.relativeLeraySpectralObjectAbutmentIso`: the abutment in degree
+  $`n` is $`R^n(g \circ f)_* F` when {name}`CategoryTheory.Functor.sheafPullback` of $`u` preserves
+  finite limits, with its explicit form
+  ({forward (full := CategoryTheory.Functor.relativeLeraySpectralObjectAbutmentIso_hom)}`relativeLeraySpectralObjectAbutmentIso_hom`)
+  and its naturality in $`F`.
 
 ## References
 
@@ -69,28 +77,29 @@ variable {B C D : Type*} [Category* B] [Category* C] [Category* D]
   [TauCeti.HasKInjectiveResolutions (Sheaf J A)]
   [HasDerivedCategory.{w₃} (Sheaf I A)]
 
-/-- The relative Leray spectral object of `f_* = u.sheafPushforwardContinuous` and
-`g_* = v.sheafPushforwardContinuous`, as a functor of the sheaf on `D`: the truncations
-of `Rf_* F[0]` under `H⁰ ∘ Rg_*`. -/
+/-- The relative Leray spectral object of $`f_* = \operatorname{sheafPushforwardContinuous}(u)` and
+$`g_*` = {name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`v`, as a functor of the
+sheaf on {lean}`D`: the truncations of $`Rf_* F[0]` under $`H^0 \circ Rg_*`. -/
 noncomputable abbrev relativeLeraySpectralObjectFunctor :
     Sheaf K A ⥤ Abelian.SpectralObject (Sheaf I A) EInt :=
   (u.sheafPushforwardContinuous A J K).rightDerivedCompSpectralObjectFunctor
     (v.sheafPushforwardContinuous A I J)
 
-/-- The relative Leray spectral object of a sheaf `F` on `D`. -/
+/-- The relative Leray spectral object of a sheaf {lean}`F` on {lean}`D`. -/
 noncomputable abbrev relativeLeraySpectralObject (F : Sheaf K A) :
     Abelian.SpectralObject (Sheaf I A) EInt :=
   (relativeLeraySpectralObjectFunctor v u A I J K).obj F
 
-/-- The relative Leray spectral sequence of a sheaf `F` on `D`, supported in the first quadrant:
-its page two is `Rᵖg_* Rᵠf_* F` (`relativeLeraySpectralSequenceSecondPageXIso`), and it converges
-to the abutment of `relativeLeraySpectralObject`. When `u.sheafPullback` preserves finite limits,
-this abutment is `R^{p+q}(g ∘ f)_* F` (`relativeLeraySpectralObjectAbutmentIso`). -/
+/-- The relative Leray spectral sequence of a sheaf {lean}`F` on {lean}`D`, supported in the first
+quadrant: its page two is $`R^p g_* R^q f_* F`
+({forward}`relativeLeraySpectralSequenceSecondPageXIso`), and it converges to the abutment of
+{name}`relativeLeraySpectralObject`. When {lean}`u.sheafPullback` preserves finite limits, this
+abutment is $`R^{p+q}(g \circ f)_* F` ({forward}`relativeLeraySpectralObjectAbutmentIso`). -/
 noncomputable abbrev relativeLeraySpectralSequence (F : Sheaf K A) :=
   (relativeLeraySpectralObject v u A I J K F).spectralSequence coreE₂Cohomological
 
 /-- The relative Leray spectral sequence strongly converges in every total degree to the finite
-filtration of its abutment defined by the truncations of `Rf_* F[0]`. -/
+filtration of its abutment defined by the truncations of $`Rf_* F[0]`. -/
 noncomputable def relativeLeraySpectralSequenceStrongConvergence
     (F : Sheaf K A) :
     (relativeLeraySpectralSequence v u A I J K F).StrongConvergence
@@ -100,8 +109,8 @@ noncomputable def relativeLeraySpectralSequenceStrongConvergence
     (u.sheafPushforwardContinuous A J K)
     (v.sheafPushforwardContinuous A I J) F
 
-/-- The degree `p, q` term on page two of the relative Leray spectral sequence is
-`Rᵖg_* Rᵠf_* F`. -/
+/-- The degree $`p, q` term on page two of the relative Leray spectral sequence is
+$`R^p g_* R^q f_* F`. -/
 noncomputable def relativeLeraySpectralSequenceSecondPageXIso (F : Sheaf K A)
     (p q : ℕ) :
     ((relativeLeraySpectralSequence v u A I J K F).page 2).X (p, q) ≅
@@ -130,9 +139,10 @@ lemma relativeLeraySpectralSequenceSecondPageXIso_hom_naturality
 variable [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
   [PreservesFiniteLimits (u.sheafPullback A J K)] [(v ⋙ u).IsContinuous I K]
 
-/-- If the inverse image `f⁻¹ = u.sheafPullback` preserves finite limits, the abutment in degree
-`n` of the relative Leray spectral sequence is the higher direct image `Rⁿ(g ∘ f)_* F` along the
-composite `v ⋙ u` (Stacks, Lemma 21.14.7 (0734)). -/
+/-- If the inverse image $`f^{-1}` = {name}`CategoryTheory.Functor.sheafPullback` of $`u` preserves
+finite limits, the abutment in degree {lean}`n` of the relative Leray spectral sequence is the
+higher direct image $`R^n(g \circ f)_* F` along the composite {lean}`v ⋙ u` (Stacks, Lemma 21.14.7
+(0734)). -/
 noncomputable def relativeLeraySpectralObjectAbutmentIso (F : Sheaf K A) (n : ℕ) :
     (relativeLeraySpectralObject v u A I J K F).abutment n ≅
       ((v ⋙ u).sheafHigherDirectImage A I K n).obj F :=
@@ -144,8 +154,8 @@ noncomputable def relativeLeraySpectralObjectAbutmentIso (F : Sheaf K A) (n : �
 
 omit [HasInjectiveResolutions (Sheaf J A)] [EnoughInjectives (Sheaf J A)] in
 /-- The abutment identification of the relative Leray spectral sequence is the identification of
-the abutment of the composite spectral sequence with `Rⁿ(g_* ∘ f_*) F`
-(`rightDerivedCompHomologyIso`), followed by `Rⁿ(g_* ∘ f_*) ≅ Rⁿ(g ∘ f)_*`. -/
+the abutment of the composite spectral sequence with $`R^n(g_* \circ f_*) F`
+({name}`rightDerivedCompHomologyIso`), followed by $`R^n(g_* \circ f_*) \cong R^n(g \circ f)_*`. -/
 lemma relativeLeraySpectralObjectAbutmentIso_hom (F : Sheaf K A) (n : ℕ) :
     (relativeLeraySpectralObjectAbutmentIso v u A I J K F n).hom =
       (TStructure.t.abutmentMapHomologicalFunctorSpectralObjectIso

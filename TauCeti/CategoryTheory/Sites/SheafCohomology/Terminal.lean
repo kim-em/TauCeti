@@ -8,36 +8,43 @@ module
 public import TauCeti.CategoryTheory.Sites.ConstantSheaf
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaf cohomology at a terminal object
 
-Mathlib carries two accounts of the cohomology of an abelian sheaf `F` on a site `(C, J)`:
+Mathlib carries two accounts of the cohomology of an abelian sheaf $`F` on a site $`(C, J)`:
 
-* `CategoryTheory.Sheaf.H F n`, the `Ext`-groups from the constant sheaf `ℤ`, which is the
-  cohomology of the site as a whole;
-* `CategoryTheory.Sheaf.H' F n X`, the `Ext`-groups from the sheafification of the free abelian
-  presheaf on `yoneda.obj X`, which is the cohomology of the object `X`.
+* {name}`CategoryTheory.Sheaf.H` of $`F` in degree $`n`, the $`\operatorname{Ext}`-groups from the
+  constant sheaf $`\mathbb{Z}`, which is the cohomology of the site as a whole;
+* {forward}`CategoryTheory.Sheaf.H'` of $`F` in degree $`n` at $`X`, the
+  $`\operatorname{Ext}`-groups from the sheafification of the free abelian presheaf on
+  $`\operatorname{yoneda}(X)`, which is the cohomology of the object $`X`.
 
-They agree when `X` is a terminal object, and this file supplies that comparison. The abstract
-Mayer-Vietoris sequence of `Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris` is stated
-in terms of `Sheaf.H'`, so the comparison is what lets a covering of the whole site compute
-`Sheaf.H`. The source comparison identifies the free generator with the constant section one,
-as characterized by `Limits.IsTerminal.freeYonedaSheafSectionsEquiv_inv_comp`. This makes the
-terminal-object comparison compatible with inverse image on sheaf cohomology.
+They agree when $`X` is a terminal object, and this file supplies that comparison. The abstract
+Mayer-Vietoris sequence of
+{module -checked}`Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris` is stated in terms of
+{name (full := CategoryTheory.Sheaf.H')}`Sheaf.H'`, so the comparison is what lets a covering of the
+whole site compute {name (full := CategoryTheory.Sheaf.H)}`Sheaf.H`. The source comparison
+identifies the free generator with the constant section one, as characterized by
+{forward (full := CategoryTheory.Limits.IsTerminal.freeYonedaSheafSectionsEquiv_inv_comp)}`Limits.IsTerminal.freeYonedaSheafSectionsEquiv_inv_comp`.
+This makes the terminal-object comparison compatible with inverse image on sheaf cohomology.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.extFunctorObjIsoFunctorH`: Mathlib's sheaf cohomology functor
-  `Sheaf.functorH` as the functor `Extⁿ(ℤ, -)` out of the constant integral sheaf;
-* `CategoryTheory.Sheaf.cohomologyPresheafEvaluationIsoFunctorH`: the comparison as a natural
-  isomorphism in the coefficient sheaf;
-* `CategoryTheory.Sheaf.cohomologyPresheafObjIsoH`: its specialization
-  `Hⁿ(T, F) ≅ Hⁿ(F)` at a terminal object `T`, as an isomorphism of abelian groups;
-* `CategoryTheory.Sheaf.subsingleton_H_iff_subsingleton_H'`: in particular, the cohomology of
-  the site vanishes in some degree exactly when that of a terminal object does;
-* `CategoryTheory.Sheaf.H.equiv₀_cohomologyPresheafObjIsoH_hom_apply`: in degree `0` the
-  comparison is the identity on sections over `T`.
+* {forward}`TauCeti.CategoryTheory.extFunctorObjIsoFunctorH`: Mathlib's sheaf cohomology functor
+  {name (full := CategoryTheory.Sheaf.functorH)}`Sheaf.functorH` as the functor
+  $`\operatorname{Ext}^n(\mathbb{Z}, -)` out of the constant integral sheaf;
+* {forward}`CategoryTheory.Sheaf.cohomologyPresheafEvaluationIsoFunctorH`: the comparison as a
+  natural isomorphism in the coefficient sheaf;
+* {forward}`CategoryTheory.Sheaf.cohomologyPresheafObjIsoH`: its specialization
+  $`H^n(T, F) \cong H^n(F)` at a terminal object $`T`, as an isomorphism of abelian groups;
+* {forward}`CategoryTheory.Sheaf.subsingleton_H_iff_subsingleton_H'`: in particular, the cohomology
+  of the site vanishes in some degree exactly when that of a terminal object does;
+* {forward}`CategoryTheory.Sheaf.H.equiv₀_cohomologyPresheafObjIsoH_hom_apply`: in degree $`0` the
+  comparison is the identity on sections over $`T`.
 
 Terminal-object comparisons identify the native section restriction and cohomology maps.
 -/
@@ -58,9 +65,9 @@ noncomputable section
 
 variable [HasSheafify J AddCommGrpCat.{v}] [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
 
-/-- Mathlib's sheaf cohomology functor `Sheaf.functorH J n` is the functor `Extⁿ(ℤ, -)` out of
-the constant integral sheaf: the components are identities, and `Sheaf.H.map` is postcomposition
-of `Ext` classes. -/
+/-- Mathlib's sheaf cohomology functor {lean}`Sheaf.functorH J n` is the functor
+$`\operatorname{Ext}^n(\mathbb{Z}, -)` out of the constant integral sheaf: the components are
+identities, and {name}`Sheaf.H.map` is postcomposition of $`\operatorname{Ext}` classes. -/
 def extFunctorObjIsoFunctorH (n : ℕ) :
     (_root_.CategoryTheory.Abelian.extFunctor n).obj
         (op ((constantSheaf J AddCommGrpCat.{v}).obj (AddCommGrpCat.of (ULift ℤ)))) ≅
@@ -69,13 +76,13 @@ def extFunctorObjIsoFunctorH (n : ℕ) :
     ext x
     exact (_root_.CategoryTheory.Sheaf.H.map_apply f x).symm)
 
-/-- The comparison with `Sheaf.functorH` is the identity on `Ext` classes. -/
+/-- The comparison with {name}`Sheaf.functorH` is the identity on $`\operatorname{Ext}` classes. -/
 lemma extFunctorObjIsoFunctorH_hom_app_apply (n : ℕ) {F : Sheaf J AddCommGrpCat.{v}}
     (x : _root_.CategoryTheory.Sheaf.H F n) :
     (extFunctorObjIsoFunctorH n).hom.app F x = x := by
   rfl
 
-/-- The inverse comparison with `Sheaf.functorH` is the identity on cohomology classes. -/
+/-- The inverse comparison with {name}`Sheaf.functorH` is the identity on cohomology classes. -/
 lemma extFunctorObjIsoFunctorH_inv_app_apply (n : ℕ) {F : Sheaf J AddCommGrpCat.{v}}
     (x : _root_.CategoryTheory.Sheaf.H F n) :
     (extFunctorObjIsoFunctorH n).inv.app F x = x := by
@@ -134,8 +141,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{v}] [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
 
 variable (J) in
-/-- At a terminal object `T`, the cohomology presheaf evaluated at `T` is the cohomology of the
-site, naturally in the coefficient sheaf. -/
+/-- At a terminal object {lean}`T`, the cohomology presheaf evaluated at {lean}`T` is the cohomology
+of the site, naturally in the coefficient sheaf. -/
 noncomputable def cohomologyPresheafEvaluationIsoFunctorH (n : ℕ) {T : C} (hT : IsTerminal T) :
     cohomologyPresheafFunctor J n ⋙ (evaluation Cᵒᵖ AddCommGrpCat.{w}).obj (op T) ≅
       functorH J n :=
@@ -173,8 +180,8 @@ namespace CategoryTheory.Sheaf
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{v}] [HasExt.{v} (Sheaf J AddCommGrpCat.{v})]
 
-/-- In degree `0`, the terminal-object comparison is compatible with the identifications of both
-`H⁰(T, F)` and `H⁰(F)` with the sections of `F` over the terminal object `T`. -/
+/-- In degree $`0`, the terminal-object comparison is compatible with the identifications of both
+$`H^0(T, F)` and $`H^0(F)` with the sections of {lean}`F` over the terminal object {lean}`T`. -/
 lemma H.equiv₀_cohomologyPresheafObjIsoH_hom_apply (F : Sheaf J AddCommGrpCat.{v})
     {T : C} (hT : IsTerminal T) (x : F.H' 0 T) :
     H.equiv₀ F hT ((F.cohomologyPresheafObjIsoH 0 hT).hom x) =

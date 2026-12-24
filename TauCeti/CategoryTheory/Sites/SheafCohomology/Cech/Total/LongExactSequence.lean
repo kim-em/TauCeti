@@ -10,57 +10,72 @@ public import TauCeti.Algebra.Homology.TotalComplex.ShortExact
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Exact
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact coefficient sequence of Čech hypercohomology
 
-A sequence of presheaves of integer-graded complexes whose total Čech complexes are short exact
-on every chosen family gives a long exact sequence of Čech hypercohomology, for any system of
-families with exact colimits:
-`⋯ ⟶ Hⁿ(P₂) ⟶ Hⁿ(P₃) ⟶ Hⁿ⁺¹(P₁) ⟶ Hⁿ⁺¹(P₂) ⟶ ⋯`, in every integer degree.
+A sequence of presheaves of integer-graded complexes whose total Čech complexes are short exact on
+every chosen family gives a long exact sequence of Čech hypercohomology, for any system of families
+with exact colimits:
+$`\cdots \longrightarrow H^n(P_2) \longrightarrow H^n(P_3) \longrightarrow H^{n+1}(P_1) \longrightarrow H^{n+1}(P_2) \longrightarrow \cdots`,
+in every integer degree.
 
-The connecting map `cechHypercohomologyδ` is induced by the native connecting maps of the
-fixed-family total complexes. `cechHypercohomologyι_app_δ` identifies it on every structure map,
-and `cechHypercohomologyδ_naturality` gives naturality in coefficient sequences. The three
-exactness lemmas describe all positions in the long exact sequence.
+The connecting map
+{forward (full := TauCeti.CategoryTheory.cechHypercohomologyδ)}`cechHypercohomologyδ` is induced by
+the native connecting maps of the fixed-family total complexes.
+{forward (full := TauCeti.CategoryTheory.cechHypercohomologyι_app_δ)}`cechHypercohomologyι_app_δ`
+identifies it on every structure map, and
+{forward (full := TauCeti.CategoryTheory.cechHypercohomologyδ_naturality)}`cechHypercohomologyδ_naturality`
+gives naturality in coefficient sequences. The three exactness lemmas describe all positions in the
+long exact sequence.
 
-The hypothesis is supplied by `shortExact_map_cechTotalComplexFunctor` for a sequence of presheaves
-of complexes which is short exact at the finite products of members, when the coefficient category
-has exact products of the Čech shapes and exact coproducts indexed by types in `Type`, as categories
-of modules do. For an objectwise short exact sequence `hS : S.ShortExact`, use
-`fun j ↦ shortExact_map_cechTotalComplexFunctor _ S fun _ _ ↦ hS.map_of_exact _` throughout the
-API below. In particular this applies to the point-neighborhood cover system
-`TauCeti.Topology.cechHypercohomology` and objectwise short exact sequences of presheaves of
-complexes of modules on any topological space, such as the objectwise mapping-cone sequences
-`0 ⟶ Q ⟶ cone(α) ⟶ P[1] ⟶ 0` and the sequences of stupid truncations, which are split in each
-degree. A short exact sequence of complexes of sheaves need not be exact on sections.
+The hypothesis is supplied by
+{forward (full := TauCeti.CategoryTheory.shortExact_map_cechTotalComplexFunctor)}`shortExact_map_cechTotalComplexFunctor`
+for a sequence of presheaves of complexes which is short exact at the finite products of members,
+when the coefficient category has exact products of the Čech shapes and exact coproducts indexed by
+types in {lean}`Type`, as categories of modules do. For an objectwise short exact sequence $`hS` of
+type {name}`CategoryTheory.ShortComplex.ShortExact` for $`S`, use the function sending each $`j` to
+{forward}`TauCeti.CategoryTheory.shortExact_map_cechTotalComplexFunctor` applied to $`S` and to
+{name}`CategoryTheory.ShortComplex.ShortExact.map_of_exact` of $`hS` throughout the API below. In
+particular this applies to the point-neighborhood cover system
+{name (scope := "TauCeti.Topology.Sheaves.Cech.Hypercohomology")}`TauCeti.Topology.cechHypercohomology`
+and objectwise short exact sequences of presheaves of complexes of modules on any topological space,
+such as the objectwise mapping-cone sequences
+$`0 \longrightarrow Q \longrightarrow \operatorname{cone}(\alpha) \longrightarrow P[1] \longrightarrow 0`
+and the sequences of stupid truncations, which are split in each degree. A short exact sequence of
+complexes of sheaves need not be exact on sections.
 
 The construction follows the ordinary long exact Čech sequence
-`TauCeti.CategoryTheory.cechCohomologyδ`, with total complexes in place of Čech complexes. It uses
-Mathlib's `HomologicalComplex.HomologySequence` and exactness of colimits; there is no choice of
-cocycle lifts in the cover colimit.
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.LongExactSequence")}`TauCeti.CategoryTheory.cechCohomologyδ`,
+with total complexes in place of Čech complexes. It uses Mathlib's
+{name}`HomologicalComplex.HomologySequence.snakeInput` and exactness of colimits; there is no choice
+of cocycle lifts in the cover colimit.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.cechHypercohomologyδ`: the connecting map from degree `n₀`
-  hypercohomology of `P₃` to degree `n₁` hypercohomology of `P₁`, for `n₀ + 1 = n₁`.
-* `TauCeti.CategoryTheory.cokernelCechTotalComplexIso`: the total Čech complex of the cokernel of
-  a monomorphism of presheaves of complexes is the cokernel of the total Čech complexes.
+* {forward}`TauCeti.CategoryTheory.cechHypercohomologyδ`: the connecting map from degree $`n_0`
+  hypercohomology of $`P_3` to degree $`n_1` hypercohomology of $`P_1`, for $`n_0 + 1 = n_1`.
+* {forward}`TauCeti.CategoryTheory.cokernelCechTotalComplexIso`: the total Čech complex of the
+  cokernel of a monomorphism of presheaves of complexes is the cokernel of the total Čech complexes.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.shortExact_map_cechTotalComplexFunctor`: total Čech complexes of a
-  sequence of presheaves of complexes which is short exact at the finite products of members.
-* `TauCeti.CategoryTheory.shortExact_cokernelSequence_map_cechTotalComplexFunctor`: total Čech
-  complexes of the cokernel sequence of a monomorphism of presheaves of complexes.
-* `TauCeti.CategoryTheory.cechHypercohomology_exact₁`,
-  `TauCeti.CategoryTheory.cechHypercohomology_exact₂` and
-  `TauCeti.CategoryTheory.cechHypercohomology_exact₃`: exactness of the long exact sequence.
-* `TauCeti.CategoryTheory.isIso_cechHypercohomology_map_g_of_isZero` and
-  `TauCeti.CategoryTheory.isIso_cechHypercohomology_map_f_of_isZero`: a coefficient with zero
-  hypercohomology in every degree does not change the hypercohomology of the other two.
-* `TauCeti.CategoryTheory.isIso_cechHypercohomologyδ_of_isZero`: if the middle coefficient has zero
-  hypercohomology in every degree, the connecting maps are isomorphisms.
+* {forward}`TauCeti.CategoryTheory.shortExact_map_cechTotalComplexFunctor`: total Čech complexes of
+  a sequence of presheaves of complexes which is short exact at the finite products of members.
+* {forward}`TauCeti.CategoryTheory.shortExact_cokernelSequence_map_cechTotalComplexFunctor`: total
+  Čech complexes of the cokernel sequence of a monomorphism of presheaves of complexes.
+* {forward}`TauCeti.CategoryTheory.cechHypercohomology_exact₁`,
+  {forward}`TauCeti.CategoryTheory.cechHypercohomology_exact₂` and
+  {forward}`TauCeti.CategoryTheory.cechHypercohomology_exact₃`: exactness of the long exact
+  sequence.
+* {forward}`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_g_of_isZero` and
+  {forward}`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_f_of_isZero`: a coefficient with
+  zero hypercohomology in every degree does not change the hypercohomology of the other two.
+* {forward}`TauCeti.CategoryTheory.isIso_cechHypercohomologyδ_of_isZero`: if the middle coefficient
+  has zero hypercohomology in every degree, the connecting maps are isomorphisms.
 
 ## References
 
@@ -85,11 +100,12 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   [HasCoproducts.{0} A] [AB4OfSize.{0} A]
   {ι : Type w} (U : ι → C) [∀ n : ℕ, HasExactLimitsOfShape (Discrete (Fin (n + 1) → ι)) A]
 
-/-- **Total Čech complexes of a coefficient sequence that is short exact on the members.** If a
+/-- *Total Čech complexes of a coefficient sequence that is short exact on the members.* If a
 sequence of presheaves of complexes becomes short exact after evaluation at every finite product
-`U (a 0) × ⋯ × U (a n)` of members of the family `U`, then its sequence of total Čech complexes
-for `U` is short exact. This needs exact products of the Čech shapes, for the Čech complexes of
-each internal degree, and exact countable coproducts, for the antidiagonals of the totals. -/
+$`U(a(0)) \times \cdots \times U(a(n))` of members of the family {lean}`U`, then its sequence of
+total Čech complexes for {lean}`U` is short exact. This needs exact products of the Čech shapes, for
+the Čech complexes of each internal degree, and exact countable coproducts, for the antidiagonals of
+the totals. -/
 theorem shortExact_map_cechTotalComplexFunctor (S : ShortComplex (Cᵒᵖ ⥤ CochainComplex A ℤ))
     (hS : ∀ (n : ℕ) (a : Fin (n + 1) → ι),
       (S.map ((evaluation Cᵒᵖ _).obj (op (∏ᶜ fun j ↦ U (a j))))).ShortExact) :
@@ -124,8 +140,8 @@ theorem shortExact_map_cechTotalComplexFunctor (S : ShortComplex (Cᵒᵖ ⥤ Co
         mono_f := ⟨fun _ _ _ ↦ (hzero S.X₁).eq_of_tgt _ _⟩
         epi_g := ⟨fun _ _ _ ↦ (hzero S.X₃).eq_of_src _ _⟩ }
 
-/-- The total Čech complexes of the cokernel sequence `P ⟶ Q ⟶ Q/P` of a monomorphism of
-presheaves of complexes are short exact. -/
+/-- The total Čech complexes of the cokernel sequence $`P \longrightarrow Q \longrightarrow Q/P` of
+a monomorphism of presheaves of complexes are short exact. -/
 lemma shortExact_cokernelSequence_map_cechTotalComplexFunctor
     {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P ⟶ Q) [Mono α] :
     ((ShortComplex.cokernelSequence α).map (cechTotalComplexFunctor U)).ShortExact :=
@@ -144,7 +160,7 @@ def cokernelCechTotalComplexIso {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P
   (cokernelIsCokernel _).coconePointUniqueUpToIso
     (shortExact_cokernelSequence_map_cechTotalComplexFunctor U α).gIsCokernel
 
-/-- The comparison `cokernelCechTotalComplexIso` is induced by the total Čech complex of the
+/-- The comparison {name}`cokernelCechTotalComplexIso` is induced by the total Čech complex of the
 projection onto the cokernel. -/
 @[reassoc (attr := simp)]
 lemma π_cokernelCechTotalComplexIso_hom {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P ⟶ Q) [Mono α] :
@@ -154,10 +170,10 @@ lemma π_cokernelCechTotalComplexIso_hom {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ
 
 variable {T : C} (hT : IsTerminal T)
 
-/-- **Two out of three for total Čech augmentations: the middle term.** If a sequence of presheaves
-of complexes is short exact at the terminal object and at every finite product of members of `U`,
-and the augmentations of the total Čech complexes of its outer terms are quasi-isomorphisms, then
-so is the augmentation for its middle term. -/
+/-- *Two out of three for total Čech augmentations: the middle term.* If a sequence of presheaves of
+complexes is short exact at the terminal object and at every finite product of members of {lean}`U`,
+and the augmentations of the total Čech complexes of its outer terms are quasi-isomorphisms, then so
+is the augmentation for its middle term. -/
 theorem quasiIso_cechTotalComplexAugmentation_X₂_of_shortExact
     (S : ShortComplex (Cᵒᵖ ⥤ CochainComplex A ℤ))
     (hST : (S.map ((evaluation Cᵒᵖ _).obj (op T))).ShortExact)
@@ -173,8 +189,8 @@ theorem quasiIso_cechTotalComplexAugmentation_X₂_of_shortExact
     ShortComplex.mapNatTrans_τ₃, cechTotalComplexAugmentationNatTrans_app] at this
   exact this h₁ h₃
 
-/-- **Two out of three for total Čech augmentations: the right term.** If a sequence of presheaves
-of complexes is short exact at the terminal object and at every finite product of members of `U`,
+/-- *Two out of three for total Čech augmentations: the right term.* If a sequence of presheaves of
+complexes is short exact at the terminal object and at every finite product of members of {lean}`U`,
 and the augmentations of the total Čech complexes of its left and middle terms are
 quasi-isomorphisms, then so is the augmentation for its right term. -/
 theorem quasiIso_cechTotalComplexAugmentation_X₃_of_shortExact

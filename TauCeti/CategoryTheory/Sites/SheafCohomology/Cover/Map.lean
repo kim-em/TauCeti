@@ -6,42 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of covers acting on sheaf cohomology
 
-Let `p : Y → X` and `p' : Y' → X'` be two covers and `g : X' → X`, `h : Y' → Y` morphisms with
-`p ∘ h = g ∘ p'`. On abelian sheaves, write `P = p⁻¹`, `P' = p'⁻¹`, `G = g⁻¹` and `Hf = h⁻¹`, and
-let `e : P ⋙ Hf ≅ G ⋙ P'` be the composite `h⁻¹ p⁻¹ ≅ (p ∘ h)⁻¹ = (g ∘ p')⁻¹ ≅ p'⁻¹ g⁻¹`. The
-induced map `h^♯ : Hⁿ(Y, p⁻¹ F) → Hⁿ(Y', p'⁻¹ g⁻¹ F)`, as in de Jong–van der Put, §3.6, is the
-cohomology pullback along `Hf` followed by `e` on coefficients. This file builds it from the
-functors alone, as `CategoryTheory.Sheaf.H.coverMap`, for exact functors `Hf` between categories
-of abelian sheaves on arbitrary sites. Only the exactness of the inverse images and the
-isomorphism `e` are used, so the statements apply to any commutative square of morphisms of
-sites, from one setting to another; no fibre product is assumed.
+Let $`p : Y \to X` and $`p' : Y' \to X'` be two covers and $`g : X' \to X`, $`h : Y' \to Y`
+morphisms with $`p \circ h = g \circ p'`. On abelian sheaves, write $`P = p^{-1}`, $`P' = p'^{-1}`,
+$`G = g^{-1}` and $`\mathit{Hf} = h^{-1}`, and let $`e : P \ggg \mathit{Hf} \cong G \ggg P'` be the
+composite $`h^{-1} p^{-1} \cong (p \circ h)^{-1} = (g \circ p')^{-1} \cong p'^{-1} g^{-1}`. The
+induced map $`h^\sharp : H^n(Y, p^{-1} F) \to H^n(Y', p'^{-1} g^{-1} F)`, as in de Jong–van der Put,
+§3.6, is the cohomology pullback along $`\mathit{Hf}` followed by $`e` on coefficients. This file
+builds it from the functors alone, as {forward}`CategoryTheory.Sheaf.H.coverMap`, for exact functors
+$`\mathit{Hf}` between categories of abelian sheaves on arbitrary sites. Only the exactness of the
+inverse images and the isomorphism $`e` are used, so the statements apply to any commutative square
+of morphisms of sites, from one setting to another; no fibre product is assumed.
 
-The comparison `ℤ_{Y'} ⟶ Hf ℤ_Y` is transported from `e` through the given identifications of
-the constant sheaves, so that the laws follow from the composition rules of `Sheaf.H.pullback`.
-The action `CategoryTheory.Sheaf.H.coverAction` of an endomorphism of a cover is the case
-`G = 𝟭`; see `TauCeti.CategoryTheory.Sites.SheafCohomology.Cover.Action`.
+The comparison $`\mathbb{Z}_{Y'} \longrightarrow \mathit{Hf}(\mathbb{Z}_Y)` is transported from $`e`
+through the given identifications of the constant sheaves, so that the laws follow from the
+composition rules of {name (full := CategoryTheory.Sheaf.H.pullback)}`Sheaf.H.pullback`. The action
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cover.Action")}`CategoryTheory.Sheaf.H.coverAction`
+of an endomorphism of a cover is the case $`G = 𝟭`; see
+{module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.Cover.Action`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.coverMap`: the map `Hⁿ(Y, P F) →+ Hⁿ(Y', P' (G F))` induced by a
-  square `(G, Hf, e)`.
-* `CategoryTheory.Sheaf.H.coverMap_comp_apply`: pasting two squares, as
-  `CategoryTheory.CatCommSq.vComp'`, gives the composite map, `(h ∘ h')^♯ = h'^♯ ∘ h^♯`.
-* `CategoryTheory.Sheaf.H.coverMap_congr`: transporting `e` along an isomorphism `Hf ≅ Hf₂` of
-  the top functors does not change the map.
-* `CategoryTheory.Sheaf.H.coverMap_congr_base`: transporting the square along an isomorphism
-  `G ≅ G₂` of the bottom functors changes the map by the induced map on coefficients.
-* `CategoryTheory.Sheaf.H.coverMap_id`: the identity square acts by the identity.
-* `CategoryTheory.Sheaf.H.coverMap_naturality`, `CategoryTheory.Sheaf.H.coverMap_δ`: naturality
-  in the coefficient sheaf and compatibility with connecting homomorphisms.
+* {forward}`CategoryTheory.Sheaf.H.coverMap`: the map of additive groups
+  $`H^n(Y, P(F)) \to H^n(Y', P'(G(F)))` induced by a square $`(G, \mathit{Hf}, e)`.
+* {forward}`CategoryTheory.Sheaf.H.coverMap_comp_apply`: pasting two squares, as
+  {name}`CategoryTheory.CatCommSq.vComp'`, gives the composite map,
+  $`(h \circ h')^\sharp = h'^\sharp \circ h^\sharp`.
+* {forward}`CategoryTheory.Sheaf.H.coverMap_congr`: transporting $`e` along an isomorphism
+  $`\mathit{Hf} \cong \mathit{Hf}_2` of the top functors does not change the map.
+* {forward}`CategoryTheory.Sheaf.H.coverMap_congr_base`: transporting the square along an
+  isomorphism $`G \cong G_2` of the bottom functors changes the map by the induced map on
+  coefficients.
+* {forward}`CategoryTheory.Sheaf.H.coverMap_id`: the identity square acts by the identity.
+* {forward}`CategoryTheory.Sheaf.H.coverMap_naturality`,
+  {forward}`CategoryTheory.Sheaf.H.coverMap_δ`: naturality in the coefficient sheaf and
+  compatibility with connecting homomorphisms.
 
 ## References
 
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*, Documenta Math.
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_, Documenta Math.
   1 (1996), §3.6.
 -/
 
@@ -72,11 +81,12 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
 
 noncomputable section
 
-/-- The map `h^♯ : Hⁿ(Y, P F) →+ Hⁿ(Y', P' (G F))` induced by an exact additive functor
-`Hf : Sheaf K Ab ⥤ Sheaf K' Ab` and an isomorphism `e : P ⋙ Hf ≅ G ⋙ P'`: the cohomology
-pullback along `Hf`, followed by `e` on coefficients. The comparison `ℤ_{K'} ⟶ Hf ℤ_K` of the
-pullback is `ℤ_{K'} ≅ P' ℤ_{J'} ≅ P' (G ℤ_J) ≅ Hf (P ℤ_J) ≅ Hf ℤ_K`, built from `ε'`, `εG`, `e`
-and `ε`. -/
+/-- The map $`h^\sharp : H^n(Y, P(F)) \to_{+} H^n(Y', P'(G(F)))` induced by an exact additive
+functor {lean}`Hf : Sheaf K Ab ⥤ Sheaf K' Ab` and an isomorphism {lean}`e : P ⋙ Hf ≅ G ⋙ P'`: the
+cohomology pullback along {lean}`Hf`, followed by {lean}`e` on coefficients. The comparison
+$`\mathbb{Z}_{K'} \longrightarrow \mathit{Hf}(\mathbb{Z}_K)` of the pullback is
+$`\mathbb{Z}_{K'} \cong P'(\mathbb{Z}_{J'}) \cong P'(G(\mathbb{Z}_J)) \cong \mathit{Hf}(P(\mathbb{Z}_J)) \cong \mathit{Hf}(\mathbb{Z}_K)`,
+built from {lean}`ε'`, {lean}`εG`, {lean}`e` and {lean}`ε`. -/
 def coverMap (Hf : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf K' AddCommGrpCat.{w}) [Hf.Additive]
     [PreservesFiniteLimits Hf] [PreservesFiniteColimits Hf] (e : P ⋙ Hf ≅ G ⋙ P')
     (F : Sheaf J AddCommGrpCat.{w}) (n : ℕ) : H (P.obj F) n →+ H (P'.obj (G.obj F)) n :=
@@ -86,15 +96,17 @@ def coverMap (Hf : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf K' AddCommGrpCat.{w}) [Hf
 variable (Hf : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf K' AddCommGrpCat.{w}) [Hf.Additive]
   [PreservesFiniteLimits Hf] [PreservesFiniteColimits Hf] (e : P ⋙ Hf ≅ G ⋙ P')
 
-/-- `h^♯ x` is the image under `e` of the cohomology pullback of `x` along `Hf`. -/
+/-- $`h^\sharp(x)` is the image under {lean}`e` of the cohomology pullback of {lean}`x` along
+{lean}`Hf`.
+-/
 lemma coverMap_apply (F : Sheaf J AddCommGrpCat.{w}) {n : ℕ} (x : H (P.obj F) n) :
     coverMap P ε P' ε' G εG Hf e F n x =
       H.map (e.hom.app F) n
         (pullback Hf (ε'.hom ≫ P'.map εG.hom ≫ e.inv.app _ ≫ Hf.map ε.inv) (P.obj F) n x) :=
   (rfl)
 
-/-- Transporting `e` along an isomorphism `φ : Hf ≅ Hf₂` of the top functors does not change
-the map; `P`, `P'`, `G` and the constant-sheaf isomorphisms stay fixed. -/
+/-- Transporting $`e` along an isomorphism {lean}`φ : Hf ≅ Hf₂` of the top functors does not change
+the map; {lean}`P`, {lean}`P'`, {lean}`G` and the constant-sheaf isomorphisms stay fixed. -/
 lemma coverMap_congr {Hf₂ : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf K' AddCommGrpCat.{w}}
     [Hf₂.Additive] [PreservesFiniteLimits Hf₂] [PreservesFiniteColimits Hf₂] (φ : Hf ≅ Hf₂)
     (e₂ : P ⋙ Hf₂ ≅ G ⋙ P') (F : Sheaf J AddCommGrpCat.{w}) (n : ℕ) :
@@ -107,9 +119,9 @@ lemma coverMap_congr {Hf₂ : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf K' AddCommGrpC
   rw [coverMap_apply, coverMap_apply, Iso.trans_hom, NatTrans.comp_app,
     Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, H.map_comp_apply, map_app_pullback, hκ]
 
-/-- Transporting the square along an isomorphism `ψ : G ≅ G₂` of the bottom functors changes
-the map by `P' (ψ F)` on coefficients; `P`, `P'`, `Hf` and the constant-sheaf isomorphisms of
-`P` and `P'` stay fixed. -/
+/-- Transporting the square along an isomorphism $`\psi : G \cong G_2` of the bottom functors
+changes the map by {lean}`P'.map (ψ.hom.app F)` on coefficients; {lean}`P`, {lean}`P'`, {lean}`Hf`
+and the constant-sheaf isomorphisms of {lean}`P` and {lean}`P'` stay fixed. -/
 lemma coverMap_congr_base {G₂ : Sheaf J AddCommGrpCat.{w} ⥤ Sheaf J' AddCommGrpCat.{w}}
     (ψ : G ≅ G₂) (F : Sheaf J AddCommGrpCat.{w}) {n : ℕ} (x : H (P.obj F) n) :
     coverMap P ε P' ε' G₂ (εG ≪≫ ψ.app _) Hf (e ≪≫ Functor.isoWhiskerRight ψ P') F n x =
@@ -145,7 +157,7 @@ lemma coverMap_naturality {F₁ F₂ : Sheaf J AddCommGrpCat.{w}} (f : F₁ ⟶ 
   exact e.hom.naturality f
 
 /-- The map commutes with the connecting homomorphisms of a short exact sequence of abelian
-sheaves on `(C, J)` whose images under `P` and under `G ⋙ P'` are short exact. -/
+sheaves on $`(C, J)` whose images under {lean}`P` and under {lean}`G ⋙ P'` are short exact. -/
 lemma coverMap_δ [P.PreservesZeroMorphisms] [(G ⋙ P').PreservesZeroMorphisms]
     {S : ShortComplex (Sheaf J AddCommGrpCat.{w})} (hS : (S.map P).ShortExact)
     (hS' : (S.map (G ⋙ P')).ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (x : H (P.obj S.X₃) n₀) :
@@ -173,9 +185,9 @@ variable {C'' : Type*} [Category* C''] {J'' : GrothendieckTopology C''}
   (Hf' : Sheaf K' AddCommGrpCat.{w} ⥤ Sheaf K'' AddCommGrpCat.{w}) [Hf'.Additive]
   [PreservesFiniteLimits Hf'] [PreservesFiniteColimits Hf'] (e' : P' ⋙ Hf' ≅ G' ⋙ P'')
 
-/-- **Pasting squares composes the maps**: `(h ∘ h')^♯ = h'^♯ ∘ h^♯`, where the pasted square
-`P ⋙ Hf ⋙ Hf' ≅ (G ⋙ G') ⋙ P''` is the vertical composite
-`CategoryTheory.CatCommSq.vComp'` of `e` and `e'`. -/
+/-- *Pasting squares composes the maps*: $`(h \circ h')^\sharp = h'^\sharp \circ h^\sharp`, where
+the pasted square {lean}`P ⋙ Hf ⋙ Hf' ≅ (G ⋙ G') ⋙ P''` is the vertical composite
+{name}`CategoryTheory.CatCommSq.vComp'` of {lean}`e` and {lean}`e'`. -/
 lemma coverMap_comp_apply (F : Sheaf J AddCommGrpCat.{w}) {n : ℕ} (x : H (P.obj F) n) :
     coverMap P ε P'' ε'' (G ⋙ G') (εG' ≪≫ G'.mapIso εG) (Hf ⋙ Hf')
         (CatCommSq.vComp' ⟨e⟩ ⟨e'⟩).iso F n x =

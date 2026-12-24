@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Opposites
 
+set_option doc.verso true
+
 /-!
 # Von Neumann regular categories
 
@@ -26,8 +28,8 @@ universe v u v' u'
 
 namespace TauCeti
 
-/-- A category is von Neumann regular when each morphism `f` has an inner inverse
-`g`, so that `f ≫ g ≫ f = f`. -/
+/-- A category is von Neumann regular when each morphism $`f` has an inner inverse
+$`g`, so that $`f \gg g \gg f = f`. -/
 class IsVonNeumannRegularCategory (C : Type u) [Category.{v} C] : Prop where
   exists_comp_comp_eq_self ⦃X Y : C⦄ (f : X ⟶ Y) : ∃ g : Y ⟶ X, f ≫ g ≫ f = f
 

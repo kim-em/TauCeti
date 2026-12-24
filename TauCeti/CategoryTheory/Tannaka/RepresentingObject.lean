@@ -13,61 +13,69 @@ public import TauCeti.Algebra.Category.ModuleCat.Biproducts
 public import TauCeti.Algebra.Category.ModuleCat.Kernels
 public import TauCeti.CategoryTheory.Abelian.SubquotientHull
 import TauCeti.LinearAlgebra.LinearMap.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representing object of a fibre functor on the hull of an object
 
-Let `ω : C ⥤ ModuleCat K` be an exact faithful functor from an abelian category to vector spaces
-over a field `K`; for the representability statements below, `C` and `ω` are also `K`-linear.
-For an object `T` with finite-dimensional fibre and an element `t : ω T`,
-`CategoryTheory.Functor.fiberSpan ω t` is the smallest subobject of `T` whose fibre contains `t`
-(`CategoryTheory.Functor.fiberSpan_le_iff`). Write `P` for it and `p : ω P` for the element
-mapping to `t`. Evaluation at `p`, `f ↦ ω f p`, is injective on `P ⟶ Y` for every `Y`, and the
-objects `Y` on which it is also surjective are closed under subobjects, quotients and finite
-direct sums.
+Let $`\omega : C \rightsquigarrow \operatorname{ModuleCat}(K)` be an exact faithful functor from an
+abelian category to vector spaces over a field $`K`; for the representability statements below, $`C`
+and $`\omega` are also $`K`-linear. For an object $`T` with finite-dimensional fibre and an element
+$`t : \omega T`, $`\operatorname{fiberSpan}(\omega, t)` is the smallest subobject of $`T` whose
+fibre contains $`t` ({forward}`CategoryTheory.Functor.fiberSpan_le_iff`). Write $`P` for it and
+$`p : \omega P` for the element mapping to $`t`. Evaluation at $`p`, $`f \mapsto \omega f p`, is
+injective on $`P \longrightarrow Y` for every $`Y`, and the objects $`Y` on which it is also
+surjective are closed under subobjects, quotients and finite direct sums.
 
-For an object `X` with finite-dimensional fibre, take for `T` the power `X ^ n` with
-`n = dim ω X`, and for `t` the point whose components form a basis of `ω X`. The resulting
-subobject `CategoryTheory.Functor.hullRepresenting ω X` of `X ^ n` represents `ω` on every
-quotient of a subobject of a finite direct sum of copies of `X`: for such `Y`, evaluation at `p`
-is a linear bijection `(P ⟶ Y) → ω Y`
-(`CategoryTheory.Functor.bijective_fiberSpanEval_hullBasisPoint`), natural in `Y`
-(`CategoryTheory.Functor.map_fiberSpanEval`). In particular `ω P` is identified with the
-endomorphisms of `P`. Moreover `P` is projective relative to these objects and every one of them
-is a quotient of a finite direct sum of copies of `P`
-(`CategoryTheory.Functor.exists_epi_biproduct_hullRepresenting`). This is the representing
-object `P_X` of the fibre functor restricted to the hull `⟨X⟩` of subquotients of finite direct
-sums of `X`, through which `⟨X⟩` is identified with finite-dimensional modules over the algebra
-of endomorphisms of the restricted fibre functor.
+For an object $`X` with finite-dimensional fibre, take for $`T` the power $`X^n` with
+$`n = \dim \omega X`, and for $`t` the point whose components form a basis of $`\omega X`. The
+resulting subobject $`\operatorname{hullRepresenting}(\omega, X)` of $`X^n` represents $`\omega` on
+every quotient of a subobject of a finite direct sum of copies of $`X`: for such $`Y`, evaluation at
+$`p` is a linear bijection $`(P \longrightarrow Y) \to \omega Y`
+({forward}`CategoryTheory.Functor.bijective_fiberSpanEval_hullBasisPoint`), natural in $`Y`
+({forward}`CategoryTheory.Functor.map_fiberSpanEval`). In particular $`\omega P` is identified with
+the endomorphisms of $`P`. Moreover $`P` is projective relative to these objects and every one of
+them is a quotient of a finite direct sum of copies of $`P`
+({forward}`CategoryTheory.Functor.exists_epi_biproduct_hullRepresenting`). This is the representing
+object $`P_X` of the fibre functor restricted to the hull $`\langle X\rangle` of subquotients of
+finite direct sums of $`X`, through which $`\langle X\rangle` is identified with finite-dimensional
+modules over the algebra of endomorphisms of the restricted fibre functor.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.fiberSpan`, `CategoryTheory.Functor.fiberSpanPoint`: the smallest
-  subobject whose fibre contains a given element, and the element of its fibre over it.
-* `CategoryTheory.Functor.fiberSpan_le_iff`: its universal property.
-* `CategoryTheory.Functor.map_fiberSpanPoint_eq_zero_iff`: evaluation at `fiberSpanPoint` is
-  injective on morphisms out of `fiberSpan`, and
-  `CategoryTheory.Functor.exists_comp_eq_of_map_fiberSpanPoint_mem` factors such a morphism
+* {forward}`CategoryTheory.Functor.fiberSpan`, {forward}`CategoryTheory.Functor.fiberSpanPoint`: the
+  smallest subobject whose fibre contains a given element, and the element of its fibre over it.
+* {forward}`CategoryTheory.Functor.fiberSpan_le_iff`: its universal property.
+* {forward}`CategoryTheory.Functor.map_fiberSpanPoint_eq_zero_iff`: evaluation at
+  {forward (full := CategoryTheory.Functor.fiberSpanPoint)}`fiberSpanPoint` is injective on
+  morphisms out of {forward (full := CategoryTheory.Functor.fiberSpan)}`fiberSpan`, and
+  {forward}`CategoryTheory.Functor.exists_comp_eq_of_map_fiberSpanPoint_mem` factors such a morphism
   through a monomorphism containing its value.
-* `CategoryTheory.Functor.surjective_map_fiberSpanPoint_of_mono`, `…_of_epi`, `…_biproduct`:
-  the objects on which evaluation is surjective are closed under subobjects, quotients and
-  finite direct sums.
-* `CategoryTheory.Functor.exists_comp_eq_of_epi`,
-  `CategoryTheory.Functor.exists_epi_biproduct_fiberSpan`: relative projectivity of
-  `fiberSpan`, and the objects it generates.
-* `CategoryTheory.Functor.fiberSpanEval`: evaluation as a linear map, natural in the target.
-* `CategoryTheory.Functor.hullBasisPoint`, `CategoryTheory.Functor.hullRepresenting`: the
-  basis point of `ω (X ^ n)` and the representing subobject `P_X`.
-* `CategoryTheory.Functor.bijective_fiberSpanEval_hullBasisPoint`: representability on
-  quotients of subobjects of finite powers of `X`, and
-  `CategoryTheory.Functor.exists_epi_biproduct_hullRepresenting`: `P_X` generates them.
-* `CategoryTheory.Functor.subquotientHull_hullRepresenting`,
-  `CategoryTheory.Functor.hullEvalEquiv`: `P_X` lies in the hull `⟨X⟩`, and evaluation at its
-  point is a linear equivalence `(P_X ⟶ Y) ≃ ω Y` for every `Y ∈ ⟨X⟩`.
+* {forward}`CategoryTheory.Functor.surjective_map_fiberSpanPoint_of_mono`,
+  {forward}`CategoryTheory.Functor.surjective_map_fiberSpanPoint_of_epi`,
+  {forward}`CategoryTheory.Functor.surjective_map_fiberSpanPoint_biproduct`: the objects on
+  which evaluation is surjective are closed under subobjects, quotients and finite direct sums.
+* {forward}`CategoryTheory.Functor.exists_comp_eq_of_epi`,
+  {forward}`CategoryTheory.Functor.exists_epi_biproduct_fiberSpan`: relative projectivity of
+  {forward (full := CategoryTheory.Functor.fiberSpan)}`fiberSpan`, and the objects it generates.
+* {forward}`CategoryTheory.Functor.fiberSpanEval`: evaluation as a linear map, natural in the
+  target.
+* {forward}`CategoryTheory.Functor.hullBasisPoint`,
+  {forward}`CategoryTheory.Functor.hullRepresenting`: the basis point of $`\omega (X^n)` and the
+  representing subobject $`P_X`.
+* {forward}`CategoryTheory.Functor.bijective_fiberSpanEval_hullBasisPoint`: representability on
+  quotients of subobjects of finite powers of $`X`, and
+  {forward}`CategoryTheory.Functor.exists_epi_biproduct_hullRepresenting`: $`P_X` generates them.
+* {forward}`CategoryTheory.Functor.subquotientHull_hullRepresenting`,
+  {forward}`CategoryTheory.Functor.hullEvalEquiv`: $`P_X` lies in the hull $`\langle X\rangle`, and
+  evaluation at its point is a linear equivalence $`(P_X \longrightarrow Y) \simeq \omega Y` for
+  every $`Y \in \langle X\rangle`.
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian categories*, Lemma 2.13 and its proof.
+* P. Deligne, J. S. Milne, _Tannakian categories_, Lemma 2.13 and its proof.
 -/
 
 public section
@@ -84,28 +92,28 @@ section FiberSpan
 
 variable (ω : C ⥤ ModuleCat.{w} K) {T : C}
 
-/-- The subobjects of `T` whose fibre contains `t`. -/
+/-- The subobjects of {lean}`T` whose fibre contains {lean}`t`. -/
 private def fiberSpanCandidates (t : ω.obj T) : Set (Subobject T) :=
   {Z | t ∈ LinearMap.range (ω.map Z.arrow).hom}
 
 private lemma top_mem_fiberSpanCandidates (t : ω.obj T) : ⊤ ∈ fiberSpanCandidates ω t :=
   (ModuleCat.epi_iff_surjective _).1 inferInstance t
 
-/-- The smallest subobject of `T` whose fibre contains `t`, chosen as a subobject of minimal
-fibre dimension among those whose fibre contains `t`. When `C` is abelian, `ω` is faithful and
-left exact and `ω T` is finite-dimensional, it is the least such subobject
-(`CategoryTheory.Functor.fiberSpan_le_iff`). -/
+/-- The smallest subobject of {lean}`T` whose fibre contains {lean}`t`, chosen as a subobject of
+minimal fibre dimension among those whose fibre contains {lean}`t`. When {lean}`C` is abelian,
+{lean}`ω` is faithful and left exact and $`\omega T` is finite-dimensional, it is the least such
+subobject ({forward}`CategoryTheory.Functor.fiberSpan_le_iff`). -/
 noncomputable def fiberSpan (t : ω.obj T) : Subobject T :=
   Function.argminOn (fun Z : Subobject T ↦ Module.finrank K (ω.obj Z)) (fiberSpanCandidates ω t)
     ⟨⊤, top_mem_fiberSpanCandidates ω t⟩
 
-/-- The fibre of `fiberSpan t` contains `t`. -/
+/-- The fibre of {lean}`ω.fiberSpan t` contains {lean}`t`. -/
 theorem mem_range_map_fiberSpan_arrow (t : ω.obj T) :
     t ∈ LinearMap.range (ω.map (ω.fiberSpan t).arrow).hom :=
   (Function.argminOn_mem _ (fiberSpanCandidates ω t) _ :
     ω.fiberSpan t ∈ fiberSpanCandidates ω t)
 
-/-- The element of the fibre of `fiberSpan t` lying over `t`. -/
+/-- The element of the fibre of {lean}`ω.fiberSpan t` lying over {lean}`t`. -/
 noncomputable def fiberSpanPoint (t : ω.obj T) : ω.obj (ω.fiberSpan t) :=
   (ω.mem_range_map_fiberSpan_arrow t).choose
 
@@ -114,7 +122,7 @@ theorem map_arrow_fiberSpanPoint (t : ω.obj T) :
     (ω.map (ω.fiberSpan t).arrow).hom (ω.fiberSpanPoint t) = t :=
   (ω.mem_range_map_fiberSpan_arrow t).choose_spec
 
-/-- Minimality of the fibre dimension of `fiberSpan t`. -/
+/-- Minimality of the fibre dimension of {lean}`ω.fiberSpan t`. -/
 private lemma finrank_fiberSpan_le (t : ω.obj T) {Z : C} (m : Z ⟶ T) [Mono m]
     (h : t ∈ LinearMap.range (ω.map m).hom) :
     Module.finrank K (ω.obj (ω.fiberSpan t)) ≤ Module.finrank K (ω.obj Z) := by
@@ -135,7 +143,8 @@ section Exact
 variable [Abelian C] [ω.Faithful] [PreservesFiniteLimits ω] [FiniteDimensional K (ω.obj T)]
   {t : ω.obj T}
 
-/-- A morphism out of `fiberSpan t` vanishes as soon as its value at `fiberSpanPoint t` does. -/
+/-- A morphism out of {lean}`ω.fiberSpan t` vanishes as soon as its value at
+{lean}`ω.fiberSpanPoint t` does. -/
 @[simp]
 theorem map_fiberSpanPoint_eq_zero_iff {Y : C} (f : (ω.fiberSpan t : C) ⟶ Y) :
     (ω.map f).hom (ω.fiberSpanPoint t) = 0 ↔ f = 0 := by
@@ -153,7 +162,8 @@ theorem map_fiberSpanPoint_eq_zero_iff {Y : C} (f : (ω.fiberSpan t : C) ⟶ Y) 
   rw [← ModuleCat.comp_apply, ← ω.map_comp, kernel.condition]
   simp
 
-/-- Two morphisms out of `fiberSpan t` agree as soon as their values at `fiberSpanPoint t` do. -/
+/-- Two morphisms out of {lean}`ω.fiberSpan t` agree as soon as their values at
+{lean}`ω.fiberSpanPoint t` do. -/
 theorem injective_map_fiberSpanPoint (Y : C) :
     Function.Injective
       fun f : (ω.fiberSpan t : C) ⟶ Y ↦ (ω.map f).hom (ω.fiberSpanPoint t) := by
@@ -161,8 +171,8 @@ theorem injective_map_fiberSpanPoint (Y : C) :
   exact fun f g h ↦ sub_eq_zero.1 <| (ω.map_fiberSpanPoint_eq_zero_iff _).1 <| by
     simpa [sub_eq_zero] using h
 
-/-- A morphism out of `fiberSpan t` whose value at `fiberSpanPoint t` lies in the fibre of a
-monomorphism `w` factors through `w`. -/
+/-- A morphism out of {lean}`ω.fiberSpan t` whose value at {lean}`ω.fiberSpanPoint t` lies in the
+fibre of a monomorphism {lean}`w` factors through {lean}`w`. -/
 theorem exists_comp_eq_of_map_fiberSpanPoint_mem {W Y : C} (w : W ⟶ Y) [Mono w]
     (g : (ω.fiberSpan t : C) ⟶ Y)
     (h : (ω.map g).hom (ω.fiberSpanPoint t) ∈ LinearMap.range (ω.map w).hom) :
@@ -175,7 +185,7 @@ theorem exists_comp_eq_of_map_fiberSpanPoint_mem {W Y : C} (w : W ⟶ Y) [Mono w
     simp
   exact ⟨Abelian.monoLift w g hc, Abelian.monoLift_comp w g hc⟩
 
-/-- `fiberSpan t` is the least subobject of `T` whose fibre contains `t`. -/
+/-- {lean}`ω.fiberSpan t` is the least subobject of {lean}`T` whose fibre contains {lean}`t`. -/
 theorem fiberSpan_le_iff (W : Subobject T) :
     ω.fiberSpan t ≤ W ↔ t ∈ LinearMap.range (ω.map W.arrow).hom := by
   refine ⟨fun h ↦ ⟨(ω.map (Subobject.ofLE _ _ h)).hom (ω.fiberSpanPoint t), ?_⟩,
@@ -185,8 +195,8 @@ theorem fiberSpan_le_iff (W : Subobject T) :
       (ω.fiberSpan t).arrow (by rwa [map_arrow_fiberSpanPoint])
     exact Subobject.le_of_comm g' hg'
 
-/-- If evaluation at `fiberSpanPoint t` is surjective onto `ω Y`, it is surjective onto the fibre
-of every subobject of `Y`. -/
+/-- If evaluation at {lean}`ω.fiberSpanPoint t` is surjective onto $`\omega Y`, it is surjective
+onto the fibre of every subobject of {lean}`Y`. -/
 theorem surjective_map_fiberSpanPoint_of_mono {Z Y : C} (i : Z ⟶ Y) [Mono i]
     (h : Function.Surjective
       fun f : (ω.fiberSpan t : C) ⟶ Y ↦ (ω.map f).hom (ω.fiberSpanPoint t)) :
@@ -201,8 +211,8 @@ theorem surjective_map_fiberSpanPoint_of_mono {Z Y : C} (i : Z ⟶ Y) [Mono i]
 
 end Exact
 
-/-- If evaluation at `fiberSpanPoint t` is surjective onto the fibre of `Z`, it is surjective
-onto the fibre of every quotient of `Z`. -/
+/-- If evaluation at {lean}`ω.fiberSpanPoint t` is surjective onto the fibre of {lean}`Z`, it is
+surjective onto the fibre of every quotient of {lean}`Z`. -/
 theorem surjective_map_fiberSpanPoint_of_epi [ω.PreservesEpimorphisms] {t : ω.obj T} {Z Y : C}
     (e : Z ⟶ Y) [Epi e]
     (h : Function.Surjective
@@ -214,8 +224,8 @@ theorem surjective_map_fiberSpanPoint_of_epi [ω.PreservesEpimorphisms] {t : ω.
   obtain ⟨g, rfl⟩ := h z
   exact ⟨g ≫ e, by simp⟩
 
-/-- Evaluation at `fiberSpanPoint t` is surjective onto `ω Y` whenever every element of `ω Y` is
-the value at `t` of a morphism `T ⟶ Y`. -/
+/-- Evaluation at {lean}`ω.fiberSpanPoint t` is surjective onto $`\omega Y` whenever every element
+of $`\omega Y` is the value at {lean}`t` of a morphism $`T \longrightarrow Y`. -/
 theorem surjective_map_fiberSpanPoint_of_surjective {t : ω.obj T} {Y : C}
     (h : Function.Surjective fun g : T ⟶ Y ↦ (ω.map g).hom t) :
     Function.Surjective
@@ -230,8 +240,8 @@ section Biproduct
 
 variable [Preadditive C] (ω : C ⥤ ModuleCat.{w} K) [ω.Additive]
 
-/-- If evaluation at `fiberSpanPoint t` is surjective onto the fibre of each member of a finite
-family, it is surjective onto the fibre of its biproduct. -/
+/-- If evaluation at {lean}`ω.fiberSpanPoint t` is surjective onto the fibre of each member of a
+finite family, it is surjective onto the fibre of its biproduct. -/
 theorem surjective_map_fiberSpanPoint_biproduct {T : C} {t : ω.obj T} {ι : Type*} [Finite ι]
     (F : ι → C) [HasBiproduct F]
     (h : ∀ j, Function.Surjective
@@ -252,8 +262,8 @@ section Generator
 
 variable (ω : C ⥤ ModuleCat.{w} K) {T : C} {t : ω.obj T}
 
-/-- An object with finite-dimensional fibre onto which evaluation at `fiberSpanPoint t` is
-surjective is a quotient of a finite direct sum of copies of `fiberSpan t`. -/
+/-- An object with finite-dimensional fibre onto which evaluation at {lean}`ω.fiberSpanPoint t` is
+surjective is a quotient of a finite direct sum of copies of {lean}`ω.fiberSpan t`. -/
 theorem exists_epi_biproduct_fiberSpan [Preadditive C] [HasFiniteBiproducts C] [ω.Faithful]
     {Y : C} [FiniteDimensional K (ω.obj Y)]
     (h : Function.Surjective
@@ -268,8 +278,9 @@ theorem exists_epi_biproduct_fiberSpan [Preadditive C] [HasFiniteBiproducts C] [
   rw [ω.map_biproductDesc_map_ι_apply]
   exact hf (b k)
 
-/-- `fiberSpan t` is projective relative to the objects onto whose fibre evaluation at
-`fiberSpanPoint t` is surjective: every morphism from it to a quotient of such an object lifts. -/
+/-- {lean}`ω.fiberSpan t` is projective relative to the objects onto whose fibre evaluation at
+{lean}`ω.fiberSpanPoint t` is surjective: every morphism from it to a quotient of such an object
+lifts. -/
 theorem exists_comp_eq_of_epi [Abelian C] [ω.Faithful] [PreservesFiniteLimits ω]
     [FiniteDimensional K (ω.obj T)] [ω.PreservesEpimorphisms] {Y Y' : C} (e : Y ⟶ Y') [Epi e]
     (h : Function.Surjective
@@ -287,8 +298,8 @@ section Linear
 variable [Preadditive C] [CategoryTheory.Linear K C] (ω : C ⥤ ModuleCat.{w} K) [ω.Additive]
   [ω.Linear K] {T : C}
 
-/-- Evaluation at `fiberSpanPoint t`, as a linear map. It is natural in the target
-(`CategoryTheory.Functor.map_fiberSpanEval`). -/
+/-- Evaluation at {lean}`ω.fiberSpanPoint t`, as a linear map. It is natural in the target
+({forward}`CategoryTheory.Functor.map_fiberSpanEval`). -/
 noncomputable def fiberSpanEval (t : ω.obj T) (Y : C) :
     ((ω.fiberSpan t : C) ⟶ Y) →ₗ[K] ω.obj Y where
   toFun f := (ω.map f).hom (ω.fiberSpanPoint t)
@@ -300,8 +311,8 @@ theorem fiberSpanEval_apply (t : ω.obj T) {Y : C} (f : (ω.fiberSpan t : C) ⟶
     ω.fiberSpanEval t Y f = (ω.map f).hom (ω.fiberSpanPoint t) :=
   (rfl)
 
-/-- Evaluation at `fiberSpanPoint t` is natural in the target: applying `ω.map g` to the value
-of `f` gives the value of `f ≫ g`. -/
+/-- Evaluation at {lean}`ω.fiberSpanPoint t` is natural in the target: applying {lean}`ω.map g` to
+the value of {lean}`f` gives the value of $`f \gg g`. -/
 theorem map_fiberSpanEval (t : ω.obj T) {Y Y' : C} (f : (ω.fiberSpan t : C) ⟶ Y)
     (g : Y ⟶ Y') : (ω.map g).hom (ω.fiberSpanEval t Y f) = ω.fiberSpanEval t Y' (f ≫ g) := by
   simp
@@ -313,8 +324,8 @@ section HullBasisPoint
 variable [Preadditive C] [HasFiniteBiproducts C] (ω : C ⥤ ModuleCat.{w} K) (X : C)
   [FiniteDimensional K (ω.obj X)]
 
-/-- The point of `ω (X ^ n)`, for `n = dim ω X`, whose components form the basis
-`Module.finBasis` of `ω X`. -/
+/-- The point of $`\omega (X^n)`, for $`n = \dim \omega X`, whose components form the basis
+{name}`Module.finBasis` of $`\omega X`. -/
 noncomputable def hullBasisPoint :
     ω.obj (⨁ fun _ : Fin (Module.finrank K (ω.obj X)) ↦ X) :=
   ∑ i, (ω.map (biproduct.ι _ i)).hom (Module.finBasis K (ω.obj X) i)
@@ -330,16 +341,17 @@ theorem map_π_hullBasisPoint [ω.Additive] (i : Fin (Module.finrank K (ω.obj X
     simp
   · simp
 
-/-- The subobject `fiberSpan (hullBasisPoint X)` of `X ^ n`, for `n = dim ω X`. When `C` is
-abelian and `ω` is faithful and exact, it is the smallest subobject of `X ^ n` whose fibre contains
-`hullBasisPoint` (`CategoryTheory.Functor.fiberSpan_le_iff`); if moreover `C` and `ω` are
-`K`-linear, it is the representing object `P_X` of `ω` on the subquotients of finite direct sums
-of `X` (`CategoryTheory.Functor.bijective_fiberSpanEval_hullBasisPoint`). -/
+/-- The subobject {lean}`ω.fiberSpan (ω.hullBasisPoint X)` of $`X^n`, for $`n = \dim \omega X`. When
+{lean}`C` is abelian and {lean}`ω` is faithful and exact, it is the smallest subobject of $`X^n`
+whose fibre contains {name}`hullBasisPoint` ({name}`CategoryTheory.Functor.fiberSpan_le_iff`); if
+moreover {lean}`C` and {lean}`ω` are {lean}`K`-linear, it is the representing object $`P_X` of
+{lean}`ω` on the subquotients of finite direct sums of {lean}`X`
+({forward}`CategoryTheory.Functor.bijective_fiberSpanEval_hullBasisPoint`). -/
 noncomputable abbrev hullRepresenting :
     Subobject (⨁ fun _ : Fin (Module.finrank K (ω.obj X)) ↦ X) :=
   ω.fiberSpan (ω.hullBasisPoint X)
 
-/-- The representing object `P_X` lies in the hull `TauCeti.subquotientHull X`. -/
+/-- The representing object $`P_X` lies in the hull {lean}`TauCeti.subquotientHull X`. -/
 theorem subquotientHull_hullRepresenting :
     TauCeti.subquotientHull X (ω.hullRepresenting X : C) :=
   TauCeti.subquotientHull.of_mono (ω.hullRepresenting X).arrow
@@ -353,8 +365,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable [Abelian C] (ω : C ⥤ ModuleCat.{w} K) [ω.Additive] (X : C)
   [FiniteDimensional K (ω.obj X)] [CategoryTheory.Linear K C] [ω.Linear K]
 
-/-- Every element of `ω X` is the value at `hullBasisPoint` of a linear combination of the
-projections `X ^ n ⟶ X`. -/
+/-- Every element of $`\omega X` is the value at {name}`hullBasisPoint` of a linear combination of
+the projections $`X^n \longrightarrow X`. -/
 private lemma surjective_map_hullBasisPoint :
     Function.Surjective fun g : (⨁ fun _ : Fin (Module.finrank K (ω.obj X)) ↦ X) ⟶ X ↦
       (ω.map g).hom (ω.hullBasisPoint X) := by
@@ -365,9 +377,10 @@ private lemma surjective_map_hullBasisPoint :
 
 variable [ω.Faithful] [PreservesFiniteLimits ω] [ω.PreservesEpimorphisms]
 
-/-- `P_X` represents `ω` on every quotient `Y` of a subobject `Z` of a finite direct sum of
-copies of `X`: evaluation at its point is a linear bijection `(P_X ⟶ Y) → ω Y`, natural in `Y`
-by `CategoryTheory.Functor.map_fiberSpanEval`. -/
+/-- $`P_X` represents {lean}`ω` on every quotient {lean}`Y` of a subobject {lean}`Z` of a finite
+direct sum of copies of {lean}`X`: evaluation at its point is a linear bijection
+$`(P_X \longrightarrow Y) \to \omega Y`, natural in {lean}`Y` by
+{name}`CategoryTheory.Functor.map_fiberSpanEval`. -/
 theorem bijective_fiberSpanEval_hullBasisPoint {ι : Type*} [Finite ι] {Z Y : C}
     (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i] (e : Z ⟶ Y) [Epi e] :
     Function.Bijective (ω.fiberSpanEval (ω.hullBasisPoint X) Y) := by
@@ -377,14 +390,14 @@ theorem bijective_fiberSpanEval_hullBasisPoint {ι : Type*} [Finite ι] {Z Y : C
       (ω.surjective_map_fiberSpanPoint_biproduct _ fun _ ↦ ?_))
   exact ω.surjective_map_fiberSpanPoint_of_surjective (ω.surjective_map_hullBasisPoint X)
 
-/-- The fibre of `P_X` is identified with its endomorphisms by evaluation at its point. -/
+/-- The fibre of $`P_X` is identified with its endomorphisms by evaluation at its point. -/
 theorem bijective_fiberSpanEval_hullBasisPoint_hullRepresenting :
     Function.Bijective (ω.fiberSpanEval (ω.hullBasisPoint X) (ω.hullRepresenting X)) :=
   ω.bijective_fiberSpanEval_hullBasisPoint X (ω.hullRepresenting X).arrow (𝟙 _)
 
-/-- `P_X` generates the subquotients of finite direct sums of `X`: every quotient `Y` of a
-subobject `Z` of a finite direct sum of copies of `X` is a quotient of a finite direct sum of
-copies of `P_X`. -/
+/-- $`P_X` generates the subquotients of finite direct sums of {lean}`X`: every quotient {lean}`Y`
+of a subobject {lean}`Z` of a finite direct sum of copies of {lean}`X` is a quotient of a finite
+direct sum of copies of $`P_X`. -/
 theorem exists_epi_biproduct_hullRepresenting {ι : Type*} [Finite ι] {Z Y : C}
     (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i] (e : Z ⟶ Y) [Epi e] :
     ∃ (n : ℕ) (q : (⨁ fun _ : Fin n ↦ (ω.hullRepresenting X : C)) ⟶ Y), Epi q := by
@@ -396,9 +409,10 @@ theorem exists_epi_biproduct_hullRepresenting {ι : Type*} [Finite ι] {Z Y : C}
 
 variable {X}
 
-/-- Evaluation at the point of `P_X`, as a linear equivalence `(P_X ⟶ Y) ≃ ω Y` for `Y` in the
-hull `TauCeti.subquotientHull X`. It is natural in `Y`
-(`CategoryTheory.Functor.hullEvalEquiv_symm_naturality`). -/
+/-- Evaluation at the point of $`P_X`, as a linear equivalence
+$`(P_X \longrightarrow Y) \simeq \omega Y` for {lean}`Y` in the hull
+{lean}`TauCeti.subquotientHull X`. It is natural in {lean}`Y`
+({forward}`CategoryTheory.Functor.hullEvalEquiv_symm_naturality`). -/
 noncomputable def hullEvalEquiv {Y : C} (hY : TauCeti.subquotientHull X Y) :
     ((ω.hullRepresenting X : C) ⟶ Y) ≃ₗ[K] ω.obj Y :=
   LinearEquiv.ofBijective (ω.fiberSpanEval (ω.hullBasisPoint X) Y) (by
@@ -411,13 +425,14 @@ theorem hullEvalEquiv_apply {Y : C} (hY : TauCeti.subquotientHull X Y)
     ω.hullEvalEquiv hY f = (ω.map f).hom (ω.fiberSpanPoint (ω.hullBasisPoint X)) := by
   simp [hullEvalEquiv]
 
-/-- The morphism `P_X ⟶ Y` attached to `y : ω Y` takes the value `y` at the point of `P_X`. -/
+/-- The morphism $`P_X \longrightarrow Y` attached to $`y : \omega Y` takes the value {lean}`y` at
+the point of $`P_X`. -/
 @[simp]
 theorem map_hullEvalEquiv_symm {Y : C} (hY : TauCeti.subquotientHull X Y) (y : ω.obj Y) :
     (ω.map ((ω.hullEvalEquiv hY).symm y)).hom (ω.fiberSpanPoint (ω.hullBasisPoint X)) = y := by
   rw [← hullEvalEquiv_apply ω hY, LinearEquiv.apply_symm_apply]
 
-/-- The inverse of `hullEvalEquiv` is natural in the target. -/
+/-- The inverse of {name}`hullEvalEquiv` is natural in the target. -/
 theorem hullEvalEquiv_symm_naturality {Y Y' : C} (hY : TauCeti.subquotientHull X Y)
     (hY' : TauCeti.subquotientHull X Y') (g : Y ⟶ Y') (y : ω.obj Y) :
     (ω.hullEvalEquiv hY').symm ((ω.map g).hom y) = (ω.hullEvalEquiv hY).symm y ≫ g := by

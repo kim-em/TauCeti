@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.ContractedProduct
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of structure group and restriction of torsors
@@ -18,11 +21,15 @@ This comparison is characterized by its value on the universal map into the exte
 It allows extension of structure group to be used with different presentations of
 restricted torsors, in particular on slice sites.
 
-For a continuous and cocontinuous functor, `Torsor.restrict` is such a restricted torsor, and
-`Torsor.mapRestrictCanonicalIso` is the resulting comparison. It is natural in the torsor.
+For a continuous and cocontinuous functor,
+{name (full := CategoryTheory.Sheaf.Torsor.restrict)}`Torsor.restrict` is such a restricted torsor,
+and
+{forward (full := CategoryTheory.Sheaf.Torsor.mapRestrictCanonicalIso)}`Torsor.mapRestrictCanonicalIso`
+is the resulting comparison. It is natural in the torsor.
 
-The construction uses the universal property `Torsor.mapLift` of the contracted product,
-as in Giraud, *Cohomologie non abélienne*, III, §1.3.
+The construction uses the universal property
+{name (full := CategoryTheory.Sheaf.Torsor.mapLift)}`Torsor.mapLift` of the contracted product, as
+in Giraud, _Cohomologie non abélienne_, III, §1.3.
 -/
 
 public section
@@ -42,7 +49,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (e : P'.sheaf ⟶ (u.sheafPushforwardContinuous (Type w) K J).obj P.sheaf)
 
 /-- The restriction of an extended torsor. A morphism from an actual restricted torsor
-supplies its local sections; no preservation of covering families by `u` is required.
+supplies its local sections; no preservation of covering families by {lean}`u` is required.
 The abbreviation retains the original section types and action for computations. -/
 noncomputable abbrev mapRestrict :
     Torsor ((u.sheafPushforwardContinuous GrpCat.{w} K J).obj H) where
@@ -54,11 +61,11 @@ noncomputable abbrev mapRestrict :
     exact ⟨⟨V, ⟨(P.toMap φ).hom.app _ (e.hom.app _ p)⟩⟩, ⟨b⟩⟩) (P'.coversTop X)
   bijective U := (P.map φ).bijective (u.op.obj U)
 
-/-- The sheaf of `mapRestrict` is the restriction of the extended sheaf. -/
+/-- The sheaf of {name}`mapRestrict` is the restriction of the extended sheaf. -/
 lemma mapRestrict_sheaf : (P.mapRestrict u φ P' e).sheaf =
     (u.sheafPushforwardContinuous (Type w) K J).obj (P.map φ).sheaf := (rfl)
 
-/-- The action on the restricted extension is the original action evaluated along `u`. -/
+/-- The action on the restricted extension is the original action evaluated along {lean}`u`. -/
 @[simp]
 lemma mapRestrict_smul (U : Dᵒᵖ)
     (h : ((u.sheafPushforwardContinuous GrpCat.{w} K J).obj H).obj.obj U)
@@ -71,8 +78,9 @@ variable (he : ∀ (U : Dᵒᵖ)
   (p : P'.sheaf.obj.obj U), e.hom.app U (g • p) = (P.mulAction (u.op.obj U)).smul g (e.hom.app U p))
 
 include he in
-/-- Restricting the universal map `P → P.map φ`, and precomposing with the supplied
-identification, is equivariant for the restricted group homomorphism. -/
+/-- Restricting the universal map {lean}`P.toMap φ` from {lean}`P` to {lean}`P.map φ`, and
+precomposing with the supplied identification, is equivariant for the restricted group homomorphism.
+-/
 lemma toMap_restrict_smul (U : Dᵒᵖ)
     (g : ((u.sheafPushforwardContinuous GrpCat.{w} K J).obj G).obj.obj U)
     (p : P'.sheaf.obj.obj U) :
@@ -163,7 +171,7 @@ variable {Q : Torsor G}
 
 omit [HasWeakSheafify K (Type w)] [K.WEqualsLocallyBijective (Type w)] in
 /-- Restriction of a morphism between extended torsors, for the actual torsors
-`mapRestrict` on the restricted sheaves. -/
+{name}`mapRestrict` on the restricted sheaves. -/
 noncomputable def mapRestrictMap (a : P.map φ ⟶ Q.map φ) :
     P.mapRestrict u φ P' e ⟶ Q.mapRestrict u φ Q' f where
   hom := (u.sheafPushforwardContinuous (Type w) K J).map a.hom
@@ -196,7 +204,7 @@ lemma mapRestrictMap_comp {R : Torsor G}
   simp
 
 /-- The extension comparison is natural for compatible maps of torsors and their
-extensions. The extension map on the restricted source is induced by `mapLift`. -/
+extensions. The extension map on the restricted source is induced by {name}`mapLift`. -/
 lemma mapRestrictIso_naturality (a : P ⟶ Q) (a' : P' ⟶ Q')
     (b : P.map φ ⟶ Q.map φ)
     (ha : a'.hom ≫ f = e ≫ (u.sheafPushforwardContinuous (Type w) K J).map a.hom)
@@ -311,9 +319,9 @@ section Cocontinuous
 variable [u.IsCocontinuous K J]
 
 /-- Restriction along a continuous and cocontinuous functor commutes with extension of structure
-group: the comparison `mapRestrictComparison` for the restrictions `Torsor.restrict`.
+group: the comparison {name}`mapRestrictComparison` for the restrictions {name}`Torsor.restrict`.
 
-Its effect on the universal map is given by `toMap_mapRestrictCanonicalIso_hom`. -/
+Its effect on the universal map is given by {forward}`toMap_mapRestrictCanonicalIso_hom`. -/
 noncomputable def mapRestrictCanonicalIso :
     (P.restrict K u).map ((u.sheafPushforwardContinuous GrpCat.{w} K J).map φ) ≅
       (P.map φ).restrict K u :=

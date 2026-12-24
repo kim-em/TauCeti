@@ -8,18 +8,22 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.SpectralSequence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Hypercohomology
 
+set_option doc.verso true
+
 /-!
 # The spectral object for Leray cohomology
 
-Apply hypercohomology to the truncations of `Rf_* F[0]`, the total derived
-pushforward of a sheaf in degree zero. The resulting first-quadrant spectral object
-has page `E₂^{p,q} = Hᵖ(C, Rᵠf_* F)`, and its spectral sequence strongly converges to the
-filtration of the abutment defined by the truncations of `Rf_* F[0]`. When `f_*` has an exact
-left adjoint `f⁻¹` and an isomorphism `ℤ ≅ f⁻¹ ℤ` of constant integral sheaves is given, the
-underlying abutment in degree `n` is naturally identified with `Hⁿ(F)` on the source site.
+Apply hypercohomology to the truncations of $`Rf_* F[0]`, the total derived pushforward of a sheaf
+in degree zero. The resulting first-quadrant spectral object has page
+$`E_2^{p,q} = H^p(C, R^q f_* F)`, and its spectral sequence strongly converges to the filtration of
+the abutment defined by the truncations of $`Rf_* F[0]`. When $`f_*` has an exact left adjoint
+$`f^{-1}` and an isomorphism $`\mathbb{Z} \cong f^{-1} \mathbb{Z}` of constant integral sheaves is
+given, the underlying abutment in degree $`n` is naturally identified with $`H^n(F)` on the source
+site.
 
 The spectral object, its strong convergence, the page-two terms and the abutment are the instance
-`H = hypercohomology` of `CategoryTheory.Functor.rightDerivedSpectralObject`.
+$`H` = {name}`TauCeti.CategoryTheory.hypercohomology` of
+{name}`CategoryTheory.Functor.rightDerivedSpectralObject`.
 
 ## References
 
@@ -57,7 +61,7 @@ noncomputable abbrev leraySpectralObject (F : Sheaf K AddCommGrpCat.{v}) :
     Abelian.SpectralObject AddCommGrpCat.{w} EInt :=
   (leraySpectralObjectFunctor pf).obj F
 
-/-- The total derived direct image of a sheaf lies in `D^{≥0}` and the constant integral sheaf
+/-- The total derived direct image of a sheaf lies in $`D^{\ge0}` and the constant integral sheaf
 is placed in degree zero, so the Leray spectral object has first-quadrant support. -/
 instance (F : Sheaf K AddCommGrpCat.{v}) : (leraySpectralObject pf F).IsFirstQuadrant := by
   let X := pf.rightDerivedFunctor.obj ((singleFunctor _ 0).obj F)
@@ -82,8 +86,8 @@ noncomputable def leraySpectralSequenceStrongConvergence (F : Sheaf K AddCommGrp
 
 variable [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
 
-/-- The degree `p, q` term on page `2` of the Leray sequence is the `p`th sheaf cohomology
-of the `q`th right derived direct image. -/
+/-- The degree $`p, q` term on page $`2` of the Leray sequence is the {lean}`p`th sheaf cohomology
+of the {lean}`q`th right derived direct image. -/
 noncomputable def leraySpectralSequenceSecondPageXIso (F : Sheaf K AddCommGrpCat.{v})
     (p q : ℕ) :
     ((leraySpectralSequence pf F).page 2).X (p, q) ≅
@@ -91,7 +95,7 @@ noncomputable def leraySpectralSequenceSecondPageXIso (F : Sheaf K AddCommGrpCat
   pf.rightDerivedSpectralSequenceSecondPageXIso F p q (singleFunctorCompHypercohomologyShiftIso p)
 
 /-- The page-two identification is the page-two term of the truncation spectral object,
-followed by the identification of the cohomology of `Rf_* F[0]` with the classical right
+followed by the identification of the cohomology of $`Rf_* F[0]` with the classical right
 derived functor and the comparison of hypercohomology with sheaf cohomology. -/
 lemma leraySpectralSequenceSecondPageXIso_hom (F : Sheaf K AddCommGrpCat.{v}) (p q : ℕ) :
     (leraySpectralSequenceSecondPageXIso pf F p q).hom =

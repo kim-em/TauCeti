@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Functor
 public import TauCeti.CategoryTheory.Shift.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of pretriangulated categories
 
-The product `C × D` of two pretriangulated categories is pretriangulated for the componentwise
-shift of `TauCeti/CategoryTheory/Shift/Prod.lean`: a triangle is distinguished exactly when its
+The product $`C \times D` of two pretriangulated categories is pretriangulated for the componentwise
+shift of {module}`TauCeti.CategoryTheory.Shift.Prod`: a triangle is distinguished exactly when its
 images under the two projections are distinguished. Each axiom is checked coordinatewise, the
-rotation axiom through `CategoryTheory.Functor.mapTriangleRotateIso`.
+rotation axiom through {name}`CategoryTheory.Functor.mapTriangleRotateIso`.
 
 The projections, the two zero sections, and products and pairings of triangulated functors are
 triangulated functors. These are the functors through which triangulated Grothendieck groups of
@@ -22,22 +25,22 @@ products are compared with those of the factors.
 
 ## Main definitions
 
-* The `CategoryTheory.Pretriangulated` instance on `C × D`.
+* The {name}`CategoryTheory.Pretriangulated` instance on $`C \times D`.
 
 ## Main results
 
-* `TauCeti.mem_distTriang_prod_iff`: a triangle in `C × D` is distinguished if and only if both
-  of its projections are.
-* `CategoryTheory.Functor.IsTriangulated` instances for `CategoryTheory.Prod.fst C D`,
-  `CategoryTheory.Prod.snd C D`, `CategoryTheory.Prod.sectL C 0`,
-  `CategoryTheory.Prod.sectR 0 D`, `F.prod G`, and `F.prod' G` for triangulated functors
-  `F` and `G`.
+* {forward}`TauCeti.mem_distTriang_prod_iff`: a triangle in $`C \times D` is distinguished if and
+  only if both of its projections are.
+* {name}`CategoryTheory.Functor.IsTriangulated` instances for the projections
+  {name}`CategoryTheory.Prod.fst` and {name}`CategoryTheory.Prod.snd` of $`C \times D`, the
+  inclusions {name}`CategoryTheory.Prod.sectL` and {name}`CategoryTheory.Prod.sectR` at the zero
+  object, $`F \times G`, and $`\operatorname{prod'}(F, G)` for triangulated functors $`F` and $`G`.
 
 ## Implementation notes
 
-As in `TauCeti/CategoryTheory/Shift/Prod.lean`, the third morphism of a triangle mapped along one
+As in {module}`TauCeti.CategoryTheory.Shift.Prod`, the third morphism of a triangle mapped along one
 of these functors involves a commutation isomorphism whose relevant coordinate is an identity
-only up to unfolding the shift on `C × D`. The corresponding square of each triangle
+only up to unfolding the shift on $`C \times D`. The corresponding square of each triangle
 isomorphism is therefore closed by an explicit identity in the factor.
 -/
 

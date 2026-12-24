@@ -10,34 +10,46 @@ public import TauCeti.Combinatorics.CoboundaryExpansion.Cochain.Basic
 public import TauCeti.Combinatorics.Hypergraph.Complex.TwoComplex.Relabel
 import Mathlib.Basic.Real.Pointwise
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation independence, relabelling, and change of coefficients for 1-cochains
 
 Reversing an oriented edge inverts its gauge-transformed value `(β u)⁻¹ * α u v * β v`, so every
-group norm assigns the same weight to both orientations of an edge. Consequently `Cochain.cost`
-equals an unoriented sum over `X.edges`, and hence `Cochain.cost` (with reindexed gauge) and its
-infimum `Cochain.gaugeDist` do not depend on the `LinearOrder` chosen on `V` and are invariant
-under relabelling vertices along any bijection `V ≃ W`. On complete complexes, relabelling is the
-special case of pulling a cochain back along an arbitrary vertex map (`Cochain.comapComplete`),
-which detects coboundaries when the map is surjective.
+group norm assigns the same weight to both orientations of an edge. Consequently
+{name (full := TauCeti.Cochain.cost)}`Cochain.cost` equals an unoriented sum over `X.edges`, and
+hence {name (full := TauCeti.Cochain.cost)}`Cochain.cost` (with reindexed gauge) and its infimum
+{name (full := TauCeti.Cochain.gaugeDist)}`Cochain.gaugeDist` do not depend on the
+{name}`LinearOrder` chosen on $`V` and are invariant under relabelling vertices along any bijection
+$`V \simeq W`. On complete complexes, relabelling is the special case of pulling a cochain back
+along an arbitrary vertex map
+({forward (full := TauCeti.Cochain.comapComplete)}`Cochain.comapComplete`), which detects
+coboundaries when the map is surjective.
 
-When the group norm `ℓ` is conjugation invariant, cyclically rotating or reversing the vertices of a
-filled triangle also preserves the norm of `Cochain.holonomy`, and every holonomy norm around three
-mutually adjacent vertices bounds `Cochain.gaugeDist` from below
-(`Cochain.norm_holonomy_le_gaugeDist`), witnessing positive gauge distance over any nontrivial group
-once `X.triangles` is nonempty. Moreover, `Cochain.defect` equals an unoriented sum over
-`X.triangles`, is independent of the vertex `LinearOrder`, and is preserved by vertex relabellings.
+When the group norm $`\mathcal{l}` is conjugation invariant, cyclically rotating or reversing the
+vertices of a filled triangle also preserves the norm of
+{name (full := TauCeti.Cochain.holonomy)}`Cochain.holonomy`, and every holonomy norm around three
+mutually adjacent vertices bounds {name (full := TauCeti.Cochain.gaugeDist)}`Cochain.gaugeDist` from
+below
+({forward (full := TauCeti.Cochain.norm_holonomy_le_gaugeDist)}`Cochain.norm_holonomy_le_gaugeDist`),
+witnessing positive gauge distance over any nontrivial group once `X.triangles` is nonempty.
+Moreover, {name (full := TauCeti.Cochain.defect)}`Cochain.defect` equals an unoriented sum over
+`X.triangles`, is independent of the vertex {name}`LinearOrder`, and is preserved by vertex
+relabellings.
 
 Pushing a cochain forward along a norm-nonincreasing homomorphism `φ : G →* H` (`Cochain.map φ`)
 does not increase `defect` or `gaugeDist`, and along a norm-preserving isomorphism both are
-unchanged (`Cochain.gaugeDist_map_mulEquiv`). Specializing `φ` to `L.subtype` for a subgroup `L ≤ G`
-shows that embedding `L`-valued cochains into `G` preserves `defect` and `cost` (on embedded gauges)
-and can only decrease `gaugeDist`.
+unchanged
+({forward (full := TauCeti.Cochain.gaugeDist_map_mulEquiv)}`Cochain.gaugeDist_map_mulEquiv`).
+Specializing $`\varphi` to `L.subtype` for a subgroup $`L \le G` shows that embedding $`L`-valued
+cochains into $`G` preserves `defect` and `cost` (on embedded gauges) and can only decrease
+`gaugeDist`.
 
 ## References
 
-* M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles I: equivalence*,
+* M. Chapman and A. Lubotzky, _Stability of homomorphisms, coverings and cocycles I: equivalence_,
   arXiv:2310.17474v2, Eur. J. Math. 11 (2025), art. 13, §5.1.
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Adv. Math. 463 (2025), 110117, §2.2.
@@ -82,7 +94,8 @@ theorem norm_holonomy_swap {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsCon
   rw [← map_inv_eq_map ℓ (α.holonomy v u w), α.inv_holonomy, α.norm_holonomy_rotate hℓ u v w]
 
 /-- Under a conjugation-invariant norm, any two vertex triples spanning the same set have the same
-holonomy norm, including degenerate triples with repeated vertices where both holonomies are `1`. -/
+holonomy norm, including degenerate triples with repeated vertices where both holonomies are $`1`.
+-/
 theorem norm_holonomy_of_set_eq {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) {u v w u' v' w' : V}
     (h : ({u', v', w'} : Set V) = {u, v, w}) :
@@ -102,17 +115,17 @@ theorem norm_holonomy_of_set_eq {ℓ : GroupNorm G}
     · rw [α.norm_holonomy_rotate hℓ v w u, α.norm_holonomy_rotate hℓ u v w]
     · rw [α.norm_holonomy_swap hℓ v w u, α.norm_holonomy_rotate hℓ u v w]
 
-/-- The gauge cost contribution of an unoriented edge `e`, or `0` if `e ∉ X.edges`. -/
+/-- The gauge cost contribution of an unoriented edge {lean}`e`, or $`0` if {lean}`e ∉ X.edges`. -/
 noncomputable def edgeCost (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) (e : Finset V) : ℝ :=
   X.edgeEval (fun u v => ℓ ((β u)⁻¹ * α u v * β v)) e
 
-/-- Evaluating `edgeCost` on any edge `e ∈ X.edges` via its two distinct endpoints. -/
+/-- Evaluating {name}`edgeCost` on any edge {lean}`e ∈ X.edges` via its two distinct endpoints. -/
 theorem edgeCost_of_mem_edges (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G)
     {e : Finset V} (he : e ∈ X.edges) {u v : V} (huv : u ≠ v) (hu : u ∈ e) (hv : v ∈ e) :
     α.edgeCost ℓ β e = ℓ ((β u)⁻¹ * α u v * β v) :=
   X.edgeEval_of_mem_edges (fun _ _ _ => α.norm_inv_mul_apply_mul_swap ℓ β _ _) he huv hu hv
 
-/-- Evaluating `edgeCost` directly on a pair `{u, v} ∈ X.edges`. -/
+/-- Evaluating {name}`edgeCost` directly on a pair {lean}`{u, v} ∈ X.edges`. -/
 @[simp, grind =] theorem edgeCost_pair [DecidableEq V] (ℓ : GroupNorm G) (α : Cochain X G)
     (β : V → G) {u v : V} (he : ({u, v} : Finset V) ∈ X.edges) :
     α.edgeCost ℓ β {u, v} = ℓ ((β u)⁻¹ * α u v * β v) :=
@@ -144,8 +157,8 @@ theorem edgeCost_nonneg (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) (e
     simp [smul_apply_of_adj β α (X.adj_of_mem_edges he hu hv huv), mul_assoc]
   · simp [he]
 
-/-- The holonomy defect of an unoriented triangle `t`, or `0` if `t ∉ X.triangles`. Well-defined
-independently of orientation whenever `ℓ` is conjugation invariant. -/
+/-- The holonomy defect of an unoriented triangle {lean}`t`, or $`0` if {lean}`t ∉ X.triangles`.
+Well-defined independently of orientation whenever {lean}`ℓ` is conjugation invariant. -/
 noncomputable def triangleDefect (ℓ : GroupNorm G) (α : Cochain X G) (t : Finset V) : ℝ := by
   classical
   exact if ht : t ∈ X.triangles then
@@ -155,8 +168,8 @@ noncomputable def triangleDefect (ℓ : GroupNorm G) (α : Cochain X G) (t : Fin
       (X.exists_vertices_of_mem_triangles ht).choose_spec.choose_spec.choose)
   else 0
 
-/-- Under a conjugation-invariant norm, `triangleDefect` on `t ∈ X.triangles` agrees with the norm
-of the holonomy in any ordering of the three vertices of `t`. -/
+/-- Under a conjugation-invariant norm, {name}`triangleDefect` on {lean}`t ∈ X.triangles` agrees
+with the norm of the holonomy in any ordering of the three vertices of {lean}`t`. -/
 theorem triangleDefect_of_mem_triangles {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) {t : Finset V}
     (ht : t ∈ X.triangles) {u v w : V} (hu : u ∈ t) (hv : v ∈ t) (hw : w ∈ t)
@@ -179,8 +192,8 @@ theorem triangleDefect_of_mem_triangles {ℓ : GroupNorm G}
   exact α.norm_holonomy_of_set_eq hℓ
     (by simpa only [coe_insert, coe_singleton] using coe_inj.mpr (ht₁.trans ht₂.symm))
 
-/-- Under a conjugation-invariant norm, evaluating `triangleDefect` directly on a filled triangle
-`{u, v, w} ∈ X.triangles`. -/
+/-- Under a conjugation-invariant norm, evaluating {name}`triangleDefect` directly on a filled
+triangle {lean}`{u, v, w} ∈ X.triangles`. -/
 @[simp, grind =] theorem triangleDefect_triple [DecidableEq V] {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) {u v w : V}
     (ht : ({u, v, w} : Finset V) ∈ X.triangles) :
@@ -214,13 +227,14 @@ theorem triangleDefect_nonneg (ℓ : GroupNorm G) (α : Cochain X G) (t : Finset
     exact hℓ.map_inv_mul_mul (α.holonomy u v w) (β u)
   · simp [ht]
 
-/-- `cost` equals the sum of `edgeCost` over the unoriented edges `X.edges`. -/
+/-- {name}`cost` equals the sum of {name}`edgeCost` over the unoriented edges {lean}`X.edges`. -/
 theorem cost_eq_sum_edges [Fintype V] [LinearOrder V] (ℓ : GroupNorm G) (α : Cochain X G)
     (β : V → G) : α.cost ℓ β = ∑ e ∈ X.edges, α.edgeCost ℓ β e := by
   rw [cost_def, ← X.orientedEdges_def, ← X.sum_orientedEdges (α.edgeCost ℓ β)]
   exact sum_congr rfl fun p hp => (α.edgeCost_pair ℓ β (X.mem_orientedEdges.mp hp).2).symm
 
-/-- `gaugeDist ℓ` equals the infimum of unoriented edge-cost sums over `X.edges`. -/
+/-- $`\operatorname{gaugeDist}(\mathcal{l})` equals the infimum of unoriented edge-cost sums over
+{lean}`X.edges`. -/
 theorem gaugeDist_eq_ciInf_sum_edgeCost [Fintype V] [LinearOrder V] (ℓ : GroupNorm G)
     (α : Cochain X G) :
     α.gaugeDist ℓ = ⨅ β : V → G, ∑ e ∈ X.edges, α.edgeCost ℓ β e := by
@@ -228,7 +242,7 @@ theorem gaugeDist_eq_ciInf_sum_edgeCost [Fintype V] [LinearOrder V] (ℓ : Group
   exact iInf_congr fun β => α.cost_eq_sum_edges ℓ β
 
 /-- Under a conjugation-invariant norm, the holonomy norm around three mutually adjacent vertices
-is bounded above by the cost of any gauge `β`. -/
+is bounded above by the cost of any gauge {lean}`β`. -/
 theorem norm_holonomy_le_cost [Fintype V] [LinearOrder V] {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) (β : V → G) {u v w : V}
     (huv : X.Adj u v) (hvw : X.Adj v w) (hwu : X.Adj w u) :
@@ -256,7 +270,7 @@ theorem norm_holonomy_le_cost [Fintype V] [LinearOrder V] {ℓ : GroupNorm G}
   exact ((map_mul_le_add ℓ _ _).trans (add_le_add (map_mul_le_add ℓ _ _) le_rfl)).trans hsum
 
 /-- Under a conjugation-invariant norm, the holonomy norm around three mutually adjacent vertices
-bounds `gaugeDist` from below. -/
+bounds {name}`gaugeDist` from below. -/
 theorem norm_holonomy_le_gaugeDist [Fintype V] [LinearOrder V] {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) {u v w : V}
     (huv : X.Adj u v) (hvw : X.Adj v w) (hwu : X.Adj w u) :
@@ -264,7 +278,7 @@ theorem norm_holonomy_le_gaugeDist [Fintype V] [LinearOrder V] {ℓ : GroupNorm 
   (α.le_gaugeDist_iff ℓ).mpr fun β => α.norm_holonomy_le_cost hℓ β huv hvw hwu
 
 /-- Under a conjugation-invariant norm, any cochain with a non-identity holonomy around three
-mutually adjacent vertices has strictly positive gauge distance, without requiring `G` to be
+mutually adjacent vertices has strictly positive gauge distance, without requiring {lean}`G` to be
 finite. -/
 theorem gaugeDist_pos_of_holonomy_ne_one_of_isConjInvariant [Fintype V] [LinearOrder V]
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) {α : Cochain X G} {u v w : V}
@@ -273,8 +287,8 @@ theorem gaugeDist_pos_of_holonomy_ne_one_of_isConjInvariant [Fintype V] [LinearO
   lt_of_lt_of_le ((apply_nonneg ℓ _).lt_of_ne' (mt (map_eq_zero_iff_eq_one ℓ).mp h))
     (α.norm_holonomy_le_gaugeDist hℓ huv hvw hwu)
 
-/-- Under a conjugation-invariant norm, `defect` equals the sum of `triangleDefect` over the
-unoriented triangles `X.triangles`. -/
+/-- Under a conjugation-invariant norm, {name}`defect` equals the sum of {name}`triangleDefect` over
+the unoriented triangles {lean}`X.triangles`. -/
 theorem defect_eq_sum_triangles [Fintype V] [LinearOrder V] {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) :
     α.defect ℓ = ∑ t ∈ X.triangles, α.triangleDefect ℓ t := by
@@ -296,21 +310,23 @@ theorem defect_eq_sum_triangles [Fintype V] [LinearOrder V] {ℓ : GroupNorm G}
 
 /-! ### Independence of the vertex linear order -/
 
-/-- `cost` does not depend on the `LinearOrder` chosen on `V`, for every group norm `ℓ`. -/
+/-- {name}`cost` does not depend on the {name}`LinearOrder` chosen on {lean}`V`, for every group
+norm {lean}`ℓ`. -/
 theorem cost_congr_linearOrder [Fintype V] (l₁ l₂ : LinearOrder V) (ℓ : GroupNorm G)
     (α : Cochain X G) (β : V → G) :
     @cost V G _ l₁ _ X ℓ α β = @cost V G _ l₂ _ X ℓ α β :=
   (@cost_eq_sum_edges V G _ X _ l₁ ℓ α β).trans (@cost_eq_sum_edges V G _ X _ l₂ ℓ α β).symm
 
-/-- `gaugeDist` does not depend on the `LinearOrder` chosen on `V`, for every group norm `ℓ`. -/
+/-- {name}`gaugeDist` does not depend on the {name}`LinearOrder` chosen on {lean}`V`, for every
+group norm {lean}`ℓ`. -/
 theorem gaugeDist_congr_linearOrder [Fintype V] (l₁ l₂ : LinearOrder V) (ℓ : GroupNorm G)
     (α : Cochain X G) :
     @gaugeDist V G _ l₁ _ X ℓ α = @gaugeDist V G _ l₂ _ X ℓ α := by
   simp only [@gaugeDist_def V G _ l₁ _ X ℓ α, @gaugeDist_def V G _ l₂ _ X ℓ α,
     cost_congr_linearOrder l₁ l₂ ℓ α]
 
-/-- Under a conjugation-invariant norm, `defect` does not depend on the `LinearOrder` chosen on
-`V`. -/
+/-- Under a conjugation-invariant norm, {name}`defect` does not depend on the {name}`LinearOrder`
+chosen on {lean}`V`. -/
 theorem defect_congr_linearOrder [Fintype V] (l₁ l₂ : LinearOrder V) {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) :
     @defect V G _ l₁ _ X ℓ α = @defect V G _ l₂ _ X ℓ α :=
@@ -325,7 +341,7 @@ section Relabel
 
 variable {V W G : Type*} [Group G] {X : TwoComplex V}
 
-/-- Transport a cochain along a bijection `e : V ≃ W` to a cochain on `X.relabel e`. -/
+/-- Transport a cochain along a bijection $`e : V \simeq W` to a cochain on {lean}`X.relabel e`. -/
 def relabel (α : Cochain X G) (e : V ≃ W) : Cochain (X.relabel e) G where
   toFun u v := α (e.symm u) (e.symm v)
   inv_symm u v _ := α.apply_swap (e.symm u) (e.symm v)
@@ -341,7 +357,8 @@ def relabel (α : Cochain X G) (e : V ≃ W) : Cochain (X.relabel e) G where
   ext u v huv
   simp [smul_apply_of_adj _ _ huv, smul_apply_of_adj _ _ ((X.adj_relabel e u v).mp huv)]
 
-/-- Bijection between cochains on `X` and cochains on `X.relabel e` induced by `e : V ≃ W`. -/
+/-- Bijection between cochains on {lean}`X` and cochains on {lean}`X.relabel e` induced by
+$`e : V \simeq W`. -/
 def relabelEquiv (X : TwoComplex V) (e : V ≃ W) : Cochain X G ≃ Cochain (X.relabel e) G where
   toFun α := α.relabel e
   invFun α :=
@@ -377,14 +394,16 @@ def relabelEquiv (X : TwoComplex V) (e : V ≃ W) : Cochain X G ≃ Cochain (X.r
     (fun u v _ => (α.relabel e).norm_inv_mul_apply_mul_swap ℓ γ u v)]
   congr 1; funext u v; simp [relabel_apply]
 
-/-- Relabelling a cochain along `e : V ≃ W` pulls the gauge back along `e` in `cost`. -/
+/-- Relabelling a cochain along $`e : V \simeq W` pulls the gauge back along {lean}`e` in
+{name}`cost`. -/
 @[simp] theorem cost_relabel [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     (ℓ : GroupNorm G) (α : Cochain X G) (γ : W → G) (e : V ≃ W) :
     (α.relabel e).cost ℓ γ = α.cost ℓ (γ ∘ e) := by
   rw [cost_eq_sum_edges, cost_eq_sum_edges, X.sum_edges_relabel e]
   exact sum_congr rfl fun s _ => α.edgeCost_relabel_map ℓ γ e s
 
-/-- Relabelling a cochain along `e : V ≃ W` preserves `gaugeDist` for every group norm `ℓ`. -/
+/-- Relabelling a cochain along $`e : V \simeq W` preserves {name}`gaugeDist` for every group norm
+{lean}`ℓ`. -/
 @[simp] theorem gaugeDist_relabel [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     (ℓ : GroupNorm G) (α : Cochain X G) (e : V ≃ W) :
     (α.relabel e).gaugeDist ℓ = α.gaugeDist ℓ := by
@@ -411,8 +430,8 @@ def relabelEquiv (X : TwoComplex V) (e : V ≃ W) : Cochain X G ≃ Cochain (X.r
   rw [α.triangleDefect_relabel hℓ e]
   congr 1; ext; simp
 
-/-- Under a conjugation-invariant norm, relabelling a cochain along `e : V ≃ W` preserves
-`defect`. -/
+/-- Under a conjugation-invariant norm, relabelling a cochain along $`e : V \simeq W` preserves
+{name}`defect`. -/
 @[simp] theorem defect_relabel [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) (e : V ≃ W) :
     (α.relabel e).defect ℓ = α.defect ℓ := by
@@ -427,8 +446,9 @@ def relabelEquiv (X : TwoComplex V) (e : V ≃ W) : Cochain X G ≃ Cochain (X.r
     fun ⟨β, hβ⟩ => ⟨β ∘ e.symm, fun u v huv =>
       hβ (e.symm u) (e.symm v) ((X.adj_relabel e u v).mp huv)⟩⟩
 
-/-- Pull a cochain on `complete V` back along an arbitrary map `f : W → V` to `complete W`: the
-value on `(u, v)` is the value of `α` on `(f u, f v)`. Pairs with `f u = f v` carry `1`. -/
+/-- Pull a cochain on {lean}`complete V` back along an arbitrary map $`f : W \to V` to
+{lean}`complete W`: the value on $`(u, v)` is the value of {lean}`α` on `(f u, f v)`. Pairs with
+`f u = f v` carry $`1`. -/
 def comapComplete [Fintype V] [Fintype W] (α : Cochain (complete V) G) (f : W → V) :
     Cochain (complete W) G where
   toFun u v := α (f u) (f v)
@@ -451,7 +471,7 @@ def comapComplete [Fintype V] [Fintype W] (α : Cochain (complete V) G) (f : W �
     (α.comapComplete f).holonomy u v w = α.holonomy (f u) (f v) (f w) := by
   simp [holonomy_def]
 
-/-- Pulling back along a surjective map `f : W → V` detects coboundaries on the complete complex.
+/-- Pulling back along a surjective map $`f : W \to V` detects coboundaries on the complete complex.
 Without surjectivity only the reverse implication holds. -/
 theorem isCoboundary_comapComplete_iff [Fintype V] [Fintype W] (α : Cochain (complete V) G)
     {f : W → V} (hf : Function.Surjective f) :
@@ -469,8 +489,8 @@ theorem isCoboundary_comapComplete_iff [Fintype V] [Fintype W] (α : Cochain (co
     (α : Cochain (complete V) G) (f : W → V) (g : U → W) :
     (α.comapComplete f).comapComplete g = α.comapComplete (f ∘ g) := by ext u v _; rfl
 
-/-- Transport a cochain on `complete V` along `e : V ≃ W` directly to `complete W`, avoiding casts
-along `relabel_complete`. -/
+/-- Transport a cochain on {lean}`complete V` along $`e : V \simeq W` directly to
+{lean}`complete W`, avoiding casts along {name}`relabel_complete`. -/
 def relabelComplete [Fintype V] [Fintype W] (α : Cochain (complete V) G) (e : V ≃ W) :
     Cochain (complete W) G :=
   α.comapComplete e.symm
@@ -500,7 +520,8 @@ theorem relabelComplete_eq_comapComplete [Fintype V] [Fintype W] (α : Cochain (
     (α : Cochain (complete V) G) (e : V ≃ W) (f : W ≃ U) :
     (α.relabelComplete e).relabelComplete f = α.relabelComplete (e.trans f) := by ext u v _; rfl
 
-/-- Bijection between cochains on `complete V` and `complete W` induced by `e : V ≃ W`. -/
+/-- Bijection between cochains on {lean}`complete V` and {lean}`complete W` induced by
+$`e : V \simeq W`. -/
 def relabelCompleteEquiv [Fintype V] [Fintype W] (e : V ≃ W) :
     Cochain (complete V) G ≃ Cochain (complete W) G where
   toFun α := α.relabelComplete e
@@ -522,23 +543,24 @@ theorem congr_complex {γ : Sort*} (F : ∀ X : TwoComplex W, Cochain X G → γ
     (hα : ∀ u v, α₁ u v = α₂ u v) : F X₁ α₁ = F X₂ α₂ := by
   subst hX; congr 1; ext u v _; exact hα u v
 
-/-- Relabelling a cochain on `complete V` along `e : V ≃ W` pulls the gauge back along `e` in
-`cost`. -/
+/-- Relabelling a cochain on {lean}`complete V` along $`e : V \simeq W` pulls the gauge back along
+{lean}`e` in {name}`cost`. -/
 @[simp] theorem cost_relabelComplete [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     (ℓ : GroupNorm G) (α : Cochain (complete V) G) (γ : W → G) (e : V ≃ W) :
     (α.relabelComplete e).cost ℓ γ = α.cost ℓ (γ ∘ e) :=
   (congr_complex (fun _ δ => δ.cost ℓ γ) (relabel_complete e).symm
     fun _ _ => rfl).trans (α.cost_relabel ℓ γ e)
 
-/-- Relabelling a cochain on `complete V` along `e : V ≃ W` preserves `gaugeDist`. -/
+/-- Relabelling a cochain on {lean}`complete V` along $`e : V \simeq W` preserves {name}`gaugeDist`.
+-/
 @[simp] theorem gaugeDist_relabelComplete [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     (ℓ : GroupNorm G) (α : Cochain (complete V) G) (e : V ≃ W) :
     (α.relabelComplete e).gaugeDist ℓ = α.gaugeDist ℓ :=
   (congr_complex (fun _ γ => γ.gaugeDist ℓ) (relabel_complete e).symm
     fun _ _ => rfl).trans (α.gaugeDist_relabel ℓ e)
 
-/-- Under a conjugation-invariant norm, relabelling a cochain on `complete V` along `e : V ≃ W`
-preserves `defect`. -/
+/-- Under a conjugation-invariant norm, relabelling a cochain on {lean}`complete V` along
+$`e : V \simeq W` preserves {name}`defect`. -/
 @[simp] theorem defect_relabelComplete [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (α : Cochain (complete V) G) (e : V ≃ W) :
@@ -560,7 +582,7 @@ section ChangeOfCoefficients
 
 variable {V G H K : Type*} [Group G] [Group H] [Group K] {X : TwoComplex V}
 
-/-- Push a cochain forward along a group homomorphism `φ : G →* H`. -/
+/-- Push a cochain forward along a group homomorphism {lean}`φ : G →* H`. -/
 def map (φ : G →* H) (α : Cochain X G) : Cochain X H where
   toFun u v := φ (α u v)
   inv_symm u v _ := by rw [α.apply_swap u v, map_inv]
@@ -602,7 +624,8 @@ section Metric
 
 variable [Fintype V] [LinearOrder V]
 
-/-- Pushing a cochain forward along a norm-nonincreasing homomorphism does not increase `defect`. -/
+/-- Pushing a cochain forward along a norm-nonincreasing homomorphism does not increase
+{name}`defect`. -/
 theorem defect_map_le {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
     (hφ : ∀ g, ℓ_H (φ g) ≤ ℓ_G g) (α : Cochain X G) :
     (α.map φ).defect ℓ_H ≤ α.defect ℓ_G := by
@@ -610,7 +633,7 @@ theorem defect_map_le {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H
   exact sum_le_sum fun p _ => by simpa using hφ (α.holonomy p.1 p.2.1 p.2.2)
 
 /-- Pushing a cochain and a gauge forward along a norm-nonincreasing homomorphism does not increase
-`cost`. -/
+{name}`cost`. -/
 theorem cost_map_le {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
     (hφ : ∀ g, ℓ_H (φ g) ≤ ℓ_G g) (α : Cochain X G) (β : V → G) :
     (α.map φ).cost ℓ_H (φ ∘ β) ≤ α.cost ℓ_G β := by
@@ -618,27 +641,27 @@ theorem cost_map_le {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
   exact sum_le_sum fun p _ => by simpa [map_mul, map_inv] using hφ ((β p.1)⁻¹ * α p.1 p.2 * β p.2)
 
 /-- Pushing a cochain forward along a norm-nonincreasing homomorphism does not increase
-`gaugeDist`. -/
+{name}`gaugeDist`. -/
 theorem gaugeDist_map_le {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
     (hφ : ∀ g, ℓ_H (φ g) ≤ ℓ_G g) (α : Cochain X G) :
     (α.map φ).gaugeDist ℓ_H ≤ α.gaugeDist ℓ_G :=
   (α.le_gaugeDist_iff ℓ_G).mpr fun β =>
     ((α.map φ).gaugeDist_le_cost ℓ_H (φ ∘ β)).trans (α.cost_map_le hφ β)
 
-/-- Along a norm-preserving homomorphism, `defect` is unchanged. -/
+/-- Along a norm-preserving homomorphism, {name}`defect` is unchanged. -/
 theorem defect_map_eq {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
     (hφ : ∀ g, ℓ_H (φ g) = ℓ_G g) (α : Cochain X G) :
     (α.map φ).defect ℓ_H = α.defect ℓ_G := by
   rw [defect_def, defect_def]; exact sum_congr rfl fun _ _ => by simp [hφ]
 
-/-- Along a norm-preserving homomorphism, `cost` is unchanged. -/
+/-- Along a norm-preserving homomorphism, {name}`cost` is unchanged. -/
 theorem cost_map_eq {φ : G →* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
     (hφ : ∀ g, ℓ_H (φ g) = ℓ_G g) (α : Cochain X G) (β : V → G) :
     (α.map φ).cost ℓ_H (φ ∘ β) = α.cost ℓ_G β := by
   rw [cost_def, cost_def]; refine sum_congr rfl fun _ _ => ?_
   rw [Function.comp_apply, Function.comp_apply, map_apply, ← map_inv, ← map_mul, ← map_mul, hφ]
 
-/-- Along a norm-preserving isomorphism, `gaugeDist` is unchanged. -/
+/-- Along a norm-preserving isomorphism, {name}`gaugeDist` is unchanged. -/
 theorem gaugeDist_map_mulEquiv {e : G ≃* H} {ℓ_G : GroupNorm G} {ℓ_H : GroupNorm H}
     (he : ∀ g, ℓ_H (e g) = ℓ_G g) (α : Cochain X G) :
     (α.map (e : G →* H)).gaugeDist ℓ_H = α.gaugeDist ℓ_G := by
@@ -648,33 +671,33 @@ theorem gaugeDist_map_mulEquiv {e : G ≃* H} {ℓ_G : GroupNorm G} {ℓ_H : Gro
     _ ≤ (α.map (e : G →* H)).gaugeDist ℓ_H :=
       gaugeDist_map_le (fun h => by simpa using (he (e.symm h)).symm.le) _
 
-/-- Embedding an `L`-valued cochain into `G` along a subgroup `L ≤ G` preserves `defect` relative
-to the restricted norm `ℓ.comp L.subtype_injective`. -/
+/-- Embedding an {lean}`L`-valued cochain into {lean}`G` along a subgroup $`L \le G` preserves
+{name}`defect` relative to the restricted norm {lean}`ℓ.comp L.subtype_injective`. -/
 @[simp] theorem defect_map_subtype (ℓ : GroupNorm G) (L : Subgroup G) (α : Cochain X L) :
     (α.map L.subtype).defect ℓ = α.defect (ℓ.comp L.subtype_injective) :=
   α.defect_map_eq fun x => (ℓ.comp_apply L.subtype_injective x).symm
 
-/-- Embedding an `L`-valued cochain and gauge into `G` along a subgroup `L ≤ G` preserves `cost`
-relative to the restricted norm `ℓ.comp L.subtype_injective`. -/
+/-- Embedding an {lean}`L`-valued cochain and gauge into {lean}`G` along a subgroup $`L \le G`
+preserves {name}`cost` relative to the restricted norm {lean}`ℓ.comp L.subtype_injective`. -/
 @[simp] theorem cost_map_subtype (ℓ : GroupNorm G) (L : Subgroup G) (α : Cochain X L) (β : V → L) :
     (α.map L.subtype).cost ℓ (Subtype.val ∘ β) = α.cost (ℓ.comp L.subtype_injective) β :=
   α.cost_map_eq (fun x => (ℓ.comp_apply L.subtype_injective x).symm) β
 
-/-- Embedding an `L`-valued cochain into `G` along a subgroup `L ≤ G` gives a `gaugeDist` in `G`
-at most its `gaugeDist` in `L`. -/
+/-- Embedding an {lean}`L`-valued cochain into {lean}`G` along a subgroup $`L \le G` gives a
+{name}`gaugeDist` in {lean}`G` at most its {name}`gaugeDist` in {lean}`L`. -/
 theorem gaugeDist_map_subtype_le (ℓ : GroupNorm G) (L : Subgroup G) (α : Cochain X L) :
     (α.map L.subtype).gaugeDist ℓ ≤ α.gaugeDist (ℓ.comp L.subtype_injective) :=
   α.gaugeDist_map_le fun x => (ℓ.comp_apply L.subtype_injective x).symm.le
 
-/-- Scaling a group norm by a positive real `r` scales `defect` by `r`. -/
+/-- Scaling a group norm by a positive real {lean}`r` scales {name}`defect` by {lean}`r`. -/
 @[simp] theorem defect_smulOfPos (ℓ : GroupNorm G) {r : ℝ} (hr : 0 < r) (α : Cochain X G) :
     α.defect (ℓ.smulOfPos hr) = r * α.defect ℓ := by simp [defect_def, mul_sum]
 
-/-- Scaling a group norm by a positive real `r` scales `cost` by `r`. -/
+/-- Scaling a group norm by a positive real {lean}`r` scales {name}`cost` by {lean}`r`. -/
 @[simp] theorem cost_smulOfPos (ℓ : GroupNorm G) {r : ℝ} (hr : 0 < r) (α : Cochain X G)
     (β : V → G) : α.cost (ℓ.smulOfPos hr) β = r * α.cost ℓ β := by simp [cost_def, mul_sum]
 
-/-- Scaling a group norm by a positive real `r` scales `gaugeDist` by `r`. -/
+/-- Scaling a group norm by a positive real {lean}`r` scales {name}`gaugeDist` by {lean}`r`. -/
 @[simp] theorem gaugeDist_smulOfPos (ℓ : GroupNorm G) {r : ℝ} (hr : 0 < r) (α : Cochain X G) :
     α.gaugeDist (ℓ.smulOfPos hr) = r * α.gaugeDist ℓ := by
   simp_rw [gaugeDist_def, cost_smulOfPos, ← Real.mul_iInf_of_nonneg hr.le]
@@ -689,9 +712,9 @@ end Cochain
 
 section Existence
 
-/-- Whenever `X` has at least one filled triangle, `G` is nontrivial, and `ℓ` is conjugation
-invariant, some 1-cochain on `X` has strictly positive gauge distance (without requiring `G` to be
-finite). -/
+/-- Whenever {lean}`X` has at least one filled triangle, {lean}`G` is nontrivial, and {lean}`ℓ` is
+conjugation invariant, some 1-cochain on {lean}`X` has strictly positive gauge distance (without
+requiring {lean}`G` to be finite). -/
 theorem exists_gaugeDist_pos_of_triangles_nonempty_of_isConjInvariant {V G : Type*}
     [Fintype V] [LinearOrder V] [Group G] [Nontrivial G] {X : TwoComplex V}
     (htri : X.triangles.Nonempty) {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) :
@@ -700,8 +723,9 @@ theorem exists_gaugeDist_pos_of_triangles_nonempty_of_isConjInvariant {V G : Typ
     exists_holonomy_ne_one_of_triangles_nonempty (G := G) htri
   exact ⟨α, Cochain.gaugeDist_pos_of_holonomy_ne_one_of_isConjInvariant hℓ huv hvw hwu hhol⟩
 
-/-- On `complete V` with `3 ≤ Fintype.card V`, nontrivial `G`, and conjugation-invariant `ℓ`,
-there exists a cochain at strictly positive gauge distance (without requiring `G` to be finite). -/
+/-- On {lean}`complete V` with {lean}`3 ≤ Fintype.card V`, nontrivial {lean}`G`, and
+conjugation-invariant {lean}`ℓ`, there exists a cochain at strictly positive gauge distance (without
+requiring {lean}`G` to be finite). -/
 theorem exists_gaugeDist_pos_complete_of_isConjInvariant {V G : Type*} [Fintype V] [LinearOrder V]
     [Group G] [Nontrivial G] (hV : 3 ≤ Fintype.card V) {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) :

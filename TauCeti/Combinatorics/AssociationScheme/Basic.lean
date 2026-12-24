@@ -18,50 +18,64 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric association schemes and the Bose–Mesner algebra
 
-A symmetric association scheme with `d` classes on a finite type `X` is a class function
-`rel : X → X → Fin (d + 1)` (`TauCeti.IsAssocScheme`) such that class `0` is the diagonal, every
-class is symmetric and nonempty, and the number of `z` with `rel x z = i` and `rel z y = j`
-depends only on the class of `(x, y)`. This is the definition of Bose and Shimamoto; the
-commutative but nonsymmetric schemes of Delsarte's wider definition are not treated.
+A symmetric association scheme with $`d` classes on a finite type $`X` is a class function
+$`\operatorname{rel} : X \to X \to \operatorname{Fin}(d + 1)` ({forward}`TauCeti.IsAssocScheme`)
+such that class $`0` is the diagonal, every class is symmetric and nonempty, and the number of $`z`
+with $`\operatorname{rel}(x, z) = i` and $`\operatorname{rel}(z, y) = j` depends only on the class
+of $`(x, y)`. This is the definition of Bose and Shimamoto; the commutative but nonsymmetric schemes
+of Delsarte's wider definition are not treated.
 
-The class `i` has the real `0/1` adjacency matrix `A_i` (`TauCeti.adjMat`), and the real span of
-these matrices is the Bose–Mesner algebra (`TauCeti.bmAlgebra`). The valency `v_i`
-(`TauCeti.valency`) and the intersection number `p^k_ij` (`TauCeti.intersectionNumber`) are
-defined as averages over all pairs of a class, so that they make sense for every class function;
-on a scheme they are the common values of the literature (`IsAssocScheme.valency_eq_card`,
-`IsAssocScheme.intersectionNumber_eq_card`).
+The class $`i` has the real $`0/1` adjacency matrix $`A_i` ({forward}`TauCeti.adjMat`), and the real
+span of these matrices is the Bose–Mesner algebra ({forward}`TauCeti.bmAlgebra`). The valency $`v_i`
+({forward}`TauCeti.valency`) and the intersection number $`p^k_{ij}`
+({forward}`TauCeti.intersectionNumber`) are defined as averages over all pairs of a class, so that
+they make sense for every class function; on a scheme they are the common values of the literature
+({forward (full := TauCeti.IsAssocScheme.valency_eq_card)}`IsAssocScheme.valency_eq_card`,
+{forward (full := TauCeti.IsAssocScheme.intersectionNumber_eq_card)}`IsAssocScheme.intersectionNumber_eq_card`).
 
 ## Main results
 
-* `TauCeti.mem_bmAlgebra_iff`: a matrix lies in the Bose–Mesner algebra exactly when it is
+* {forward}`TauCeti.mem_bmAlgebra_iff`: a matrix lies in the Bose–Mesner algebra exactly when it is
   constant on every class.
-* `IsAssocScheme.adjMat_zero`, `TauCeti.sum_adjMat`, `IsAssocScheme.transpose_adjMat`,
-  `TauCeti.adjMat_hadamard_adjMat`: `A_0 = I`, `∑ i, A_i = J`, `A_iᵀ = A_i` and
-  `A_i ⊙ A_j = δ_ij A_i`.
-* `IsAssocScheme.linearIndependent_adjMat`, `IsAssocScheme.finrank_bmAlgebra`: the `A_i` are
-  linearly independent, so the Bose–Mesner algebra has dimension `d + 1`.
-* `IsAssocScheme.adjMat_mul_adjMat`: `A_i A_j = ∑ k, p^k_ij A_k`.
-* `IsAssocScheme.bmSubalgebra`, `IsAssocScheme.mul_comm_of_mem_bmAlgebra`: the Bose–Mesner algebra
-  is a commutative subalgebra, closed under the entrywise product
-  (`TauCeti.hadamard_mem_bmAlgebra`) and under transposition; `IsAssocScheme.bmCommRing` is its
-  commutative ring structure.
-* `IsAssocScheme.intersectionNumber_apply_zero`, `IsAssocScheme.intersectionNumber_zero_left`,
-  `IsAssocScheme.intersectionNumber_comm`, `IsAssocScheme.intersectionNumber_mul_valency`:
-  `p^0_ij = δ_ij v_j`, `p^k_0j = δ_jk`, `p^k_ij = p^k_ji` and `p^k_ij v_k = p^j_ik v_j`.
-* `TauCeti.isAssocScheme_ite_eq`: equality and inequality form a scheme with one class on any
-  type with at least two points.
+* {forward (full := TauCeti.IsAssocScheme.adjMat_zero)}`IsAssocScheme.adjMat_zero`,
+  {forward}`TauCeti.sum_adjMat`,
+  {forward (full := TauCeti.IsAssocScheme.transpose_adjMat)}`IsAssocScheme.transpose_adjMat`,
+  {forward}`TauCeti.adjMat_hadamard_adjMat`: $`A_0 = I`, $`\sum_i A_i = J`, $`A_i^T = A_i` and
+  $`A_i \odot A_j = \delta_{ij} A_i`.
+* {forward (full := TauCeti.IsAssocScheme.linearIndependent_adjMat)}`IsAssocScheme.linearIndependent_adjMat`,
+  {forward (full := TauCeti.IsAssocScheme.finrank_bmAlgebra)}`IsAssocScheme.finrank_bmAlgebra`: the
+  $`A_i` are linearly independent, so the Bose–Mesner algebra has dimension $`d + 1`.
+* {forward (full := TauCeti.IsAssocScheme.adjMat_mul_adjMat)}`IsAssocScheme.adjMat_mul_adjMat`:
+  $`A_i A_j = \sum_k p^k_{ij} A_k`.
+* {forward (full := TauCeti.IsAssocScheme.bmSubalgebra)}`IsAssocScheme.bmSubalgebra`,
+  {forward (full := TauCeti.IsAssocScheme.mul_comm_of_mem_bmAlgebra)}`IsAssocScheme.mul_comm_of_mem_bmAlgebra`:
+  the Bose–Mesner algebra is a commutative subalgebra, closed under the entrywise product
+  ({forward}`TauCeti.hadamard_mem_bmAlgebra`) and under transposition;
+  {forward (full := TauCeti.IsAssocScheme.bmCommRing)}`IsAssocScheme.bmCommRing` is its commutative
+  ring structure.
+* {forward (full := TauCeti.IsAssocScheme.intersectionNumber_apply_zero)}`IsAssocScheme.intersectionNumber_apply_zero`,
+  {forward (full := TauCeti.IsAssocScheme.intersectionNumber_zero_left)}`IsAssocScheme.intersectionNumber_zero_left`,
+  {forward (full := TauCeti.IsAssocScheme.intersectionNumber_comm)}`IsAssocScheme.intersectionNumber_comm`,
+  {forward (full := TauCeti.IsAssocScheme.intersectionNumber_mul_valency)}`IsAssocScheme.intersectionNumber_mul_valency`:
+  $`p^0_{ij} = \delta_{ij} v_j`, $`p^k_{0j} = \delta_{jk}`, $`p^k_{ij} = p^k_{ji}` and
+  $`p^k_{ij} v_k = p^j_{ik} v_j`.
+* {forward}`TauCeti.isAssocScheme_ite_eq`: equality and inequality form a scheme with one class on
+  any type with at least two points.
 
 ## References
 
 * R. C. Bose and T. Shimamoto, *Classification and analysis of partially balanced incomplete
   block designs with two associate classes*, J. Amer. Statist. Assoc. 47 (1952), 151–184.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, §11.1 (axioms (i)–(iv)
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, §11.1 (axioms (i)–(iv)
   and Theorem 11.1.1) and §11.2.
-* C. Godsil, *Association Schemes*, lecture notes, University of Waterloo, 2010, §1.1–§1.3.
+* C. Godsil, _Association Schemes_, lecture notes, University of Waterloo, 2010, §1.1–§1.3.
 -/
 
 public section
@@ -76,13 +90,13 @@ variable {X : Type*} {d : ℕ}
 
 /-! ### Adjacency matrices of a class function -/
 
-/-- The adjacency matrix `A_i` of class `i` of a class function `rel`: the real `0/1` matrix of
-the relation `rel x y = i`. -/
+/-- The adjacency matrix $`A_i` of class {lean}`i` of a class function {lean}`rel`: the real $`0/1`
+matrix of the relation $`\operatorname{rel}(x, y) = i`. -/
 def adjMat (rel : X → X → Fin (d + 1)) (i : Fin (d + 1)) : Matrix X X ℝ :=
   Matrix.of fun x y => if rel x y = i then 1 else 0
 
-/-- The Bose–Mesner algebra of a class function `rel`: the real span of its adjacency matrices.
-For a scheme it is a subalgebra, `IsAssocScheme.bmSubalgebra`. -/
+/-- The Bose–Mesner algebra of a class function {lean}`rel`: the real span of its adjacency
+matrices. For a scheme it is a subalgebra, {forward}`IsAssocScheme.bmSubalgebra`. -/
 def bmAlgebra (rel : X → X → Fin (d + 1)) : Submodule ℝ (Matrix X X ℝ) :=
   Submodule.span ℝ (Set.range (adjMat rel))
 
@@ -95,20 +109,20 @@ theorem adjMat_apply (i : Fin (d + 1)) (x y : X) :
     adjMat rel i x y = if rel x y = i then 1 else 0 := by
   simp [adjMat]
 
-/-- A linear combination of the adjacency matrices is the matrix whose entry at `(x, y)` is the
-coefficient of the class of `(x, y)`. -/
+/-- A linear combination of the adjacency matrices is the matrix whose entry at $`(x, y)` is the
+coefficient of the class of $`(x, y)`. -/
 theorem sum_smul_adjMat (c : Fin (d + 1) → ℝ) :
     ∑ k, c k • adjMat rel k = Matrix.of fun x y => c (rel x y) := by
   ext x y
   simp [Matrix.sum_apply]
 
-/-- The adjacency matrices sum to the all-ones matrix `J`. -/
+/-- The adjacency matrices sum to the all-ones matrix $`J`. -/
 @[simp]
 theorem sum_adjMat : ∑ i, adjMat rel i = Matrix.of fun _ _ => 1 := by
   ext x y
   simp [Matrix.sum_apply]
 
-/-- The entrywise product of two adjacency matrices: `A_i ⊙ A_j = δ_ij A_i`. -/
+/-- The entrywise product of two adjacency matrices: $`A_i \odot A_j = \delta_{ij} A_i`. -/
 theorem adjMat_hadamard_adjMat (i j : Fin (d + 1)) :
     adjMat rel i ⊙ adjMat rel j = if i = j then adjMat rel i else 0 := by
   split_ifs with hij
@@ -151,8 +165,8 @@ theorem mem_bmAlgebra_iff {M : Matrix X X ℝ} :
     simp only [of_apply, h, ↓reduceDIte]
     exact hM _ _ _ _ h.choose_spec
 
-/-- A matrix whose entry at `(x, y)` depends only on the class of `(x, y)` lies in the
-Bose–Mesner algebra; for instance the all-ones matrix `J`. -/
+/-- A matrix whose entry at $`(x, y)` depends only on the class of $`(x, y)` lies in the
+Bose–Mesner algebra; for instance the all-ones matrix $`J`. -/
 theorem matrixOf_mem_bmAlgebra (c : Fin (d + 1) → ℝ) :
     (Matrix.of fun x y => c (rel x y)) ∈ bmAlgebra rel :=
   (mem_bmAlgebra_iff rel).2 fun x y x' y' h => by simp [h]
@@ -171,53 +185,56 @@ variable [Fintype X]
 
 /-! ### Schemes, valencies and intersection numbers -/
 
-/-- A symmetric association scheme with `d` classes on a finite type `X`, given by its class
-function `rel : X → X → Fin (d + 1)`: class `0` is the diagonal, every class is symmetric and
-nonempty, and for all `i`, `j` the number of `z` with `rel x z = i` and `rel z y = j` depends
-only on the class of `(x, y)` (Brouwer–Haemers, §11.1, axioms (i)–(iv)). -/
+/-- A symmetric association scheme with {lean}`d` classes on a finite type {lean}`X`, given by its
+class function {lean}`rel : X → X → Fin (d + 1)`: class $`0` is the diagonal, every class is
+symmetric and nonempty, and for all $`i`, $`j` the number of $`z` with
+$`\operatorname{rel}(x, z) = i` and $`\operatorname{rel}(z, y) = j` depends only on the class of
+$`(x, y)` (Brouwer–Haemers, §11.1, axioms (i)–(iv)). -/
 structure IsAssocScheme (rel : X → X → Fin (d + 1)) : Prop where
-  /-- Class `0` is the diagonal. -/
+  /-- Class $`0` is the diagonal. -/
   rel_eq_zero_iff : ∀ x y, rel x y = 0 ↔ x = y
   /-- Every class is symmetric. -/
   rel_comm : ∀ x y, rel x y = rel y x
   /-- Every class is nonempty. -/
   exists_rel_eq : ∀ i, ∃ x y, rel x y = i
-  /-- The number of `z` with `rel x z = i` and `rel z y = j` depends only on `rel x y`. -/
+  /-- The number of $`z` with $`\operatorname{rel}(x, z) = i` and $`\operatorname{rel}(z, y) = j`
+  depends only on {lean}`rel x y`. -/
   card_eq : ∀ i j x y x' y', rel x y = rel x' y' →
     #{z | rel x z = i ∧ rel z y = j} = #{z | rel x' z = i ∧ rel z y' = j}
 
-/-- The valency `v_i` of class `i`: the number of ordered pairs in class `i` divided by `|X|`.
-On a scheme it is the number of `y` with `rel x y = i`, for every `x`
-(`IsAssocScheme.valency_eq_card`). -/
+/-- The valency $`v_i` of class {lean}`i`: the number of ordered pairs in class {lean}`i` divided by
+$`|X|`. On a scheme it is the number of $`y` with $`\operatorname{rel}(x, y) = i`, for every $`x`
+({forward}`IsAssocScheme.valency_eq_card`). -/
 def valency (rel : X → X → Fin (d + 1)) (i : Fin (d + 1)) : ℝ :=
   (#{p : X × X | rel p.1 p.2 = i} : ℝ) / Fintype.card X
 
-/-- The intersection number `p^k_ij`: the number of triples `(x, y, z)` with `rel x y = k`,
-`rel x z = i` and `rel z y = j`, divided by the number of pairs in class `k`. On a scheme it is
-the number of such `z` for every pair `(x, y)` in class `k`
-(`IsAssocScheme.intersectionNumber_eq_card`). -/
+/-- The intersection number $`p^k_{ij}`: the number of triples $`(x, y, z)` with
+$`\operatorname{rel}(x, y) = k`, $`\operatorname{rel}(x, z) = i` and
+$`\operatorname{rel}(z, y) = j`, divided by the number of pairs in class {lean}`k`. On a scheme it
+is the number of such $`z` for every pair $`(x, y)` in class {lean}`k`
+({forward}`IsAssocScheme.intersectionNumber_eq_card`). -/
 def intersectionNumber (rel : X → X → Fin (d + 1)) (i j k : Fin (d + 1)) : ℝ :=
   (#{t : X × X × X | rel t.1 t.2.1 = k ∧ rel t.1 t.2.2 = i ∧ rel t.2.2 t.2.1 = j} : ℝ) /
     #{p : X × X | rel p.1 p.2 = k}
 
-/-- Unfolds `valency` to its defining quotient. -/
+/-- Unfolds {name}`valency` to its defining quotient. -/
 theorem valency_def (rel : X → X → Fin (d + 1)) (i : Fin (d + 1)) :
     valency rel i = (#{p : X × X | rel p.1 p.2 = i} : ℝ) / Fintype.card X :=
   (rfl)
 
-/-- Unfolds `intersectionNumber` to its defining quotient. -/
+/-- Unfolds {name}`intersectionNumber` to its defining quotient. -/
 theorem intersectionNumber_def (rel : X → X → Fin (d + 1)) (i j k : Fin (d + 1)) :
     intersectionNumber rel i j k =
       (#{t : X × X × X | rel t.1 t.2.1 = k ∧ rel t.1 t.2.2 = i ∧ rel t.2.2 t.2.1 = j} : ℝ) /
         #{p : X × X | rel p.1 p.2 = k} :=
   (rfl)
 
-/-- The intersection matrix `L_i` of class `i`, with entries `(L_i)_(k,j) = p^k_(i,j)`. -/
+/-- The intersection matrix $`L_i` of class {lean}`i`, with entries $`(L_i)_{k,j} = p^k_{i,j}`. -/
 def intersectionMatrix (rel : X → X → Fin (d + 1)) (i : Fin (d + 1)) :
     Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ :=
   Matrix.of fun k j => intersectionNumber rel i j k
 
-/-- The `(k, j)` entry of the intersection matrix `L_i` is the intersection number `p^k_ij`. -/
+/-- The $`(k, j)` entry of the intersection matrix $`L_i` is the intersection number $`p^k_{ij}`. -/
 @[simp]
 theorem intersectionMatrix_apply (rel : X → X → Fin (d + 1)) (i k j : Fin (d + 1)) :
     intersectionMatrix rel i k j = intersectionNumber rel i j k :=
@@ -227,17 +244,19 @@ section Counting
 
 variable (rel : X → X → Fin (d + 1))
 
-/-- The `(x, y)` entry of `A_i A_j` counts the `z` with `rel x z = i` and `rel z y = j`. -/
+/-- The $`(x, y)` entry of $`A_i A_j` counts the $`z` with $`\operatorname{rel}(x, z) = i` and
+$`\operatorname{rel}(z, y) = j`. -/
 theorem adjMat_mul_adjMat_apply_eq_card (i j : Fin (d + 1)) (x y : X) :
     (adjMat rel i * adjMat rel j) x y = #{z | rel x z = i ∧ rel z y = j} := by
   simp only [Matrix.mul_apply, adjMat_apply, ite_zero_mul_ite_zero, mul_one, sum_boole]
 
-/-- The row of `A_i` at `x` has as many ones as there are `y` with `rel x y = i`. -/
+/-- The row of $`A_i` at {lean}`x` has as many ones as there are $`y` with
+$`\operatorname{rel}(x, y) = i`. -/
 theorem sum_adjMat_apply (i : Fin (d + 1)) (x : X) :
     ∑ y, adjMat rel i x y = #{y | rel x y = i} := by
   simp
 
-/-- `|X| v_i` is the number of ordered pairs in class `i`. -/
+/-- $`|X| v_i` is the number of ordered pairs in class {lean}`i`. -/
 theorem card_mul_valency (i : Fin (d + 1)) :
     (Fintype.card X : ℝ) * valency rel i = #{p : X × X | rel p.1 p.2 = i} := by
   rcases isEmpty_or_nonempty X with hX | hX
@@ -245,20 +264,20 @@ theorem card_mul_valency (i : Fin (d + 1)) :
   · rw [valency, mul_div_cancel₀]
     exact_mod_cast Fintype.card_ne_zero
 
-/-- Counting the pairs in class `k`. -/
+/-- Counting the pairs in class {lean}`k`. -/
 private theorem card_pairs_eq_sum (k : Fin (d + 1)) :
     #{p : X × X | rel p.1 p.2 = k} = ∑ x, #{y | rel x y = k} := by
   simp only [card_filter, Fintype.sum_prod_type]
 
-/-- If every `x` has exactly `c` partners `y` with `rel x y = i`, the valency of class `i` is `c`;
-the relation need not be a scheme. -/
+/-- If every $`x` has exactly {lean}`c` partners $`y` with $`\operatorname{rel}(x, y) = i`, the
+valency of class {lean}`i` is {lean}`c`; the relation need not be a scheme. -/
 theorem valency_eq_of_forall_card_filter_eq [Nonempty X] {i : Fin (d + 1)} {c : ℕ}
     (h : ∀ x, #{y | rel x y = i} = c) : valency rel i = c := by
   rw [← mul_right_inj' (Nat.cast_ne_zero.2 (Fintype.card_ne_zero (α := X))), card_mul_valency,
     card_pairs_eq_sum]
   simp [h]
 
-/-- Counting the triples `(x, y, z)` with `(x, y)` in class `k` fibrewise over `(x, y)`. -/
+/-- Counting the triples $`(x, y, z)` with $`(x, y)` in class {lean}`k` fibrewise over $`(x, y)`. -/
 private theorem card_triples_eq_sum (i j k : Fin (d + 1)) :
     (#{t : X × X × X | rel t.1 t.2.1 = k ∧ rel t.1 t.2.2 = i ∧ rel t.2.2 t.2.1 = j} : ℝ) =
       ∑ x, ∑ y, adjMat rel k x y * #{z | rel x z = i ∧ rel z y = j} := by
@@ -266,8 +285,9 @@ private theorem card_triples_eq_sum (i j k : Fin (d + 1)) :
   refine sum_congr rfl fun x _ => sum_congr rfl fun y _ => ?_
   by_cases h : rel x y = k <;> simp [h]
 
-/-- `#{(x, y) | rel x y = k} p^k_ij` is the number of triples `(x, y, z)` with `rel x y = k`,
-`rel x z = i` and `rel z y = j`. -/
+/-- $`\#\{(x, y) \mid \operatorname{rel}(x, y) = k\} \, p^k_{ij}` is the number of triples
+$`(x, y, z)` with $`\operatorname{rel}(x, y) = k`, $`\operatorname{rel}(x, z) = i` and
+$`\operatorname{rel}(z, y) = j`. -/
 theorem card_mul_intersectionNumber (i j k : Fin (d + 1)) :
     (#{p : X × X | rel p.1 p.2 = k} : ℝ) * intersectionNumber rel i j k =
       #{t : X × X × X | rel t.1 t.2.1 = k ∧ rel t.1 t.2.2 = i ∧ rel t.2.2 t.2.1 = j} := by
@@ -277,7 +297,7 @@ theorem card_mul_intersectionNumber (i j k : Fin (d + 1)) :
   · rw [intersectionNumber, mul_div_cancel₀]
     exact_mod_cast h0
 
-/-- Summing a matrix that is constant on class `k` against `A_k`. -/
+/-- Summing a matrix that is constant on class {lean}`k` against $`A_k`. -/
 private theorem sum_adjMat_mul_of_eq {k : Fin (d + 1)} {f : X → X → ℝ} {c : ℝ}
     (hf : ∀ x y, rel x y = k → f x y = c) :
     ∑ x, ∑ y, adjMat rel k x y * f x y = #{p : X × X | rel p.1 p.2 = k} * c := by
@@ -306,11 +326,11 @@ theorem card_ne_zero (h : IsAssocScheme rel) : Fintype.card X ≠ 0 :=
 theorem natCast_card_ne_zero (h : IsAssocScheme rel) : (Fintype.card X : ℝ) ≠ 0 := by
   exact_mod_cast h.card_ne_zero
 
-/-- Every point is in class `0` with itself. -/
+/-- Every point is in class $`0` with itself. -/
 theorem rel_self (h : IsAssocScheme rel) (x : X) : rel x x = 0 :=
   (h.rel_eq_zero_iff x x).2 rfl
 
-/-- The adjacency matrix of class `0` is the identity. -/
+/-- The adjacency matrix of class $`0` is the identity. -/
 theorem adjMat_zero [DecidableEq X] (h : IsAssocScheme rel) : adjMat rel 0 = 1 := by
   ext x y
   simp [Matrix.one_apply, h.rel_eq_zero_iff]
@@ -340,11 +360,12 @@ theorem linearIndependent_adjMat (h : IsAssocScheme rel) : LinearIndependent ℝ
   rw [sum_smul_adjMat] at hc
   simpa using congr_fun (congr_fun hc x) y
 
-/-- The Bose–Mesner algebra of a scheme with `d` classes has dimension `d + 1`. -/
+/-- The Bose–Mesner algebra of a scheme with {lean}`d` classes has dimension $`d + 1`. -/
 theorem finrank_bmAlgebra (h : IsAssocScheme rel) : Module.finrank ℝ (bmAlgebra rel) = d + 1 := by
   rw [bmAlgebra_eq_span, finrank_span_eq_card h.linearIndependent_adjMat, Fintype.card_fin]
 
-/-- On a scheme, the valency `v_i` is the number of `y` with `rel x y = i`, for every `x`. -/
+/-- On a scheme, the valency $`v_i` is the number of $`y` with $`\operatorname{rel}(x, y) = i`, for
+every {lean}`x`. -/
 theorem valency_eq_card (h : IsAssocScheme rel) (i : Fin (d + 1)) (x : X) :
     valency rel i = #{y | rel x y = i} := by
   have hrow : ∀ x', #{y | rel x' y = i} = #{y | rel x y = i} := by
@@ -360,8 +381,9 @@ theorem valency_ne_zero (h : IsAssocScheme rel) (i : Fin (d + 1)) : valency rel 
   rw [h.valency_eq_card i x, Nat.cast_ne_zero]
   exact Finset.card_ne_zero.2 ⟨y, by simp [hxy]⟩
 
-/-- On a scheme, the intersection number `p^k_ij` is the number of `z` with `rel x z = i` and
-`rel z y = j`, for every pair `(x, y)` in class `k`. -/
+/-- On a scheme, the intersection number $`p^k_{ij}` is the number of $`z` with
+$`\operatorname{rel}(x, z) = i` and $`\operatorname{rel}(z, y) = j`, for every pair $`(x, y)` in
+class {lean}`k`. -/
 theorem intersectionNumber_eq_card (h : IsAssocScheme rel) {i j k : Fin (d + 1)} {x y : X}
     (hxy : rel x y = k) : intersectionNumber rel i j k = #{z | rel x z = i ∧ rel z y = j} := by
   have hpos : (#{p : X × X | rel p.1 p.2 = k} : ℝ) ≠ 0 := by
@@ -369,34 +391,35 @@ theorem intersectionNumber_eq_card (h : IsAssocScheme rel) {i j k : Fin (d + 1)}
   rw [← mul_right_inj' hpos, card_mul_intersectionNumber, card_triples_eq_sum,
     sum_adjMat_mul_of_eq rel fun x' y' h' => by rw [h.card_eq i j x' y' x y (h'.trans hxy.symm)]]
 
-/-- On a scheme, `p^k_ij ≠ 0` for the class `k` of `(x, y)` exactly when some `z` satisfies
-`rel x z = i` and `rel z y = j`. -/
+/-- On a scheme, $`p^k_{ij} \ne 0` for the class $`k` of $`(x, y)` exactly when some $`z` satisfies
+$`\operatorname{rel}(x, z) = i` and $`\operatorname{rel}(z, y) = j`. -/
 theorem intersectionNumber_ne_zero_iff (h : IsAssocScheme rel) {i j : Fin (d + 1)} {x y : X} :
     intersectionNumber rel i j (rel x y) ≠ 0 ↔ ∃ z, rel x z = i ∧ rel z y = j := by
   rw [h.intersectionNumber_eq_card rfl, Nat.cast_ne_zero, ← Nat.pos_iff_ne_zero, card_pos,
     filter_nonempty_iff]
   simp
 
-/-- On a scheme, the `(x, y)` entry of `A_i A_j` is `p^k_ij` for the class `k` of `(x, y)`. -/
+/-- On a scheme, the $`(x, y)` entry of $`A_i A_j` is $`p^k_{ij}` for the class $`k` of $`(x, y)`.
+-/
 theorem adjMat_mul_adjMat_apply (h : IsAssocScheme rel) (i j : Fin (d + 1)) (x y : X) :
     (adjMat rel i * adjMat rel j) x y = intersectionNumber rel i j (rel x y) := by
   rw [h.intersectionNumber_eq_card rfl, adjMat_mul_adjMat_apply_eq_card]
 
-/-- The product of two adjacency matrices of a scheme: `A_i A_j = ∑ k, p^k_ij A_k`. -/
+/-- The product of two adjacency matrices of a scheme: $`A_i A_j = \sum_k p^k_{ij} A_k`. -/
 theorem adjMat_mul_adjMat (h : IsAssocScheme rel) (i j : Fin (d + 1)) :
     adjMat rel i * adjMat rel j = ∑ k, intersectionNumber rel i j k • adjMat rel k := by
   rw [sum_smul_adjMat]
   ext x y
   rw [h.adjMat_mul_adjMat_apply, of_apply]
 
-/-- Class `0` of a scheme has valency `1`. -/
+/-- Class $`0` of a scheme has valency $`1`. -/
 @[simp]
 theorem valency_zero (h : IsAssocScheme rel) : valency rel 0 = 1 := by
   obtain ⟨x⟩ := h.nonempty
   rw [h.valency_eq_card 0 x, Nat.cast_eq_one, card_eq_one]
   exact ⟨x, by ext y; simp [h.rel_eq_zero_iff, eq_comm]⟩
 
-/-- On a scheme, every row of `A_i` has `v_i` ones. -/
+/-- On a scheme, every row of $`A_i` has $`v_i` ones. -/
 theorem sum_adjMat_apply_eq_valency (h : IsAssocScheme rel) (i : Fin (d + 1)) (x : X) :
     ∑ y, adjMat rel i x y = valency rel i := by
   rw [sum_adjMat_apply, h.valency_eq_card i x]
@@ -439,25 +462,26 @@ theorem adjMat_mul_comm (h : IsAssocScheme rel) (i j : Fin (d + 1)) :
     adjMat rel i * adjMat rel j = adjMat rel j * adjMat rel i :=
   h.mul_comm_of_mem_bmAlgebra (adjMat_mem_bmAlgebra rel i) (adjMat_mem_bmAlgebra rel j)
 
-/-- The Bose–Mesner algebra of a scheme as a subalgebra of `Matrix X X ℝ`. -/
+/-- The Bose–Mesner algebra of a scheme as a subalgebra of {lean}`Matrix X X ℝ`. -/
 def bmSubalgebra [DecidableEq X] (h : IsAssocScheme rel) : Subalgebra ℝ (Matrix X X ℝ) :=
   (bmAlgebra rel).toSubalgebra h.one_mem_bmAlgebra fun _ _ => h.mul_mem_bmAlgebra
 
-/-- The underlying submodule of `IsAssocScheme.bmSubalgebra` is `TauCeti.bmAlgebra`. -/
+/-- The underlying submodule of {name}`IsAssocScheme.bmSubalgebra` is {name}`TauCeti.bmAlgebra`. -/
 @[simp]
 theorem toSubmodule_bmSubalgebra [DecidableEq X] (h : IsAssocScheme rel) :
     Subalgebra.toSubmodule h.bmSubalgebra = bmAlgebra rel :=
   Submodule.toSubalgebra_toSubmodule _ _ _
 
-/-- Membership in `IsAssocScheme.bmSubalgebra` is membership in `TauCeti.bmAlgebra`. -/
+/-- Membership in {name}`IsAssocScheme.bmSubalgebra` is membership in {name}`TauCeti.bmAlgebra`. -/
 @[simp]
 theorem mem_bmSubalgebra [DecidableEq X] (h : IsAssocScheme rel) {M : Matrix X X ℝ} :
     M ∈ h.bmSubalgebra ↔ M ∈ bmAlgebra rel :=
   Submodule.mem_toSubalgebra
 
 /-- The Bose–Mesner algebra of a scheme as a commutative ring, extending the ring structure of the
-subalgebra `IsAssocScheme.bmSubalgebra` by `IsAssocScheme.mul_comm_of_mem_bmAlgebra`. It is not an
-instance, as it depends on the proof `h`; bring it into scope with `let := h.bmCommRing`. -/
+subalgebra {name}`IsAssocScheme.bmSubalgebra` by {name}`IsAssocScheme.mul_comm_of_mem_bmAlgebra`. It
+is not an instance, as it depends on the proof {lean}`h`; bring it into scope with
+{tactic}`let := h.bmCommRing`. -/
 abbrev bmCommRing [DecidableEq X] (h : IsAssocScheme rel) : CommRing h.bmSubalgebra :=
   { (inferInstance : Ring h.bmSubalgebra) with
     mul_comm := fun a b ↦ Subtype.ext <| h.mul_comm_of_mem_bmAlgebra
@@ -465,13 +489,13 @@ abbrev bmCommRing [DecidableEq X] (h : IsAssocScheme rel) : CommRing h.bmSubalge
 
 /-! ### Identities between intersection numbers -/
 
-/-- `p^k_ij = p^k_ji` on a scheme. -/
+/-- $`p^k_{ij} = p^k_{ji}` on a scheme. -/
 theorem intersectionNumber_comm (h : IsAssocScheme rel) (i j k : Fin (d + 1)) :
     intersectionNumber rel i j k = intersectionNumber rel j i k := by
   obtain ⟨x, y, rfl⟩ := h.exists_rel_eq k
   rw [← h.adjMat_mul_adjMat_apply, h.adjMat_mul_comm, h.adjMat_mul_adjMat_apply]
 
-/-- `p^k_0j = δ_jk` on a scheme. -/
+/-- $`p^k_{0j} = \delta_{jk}` on a scheme. -/
 theorem intersectionNumber_zero_left (h : IsAssocScheme rel) (j k : Fin (d + 1)) :
     intersectionNumber rel 0 j k = if j = k then 1 else 0 := by
   classical
@@ -479,12 +503,12 @@ theorem intersectionNumber_zero_left (h : IsAssocScheme rel) (j k : Fin (d + 1))
   rw [← h.adjMat_mul_adjMat_apply, h.adjMat_zero, Matrix.one_mul, adjMat_apply]
   simp only [eq_comm]
 
-/-- `p^k_i0 = δ_ik` on a scheme. -/
+/-- $`p^k_{i0} = \delta_{ik}` on a scheme. -/
 theorem intersectionNumber_zero_right (h : IsAssocScheme rel) (i k : Fin (d + 1)) :
     intersectionNumber rel i 0 k = if i = k then 1 else 0 := by
   rw [h.intersectionNumber_comm, h.intersectionNumber_zero_left]
 
-/-- `p^0_ij = δ_ij v_j` on a scheme. -/
+/-- $`p^0_{ij} = \delta_{ij} v_j` on a scheme. -/
 theorem intersectionNumber_apply_zero (h : IsAssocScheme rel) (i j : Fin (d + 1)) :
     intersectionNumber rel i j 0 = if i = j then valency rel j else 0 := by
   obtain ⟨x⟩ := h.nonempty
@@ -497,7 +521,7 @@ theorem intersectionNumber_apply_zero (h : IsAssocScheme rel) (i j : Fin (d + 1)
     rintro z rfl
     exact hij
 
-/-- On a scheme, the trace of `A_k A_i A_j` is `|X| v_k p^k_ij`. -/
+/-- On a scheme, the trace of $`A_k A_i A_j` is $`|X| v_k p^k_{ij}`. -/
 theorem trace_adjMat_mul_adjMat_mul_adjMat (h : IsAssocScheme rel) (i j k : Fin (d + 1)) :
     (adjMat rel k * (adjMat rel i * adjMat rel j)).trace =
       Fintype.card X * valency rel k * intersectionNumber rel i j k := by
@@ -507,7 +531,7 @@ theorem trace_adjMat_mul_adjMat_mul_adjMat (h : IsAssocScheme rel) (i j k : Fin 
   rw [card_mul_valency, ← hsum]
   simp only [Matrix.trace, diag_apply, Matrix.mul_apply]
 
-/-- `p^k_ij v_k = p^j_ik v_j` on a scheme (Brouwer–Haemers, Theorem 11.1.1 (iii)). -/
+/-- $`p^k_{ij} v_k = p^j_{ik} v_j` on a scheme (Brouwer–Haemers, Theorem 11.1.1 (iii)). -/
 theorem intersectionNumber_mul_valency (h : IsAssocScheme rel) (i j k : Fin (d + 1)) :
     intersectionNumber rel i j k * valency rel k =
       intersectionNumber rel i k j * valency rel j := by

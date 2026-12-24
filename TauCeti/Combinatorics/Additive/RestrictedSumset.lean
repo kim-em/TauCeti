@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Fintype.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted sumsets
 
-For a family of finite sets in an additive commutative monoid, `TauCeti.restrictedSumset`
+For a family of finite sets in an additive commutative monoid, {forward}`TauCeti.restrictedSumset`
 collects the sums of pairwise distinct representatives. Enlarging the sets can only
 enlarge the sumset, and reindexing the family by an equivalence leaves it unchanged.
 -/

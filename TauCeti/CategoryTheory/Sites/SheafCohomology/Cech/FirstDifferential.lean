@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.FirstDifferential
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first differential of the Čech-to-cohomology spectral sequence
 
-Let `U` be a family of objects of a site and `F` an abelian sheaf with an injective resolution
-`I`. The first page (numbered `2`) of the Čech-to-cohomology spectral sequence has the Čech
-cochains `Čᵖ(U, Hᵏ(F))` of the cohomology presheaf `V ↦ Hᵏ(V, F)` as objects
-(`TauCeti.CategoryTheory.cechToCohomologyFirstPageXIso`). This file identifies its differential:
-up to the sign `(-1)^k`, it is the Čech differential `Čᵖ(U, Hᵏ(F)) ⟶ Čᵖ⁺¹(U, Hᵏ(F))` of the
-presheaf `Hᵏ(F)` (`TauCeti.CategoryTheory.cechToCohomologySpectralSequence_page_two_d`), so that
-the rows of the first page are, up to sign, the Čech complexes `Č(U, Hᵏ(F))` (Stacks,
-Lemma 21.10.6 (03AZ)).
+Let $`U` be a family of objects of a site and $`F` an abelian sheaf with an injective resolution
+$`I`. The first page (numbered $`2`) of the Čech-to-cohomology spectral sequence has the Čech
+cochains $`\check{C}^p(U, H^k(F))` of the cohomology presheaf $`V \mapsto H^k(V, F)` as objects
+({name}`TauCeti.CategoryTheory.cechToCohomologyFirstPageXIso`). This file identifies its
+differential: up to the sign $`(-1)^k`, it is the Čech differential
+$`\check{C}^p(U, H^k(F)) \longrightarrow \check{C}^{p+1}(U, H^k(F))` of the presheaf $`H^k(F)`
+({forward}`TauCeti.CategoryTheory.cechToCohomologySpectralSequence_page_two_d`), so that the rows of
+the first page are, up to sign, the Čech complexes $`\check{C}(U, H^k(F))` (Stacks, Lemma 21.10.6
+(03AZ)).
 
-This goes in two steps, for any cochain complex `I` of presheaves with values in an abelian
-category with products, using the map `TauCeti.CategoryTheory.cechColumnD U I p` from the column
-`p` of the Čech double complex to the column `p + 1` given by the Čech differentials of the terms
-of `I`.
+This goes in two steps, for any cochain complex $`I` of presheaves with values in an abelian
+category with products, using the map {name}`TauCeti.CategoryTheory.cechColumnD` applied to $`U`,
+$`I` and $`p` from the column $`p` of the Čech double complex to the column $`p + 1` given by the
+Čech differentials of the terms of $`I`.
 
 * The first differential of the spectral sequence of the Čech double complex is, up to the sign
-  `(-1)^k`, the map induced by `cechColumnD U I p` on cohomology
-  (`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequence_page_two_d`), from the first
-  differential of the column filtration
-  (`HomologicalComplex₂.columnFiltrationSpectralSequence_page_two_d`).
-* With exact products, the map induced by `cechColumnD U I p` on cohomology is the Čech
-  differential of the cohomology presheaf of `I`
-  (`TauCeti.CategoryTheory.presheafCechColumnHomologyIso_inv_comp_homologyMap_cechColumnD`); the
-  same holds after transport along an isomorphism of `Hᵏ(I)` with a presheaf `P`
-  (`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequence_page_two_d_comp_iso`), under
-  the identification of the first page with the Čech cochains of `P`
-  (`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso`). For an
-  injective resolution of `F`, `P` is the cohomology presheaf of `F`.
+  $`(-1)^k`, the map induced by $`\operatorname{cechColumnD}(U, I, p)` on cohomology
+  ({forward}`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequence_page_two_d`), from the
+  first differential of the column filtration
+  ({name}`HomologicalComplex₂.columnFiltrationSpectralSequence_page_two_d`).
+* With exact products, the map induced by $`\operatorname{cechColumnD}(U, I, p)` on cohomology is
+  the Čech differential of the cohomology presheaf of $`I`
+  ({name}`TauCeti.CategoryTheory.presheafCechColumnHomologyIso_inv_comp_homologyMap_cechColumnD`);
+  the same holds after transport along an isomorphism of $`H^k(I)` with a presheaf $`P`
+  ({forward}`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequence_page_two_d_comp_iso`),
+  under the identification of the first page with the Čech cochains of $`P`
+  ({name}`TauCeti.CategoryTheory.presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso`). For
+  an injective resolution of $`F`, $`P` is the cohomology presheaf of $`F`.
 
-The objects of the second page are identified with the Čech cohomology groups of `U` with
-coefficients in `Hᵏ(F)`, the cohomology of the Čech complexes `Č(U, Hᵏ(F))`, in
-`TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.SecondPage`.
+The objects of the second page are identified with the Čech cohomology groups of $`U` with
+coefficients in $`H^k(F)`, the cohomology of the Čech complexes $`\check{C}(U, H^k(F))`, in
+{module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.SecondPage`.
 
 ## References
 
@@ -64,11 +68,11 @@ section General
 variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {A : Type*} [Category* A]
   [Abelian A] [HasProducts.{w} A] {ι : Type w} (U : ι → C)
 
-/-- **The first differential of the spectral sequence of the Čech double complex.** Under the
-identifications `presheafCechDoubleComplexSpectralSequenceFirstPageXIso` of the first page with
-the cohomology of the columns, the differential from `(-k - 2(p + 1), p + 1)` to `(-k - 2p, p)` is
-`(-1)^k` times the opposite of the map induced on cohomology in degree `k` by the Čech
-differentials `cechColumnD U I p`. -/
+/-- *The first differential of the spectral sequence of the Čech double complex.* Under the
+identifications {name}`presheafCechDoubleComplexSpectralSequenceFirstPageXIso` of the first page
+with the cohomology of the columns, the differential from $`(-k - 2(p + 1), p + 1)` to
+$`(-k - 2p, p)` is $`(-1)^k` times the opposite of the map induced on cohomology in degree {lean}`k`
+by the Čech differentials {lean}`cechColumnD U I p`. -/
 theorem presheafCechDoubleComplexSpectralSequence_page_two_d (I : CochainComplex (Cᵒᵖ ⥤ A) ℕ)
     (p k : ℕ) :
     (presheafCechDoubleComplexSpectralSequenceFirstPageXIso U I (p + 1) k).inv ≫
@@ -90,12 +94,12 @@ theorem presheafCechDoubleComplexSpectralSequence_page_two_d (I : CochainComplex
     presheafCechDoubleComplexSpectralSequenceFirstPageXIso_hom]
   exact ((reassoc_of% h) _).trans ((_ ≫= hds).trans (Category.assoc _ _ _).symm)
 
-/-- **The first differential on Čech cochains of a presheaf isomorphic to the cohomology.** With
-exact products, under the identifications
-`presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso` of the first page of the spectral
-sequence of the Čech double complex with the Čech cochains of a presheaf `P` isomorphic to the
-cohomology presheaf `Hᵏ(I)`, the differential from `(-k - 2(p + 1), p + 1)` to `(-k - 2p, p)` is
-`(-1)^k` times the opposite of the Čech differential of `P`. -/
+/-- *The first differential on Čech cochains of a presheaf isomorphic to the cohomology.* With exact
+products, under the identifications
+{name}`presheafCechDoubleComplexSpectralSequenceFirstPageXIsoOfIso` of the first page of the
+spectral sequence of the Čech double complex with the Čech cochains of a presheaf {lean}`P`
+isomorphic to the cohomology presheaf $`H^k(I)`, the differential from $`(-k - 2(p + 1), p + 1)` to
+$`(-k - 2p, p)` is $`(-1)^k` times the opposite of the Čech differential of {lean}`P`. -/
 theorem presheafCechDoubleComplexSpectralSequence_page_two_d_comp_iso
     (I : CochainComplex (Cᵒᵖ ⥤ A) ℕ) (p : ℕ)
     [HasExactLimitsOfShape (Discrete (Fin (p + 1) → ι)) A]
@@ -135,11 +139,11 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {J : GrothendieckTo
   {F : Sheaf J AddCommGrpCat.{v}} (R : InjectiveResolution F)
   [HasExt.{v} (Sheaf J AddCommGrpCat.{v})]
 
-/-- **The first differential of the Čech-to-cohomology spectral sequence.** Under the
-identifications `cechToCohomologyFirstPageXIso` of the first page with the Čech cochains of the
-cohomology presheaves `V ↦ Hᵏ(V, F)`, the differential from `(-k - 2(p + 1), p + 1)` to
-`(-k - 2p, p)` is `(-1)^k` times the opposite of the Čech differential
-`Čᵖ(U, Hᵏ(F)) ⟶ Čᵖ⁺¹(U, Hᵏ(F))`. -/
+/-- *The first differential of the Čech-to-cohomology spectral sequence.* Under the identifications
+{name}`cechToCohomologyFirstPageXIso` of the first page with the Čech cochains of the cohomology
+presheaves $`V \mapsto H^k(V, F)`, the differential from $`(-k - 2(p + 1), p + 1)` to
+$`(-k - 2p, p)` is $`(-1)^k` times the opposite of the Čech differential
+$`\check{C}^p(U, H^k(F)) \longrightarrow \check{C}^{p+1}(U, H^k(F))`. -/
 theorem cechToCohomologySpectralSequence_page_two_d (p k : ℕ) :
     (cechToCohomologyFirstPageXIso U R (p + 1) k).inv ≫
       ((cechToCohomologySpectralSequence U R).page 2).d

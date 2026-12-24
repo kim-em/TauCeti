@@ -9,34 +9,46 @@ public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Monoidal.Functor
 public import TauCeti.CategoryTheory.Sites.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal structure of sheaf pushforward and pullback
 
-Let `A` be a monoidal category and `u : (C, J) ⥤ (D, K)` a continuous functor between sites.
-Equip `Sheaf J A` and `Sheaf K A` with the tensor product obtained by sheafifying the sectionwise
-tensor product (`CategoryTheory.Sheaf.monoidalCategory`). The pushforward
-`u_* = u.sheafPushforwardContinuous A J K` is the sheafification of the restriction of underlying
-presheaves along `u`, so it is lax monoidal: its tensor map `u_* F ⊗ u_* G ⟶ u_* (F ⊗ G)` is
-induced by `Sheaf.toTensorObj F G` restricted along `u`, and its unit map by `Sheaf.toTensorUnit`.
-When `u_*` has a left adjoint, the pullback `u^* = u.sheafPullback A J K`, Mathlib's
-`Adjunction.leftAdjointOplaxMonoidal` makes `u^*` oplax monoidal, with tensor comparison
-`u^* (F ⊗ G) ⟶ u^* F ⊗ u^* G` adjoint to the units of `u^* ⊣ u_*` followed by the tensor map of
-`u_*`.
+Let $`A` be a monoidal category and $`u : (C, J) \to (D, K)` a continuous functor between sites.
+Equip $`\operatorname{Sheaf}(J, A)` and $`\operatorname{Sheaf}(K, A)` with the tensor product
+obtained by sheafifying the sectionwise tensor product
+({name}`CategoryTheory.Sheaf.monoidalCategory`). The pushforward $`u_*` =
+{name}`CategoryTheory.Functor.sheafPushforwardContinuous` applied to $`u`, $`A`, $`J`, $`K` is the
+sheafification of the restriction of underlying presheaves along $`u`, so it is lax monoidal: its
+tensor map $`u_* F \otimes u_* G \longrightarrow u_*(F \otimes G)` is induced by
+{name (full := CategoryTheory.Sheaf.toTensorObj)}`Sheaf.toTensorObj` of $`F` and $`G` restricted
+along $`u`, and its unit map by
+{name (full := CategoryTheory.Sheaf.toTensorUnit)}`Sheaf.toTensorUnit`. When $`u_*` has a left
+adjoint, the pullback $`u^*` = {name}`CategoryTheory.Functor.sheafPullback` applied to $`u`, $`A`,
+$`J`, $`K`, Mathlib's
+{name (full := CategoryTheory.Adjunction.leftAdjointOplaxMonoidal)}`Adjunction.leftAdjointOplaxMonoidal`
+makes $`u^*` oplax monoidal, with tensor comparison
+$`u^*(F \otimes G) \longrightarrow u^* F \otimes u^* G` adjoint to the units of $`u^* \dashv u_*`
+followed by the tensor map of $`u_*`.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.sheafPushforwardContinuousLaxMonoidal`: the lax monoidal structure on
-  `u.sheafPushforwardContinuous A J K`, whose tensor and unit maps are characterised by
-  `CategoryTheory.Functor.toTensorObj_comp_sheafPushforwardContinuous_μ_hom` and
-  `CategoryTheory.Functor.toTensorUnit_comp_sheafPushforwardContinuous_ε_hom`.
-* `CategoryTheory.Functor.sheafPullbackOplaxMonoidal`: the oplax monoidal structure on
-  `u.sheafPullback A J K`, the left adjoint of the lax monoidal pushforward.
-* `CategoryTheory.Functor.toTensorObj_app_comp_unit_app_comp_sheafPullback_δ_app`: on sections,
-  the tensor comparison of `u^*` sends the image of `F.obj ⊗ G.obj` under the unit of
-  `u^* ⊣ u_*` to the tensor product of the units.
-* `CategoryTheory.Functor.toTensorUnit_app_comp_unit_app_comp_sheafPullback_η_app`: the same
-  sections formula for the unit comparison of `u^*`.
+* {forward}`CategoryTheory.Functor.sheafPushforwardContinuousLaxMonoidal`: the lax monoidal
+  structure on {name}`CategoryTheory.Functor.sheafPushforwardContinuous` applied to $`u`, $`A`,
+  $`J`, $`K`, whose tensor and unit maps are characterised by
+  {forward}`CategoryTheory.Functor.toTensorObj_comp_sheafPushforwardContinuous_μ_hom` and
+  {forward}`CategoryTheory.Functor.toTensorUnit_comp_sheafPushforwardContinuous_ε_hom`.
+* {forward}`CategoryTheory.Functor.sheafPullbackOplaxMonoidal`: the oplax monoidal structure on
+  {name}`CategoryTheory.Functor.sheafPullback` applied to $`u`, $`A`, $`J`, $`K`, the left adjoint
+  of the lax monoidal pushforward.
+* {forward}`CategoryTheory.Functor.toTensorObj_app_comp_unit_app_comp_sheafPullback_δ_app`: on
+  sections, the tensor comparison of $`u^*` sends the image of the sectionwise tensor product
+  $`F \otimes G` of the underlying presheaves under the unit of $`u^* \dashv u_*` to the tensor
+  product of the units.
+* {forward}`CategoryTheory.Functor.toTensorUnit_app_comp_unit_app_comp_sheafPullback_η_app`: the
+  same sections formula for the unit comparison of $`u^*`.
 -/
 
 public section
@@ -52,10 +64,10 @@ variable {C D : Type*} [Category* C] [Category* D] (u : C ⥤ D) (A : Type*) [Ca
   [HasWeakSheafify J A] [HasWeakSheafify K A] [(J.W (A := A)).IsMonoidal]
   [(K.W (A := A)).IsMonoidal] [u.IsContinuous J K]
 
-/-- The lax monoidal structure on the restriction along `u` of underlying presheaves of sheaves,
-transported from the composite of the lax monoidal `sheafToPresheaf K A` with the strict monoidal
-restriction along `u.op`. It is the auxiliary structure from which
-`sheafPushforwardContinuousLaxMonoidal` is obtained by sheafifying. -/
+/-- The lax monoidal structure on the restriction along {lean}`u` of underlying presheaves of
+sheaves, transported from the composite of the lax monoidal {lean}`sheafToPresheaf K A` with the
+strict monoidal restriction along {lean}`u.op`. It is the auxiliary structure from which
+{forward}`sheafPushforwardContinuousLaxMonoidal` is obtained by sheafifying. -/
 @[instance_reducible]
 noncomputable def sheafPushforwardContinuousCompSheafToPresheafLaxMonoidal :
     letI := (sheafificationAdjunction K A).rightAdjointLaxMonoidal
@@ -63,12 +75,12 @@ noncomputable def sheafPushforwardContinuousCompSheafToPresheafLaxMonoidal :
   letI := (sheafificationAdjunction K A).rightAdjointLaxMonoidal
   Functor.LaxMonoidal.transport (u.sheafPushforwardContinuousCompSheafToPresheafIso A J K).symm
 
-/-- The pushforward of sheaves along `u` is lax monoidal. On underlying presheaves it is the
-restriction along `u`, which is strict monoidal, and `sheafToPresheaf J A` is lax monoidal as the
-right adjoint of the monoidal sheafification; sheafifying again recovers `u_*` through
-`sheafificationIso`. Its tensor and unit maps are characterised by
-`toTensorObj_comp_sheafPushforwardContinuous_μ_hom` and
-`toTensorUnit_comp_sheafPushforwardContinuous_ε_hom`. -/
+/-- The pushforward of sheaves along {lean}`u` is lax monoidal. On underlying presheaves it is the
+restriction along {lean}`u`, which is strict monoidal, and {lean}`sheafToPresheaf J A` is lax
+monoidal as the right adjoint of the monoidal sheafification; sheafifying again recovers $`u_*`
+through {name}`sheafificationIso`. Its tensor and unit maps are characterised by
+{forward}`toTensorObj_comp_sheafPushforwardContinuous_μ_hom` and
+{forward}`toTensorUnit_comp_sheafPushforwardContinuous_ε_hom`. -/
 noncomputable instance sheafPushforwardContinuousLaxMonoidal :
     (u.sheafPushforwardContinuous A J K).LaxMonoidal :=
   letI := sheafPushforwardContinuousCompSheafToPresheafLaxMonoidal u A J K
@@ -76,9 +88,9 @@ noncomputable instance sheafPushforwardContinuousLaxMonoidal :
       presheafToSheaf J A) (associator _ _ _ ≪≫
     isoWhiskerLeft _ (sheafificationNatIso J A).symm ≪≫ rightUnitor _)
 
-/-- The tensor map of the pushforward of sheaves along `u` restricts along `Sheaf.toTensorObj` to
-the restriction of `Sheaf.toTensorObj` along `u`; by `Sheaf.tensorObj_hom_ext` this characterises
-it. -/
+/-- The tensor map of the pushforward of sheaves along {lean}`u` restricts along
+{name}`Sheaf.toTensorObj` to the restriction of {name}`Sheaf.toTensorObj` along {lean}`u`; by
+{name}`Sheaf.tensorObj_hom_ext` this characterises it. -/
 @[reassoc]
 lemma toTensorObj_comp_sheafPushforwardContinuous_μ_hom (F G : Sheaf K A) :
     Sheaf.toTensorObj ((u.sheafPushforwardContinuous A J K).obj F)
@@ -107,9 +119,9 @@ lemma toTensorObj_comp_sheafPushforwardContinuous_μ_hom (F G : Sheaf K A) :
   -- `u.op ⋙ F.obj` only after unfolding `Functor.sheafPushforwardContinuous`.
   erw [id_tensorHom_id, Category.id_comp, hW, Category.id_comp, Category.comp_id]
 
-/-- The unit map of the pushforward of sheaves along `u` restricts along `Sheaf.toTensorUnit` to
-the restriction of `Sheaf.toTensorUnit` along `u`; by `Sheaf.tensorUnit_hom_ext` this
-characterises it. -/
+/-- The unit map of the pushforward of sheaves along {lean}`u` restricts along
+{name}`Sheaf.toTensorUnit` to the restriction of {name}`Sheaf.toTensorUnit` along {lean}`u`; by
+{name}`Sheaf.tensorUnit_hom_ext` this characterises it. -/
 @[reassoc]
 lemma toTensorUnit_comp_sheafPushforwardContinuous_ε_hom :
     Sheaf.toTensorUnit J A ≫ (ε (u.sheafPushforwardContinuous A J K)).hom =
@@ -142,20 +154,20 @@ lemma toTensorUnit_comp_sheafPushforwardContinuous_ε_hom :
 
 variable [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
 
-/-- The pullback of sheaves along `u` is oplax monoidal, as the left adjoint of the lax monoidal
-pushforward (`Adjunction.leftAdjointOplaxMonoidal`). -/
+/-- The pullback of sheaves along {lean}`u` is oplax monoidal, as the left adjoint of the lax
+monoidal pushforward ({name}`Adjunction.leftAdjointOplaxMonoidal`). -/
 noncomputable instance sheafPullbackOplaxMonoidal : (u.sheafPullback A J K).OplaxMonoidal :=
   (u.sheafAdjunctionContinuous A J K).leftAdjointOplaxMonoidal
 
-/-- The adjunction `u^* ⊣ u_*` is compatible with the oplax monoidal structure of the pullback and
-the lax monoidal structure of the pushforward. -/
+/-- The adjunction $`u^* \dashv u_*` is compatible with the oplax monoidal structure of the pullback
+and the lax monoidal structure of the pushforward. -/
 instance isMonoidal_sheafAdjunctionContinuous : (u.sheafAdjunctionContinuous A J K).IsMonoidal :=
   inferInstanceAs (letI := (u.sheafAdjunctionContinuous A J K).leftAdjointOplaxMonoidal
     (u.sheafAdjunctionContinuous A J K).IsMonoidal)
 
-/-- Over `X : C`, the comparison `Sheaf.toTensorObj F G` followed by the unit of `u^* ⊣ u_*` at
-`F ⊗ G` and the tensor comparison of `u^*` is the tensor product of the units at `F` and `G`
-followed by `Sheaf.toTensorObj` over `u X`. -/
+/-- Over $`X : C`, the comparison {lean}`Sheaf.toTensorObj F G` followed by the unit of
+$`u^* \dashv u_*` at $`F \otimes G` and the tensor comparison of $`u^*` is the tensor product of the
+units at {lean}`F` and {lean}`G` followed by {name}`Sheaf.toTensorObj` over {lean}`u.obj X`. -/
 @[reassoc]
 lemma toTensorObj_app_comp_unit_app_comp_sheafPullback_δ_app (F G : Sheaf J A) (X : C) :
     (Sheaf.toTensorObj F G).app (op X) ≫
@@ -177,8 +189,9 @@ lemma toTensorObj_app_comp_unit_app_comp_sheafPullback_δ_app (F G : Sheaf J A) 
   -- products and whiskerings of natural transformations are computed objectwise.
   exact h'
 
-/-- Over `X : C`, the comparison `Sheaf.toTensorUnit J A` followed by the unit of `u^* ⊣ u_*` at
-`𝟙_ (Sheaf J A)` and the unit comparison of `u^*` is `Sheaf.toTensorUnit K A` over `u X`. -/
+/-- Over $`X : C`, the comparison {lean}`Sheaf.toTensorUnit J A` followed by the unit of
+$`u^* \dashv u_*` at {lean}`𝟙_ (Sheaf J A)` and the unit comparison of $`u^*` is
+{lean}`Sheaf.toTensorUnit K A` over {lean}`u.obj X`. -/
 @[reassoc]
 lemma toTensorUnit_app_comp_unit_app_comp_sheafPullback_η_app (X : C) :
     (Sheaf.toTensorUnit J A).app (op X) ≫

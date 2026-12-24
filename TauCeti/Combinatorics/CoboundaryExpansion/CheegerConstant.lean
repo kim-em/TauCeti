@@ -8,35 +8,38 @@ module
 public import TauCeti.Combinatorics.CoboundaryExpansion.Cochain.Invariance
 public import TauCeti.GroupTheory.Perm.MovedNorm
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First coboundary Cheeger constants of a two-complex
 
-Given a two-complex `X` on a finite linearly ordered vertex type `V` and a group norm `ℓ` on `G`,
-this file defines the three first coboundary expansion constants studied by Chapman and Lubotzky
-(*Stability of homomorphisms, coverings and cocycles I, II*) and Jeromie Beasley (*The Permutation
-Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*):
+Given a two-complex $`X` on a finite linearly ordered vertex type $`V` and a group norm
+$`\mathcal{l}` on $`G`, this file defines the three first coboundary expansion constants studied by
+Chapman and Lubotzky (_Stability of homomorphisms, coverings and cocycles I, II_) and Jeromie
+Beasley (*The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*):
 
 * `TauCeti.h1 X ℓ`: the counting coboundary Cheeger constant, defined as the infimum of
-  `α.defect ℓ / α.gaugeDist ℓ` over 1-cochains `α` at strictly positive gauge distance. When no
-  such cochain exists, the ratio set is empty and `Real.sInf_empty` gives `0`.
-* `TauCeti.h1Norm X ℓ`: the normalized Cheeger constant `(#X.edges / #X.triangles) * h1 X ℓ`. On
-  the complete complex `complete V` with `3 ≤ Fintype.card V`, the normalizing factor simplifies to
-  `3 / (Fintype.card V - 2)`.
+  `α.defect ℓ / α.gaugeDist ℓ` over 1-cochains $`\alpha` at strictly positive gauge distance. When
+  no such cochain exists, the ratio set is empty and {name}`Real.sInf_empty` gives $`0`.
+* `TauCeti.h1Norm X ℓ`: the normalized Cheeger constant `(#X.edges / #X.triangles) * h1 X ℓ`. On the
+  complete complex $`\operatorname{complete}(V)` with `3 ≤ Fintype.card V`, the normalizing factor
+  simplifies to `3 / (Fintype.card V - 2)`.
 * `TauCeti.h1Sym X`: the same-degree permutation Cheeger constant, defined as the infimum of
-  `h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))` over all degrees `n + 2 ≥ 2` (Chapman–Lubotzky II,
-  §2.2, eq. (2.8)). Degree `1` is excluded because `Equiv.Perm (Fin 1)` is trivial, where `h1`
-  vanishes identically.
+  `h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))` over all degrees $`n + 2 \ge 2` (Chapman–Lubotzky II,
+  §2.2, eq. (2.8)). Degree $`1` is excluded because {lean}`Equiv.Perm (Fin 1)` is trivial, where
+  {forward (full := TauCeti.h1)}`h1` vanishes identically.
 
 We establish nonnegativity, finite-group attainment of the infimum when a positive-gauge-distance
 cochain exists, invariance under positive rescaling of the norm and under norm-preserving
-isomorphisms of the coefficient group (`TauCeti.h1_congr_mulEquiv`), independence of the vertex
-linear order and invariance under vertex relabelling when `ℓ` is conjugation invariant, and the
-degree-2 comparison `h1Sym X ≤ h1 X (Equiv.Perm.movedNorm (Fin 2))`.
+isomorphisms of the coefficient group ({forward}`TauCeti.h1_congr_mulEquiv`), independence of the
+vertex linear order and invariance under vertex relabelling when $`\mathcal{l}` is conjugation
+invariant, and the degree-2 comparison `h1Sym X ≤ h1 X (Equiv.Perm.movedNorm (Fin 2))`.
 
 ## References
 
-* M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles I: equivalence*,
+* M. Chapman and A. Lubotzky, _Stability of homomorphisms, coverings and cocycles I: equivalence_,
   arXiv:2310.17474v2, Eur. J. Math. 11 (2025), art. 13, §5.1.
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Adv. Math. 463 (2025), 110117, §2.2,
@@ -53,14 +56,15 @@ namespace TauCeti
 
 open TwoComplex
 
-/-! ### The counting Cheeger constant `h1` -/
+/-! ### The counting Cheeger constant {forward}`h1` -/
 
 section Counting
 
 variable {V W G : Type*} [Group G]
 
-/-- The first coboundary Cheeger constant of `X` with respect to `ℓ` in the counting convention:
-the infimum of `α.defect ℓ / α.gaugeDist ℓ` over cochains at strictly positive gauge distance. -/
+/-- The first coboundary Cheeger constant of {lean}`X` with respect to {lean}`ℓ` in the counting
+convention: the infimum of `α.defect ℓ / α.gaugeDist ℓ` over cochains at strictly positive gauge
+distance. -/
 noncomputable def h1 [Fintype V] [LinearOrder V] (X : TwoComplex V) (ℓ : GroupNorm G) : ℝ :=
   sInf {r : ℝ | ∃ α : Cochain X G, 0 < α.gaugeDist ℓ ∧ r = α.defect ℓ / α.gaugeDist ℓ}
 
@@ -81,13 +85,13 @@ private theorem bddBelow_setOf_defect_div_gaugeDist (X : TwoComplex V) (ℓ : Gr
 theorem h1_nonneg (X : TwoComplex V) (ℓ : GroupNorm G) : 0 ≤ h1 X ℓ :=
   Real.sInf_nonneg fun _ ⟨α, hα, hr⟩ => hr ▸ div_nonneg (α.defect_nonneg ℓ) hα.le
 
-/-- Every cochain at positive gauge distance gives an upper bound on `h1 X ℓ`. -/
+/-- Every cochain at positive gauge distance gives an upper bound on {lean}`h1 X ℓ`. -/
 theorem h1_le_div {X : TwoComplex V} {ℓ : GroupNorm G} {α : Cochain X G}
     (hα : 0 < α.gaugeDist ℓ) : h1 X ℓ ≤ α.defect ℓ / α.gaugeDist ℓ :=
   csInf_le (bddBelow_setOf_defect_div_gaugeDist X ℓ) ⟨α, hα, rfl⟩
 
-/-- When some cochain has positive gauge distance, `c ≤ h1 X ℓ` holds iff `c` bounds every
-expansion ratio from below. -/
+/-- When some cochain has positive gauge distance, {lean}`c ≤ h1 X ℓ` holds iff {lean}`c` bounds
+every expansion ratio from below. -/
 theorem le_h1_iff {X : TwoComplex V} {ℓ : GroupNorm G}
     (hne : ∃ α : Cochain X G, 0 < α.gaugeDist ℓ) {c : ℝ} :
     c ≤ h1 X ℓ ↔ ∀ α : Cochain X G, 0 < α.gaugeDist ℓ → c ≤ α.defect ℓ / α.gaugeDist ℓ := by
@@ -96,8 +100,8 @@ theorem le_h1_iff {X : TwoComplex V} {ℓ : GroupNorm G}
     ⟨α₀.defect ℓ / α₀.gaugeDist ℓ, α₀, hα₀, rfl⟩]
   exact ⟨fun h α hα => h _ ⟨α, hα, rfl⟩, fun h _ ⟨α, hα, hr⟩ => hr ▸ h α hα⟩
 
-/-- When some cochain has positive gauge distance, `h1 X ℓ < c` holds iff some cochain at
-positive gauge distance has expansion ratio strictly below `c`. -/
+/-- When some cochain has positive gauge distance, {lean}`h1 X ℓ < c` holds iff some cochain at
+positive gauge distance has expansion ratio strictly below {lean}`c`. -/
 theorem h1_lt_iff {X : TwoComplex V} {ℓ : GroupNorm G}
     (hne : ∃ α : Cochain X G, 0 < α.gaugeDist ℓ) {c : ℝ} :
     h1 X ℓ < c ↔ ∃ α : Cochain X G, 0 < α.gaugeDist ℓ ∧ α.defect ℓ / α.gaugeDist ℓ < c := by
@@ -106,24 +110,25 @@ theorem h1_lt_iff {X : TwoComplex V} {ℓ : GroupNorm G}
     ⟨α₀.defect ℓ / α₀.gaugeDist ℓ, α₀, hα₀, rfl⟩]
   exact ⟨fun ⟨_, ⟨α, hα, hr⟩, hlt⟩ => ⟨α, hα, hr ▸ hlt⟩, fun ⟨α, hα, hlt⟩ => ⟨_, ⟨α, hα, rfl⟩, hlt⟩⟩
 
-/-- Lower-bound criterion for `h1 X ℓ` in the presence of a cochain at positive gauge distance. -/
+/-- Lower-bound criterion for {lean}`h1 X ℓ` in the presence of a cochain at positive gauge
+distance. -/
 theorem le_h1_of_forall {X : TwoComplex V} {ℓ : GroupNorm G}
     (hne : ∃ α : Cochain X G, 0 < α.gaugeDist ℓ) {c : ℝ}
     (hc : ∀ α : Cochain X G, 0 < α.gaugeDist ℓ → c ≤ α.defect ℓ / α.gaugeDist ℓ) :
     c ≤ h1 X ℓ :=
   (le_h1_iff hne).mpr hc
 
-/-- When every cochain has gauge distance zero, the ratio set is empty and `h1 X ℓ = 0`. -/
+/-- When every cochain has gauge distance zero, the ratio set is empty and {lean}`h1 X ℓ = 0`. -/
 theorem h1_eq_zero_of_forall_gaugeDist_eq_zero {X : TwoComplex V} {ℓ : GroupNorm G}
     (h : ∀ α : Cochain X G, α.gaugeDist ℓ = 0) : h1 X ℓ = 0 := by simp [h1_def, h]
 
-/-- Over a trivial coefficient group every cochain is trivial, so `h1 X ℓ = 0`. -/
+/-- Over a trivial coefficient group every cochain is trivial, so {lean}`h1 X ℓ = 0`. -/
 @[simp] theorem h1_subsingleton [Subsingleton G] (X : TwoComplex V) (ℓ : GroupNorm G) :
     h1 X ℓ = 0 :=
   h1_eq_zero_of_forall_gaugeDist_eq_zero fun α => by simp [Subsingleton.elim α 1]
 
-/-- When `G` is finite and some cochain has positive gauge distance, the infimum defining `h1 X ℓ`
-is attained by a cochain. -/
+/-- When {lean}`G` is finite and some cochain has positive gauge distance, the infimum defining
+{lean}`h1 X ℓ` is attained by a cochain. -/
 theorem exists_div_eq_h1 [Finite G] {X : TwoComplex V} {ℓ : GroupNorm G}
     (hne : ∃ α : Cochain X G, 0 < α.gaugeDist ℓ) :
     ∃ α : Cochain X G, 0 < α.gaugeDist ℓ ∧ α.defect ℓ / α.gaugeDist ℓ = h1 X ℓ := by
@@ -138,7 +143,7 @@ theorem exists_div_eq_h1 [Finite G] {X : TwoComplex V} {ℓ : GroupNorm G}
 
 /-! ### Invariance under norm scaling, vertex ordering, and relabelling -/
 
-/-- Multiplying a group norm by a positive real leaves `h1` unchanged. -/
+/-- Multiplying a group norm by a positive real leaves {name}`h1` unchanged. -/
 @[simp] theorem h1_smulOfPos (X : TwoComplex V) (ℓ : GroupNorm G) {r : ℝ} (hr : 0 < r) :
     h1 X (ℓ.smulOfPos hr) = h1 X ℓ := by
   rw [h1_def, h1_def]
@@ -147,8 +152,8 @@ theorem exists_div_eq_h1 [Finite G] {X : TwoComplex V} {ℓ : GroupNorm G}
   rw [α.gaugeDist_smulOfPos ℓ hr, α.defect_smulOfPos ℓ hr,
     mul_pos_iff_of_pos_left hr, mul_div_mul_left _ _ hr.ne']
 
-/-- `h1 X ℓ` is unchanged under an isomorphism of coefficient groups that carries one norm to the
-other. -/
+/-- $`h_1 X \mathcal{l}` is unchanged under an isomorphism of coefficient groups that carries one
+norm to the other. -/
 theorem h1_congr_mulEquiv {H : Type*} [Group H] (X : TwoComplex V) {ℓ_G : GroupNorm G}
     {ℓ_H : GroupNorm H} (e : G ≃* H) (he : ∀ g, ℓ_H (e g) = ℓ_G g) : h1 X ℓ_G = h1 X ℓ_H := by
   have hsurj : Function.Surjective (Cochain.map (X := X) (e : G →* H)) := fun β =>
@@ -159,30 +164,31 @@ theorem h1_congr_mulEquiv {H : Type*} [Group H] (X : TwoComplex V) {ℓ_G : Grou
 
 end FixedOrder
 
-/-- Under a conjugation-invariant norm, `h1 X ℓ` does not depend on the `LinearOrder` chosen on
-`V`. -/
+/-- Under a conjugation-invariant norm, {lean}`h1 X ℓ` does not depend on the {name}`LinearOrder`
+chosen on {lean}`V`. -/
 theorem h1_congr_linearOrder [Fintype V] (l₁ l₂ : LinearOrder V) (X : TwoComplex V)
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) :
     @h1 V G _ _ l₁ X ℓ = @h1 V G _ _ l₂ X ℓ := by
   simp only [@h1_def V G _ _ l₁ X ℓ, @h1_def V G _ _ l₂ X ℓ,
     Cochain.gaugeDist_congr_linearOrder l₁ l₂ ℓ, Cochain.defect_congr_linearOrder l₁ l₂ hℓ]
 
-/-- Under a conjugation-invariant norm, relabelling `X` along `e : V ≃ W` preserves `h1`. -/
+/-- Under a conjugation-invariant norm, relabelling {lean}`X` along $`e : V \simeq W` preserves
+{name}`h1`. -/
 @[simp] theorem h1_relabel [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     (X : TwoComplex V) {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (e : V ≃ W) :
     h1 (X.relabel e) ℓ = h1 X ℓ := by
   rw [h1_def, h1_def]; congr 1; ext r
   exact ((Cochain.relabelEquiv X e).exists_congr fun α => by simp [α.defect_relabel hℓ e]).symm
 
-/-- Under a conjugation-invariant norm, `h1` on the complete complex is preserved along any
-bijection `V ≃ W`. -/
+/-- Under a conjugation-invariant norm, {name}`h1` on the complete complex is preserved along any
+bijection $`V \simeq W`. -/
 theorem h1_complete_congr [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (e : V ≃ W) :
     h1 (complete V) ℓ = h1 (complete W) ℓ := by
   rw [← relabel_complete e, h1_relabel (complete V) hℓ e]
 
-/-- Under a conjugation-invariant norm, `h1 (complete V) ℓ` depends on `V` only through
-`Fintype.card V`. -/
+/-- Under a conjugation-invariant norm, {lean}`h1 (complete V) ℓ` depends on {lean}`V` only through
+{lean}`Fintype.card V`. -/
 theorem h1_complete_eq_of_card_eq [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (hcard : Fintype.card V = Fintype.card W) :
@@ -191,15 +197,16 @@ theorem h1_complete_eq_of_card_eq [Fintype V] [LinearOrder V] [Fintype W] [Linea
 
 end Counting
 
-/-! ### The normalized Cheeger constant `h1Norm` -/
+/-! ### The normalized Cheeger constant {forward}`h1Norm` -/
 
 section Normalized
 
 variable {V W G : Type*} [Group G]
 
-/-- The first coboundary Cheeger constant in the normalized convention: `h1 X ℓ` multiplied by
-`#X.edges / #X.triangles`. When `X` has no triangles this evaluates to `0` via division by zero in
-`ℝ`; theorems about `h1Norm` assume at least one triangle (`3 ≤ Fintype.card V` on `complete V`). -/
+/-- The first coboundary Cheeger constant in the normalized convention: {lean}`h1 X ℓ` multiplied by
+{lean}`#X.edges / #X.triangles`. When {lean}`X` has no triangles this evaluates to $`0` via division
+by zero in $`\mathbb{R}`; theorems about {name}`h1Norm` assume at least one triangle
+({lean}`3 ≤ Fintype.card V` on {lean}`complete V`). -/
 noncomputable def h1Norm [Fintype V] [LinearOrder V] (X : TwoComplex V) (ℓ : GroupNorm G) : ℝ :=
   (X.edges.card / X.triangles.card : ℝ) * h1 X ℓ
 
@@ -210,7 +217,7 @@ theorem h1Norm_nonneg [Fintype V] [LinearOrder V] (X : TwoComplex V) (ℓ : Grou
     0 ≤ h1Norm X ℓ :=
   mul_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (h1_nonneg X ℓ)
 
-/-- Over a trivial coefficient group every cochain is trivial, so `h1Norm X ℓ = 0`. -/
+/-- Over a trivial coefficient group every cochain is trivial, so {lean}`h1Norm X ℓ = 0`. -/
 @[simp] theorem h1Norm_subsingleton [Subsingleton G] [Fintype V] [LinearOrder V] (X : TwoComplex V)
     (ℓ : GroupNorm G) : h1Norm X ℓ = 0 := by simp [h1Norm_def]
 
@@ -226,13 +233,14 @@ theorem h1Norm_congr_linearOrder [Fintype V] (l₁ l₂ : LinearOrder V) (X : Tw
     (X : TwoComplex V) {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (e : V ≃ W) :
     h1Norm (X.relabel e) ℓ = h1Norm X ℓ := by simp [h1Norm_def, h1_relabel X hℓ e]
 
-/-- On `complete V` with `3 ≤ Fintype.card V`, `h1Norm` equals `(3 / (Fintype.card V - 2)) * h1`. -/
+/-- On {lean}`complete V` with {lean}`3 ≤ Fintype.card V`, {name}`h1Norm` equals
+`(3 / (Fintype.card V - 2)) * h1`. -/
 theorem h1Norm_complete [Fintype V] [LinearOrder V] (hV : 3 ≤ Fintype.card V) (ℓ : GroupNorm G) :
     h1Norm (complete V) ℓ = (3 / (Fintype.card V - 2 : ℝ)) * h1 (complete V) ℓ := by
   rw [h1Norm_def, card_edges_div_card_triangles_complete hV]
 
-/-- Under a conjugation-invariant norm, `h1Norm (complete V) ℓ` depends on `V` only through
-`Fintype.card V`. -/
+/-- Under a conjugation-invariant norm, {lean}`h1Norm (complete V) ℓ` depends on {lean}`V` only
+through {lean}`Fintype.card V`. -/
 theorem h1Norm_complete_eq_of_card_eq [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
     {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (hcard : Fintype.card V = Fintype.card W) :
@@ -242,14 +250,14 @@ theorem h1Norm_complete_eq_of_card_eq [Fintype V] [LinearOrder V] [Fintype W] [L
 
 end Normalized
 
-/-! ### The same-degree permutation Cheeger constant `h1Sym` -/
+/-! ### The same-degree permutation Cheeger constant {forward}`h1Sym` -/
 
 section Symmetric
 
 variable {V W : Type*}
 
-/-- The same-degree permutation Cheeger constant of `X`: the infimum of
-`h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))` over all degrees `n + 2 ≥ 2`. -/
+/-- The same-degree permutation Cheeger constant of {lean}`X`: the infimum of
+`h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))` over all degrees $`n + 2 \ge 2`. -/
 noncomputable def h1Sym [Fintype V] [LinearOrder V] (X : TwoComplex V) : ℝ :=
   ⨅ n : ℕ, h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))
 
@@ -267,14 +275,15 @@ theorem h1Sym_le_h1_movedNorm_add_two [Fintype V] [LinearOrder V] (X : TwoComple
     h1Sym X ≤ h1 X (Equiv.Perm.movedNorm (Fin (n + 2))) :=
   ciInf_le (bddBelow_range_h1_movedNorm X) n
 
-/-- Every permutation degree `m ≥ 2` bounds `h1Sym X` from above. -/
+/-- Every permutation degree $`m \ge 2` bounds {lean}`h1Sym X` from above. -/
 theorem h1Sym_le_h1_movedNorm [Fintype V] [LinearOrder V] (X : TwoComplex V) {m : ℕ}
     (hm : 2 ≤ m) : h1Sym X ≤ h1 X (Equiv.Perm.movedNorm (Fin m)) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hm
   exact h1Sym_le_h1_movedNorm_add_two X n
 
-/-- Specialization of `h1Sym_le_h1_movedNorm` to degree `2` (`Sym(2) ≅ 𝔽₂`): the permutation
-Cheeger constant is at most the `𝔽₂` Cheeger constant (Chapman–Lubotzky II, footnote 2). -/
+/-- Specialization of {name}`h1Sym_le_h1_movedNorm` to degree $`2`
+($`\operatorname{Sym}(2) \cong \mathbb{F}_2`): the permutation Cheeger constant is at most the
+$`\mathbb{F}_2` Cheeger constant (Chapman–Lubotzky II, footnote 2). -/
 theorem h1Sym_le_h1_movedNorm_fin_two [Fintype V] [LinearOrder V] (X : TwoComplex V) :
     h1Sym X ≤ h1 X (Equiv.Perm.movedNorm (Fin 2)) :=
   h1Sym_le_h1_movedNorm_add_two X 0
@@ -287,7 +296,7 @@ theorem h1Sym_lt_iff [Fintype V] [LinearOrder V] (X : TwoComplex V) {c : ℝ} :
     h1Sym X < c ↔ ∃ n : ℕ, h1 X (Equiv.Perm.movedNorm (Fin (n + 2))) < c :=
   ciInf_lt_iff (bddBelow_range_h1_movedNorm X)
 
-/-- Degree `1` has trivial permutation group, so `h1 X (movedNorm (Fin 1)) = 0`. -/
+/-- Degree $`1` has trivial permutation group, so `h1 X (movedNorm (Fin 1)) = 0`. -/
 theorem h1_movedNorm_fin_one [Fintype V] [LinearOrder V] (X : TwoComplex V) :
     h1 X (Equiv.Perm.movedNorm (Fin 1)) = 0 :=
   h1_subsingleton X _

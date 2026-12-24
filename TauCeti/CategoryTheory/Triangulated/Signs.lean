@@ -6,13 +6,16 @@ Authors: Wentao Li
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of triangle arrows
 
-Negating the identity on the third object of a triangle `T` gives an isomorphism
-`Triangle.mk T.mor₁ (-T.mor₂) (-T.mor₃) ≅ T`
-(`CategoryTheory.Pretriangulated.Triangle.isoNegThird`). This comparison relates a rotated
+Negating the identity on the third object of a triangle $`T` gives an isomorphism
+$`\operatorname{Triangle.mk}(T.\mathrm{mor}_1, -T.\mathrm{mor}_2, -T.\mathrm{mor}_3) \cong T`
+({forward}`CategoryTheory.Pretriangulated.Triangle.isoNegThird`). This comparison relates a rotated
 mapping-cone triangle to the triangle obtained by negating its second and third arrows.
 -/
 

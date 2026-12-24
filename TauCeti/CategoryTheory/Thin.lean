@@ -8,16 +8,20 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.InducedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin categories: induced categories, naturality and functors
 
-A category is thin (`Quiver.IsThin`) when there is at most one morphism between any two objects.
-Mathlib records that functor categories into a thin category are thin, that the opposite of a thin
-category is thin, and that every functor out of a thin category is faithful. This file records one
-further closure property: a category induced along a map into a thin category is thin. It also
-records a naturality computation for a natural transformation `η : F ⟶ G ⋙ H` where `G` lands in a
-thin category, in which thinness makes the two morphisms of that category that arise equal.
+A category is thin ({name}`Quiver.IsThin`) when there is at most one morphism between any two
+objects. Mathlib records that functor categories into a thin category are thin, that the opposite of
+a thin category is thin, and that every functor out of a thin category is faithful. This file
+records one further closure property: a category induced along a map into a thin category is thin.
+It also records a naturality computation for a natural transformation
+$`\eta : F \Rightarrow G \ggg H` where $`G` lands in a thin category, in which thinness makes the
+two morphisms of that category that arise equal.
 
 Finally, a functor out of a thin category sends any two composites with the same source and target
 to the same morphism, and every endomorphism to the identity; into a concrete category, the same
@@ -25,27 +29,31 @@ holds on elements. For a presheaf on the opens of a topological space, these say
 maps compose to the restriction between the endpoints, and that restriction from an open to itself
 is the identity.
 
-The motivating instance of the closure property is the category of members of a family `B` of
-opens of a topological space, `InducedCategory (Opens X) (Subtype.val : B → Opens X)`, which indexes
-the limits describing a presheaf adapted to `B`. Thinness makes the functor laws of functors between
-such index categories instances of `Subsingleton.elim`, and it makes their faithfulness automatic.
-It does not by itself make such a functor full: a preimage must still be constructed, although
-thinness then discharges the equation the preimage has to satisfy.
+The motivating instance of the closure property is the category of members of a family $`B` of opens
+of a topological space $`X`: the category {name}`CategoryTheory.InducedCategory` induced from
+the opens $`\operatorname{Opens}(X)` along the inclusion
+$`\mathrm{Subtype.val} : B \to \operatorname{Opens}(X)`, which indexes the limits describing a
+presheaf adapted to $`B`. Thinness makes the functor laws of functors between
+such index categories instances of {name}`Subsingleton.elim`, and it makes their faithfulness
+automatic. It does not by itself make such a functor full: a preimage must still be constructed,
+although thinness then discharges the equation the preimage has to satisfy.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.instIsThinInducedCategory`: a category induced along a map into a thin
-  category is thin.
-* `CategoryTheory.NatTrans.map_comp_app_comp_map_comp_map`: moving `η : F ⟶ G ⋙ H` past a map
-  `F.map a`, when `G` lands in a thin category.
-* `CategoryTheory.Functor.map_comp_map_eq_map_comp_map`: a functor out of a thin category sends
-  every square to a commutative square.
-* `CategoryTheory.Functor.map_comp_map_eq`: a functor out of a thin category sends a composite of
-  two morphisms to the image of any morphism between the endpoints.
-* `CategoryTheory.Functor.map_eq_id`: a functor out of a thin category sends every endomorphism to
-  the identity.
-* `CategoryTheory.Functor.map_apply_eq_self`, `CategoryTheory.Functor.map_map_apply`: the same
-  statements on elements, for a functor into a concrete category.
+* {forward}`TauCeti.CategoryTheory.instIsThinInducedCategory`: a category induced along a map into a
+  thin category is thin.
+* {forward}`CategoryTheory.NatTrans.map_comp_app_comp_map_comp_map`: moving
+  $`\eta : F \Rightarrow G \ggg H` past a map the image {name}`CategoryTheory.Functor.map` of $`a`
+  under $`F`, when $`G` lands in a thin category.
+* {forward}`CategoryTheory.Functor.map_comp_map_eq_map_comp_map`: a functor out of a thin category
+  sends every square to a commutative square.
+* {forward}`CategoryTheory.Functor.map_comp_map_eq`: a functor out of a thin category sends a
+  composite of two morphisms to the image of any morphism between the endpoints.
+* {forward}`CategoryTheory.Functor.map_eq_id`: a functor out of a thin category sends every
+  endomorphism to the identity.
+* {forward}`CategoryTheory.Functor.map_apply_eq_self`,
+  {forward}`CategoryTheory.Functor.map_map_apply`: the same statements on elements, for a functor
+  into a concrete category.
 -/
 
 public section
@@ -67,11 +75,12 @@ end TauCeti
 
 namespace CategoryTheory.NatTrans
 
-/-- **Moving a natural transformation past a map, when the target is thin.** For functors
-`F : 𝒟 ⥤ 𝒞`, `G : 𝒟 ⥤ ℰ` and `H : ℰ ⥤ 𝒞` with `ℰ` thin, and `η : F ⟶ G ⋙ H`, the map `F.map a`
-followed by `η.app B'` and the image under `H` of a morphism out of `G.obj B'` is `η.app W` followed
-by the image of the unique morphism. The equalities `h₁ : B = B'` and `h₂ : Z₁ = Z₁'` allow the
-objects to be identified along the way; applied with `rfl`, they absorb casts `eqToHom` between
+/-- *Moving a natural transformation past a map, when the target is thin.* For functors
+{lean}`F : 𝒟 ⥤ 𝒞`, {lean}`G : 𝒟 ⥤ ℰ` and {lean}`H : ℰ ⥤ 𝒞` with {lean}`ℰ` thin, and
+{lean}`η : F ⟶ G ⋙ H`, the map {lean}`F.map a` followed by {lean}`η.app B'` and the image under
+{lean}`H` of a morphism out of {lean}`G.obj B'` is {lean}`η.app W` followed by the image of the
+unique morphism. The equalities $`h_1 : B = B'` and $`h_2 : Z_1 = Z_1'` allow the objects to be
+identified along the way; applied with {name}`rfl`, they absorb casts {name}`eqToHom` between
 objects that are only definitionally equal. -/
 theorem map_comp_app_comp_map_comp_map {𝒞 𝒟 ℰ : Type*} [Category* 𝒞] [Category* 𝒟] [Category* ℰ]
     [Quiver.IsThin ℰ] {F : 𝒟 ⥤ 𝒞} {G : 𝒟 ⥤ ℰ} {H : ℰ ⥤ 𝒞} (η : F ⟶ G ⋙ H) {W B B' : 𝒟}
@@ -86,8 +95,8 @@ end CategoryTheory.NatTrans
 
 namespace CategoryTheory.Functor
 
-/-- A functor out of a thin category sends every square to a commutative square: the two
-composites `f ≫ v` and `u ≫ g` from `a` to `b` are equal, hence so are their images. -/
+/-- A functor out of a thin category sends every square to a commutative square: the two composites
+$`f \gg v` and $`u \gg g` from {lean}`a` to {lean}`b` are equal, hence so are their images. -/
 theorem map_comp_map_eq_map_comp_map {J C : Type*} [Category* J] [Quiver.IsThin J] [Category* C]
     (G : J ⥤ C) {a c c' b : J} (f : a ⟶ c) (v : c ⟶ b) (u : a ⟶ c') (g : c' ⟶ b) :
     G.map f ≫ G.map v = G.map u ≫ G.map g := by
@@ -110,10 +119,11 @@ the only endomorphism of an object is the identity. -/
 theorem map_eq_id (F : J ⥤ C) {X : J} (i : X ⟶ X) : F.map i = 𝟙 (F.obj X) := by
   rw [Subsingleton.elim i (𝟙 _), F.map_id]
 
-/-- For a functor `F` out of a thin category, following a morphism `a` into `F.obj X` by the images
-of morphisms `X ⟶ Y` and `Y ⟶ X` gives back `a`. The left side is bracketed as
-`(a ≫ F.map i) ≫ F.map j`, so that the lemma applies by `exact` even when `Y` is only
-definitionally equal to the object occurring in the goal. -/
+/-- For a functor {lean}`F` out of a thin category, following a morphism {lean}`a` into
+{lean}`F.obj X` by the images of morphisms $`X \longrightarrow Y` and $`Y \longrightarrow X` gives
+back {lean}`a`. The left side is bracketed as {lean}`(a ≫ F.map i) ≫ F.map j`, so that the lemma
+applies by {tactic}`exact` even when {lean}`Y` is only definitionally equal to the object occurring
+in the goal. -/
 theorem comp_map_comp_map_eq_self {F : J ⥤ C} {A : C} {X Y : J} (a : A ⟶ F.obj X) (i : X ⟶ Y)
     (j : Y ⟶ X) : (a ≫ F.map i) ≫ F.map j = a := by
   rw [Category.assoc, map_comp_map_eq F i j (𝟙 X), F.map_id, Category.comp_id]

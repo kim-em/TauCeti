@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Additive.GowersNorm.BoxNorm
 
+set_option doc.verso true
+
 /-!
 # Permuting the coordinates of a box
 
@@ -20,7 +22,7 @@ cover non-integrable functions, since the coordinate change is a measurable equi
 
 ## References
 
-* B. Green and T. Tao, *Linear equations in primes*, Ann. of Math. 171 (2010) 1753–1850,
+* B. Green and T. Tao, _Linear equations in primes_, Ann. of Math. 171 (2010) 1753–1850,
   Appendix B.
 -/
 
@@ -34,8 +36,8 @@ variable {k : ℕ} {X : Fin k → Type*} [∀ i, MeasurableSpace (X i)]
   (μ : ∀ i, Measure (X i)) [∀ i, SigmaFinite (μ i)]
 
 /-- Relabelling coordinates, measures and vertices together preserves the box inner product.
-The function `F` is on the product with permuted coordinates; its pullback to the original
-product sends `x` to `fun i ↦ x (σ i)` and a vertex `ω` to `ω ∘ σ`. -/
+The function {lean}`F` is on the product with permuted coordinates; its pullback to the original
+product sends $`x` to $`i \mapsto x(\sigma(i))` and a vertex $`\omega` to $`\omega \circ \sigma`. -/
 theorem boxInner_perm (σ : Equiv.Perm (Fin k))
     (F : (Fin k → Bool) → (∀ i, X (σ i)) → ℂ) :
     boxInner μ (fun ω x ↦ F (ω ∘ σ) (fun i ↦ x (σ i))) =

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Kernel and cokernel sequences of distinguished triangles
 
@@ -62,8 +64,9 @@ lemma homologyι_π : T.homologyι F hT n ≫ T.homologyπ F hT n = 0 := by
   simpa using F.homologySequenceδ_comp T hT (n - 1) n (by omega)
 
 /-- The canonical sequence
-`coker H^(n-1)(mor₂) → H^n(obj₁) → ker H^n(mor₂)`. Its three objects reduce so
-the components of induced morphisms can be used directly as maps between them. -/
+$`\operatorname{coker} H^{n-1}(\mathrm{mor}_2) \to H^n(\mathrm{obj}_1) \to \ker H^n(\mathrm{mor}_2)`.
+Its three objects reduce so the components of induced morphisms can be used directly as maps between
+them. -/
 @[expose, simps, implicit_reducible]
 def homologyShortExactSequence : ShortComplex A :=
   ShortComplex.mk (T.homologyι F hT n) (T.homologyπ F hT n) (T.homologyι_π F hT n)

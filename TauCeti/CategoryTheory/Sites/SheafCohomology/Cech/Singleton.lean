@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 
+set_option doc.verso true
+
 /-!
 # Čech cochains of a singleton family
 
@@ -40,7 +42,7 @@ theorem singletonCechTermIso_hom (n : ℕ) :
       (cechXIso (fun _ : PUnit.{w + 1} ↦ U) P n).hom ≫ Pi.π _ default := by
   rw [singletonCechTermIso, Iso.trans_hom, productUniqueIso_hom]
 
-/-- The coface omitting the `m`-th coordinate of the next finite power. -/
+/-- The coface omitting the {lean}`m`-th coordinate of the next finite power. -/
 def singletonCechFace {n : ℕ} (m : Fin (n + 2)) :
     (∏ᶜ fun _ : Fin (n + 2) ↦ U) ⟶ (∏ᶜ fun _ : Fin (n + 1) ↦ U) :=
   Pi.lift fun i ↦ Pi.π (fun _ : Fin (n + 2) ↦ U) (m.succAbove i)
@@ -52,7 +54,8 @@ theorem singletonCechFace_π {n : ℕ} (m : Fin (n + 2)) (i : Fin (n + 1)) :
       Pi.π (fun _ : Fin (n + 2) ↦ U) (m.succAbove i) :=
   Pi.lift_comp_π _ _
 
-/-- The singleton coface is the map of finite powers selecting the coordinates `m.succAbove i`. -/
+/-- The singleton coface is the map of finite powers selecting the coordinates {lean}`m.succAbove`
+applied to $`i`. -/
 theorem singletonCechFace_eq_lift {n : ℕ} (m : Fin (n + 2)) :
     singletonCechFace U m = Pi.lift fun i ↦ Pi.π (fun _ : Fin (n + 2) ↦ U) (m.succAbove i) :=
   Pi.hom_ext _ _ fun i ↦ by rw [singletonCechFace_π, Pi.lift_comp_π]

@@ -7,12 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.Basic
 public import Mathlib.CategoryTheory.Subobject.NoetherianObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subobject lattices along an equivalence of categories
 
-An equivalence of categories `e : C ≌ D` induces, for every object `X` of `C`, an equivalence
-`MonoOver X ≌ MonoOver (e.functor.obj X)` (Mathlib's `CategoryTheory.MonoOver.congr`), hence an
+An equivalence of categories $`e : C \simeq D` induces, for every object $`X` of $`C`, an
+equivalence between {name}`CategoryTheory.MonoOver` $`X` and {name}`CategoryTheory.MonoOver` of the
+image of $`X` under the functor of $`e` (Mathlib's {name}`CategoryTheory.MonoOver.congr`), hence an
 equivalence between the thin skeletons, which are the subobject lattices. Since these lattices are
 partial orders, that equivalence is an order isomorphism. This file records it as such, so that
 lattice-theoretic properties of subobjects -- compactness, atoms, chain conditions -- can be
@@ -20,17 +24,19 @@ transported along equivalences.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.subobjectOrderIso`: the order isomorphism
-  `Subobject X ≃o Subobject (e.functor.obj X)` induced by an equivalence `e`.
+* {forward}`CategoryTheory.Equivalence.subobjectOrderIso`: the order isomorphism between
+  {name}`CategoryTheory.Subobject` $`X` and {name}`CategoryTheory.Subobject` of the image of $`X`
+  under the functor of $`e` induced by an equivalence $`e`.
 
 ## Main results
 
-* `CategoryTheory.isNoetherianObject_iff_of_orderIso`: an object is Noetherian iff any partial
-  order isomorphic to its subobject lattice satisfies the ascending chain condition.
-* `CategoryTheory.Equivalence.subobjectOrderIso_mk`: it sends the subobject represented by a
-  monomorphism `f` to the one represented by `e.functor.map f`.
-* `CategoryTheory.Equivalence.isNoetherianObject_functor_obj_iff`: an equivalence preserves and
-  reflects Noetherian objects.
+* {forward}`CategoryTheory.isNoetherianObject_iff_of_orderIso`: an object is Noetherian iff any
+  partial order isomorphic to its subobject lattice satisfies the ascending chain condition.
+* {forward}`CategoryTheory.Equivalence.subobjectOrderIso_mk`: it sends the subobject represented by
+  a monomorphism $`f` to the one represented by the image of $`f` under
+  {name}`CategoryTheory.Functor.map` for the functor of $`e`.
+* {forward}`CategoryTheory.Equivalence.isNoetherianObject_functor_obj_iff`: an equivalence preserves
+  and reflects Noetherian objects.
 -/
 
 public section
@@ -51,13 +57,13 @@ namespace Equivalence
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (e : C ≌ D) (X : C)
 
-/-- **Subobjects along an equivalence.** An equivalence of categories `e` induces an order
-isomorphism from the subobjects of `X` to the subobjects of `e.functor.obj X`. -/
+/-- *Subobjects along an equivalence.* An equivalence of categories {lean}`e` induces an order
+isomorphism from the subobjects of {lean}`X` to the subobjects of {lean}`e.functor.obj X`. -/
 noncomputable def subobjectOrderIso : Subobject X ≃o Subobject (e.functor.obj X) :=
   (Subobject.lowerEquivalence (MonoOver.congr X e)).toOrderIso
 
-/-- The induced order isomorphism sends the subobject represented by a monomorphism `f` to the
-subobject represented by `e.functor.map f`. -/
+/-- The induced order isomorphism sends the subobject represented by a monomorphism {lean}`f` to the
+subobject represented by {lean}`e.functor.map f`. -/
 @[simp]
 theorem subobjectOrderIso_mk {Y : C} (f : Y ⟶ X) [Mono f] :
     e.subobjectOrderIso X (Subobject.mk f) = Subobject.mk (e.functor.map f) :=

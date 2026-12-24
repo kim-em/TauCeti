@@ -7,30 +7,39 @@ module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
 import Mathlib.Algebra.Category.Grp.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing and naturality for the Mayer-Vietoris sequence
 
-For a Mayer-Vietoris square `S` in a site, where `S.X₄` is covered by `S.X₂` and `S.X₃`
-meeting in `S.X₁`, Mathlib provides a long exact sequence relating the cohomology of an abelian
-sheaf `F` on those four objects. This file records the two consequences that a vanishing
+For a Mayer-Vietoris square $`S` in a site, where $`X_4` is covered by $`X_2` and $`X_3`
+meeting in $`X_1`, Mathlib provides a long exact sequence relating the cohomology of an abelian
+sheaf $`F` on those four objects. This file records the two consequences that a vanishing
 argument needs:
 
-* `epi_δ`: the connecting map `Hⁿ⁰(S.X₁) ⟶ Hⁿ¹(S.X₄)` is an epimorphism as soon as the degree
-  `n₁` cohomology of `F` vanishes on `S.X₂` and on `S.X₃`;
-* `subsingleton_H'_X₄`: if in addition the degree `n₀` cohomology of `F` vanishes on `S.X₁`,
-  then its degree `n₁` cohomology vanishes on `S.X₄`.
+* {forward (full := CategoryTheory.GrothendieckTopology.MayerVietorisSquare.epi_δ)}`epi_δ`: the
+  connecting map $`H^{n_0}(X_1) \longrightarrow H^{n_1}(X_4)` is an epimorphism as soon as the
+  degree $`n_1` cohomology of $`F` vanishes on $`X_2` and on $`X_3`;
+* {forward (full := CategoryTheory.GrothendieckTopology.MayerVietorisSquare.subsingleton_H'_X₄)}`subsingleton_H'_X₄`:
+  if in addition the degree $`n_0` cohomology of $`F` vanishes on $`X_1`, then its degree
+  $`n_1` cohomology vanishes on $`X_4`.
 
 So the cohomology of a covered object vanishes once it vanishes on the covering objects and on
 their intersection one degree lower; this is the form in which Mayer-Vietoris is applied to a
 scheme covered by two open subsets.
 
 The file also records the naturality of the connecting map: with respect to morphisms of
-Mayer-Vietoris squares (`δ_naturality_left`), for instance restriction from a cover
-`X₄ = X₂ ∪ X₃` to a cover of a smaller open, and with respect to morphisms of coefficient sheaves
-(`δ_naturality_right`). Together with the evident naturality of the restriction maps, these make
-the Mayer-Vietoris sequences into commutative ladders. The first follows from the naturality of
-extension classes, Mathlib's `ShortComplex.ShortExact.extClass_naturality`.
+Mayer-Vietoris squares
+({forward (full := CategoryTheory.GrothendieckTopology.MayerVietorisSquare.δ_naturality_left)}`δ_naturality_left`),
+for instance restriction from a cover $`X_4 = X_2 \cup X_3` to a cover of a smaller open, and with
+respect to morphisms of coefficient sheaves
+({forward (full := CategoryTheory.GrothendieckTopology.MayerVietorisSquare.δ_naturality_right)}`δ_naturality_right`).
+Together with the evident naturality of the restriction maps, these make the Mayer-Vietoris
+sequences into commutative ladders. The first follows from the naturality of extension classes,
+Mathlib's
+{name (full := CategoryTheory.ShortComplex.ShortExact.extClass_naturality)}`ShortComplex.ShortExact.extClass_naturality`.
 -/
 
 public section
@@ -54,8 +63,8 @@ lemma δ_apply (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (x : F.H' n₀ S.X₁) :
       ((Nat.add_comm 1 n₀).trans h) :=
   (rfl)
 
-/-- If the degree `n₁` cohomology of `F` vanishes on `S.X₂` and on `S.X₃`, then the connecting map
-`Hⁿ⁰(S.X₁) ⟶ Hⁿ¹(S.X₄)` is an epimorphism. -/
+/-- If the degree {lean}`n₁` cohomology of {lean}`F` vanishes on {lean}`S.X₂` and on {lean}`S.X₃`,
+then the connecting map $`H^{n_0}(X_1) \longrightarrow H^{n_1}(X_4)` is an epimorphism. -/
 theorem epi_δ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₂ : Subsingleton (F.H' n₁ S.X₂)) (h₃ : Subsingleton (F.H' n₁ S.X₃)) :
     Epi (S.δ F n₀ n₁ h) :=
@@ -63,16 +72,18 @@ theorem epi_δ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     ((biprod_isZero_iff _ _).2 ⟨AddCommGrpCat.isZero_of_subsingleton _,
       AddCommGrpCat.isZero_of_subsingleton _⟩).eq_of_tgt _ _
 
-/-- If the degree `n₀` cohomology of `F` vanishes on `S.X₁` and its degree `n₁ = n₀ + 1`
-cohomology vanishes on `S.X₂` and on `S.X₃`, then its degree `n₁` cohomology vanishes on `S.X₄`. -/
+/-- If the degree {lean}`n₀` cohomology of {lean}`F` vanishes on {lean}`S.X₁` and its degree
+$`n_1 = n_0 + 1` cohomology vanishes on {lean}`S.X₂` and on {lean}`S.X₃`, then its degree {lean}`n₁`
+cohomology vanishes on {lean}`S.X₄`. -/
 theorem subsingleton_H'_X₄ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (_ : Subsingleton (F.H' n₀ S.X₁))
     (h₂ : Subsingleton (F.H' n₁ S.X₂)) (h₃ : Subsingleton (F.H' n₁ S.X₃)) :
     Subsingleton (F.H' n₁ S.X₄) :=
   ((AddCommGrpCat.epi_iff_surjective _).mp (S.epi_δ F n₀ n₁ h h₂ h₃)).subsingleton
 
-/-- **Naturality of the Mayer-Vietoris connecting map in the coefficients.** The connecting map
-commutes with the maps on cohomology induced by a morphism `f : F ⟶ G` of abelian sheaves. -/
+/-- *Naturality of the Mayer-Vietoris connecting map in the coefficients.* The connecting map
+commutes with the maps on cohomology induced by a morphism $`f : F \longrightarrow G` of abelian
+sheaves. -/
 @[reassoc]
 theorem δ_naturality_right {G : Sheaf J AddCommGrpCat.{v}} (f : F ⟶ G) (n₀ n₁ : ℕ)
     (h : n₀ + 1 = n₁) :
@@ -84,9 +95,9 @@ theorem δ_naturality_right {G : Sheaf J AddCommGrpCat.{v}} (f : F ⟶ G) (n₀ 
   exact Abelian.Ext.comp_assoc _ _ _ (show 1 + n₀ = n₁ by omega) (add_zero n₀)
     (show 1 + n₀ + 0 = n₁ by omega)
 
-/-- **Naturality of the Mayer-Vietoris connecting map.** For a morphism `φ` from the square
-underlying a Mayer-Vietoris square `S'` to that underlying `S`, restricting along `φ` commutes
-with the connecting maps of the two Mayer-Vietoris sequences. -/
+/-- *Naturality of the Mayer-Vietoris connecting map.* For a morphism {lean}`φ` from the square
+underlying a Mayer-Vietoris square {lean}`S'` to that underlying {lean}`S`, restricting along
+{lean}`φ` commutes with the connecting maps of the two Mayer-Vietoris sequences. -/
 @[reassoc]
 theorem δ_naturality_left {S' : J.MayerVietorisSquare} (φ : S'.toSquare ⟶ S.toSquare)
     (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :

@@ -10,42 +10,67 @@ public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Restrict
 public import TauCeti.CategoryTheory.Sites.Over.Basic
 public import TauCeti.CategoryTheory.Sites.PseudofunctorSheafOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsors on slice sites and the pseudofunctor of torsors
 
-Let `G` be a sheaf of groups on a site `(C, J)`. For `U : C`, the restriction `G.over U` of `G`
-(Mathlib's `CategoryTheory.Sheaf.over`) is a sheaf of groups on the slice site `J.over U`. This
-file restricts torsors under `G.over U` along a morphism `a : V ⟶ U` to torsors under `G.over V`
-(`CategoryTheory.Sheaf.Torsor.overMapPullback`). This is the restriction of torsors
-`CategoryTheory.Sheaf.Torsor.restrict` along the continuous and cocontinuous functor `Over.map a`:
-the sheaf is restricted by Mathlib's `GrothendieckTopology.overMapPullback`, and the restriction of
-`G.over U` along `Over.map a` is `G.over V` by definition, since the sections of `G.over V` over
-`X` and those of `G.over U` over `(Over.map a).obj X` are both the sections of `G` over `X.left`.
+Let $`G` be a sheaf of groups on a site $`(C, J)`. For $`U : C`, the restriction
+{name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, U)` of $`G` (Mathlib's
+{name}`CategoryTheory.Sheaf.over`) is a sheaf of groups on the slice site
+{name (full := CategoryTheory.GrothendieckTopology.over)}`GrothendieckTopology.over` $`(J, U)`. This
+file restricts torsors under {name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, U)` along
+a morphism $`a : V \longrightarrow U` to torsors under
+{name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, V)`
+({forward}`CategoryTheory.Sheaf.Torsor.overMapPullback`). This is the restriction of torsors
+{name}`CategoryTheory.Sheaf.Torsor.restrict` along the continuous and cocontinuous functor
+{name (full := CategoryTheory.Over.map)}`Over.map` $`a`: the sheaf is restricted by Mathlib's
+{name (full := CategoryTheory.GrothendieckTopology.overMapPullback)}`GrothendieckTopology.overMapPullback`,
+and the restriction of {name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, U)` along
+{name (full := CategoryTheory.Over.map)}`Over.map` $`a` is
+{name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, V)` by definition, since the sections
+of {name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, V)` over $`X` and those of
+{name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, U)` over the image of $`X` under
+{name (full := CategoryTheory.Over.map)}`Over.map` $`a` are both the sections of $`G`
+over {name (full := CategoryTheory.Comma.left)}`left` of $`X`.
 
 The restrictions along identities and composites are identified, up to the identifications of
-`Over.mapId` and `Over.mapComp`, by the isomorphisms `Torsor.overMapPullbackId` and
-`Torsor.overMapPullbackCompSymm`, whose underlying isomorphisms of sheaves are those of Mathlib's
-pseudofunctor `J.pseudofunctorOver (Type w)` of sheaves on slices. They satisfy the coherence
-conditions of a pseudofunctor (`Torsor.overMapPullbackCompSymm_assoc`,
-`Torsor.overMapPullbackCompSymm_comp_id`, `Torsor.overMapPullbackCompSymm_id_comp`), which gives the
-pseudofunctor of torsors `CategoryTheory.Sheaf.torsorPseudofunctor G` with fibre
-`Torsor (G.over U)` over `U`. Its fibres are groupoids, and taking the underlying sheaves is a
-strong transformation `Sheaf.torsorPseudofunctorForget` to `J.pseudofunctorOver (Type w)`, with
-identity naturality isomorphisms. That `torsorPseudofunctor G` is a stack, indeed a gerbe, is
-proved in `TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Stack`.
+{name (full := CategoryTheory.Over.mapId)}`Over.mapId` and
+{name (full := CategoryTheory.Over.mapComp)}`Over.mapComp`, by the isomorphisms
+{forward (full := CategoryTheory.Sheaf.Torsor.overMapPullbackId)}`Torsor.overMapPullbackId` and
+{forward (full := CategoryTheory.Sheaf.Torsor.overMapPullbackCompSymm)}`Torsor.overMapPullbackCompSymm`,
+whose underlying isomorphisms of sheaves are those of Mathlib's pseudofunctor
+$`\operatorname{pseudofunctorOver}(J, \operatorname{Type}(w))` of sheaves on slices. They satisfy
+the coherence conditions of a pseudofunctor
+({forward (full := CategoryTheory.Sheaf.Torsor.overMapPullbackCompSymm_assoc)}`Torsor.overMapPullbackCompSymm_assoc`,
+{forward (full := CategoryTheory.Sheaf.Torsor.overMapPullbackCompSymm_comp_id)}`Torsor.overMapPullbackCompSymm_comp_id`,
+{forward (full := CategoryTheory.Sheaf.Torsor.overMapPullbackCompSymm_id_comp)}`Torsor.overMapPullbackCompSymm_id_comp`),
+which gives the pseudofunctor of torsors {forward}`CategoryTheory.Sheaf.torsorPseudofunctor` of $`G`
+with fibre {name}`CategoryTheory.Sheaf.Torsor` $`(\operatorname{over}(G, U))` over $`U`. Its fibres
+are groupoids, and taking the underlying sheaves is a strong transformation
+{forward (full := CategoryTheory.Sheaf.torsorPseudofunctorForget)}`Sheaf.torsorPseudofunctorForget`
+to $`\operatorname{pseudofunctorOver}(J, \operatorname{Type}(w))`, with identity naturality
+isomorphisms. That {forward (full := CategoryTheory.Sheaf.torsorPseudofunctor)}`torsorPseudofunctor`
+of $`G` is a stack, indeed a gerbe, is proved in
+{module -checked}`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Stack`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.Torsor.overMapPullback`: the restriction of torsors along `V ⟶ U`.
-* `CategoryTheory.Sheaf.Torsor.overMapPullbackId` and
-  `CategoryTheory.Sheaf.Torsor.overMapPullbackCompSymm`: its unit and composition isomorphisms, with
-  their coherence conditions.
-* `CategoryTheory.Sheaf.torsorPseudofunctor`: the pseudofunctor `U ↦ Torsor (G.over U)`.
-* `CategoryTheory.Sheaf.torsorPseudofunctorForget`: the strong transformation to the pseudofunctor
-  of sheaves on slices that forgets the action.
+* {forward}`CategoryTheory.Sheaf.Torsor.overMapPullback`: the restriction of torsors along
+  $`V \longrightarrow U`.
+* {forward}`CategoryTheory.Sheaf.Torsor.overMapPullbackId` and
+  {forward}`CategoryTheory.Sheaf.Torsor.overMapPullbackCompSymm`: its unit and composition
+  isomorphisms, with their coherence conditions.
+* {forward}`CategoryTheory.Sheaf.torsorPseudofunctor`: the pseudofunctor
+  $`U \mapsto \operatorname{Torsor}(\operatorname{over}(G, U))`.
+* {forward}`CategoryTheory.Sheaf.torsorPseudofunctorForget`: the strong transformation to the
+  pseudofunctor of sheaves on slices that forgets the action.
 
-The pseudofunctor of sheaves on slices `J.pseudofunctorOver` is Joël Riou's.
+The pseudofunctor of sheaves on slices
+{name (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver)}`pseudofunctorOver` of $`J` is
+Joël Riou's.
 -/
 
 public section
@@ -64,15 +89,16 @@ variable {G : Sheaf J GrpCat.{w}}
 
 variable {U V W : C}
 
-/-- The restriction of torsors along `a : V ⟶ U`, from torsors under `G.over U` to torsors under
-`G.over V`: the restriction `Torsor.restrict` along the continuous and cocontinuous functor
-`Over.map a`, on which the sections of `G.over V` over `X`, which are by definition those of
-`G.over U` over `(Over.map a).obj X`, act. It lies over the restriction
-`J.overMapPullback (Type w) a` of sheaves.
+/-- The restriction of torsors along $`a : V \longrightarrow U`, from torsors under {lean}`G.over U`
+to torsors under {lean}`G.over V`: the restriction {name}`Torsor.restrict` along the continuous and
+cocontinuous functor {lean}`Over.map a`, on which the sections of {lean}`G.over V` over $`X`, which
+are by definition those of {lean}`G.over U` over the image of $`X` under {lean}`Over.map a`,
+act. It lies over the
+restriction {lean}`J.overMapPullback (Type w) a` of sheaves.
 
 The body is exposed because the sheaf of the restriction is, by definition, the restriction of
-the sheaf, and its sections are acted on as sections of `P`; statements about the restriction
-apply the action of `P` to them. -/
+the sheaf, and its sections are acted on as sections of $`P`; statements about the restriction
+apply the action of $`P` to them. -/
 @[expose] def overMapPullback (a : V ⟶ U) : Torsor (G.over U) ⥤ Torsor (G.over V) :=
   restrictFunctor (J.over V) (Over.map a) (G.over U)
 
@@ -82,9 +108,9 @@ lemma overMapPullback_obj_sheaf (a : V ⟶ U) (P : Torsor (G.over U)) :
     ((overMapPullback a).obj P).sheaf = (J.overMapPullback (Type w) a).obj P.sheaf :=
   (rfl)
 
-/-- The sections of `G` act on the sections of the restriction of a torsor as on the sections of
-the torsor over the image under `Over.map a`: the right-hand side is the action of `P` on its
-sections over `(Over.map a).obj X`. -/
+/-- The sections of {lean}`G` act on the sections of the restriction of a torsor as on the sections
+of the torsor over the image under {lean}`Over.map a`: the right-hand side is the action of
+{lean}`P` on its sections over {lean}`(Over.map a).obj X`. -/
 @[simp]
 lemma overMapPullback_obj_smul (a : V ⟶ U) (P : Torsor (G.over U)) {X : Over V}
     (g : (G.over V).obj.obj (op X)) (p : ((overMapPullback a).obj P).sheaf.obj.obj (op X)) :
@@ -99,9 +125,9 @@ lemma overMapPullback_map_hom (a : V ⟶ U) {P Q : Torsor (G.over U)} (φ : P �
     ((overMapPullback a).map φ).hom = (J.overMapPullback (Type w) a).map φ.hom :=
   restrictMap_hom (J.over V) (Over.map a) φ
 
-/-- When `G` is commutative, the restriction along `a : V ⟶ U` of the translation of a torsor by a
-compatible family `s` of sections of `G.over U` is the translation of the restricted torsor by the
-restriction of `s` along `Over.map a`. -/
+/-- When {lean}`G` is commutative, the restriction along $`a : V \longrightarrow U` of the
+translation of a torsor by a compatible family {lean}`s` of sections of {lean}`G.over U` is the
+translation of the restricted torsor by the restriction of {lean}`s` along {lean}`Over.map a`. -/
 @[simp]
 lemma overMapPullback_map_translationHom [∀ U, IsMulCommutative (G.obj.obj U)] (a : V ⟶ U)
     (P : Torsor (G.over U)) (s : ((G.over U).obj ⋙ forget GrpCat).sections) :
@@ -132,7 +158,7 @@ lemma overMapPullbackCompToSheaf_inv_app (a : V ⟶ U) (P : Torsor (G.over U)) :
 -- with the restricted sheaf (`overMapPullback_obj_sheaf`).
 variable (G) in
 /-- The restriction of torsors along an identity is the identity, up to the identifications of
-`Over.mapId`. -/
+{name}`Over.mapId`. -/
 def overMapPullbackId (U : C) : overMapPullback (G := G) (𝟙 U) ≅ 𝟭 _ :=
   NatIso.ofComponents (fun P ↦ isoMk ((J.overMapPullbackId (Type w) U).app P.sheaf)
     (fun X g p ↦ by
@@ -145,9 +171,10 @@ def overMapPullbackId (U : C) : overMapPullback (G := G) (𝟙 U) ≅ 𝟭 _ :=
         exact (J.overMapPullbackId (Type w) U).hom.naturality φ.hom))
 
 variable (G) in
-/-- The restriction of torsors along a composite `b ≫ a = ab` is the restriction along `a` followed
-by the restriction along `b`, up to the identifications of `Over.map`. The underlying isomorphism
-of sheaves is the composition isomorphism `mapComp'` of the pseudofunctor of sheaves on
+/-- The restriction of torsors along a composite $`b \gg a = ab` is the restriction along {lean}`a`
+followed by the restriction along {lean}`b`, up to the identifications of {name}`Over.map`. The
+underlying isomorphism of sheaves is the composition isomorphism
+{name (full := CategoryTheory.Pseudofunctor.mapComp')}`mapComp'` of the pseudofunctor of sheaves on
 slices. -/
 def overMapPullbackCompSymm (a : V ⟶ U) (b : W ⟶ V) (ab : W ⟶ U) (h : b ≫ a = ab) :
     overMapPullback (G := G) ab ≅ overMapPullback a ⋙ overMapPullback b :=
@@ -166,22 +193,23 @@ def overMapPullbackCompSymm (a : V ⟶ U) (b : W ⟶ V) (ab : W ⟶ U) (h : b �
         overMapPullback_map_hom]
       exact e.hom.toNatTrans.naturality φ.hom))
 
-/-- The underlying morphisms of sheaves of `overMapPullbackId` are those of Mathlib's
-`GrothendieckTopology.overMapPullbackId`. -/
+/-- The underlying morphisms of sheaves of {name}`overMapPullbackId` are those of Mathlib's
+{name}`GrothendieckTopology.overMapPullbackId`. -/
 @[simp]
 lemma overMapPullbackId_hom_app_hom (U : C) (P : Torsor (G.over U)) :
     ((overMapPullbackId G U).hom.app P).hom = (J.overMapPullbackId (Type w) U).hom.app P.sheaf :=
   isoMk_hom_hom _ _
 
-/-- The underlying morphisms of sheaves of the inverse of `overMapPullbackId` are those of
-Mathlib's `GrothendieckTopology.overMapPullbackId`. -/
+/-- The underlying morphisms of sheaves of the inverse of {name}`overMapPullbackId` are those of
+Mathlib's {name}`GrothendieckTopology.overMapPullbackId`. -/
 @[simp]
 lemma overMapPullbackId_inv_app_hom (U : C) (P : Torsor (G.over U)) :
     ((overMapPullbackId G U).inv.app P).hom = (J.overMapPullbackId (Type w) U).inv.app P.sheaf :=
   isoMk_inv_hom _ _
 
-/-- The underlying morphisms of sheaves of `overMapPullbackCompSymm` are the components of the
-composition isomorphisms `mapComp'` of the pseudofunctor of sheaves on slices. -/
+/-- The underlying morphisms of sheaves of {name}`overMapPullbackCompSymm` are the components of the
+composition isomorphisms {name (full := CategoryTheory.Pseudofunctor.mapComp')}`mapComp'` of the
+pseudofunctor of sheaves on slices. -/
 @[simp]
 lemma overMapPullbackCompSymm_hom_app_hom (a : V ⟶ U) (b : W ⟶ V) (ab : W ⟶ U) (h : b ≫ a = ab)
     (P : Torsor (G.over U)) :
@@ -190,8 +218,9 @@ lemma overMapPullbackCompSymm_hom_app_hom (a : V ⟶ U) (b : W ⟶ V) (ab : W �
         (Quiver.Hom.op_toLoc_comp_op_toLoc h)).hom.toNatTrans.app P.sheaf :=
   isoMk_hom_hom _ _
 
-/-- The underlying morphisms of sheaves of the inverse of `overMapPullbackCompSymm` are the
-components of the inverses of the isomorphisms `mapComp'` of the pseudofunctor of sheaves on
+/-- The underlying morphisms of sheaves of the inverse of {name}`overMapPullbackCompSymm` are the
+components of the inverses of the isomorphisms
+{name (full := CategoryTheory.Pseudofunctor.mapComp')}`mapComp'` of the pseudofunctor of sheaves on
 slices. -/
 @[simp]
 lemma overMapPullbackCompSymm_inv_app_hom (a : V ⟶ U) (b : W ⟶ V) (ab : W ⟶ U) (h : b ≫ a = ab)
@@ -220,7 +249,7 @@ lemma overMapPullbackCompSymm_assoc {U₀ U₁ U₂ U₃ : C} (a : U₁ ⟶ U₀
       P.sheaf)
 
 /-- The unit law of the composition isomorphisms of the restriction of torsors for a composite
-`a ≫ 𝟙 U`: the left unit law of the pseudofunctor of sheaves on slices. -/
+$`a \gg 𝟙 U`: the left unit law of the pseudofunctor of sheaves on slices. -/
 lemma overMapPullbackCompSymm_comp_id (a : V ⟶ U) (P : Torsor (G.over U)) :
     (overMapPullbackCompSymm G (𝟙 U) a a (Category.comp_id a)).hom.app P ≫
       (overMapPullback a).map ((overMapPullbackId G U).hom.app P) = 𝟙 _ :=
@@ -233,7 +262,7 @@ lemma overMapPullbackCompSymm_comp_id (a : V ⟶ U) (P : Torsor (G.over U)) :
     exact this)
 
 /-- The unit law of the composition isomorphisms of the restriction of torsors for a composite
-`𝟙 V ≫ a`: the right unit law of the pseudofunctor of sheaves on slices. -/
+$`𝟙 V \gg a`: the right unit law of the pseudofunctor of sheaves on slices. -/
 lemma overMapPullbackCompSymm_id_comp (a : V ⟶ U) (P : Torsor (G.over U)) :
     (overMapPullbackCompSymm G a (𝟙 V) a (Category.id_comp a)).hom.app P ≫
       (overMapPullbackId G V).hom.app ((overMapPullback a).obj P) = 𝟙 _ :=
@@ -249,11 +278,13 @@ end Torsor
 
 variable (G : Sheaf J GrpCat.{w})
 
-/-- **The pseudofunctor of torsors** of a sheaf of groups `G` on `(C, J)`: its fibre over `U` is
-the groupoid of torsors under the restriction `G.over U` of `G` to the slice site `J.over U`, and
-its pullback along `V ⟶ U` is the restriction of torsors `Torsor.overMapPullback`. It lies over
-the pseudofunctor `J.pseudofunctorOver (Type w)` of sheaves on slices
-(`Sheaf.torsorPseudofunctorForget`). -/
+/-- *The pseudofunctor of torsors* of a sheaf of groups {lean}`G` on $`(C, J)`: its fibre over $`U`
+is the groupoid of torsors under the restriction
+{name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, U)` of {lean}`G` to the slice site
+{name (full := CategoryTheory.GrothendieckTopology.over)}`GrothendieckTopology.over` $`(J, U)`, and
+its pullback along $`V \longrightarrow U` is the restriction of torsors
+{name}`Torsor.overMapPullback`. It lies over the pseudofunctor {lean}`J.pseudofunctorOver (Type w)`
+of sheaves on slices ({forward}`Sheaf.torsorPseudofunctorForget`). -/
 -- The body is exposed so that the fibre over `U` is definitionally `Torsor (G.over U.as.unop)`.
 @[expose] def torsorPseudofunctor : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{max u v w, max u v (w + 1)} :=
   LocallyDiscrete.mkCatPseudofunctor (obj := fun U ↦ Cat.of (Torsor (G.over U.unop)))
@@ -265,15 +296,15 @@ the pseudofunctor `J.pseudofunctorOver (Type w)` of sheaves on slices
     (fun f P ↦ Torsor.overMapPullbackCompSymm_comp_id f.unop P)
     (fun f P ↦ Torsor.overMapPullbackCompSymm_id_comp f.unop P)
 
-/-- The fibre of the pseudofunctor of torsors over `U` is the category of torsors under
-`G.over U`. -/
+/-- The fibre of the pseudofunctor of torsors over {lean}`U` is the category of torsors under
+{name (full := CategoryTheory.Sheaf.over)}`Sheaf.over` $`(G, U)`. -/
 @[simp]
 lemma torsorPseudofunctor_obj (U : LocallyDiscrete Cᵒᵖ) :
     (torsorPseudofunctor G).obj U = Cat.of (Torsor (G.over U.as.unop)) :=
   (rfl)
 
 /-- The fibres of the pseudofunctor of torsors are groupoids: every morphism of torsors is an
-isomorphism (`Torsor.isIso_hom`). -/
+isomorphism ({name}`Torsor.isIso_hom`). -/
 instance (U : LocallyDiscrete Cᵒᵖ) : IsGroupoid ((torsorPseudofunctor G).obj U) :=
   inferInstanceAs (IsGroupoid (Torsor (G.over U.as.unop)))
 
@@ -291,8 +322,8 @@ lemma torsorPseudofunctor_map_toFunctor_map_hom {U V : LocallyDiscrete Cᵒᵖ} 
       ((J.pseudofunctorOver (Type w)).map f).toFunctor.map φ.hom :=
   Torsor.overMapPullback_map_hom f.as.unop φ
 
-/-- The unit isomorphisms `mapId` of the pseudofunctor of torsors lie over those of the
-pseudofunctor of sheaves on slices. -/
+/-- The unit isomorphisms {name (full := CategoryTheory.Pseudofunctor.mapId)}`mapId` of the
+pseudofunctor of torsors lie over those of the pseudofunctor of sheaves on slices. -/
 @[simp]
 lemma torsorPseudofunctor_mapId_hom_app_hom (U : LocallyDiscrete Cᵒᵖ)
     (P : Torsor (G.over U.as.unop)) :
@@ -300,8 +331,8 @@ lemma torsorPseudofunctor_mapId_hom_app_hom (U : LocallyDiscrete Cᵒᵖ)
       ((J.pseudofunctorOver (Type w)).mapId U).hom.toNatTrans.app P.sheaf :=
   Torsor.overMapPullbackId_hom_app_hom U.as.unop P
 
-/-- The inverses of the unit isomorphisms `mapId` of the pseudofunctor of torsors lie over those
-of the pseudofunctor of sheaves on slices. -/
+/-- The inverses of the unit isomorphisms {name (full := CategoryTheory.Pseudofunctor.mapId)}`mapId`
+of the pseudofunctor of torsors lie over those of the pseudofunctor of sheaves on slices. -/
 @[simp]
 lemma torsorPseudofunctor_mapId_inv_app_hom (U : LocallyDiscrete Cᵒᵖ)
     (P : Torsor (G.over U.as.unop)) :
@@ -309,8 +340,8 @@ lemma torsorPseudofunctor_mapId_inv_app_hom (U : LocallyDiscrete Cᵒᵖ)
       ((J.pseudofunctorOver (Type w)).mapId U).inv.toNatTrans.app P.sheaf :=
   Torsor.overMapPullbackId_inv_app_hom U.as.unop P
 
-/-- The composition isomorphisms `mapComp'` of the pseudofunctor of torsors lie over those of the
-pseudofunctor of sheaves on slices. -/
+/-- The composition isomorphisms {name (full := CategoryTheory.Pseudofunctor.mapComp')}`mapComp'` of
+the pseudofunctor of torsors lie over those of the pseudofunctor of sheaves on slices. -/
 @[simp]
 lemma torsorPseudofunctor_mapComp'_hom_app_hom {U V W : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V)
     (g : V ⟶ W) (fg : U ⟶ W) (h : f ≫ g = fg) (P : Torsor (G.over U.as.unop)) :
@@ -320,7 +351,8 @@ lemma torsorPseudofunctor_mapComp'_hom_app_hom {U V W : LocallyDiscrete Cᵒᵖ}
   rw [Pseudofunctor.mapComp'_eq_mapComp]
   exact Torsor.overMapPullbackCompSymm_hom_app_hom f.as.unop g.as.unop (f ≫ g).as.unop rfl P
 
-/-- The inverses of the composition isomorphisms `mapComp'` of the pseudofunctor of torsors lie
+/-- The inverses of the composition isomorphisms
+{name (full := CategoryTheory.Pseudofunctor.mapComp')}`mapComp'` of the pseudofunctor of torsors lie
 over those of the pseudofunctor of sheaves on slices. -/
 @[simp]
 lemma torsorPseudofunctor_mapComp'_inv_app_hom {U V W : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V)

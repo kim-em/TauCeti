@@ -16,55 +16,66 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism algebra of a fibre functor on the hull of an object
 
-Let `ω : C ⥤ ModuleCat R` be an additive functor on an abelian category and let `X : C`. Write
-`⟨X⟩` for the full subcategory `TauCeti.subquotientHull X` of subquotients of finite direct sums
-of copies of `X`. This file studies the algebra `End (⟨X⟩.ι ⋙ ω)` of natural endomorphisms of
-the restricted fibre functor. It is the finite algebra from which the coalgebra of a category
-with an exact faithful fibre functor is assembled, by dualizing and passing to the filtered
-colimit over nested hulls.
+Let a functor $`\omega` from $`C` to {name}`ModuleCat` over $`R` be an additive functor on an
+abelian category and let $`X : C`. Write $`\langle X\rangle` for the full subcategory
+$`\operatorname{subquotientHull}(X)` of subquotients of finite direct sums of copies of $`X`. This
+file studies the algebra $`\operatorname{End}(\langle X\rangle.\iota \ggg \omega)` of natural
+endomorphisms of the restricted fibre functor. It is the finite algebra from which the coalgebra
+of a category with an exact faithful fibre functor is assembled,
+by dualizing and passing to the filtered colimit over nested hulls.
 
-An endomorphism `f` of `ω X` acts diagonally on `ω (⨁ (fun _ : ι ↦ X))`
-(`CategoryTheory.Functor.powerAlgHom`, from `TauCeti.Algebra.Category.ModuleCat.BiproductPower`).
-The subalgebra `CategoryTheory.Functor.hullAlgebra` of `Module.End R (ω X)` consists of those
-`f` whose diagonal actions preserve the image of `ω Z` for every subobject `Z` of every finite
-power of `X`. Evaluation at `X` identifies the
-natural endomorphisms with this subalgebra when `ω` is exact
-(`CategoryTheory.Functor.hullEndAlgEquiv`). Preservation of the images of subobjects of `X`
-alone would not suffice: subobjects of `X ⊞ X` include graphs of endomorphisms of `X`, and these
-force the commutation with `ω` of morphisms in `⟨X⟩`.
+An endomorphism $`f` of $`\omega X` acts diagonally on $`\omega(\bigoplus_{i : \iota} X)`
+({name}`CategoryTheory.Functor.powerAlgHom`, from
+{module}`TauCeti.Algebra.Category.ModuleCat.BiproductPower`). The subalgebra
+{forward}`CategoryTheory.Functor.hullAlgebra` of $`\operatorname{End}_R(\omega X)` consists of those
+$`f` whose diagonal actions preserve the image of $`\omega Z` for every subobject $`Z` of every
+finite power of $`X`. Evaluation at $`X` identifies the natural endomorphisms with this subalgebra
+when $`\omega` is exact ({forward}`CategoryTheory.Functor.hullEndAlgEquiv`). Preservation of the
+images of subobjects of $`X` alone would not suffice: subobjects of $`X \boxplus X` include graphs
+of endomorphisms of $`X`, and these force the commutation with $`\omega` of morphisms in
+$`\langle X\rangle`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.hullAlgebra`: the endomorphisms of `ω X` whose diagonal actions
-  preserve the images of all subobjects of finite powers of `X`.
-* `CategoryTheory.Functor.hullEvalAlgHom`: evaluation at `X` of natural endomorphisms of
-  `⟨X⟩.ι ⋙ ω`. It is injective when `ω` preserves monomorphisms and epimorphisms
-  (`CategoryTheory.Functor.hullEvalAlgHom_injective`), and its range is `hullAlgebra` when
-  moreover `ω` preserves finite limits (`CategoryTheory.Functor.range_hullEvalAlgHom`).
-* `CategoryTheory.Functor.hullEndAlgEquiv`: the resulting algebra isomorphism.
-* The natural endomorphism algebra is a finite `R`-module when `ω X` is finite over a
-  Noetherian ring and `ω` preserves monomorphisms and epimorphisms, in particular
+* {forward}`CategoryTheory.Functor.hullAlgebra`: the endomorphisms of $`\omega X` whose diagonal
+  actions preserve the images of all subobjects of finite powers of $`X`.
+* {forward}`CategoryTheory.Functor.hullEvalAlgHom`: evaluation at $`X` of natural endomorphisms of
+  $`\langle X\rangle.\iota \ggg \omega`. It is injective when $`\omega` preserves monomorphisms
+  and epimorphisms ({forward}`CategoryTheory.Functor.hullEvalAlgHom_injective`), and its range is
+  {forward (full := CategoryTheory.Functor.hullAlgebra)}`hullAlgebra` when moreover $`\omega`
+  preserves finite limits ({forward}`CategoryTheory.Functor.range_hullEvalAlgHom`).
+* {forward}`CategoryTheory.Functor.hullEndAlgEquiv`: the resulting algebra isomorphism.
+* The natural endomorphism algebra is a finite $`R`-module when $`\omega X` is finite over a
+  Noetherian ring and $`\omega` preserves monomorphisms and epimorphisms, in particular
   finite-dimensional over a field.
-* `CategoryTheory.Functor.finite_obj_of_subquotientHull`: under the same hypotheses, every
-  object of `⟨X⟩` has a finite fibre.
-* `CategoryTheory.Functor.hullEvalAlgHom_restrictEndAlgHom`: for `Y ∈ ⟨X⟩`, the transition map
-  `ObjectProperty.restrictEndAlgHom` from the algebra of `⟨X⟩` to that of `⟨Y⟩` followed by
-  evaluation at `Y` is the component at `Y`. Unit and composition laws of the transition maps are
-  `ObjectProperty.restrictEndAlgHom_refl` and `ObjectProperty.restrictEndAlgHom_comp`.
-* `CategoryTheory.Functor.hullRestrict`: the same transition map between the algebras
-  `hullAlgebra X → hullAlgebra Y`, with its unit and composition laws
-  `CategoryTheory.Functor.hullRestrict_self` and `CategoryTheory.Functor.hullRestrict_comp`.
-* `CategoryTheory.Functor.hullAction`: the action of `hullAlgebra X` on the fibre of every
-  `Y ∈ ⟨X⟩`, which commutes with `ω g` for every morphism `g` in `⟨X⟩`
-  (`CategoryTheory.Functor.map_hullAction_apply`).
+* {forward}`CategoryTheory.Functor.finite_obj_of_subquotientHull`: under the same hypotheses, every
+  object of $`\langle X\rangle` has a finite fibre.
+* {forward}`CategoryTheory.Functor.hullEvalAlgHom_restrictEndAlgHom`: for $`Y \in \langle X\rangle`,
+  the transition map
+  {name (full := CategoryTheory.ObjectProperty.restrictEndAlgHom)}`ObjectProperty.restrictEndAlgHom`
+  from the algebra of $`\langle X\rangle` to that of $`\langle Y\rangle` followed by evaluation at
+  $`Y` is the component at $`Y`. Unit and composition laws of the transition maps are
+  {name (full := CategoryTheory.ObjectProperty.restrictEndAlgHom_refl)}`ObjectProperty.restrictEndAlgHom_refl`
+  and
+  {name (full := CategoryTheory.ObjectProperty.restrictEndAlgHom_comp)}`ObjectProperty.restrictEndAlgHom_comp`.
+* {forward}`CategoryTheory.Functor.hullRestrict`: the same transition map between the algebras
+  $`\operatorname{hullAlgebra}(X) \to \operatorname{hullAlgebra}(Y)`, with its unit and composition
+  laws {forward}`CategoryTheory.Functor.hullRestrict_self` and
+  {forward}`CategoryTheory.Functor.hullRestrict_comp`.
+* {forward}`CategoryTheory.Functor.hullAction`: the action of $`\operatorname{hullAlgebra}(X)` on
+  the fibre of every $`Y \in \langle X\rangle`, which commutes with $`\omega g` for every morphism
+  $`g` in $`\langle X\rangle` ({forward}`CategoryTheory.Functor.map_hullAction_apply`).
 
 ## References
 
-* P. Deligne, J. S. Milne, *Tannakian categories*, Lemma 2.13.
+* P. Deligne, J. S. Milne, _Tannakian categories_, Lemma 2.13.
 -/
 
 public section
@@ -83,8 +94,9 @@ variable [Preadditive C] [HasFiniteBiproducts C] (ω : C ⥤ ModuleCat.{w} R) [�
   {X : C}
 
 variable (X) in
-/-- The endomorphisms `f` of `ω X` whose diagonal action on every finite power
-`ω (⨁ fun _ : ι ↦ X)` preserves the image of `ω Z` for every subobject `Z` of that power. -/
+/-- The endomorphisms $`f` of $`\omega X` whose diagonal action on every finite power
+$`\omega(\bigoplus_{i : \iota} X)` preserves the image of $`\omega Z` for every subobject $`Z` of
+that power. -/
 noncomputable def hullAlgebra : Subalgebra R (Module.End R (ω.obj X)) where
   carrier := {f | ∀ (ι : Type) [Fintype ι] (Z : C) (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i],
     LinearMap.range (ω.map i).hom ∈ Module.End.invtSubmodule (ω.powerAlgHom X ι f)}
@@ -105,8 +117,8 @@ noncomputable def hullAlgebra : Subalgebra R (Module.End R (ω.obj X)) where
     intro v hv
     simpa [Module.algebraMap_end_apply] using Submodule.smul_mem _ c hv
 
-/-- Membership in `hullAlgebra`: the diagonal action preserves the images of all subobjects of
-finite powers of `X`. -/
+/-- Membership in {name}`hullAlgebra`: the diagonal action preserves the images of all subobjects of
+finite powers of {lean}`X`. -/
 theorem mem_hullAlgebra_iff {f : Module.End R (ω.obj X)} :
     f ∈ ω.hullAlgebra X ↔ ∀ (ι : Type) [Fintype ι] (Z : C) (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i],
       LinearMap.range (ω.map i).hom ∈ Module.End.invtSubmodule (ω.powerAlgHom X ι f) :=
@@ -118,8 +130,8 @@ section Hull
 
 variable [Preadditive C] [HasFiniteBiproducts C] (ω : C ⥤ ModuleCat.{w} R) (X : C)
 
-/-- Evaluation at `X` of natural endomorphisms of the fibre functor restricted to the hull of
-`X`. -/
+/-- Evaluation at {lean}`X` of natural endomorphisms of the fibre functor restricted to the hull of
+{lean}`X`. -/
 noncomputable def hullEvalAlgHom :
     End ((subquotientHull X).ι ⋙ ω) →ₐ[R] Module.End R (ω.obj X) where
   toFun η := (η.asHom.app ⟨X, subquotientHull_self⟩).hom
@@ -145,8 +157,8 @@ theorem map_hom_app_hom_apply (η : End ((subquotientHull X).ι ⋙ ω))
 
 variable [ω.Additive]
 
-/-- The component of a natural endomorphism at a finite power of `X` is the diagonal action of
-its component at `X`. -/
+/-- The component of a natural endomorphism at a finite power of {lean}`X` is the diagonal action of
+its component at {lean}`X`. -/
 theorem hom_app_biproduct_eq_powerAlgHom (η : End ((subquotientHull X).ι ⋙ ω)) (ι : Type)
     [Fintype ι] :
     (η.asHom.app ⟨_, subquotientHull_biproduct_const (X := X) ι⟩).hom =
@@ -155,7 +167,7 @@ theorem hom_app_biproduct_eq_powerAlgHom (η : End ((subquotientHull X).ι ⋙ �
     simpa using ω.map_hom_app_hom_apply η (Y := ⟨_, subquotientHull_biproduct_const ι⟩)
       (Y' := ⟨X, subquotientHull_self⟩) (biproduct.π _ j) v
 
-/-- Evaluation at `X` lands in `hullAlgebra`. -/
+/-- Evaluation at {lean}`X` lands in {name}`hullAlgebra`. -/
 theorem hullEvalAlgHom_mem (η : End ((subquotientHull X).ι ⋙ ω)) :
     ω.hullEvalAlgHom X η ∈ ω.hullAlgebra X := by
   intro ι _ Z i _
@@ -167,7 +179,8 @@ theorem hullEvalAlgHom_mem (η : End ((subquotientHull X).ι ⋙ ω)) :
     (Y' := ⟨_, subquotientHull_biproduct_const ι⟩) i z
 
 /-- A natural endomorphism of the restricted fibre functor is determined by its component at
-`X`, as every object of the hull is a quotient of a subobject of a finite power of `X`. -/
+{lean}`X`, as every object of the hull is a quotient of a subobject of a finite power of {lean}`X`.
+-/
 theorem hullEvalAlgHom_injective [ω.PreservesMonomorphisms] [ω.PreservesEpimorphisms] :
     Function.Injective (ω.hullEvalAlgHom X) := by
   intro η η' h
@@ -196,9 +209,9 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 variable [Abelian C] (ω : C ⥤ ModuleCat.{w} R) {X Y : C}
 
-/-- Fibre compatibility of the transition maps between nested hulls: for `Y` in the hull of `X`,
-restricting a natural endomorphism to the hull of `Y` and evaluating at `Y` gives its component
-at `Y`. -/
+/-- Fibre compatibility of the transition maps between nested hulls: for {lean}`Y` in the hull of
+{lean}`X`, restricting a natural endomorphism to the hull of {lean}`Y` and evaluating at {lean}`Y`
+gives its component at {lean}`Y`. -/
 theorem hullEvalAlgHom_restrictEndAlgHom (h : subquotientHull X Y)
     (η : End ((subquotientHull X).ι ⋙ ω)) :
     ω.hullEvalAlgHom Y
@@ -211,7 +224,7 @@ variable [ω.Additive]
 
 section Construction
 
-/-! ### From an element of `hullAlgebra` to a natural endomorphism -/
+/-! ### From an element of {forward}`hullAlgebra` to a natural endomorphism -/
 
 variable {ω} {f : Module.End R (ω.obj X)} (hf : f ∈ ω.hullAlgebra X)
 
@@ -221,8 +234,8 @@ private lemma mapsTo_range {ι : Type} [Fintype ι] {Z : C} (i : Z ⟶ ⨁ fun _
       ω.powerAlgHom X ι f v ∈ LinearMap.range (ω.map i).hom :=
   (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem _).1 (hf ι Z i)
 
-/-- The endomorphism of `ω Z`, for a subobject `Z` of a finite power of `X`, induced by the
-diagonal action of `f`. -/
+/-- The endomorphism of $`\omega Z`, for a subobject {lean}`Z` of a finite power of {lean}`X`,
+induced by the diagonal action of {lean}`f`. -/
 private noncomputable def subEnd {ι : Type} [Fintype ι] {Z : C} (i : Z ⟶ ⨁ fun _ : ι ↦ X)
     [Mono i] [ω.PreservesMonomorphisms] : Module.End R (ω.obj Z) :=
   let e := LinearEquiv.ofInjective (ω.map i).hom
@@ -236,9 +249,9 @@ private lemma map_subEnd {ι : Type} [Fintype ι] {Z : C} (i : Z ⟶ ⨁ fun _ :
     LinearEquiv.ofInjective_symm_apply, LinearMap.coe_restrict_apply,
     LinearEquiv.ofInjective_apply]
 
-/-- If `m : W ⟶ ⨁ fun _ : κ ↦ X` has, along an index map `e`, the components of `q ≫ i`, then
-`ω q` intertwines lifts along `ω m` of the diagonal action with the induced endomorphism of the
-subobject `Z`. -/
+/-- If {lean}`m : W ⟶ ⨁ fun _ : κ ↦ X` has, along an index map {lean}`e`, the components of
+$`q \gg i`, then $`\omega q` intertwines lifts along $`\omega m` of the diagonal action with the
+induced endomorphism of the subobject {lean}`Z`. -/
 private lemma map_eq_subEnd [ω.PreservesMonomorphisms] {ι κ : Type} [Fintype ι] [Fintype κ]
     {W Z : C} (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i] (q : W ⟶ Z) (m : W ⟶ ⨁ fun _ : κ ↦ X)
     (e : ι → κ) (hm : ∀ j, m ≫ biproduct.π _ (e j) = q ≫ i ≫ biproduct.π _ j)
@@ -253,8 +266,9 @@ private lemma map_eq_subEnd [ω.PreservesMonomorphisms] {ι κ : Type} [Fintype 
   refine ext_map_π_apply ω fun j ↦ ?_
   rw [map_subEnd, map_π_powerAlgHom_apply, ← hcomp, ← hcomp, hw, map_π_powerAlgHom_apply]
 
-/-- The induced endomorphisms of two subobjects of finite powers of `X` are compatible with any
-two morphisms `a`, `b` to a common target: this is the graph argument of Deligne–Milne. -/
+/-- The induced endomorphisms of two subobjects of finite powers of {lean}`X` are compatible with
+any two morphisms {lean}`a`, {lean}`b` to a common target: this is the graph argument of
+Deligne–Milne. -/
 private lemma map_subEnd_eq [PreservesFiniteLimits ω] {ι ι' : Type} [Fintype ι] [Fintype ι']
     {Z Z' T : C} (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i] (i' : Z' ⟶ ⨁ fun _ : ι' ↦ X) [Mono i']
     (a : Z ⟶ T) (b : Z' ⟶ T) {z : ω.obj Z} {z' : ω.obj Z'}
@@ -289,8 +303,8 @@ private lemma map_subEnd_eq [PreservesFiniteLimits ω] {ι ι' : Type} [Fintype 
 
 variable [PreservesFiniteLimits ω] [ω.PreservesEpimorphisms]
 
-/-- On each object of the hull, `f` induces an endomorphism of the fibre compatible with every
-quotient map from a subobject of a finite power of `X`. -/
+/-- On each object of the hull, {lean}`f` induces an endomorphism of the fibre compatible with every
+quotient map from a subobject of a finite power of {lean}`X`. -/
 private lemma exists_hullAction {Y : C} (hY : subquotientHull X Y) :
     ∃ g : Module.End R (ω.obj Y), ∀ (ι : Type) [Fintype ι] (Z : C)
       (i : Z ⟶ ⨁ fun _ : ι ↦ X) [Mono i] (p : Z ⟶ Y) (z : ω.obj Z),
@@ -307,7 +321,8 @@ private lemma exists_hullAction {Y : C} (hY : subquotientHull X Y) :
     rw [← hz₀, LinearMap.equivOfSurjective_apply, LinearMap.comp_apply]
     exact map_subEnd_eq hf i₀ i p₀ p hz₀
 
-/-- The natural endomorphism of the restricted fibre functor induced by `f ∈ hullAlgebra`. -/
+/-- The natural endomorphism of the restricted fibre functor induced by {lean}`f ∈ ω.hullAlgebra X`.
+-/
 private noncomputable def hullEndOfMem : End ((subquotientHull X).ι ⋙ ω) := .of
   { app Y := ModuleCat.ofHom (exists_hullAction hf Y.property).choose
     naturality Y Y' g := by
@@ -335,16 +350,17 @@ end Construction
 
 variable [PreservesFiniteLimits ω] [ω.PreservesEpimorphisms]
 
-/-- For an exact fibre functor, the components at `X` of natural endomorphisms of the restricted
-fibre functor are exactly the elements of `hullAlgebra`: Deligne–Milne, Lemma 2.13. -/
+/-- For an exact fibre functor, the components at {lean}`X` of natural endomorphisms of the
+restricted fibre functor are exactly the elements of {name}`hullAlgebra`: Deligne–Milne, Lemma 2.13.
+-/
 theorem range_hullEvalAlgHom : (ω.hullEvalAlgHom X).range = ω.hullAlgebra X := by
   refine le_antisymm ?_ fun f hf ↦ ⟨hullEndOfMem hf, hullEvalAlgHom_hullEndOfMem hf⟩
   rintro _ ⟨η, rfl⟩
   exact ω.hullEvalAlgHom_mem η
 
 variable (X) in
-/-- For an exact fibre functor, evaluation at `X` identifies the natural endomorphisms of the
-fibre functor restricted to the hull of `X` with `hullAlgebra`. -/
+/-- For an exact fibre functor, evaluation at {lean}`X` identifies the natural endomorphisms of the
+fibre functor restricted to the hull of {lean}`X` with {name}`hullAlgebra`. -/
 noncomputable def hullEndAlgEquiv : End ((subquotientHull X).ι ⋙ ω) ≃ₐ[R] ω.hullAlgebra X :=
   (AlgEquiv.ofInjective _ (ω.hullEvalAlgHom_injective)).trans
     (Subalgebra.equivOfEq _ _ (ω.range_hullEvalAlgHom))
@@ -358,25 +374,26 @@ theorem coe_hullEndAlgEquiv_apply (η : End ((subquotientHull X).ι ⋙ ω)) :
 
 variable {Z Y' : C}
 
-/-- For `Y` in the hull of `X`, the transition map `hullAlgebra X → hullAlgebra Y` between nested
-hulls: `ObjectProperty.restrictEndAlgHom` read through the identifications `hullEndAlgEquiv` of
-both algebras. An element `f` of `hullAlgebra X` defines a natural endomorphism of `ω` on the
-hull of `X`, and `hullRestrict h f` is its component at `Y`
-(`CategoryTheory.Functor.coe_hullRestrict_apply`). -/
+/-- For {lean}`Y` in the hull of {lean}`X`, the transition map
+$`\operatorname{hullAlgebra}(X) \to \operatorname{hullAlgebra}(Y)` between nested hulls:
+{name}`ObjectProperty.restrictEndAlgHom` read through the identifications {name}`hullEndAlgEquiv` of
+both algebras. An element $`f` of $`\operatorname{hullAlgebra}(X)` defines a natural endomorphism of
+{lean}`ω` on the hull of {lean}`X`, and $`\operatorname{hullRestrict}(h, f)` is its component at
+{lean}`Y` ({forward}`CategoryTheory.Functor.coe_hullRestrict_apply`). -/
 noncomputable def hullRestrict (h : subquotientHull X Y) :
     ω.hullAlgebra X →ₐ[R] ω.hullAlgebra Y :=
   (ω.hullEndAlgEquiv Y).toAlgHom.comp
     ((ObjectProperty.restrictEndAlgHom (subquotientHull_le_of_mem h) ω).comp
       (ω.hullEndAlgEquiv X).symm.toAlgHom)
 
-/-- The transition map takes the component at `Y` of the natural endomorphism defined by an
-element of `hullAlgebra X`. -/
+/-- The transition map takes the component at {lean}`Y` of the natural endomorphism defined by an
+element of $`\operatorname{hullAlgebra}(X)`. -/
 theorem coe_hullRestrict_apply (h : subquotientHull X Y) (f : ω.hullAlgebra X) :
     (ω.hullRestrict h f : Module.End R (ω.obj Y)) =
       (((ω.hullEndAlgEquiv X).symm f).asHom.app ⟨Y, h⟩).hom := by
   simp [hullRestrict, ObjectProperty.ιOfLE]
 
-/-- The transition map from the hull of `X` to itself is the identity. -/
+/-- The transition map from the hull of {lean}`X` to itself is the identity. -/
 @[simp]
 theorem hullRestrict_self (h : subquotientHull X X) : ω.hullRestrict h = AlgHom.id R _ :=
   AlgHom.ext fun f ↦ by simp [hullRestrict]
@@ -388,29 +405,29 @@ theorem hullRestrict_comp (h : subquotientHull X Y) (h' : subquotientHull Y Z) :
   AlgHom.ext fun f ↦ Subtype.ext <| by
     simp [hullRestrict, ObjectProperty.ιOfLE]
 
-/-- The action of `hullAlgebra X` on the fibre of a member `Y` of the hull of `X`: an element
-`f` acts by the component at `Y` of the natural endomorphism it defines. Every `ω g`, for a
-morphism `g` in the hull, commutes with this action
-(`CategoryTheory.Functor.map_hullAction_apply`). -/
+/-- The action of $`\operatorname{hullAlgebra}(X)` on the fibre of a member {lean}`Y` of the hull of
+{lean}`X`: an element $`f` acts by the component at {lean}`Y` of the natural endomorphism it
+defines. Every $`\omega g`, for a morphism $`g` in the hull, commutes with this action
+({forward}`CategoryTheory.Functor.map_hullAction_apply`). -/
 noncomputable def hullAction (h : subquotientHull X Y) :
     ω.hullAlgebra X →ₐ[R] Module.End R (ω.obj Y) :=
   (ω.hullAlgebra Y).val.comp (ω.hullRestrict h)
 
-/-- An element of `hullAlgebra X` acts on the fibre of `Y` by the component at `Y` of the natural
-endomorphism it defines. -/
+/-- An element of $`\operatorname{hullAlgebra}(X)` acts on the fibre of {lean}`Y` by the component
+at {lean}`Y` of the natural endomorphism it defines. -/
 theorem hullAction_apply (h : subquotientHull X Y) (f : ω.hullAlgebra X) :
     ω.hullAction h f = (((ω.hullEndAlgEquiv X).symm f).asHom.app ⟨Y, h⟩).hom :=
   ω.coe_hullRestrict_apply h f
 
-/-- The image under `hullEndAlgEquiv` of a natural endomorphism acts on the fibre of `Y` by its
-component at `Y`. -/
+/-- The image under {name}`hullEndAlgEquiv` of a natural endomorphism acts on the fibre of {lean}`Y`
+by its component at {lean}`Y`. -/
 @[simp]
 theorem hullAction_hullEndAlgEquiv (h : subquotientHull X Y)
     (η : End ((subquotientHull X).ι ⋙ ω)) :
     ω.hullAction h (ω.hullEndAlgEquiv X η) = (η.asHom.app ⟨Y, h⟩).hom := by
   rw [hullAction_apply, AlgEquiv.symm_apply_apply]
 
-/-- `hullAlgebra X` acts on the fibre of `X` itself by evaluation. -/
+/-- $`\operatorname{hullAlgebra}(X)` acts on the fibre of {lean}`X` itself by evaluation. -/
 @[simp]
 theorem hullAction_self (h : subquotientHull X X) (f : ω.hullAlgebra X) :
     ω.hullAction h f = f := by
@@ -422,8 +439,8 @@ theorem hullAction_comp_hullRestrict (h : subquotientHull X Y) (h' : subquotient
       ω.hullAction (subquotientHull_le_of_mem h _ h') := by
   rw [hullAction, AlgHom.comp_assoc, hullRestrict_comp, hullAction]
 
-/-- The image under `ω` of a morphism between members of the hull of `X` commutes with the
-action of `hullAlgebra X`. -/
+/-- The image under {lean}`ω` of a morphism between members of the hull of {lean}`X` commutes with
+the action of $`\operatorname{hullAlgebra}(X)`. -/
 theorem map_hullAction_apply (h : subquotientHull X Y) (h' : subquotientHull X Y')
     (g : Y ⟶ Y') (f : ω.hullAlgebra X) (y : ω.obj Y) :
     (ω.map g).hom (ω.hullAction h f y) = ω.hullAction h' f ((ω.map g).hom y) := by
@@ -438,7 +455,7 @@ variable [Preadditive C] [HasFiniteBiproducts C] (ω : C ⥤ ModuleCat.{w} R) [�
   [ω.PreservesMonomorphisms] [ω.PreservesEpimorphisms] (X : C)
 
 variable {X} in
-/-- Every object of the hull of `X` has a finite fibre when `X` does. -/
+/-- Every object of the hull of {lean}`X` has a finite fibre when {lean}`X` does. -/
 theorem finite_obj_of_subquotientHull [IsNoetherianRing R] [Module.Finite R (ω.obj X)] {Y : C}
     (hY : subquotientHull X Y) : Module.Finite R (ω.obj Y) := by
   obtain ⟨ι, _, Z, i, q, _, _⟩ := subquotientHull_iff.1 hY
@@ -446,8 +463,8 @@ theorem finite_obj_of_subquotientHull [IsNoetherianRing R] [Module.Finite R (ω.
     Module.Finite.of_injective _ ((ModuleCat.mono_iff_injective (ω.map i)).1 inferInstance)
   exact Module.Finite.of_surjective _ ((ModuleCat.epi_iff_surjective (ω.map q)).1 inferInstance)
 
-/-- The endomorphism algebra of the fibre functor on the hull of `X` is a finite module when
-`ω X` is a finite module over a Noetherian ring; over a field it is finite-dimensional. -/
+/-- The endomorphism algebra of the fibre functor on the hull of {lean}`X` is a finite module when
+$`\omega X` is a finite module over a Noetherian ring; over a field it is finite-dimensional. -/
 instance [IsNoetherianRing R] [Module.Finite R (ω.obj X)] :
     Module.Finite R (End ((subquotientHull X).ι ⋙ ω)) :=
   Module.Finite.of_injective (R := R) (ω.hullEvalAlgHom X).toLinearMap

@@ -12,6 +12,8 @@ public import Mathlib.Order.SupIndep
 import Mathlib.CategoryTheory.Filtered.Connected
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Coproduct maps of independent subobjects
 

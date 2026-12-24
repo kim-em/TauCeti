@@ -15,59 +15,68 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Čech complex is homotopy equivalent to the Čech complex
 
-Let `C` be a thin category with finite products, for instance the open subsets of a topological
-space, let `U : ι → C` be a family of objects indexed by a linearly ordered type, and let
-`P : Cᵒᵖ ⥤ A` be a presheaf with values in a preadditive category with products. Restricting a
-cochain of Mathlib's Čech complex `Č(U, P)` (all tuples of indices, repeated ones included) to the
-strictly increasing tuples gives the map `toStrictMonoCechComplex` onto the ordered Čech complex
-`Čₒ(U, P)`. This file shows that it is a homotopy equivalence
-(`strictMonoCechComplexHomotopyEquiv`), so both complexes have the same cohomology. The homotopy
-inverse is the alternating extension `fromStrictMonoCechComplex`: its factor at a tuple with a
-repeated entry is zero, and its factor at an injective tuple `b` is the factor of the increasing
-rearrangement `b ∘ Tuple.sort b`, times the inversion sign `(-1) ^ #(univ.inversions b)`. No
-covering condition or finiteness is assumed, the family may be empty, and no division occurs, so
-the comparison holds over any coefficients, `𝔽₂` included.
+Let $`C` be a thin category with finite products, for instance the open subsets of a topological
+space, let $`U : \iota \to C` be a family of objects indexed by a linearly ordered type, and let
+$`P : C^{\mathrm{op}} \to A` be a presheaf with values in a preadditive category with products.
+Restricting a cochain of Mathlib's Čech complex $`\check{C}(U, P)` (all tuples of indices, repeated
+ones included) to the strictly increasing tuples gives the map
+{name (full := TauCeti.CategoryTheory.toStrictMonoCechComplex)}`toStrictMonoCechComplex` onto the
+ordered Čech complex $`\check{C}_o(U, P)`. This file shows that it is a homotopy equivalence
+({forward (full := TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv)}`strictMonoCechComplexHomotopyEquiv`),
+so both complexes have the same cohomology. The homotopy inverse is the alternating extension
+{forward (full := TauCeti.CategoryTheory.fromStrictMonoCechComplex)}`fromStrictMonoCechComplex`: its
+factor at a tuple with a repeated entry is zero, and its factor at an injective tuple $`b` is the
+factor of the increasing rearrangement $`b \circ \sigma_b`, where $`\sigma_b` is
+{name}`Tuple.sort` applied to $`b`, times the inversion sign
+$`(-1)^{\#\operatorname{inversions}(b)}`. No covering condition or finiteness is assumed, the family
+may be empty, and no division occurs, so the comparison holds over any coefficients, $`\mathbb{F}_2`
+included.
 
-Thinness is needed for the alternating cochains to form a subcomplex: in a thin category the
-product `U (b 0) × ⋯ × U (b n)` and the restrictions between such products only depend on the set
-of entries of `b`. Without it the statement fails. For a single member `X` admitting a map from the
-terminal object `T`, the augmented Čech complex is exact
-(`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`), so `Č(U, P)` has cohomology `P(T)` in
-degree `0`, whereas `Čₒ(U, P)` is `P(X)` in degree `0`.
+Thinness is needed for the alternating cochains to form a subcomplex: in a thin category the product
+$`U(b(0)) \times \cdots \times U(b(n))` and the restrictions between such products only depend on
+the set of entries of $`b`. Without it the statement fails. For a single member $`X` admitting a map
+from the terminal object $`T`, the augmented Čech complex is exact
+({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`), so $`\check{C}(U, P)` has
+cohomology $`P(T)` in degree $`0`, whereas $`\check{C}_o(U, P)` is $`P(X)` in degree $`0`.
 
 ## The construction
 
-All maps are dual to universal maps of integral chains on tuples. Let `Kₙ` be the free abelian
-group on the tuples `Fin (n + 1) → ι`, with the alternating boundary `∂`. The alternation `alt`
-sends an injective tuple to the signed increasing rearrangement and a tuple with a repeated entry
-to `0`; it commutes with `∂`, since for a tuple with `b p = b q` the only faces which can survive
-alternation remove `p` or `q`, and they cancel. A chain homotopy `H` between the identity and
-`alt` is constructed degree by degree with the cone on the first entry,
-`H b = b 0 * (b - alt b - H (∂ b))`, using `∂ (v * x) = x - v * ∂ x`. Every chain occurring here is
-a combination of tuples whose entries are entries of `b`. A linear map with this property induces a
-map of Čech cochains, whose factor at `b` combines the factors at these tuples restricted along
-the unique maps of a thin category; this is compatible with composition and sends `∂` to the Čech
-differential, `alt` to the composite of restriction and alternating extension, and `H` to the
-homotopy.
+All maps are dual to universal maps of integral chains on tuples. Let $`K_n` be the free abelian
+group on the tuples {forward_lean}`Fin (n + 1) → ι`, with the alternating boundary $`\partial`. The
+alternation $`\operatorname{alt}` sends an injective tuple to the signed increasing rearrangement
+and a tuple with a repeated entry to $`0`; it commutes with $`\partial`, since for a tuple with
+$`b(p) = b(q)` the only faces which can survive alternation remove $`p` or $`q`, and they cancel. A
+chain homotopy $`H` between the identity and $`\operatorname{alt}` is constructed degree by degree
+with the cone on the first entry, $`H(b) = b(0) \cdot (b - \operatorname{alt}(b) - H(\partial b))`,
+using $`\partial (v \cdot x) = x - v \cdot \partial x`. Every chain occurring here is a combination
+of tuples whose entries are entries of $`b`. A linear map with this property induces a map of Čech
+cochains, whose factor at $`b` combines the factors at these tuples restricted along the unique maps
+of a thin category; this is compatible with composition and sends $`\partial` to the Čech
+differential, $`\operatorname{alt}` to the composite of restriction and alternating extension, and
+$`H` to the homotopy.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.fromStrictMonoCechComplex U`: the alternating extension
-  `Čₒ(U, P) ⟶ Č(U, P)`, natural in `P`.
-* `TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv U P`: the homotopy equivalence
-  `Č(U, P) ≃ Čₒ(U, P)` whose forward map is `toStrictMonoCechComplex`.
+* {forward}`TauCeti.CategoryTheory.fromStrictMonoCechComplex` $`U`: the alternating extension
+  $`\check{C}_o(U, P) \longrightarrow \check{C}(U, P)`, natural in $`P`.
+* {forward}`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv` $`U` $`P`: the homotopy
+  equivalence $`\check{C}(U, P) \simeq \check{C}_o(U, P)` whose forward map is
+  {name (full := TauCeti.CategoryTheory.toStrictMonoCechComplex)}`toStrictMonoCechComplex`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.fromStrictMonoCechComplex_app_f_π` and
-  `TauCeti.CategoryTheory.fromStrictMonoCechComplex_app_f_π_of_not_injective`: the factors of the
-  alternating extension.
-* `TauCeti.CategoryTheory.fromStrictMonoCechComplex_comp_toStrictMonoCechComplex`: the alternating
-  extension is a right inverse of the restriction.
+* {forward}`TauCeti.CategoryTheory.fromStrictMonoCechComplex_app_f_π` and
+  {forward}`TauCeti.CategoryTheory.fromStrictMonoCechComplex_app_f_π_of_not_injective`: the factors
+  of the alternating extension.
+* {forward}`TauCeti.CategoryTheory.fromStrictMonoCechComplex_comp_toStrictMonoCechComplex`: the
+  alternating extension is a right inverse of the restriction.
 * Instances: restriction and alternating extension are quasi-isomorphisms.
 
 ## References
@@ -90,7 +99,7 @@ namespace OrderedCechHomotopy
 
 variable {ι : Type w} {n : ℕ}
 
-/-- Integral chains on tuples of length `n + 1`. -/
+/-- Integral chains on tuples of length $`n + 1`. -/
 private abbrev Chain (ι : Type w) (n : ℕ) := (Fin (n + 1) → ι) →₀ ℤ
 
 /-- The boundary of chains on tuples. -/
@@ -103,8 +112,8 @@ private lemma bdry_single (n : ℕ) (b : Fin (n + 2) → ι) :
       ∑ j : Fin (n + 2), (-1 : ℤ) ^ (j : ℕ) • Finsupp.single (b ∘ j.succAbove) 1 := by
   simp [bdry]
 
-/-- The first simplicial identity `SimplexCategory.δ_comp_δ''` for the coface maps
-`Fin.succAbove`. -/
+/-- The first simplicial identity {name}`SimplexCategory.δ_comp_δ''` for the coface maps
+{name}`Fin.succAbove`. -/
 private lemma succAbove_comp_succAbove {n : ℕ} {i : Fin (n + 2)} {j : Fin (n + 3)}
     (h : (j : ℕ) ≤ i) :
     j.succAbove ∘ i.succAbove = i.succ.succAbove ∘ (j.castLT (by omega)).succAbove :=
@@ -112,8 +121,8 @@ private lemma succAbove_comp_succAbove {n : ℕ} {i : Fin (n + 2)} {j : Fin (n +
     (SimplexCategory.δ_comp_δ'' (i := j) (j := i) (Fin.le_def.2 h))).symm
 
 /-- The boundary of chains on tuples squares to zero on a tuple. The terms of the double sum are
-paired by `(j, i) ↦ (i + 1, j)` for `j ≤ i`, as in
-`AlgebraicTopology.AlternatingFaceMapComplex.d_squared`. -/
+paired by $`(j, i) \mapsto (i + 1, j)` for $`j \le i`, as in
+{name}`AlgebraicTopology.AlternatingFaceMapComplex.d_squared`. -/
 private lemma bdry_bdry_single (n : ℕ) (b : Fin (n + 3) → ι) :
     bdry n (bdry (n + 1) (Finsupp.single b 1)) = 0 := by
   simp only [bdry_single, map_sum, map_zsmul, Finset.smul_sum, smul_smul, ← Finset.sum_product']
@@ -202,7 +211,7 @@ private lemma alt_bdry_single_of_injective {b : Fin (n + 2) → ι} (hb : Functi
     ((-1) ^ (k : ℕ) * (-1) ^ #(univ.inversions (b ∘ k.succAbove))) * hL
 
 /-- The coefficients of the two surviving terms of the boundary of a tuple with exactly one
-repeated pair of entries `b p = b q`, `p < q`, cancel. -/
+repeated pair of entries {lean}`b p = b q`, $`p < q`, cancel. -/
 private lemma neg_one_pow_mul_neg_one_pow_card_inversions_add {b : Fin (n + 1) → ι}
     {p q : Fin (n + 1)}
     (hlt : p < q) (h : b p = b q) (hq : Function.Injective (b ∘ q.succAbove)) :
@@ -226,8 +235,8 @@ private lemma neg_one_pow_mul_neg_one_pow_card_inversions_add {b : Fin (n + 1) �
     ((-1 : ℤ) ^ (p : ℕ) * (-1) ^ #(univ.inversions (b ∘ p.succAbove)) +
       (-1) ^ (q : ℕ) * (-1) ^ #(univ.inversions (b ∘ q.succAbove))) * ha
 
-/-- For a tuple with a repeated entry `b p = b q`, the alternation of its boundary vanishes: only
-the terms removing `p` or `q` can survive, and they cancel. -/
+/-- For a tuple with a repeated entry $`b(p) = b(q)`, the alternation of its boundary vanishes: only
+the terms removing $`p` or $`q` can survive, and they cancel. -/
 private lemma alt_bdry_single_of_not_injective {b : Fin (n + 2) → ι}
     (hb : ¬Function.Injective b) : alt n (bdry n (Finsupp.single b 1)) = 0 := by
   obtain ⟨p, q, h, hpq⟩ := Function.not_injective_iff.1 hb
@@ -278,7 +287,7 @@ end Alternation
 
 /-! ### The cone and the homotopy -/
 
-/-- The cone on a vertex `v`: prepend `v` to every tuple. -/
+/-- The cone on a vertex {lean}`v`: prepend {lean}`v` to every tuple. -/
 private def cone (v : ι) (n : ℕ) : Chain ι n →ₗ[ℤ] Chain ι (n + 1) :=
   Finsupp.lmapDomain ℤ ℤ fun a ↦ (Fin.cons v a : Fin (n + 2) → ι)
 
@@ -309,8 +318,9 @@ section Homotopy
 
 variable [LinearOrder ι]
 
-/-- The homotopy between the identity and alternation: a tuple `b` of length `n + 2` goes to the
-cone with vertex `b 0` on `b - alt b - homotopy (bdry b)`. -/
+/-- The homotopy between the identity and alternation: a tuple $`b` of length $`n + 2` goes to the
+cone with vertex $`b(0)` on
+$`b - \operatorname{alt}(b) - \operatorname{homotopy}(\operatorname{bdry}(b))`. -/
 private def homotopy : (n : ℕ) → Chain ι n →ₗ[ℤ] Chain ι (n + 1)
   | 0 => 0
   | n + 1 => Finsupp.linearCombination ℤ fun b ↦ cone (b 0) (n + 1)
@@ -323,8 +333,8 @@ private lemma homotopy_succ_single (b : Fin (n + 2) → ι) :
         homotopy n (bdry n (Finsupp.single b 1))) := by
   simp [homotopy]
 
-/-- The homotopy identity in degree `n + 1`, assuming its consequence on boundaries in degree
-`n`. -/
+/-- The homotopy identity in degree $`n + 1`, assuming its consequence on boundaries in degree
+{lean}`n`. -/
 private lemma bdry_homotopy_add (hn : ∀ y : Chain ι (n + 1),
       bdry n (homotopy n (bdry n y)) = bdry n y - alt n (bdry n y))
     (z : Chain ι (n + 1)) :
@@ -354,12 +364,12 @@ private lemma bdry_homotopy_bdry (n : ℕ) (y : Chain ι (n + 1)) :
     have := bdry_homotopy_add ih (bdry (n + 1) y)
     rwa [bdry_bdry, map_zero, add_zero] at this
 
-/-- The homotopy identity in degree `0`. -/
+/-- The homotopy identity in degree $`0`. -/
 private lemma bdry_homotopy_zero :
     (bdry 0).comp (homotopy (ι := ι) 0) = LinearMap.id - alt 0 :=
   LinearMap.ext fun x ↦ by simp [homotopy, alt_zero]
 
-/-- The homotopy identity in degree `n + 1`. -/
+/-- The homotopy identity in degree $`n + 1`. -/
 private lemma bdry_homotopy_succ (n : ℕ) :
     (bdry (n + 1)).comp (homotopy (ι := ι) (n + 1)) + (homotopy n).comp (bdry n) =
       LinearMap.id - alt (n + 1) :=
@@ -369,8 +379,8 @@ end Homotopy
 
 /-! ### Entries of tuples -/
 
-/-- A linear map of chains which sends every tuple `b` to a chain on tuples whose entries are
-entries of `b`. -/
+/-- A linear map of chains which sends every tuple $`b` to a chain on tuples whose entries are
+entries of $`b`. -/
 private def RangeRespecting {m k : ℕ} (L : Chain ι m →ₗ[ℤ] Chain ι k) : Prop :=
   ∀ b : Fin (m + 1) → ι,
     L (Finsupp.single b 1) ∈ Finsupp.supported ℤ ℤ {a | Set.range a ⊆ Set.range b}
@@ -422,13 +432,15 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   {A : Type u'} [Category.{v'} A] [Preadditive A] [HasProducts.{w} A] (U : ι → C)
   (P : Cᵒᵖ ⥤ A)
 
-/-- The projection `U (b 0) × ⋯ × U (b (m - 1)) ⟶ U (a 0) × ⋯ × U (a (k - 1))` when every entry
-of `a` is an entry of `b`. In a thin category it is the only morphism between these products. -/
+/-- The projection
+$`U (b 0) \times \cdots \times U (b (m - 1)) \longrightarrow U (a 0) \times \cdots \times U (a (k - 1))`
+when every entry of {lean}`a` is an entry of {lean}`b`. In a thin category it is the only morphism
+between these products. -/
 private def tupleRestrict {m k : ℕ} {b : Fin m → ι} {a : Fin k → ι}
     (h : Set.range a ⊆ Set.range b) : (∏ᶜ fun j ↦ U (b j)) ⟶ ∏ᶜ fun j ↦ U (a j) :=
   Pi.lift fun j ↦ Pi.π _ (h ⟨j, rfl⟩).choose ≫ eqToHom (congrArg U (h ⟨j, rfl⟩).choose_spec)
 
-/-- The degree `m` term of the Čech complex, as the product which defines it. -/
+/-- The degree {lean}`m` term of the Čech complex, as the product which defines it. -/
 private abbrev cechX (m : ℕ) : A :=
   ∏ᶜ fun a : Fin (m + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))
 
@@ -438,9 +450,9 @@ private abbrev cechD (n : ℕ) : cechX U P n ⟶ cechX U P (n + 1) :=
   ((cechComplexFunctor U).obj P).d n (n + 1)
 
 open scoped Classical in
-/-- The factor at a tuple `b` of the Čech cochain dual to a chain `y`: a tuple `a` in `y` whose
-entries are entries of `b` contributes the factor of `a`, restricted to the product indexed by
-`b`. -/
+/-- The factor at a tuple {lean}`b` of the Čech cochain dual to a chain $`y`: a tuple $`a` in $`y`
+whose entries are entries of {lean}`b` contributes the factor of $`a`, restricted to the product
+indexed by {lean}`b`. -/
 private def evalChain {n : ℕ} (b : Fin (n + 1) → ι) (m : ℕ) :
     Chain ι m →+ (cechX U P m ⟶ P.obj (op (∏ᶜ fun j ↦ U (b j)))) :=
   Finsupp.liftAddHom fun a ↦ zmultiplesHom _ (if h : Set.range a ⊆ Set.range b then
@@ -455,7 +467,8 @@ private lemma evalChain_single {n m : ℕ} {b : Fin (n + 1) → ι} {a : Fin (m 
   simp [evalChain, h]
 
 variable [Quiver.IsThin C] in
-/-- Restriction of the factor of `b` to a tuple `c` whose entries are entries of `b`. -/
+/-- Restriction of the factor of {lean}`b` to a tuple {lean}`c` whose entries are entries of
+{lean}`b`. -/
 private lemma evalChain_eq_comp {n n' m : ℕ} {b : Fin (n + 1) → ι} {c : Fin (n' + 1) → ι}
     (hcb : Set.range c ⊆ Set.range b) {y : Chain ι m}
     (hy : y ∈ Finsupp.supported ℤ ℤ {a | Set.range a ⊆ Set.range c}) :
@@ -548,7 +561,7 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {A : Type u'} [Cate
 
 /-! ### The alternating extension of ordered cochains -/
 
-/-- The degree `n` component of `fromStrictMonoCechComplex`. -/
+/-- The degree {lean}`n` component of {forward}`fromStrictMonoCechComplex`. -/
 private def fromStrictMonoCechX (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     ((strictMonoCechComplexFunctor U).obj P).X n ⟶ cechX U P n :=
   Pi.lift fun b ↦ if hb : Function.Injective b then
@@ -650,17 +663,20 @@ private lemma fromStrictMonoCechX_comp_toStrictMonoCechX (P : Cᵒᵖ ⥤ A) (n 
     dualMap_π, alt_single_of_strictMono a.property, evalChain_single U P subset_rfl, one_smul,
     Subsingleton.elim (tupleRestrict U _) (𝟙 _), op_id, P.map_id, Category.comp_id]
 
-/-- The alternating extension `Čₒ(U, P) ⟶ Č(U, P)` of ordered Čech cochains, natural in the
-presheaf `P`, for a family of objects of a thin category indexed by a linearly ordered type. Its
-factor at a tuple `b` is zero when `b` has a repeated entry
-(`fromStrictMonoCechComplex_app_f_π_of_not_injective`); when `b` is injective it is the factor of
-the increasing rearrangement `b ∘ Tuple.sort b` of `b`, times the sign `(-1) ^ #(univ.inversions b)`
-of the rearrangement (`fromStrictMonoCechComplex_app_f_π`). It is a right inverse of
-`toStrictMonoCechComplex` (`fromStrictMonoCechComplex_comp_toStrictMonoCechComplex`), and in fact
-a homotopy inverse (`strictMonoCechComplexHomotopyEquiv`).
+/-- The alternating extension $`\check{C}_o(U, P) \longrightarrow \check{C}(U, P)` of ordered Čech
+cochains, natural in the presheaf $`P`, for a family of objects of a thin category indexed by a
+linearly ordered type. Its factor at a tuple $`b` is zero when $`b` has a repeated entry
+({forward}`fromStrictMonoCechComplex_app_f_π_of_not_injective`); when $`b` is injective it is the
+factor of the increasing rearrangement $`b \circ \sigma_b` of $`b`, where $`\sigma_b` is
+{name}`Tuple.sort` applied to $`b`, times the sign
+$`(-1)^{\#\operatorname{inversions}(b)}` of the rearrangement
+({forward}`fromStrictMonoCechComplex_app_f_π`). It is a right inverse of
+{name}`toStrictMonoCechComplex` ({forward}`fromStrictMonoCechComplex_comp_toStrictMonoCechComplex`),
+and in fact a homotopy inverse ({forward}`strictMonoCechComplexHomotopyEquiv`).
 
 Thinness makes the alternating cochains a subcomplex: in a thin category the products
-`U (b 0) × ⋯ × U (b n)` and their restriction maps only depend on the set of entries of `b`. -/
+$`U(b(0)) \times \cdots \times U(b(n))` and their restriction maps only depend on the set of entries
+of $`b`. -/
 def fromStrictMonoCechComplex :
     strictMonoCechComplexFunctor (A := A) U ⟶ cechComplexFunctor U where
   app P :=
@@ -670,10 +686,11 @@ def fromStrictMonoCechComplex :
         exact fromStrictMonoCechX_comm U P i }
   naturality _ _ α := HomologicalComplex.hom_ext _ _ (fromStrictMonoCechX_naturality U α)
 
-/-- The factor of the alternating extension at an injective tuple `b` is the factor of its
-increasing rearrangement `b ∘ Tuple.sort b`, restricted along the reindexing
-`U (b 0) × ⋯ × U (b n) ⟶ U (b (σ 0)) × ⋯ × U (b (σ n))` for `σ = Tuple.sort b`, times the sign
-`(-1) ^ #(univ.inversions b)` of the rearrangement. -/
+/-- The factor of the alternating extension at an injective tuple {lean}`b` is the factor of its
+increasing rearrangement {lean}`b ∘ Tuple.sort b`, restricted along the reindexing
+$`U(b(0)) \times \cdots \times U(b(n)) \longrightarrow U(b(\sigma(0))) \times \cdots \times U(b(\sigma(n)))`
+for $`\sigma` = {lean}`Tuple.sort b`, times the sign {lean}`(-1) ^ #(univ.inversions b)` of the
+rearrangement. -/
 @[reassoc]
 theorem fromStrictMonoCechComplex_app_f_π (P : Cᵒᵖ ⥤ A) (n : ℕ) {b : Fin (n + 1) → ι}
     (hb : Function.Injective b) :
@@ -701,7 +718,7 @@ theorem fromStrictMonoCechComplex_comp_toStrictMonoCechComplex :
 
 /-! ### The homotopy equivalence -/
 
-/-- The homotopy identity on Čech cochains in degree `0`. -/
+/-- The homotopy identity on Čech cochains in degree $`0`. -/
 private lemma one_sub_toStrictMonoCechX_comp_zero (P : Cᵒᵖ ⥤ A) :
     𝟙 _ - toStrictMonoCechX U P 0 ≫ fromStrictMonoCechX U P 0 =
       cechD U P 0 ≫ dualMap U P (homotopy 0) := by
@@ -709,7 +726,7 @@ private lemma one_sub_toStrictMonoCechX_comp_zero (P : Cᵒᵖ ⥤ A) :
     ← dualMap_comp U P (rangeRespecting_bdry 0) (rangeRespecting_homotopy 0), bdry_homotopy_zero,
     dualMap_sub, dualMap_id]
 
-/-- The homotopy identity on Čech cochains in degree `n + 1`. -/
+/-- The homotopy identity on Čech cochains in degree $`n + 1`. -/
 private lemma one_sub_toStrictMonoCechX_comp_succ (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     𝟙 _ - toStrictMonoCechX U P (n + 1) ≫ fromStrictMonoCechX U P (n + 1) =
       cechD U P (n + 1) ≫ dualMap U P (homotopy (n + 1)) +
@@ -719,16 +736,16 @@ private lemma one_sub_toStrictMonoCechX_comp_succ (P : Cᵒᵖ ⥤ A) (n : ℕ) 
     ← dualMap_comp U P (rangeRespecting_homotopy _) (rangeRespecting_bdry _), ← dualMap_add,
     bdry_homotopy_succ, dualMap_sub, dualMap_id]
 
-/-- The component `Č^{j + 1}(U, P) ⟶ Čʲ(U, P)` of the homotopy between the identity of the Čech
-complex and its retraction onto the alternating cochains. -/
+/-- The component $`\check{C}^{j + 1}(U, P) \longrightarrow \check{C}^{j}(U, P)` of the homotopy
+between the identity of the Čech complex and its retraction onto the alternating cochains. -/
 private abbrev homotopyX (P : Cᵒᵖ ⥤ A) (j : ℕ) :
     ((cechComplexFunctor U).obj P).X (j + 1) ⟶ ((cechComplexFunctor U).obj P).X j :=
   dualMap U P (homotopy j)
 
-/-- The homotopy between the identity of `Č(U, P)` and the composite of the restriction to the
-strictly increasing tuples with the alternating extension. In degree `n + 1` it is dual to the
-chain homotopy which sends a tuple `b` to the cone with vertex `b 0` on
-`b - alt b - homotopy (∂ b)`. -/
+/-- The homotopy between the identity of $`\check{C}(U, P)` and the composite of the restriction to
+the strictly increasing tuples with the alternating extension. In degree $`n + 1` it is dual to the
+chain homotopy which sends a tuple $`b` to the cone with vertex $`b(0)` on
+$`b - \operatorname{alt}(b) - \operatorname{homotopy}(\partial b)`. -/
 private def homotopyIdCompFromStrictMono (P : Cᵒᵖ ⥤ A) :
     Homotopy (𝟙 ((cechComplexFunctor U).obj P))
       ((toStrictMonoCechComplex U).app P ≫ (fromStrictMonoCechComplex U).app P) :=
@@ -748,16 +765,16 @@ private def homotopyIdCompFromStrictMono (P : Cᵒᵖ ⥤ A) :
     (Homotopy.nullHomotopy' fun i j (h : (ComplexShape.up ℕ).Rel j i) ↦
       eqToHom (by rw [← (h : j + 1 = i)]) ≫ homotopyX U P j)
 
-/-- **The ordered Čech complex is homotopy equivalent to the Čech complex.** For a family of
-objects of a thin category (for instance open subsets of a topological space) indexed by a
-linearly ordered type, restricting Čech cochains to the strictly increasing tuples
-(`toStrictMonoCechComplex`) is a homotopy equivalence `Č(U, P) ≃ Čₒ(U, P)`, with homotopy inverse
-the alternating extension (`fromStrictMonoCechComplex`). No covering condition, finiteness or
+/-- *The ordered Čech complex is homotopy equivalent to the Čech complex.* For a family of objects
+of a thin category (for instance open subsets of a topological space) indexed by a linearly ordered
+type, restricting Čech cochains to the strictly increasing tuples ({name}`toStrictMonoCechComplex`)
+is a homotopy equivalence $`\check{C}(U, P) \simeq \check{C}_o(U, P)`, with homotopy inverse the
+alternating extension ({name}`fromStrictMonoCechComplex`). No covering condition, finiteness or
 coefficient hypothesis beyond preadditivity is needed, and no division by factorials occurs.
 
-Thinness cannot be dropped: in a category with products, the Čech complex of the family with
-the single member `X` has the terms `P(X × ⋯ × X)`, whereas its ordered Čech complex is `P(X)`
-in degree `0`. -/
+Thinness cannot be dropped: in a category with products, the Čech complex of the family with the
+single member $`X` has the terms $`P(X \times \cdots \times X)`, whereas its ordered Čech complex is
+$`P(X)` in degree $`0`. -/
 def strictMonoCechComplexHomotopyEquiv (P : Cᵒᵖ ⥤ A) :
     HomotopyEquiv ((cechComplexFunctor U).obj P) ((strictMonoCechComplexFunctor U).obj P) where
   hom := (toStrictMonoCechComplex U).app P

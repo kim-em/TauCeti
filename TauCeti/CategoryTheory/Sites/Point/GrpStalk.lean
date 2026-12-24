@@ -9,23 +9,34 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Sites.Point.Basic
 
+set_option doc.verso true
+
 /-!
 # Stalks of presheaves of groups at a point of a site
 
-Let `Φ` be a point of a site `(C, J)` and `P` a presheaf of groups on `C`. Mathlib's fiber functor
-`CategoryTheory.GrothendieckTopology.Point.presheafFiber` needs all colimits of size `w` in the
-coefficient category, which Mathlib does not provide for `GrpCat`. The indexing category
-`Φ.fiber.Elementsᵒᵖ` is filtered and finally small, so `GrpCat` has colimits of this shape
-(`GrpCat.FilteredColimits.colimitCoconeIsColimit`) and the forgetful functor preserves them. The
-stalk `Φ.GrpStalk P` of the underlying presheaf of sets is therefore the underlying set of the
-colimit of `P` in `GrpCat` (`Φ.grpStalkMulEquiv P`), and germs are group homomorphisms.
+Let $`\Phi` be a point of a site $`(C, J)` and $`P` a presheaf of groups on $`C`. Mathlib's fiber
+functor {name}`CategoryTheory.GrothendieckTopology.Point.presheafFiber` needs all colimits of size
+$`w` in the coefficient category, which Mathlib does not provide for {name}`GrpCat`. The indexing
+category, the opposite of the category of elements of the fiber functor
+{name}`CategoryTheory.GrothendieckTopology.Point.fiber` of $`\Phi`, is filtered and finally small,
+so {name}`GrpCat` has colimits of this shape
+({name}`GrpCat.FilteredColimits.colimitCoconeIsColimit`) and the forgetful functor preserves them.
+The stalk {forward}`CategoryTheory.GrothendieckTopology.Point.GrpStalk` of the underlying presheaf
+of sets is therefore the underlying set of the colimit of $`P` in {name}`GrpCat`
+({forward}`CategoryTheory.GrothendieckTopology.Point.grpStalkMulEquiv`), and germs are group
+homomorphisms.
 
 ## Main definitions
 
-* `Φ.GrpStalk P`: the stalk of the presheaf of sets underlying `P`, with its `Group` instance.
-* `Φ.grpStalkMulEquiv P`: the stalk is the colimit of `P` in `GrpCat`.
-* `Φ.grpGerm P X x`: the germ homomorphism `P.obj (op X) →* Φ.GrpStalk P` at `x : Φ.fiber.obj X`.
-* `Φ.grpStalkMap f`: the homomorphism of stalks induced by a morphism of presheaves of groups.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.GrpStalk`: the stalk at $`\Phi` of the
+  presheaf of sets underlying $`P`, with its {name}`Group` instance.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.grpStalkMulEquiv`: the stalk is the colimit of
+  $`P` in {name}`GrpCat`.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.grpGerm`: the germ homomorphism of groups from
+  $`P(X)` to the stalk of $`P` at $`\Phi`, at an element $`x` of the fiber of $`\Phi` over
+  $`X`.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.grpStalkMap`: the homomorphism of stalks
+  induced by a morphism of presheaves of groups.
 -/
 
 public section
@@ -46,22 +57,23 @@ instance : HasColimitsOfShape Φ.fiber.Elementsᵒᵖ GrpCat.{w} :=
 
 variable (P : Cᵒᵖ ⥤ GrpCat.{w})
 
-/-- The stalk at `Φ` of the presheaf of sets underlying a presheaf of groups `P`. -/
+/-- The stalk at {lean}`Φ` of the presheaf of sets underlying a presheaf of groups {lean}`P`. -/
 abbrev GrpStalk : Type w := Φ.presheafFiber.obj (P ⋙ forget GrpCat)
 
-/-- The stalk of the presheaf of sets underlying `P` is the underlying set of the colimit of `P`
-in `GrpCat`, because the forgetful functor preserves filtered colimits. -/
+/-- The stalk of the presheaf of sets underlying {lean}`P` is the underlying set of the colimit of
+{lean}`P` in {name}`GrpCat`, because the forgetful functor preserves filtered colimits. -/
 noncomputable def grpStalkEquiv :
     Φ.GrpStalk P ≃ ↑(colimit ((Functor.Elements.π Φ.fiber).op ⋙ P) : GrpCat.{w}) :=
   have := FinallySmall.preservesColimitsOfShape_of_isFiltered.{w} Φ.fiber.Elementsᵒᵖ
     (forget GrpCat.{w})
   (preservesColimitIso (forget GrpCat) ((Functor.Elements.π Φ.fiber).op ⋙ P)).toEquiv.symm
 
-/-- **The stalk of a presheaf of groups is a group**, with the group structure of the colimit
-in `GrpCat`. -/
+/-- *The stalk of a presheaf of groups is a group*, with the group structure of the colimit
+in {name}`GrpCat`. -/
 noncomputable instance : Group (Φ.GrpStalk P) := (Φ.grpStalkEquiv P).group
 
-/-- The stalk of a presheaf of groups is isomorphic, as a group, to its colimit in `GrpCat`. -/
+/-- The stalk of a presheaf of groups is isomorphic, as a group, to its colimit in {name}`GrpCat`.
+-/
 noncomputable def grpStalkMulEquiv :
     Φ.GrpStalk P ≃* ↑(colimit ((Functor.Elements.π Φ.fiber).op ⋙ P) : GrpCat.{w}) :=
   (Φ.grpStalkEquiv P).mulEquiv
@@ -74,7 +86,8 @@ private theorem grpStalkMulEquiv_toPresheafFiber (X : C) (x : Φ.fiber.obj X) (a
   exact ConcreteCategory.congr_hom (ι_preservesColimitIso_inv (forget GrpCat)
     ((Functor.Elements.π Φ.fiber).op ⋙ P) (op (Φ.fiber.elementsMk X x))) a
 
-/-- The germ at `x : Φ.fiber.obj X` of sections of `P` over `X`, as a group homomorphism. -/
+/-- The germ at {lean}`x : Φ.fiber.obj X` of sections of {lean}`P` over {lean}`X`, as a group
+homomorphism. -/
 noncomputable def grpGerm (X : C) (x : Φ.fiber.obj X) : P.obj (op X) →* Φ.GrpStalk P where
   toFun a := Φ.toPresheafFiber X x (P ⋙ forget GrpCat) a
   map_one' := (grpStalkMulEquiv Φ P).injective <| by
@@ -87,16 +100,17 @@ theorem grpGerm_apply (X : C) (x : Φ.fiber.obj X) (a : P.obj (op X)) :
     Φ.grpGerm P X x a = Φ.toPresheafFiber X x (P ⋙ forget GrpCat) a :=
   (rfl)
 
-/-- The comparison with the colimit in `GrpCat` sends germs to the colimit injections. -/
+/-- The comparison with the colimit in {name}`GrpCat` sends germs to the colimit injections. -/
 @[simp]
 theorem grpStalkMulEquiv_grpGerm (X : C) (x : Φ.fiber.obj X) (a : P.obj (op X)) :
     Φ.grpStalkMulEquiv P (Φ.grpGerm P X x a) =
       colimit.ι ((Functor.Elements.π Φ.fiber).op ⋙ P) (op (Φ.fiber.elementsMk X x)) a :=
   Φ.grpStalkMulEquiv_toPresheafFiber P X x a
 
-/-- The inverse comparison with the colimit in `GrpCat` sends the colimit injections to germs.
-Not a simp lemma: simp rewrites the implicit source `((Elements.π Φ.fiber).op ⋙ P).obj j` of
-`colimit.ι`, so the left-hand side is not in simp normal form. -/
+/-- The inverse comparison with the colimit in {name}`GrpCat` sends the colimit injections to germs.
+Not a simp lemma: simp rewrites the implicit source
+{lean}`((Functor.Elements.π Φ.fiber).op ⋙ P).obj j` of {name}`colimit.ι`, so the left-hand side is
+not in simp normal form. -/
 theorem grpStalkMulEquiv_symm_ι (j : Φ.fiber.Elementsᵒᵖ) (a : P.obj (op j.unop.obj)) :
     (Φ.grpStalkMulEquiv P).symm (colimit.ι ((Functor.Elements.π Φ.fiber).op ⋙ P) j a) =
       Φ.grpGerm P j.unop.obj j.unop.val a :=
@@ -108,8 +122,8 @@ theorem grpGerm_map {X Y : C} (f : X ⟶ Y) (x : Φ.fiber.obj X) (a : P.obj (op 
     Φ.grpGerm P X x (P.map f.op a) = Φ.grpGerm P Y (Φ.fiber.map f x) a :=
   Φ.toPresheafFiber_w_apply f x (P ⋙ forget GrpCat) a
 
-/-- Two sections have the same germ at `x` if and only if they agree after restriction along
-some morphism whose fiber hits `x`. -/
+/-- Two sections have the same germ at {lean}`x` if and only if they agree after restriction along
+some morphism whose fiber hits {lean}`x`. -/
 theorem grpGerm_eq_iff' (X : C) (x : Φ.fiber.obj X) (a b : P.obj (op X)) :
     Φ.grpGerm P X x a = Φ.grpGerm P X x b ↔
       ∃ (Y : C) (f : Y ⟶ X) (y : Φ.fiber.obj Y), Φ.fiber.map f y = x ∧
@@ -147,7 +161,7 @@ noncomputable def grpStalkMap (f : P ⟶ Q) : Φ.GrpStalk P →* Φ.GrpStalk Q :
     (colimMap (Functor.whiskerLeft (Functor.Elements.π Φ.fiber).op f)).hom.comp
       (grpStalkMulEquiv Φ P).toMonoidHom
 
-/-- `Φ.grpStalkMap f` sends germs to germs. -/
+/-- {lean}`Φ.grpStalkMap f` sends germs to germs. -/
 @[simp]
 theorem grpStalkMap_grpGerm (f : P ⟶ Q) (X : C) (x : Φ.fiber.obj X) (a : P.obj (op X)) :
     Φ.grpStalkMap f (Φ.grpGerm P X x a) = Φ.grpGerm Q X x (f.app _ a) := by
@@ -157,7 +171,7 @@ theorem grpStalkMap_grpGerm (f : P ⟶ Q) (X : C) (x : Φ.fiber.obj X) (a : P.ob
     (ι_colimMap (Functor.whiskerLeft (Functor.Elements.π Φ.fiber).op f)
       (op (Φ.fiber.elementsMk X x))) a
 
-/-- On underlying sets, `Φ.grpStalkMap f` is the map of stalks of the underlying presheaves of
+/-- On underlying sets, {lean}`Φ.grpStalkMap f` is the map of stalks of the underlying presheaves of
 sets. -/
 theorem coe_grpStalkMap (f : P ⟶ Q) :
     ⇑(Φ.grpStalkMap f) = Φ.presheafFiber.map (Functor.whiskerRight f (forget GrpCat)) := by

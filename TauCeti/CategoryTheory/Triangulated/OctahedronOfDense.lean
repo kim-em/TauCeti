@@ -7,44 +7,48 @@ module
 
 public import TauCeti.CategoryTheory.Triangulated.Biproduct
 import TauCeti.CategoryTheory.Triangulated.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The octahedral axiom through a dense triangulated functor
 
-Let `F : C ⥤ D` be a full triangulated functor from a triangulated category `C` to a
-pretriangulated category `D` such that every object of `D` is a retract of an object of the
-essential image of `F`. Then `D` satisfies the octahedral axiom
-(`CategoryTheory.IsTriangulated.of_retractClosure_essImage_eq_top`). Applied to the embedding of
-a triangulated category in its idempotent completion, this is the octahedral axiom of Balmer and
-Schlichting.
+Let $`F \colon C \longrightarrow D` be a full triangulated functor from a triangulated category $`C`
+to a pretriangulated category $`D` such that every object of $`D` is a retract of an object of the
+essential image of $`F`. Then $`D` satisfies the octahedral axiom
+({forward}`CategoryTheory.IsTriangulated.of_retractClosure_essImage_eq_top`). Applied to the
+embedding of a triangulated category in its idempotent completion, this is the octahedral axiom of
+Balmer and Schlichting.
 
-The proof follows Balmer and Schlichting. Let `X₁ ⟶ X₂ ⟶ X₃` be composable morphisms of `D`, with
-distinguished triangles on the two morphisms and on their composition. Choose complements `Pᵢ`
-with `Xᵢ ⊞ Pᵢ` in the essential image of `F`. Adding the summands one vertex at a time turns the
-composable pair into `X₁ ⊞ P₁ ⟶ X₂ ⊞ P₂ ⟶ X₃ ⊞ P₃`, whose morphisms are those of the pair on the
-first summands and zero on the second. As `F` is full, this pair is isomorphic to the image under
-`F` of a composable pair of `C`, so it admits an octahedron for any choice of distinguished
-triangles. The three triangles on the enlarged pair are taken to be the direct sums of the given
-triangles with split triangles on the summands.
+The proof follows Balmer and Schlichting. Let $`X_1 \longrightarrow X_2 \longrightarrow X_3` be
+composable morphisms of $`D`, with distinguished triangles on the two morphisms and on their
+composition. Choose complements $`P_i` with $`X_i \oplus P_i` in the essential image of $`F`. Adding
+the summands one vertex at a time turns the composable pair into
+$`X_1 \oplus P_1 \longrightarrow X_2 \oplus P_2 \longrightarrow X_3 \oplus P_3`, whose morphisms are
+those of the pair on the first summands and zero on the second. As $`F` is full, this pair is
+isomorphic to the image under $`F` of a composable pair of $`C`, so it admits an octahedron for any
+choice of distinguished triangles. The three triangles on the enlarged pair are taken to be the
+direct sums of the given triangles with split triangles on the summands.
 
 It remains to remove one summand from an octahedron. The octahedral axiom provides the two new
-morphisms `m₁` and `m₃` of the octahedron of the enlarged pair, and the corresponding morphisms
-for the given pair are their components on the old summands. The commutativity conditions
-restrict to these components, and the triangle they form is a retract of the triangle of the
-enlarged octahedron, hence distinguished. When the summand is added to the first vertex, the
-projection on the middle vertex of this retraction must be corrected by the component of `m₁`
-that mixes the summands, and when it is added to the third vertex, the inclusion must be corrected
-by that of `m₃`; together these corrections are the automorphism `σ` of Balmer and Schlichting.
+morphisms $`m_1` and $`m_3` of the octahedron of the enlarged pair, and the corresponding morphisms
+for the given pair are their components on the old summands. The commutativity conditions restrict
+to these components, and the triangle they form is a retract of the triangle of the enlarged
+octahedron, hence distinguished. When the summand is added to the first vertex, the projection on
+the middle vertex of this retraction must be corrected by the component of $`m_1` that mixes the
+summands, and when it is added to the third vertex, the inclusion must be corrected by that of
+$`m_3`; together these corrections are the automorphism $`\sigma` of Balmer and Schlichting.
 
 ## Main results
 
-* `CategoryTheory.IsTriangulated.of_retractClosure_essImage_eq_top`: a pretriangulated category
-  receiving a full triangulated functor from a triangulated category, whose essential image is
-  dense in the sense that every object is a retract of an object of it, is triangulated.
+* {forward}`CategoryTheory.IsTriangulated.of_retractClosure_essImage_eq_top`: a pretriangulated
+  category receiving a full triangulated functor from a triangulated category, whose essential image
+  is dense in the sense that every object is a retract of an object of it, is triangulated.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, J. Algebra
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, J. Algebra
   236 (2001), proof of Theorem 1.12, (TR4) (1.15).
 -/
 
@@ -61,9 +65,10 @@ namespace Pretriangulated
 
 variable {X Y Z : C} {u : X ⟶ Y} {v : Y ⟶ Z} {w : Z ⟶ X⟦(1 : ℤ)⟧}
 
-/-- Adding a summand `P` to the first vertex of a distinguished triangle: the triangle
-`X ⊞ P ⟶ Y ⟶ Z ⊞ P⟦1⟧ ⟶ (X ⊞ P)⟦1⟧` is distinguished, being isomorphic to the direct sum with the
-split triangle `P ⟶ 0 ⟶ P⟦1⟧ ⟶ P⟦1⟧`. -/
+/-- Adding a summand {lean}`P` to the first vertex of a distinguished triangle: the triangle
+$`X \oplus P \longrightarrow Y \longrightarrow Z \oplus P[1] \longrightarrow (X \oplus P)[1]` is
+distinguished, being isomorphic to the direct sum with the split triangle
+$`P \longrightarrow 0 \longrightarrow P[1] \longrightarrow P[1]`. -/
 private theorem distinguished_summand₁ (h : Triangle.mk u v w ∈ distTriang C) (P : C) :
     Triangle.mk (biprod.fst ≫ u : X ⊞ P ⟶ Y) (v ≫ biprod.inl : Y ⟶ Z ⊞ P⟦(1 : ℤ)⟧)
       (biprod.desc (w ≫ biprod.inl⟦(1 : ℤ)⟧') (biprod.inr⟦(1 : ℤ)⟧')) ∈ distTriang C :=
@@ -71,9 +76,10 @@ private theorem distinguished_summand₁ (h : Triangle.mk u v w ∈ distTriang C
     (Triangle.isoMk _ _ (Iso.refl _) (isoBiprodZero (isZero_zero C)) (Iso.refl _)
       (by dsimp; ext <;> simp) (by simp) (by simp))
 
-/-- Adding a summand `Q` to the second vertex of a distinguished triangle: the triangle
-`X ⟶ Y ⊞ Q ⟶ Z ⊞ Q ⟶ X⟦1⟧` is distinguished, being isomorphic to the direct sum with the split
-triangle `0 ⟶ Q ⟶ Q ⟶ 0`. -/
+/-- Adding a summand {lean}`Q` to the second vertex of a distinguished triangle: the triangle
+$`X \longrightarrow Y \oplus Q \longrightarrow Z \oplus Q \longrightarrow X[1]` is distinguished,
+being isomorphic to the direct sum with the split triangle
+$`0 \longrightarrow Q \longrightarrow Q \longrightarrow 0`. -/
 private theorem distinguished_summand₂ (h : Triangle.mk u v w ∈ distTriang C) (Q : C) :
     Triangle.mk (u ≫ biprod.inl : X ⟶ Y ⊞ Q) (biprod.map v (𝟙 Q)) (biprod.fst ≫ w) ∈
       distTriang C :=
@@ -81,16 +87,16 @@ private theorem distinguished_summand₂ (h : Triangle.mk u v w ∈ distTriang C
     (Triangle.isoMk _ _ (isoBiprodZero (isZero_zero C)) (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) (by dsimp; ext <;> simp))
 
-/-- The first component of the third morphism of `distinguished_summand₁`: the case `b = 𝟙` of
-`biprod_desc_comp_shift_fst`. -/
+/-- The first component of the third morphism of {name}`distinguished_summand₁`: the case $`b = 𝟙`
+of {name}`biprod_desc_comp_shift_fst`. -/
 @[reassoc (attr := simp)]
 private theorem desc_comp_shift_fst {P : C} (a : Z ⟶ X⟦(1 : ℤ)⟧) :
     biprod.desc (a ≫ biprod.inl⟦(1 : ℤ)⟧') (biprod.inr⟦(1 : ℤ)⟧' : P⟦(1 : ℤ)⟧ ⟶ _) ≫
       (biprod.fst : X ⊞ P ⟶ X)⟦(1 : ℤ)⟧' = biprod.fst ≫ a := by
   simpa using biprod_desc_comp_shift_fst a (𝟙 (P⟦(1 : ℤ)⟧))
 
-/-- The second component of the third morphism of `distinguished_summand₁`: the case `b = 𝟙` of
-`biprod_desc_comp_shift_snd`. -/
+/-- The second component of the third morphism of {name}`distinguished_summand₁`: the case $`b = 𝟙`
+of {name}`biprod_desc_comp_shift_snd`. -/
 @[reassoc (attr := simp)]
 private theorem desc_comp_shift_snd {P : C} (a : Z ⟶ X⟦(1 : ℤ)⟧) :
     biprod.desc (a ≫ biprod.inl⟦(1 : ℤ)⟧') (biprod.inr⟦(1 : ℤ)⟧' : P⟦(1 : ℤ)⟧ ⟶ _) ≫
@@ -107,8 +113,9 @@ variable {X₁ X₂ X₃ Z₁₂ Z₂₃ Z₁₃ : C}
   {v₂₃ : X₃ ⟶ Z₂₃} {w₂₃ : Z₂₃ ⟶ X₂⟦(1 : ℤ)⟧} {h₂₃ : Triangle.mk u₂₃ v₂₃ w₂₃ ∈ distTriang C}
   {v₁₃ : X₃ ⟶ Z₁₃} {w₁₃ : Z₁₃ ⟶ X₁⟦(1 : ℤ)⟧} {h₁₃ : Triangle.mk u₁₃ v₁₃ w₁₃ ∈ distTriang C}
 
-/-- Removing a summand `P` from the first vertex: an octahedron for `X₁ ⊞ P ⟶ X₂ ⟶ X₃` gives one
-for `X₁ ⟶ X₂ ⟶ X₃`. -/
+/-- Removing a summand {lean}`P` from the first vertex: an octahedron for
+$`X_1 \oplus P \longrightarrow X_2 \longrightarrow X_3` gives one for
+$`X_1 \longrightarrow X_2 \longrightarrow X_3`. -/
 private theorem nonempty_of_summand₁ (P : C)
     (H : Nonempty (Octahedron (by rw [assoc, comm])
       (distinguished_summand₁ h₁₂ P) h₂₃ (distinguished_summand₁ h₁₃ P))) :
@@ -149,8 +156,9 @@ private theorem nonempty_of_summand₁ (P : C)
     · simp [← Functor.map_comp]
     · ext <;> simp [r₂]
 
-/-- Removing a summand `Q` from the second vertex: an octahedron for `X₁ ⟶ X₂ ⊞ Q ⟶ X₃` gives
-one for `X₁ ⟶ X₂ ⟶ X₃`. -/
+/-- Removing a summand {lean}`Q` from the second vertex: an octahedron for
+$`X_1 \longrightarrow X_2 \oplus Q \longrightarrow X_3` gives one for
+$`X_1 \longrightarrow X_2 \longrightarrow X_3`. -/
 private theorem nonempty_of_summand₂ (Q : C)
     (H : Nonempty (Octahedron (by simp [comm])
       (distinguished_summand₂ h₁₂ Q) (distinguished_summand₁ h₂₃ Q) h₁₃)) :
@@ -179,8 +187,9 @@ private theorem nonempty_of_summand₂ (Q : C)
       ext <;> simp [← Functor.map_comp]
     · ext <;> simp
 
-/-- Removing a summand `R` from the third vertex: an octahedron for `X₁ ⟶ X₂ ⟶ X₃ ⊞ R` gives
-one for `X₁ ⟶ X₂ ⟶ X₃`. -/
+/-- Removing a summand {lean}`R` from the third vertex: an octahedron for
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \oplus R` gives one for
+$`X_1 \longrightarrow X_2 \longrightarrow X_3`. -/
 private theorem nonempty_of_summand₃ (R : C)
     (H : Nonempty (Octahedron (by rw [← comm, assoc])
       h₁₂ (distinguished_summand₂ h₂₃ R) (distinguished_summand₂ h₁₃ R))) :
@@ -223,9 +232,10 @@ end Triangulated.Octahedron
 variable {D : Type*} [Category* D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 
-/-- **The octahedral axiom through a dense functor** (Balmer–Schlichting): if `F : C ⥤ D` is a
+/-- *The octahedral axiom through a dense functor* (Balmer–Schlichting): if {lean}`F : C ⥤ D` is a
 full triangulated functor from a triangulated category to a pretriangulated category and every
-object of `D` is a retract of an object of the essential image of `F`, then `D` is triangulated. -/
+object of {lean}`D` is a retract of an object of the essential image of {lean}`F`, then {lean}`D` is
+triangulated. -/
 theorem IsTriangulated.of_retractClosure_essImage_eq_top [IsTriangulated C] (F : C ⥤ D)
     [F.CommShift ℤ] [F.IsTriangulated] [F.Full] (hF : F.essImage.retractClosure = ⊤) :
     IsTriangulated D where

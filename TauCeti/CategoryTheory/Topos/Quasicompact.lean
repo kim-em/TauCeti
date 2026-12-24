@@ -11,16 +11,19 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import TauCeti.CategoryTheory.EffectiveEpi.Types
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Mono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasicompact and quasiseparated objects and morphisms of a topos
 
-In a topos, the covering families of an object `X` are the effective epimorphic families
-`Y i ⟶ X`. Following SGA 4 VI, an object `X` is *quasicompact* if every such family has a finite
-subfamily that is still effective epimorphic, and *quasiseparated* if the fibre product of any two
-quasicompact objects over `X` is quasicompact. A morphism `f : Y ⟶ X` is *quasicompact* if its base
-change along every map from a quasicompact object has quasicompact source, and *quasiseparated* if
-its diagonal `Y ⟶ Y ×_X Y` is quasicompact.
+In a topos, the covering families of an object $`X` are the effective epimorphic families
+$`Y i \longrightarrow X`. Following SGA 4 VI, an object $`X` is _quasicompact_ if every such family
+has a finite subfamily that is still effective epimorphic, and _quasiseparated_ if the fibre product
+of any two quasicompact objects over $`X` is quasicompact. A morphism $`f : Y \longrightarrow X` is
+_quasicompact_ if its base change along every map from a quasicompact object has quasicompact
+source, and _quasiseparated_ if its diagonal $`Y \longrightarrow Y \times_X Y` is quasicompact.
 
 The definitions make sense in any category, and are stated in that generality; they are meant for
 Grothendieck topoi, where effective epimorphic families are the jointly epimorphic ones. Coherent
@@ -31,36 +34,40 @@ Quasicompactness of an object is not quasicompactness of its map to the terminal
 identity of every object is a quasicompact morphism, while in sheaves on an infinite discrete
 space the terminal sheaf is not a quasicompact object. When the terminal object is quasicompact,
 an object whose map to it is quasicompact is itself quasicompact
-(`TauCeti.Topos.isQuasicompact_of_isTerminal`).
+({forward}`TauCeti.Topos.isQuasicompact_of_isTerminal`).
 
 ## Main definitions
 
-* `TauCeti.Topos.IsQuasicompact X`: every effective epimorphic family onto `X` has a finite
-  effective epimorphic subfamily.
-* `TauCeti.Topos.IsQuasiseparated X`: fibre products over `X` of quasicompact objects are
+* {forward}`TauCeti.Topos.IsQuasicompact` $`X`: every effective epimorphic family onto $`X` has a
+  finite effective epimorphic subfamily.
+* {forward}`TauCeti.Topos.IsQuasiseparated` $`X`: fibre products over $`X` of quasicompact objects
+  are quasicompact.
+* {forward}`TauCeti.Topos.quasicompact`: the quasicompact morphisms, as a
+  {name}`CategoryTheory.MorphismProperty`.
+* {forward}`TauCeti.Topos.quasiseparated`: the quasiseparated morphisms, whose diagonal is
   quasicompact.
-* `TauCeti.Topos.quasicompact`: the quasicompact morphisms, as a `MorphismProperty`.
-* `TauCeti.Topos.quasiseparated`: the quasiseparated morphisms, whose diagonal is quasicompact.
 
 ## Main results
 
-* `TauCeti.Topos.isQuasicompact_of_isInitial`: an initial object is quasicompact.
+* {forward}`TauCeti.Topos.isQuasicompact_of_isInitial`: an initial object is quasicompact.
 * Quasicompact morphisms contain the identities and are stable under composition and base change;
-  hence so are quasiseparated morphisms, through Mathlib's `MorphismProperty.diagonal`. Every
-  monomorphism is quasiseparated (`TauCeti.Topos.monomorphisms_le_quasiseparated`).
-* `TauCeti.Topos.IsQuasiseparated.of_mono`: a subobject of a quasiseparated object is
+  hence so are quasiseparated morphisms, through Mathlib's
+  {name (full := CategoryTheory.MorphismProperty.diagonal)}`MorphismProperty.diagonal`. Every
+  monomorphism is quasiseparated ({forward}`TauCeti.Topos.monomorphisms_le_quasiseparated`).
+* {forward}`TauCeti.Topos.IsQuasiseparated.of_mono`: a subobject of a quasiseparated object is
   quasiseparated.
-* `TauCeti.Topos.isQuasicompact_of_quasicompact`: the source of a quasicompact morphism with
-  quasicompact target is quasicompact. In particular, if the terminal object is quasicompact, an
-  object whose map to it is quasicompact is quasicompact
-  (`TauCeti.Topos.isQuasicompact_of_isTerminal`).
-* `TauCeti.Topos.isQuasicompact_iff_finite`: in the topos of sets, an object is quasicompact if and
-  only if it is finite. Every set is quasiseparated (`TauCeti.Topos.isQuasiseparated_type`) and
-  every map of sets is quasiseparated (`TauCeti.Topos.quasiseparated_type`).
+* {forward}`TauCeti.Topos.isQuasicompact_of_quasicompact`: the source of a quasicompact morphism
+  with quasicompact target is quasicompact. In particular, if the terminal object is quasicompact,
+  an object whose map to it is quasicompact is quasicompact
+  ({forward}`TauCeti.Topos.isQuasicompact_of_isTerminal`).
+* {forward}`TauCeti.Topos.isQuasicompact_iff_finite`: in the topos of sets, an object is
+  quasicompact if and only if it is finite. Every set is quasiseparated
+  ({forward}`TauCeti.Topos.isQuasiseparated_type`) and every map of sets is quasiseparated
+  ({forward}`TauCeti.Topos.quasiseparated_type`).
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas*
+* M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie étale des schémas_
   (SGA 4), Exposé VI, Définitions 1.1, 1.7 and 1.13.
 -/
 
@@ -74,25 +81,28 @@ namespace TauCeti.Topos
 
 variable {C : Type u} [Category.{v} C]
 
-/-- An object `X` is *quasicompact* if every effective epimorphic family onto `X`, indexed by a
-type in the universe of morphisms, has a finite subfamily which is effective epimorphic. -/
+/-- An object {lean}`X` is _quasicompact_ if every effective epimorphic family onto {lean}`X`,
+indexed by a type in the universe of morphisms, has a finite subfamily which is effective
+epimorphic. -/
 def IsQuasicompact (X : C) : Prop :=
   ∀ ⦃ι : Type v⦄ (Y : ι → C) (π : (i : ι) → Y i ⟶ X), EffectiveEpiFamily Y π →
     ∃ s : Finset ι, EffectiveEpiFamily (fun i : s ↦ Y i) (fun i ↦ π i)
 
-/-- An object `X` is *quasiseparated* if every fibre product over `X` of two quasicompact objects
-is quasicompact. -/
+/-- An object {lean}`X` is _quasiseparated_ if every fibre product over {lean}`X` of two
+quasicompact objects is quasicompact. -/
 def IsQuasiseparated (X : C) : Prop :=
   ∀ ⦃Y Z W : C⦄ (f : Y ⟶ X) (g : Z ⟶ X) (fst : W ⟶ Y) (snd : W ⟶ Z),
     IsPullback fst snd f g → IsQuasicompact Y → IsQuasicompact Z → IsQuasicompact W
 
-/-- A morphism `f : Y ⟶ X` is *quasicompact* if for every morphism `g : Z ⟶ X` from a
-quasicompact object, the fibre product `Z ×_X Y` is quasicompact. -/
+/-- A morphism $`f : Y \longrightarrow X` is _quasicompact_ if for every morphism
+$`g : Z \longrightarrow X` from a quasicompact object, the fibre product $`Z \times_X Y` is
+quasicompact.
+-/
 def quasicompact : MorphismProperty C := fun _ X f ↦
   ∀ ⦃Z W : C⦄ (g : Z ⟶ X) (fst : W ⟶ Z) (snd : W ⟶ _), IsPullback fst snd g f →
     IsQuasicompact Z → IsQuasicompact W
 
-/-- A morphism is *quasiseparated* if its diagonal is quasicompact. -/
+/-- A morphism is _quasiseparated_ if its diagonal is quasicompact. -/
 def quasiseparated [HasPullbacks C] : MorphismProperty C := quasicompact.diagonal
 
 theorem isQuasicompact_iff (X : C) :

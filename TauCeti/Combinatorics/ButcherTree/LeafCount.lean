@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.ButcherTree.Basic
 
+set_option doc.verso true
+
 /-!
 # Leaf count and truncation of rooted trees
 
@@ -33,12 +35,11 @@ most `r`, in which each vertex at depth `r` becomes a leaf.
 
 ## References
 
-* [HM] B. Haas and G. Miermont, [*Scaling limits of Markov branching trees with applications to
+* \[HM\] B. Haas and G. Miermont, [*Scaling limits of Markov branching trees with applications to
   Galton-Watson and random unordered trees*](https://arxiv.org/pdf/1003.3632v3),
   arXiv:1003.3632v3, §1.1.
-* [P] C. Pagnard,
-  [*Local limits of Markov Branching trees and their volume growth*](https://arxiv.org/pdf/1608.06968v1),
-  arXiv:1608.06968v1, §2.1.
+* \[P\] C. Pagnard, [_Local limits of Markov Branching trees and their volume
+  growth_](https://arxiv.org/pdf/1608.06968v1), arXiv:1608.06968v1, §2.1.
 -/
 
 public section
@@ -54,7 +55,7 @@ the children otherwise. -/
 def orderedLeaves : OrderedTree → ℕ
   | .node m c => if m = 0 then 1 else ∑ i, orderedLeaves (c i)
 
-/-- The defining equation of `TauCeti.OrderedTree.orderedLeaves`. -/
+/-- The defining equation of {name}`TauCeti.OrderedTree.orderedLeaves`. -/
 @[simp] theorem orderedLeaves_node (m : ℕ) (ch : Fin m → OrderedTree) :
     (node m ch).orderedLeaves = if m = 0 then 1 else ∑ i, (ch i).orderedLeaves := (rfl)
 
@@ -98,11 +99,12 @@ noncomputable def leafCount (t : ButcherTree) : ℕ := orderedLeaves t.out
 /-- The leaf count of a representative is the leaf count of its rooted tree. -/
 @[simp] theorem orderedLeaves_out (t : ButcherTree) : t.out.orderedLeaves = t.leafCount := (rfl)
 
-/-- The leaf count of the rooted tree of `t` is the leaf count of `t`. -/
+/-- The leaf count of the rooted tree of {lean}`t` is the leaf count of {lean}`t`. -/
 @[simp] theorem leafCount_mk (t : OrderedTree) : leafCount (ButcherTree.mk t) = orderedLeaves t :=
   apply_out_mk_of_swap _ (fun _ _ ↦ Swap.orderedLeaves_eq) t
 
-/-- The leaf count of `[t₁, ..., t_m]` is one for `m = 0` and `L(t₁) + ⋯ + L(t_m)` otherwise. -/
+/-- The leaf count of $`[t_1, \ldots, t_m]` is one for $`m = 0` and $`L(t_1) + \cdots + L(t_m)`
+otherwise. -/
 @[simp] theorem leafCount_node (s : Multiset ButcherTree) :
     (node s).leafCount = if s = 0 then 1 else (s.map leafCount).sum := by
   obtain ⟨m, ch, rfl⟩ := exists_eq_childMultiset s
@@ -112,7 +114,7 @@ noncomputable def leafCount (t : ButcherTree) : ℕ := orderedLeaves t.out
 theorem leafCount_node_zero : (node 0).leafCount = 1 := by
   simp [leafCount_node]
 
-/-- For `s ≠ 0`, the leaf count of `[t₁, ..., t_m]` is `L(t₁) + ⋯ + L(t_m)`. -/
+/-- For $`s \ne 0`, the leaf count of $`[t_1, \ldots, t_m]` is $`L(t_1) + \cdots + L(t_m)`. -/
 theorem leafCount_node_of_ne_zero {s : Multiset ButcherTree} (hs : s ≠ 0) :
     (node s).leafCount = (s.map leafCount).sum := by
   simp [leafCount_node, hs]
@@ -124,7 +126,7 @@ theorem one_le_leafCount (t : ButcherTree) : 1 ≤ t.leafCount := t.out.one_le_o
 theorem leafCount_le_order (t : ButcherTree) : t.leafCount ≤ t.order := by
   simpa only [orderedLeaves_out, order_out] using t.out.orderedLeaves_le_order
 
-/-- The truncation of a rooted tree at depth `r`: keep the vertices at depth at most `r`. -/
+/-- The truncation of a rooted tree at depth $`r`: keep the vertices at depth at most $`r`. -/
 noncomputable def trunc : ℕ → ButcherTree → ButcherTree
   | 0, _ => node 0
   | r + 1, t => node (t.children.map (trunc r))
@@ -132,12 +134,13 @@ noncomputable def trunc : ℕ → ButcherTree → ButcherTree
 /-- The truncation at depth zero is the single vertex. -/
 @[simp] theorem trunc_zero (t : ButcherTree) : trunc 0 t = node 0 := (rfl)
 
-/-- The truncation at depth `r + 1` of `t` grafts the truncations at depth `r` of the children
-of `t`. -/
+/-- The truncation at depth $`r + 1` of {lean}`t` grafts the truncations at depth {lean}`r` of the
+children of {lean}`t`. -/
 theorem trunc_succ (r : ℕ) (t : ButcherTree) :
     trunc (r + 1) t = node (t.children.map (trunc r)) := (rfl)
 
-/-- The truncation at depth `r + 1` of `[t₁, ..., t_m]` is `[trunc r t₁, ..., trunc r t_m]`. -/
+/-- The truncation at depth $`r + 1` of $`[t_1, \ldots, t_m]` is
+$`[\operatorname{trunc}(r, t_1), \ldots, \operatorname{trunc}(r, t_m)]`. -/
 @[simp] theorem trunc_succ_node (r : ℕ) (s : Multiset ButcherTree) :
     trunc (r + 1) (node s) = node (s.map (trunc r)) := by
   rw [trunc_succ, children_node]
@@ -146,7 +149,8 @@ theorem trunc_succ (r : ℕ) (t : ButcherTree) :
 @[simp] theorem trunc_node_zero (r : ℕ) : trunc r (node 0) = node 0 := by
   cases r <;> simp
 
-/-- The truncation at `r` of the truncation at `s` is the truncation at `min r s`. -/
+/-- The truncation at {lean}`r` of the truncation at {lean}`s` is the truncation at {lean}`min r s`.
+-/
 @[simp] theorem trunc_trunc (r s : ℕ) (t : ButcherTree) :
     trunc r (trunc s t) = trunc (min r s) t := by
   induction r generalizing s t with

@@ -7,25 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import Mathlib.CategoryTheory.Sites.PseudofunctorSheafOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of the pseudofunctor of sheaves on slices
 
-Mathlib's pseudofunctor `J.pseudofunctorOver A`
-(`CategoryTheory.GrothendieckTopology.pseudofunctorOver`, by Joël Riou) sends `X : C` to the
-category of sheaves on the slice site `J.over X` and a morphism `a : Y ⟶ X` to the pullback
-`J.overMapPullback A a`, whose value at `W : Over Y` is the value at `(Over.map a).obj W`.
+Mathlib's pseudofunctor {name}`CategoryTheory.GrothendieckTopology.pseudofunctorOver` applied to
+$`J` and $`A` ({name}`CategoryTheory.GrothendieckTopology.pseudofunctorOver`, by Joël Riou) sends
+$`X : C` to the category of sheaves on the slice site
+{name}`CategoryTheory.GrothendieckTopology.over` of $`J` at $`X` and a morphism
+$`a : Y \longrightarrow X` to the pullback
+{name}`CategoryTheory.GrothendieckTopology.overMapPullback` of $`J`, $`A` and $`a`, whose value at
+$`W : \operatorname{Over}(Y)` is the value at $`(\operatorname{Over.map}(a))(W)`.
 
-This file computes the components of its structural isomorphisms: the components of `mapComp'`
-at `W` are the maps of a sheaf along the morphisms `Over.homMk (𝟙 W.left)` that identify
-`(Over.map b).obj ((Over.map a).obj W)` with `(Over.map (a ≫ b)).obj W`. It deduces the
-components of the gluing morphisms of the descent datum of a sheaf
-(`pseudofunctorOver_toDescentData_obj_hom_hom_app`) and of the pullback `pullHom` of a morphism
-of sheaves (`pseudofunctorOver_pullHom_hom_app`). These are the formulas used to compute with
-descent data of sheaves on slices. For a descent datum of sheaves of types, they show that its
-gluing morphisms commute with restrictions (`pseudofunctorOver_descentData_hom_app_map`) and that
-the gluing morphism for two equal morphisms is a restriction
-(`pseudofunctorOver_descentData_hom_app_of_eq`).
+This file computes the components of its structural isomorphisms: the components of
+{name}`CategoryTheory.Pseudofunctor.mapComp'` at $`W` are the maps of a sheaf along the morphisms of
+the form {name (full := CategoryTheory.Over.homMk)}`Over.homMk` applied to the identity of the
+underlying object of $`W` that identify
+$`(\operatorname{Over.map}(b))((\operatorname{Over.map}(a))(W))` with
+$`(\operatorname{Over.map}(a \gg b))(W)`. It deduces the components of the gluing morphisms of the
+descent datum of a sheaf
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver_toDescentData_obj_hom_hom_app)}`pseudofunctorOver_toDescentData_obj_hom_hom_app`)
+and of the pullback
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` of a morphism
+of sheaves
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver_pullHom_hom_app)}`pseudofunctorOver_pullHom_hom_app`).
+These are the formulas used to compute with descent data of sheaves on slices. For a descent datum
+of sheaves of types, they show that its gluing morphisms commute with restrictions
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver_descentData_hom_app_map)}`pseudofunctorOver_descentData_hom_app_map`)
+and that the gluing morphism for two equal morphisms is a restriction
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver_descentData_hom_app_of_eq)}`pseudofunctorOver_descentData_hom_app_of_eq`).
 -/
 
 public section
@@ -42,9 +55,10 @@ section
 
 variable {A : Type*} [Category* A]
 
-/-- The component at `W` of the isomorphism `mapComp'` of `J.pseudofunctorOver A`, from the
-pullback along a composite `ab = a ≫ b` to the iterated pullback, is the map of the sheaf along
-the identification of `(Over.map b).obj ((Over.map a).obj W)` with `(Over.map ab).obj W`. -/
+/-- The component at {name}`W` of the isomorphism {name}`mapComp'` of {lean}`J.pseudofunctorOver A`,
+from the pullback along a composite $`ab = a \gg b` to the iterated pullback, is the map of the
+sheaf along the identification of {lean}`(Over.map b).obj ((Over.map a).obj W)` with
+{lean}`(Over.map ab).obj W`. -/
 @[simp]
 lemma pseudofunctorOver_mapComp'_hom_app {X Y Z : C} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z)
     (h : a ≫ b = ab) (M : Sheaf (J.over Z) A) (W : Over X) :
@@ -62,9 +76,9 @@ lemma pseudofunctorOver_mapComp'_hom_app {X Y Z : C} (a : X ⟶ Y) (b : Y ⟶ Z)
   simp
   congr 2
 
-/-- The component at `W` of the inverse of the isomorphism `mapComp'` of
-`J.pseudofunctorOver A`, as the map of the sheaf along the identification of
-`(Over.map ab).obj W` with `(Over.map b).obj ((Over.map a).obj W)`. -/
+/-- The component at {name}`W` of the inverse of the isomorphism {name}`mapComp'` of
+{lean}`J.pseudofunctorOver A`, as the map of the sheaf along the identification of
+{lean}`(Over.map ab).obj W` with {lean}`(Over.map b).obj ((Over.map a).obj W)`. -/
 @[simp]
 lemma pseudofunctorOver_mapComp'_inv_app {X Y Z : C} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z)
     (h : a ≫ b = ab) (M : Sheaf (J.over Z) A) (W : Over X) :
@@ -82,9 +96,9 @@ lemma pseudofunctorOver_mapComp'_inv_app {X Y Z : C} (a : X ⟶ Y) (b : Y ⟶ Z)
   simp
   congr 2
 
-/-- The component at `W` of the gluing morphism of the descent datum of a sheaf `M` on
-`J.over S` along a family `f` is the map of `M` along the identification of the two images of
-`W` in `Over S`. -/
+/-- The component at {name}`W` of the gluing morphism of the descent datum of a sheaf {lean}`M` on
+{lean}`J.over S` along a family {lean}`f` is the map of {lean}`M` along the identification of the
+two images of {name}`W` in {lean}`Over S`. -/
 @[simp]
 lemma pseudofunctorOver_toDescentData_obj_hom_hom_app {ι : Type*} {S : C} {X : ι → C}
     (f : ∀ i, X i ⟶ S) (M : (J.pseudofunctorOver A).obj (.mk (op S))) {Y : C} (q : Y ⟶ S)
@@ -127,9 +141,9 @@ lemma pseudofunctorOver.toDescentData_comm_of_app {ι : Type*} {S : C} {X : ι �
     pseudofunctorOver_toDescentData_obj_hom_hom_app f _ q f₁ f₂ hf₁ hf₂ W.unop]
   exact h W.unop
 
-/-- The component at `W` of the pullback `pullHom φ g` of a morphism of sheaves `φ` is the
-component of `φ` at `(Over.map g).obj W`, up to the identifications of the objects of
-`Over X₁` and `Over X₂` involved. -/
+/-- The component at {name}`W` of the pullback $`\operatorname{pullHom}(\varphi, g)` of a morphism
+of sheaves {lean}`φ` is the component of {lean}`φ` at {lean}`(Over.map g).obj W`, up to the
+identifications of the objects of {lean}`Over X₁` and {lean}`Over X₂` involved. -/
 @[simp]
 lemma pseudofunctorOver_pullHom_hom_app {X₁ X₂ Y Y' : C}
     {M₁ : (J.pseudofunctorOver A).obj (.mk (op X₁))}
@@ -153,7 +167,7 @@ lemma pseudofunctorOver_pullHom_hom_app {X₁ X₂ Y Y' : C}
 
 end
 
-/-- `pseudofunctorOver_pullHom_hom_app` for sheaves of types, evaluated at a section. -/
+/-- {name}`pseudofunctorOver_pullHom_hom_app` for sheaves of types, evaluated at a section. -/
 @[simp]
 lemma pseudofunctorOver_pullHom_hom_app_apply {X₁ X₂ Y Y' : C}
     {M₁ : (J.pseudofunctorOver (Type w)).obj (.mk (op X₁))}
@@ -176,9 +190,9 @@ section DescentData
 variable {ι : Type*} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
   {D : (J.pseudofunctorOver (Type w)).DescentData f}
 
-/-- The gluing morphisms of a descent datum of sheaves of types along `f` commute with the
-restrictions along a morphism `b : Y' ⟶ Y`, up to the identifications of the objects of the
-slices involved. -/
+/-- The gluing morphisms of a descent datum of sheaves of types along {lean}`f` commute with the
+restrictions along a morphism $`b : Y' \longrightarrow Y`, up to the identifications of the objects
+of the slices involved. -/
 lemma pseudofunctorOver_descentData_hom_app_map {Y Y' : C} (b : Y' ⟶ Y) (q : Y ⟶ S)
     (q' : Y' ⟶ S) {i₁ i₂ : ι} (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q)
     (hf₂ : f₂ ≫ f i₂ = q) (f₁' : Y' ⟶ X i₁) (f₂' : Y' ⟶ X i₂) (hf₁' : f₁' ≫ f i₁ = q')
@@ -224,8 +238,9 @@ lemma pseudofunctorOver_descentData_hom_app_map {Y Y' : C} (b : Y' ⟶ Y) (q : Y
               (Over.map (b ≫ f₁)).obj W' ⟶ (Over.map f₁).obj W) = _)).symm.trans
             (Functor.map_comp_apply _ _ _ _))
 
-/-- The gluing morphism of a descent datum of sheaves of types along `f` for two equal
-morphisms `f₁ = f₂` is the restriction along the identification `Over.homMk (𝟙 _)`. -/
+/-- The gluing morphism of a descent datum of sheaves of types along {lean}`f` for two equal
+morphisms $`f_1 = f_2` is the restriction along the identification
+{name (full := CategoryTheory.Over.homMk)}`Over.homMk` applied to the identity. -/
 lemma pseudofunctorOver_descentData_hom_app_of_eq {Y : C} (q : Y ⟶ S) {i : ι} (f₁ f₂ : Y ⟶ X i)
     (hf₁ : f₁ ≫ f i = q) (hf₂ : f₂ ≫ f i = q) (h : f₁ = f₂) (W : Over Y)
     (x : (D.obj i).obj.obj (op ((Over.map f₁).obj W))) :

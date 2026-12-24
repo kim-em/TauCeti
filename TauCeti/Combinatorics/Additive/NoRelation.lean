@@ -9,76 +9,90 @@ public import Mathlib.Combinatorics.Additive.AP.Three.Behrend
 import TauCeti.Combinatorics.Additive.AP.Three.Behrend
 import TauCeti.Data.Int.Digits
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sets of integers with no relation of length `L`
+# Sets of integers with no relation of length $`L`
 
-A set `T ⊆ ℤ` has *no relation of length `L`* (`TauCeti.NoRelation L T`) if there are no pairwise
-distinct `s₁, s₂, s₃ ∈ T` and integers `i ≠ j` with `0 < |i|, |j| ≤ L` and
-`j (s₂ - s₁) = i (s₃ - s₁)`. For `i = 1`, `j = -1` such a relation says that `s₁` is the midpoint
-of `s₂` and `s₃`, so for `L ≥ 1` these sets contain no three-term arithmetic progression.
+A set $`T \subseteq \mathbb{Z}` has _no relation of length $`L`_
+({forward_lean}`TauCeti.NoRelation L T`) if there are no pairwise distinct $`s_1, s_2, s_3 \in T`
+and integers $`i \ne j` with $`0 < |i|, |j| \le L` and $`j (s_2 - s_1) = i (s_3 - s_1)`. For
+$`i = 1`, $`j = -1` such a relation says that $`s_1` is the midpoint of $`s_2` and $`s_3`, so for
+$`L \ge 1` these sets contain no three-term arithmetic progression.
 
-Behrend's construction gives large such sets. The points of `Behrend.sphere n D R` (the vectors
-of `{0, …, D - 1}ⁿ` with `∑ k, x k ^ 2 = R`) are read as base-`B` digits by `Behrend.map B`. If
-`2 L (D - 1) < B`, a relation `j (s₂ - s₁) = i (s₃ - s₁)` among the images has all its digits
-`j (x₂ k - x₁ k) - i (x₃ k - x₁ k)` of absolute value less than `B`, so it holds coordinatewise
-(`Int.eq_zero_of_sum_mul_pow_eq_zero`).
-On a sphere, `j (x₂ - x₁) = i (x₃ - x₁)` with `j ≠ 0` and `i ≠ j` forces `x₁ = x₂`: indeed
-`j (j - i) ‖x₂ - x₁‖² = i² (‖x₃‖² - ‖x₁‖²) - i j (‖x₂‖² - ‖x₁‖²) = 0`. With `B = 4 L D`,
-`n = ⌈(log M / log L) ^ (1/2)⌉` and `D` maximal with `4 L (4 L D) ^ n ≤ M`, a sphere carrying at
-least `D ^ n / (n D ^ 2)` points (`Behrend.exists_large_sphere`) gives the bound of
-`TauCeti.exists_noRelation`, with the constant `C = 14`; when `4 L (4 L) ^ n > M` the single point
-`{0}` suffices.
+Behrend's construction gives large such sets. The points of {forward_lean}`Behrend.sphere n D R`
+(the vectors of $`\{0, \ldots, D - 1\}^n` with $`\sum_k x(k)^2 = R`) are read as base-$`B` digits by
+{forward_lean}`Behrend.map B`. If $`2 L (D - 1) < B`, a relation $`j (s_2 - s_1) = i (s_3 - s_1)`
+among the images has all its digits $`j (x_2(k) - x_1(k)) - i (x_3(k) - x_1(k))` of absolute value
+less than $`B`, so it holds coordinatewise ({name}`Int.eq_zero_of_sum_mul_pow_eq_zero`). On a
+sphere, $`j (x_2 - x_1) = i (x_3 - x_1)` with $`j \ne 0` and $`i \ne j` forces $`x_1 = x_2`: indeed
+$`j (j - i) \|x_2 - x_1\|^2 = i^2 (\|x_3\|^2 - \|x_1\|^2) - i j (\|x_2\|^2 - \|x_1\|^2) = 0`. With
+$`B = 4 L D`, $`n = \lceil(\log M / \log L)^{1/2}\rceil` and $`D` maximal with
+$`4 L (4 L D)^n \le M`, a sphere carrying at least $`D^n / (n D^2)` points
+({name}`Behrend.exists_large_sphere`) gives the bound of {forward}`TauCeti.exists_noRelation`, with
+the constant $`C = 14`; when $`4 L (4 L)^n > M` the single point $`\{0\}` suffices.
 
-The same construction excludes the *mean relations* `(α + α') e₂ ≡ α e₁ + α' e₃ (mod o)` with
-`α, α' > 0` and `α + α' ≤ L`, at the smaller base `B = L D` (the weights have equal signs, so the
-digits of each side stay below `L D`): if moreover `B ^ n ≤ o`, both sides lie in `[0, o)`, so the
-congruence is an equality of base-`B` readings, which holds digit by digit and makes the middle
-point a strict mean of the outer two.
+The same construction excludes the _mean relations_
+$`(\alpha + \alpha')(e_2) \equiv \alpha(e_1) + \alpha'(e_3, \operatorname{mod}(o))` with
+$`\alpha, \alpha' > 0` and $`\alpha + \alpha' \le L`, at the smaller base $`B = L D` (the weights
+have equal signs, so the digits of each side stay below $`L D`): if moreover $`B^n \le o`, both
+sides lie in $`[0, o)`, so the congruence is an equality of base-$`B` readings, which holds digit by
+digit and makes the middle point a strict mean of the outer two.
 
 ## Main definitions
 
-* `TauCeti.NoRelation L T`: the set `T ⊆ ℤ` has no relation of length `L`.
+* {forward_lean}`TauCeti.NoRelation L T`: the set $`T \subseteq \mathbb{Z}` has no relation of
+  length $`L`.
 
 ## Main results
 
-* `TauCeti.noRelation_iff`: the defining property of `NoRelation`, for use in other files.
-* `TauCeti.NoRelation.mono`, `TauCeti.NoRelation.of_le`: the predicate passes to subsets and to
-  shorter lengths.
-* `TauCeti.NoRelation.threeAPFree`: for `L ≠ 0`, a set with no relation of length `L` is
-  `ThreeAPFree`.
-* `TauCeti.noRelation_vadd_set`: the predicate is invariant under translation.
-* `TauCeti.noRelation_image_map_sphere`: for `2 L (D - 1) < B`, the image of
-  `Behrend.sphere n D R` under `Behrend.map B` has no relation of length `L`.
-* `TauCeti.exists_noRelation_of_two_mul_lt`: for `2 L (D - 1) < B` and `D ≤ B` there is
-  `T ⊆ [0, B ^ n)` with no relation of length `L` and `D ^ n / (n D ^ 2) ≤ |T| ≤ D ^ n`.
-* `TauCeti.eq_and_eq_of_add_mul_map_eq`: for `x₁, x₂, x₃` on `Behrend.sphere n D R`, `0 < α, α'`
-  and `(α + α') (D - 1) < B`, the equation
-  `(α + α') map B x₂ = α map B x₁ + α' map B x₃` forces `x₁ = x₂ = x₃`.
-* `TauCeti.exists_eq_and_eq_of_add_mul_modEq_of_mul_lt`: for `L (D - 1) < B`, `D ≤ B` and
-  `B ^ n ≤ o`, some `S ⊆ [0, o)` with `|S| ≥ D ^ n / (n D ^ 2)` has no mean relation of length `L`
-  modulo `o` among three of its elements other than `e₁ = e₂ = e₃`.
-* `TauCeti.exists_eq_and_eq_of_add_mul_modEq`: the case `B = L H`, `D = H`: for `0 < L` and
-  `(L H) ^ n ≤ o`, such a set of at least `H ^ n / (n H ^ 2)` elements.
-* `TauCeti.exists_noRelation`: there is a constant `C` such that for all `M ≥ 1` and `L ≥ 2` some
-  nonempty `T ⊆ [0, M / (4 L))` has no relation of length `L` and
-  `|T| ≥ M exp (-C (log M log L) ^ (1/2)) / L`, and `|T| ≤ M / (4 L)` when `4 L ≤ M`.
+* {forward}`TauCeti.noRelation_iff`: the defining property of
+  {forward (full := TauCeti.NoRelation)}`NoRelation`, for use in other files.
+* {forward}`TauCeti.NoRelation.mono`, {forward}`TauCeti.NoRelation.of_le`: the predicate passes to
+  subsets and to shorter lengths.
+* {forward}`TauCeti.NoRelation.threeAPFree`: for $`L \ne 0`, a set with no relation of length $`L`
+  is {name}`ThreeAPFree`.
+* {forward}`TauCeti.noRelation_vadd_set`: the predicate is invariant under translation.
+* {forward}`TauCeti.noRelation_image_map_sphere`: for $`2 L (D - 1) < B`, the image of
+  {forward_lean}`Behrend.sphere n D R` under {forward_lean}`Behrend.map B` has no relation of length
+  $`L`.
+* {forward}`TauCeti.exists_noRelation_of_two_mul_lt`: for $`2 L (D - 1) < B` and $`D \le B` there is
+  $`T \subseteq [0, B^n)` with no relation of length $`L` and $`D^n / (n D^2) \le |T| \le D^n`.
+* {forward}`TauCeti.eq_and_eq_of_add_mul_map_eq`: for $`x_1, x_2, x_3` on
+  {forward_lean}`Behrend.sphere n D R`, $`0 < \alpha, \alpha'` and
+  $`(\alpha + \alpha') (D - 1) < B`, the equation
+  $`(\alpha + \alpha') \operatorname{map}(B, x_2) = \alpha \operatorname{map}(B, x_1) + \alpha' \operatorname{map}(B, x_3)`
+  forces $`x_1 = x_2 = x_3`.
+* {forward}`TauCeti.exists_eq_and_eq_of_add_mul_modEq_of_mul_lt`: for $`L(D - 1) < B`, $`D \le B`
+  and $`B^n \le o`, some $`S \subseteq [0, o)` with $`|S| \ge D^n / (n D^2)` has no mean relation of
+  length $`L` modulo $`o` among three of its elements other than $`e_1 = e_2 = e_3`.
+* {forward}`TauCeti.exists_eq_and_eq_of_add_mul_modEq`: the case $`B = L H`, $`D = H`: for $`0 < L`
+  and $`(L H)^n \le o`, such a set of at least $`H^n / (n H^2)` elements.
+* {forward}`TauCeti.exists_noRelation`: there is a constant $`C` such that for all $`M \ge 1` and
+  $`L \ge 2` some nonempty $`T \subseteq [0, M / (4 L))` has no relation of length $`L` and
+  $`|T| \ge M \exp (-C (\log M \log L)^{1/2}) / L`, and $`|T| \le M / (4 L)` when $`4 L \le M`.
 
 ## References
 
-* F. A. Behrend, *On sets of integers which contain no three terms in arithmetical progression*,
+* F. A. Behrend, _On sets of integers which contain no three terms in arithmetical progression_,
   Proc. Nat. Acad. Sci. 32 (1946), 331–332.
-* I. Z. Ruzsa, *Solving a linear equation in a set of integers I*, Acta Arith. 65 (1993),
+* I. Z. Ruzsa, _Solving a linear equation in a set of integers I_, Acta Arith. 65 (1993),
   259–282.
 * L. Alpöge et al., Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
   https://github.com/leanprover-community/riemann-hypothesis: the predicate is
-  `Formalism.FrobeniusOrbits.NoRel` and the existence theorem
-  `Formalism.FrobeniusOrbits.HostThickExists` (proved as
-  `Formalism.FrobeniusOrbits.hostThickExists`). They are the source of the statements here.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `New/Reduction/Data/Existence`
-  (`New.exists_three_term_free`, `New.eq_of_add_mul_eq_of_sum_sq_eq`): the source of the
-  statements on mean relations modulo `o`.
+  Formalism.FrobeniusOrbits.NoRel and the existence theorem
+  Formalism.FrobeniusOrbits.HostThickExists (proved as
+  Formalism.FrobeniusOrbits.hostThickExists). They are the source of the statements here.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file New/Reduction/Data/Existence
+  ([New.exists\_three\_term\_free][Existence-80],
+  [New.eq\_of\_add\_mul\_eq\_of\_sum\_sq\_eq][Existence-59]): the source of the statements on mean
+  relations modulo $`o`.
+
+[Existence-59]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L59
+[Existence-80]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L80
 -/
 
 public section
@@ -88,26 +102,27 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- A set `T ⊆ ℤ` has *no relation of length `L`* if there are no pairwise distinct
-`s₁, s₂, s₃ ∈ T` and integers `i ≠ j` with `0 < |i|, |j| ≤ L` and `j (s₂ - s₁) = i (s₃ - s₁)`. -/
+/-- A set $`T \subseteq \mathbb{Z}` has _no relation of length {lean}`L`_ if there are no pairwise
+distinct $`s_1, s_2, s_3 \in T` and integers $`i \ne j` with $`0 < |i|, |j| \le L` and
+$`j (s_2 - s_1) = i (s_3 - s_1)`. -/
 def NoRelation (L : ℕ) (T : Set ℤ) : Prop :=
   ∀ s₁ ∈ T, ∀ s₂ ∈ T, ∀ s₃ ∈ T, s₁ ≠ s₂ → s₁ ≠ s₃ → s₂ ≠ s₃ → ∀ i j : ℤ, i ≠ j →
     0 < |i| → |i| ≤ L → 0 < |j| → |j| ≤ L → j * (s₂ - s₁) ≠ i * (s₃ - s₁)
 
 variable {L L' : ℕ} {T T' : Set ℤ}
 
-/-- Unfolding lemma for `NoRelation`: no pairwise distinct `s₁, s₂, s₃ ∈ T` and integers `i ≠ j`
-with `0 < |i|, |j| ≤ L` satisfy `j (s₂ - s₁) = i (s₃ - s₁)`. -/
+/-- Unfolding lemma for {name}`NoRelation`: no pairwise distinct $`s_1, s_2, s_3 \in T` and integers
+$`i \ne j` with $`0 < |i|, |j| \le L` satisfy $`j (s_2 - s_1) = i (s_3 - s_1)`. -/
 theorem noRelation_iff : NoRelation L T ↔
     ∀ s₁ ∈ T, ∀ s₂ ∈ T, ∀ s₃ ∈ T, s₁ ≠ s₂ → s₁ ≠ s₃ → s₂ ≠ s₃ → ∀ i j : ℤ, i ≠ j →
       0 < |i| → |i| ≤ L → 0 < |j| → |j| ≤ L → j * (s₂ - s₁) ≠ i * (s₃ - s₁) :=
   Iff.rfl
 
-/-- A subset of a set with no relation of length `L` has no relation of length `L`. -/
+/-- A subset of a set with no relation of length {lean}`L` has no relation of length {lean}`L`. -/
 theorem NoRelation.mono (hT : T' ⊆ T) (h : NoRelation L T) : NoRelation L T' :=
   fun _ h₁ _ h₂ _ h₃ => h _ (hT h₁) _ (hT h₂) _ (hT h₃)
 
-/-- A set with no relation of length `L` has no relation of any length `L' ≤ L`. -/
+/-- A set with no relation of length {lean}`L` has no relation of any length $`L' \le L`. -/
 theorem NoRelation.of_le (hL : L' ≤ L) (h : NoRelation L T) : NoRelation L' T :=
   fun _ h₁ _ h₂ _ h₃ h₁₂ h₁₃ h₂₃ i j hij hi hiL hj hjL =>
     h _ h₁ _ h₂ _ h₃ h₁₂ h₁₃ h₂₃ i j hij hi (hiL.trans (by exact_mod_cast hL)) hj
@@ -126,9 +141,9 @@ theorem _root_.Set.Subsingleton.noRelation (hT : T.Subsingleton) : NoRelation L 
 theorem noRelation_singleton (a : ℤ) : NoRelation L {a} :=
   Set.subsingleton_singleton.noRelation
 
-/-- For `L ≠ 0`, a set with no relation of length `L` contains no three-term arithmetic
-progression `a, b, c`: the relation `-(a - b) = c - b`, with `i = 1` and `j = -1`, says that `b`
-is the midpoint of `a` and `c`. -/
+/-- For $`L \ne 0`, a set with no relation of length {lean}`L` contains no three-term arithmetic
+progression $`a, b, c`: the relation $`-(a - b) = c - b`, with $`i = 1` and $`j = -1`, says that
+{lean}`b` is the midpoint of {lean}`a` and {lean}`c`. -/
 theorem NoRelation.threeAPFree (hL : L ≠ 0) (h : NoRelation L T) : ThreeAPFree T := by
   intro a ha b hb c hc habc
   by_contra hab
@@ -138,21 +153,21 @@ theorem NoRelation.threeAPFree (hL : L ≠ 0) (h : NoRelation L T) : ThreeAPFree
   exact h b hb a ha c hc (Ne.symm hab) hbc hac 1 (-1) (by norm_num) (by norm_num) hL'
     (by norm_num) (by rwa [abs_neg]) (by linarith)
 
-/-- Translating a set by `a` preserves having no relation of length `L`. -/
+/-- Translating a set by {lean}`a` preserves having no relation of length {lean}`L`. -/
 theorem NoRelation.vadd_set (h : NoRelation L T) (a : ℤ) : NoRelation L (a +ᵥ T) := by
   rintro _ ⟨s₁, h₁, rfl⟩ _ ⟨s₂, h₂, rfl⟩ _ ⟨s₃, h₃, rfl⟩ h₁₂ h₁₃ h₂₃ i j hij hi hiL hj hjL hrel
   refine h s₁ h₁ s₂ h₂ s₃ h₃ (by rintro rfl; exact h₁₂ rfl) (by rintro rfl; exact h₁₃ rfl)
     (by rintro rfl; exact h₂₃ rfl) i j hij hi hiL hj hjL ?_
   simpa [vadd_eq_add] using hrel
 
-/-- Having no relation of length `L` is invariant under translation. -/
+/-- Having no relation of length {lean}`L` is invariant under translation. -/
 @[simp]
 theorem noRelation_vadd_set {a : ℤ} : NoRelation L (a +ᵥ T) ↔ NoRelation L T :=
   ⟨fun h => by simpa using h.vadd_set (-a), fun h => h.vadd_set a⟩
 
-/-- On a sphere `∑ k, x k ^ 2 = const`, a relation `j (x₂ - x₁) = i (x₃ - x₁)` with `j ≠ 0` and
-`i ≠ j` forces `x₁ = x₂`, since `j (j - i) ∑ k, (x₂ k - x₁ k) ^ 2` is a combination of the
-differences of the squared norms. -/
+/-- On a sphere $`\sum_k x(k)^2 = \mathrm{const}`, a relation $`j (x_2 - x_1) = i (x_3 - x_1)` with
+$`j \ne 0` and $`i \ne j` forces $`x_1 = x_2`, since {lean}`j * (j - i) * ∑ k, (x₂ k - x₁ k) ^ 2` is
+a combination of the differences of the squared norms. -/
 private lemma eq_of_mul_sub_eq {n : ℕ} {x₁ x₂ x₃ : Fin n → ℤ} {i j : ℤ} (hj : j ≠ 0)
     (hij : i ≠ j) (h₂ : ∑ k, x₂ k ^ 2 = ∑ k, x₁ k ^ 2) (h₃ : ∑ k, x₃ k ^ 2 = ∑ k, x₁ k ^ 2)
     (h : ∀ k, j * (x₂ k - x₁ k) = i * (x₃ k - x₁ k)) : x₁ = x₂ := by
@@ -167,9 +182,9 @@ private lemma eq_of_mul_sub_eq {n : ℕ} {x₁ x₂ x₃ : Fin n → ℤ} {i j :
   ext k
   linarith [pow_eq_zero_iff (n := 2) two_ne_zero |>.1 (key k (mem_univ k))]
 
-/-- The digit bound of Behrend's construction: for coordinates in `[0, D - 1]` and
-`0 < |i|, |j| ≤ L`, the combination `j (x₂ - x₁) - i (x₃ - x₁)` has absolute value less than
-any `B > 2 L (D - 1)`. -/
+/-- The digit bound of Behrend's construction: for coordinates in $`[0, D - 1]` and
+$`0 < |i|, |j| \le L`, the combination $`j (x_2 - x_1) - i (x_3 - x_1)` has absolute value less than
+any {lean}`B > 2 * L * (D - 1)`. -/
 private lemma abs_digit_lt {L B D : ℕ} (hB : 2 * L * (D - 1) < B) {a₁ a₂ a₃ : ℕ} (h₁ : a₁ < D)
     (h₂ : a₂ < D) (h₃ : a₃ < D) {i j : ℤ} (hiL : |i| ≤ L) (hjL : |j| ≤ L) :
     |j * ((a₂ : ℤ) - a₁) - i * ((a₃ : ℤ) - a₁)| < B := by
@@ -187,8 +202,9 @@ private lemma abs_digit_lt {L B D : ℕ} (hB : 2 * L * (D - 1) < B) {a₁ a₂ a
     _ = ((2 * L * (D - 1) : ℕ) : ℤ) := by push_cast; ring
     _ < B := by exact_mod_cast hB
 
-/-- **Behrend's construction for relations of length `L`.** If `2 L (D - 1) < B`, the image of
-`Behrend.sphere n D R` under the base-`B` reading `Behrend.map B` has no relation of length `L`. -/
+/-- *Behrend's construction for relations of length {lean}`L`.* If $`2 L (D - 1) < B`, the image of
+{lean}`Behrend.sphere n D R` under the base-{lean}`B` reading {lean}`Behrend.map B` has no relation
+of length {lean}`L`. -/
 theorem noRelation_image_map_sphere {L B n D R : ℕ} (hB : 2 * L * (D - 1) < B) :
     NoRelation L
       ((fun x => (Behrend.map B x : ℤ)) '' (Behrend.sphere n D R : Set (Fin n → ℕ))) := by
@@ -206,9 +222,9 @@ theorem noRelation_image_map_sphere {L B n D R : ℕ} (hB : 2 * L * (D - 1) < B)
   exact h₁₂ (congrArg (fun x => (Behrend.map B x : ℤ)) (funext fun k => by
     exact_mod_cast congrFun hx k))
 
-/-- **An explicit Behrend bound for relations of length `L`.** If `2 L (D - 1) < B` and
-`D ≤ B`, some `T ⊆ [0, B ^ n)` has no relation of length `L` and
-`D ^ n / (n D ^ 2) ≤ |T| ≤ D ^ n`. -/
+/-- *An explicit Behrend bound for relations of length {lean}`L`.* If $`2 L (D - 1) < B` and
+$`D \le B`, some $`T \subseteq [0, B^n)` has no relation of length {lean}`L` and
+$`D^n / (n D^2) \le |T| \le D^n`. -/
 theorem exists_noRelation_of_two_mul_lt {L B n D : ℕ} (hB : 2 * L * (D - 1) < B) (hD : D ≤ B) :
     ∃ T : Finset ℤ, (∀ s ∈ T, 0 ≤ s ∧ s < B ^ n) ∧ NoRelation L T ∧
       ((D ^ n : ℕ) / (n * D ^ 2 : ℕ) : ℝ) ≤ #T ∧ #T ≤ D ^ n := by
@@ -227,10 +243,10 @@ theorem exists_noRelation_of_two_mul_lt {L B n D : ℕ} (hB : 2 * L * (D - 1) < 
   · rw [card_image_of_injOn hinj, ← Behrend.card_box]
     exact card_le_card Behrend.sphere_subset_box
 
-/-- **Behrend's construction for mean relations.** Let `x₁, x₂, x₃` lie on the sphere
-`Behrend.sphere n D R`, and let `0 < α, α'` with `(α + α') (D - 1) < B`. If their base-`B`
-readings `eᵢ = Behrend.map B xᵢ` satisfy `(α + α') e₂ = α e₁ + α' e₃`, then `x₁ = x₂` and
-`x₂ = x₃`. -/
+/-- *Behrend's construction for mean relations.* Let $`x_1, x_2, x_3` lie on the sphere
+{lean}`Behrend.sphere n D R`, and let $`0 < \alpha, \alpha'` with $`(\alpha + \alpha') (D - 1) < B`.
+If their base-{lean}`B` readings {forward_lean}`eᵢ = Behrend.map B xᵢ` satisfy
+$`(\alpha + \alpha') e_2 = \alpha e_1 + \alpha' e_3`, then $`x_1 = x_2` and $`x_2 = x_3`. -/
 theorem eq_and_eq_of_add_mul_map_eq {B n D R α α' : ℕ} {x₁ x₂ x₃ : Fin n → ℕ}
     (hx₁ : x₁ ∈ Behrend.sphere n D R) (hx₂ : x₂ ∈ Behrend.sphere n D R)
     (hx₃ : x₃ ∈ Behrend.sphere n D R) (hα : 0 < α) (hα' : 0 < α')
@@ -243,10 +259,11 @@ theorem eq_and_eq_of_add_mul_map_eq {B n D R α α' : ℕ} {x₁ x₂ x₃ : Fin
     (by simp [Fin.forall_fin_two, hx₁, hx₃]) hx₂ (by simpa using h.symm)
   exact ⟨h' 0, (h' 1).symm⟩
 
-/-- **Behrend sets with no mean relation modulo `o`.** If `L (D - 1) < B`, `D ≤ B` and
-`B ^ n ≤ o`, some `S ⊆ [0, o)` with `|S| ≥ D ^ n / (n D ^ 2)` has the following property: for
-`e₁, e₂, e₃ ∈ S` and `α, α' > 0` with `α + α' ≤ L`, the congruence
-`(α + α') e₂ ≡ α e₁ + α' e₃ (mod o)` forces `e₁ = e₂ = e₃`. -/
+/-- *Behrend sets with no mean relation modulo {lean}`o`.* If $`L(D - 1) < B`, $`D \le B` and
+$`B^n \le o`, some $`S \subseteq [0, o)` with $`|S| \ge D^n / (n D^2)` has the following property:
+for $`e_1, e_2, e_3 \in S` and $`\alpha, \alpha' > 0` with $`\alpha + \alpha' \le L`, the congruence
+$`(\alpha + \alpha')(e_2) \equiv \alpha(e_1) + \alpha'(e_3, \operatorname{mod}(o))` forces
+$`e_1 = e_2 = e_3`. -/
 theorem exists_eq_and_eq_of_add_mul_modEq_of_mul_lt {L B n D o : ℕ} (hB : L * (D - 1) < B)
     (hD : D ≤ B) (ho : B ^ n ≤ o) :
     ∃ S : Finset ℕ, (∀ e ∈ S, e < o) ∧ ((D ^ n : ℕ) / (n * D ^ 2 : ℕ) : ℝ) ≤ #S ∧
@@ -277,11 +294,12 @@ theorem exists_eq_and_eq_of_add_mul_modEq_of_mul_lt {L B n D o : ℕ} (hB : L * 
   have := eq_and_eq_of_add_mul_map_eq hx₁ hx₂ hx₃ hα hα' hB' (hmod.eq_of_lt_of_lt hu' hv')
   exact ⟨congrArg _ this.1, congrArg _ this.2⟩
 
-/-- **Sets with no relation of bounded length modulo `o` (Behrend, Ruzsa).** Let `L > 0` and
-`(L H) ^ n ≤ o`. There is a set `S ⊆ [0, o)` of at least `H ^ n / (n H ^ 2)` natural numbers such
-that for `e₁, e₂, e₃ ∈ S` and `α, α' > 0` with `α + α' ≤ L`, the congruence
-`(α + α') e₂ ≡ α e₁ + α' e₃ (mod o)` forces `e₁ = e₂ = e₃`. This is
-`exists_eq_and_eq_of_add_mul_modEq_of_mul_lt` with the base `B = L H` and `D = H`. -/
+/-- *Sets with no relation of bounded length modulo {lean}`o` (Behrend, Ruzsa).* Let $`L > 0` and
+$`(L H)^n \le o`. There is a set $`S \subseteq [0, o)` of at least $`H^n / (n H^2)` natural numbers
+such that for $`e_1, e_2, e_3 \in S` and $`\alpha, \alpha' > 0` with $`\alpha + \alpha' \le L`, the
+congruence $`(\alpha + \alpha')(e_2) \equiv \alpha(e_1) + \alpha'(e_3, \operatorname{mod}(o))`
+forces $`e_1 = e_2 = e_3`. This is {name}`exists_eq_and_eq_of_add_mul_modEq_of_mul_lt` with the base
+$`B = L H` and $`D = H`. -/
 theorem exists_eq_and_eq_of_add_mul_modEq {n H L o : ℕ} (hL : 0 < L) (ho : (L * H) ^ n ≤ o) :
     ∃ S : Finset ℕ, (∀ e ∈ S, e < o) ∧ ((H ^ n : ℕ) / (n * H ^ 2 : ℕ) : ℝ) ≤ #S ∧
       ∀ e₁ ∈ S, ∀ e₂ ∈ S, ∀ e₃ ∈ S, ∀ α α' : ℕ, 0 < α → 0 < α' → α + α' ≤ L →
@@ -291,8 +309,8 @@ theorem exists_eq_and_eq_of_add_mul_modEq {n H L o : ℕ} (hL : 0 < L) (ho : (L 
   exact exists_eq_and_eq_of_add_mul_modEq_of_mul_lt
     (Nat.mul_lt_mul_of_pos_left (Nat.sub_lt hH one_pos) hL) (Nat.le_mul_of_pos_left H hL) ho
 
-/-- The real numbers of the parameter choice: with `l = log L`, `m = log M` and
-`t = (m / l) ^ (1/2)`, one has `log 2 ≤ l`, `m = t ^ 2 l` and `(m l) ^ (1/2) = t l`. -/
+/-- The real numbers of the parameter choice: with $`l = \log L`, $`m = \log M` and
+$`t = (m / l)^{1/2}`, one has $`\log 2 \le l`, $`m = t^2 l` and $`(m l)^{1/2} = t l`. -/
 private lemma params {M L : ℕ} (hL : 2 ≤ L) :
     log 2 ≤ log L ∧ log M = √(log M / log L) ^ 2 * log L ∧
       √(log M * log L) = √(log M / log L) * log L := by
@@ -305,18 +323,19 @@ private lemma params {M L : ℕ} (hL : 2 ≤ L) :
   congr 1
   linear_combination (-log L) * ht2
 
-/-- `log (4 L) = 2 log 2 + log L` for `L ≠ 0`. -/
+/-- {lean}`Real.log ((4 * L : ℕ) : ℝ) = 2 * Real.log 2 + Real.log L` for $`L \ne 0`. -/
 private lemma log_four_mul {L : ℕ} (hL : L ≠ 0) : log ((4 * L : ℕ) : ℝ) = 2 * log 2 + log L := by
   push_cast
   rw [log_mul (by norm_num) (by positivity), show (4 : ℝ) = 2 ^ 2 by norm_num, log_pow]
   norm_num
 
-/-- `M exp x / L = exp (log M + x - log L)` for positive `M` and `L`. -/
+/-- {lean}`(M : ℝ) * Real.exp x / L = Real.exp (Real.log M + x - Real.log L)` for positive {lean}`M`
+and {lean}`L`. -/
 private lemma mul_exp_div_eq {M L : ℕ} (hM : 0 < M) (hL : 0 < L) (x : ℝ) :
     (M : ℝ) * exp x / L = exp (log M + x - log L) := by
   rw [exp_sub, exp_add, exp_log (by exact_mod_cast hM), exp_log (by exact_mod_cast hL)]
 
-/-- `log (K (K D) ^ n) = log K + n (log K + log D)` for positive `K` and `D`. -/
+/-- $`\log (K (K D)^n) = \log K + n (\log K + \log D)` for positive {lean}`K` and {lean}`D`. -/
 private lemma log_mul_pow {K D : ℕ} (hK : 0 < K) (hD : 0 < D) (n : ℕ) :
     log ((K * (K * D) ^ n : ℕ) : ℝ) = log K + n * (log K + log D) := by
   have hK' : (K : ℝ) ≠ 0 := by positivity
@@ -324,8 +343,9 @@ private lemma log_mul_pow {K D : ℕ} (hK : 0 < K) (hD : 0 < D) (n : ℕ) :
   push_cast
   rw [log_mul hK' (by positivity), log_pow, log_mul hK' hD']
 
-/-- The inequality behind the main case of `exists_noRelation`, in logarithmic form: `a` stands
-for `log (4 L)`, `d` for `log D`, `l` for `log L` and `m = t ^ 2 l` for `log M`. -/
+/-- The inequality behind the main case of {forward}`exists_noRelation`, in logarithmic form:
+{lean}`a` stands for $`\log(4 L)`, {lean}`d` for $`\log D`, {lean}`l` for $`\log L` and $`m = t^2 l`
+for $`\log M`. -/
 private lemma main_ineq {m l t a d : ℝ} {n : ℕ} (hl2 : log 2 ≤ l) (hm : m = t ^ 2 * l)
     (ht : t ≤ n) (hn : (n : ℝ) < t + 1) (ha : a = 2 * log 2 + l)
     (h₁ : a + n * (a + d) ≤ m) (h₂ : m < a + n * (a + (log 2 + d))) :
@@ -355,8 +375,9 @@ private lemma main_ineq {m l t a d : ℝ} {n : ℕ} (hl2 : log 2 ≤ l) (hm : m 
     nlinarith [mul_le_mul_of_nonneg_right (pow_le_one₀ ht0 ht1 : t ^ 2 ≤ 1) hl.le,
       mul_nonneg ht0 hl.le]
 
-/-- The inequality behind the case `M < (4 L) ^ (n + 1)` of `exists_noRelation`, in logarithmic
-form: `a` stands for `log (4 L)`, `l` for `log L` and `m = t ^ 2 l` for `log M`. -/
+/-- The inequality behind the case $`M < (4 L)^{n + 1}` of {forward}`exists_noRelation`, in
+logarithmic form: {lean}`a` stands for $`\log(4 L)`, {lean}`l` for $`\log L` and $`m = t^2 l` for
+$`\log M`. -/
 private lemma fallback_ineq {m l t a : ℝ} {n : ℕ} (hl2 : log 2 ≤ l) (hm : m = t ^ 2 * l)
     (ht0 : 0 ≤ t) (hn : (n : ℝ) < t + 1) (ha : a = 2 * log 2 + l) (h : m < a + n * a) :
     m + -14 * (t * l) - l ≤ 0 := by
@@ -370,8 +391,8 @@ private lemma fallback_ineq {m l t a : ℝ} {n : ℕ} (hl2 : log 2 ≤ l) (hm : 
       mul_nonneg ht0 hl.le]
   · nlinarith [mul_le_mul_of_nonneg_right (by linarith : t ^ 2 ≤ 14 * t) hl.le]
 
-/-- For `n ≥ 1` and `K ≥ 1` with `K ^ (n + 1) ≤ M` there is a largest `D ≥ 1` with
-`K (K D) ^ n ≤ M`. -/
+/-- For $`n \ge 1` and $`K \ge 1` with $`K^{n + 1} \le M` there is a largest $`D \ge 1` with
+$`K (K D)^n \le M`. -/
 private lemma exists_max_digit {K M n : ℕ} (hn : 0 < n) (hK : 0 < K) (h : K * K ^ n ≤ M) :
     ∃ D, 1 ≤ D ∧ K * (K * D) ^ n ≤ M ∧ M < K * (K * (D + 1)) ^ n := by
   have hP1 : K * (K * 1) ^ n ≤ M := by rwa [mul_one]
@@ -388,7 +409,7 @@ private lemma exists_max_digit {K M n : ℕ} (hn : 0 < n) (hK : 0 < K) (h : K * 
     have := hE (Nat.findGreatest (fun D => K * (K * D) ^ n ≤ M) M + 1)
     omega
 
-/-- The main case of `exists_noRelation`, `4 L (4 L) ^ n ≤ M`. -/
+/-- The main case of {forward}`exists_noRelation`, $`4 L (4 L)^n \le M`. -/
 private lemma main_case {M L : ℕ} (hL : 2 ≤ L)
     (h : 4 * L * (4 * L) ^ ⌈√(log M / log L)⌉₊ ≤ M) :
     ∃ T : Finset ℤ, T.Nonempty ∧ (∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < M / (4 * L)) ∧ NoRelation L T ∧
@@ -431,7 +452,7 @@ private lemma main_case {M L : ℕ} (hL : 2 ≤ L)
   · refine le_trans ?_ hB
     exact_mod_cast hTD.trans (Nat.pow_le_pow_left (Nat.le_mul_of_pos_left _ (by omega)) n)
 
-/-- The case `M < 4 L (4 L) ^ n` of `exists_noRelation`: the lower bound is at most `1`. -/
+/-- The case $`M < 4 L (4 L)^n` of {forward}`exists_noRelation`: the lower bound is at most $`1`. -/
 private lemma fallback_case {M L : ℕ} (hL : 2 ≤ L)
     (h : M < 4 * L * (4 * L) ^ ⌈√(log M / log L)⌉₊) :
     (M : ℝ) * exp (-14 * √(log M * log L)) / L ≤ 1 := by
@@ -446,11 +467,10 @@ private lemma fallback_case {M L : ℕ} (hL : 2 ≤ L)
   exact fallback_ineq hl2 hm (sqrt_nonneg _) (Nat.ceil_lt_add_one (sqrt_nonneg _))
     (log_four_mul (by omega)) hlt
 
-/-- **Sets with no relation of length `L` (Behrend, Ruzsa).** There is a constant `C` such that
-for all integers `M ≥ 1` and `L ≥ 2` some nonempty `T ⊆ ℤ ∩ [0, M / (4 L))` has no relation of
-length `L` and `|T| ≥ M exp (-C (log M log L) ^ (1/2)) / L`; when `4 L ≤ M`, moreover
-`|T| ≤ M / (4 L)`.
-The proof takes `C = 14`. -/
+/-- *Sets with no relation of length $`L` (Behrend, Ruzsa).* There is a constant $`C` such that for
+all integers $`M \ge 1` and $`L \ge 2` some nonempty $`T \subseteq \mathbb{Z} \cap [0, M / (4 L))`
+has no relation of length $`L` and $`|T| \ge M \exp (-C (\log M \log L)^{1/2}) / L`; when
+$`4 L \le M`, moreover $`|T| \le M / (4 L)`. The proof takes $`C = 14`. -/
 theorem exists_noRelation : ∃ C : ℝ, ∀ M L : ℕ, 0 < M → 2 ≤ L → ∃ T : Finset ℤ, T.Nonempty ∧
     (∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < M / (4 * L)) ∧ NoRelation L T ∧
     (M : ℝ) * Real.exp (-C * Real.sqrt (Real.log M * Real.log L)) / L ≤ T.card ∧

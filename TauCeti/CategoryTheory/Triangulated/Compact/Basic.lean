@@ -11,39 +11,44 @@ public import TauCeti.CategoryTheory.Preadditive.Compact.Basic
 import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Products
 import TauCeti.CategoryTheory.Triangulated.HomExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact objects in triangles
 
-Let `T` be a pretriangulated category with morphisms in `Type v` and let `ι : S ⥤ T` be a functor
-from any category. The objects `L` of `T` such that, for every integer `n`, the functor
-`ι ⋙ preadditiveCoyoneda.obj (op (L⟦n⟧))` preserves coproducts indexed by `Type v` form a
-triangulated subcategory `TauCeti.compactAlong ι` that is closed under isomorphisms and direct
-summands. Neither `S` nor `ι` needs an additive structure, and `T` needs no coproducts: the proof
+Let $`T` be a pretriangulated category with morphisms in {forward_lean}`Type v` and let
+$`\iota : S \to T` be a functor from any category. The objects $`L` of $`T` such that, for every
+integer $`n`, the additive Hom functor $`\operatorname{Hom}(L[n], \iota(-))` from $`S` preserves
+coproducts indexed by {forward_lean}`Type v` form a triangulated subcategory
+{forward}`TauCeti.compactAlong` $`\iota` that is closed under isomorphisms and direct summands.
+Neither $`S` nor $`\iota` needs an additive structure, and $`T` needs no coproducts: the proof
 compares the long exact sequences of Hom groups of a distinguished triangle by the five lemma,
 summand by summand.
 
 For the identity functor these are the objects compact for coproducts
-(`TauCeti.compactAlong_id_iff`), so compact objects satisfy two out of three in distinguished
-triangles. For the inclusion `ι` of a full subcategory that has coproducts, the condition
-concerns the coproducts of the subcategory, whether or not the inclusion preserves them.
+({forward}`TauCeti.compactAlong_id_iff`), so compact objects satisfy two out of three in
+distinguished triangles. For the inclusion $`\iota` of a full subcategory that has coproducts, the
+condition concerns the coproducts of the subcategory, whether or not the inclusion preserves them.
 
 ## Main definitions
 
-* `TauCeti.compactAlong ι`: the objects `L` whose shifted Hom functors, restricted along `ι`,
-  preserve coproducts.
+* {forward}`TauCeti.compactAlong` $`\iota`: the objects $`L` whose shifted Hom functors, restricted
+  along $`\iota`, preserve coproducts.
 
 ## Main results
 
-* `TauCeti.compactAlong_id_iff`: for the identity functor these are the compact objects.
-* `TauCeti.compactAlong.instIsTriangulated` and
-  `TauCeti.compactAlong.instIsStableUnderRetracts`: they form a triangulated subcategory closed
-  under direct summands; `TauCeti.compactAlong.of_distTriang₁`,
-  `TauCeti.compactAlong.of_distTriang₂` and `TauCeti.compactAlong.of_distTriang₃` state the
-  closure under the vertices of distinguished triangles.
-* `TauCeti.IsCompactForCoproducts.of_distTriang₁`, `TauCeti.IsCompactForCoproducts.of_distTriang₂`,
-  `TauCeti.IsCompactForCoproducts.of_distTriang₃`: compactness satisfies two out of three in
-  distinguished triangles.
+* {forward}`TauCeti.compactAlong_id_iff`: for the identity functor these are the compact objects.
+* {forward}`TauCeti.compactAlong.instIsTriangulated` and
+  {forward}`TauCeti.compactAlong.instIsStableUnderRetracts`: they form a triangulated subcategory
+  closed under direct summands; {forward}`TauCeti.compactAlong.of_distTriang₁`,
+  {forward}`TauCeti.compactAlong.of_distTriang₂` and {forward}`TauCeti.compactAlong.of_distTriang₃`
+  state the closure under the vertices of distinguished triangles.
+* {forward}`TauCeti.IsCompactForCoproducts.of_distTriang₁`,
+  {forward}`TauCeti.IsCompactForCoproducts.of_distTriang₂`,
+  {forward}`TauCeti.IsCompactForCoproducts.of_distTriang₃`: compactness satisfies two out of three
+  in distinguished triangles.
 
 ## References
 
@@ -65,7 +70,7 @@ section Preadditive
 variable {S : Type u'} [Category.{v'} S] {T : Type u} [Category.{v} T] [Preadditive T]
   (ι : S ⥤ T)
 
-/-- Coproduct preservation by a Hom functor restricted along `ι` depends only on the
+/-- Coproduct preservation by a Hom functor restricted along {lean}`ι` depends only on the
 isomorphism class of the source. -/
 private lemma preservesColimitsOfShape_of_iso {L L' : T} (e : L ≅ L') (J : Type v)
     [PreservesColimitsOfShape (Discrete J) (ι ⋙ preadditiveCoyoneda.obj (op L))] :
@@ -73,7 +78,7 @@ private lemma preservesColimitsOfShape_of_iso {L L' : T} (e : L ≅ L') (J : Typ
   preservesColimitsOfShape_of_natIso
     (Functor.isoWhiskerLeft ι (preadditiveCoyoneda.mapIso e.op)).symm
 
-/-- The Hom functor from a zero object, restricted along `ι`, preserves all coproducts. -/
+/-- The Hom functor from a zero object, restricted along {lean}`ι`, preserves all coproducts. -/
 private lemma preservesColimitsOfShape_of_isZero {L : T} (hL : IsZero L) (J : Type v) :
     PreservesColimitsOfShape (Discrete J) (ι ⋙ preadditiveCoyoneda.obj (op L)) := by
   classical
@@ -86,14 +91,14 @@ private lemma preservesColimitsOfShape_of_isZero {L : T} (hL : IsZero L) (J : Ty
 
 variable [HasShift T ℤ]
 
-/-- The objects `L` such that for every integer `n` the additive Hom functor from `L⟦n⟧`,
-restricted along `ι`, preserves coproducts indexed by `Type v`. For the identity functor these
-are the objects compact for coproducts. -/
+/-- The objects $`L` such that for every integer $`n` the additive Hom functor from $`L[n]`,
+restricted along {lean}`ι`, preserves coproducts indexed by {lean}`Type v`. For the identity functor
+these are the objects compact for coproducts. -/
 def compactAlong : ObjectProperty T := fun L ↦
   ∀ (n : ℤ) (J : Type v),
     PreservesColimitsOfShape (Discrete J) (ι ⋙ preadditiveCoyoneda.obj (op (L⟦n⟧)))
 
-/-- The defining condition of `TauCeti.compactAlong`. -/
+/-- The defining condition of {name}`TauCeti.compactAlong`. -/
 lemma compactAlong_iff (L : T) :
     compactAlong ι L ↔ ∀ (n : ℤ) (J : Type v),
       PreservesColimitsOfShape (Discrete J) (ι ⋙ preadditiveCoyoneda.obj (op (L⟦n⟧))) :=
@@ -103,17 +108,17 @@ namespace compactAlong
 
 variable {ι}
 
-/-- `TauCeti.compactAlong ι` is closed under isomorphisms. -/
+/-- {lean}`TauCeti.compactAlong ι` is closed under isomorphisms. -/
 lemma of_iso {L L' : T} (hL : compactAlong ι L) (e : L ≅ L') : compactAlong ι L' := fun n J ↦
   have := hL n J
   preservesColimitsOfShape_of_iso ι ((shiftFunctor T n).mapIso e) J
 
-/-- `TauCeti.compactAlong ι` is stable under shifts. -/
+/-- {lean}`TauCeti.compactAlong ι` is stable under shifts. -/
 lemma shift {L : T} (hL : compactAlong ι L) (a : ℤ) : compactAlong ι (L⟦a⟧) := fun n J ↦
   have := hL (a + n) J
   preservesColimitsOfShape_of_iso ι ((shiftFunctorAdd' T a n (a + n) rfl).app L) J
 
-/-- `TauCeti.compactAlong ι` is closed under direct summands. -/
+/-- {lean}`TauCeti.compactAlong ι` is closed under direct summands. -/
 lemma of_retract {L L' : T} (h : Retract L L') (hL' : compactAlong ι L') :
     compactAlong ι L := fun n J ↦
   -- Composing `preadditiveCoyoneda` with whiskering along `ι` sends `op L` to
@@ -124,12 +129,12 @@ lemma of_retract {L L' : T} (h : Retract L L') (hL' : compactAlong ι L') :
       (preadditiveCoyoneda ⋙ (Functor.whiskeringLeft S T AddCommGrpCat.{v}).obj ι))
     ((compactAlong_iff ι L').1 hL' n J)
 
-/-- Zero objects lie in `TauCeti.compactAlong ι`. -/
+/-- Zero objects lie in {lean}`TauCeti.compactAlong ι`. -/
 lemma of_isZero [∀ n : ℤ, (shiftFunctor T n).PreservesZeroMorphisms] {L : T} (hL : IsZero L) :
     compactAlong ι L := fun n J ↦
   preservesColimitsOfShape_of_isZero ι ((shiftFunctor T n).map_isZero hL) J
 
-/-- The zero object lies in `TauCeti.compactAlong ι`. -/
+/-- The zero object lies in {lean}`TauCeti.compactAlong ι`. -/
 lemma zero [HasZeroObject T] [∀ n : ℤ, (shiftFunctor T n).PreservesZeroMorphisms] :
     compactAlong ι (0 : T) :=
   of_isZero (isZero_zero T)
@@ -145,7 +150,8 @@ instance instIsStableUnderRetracts : (compactAlong ι).IsStableUnderRetracts whe
 
 end compactAlong
 
-/-- For the identity functor, `compactAlong` consists of the objects compact for coproducts. -/
+/-- For the identity functor, {name}`compactAlong` consists of the objects compact for coproducts.
+-/
 @[simp]
 lemma compactAlong_id_iff [∀ n : ℤ, (shiftFunctor T n).Additive] (L : T) :
     compactAlong (𝟭 T) L ↔ IsCompactForCoproducts L := by
@@ -167,8 +173,8 @@ variable {S : Type u'} [Category.{v'} S] {T : Type u} [Category.{v} T] [Preaddit
 namespace compactAlong
 
 /-- The five lemma on the long exact sequence
-`Hom(L₂⟦1⟧, -) ⟶ Hom(L₁⟦1⟧, -) ⟶ Hom(L₃, -) ⟶ Hom(L₂, -) ⟶ Hom(L₁, -)` of a distinguished
-triangle `L₁ ⟶ L₂ ⟶ L₃ ⟶ L₁⟦1⟧`, restricted along `ι`. -/
+$`\operatorname{Hom}(L_2[1], -) \to \operatorname{Hom}(L_1[1], -) \to \operatorname{Hom}(L_3, -) \to \operatorname{Hom}(L_2, -) \to \operatorname{Hom}(L_1, -)`
+of a distinguished triangle $`L_1 \to L_2 \to L_3 \to L_1[1]`, restricted along {lean}`ι`. -/
 private lemma preservesColimitsOfShape_obj₃ {t : Triangle T} (ht : t ∈ distTriang T)
     (J : Type v)
     (h₂' : PreservesColimitsOfShape (Discrete J)
@@ -191,7 +197,7 @@ private lemma preservesColimitsOfShape_obj₃ {t : Triangle T} (ht : t ∈ distT
     AddCommGrpCat.preservesColimit_discreteFunctor_of_exact X
       (φ (-t.mor₁⟦(1 : ℤ)⟧')) (φ t.mor₃) (φ t.mor₂) (φ t.mor₁) (hex ht₂) (hex ht₁) (hex ht)
 
-/-- If the first two vertices of a distinguished triangle lie in `compactAlong ι`, so does the
+/-- If the first two vertices of a distinguished triangle lie in {lean}`compactAlong ι`, so does the
 third. -/
 lemma of_distTriang₃ {t : Triangle T} (ht : t ∈ distTriang T) (h₁ : compactAlong ι t.obj₁)
     (h₂ : compactAlong ι t.obj₂) : compactAlong ι t.obj₃ := fun n J ↦ by
@@ -200,13 +206,13 @@ lemma of_distTriang₃ {t : Triangle T} (ht : t ∈ distTriang T) (h₁ : compac
   exact preservesColimitsOfShape_obj₃ ht' J ((h₂.shift n) 1 J) ((h₁.shift n) 1 J) (h₂ n J)
     (h₁ n J)
 
-/-- If the first and third vertices of a distinguished triangle lie in `compactAlong ι`, so does
-the second. -/
+/-- If the first and third vertices of a distinguished triangle lie in {lean}`compactAlong ι`, so
+does the second. -/
 lemma of_distTriang₂ {t : Triangle T} (ht : t ∈ distTriang T) (h₁ : compactAlong ι t.obj₁)
     (h₃ : compactAlong ι t.obj₃) : compactAlong ι t.obj₂ :=
   of_distTriang₃ (inv_rot_of_distTriang _ ht) (h₃.shift (-1)) h₁
 
-/-- If the last two vertices of a distinguished triangle lie in `compactAlong ι`, so does the
+/-- If the last two vertices of a distinguished triangle lie in {lean}`compactAlong ι`, so does the
 first. -/
 lemma of_distTriang₁ {t : Triangle T} (ht : t ∈ distTriang T) (h₂ : compactAlong ι t.obj₂)
     (h₃ : compactAlong ι t.obj₃) : compactAlong ι t.obj₁ :=

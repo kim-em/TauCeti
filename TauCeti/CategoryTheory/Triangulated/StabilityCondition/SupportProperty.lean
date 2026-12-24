@@ -7,48 +7,58 @@ module
 
 public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.CentralCharge
 public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.PreStability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support property and stability conditions
 
-Let `C` be an essentially small pretriangulated category, `Λ` an additive commutative group and
-`v : K₀(C) →+ Λ` a class map. Write `Λ_ℝ = ℝ ⊗[ℤ] Λ` and, for a pre-stability condition `σ` with
-central charge `Z : Λ →+ ℂ`, write `Z_ℝ = σ.realCharge : Λ_ℝ →ₗ[ℝ] ℂ` for the real-linear extension
-`Z.toIntLinearMap.liftBaseChange ℝ` of `Z`. The pre-stability condition `σ` has the *support
-property* with respect to a quadratic form `Q` on `Λ_ℝ` (Bayer–Macrì–Stellari, Definition A.3;
-Bayer, Definition 1.1) when `Q` is negative definite on the kernel of `Z_ℝ` and
-`Q (1 ⊗ v[E]) ≥ 0` for every object `E` of every slice. A *stability condition* is a pre-stability
-condition with the support property for some quadratic form (Bayer, Definition 2.7).
+Let $`C` be an essentially small pretriangulated category, $`\Lambda` an additive commutative group
+and $`v` (an additive homomorphism from $`K_0(C)` to $`\Lambda`) a class map. Write
+$`\Lambda_{\mathbb{R}} = \mathbb{R} \otimes_{\mathbb{Z}} \Lambda` and, for a pre-stability condition
+$`\sigma` with central charge $`Z` (an additive homomorphism from $`\Lambda` to $`\mathbb{C}`),
+write $`Z_{\mathbb{R}}` = {forward}`TauCeti.PreStabilityCondition.realCharge` $`\sigma`, an
+$`\mathbb{R}`-linear map from $`\Lambda_{\mathbb{R}}` to $`\mathbb{C}`, for the real-linear
+extension of $`Z` ({name}`LinearMap.liftBaseChange` to $`\mathbb{R}` of
+{name}`AddMonoidHom.toIntLinearMap` applied to $`Z`). The pre-stability condition $`\sigma` has the
+*support property* with respect to a quadratic form $`Q` on $`\Lambda_{\mathbb{R}}`
+(Bayer–Macrì–Stellari, Definition A.3; Bayer, Definition 1.1) when $`Q` is negative definite on the
+kernel of $`Z_{\mathbb{R}}` and $`Q (1 \otimes v[E]) \ge 0` for every object $`E` of every slice. A
+_stability condition_ is a pre-stability condition with the support property for some quadratic form
+(Bayer, Definition 2.7).
 
-For `ℝ ⊗[ℤ] Λ` finite-dimensional, for instance for `Λ` finitely generated, the support property for
-some quadratic form is the support property in the norm form of Kontsevich–Soibelman
-(Bayer–Macrì–Stellari, Definition A.2 and Lemma A.4): for a norm on `Λ_ℝ`, given as `x ↦ ‖L x‖` for
-an injective linear map `L` into a normed space, there is `K > 0` with
-`‖L (1 ⊗ v[E])‖ ≤ K |Z(v[E])|` for every object `E` of every slice. Since the first condition does
-not mention a norm, the second holds for one norm exactly when it holds for every norm.
+For $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` finite-dimensional, for instance for $`\Lambda`
+finitely generated, the support property for some quadratic form is the support property in the norm
+form of Kontsevich–Soibelman (Bayer–Macrì–Stellari, Definition A.2 and Lemma A.4): for a norm on
+$`\Lambda_{\mathbb{R}}`, given as $`x \mapsto \|L x\|` for an injective linear map $`L` into a
+normed space, there is $`K > 0` with $`\|L (1 \otimes v[E])\| \le K |Z(v[E])|` for every object $`E`
+of every slice. Since the first condition does not mention a norm, the second holds for one norm
+exactly when it holds for every norm.
 
 ## Main definitions
 
-* `TauCeti.PreStabilityCondition.realCharge σ`: the real-linear extension `Z_ℝ` of the central
-  charge.
-* `TauCeti.PreStabilityCondition.SupportProperty σ Q`: the support property of `σ` with respect to
-  the quadratic form `Q`.
-* `TauCeti.StabilityCondition v`: the stability conditions with respect to `v`.
+* {forward}`TauCeti.PreStabilityCondition.realCharge` $`\sigma`: the real-linear extension
+  $`Z_{\mathbb{R}}` of the central charge.
+* {forward}`TauCeti.PreStabilityCondition.SupportProperty` $`\sigma` $`Q`: the support property of
+  $`\sigma` with respect to the quadratic form $`Q`.
+* {forward}`TauCeti.StabilityCondition` $`v`: the stability conditions with respect to $`v`.
 
 ## Main results
 
-* `TauCeti.PreStabilityCondition.exists_supportProperty_iff_exists_norm_le`: the support property
-  in its norm form.
-* `TauCeti.PreStabilityCondition.supportProperty_comp_iff_injective`: for a nonnegative quadratic
-  form `Q₀` on `ℂ`, such as `z ↦ |z|²`, the form `Q₀ ∘ Z_ℝ` gives the support property exactly when
-  `Z_ℝ` is injective.
+* {forward}`TauCeti.PreStabilityCondition.exists_supportProperty_iff_exists_norm_le`: the support
+  property in its norm form.
+* {forward}`TauCeti.PreStabilityCondition.supportProperty_comp_iff_injective`: for a nonnegative
+  quadratic form $`Q_0` on $`\mathbb{C}`, such as $`z \mapsto |z|^2`, the form
+  $`Q_0 \circ Z_{\mathbb{R}}` gives the support property exactly when $`Z_{\mathbb{R}}` is
+  injective.
 
 ## References
 
 * A. Bayer, E. Macrì, P. Stellari, *The space of stability conditions on abelian threefolds, and
   on some Calabi–Yau threefolds*, Invent. Math. 206 (2016), Appendix A, Definitions A.2 and A.3 and
   Lemma A.4.
-* A. Bayer, *A short proof of the deformation property of Bridgeland stability conditions*,
+* A. Bayer, _A short proof of the deformation property of Bridgeland stability conditions_,
   Math. Ann. 375 (2019), Definitions 1.1 and 2.7.
 * M. Kontsevich, Y. Soibelman, *Stability structures, motivic Donaldson–Thomas invariants and
   cluster transformations*, arXiv:0811.2435, §1.2.
@@ -71,8 +81,9 @@ namespace PreStabilityCondition
 
 variable {v : TriangulatedK0.{w} C →+ Λ} (σ : PreStabilityCondition v)
 
-/-- The real-linear extension `Z_ℝ : ℝ ⊗[ℤ] Λ →ₗ[ℝ] ℂ` of the central charge `Z : Λ →+ ℂ` of a
-pre-stability condition. -/
+/-- The real-linear extension $`Z_{\mathbb{R}}`, an $`\mathbb{R}`-linear map from
+$`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` to $`\mathbb{C}`, of the central charge $`Z` (an additive
+homomorphism from $`\Lambda` to $`\mathbb{C}`) of a pre-stability condition. -/
 noncomputable def realCharge : ℝ ⊗[ℤ] Λ →ₗ[ℝ] ℂ :=
   σ.Z.toIntLinearMap.liftBaseChange ℝ
 
@@ -82,33 +93,38 @@ theorem realCharge_def : σ.realCharge = σ.Z.toIntLinearMap.liftBaseChange ℝ 
 theorem realCharge_tmul (r : ℝ) (x : Λ) : σ.realCharge (r ⊗ₜ x) = r • σ.Z x := by
   simp [realCharge_def]
 
-/-- The support property of a pre-stability condition `σ` with respect to a quadratic form `Q` on
-`ℝ ⊗[ℤ] Λ` (Bayer–Macrì–Stellari, Definition A.3; Bayer, Definition 1.1): `Q` is negative definite
-on the kernel of the real-linear extension `Z_ℝ` of the central charge, and `Q (1 ⊗ v[E]) ≥ 0` for
-every object `E` of every slice of `σ`. -/
+/-- The support property of a pre-stability condition {lean}`σ` with respect to a quadratic form
+{lean}`Q` on $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` (Bayer–Macrì–Stellari, Definition A.3;
+Bayer, Definition 1.1): {lean}`Q` is negative definite on the kernel of the real-linear extension
+$`Z_{\mathbb{R}}` of the central charge, and $`Q (1 \otimes v[E]) \ge 0` for every object $`E` of
+every slice of {lean}`σ`. -/
 structure SupportProperty (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ)) : Prop where
-  /-- `Q` is negative definite on the kernel of the real-linear extension of the central charge. -/
+  /-- {lean}`Q` is negative definite on the kernel of the real-linear extension of the central
+  charge. -/
   Z_mem_negDefKernelCharges : σ.Z ∈ negDefKernelCharges Q
-  /-- `Q` is nonnegative at the class of every object of every slice. -/
+  /-- {lean}`Q` is nonnegative at the class of every object of every slice. -/
   nonneg_of_mem {φ : ℝ} {E : C} (hE : σ.slicing.P φ E) :
     0 ≤ Q ((1 : ℝ) ⊗ₜ v (TriangulatedK0.of E))
 
 variable {σ}
 
-/-- The support property of `σ` with respect to `Q` in terms of `Z_ℝ = σ.realCharge`: `Q x < 0` for
-every nonzero `x` with `Z_ℝ x = 0`, and `Q (1 ⊗ v[E]) ≥ 0` for every object `E` of every slice. -/
+/-- The support property of {lean}`σ` with respect to {lean}`Q` in terms of $`Z_{\mathbb{R}}` =
+{lean}`σ.realCharge`: $`Q(x) < 0` for every nonzero $`x` with $`Z_{\mathbb{R}} x = 0`, and
+$`Q (1 \otimes v[E]) \ge 0` for every object $`E` of every slice. -/
 theorem supportProperty_iff {Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ)} :
     σ.SupportProperty Q ↔ (∀ x, σ.realCharge x = 0 → x ≠ 0 → Q x < 0) ∧
       ∀ {φ : ℝ} {E : C}, σ.slicing.P φ E → 0 ≤ Q ((1 : ℝ) ⊗ₜ v (TriangulatedK0.of E)) := by
   rw [realCharge_def, ← mem_negDefKernelCharges]
   exact ⟨fun h ↦ ⟨h.Z_mem_negDefKernelCharges, h.nonneg_of_mem⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
-/-- **The support property in its norm form** (Bayer–Macrì–Stellari, Definition A.2 and
-Lemma A.4). Let `ℝ ⊗[ℤ] Λ` be finite-dimensional (`[FiniteDimensional ℝ (ℝ ⊗[ℤ] Λ)]`, which holds
-for `Λ` finitely generated) and let `L` be an injective linear map from `ℝ ⊗[ℤ] Λ` into a normed
-space, so that `x ↦ ‖L x‖` is a norm on `ℝ ⊗[ℤ] Λ`. Then `σ` has the support property
-with respect to some quadratic form exactly when there is `K > 0` with
-`‖L (1 ⊗ v[E])‖ ≤ K |Z(v[E])|` for every object `E` of every slice of `σ`. -/
+/-- *The support property in its norm form* (Bayer–Macrì–Stellari, Definition A.2 and Lemma A.4).
+Let $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` be finite-dimensional
+({lean}`[FiniteDimensional ℝ (ℝ ⊗[ℤ] Λ)]`, which holds for {lean}`Λ` finitely generated) and let
+{lean}`L` be an injective linear map from $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` into a normed
+space, so that $`x \mapsto \|L x\|` is a norm on $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda`. Then
+{lean}`σ` has the support property with respect to some quadratic form exactly when there is
+$`K > 0` with $`\|L (1 \otimes v[E])\| \le K |Z(v[E])|` for every object $`E` of every slice of
+{lean}`σ`. -/
 theorem exists_supportProperty_iff_exists_norm_le [FiniteDimensional ℝ (ℝ ⊗[ℤ] Λ)] {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] {L : ℝ ⊗[ℤ] Λ →ₗ[ℝ] V} (hL : Function.Injective L) :
     (∃ Q, σ.SupportProperty Q) ↔ ∃ K, 0 < K ∧ ∀ {φ : ℝ} {E : C}, σ.slicing.P φ E →
@@ -132,9 +148,10 @@ theorem exists_supportProperty_iff_exists_norm_le [FiniteDimensional ℝ (ℝ �
       ⟨fun x hx hx₀ ↦ by simpa using hQ (e x) (by rwa [hT]) (by simpa using hx₀), fun hE ↦ ?_⟩⟩
     simpa using hQ' (e _) (by rw [he, hT₁]; exact hK hE)
 
-/-- For a quadratic form `Q₀ ≥ 0` on `ℂ`, such as `z ↦ |z|²`, a pre-stability condition has the
-support property with respect to `Q₀ ∘ Z_ℝ`, for `Z_ℝ` the real-linear extension of its central
-charge, exactly when `Z_ℝ` is injective. -/
+/-- For a quadratic form $`Q_0 \ge 0` on $`\mathbb{C}`, such as $`z \mapsto |z|^2`, a pre-stability
+condition has the support property with respect to $`Q_0 \circ Z_{\mathbb{R}}`, for
+$`Z_{\mathbb{R}}` the real-linear extension of its central charge, exactly when $`Z_{\mathbb{R}}` is
+injective. -/
 theorem supportProperty_comp_iff_injective {Q₀ : QuadraticForm ℝ ℂ} (hQ₀ : ∀ z, 0 ≤ Q₀ z) :
     σ.SupportProperty (Q₀.comp σ.realCharge) ↔ Function.Injective σ.realCharge := by
   refine ⟨fun h ↦ (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_,
@@ -146,9 +163,9 @@ theorem supportProperty_comp_iff_injective {Q₀ : QuadraticForm ℝ ℂ} (hQ₀
 end PreStabilityCondition
 
 variable (v : TriangulatedK0.{w} C →+ Λ) in
-/-- A stability condition with respect to the class map `v : K₀(C) →+ Λ` (Bayer, Definition 2.7):
-a pre-stability condition with the support property with respect to some quadratic form on
-`ℝ ⊗[ℤ] Λ`. -/
+/-- A stability condition with respect to the class map $`v` (an additive homomorphism from
+$`K_0(C)` to $`\Lambda`) (Bayer, Definition 2.7): a pre-stability condition with the support
+property with respect to some quadratic form on $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda`. -/
 @[ext]
 structure StabilityCondition extends PreStabilityCondition v where
   /-- The pre-stability condition has the support property with respect to some quadratic form. -/

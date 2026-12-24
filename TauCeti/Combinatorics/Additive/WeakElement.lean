@@ -15,74 +15,81 @@ import TauCeti.Analysis.Normed.Module.CoveringNumber
 import TauCeti.Combinatorics.Additive.AvoidingSubset
 import TauCeti.Combinatorics.Additive.MultiplesNearProgression
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak elements of a symmetric progression
 
-Let `Q` be a symmetric generalized arithmetic progression of rank `r` in a real seminormed space,
-for instance the plane `ℂ`, and let `d` be the dimension of the span of its generators (so
-`d ≤ r`, and `d ≤ 2` in the plane). Its *dispersion* is `D(Q) = #Q / #(Q ∩ B(0, 1))`, where
-`B(0, ρ)` is the closed ball of radius `ρ`. Adjoining a new generator `z` with dimension `k` gives
-`Q' = Q + {-k z, …, k z}`. The element `z` is *weak* when `Q'` is not much more dispersed than
-`Q`: `D(Q') ≤ l D(Q)` for a small `l`.
+Let $`Q` be a symmetric generalized arithmetic progression of rank $`r` in a real seminormed space,
+for instance the plane $`\mathbb{C}`, and let $`d` be the dimension of the span of its generators
+(so $`d \le r`, and $`d \le 2` in the plane). Its _dispersion_ is
+$`D(Q) = \#Q / \#(Q \cap B(0, 1))`, where $`B(0, \rho)` is the closed ball of radius $`\rho`.
+Adjoining a new generator $`z` with dimension $`k` gives $`Q' = Q + \{-k z, \ldots, k z\}`. The
+element $`z` is _weak_ when $`Q'` is not much more dispersed than $`Q`: $`D(Q') \le l D(Q)` for a
+small $`l`.
 
-This file proves Tao and Vu's Lemma 9.1: the weak elements have small metric entropy. In a space
-of finite dimension `e` (the ambient dimension, so `d ≤ e`) they have a `24`-net of at most
-`1 + 2 · 4 ^ (e + 1) · 21 ^ e · 11 ^ r · (2 · 24 ^ r · 17 ^ e · l) ^ (e + 2) · D(Q) / (2 k + 1)`
-points, provided `0 ≤ l` and `8 · 24 ^ r · 17 ^ e · l ≤ 2 k + 1`; in the plane, where `e = 2`, this
-is their bound `1 + O_r(l ^ 4 k⁻¹ D(Q))`. The factor `k⁻¹` is what makes the inverse
-Littlewood–Offord theorem behind the polynomial lower bound for the least singular value of a
-random matrix give a net of size `n ^ ((-1 / 2 + ε) n) p ^ (-n)` for the unit vectors whose random
-walks are concentrated with probability at least `p`: there each coordinate outside a few
-exceptional ones is weak for a progression of bounded rank and dimension `k = n ^ (1 / 2 - ε)`.
+This file proves Tao and Vu's Lemma 9.1: the weak elements have small metric entropy. In a space of
+finite dimension $`e` (the ambient dimension, so $`d \le e`) they have a $`24`-net of at most
+$`1 + 2 \cdot 4^{e + 1} \cdot 21^e \cdot 11^r \cdot (2 \cdot 24^r \cdot 17^e \cdot l)^{e + 2} \cdot D(Q) / (2 k + 1)`
+points, provided $`0 \le l` and $`8 \cdot 24^r \cdot 17^e \cdot l \le 2 k + 1`; in the plane, where
+$`e = 2`, this is their bound $`1 + O_r(l^4 k^{-1} D(Q))`. The factor $`k^{-1}` is what makes the
+inverse Littlewood–Offord theorem behind the polynomial lower bound for the least singular value of
+a random matrix give a net of size $`n^{(-1 / 2 + \varepsilon) n} p^{-n}` for the unit vectors whose
+random walks are concentrated with probability at least $`p`: there each coordinate outside a few
+exceptional ones is weak for a progression of bounded rank and dimension
+$`k = n^{1 / 2 - \varepsilon}`.
 
-The first step, which needs no finite dimensionality, is that a weak element has many multiples
-near `Q`: at least `(2 k + 1) / (2 · 24 ^ r · 17 ^ d · l) - 1` of the integers `j` with
-`|j| ≤ 2 k` have `j z` within distance `2` of a point of `Q` (the hypothesis forces `l ≥ 0`). This
-is a variant of estimate (26) in Tao and Vu's proof. There `Q` lies in `ℂ`, and estimate (26)
-reads `#L ≫_r k / l` for the set `L` of integers `j` with `|j| ≤ 2 k` and `j z` within distance
-`2` of the progression `2 Q` with doubled dimensions. The set counted here uses `Q` itself, which
-is contained in `2 Q`, so its lower bound implies theirs. The second step, that the elements with
-many multiples near `Q` have small metric entropy, is
-`TauCeti.exists_finset_isCover_setOf_le_card_zsmul_near_symmetricGAP`.
+The first step, which needs no finite dimensionality, is that a weak element has many multiples near
+$`Q`: at least $`(2 k + 1) / (2 \cdot 24^r \cdot 17^d \cdot l) - 1` of the integers $`j` with
+$`|j| \le 2 k` have $`j z` within distance $`2` of a point of $`Q` (the hypothesis forces
+$`l \ge 0`). This is a variant of estimate (26) in Tao and Vu's proof. There $`Q` lies in
+$`\mathbb{C}`, and estimate (26) reads $`\#L \gg_r k / l` for the set $`L` of integers $`j` with
+$`|j| \le 2 k` and $`j z` within distance $`2` of the progression $`2 Q` with doubled dimensions.
+The set counted here uses $`Q` itself, which is contained in $`2 Q`, so its lower bound implies
+theirs. The second step, that the elements with many multiples near $`Q` have small metric entropy,
+is {name}`TauCeti.exists_finset_isCover_setOf_le_card_zsmul_near_symmetricGAP`.
 
 ## Main results
 
-* `TauCeti.two_mul_add_one_le_mul_card_filter_add_one_of_symmetricGAP_card_div_le`: if
-  `D(Q') ≤ l D(Q)`, then `2 k + 1 ≤ 2 · 24 ^ r · 17 ^ d · l · (#L + 1)`, where
-  `L = {j ∈ [-2 k, 2 k] | ‖j z - q‖ ≤ 2 for some q ∈ Q}`.
-* `TauCeti.exists_finset_isCover_setOf_symmetricGAP_card_div_le`: in a space of finite
-  dimension `e` (the ambient dimension, so `d ≤ e`), if `0 ≤ l` and
-  `8 · 24 ^ r · 17 ^ e · l ≤ 2 k + 1`, the weak elements have a `24`-net `Y` with
-  `#Y ≤ 1 + 2 · 4 ^ (e + 1) · 21 ^ e · 11 ^ r · a ^ (e + 2) · D(Q) / (2 k + 1)`, where
-  `a = 2 · 24 ^ r · 17 ^ e · l`.
+* {forward}`TauCeti.two_mul_add_one_le_mul_card_filter_add_one_of_symmetricGAP_card_div_le`: if
+  $`D(Q') \le l D(Q)`, then $`2 k + 1 \le 2 \cdot 24^r \cdot 17^d \cdot l \cdot (\#L + 1)`, where
+  $`L = \{j \in [-2 k, 2 k] \mid \|j z - q\| \le 2 \text{ for some } q \in Q\}`.
+* {forward}`TauCeti.exists_finset_isCover_setOf_symmetricGAP_card_div_le`: in a space of finite
+  dimension $`e` (the ambient dimension, so $`d \le e`), if $`0 \le l` and
+  $`8 \cdot 24^r \cdot 17^e \cdot l \le 2 k + 1`, the weak elements have a $`24`-net $`Y` with
+  $`\#Y \le 1 + 2 \cdot 4^{e + 1} \cdot 21^e \cdot 11^r \cdot a^{e + 2} \cdot D(Q) / (2 k + 1)`,
+  where $`a = 2 \cdot 24^r \cdot 17^e \cdot l`.
 
 ## Implementation notes
 
-The proof follows Tao and Vu. Let `H` be the progression with the dimensions of `Q` divided by
-`4` and `S = Q' ∩ B(0, 1)`. A maximal `2`-separated subset `W` of `H` covers `H` at radius `2`,
-and its translates of `S` are disjoint, so `#W #S ≤ #(H + S)`
-(`Finset.exists_isCover_card_mul_card_le_card_add`). The pigeonhole principle for differences
-(`Metric.IsCover.card_le_card_filter_norm_le_mul_card`, then
-`Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall_of_subset_submodule` for the span of
-the generators)
-gives `#Q ≤ 12 ^ r 17 ^ d #W #(Q ∩ B(0, 1))`. Tao and Vu take a `1`-net of `Q / 2` and refine it
-to a `2`-net; covering `Q / 4` directly avoids the refinement. A greedy choice gives
-`J ⊆ [-k, k]` with `2 k + 1 ≤ #J (#L + 1)` such that the differences of distinct elements of `J`
-avoid `L`. The sums `j z + y` with `j ∈ J` and `y ∈ H + S` are then pairwise distinct and lie in
-`Q' + Q'`, whose cardinality is at most `2 ^ (r + 1) #Q'` by the doubling property. Comparing the
-two bounds with `D(Q') ≤ l D(Q)` gives `#J ≤ 2 · 24 ^ r · 17 ^ d · l`.
+The proof follows Tao and Vu. Let $`H` be the progression with the dimensions of $`Q` divided by
+$`4` and $`S = Q' \cap B(0, 1)`. A maximal $`2`-separated subset $`W` of $`H` covers $`H` at radius
+$`2`, and its translates of $`S` are disjoint, so $`\#W \#S \le \#(H + S)`
+({name}`Finset.exists_isCover_card_mul_card_le_card_add`). The pigeonhole principle for differences
+({name}`Metric.IsCover.card_le_card_filter_norm_le_mul_card`, then
+{name}`Finset.card_le_mul_card_filter_norm_le_of_subset_closedBall_of_subset_submodule` for the span
+of the generators) gives $`\#Q \le 12^r 17^d \#W \#(Q \cap B(0, 1))`. Tao and Vu take a $`1`-net of
+$`Q / 2` and refine it to a $`2`-net; covering $`Q / 4` directly avoids the refinement. A greedy
+choice gives $`J \subseteq [-k, k]` with $`2 k + 1 \le \#J (\#L + 1)` such that the differences of
+distinct elements of $`J` avoid $`L`. The sums $`j z + y` with $`j \in J` and $`y \in H + S` are
+then pairwise distinct and lie in $`Q' + Q'`, whose cardinality is at most $`2^{r + 1} \#Q'` by the
+doubling property. Comparing the two bounds with $`D(Q') \le l D(Q)` gives
+$`\#J \le 2 \cdot 24^r \cdot 17^d \cdot l`.
 
-For the metric entropy, let `e ≥ d` be the dimension of the ambient space. When `l = 0` no element
-is weak, since every dispersion is positive, so the empty set is a net. When `l > 0`, the first
-step and `17 ^ d ≤ 17 ^ e` show that every weak element has at least `m = ⌈(2 k + 1) / a⌉ - 1`
-multiples near `Q`, where `a = 2 · 24 ^ r · 17 ^ e · l` and `m ≥ 3` by the hypothesis on `l`. The
-second step then gives a `24`-net of at most `1 + 21 ^ e 11 ^ r I ^ (e + 1) D(Q) / m` points with
-`I = ⌊4 k / (m - 1)⌋`, and both `m` and `m - 1` are at least `(2 k + 1) / (2 a)`, so `I ≤ 4 a`.
+For the metric entropy, let $`e \ge d` be the dimension of the ambient space. When $`l = 0` no
+element is weak, since every dispersion is positive, so the empty set is a net. When $`l > 0`, the
+first step and $`17^d \le 17^e` show that every weak element has at least
+$`m = \lceil(2 k + 1) / a\rceil - 1` multiples near $`Q`, where
+$`a = 2 \cdot 24^r \cdot 17^e \cdot l` and $`m \ge 3` by the hypothesis on $`l`. The second step
+then gives a $`24`-net of at most $`1 + 21^e 11^r I^{e + 1} D(Q) / m` points with
+$`I = \lfloor4 k / (m - 1)\rfloor`, and both $`m` and $`m - 1` are at least $`(2 k + 1) / (2 a)`, so
+$`I \le 4 a`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, https://arxiv.org/abs/0708.2895, Lemma 9.1 and its proof.
 -/
 
@@ -95,10 +102,10 @@ namespace TauCeti
 
 variable {E ι : Type*} [SeminormedAddCommGroup E] [DecidableEq E] [Fintype ι] [DecidableEq ι]
 
-/-- The short differences of the progression `H` with the dimensions of `Q` divided by `4` number
-at most `17 ^ d #(Q ∩ B(0, 1))`, where `d` is the dimension of the span of the generators: they lie
-in that span, in a ball of radius `4` covered by `17 ^ d` balls of radius `1 / 2`, and their own
-short differences lie in `Q ∩ B(0, 1)`. -/
+/-- The short differences of the progression $`H` with the dimensions of $`Q` divided by $`4` number
+at most $`17^d \#(Q \cap B(0, 1))`, where $`d` is the dimension of the span of the generators: they
+lie in that span, in a ball of radius $`4` covered by $`17^d` balls of radius $`1 / 2`, and their
+own short differences lie in $`Q \cap B(0, 1)`. -/
 private theorem card_filter_sub_le_mul_card_filter [NormedSpace ℝ E] (v : ι → E) (N : ι → ℕ) :
     (#{x ∈ symmetricGAP v (fun i ↦ N i / 4) - symmetricGAP v (fun i ↦ N i / 4) |
         ‖x‖ ≤ 2 * ((2 : ℝ≥0) : ℝ)} : ℝ) ≤
@@ -127,11 +134,11 @@ private theorem card_filter_sub_le_mul_card_filter [NormedSpace ℝ E] (v : ι �
   exact h.trans (mul_le_mul_of_nonneg_left
     (mod_cast card_le_card (filter_subset_filter _ hsub)) (by positivity))
 
-/-- If every element of `S` has norm at most `1`, then
-`#Q #S ≤ 12 ^ r 17 ^ d #(H + S) #(Q ∩ B(0, 1))`, where `H` is the progression with the dimensions
-of `Q` divided by `4` and `d` is the dimension of the span of the generators. A maximal
-`2`-separated subset `W` of `H` covers `H` at radius `2`, and its translates of `S` are disjoint,
-so `#W #S ≤ #(H + S)`. -/
+/-- If every element of {lean}`S` has norm at most $`1`, then
+$`\#Q \#S \le 12^r 17^d \#(H + S) \#(Q \cap B(0, 1))`, where $`H` is the progression with the
+dimensions of $`Q` divided by $`4` and $`d` is the dimension of the span of the generators. A
+maximal $`2`-separated subset $`W` of $`H` covers $`H` at radius $`2`, and its translates of
+{lean}`S` are disjoint, so $`\#W \#S \le \#(H + S)`. -/
 private theorem card_symmetricGAP_mul_card_le [NormedSpace ℝ E] (v : ι → E) (N : ι → ℕ)
     {S : Finset E} (hS : ∀ x ∈ S, ‖x‖ ≤ 1) :
     (#(symmetricGAP v N) * #S : ℝ) ≤ 12 ^ Fintype.card ι *
@@ -158,11 +165,11 @@ private theorem card_symmetricGAP_mul_card_le [NormedSpace ℝ E] (v : ι → E)
         gcongr
         exact_mod_cast hWS
 
-/-- Let `H` be the progression with the dimensions of `Q` divided by `4`, `Q' = Q + {-k z, …, k z}`
-and `S = Q' ∩ B(0, 1)`. If `J ⊆ [-k, k]` and, for distinct `i, j ∈ J`, no point of `Q` lies
-within distance `2` of `(i - j) z`, then the sums `j z + y` with `j ∈ J` and `y ∈ H + S` are
-pairwise distinct and lie in `Q' + Q'`, which has at most `2 ^ (r + 1) #Q'` elements by the
-doubling property. -/
+/-- Let $`H` be the progression with the dimensions of $`Q` divided by $`4`,
+$`Q' = Q + \{-k z, \ldots, k z\}` and $`S = Q' \cap B(0, 1)`. If $`J \subseteq [-k, k]` and, for
+distinct $`i, j \in J`, no point of $`Q` lies within distance $`2` of $`(i - j) z`, then the sums
+$`j z + y` with $`j \in J` and $`y \in H + S` are pairwise distinct and lie in $`Q' + Q'`, which has
+at most $`2^{r + 1} \#Q'` elements by the doubling property. -/
 private theorem card_mul_card_add_le_two_pow_mul_card (v : ι → E) (N : ι → ℕ) (z : E) (k : ℕ)
     {J : Finset ℤ} (hJ : J ⊆ Icc (-(k : ℤ)) k)
     (hJL : (J : Set ℤ).Pairwise fun i j ↦
@@ -215,15 +222,16 @@ private theorem card_mul_card_add_le_two_pow_mul_card (v : ι → E) (N : ι →
     _ ≤ 1 + 1 := add_le_add (mem_filter.1 hs').2 (mem_filter.1 hs).2
     _ = 2 := by norm_num
 
-/-- **Weak elements have many multiples near the progression**, a variant of estimate (26) in Tao
-and Vu's proof of their Lemma 9.1. Let `Q` be a symmetric progression of rank `r` in a real
-seminormed space, let `d` be the dimension of the span of its generators, let
-`Q' = Q + {-k z, …, k z}`, and suppose that the dispersion `#Q' / #(Q' ∩ B(0, 1))` of `Q'` is at
-most `l` times the dispersion `#Q / #(Q ∩ B(0, 1))` of `Q`. Then the set `L` of integers `j` with
-`|j| ≤ 2 k` and `‖j z - q‖ ≤ 2` for some `q ∈ Q` satisfies
-`2 k + 1 ≤ 2 · 24 ^ r · 17 ^ d · l · (#L + 1)`. Tao and Vu count the integers `j` with `|j| ≤ 2 k`
-and `j z` within distance `2` of the progression `2 Q` with doubled dimensions. Since `Q ⊆ 2 Q`,
-their set of integers contains `L`, so this lower bound on `#L` implies theirs. -/
+/-- *Weak elements have many multiples near the progression*, a variant of estimate (26) in Tao and
+Vu's proof of their Lemma 9.1. Let $`Q` be a symmetric progression of rank $`r` in a real seminormed
+space, let $`d` be the dimension of the span of its generators, let
+$`Q' = Q + \{-k z, \ldots, k z\}`, and suppose that the dispersion $`\#Q' / \#(Q' \cap B(0, 1))` of
+$`Q'` is at most {lean}`l` times the dispersion $`\#Q / \#(Q \cap B(0, 1))` of $`Q`. Then the set
+$`L` of integers $`j` with $`|j| \le 2 k` and $`\|j z - q\| \le 2` for some $`q \in Q` satisfies
+$`2 k + 1 \le 2 \cdot 24^r \cdot 17^d \cdot l \cdot (\#L + 1)`. Tao and Vu count the integers $`j`
+with $`|j| \le 2 k` and $`j z` within distance $`2` of the progression $`2 Q` with doubled
+dimensions. Since $`Q \subseteq 2 Q`, their set of integers contains $`L`, so this lower bound on
+{forward_lean}`#L` implies theirs. -/
 theorem two_mul_add_one_le_mul_card_filter_add_one_of_symmetricGAP_card_div_le [NormedSpace ℝ E]
     (v : ι → E) (N : ι → ℕ) (z : E) (k : ℕ) {l : ℝ}
     (hl : (#(symmetricGAP v N + symmetricGAP (fun _ : Unit ↦ z) fun _ ↦ k) : ℝ) /
@@ -282,9 +290,9 @@ theorem two_mul_add_one_le_mul_card_filter_add_one_of_symmetricGAP_card_div_le [
         exact_mod_cast (Int.card_Icc_neg_natCast_natCast k).symm.trans_le hJcard
     _ ≤ 2 * 24 ^ Fintype.card ι * 17 ^ d * l * (#L + 1) := by gcongr
 
-/-- A weak element `z`, with `D(Q + {-k z, …, k z}) ≤ l D(Q)`, has at least `⌈(2 k + 1) / a⌉ - 1`
-multiples `j z` with `|j| ≤ 2 k` within distance `2` of `Q`, where `a = 2 · 24 ^ r · 17 ^ e · l`
-and `e` is the dimension of the ambient space. -/
+/-- A weak element {lean}`z`, with $`D(Q + \{-k z, \ldots, k z\}) \le l D(Q)`, has at least
+$`\lceil(2 k + 1) / a\rceil - 1` multiples $`j z` with $`|j| \le 2 k` within distance $`2` of $`Q`,
+where $`a = 2 \cdot 24^r \cdot 17^e \cdot l` and $`e` is the dimension of the ambient space. -/
 private theorem natCeil_div_sub_one_le_card_filter [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (v : ι → E) (N : ι → ℕ) (z : E) (k : ℕ) {l : ℝ}
     (hz : (#(symmetricGAP v N + symmetricGAP (fun _ : Unit ↦ z) fun _ ↦ k) : ℝ) /
@@ -304,14 +312,16 @@ private theorem natCeil_div_sub_one_le_card_filter [NormedSpace ℝ E] [FiniteDi
   push_cast
   exact h.trans (by gcongr)
 
-/-- **Weak elements of a progression have small metric entropy** (Tao–Vu, Lemma 9.1). Let `Q` be a
-symmetric progression of rank `r` in a real seminormed space of finite dimension `e`, let `k` be a
-natural number and let `0 ≤ l` with `8 · 24 ^ r · 17 ^ e · l ≤ 2 k + 1`. Call `z` *weak* if the
-dispersion `#Q' / #(Q' ∩ B(0, 1))` of `Q' = Q + {-k z, …, k z}` is at most `l` times the dispersion
-`D(Q) = #Q / #(Q ∩ B(0, 1))`, where `B(0, 1)` is the closed unit ball. The weak elements have a
-`24`-net `Y` with `#Y ≤ 1 + 2 · 4 ^ (e + 1) · 21 ^ e · 11 ^ r · a ^ (e + 2) · D(Q) / (2 k + 1)`,
-where `a = 2 · 24 ^ r · 17 ^ e · l`. In the plane, where `e = 2`, this is Tao and Vu's bound
-`1 + O_r(l ^ 4 k⁻¹ D(Q))`. -/
+/-- *Weak elements of a progression have small metric entropy* (Tao–Vu, Lemma 9.1). Let $`Q` be a
+symmetric progression of rank $`r` in a real seminormed space of finite dimension $`e`, let
+{lean}`k` be a natural number and let $`0 \le l` with
+$`8 \cdot 24^r \cdot 17^e \cdot l \le 2 k + 1`. Call $`z` _weak_ if the dispersion
+$`\#Q' / \#(Q' \cap B(0, 1))` of $`Q' = Q + \{-k z, \ldots, k z\}` is at most {lean}`l` times the
+dispersion $`D(Q) = \#Q / \#(Q \cap B(0, 1))`, where $`B(0, 1)` is the closed unit ball. The weak
+elements have a $`24`-net $`Y` with
+$`\#Y \le 1 + 2 \cdot 4^{e + 1} \cdot 21^e \cdot 11^r \cdot a^{e + 2} \cdot D(Q) / (2 k + 1)`, where
+$`a = 2 \cdot 24^r \cdot 17^e \cdot l`. In the plane, where $`e = 2`, this is Tao and Vu's bound
+$`1 + O_r(l^4 k^{-1} D(Q))`. -/
 theorem exists_finset_isCover_setOf_symmetricGAP_card_div_le [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (v : ι → E) (N : ι → ℕ) (k : ℕ) {l : ℝ} (hl₀ : 0 ≤ l)
     (hl : 8 * 24 ^ Fintype.card ι * 17 ^ finrank ℝ E * l ≤ 2 * k + 1) :

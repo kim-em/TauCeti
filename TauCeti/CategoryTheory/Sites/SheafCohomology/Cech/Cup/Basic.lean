@@ -11,64 +11,74 @@ public import Mathlib.Algebra.Category.ModuleCat.Products
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
 
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product on Čech complexes
 
-Let `C` be a category with finite products, `U : ι → C` a family of objects, for instance an open
-cover of a topological space, and `F` a presheaf of `R`-algebras on `C`, for instance the sheaf of
-locally constant functions with values in a commutative ring `R`. The Čech complex of the
-underlying presheaf of `R`-modules (`TauCeti.CategoryTheory.cechAlgebraComplex U F`) has in degree
-`m` the product over all `a : Fin (m + 1) → ι` of the algebras `F(U (a 0) × ⋯ × U (a m))`, repeated
-indices included. This file defines the **cup product** of Čech cochains
-(`TauCeti.CategoryTheory.cechCup`): for `a` of degree `p` and `b` of degree `q`,
+Let $`C` be a category with finite products, $`U : \iota \to C` a family of objects, for instance an
+open cover of a topological space, and $`F` a presheaf of $`R`-algebras on $`C`, for instance the
+sheaf of locally constant functions with values in a commutative ring $`R`. The Čech complex of the
+underlying presheaf of $`R`-modules ({forward}`TauCeti.CategoryTheory.cechAlgebraComplex` of $`U`
+and $`F`) has in degree $`m` the product over all $`a : \operatorname{Fin}(m + 1) \to \iota` of the
+algebras $`F(U(a(0)) \times \cdots \times U(a(m)))`, repeated indices included. This file defines
+the *cup product* of Čech cochains ({forward}`TauCeti.CategoryTheory.cechCup`): for $`a` of degree
+$`p` and $`b` of degree $`q`,
 
-`(a ⌣ b)(k 0, …, k (p + q)) = a(k 0, …, k p) · b(k p, …, k (p + q))`,
+$`(a \smile b)(k(0), \ldots, k(p + q)) = a(k(0), \ldots, k(p)) \cdot b(k(p), \ldots, k(p + q))`,
 
-the factor of `a` on the front `p`-face times the factor of `b` on the back `q`-face, both
-restricted to `U (k 0) × ⋯ × U (k (p + q))` (`TauCeti.CategoryTheory.cechComponent_cechCup`). No
-sign enters, since the coefficients form a single presheaf placed in degree `0`. The file proves
-the laws of the product at the level of cochains:
+the factor of $`a` on the front $`p`-face times the factor of $`b` on the back $`q`-face, both
+restricted to $`U (k 0) \times \cdots \times U (k (p + q))`
+({forward}`TauCeti.CategoryTheory.cechComponent_cechCup`). No sign enters, since the coefficients
+form a single presheaf placed in degree $`0`. The file proves the laws of the product at the level
+of cochains:
 
-* the **Leibniz rule** `d (a ⌣ b) = d a ⌣ b + (-1) ^ p a ⌣ d b`
-  (`TauCeti.CategoryTheory.d_cechCup`). Consequently the product of two cocycles is a cocycle, and
-  the product of a coboundary and a cocycle, in either order, is a coboundary
-  (`TauCeti.CategoryTheory.d_cechCup_eq_zero`, `TauCeti.CategoryTheory.cechCup_d_left`,
-  `TauCeti.CategoryTheory.cechCup_d_right`);
-* **associativity** (`TauCeti.CategoryTheory.cechCup_assoc`);
-* the **unit**: the `0`-cochain `1` (`TauCeti.CategoryTheory.cechOne`) is a cocycle and a two-sided
-  unit (`TauCeti.CategoryTheory.d_cechOne`, `TauCeti.CategoryTheory.cechOne_cechCup`,
-  `TauCeti.CategoryTheory.cechCup_cechOne`);
-* **naturality** for the maps of Čech complexes induced by morphisms of families, such as
-  refinements of open covers (`TauCeti.CategoryTheory.cechComplexMap_cechCup`,
-  `TauCeti.CategoryTheory.cechComplexMap_cechOne`), and by morphisms of presheaves of algebras
-  (`TauCeti.CategoryTheory.cechComplexFunctor_map_cechCup`,
-  `TauCeti.CategoryTheory.cechComplexFunctor_map_cechOne`), and for the comparison
-  `Č(G ∘ U, Q) ≅ Č(U, G.op ⋙ Q)` along a functor `G` preserving the products of members
-  (`TauCeti.CategoryTheory.cechComplexCompIso_hom_cechCup`,
-  `TauCeti.CategoryTheory.cechComplexCompIso_inv_cechCup`), such as the inverse image of opens
-  along a continuous map.
+* the *Leibniz rule* $`d(a \smile b) = d(a) \smile b + (-1)^p \, a \smile d(b)`
+  ({forward}`TauCeti.CategoryTheory.d_cechCup`). Consequently the product of two cocycles is a
+  cocycle, and the product of a coboundary and a cocycle, in either order, is a coboundary
+  ({forward}`TauCeti.CategoryTheory.d_cechCup_eq_zero`,
+  {forward}`TauCeti.CategoryTheory.cechCup_d_left`,
+  {forward}`TauCeti.CategoryTheory.cechCup_d_right`);
+* *associativity* ({forward}`TauCeti.CategoryTheory.cechCup_assoc`);
+* the *unit*: the $`0`-cochain $`1` ({forward}`TauCeti.CategoryTheory.cechOne`) is a cocycle and a
+  two-sided unit ({forward}`TauCeti.CategoryTheory.d_cechOne`,
+  {forward}`TauCeti.CategoryTheory.cechOne_cechCup`,
+  {forward}`TauCeti.CategoryTheory.cechCup_cechOne`);
+* *naturality* for the maps of Čech complexes induced by morphisms of families, such as refinements
+  of open covers ({forward}`TauCeti.CategoryTheory.cechComplexMap_cechCup`,
+  {forward}`TauCeti.CategoryTheory.cechComplexMap_cechOne`), and by morphisms of presheaves of
+  algebras ({forward}`TauCeti.CategoryTheory.cechComplexFunctor_map_cechCup`,
+  {forward}`TauCeti.CategoryTheory.cechComplexFunctor_map_cechOne`), and for the comparison
+  $`\check{C}(G \circ U, Q) \cong \check{C}(U, G^{\mathrm{op}} \ggg Q)` along a functor $`G`
+  preserving the products of members
+  ({forward}`TauCeti.CategoryTheory.cechComplexCompIso_hom_cechCup`,
+  {forward}`TauCeti.CategoryTheory.cechComplexCompIso_inv_cechCup`), such as the inverse image of
+  opens along a continuous map.
 
 The product is not graded commutative on cochains. For presheaves of commutative algebras graded
 commutativity holds on cohomology, through a cochain homotopy that is not constructed here.
 
-Cochains are handled through their factors: `TauCeti.CategoryTheory.cechComponent a c` is the
-factor of `c` indexed by `a`, and `TauCeti.CategoryTheory.cechFace k σ c` restricts the factor of
-`c` indexed by `k ∘ σ` along a map `σ` of vertices. The Čech differential is the alternating sum
-of the restrictions along the coface maps (`TauCeti.CategoryTheory.cechComponent_d`), and the cup
-product multiplies the restrictions along the front and back faces, so all identities above
-reduce to identities between maps of vertices. The maps induced by morphisms of families and of
-presheaves act on factors and restrictions by restriction maps and by components of the morphism
-(`TauCeti.CategoryTheory.cechComponent_cechComplexMap`,
-`TauCeti.CategoryTheory.cechFace_cechComplexMap`,
-`TauCeti.CategoryTheory.cechComponent_cechComplexFunctor_map`,
-`TauCeti.CategoryTheory.cechFace_cechComplexFunctor_map`); the comparison along a functor acts
-by the restrictions along the product comparison maps
-(`TauCeti.CategoryTheory.cechComponent_cechComplexCompIso_hom`,
-`TauCeti.CategoryTheory.cechFace_cechComplexCompIso_hom`). For a terminal object `T`, the
-augmentation `F(T) → Č⁰(U, F)` restricts a section to every factor
-(`TauCeti.CategoryTheory.cechComponent_cechAugmentation_f_zero`,
-`TauCeti.CategoryTheory.cechFace_cechAugmentation_f_zero`).
+Cochains are handled through their factors: {forward}`TauCeti.CategoryTheory.cechComponent` $`a`
+$`c` is the factor of $`c` indexed by $`a`, and
+{forward_lean (ns := TauCeti.CategoryTheory)}`cechFace k σ c` restricts the factor of $`c` indexed
+by $`k \circ \sigma` along a map $`\sigma` of vertices. The Čech
+differential is the alternating sum of the restrictions along the coface maps
+({forward}`TauCeti.CategoryTheory.cechComponent_d`), and the cup product multiplies the restrictions
+along the front and back faces, so all identities above reduce to identities between maps of
+vertices. The maps induced by morphisms of families and of presheaves act on factors and
+restrictions by restriction maps and by components of the morphism
+({forward}`TauCeti.CategoryTheory.cechComponent_cechComplexMap`,
+{forward}`TauCeti.CategoryTheory.cechFace_cechComplexMap`,
+{forward}`TauCeti.CategoryTheory.cechComponent_cechComplexFunctor_map`,
+{forward}`TauCeti.CategoryTheory.cechFace_cechComplexFunctor_map`); the comparison along a functor
+acts by the restrictions along the product comparison maps
+({forward}`TauCeti.CategoryTheory.cechComponent_cechComplexCompIso_hom`,
+{forward}`TauCeti.CategoryTheory.cechFace_cechComplexCompIso_hom`). For a terminal object $`T`, the
+augmentation $`F(T) \to \check{C}^0(U, F)` restricts a section to every factor
+({forward}`TauCeti.CategoryTheory.cechComponent_cechAugmentation_f_zero`,
+{forward}`TauCeti.CategoryTheory.cechFace_cechAugmentation_f_zero`).
 
 ## References
 
@@ -92,13 +102,15 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {ι : Type w} {U : 
 section Components
 
 variable (U F) in
-/-- The Čech complex, for the family `U`, of the presheaf of `R`-modules underlying a presheaf of
-`R`-algebras `F`. Its degree `m` term is the product over `a : Fin (m + 1) → ι` of the algebras
-`F(U (a 0) × ⋯ × U (a m))`. -/
+/-- The Čech complex, for the family {lean}`U`, of the presheaf of {lean}`R`-modules underlying a
+presheaf of {lean}`R`-algebras {lean}`F`. Its degree $`m` term is the product over
+$`a : \operatorname{Fin}(m + 1) \to \iota` of the algebras
+$`F(U(a(0)) \times \cdots \times U(a(m)))`. -/
 abbrev cechAlgebraComplex : CochainComplex (ModuleCat.{w} R) ℕ :=
   (cechComplexFunctor U).obj (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R))
 
-/-- The factor indexed by `a` of a Čech `m`-cochain, an element of `F(U (a 0) × ⋯ × U (a m))`. -/
+/-- The factor indexed by {lean}`a` of a Čech {lean}`m`-cochain, an element of
+$`F(U(a(0)) \times \cdots \times U(a(m)))`. -/
 def cechComponent {m : ℕ} (a : Fin (m + 1) → ι) :
     (cechAlgebraComplex U F).X m →ₗ[R] F.obj (op (∏ᶜ fun j ↦ U (a j))) :=
   (Pi.π (fun a : Fin (m + 1) → ι ↦ (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)).obj
@@ -127,17 +139,20 @@ theorem cechComponent_cechOfComponents {m : ℕ}
   ModuleCat.piIsoPi_inv_kernel_ι_apply (fun a : Fin (m + 1) → ι ↦
     (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)).obj (op (∏ᶜ fun j ↦ U (a j)))) a f
 
-/-- The restriction of a Čech `m`-cochain `c` along a map `σ : Fin (m + 1) → Fin (n + 1)` of
-vertices, at `k : Fin (n + 1) → ι`: the factor of `c` indexed by `k ∘ σ`, restricted along the
-projection `U (k 0) × ⋯ × U (k n) ⟶ U (k (σ 0)) × ⋯ × U (k (σ m))`. For the coface maps
-`σ = j.succAbove` these are the terms of the Čech differential (`cechFace_d`), and the cup product
-multiplies the restrictions along the front and back faces (`cechComponent_cechCup`). -/
+/-- The restriction of a Čech {lean}`m`-cochain $`c` along a map
+{lean}`σ : Fin (m + 1) → Fin (n + 1)` of vertices, at {lean}`k : Fin (n + 1) → ι`: the factor of
+$`c` indexed by $`k \circ \sigma`, restricted along the projection
+$`U(k(0)) \times \cdots \times U(k(n)) \longrightarrow U(k(\sigma(0))) \times \cdots \times U(k(\sigma(m)))`.
+For the coface maps $`\sigma` = {name}`Fin.succAbove` $`j` these are the terms of the Čech
+differential ({forward}`cechFace_d`), and the cup product multiplies the restrictions along the
+front and back faces ({forward}`cechComponent_cechCup`). -/
 def cechFace {m n : ℕ} (k : Fin (n + 1) → ι) (σ : Fin (m + 1) → Fin (n + 1)) :
     (cechAlgebraComplex U F).X m →ₗ[R] F.obj (op (∏ᶜ fun j ↦ U (k j))) :=
   (F.map (Pi.lift fun x ↦ Pi.π (fun j ↦ U (k j)) (σ x)).op).hom.toLinearMap ∘ₗ
     cechComponent (k ∘ σ)
 
-/-- The restriction along `σ` is the restriction of the factor indexed by `k ∘ σ`. -/
+/-- The restriction along {lean}`σ` is the restriction of the factor indexed by $`k \circ \sigma`.
+-/
 theorem cechFace_apply {m n : ℕ} (k : Fin (n + 1) → ι) (σ : Fin (m + 1) → Fin (n + 1))
     (c : (cechAlgebraComplex U F).X m) :
     cechFace k σ c =
@@ -162,12 +177,13 @@ theorem map_cechFace {l m n : ℕ} (k : Fin (n + 1) → ι) (τ : Fin (m + 1) �
   rw [cechFace_apply, cechFace_apply, ← AlgCat.comp_apply, ← F.map_comp, ← op_comp]
   exact congrArg (fun g ↦ (F.map g.op).hom (cechComponent (k ∘ τ ∘ σ) c)) this
 
-/-- Reading a factor formula of a map of Čech complexes on cochains: if the factor indexed by `k` of
-a map `f` is the combination `∑ i ∈ s, z i • (π_(k ∘ σ i) ≫ F(σ i))` of projections followed by
-restrictions along maps `σ i` of vertices, then the factor indexed by `k` of `f c` is the same
-combination `∑ i ∈ s, z i • cechFace k (σ i) c` of restrictions of `c`. This turns the factor
-formulas of maps of Čech complexes, proved in a general preadditive category, into formulas for
-algebra-valued cochains. -/
+/-- Reading a factor formula of a map of Čech complexes on cochains: if the factor indexed by
+{lean}`k` of a map {lean}`f` is the combination
+$`\sum_{i \in s} z(i) \cdot (\pi_{k \circ \sigma(i)} \gg F(\sigma(i)))` of projections followed by
+restrictions along maps $`\sigma i` of vertices, then the factor indexed by {lean}`k` of {lean}`f c`
+is the same combination {lean}`∑ i ∈ s, z i • cechFace k (σ i) c` of restrictions of {lean}`c`. This
+turns the factor formulas of maps of Čech complexes, proved in a general preadditive category, into
+formulas for algebra-valued cochains. -/
 theorem cechComponent_eq_sum_of_comp_π_eq {κ : Type*} {m n : ℕ}
     {f : (cechAlgebraComplex U F).X m ⟶ (cechAlgebraComplex U F).X n} {k : Fin (n + 1) → ι}
     {s : Finset κ} {z : κ → ℤ} {σ : κ → Fin (m + 1) → Fin (n + 1)}
@@ -187,8 +203,9 @@ theorem cechComponent_eq_sum_of_comp_π_eq {κ : Type*} {m n : ℕ}
   -- indexed by the products `∏ᶜ fun j ↦ U (a j)`
   rfl
 
-/-- The factors of the Čech differential: the factor of `d c` indexed by `k : Fin (n + 2) → ι` is
-the alternating sum of the restrictions of `c` along the coface maps `m.succAbove`. -/
+/-- The factors of the Čech differential: the factor of $`d(c)` indexed by
+{lean}`k : Fin (n + 2) → ι` is the alternating sum of the restrictions of {lean}`c` along the coface
+maps {name}`Fin.succAbove` $`m`. -/
 theorem cechComponent_d {n : ℕ} (k : Fin (n + 2) → ι) (c : (cechAlgebraComplex U F).X n) :
     cechComponent k (((cechAlgebraComplex U F).d n (n + 1)).hom c) =
       ∑ m : Fin (n + 2), (-1 : ℤ) ^ (m : ℕ) • cechFace k m.succAbove c :=
@@ -209,9 +226,10 @@ end Components
 
 section Maps
 
-/-- The factors of the map of Čech complexes `Č(V, F) ⟶ Č(U, F)` induced by a morphism of families
-`φ : U ⟶ V`: the factor indexed by `k` is the factor indexed by `φ.f ∘ k`, restricted along the
-product of the morphisms `φ.φ (k j)`. -/
+/-- The factors of the map of Čech complexes $`\check{C}(V, F) \longrightarrow \check{C}(U, F)`
+induced by a morphism of families $`\varphi : U \longrightarrow V`: the factor indexed by {lean}`k`
+is the factor indexed by {lean}`φ.f ∘ k`, restricted along the product of the morphisms
+{lean}`fun j ↦ φ.φ (k j)`. -/
 @[simp]
 theorem cechComponent_cechComplexMap {κ : Type w} {V : κ → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) {m : ℕ} (k : Fin (m + 1) → ι)
@@ -222,8 +240,9 @@ theorem cechComponent_cechComplexMap {κ : Type w} {V : κ → C}
   congrArg (fun f ↦ f.hom c)
     (cechComplexMap_f_π (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)) φ m k)
 
-/-- The restrictions of the map of Čech complexes induced by a morphism of families `φ : U ⟶ V`
-are the restrictions along the product of the morphisms `φ.φ (k j)`. -/
+/-- The restrictions of the map of Čech complexes induced by a morphism of families
+$`\varphi : U \longrightarrow V` are the restrictions along the product of the morphisms
+{lean}`fun j ↦ φ.φ (k j)`. -/
 @[simp]
 theorem cechFace_cechComplexMap {κ : Type w} {V : κ → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) {m l : ℕ} (k : Fin (l + 1) → ι)
@@ -242,7 +261,7 @@ theorem cechFace_cechComplexMap {κ : Type w} {V : κ → C}
   rfl
 
 /-- The factors of the map of Čech complexes induced by a morphism of presheaves of algebras
-`α : F ⟶ G` are the images of the factors under the components of `α`. -/
+$`\alpha : F \longrightarrow G` are the images of the factors under the components of {lean}`α`. -/
 @[simp]
 theorem cechComponent_cechComplexFunctor_map {G : Cᵒᵖ ⥤ AlgCat.{w} R} (α : F ⟶ G) {m : ℕ}
     (k : Fin (m + 1) → ι) (c : (cechAlgebraComplex U F).X m) :
@@ -254,7 +273,8 @@ theorem cechComponent_cechComplexFunctor_map {G : Cᵒᵖ ⥤ AlgCat.{w} R} (α 
     (Functor.whiskerRight α (forget₂ (AlgCat.{w} R) (ModuleCat.{w} R))) m k)
 
 /-- The restrictions of the map of Čech complexes induced by a morphism of presheaves of algebras
-`α : F ⟶ G` are the images of the restrictions under the components of `α`. -/
+$`\alpha : F \longrightarrow G` are the images of the restrictions under the components of
+{lean}`α`. -/
 @[simp]
 theorem cechFace_cechComplexFunctor_map {G : Cᵒᵖ ⥤ AlgCat.{w} R} (α : F ⟶ G) {m l : ℕ}
     (k : Fin (l + 1) → ι) (σ : Fin (m + 1) → Fin (l + 1)) (c : (cechAlgebraComplex U F).X m) :
@@ -266,8 +286,9 @@ theorem cechFace_cechComplexFunctor_map {G : Cᵒᵖ ⥤ AlgCat.{w} R} (α : F �
   -- the products `∏ᶜ fun j ↦ U ((k ∘ σ) j)` and `∏ᶜ fun x ↦ U (k (σ x))` are the same object
   rfl
 
-/-- The factors of the augmentation `F(T) → Č⁰(U, F)` for a terminal object `T`: the factor indexed
-by `a` of the augmentation of a section `s` over `T` is the restriction of `s`. -/
+/-- The factors of the augmentation $`F(T) \to \check{C}^0(U, F)` for a terminal object {lean}`T`:
+the factor indexed by {lean}`a` of the augmentation of a section {lean}`s` over {lean}`T` is the
+restriction of {lean}`s`. -/
 theorem cechComponent_cechAugmentation_f_zero {T : C} (hT : IsTerminal T) (a : Fin 1 → ι)
     (s : F.obj (op T)) :
     cechComponent a
@@ -276,8 +297,9 @@ theorem cechComponent_cechAugmentation_f_zero {T : C} (hT : IsTerminal T) (a : F
   congrArg (fun f ↦ ModuleCat.Hom.hom f s)
     (cechAugmentation_f_zero_comp_π U hT (F ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)) a)
 
-/-- The restrictions of the augmentation `F(T) → Č⁰(U, F)` for a terminal object `T`: every
-restriction of the augmentation of a section `s` over `T` is the restriction of `s`. -/
+/-- The restrictions of the augmentation $`F(T) \to \check{C}^0(U, F)` for a terminal object
+{lean}`T`: every restriction of the augmentation of a section {lean}`s` over {lean}`T` is the
+restriction of {lean}`s`. -/
 theorem cechFace_cechAugmentation_f_zero {T : C} (hT : IsTerminal T) {n : ℕ}
     (k : Fin (n + 1) → ι) (σ : Fin 1 → Fin (n + 1)) (s : F.obj (op T)) :
     cechFace k σ
@@ -298,11 +320,12 @@ section Cup
 
 variable (p q n : ℕ) (h : p + q = n)
 
-/-- The **cup product** of Čech cochains of a presheaf of algebras: for `a` of degree `p` and `b` of
-degree `q`, the factor of `a ⌣ b` indexed by `k : Fin (p + q + 1) → ι` is
-`a(k 0, …, k p) · b(k p, …, k (p + q))`, the factor of `a` on the front `p`-face and the factor of
-`b` on the back `q`-face, both restricted to `U (k 0) × ⋯ × U (k (p + q))`
-(`cechComponent_cechCup`). -/
+/-- The *cup product* of Čech cochains of a presheaf of algebras: for $`a` of degree {lean}`p` and
+$`b` of degree {lean}`q`, the factor of $`a \smile b` indexed by
+$`k : \operatorname{Fin}(p + q + 1) \to \iota` is
+$`a(k 0, \ldots, k p) \cdot b(k p, \ldots, k (p + q))`, the factor of $`a` on the front
+{lean}`p`-face and the factor of $`b` on the back {lean}`q`-face, both restricted to
+$`U (k 0) \times \cdots \times U (k (p + q))` ({forward}`cechComponent_cechCup`). -/
 def cechCup : (cechAlgebraComplex U F).X p →ₗ[R] (cechAlgebraComplex U F).X q →ₗ[R]
     (cechAlgebraComplex U F).X n :=
   LinearMap.mk₂ R
@@ -319,8 +342,8 @@ def cechCup : (cechAlgebraComplex U F).X p →ₗ[R] (cechAlgebraComplex U F).X 
 
 variable {p q n}
 
-/-- The factors of a cup product: the factor of `a` on the front face times the factor of `b` on the
-back face. -/
+/-- The factors of a cup product: the factor of {lean}`a` on the front face times the factor of
+{lean}`b` on the back face. -/
 @[simp]
 theorem cechComponent_cechCup (k : Fin (n + 1) → ι) (a : (cechAlgebraComplex U F).X p)
     (b : (cechAlgebraComplex U F).X q) :
@@ -339,8 +362,9 @@ theorem cechFace_cechCup {m : ℕ} (k : Fin (m + 1) → ι) (σ : Fin (n + 1) �
         cechFace k (σ ∘ fun i ↦ Fin.cast (by omega) (Fin.natAdd p i)) b := by
   rw [cechFace_apply, cechComponent_cechCup, map_mul, map_cechFace, map_cechFace]
 
-/-- The **Leibniz rule** for the Čech cup product:
-`d (a ⌣ b) = d a ⌣ b + (-1) ^ p a ⌣ d b` for a cochain `a` of degree `p`. -/
+/-- The *Leibniz rule* for the Čech cup product:
+$`d(a \smile b) = d(a) \smile b + (-1)^p \, a \smile d(b)` for a cochain {lean}`a` of degree
+{lean}`p`. -/
 theorem d_cechCup (a : (cechAlgebraComplex U F).X p) (b : (cechAlgebraComplex U F).X q) :
     ((cechAlgebraComplex U F).d n (n + 1)).hom (cechCup p q n h a b) =
       cechCup (p + 1) q (n + 1) (by omega) (((cechAlgebraComplex U F).d p (p + 1)).hom a) b +
@@ -360,15 +384,16 @@ theorem d_cechCup_eq_zero {a : (cechAlgebraComplex U F).X p} {b : (cechAlgebraCo
     ((cechAlgebraComplex U F).d n (n + 1)).hom (cechCup p q n h a b) = 0 := by
   rw [d_cechCup, ha, hb, map_zero, map_zero, LinearMap.zero_apply, smul_zero, add_zero]
 
-/-- A coboundary times a cocycle is a coboundary: `d x ⌣ b = d (x ⌣ b)` when `d b = 0`. -/
+/-- A coboundary times a cocycle is a coboundary: $`d(x) \smile b = d(x \smile b)` when $`d(b) = 0`.
+-/
 theorem cechCup_d_left (x : (cechAlgebraComplex U F).X p) {b : (cechAlgebraComplex U F).X q}
     (hb : ((cechAlgebraComplex U F).d q (q + 1)).hom b = 0) :
     cechCup (p + 1) q (n + 1) (by omega) (((cechAlgebraComplex U F).d p (p + 1)).hom x) b =
       ((cechAlgebraComplex U F).d n (n + 1)).hom (cechCup p q n h x b) := by
   rw [d_cechCup, hb, map_zero, smul_zero, add_zero]
 
-/-- A cocycle times a coboundary is a coboundary: `a ⌣ d y = (-1) ^ p d (a ⌣ y)` when `d a = 0`
-and `a` has degree `p`. -/
+/-- A cocycle times a coboundary is a coboundary: $`a \smile d(y) = (-1)^p \, d(a \smile y)` when
+$`d(a) = 0` and {lean}`a` has degree {lean}`p`. -/
 theorem cechCup_d_right {a : (cechAlgebraComplex U F).X p} (y : (cechAlgebraComplex U F).X q)
     (ha : ((cechAlgebraComplex U F).d p (p + 1)).hom a = 0) :
     cechCup p (q + 1) (n + 1) (by omega) a (((cechAlgebraComplex U F).d q (q + 1)).hom y) =
@@ -376,7 +401,7 @@ theorem cechCup_d_right {a : (cechAlgebraComplex U F).X p} (y : (cechAlgebraComp
   rw [d_cechCup, ha, map_zero, LinearMap.zero_apply, zero_add, smul_smul, ← pow_add, ← two_mul,
     pow_mul, neg_one_sq, one_pow, one_smul]
 
-/-- **Associativity** of the Čech cup product, at the level of cochains. -/
+/-- *Associativity* of the Čech cup product, at the level of cochains. -/
 theorem cechCup_assoc {r m l : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ : q + r = l)
     (h₄ : p + l = n) (a : (cechAlgebraComplex U F).X p) (b : (cechAlgebraComplex U F).X q)
     (c : (cechAlgebraComplex U F).X r) :
@@ -388,16 +413,16 @@ theorem cechCup_assoc {r m l : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ 
       (cechFace_eq_of_val _ fun i ↦ by grind)
 
 variable (U F) in
-/-- The **unit cochain**: the Čech `0`-cochain all of whose factors are `1`. -/
+/-- The *unit cochain*: the Čech $`0`-cochain all of whose factors are $`1`. -/
 def cechOne : (cechAlgebraComplex U F).X 0 :=
   cechOfComponents fun _ ↦ 1
 
-/-- Every factor of the unit cochain is `1`. -/
+/-- Every factor of the unit cochain is $`1`. -/
 @[simp]
 theorem cechComponent_cechOne (a : Fin 1 → ι) : cechComponent a (cechOne U F) = 1 :=
   cechComponent_cechOfComponents _ a
 
-/-- Every restriction of the unit cochain is `1`. -/
+/-- Every restriction of the unit cochain is $`1`. -/
 @[simp]
 theorem cechFace_cechOne {m : ℕ} (k : Fin (m + 1) → ι) (σ : Fin 1 → Fin (m + 1)) :
     cechFace k σ (cechOne U F) = 1 := by
@@ -426,8 +451,9 @@ theorem cechCup_cechOne (a : (cechAlgebraComplex U F).X p) :
 
 section Naturality
 
-/-- **Naturality under refinement.** The map of Čech complexes `Č(V, F) ⟶ Č(U, F)` induced by a
-morphism of families `φ : U ⟶ V`, such as a refinement of open covers, preserves cup products. -/
+/-- *Naturality under refinement.* The map of Čech complexes
+$`\check{C}(V, F) \longrightarrow \check{C}(U, F)` induced by a morphism of families
+$`\varphi : U \longrightarrow V`, such as a refinement of open covers, preserves cup products. -/
 theorem cechComplexMap_cechCup {κ : Type w} {V : κ → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (a : (cechAlgebraComplex V F).X p)
     (b : (cechAlgebraComplex V F).X q) :
@@ -439,8 +465,8 @@ theorem cechComplexMap_cechCup {κ : Type w} {V : κ → C}
   rw [cechComponent_cechComplexMap, cechComponent_cechCup, cechComponent_cechCup, map_mul,
     cechFace_cechComplexMap, cechFace_cechComplexMap]
 
-/-- **Naturality in the coefficients.** A morphism of presheaves of algebras `α : F ⟶ G` induces a
-map of Čech complexes preserving cup products. -/
+/-- *Naturality in the coefficients.* A morphism of presheaves of algebras
+$`\alpha : F \longrightarrow G` induces a map of Čech complexes preserving cup products. -/
 theorem cechComplexFunctor_map_cechCup {G : Cᵒᵖ ⥤ AlgCat.{w} R} (α : F ⟶ G)
     (a : (cechAlgebraComplex U F).X p) (b : (cechAlgebraComplex U F).X q) :
     (((cechComplexFunctor U).map
@@ -479,10 +505,12 @@ section Comparison
 variable {D : Type*} [Category D] [HasFiniteProducts D] (G : C ⥤ D) {Q : Dᵒᵖ ⥤ AlgCat.{w} R}
   (hG : ∀ (n : ℕ) (a : Fin (n + 1) → ι), IsIso (piComparison G fun j ↦ U (a j)))
 
-/-- The factors of the comparison `Č(G ∘ U, Q) ≅ Č(U, G.op ⋙ Q)` of Čech complexes along a functor
-`G` preserving the products of members: the factor indexed by `k` is the image of the factor of
-the same index under `Q` applied to the comparison map
-`G(U (k 0) × ⋯ × U (k m)) ⟶ G (U (k 0)) × ⋯ × G (U (k m))`. -/
+/-- The factors of the comparison
+$`\check{C}(G \circ U, Q) \cong \check{C}(U, G^{\mathrm{op}} \ggg Q)` of Čech complexes along a
+functor {lean}`G` preserving the products of members: the factor indexed by {lean}`k` is the image
+of the factor of the same index under {lean}`Q` applied to the comparison map
+$`G(U(k(0)) \times \cdots \times U(k(m))) \longrightarrow G(U(k(0))) \times \cdots \times G(U(k(m)))`.
+-/
 theorem cechComponent_cechComplexCompIso_hom {m : ℕ} (k : Fin (m + 1) → ι)
     (c : (cechAlgebraComplex (fun i ↦ G.obj (U i)) Q).X m) :
     cechComponent (F := G.op ⋙ Q) k
@@ -492,8 +520,9 @@ theorem cechComponent_cechComplexCompIso_hom {m : ℕ} (k : Fin (m + 1) → ι)
   congrArg (fun f ↦ f.hom c)
     (cechComplexCompIso_hom_f_π G U (Q ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)) hG m k)
 
-/-- The restrictions of the comparison `Č(G ∘ U, Q) ≅ Č(U, G.op ⋙ Q)` are the images of the
-restrictions under `Q` applied to the comparison maps of products. -/
+/-- The restrictions of the comparison
+$`\check{C}(G \circ U, Q) \cong \check{C}(U, G^{\mathrm{op}} \ggg Q)` are the images of the
+restrictions under {lean}`Q` applied to the comparison maps of products. -/
 theorem cechFace_cechComplexCompIso_hom {m l : ℕ} (k : Fin (l + 1) → ι)
     (σ : Fin (m + 1) → Fin (l + 1)) (c : (cechAlgebraComplex (fun i ↦ G.obj (U i)) Q).X m) :
     cechFace (F := G.op ⋙ Q) k σ
@@ -509,8 +538,8 @@ theorem cechFace_cechComplexCompIso_hom {m l : ℕ} (k : Fin (l + 1) → ι)
     Functor.op_map, Quiver.Hom.unop_op, ← AlgCat.comp_apply, ← AlgCat.comp_apply, ← Q.map_comp,
     ← Q.map_comp, ← op_comp, ← op_comp, this]
 
-/-- The comparison `Č(G ∘ U, Q) ≅ Č(U, G.op ⋙ Q)` of Čech complexes along a functor `G` preserving
-the products of members preserves cup products. -/
+/-- The comparison $`\check{C}(G \circ U, Q) \cong \check{C}(U, G^{\mathrm{op}} \ggg Q)` of Čech
+complexes along a functor {lean}`G` preserving the products of members preserves cup products. -/
 theorem cechComplexCompIso_hom_cechCup
     (a : (cechAlgebraComplex (fun i ↦ G.obj (U i)) Q).X p)
     (b : (cechAlgebraComplex (fun i ↦ G.obj (U i)) Q).X q) :
@@ -525,7 +554,8 @@ theorem cechComplexCompIso_hom_cechCup
   rw [cechComponent_cechComplexCompIso_hom, cechComponent_cechCup, cechComponent_cechCup, map_mul,
     cechFace_cechComplexCompIso_hom, cechFace_cechComplexCompIso_hom]
 
-/-- The inverse comparison `Č(U, G.op ⋙ Q) ≅ Č(G ∘ U, Q)` preserves cup products. -/
+/-- The inverse comparison $`\check{C}(U, G^{\mathrm{op}} \ggg Q) \cong \check{C}(G \circ U, Q)`
+preserves cup products. -/
 theorem cechComplexCompIso_inv_cechCup (a : (cechAlgebraComplex U (G.op ⋙ Q)).X p)
     (b : (cechAlgebraComplex U (G.op ⋙ Q)).X q) :
     ((cechComplexCompIso G U (Q ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)) hG).inv.f n).hom
@@ -543,7 +573,8 @@ theorem cechComplexCompIso_inv_cechCup (a : (cechAlgebraComplex U (G.op ⋙ Q)).
   refine (Function.LeftInverse.injective he') ?_
   rw [he, cechComplexCompIso_hom_cechCup, he, he]
 
-/-- The comparison `Č(G ∘ U, Q) ≅ Č(U, G.op ⋙ Q)` of Čech complexes preserves the unit cochain. -/
+/-- The comparison $`\check{C}(G \circ U, Q) \cong \check{C}(U, G^{\mathrm{op}} \ggg Q)` of Čech
+complexes preserves the unit cochain. -/
 @[simp]
 theorem cechComplexCompIso_hom_cechOne :
     ((cechComplexCompIso G U (Q ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)) hG).hom.f 0).hom
@@ -553,7 +584,8 @@ theorem cechComplexCompIso_hom_cechOne :
     rw [cechComponent_cechComplexCompIso_hom, cechComponent_cechOne, cechComponent_cechOne,
       map_one]
 
-/-- The inverse comparison `Č(U, G.op ⋙ Q) ≅ Č(G ∘ U, Q)` preserves the unit cochain. -/
+/-- The inverse comparison $`\check{C}(U, G^{\mathrm{op}} \ggg Q) \cong \check{C}(G \circ U, Q)`
+preserves the unit cochain. -/
 @[simp]
 theorem cechComplexCompIso_inv_cechOne :
     ((cechComplexCompIso G U (Q ⋙ forget₂ (AlgCat.{w} R) (ModuleCat.{w} R)) hG).inv.f 0).hom

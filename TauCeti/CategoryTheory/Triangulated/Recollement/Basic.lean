@@ -7,35 +7,40 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the restriction functor of a recollement
 
-In a recollement of triangulated categories `Z`, `D`, `U` one has functors `i* ⊣ i_* ⊣ i!` between
-`Z` and `D`, functors `j_! ⊣ j* ⊣ j_*` between `U` and `D`, and `j* i_* = 0`. This file proves
-consequences of these data with plain arguments, without bundling the recollement.
+In a recollement of triangulated categories $`Z`, $`D`, $`U` one has functors
+$`i^* \dashv i_* \dashv i^!` between $`Z` and $`D`, functors $`j_! \dashv j^* \dashv j_*` between
+$`U` and $`D`, and $`j^* i_* = 0`. This file proves consequences of these data with plain arguments,
+without bundling the recollement.
 
-The vanishing `i* j_! = 0` and `i! j_* = 0`, which holds for adjunctions in general, is in
-`CategoryTheory.Adjunction.isZero_comp_left_obj` and
-`CategoryTheory.Adjunction.isZero_comp_right_obj`.
+The vanishing $`i^* j_! = 0` and $`i^! j_* = 0`, which holds for adjunctions in general, is in
+{name (scope := "TauCeti.CategoryTheory.Adjunction.IsZero")}`CategoryTheory.Adjunction.isZero_comp_left_obj`
+and
+{name (scope := "TauCeti.CategoryTheory.Adjunction.IsZero")}`CategoryTheory.Adjunction.isZero_comp_right_obj`.
 
-If an object `X` is the middle object of a distinguished triangle `j_! j* X → X → i_* Y → `, then
-`j* X` is zero if and only if `X` is in the essential image of `i_*`. If each object of `D` has such
-a triangle, the kernel of `j*` is the essential image of `i_*`.
+If an object $`X` is the middle object of a distinguished triangle $`j_! j^* X \to X \to i_* Y \to`,
+then $`j^* X` is zero if and only if $`X` is in the essential image of $`i_*`. If each object of
+$`D` has such a triangle, the kernel of $`j^*` is the essential image of $`i_*`.
 
-In the statements, `F`, `G` and `R` stand for `j_!`, `j*` and `i_*`.
+In the statements, $`F`, $`G` and $`R` stand for $`j_!`, $`j^*` and $`i_*`.
 
 ## Main results
 
-* `CategoryTheory.Pretriangulated.Triangle.isZero_obj_iff_mem_essImage`: for an object `X` in a
-  distinguished triangle as above, `G X` is zero if and only if `X` is in the essential image of
-  `R`.
-* `TauCeti.CategoryTheory.Recollement.kernel_eq_essImage`: if each object has such a triangle, the
-  kernel of `G` is the essential image of `R`.
+* {forward}`CategoryTheory.Pretriangulated.Triangle.isZero_obj_iff_mem_essImage`: for an object $`X`
+  in a distinguished triangle as above, $`G(X)` is zero if and only if $`X` is in the essential
+  image of $`R`.
+* {forward}`TauCeti.CategoryTheory.Recollement.kernel_eq_essImage`: if each object has such a
+  triangle, the kernel of $`G` is the essential image of $`R`.
 
 ## References
 
-* A. A. Beilinson, J. Bernstein and P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982),
+* A. A. Beilinson, J. Bernstein and P. Deligne, _Faisceaux pervers_, Astérisque 100 (1982),
   Section 1.4.
 -/
 
@@ -49,10 +54,10 @@ variable [HasZeroMorphisms U] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [Pretriangulated D]
   {F : U ⥤ D} {G : D ⥤ U} {R : Z ⥤ D}
 
-/-- Let `T` be a distinguished triangle with middle object `X`, whose first object is `F (G X)` and
-whose third object is in the essential image of `R`. Suppose that `F` preserves zero morphisms and
-that `G (R z)` is zero for each `z`. Then `G X` is zero if and only if `X` is in the essential
-image of `R`. -/
+/-- Let {lean}`T` be a distinguished triangle with middle object $`X`, whose first object is
+$`F(G(X))` and whose third object is in the essential image of {lean}`R`. Suppose that {lean}`F`
+preserves zero morphisms and that $`G(R(z))` is zero for each $`z`. Then $`G(X)` is zero if and only
+if $`X` is in the essential image of {lean}`R`. -/
 theorem CategoryTheory.Pretriangulated.Triangle.isZero_obj_iff_mem_essImage (T : Triangle D)
     (hT : T ∈ distTriang D) [F.PreservesZeroMorphisms] (e : T.obj₁ ≅ F.obj (G.obj T.obj₂))
     (h₃ : R.essImage T.obj₃) (hGR : ∀ z, IsZero (G.obj (R.obj z))) :
@@ -61,10 +66,10 @@ theorem CategoryTheory.Pretriangulated.Triangle.isZero_obj_iff_mem_essImage (T :
   have : IsIso T.mor₂ := (T.isZero₁_iff_isIso₂ hT).1 ((F.map_isZero h).of_iso e)
   exact Functor.essImage.ofIso (asIso T.mor₂).symm h₃
 
-/-- **The kernel of `j*` is the essential image of `i_*`.** Suppose that `F` preserves zero
-morphisms, that `G (R z)` is zero for each `z`, and that each object `X` of `D` is in a
-distinguished triangle `F (G X) → X → R z → `. Then the kernel of `G` is the essential image of
-`R`. -/
+/-- *The kernel of $`j^*` is the essential image of $`i_*`.* Suppose that {lean}`F` preserves zero
+morphisms, that $`G(R(z))` is zero for each $`z`, and that each object $`X` of {lean}`D` is in a
+distinguished triangle $`F(G(X)) \to X \to R(z) \to`. Then the kernel of {lean}`G` is the essential
+image of {lean}`R`. -/
 theorem TauCeti.CategoryTheory.Recollement.kernel_eq_essImage [F.PreservesZeroMorphisms]
     (hGR : ∀ z, IsZero (G.obj (R.obj z)))
     (h : ∀ X : D, ∃ (z : Z) (f : F.obj (G.obj X) ⟶ X) (g : X ⟶ R.obj z)

@@ -7,39 +7,43 @@ module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Homology
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded commutativity of the cup product on Čech cohomology
 
-Let `C` be a thin category with finite products, for instance the opens of a topological space,
-`U : ι → C` a family of objects and `F` a presheaf of commutative `R`-algebras on `C`, for
-instance the sheaf of locally constant functions with values in a commutative ring `R`. The cup
-product on Čech cohomology (`TauCeti.CategoryTheory.cechCupHomology`) is **graded commutative**:
+Let $`C` be a thin category with finite products, for instance the opens of a topological space,
+$`U : \iota \to C` a family of objects and $`F` a presheaf of commutative $`R`-algebras on $`C`, for
+instance the sheaf of locally constant functions with values in a commutative ring $`R`. The cup
+product on Čech cohomology ({name}`TauCeti.CategoryTheory.cechCupHomology`) is *graded commutative*:
 
-`β ⌣ α = (-1) ^ (p q) α ⌣ β`
+$`\beta \smile \alpha = (-1)^{pq} \, \alpha \smile \beta`
 
-for classes `α` of degree `p` and `β` of degree `q`
-(`TauCeti.CategoryTheory.cechCupHomology_comm`). Together with associativity and the unit of
-`TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Homology`, this makes
-`⊕ₚ Hᵖ(U, F)` a graded-commutative graded `R`-algebra. In particular a class of odd degree
-anticommutes with itself, so its square vanishes when `2` is invertible in `R`
-(`TauCeti.CategoryTheory.cechCupHomology_self_eq_zero_of_odd`), for instance over `ℚ`.
+for classes $`\alpha` of degree $`p` and $`\beta` of degree $`q`
+({forward}`TauCeti.CategoryTheory.cechCupHomology_comm`). Together with associativity and the unit
+of {module}`TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Homology`, this makes
+$`\bigoplus_p H^p(U, F)` a graded-commutative graded $`R`-algebra. In particular a class of odd
+degree anticommutes with itself, so its square vanishes when $`2` is invertible in $`R`
+({forward}`TauCeti.CategoryTheory.cechCupHomology_self_eq_zero_of_odd`), for instance over
+$`\mathbb{Q}`.
 
-The cup product is not graded commutative on cochains: it multiplies the front face of one
-cochain with the back face of the other. The order-reversing operator `τ` of
-`TauCeti.CategoryTheory.cechReverse` exchanges front and back faces,
-`τ (τ b ⌣ τ a) = (-1) ^ (p q) a ⌣ b` (`TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse`),
-and in a thin category it induces the identity on cohomology
-(`TauCeti.CategoryTheory.homologyMap_cechReverse_app`), so it fixes the class of every cocycle
-(`TauCeti.CategoryTheory.homologyπ_moduleCatCyclesMk_cechReverse`). These two facts give graded
-commutativity on cohomology.
+The cup product is not graded commutative on cochains: it multiplies the front face of one cochain
+with the back face of the other. The order-reversing operator $`\tau` of
+{name}`TauCeti.CategoryTheory.cechReverse` exchanges front and back faces,
+$`\tau(\tau b \smile \tau a) = (-1)^{pq} \, a \smile b`
+({name}`TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse`), and in a thin category it induces
+the identity on cohomology ({name}`TauCeti.CategoryTheory.homologyMap_cechReverse_app`), so it fixes
+the class of every cocycle ({name}`TauCeti.CategoryTheory.homologyπ_moduleCatCyclesMk_cechReverse`).
+These two facts give graded commutativity on cohomology.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.cechCupHomology_comm`: graded commutativity of the cup product on Čech
-  cohomology.
-* `TauCeti.CategoryTheory.cechCupHomology_self_eq_zero_of_odd`: when `2` is invertible, the cup
-  square of a class of odd degree vanishes.
+* {forward}`TauCeti.CategoryTheory.cechCupHomology_comm`: graded commutativity of the cup product on
+  Čech cohomology.
+* {forward}`TauCeti.CategoryTheory.cechCupHomology_self_eq_zero_of_odd`: when $`2` is invertible,
+  the cup square of a class of odd degree vanishes.
 
 ## References
 
@@ -60,9 +64,9 @@ namespace TauCeti.CategoryTheory
 variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] [Quiver.IsThin C] {ι : Type w}
   {U : ι → C} {R : Type u'} [CommRing R] {F : Cᵒᵖ ⥤ AlgCat.{w} R}
 
-/-- **Graded commutativity** of the cup product on Čech cohomology: for a presheaf of commutative
-algebras on a thin category, `β ⌣ α = (-1) ^ (p q) α ⌣ β` for classes `α` of degree `p` and `β`
-of degree `q`. -/
+/-- *Graded commutativity* of the cup product on Čech cohomology: for a presheaf of commutative
+algebras on a thin category, $`\beta \smile \alpha = (-1)^{pq} \, \alpha \smile \beta` for classes
+{lean}`α` of degree {lean}`p` and {lean}`β` of degree {lean}`q`. -/
 theorem cechCupHomology_comm (hF : ∀ X (x y : F.obj X), x * y = y * x) {p q n : ℕ}
     (h : p + q = n) (h' : q + p = n) (α : (cechAlgebraComplex U F).homology p)
     (β : (cechAlgebraComplex U F).homology q) :
@@ -80,9 +84,9 @@ theorem cechCupHomology_comm (hF : ∀ X (x y : F.obj X), x * y = y * x) {p q n 
     cechReverse_cechCup_cechReverse U hF h' y x, smul_smul, mul_comm q p, ← pow_add,
     Even.neg_one_pow ⟨_, rfl⟩, one_smul]
 
-/-- **Odd classes square to zero** when `2` is invertible: for a presheaf of commutative algebras
-on a thin category, graded commutativity makes a class `α` of odd degree anticommute with itself,
-`α ⌣ α = -(α ⌣ α)`, so `α ⌣ α = 0`. -/
+/-- *Odd classes square to zero* when $`2` is invertible: for a presheaf of commutative algebras on
+a thin category, graded commutativity makes a class {lean}`α` of odd degree anticommute with itself,
+$`\alpha \smile \alpha = -(\alpha \smile \alpha)`, so $`\alpha \smile \alpha = 0`. -/
 theorem cechCupHomology_self_eq_zero_of_odd (hF : ∀ X (x y : F.obj X), x * y = y * x)
     (h2 : IsUnit (2 : R)) {p n : ℕ} (hp : Odd p) (h : p + p = n)
     (α : (cechAlgebraComplex U F).homology p) : cechCupHomology U F p p n h α α = 0 := by

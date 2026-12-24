@@ -7,28 +7,33 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction along a morphism of bases and comparison of topologies
 
-Let `J` and `K` be Grothendieck topologies on `C` such that `K`-sheaves on the slices `Over X` are
-`J`-sheaves, for instance a finer and a coarser topology on schemes. Every `K`-sheaf on `Over Y`
-can be regarded as a `J`-sheaf, through the pushforward along the identity functor of `Over Y`.
-This file shows that this comparison commutes with the restriction
-`CategoryTheory.GrothendieckTopology.overMapPullback` of sheaves along a morphism `f : X ⟶ Y`.
+Let $`J` and $`K` be Grothendieck topologies on $`C` such that $`K`-sheaves on the slices
+$`\operatorname{Over}(X)` are $`J`-sheaves, for instance a finer and a coarser topology on schemes.
+Every $`K`-sheaf on $`\operatorname{Over}(Y)` can be regarded as a $`J`-sheaf, through the
+pushforward along the identity functor of $`\operatorname{Over}(Y)`. This file shows that this
+comparison commutes with the restriction {name}`CategoryTheory.GrothendieckTopology.overMapPullback`
+of sheaves along a morphism $`f : X \longrightarrow Y`.
 
-For instance, a sheaf on the big fpqc site of a scheme `S`, regarded as an étale sheaf and then
-restricted to the big étale site of a scheme `T` over `S`, is the restriction of the fpqc sheaf
-to the big fpqc site of `T`, regarded as an étale sheaf.
+For instance, a sheaf on the big fpqc site of a scheme $`S`, regarded as an étale sheaf and then
+restricted to the big étale site of a scheme $`T` over $`S`, is the restriction of the fpqc sheaf
+to the big fpqc site of $`T`, regarded as an étale sheaf.
 
-When the category has pullbacks, a covering family in `Over Y` remains covering
-after base change along `f : X ⟶ Y`.
+When the category has pullbacks, a covering family in $`\operatorname{Over}(Y)` remains covering
+after base change along $`f : X \longrightarrow Y`.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.sheafPushforwardContinuousIdCompOverMapPullbackIso`: the
-  comparison of `K`-sheaves with `J`-sheaves commutes with `overMapPullback`.
-* `CategoryTheory.Over.ofArrows_pullback_map_mem`: pullback in the slice preserves covering
+* {forward}`CategoryTheory.GrothendieckTopology.sheafPushforwardContinuousIdCompOverMapPullbackIso`:
+  the comparison of $`K`-sheaves with $`J`-sheaves commutes with
+  {name (full := CategoryTheory.GrothendieckTopology.overMapPullback)}`overMapPullback`.
+* {forward}`CategoryTheory.Over.ofArrows_pullback_map_mem`: pullback in the slice preserves covering
   families.
 -/
 
@@ -42,9 +47,10 @@ variable {C : Type*} [Category* C] (J K : GrothendieckTopology C) (A : Type*) [C
   {X Y : C} (f : X ⟶ Y) [(𝟭 (Over X)).IsContinuous (J.over X) (K.over X)]
   [(𝟭 (Over Y)).IsContinuous (J.over Y) (K.over Y)]
 
-/-- Regarding `K`-sheaves on `Over Y` as `J`-sheaves commutes with the restriction of sheaves
-along `f : X ⟶ Y`: both composites send a `K`-sheaf `F` on `Over Y` to the presheaf
-`U ↦ F (U ⟶ X ⟶ Y)` on `Over X`. -/
+/-- Regarding {lean}`K`-sheaves on {lean}`Over Y` as {lean}`J`-sheaves commutes with the restriction
+of sheaves along $`f : X \longrightarrow Y`: both composites send a {lean}`K`-sheaf $`F` on
+{lean}`Over Y` to the presheaf $`U \mapsto F (U \longrightarrow X \longrightarrow Y)` on
+{lean}`Over X`. -/
 noncomputable def sheafPushforwardContinuousIdCompOverMapPullbackIso :
     (𝟭 (Over Y)).sheafPushforwardContinuous A (J.over Y) (K.over Y) ⋙ J.overMapPullback A f ≅
       K.overMapPullback A f ⋙ (𝟭 (Over X)).sheafPushforwardContinuous A (J.over X) (K.over X) :=

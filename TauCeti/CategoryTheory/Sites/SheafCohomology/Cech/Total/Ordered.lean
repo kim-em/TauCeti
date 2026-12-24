@@ -11,32 +11,37 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Ordered.Homotopy
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Augmentation
 import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total Čech complexes of finite families in thin categories
 
-Let `C` be a thin category with finite products, for instance the open or the compact subsets of
-a topological space, and let `P` be a presheaf of integer-graded cochain complexes on `C`. For a
-family `U` indexed by a linearly ordered type, restriction to the strictly increasing tuples is a
-homotopy equivalence from the Čech complex `Č(U, P)` to the ordered Čech complex `Čₒ(U, P)`
-(`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`), a homotopy equivalence of complexes
-of complexes. Extended by zero and totalized, it remains one, so the induced map of total
-complexes `Tot Č(U, P) ⟶ Tot Čₒ(U, P)` is a quasi-isomorphism, without any boundedness.
+Let $`C` be a thin category with finite products, for instance the open or the compact subsets of a
+topological space, and let $`P` be a presheaf of integer-graded cochain complexes on $`C`. For a
+family $`U` indexed by a linearly ordered type, restriction to the strictly increasing tuples is a
+homotopy equivalence from the Čech complex $`\check{C}(U, P)` to the ordered Čech complex
+$`\check{C}_o(U, P)` ({name}`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`), a homotopy
+equivalence of complexes of complexes. Extended by zero and totalized, it remains one, so the
+induced map of total complexes
+$`\operatorname{Tot} \check{C}(U, P) \to \operatorname{Tot} \check{C}_o(U, P)` is a
+quasi-isomorphism, without any boundedness.
 
-For a finite family, the ordered Čech complex has only finitely many nonzero columns, so the
-total complex of a quasi-isomorphism of bicomplexes into it is computed row by row. Hence, if the
-augmented Čech complex `P(T) ⟶ Č(U, P)` is exact as a complex of complexes, then the total
-augmentation `P(T) ⟶ Tot Č(U, P)` is a quasi-isomorphism
-(`TauCeti.CategoryTheory.quasiIso_cechTotalComplexAugmentation_of_quasiIso`), however unbounded
-the values of `P` are. This applies for instance when a member of the family receives a map from
-`T` (`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`): the Čech complexes of the
-restrictions of a K-presheaf to the compact subsets of a member of a finite compact cover compute
-its sections, which is the local case of Pardon's comparison of sections with compact-cover Čech
-hypercohomology.
+For a finite family, the ordered Čech complex has only finitely many nonzero columns, so the total
+complex of a quasi-isomorphism of bicomplexes into it is computed row by row. Hence, if the
+augmented Čech complex $`P(T) \to \check{C}(U, P)` is exact as a complex of complexes, then the
+total augmentation $`P(T) \to \operatorname{Tot} \check{C}(U, P)` is a quasi-isomorphism
+({forward}`TauCeti.CategoryTheory.quasiIso_cechTotalComplexAugmentation_of_quasiIso`), however
+unbounded the values of $`P` are. This applies for instance when a member of the family receives a
+map from $`T` ({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`): the Čech complexes
+of the restrictions of a K-presheaf to the compact subsets of a member of a finite compact cover
+compute its sections, which is the local case of Pardon's comparison of sections with compact-cover
+Čech hypercohomology.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quasiIso_cechTotalComplexAugmentation_of_quasiIso`: for a finite
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechTotalComplexAugmentation_of_quasiIso`: for a finite
   family in a thin category, an exact augmented Čech complex of complexes has a quasi-isomorphic
   total augmentation.
 -/
@@ -56,7 +61,8 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] [Quiver.IsThin C]
   {ι : Type w} (U : ι → C) {T : C} (hT : IsTerminal T) (P : Cᵒᵖ ⥤ CochainComplex A ℤ)
 
 /-- Restriction to the strictly increasing tuples, extended by zero and totalized, is a
-quasi-isomorphism `Tot Č(U, P) ⟶ Tot Čₒ(U, P)`: it is a homotopy equivalence. -/
+quasi-isomorphism $`\operatorname{Tot} \check{C}(U, P) \to \operatorname{Tot} \check{C}_o(U, P)`: it
+is a homotopy equivalence. -/
 instance quasiIso_total_map_extendMap_toStrictMonoCechComplex [LinearOrder ι] :
     QuasiIso (total.map (HomologicalComplex.extendMap
     ((toStrictMonoCechComplex U).app P) ComplexShape.embeddingUpNat) (ComplexShape.up ℤ)) := by
@@ -99,11 +105,12 @@ private lemma cechTotalComplexAugmentationColumn_comp_toStrictMonoCechComplex [L
     cechTotalComplexAugmentationColumn_def]
   simp
 
-/-- **Total augmentations of finite families.** Let `U` be a finite family in a thin category
-with finite products and terminal object `T`, and `P` a presheaf of integer-graded cochain
-complexes. If the augmented Čech complex `P(T) ⟶ Č(U, P)` is exact as a complex of complexes, then
-the total augmentation `P(T) ⟶ Tot Č(U, P)` is a quasi-isomorphism. No boundedness of the values of
-`P` is needed: the ordered Čech complex of a finite family has finitely many nonzero columns. -/
+/-- *Total augmentations of finite families.* Let {lean}`U` be a finite family in a thin category
+with finite products and terminal object {lean}`T`, and {lean}`P` a presheaf of integer-graded
+cochain complexes. If the augmented Čech complex $`P(T) \to \check{C}(U, P)` is exact as a complex
+of complexes, then the total augmentation $`P(T) \to \operatorname{Tot} \check{C}(U, P)` is a
+quasi-isomorphism. No boundedness of the values of {lean}`P` is needed: the ordered Čech complex of
+a finite family has finitely many nonzero columns. -/
 theorem quasiIso_cechTotalComplexAugmentation_of_quasiIso [Finite ι]
     [QuasiIso (cechAugmentation U hT P)] :
     QuasiIso (cechTotalComplexAugmentation U hT P) := by

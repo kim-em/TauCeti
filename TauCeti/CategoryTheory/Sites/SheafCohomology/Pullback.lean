@@ -11,75 +11,99 @@ public import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Terminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of sheaf cohomology
 
-Let `pb : Sheaf J Ab ⥤ Sheaf K Ab` be an exact additive functor between categories of abelian
-sheaves on sites `(C, J)` and `(D, K)`, together with a map `c : ℤ_K ⟶ pb ℤ_J` from the constant
-sheaf `ℤ` on `(D, K)` to the image of the constant sheaf `ℤ` on `(C, J)`. Since Mathlib's sheaf
-cohomology `Sheaf.H G n` is `Ext^n(ℤ_J, G)`, the pair `(pb, c)` induces
-`Sheaf.H.pullback pb c G n : Hⁿ(C, G) →+ Hⁿ(D, pb G)`, the image of a class under `pb`
-precomposed with `c`. Without `c` an exact functor does not specify a map on cohomology.
+Let
+$`pb : \operatorname{Sheaf}(J, \mathrm{Ab}) \longrightarrow \operatorname{Sheaf}(K, \mathrm{Ab})` be
+an exact additive functor between categories of abelian sheaves on sites $`(C, J)` and $`(D, K)`,
+together with a map $`c : \mathbb{Z}_K \longrightarrow pb \mathbb{Z}_J` from the constant sheaf
+$`\mathbb{Z}` on $`(D, K)` to the image of the constant sheaf $`\mathbb{Z}` on $`(C, J)`. Since
+Mathlib's sheaf cohomology {name (full := CategoryTheory.Sheaf.H)}`Sheaf.H` applied to $`G` and $`n`
+is $`\operatorname{Ext}^n(\mathbb{Z}_J, G)`, the pair $`(pb, c)` induces the additive map
+{forward (full := CategoryTheory.Sheaf.H.pullback)}`Sheaf.H.pullback` $`pb\ c\ G\ n`, from
+$`H^n(C, G)` to $`H^n(D, pb(G))`, the image of a class under $`pb` precomposed with $`c`.
+Without $`c` an exact functor does not specify a map on cohomology.
 
-The main case is a morphism of sites: a continuous functor `u : C ⥤ D` that is final (for
-instance representably flat) and whose sheaf pullback `u^* = u.sheafPullback` is exact. Then `c`
-is the inverse of the canonical isomorphism `u^* ℤ_J ≅ ℤ_K`
-(`CategoryTheory.Functor.sheafPullbackConstantSheafIso`), and `Sheaf.H.pullback` is the
-pullback `Hⁿ(C, G) → Hⁿ(D, u^* G)` along the morphism of sites. (The Stacks Project, Tag 08J6,
-constructs this pullback through the derived pushforward instead; that description is not
+The main case is a morphism of sites: a continuous functor $`u : C \longrightarrow D` that is final
+(for instance representably flat) and whose sheaf pullback $`u^*` is exact. Then $`c` is the inverse
+of the canonical isomorphism $`u^* \mathbb{Z}_J \cong \mathbb{Z}_K`
+({name}`CategoryTheory.Functor.sheafPullbackConstantSheafIso`), and
+{forward (full := CategoryTheory.Sheaf.H.pullback)}`Sheaf.H.pullback` is the pullback
+$`H^n(C, G) \longrightarrow H^n(D, u^* G)` along the morphism of sites. (The Stacks Project, Tag
+08J6, constructs this pullback through the derived pushforward instead; that description is not
 formalised here.) In degree zero it is restriction of global sections:
-`Sheaf.H.equiv₀_pullback_sheafPullback`.
+{forward (full := CategoryTheory.Sheaf.H.equiv₀_pullback_sheafPullback)}`Sheaf.H.equiv₀_pullback_sheafPullback`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.pullback`: the pullback of cohomology along `(pb, c)`.
-* `CategoryTheory.Sheaf.H.addEquiv₀_pullback`: in degree zero, a map `f : ℤ_J ⟶ G` goes to
-  `c ≫ pb.map f`.
-* `CategoryTheory.Sheaf.H.pullback_naturality`, `pullback_id`, `pullback_comp_apply`,
-  `pullback_δ`, `map_pullback_δ`:
-  naturality in the coefficient sheaf, the identity, composition, and compatibility with the
-  connecting homomorphisms of a short exact sequence and its image under `pb`, also followed by
-  a morphism of short exact sequences.
-* `CategoryTheory.Sheaf.H.map_app_pullback`: a natural transformation `τ : pb ⟶ pb'` applied
-  after the pullback along `pb` gives the pullback along `pb'`.
-* `CategoryTheory.Sheaf.H.equiv₀_pullback_sheafPullback`: for a morphism of sites, the pullback
-  in degree zero is restriction of global sections along the unit of `u^* ⊣ u_*`; before
-  evaluation, `CategoryTheory.Sheaf.H.whiskerLeft_toSheafify_comp_sheafPullback_map` describes
-  the pulled-back morphism from the constant sheaf by the unit.
+* {forward}`CategoryTheory.Sheaf.H.pullback`: the pullback of cohomology along $`(pb, c)`.
+* {forward}`CategoryTheory.Sheaf.H.addEquiv₀_pullback`: in degree zero, a map
+  $`f : \mathbb{Z}_J \longrightarrow G` goes to $`pb(f) \circ c`.
+* {forward}`CategoryTheory.Sheaf.H.pullback_naturality`,
+  {forward (full := CategoryTheory.Sheaf.H.pullback_id)}`pullback_id`,
+  {forward (full := CategoryTheory.Sheaf.H.pullback_comp_apply)}`pullback_comp_apply`,
+  {forward (full := CategoryTheory.Sheaf.H.pullback_δ)}`pullback_δ`,
+  {forward (full := CategoryTheory.Sheaf.H.map_pullback_δ)}`map_pullback_δ`: naturality in the
+  coefficient sheaf, the identity, composition, and compatibility with the connecting homomorphisms
+  of a short exact sequence and its image under $`pb`, also followed by a morphism of short exact
+  sequences.
+* {forward}`CategoryTheory.Sheaf.H.map_app_pullback`: a natural transformation
+  $`\tau : pb \longrightarrow pb'` applied after the pullback along $`pb` gives the pullback along
+  $`pb'`.
+* {forward}`CategoryTheory.Sheaf.H.equiv₀_pullback_sheafPullback`: for a morphism of sites, the
+  pullback in degree zero is restriction of global sections along the unit of $`u^* \dashv u_*`;
+  before evaluation, {forward}`CategoryTheory.Sheaf.H.whiskerLeft_toSheafify_comp_sheafPullback_map`
+  describes the pulled-back morphism from the constant sheaf by the unit.
 
 ## Cohomology over objects and Mayer-Vietoris sequences
 
-The same construction applies to the cohomology `Hⁿ(U, G) = Ext^n(ℤ[U], G)` over an object `U` of
-the site, where `ℤ[U]` is the free abelian sheaf on `U`. Now the comparison is a natural
-transformation `c : ℤ[u(-)] ⟶ pb ℤ[-]` along a functor `u : C ⥤ D`; for a continuous functor `u`
-with pullback `u^*` it is `CategoryTheory.Functor.freeYonedaSheafToSheafPullback`. Given a
-morphism `ψ : V ⟶ u(U)`, a class over `U` is sent by `pb` and precomposition with
-`ℤ[V] ⟶ ℤ[u(U)] ⟶ pb ℤ[U]` to a class over `V`. These maps commute with restriction on both
-sides, and they map the Mayer-Vietoris sequence of a Mayer-Vietoris square `S` in `C` to that of a
-Mayer-Vietoris square `S'` in `D` equipped with a morphism of squares from `S'` to the image of `S`
-under `u`. For the inverse image along a continuous map, this compares the Mayer-Vietoris
-sequences of two open subsets and of their preimages. Such comparisons drive Mayer-Vietoris
-inductions over the affine opens of a quasi-compact quasi-separated scheme, transporting a
-statement about the cohomology of quasi-coherent sheaves from affine opens to the whole scheme.
+The same construction applies to the cohomology
+$`H^n(U, G) = \operatorname{Ext}^n(\mathbb{Z}[U], G)` over an object $`U` of the site, where
+$`\mathbb{Z}[U]` is the free abelian sheaf on $`U`. Now the comparison is a natural transformation
+$`c : \mathbb{Z}[u(-)] \longrightarrow pb \mathbb{Z}[-]` along a functor $`u : C \longrightarrow D`;
+for a continuous functor $`u` with pullback $`u^*` it is
+{name}`CategoryTheory.Functor.freeYonedaSheafToSheafPullback`. Given a morphism
+$`\psi : V \longrightarrow u(U)`, a class over $`U` is sent by $`pb` and precomposition with
+$`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow pb \mathbb{Z}[U]` to a class over
+$`V`. These maps commute with restriction on both sides, and they map the Mayer-Vietoris sequence of
+a Mayer-Vietoris square $`S` in $`C` to that of a Mayer-Vietoris square $`S'` in $`D` equipped with
+a morphism of squares from $`S'` to the image of $`S` under $`u`. For the inverse image along a
+continuous map, this compares the Mayer-Vietoris sequences of two open subsets and of their
+preimages. Such comparisons drive Mayer-Vietoris inductions over the affine opens of a quasi-compact
+quasi-separated scheme, transporting a statement about the cohomology of quasi-coherent sheaves from
+affine opens to the whole scheme.
 
-* `CategoryTheory.Sheaf.H'.pullback`: the pullback `Hⁿ(U, G) ⟶ Hⁿ(V, pb G)` along `ψ`.
-* `CategoryTheory.Sheaf.H'.pullback_naturality`: compatibility with coefficient morphisms.
-* `CategoryTheory.Sheaf.H'.pullback_comp_map`, `map_comp_pullback`: compatibility with
-  restriction.
-* `CategoryTheory.Sheaf.H'.addEquiv₀_pullback`: in degree zero, the pullback of the class of
-  `g : ℤ[U] ⟶ G` is the class of `ℤ[V] ⟶ ℤ[u(U)] ⟶ pb ℤ[U] ⟶ pb G`.
-* `CategoryTheory.Sheaf.H'.toBiprod_comp_pullback`, `fromBiprod_comp_pullback`,
-  `δ_comp_pullback`, and `mayerVietorisSequencePullback`: the morphism between the
-  Mayer-Vietoris sequences, with components `mayerVietorisSequencePullback_app_zero` through
-  `mayerVietorisSequencePullback_app_five`.
-* `CategoryTheory.Sheaf.H'.cohomologyZeroSectionsEquiv_pullback_sheafPullback`: for a morphism
-  of sites, the pullback in degree zero is the unit of `u^* ⊣ u_*` on sections over `U`,
-  followed by restriction along `ψ`.
-* `CategoryTheory.Sheaf.cohomologyPresheafObjIsoH_hom_pullback_sheafPullback`: for a morphism of
-  sites and a terminal object `T` of `C` with `u(T)` terminal, the pullback over `T` agrees with
-  `Sheaf.H.pullback` under the terminal-object comparisons `Sheaf.cohomologyPresheafObjIsoH`. For
-  the inverse image along a continuous map `f`, with `T = ⊤`, this compares pullback on the
+* {forward}`CategoryTheory.Sheaf.H'.pullback`: the pullback
+  $`H^n(U, G) \longrightarrow H^n(V, pb G)` along $`\psi`.
+* {forward}`CategoryTheory.Sheaf.H'.pullback_naturality`: compatibility with coefficient morphisms.
+* {forward}`CategoryTheory.Sheaf.H'.pullback_comp_map`,
+  {forward (full := CategoryTheory.Sheaf.H'.map_comp_pullback)}`map_comp_pullback`: compatibility
+  with restriction.
+* {forward}`CategoryTheory.Sheaf.H'.addEquiv₀_pullback`: in degree zero, the pullback of the class
+  of $`g : \mathbb{Z}[U] \longrightarrow G` is the class of
+  $`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow pb \mathbb{Z}[U] \longrightarrow pb G`.
+* {forward}`CategoryTheory.Sheaf.H'.toBiprod_comp_pullback`,
+  {forward (full := CategoryTheory.Sheaf.H'.fromBiprod_comp_pullback)}`fromBiprod_comp_pullback`,
+  {forward (full := CategoryTheory.Sheaf.H'.δ_comp_pullback)}`δ_comp_pullback`, and
+  {forward (full := CategoryTheory.Sheaf.H'.mayerVietorisSequencePullback)}`mayerVietorisSequencePullback`:
+  the morphism between the Mayer-Vietoris sequences, with components
+  {forward (full := CategoryTheory.Sheaf.H'.mayerVietorisSequencePullback_app_zero)}`mayerVietorisSequencePullback_app_zero`
+  through
+  {forward (full := CategoryTheory.Sheaf.H'.mayerVietorisSequencePullback_app_five)}`mayerVietorisSequencePullback_app_five`.
+* {forward}`CategoryTheory.Sheaf.H'.cohomologyZeroSectionsEquiv_pullback_sheafPullback`: for a
+  morphism of sites, the pullback in degree zero is the unit of $`u^* \dashv u_*` on sections over
+  $`U`, followed by restriction along $`\psi`.
+* {forward}`CategoryTheory.Sheaf.cohomologyPresheafObjIsoH_hom_pullback_sheafPullback`: for a
+  morphism of sites and a terminal object $`T` of $`C` with $`u(T)` terminal, the pullback over $`T`
+  agrees with {forward (full := CategoryTheory.Sheaf.H.pullback)}`Sheaf.H.pullback` under the
+  terminal-object comparisons
+  {name (full := CategoryTheory.Sheaf.cohomologyPresheafObjIsoH)}`Sheaf.cohomologyPresheafObjIsoH`.
+  For the inverse image along a continuous map $`f`, with $`T = \top`, this compares pullback on the
   cohomology over the top open with pullback on the cohomology of the whole space.
 -/
 
@@ -105,16 +129,19 @@ variable (pb : Sheaf J AddCommGrpCat.{w} ⥤ Sheaf K AddCommGrpCat.{w}) [pb.Addi
 
 noncomputable section
 
-/-- The pullback `Hⁿ(C, G) →+ Hⁿ(D, pb G)` of sheaf cohomology along an exact additive functor
-`pb` between categories of abelian sheaves, given a map `c : ℤ_K ⟶ pb ℤ_J` between constant
-sheaves: a class in `Ext^n(ℤ_J, G)` is sent to its image under `pb`, precomposed with `c`. -/
+/-- The pullback $`H^n(C, G) \longrightarrow H^n(D, pb(G))` (an additive group homomorphism) of
+sheaf cohomology along an exact additive functor {lean}`pb` between categories of abelian sheaves,
+given a map $`c : \mathbb{Z}_K \longrightarrow pb \mathbb{Z}_J` between constant sheaves: a class in
+$`\operatorname{Ext}^n(\mathbb{Z}_J, G)` is sent to its image under {lean}`pb`, precomposed with
+{lean}`c`. -/
 def pullback (G : Sheaf J AddCommGrpCat.{w}) (n : ℕ) : H G n →+ H (pb.obj G) n :=
   ((Ext.mk₀ c).precomp _ (zero_add n)).comp (pb.mapExtAddHom _ G n)
 
 lemma pullback_apply {G : Sheaf J AddCommGrpCat.{w}} {n : ℕ} (x : H G n) :
     pullback pb c G n x = (Ext.mk₀ c).comp (x.mapExactFunctor pb) (zero_add n) := (rfl)
 
-/-- In degree zero, the pullback sends the class of a map `f : ℤ_J ⟶ G` to `c ≫ pb.map f`. -/
+/-- In degree zero, the pullback sends the class of a map $`f : \mathbb{Z}_J \longrightarrow G` to
+$`pb(f) \circ c`. -/
 @[simp]
 lemma addEquiv₀_pullback {G : Sheaf J AddCommGrpCat.{w}} (x : H G 0) :
     Ext.addEquiv₀ (pullback pb c G 0 x) = c ≫ pb.map (Ext.addEquiv₀ x) := by
@@ -129,8 +156,9 @@ lemma pullback_naturality {G₁ G₂ : Sheaf J AddCommGrpCat.{w}} (f : G₁ ⟶ 
     pullback pb c G₂ n (H.map f n x) = H.map (pb.map f) n (pullback pb c G₁ n x) := by
   simp [pullback_apply, H.map_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
 
-/-- The map on coefficients induced by a natural transformation `τ : pb ⟶ pb'`, applied after the
-pullback along `pb`, is the pullback along `pb'` for the comparison `c ≫ τ.app ℤ_J`. -/
+/-- The map on coefficients induced by a natural transformation $`\tau : pb \longrightarrow pb'`,
+applied after the pullback along {lean}`pb`, is the pullback along {lean}`pb'` for the comparison
+$`\tau_{\mathbb{Z}_J} \circ c`. -/
 lemma map_app_pullback {pb' : Sheaf J AddCommGrpCat.{w} ⥤ Sheaf K AddCommGrpCat.{w}}
     [pb'.Additive] [PreservesFiniteLimits pb'] [PreservesFiniteColimits pb'] (τ : pb ⟶ pb')
     {G : Sheaf J AddCommGrpCat.{w}} {n : ℕ} (x : H G n) :
@@ -147,13 +175,14 @@ lemma pullback_id (G : Sheaf J AddCommGrpCat.{w}) (n : ℕ) :
   rw [pullback_apply]
   simp
 
-/-- Elementwise form of `pullback_id`. -/
+/-- Elementwise form of {name}`pullback_id`. -/
 lemma pullback_id_apply (G : Sheaf J AddCommGrpCat.{w}) (n : ℕ) (x : H G n) :
     pullback (𝟭 _) (𝟙 _) G n x = x := by
   simp
 
 /-- The pullback along a composite of exact functors is the composite of the pullbacks, for the
-composite comparison `ℤ ⟶ pb₂ ℤ ⟶ pb₂ (pb₁ ℤ)`. -/
+composite comparison
+$`\mathbb{Z} \longrightarrow pb_2(\mathbb{Z}) \longrightarrow pb_2(pb_1(\mathbb{Z}))`. -/
 lemma pullback_comp_apply {E : Type*} [Category* E] {L : GrothendieckTopology E}
     [HasSheafify L AddCommGrpCat.{w}] [HasExt.{w₃} (Sheaf L AddCommGrpCat.{w})]
     (pb₂ : Sheaf K AddCommGrpCat.{w} ⥤ Sheaf L AddCommGrpCat.{w}) [pb₂.Additive]
@@ -167,7 +196,7 @@ lemma pullback_comp_apply {E : Type*} [Category* E] {L : GrothendieckTopology E}
     Ext.mapExactFunctor_mk₀]
 
 /-- The pullback commutes with the connecting homomorphisms of a short exact sequence of
-abelian sheaves and of its image under `pb`. -/
+abelian sheaves and of its image under {lean}`pb`. -/
 lemma pullback_δ {S : ShortComplex (Sheaf J AddCommGrpCat.{w})} (hS : S.ShortExact)
     (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (x : H S.X₃ n₀) :
     pullback pb c S.X₁ n₁ (H.δ hS n₀ n₁ h x) =
@@ -204,9 +233,10 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
 
 omit [HasExt.{w₁} (Sheaf J AddCommGrpCat.{w})] [HasExt.{w₂} (Sheaf K AddCommGrpCat.{w})]
   [PreservesFiniteLimits (u.sheafPullback AddCommGrpCat.{w} J K)] in
-/-- The degree-zero pullback before evaluating at `1`: for `f : ℤ_J ⟶ G`, the morphism
-`ℤ_K ⟶ u^* ℤ_J ⟶ u^* G` (the class of the pullback of `f`), restricted to the objects `u(U)`
-and precomposed with sheafification, is `f` followed by the unit `G ⟶ u_* u^* G`. -/
+/-- The degree-zero pullback before evaluating at $`1`: for $`f : \mathbb{Z}_J \longrightarrow G`,
+the morphism $`\mathbb{Z}_K \longrightarrow u^* \mathbb{Z}_J \longrightarrow u^* G` (the class of
+the pullback of {lean}`f`), restricted to the objects $`u(U)` and precomposed with sheafification,
+is {lean}`f` followed by the unit $`G \longrightarrow u_* u^* G`. -/
 lemma whiskerLeft_toSheafify_comp_sheafPullback_map (G : Sheaf J AddCommGrpCat.{w})
     (f : (constantSheaf J AddCommGrpCat.{w}).obj (of (ULift ℤ)) ⟶ G) :
     Functor.whiskerLeft u.op (toSheafify K _ ≫
@@ -221,9 +251,10 @@ lemma whiskerLeft_toSheafify_comp_sheafPullback_map (G : Sheaf J AddCommGrpCat.{
     u.whiskerLeft_toSheafify_comp_sheafPullbackConstantSheafIso_inv]
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) nat)
 
-/-- For a morphism of sites `u`, the pullback in degree zero is restriction of global sections:
-under `Sheaf.H.equiv₀` at a terminal object `T` of `C` whose image `u(T)` is terminal in `D`, it
-is the unit `G(T) ⟶ (u^* G)(u(T))` of the adjunction `u^* ⊣ u_*`. -/
+/-- For a morphism of sites {lean}`u`, the pullback in degree zero is restriction of global
+sections: under {name}`Sheaf.H.equiv₀` at a terminal object {lean}`T` of {lean}`C` whose image
+$`u(T)` is terminal in {lean}`D`, it is the unit $`G(T) \longrightarrow (u^* G)(u(T))` of the
+adjunction $`u^* \dashv u_*`. -/
 lemma equiv₀_pullback_sheafPullback {T : C} (hT : IsTerminal T) (huT : IsTerminal (u.obj T))
     (G : Sheaf J AddCommGrpCat.{w}) (x : H G 0) :
     H.equiv₀ _ huT (pullback (u.sheafPullback AddCommGrpCat.{w} J K)
@@ -265,8 +296,11 @@ private lemma map_comp_app_comp_map {U₁ U₂ : C} {V : D} (ψ : V ⟶ u.obj U�
   exact congrArg _ (c.naturality i).symm
 
 omit [pb.Additive] in
-/-- The comparison `ℤ[V₁] ⟶ ℤ[u(U₁)] ⟶ pb ℤ[U₁]` followed by `pb ℤ[i]` is `ℤ[j]` followed by the
-comparison `ℤ[V₂] ⟶ ℤ[u(U₂)] ⟶ pb ℤ[U₂]`, for a commutative square `j ≫ ψ₂ = ψ₁ ≫ u(i)`. -/
+/-- The comparison
+$`\mathbb{Z}[V_1] \longrightarrow \mathbb{Z}[u(U_1)] \longrightarrow pb \mathbb{Z}[U_1]` followed by
+$`pb \mathbb{Z}[i]` is $`\mathbb{Z}[j]` followed by the comparison
+$`\mathbb{Z}[V_2] \longrightarrow \mathbb{Z}[u(U_2)] \longrightarrow pb \mathbb{Z}[U_2]`, for a
+commutative square $`j \gg \psi_2 = \psi_1 \gg u(i)`. -/
 @[reassoc]
 lemma map_comp_app_comp_map_of_comm {U₁ U₂ : C} {V₁ V₂ : D} (ψ₁ : V₁ ⟶ u.obj U₁)
     (ψ₂ : V₂ ⟶ u.obj U₂) (i : U₁ ⟶ U₂) (j : V₁ ⟶ V₂) (h : j ≫ ψ₂ = ψ₁ ≫ u.map i) :
@@ -274,8 +308,11 @@ lemma map_comp_app_comp_map_of_comm {U₁ U₂ : C} {V₁ V₂ : D} (ψ₁ : V�
       (freeYonedaSheafFunctor K).map j ≫ (freeYonedaSheafFunctor K).map ψ₂ ≫ c.app U₂ := by
   rw [Category.assoc, map_comp_app_comp_map, ← h, Functor.map_comp, Category.assoc]
 
-/-- The short complex `ℤ[S'.X₁] ⟶ ℤ[S'.X₂] ⊞ ℤ[S'.X₃] ⟶ ℤ[S'.X₄]` of a Mayer-Vietoris square `S'`
-maps to the image under `pb` of that of `S`, through `ψ` and `c`. -/
+/-- The short complex
+$`\mathbb{Z}[S'_1] \longrightarrow \mathbb{Z}[S'_2] \boxplus \mathbb{Z}[S'_3] \longrightarrow \mathbb{Z}[S'_4]`
+of a Mayer-Vietoris square {lean}`S'` maps to the image under {lean}`pb` of that of {lean}`S`,
+through {lean}`ψ` and {lean}`c`.
+-/
 private def shortComplexMap [HasWeakSheafify J (Type v)] [HasWeakSheafify K (Type v)]
     (S : J.MayerVietorisSquare) (S' : K.MayerVietorisSquare)
     (ψ : S'.toSquare ⟶ S.toSquare.map u) :
@@ -298,16 +335,18 @@ end Comparison
 variable [HasExt.{w} (Sheaf J AddCommGrpCat.{v})] [HasExt.{w} (Sheaf K AddCommGrpCat.{v})]
   [PreservesFiniteLimits pb] [PreservesFiniteColimits pb]
 
-/-- The pullback `Hⁿ(U, G) ⟶ Hⁿ(V, pb G)` of the cohomology over an object `U` of `C` along an exact
-additive functor `pb` and a natural comparison `c : ℤ[u(-)] ⟶ pb ℤ[-]` of free abelian sheaves,
-for a morphism `ψ : V ⟶ u(U)` in `D`: a class in `Ext^n(ℤ[U], G)` is sent to its image under
-`pb`, precomposed with `ℤ[V] ⟶ ℤ[u(U)] ⟶ pb ℤ[U]`. -/
+/-- The pullback $`H^n(U, G) \longrightarrow H^n(V, pb G)` of the cohomology over an object
+{lean}`U` of {lean}`C` along an exact additive functor {lean}`pb` and a natural comparison
+$`c : \mathbb{Z}[u(-)] \longrightarrow pb \mathbb{Z}[-]` of free abelian sheaves, for a morphism
+$`\psi : V \longrightarrow u(U)` in {lean}`D`: a class in $`\operatorname{Ext}^n(\mathbb{Z}[U], G)`
+is sent to its image under {lean}`pb`, precomposed with
+$`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow pb \mathbb{Z}[U]`. -/
 def pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U : C} {V : D} (ψ : V ⟶ u.obj U) :
     G.H' n U ⟶ (pb.obj G).H' n V :=
   AddCommGrpCat.ofHom (((Ext.mk₀ ((freeYonedaSheafFunctor K).map ψ ≫ c.app U)).precomp _
     (zero_add n)).comp (pb.mapExtAddHom _ G n))
 
-/-- The defining formula of `pullback`. -/
+/-- The defining formula of {name}`pullback`. -/
 lemma pullback_apply (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U : C} {V : D}
     (ψ : V ⟶ u.obj U) (x : G.H' n U) :
     pullback pb c G n ψ x = (Ext.mk₀ ((freeYonedaSheafFunctor K).map ψ ≫ c.app U)).comp
@@ -330,7 +369,8 @@ lemma pullback_naturality {G₁ G₂ : Sheaf J AddCommGrpCat.{v}} (f : G₁ ⟶ 
       (x.mapExactFunctor pb) (zero_add n)).comp (Ext.mk₀ (pb.map f)) (add_zero n)
   rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀, Ext.comp_assoc_of_third_deg_zero]
 
-/-- Restricting the pullback along `j : V' ⟶ V` is pulling back along `j ≫ ψ`. -/
+/-- Restricting the pullback along $`j : V' \longrightarrow V` is pulling back along $`j \gg \psi`.
+-/
 @[reassoc]
 lemma pullback_comp_map (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U : C} {V V' : D}
     (ψ : V ⟶ u.obj U) (j : V' ⟶ V) :
@@ -340,7 +380,8 @@ lemma pullback_comp_map (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U : C} {V V' 
   rw [ConcreteCategory.comp_apply, pullback_apply, pullback_apply,
     Sheaf.cohomologyPresheaf_map_apply, Ext.mk₀_comp_mk₀_assoc, Functor.map_comp, Category.assoc]
 
-/-- Pulling back after restricting along `i : U₁ ⟶ U₂` is pulling back along `ψ ≫ u(i)`. -/
+/-- Pulling back after restricting along $`i : U_1 \longrightarrow U_2` is pulling back along
+$`\psi \gg u(i)`. -/
 @[reassoc]
 lemma map_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U₁ U₂ : C} {V : D}
     (i : U₁ ⟶ U₂) (ψ : V ⟶ u.obj U₁) :
@@ -354,8 +395,10 @@ lemma map_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) {U₁ U₂ : C
   refine (congrArg (Ext.comp _ · (zero_add n)) (Ext.mapExactFunctor_comp pb _ _ _)).trans ?_
   rw [Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀_assoc, Category.assoc, map_comp_app_comp_map]
 
-/-- In degree zero, the pullback sends the class of a map `g : ℤ[U] ⟶ G` to the composite
-`ℤ[V] ⟶ ℤ[u(U)] ⟶ pb ℤ[U] ⟶ pb G`. -/
+/-- In degree zero, the pullback sends the class of a map $`g : \mathbb{Z}[U] \longrightarrow G` to
+the composite
+$`\mathbb{Z}[V] \longrightarrow \mathbb{Z}[u(U)] \longrightarrow pb \mathbb{Z}[U] \longrightarrow pb G`.
+-/
 @[simp]
 lemma addEquiv₀_pullback (G : Sheaf J AddCommGrpCat.{v}) {U : C} {V : D} (ψ : V ⟶ u.obj U)
     (x : G.H' 0 U) :
@@ -373,8 +416,8 @@ section MayerVietoris
 variable [HasWeakSheafify J (Type v)] [HasWeakSheafify K (Type v)]
   (S : J.MayerVietorisSquare) (S' : K.MayerVietorisSquare) (ψ : S'.toSquare ⟶ S.toSquare.map u)
 
-/-- The pullback commutes with the first maps of the Mayer-Vietoris sequences of `S` and `S'`,
-the sums of the restriction maps. -/
+/-- The pullback commutes with the first maps of the Mayer-Vietoris sequences of {lean}`S` and
+{lean}`S'`, the sums of the restriction maps. -/
 @[reassoc]
 lemma toBiprod_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) :
     S.toBiprod G n ≫ biprod.map (pullback pb c G n ψ.τ₂) (pullback pb c G n ψ.τ₃) =
@@ -396,8 +439,8 @@ lemma toBiprod_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) :
       biprod.lift_snd, biprod.lift_snd_assoc]
     rw [map_comp_pullback, pullback_comp_map, h₃]
 
-/-- The pullback commutes with the middle maps of the Mayer-Vietoris sequences of `S` and `S'`,
-the differences of the restriction maps. -/
+/-- The pullback commutes with the middle maps of the Mayer-Vietoris sequences of {lean}`S` and
+{lean}`S'`, the differences of the restriction maps. -/
 @[reassoc]
 lemma fromBiprod_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) :
     S.fromBiprod G n ≫ pullback pb c G n ψ.τ₁ =
@@ -419,8 +462,8 @@ lemma fromBiprod_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) :
       biprod.inr_map_assoc, biprod.inr_desc, Preadditive.neg_comp, Preadditive.comp_neg]
     rw [map_comp_pullback, pullback_comp_map, h₃]
 
-/-- The pullback commutes with the connecting maps of the Mayer-Vietoris sequences of `S` and
-`S'`. -/
+/-- The pullback commutes with the connecting maps of the Mayer-Vietoris sequences of {lean}`S` and
+{lean}`S'`. -/
 @[reassoc]
 lemma δ_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     S.δ G n₀ n₁ h ≫ pullback pb c G n₁ ψ.τ₄ =
@@ -445,8 +488,8 @@ lemma δ_comp_pullback (G : Sheaf J AddCommGrpCat.{v}) (n₀ n₁ : ℕ) (h : n�
     ← hS'.extClass_naturality (hS.map_of_exact pb) φ,
     Ext.comp_assoc _ _ _ (add_zero 1) (zero_add n₀) (show 1 + 0 + n₀ = n₁ by lia)]
 
-/-- The pullback as a morphism from the Mayer-Vietoris sequence of `G` for `S` to the
-Mayer-Vietoris sequence of `pb G` for `S'`. -/
+/-- The pullback as a morphism from the Mayer-Vietoris sequence of {lean}`G` for {lean}`S` to the
+Mayer-Vietoris sequence of $`\operatorname{pb}(G)` for {lean}`S'`. -/
 def mayerVietorisSequencePullback (G : Sheaf J AddCommGrpCat.{v}) (n₀ n₁ : ℕ)
     (h : n₀ + 1 = n₁) :
     S.sequence G n₀ n₁ h ⟶ S'.sequence (pb.obj G) n₀ n₁ h :=
@@ -465,39 +508,43 @@ section Components
 
 variable (G : Sheaf J AddCommGrpCat.{v}) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
 
-/-- The component of `mayerVietorisSequencePullback` on `H^{n₀}(S.X₄, G)`. -/
+/-- The component of {name}`mayerVietorisSequencePullback` on $`H^{n_0}(S_4, G)`. -/
 @[simp]
 lemma mayerVietorisSequencePullback_app_zero :
     (mayerVietorisSequencePullback pb c S S' ψ G n₀ n₁ h).app 0 = pullback pb c G n₀ ψ.τ₄ :=
   (rfl)
 
-/-- The component of `mayerVietorisSequencePullback` on `H^{n₀}(S.X₂, G) ⊞ H^{n₀}(S.X₃, G)`. -/
+/-- The component of {name}`mayerVietorisSequencePullback` on
+$`H^{n_0}(S_2, G) \boxplus H^{n_0}(S_3, G)`.
+-/
 @[simp]
 lemma mayerVietorisSequencePullback_app_one :
     (mayerVietorisSequencePullback pb c S S' ψ G n₀ n₁ h).app 1 =
       biprod.map (pullback pb c G n₀ ψ.τ₂) (pullback pb c G n₀ ψ.τ₃) :=
   (rfl)
 
-/-- The component of `mayerVietorisSequencePullback` on `H^{n₀}(S.X₁, G)`. -/
+/-- The component of {name}`mayerVietorisSequencePullback` on $`H^{n_0}(S_1, G)`. -/
 @[simp]
 lemma mayerVietorisSequencePullback_app_two :
     (mayerVietorisSequencePullback pb c S S' ψ G n₀ n₁ h).app 2 = pullback pb c G n₀ ψ.τ₁ :=
   (rfl)
 
-/-- The component of `mayerVietorisSequencePullback` on `H^{n₁}(S.X₄, G)`. -/
+/-- The component of {name}`mayerVietorisSequencePullback` on $`H^{n_1}(S_4, G)`. -/
 @[simp]
 lemma mayerVietorisSequencePullback_app_three :
     (mayerVietorisSequencePullback pb c S S' ψ G n₀ n₁ h).app 3 = pullback pb c G n₁ ψ.τ₄ :=
   (rfl)
 
-/-- The component of `mayerVietorisSequencePullback` on `H^{n₁}(S.X₂, G) ⊞ H^{n₁}(S.X₃, G)`. -/
+/-- The component of {name}`mayerVietorisSequencePullback` on
+$`H^{n_1}(S_2, G) \boxplus H^{n_1}(S_3, G)`.
+-/
 @[simp]
 lemma mayerVietorisSequencePullback_app_four :
     (mayerVietorisSequencePullback pb c S S' ψ G n₀ n₁ h).app 4 =
       biprod.map (pullback pb c G n₁ ψ.τ₂) (pullback pb c G n₁ ψ.τ₃) :=
   (rfl)
 
-/-- The component of `mayerVietorisSequencePullback` on `H^{n₁}(S.X₁, G)`. -/
+/-- The component of {name}`mayerVietorisSequencePullback` on $`H^{n_1}(S_1, G)`. -/
 @[simp]
 lemma mayerVietorisSequencePullback_app_five :
     (mayerVietorisSequencePullback pb c S S' ψ G n₀ n₁ h).app 5 = pullback pb c G n₁ ψ.τ₁ :=
@@ -525,9 +572,9 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [(u.sheafPushforwardContinuous AddCommGrpCat.{v} J K).IsRightAdjoint]
   [PreservesFiniteLimits (u.sheafPullback AddCommGrpCat.{v} J K)]
 
-/-- For a morphism of sites `u`, the pullback in degree zero, read on sections, is the unit
-`G(U) ⟶ (u^* G)(u(U))` of the adjunction `u^* ⊣ u_*` followed by restriction along
-`ψ : V ⟶ u(U)`. -/
+/-- For a morphism of sites {lean}`u`, the pullback in degree zero, read on sections, is the unit
+$`G(U) \longrightarrow (u^* G)(u(U))` of the adjunction $`u^* \dashv u_*` followed by restriction
+along $`\psi : V \longrightarrow u(U)`. -/
 lemma cohomologyZeroSectionsEquiv_pullback_sheafPullback (G : Sheaf J AddCommGrpCat.{v})
     {U : C} {V : D} (ψ : V ⟶ u.obj U) (x : G.H' 0 U) :
     cohomologyZeroSectionsEquiv _ V (pullback (u.sheafPullback AddCommGrpCat.{v} J K)
@@ -556,10 +603,10 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   (u : C ⥤ D) [u.IsContinuous J K]
   [(u.sheafPushforwardContinuous AddCommGrpCat.{v} J K).IsRightAdjoint] [u.Final]
 
-/-- At a terminal object `T` of `C` whose image `u(T)` is terminal, the comparison
-`ℤ[u(T)] ⟶ u^* ℤ[T]` of free abelian sheaves is the comparison `ℤ_K ⟶ u^* ℤ_J` of constant
-sheaves, under the identifications of free abelian sheaves on terminal objects with constant
-sheaves. -/
+/-- At a terminal object {lean}`T` of {lean}`C` whose image $`u(T)` is terminal, the comparison
+$`\mathbb{Z}[u(T)] \longrightarrow u^* \mathbb{Z}[T]` of free abelian sheaves is the comparison
+$`\mathbb{Z}_K \longrightarrow u^* \mathbb{Z}_J` of constant sheaves, under the identifications of
+free abelian sheaves on terminal objects with constant sheaves. -/
 private lemma freeYonedaSheafIsoConstant_inv_comp_freeYonedaSheafToSheafPullback_app {T : C}
     (hT : IsTerminal T) (huT : IsTerminal (u.obj T)) :
     huT.freeYonedaSheafIsoConstant.inv ≫ (u.freeYonedaSheafToSheafPullback J K).app T =
@@ -582,11 +629,11 @@ private lemma freeYonedaSheafIsoConstant_inv_comp_freeYonedaSheafToSheafPullback
 variable [HasExt.{w} (Sheaf J AddCommGrpCat.{v})] [HasExt.{w} (Sheaf K AddCommGrpCat.{v})]
   [PreservesFiniteLimits (u.sheafPullback AddCommGrpCat.{v} J K)]
 
-/-- For a morphism of sites `u` and a terminal object `T` of `C` whose image `u(T)` is terminal,
-pullback on the cohomology over `T` (`Sheaf.H'.pullback` along the identity of `u(T)`) agrees with
-pullback on the cohomology of the site (`Sheaf.H.pullback` along the inverse of
-`Functor.sheafPullbackConstantSheafIso`), under the terminal-object comparisons
-`Sheaf.cohomologyPresheafObjIsoH`. -/
+/-- For a morphism of sites {lean}`u` and a terminal object {lean}`T` of {lean}`C` whose image
+$`u(T)` is terminal, pullback on the cohomology over {lean}`T` ({name}`Sheaf.H'.pullback` along the
+identity of $`u(T)`) agrees with pullback on the cohomology of the site ({name}`Sheaf.H.pullback`
+along the inverse of {name}`Functor.sheafPullbackConstantSheafIso`), under the terminal-object
+comparisons {name}`Sheaf.cohomologyPresheafObjIsoH`. -/
 lemma cohomologyPresheafObjIsoH_hom_pullback_sheafPullback {T : C} (hT : IsTerminal T)
     (huT : IsTerminal (u.obj T)) (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) (x : G.H' n T) :
     (((u.sheafPullback AddCommGrpCat.{v} J K).obj G).cohomologyPresheafObjIsoH n huT).hom

@@ -9,70 +9,88 @@ public import TauCeti.Combinatorics.Brauer.Relabel
 -- Centralizer of `Sum.swap` in `Equiv.Perm (α ⊕ α)`, used to characterize the stabilizer of
 -- `permToBrauer 1` under `PerfectMatching.congr`.
 import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit, stabilizer, and arc framings of Brauer diagrams under boundary permutations
 
-A Brauer diagram on `k` strands is a perfect matching of `Fin k ⊕ Fin k`, so the symmetric group
-`Equiv.Perm (Fin k ⊕ Fin k)` of the `2 * k` boundary points acts on `BrauerDiagram k` through
-`PerfectMatching.congr`, transporting each arc to the image of its two endpoints.
+A Brauer diagram on $`k` strands is a perfect matching of {forward_lean}`Fin k ⊕ Fin k`, so the
+symmetric group {forward_lean}`Equiv.Perm (Fin k ⊕ Fin k)` of the $`2 \cdot k` boundary points acts
+on {forward_lean (ns := TauCeti.BrauerDiagram.IsFraming)}`BrauerDiagram k` through
+{name (full := TauCeti.PerfectMatching.congr)}`PerfectMatching.congr`, transporting each arc to the
+image of its two endpoints.
 
-When a Brauer diagram acts on a tensor power through a *symmetric* bilinear form (as in
-`TauCeti.BrauerDiagram.orthogonalActionMatrix`), each arc contributes symmetrically in its two
-endpoints. When the form is *alternating* (as in the symplectic Brauer action
-`TauCeti.BrauerDiagram.symplecticActionMatrix`), exchanging the two endpoints of an arc negates its
-contribution, so defining an orientation-independent diagram matrix requires choosing an orientation
-of the `k` arcs together with a compensating sign. Transporting the identity diagram
-`permToBrauer 1` along a boundary permutation `φ : Equiv.Perm (Fin k ⊕ Fin k)` — an **arc framing**
-(`TauCeti.BrauerDiagram.IsFraming`) — orients the `i`-th arc from `φ (Sum.inl i)` to
-`φ (Sum.inr i)`: weighting the product of those `k` oriented arc kernels by `Equiv.Perm.sign φ` is
-invariant under permuting the `k` strands (which has even sign) and under reversing individual arcs
-(which negates both `sign φ` and the antisymmetric kernel).
+When a Brauer diagram acts on a tensor power through a _symmetric_ bilinear form (as in
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Action")}`TauCeti.BrauerDiagram.orthogonalActionMatrix`),
+each arc contributes symmetrically in its two endpoints. When the form is _alternating_ (as in the
+symplectic Brauer action
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Action")}`TauCeti.BrauerDiagram.symplecticActionMatrix`),
+exchanging the two endpoints of an arc negates its contribution, so defining an
+orientation-independent diagram matrix requires choosing an orientation of the $`k` arcs together
+with a compensating sign. Transporting the identity diagram
+{forward_lean (ns := TauCeti.BrauerDiagram.IsFraming)}`permToBrauer 1` along a boundary permutation
+{forward_lean (ns := TauCeti.BrauerDiagram)}`(φ : Equiv.Perm (Fin k ⊕ Fin k))` — an *arc framing*
+({forward}`TauCeti.BrauerDiagram.IsFraming`) — orients the $`i`-th arc from
+{forward_lean (ns := TauCeti.BrauerDiagram)}`(φ : Equiv.Perm (Fin k ⊕ Fin k)) (Sum.inl i)` to
+{forward_lean (ns := TauCeti.BrauerDiagram)}`(φ : Equiv.Perm (Fin k ⊕ Fin k)) (Sum.inr i)`:
+weighting the product of those $`k` oriented arc kernels by
+{forward_lean (ns := TauCeti.BrauerDiagram)}`Equiv.Perm.sign (φ : Equiv.Perm (Fin k ⊕ Fin k))` is
+invariant under permuting the $`k` strands (which has even sign) and under reversing individual arcs
+(which negates both $`\operatorname{sign}(\varphi)` and the antisymmetric kernel).
 
 This file supplies the unweighted framing API and the orbit-stabilizer normal forms behind that
 construction and its loop and reconnection evaluations:
 
-1. **Arc framings and transport.** `TauCeti.BrauerDiagram.IsFraming` packages the condition
-   `PerfectMatching.congr π (permToBrauer 1) = D`, characterized pointwise by
-   `TauCeti.BrauerDiagram.isFraming_iff` and closed under boundary congruence, relabelling,
-   reconnection, and arc reversal (`IsFraming.congr`, `IsFraming.relabel`, `IsFraming.reconnect`,
-   `IsFraming.mul_swap_inl_inr`).
-2. **Transitivity and prescribed-arc witnesses.** Every Brauer diagram `D` on `k` strands has `k`
-   arcs (`TauCeti.BrauerDiagram.card_isLowerEnd`), so sending the `k` bottom points to the lower
-   ends of `D` and the `k` top points to their partners constructs a canonical framing
-   `TauCeti.BrauerDiagram.framing` (`TauCeti.BrauerDiagram.isFraming_framing`,
-   `TauCeti.BrauerDiagram.isLowerEnd_framing_inl`). Refining that witness places any one arc
-   (`TauCeti.BrauerDiagram.exists_isFraming_of_val_eq`) or any two disjoint arcs
-   (`TauCeti.BrauerDiagram.exists_isFraming_of_val_eq_of_val_eq`) onto dedicated strands with
-   prescribed endpoint orientations, isolating the arcs that close a loop or reconnect under a
+1. *Arc framings and transport.* {forward}`TauCeti.BrauerDiagram.IsFraming` packages the condition
+   {forward_lean (ns := TauCeti.BrauerDiagram.IsFraming)}`PerfectMatching.congr π (permToBrauer 1) = D`,
+   characterized pointwise by {forward}`TauCeti.BrauerDiagram.isFraming_iff` and closed under
+   boundary congruence, relabelling, reconnection, and arc reversal
+   ({forward (full := TauCeti.BrauerDiagram.IsFraming.congr)}`IsFraming.congr`,
+   {forward (full := TauCeti.BrauerDiagram.IsFraming.relabel)}`IsFraming.relabel`,
+   {forward (full := TauCeti.BrauerDiagram.IsFraming.reconnect)}`IsFraming.reconnect`,
+   {forward (full := TauCeti.BrauerDiagram.IsFraming.mul_swap_inl_inr)}`IsFraming.mul_swap_inl_inr`).
+2. *Transitivity and prescribed-arc witnesses.* Every Brauer diagram $`D` on $`k` strands has $`k`
+   arcs ({name}`TauCeti.BrauerDiagram.card_isLowerEnd`), so sending the $`k` bottom points to the
+   lower ends of $`D` and the $`k` top points to their partners constructs a canonical framing
+   {forward}`TauCeti.BrauerDiagram.framing` ({forward}`TauCeti.BrauerDiagram.isFraming_framing`,
+   {forward}`TauCeti.BrauerDiagram.isLowerEnd_framing_inl`). Refining that witness places any one
+   arc ({forward}`TauCeti.BrauerDiagram.exists_isFraming_of_val_eq`) or any two disjoint arcs
+   ({forward}`TauCeti.BrauerDiagram.exists_isFraming_of_val_eq_of_val_eq`) onto dedicated strands
+   with prescribed endpoint orientations, isolating the arcs that close a loop or reconnect under a
    cap-cup generator.
-3. **Stabilizer of the identity diagram.** A boundary permutation fixes `permToBrauer 1` under
-   `PerfectMatching.congr` precisely when it commutes with `Sum.swap`, so any two framings of
-   the same diagram differ on the right by a simultaneous strand permutation
-   `Equiv.Perm.sumCongr π π` followed by selective swaps of the two endpoints of each strand
-   (`TauCeti.BrauerDiagram.exists_mul_sumCongr_mul_of_isFraming`).
+3. *Stabilizer of the identity diagram.* A boundary permutation fixes
+   {forward_lean (ns := TauCeti.BrauerDiagram.IsFraming)}`permToBrauer 1` under
+   {name (full := TauCeti.PerfectMatching.congr)}`PerfectMatching.congr` precisely when it commutes
+   with {name}`Sum.swap`, so any two framings of the same diagram differ on the right by a
+   simultaneous strand permutation {forward_lean}`Equiv.Perm.sumCongr π π` followed by selective
+   swaps of the two endpoints of each strand
+   ({forward}`TauCeti.BrauerDiagram.exists_mul_sumCongr_mul_of_isFraming`).
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.IsFraming`: a boundary permutation carrying `permToBrauer 1` to `D`.
-* `TauCeti.BrauerDiagram.framing`: a chosen framing of a Brauer diagram.
+* {forward}`TauCeti.BrauerDiagram.IsFraming`: a boundary permutation carrying
+  {forward_lean (ns := TauCeti.BrauerDiagram.IsFraming)}`permToBrauer 1` to $`D`.
+* {forward}`TauCeti.BrauerDiagram.framing`: a chosen framing of a Brauer diagram.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.isFraming_iff`: pointwise characterization of an arc framing.
-* `TauCeti.BrauerDiagram.isFraming_framing` and `TauCeti.BrauerDiagram.isLowerEnd_framing_inl`:
-  every Brauer diagram is framed by `TauCeti.BrauerDiagram.framing`, sending `Sum.inl r` to the
-  lower ends of `D`.
-* `TauCeti.BrauerDiagram.exists_mul_sumCongr_mul_of_isFraming`: two framings of the same diagram
-  differ by a strand permutation and endpoint swaps.
-* `TauCeti.BrauerDiagram.exists_isFraming_of_val_eq` and
-  `TauCeti.BrauerDiagram.exists_isFraming_of_val_eq_of_val_eq`: framings placing one or two
+* {forward}`TauCeti.BrauerDiagram.isFraming_iff`: pointwise characterization of an arc framing.
+* {forward}`TauCeti.BrauerDiagram.isFraming_framing` and
+  {forward}`TauCeti.BrauerDiagram.isLowerEnd_framing_inl`: every Brauer diagram is framed by
+  {forward}`TauCeti.BrauerDiagram.framing`, sending {forward_lean}`Sum.inl r` to the lower ends of
+  $`D`.
+* {forward}`TauCeti.BrauerDiagram.exists_mul_sumCongr_mul_of_isFraming`: two framings of the same
+  diagram differ by a strand permutation and endpoint swaps.
+* {forward}`TauCeti.BrauerDiagram.exists_isFraming_of_val_eq` and
+  {forward}`TauCeti.BrauerDiagram.exists_isFraming_of_val_eq_of_val_eq`: framings placing one or two
   disjoint oriented arcs on dedicated strands.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 -/
 
 public section
@@ -83,18 +101,20 @@ variable {k : ℕ}
 
 /-! ### Arc framings of a Brauer diagram -/
 
-/-- An **arc framing** of a Brauer diagram `D` on `k` strands is a permutation `π` of the boundary
-points `Fin k ⊕ Fin k` carrying the identity diagram `permToBrauer 1` to `D`, so that the `k`
-ordered pairs `(π (Sum.inl r), π (Sum.inr r))` list the `k` arcs of `D`. -/
+/-- An *arc framing* of a Brauer diagram {lean}`D` on {lean}`k` strands is a permutation {lean}`π`
+of the boundary points {lean}`Fin k ⊕ Fin k` carrying the identity diagram {lean}`permToBrauer 1` to
+{lean}`D`, so that the {lean}`k` ordered pairs
+{lean}`fun r : Fin k => (π (Sum.inl r), π (Sum.inr r))` list the {lean}`k` arcs of {lean}`D`. -/
 def IsFraming (D : BrauerDiagram k) (π : Equiv.Perm (Fin k ⊕ Fin k)) : Prop :=
   PerfectMatching.congr π (permToBrauer 1) = D
 
-/-- Being a framing means transporting `permToBrauer 1` to `D`. -/
+/-- Being a framing means transporting {lean}`permToBrauer 1` to {lean}`D`. -/
 theorem isFraming_def (D : BrauerDiagram k) (π : Equiv.Perm (Fin k ⊕ Fin k)) :
     D.IsFraming π ↔ PerfectMatching.congr π (permToBrauer 1) = D := Iff.rfl
 
-/-- **Characterisation of an arc framing**: `π` frames `D` precisely when `D` matches
-`π (Sum.inl r)` with `π (Sum.inr r)` for every `r : Fin k`. -/
+/-- *Characterisation of an arc framing*: {lean}`π` frames {lean}`D` precisely when {lean}`D`
+matches $`\pi(\operatorname{Sum.inl}(r))` with $`\pi(\operatorname{Sum.inr}(r))` for every $`r` in
+{lean}`Fin k`, that is, {lean}`∀ r : Fin k, D.val (π (Sum.inl r)) = π (Sum.inr r)`. -/
 theorem isFraming_iff (D : BrauerDiagram k) (π : Equiv.Perm (Fin k ⊕ Fin k)) :
     D.IsFraming π ↔ ∀ r : Fin k, D.val (π (Sum.inl r)) = π (Sum.inr r) := by
   refine ⟨fun h r => ?_, fun h => Subtype.ext (Equiv.ext fun x => ?_)⟩
@@ -105,35 +125,35 @@ theorem isFraming_iff (D : BrauerDiagram k) (π : Equiv.Perm (Fin k ⊕ Fin k)) 
     · simp only [permToBrauer_val_inr, Equiv.Perm.one_def, Equiv.refl_symm, Equiv.refl_apply]
       rw [← D.apply_eq_of_apply_eq (h r), ← hx, π.apply_symm_apply]
 
-/-- A framing sends `Sum.inl r` and `Sum.inr r` to partners under `D`. -/
+/-- A framing sends {lean}`Sum.inl r` and {lean}`Sum.inr r` to partners under {lean}`D`. -/
 theorem IsFraming.val_inl {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fin k)}
     (hπ : D.IsFraming π) (r : Fin k) : D.val (π (Sum.inl r)) = π (Sum.inr r) :=
   (D.isFraming_iff π).mp hπ r
 
-/-- A framing sends `Sum.inr r` and `Sum.inl r` to partners under `D`. -/
+/-- A framing sends {lean}`Sum.inr r` and {lean}`Sum.inl r` to partners under {lean}`D`. -/
 theorem IsFraming.val_inr {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fin k)}
     (hπ : D.IsFraming π) (r : Fin k) : D.val (π (Sum.inr r)) = π (Sum.inl r) :=
   D.apply_eq_of_apply_eq (hπ.val_inl r)
 
-/-- A framing intertwines `D.val` with `Sum.swap`. -/
+/-- A framing intertwines {lean}`D.val` with {name}`Sum.swap`. -/
 theorem IsFraming.val_apply {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fin k)}
     (hπ : D.IsFraming π) (x : Fin k ⊕ Fin k) : D.val (π x) = π x.swap := by
   cases x
   · exact hπ.val_inl _
   · exact hπ.val_inr _
 
-/-- `Equiv.Perm.sumCongr 1 σ` frames `permToBrauer σ`. -/
+/-- {lean}`Equiv.Perm.sumCongr 1 σ` frames {lean}`permToBrauer σ`. -/
 theorem isFraming_permToBrauer (σ : Equiv.Perm (Fin k)) :
     (permToBrauer σ).IsFraming (Equiv.Perm.sumCongr 1 σ) := by
   simp [IsFraming, ← relabel_def]
 
-/-- Transporting a diagram along `ρ` multiplies its framings on the left by `ρ`. -/
+/-- Transporting a diagram along {lean}`ρ` multiplies its framings on the left by {lean}`ρ`. -/
 theorem IsFraming.congr {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fin k)}
     (hπ : D.IsFraming π) (ρ : Equiv.Perm (Fin k ⊕ Fin k)) :
     IsFraming (PerfectMatching.congr ρ D) (ρ * π) :=
   (PerfectMatching.congr_trans π ρ (permToBrauer 1)).symm.trans (congrArg _ hπ)
 
-/-- Relabelling a diagram multiplies its framings on the left by `Equiv.Perm.sumCongr σ τ`. -/
+/-- Relabelling a diagram multiplies its framings on the left by {lean}`Equiv.Perm.sumCongr σ τ`. -/
 theorem IsFraming.relabel {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fin k)}
     (hπ : D.IsFraming π) (σ τ : Equiv.Perm (Fin k)) :
     (D.relabel σ τ).IsFraming (Equiv.Perm.sumCongr σ τ * π) := by
@@ -147,7 +167,8 @@ theorem IsFraming.reconnect {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fi
   rw [PerfectMatching.reconnect_def]
   exact hπ.congr (Equiv.swap (D.val x) y)
 
-/-- Reversing the orientation of the `r`-th arc in a framing leaves it a framing of `D`. -/
+/-- Reversing the orientation of the {lean}`r`-th arc in a framing leaves it a framing of {lean}`D`.
+-/
 theorem IsFraming.mul_swap_inl_inr {D : BrauerDiagram k} {π : Equiv.Perm (Fin k ⊕ Fin k)}
     (hπ : D.IsFraming π) (r : Fin k) :
     D.IsFraming (π * Equiv.swap (Sum.inl r) (Sum.inr r)) := by
@@ -155,28 +176,28 @@ theorem IsFraming.mul_swap_inl_inr {D : BrauerDiagram k} {π : Equiv.Perm (Fin k
 
 /-! ### Existence, stabilizer, and prescribed-arc framings -/
 
-/-- **A chosen arc framing of `D`**: enumerate the `k` lower ends of `D` and send `Sum.inl r` to
-the `r`-th lower end and `Sum.inr r` to its partner. -/
+/-- *A chosen arc framing of {lean}`D`*: enumerate the {lean}`k` lower ends of {lean}`D` and send
+{forward_lean}`Sum.inl r` to the $`r`-th lower end and {forward_lean}`Sum.inr r` to its partner. -/
 noncomputable def framing (D : BrauerDiagram k) : Equiv.Perm (Fin k ⊕ Fin k) :=
   let e : Fin k ≃ {x // D.IsLowerEnd x} :=
     Fintype.equivOfCardEq ((Fintype.card_fin k).trans D.card_isLowerEnd.symm)
   (Equiv.sumCongr e (e.trans D.notLowerEndEquiv.symm)).trans (Equiv.sumCompl D.IsLowerEnd)
 
-/-- `D.framing` frames `D`. -/
+/-- {lean}`D.framing` frames {lean}`D`. -/
 theorem isFraming_framing (D : BrauerDiagram k) : D.IsFraming D.framing := by
   refine Subtype.ext (Equiv.ext fun y => ?_)
   obtain ⟨x, rfl⟩ := D.framing.surjective y
   rw [PerfectMatching.congr_val_apply_apply, permToBrauer_one_val_apply]
   rcases x with i | i <;> simp [framing, D.apply_apply]
 
-/-- `D.framing` sends each bottom point `Sum.inl r` to a lower end of `D`. -/
+/-- {lean}`D.framing` sends each bottom point {lean}`Sum.inl r` to a lower end of {lean}`D`. -/
 theorem isLowerEnd_framing_inl (D : BrauerDiagram k) (r : Fin k) :
     D.IsLowerEnd (D.framing (Sum.inl r)) := by
   simp only [framing, Equiv.trans_apply, Equiv.sumCongr_apply, Sum.map_inl,
     Equiv.sumCompl_apply_inl]
   exact Subtype.prop _
 
-/-- **Two framings of the same diagram** differ on the right by a simultaneous permutation of the
+/-- *Two framings of the same diagram* differ on the right by a simultaneous permutation of the
 strands followed by swaps of strand endpoints. -/
 theorem exists_mul_sumCongr_mul_of_isFraming {D : BrauerDiagram k}
     {φ₁ φ₂ : Equiv.Perm (Fin k ⊕ Fin k)} (h₁ : D.IsFraming φ₁) (h₂ : D.IsFraming φ₂) :
@@ -194,9 +215,9 @@ theorem exists_mul_sumCongr_mul_of_isFraming {D : BrauerDiagram k}
   refine ⟨π, τ, ?_⟩
   rw [mul_assoc, ← hψ, mul_inv_cancel_left]
 
-/-- Given a framing `φ₀` of `D` and an oriented arc `D.val x = y`, re-orient the single strand
-`i₀` carrying `x` so that `Sum.inl i₀ ↦ x` and `Sum.inr i₀ ↦ y`, leaving all other strands
-`j ≠ i₀` unchanged. -/
+/-- Given a framing {lean}`φ₀` of {lean}`D` and an oriented arc {lean}`D.val x = y`, re-orient the
+single strand $`i_0` carrying {lean}`x` so that $`\operatorname{Sum.inl}(i_0) \mapsto x` and
+$`\operatorname{Sum.inr}(i_0) \mapsto y`, leaving all other strands $`j \ne i_0` unchanged. -/
 private theorem exists_isFraming_orient_arc {D : BrauerDiagram k}
     {φ₀ : Equiv.Perm (Fin k ⊕ Fin k)} (hφ₀ : D.IsFraming φ₀)
     {x y : Fin k ⊕ Fin k} (h : D.val x = y) :
@@ -223,8 +244,9 @@ private theorem exists_isFraming_orient_arc {D : BrauerDiagram k}
     · rw [Equiv.Perm.mul_apply,
         Equiv.swap_apply_of_ne_of_ne (Sum.inr_injective.ne hj) Sum.inr_ne_inl]
 
-/-- **Framing of `D` with one prescribed oriented arc.** Any arc `D.val x = y` can be placed on
-some strand `i₀` with `x` as the image of `Sum.inl i₀` and `y` as the image of `Sum.inr i₀`. -/
+/-- *Framing of {lean}`D` with one prescribed oriented arc.* Any arc {lean}`D.val x = y` can be
+placed on some strand $`i_0` with {lean}`x` as the image of {forward_lean}`Sum.inl i₀` and {lean}`y`
+as the image of {forward_lean}`Sum.inr i₀`. -/
 theorem exists_isFraming_of_val_eq (D : BrauerDiagram k) {x y : Fin k ⊕ Fin k}
     (h : D.val x = y) :
     ∃ (φ : Equiv.Perm (Fin k ⊕ Fin k)) (i₀ : Fin k),
@@ -232,7 +254,7 @@ theorem exists_isFraming_of_val_eq (D : BrauerDiagram k) {x y : Fin k ⊕ Fin k}
   obtain ⟨φ, i₀, hφ, -, hx, hy, -⟩ := exists_isFraming_orient_arc D.isFraming_framing h
   exact ⟨φ, i₀, hφ, hx, hy⟩
 
-/-- **Framing of `D` with two prescribed disjoint oriented arcs.** -/
+/-- *Framing of {lean}`D` with two prescribed disjoint oriented arcs.* -/
 theorem exists_isFraming_of_val_eq_of_val_eq (D : BrauerDiagram k)
     {x₁ y₁ x₂ y₂ : Fin k ⊕ Fin k} (h₁ : D.val x₁ = y₁) (h₂ : D.val x₂ = y₂)
     (hne : x₂ ≠ x₁) (hne' : x₂ ≠ y₁) :

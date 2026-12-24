@@ -7,31 +7,37 @@ module
 
 public import Mathlib.CategoryTheory.Sites.JointlySurjective
 public import Mathlib.CategoryTheory.Sites.Subsheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Membership in sheafified subfunctors and subsheaves
 
-For a subfunctor `G` of a presheaf `F`, Mathlib defines the sieve `G.sieveOfSection s` of arrows
-along which a section `s` lands in `G`, and the sheafification `G.sheafify J` as the sections whose
-sieve covers. This file records both definitions as membership lemmas, together with membership
-in the sieve of a section in a supremum of subfunctors. When both `F` and `G` are sheaves,
-membership in `G` can be checked after restricting along a covering singleton.
+For a subfunctor $`G` of a presheaf $`F`, Mathlib defines the sieve
+{name (full := CategoryTheory.Subfunctor.sieveOfSection)}`sieveOfSection` of $`G` at a section $`s`,
+made of the arrows along which $`s` lands in $`G`, and the sheafification
+{name}`CategoryTheory.Subfunctor.sheafify` of $`G` for $`J` as the sections whose sieve covers. This
+file records both definitions as membership lemmas, together with membership in the sieve of a
+section in a supremum of subfunctors. When both $`F` and $`G` are sheaves, membership in $`G` can be
+checked after restricting along a covering singleton.
 
-Given a functor `S : C ⥤ Type t` and sets `U T x ⊆ S.obj (unop T)` for the sections `x` of `F` over
-`T` that pull back exactly along all arrows, the sections with `U T x = univ` form a subfunctor. Its
-sieve of a section `x` consists of the maps `f` such that the range of `S.map f` lies in `U T x`.
-When `F` is a sheaf and the covering sieves are jointly surjective after applying `S`, it is a
-subsheaf.
+Given a functor $`S : C \longrightarrow \operatorname{Type}_t` and sets
+$`U(T, x) \subseteq S(\operatorname{unop}(T))` for the sections $`x` of $`F` over $`T` that pull
+back exactly along all arrows, the sections with $`U(T, x) = \operatorname{univ}` form a subfunctor.
+Its sieve of a section $`x` consists of the maps $`f` such that the range of $`S(f)` lies in
+$`U(T, x)`. When $`F` is a sheaf and the covering sieves are jointly surjective after applying $`S`,
+it is a subsheaf.
 
 ## Main results
 
-* `CategoryTheory.Subfunctor.ofEqUniv`: the subfunctor of the sections `x` with
-  `U T x = univ`.
-* `CategoryTheory.Subfunctor.mem_ofEqUniv_iff`: membership in this subfunctor.
-* `CategoryTheory.Subfunctor.mem_sieveOfSection_ofEqUniv_iff`: the sieve of a section `x`
-  consists of the maps `f` such that the range of `S.map f` lies in `U T x`.
-* `CategoryTheory.Subfunctor.isSheaf_ofEqUniv`: the subfunctor is a subsheaf when `F` is a sheaf
-  and the covering sieves are jointly surjective after applying `S`.
+* {forward}`CategoryTheory.Subfunctor.ofEqUniv`: the subfunctor of the sections $`x` with
+  $`U(T, x) = \operatorname{univ}`.
+* {forward}`CategoryTheory.Subfunctor.mem_ofEqUniv_iff`: membership in this subfunctor.
+* {forward}`CategoryTheory.Subfunctor.mem_sieveOfSection_ofEqUniv_iff`: the sieve of a section $`x`
+  consists of the maps $`f` such that the range of $`S(f)` lies in $`U(T, x)`.
+* {forward}`CategoryTheory.Subfunctor.isSheaf_ofEqUniv`: the subfunctor is a subsheaf when $`F` is a
+  sheaf and the covering sieves are jointly surjective after applying $`S`.
 -/
 
 public section
@@ -44,19 +50,21 @@ namespace CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F : Cᵒᵖ ⥤ Type w} (G : Subfunctor F)
 
-/-- An arrow lies in the sieve of a section `s` iff `s` restricts along it into `G`. -/
+/-- An arrow lies in the sieve of a section {lean}`s` iff {lean}`s` restricts along it into
+{lean}`G`. -/
 theorem mem_sieveOfSection_iff {U : Cᵒᵖ} (s : F.obj U) {V : C} (f : V ⟶ Opposite.unop U) :
     G.sieveOfSection s f ↔ F.map f.op s ∈ G.obj (Opposite.op V) :=
   Iff.rfl
 
-/-- An arrow lies in the sieve of a section `s` in a supremum of subfunctors iff `s` restricts along
-it into one of them. -/
+/-- An arrow lies in the sieve of a section {lean}`s` in a supremum of subfunctors iff {lean}`s`
+restricts along it into one of them. -/
 theorem mem_sieveOfSection_iSup_iff {ι : Sort*} {U : ι → Subfunctor F} {W : Cᵒᵖ} (s : F.obj W)
     {V : C} (f : V ⟶ Opposite.unop W) :
     (⨆ i, U i).sieveOfSection s f ↔ ∃ i, F.map f.op s ∈ (U i).obj (Opposite.op V) := by
   rw [mem_sieveOfSection_iff, iSup_obj, Set.mem_iUnion]
 
-/-- A section lies in the sheafification of `G` iff its sieve in `G` is a covering sieve. -/
+/-- A section lies in the sheafification of {lean}`G` iff its sieve in {lean}`G` is a covering
+sieve. -/
 theorem mem_sheafify_iff (J : GrothendieckTopology C) {U : Cᵒᵖ} (s : F.obj U) :
     s ∈ (G.sheafify J).obj U ↔ G.sieveOfSection s ∈ J (Opposite.unop U) :=
   Iff.rfl
@@ -79,29 +87,29 @@ section OfEqUniv
 variable {S : C ⥤ Type t} (U : ∀ T : Cᵒᵖ, F.obj T → Set (S.obj (Opposite.unop T)))
   (hU : ∀ {T T' : Cᵒᵖ} (f : T ⟶ T') (x : F.obj T), U T' (F.map f x) = S.map f.unop ⁻¹' U T x)
 
-/-- The subfunctor of the sections `x` whose set `U T x` is the whole of `S.obj (unop T)`,
-where the sets `U T x` pull back exactly along all arrows. -/
+/-- The subfunctor of the sections $`x` whose set $`U(T, x)` is the whole of
+$`S(\operatorname{unop}(T))`, where the sets $`U(T, x)` pull back exactly along all arrows. -/
 def ofEqUniv : Subfunctor F where
   obj T := {x | U T x = Set.univ}
   map f x hx := by
     have h : U _ x = Set.univ := hx
     exact (hU f x).trans (by rw [h, Set.preimage_univ])
 
-/-- A section lies in `ofEqUniv U hU` iff the set `U T x` is `univ`. -/
+/-- A section lies in {lean}`ofEqUniv U hU` iff the set {lean}`U T x` is {name}`Set.univ`. -/
 @[simp]
 theorem mem_ofEqUniv_iff {T : Cᵒᵖ} {x : F.obj T} :
     x ∈ (ofEqUniv U hU).obj T ↔ U T x = Set.univ :=
   Iff.rfl
 
-/-- An arrow `f` lies in the sieve of a section `x` in `ofEqUniv U hU` iff the range of `S.map f`
-lies in the set `U T x`. -/
+/-- An arrow {lean}`f` lies in the sieve of a section {lean}`x` in {lean}`ofEqUniv U hU` iff the
+range of {lean}`S.map f` lies in the set {lean}`U T x`. -/
 theorem mem_sieveOfSection_ofEqUniv_iff {T : Cᵒᵖ} (x : F.obj T) {V : C} (f : V ⟶ Opposite.unop T) :
     (ofEqUniv U hU).sieveOfSection x f ↔ Set.range (S.map f) ⊆ U T x := by
   rw [mem_sieveOfSection_iff, mem_ofEqUniv_iff U hU, hU f.op x, Quiver.Hom.unop_op,
     Set.preimage_eq_univ_iff]
 
-/-- If `F` is a sheaf and the covering sieves of `J` are jointly surjective after applying `S`,
-then the sections with `U T x = univ` form a subsheaf. -/
+/-- If {lean}`F` is a sheaf and the covering sieves of {lean}`J` are jointly surjective after
+applying {lean}`S`, then the sections with $`U(T, x) = \operatorname{univ}` form a subsheaf. -/
 theorem isSheaf_ofEqUniv {J : GrothendieckTopology C} (hF : Presieve.IsSheaf J F)
     (hS : ∀ {T : C} {R : Sieve T}, R ∈ J T →
       R.arrows ∈ Types.jointlySurjectivePrecoverage.comap S T) :

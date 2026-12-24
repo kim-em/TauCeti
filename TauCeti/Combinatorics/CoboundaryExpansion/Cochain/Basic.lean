@@ -8,36 +8,43 @@ module
 public import TauCeti.Analysis.Normed.Group.ConjInvariant
 public import TauCeti.Combinatorics.Hypergraph.Complex.TwoComplex.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-valued 1-cochains, gauge action, and gauge distance
 
-A `G`-valued 1-cochain on a finite two-dimensional complex `X` assigns an element of `G` to each
-oriented edge so that reversing an edge inverts the assigned group element, and assigns `1` to
-pairs of vertices that do not span an edge. Constraining off-edge values to `1` makes cochains
-extensional on oriented edges and makes `Cochain X G` finite whenever `G` is finite.
+A $`G`-valued 1-cochain on a finite two-dimensional complex $`X` assigns an element of $`G` to each
+oriented edge so that reversing an edge inverts the assigned group element, and assigns $`1` to
+pairs of vertices that do not span an edge. Constraining off-edge values to $`1` makes cochains
+extensional on oriented edges and makes `Cochain X G` finite whenever $`G` is finite.
 
-With respect to a `LinearOrder` on a finite vertex type `V` and a `GroupNorm` `ℓ` on `G`:
+With respect to a {name}`LinearOrder` on a finite vertex type $`V` and a {name}`GroupNorm`
+$`\mathcal{l}` on $`G`:
 
-* `Cochain.holonomy α u v w` is the product `α u v * α v w * α w u` around an oriented triple;
-* `Cochain.defect ℓ α` sums `ℓ (α.holonomy u v w)` over filled triangles `u < v < w`;
-* a gauge `β : V → G` acts on the right via `(β • α) u v = (β u)⁻¹ * α u v * β v` on edges, so
-  `β • (γ • α) = (γ * β) • α`;
-* `Cochain.cost ℓ α β` sums `ℓ ((β u)⁻¹ * α u v * β v)` over edges `u < v`, and
-  `Cochain.gaugeDist ℓ α` is the infimum of `cost` over all gauges;
+* `Cochain.holonomy α u v w` is the product $`\alpha(u, v) \cdot \alpha(v, w) \cdot \alpha(w, u)`
+  around an oriented triple;
+* `Cochain.defect ℓ α` sums `ℓ (α.holonomy u v w)` over filled triangles $`u < v < w`;
+* a gauge $`\beta : V \to G` acts on the right via `(β • α) u v = (β u)⁻¹ * α u v * β v` on edges,
+  so $`\beta \cdot (\gamma \cdot \alpha) = (\gamma \cdot \beta) \cdot \alpha`;
+* `Cochain.cost ℓ α β` sums `ℓ ((β u)⁻¹ * α u v * β v)` over edges $`u < v`, and
+  `Cochain.gaugeDist ℓ α` is the infimum of {forward (full := TauCeti.Cochain.cost)}`cost` over all
+  gauges;
 * `Cochain.IsCoboundary α` expresses that some gauge trivializes every edge
   (`α u v = β u * (β v)⁻¹`).
 
-Gauge transformations leave `gaugeDist` unchanged for every group norm, and leave `defect`
-unchanged when `ℓ` is conjugation invariant. For finite coefficient groups `G`, the gauge-distance
+Gauge transformations leave {forward (full := TauCeti.Cochain.gaugeDist)}`gaugeDist` unchanged for
+every group norm, and leave {forward (full := TauCeti.Cochain.defect)}`defect` unchanged when
+$`\mathcal{l}` is conjugation invariant. For finite coefficient groups $`G`, the gauge-distance
 infimum is attained, vanishes precisely on coboundaries, and under a conjugation-invariant norm can
-be computed over gauges pinned to `1` at any chosen vertex. Whenever `X` has at least one filled
-triangle and `G` is nontrivial, a single-edge cochain witnesses non-identity holonomy, a
-non-coboundary, and (for finite `G`) strictly positive gauge distance.
+be computed over gauges pinned to $`1` at any chosen vertex. Whenever $`X` has at least one filled
+triangle and $`G` is nontrivial, a single-edge cochain witnesses non-identity holonomy, a
+non-coboundary, and (for finite $`G`) strictly positive gauge distance.
 
 ## References
 
-* M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles I: equivalence*,
+* M. Chapman and A. Lubotzky, _Stability of homomorphisms, coverings and cocycles I: equivalence_,
   arXiv:2310.17474v2, Eur. J. Math. 11 (2025), art. 13, §5.1.
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Adv. Math. 463 (2025), 110117, §2.2.
@@ -51,14 +58,14 @@ namespace TauCeti
 
 open TwoComplex
 
-/-- A `G`-valued 1-cochain on `X`: an assignment of group elements to ordered vertex pairs that
-inverts upon edge reversal and takes the value `1` off the edges of `X`. -/
+/-- A {lean}`G`-valued 1-cochain on {lean}`X`: an assignment of group elements to ordered vertex
+pairs that inverts upon edge reversal and takes the value $`1` off the edges of {lean}`X`. -/
 structure Cochain {V : Type*} (X : TwoComplex V) (G : Type*) [Group G] where
-  /-- The value on an ordered pair of vertices, trivial off the edges of `X`. -/
+  /-- The value on an ordered pair of vertices, trivial off the edges of {lean}`X`. -/
   toFun : V → V → G
   /-- Reversing an oriented edge inverts the value. -/
   inv_symm : ∀ u v, X.Adj u v → toFun v u = (toFun u v)⁻¹
-  /-- Pairs of vertices that do not span an edge of `X` carry `1`. -/
+  /-- Pairs of vertices that do not span an edge of {lean}`X` carry $`1`. -/
   apply_eq_one_of_not_adj' : ∀ u v, ¬ X.Adj u v → toFun u v = 1
 
 namespace Cochain
@@ -69,7 +76,7 @@ variable {V G : Type*} [Group G] {X : TwoComplex V}
 
 instance : CoeFun (Cochain X G) (fun _ => V → V → G) := ⟨Cochain.toFun⟩
 
-/-- Two cochains are equal when they agree on every oriented edge of `X`. -/
+/-- Two cochains are equal when they agree on every oriented edge of {lean}`X`. -/
 @[ext]
 theorem ext {α α' : Cochain X G} (h : ∀ u v, X.Adj u v → α u v = α' u v) : α = α' := by
   cases α with | mk f hf hnot => ?_
@@ -84,7 +91,7 @@ theorem ext {α α' : Cochain X G} (h : ∀ u v, X.Adj u v → α u v = α' u v)
   α.apply_eq_one_of_not_adj' u v h
 
 /-- Reversing any pair of vertices inverts the cochain value, both on edges and off edges (where
-both orientations carry `1`). -/
+both orientations carry $`1`). -/
 theorem apply_swap (α : Cochain X G) (u v : V) : α v u = (α u v)⁻¹ := by
   by_cases huv : X.Adj u v
   · exact α.inv_symm u v huv
@@ -94,7 +101,7 @@ theorem apply_swap (α : Cochain X G) (u v : V) : α v u = (α u v)⁻¹ := by
   α.apply_eq_one_of_not_adj (X.not_adj_self u)
 
 /-- With a linear order on vertices, a cochain is determined by its values on positively oriented
-edges `u < v`. -/
+edges $`u < v`. -/
 theorem ext_of_lt [LinearOrder V] {α α' : Cochain X G}
     (h : ∀ u v, u < v → X.Adj u v → α u v = α' u v) : α = α' := by
   ext u v huv
@@ -103,20 +110,20 @@ theorem ext_of_lt [LinearOrder V] {α α' : Cochain X G}
   · exact (huv.ne rfl).elim
   · rw [α.apply_swap v u, α'.apply_swap v u, h v u hgt huv.symm]
 
-/-- The trivial cochain assigning `1` to every pair of vertices. -/
+/-- The trivial cochain assigning $`1` to every pair of vertices. -/
 instance : One (Cochain X G) := ⟨⟨fun _ _ => 1, fun _ _ _ => inv_one.symm, fun _ _ _ => rfl⟩⟩
 
 instance : Inhabited (Cochain X G) := ⟨1⟩
 
 @[simp, grind =] theorem one_apply (u v : V) : (1 : Cochain X G) u v = 1 := (rfl)
 
-/-- Over a trivial coefficient group, `1` is the unique cochain. -/
+/-- Over a trivial coefficient group, $`1` is the unique cochain. -/
 instance [Subsingleton G] : Unique (Cochain X G) where
   default := 1
   uniq α := by ext u v _; exact Subsingleton.elim _ _
 
-/-- Because `X.edges` is finite and off-edge values are fixed to `1`, `Cochain X G` is finite
-whenever `G` is finite, without any finiteness assumption on `V`. -/
+/-- Because {lean}`X.edges` is finite and off-edge values are fixed to $`1`, {lean}`Cochain X G` is
+finite whenever {lean}`G` is finite, without any finiteness assumption on {lean}`V`. -/
 instance [Finite G] : Finite (Cochain X G) := by
   classical
   let S : Finset V := X.edges.biUnion id
@@ -126,7 +133,7 @@ instance [Finite G] : Finite (Cochain X G) := by
   exact congrFun (congrFun h ⟨u, mem_biUnion.mpr ⟨e, he, hu⟩⟩) ⟨v, mem_biUnion.mpr ⟨e, he, hv⟩⟩
 
 /-- Build a cochain from an arbitrary function inverted by edge reversal, setting off-edge values
-to `1`. -/
+to $`1`. -/
 noncomputable def ofFn (X : TwoComplex V) (f : V → V → G)
     (hf : ∀ u v, X.Adj u v → f v u = (f u v)⁻¹) : Cochain X G := by
   classical
@@ -143,7 +150,7 @@ noncomputable def ofFn (X : TwoComplex V) (f : V → V → G)
     ofFn X f hf u v = 1 :=
   (ofFn X f hf).apply_eq_one_of_not_adj h
 
-/-- Build a cochain from unconstrained values on positively oriented pairs `u < v`. -/
+/-- Build a cochain from unconstrained values on positively oriented pairs $`u < v`. -/
 noncomputable def ofLt [LinearOrder V] (X : TwoComplex V) (f : V → V → G) : Cochain X G :=
   ofFn X (fun u v => if u < v then f u v else (f v u)⁻¹) fun u v huv => by
     rcases lt_trichotomy u v with hlt | rfl | hgt
@@ -161,8 +168,9 @@ noncomputable def ofLt [LinearOrder V] (X : TwoComplex V) (f : V → V → G) : 
     (h : ¬ X.Adj u v) : ofLt X f u v = 1 :=
   (ofLt X f).apply_eq_one_of_not_adj h
 
-/-- The cochain supported on a single edge `(u₀, v₀)`, taking value `g` on `(u₀, v₀)`, `g⁻¹` on
-`(v₀, u₀)`, and `1` elsewhere (or `1` everywhere if `u₀` and `v₀` are not adjacent). -/
+/-- The cochain supported on a single edge $`(u_0, v_0)`, taking value {lean}`g` on $`(u_0, v_0)`,
+$`g^{-1}` on $`(v_0, u_0)`, and $`1` elsewhere (or $`1` everywhere if {lean}`u₀` and {lean}`v₀` are
+not adjacent). -/
 noncomputable def singleEdge (X : TwoComplex V) (u₀ v₀ : V) (g : G) : Cochain X G := by
   classical
   exact ofFn X
@@ -201,8 +209,8 @@ noncomputable def singleEdge (X : TwoComplex V) (u₀ v₀ : V) (g : G) : Cochai
 
 /-! ### Gauge action, holonomy, and coboundaries -/
 
-/-- A gauge `β : V → G` acts on cochains by `(β • α) u v = (β u)⁻¹ * α u v * β v` on edges of `X`
-and `1` off edges. -/
+/-- A gauge $`\beta : V \to G` acts on cochains by `(β • α) u v = (β u)⁻¹ * α u v * β v` on edges of
+{lean}`X` and $`1` off edges. -/
 noncomputable instance : SMul (V → G) (Cochain X G) where
   smul β α := ofFn X (fun u v => (β u)⁻¹ * α u v * β v) fun u v _ => by rw [α.apply_swap u v]; group
 
@@ -214,7 +222,7 @@ noncomputable instance : SMul (V → G) (Cochain X G) where
     (h : ¬ X.Adj u v) : (β • α) u v = 1 :=
   (β • α).apply_eq_one_of_not_adj h
 
-/-- On the complete complex, `(β • α) u v = (β u)⁻¹ * α u v * β v` holds for all vertex pairs,
+/-- On the complete complex, {lean}`(β • α) u v = (β u)⁻¹ * α u v * β v` holds for all vertex pairs,
 including the diagonal. -/
 @[simp, grind =] theorem smul_apply_complete [Fintype V] (β : V → G) (α : Cochain (complete V) G)
     (u v : V) : (β • α) u v = (β u)⁻¹ * α u v * β v := by
@@ -225,18 +233,19 @@ including the diagonal. -/
 @[simp] protected theorem one_smul (α : Cochain X G) : (1 : V → G) • α = α := by
   ext u v huv; simp [huv]
 
-/-- Successive gauge transformations compose in reverse order: `β • (γ • α) = (γ * β) • α`. -/
+/-- Successive gauge transformations compose in reverse order:
+$`\beta \cdot (\gamma \cdot \alpha) = (\gamma \cdot \beta) \cdot \alpha`. -/
 @[simp] theorem smul_smul_eq_mul_smul (β γ : V → G) (α : Cochain X G) :
     β • (γ • α) = (γ * β) • α := by
   ext u v huv; simp [huv, mul_assoc]
 
-/-- The holonomy of `α` around the oriented triple `(u, v, w)`. -/
+/-- The holonomy of {lean}`α` around the oriented triple $`(u, v, w)`. -/
 def holonomy (α : Cochain X G) (u v w : V) : G := α u v * α v w * α w u
 
 theorem holonomy_def (α : Cochain X G) (u v w : V) :
     α.holonomy u v w = α u v * α v w * α w u := (rfl)
 
-/-- The holonomy of `Cochain.ofLt` around an increasing triple `u < v < w`. -/
+/-- The holonomy of {name}`Cochain.ofLt` around an increasing triple $`u < v < w`. -/
 theorem holonomy_ofLt_complete [Fintype V] [LinearOrder V] (f : V → V → G) {u v w : V}
     (huv : u < v) (hvw : v < w) :
     (ofLt (complete V) f).holonomy u v w = f u v * f v w * (f u w)⁻¹ := by
@@ -272,27 +281,28 @@ theorem holonomy_swap_eq_one_iff (α : Cochain X G) (u v w : V) :
     α.holonomy v u w = 1 ↔ α.holonomy u v w = 1 := by
   rw [← inv_eq_one, inv_holonomy, holonomy_rotate_eq_one_iff]
 
-/-- Under a gauge `β`, the holonomy around three mutually adjacent vertices is conjugated by
-`β u`. -/
+/-- Under a gauge {lean}`β`, the holonomy around three mutually adjacent vertices is conjugated by
+{lean}`β u`. -/
 @[simp, grind =] theorem holonomy_smul (β : V → G) (α : Cochain X G) {u v w : V}
     (huv : X.Adj u v) (hvw : X.Adj v w) (hwu : X.Adj w u) :
     (β • α).holonomy u v w = (β u)⁻¹ * α.holonomy u v w * β u := by
   simp only [holonomy_def, smul_apply_of_adj β α huv, smul_apply_of_adj β α hvw,
     smul_apply_of_adj β α hwu]; group
 
-/-- On the complete complex, a gauge `β` conjugates every triple holonomy by `β u`, including
-degenerate triples. -/
+/-- On the complete complex, a gauge {lean}`β` conjugates every triple holonomy by {lean}`β u`,
+including degenerate triples. -/
 @[simp, grind =] theorem holonomy_smul_complete [Fintype V] (β : V → G) (α : Cochain (complete V) G)
     (u v w : V) : (β • α).holonomy u v w = (β u)⁻¹ * α.holonomy u v w * β u := by
   simp only [holonomy_def, smul_apply_complete]; group
 
-/-- The holonomy of `singleEdge X u₀ v₀ g` around `(u₀, v₀, w)` for any third vertex `w` is `g`. -/
+/-- The holonomy of {lean}`singleEdge X u₀ v₀ g` around $`(u_0, v_0, w)` for any third vertex
+{lean}`w` is {lean}`g`. -/
 @[simp, grind =] theorem holonomy_singleEdge {u₀ v₀ w : V} (h : X.Adj u₀ v₀) (hw₁ : w ≠ u₀)
     (hw₂ : w ≠ v₀) (g : G) : (singleEdge X u₀ v₀ g).holonomy u₀ v₀ w = g := by
   simp [holonomy_def, h, h.ne.symm, hw₁, hw₂]
 
-/-- A cochain is a coboundary when some gauge `β : V → G` satisfies `α u v = β u * (β v)⁻¹` on
-every edge of `X`. -/
+/-- A cochain is a coboundary when some gauge $`\beta : V \to G` satisfies `α u v = β u * (β v)⁻¹`
+on every edge of {lean}`X`. -/
 def IsCoboundary (α : Cochain X G) : Prop :=
   ∃ β : V → G, ∀ u v, X.Adj u v → α u v = β u * (β v)⁻¹
 
@@ -304,8 +314,8 @@ theorem isCoboundary_iff_mem_edges [DecidableEq V] (α : Cochain X G) :
       ∃ β : V → G, ∀ u v, ({u, v} : Finset V) ∈ X.edges → α u v = β u * (β v)⁻¹ := by
   simp_rw [isCoboundary_def, adj_iff_pair_mem_edges]
 
-/-- On the complete complex, `α` is a coboundary if and only if some gauge `β : V → G` satisfies
-`α u v = β u * (β v)⁻¹` for all vertex pairs, including the diagonal. -/
+/-- On the complete complex, {lean}`α` is a coboundary if and only if some gauge $`\beta : V \to G`
+satisfies `α u v = β u * (β v)⁻¹` for all vertex pairs, including the diagonal. -/
 theorem isCoboundary_complete [Fintype V] (α : Cochain (complete V) G) :
     α.IsCoboundary ↔ ∃ β : V → G, ∀ u v, α u v = β u * (β v)⁻¹ := by
   refine exists_congr fun β => ⟨fun h u v => ?_, fun h u v _ => h u v⟩
@@ -313,7 +323,7 @@ theorem isCoboundary_complete [Fintype V] (α : Cochain (complete V) G) :
   · simp
   · exact h u v ((adj_complete u v).mpr huv)
 
-/-- A cochain is a coboundary if and only if some gauge moves it to the trivial cochain `1`. -/
+/-- A cochain is a coboundary if and only if some gauge moves it to the trivial cochain $`1`. -/
 theorem isCoboundary_iff_exists_smul_eq_one (α : Cochain X G) :
     α.IsCoboundary ↔ ∃ β : V → G, β • α = 1 := by
   refine exists_congr fun β => ?_
@@ -354,8 +364,8 @@ section MetricQuantities
 
 variable {V G : Type*} [Fintype V] [LinearOrder V] [Group G] {X : TwoComplex V}
 
-/-- The triangle defect of `α` with respect to `ℓ`: the sum of the norm of the holonomy over all
-filled triangles read in increasing vertex order `u < v < w`. -/
+/-- The triangle defect of {lean}`α` with respect to {lean}`ℓ`: the sum of the norm of the holonomy
+over all filled triangles read in increasing vertex order $`u < v < w`. -/
 noncomputable def defect (ℓ : GroupNorm G) (α : Cochain X G) : ℝ :=
   ∑ p ∈ univ.filter (fun p : V × V × V =>
       p.1 < p.2.1 ∧ p.2.1 < p.2.2 ∧ ({p.1, p.2.1, p.2.2} : Finset V) ∈ X.triangles),
@@ -367,8 +377,8 @@ theorem defect_def (ℓ : GroupNorm G) (α : Cochain X G) :
           p.1 < p.2.1 ∧ p.2.1 < p.2.2 ∧ ({p.1, p.2.1, p.2.2} : Finset V) ∈ X.triangles),
         ℓ (α.holonomy p.1 p.2.1 p.2.2) := (rfl)
 
-/-- On the complete complex, `defect` sums the holonomy norm over all strictly increasing vertex
-triples `u < v < w`. -/
+/-- On the complete complex, {name}`defect` sums the holonomy norm over all strictly increasing
+vertex triples $`u < v < w`. -/
 theorem defect_complete (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
     α.defect ℓ =
       ∑ p ∈ univ.filter (fun p : V × V × V => p.1 < p.2.1 ∧ p.2.1 < p.2.2),
@@ -379,8 +389,8 @@ theorem defect_complete (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
   simp only [mem_filter, mem_univ, true_and, mem_triangles_complete, card_triple_eq_three_iff]
   exact ⟨fun ⟨h₁, h₂, _⟩ => ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ => ⟨h₁, h₂, h₁.ne, (h₁.trans h₂).ne, h₂.ne⟩⟩
 
-/-- The cost of a gauge `β` against `α`: the sum of `ℓ ((β u)⁻¹ * α u v * β v)` over all edges
-read in increasing vertex order `u < v`. -/
+/-- The cost of a gauge {lean}`β` against {lean}`α`: the sum of `ℓ ((β u)⁻¹ * α u v * β v)` over all
+edges read in increasing vertex order $`u < v`. -/
 noncomputable def cost (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) : ℝ :=
   ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2 ∧ ({p.1, p.2} : Finset V) ∈ X.edges),
     ℓ ((β p.1)⁻¹ * α p.1 p.2 * β p.2)
@@ -390,8 +400,8 @@ theorem cost_def (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) :
       ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2 ∧ ({p.1, p.2} : Finset V) ∈ X.edges),
         ℓ ((β p.1)⁻¹ * α p.1 p.2 * β p.2) := (rfl)
 
-/-- On the complete complex, `cost` sums `ℓ ((β u)⁻¹ * α u v * β v)` over all strictly increasing
-vertex pairs `u < v`. -/
+/-- On the complete complex, {name}`cost` sums `ℓ ((β u)⁻¹ * α u v * β v)` over all strictly
+increasing vertex pairs $`u < v`. -/
 theorem cost_complete (ℓ : GroupNorm G) (α : Cochain (complete V) G) (β : V → G) :
     α.cost ℓ β =
       ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2),
@@ -420,7 +430,8 @@ theorem cost_ofLt_complete (ℓ : GroupNorm G) (f : V → V → G) (β : V → G
   exact sum_congr rfl fun p hp => by
     rw [ofLt_apply_of_lt _ ((adj_complete _ _).mpr (mem_filter.mp hp).2.ne) (mem_filter.mp hp).2]
 
-/-- The gauge distance from `α` to the coboundaries: the infimum of `cost` over all gauges. -/
+/-- The gauge distance from {lean}`α` to the coboundaries: the infimum of {name}`cost` over all
+gauges. -/
 noncomputable def gaugeDist (ℓ : GroupNorm G) (α : Cochain X G) : ℝ := ⨅ β : V → G, α.cost ℓ β
 
 theorem gaugeDist_def (ℓ : GroupNorm G) (α : Cochain X G) :
@@ -460,8 +471,8 @@ theorem gaugeDist_lt_iff (ℓ : GroupNorm G) (α : Cochain X G) {c : ℝ} :
 @[simp] theorem gaugeDist_one (ℓ : GroupNorm G) : (1 : Cochain X G).gaugeDist ℓ = 0 :=
   le_antisymm ((gaugeDist_le_cost ℓ 1 1).trans_eq (cost_one_one ℓ)) (gaugeDist_nonneg ℓ 1)
 
-/-- The defect of `α` vanishes if and only if every filled triangle has trivial holonomy, for
-every group norm `ℓ` (even without conjugation invariance). -/
+/-- The defect of {lean}`α` vanishes if and only if every filled triangle has trivial holonomy, for
+every group norm {lean}`ℓ` (even without conjugation invariance). -/
 theorem defect_eq_zero_iff (ℓ : GroupNorm G) (α : Cochain X G) :
     α.defect ℓ = 0 ↔ ∀ u v w, ({u, v, w} : Finset V) ∈ X.triangles → α.holonomy u v w = 1 := by
   rw [defect_def, sum_eq_zero_iff_of_nonneg (fun _ _ => apply_nonneg ℓ _)]
@@ -474,7 +485,8 @@ theorem defect_eq_zero_iff (ℓ : GroupNorm G) (α : Cochain X G) :
   have := hmem (x := u) (by simp); have := hmem (x := v) (by simp); have := hmem (x := w) (by simp)
   grind [holonomy_rotate_eq_one_iff, holonomy_swap_eq_one_iff]
 
-/-- On the complete complex, `defect` vanishes if and only if every triple holonomy is `1`. -/
+/-- On the complete complex, {name}`defect` vanishes if and only if every triple holonomy is $`1`.
+-/
 theorem defect_complete_eq_zero_iff (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
     α.defect ℓ = 0 ↔ ∀ u v w, α.holonomy u v w = 1 := by
   rw [α.defect_eq_zero_iff ℓ]
@@ -483,7 +495,7 @@ theorem defect_complete_eq_zero_iff (ℓ : GroupNorm G) (α : Cochain (complete 
   · exact h u v w ((mem_triangles_complete _).mpr (card_triple_eq_three_iff.mpr hd))
   · grind
 
-/-- The cost of a gauge `β` vanishes if and only if `β` trivializes `α`. -/
+/-- The cost of a gauge {lean}`β` vanishes if and only if {lean}`β` trivializes {lean}`α`. -/
 theorem cost_eq_zero_iff (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) :
     α.cost ℓ β = 0 ↔ β • α = 1 := by
   rw [cost_def, sum_eq_zero_iff_of_nonneg (fun _ _ => apply_nonneg ℓ _)]
@@ -511,7 +523,8 @@ theorem IsCoboundary.gaugeDist_eq_zero {α : Cochain X G} (hα : α.IsCoboundary
   exact le_antisymm ((α.gaugeDist_le_cost ℓ β).trans_eq ((α.cost_eq_zero_iff ℓ β).mpr hβ))
     (α.gaugeDist_nonneg ℓ)
 
-/-- Gauge equivariance of cost: `cost (β • α) γ = cost α (β * γ)`, for every group norm `ℓ`. -/
+/-- Gauge equivariance of cost: `cost (β • α) γ = cost α (β * γ)`, for every group norm {lean}`ℓ`.
+-/
 @[simp] theorem cost_smul (ℓ : GroupNorm G) (α : Cochain X G) (β γ : V → G) :
     (β • α).cost ℓ γ = α.cost ℓ (β * γ) := by
   rw [cost_def, cost_def]
@@ -519,7 +532,7 @@ theorem IsCoboundary.gaugeDist_eq_zero {α : Cochain X G} (hα : α.IsCoboundary
   simp [smul_apply_of_adj β α ((X.adj_iff_pair_mem_edges p.1 p.2).mpr (mem_filter.mp hp).2.2),
     mul_assoc]
 
-/-- Gauge distance is invariant under the gauge action for every group norm `ℓ`. -/
+/-- Gauge distance is invariant under the gauge action for every group norm {lean}`ℓ`. -/
 @[simp] theorem gaugeDist_smul (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) :
     (β • α).gaugeDist ℓ = α.gaugeDist ℓ := by
   simp_rw [gaugeDist_def, cost_smul]
@@ -537,7 +550,7 @@ theorem IsCoboundary.gaugeDist_eq_zero {α : Cochain X G} (hα : α.IsCoboundary
   exact hℓ.map_inv_mul_mul (α.holonomy p.1 p.2.1 p.2.2) (β p.1)
 
 /-- Multiplying a gauge on the right by a constant group element conjugates every edge term, so it
-preserves `cost` under a conjugation-invariant group norm. -/
+preserves {name}`cost` under a conjugation-invariant group norm. -/
 theorem cost_mul_const {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (α : Cochain X G) (β : V → G) (g : G) :
     α.cost ℓ (fun u => β u * g) = α.cost ℓ β := by
@@ -549,8 +562,8 @@ theorem cost_mul_const {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInv
 
 /-! ### Pinned gauges and finite coefficient groups -/
 
-/-- Under a conjugation-invariant norm, restricting gauges to take value `1` at a chosen vertex
-`v₀` does not change the infimum defining `gaugeDist`. -/
+/-- Under a conjugation-invariant norm, restricting gauges to take value $`1` at a chosen vertex
+{lean}`v₀` does not change the infimum defining {name}`gaugeDist`. -/
 theorem iInf_cost_apply_eq_one {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (α : Cochain X G) (v₀ : V) :
     (⨅ β : {β : V → G // β v₀ = 1}, α.cost ℓ β.val) = α.gaugeDist ℓ := by
@@ -561,8 +574,8 @@ theorem iInf_cost_apply_eq_one {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.I
   exact (ciInf_le ((α.bddBelow_range_cost ℓ).range_comp_right Subtype.val) β').trans_eq
     (α.cost_mul_const hℓ β (β v₀)⁻¹)
 
-/-- Under a conjugation-invariant norm, `c ≤ α.gaugeDist ℓ` holds if and only if `c ≤ α.cost ℓ β`
-for every gauge `β` pinned to `1` at `v₀`. -/
+/-- Under a conjugation-invariant norm, {lean}`c ≤ α.gaugeDist ℓ` holds if and only if
+`c ≤ α.cost ℓ β` for every gauge $`\beta` pinned to $`1` at {lean}`v₀`. -/
 theorem le_gaugeDist_iff_apply_eq_one {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (α : Cochain X G) (v₀ : V) {c : ℝ} :
     c ≤ α.gaugeDist ℓ ↔ ∀ β : V → G, β v₀ = 1 → c ≤ α.cost ℓ β := by
@@ -571,31 +584,33 @@ theorem le_gaugeDist_iff_apply_eq_one {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSem
     (h (fun u => β u * (β v₀)⁻¹) (mul_inv_cancel (β v₀))).trans_eq
       (α.cost_mul_const hℓ β (β v₀)⁻¹)⟩
 
-/-- When `G` is finite, the infimum defining `gaugeDist` is attained by some gauge. -/
+/-- When {lean}`G` is finite, the infimum defining {name}`gaugeDist` is attained by some gauge. -/
 theorem exists_cost_eq_gaugeDist [Finite G] (ℓ : GroupNorm G) (α : Cochain X G) :
     ∃ β : V → G, α.cost ℓ β = α.gaugeDist ℓ :=
   exists_eq_ciInf_of_finite
 
-/-- For finite `G`, a cochain has gauge distance zero if and only if it is a coboundary. -/
+/-- For finite {lean}`G`, a cochain has gauge distance zero if and only if it is a coboundary. -/
 theorem gaugeDist_eq_zero_iff_isCoboundary [Finite G] (ℓ : GroupNorm G) (α : Cochain X G) :
     α.gaugeDist ℓ = 0 ↔ α.IsCoboundary := by
   refine ⟨fun h0 => ?_, fun hα => hα.gaugeDist_eq_zero ℓ⟩
   obtain ⟨β, hβ⟩ := α.exists_cost_eq_gaugeDist ℓ
   exact (isCoboundary_iff_exists_smul_eq_one α).mpr ⟨β, (α.cost_eq_zero_iff ℓ β).mp (hβ.trans h0)⟩
 
-/-- For finite `G`, a cochain has positive gauge distance if and only if it is not a coboundary. -/
+/-- For finite {lean}`G`, a cochain has positive gauge distance if and only if it is not a
+coboundary. -/
 theorem gaugeDist_pos_iff_not_isCoboundary [Finite G] (ℓ : GroupNorm G) (α : Cochain X G) :
     0 < α.gaugeDist ℓ ↔ ¬ α.IsCoboundary := by
   rw [← gaugeDist_eq_zero_iff_isCoboundary ℓ α]; exact (α.gaugeDist_nonneg ℓ).lt_iff_ne'
 
-/-- For finite `G`, any cochain with a non-identity holonomy around three mutually adjacent
+/-- For finite {lean}`G`, any cochain with a non-identity holonomy around three mutually adjacent
 vertices has positive gauge distance. -/
 theorem gaugeDist_pos_of_holonomy_ne_one [Finite G] (ℓ : GroupNorm G) {α : Cochain X G}
     {u v w : V} (huv : X.Adj u v) (hvw : X.Adj v w) (hwu : X.Adj w u)
     (h : α.holonomy u v w ≠ 1) : 0 < α.gaugeDist ℓ :=
   (α.gaugeDist_pos_iff_not_isCoboundary ℓ).mpr (not_isCoboundary_of_holonomy_ne_one huv hvw hwu h)
 
-/-- For finite `G` and conjugation-invariant `ℓ`, some optimal gauge takes value `1` at `v₀`. -/
+/-- For finite {lean}`G` and conjugation-invariant {lean}`ℓ`, some optimal gauge takes value $`1` at
+{lean}`v₀`. -/
 theorem exists_apply_eq_one_and_cost_eq_gaugeDist [Finite G] {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain X G) (v₀ : V) :
     ∃ β : V → G, β v₀ = 1 ∧ α.cost ℓ β = α.gaugeDist ℓ := by
@@ -612,9 +627,9 @@ end Cochain
 
 section Existence
 
-/-- Whenever `X` has at least one filled triangle and `G` is nontrivial, supporting a non-identity
-element on one edge of that triangle produces a cochain with non-identity holonomy around three
-mutually adjacent vertices. -/
+/-- Whenever {lean}`X` has at least one filled triangle and {lean}`G` is nontrivial, supporting a
+non-identity element on one edge of that triangle produces a cochain with non-identity holonomy
+around three mutually adjacent vertices. -/
 theorem exists_holonomy_ne_one_of_triangles_nonempty {V G : Type*} [Group G]
     [Nontrivial G] {X : TwoComplex V} (htri : X.triangles.Nonempty) :
     ∃ (α : Cochain X G) (u v w : V),
@@ -627,9 +642,9 @@ theorem exists_holonomy_ne_one_of_triangles_nonempty {V G : Type*} [Group G]
     X.adj_of_mem_triangles ht hv hw hvw, X.adj_of_mem_triangles ht hw hu huw.symm, ?_⟩
   rwa [Cochain.holonomy_singleEdge hadj_uv huw.symm hvw.symm g]
 
-/-- Whenever `X` has at least one filled triangle and `G` is nontrivial, `X` admits a 1-cochain
-that is not a coboundary: supporting a non-identity element on one edge of that triangle gives a
-non-identity holonomy. -/
+/-- Whenever {lean}`X` has at least one filled triangle and {lean}`G` is nontrivial, {lean}`X`
+admits a 1-cochain that is not a coboundary: supporting a non-identity element on one edge of that
+triangle gives a non-identity holonomy. -/
 theorem exists_not_isCoboundary_of_triangles_nonempty {V G : Type*} [Group G] [Nontrivial G]
     {X : TwoComplex V} (htri : X.triangles.Nonempty) :
     ∃ α : Cochain X G, ¬ α.IsCoboundary := by
@@ -637,23 +652,23 @@ theorem exists_not_isCoboundary_of_triangles_nonempty {V G : Type*} [Group G] [N
     exists_holonomy_ne_one_of_triangles_nonempty (G := G) htri
   exact ⟨α, Cochain.not_isCoboundary_of_holonomy_ne_one huv hvw hwu hhol⟩
 
-/-- Whenever `X` has at least one filled triangle and `G` is a nontrivial finite group, some
-1-cochain on `X` has strictly positive gauge distance. -/
+/-- Whenever {lean}`X` has at least one filled triangle and {lean}`G` is a nontrivial finite group,
+some 1-cochain on {lean}`X` has strictly positive gauge distance. -/
 theorem exists_gaugeDist_pos_of_triangles_nonempty {V G : Type*} [Fintype V] [LinearOrder V]
     [Group G] [Finite G] [Nontrivial G] {X : TwoComplex V} (htri : X.triangles.Nonempty)
     (ℓ : GroupNorm G) : ∃ α : Cochain X G, 0 < α.gaugeDist ℓ := by
   obtain ⟨α, hα⟩ := exists_not_isCoboundary_of_triangles_nonempty (G := G) htri
   exact ⟨α, (α.gaugeDist_pos_iff_not_isCoboundary ℓ).mpr hα⟩
 
-/-- On `complete V` with `3 ≤ Fintype.card V` and nontrivial `G`, there exists a cochain that is
-not a coboundary. -/
+/-- On {lean}`complete V` with {lean}`3 ≤ Fintype.card V` and nontrivial {lean}`G`, there exists a
+cochain that is not a coboundary. -/
 theorem exists_not_isCoboundary_complete {V G : Type*} [Fintype V] [Group G] [Nontrivial G]
     (hV : 3 ≤ Fintype.card V) : ∃ α : Cochain (complete V) G, ¬ α.IsCoboundary :=
   exists_not_isCoboundary_of_triangles_nonempty
     (card_pos.mp (card_triangles_complete (V := V) ▸ Nat.choose_pos hV))
 
-/-- On `complete V` with `3 ≤ Fintype.card V` and a nontrivial finite group `G`, there exists a
-cochain at strictly positive gauge distance. -/
+/-- On {lean}`complete V` with {lean}`3 ≤ Fintype.card V` and a nontrivial finite group {lean}`G`,
+there exists a cochain at strictly positive gauge distance. -/
 theorem exists_gaugeDist_pos_complete {V G : Type*} [Fintype V] [LinearOrder V]
     [Group G] [Finite G] [Nontrivial G] (hV : 3 ≤ Fintype.card V) (ℓ : GroupNorm G) :
     ∃ α : Cochain (complete V) G, 0 < α.gaugeDist ℓ :=

@@ -15,27 +15,32 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Algebra.Basic
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singer's perfect difference sets
 
-Let `k` be a field of size `q` and let `θ` have order `q³ - 1` in a field extension of `k`.
-The multiplicative classes of `1` and `θ + c` for `c ∈ k` give `q + 1` residues modulo
-`q² + q + 1`. Every nonzero residue is the difference of exactly one ordered pair of these
-residues. The key is that products of two such representatives are values of polynomials
-of degree at most two, while the minimal polynomial of `θ` has degree three.
+Let $`k` be a field of size $`q` and let $`\theta` have order $`q^3 - 1` in a field extension of
+$`k`. The multiplicative classes of $`1` and $`\theta + c` for $`c \in k` give $`q + 1` residues
+modulo $`q^2 + q + 1`. Every nonzero residue is the difference of exactly one ordered pair of these
+residues. The key is that products of two such representatives are values of polynomials of degree
+at most two, while the minimal polynomial of $`\theta` has degree three.
 
-* `TauCeti.singerSet` is the set of residues obtained from `θ`.
-* `TauCeti.card_singerSet` and `TauCeti.isSidon_singerSet` give its cardinality and Sidon property.
-* `TauCeti.existsUnique_sub_mem_singerSet` gives its unique nonzero differences.
-* `TauCeti.singerSet_spec` combines these three properties.
-* `TauCeti.exists_perfect_difference_set` gives Singer's theorem for any finite field.
+* {forward}`TauCeti.singerSet` is the set of residues obtained from $`\theta`.
+* {forward}`TauCeti.card_singerSet` and {forward}`TauCeti.isSidon_singerSet` give its cardinality
+  and Sidon property.
+* {forward}`TauCeti.existsUnique_sub_mem_singerSet` gives its unique nonzero differences.
+* {forward}`TauCeti.singerSet_spec` combines these three properties.
+* {forward}`TauCeti.exists_perfect_difference_set` gives Singer's theorem for any finite field.
 
 ## References
 
-* J. Singer, *A theorem in finite projective geometry and some applications to number theory*,
-  Trans. Amer. Math. Soc. 43 (1938), 377–385. <https://doi.org/10.1090/S0002-9947-1938-1501951-4>
-* K. O'Bryant, *A complete annotated bibliography of work related to Sidon sequences*,
+* J. Singer, _A theorem in finite projective geometry and some applications to number theory_,
+  Trans. Amer. Math. Soc. 43 (1938), 377–385.
+  {url}`https://doi.org/10.1090/S0002-9947-1938-1501951-4`
+* K. O'Bryant, _A complete annotated bibliography of work related to Sidon sequences_,
   Electron. J. Combin., Dynamic Survey DS11 (2004), §3.4 and the annotation of Singer (1938).
 -/
 
@@ -55,15 +60,15 @@ section
 
 variable [CommSemiring k] [Ring L] [Algebra k L]
 
-/-- Singer's set consists of zero and the residues modulo `q² + q + 1` of the exponents
-`i < q³ - 1` for which `θ ^ i - θ` belongs to the image of the base field. -/
+/-- Singer's set consists of zero and the residues modulo $`q^2 + q + 1` of the exponents
+$`i < q^3 - 1` for which $`\theta^i - \theta` belongs to the image of the base field. -/
 noncomputable def singerSet (θ : L) : Finset (ZMod m) := by
   classical
   exact insert 0 (((range n).filter fun i => θ ^ i - θ ∈ Set.range (algebraMap k L)).image
     fun i : ℕ => (i : ZMod m))
 
 /-- A residue belongs to Singer's set exactly when it is zero or has a representative in the
-specified exponent range whose power of `θ` lies in `θ + k`. -/
+specified exponent range whose power of {lean}`θ` lies in $`\theta + k`. -/
 @[simp]
 theorem mem_singerSet {θ : L} {x : ZMod m} :
     x ∈ singerSet k θ ↔ x = 0 ∨
@@ -93,7 +98,8 @@ private theorem singer_ne_zero [Finite k] (hθ : orderOf θ = n) : θ ≠ 0 := b
   rw [orderOf_zero] at hθ
   exact (singer_order_pos k).ne' hθ.symm
 
-/-- The projective line through `1` and `θ` is represented by the polynomials `1` and `X + C a`. -/
+/-- The projective line through $`1` and $`\theta` is represented by the polynomials $`1` and
+{lean}`fun a : k => (X + C a : k[X])` for $`a` in $`k`. -/
 private noncomputable def singerFactor : Option k → k[X]
   | none => 1
   | some a => X + C a
@@ -119,7 +125,7 @@ private theorem singerFactor_mul_eq_mul {a b c d : Option k}
     simp [singerFactor, roots_X_add_C, Multiset.cons_eq_cons] at hroots hcard ⊢ <;>
     grind
 
-/-- Evaluating products of two representatives at `θ` preserves their unordered factors
+/-- Evaluating products of two representatives at {lean}`θ` preserves their unordered factors
 even when the evaluated products are compared up to a base-field scalar. -/
 private theorem singerFactor_eq_of_aeval_mul [Finite k] (hθ : orderOf θ = n)
     {a b c d : Option k} {t : k}
@@ -184,7 +190,7 @@ private theorem singerFactor_exists_pow [Finite k] (hθ : orderOf θ = n) (a : O
     obtain ⟨i, hi, he⟩ := (IsPrimitiveRoot.iff_orderOf.2 hθ).eq_pow_of_pow_eq_one hp
     exact ⟨i, hi, by simpa [singerFactor] using he⟩
 
-/-- The residue of the exponent of the representative indexed by `a`. -/
+/-- The residue of the exponent of the representative indexed by {lean}`a`. -/
 private noncomputable def singerResidue [Finite k] (hθ : orderOf θ = n) (a : Option k) : ZMod m :=
   ((singerFactor_exists_pow hθ a).choose : ℕ)
 
@@ -238,7 +244,7 @@ private theorem singerSet_eq_image [Fintype k] (hθ : orderOf θ = n) :
       have he : θ ^ i = θ + algebraMap k L a := by simpa [singerFactor] using hp
       exact .inr ⟨i, hi, ⟨a, by rw [he, add_sub_cancel_left]⟩, hres.symm⟩
 
-/-- Singer's set has `q + 1` elements when `θ` has order `q³ - 1`. -/
+/-- Singer's set has $`q + 1` elements when {lean}`θ` has order $`q^3 - 1`. -/
 theorem card_singerSet [Finite k] (hθ : orderOf θ = n) :
     (singerSet k θ).card = q + 1 := by
   classical
@@ -246,7 +252,7 @@ theorem card_singerSet [Finite k] (hθ : orderOf θ = n) :
   rw [singerSet_eq_image hθ, card_image_of_injective _ (singerResidue_injective hθ), card_univ,
     Fintype.card_option, Nat.card_eq_fintype_card]
 
-/-- Singer's set is a Sidon set when `θ` has order `q³ - 1`. -/
+/-- Singer's set is a Sidon set when {lean}`θ` has order $`q^3 - 1`. -/
 theorem isSidon_singerSet [Finite k] (hθ : orderOf θ = n) :
     (singerSet k θ).IsSidon := by
   classical
@@ -265,7 +271,7 @@ theorem isSidon_singerSet [Finite k] (hθ : orderOf θ = n) :
   · exact .inl ⟨rfl, rfl⟩
   · exact .inr ⟨rfl, rfl⟩
 
-/-- For a generator of order `q³ - 1`, every nonzero residue modulo `q² + q + 1` is the
+/-- For a generator of order $`q^3 - 1`, every nonzero residue modulo $`q^2 + q + 1` is the
 difference of a unique ordered pair from Singer's set. -/
 theorem existsUnique_sub_mem_singerSet [Finite k] (hθ : orderOf θ = n)
     {g : ZMod m} (hg : g ≠ 0) : ∃! ab : ZMod m × ZMod m,
@@ -276,8 +282,8 @@ theorem existsUnique_sub_mem_singerSet [Finite k] (hθ : orderOf θ = n)
   simp only [Nat.add_sub_cancel]
   ring
 
-/-- For a generator of order `q³ - 1`, Singer's set has size `q + 1`, is Sidon and represents
-each nonzero residue modulo `q² + q + 1` as a unique ordered difference. -/
+/-- For a generator of order $`q^3 - 1`, Singer's set has size $`q + 1`, is Sidon and represents
+each nonzero residue modulo $`q^2 + q + 1` as a unique ordered difference. -/
 theorem singerSet_spec [Finite k] (hθ : orderOf θ = n) :
     (singerSet k θ).card = q + 1 ∧ (singerSet k θ).IsSidon ∧
       ∀ g : ZMod m, g ≠ 0 → ∃! ab : ZMod m × ZMod m,
@@ -285,8 +291,8 @@ theorem singerSet_spec [Finite k] (hθ : orderOf θ = n) :
   ⟨card_singerSet hθ, isSidon_singerSet hθ, fun _ hg => existsUnique_sub_mem_singerSet hθ hg⟩
 
 variable (k) in
-/-- **Singer's theorem.** For a finite field with `q` elements there is a Sidon set of size
-`q + 1` in the residues modulo `q² + q + 1` that represents every nonzero residue as a unique
+/-- *Singer's theorem.* For a finite field with $`q` elements there is a Sidon set of size
+$`q + 1` in the residues modulo $`q^2 + q + 1` that represents every nonzero residue as a unique
 ordered difference. -/
 theorem exists_perfect_difference_set [Finite k] :
     ∃ A : Finset (ZMod m), A.card = q + 1 ∧ A.IsSidon ∧

@@ -11,20 +11,24 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.BoundedBel
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Colimit
 
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-below Čech hypercohomology: low degrees and quasi-isomorphisms
 
-Let `P` be a presheaf of integer-graded complexes whose values all vanish below a common degree
-`b`. Then every total Čech complex of `P` vanishes below `b`, so Čech hypercohomology of `P`
-vanishes in degrees `n < b` (`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_lt`).
+Let $`P` be a presheaf of integer-graded complexes whose values all vanish below a common degree
+$`b`. Then every total Čech complex of $`P` vanishes below $`b`, so Čech hypercohomology of $`P`
+vanishes in degrees $`n < b`
+({forward}`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_lt`).
 
 A morphism of such presheaves which is a quasi-isomorphism at every object induces a
-quasi-isomorphism of total Čech complexes on every family, when the coefficient category has
-exact products of the Čech shapes, as categories of modules do. Hence it induces isomorphisms on
-Čech hypercohomology in every degree
-(`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_of_quasiIso`). The common lower bound
-makes each antidiagonal of the Čech bicomplex finite, which the comparison of totals uses.
+quasi-isomorphism of total Čech complexes on every family, when the coefficient category has exact
+products of the Čech shapes, as categories of modules do. Hence it induces isomorphisms on Čech
+hypercohomology in every degree
+({forward}`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_of_quasiIso`). The common lower
+bound makes each antidiagonal of the Čech bicomplex finite, which the comparison of totals uses.
 
 These are the formal properties that let Čech hypercohomology of bounded-below complexes be
 computed from truncations and resolutions taken object by object.
@@ -52,7 +56,8 @@ section Vanishing
 variable [Preadditive A] [HasZeroObject A] [HasProducts.{w} A] [HasCoproducts.{0} A]
   {ι : Type w} (U : ι → C)
 
-/-- The total Čech complex of a presheaf of complexes vanishing below `b` vanishes below `b`. -/
+/-- The total Čech complex of a presheaf of complexes vanishing below {lean}`b` vanishes below
+{lean}`b`. -/
 lemma isZero_cechTotalComplexFunctor_obj_X (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (b : ℤ)
     (hP : ∀ X q, q < b → IsZero ((P.obj X).X q)) (n : ℤ) (hn : n < b) :
     IsZero (((cechTotalComplexFunctor U).obj P).X n) := by
@@ -65,8 +70,8 @@ lemma isZero_cechTotalComplexFunctor_obj_X (P : Cᵒᵖ ⥤ CochainComplex A ℤ
 variable [CategoryWithHomology A] {J : Type t} [Preorder J] (E : J → FormalCoproduct.{w} C)
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) [HasColimitsOfShape J A]
 
-/-- **Čech hypercohomology vanishes below the lower bound.** For a presheaf of complexes whose
-values all vanish below `b`, Čech hypercohomology vanishes in every degree `n < b`, for any
+/-- *Čech hypercohomology vanishes below the lower bound.* For a presheaf of complexes whose
+values all vanish below {lean}`b`, Čech hypercohomology vanishes in every degree $`n < b`, for any
 system of families. -/
 lemma isZero_cechHypercohomology_obj_of_lt (P : Cᵒᵖ ⥤ CochainComplex A ℤ) (b : ℤ)
     (hP : ∀ X q, q < b → IsZero ((P.obj X).X q)) (n : ℤ) (hn : n < b) :
@@ -99,8 +104,8 @@ section QuasiIso
 
 variable [Abelian A] [HasProducts.{w} A] [HasCoproducts.{0} A]
 
-/-- **Total Čech complexes preserve objectwise quasi-isomorphisms.** A morphism of presheaves of
-complexes vanishing below a common degree `b`, which is a quasi-isomorphism at every object,
+/-- *Total Čech complexes preserve objectwise quasi-isomorphisms.* A morphism of presheaves of
+complexes vanishing below a common degree {lean}`b`, which is a quasi-isomorphism at every object,
 induces a quasi-isomorphism of total Čech complexes, provided products of the Čech shapes are
 exact in the coefficient category. -/
 theorem quasiIso_cechTotalComplexFunctor_map {ι : Type w} (U : ι → C)
@@ -135,8 +140,8 @@ variable {J : Type t} [Preorder J] (E : J → FormalCoproduct.{w} C)
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) [HasColimitsOfShape J A]
   [∀ (j : J) (n : ℕ), HasExactLimitsOfShape (Discrete (Fin (n + 1) → (E j).I)) A]
 
-/-- **Čech hypercohomology inverts objectwise quasi-isomorphisms of bounded-below complexes.**
-A morphism of presheaves of complexes vanishing below a common degree `b`, which is a
+/-- *Čech hypercohomology inverts objectwise quasi-isomorphisms of bounded-below complexes.*
+A morphism of presheaves of complexes vanishing below a common degree {lean}`b`, which is a
 quasi-isomorphism at every object, induces isomorphisms on Čech hypercohomology in every
 degree, provided products of the Čech shapes are exact in the coefficient category. -/
 theorem isIso_cechHypercohomology_map_of_quasiIso {P Q : Cᵒᵖ ⥤ CochainComplex A ℤ} (α : P ⟶ Q)

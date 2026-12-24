@@ -7,33 +7,37 @@ module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Edge.Derived
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray edge map is the edge morphism of the Leray spectral sequence
 
-Let `pb : Sheaf J Ab ⥤ Sheaf K Ab` be an exact functor between categories of abelian sheaves on
-sites `(C, J)` and `(D, K)` with right adjoint `pf`, and `c : ℤ_K ≅ pb ℤ_J` an isomorphism of
-constant sheaves; for a morphism of sites, `pb = f⁻¹` and `pf = f_*`. For an abelian sheaf `F`
-on `(D, K)`, the Leray spectral sequence `E₂^{p,q} = Hᵖ(C, Rᵠ f_* F) ⇒ H^{p+q}(D, F)`
-(`CategoryTheory.Functor.leraySpectralSequence`) is first quadrant, so in total degree `n` the
-bottom row has the edge morphism
+Let $`pb : \operatorname{Sheaf}(J, \mathrm{Ab}) \to \operatorname{Sheaf}(K, \mathrm{Ab})` be an
+exact functor between categories of abelian sheaves on sites $`(C, J)` and $`(D, K)` with right
+adjoint $`pf`, and $`c : \mathbb{Z}_K \cong pb \mathbb{Z}_J` an isomorphism of constant sheaves; for
+a morphism of sites, $`pb = f^{-1}` and $`pf = f_*`. For an abelian sheaf $`F` on $`(D, K)`, the
+Leray spectral sequence $`E_2^{p,q} = H^p(C, R^q f_* F) \Rightarrow H^{p+q}(D, F)`
+({name}`CategoryTheory.Functor.leraySpectralSequence`) is first quadrant, so in total degree $`n`
+the bottom row has the edge morphism
 
-`Hⁿ(C, f_* F) ⟶ Hⁿ(C, R⁰ f_* F) ≅ E₂^{n,0} ↠ E_∞^{n,0} ↪ Hⁿ(D, F)`,
+$`H^n(C, f_* F) \to H^n(C, R^0 f_* F) \cong E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \hookrightarrow H^n(D, F)`,
 
-where the first map is induced by Mathlib's canonical map `f_* F ⟶ R⁰ f_* F`
-(`CategoryTheory.Functor.toRightDerivedZero`, an isomorphism as `f_*` is left exact), the
-second is `CategoryTheory.Functor.leraySpectralSequenceSecondPageXIso`, the epimorphism is
-`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty` and the monomorphism is
-`CategoryTheory.Abelian.SpectralObject.EInftyToAbutment`, followed by the identification
-`CategoryTheory.Functor.leraySpectralObjectCohomologyAbutmentIso` of the abutment. This file
-proves that this edge morphism is the edge map `CategoryTheory.Sheaf.H.lerayEdge`, pullback to
-`Hⁿ(D, f⁻¹ f_* F)` followed by the counit `f⁻¹ f_* F ⟶ F`
-(`CategoryTheory.Sheaf.H.ofHom_lerayEdge`), as in Stacks, Lemma 21.14.5 (0732).
+where the first map is induced by Mathlib's canonical map $`f_* F \to R^0 f_* F`
+({name}`CategoryTheory.Functor.toRightDerivedZero`, an isomorphism as $`f_*` is left exact), the
+second is {name}`CategoryTheory.Functor.leraySpectralSequenceSecondPageXIso`, the epimorphism is
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty` and the monomorphism is
+{name}`CategoryTheory.Abelian.SpectralObject.EInftyToAbutment`, followed by the identification
+{name}`CategoryTheory.Functor.leraySpectralObjectCohomologyAbutmentIso` of the abutment. This file
+proves that this edge morphism is the edge map {name}`CategoryTheory.Sheaf.H.lerayEdge`, pullback to
+$`H^n(D, f^{-1} f_* F)` followed by the counit $`f^{-1} f_* F \to F`
+({forward}`CategoryTheory.Sheaf.H.ofHom_lerayEdge`), as in Stacks, Lemma 21.14.5 (0732).
 
-The proof combines the description of `lerayEdge` through the comparison `f_* F[0] ⟶ Rf_* F[0]`
-(`CategoryTheory.Sheaf.H.lerayEdge_eq_unit_comp`) with the computation of the bottom edge
-morphism of the spectral sequence of any right derived functor, in
-`TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.SpectralSequence`.
+The proof combines the description of {name}`CategoryTheory.Sheaf.H.lerayEdge` through the
+comparison $`f_* F[0] \to Rf_* F[0]` ({name}`CategoryTheory.Sheaf.H.lerayEdge_eq_unit_comp`) with
+the computation of the bottom edge morphism of the spectral sequence of any right derived functor,
+in {module}`TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.SpectralSequence`.
 
 ## References
 
@@ -66,10 +70,11 @@ variable {C D : Type*} [Category* C] [Category* D]
 
 attribute [local instance] isGE_rightDerivedFunctor_obj_singleFunctor_obj
 
-/-- **The Leray edge map is the edge morphism of the Leray spectral sequence.** In total degree
-`n`, the edge map `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` (`Sheaf.H.lerayEdge`) is the map
-`Hⁿ(C, f_* F) ⟶ Hⁿ(C, R⁰ f_* F) ≅ E₂^{n,0}` followed by the edge morphism
-`E₂^{n,0} ↠ E_∞^{n,0} ↪ Hⁿ(D, F)` of the Leray spectral sequence from its bottom row. -/
+/-- *The Leray edge map is the edge morphism of the Leray spectral sequence.* In total degree
+{lean}`n`, the edge map $`H^n(C, f_* F) \to H^n(D, F)` ({name}`Sheaf.H.lerayEdge`) is the map
+$`H^n(C, f_* F) \to H^n(C, R^0 f_* F) \cong E_2^{n,0}` followed by the edge morphism
+$`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \hookrightarrow H^n(D, F)` of the Leray spectral
+sequence from its bottom row. -/
 theorem ofHom_lerayEdge (F : Sheaf K AddCommGrpCat.{v}) (n : ℕ) :
     AddCommGrpCat.ofHom (lerayEdge adj c.hom F n) =
       (Sheaf.functorH J n).map (pf.toRightDerivedZero.app F) ≫

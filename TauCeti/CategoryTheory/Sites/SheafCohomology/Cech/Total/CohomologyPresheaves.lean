@@ -11,23 +11,26 @@ public import TauCeti.Algebra.Homology.Embedding.TruncLE
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Concentrated
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.LongExactSequence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech hypercohomology and the cohomology presheaves
 
-Let `M` be a presheaf of integer-graded complexes whose values all vanish below a common degree.
-Its cohomology presheaves are the presheaves `M ⋙ homologyFunctor q` of objectwise cohomology.
-If every cohomology presheaf has zero Čech cohomology in every degree for a system of families,
-then `M` has zero Čech hypercohomology in every degree for that system
-(`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_isZero_cechCohomology`).
+Let $`M` be a presheaf of integer-graded complexes whose values all vanish below a common degree.
+Its cohomology presheaves are the presheaves $`M \ggg \operatorname{homologyFunctor}(q)` of
+objectwise cohomology. If every cohomology presheaf has zero Čech cohomology in every degree for a
+system of families, then $`M` has zero Čech hypercohomology in every degree for that system
+({forward}`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_isZero_cechCohomology`).
 
-The proof inducts over canonical truncations, taken object by object. If the values of `M` vanish
-below `c`, the truncation `τ_{≤ c} M` is concentrated in degree `c`, where it is the lowest
-cohomology presheaf of `M`, so its hypercohomology is Čech cohomology of that presheaf by
-`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`. The cokernel of `τ_{≤ c} M ⟶ M` is
-objectwise quasi-isomorphic to `τ_{≥ c + 1} M`, which vanishes below `c + 1` and has the higher
-cohomology presheaves of `M`. The long exact sequence of Čech hypercohomology and its invariance
-under objectwise quasi-isomorphisms complete the induction.
+The proof inducts over canonical truncations, taken object by object. If the values of $`M` vanish
+below $`c`, the truncation $`\tau_{\le c} M` is concentrated in degree $`c`, where it is the lowest
+cohomology presheaf of $`M`, so its hypercohomology is Čech cohomology of that presheaf by
+{name}`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`. The cokernel of
+$`\tau_{\le c} M \longrightarrow M` is objectwise quasi-isomorphic to $`\tau_{\ge c + 1} M`, which
+vanishes below $`c + 1` and has the higher cohomology presheaves of $`M`. The long exact sequence of
+Čech hypercohomology and its invariance under objectwise quasi-isomorphisms complete the induction.
 
 On a compact normal space this applies to presheaves of complexes of modules whose cohomology
 presheaves vanish on the empty open and have zero sheafification, which is how locally acyclic
@@ -51,8 +54,10 @@ namespace TauCeti.CategoryTheory
 
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A] [Abelian A]
 
-/-- The objectwise sequences `τ_{≤ c} M ⟶ M ⟶ cokernel`, as a short complex of presheaves of
-complexes. At each object it is Mathlib's `HomologicalComplex.shortComplexTruncLE`. -/
+/-- The objectwise sequences
+$`\tau_{\le c} M \longrightarrow M \longrightarrow \operatorname{cokernel}`, as a short complex of
+presheaves of complexes. At each object it is Mathlib's
+{name}`HomologicalComplex.shortComplexTruncLE`. -/
 private abbrev truncLEShortComplex (M : Cᵒᵖ ⥤ CochainComplex A ℤ) (c : ℤ) :
     ShortComplex (Cᵒᵖ ⥤ CochainComplex A ℤ) :=
   (ShortComplex.FunctorEquivalence.inverse _ _).obj
@@ -62,8 +67,8 @@ variable [HasFiniteProducts C] [HasProducts.{w} A]
   {J : Type t} [Preorder J] (E : J → FormalCoproduct.{w} C)
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) [HasColimitsOfShape J A]
 
-/-- The truncation `τ_{≥ c + 1}` of the cokernel of `τ_{≤ c} M ⟶ M` has Čech-acyclic cohomology
-presheaves when `M` does. -/
+/-- The truncation $`\tau_{\ge c + 1}` of the cokernel of $`\tau_{\le c} M \longrightarrow M` has
+Čech-acyclic cohomology presheaves when {lean}`M` does. -/
 private lemma isZero_cechCohomology_obj_truncGE_truncLEShortComplex_X₃
     (M : Cᵒᵖ ⥤ CochainComplex A ℤ) (c : ℤ)
     (hH : ∀ (q : ℤ) (m : ℕ), IsZero ((cechCohomology A E hE m).obj
@@ -100,9 +105,9 @@ private lemma isZero_cechCohomology_obj_truncGE_truncLEShortComplex_X₃
 
 variable [HasCoproducts.{0} A]
 
-/-- If the values of `M` are strictly bounded below by `c` and its degree `c` cohomology presheaf
-has zero Čech cohomology, then the truncation `τ_{≤ c} M`, concentrated in degree `c`, has zero
-Čech hypercohomology. -/
+/-- If the values of {lean}`M` are strictly bounded below by {lean}`c` and its degree {lean}`c`
+cohomology presheaf has zero Čech cohomology, then the truncation $`\tau_{\le c} M`, concentrated in
+degree {lean}`c`, has zero Čech hypercohomology. -/
 private lemma isZero_cechHypercohomology_obj_truncLEShortComplex_X₁
     (M : Cᵒᵖ ⥤ CochainComplex A ℤ) (c : ℤ) (hM : ∀ X, (M.obj X).IsStrictlyGE c)
     (hH : ∀ m : ℕ, IsZero ((cechCohomology A E hE m).obj
@@ -123,8 +128,8 @@ private lemma isZero_cechHypercohomology_obj_truncLEShortComplex_X₁
 variable [AB4OfSize.{0} A] [HasExactColimitsOfShape J A]
   [∀ (j : J) (n : ℕ), HasExactLimitsOfShape (Discrete (Fin (n + 1) → (E j).I)) A]
 
-/-- Čech hypercohomology vanishes in degrees `n < c + d` for presheaves of complexes vanishing
-below `c` whose cohomology presheaves have zero Čech cohomology. -/
+/-- Čech hypercohomology vanishes in degrees $`n < c + d` for presheaves of complexes vanishing
+below {lean}`c` whose cohomology presheaves have zero Čech cohomology. -/
 private lemma isZero_cechHypercohomology_obj_of_lt_add (d : ℕ) :
     ∀ (M : Cᵒᵖ ⥤ CochainComplex A ℤ) (c : ℤ), (∀ X q, q < c → IsZero ((M.obj X).X q)) →
       (∀ (q : ℤ) (m : ℕ), IsZero ((cechCohomology A E hE m).obj
@@ -164,12 +169,14 @@ private lemma isZero_cechHypercohomology_obj_of_lt_add (d : ℕ) :
         _ _)
       (h₃.eq_of_tgt _ _)
 
-/-- **Čech-acyclic cohomology presheaves give zero Čech hypercohomology.** Let `M` be a presheaf
-of complexes whose values all vanish below a common degree `b`. If each of its cohomology
-presheaves `M ⋙ homologyFunctor q` has zero Čech cohomology in every degree for a system of
-families, then `M` has zero Čech hypercohomology in every degree for that system. The coefficient
-category needs exact products of the Čech shapes, exact coproducts indexed by types in `Type` and
-exact colimits over the system, as categories of modules have for directed systems. -/
+/-- *Čech-acyclic cohomology presheaves give zero Čech hypercohomology.* Let {lean}`M` be a presheaf
+of complexes whose values all vanish below a common degree {lean}`b`. If each of its cohomology
+presheaves the composite of $`M` with {name}`HomologicalComplex.homologyFunctor` in degree $`q` has
+zero Čech cohomology in every degree for a system of families, then {lean}`M` has zero Čech
+hypercohomology in every degree for that system. The coefficient category needs exact products of
+the Čech shapes, exact coproducts indexed by types in {lean}`Type` and exact colimits over the
+system, as categories of modules have for directed systems.
+-/
 theorem isZero_cechHypercohomology_obj_of_isZero_cechCohomology
     (M : Cᵒᵖ ⥤ CochainComplex A ℤ) (b : ℤ) (hM : ∀ X q, q < b → IsZero ((M.obj X).X q))
     (hH : ∀ (q : ℤ) (m : ℕ), IsZero ((cechCohomology A E hE m).obj

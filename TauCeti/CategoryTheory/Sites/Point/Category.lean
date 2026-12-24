@@ -7,34 +7,44 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Category
 public import TauCeti.CategoryTheory.Sites.Point.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of points of a site
 
-A morphism `f : Φ₁ ⟶ Φ₂` of points of a site is a natural transformation `Φ₂.fiber ⟶ Φ₁.fiber`
-in the opposite direction (Mathlib's `CategoryTheory.GrothendieckTopology.Point.Hom`). It is an
-isomorphism exactly when this natural transformation is one, and an isomorphism of points induces
-isomorphisms of the fibre functors on presheaves and on sheaves, since these fibre functors are
-contravariantly functorial in the point.
+A morphism $`f : \Phi_1 \longrightarrow \Phi_2` of points of a site is a natural transformation
+$`\operatorname{fiber}_{\Phi_2} \longrightarrow \operatorname{fiber}_{\Phi_1}` (from the fibre
+functor of $`\Phi_2` to that of $`\Phi_1`) in the opposite direction (Mathlib's
+{name}`CategoryTheory.GrothendieckTopology.Point.Hom`). It is an isomorphism exactly when this
+natural transformation is one, and an isomorphism of points induces isomorphisms of the fibre
+functors on presheaves and on sheaves, since these fibre functors are contravariantly functorial in
+the point.
 
-For points `Φ₁, Φ₂` of a site `(C, J)`, a natural isomorphism `Φ₂.fiber ≅ Φ₁.fiber` of their fibre
-functors gives an isomorphism `Φ₁ ≅ Φ₂` in `Point J` (`Point.isoMk`), which induces natural
-isomorphisms of presheaf and sheaf fibre functors (`Point.presheafFiberIso`, `Point.sheafFiberIso`).
+For points $`\Phi_1, \Phi_2` of a site $`(C, J)`, a natural isomorphism
+$`\operatorname{fiber}_{\Phi_2} \cong \operatorname{fiber}_{\Phi_1}` of their fibre functors
+gives an isomorphism $`\Phi_1 \cong \Phi_2` in
+{name}`CategoryTheory.GrothendieckTopology.Point` $`J`
+({forward (full := CategoryTheory.GrothendieckTopology.Point.isoMk)}`Point.isoMk`), which induces
+natural isomorphisms of presheaf and sheaf fibre functors
+({forward (full := CategoryTheory.GrothendieckTopology.Point.presheafFiberIso)}`Point.presheafFiberIso`,
+{forward (full := CategoryTheory.GrothendieckTopology.Point.sheafFiberIso)}`Point.sheafFiberIso`).
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.Point.isIso_iff_isIso_hom`: a morphism of points is an
-  isomorphism if and only if its natural transformation of fibre functors is.
-* `CategoryTheory.GrothendieckTopology.Point.Hom.isIso_presheafFiber`,
-  `CategoryTheory.GrothendieckTopology.Point.Hom.isIso_sheafFiber`: an isomorphism of points
-  induces isomorphisms of fibres of presheaves and of sheaves.
-* `CategoryTheory.GrothendieckTopology.Point.Hom.toSheafFiber_sheafFiber_app`: the stalk map
-  induced by a morphism of points `f` takes the germ at a fibre element `x` to the germ at its
-  image under `f`.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.isIso_iff_isIso_hom`: a morphism of points is
+  an isomorphism if and only if its natural transformation of fibre functors is.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.Hom.isIso_presheafFiber`,
+  {forward}`CategoryTheory.GrothendieckTopology.Point.Hom.isIso_sheafFiber`: an isomorphism of
+  points induces isomorphisms of fibres of presheaves and of sheaves.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.Hom.toSheafFiber_sheafFiber_app`: the stalk
+  map induced by a morphism of points $`f` takes the germ at a fibre element $`x` to the germ at its
+  image under $`f`.
 
 ## References
 
-* A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IV, §3.2.
+* A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IV, §3.2.
 -/
 
 public section
@@ -60,8 +70,8 @@ section Iso
 
 variable {Φ₁ Φ₂ : Point.{w} J}
 
-/-- Construct an isomorphism `Φ₁ ≅ Φ₂` of points of `J` from a natural isomorphism
-`Φ₂.fiber ≅ Φ₁.fiber` of their fibre functors. -/
+/-- Construct an isomorphism $`\Phi_1 \cong \Phi_2` of points of {lean}`J` from a natural
+isomorphism {lean}`Φ₂.fiber ≅ Φ₁.fiber` of their fibre functors. -/
 def isoMk (e : Φ₂.fiber ≅ Φ₁.fiber) : Φ₁ ≅ Φ₂ where
   hom := ⟨e.hom⟩
   inv := ⟨e.inv⟩
@@ -72,7 +82,8 @@ lemma isoMk_hom_hom (e : Φ₂.fiber ≅ Φ₁.fiber) : (isoMk e).hom.hom = e.ho
 @[simp]
 lemma isoMk_inv_hom (e : Φ₂.fiber ≅ Φ₁.fiber) : (isoMk e).inv.hom = e.inv := (rfl)
 
-/-- An isomorphism `Φ₁ ≅ Φ₂` of points induces a natural isomorphism of presheaf fibre functors. -/
+/-- An isomorphism $`\Phi_1 \cong \Phi_2` of points induces a natural isomorphism of presheaf fibre
+functors. -/
 noncomputable def presheafFiberIso (e : Φ₁ ≅ Φ₂) (A : Type*) [Category* A]
     [HasColimitsOfSize.{w, w} A] :
     Φ₁.presheafFiber (A := A) ≅ Φ₂.presheafFiber where
@@ -89,7 +100,8 @@ lemma presheafFiberIso_hom (e : Φ₁ ≅ Φ₂) (A : Type*) [Category* A] [HasC
 lemma presheafFiberIso_inv (e : Φ₁ ≅ Φ₂) (A : Type*) [Category* A] [HasColimitsOfSize.{w, w} A] :
     (presheafFiberIso e A).inv = e.hom.presheafFiber := (rfl)
 
-/-- An isomorphism `Φ₁ ≅ Φ₂` of points induces a natural isomorphism of sheaf fibre functors. -/
+/-- An isomorphism $`\Phi_1 \cong \Phi_2` of points induces a natural isomorphism of sheaf fibre
+functors. -/
 noncomputable def sheafFiberIso (e : Φ₁ ≅ Φ₂) (A : Type*) [Category* A]
     [HasColimitsOfSize.{w, w} A] :
     Φ₁.sheafFiber (A := A) ≅ Φ₂.sheafFiber :=
@@ -107,9 +119,10 @@ end Iso
 
 variable {A : Type u'} [Category.{v'} A] [HasColimitsOfSize.{w, w} A]
 
-/-- The stalk map induced by a morphism of points `f : Φ₁ ⟶ Φ₂` takes the germ at a fibre element
-`x` of `Φ₂` to the germ at its image under `f`. A pre-simp lemma: `Point.Hom.sheafFiber` is
-reducible, so simp would unfold the left side before an ordinary simp lemma could apply. -/
+/-- The stalk map induced by a morphism of points $`f : \Phi_1 \longrightarrow \Phi_2` takes the
+germ at a fibre element {lean}`x` of {lean}`Φ₂` to the germ at its image under {lean}`f`. A pre-simp
+lemma: {name}`Point.Hom.sheafFiber` is reducible, so simp would unfold the left side before an
+ordinary simp lemma could apply. -/
 @[reassoc (attr := simp↓)]
 theorem Hom.toSheafFiber_sheafFiber_app {Φ₁ Φ₂ : Point.{w} J} (f : Φ₁ ⟶ Φ₂) (S : Sheaf J A)
     (X : C) (x : Φ₂.fiber.obj X) :

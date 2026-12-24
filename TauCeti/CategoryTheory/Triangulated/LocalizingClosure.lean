@@ -10,55 +10,63 @@ public import Mathlib.CategoryTheory.Triangulated.Generators
 public import TauCeti.CategoryTheory.Preadditive.EilenbergSwindle
 public import TauCeti.CategoryTheory.Triangulated.Opposite.Subcategory
 import TauCeti.CategoryTheory.Triangulated.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing and colocalizing closures in a pretriangulated category
 
-Let `P` be a class of objects of a pretriangulated category `C`. Its **localizing closure** is
-the smallest isomorphism-closed triangulated subcategory of `C` containing `P` and closed under
-coproducts indexed by types in the hom universe of `C`; it is the infimum of all such
-subcategories. Dually, the **colocalizing closure** is the smallest isomorphism-closed
-triangulated subcategory containing `P` and closed under such products.
+Let $`P` be a class of objects of a pretriangulated category $`C`. Its *localizing closure* is
+the smallest isomorphism-closed triangulated subcategory of $`C` containing $`P` and closed under
+coproducts indexed by types in the hom universe of $`C`; it is the infimum of all such
+subcategories. Dually, the *colocalizing closure* is the smallest isomorphism-closed
+triangulated subcategory containing $`P` and closed under such products.
 
-A triangulated subcategory closed under countable coproducts is closed under direct summands, by
-the Eilenberg swindle `CategoryTheory.Retract.biprodSigmaIso`: if `X` is a retract of `Y`, then
-`X ⊞ Y^(ℕ) ≅ Y^(ℕ)`, and the split triangle `X ⟶ X ⊞ Y^(ℕ) ⟶ Y^(ℕ) ⟶ X⟦1⟧` puts `X` in the
-subcategory. The dual statement for products follows by passing to the opposite category.
-Consequently, when `C` has countable coproducts (respectively products), the thick closure
-`P.triangEnvelope` is contained in the localizing (respectively colocalizing) closure.
+A triangulated subcategory closed under countable coproducts is closed under direct summands, by the
+Eilenberg swindle {name}`CategoryTheory.Retract.biprodSigmaIso`: if $`X` is a retract of $`Y`, then
+$`X \boxplus Y^{(\mathbb{N})} \cong Y^{(\mathbb{N})}`, and the split triangle
+$`X \to X \boxplus Y^{(\mathbb{N})} \to Y^{(\mathbb{N})} \to X[1]` puts $`X` in the subcategory. The
+dual statement for products follows by passing to the opposite category. Consequently, when $`C` has
+countable coproducts (respectively products), the thick closure
+{name}`CategoryTheory.ObjectProperty.triangEnvelope` of $`P` is contained in the localizing
+(respectively colocalizing) closure.
 
-For curved DG modules, with `P` the class of totalizations of short exact sequences, these are
-Positselski's absolutely acyclic (`P.triangEnvelope`), coacyclic (`P.localizingClosure`) and
-contraacyclic (`P.colocalizingClosure`) objects, and the two inclusions are those inducing the
-comparison functors from the absolute derived category to the coderived and contraderived
-categories.
+For curved DG modules, with $`P` the class of totalizations of short exact sequences, these are
+Positselski's absolutely acyclic ({name}`CategoryTheory.ObjectProperty.triangEnvelope` of $`P`),
+coacyclic ({forward}`CategoryTheory.ObjectProperty.localizingClosure` of $`P`) and contraacyclic
+({forward}`CategoryTheory.ObjectProperty.colocalizingClosure` of $`P`) objects, and the two
+inclusions are those inducing the comparison functors from the absolute derived category to the
+coderived and contraderived categories.
 
 ## Main definitions
 
-* `CategoryTheory.ObjectProperty.localizingClosure`: the localizing closure of `P`.
-* `CategoryTheory.ObjectProperty.colocalizingClosure`: the colocalizing closure of `P`.
+* {forward}`CategoryTheory.ObjectProperty.localizingClosure`: the localizing closure of $`P`.
+* {forward}`CategoryTheory.ObjectProperty.colocalizingClosure`: the colocalizing closure of $`P`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isClosedUnderCoproducts_nat`:
-  an isomorphism-closed property closed under countable coproducts and satisfying
-  `IsTriangulatedClosed₁` (for instance a triangulated subcategory) is closed under retracts.
-* `CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isClosedUnderProducts_nat`: the dual
-  statement for countable products, assuming `IsTriangulatedClosed₃`.
-* `CategoryTheory.ObjectProperty.localizingClosure_le_iff`,
-  `CategoryTheory.ObjectProperty.colocalizingClosure_le_iff`: the universal properties. The
+* {forward}`CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isClosedUnderCoproducts_nat`: an
+  isomorphism-closed property closed under countable coproducts and satisfying
+  {name (full := CategoryTheory.ObjectProperty.IsTriangulatedClosed₁)}`IsTriangulatedClosed₁` (for
+  instance a triangulated subcategory) is closed under retracts.
+* {forward}`CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isClosedUnderProducts_nat`: the
+  dual statement for countable products, assuming
+  {name (full := CategoryTheory.ObjectProperty.IsTriangulatedClosed₃)}`IsTriangulatedClosed₃`.
+* {forward}`CategoryTheory.ObjectProperty.localizingClosure_le_iff`,
+  {forward}`CategoryTheory.ObjectProperty.colocalizingClosure_le_iff`: the universal properties. The
   subcategory compared with need not be assumed closed under isomorphisms: closure under finite
   coproducts (respectively products) already implies it.
-* `CategoryTheory.ObjectProperty.triangEnvelope_le_localizingClosure`,
-  `CategoryTheory.ObjectProperty.triangEnvelope_le_colocalizingClosure`: the thick closure is
-  contained in the localizing and in the colocalizing closure.
+* {forward}`CategoryTheory.ObjectProperty.triangEnvelope_le_localizingClosure`,
+  {forward}`CategoryTheory.ObjectProperty.triangEnvelope_le_colocalizingClosure`: the thick closure
+  is contained in the localizing and in the colocalizing closure.
 
 ## References
 
-* A. Neeman, *Triangulated categories*, Annals of Mathematics Studies 148, Princeton University
+* A. Neeman, _Triangulated categories_, Annals of Mathematics Studies 148, Princeton University
   Press (2001), Proposition 1.6.8 and Definition 3.2.6.
-* L. Positselski, *Differential graded Koszul duality: an introductory survey*, Bull. Lond. Math.
-  Soc. **55** (2023), 1553–1640, Section 7.6.
+* L. Positselski, _Differential graded Koszul duality: an introductory survey_, Bull. Lond. Math.
+  Soc. *55* (2023), 1553–1640, Section 7.6.
 -/
 
 public section
@@ -104,16 +112,16 @@ section Localizing
 
 variable (P : ObjectProperty C)
 
-/-- The localizing closure of `P`: the smallest isomorphism-closed triangulated subcategory
-containing `P` and closed under coproducts indexed by types in `Type v`, defined as the
+/-- The localizing closure of {lean}`P`: the smallest isomorphism-closed triangulated subcategory
+containing {lean}`P` and closed under coproducts indexed by types in {lean}`Type v`, defined as the
 infimum of all such subcategories. -/
 def localizingClosure : ObjectProperty C :=
   ⨅ (Q : ObjectProperty C) (_ : P ≤ Q) (_ : Q.IsTriangulated) (_ : Q.IsClosedUnderIsomorphisms)
     (_ : ∀ J : Type v, Q.IsClosedUnderColimitsOfShape (Discrete J)), Q
 
-/-- An object lies in the localizing closure of `P` exactly when it lies in every
-isomorphism-closed triangulated subcategory containing `P` and closed under
-coproducts indexed by `Type v`. -/
+/-- An object lies in the localizing closure of {lean}`P` exactly when it lies in every
+isomorphism-closed triangulated subcategory containing {lean}`P` and closed under
+coproducts indexed by {lean}`Type v`. -/
 lemma prop_localizingClosure_iff (X : C) :
     P.localizingClosure X ↔ ∀ Q : ObjectProperty C, P ≤ Q → Q.IsTriangulated →
       Q.IsClosedUnderIsomorphisms → (∀ J : Type v, Q.IsClosedUnderColimitsOfShape (Discrete J)) →
@@ -124,9 +132,10 @@ lemma le_localizingClosure : P ≤ P.localizingClosure :=
   fun X hX ↦ (P.prop_localizingClosure_iff X).2 fun _ hPQ _ _ _ ↦ hPQ X hX
 
 variable {P} in
-/-- The localizing closure of `P` is contained in every triangulated subcategory containing `P`
-and closed under coproducts indexed by `Type v`. Such a subcategory is closed under finite
-coproducts, hence under isomorphisms (`IsClosedUnderBinaryCoproducts.closedUnderIsomorphisms`). -/
+/-- The localizing closure of {lean}`P` is contained in every triangulated subcategory containing
+{lean}`P` and closed under coproducts indexed by {lean}`Type v`. Such a subcategory is closed under
+finite coproducts, hence under isomorphisms
+({name}`IsClosedUnderBinaryCoproducts.closedUnderIsomorphisms`). -/
 lemma localizingClosure_le {Q : ObjectProperty C} [Q.IsTriangulated]
     [∀ J : Type v, Q.IsClosedUnderColimitsOfShape (Discrete J)]
     (h : P ≤ Q) : P.localizingClosure ≤ Q :=
@@ -135,8 +144,8 @@ lemma localizingClosure_le {Q : ObjectProperty C} [Q.IsTriangulated]
   fun X hX ↦ (P.prop_localizingClosure_iff X).1 hX Q h inferInstance
     (IsClosedUnderBinaryCoproducts.closedUnderIsomorphisms Q) inferInstance
 
-/-- The universal property of the localizing closure. Isomorphism closure of `Q` is not assumed:
-it follows from closure under coproducts. -/
+/-- The universal property of the localizing closure. Isomorphism closure of {lean}`Q` is not
+assumed: it follows from closure under coproducts. -/
 lemma localizingClosure_le_iff {Q : ObjectProperty C} [Q.IsTriangulated]
     [∀ J : Type v, Q.IsClosedUnderColimitsOfShape (Discrete J)] :
     P.localizingClosure ≤ Q ↔ P ≤ Q :=
@@ -165,8 +174,8 @@ instance [HasCoproductsOfShape ℕ C] : P.localizingClosure.IsStableUnderRetract
     .of_equivalence (Discrete.equivalence Equiv.ulift.{v})
   P.localizingClosure.isStableUnderRetracts_of_isClosedUnderCoproducts_nat
 
-/-- When `C` has countable coproducts, the thick closure of `P` is contained in its localizing
-closure. -/
+/-- When {lean}`C` has countable coproducts, the thick closure of {lean}`P` is contained in its
+localizing closure. -/
 theorem triangEnvelope_le_localizingClosure [HasCoproductsOfShape ℕ C] :
     P.triangEnvelope ≤ P.localizingClosure :=
   P.triangEnvelope_le_iff.2 P.le_localizingClosure
@@ -182,16 +191,16 @@ section Colocalizing
 
 variable (P : ObjectProperty C)
 
-/-- The colocalizing closure of `P`: the smallest isomorphism-closed triangulated subcategory
-containing `P` and closed under products indexed by types in `Type v`, defined as the infimum
-of all such subcategories. -/
+/-- The colocalizing closure of {lean}`P`: the smallest isomorphism-closed triangulated subcategory
+containing {lean}`P` and closed under products indexed by types in {lean}`Type v`, defined as the
+infimum of all such subcategories. -/
 def colocalizingClosure : ObjectProperty C :=
   ⨅ (Q : ObjectProperty C) (_ : P ≤ Q) (_ : Q.IsTriangulated) (_ : Q.IsClosedUnderIsomorphisms)
     (_ : ∀ J : Type v, Q.IsClosedUnderLimitsOfShape (Discrete J)), Q
 
-/-- An object lies in the colocalizing closure of `P` exactly when it lies in every
-isomorphism-closed triangulated subcategory containing `P` and closed under
-products indexed by `Type v`. -/
+/-- An object lies in the colocalizing closure of {lean}`P` exactly when it lies in every
+isomorphism-closed triangulated subcategory containing {lean}`P` and closed under
+products indexed by {lean}`Type v`. -/
 lemma prop_colocalizingClosure_iff (X : C) :
     P.colocalizingClosure X ↔ ∀ Q : ObjectProperty C, P ≤ Q → Q.IsTriangulated →
       Q.IsClosedUnderIsomorphisms → (∀ J : Type v, Q.IsClosedUnderLimitsOfShape (Discrete J)) →
@@ -202,9 +211,10 @@ lemma le_colocalizingClosure : P ≤ P.colocalizingClosure :=
   fun X hX ↦ (P.prop_colocalizingClosure_iff X).2 fun _ hPQ _ _ _ ↦ hPQ X hX
 
 variable {P} in
-/-- The colocalizing closure of `P` is contained in every triangulated subcategory containing `P`
-and closed under products indexed by `Type v`. Such a subcategory is closed under finite
-products, hence under isomorphisms (`IsClosedUnderBinaryProducts.closedUnderIsomorphisms`). -/
+/-- The colocalizing closure of {lean}`P` is contained in every triangulated subcategory containing
+{lean}`P` and closed under products indexed by {lean}`Type v`. Such a subcategory is closed under
+finite products, hence under isomorphisms
+({name}`IsClosedUnderBinaryProducts.closedUnderIsomorphisms`). -/
 lemma colocalizingClosure_le {Q : ObjectProperty C} [Q.IsTriangulated]
     [∀ J : Type v, Q.IsClosedUnderLimitsOfShape (Discrete J)]
     (h : P ≤ Q) : P.colocalizingClosure ≤ Q :=
@@ -213,7 +223,7 @@ lemma colocalizingClosure_le {Q : ObjectProperty C} [Q.IsTriangulated]
   fun X hX ↦ (P.prop_colocalizingClosure_iff X).1 hX Q h inferInstance
     (IsClosedUnderBinaryProducts.closedUnderIsomorphisms Q) inferInstance
 
-/-- The universal property of the colocalizing closure. Isomorphism closure of `Q` is not
+/-- The universal property of the colocalizing closure. Isomorphism closure of {lean}`Q` is not
 assumed: it follows from closure under products. -/
 lemma colocalizingClosure_le_iff {Q : ObjectProperty C} [Q.IsTriangulated]
     [∀ J : Type v, Q.IsClosedUnderLimitsOfShape (Discrete J)] :
@@ -243,8 +253,8 @@ instance [HasProductsOfShape ℕ C] : P.colocalizingClosure.IsStableUnderRetract
     .of_equivalence (Discrete.equivalence Equiv.ulift.{v})
   P.colocalizingClosure.isStableUnderRetracts_of_isClosedUnderProducts_nat
 
-/-- When `C` has countable products, the thick closure of `P` is contained in its colocalizing
-closure. -/
+/-- When {lean}`C` has countable products, the thick closure of {lean}`P` is contained in its
+colocalizing closure. -/
 theorem triangEnvelope_le_colocalizingClosure [HasProductsOfShape ℕ C] :
     P.triangEnvelope ≤ P.colocalizingClosure :=
   P.triangEnvelope_le_iff.2 P.le_colocalizingClosure

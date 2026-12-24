@@ -9,36 +9,39 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Algebra.Module.LinearMap.Polynomial
 import Mathlib.Combinatorics.Nullstellensatz
 import TauCeti.RingTheory.MvPolynomial.ProdXSubC
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering all but one point of a grid by hyperplanes
 
-Let `F` be an integral domain and `S i ⊆ F`, for `i` in a finite type `σ`, finite sets. If the
-solution sets of finitely many affine equations `a j ⬝ᵥ x = b j` cover every point of the grid
-`∏ S i` except one point `u` of the grid, and `u` satisfies none of them, then there are at
-least `∑ i, (#(S i) - 1)` equations. This is the theorem of Alon and Füredi; for the
-cube `{0, 1}ⁿ` it says that `n` hyperplanes are needed to cover all of the cube but one vertex.
+Let $`F` be an integral domain and $`S i \subseteq F`, for $`i` in a finite type $`\sigma`, finite
+sets. If the solution sets of finitely many affine equations $`a(j) \cdot x = b(j)` cover every
+point of the grid $`\prod_i S(i)` except one point $`u` of the grid, and $`u` satisfies none of
+them, then there are at least $`\sum_i (\#S(i) - 1)` equations. This is the theorem of Alon and
+Füredi; for the cube $`\{0, 1\}^n` it says that $`n` hyperplanes are needed to cover all of the cube
+but one vertex.
 
-The bound is attained by the equations `x i = s` with `s ∈ S i` different from `u i`.
+The bound is attained by the equations $`x(i) = s` with $`s \in S i` different from $`u(i)`.
 
 The proof is the polynomial method. If there were fewer equations, the polynomial
-`Q(u) * ∏ j, (a j ⬝ᵥ X - b j) - L(u) * ∏ i, ∏ s ∈ S i \ {u i}, (X i - s)`, where `L(u)` and
-`Q(u)` are the (nonzero) values of the two products at `u`, so that it vanishes at `u`, would
-have total degree `∑ i, (#(S i) - 1)` and the nonzero coefficient `-L(u)` at
-`∏ i, X i ^ (#(S i) - 1)`, coming from the second product only. The
-Combinatorial Nullstellensatz then gives a point of the grid where it does not vanish; that point
-is not `u`, so it satisfies some equation and differs from `u` in some coordinate, and both
-products vanish there.
+$`Q(u) \prod_j (a(j) \cdot X - b(j)) - L(u) \prod_i \prod_{s \in S(i) \setminus \{u(i)\}} (X(i) - s)`,
+where $`L(u)` and $`Q(u)` are the (nonzero) values of the two products at $`u`, so that it vanishes
+at $`u`, would have total degree $`\sum_i (\#S(i) - 1)` and the nonzero coefficient $`-L(u)` at
+$`\prod_i X(i)^{\#S(i) - 1}`, coming from the second product only. The Combinatorial Nullstellensatz
+then gives a point of the grid where it does not vanish; that point is not $`u`, so it satisfies
+some equation and differs from $`u` in some coordinate, and both products vanish there.
 
 ## Main results
 
-* `TauCeti.sum_card_sub_one_le_card_of_covers`: the theorem of Alon and Füredi.
+* {forward}`TauCeti.sum_card_sub_one_le_card_of_covers`: the theorem of Alon and Füredi.
 
 ## References
 
-* N. Alon and Z. Füredi, *Covering the cube by affine hyperplanes*, European J. Combin. 14
+* N. Alon and Z. Füredi, _Covering the cube by affine hyperplanes_, European J. Combin. 14
   (1993), 79–83.
-* N. Alon, *Combinatorial Nullstellensatz*, Combin. Probab. Comput. 8 (1999), 7–29, Theorem 6.3;
+* N. Alon, _Combinatorial Nullstellensatz_, Combin. Probab. Comput. 8 (1999), 7–29, Theorem 6.3;
   the proof here follows this one.
 -/
 
@@ -51,9 +54,10 @@ namespace TauCeti
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {F : Type*} [CommRing F] [IsDomain F]
   {ι : Type*} [Fintype ι]
 
-/-- **The theorem of Alon and Füredi**: if the solution sets of the affine equations
-`a j ⬝ᵥ x = b j`, `j : ι`, cover every point of the grid `∏ S i` except the point `u` of the grid,
-and `u` satisfies none of them, there are at least `∑ i, (#(S i) - 1)` equations. -/
+/-- *The theorem of Alon and Füredi*: if the solution sets of the affine equations
+$`a(j) \cdot x = b(j)`, $`j : \iota`, cover every point of the grid $`\prod_i S(i)` except the point
+{lean}`u` of the grid, and {lean}`u` satisfies none of them, there are at least
+{lean}`∑ i, (#(S i) - 1)` equations. -/
 theorem sum_card_sub_one_le_card_of_covers (S : σ → Finset F) (u : σ → F)
     (hu : ∀ i, u i ∈ S i) (a : ι → σ → F) (b : ι → F)
     (hcover : ∀ x ∈ Fintype.piFinset S, x ≠ u → ∃ j, a j ⬝ᵥ x = b j)

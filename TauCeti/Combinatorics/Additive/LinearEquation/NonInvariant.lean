@@ -8,26 +8,30 @@ module
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Int.Interval
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear equations that are not invariant
 
-A linear equation `a₁x₁ + ⋯ + a_kx_k = c` with integer coefficients is *invariant* when
-`a₁ + ⋯ + a_k = 0` and `c = 0`; then every constant tuple `x₁ = ⋯ = x_k` solves it. For an
-equation that is not invariant, a single residue class already avoids every solution: with
-`s = a₁ + ⋯ + a_k` and `m = |s| + |c| + 1`, the numbers in `{1, …, N}` congruent to `0` modulo `m`
-when `c ≠ 0`, or congruent to `1` modulo `m` when `c = 0`, contain no solution at all, and there
-are at least `⌊N/m⌋` of them.
+A linear equation $`a_1 x_1 + \cdots + a_k x_k = c` with integer coefficients is _invariant_ when
+$`a_1 + \cdots + a_k = 0` and $`c = 0`; then every constant tuple $`x_1 = \cdots = x_k` solves it.
+For an equation that is not invariant, a single residue class already avoids every solution: with
+$`s = a_1 + \cdots + a_k` and $`m = |s| + |c| + 1`, the numbers in $`\{1, \ldots, N\}` congruent to
+$`0` modulo $`m` when $`c \ne 0`, or congruent to $`1` modulo $`m` when $`c = 0`, contain no
+solution at all, and there are at least $`\lfloor N/m\rfloor` of them.
 
-The set used here consists of the `⌊N/m⌋` numbers `m j + t` with `j < ⌊N/m⌋`, where `t = m` when
-`c ≠ 0` and `t = 1` when `c = 0`. Every variable is then `t` modulo `m`, so a solution would give
-`s t ≡ c` modulo `m`; for `t = m` this makes `m` divide `c`, and for `t = 1` and `c = 0` it makes
-`m` divide `s`, both impossible since `|s|, |c| < m` and the one in question is nonzero.
+The set used here consists of the $`\lfloor N/m\rfloor` numbers $`m j + t` with
+$`j < \lfloor N/m\rfloor`, where $`t = m` when $`c \ne 0` and $`t = 1` when $`c = 0`. Every variable
+is then $`t` modulo $`m`, so a solution would give $`s t \equiv c` modulo $`m`; for $`t = m` this
+makes $`m` divide $`c`, and for $`t = 1` and $`c = 0` it makes $`m` divide $`s`, both impossible
+since $`|s|, |c| < m` and the one in question is nonzero.
 
 ## Main declarations
 
-* `TauCeti.exists_forall_sum_mul_ne`: a set of at least `⌊N/m⌋` elements of `{1, …, N}` without
-  a solution of a non-invariant equation.
+* {forward}`TauCeti.exists_forall_sum_mul_ne`: a set of at least $`\lfloor N/m\rfloor` elements of
+  $`\{1, \ldots, N\}` without a solution of a non-invariant equation.
 -/
 
 public section
@@ -36,7 +40,7 @@ open Finset
 
 namespace TauCeti
 
-/-- The numbers `m j + t` for `j < ⌊N / m⌋`, as integers. -/
+/-- The numbers $`m j + t` for $`j < \lfloor N / m\rfloor`, as integers. -/
 private def classSet (m t N : ℕ) : Finset ℤ :=
   (range (N / m)).image fun j : ℕ ↦ ((m * j + t : ℕ) : ℤ)
 
@@ -59,15 +63,15 @@ private theorem card_classSet (m t N : ℕ) : (classSet m t N).card = N / m := b
   have h' : m * j₁ + t = m * j₂ + t := Nat.cast_injective (R := ℤ) h
   exact Nat.eq_of_mul_eq_mul_left hm (Nat.add_right_cancel h')
 
-/-- Every element of `classSet m t N` is `t` modulo `m`. -/
+/-- Every element of {lean}`classSet m t N` is {lean}`t` modulo {lean}`m`. -/
 private theorem cast_eq_of_mem_classSet {m t N : ℕ} {x : ℤ} (hx : x ∈ classSet m t N) :
     (x : ZMod m) = t := by
   obtain ⟨j, -, rfl⟩ := mem_image.1 hx
   push_cast
   simp
 
-/-- If every variable lies in `classSet m t N`, a solution of `∑ aᵢ xᵢ = c` gives
-`c ≡ (∑ aᵢ) t` modulo `m`. -/
+/-- If every variable lies in {lean}`classSet m t N`, a solution of $`\sum a_i x_i = c` gives
+$`c \equiv (\sum a_i) t` modulo {lean}`m`. -/
 private theorem cast_eq_mul_of_forall_mem {k m t N : ℕ} {a x : Fin k → ℤ} {c : ℤ}
     (hx : ∀ i, x i ∈ classSet m t N) (hsol : ∑ i, a i * x i = c) :
     (c : ZMod m) = ((∑ i, a i : ℤ) : ZMod m) * t := by
@@ -76,10 +80,10 @@ private theorem cast_eq_mul_of_forall_mem {k m t N : ℕ} {a x : Fin k → ℤ} 
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [cast_eq_of_mem_classSet (hx i)]
 
-/-- **Equations that are not invariant.** Let `a₁, …, a_k, c` be integers with
-`s = a₁ + ⋯ + a_k ≠ 0` or `c ≠ 0`, and `m = |s| + |c| + 1`. For every `N` there is a set
-`A ⊆ {1, …, N}` with at least `⌊N/m⌋` elements on which `a₁x₁ + ⋯ + a_kx_k = c` has no
-solution. -/
+/-- *Equations that are not invariant.* Let $`a_1, \ldots, a_k, c` be integers with
+$`s = a_1 + \cdots + a_k \ne 0` or $`c \ne 0`, and $`m = |s| + |c| + 1`. For every {lean}`N` there
+is a set $`A \subseteq \{1, \ldots, N\}` with at least $`\lfloor N/m\rfloor` elements on which
+$`a_1 x_1 + \cdots + a_k x_k = c` has no solution. -/
 theorem exists_forall_sum_mul_ne {k : ℕ} (a : Fin k → ℤ) (c : ℤ) (h : ∑ i, a i ≠ 0 ∨ c ≠ 0)
     (N : ℕ) :
     ∃ A ⊆ Icc (1 : ℤ) N, N / ((∑ i, a i).natAbs + c.natAbs + 1) ≤ A.card ∧

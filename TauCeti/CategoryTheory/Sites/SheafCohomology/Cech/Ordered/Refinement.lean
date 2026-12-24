@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Ordered.Homotopy
 import TauCeti.Data.Fin.Tuple.Sort
 import TauCeti.Data.Finset.Inversions
 
+set_option doc.verso true
+
 /-!
 # Refinements of ordered Čech complexes
 
@@ -27,7 +29,7 @@ and presheaves on arbitrary spaces; neither a covering hypothesis nor finiteness
 
 * The Stacks Project, Cohomology of Sheaves, §§20.23 and 20.25 (ordered Čech complexes and
   refinement homotopies). The construction uses the alternating extension and homotopy equivalence
-  in `TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Ordered.HomotopyEquiv`.
+  in {module}`TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Ordered.HomotopyEquiv`.
 -/
 
 public section

@@ -7,21 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.Sites.CoversTop
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Automorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of torsors along a cocontinuous functor
 
 A continuous and cocontinuous functor of sites restricts torsors and their morphisms
-(`CategoryTheory.Sheaf.Torsor.restrictFunctor`).
+({forward}`CategoryTheory.Sheaf.Torsor.restrictFunctor`).
 Local nonemptiness is preserved by cocontinuity, and the action is the original action
 on the sections over the image object.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.Torsor.restrictTrivialIso J u G`: the restriction of the trivial torsor is
-  trivial, by the identity on sections (`restrictTrivialIso_hom_hom_app`).
-* `CategoryTheory.Sheaf.Torsor.restrictMap_translationHom`: the restriction of a translation is the
-  translation by the restricted section.
+* {forward}`CategoryTheory.Sheaf.Torsor.restrictTrivialIso` applied to $`J`, $`u` and $`G`: the
+  restriction of the trivial torsor is trivial, by the identity on sections
+  ({forward (full := CategoryTheory.Sheaf.Torsor.restrictTrivialIso_hom_hom_app)}`restrictTrivialIso_hom_hom_app`).
+* {forward}`CategoryTheory.Sheaf.Torsor.restrictMap_translationHom`: the restriction of a
+  translation is the translation by the restricted section.
 -/
 
 public noncomputable section
@@ -44,13 +48,13 @@ instance isMulCommutative_sheafPushforwardContinuous_obj
 
 namespace Torsor
 
-/-- The restriction `u_* Q` of a `G`-torsor `Q` along a continuous and cocontinuous functor `u`,
-a torsor under `u_* G`: over `U` its sections are those of `Q` over `u(U)`, with the action of
-`G(u(U))`. It is locally nonempty because `u` is cocontinuous.
+/-- The restriction $`u_* Q` of a {lean}`G`-torsor {lean}`Q` along a continuous and cocontinuous
+functor {lean}`u`, a torsor under $`u_* G`: over $`U` its sections are those of {lean}`Q` over
+$`u(U)`, with the action of $`G(u(U))`. It is locally nonempty because {lean}`u` is cocontinuous.
 
-The body is exposed because the sheaf of `u_* Q` is, by definition, the pushforward of the sheaf of
-`Q`: the statement of `restrictMap_hom` and the action in `restrict_smul` rely on it. Use
-`restrict_sheaf` and `restrict_smul` rather than unfolding it. -/
+The body is exposed because the sheaf of $`u_* Q` is, by definition, the pushforward of the sheaf of
+{lean}`Q`: the statement of {forward}`restrictMap_hom` and the action in {forward}`restrict_smul`
+rely on it. Use {forward}`restrict_sheaf` and {forward}`restrict_smul` rather than unfolding it. -/
 @[expose]
 def restrict (Q : Torsor G) : Torsor ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G) where
   sheaf := (u.sheafPushforwardContinuous (Type w) J K).obj Q.sheaf
@@ -64,7 +68,8 @@ lemma restrict_sheaf (Q : Torsor G) :
     (Q.restrict J u).sheaf = (u.sheafPushforwardContinuous (Type w) J K).obj Q.sheaf :=
   rfl
 
-/-- The action of `u_* G` on `u_* Q` over `U` is the action of `G` on `Q` over `u(U)`. -/
+/-- The action of $`u_* G` on $`u_* Q` over {lean}`U` is the action of {lean}`G` on {lean}`Q` over
+$`u(U)`. -/
 @[simp]
 lemma restrict_smul (Q : Torsor G) {U : Cᵒᵖ}
     (g : ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G).obj.obj U)
@@ -72,7 +77,7 @@ lemma restrict_smul (Q : Torsor G) {U : Cᵒᵖ}
     g • p = (show G.obj.obj (u.op.obj U) from g) • (show Q.sheaf.obj.obj (u.op.obj U) from p) :=
   (rfl)
 
-/-- The restriction of a morphism of `G`-torsors. -/
+/-- The restriction of a morphism of {lean}`G`-torsors. -/
 def restrictMap {Q R : Torsor G} (f : Q ⟶ R) : Q.restrict J u ⟶ R.restrict J u where
   hom := (u.sheafPushforwardContinuous (Type w) J K).map f.hom
   map_smul U g p := f.map_smul (u.op.obj U) g p
@@ -94,8 +99,8 @@ lemma restrictMap_comp {P Q R : Torsor G} (f : P ⟶ Q) (g : Q ⟶ R) :
   hom_ext ((u.sheafPushforwardContinuous (Type w) J K).map_comp f.hom g.hom)
 
 variable (G) in
-/-- The restriction of torsors `Torsor.restrict` along a continuous and cocontinuous functor `u`,
-as a functor from `G`-torsors to torsors under the restriction `u_* G`. -/
+/-- The restriction of torsors {name}`Torsor.restrict` along a continuous and cocontinuous functor
+{lean}`u`, as a functor from {lean}`G`-torsors to torsors under the restriction $`u_* G`. -/
 @[expose, simps]
 def restrictFunctor : Torsor G ⥤ Torsor ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G) where
   obj Q := Q.restrict J u
@@ -106,7 +111,7 @@ variable (G) in
 groups.
 
 Its forward and inverse maps are the identity on sections, as stated by
-`restrictTrivialIso_hom_hom_app` and `restrictTrivialIso_inv_hom_hom_app`. -/
+{forward}`restrictTrivialIso_hom_hom_app` and {forward}`restrictTrivialIso_inv_hom_hom_app`. -/
 def restrictTrivialIso : (trivial G).restrict J u ≅
     trivial ((u.sheafPushforwardContinuous GrpCat.{w} J K).obj G) :=
   -- Both torsors have definitionally the same underlying sheaf and left multiplication action,

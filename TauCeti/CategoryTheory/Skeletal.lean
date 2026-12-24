@@ -8,17 +8,21 @@ module
 public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.CategoryTheory.Widesubcategory
 public import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing objects in the skeleton of a full subcategory
 
-Mathlib's `CategoryTheory.toSkeleton_eq_toSkeleton_iff` says that two objects have the same class
-in `CategoryTheory.Skeleton C` exactly when they are isomorphic *in `C`*. When `C` is a full
-subcategory `P.FullSubcategory`, that is an isomorphism of the bundled pairs, whereas a consumer
-starts and ends with objects of the ambient category and wants an isomorphism there. The gap is
-only bookkeeping -- the inclusion `ObjectProperty.ι` is full and faithful, so the two notions of
-isomorphism correspond -- but it has to be crossed every time the skeleton of a full subcategory is
-used as a type of isomorphism classes. This file crosses it once.
+Mathlib's {name}`CategoryTheory.toSkeleton_eq_toSkeleton_iff` says that two objects have the same
+class in {name}`CategoryTheory.Skeleton` of $`C` exactly when they are isomorphic _in $`C`_. When
+$`C` is a full subcategory {name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P`, that is an
+isomorphism of the bundled pairs, whereas a consumer starts and ends with objects of the ambient
+category and wants an isomorphism there. The gap is only bookkeeping -- the inclusion
+{name (full := CategoryTheory.ObjectProperty.ι)}`ObjectProperty.ι` is full and faithful, so the two
+notions of isomorphism correspond -- but it has to be crossed every time the skeleton of a full
+subcategory is used as a type of isomorphism classes. This file crosses it once.
 
 The same gap is crossed once more to descend functions to such a skeleton: a function on the full
 subcategory that is invariant under isomorphism in the ambient category descends to the skeleton.
@@ -28,18 +32,18 @@ example the isomorphism classes of simple representations or of line bundles.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.toSkeleton_eq_toSkeleton_iff_nonempty_iso`: two objects of a full
-  subcategory have the same class in its skeleton exactly when they are isomorphic in the ambient
-  category;
-* `CategoryTheory.ObjectProperty.finite_skeleton_iff_exists_finite_forall_exists_iso`: a full
-  subcategory has finitely many isomorphism classes exactly when a finite set of objects of the
+* {forward}`CategoryTheory.ObjectProperty.toSkeleton_eq_toSkeleton_iff_nonempty_iso`: two objects of
+  a full subcategory have the same class in its skeleton exactly when they are isomorphic in the
+  ambient category;
+* {forward}`CategoryTheory.ObjectProperty.finite_skeleton_iff_exists_finite_forall_exists_iso`: a
+  full subcategory has finitely many isomorphism classes exactly when a finite set of objects of the
   ambient category contains a copy of each of its objects;
-* `CategoryTheory.ObjectProperty.skeletonLift` descends a function on a full subcategory that is
-  invariant under isomorphism in the ambient category to its skeleton, with computation rule
-  `CategoryTheory.ObjectProperty.skeletonLift_toSkeleton`.
-* `CategoryTheory.Functor.skeletal_of_injective_obj`: a category is skeletal if a functor from it
-  to a skeletal category is injective on objects.
-* `CategoryTheory.Skeletal.wideSubcategory`: any wide subcategory of a skeletal category is
+* {forward}`CategoryTheory.ObjectProperty.skeletonLift` descends a function on a full subcategory
+  that is invariant under isomorphism in the ambient category to its skeleton, with computation rule
+  {forward}`CategoryTheory.ObjectProperty.skeletonLift_toSkeleton`.
+* {forward}`CategoryTheory.Functor.skeletal_of_injective_obj`: a category is skeletal if a functor
+  from it to a skeletal category is injective on objects.
+* {forward}`CategoryTheory.Skeletal.wideSubcategory`: any wide subcategory of a skeletal category is
   skeletal.
 -/
 
@@ -87,7 +91,8 @@ def skeletonLift {α : Sort w} (f : P.FullSubcategory → α)
     Skeleton P.FullSubcategory → α :=
   Quotient.lift f fun X Y e ↦ hf X Y (e.map P.ι.mapIso)
 
-/-- Applying `skeletonLift` to the class of `X` recovers the original function at `X`. -/
+/-- Applying {name}`skeletonLift` to the class of {lean}`X` recovers the original function at
+{lean}`X`. -/
 @[simp]
 theorem skeletonLift_toSkeleton {α : Sort w} {f : P.FullSubcategory → α}
     {hf : ∀ X Y : P.FullSubcategory, Nonempty (X.obj ≅ Y.obj) → f X = f Y}

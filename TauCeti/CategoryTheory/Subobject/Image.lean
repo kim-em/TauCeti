@@ -8,17 +8,25 @@ module
 public import Mathlib.CategoryTheory.Balanced
 public import Mathlib.CategoryTheory.Subobject.Limits
 import TauCeti.CategoryTheory.Subobject.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Image subobjects in balanced categories
 
 In a balanced category with images, precomposing with an epimorphism does not change an image
-subobject (`imageSubobject_comp_eq_of_epi`). Hence precomposing with an epimorphism does not change
-whether a morphism factors through a subobject (`Subobject.factors_comp_iff_of_epi`), and the direct
-image of the image subobject of `f` along `g` is the image subobject of `f ≫ g`
-(`Subobject.exists_obj_imageSubobject`). The image subobject is the top subobject exactly for
-epimorphisms (`imageSubobject_eq_top_iff_epi`). In any category, a monomorphism maps its source
-isomorphically onto its image subobject (`isIso_factorThruImageSubobject_of_mono`).
+subobject
+({forward (full := CategoryTheory.imageSubobject_comp_eq_of_epi)}`imageSubobject_comp_eq_of_epi`).
+Hence precomposing with an epimorphism does not change whether a morphism factors through a
+subobject
+({forward (full := CategoryTheory.Subobject.factors_comp_iff_of_epi)}`Subobject.factors_comp_iff_of_epi`),
+and the direct image of the image subobject of $`f` along $`g` is the image subobject of $`f \gg g`
+({forward (full := CategoryTheory.Subobject.exists_obj_imageSubobject)}`Subobject.exists_obj_imageSubobject`).
+The image subobject is the top subobject exactly for epimorphisms
+({forward (full := CategoryTheory.imageSubobject_eq_top_iff_epi)}`imageSubobject_eq_top_iff_epi`).
+In any category, a monomorphism maps its source isomorphically onto its image subobject
+({forward (full := CategoryTheory.isIso_factorThruImageSubobject_of_mono)}`isIso_factorThruImageSubobject_of_mono`).
 -/
 
 public section
@@ -65,7 +73,8 @@ lemma Subobject.factors_comp_iff_of_epi {Z : C} (S : Subobject Z) {X' : C} (h : 
   rw [← imageSubobject_le_iff_factors, ← imageSubobject_le_iff_factors,
     imageSubobject_comp_eq_of_epi]
 
-/-- The direct image of the image subobject of `f` along `g` is the image subobject of `f ≫ g`. -/
+/-- The direct image of the image subobject of {lean}`f` along {lean}`g` is the image subobject of
+$`f \gg g`. -/
 lemma Subobject.exists_obj_imageSubobject (f : X ⟶ Y) {Z : C} (g : Y ⟶ Z) :
     (Subobject.exists g).obj (imageSubobject f) = imageSubobject (f ≫ g) := by
   rw [Subobject.exists_eq_imageSubobject,

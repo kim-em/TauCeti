@@ -11,36 +11,39 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ruzsa's bound for symmetric linear equations
 
-Let `a₁, …, a_k` be nonzero integers, `k ≥ 2`, and let `A ⊆ {1, …, N}` be a set in which
-`a₁x₁ + ⋯ + a_kx_k = a₁y₁ + ⋯ + a_ky_k` has no solution with the `2k` variables pairwise
-distinct. Then `|A|² ≤ C(2k, 2) (|a₁| + ⋯ + |a_k|) N` (Ruzsa [Ruz93], following the proof
-reproduced in the Introduction of [Buk08]).
+Let $`a_1, \ldots, a_k` be nonzero integers, $`k \ge 2`, and let $`A \subseteq \{1, \ldots, N\}` be
+a set in which $`a_1 x_1 + \cdots + a_k x_k = a_1 y_1 + \cdots + a_k y_k` has no solution with the
+$`2k` variables pairwise distinct. Then $`|A|^2 \le C(2k, 2) (|a_1| + \cdots + |a_k|) N` (Ruzsa
+\[Ruz93\], following the proof reproduced in the Introduction of \[Buk08\]).
 
-The proof compares two bounds for the number `E` of solutions `(x, y) ∈ Aᵏ × Aᵏ`.
+The proof compares two bounds for the number $`E` of solutions $`(x, y) \in A^k \times A^k`.
 
-* The values `∑ aᵢ xᵢ` lie in an interval of `‖a‖₁ (N − 1) + 1 ≤ ‖a‖₁ N` integers, so by the
-  Cauchy–Schwarz inequality over the fibres `|A|^(2k) ≤ ‖a‖₁ N E`.
-* Every solution repeats a value at two of its `2k` positions. For a fixed pair of positions,
+* The values $`\sum a_i x_i` lie in an interval of $`\|a\|_1 (N - 1) + 1 \le \|a\|_1 N` integers, so
+  by the Cauchy–Schwarz inequality over the fibres $`|A|^{2k} \le \|a\|_1 N E`.
+* Every solution repeats a value at two of its $`2k` positions. For a fixed pair of positions,
   the values at all positions but the second of the pair and a third one determine the solution,
   the value at the third position through the equation, since its coefficient is nonzero. So
-  `E ≤ C(2k, 2) |A|^(2k − 2)`.
+  $`E \le C(2k, 2) |A|^{2k - 2}`.
 
-The second count is stated for a general linear form `∑ bᵢ zᵢ = 0` with nonzero coefficients on
-a finite type of at least three positions.
+The second count is stated for a general linear form $`\sum b_i z_i = 0` with nonzero coefficients
+on a finite type of at least three positions.
 
 ## Main declarations
 
-* `TauCeti.card_sq_le_of_forall_not_injective`: Ruzsa's bound.
+* {forward}`TauCeti.card_sq_le_of_forall_not_injective`: Ruzsa's bound.
 
 ## References
 
-* [Buk08] B. Bukh, *Non-trivial solutions to a linear equation in integers*, Acta Arith. 131
+* \[Buk08\] B. Bukh, _Non-trivial solutions to a linear equation in integers_, Acta Arith. 131
   (2008), no. 1, 51–55; arXiv:math/0703767v2, Introduction, equations (1) and (3)–(5), pp. 1–2.
-* [Ruz93] I. Z. Ruzsa, *Solving a linear equation in a set of integers I*, Acta Arith. 65 (1993),
+* \[Ruz93\] I. Z. Ruzsa, _Solving a linear equation in a set of integers I_, Acta Arith. 65 (1993),
   no. 3, 259–282.
 -/
 
@@ -54,9 +57,9 @@ section Count
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Solutions of `∑ bᵢ zᵢ = 0` in `Aᶥ` with equal values at two given positions `u ≠ v` are
-determined by their values off `v` and a third position `w` with `b w ≠ 0`, so there are at
-most `|A|^(|ι| − 2)` of them. -/
+/-- Solutions of $`\sum b_i z_i = 0` in $`A^\iota` with equal values at two given positions
+$`u \ne v` are determined by their values off {lean}`v` and a third position {lean}`w` with
+{lean}`b w ≠ 0`, so there are at most $`|A|^{|\iota| - 2}` of them. -/
 private theorem card_filter_eq_le {A : Finset ℤ} {b : ι → ℤ} {u v w : ι} (hbw : b w ≠ 0)
     (huv : u ≠ v) (hwu : w ≠ u) (hwv : w ≠ v) :
     #{z ∈ piFinset fun _ : ι ↦ A | ∑ i, b i * z i = 0 ∧ z u = z v} ≤
@@ -89,8 +92,8 @@ private theorem card_filter_eq_le {A : Finset ℤ} {b : ι → ℤ} {u v w : ι}
           · exact hne i hiw
     _ = #A ^ (card ι - 2) := by rw [card_piFinset, prod_const, card_univ, hR]
 
-/-- The solutions of `∑ bᵢ zᵢ = 0` in `Aᶥ` that are not injective number at most
-`C(|ι|, 2) |A|^(|ι| − 2)`, when every `bᵢ ≠ 0` and `|ι| ≥ 3`. -/
+/-- The solutions of $`\sum b_i z_i = 0` in $`A^\iota` that are not injective number at most
+$`C(|\iota|, 2) |A|^{|\iota| - 2}`, when every $`b_i \ne 0` and $`|\iota| \ge 3`. -/
 private theorem card_filter_not_injective_le {A : Finset ℤ} {b : ι → ℤ} (hb : ∀ i, b i ≠ 0)
     (hι : 3 ≤ card ι) :
     #{z ∈ piFinset fun _ : ι ↦ A | ∑ i, b i * z i = 0 ∧ ¬ Function.Injective z} ≤
@@ -121,8 +124,8 @@ private theorem card_filter_not_injective_le {A : Finset ℤ} {b : ι → ℤ} (
 
 end Count
 
-/-- The values `∑ aᵢ xᵢ` with every `xᵢ ∈ {1, …, N}` lie in an interval of
-`‖a‖₁ (N − 1) + 1` integers. -/
+/-- The values $`\sum a_i x_i` with every $`x_i \in \{1, \ldots, N\}` lie in an interval of
+$`\|a\|_1 (N - 1) + 1` integers. -/
 private theorem exists_card_le_of_forall_mem {k : ℕ} (a : Fin k → ℤ) (N : ℕ) :
     ∃ T : Finset ℤ, #T ≤ (∑ i, (a i).natAbs) * (N - 1) + 1 ∧
       ∀ x : Fin k → ℤ, (∀ i, x i ∈ Icc (1 : ℤ) N) → ∑ i, a i * x i ∈ T := by
@@ -156,12 +159,14 @@ private theorem exists_card_le_of_forall_mem {k : ℕ} (a : Fin k → ℤ) (N : 
   · simp only [max_eq_right h]; nlinarith
   · simp only [max_eq_left h]; nlinarith
 
-/-- **Ruzsa's bound.** Let `k ≥ 2` and `a₁, …, a_k` be nonzero integers, and let
-`A ⊆ {1, …, N}` be a set in which `a₁x₁ + ⋯ + a_kx_k = a₁y₁ + ⋯ + a_ky_k` has no solution with
-the `2k` variables `x₁, …, x_k, y₁, …, y_k ∈ A` pairwise distinct. Then
-`|A|² ≤ C(2k, 2) (|a₁| + ⋯ + |a_k|) N`.
+/-- *Ruzsa's bound.* Let $`k \ge 2` and $`a_1, \ldots, a_k` be nonzero integers, and let
+$`A \subseteq \{1, \ldots, N\}` be a set in which
+$`a_1 x_1 + \cdots + a_k x_k = a_1 y_1 + \cdots + a_k y_k` has no solution with the $`2k` variables
+$`x_1, \ldots, x_k, y_1, \ldots, y_k \in A` pairwise distinct. Then
+$`|A|^2 \le C(2k, 2) (|a_1| + \cdots + |a_k|) N`.
 
-The proof is Ruzsa's, as reproduced in the Introduction of Bukh's paper [Buk08], equations (3)–(5).
+The proof is Ruzsa's, as reproduced in the Introduction of Bukh's paper \[Buk08\], equations
+(3)–(5).
 -/
 theorem card_sq_le_of_forall_not_injective {k : ℕ} (hk : 2 ≤ k) (a : Fin k → ℤ)
     (ha : ∀ i, a i ≠ 0) {N : ℕ} {A : Finset ℤ} (hAN : A ⊆ Icc 1 N)

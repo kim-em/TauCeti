@@ -11,55 +11,61 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 import TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech complexes under a change of coefficients
 
-Let `F : A ⥤ B` be an additive functor between preadditive categories with products, and let
-`U : ι → C` be a family in a category with finite products. The degree `n` term of the Čech
-complex `Č(U, P)` of a presheaf `P : Cᵒᵖ ⥤ A` is a product indexed by `Fin (n + 1) → ι`.
-The product comparisons give a natural map from applying `F` termwise to `Č(U, P)` to the
-Čech complex `Č(U, P ⋙ F)` (`TauCeti.CategoryTheory.cechComplexFunctorMap`). This is an
-isomorphism if `F` preserves these products (`TauCeti.CategoryTheory.cechComplexFunctorMapIso`).
+Let $`F : A \to B` be an additive functor between preadditive categories with products, and let
+$`U : \iota \to C` be a family in a category with finite products. The degree $`n` term of the Čech
+complex $`\check{C}(U, P)` of a presheaf $`P : C^{\mathrm{op}} \to A` is a product indexed by
+{forward_lean}`Fin (n + 1) → ι`. The product comparisons give a natural map from applying $`F`
+termwise to $`\check{C}(U, P)` to the Čech complex $`\check{C}(U, P \ggg F)`
+({forward}`TauCeti.CategoryTheory.cechComplexFunctorMap`). This is an isomorphism if $`F` preserves
+these products ({forward}`TauCeti.CategoryTheory.cechComplexFunctorMapIso`).
 
 Typical uses are the forgetful functor from modules over a ring to abelian groups, which preserves
 all products, and an additive functor such as extension of scalars, which preserves finite products,
-for a finite family `U`. For instance, the Čech complex of a presheaf of modules is a complex of
+for a finite family $`U`. For instance, the Čech complex of a presheaf of modules is a complex of
 modules whose underlying complex of abelian groups is the Čech complex of the underlying presheaf
 of abelian groups.
 
-If `F` also preserves homology, then `F` applied to the cohomology of `Č(U, P)` is the cohomology
-of `Č(U, P ⋙ F)` (`TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso`), naturally in `P`
-and compatibly with the maps induced by morphisms of families. For a faithful `F`, the cohomology
-of `Č(U, P)` vanishes exactly when that of `Č(U, P ⋙ F)` does.
+If $`F` also preserves homology, then $`F` applied to the cohomology of $`\check{C}(U, P)` is the
+cohomology of $`\check{C}(U, P \ggg F)`
+({forward}`TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso`), naturally in $`P` and
+compatibly with the maps induced by morphisms of families. For a faithful $`F`, the cohomology of
+$`\check{C}(U, P)` vanishes exactly when that of $`\check{C}(U, P \ggg F)` does.
 
-When `A` is linear over a ring `R`, the Čech complex functor is `R`-linear
-(`TauCeti.CategoryTheory.cechComplexFunctor_linear`): multiplying a morphism of presheaves by a
-scalar multiplies the induced map of Čech complexes by that scalar.
+When $`A` is linear over a ring $`R`, the Čech complex functor is $`R`-linear
+({forward}`TauCeti.CategoryTheory.cechComplexFunctor_linear`): multiplying a morphism of presheaves
+by a scalar multiplies the induced map of Čech complexes by that scalar.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.cechComplexFunctorMap`: the natural coefficient comparison.
-* `TauCeti.CategoryTheory.cechComplexFunctorMapIso`: the natural isomorphism between `F` applied
-  to the Čech complex of `P` and the Čech complex of `P ⋙ F`.
-* `TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso`: the isomorphism between `F` applied
-  to the cohomology of the Čech complex of `P` and the cohomology of the Čech complex of `P ⋙ F`.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMap`: the natural coefficient comparison.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMapIso`: the natural isomorphism between $`F`
+  applied to the Čech complex of $`P` and the Čech complex of $`P \ggg F`.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso`: the isomorphism between $`F`
+  applied to the cohomology of the Čech complex of $`P` and the cohomology of the Čech complex of
+  $`P \ggg F`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.cechComplexFunctorMap_app_f_π`: its factors are the images
-  under `F` of the projections of the products.
-* `TauCeti.CategoryTheory.map_cechAugmentation_f_zero_comp_cechComplexFunctorMapIso`:
-  it carries the image of the ordinary Čech augmentation to the augmentation for `P ⋙ F`.
-* `TauCeti.CategoryTheory.cechComplexFunctorMapIso_hom_app_comp_cechComplexMap`: it commutes
-  with the maps induced by morphisms of families.
-* `TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso_hom_comp_homologyMap_cechComplexMap`:
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMap_app_f_π`: its factors are the images
+  under $`F` of the projections of the products.
+* {forward}`TauCeti.CategoryTheory.map_cechAugmentation_f_zero_comp_cechComplexFunctorMapIso`:
+  it carries the image of the ordinary Čech augmentation to the augmentation for $`P \ggg F`.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMapIso_hom_app_comp_cechComplexMap`: it
+  commutes with the maps induced by morphisms of families.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso_hom_comp_homologyMap_cechComplexMap`:
   the isomorphism on cohomology commutes with the maps induced by morphisms of families.
-* `TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso_hom_naturality`: it is natural in the
-  presheaf.
-* `TauCeti.CategoryTheory.isZero_homology_cechComplex_comp_iff`: for a faithful `F`, the cohomology
-  of `Č(U, P ⋙ F)` vanishes exactly when that of `Č(U, P)` does.
-* `TauCeti.CategoryTheory.cechComplexFunctor_linear`: the Čech complex functor is linear.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctorMapHomologyIso_hom_naturality`: it is natural
+  in the presheaf.
+* {forward}`TauCeti.CategoryTheory.isZero_homology_cechComplex_comp_iff`: for a faithful $`F`, the
+  cohomology of $`\check{C}(U, P \ggg F)` vanishes exactly when that of $`\check{C}(U, P)` does.
+* {forward}`TauCeti.CategoryTheory.cechComplexFunctor_linear`: the Čech complex functor is linear.
 -/
 
 public section
@@ -77,7 +83,7 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   {B : Type u''} [Category.{v''} B] [Preadditive B] [HasProducts.{w} B]
   {ι : Type w} (U : ι → C) (F : A ⥤ B)
 
-/-- The comparison on the product in degree `n`. -/
+/-- The comparison on the product in degree {lean}`n`. -/
 private def cechComplexFunctorMapX (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     F.obj (((cechComplexFunctor U).obj P).X n) ⟶ ((cechComplexFunctor U).obj (P ⋙ F)).X n :=
   F.map (cechXIso U P n).hom ≫
@@ -156,11 +162,11 @@ theorem isIso_cechComplexFunctorMap_app (P : Cᵒᵖ ⥤ A) :
     infer_instance
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- **Čech complexes under a change of coefficients.** For an additive functor `F : A ⥤ B`
-preserving the products indexed by `Fin (n + 1) → ι` for every `n`, applying `F` to the Čech
-complex of a presheaf `P` for the family `U` gives the Čech complex of `P ⋙ F`, naturally in `P`.
-Its factors are the images under `F` of the projections of the products
-(`cechComplexFunctorMap_app_f_π`). -/
+/-- *Čech complexes under a change of coefficients.* For an additive functor {lean}`F : A ⥤ B`
+preserving the products indexed by {forward_lean}`Fin (n + 1) → ι` for every $`n`, applying
+{lean}`F` to the Čech complex of a presheaf $`P` for the family {lean}`U` gives the Čech complex of
+$`P \ggg F`, naturally in $`P`. Its factors are the images under {lean}`F` of the projections of the
+products ({name}`cechComplexFunctorMap_app_f_π`). -/
 def cechComplexFunctorMapIso :
     cechComplexFunctor U ⋙ F.mapHomologicalComplex (ComplexShape.up ℕ) ≅
       (Functor.whiskeringRight Cᵒᵖ A B).obj F ⋙ cechComplexFunctor U :=
@@ -192,10 +198,11 @@ theorem map_cechAugmentation_f_zero_comp_cechComplexFunctorMapIso
   exact (Category.assoc _ _ _).trans <| (_ ≫= h₁).trans <|
     (F.map_comp _ _).symm.trans <| h₂.trans h₃.symm
 
-/-- **`cechComplexFunctorMapIso` commutes with refinement maps.** For a morphism `φ` from the
-family `U` to a family `V`, applying `F` to the map `Č(V, P) ⟶ Č(U, P)` induced by `φ` and then
-identifying with `Č(U, P ⋙ F)` is identifying with `Č(V, P ⋙ F)` and then applying the map
-induced by `φ`. -/
+/-- *{name}`cechComplexFunctorMapIso` commutes with refinement maps.* For a morphism {lean}`φ` from
+the family {lean}`U` to a family {lean}`V`, applying {lean}`F` to the map
+$`\check{C}(V, P) \longrightarrow \check{C}(U, P)` induced by {lean}`φ` and then identifying with
+$`\check{C}(U, P \ggg F)` is identifying with $`\check{C}(V, P \ggg F)` and then applying the map
+induced by {lean}`φ`. -/
 @[reassoc]
 theorem cechComplexFunctorMapIso_hom_app_comp_cechComplexMap {κ : Type w} {V : κ → C}
     [∀ n : ℕ, PreservesLimitsOfShape (Discrete (Fin (n + 1) → κ)) F] (P : Cᵒᵖ ⥤ A)
@@ -222,31 +229,34 @@ section Homology
 
 variable [CategoryWithHomology A] [CategoryWithHomology B] [F.PreservesHomology]
 
-/-- **Čech cohomology under a change of coefficients.** For an additive functor `F : A ⥤ B`
-preserving homology and the products indexed by `Fin (n + 1) → ι` for every `n`, applying `F` to
-the degree `n` cohomology of the Čech complex of a presheaf `P` for the family `U` gives the degree
-`n` cohomology of the Čech complex of `P ⋙ F`: homology commutes with `F`
-(`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso`), and `F` applied to the
-Čech complex of `P` is the Čech complex of `P ⋙ F` (`cechComplexFunctorMapIso`). -/
+/-- *Čech cohomology under a change of coefficients.* For an additive functor {lean}`F : A ⥤ B`
+preserving homology and the products indexed by {lean}`Fin (n + 1) → ι` for every {lean}`n`,
+applying {lean}`F` to the degree {lean}`n` cohomology of the Čech complex of a presheaf {lean}`P`
+for the family {lean}`U` gives the degree {lean}`n` cohomology of the Čech complex of {lean}`P ⋙ F`:
+homology commutes with {lean}`F`
+({name}`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso`), and {lean}`F` applied
+to the Čech complex of {lean}`P` is the Čech complex of {lean}`P ⋙ F`
+({name}`cechComplexFunctorMapIso`). -/
 def cechComplexFunctorMapHomologyIso (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     F.obj (((cechComplexFunctor U).obj P).homology n) ≅
       ((cechComplexFunctor U).obj (P ⋙ F)).homology n :=
   ((F.mapHomologicalComplexCompHomologyFunctorIso _ n).app _).symm ≪≫
     HomologicalComplex.homologyMapIso ((cechComplexFunctorMapIso U F).app P) n
 
-/-- The forward map of `cechComplexFunctorMapHomologyIso`: the comparison map of `F` with the
-cohomology of the Čech complex, followed by the map on cohomology induced by
-`cechComplexFunctorMapIso`. -/
+/-- The forward map of {name}`cechComplexFunctorMapHomologyIso`: the comparison map of {lean}`F`
+with the cohomology of the Čech complex, followed by the map on cohomology induced by
+{name}`cechComplexFunctorMapIso`. -/
 theorem cechComplexFunctorMapHomologyIso_hom (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     (cechComplexFunctorMapHomologyIso U F P n).hom =
       (F.mapHomologicalComplexCompHomologyFunctorIso _ n).inv.app ((cechComplexFunctor U).obj P) ≫
         HomologicalComplex.homologyMap ((cechComplexFunctorMapIso U F).hom.app P) n :=
   (rfl)
 
-/-- **`cechComplexFunctorMapHomologyIso` commutes with refinement maps.** For a morphism `φ` from
-the family `U` to a family `V`, applying `F` to the map `Hⁿ(Č(V, P)) ⟶ Hⁿ(Č(U, P))` induced by `φ`
-and then identifying with `Hⁿ(Č(U, P ⋙ F))` is identifying with `Hⁿ(Č(V, P ⋙ F))` and then
-applying the map induced by `φ`. -/
+/-- *{name}`cechComplexFunctorMapHomologyIso` commutes with refinement maps.* For a morphism
+{lean}`φ` from the family {lean}`U` to a family {lean}`V`, applying {lean}`F` to the map
+$`H^n(\check{C}(V, P)) \longrightarrow H^n(\check{C}(U, P))` induced by {lean}`φ` and then
+identifying with $`H^n(\check{C}(U, P \ggg F))` is identifying with $`H^n(\check{C}(V, P \ggg F))`
+and then applying the map induced by {lean}`φ`. -/
 @[reassoc]
 theorem cechComplexFunctorMapHomologyIso_hom_comp_homologyMap_cechComplexMap {κ : Type w}
     {V : κ → C} [∀ n : ℕ, PreservesLimitsOfShape (Discrete (Fin (n + 1) → κ)) F] (P : Cᵒᵖ ⥤ A)
@@ -265,10 +275,11 @@ theorem cechComplexFunctorMapHomologyIso_hom_comp_homologyMap_cechComplexMap {κ
   -- goal, so the steps are combined as terms
   exact ((reassoc_of% ha) _).trans ((congrArg (_ ≫ ·) h).trans (Category.assoc _ _ _).symm)
 
-/-- **`cechComplexFunctorMapHomologyIso` is natural in the presheaf.** For a morphism of
-presheaves `f : P ⟶ Q`, applying `F` to the map `Hⁿ(Č(U, P)) ⟶ Hⁿ(Č(U, Q))` induced by `f` and
-then identifying with `Hⁿ(Č(U, Q ⋙ F))` is identifying with `Hⁿ(Č(U, P ⋙ F))` and then applying
-the map induced by `whiskerRight f F`. -/
+/-- *{name}`cechComplexFunctorMapHomologyIso` is natural in the presheaf.* For a morphism of
+presheaves $`f : P \longrightarrow Q`, applying {lean}`F` to the map
+$`H^n(\check{C}(U, P)) \longrightarrow H^n(\check{C}(U, Q))` induced by {lean}`f` and then
+identifying with $`H^n(\check{C}(U, Q \ggg F))` is identifying with $`H^n(\check{C}(U, P \ggg F))`
+and then applying the map induced by $`\operatorname{whiskerRight}(f, F)`. -/
 @[reassoc]
 theorem cechComplexFunctorMapHomologyIso_hom_naturality {P Q : Cᵒᵖ ⥤ A} (f : P ⟶ Q) (n : ℕ) :
     F.map (HomologicalComplex.homologyMap ((cechComplexFunctor U).map f) n) ≫
@@ -284,9 +295,9 @@ theorem cechComplexFunctorMapHomologyIso_hom_naturality {P Q : Cᵒᵖ ⥤ A} (f
   rw [cechComplexFunctorMapHomologyIso_hom, cechComplexFunctorMapHomologyIso_hom]
   exact ((reassoc_of% ha) _).trans ((congrArg (_ ≫ ·) h).trans (Category.assoc _ _ _).symm)
 
-/-- **Vanishing of Čech cohomology under a faithful change of coefficients.** For a faithful
-functor `F`, the degree `n` cohomology of the Čech complex of `P ⋙ F` for the family `U` vanishes
-if and only if that of the Čech complex of `P` does. -/
+/-- *Vanishing of Čech cohomology under a faithful change of coefficients.* For a faithful functor
+{lean}`F`, the degree {lean}`n` cohomology of the Čech complex of {lean}`P ⋙ F` for the family
+{lean}`U` vanishes if and only if that of the Čech complex of {lean}`P` does. -/
 theorem isZero_homology_cechComplex_comp_iff [F.Faithful] (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     IsZero (((cechComplexFunctor U).obj (P ⋙ F)).homology n) ↔
       IsZero (((cechComplexFunctor U).obj P).homology n) := by

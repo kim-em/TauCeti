@@ -6,35 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Triangulated.Slicing.Phases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving the phases of a slicing by a real number
 
-For a slicing `s` of a pretriangulated category and a real number `c`, the family
-`φ ↦ P (φ + c)` is again a slicing, `s.shift c`: its slices are those of `s`, each with its phase
-decreased by `c`. The extreme phases of a nonzero object for `s.shift c` are those for `s`
-decreased by `c`, and for `c ≠ 0` the slicing `s.shift c` differs from `s` whenever the category
-has a nonzero object, also for integer `c`, where `P (φ + 1)` is `P φ` shifted by `1`, not `P φ`.
+For a slicing $`s` of a pretriangulated category and a real number $`c`, the family
+$`\varphi \mapsto P (\varphi + c)` is again a slicing, {forward}`TauCeti.Slicing.shift` of $`s` by
+$`c`: its slices are those of $`s`, each with its phase decreased by $`c`. The extreme phases of a
+nonzero object for {forward}`TauCeti.Slicing.shift` of $`s` by $`c` are those for $`s` decreased by
+$`c`, and for $`c \ne 0` the slicing {forward}`TauCeti.Slicing.shift` of $`s` by $`c` differs from
+$`s` whenever the category has a nonzero object, also for integer $`c`, where $`P (\varphi + 1)` is
+$`P \varphi` shifted by $`1`, not $`P \varphi`.
 
-Every Harder–Narasimhan filtration for `s` is one for `s.shift c` once its phases are decreased by
-`c` (`TauCeti.HNFiltration.mapPhase`).
+Every Harder–Narasimhan filtration for $`s` is one for {forward}`TauCeti.Slicing.shift` of $`s` by
+$`c` once its phases are decreased by $`c` ({name}`TauCeti.HNFiltration.mapPhase`).
 
 ## Main definitions
 
-* `TauCeti.Slicing.shift`: the slicing `φ ↦ P (φ + c)`.
+* {forward}`TauCeti.Slicing.shift`: the slicing $`\varphi \mapsto P (\varphi + c)`.
 
 ## Main results
 
-* `TauCeti.Slicing.shift_zero`, `TauCeti.Slicing.shift_shift`: `s.shift 0 = s` and
-  `(s.shift a).shift b = s.shift (a + b)`.
-* `TauCeti.Slicing.shift_phiPlus`, `TauCeti.Slicing.shift_phiMinus`: for nonzero `E`, the extreme
-  phases of `E` for `s.shift c` are those for `s` decreased by `c`.
-* `TauCeti.Slicing.shift_injective`, `TauCeti.Slicing.shift_ne_self`: when `C` has a nonzero
-  object, `c ↦ s.shift c` is injective, and `s.shift c ≠ s` for `c ≠ 0`.
+* {forward}`TauCeti.Slicing.shift_zero`, {forward}`TauCeti.Slicing.shift_shift`: $`s` shifted by
+  $`0` ({forward}`TauCeti.Slicing.shift`) is $`s`, and $`s` shifted by $`a` and then by $`b` is
+  $`s` shifted by $`a + b`.
+* {forward}`TauCeti.Slicing.shift_phiPlus`, {forward}`TauCeti.Slicing.shift_phiMinus`: for nonzero
+  $`E`, the extreme phases of $`E` for {forward}`TauCeti.Slicing.shift` of $`s` by $`c` are those
+  for $`s` decreased by $`c`.
+* {forward}`TauCeti.Slicing.shift_injective`, {forward}`TauCeti.Slicing.shift_ne_self`: when $`C`
+  has a nonzero object, the map sending $`c` to the {forward}`TauCeti.Slicing.shift` of $`s` by $`c`
+  is injective, and the {forward}`TauCeti.Slicing.shift` of $`s` by $`c` differs from $`s` for
+  $`c \ne 0`.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   §3, Definition 3.3, and §8, Lemma 8.2.
 -/
 
@@ -51,8 +60,8 @@ namespace Slicing
 
 variable (s : Slicing C) {E : C}
 
-/-- The slicing `φ ↦ P (φ + c)` for a real number `c`: the slices of `s`, each with its phase
-decreased by `c`. -/
+/-- The slicing $`\varphi \mapsto P (\varphi + c)` for a real number {lean}`c`: the slices of
+{lean}`s`, each with its phase decreased by {lean}`c`. -/
 def shift (c : ℝ) : Slicing C where
   P φ := s.P (φ + c)
   isClosedUnderIsomorphisms φ := s.isClosedUnderIsomorphisms (φ + c)
@@ -63,22 +72,23 @@ def shift (c : ℝ) : Slicing C where
     F.mapPhase (· - c) (fun _ _ _ _ h ↦ sub_lt_sub_right h c) fun i ↦ by
       simpa using F.mem_factor i
 
-/-- The slices of `s.shift c`: `(s.shift c).P φ = s.P (φ + c)`. -/
+/-- The slices of {lean}`s.shift c`: {lean}`(s.shift c).P φ = s.P (φ + c)`. -/
 @[simp]
 lemma shift_def (c φ : ℝ) : (s.shift c).P φ = s.P (φ + c) :=
   (rfl)
 
-/-- Moving the phases by `0` gives back `s`. -/
+/-- Moving the phases by $`0` gives back {lean}`s`. -/
 @[simp]
 lemma shift_zero : s.shift 0 = s :=
   Slicing.ext (funext fun φ ↦ by rw [shift_def, add_zero])
 
-/-- Moving the phases by `a` and then by `b` moves them by `a + b`. -/
+/-- Moving the phases by {lean}`a` and then by {lean}`b` moves them by $`a + b`. -/
 @[simp]
 lemma shift_shift (a b : ℝ) : (s.shift a).shift b = s.shift (a + b) :=
   Slicing.ext (funext fun φ ↦ by rw [shift_def, shift_def, shift_def, add_assoc, add_comm b])
 
-/-- For nonzero `E`, `φ⁺(E)` for `s.shift c` is `φ⁺(E)` for `s` decreased by `c`. -/
+/-- For nonzero {lean}`E`, $`\varphi^+(E)` for {lean}`s.shift c` is $`\varphi^+(E)` for {lean}`s`
+decreased by {lean}`c`. -/
 theorem shift_phiPlus (c : ℝ) (hE : ¬ IsZero E) : (s.shift c).phiPlus E = s.phiPlus E - c := by
   obtain ⟨F⟩ := s.nonempty_hnFiltration E
   have := NeZero.of_pos (F.n_pos hE)
@@ -87,7 +97,8 @@ theorem shift_phiPlus (c : ℝ) (hE : ¬ IsZero E) : (s.shift c).phiPlus E = s.p
   rw [(s.shift c).phiPlus_eq_phase (F.mapPhase (· - c) hf hQ), s.phiPlus_eq_phase F]
   simp
 
-/-- For nonzero `E`, `φ⁻(E)` for `s.shift c` is `φ⁻(E)` for `s` decreased by `c`. -/
+/-- For nonzero {lean}`E`, $`\varphi^-(E)` for {lean}`s.shift c` is $`\varphi^-(E)` for {lean}`s`
+decreased by {lean}`c`. -/
 theorem shift_phiMinus (c : ℝ) (hE : ¬ IsZero E) :
     (s.shift c).phiMinus E = s.phiMinus E - c := by
   obtain ⟨F⟩ := s.nonempty_hnFiltration E
@@ -97,13 +108,15 @@ theorem shift_phiMinus (c : ℝ) (hE : ¬ IsZero E) :
   rw [(s.shift c).phiMinus_eq_phase (F.mapPhase (· - c) hf hQ), s.phiMinus_eq_phase F]
   simp
 
-/-- When `C` has a nonzero object `E`, slicings moved by different real numbers differ. -/
+/-- When {lean}`C` has a nonzero object {lean}`E`, slicings moved by different real numbers differ.
+-/
 theorem shift_injective (hE : ¬ IsZero E) : Function.Injective s.shift := fun a b h ↦ by
   have ha := s.shift_phiPlus a hE
   rw [h, s.shift_phiPlus b hE] at ha
   linarith
 
-/-- For `c ≠ 0`, `s.shift c` differs from `s` when `C` has a nonzero object `E`. -/
+/-- For $`c \ne 0`, {lean}`s.shift c` differs from {lean}`s` when {lean}`C` has a nonzero object
+{lean}`E`. -/
 theorem shift_ne_self {c : ℝ} (hc : c ≠ 0) (hE : ¬ IsZero E) : s.shift c ≠ s := fun h ↦
   hc (s.shift_injective hE (h.trans s.shift_zero.symm))
 

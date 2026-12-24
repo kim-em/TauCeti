@@ -10,52 +10,60 @@ public import TauCeti.Combinatorics.BooleanFunction.Threshold
 import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.Algebra.MvPolynomial.AffineMap
 import TauCeti.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign-representation and threshold degree
 
-A real polynomial `p` in the variables of `ι` *sign-represents* a Boolean function
-`f : (ι → Bool) → Bool` when, at every point `x` of the cube, encoded in `ℝ^ι` by the `0`/`1`
-vector `bit x`, the value of `p` is positive where `f` is `true` and negative where `f` is
-`false`; in particular `p` has no zero on the cube. The *threshold degree* of `f` is the least
-total degree of a polynomial that sign-represents it.
+A real polynomial $`p` in the variables of $`\iota` _sign-represents_ a Boolean function
+$`f : (\iota \to \mathrm{Bool}) \to \mathrm{Bool}` when, at every point $`x` of the cube, encoded in
+$`\mathbb{R}^{\iota}` by the $`0`/$`1` vector {forward_lean (ns := TauCeti.SignRepresents)}`bit x`,
+the value of $`p` is positive where $`f` is {name}`true` and negative where $`f` is {name}`false`;
+in particular $`p` has no zero on the cube. The _threshold degree_ of $`f` is the least total degree
+of a polynomial that sign-represents it.
 
-Every Boolean function on a finite cube is sign-represented by a polynomial of total degree at
-most the number of variables (the sum over the points `y` of the cube of `±1` times the
-polynomial `∏ i, (X i or 1 - X i)` that is `1` at `y` and `0` elsewhere), so the threshold degree
-is attained and at most the number of variables. The functions of threshold degree `0` are the
-constant functions.
+Every Boolean function on a finite cube is sign-represented by a polynomial of total degree at most
+the number of variables (the sum over the points $`y` of the cube of $`\pm1` times the polynomial
+$`\prod_i (X(i) \text{ or } 1 - X(i))` that is $`1` at $`y` and $`0` elsewhere), so the threshold
+degree is attained and at most the number of variables. The functions of threshold degree $`0` are
+the constant functions.
 
-The main result identifies the functions of threshold degree at most one with the functions
-computed by a single neuron, `IsLinearThreshold`. A neuron may output `0` at points of the cube
-where the function is `false`; lowering its bias by less than its least positive value on the cube
-removes these zeros without changing the function, which gives a sign-representing polynomial of
-degree at most one. Conversely a polynomial of total degree at most one is affine.
+The main result identifies the functions of threshold degree at most one with the functions computed
+by a single neuron, {forward_lean (ns := TauCeti.SignRepresents)}`IsLinearThreshold`. A neuron may
+output $`0` at points of the cube where the function is {name}`false`; lowering its bias by less
+than its least positive value on the cube removes these zeros without changing the function, which
+gives a sign-representing polynomial of degree at most one. Conversely a polynomial of total degree
+at most one is affine.
 
 ## Main definitions
 
-* `TauCeti.SignRepresents p f`: the polynomial `p` sign-represents the Boolean function `f`.
-* `TauCeti.thresholdDegree f`: the least total degree of a polynomial sign-representing `f`.
+* {forward_lean}`TauCeti.SignRepresents p f`: the polynomial $`p` sign-represents the Boolean
+  function $`f`.
+* {forward_lean}`TauCeti.thresholdDegree f`: the least total degree of a polynomial
+  sign-representing $`f`.
 
 ## Main results
 
-* `TauCeti.exists_signRepresents_totalDegree_le_card`: every Boolean function on a finite cube
-  is sign-represented by a polynomial of total degree at most the number of variables.
-* `TauCeti.exists_totalDegree_eq_thresholdDegree`: the threshold degree is attained.
-* `TauCeti.thresholdDegree_le_iff`: `thresholdDegree f ≤ d` exactly when some polynomial of total
-  degree at most `d` sign-represents `f`.
-* `TauCeti.thresholdDegree_eq_zero_iff`: the threshold degree vanishes exactly for constant
+* {forward}`TauCeti.exists_signRepresents_totalDegree_le_card`: every Boolean function on a finite
+  cube is sign-represented by a polynomial of total degree at most the number of variables.
+* {forward}`TauCeti.exists_totalDegree_eq_thresholdDegree`: the threshold degree is attained.
+* {forward}`TauCeti.thresholdDegree_le_iff`:
+  {forward_lean (ns := TauCeti.SignRepresents)}`thresholdDegree f ≤ d` exactly when some polynomial
+  of total degree at most $`d` sign-represents $`f`.
+* {forward}`TauCeti.thresholdDegree_eq_zero_iff`: the threshold degree vanishes exactly for constant
   functions.
-* `TauCeti.isLinearThreshold_iff_thresholdDegree_le_one`: a Boolean function is computed by a
-  single neuron if and only if its threshold degree is at most one.
+* {forward}`TauCeti.isLinearThreshold_iff_thresholdDegree_le_one`: a Boolean function is computed by
+  a single neuron if and only if its threshold degree is at most one.
 
 ## References
 
-* M. Bun and J. Thaler, *Approximate degree in classical and quantum computing*, Foundations and
-  Trends in Theoretical Computer Science 15 (2022), §2.1, equation (2), for sign-representation
-  and threshold degree (on `{-1, 1}ⁿ`; the encodings differ by the affine change `t ↦ 1 - 2t`,
-  which preserves total degree).
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014, §5.1, for the
+* M. Bun and J. Thaler, _Approximate degree in classical and quantum computing_, Foundations and
+  Trends in Theoretical Computer Science 15 (2022), §2.1, equation (2), for sign-representation and
+  threshold degree (on $`\{-1, 1\}^n`; the encodings differ by the affine change
+  $`t \mapsto 1 - 2t`, which preserves total degree).
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014, §5.1, for the
   remark that an affine threshold representation can be perturbed to avoid zeros on the cube.
 -/
 
@@ -67,14 +75,14 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- A real polynomial `p` *sign-represents* a Boolean function `f` when at every point `x` of the
-cube the value of `p` at the `0`/`1` vector `bit x` is positive if `f x` is `true` and negative if
-`f x` is `false`. -/
+/-- A real polynomial {lean}`p` _sign-represents_ a Boolean function {lean}`f` when at every point
+$`x` of the cube the value of {lean}`p` at the $`0`/$`1` vector {forward_lean}`bit x` is positive if
+$`f(x)` is {name}`true` and negative if $`f(x)` is {name}`false`. -/
 def SignRepresents (p : MvPolynomial ι ℝ) (f : (ι → Bool) → Bool) : Prop :=
   ∀ x, 0 < (if f x then 1 else -1) * eval (bit x) p
 
-/-- A polynomial sign-represents `f` exactly when it is positive at the points where `f` is
-`true` and negative at the points where `f` is `false`. -/
+/-- A polynomial sign-represents {lean}`f` exactly when it is positive at the points where {lean}`f`
+is {name}`true` and negative at the points where {lean}`f` is {name}`false`. -/
 theorem signRepresents_iff {p : MvPolynomial ι ℝ} {f : (ι → Bool) → Bool} :
     SignRepresents p f ↔
       ∀ x, (f x = true → 0 < eval (bit x) p) ∧ (f x = false → eval (bit x) p < 0) := by
@@ -85,12 +93,12 @@ namespace SignRepresents
 
 variable {p : MvPolynomial ι ℝ} {f : (ι → Bool) → Bool}
 
-/-- A sign-representing polynomial is positive where the function is `true`. -/
+/-- A sign-representing polynomial is positive where the function is {name}`true`. -/
 theorem eval_pos (h : SignRepresents p f) {x : ι → Bool} (hx : f x = true) :
     0 < eval (bit x) p :=
   (signRepresents_iff.mp h x).1 hx
 
-/-- A sign-representing polynomial is negative where the function is `false`. -/
+/-- A sign-representing polynomial is negative where the function is {name}`false`. -/
 theorem eval_neg (h : SignRepresents p f) {x : ι → Bool} (hx : f x = false) :
     eval (bit x) p < 0 :=
   (signRepresents_iff.mp h x).2 hx
@@ -101,7 +109,8 @@ theorem eval_ne_zero (h : SignRepresents p f) (x : ι → Bool) : eval (bit x) p
   · exact (h.eval_neg hx).ne
   · exact (h.eval_pos hx).ne'
 
-/-- A function sign-represented by `p` is the test of `p` for strict positivity on the cube. -/
+/-- A function sign-represented by {lean}`p` is the test of {lean}`p` for strict positivity on the
+cube. -/
 theorem eq_decide_pos (h : SignRepresents p f) (x : ι → Bool) :
     f x = decide (0 < eval (bit x) p) := by
   cases hx : f x
@@ -110,12 +119,12 @@ theorem eq_decide_pos (h : SignRepresents p f) (x : ι → Bool) :
 
 end SignRepresents
 
-/-- The *threshold degree* of a Boolean function `f`: the least total degree of a real
-polynomial that sign-represents `f`. On a finite cube such a polynomial exists
-(`TauCeti.exists_signRepresents_totalDegree_le_card`), so the infimum is attained
-(`TauCeti.exists_totalDegree_eq_thresholdDegree`). If no polynomial sign-represents `f`, which
-can happen only for infinite `ι`, the value is `0` by convention, so there `thresholdDegree f = 0`
-does not mean that `f` is constant. -/
+/-- The _threshold degree_ of a Boolean function {lean}`f`: the least total degree of a real
+polynomial that sign-represents {lean}`f`. On a finite cube such a polynomial exists
+({forward}`TauCeti.exists_signRepresents_totalDegree_le_card`), so the infimum is attained
+({forward}`TauCeti.exists_totalDegree_eq_thresholdDegree`). If no polynomial sign-represents
+{lean}`f`, which can happen only for infinite {lean}`ι`, the value is $`0` by convention, so there
+{lean}`thresholdDegree f = 0` does not mean that {lean}`f` is constant. -/
 noncomputable def thresholdDegree (f : (ι → Bool) → Bool) : ℕ :=
   sInf {d | ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ d ∧ SignRepresents p f}
 
@@ -124,8 +133,9 @@ theorem thresholdDegree_le_totalDegree {p : MvPolynomial ι ℝ} {f : (ι → Bo
     (h : SignRepresents p f) : thresholdDegree f ≤ p.totalDegree :=
   Nat.sInf_le ⟨p, le_rfl, h⟩
 
-/-- The polynomial `∏ i, (X i or 1 - X i)`, choosing `X i` where `y i` is `true`, takes the value
-`1` at `bit y` and `0` at every other point of the cube. -/
+/-- The polynomial $`\prod_i (X(i) \text{ or } 1 - X(i))`, choosing
+{forward_lean}`(X i : MvPolynomial ι ℝ)` where $`y(i)` is {name}`true`, takes the value $`1` at
+{lean}`bit y` and $`0` at every other point of the cube. -/
 private theorem eval_bit_prod_ite [Fintype ι] (x y : ι → Bool) :
     eval (bit x) (∏ i, if y i then X i else 1 - X i : MvPolynomial ι ℝ) =
       if x = y then 1 else 0 := by
@@ -160,8 +170,8 @@ theorem exists_totalDegree_eq_thresholdDegree [Finite ι] (f : (ι → Bool) →
     p.totalDegree ≤ d ∧ SignRepresents p f}) ⟨_, exists_signRepresents_totalDegree_le_card f⟩
   exact ⟨p, le_antisymm hp (thresholdDegree_le_totalDegree h), h⟩
 
-/-- On a finite cube, `thresholdDegree f ≤ d` exactly when some polynomial of total degree at
-most `d` sign-represents `f`. -/
+/-- On a finite cube, {lean}`thresholdDegree f ≤ d` exactly when some polynomial of total degree at
+most {lean}`d` sign-represents {lean}`f`. -/
 theorem thresholdDegree_le_iff [Finite ι] {f : (ι → Bool) → Bool} {d : ℕ} :
     thresholdDegree f ≤ d ↔ ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ d ∧ SignRepresents p f := by
   refine ⟨fun hd ↦ ?_, fun ⟨p, hp, h⟩ ↦ (thresholdDegree_le_totalDegree h).trans hp⟩
@@ -173,7 +183,8 @@ theorem thresholdDegree_le_card [Fintype ι] (f : (ι → Bool) → Bool) :
     thresholdDegree f ≤ Fintype.card ι :=
   thresholdDegree_le_iff.mpr (exists_signRepresents_totalDegree_le_card f)
 
-/-- On a finite cube the threshold degree of `f` is `0` exactly when `f` is constant. -/
+/-- On a finite cube the threshold degree of {lean}`f` is $`0` exactly when {lean}`f` is constant.
+-/
 theorem thresholdDegree_eq_zero_iff [Finite ι] {f : (ι → Bool) → Bool} :
     thresholdDegree f = 0 ↔ ∃ b, ∀ x, f x = b := by
   constructor
@@ -187,10 +198,10 @@ theorem thresholdDegree_eq_zero_iff [Finite ι] {f : (ι → Bool) → Bool} :
     rw [hb, eval_C]
     cases b <;> norm_num
 
-/-- **The single neuron computes exactly the functions of threshold degree at most one.** A
-Boolean function is a linear threshold function, in the zero-as-`false` convention of
-`TauCeti.IsLinearThreshold`, if and only if it is sign-represented by a real polynomial of total
-degree at most one. -/
+/-- *The single neuron computes exactly the functions of threshold degree at most one.* A Boolean
+function is a linear threshold function, in the zero-as-{name}`false` convention of
+{name}`TauCeti.IsLinearThreshold`, if and only if it is sign-represented by a real polynomial of
+total degree at most one. -/
 theorem isLinearThreshold_iff_thresholdDegree_le_one {n : ℕ} (f : (Fin n → Bool) → Bool) :
     IsLinearThreshold f ↔ thresholdDegree f ≤ 1 := by
   rw [isLinearThreshold_iff_exists_weights, thresholdDegree_le_iff]

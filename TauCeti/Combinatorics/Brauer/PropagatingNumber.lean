@@ -7,68 +7,72 @@ module
 
 public import TauCeti.Combinatorics.Brauer.Compose
 
+set_option doc.verso true
+
 /-!
 # The propagating number of a Brauer diagram
 
-The arcs of a Brauer diagram on `k` strands are of three kinds: through strands, caps and cups.
-The **propagating number** `TauCeti.BrauerDiagram.propagatingNumber` counts the through strands.
-It is the basic numerical invariant of a diagram: it is at most `k`, it has the same parity as `k`
-because the remaining bottom points are matched in pairs by the caps, and it equals `k` exactly
-for the permutation diagrams.
+The arcs of a Brauer diagram on $`k` strands are of three kinds: through strands, caps and cups. The
+*propagating number* {forward}`TauCeti.BrauerDiagram.propagatingNumber` counts the through strands.
+It is the basic numerical invariant of a diagram: it is at most $`k`, it has the same parity as $`k`
+because the remaining bottom points are matched in pairs by the caps, and it equals $`k` exactly for
+the permutation diagrams.
 
-The point of the invariant is that vertical stacking can only destroy through strands, never
-create them: a through strand of `TauCeti.composeDiagram D₁ D₂` is a through strand of `D₂`
-continued by a through strand of `D₁`, so the propagating number of a composite is at most the
-propagating number of either factor. Consequently the diagrams of propagating number at most `t`
-absorb stacking on both sides -- the diagram-level shadow of the ideals in the cell filtration of
-the Brauer algebra -- and, at the top of the filtration, a product of diagrams is a permutation
-diagram only if both factors already are
-(`TauCeti.BrauerDiagram.composeDiagram_eq_permToBrauer_iff`). That last statement is the precise
-sense in which `TauCeti.permToBrauer` is the inclusion of the *invertible* diagrams: a diagram
-divides the identity diagram exactly when it is a permutation diagram
-(`TauCeti.BrauerDiagram.exists_composeDiagram_right_eq_permToBrauer_one_iff`).
+The point of the invariant is that vertical stacking can only destroy through strands, never create
+them: a through strand of {forward_lean (ns := TauCeti)}`composeDiagram D₁ D₂` is a through strand
+of $`D_2` continued by a through strand of $`D_1`, so the propagating number of a composite is at
+most the propagating number of either factor. Consequently the diagrams of propagating number at
+most $`t` absorb stacking on both sides -- the diagram-level shadow of the ideals in the cell
+filtration of the Brauer algebra -- and, at the top of the filtration, a product of diagrams is a
+permutation diagram only if both factors already are
+({forward}`TauCeti.BrauerDiagram.composeDiagram_eq_permToBrauer_iff`). That last statement is the
+precise sense in which {name}`TauCeti.permToBrauer` is the inclusion of the _invertible_ diagrams: a
+diagram divides the identity diagram exactly when it is a permutation diagram
+({forward}`TauCeti.BrauerDiagram.exists_composeDiagram_right_eq_permToBrauer_one_iff`).
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.propagatingNumber`: the number of through strands of a Brauer diagram.
+* {forward}`TauCeti.BrauerDiagram.propagatingNumber`: the number of through strands of a Brauer
+  diagram.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.propagatingNumber_add_card_bottomCap`: the through strands and the capped
-  bottom points exhaust the bottom boundary, so the propagating number is at most `k`
-  (`TauCeti.BrauerDiagram.propagatingNumber_le`) and `k` minus it is even
-  (`TauCeti.BrauerDiagram.even_sub_propagatingNumber`).
-* `TauCeti.BrauerDiagram.propagatingNumber_eq_iff_exists_eq_permToBrauer`: the propagating number
-  is `k` exactly for the permutation diagrams, and
-  `TauCeti.BrauerDiagram.propagatingNumber_add_two_le_iff`: otherwise it is at most `k - 2`.
-* `TauCeti.BrauerDiagram.propagatingNumber_eq_zero_iff`: it is `0` exactly for the diagrams built
-  out of caps and cups alone.
-* `TauCeti.BrauerDiagram.propagatingNumber_capCup`: a cap-cup diagram propagates `k - 2` strands,
-  so the propagating number is not constant.
-* `TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_left` and
-  `TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_right`: **stacking cannot raise the
-  propagating number.**
-* `TauCeti.BrauerDiagram.composeDiagram_eq_permToBrauer_iff` and
-  `TauCeti.BrauerDiagram.exists_composeDiagram_right_eq_permToBrauer_one_iff`: **the diagrams
-  dividing a permutation diagram are exactly the permutation diagrams.**
+* {forward}`TauCeti.BrauerDiagram.propagatingNumber_add_card_bottomCap`: the through strands and the
+  capped bottom points exhaust the bottom boundary, so the propagating number is at most $`k`
+  ({forward}`TauCeti.BrauerDiagram.propagatingNumber_le`) and $`k` minus it is even
+  ({forward}`TauCeti.BrauerDiagram.even_sub_propagatingNumber`).
+* {forward}`TauCeti.BrauerDiagram.propagatingNumber_eq_iff_exists_eq_permToBrauer`: the propagating
+  number is $`k` exactly for the permutation diagrams, and
+  {forward}`TauCeti.BrauerDiagram.propagatingNumber_add_two_le_iff`: otherwise it is at most
+  $`k - 2`.
+* {forward}`TauCeti.BrauerDiagram.propagatingNumber_eq_zero_iff`: it is $`0` exactly for the
+  diagrams built out of caps and cups alone.
+* {forward}`TauCeti.BrauerDiagram.propagatingNumber_capCup`: a cap-cup diagram propagates $`k - 2`
+  strands, so the propagating number is not constant.
+* {forward}`TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_left` and
+  {forward}`TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_right`: *stacking cannot raise
+  the propagating number.*
+* {forward}`TauCeti.BrauerDiagram.composeDiagram_eq_permToBrauer_iff` and
+  {forward}`TauCeti.BrauerDiagram.exists_composeDiagram_right_eq_permToBrauer_one_iff`: *the
+  diagrams dividing a permutation diagram are exactly the permutation diagrams.*
 
 ## Implementation notes
 
-The propagating number is defined as the number of bottom endpoints of the through strands, that
-is as the cardinality of `TauCeti.BrauerDiagram.bottomThrough`, and
-`TauCeti.BrauerDiagram.propagatingNumber_eq_card_topThrough` proves it equal to the number of top
-endpoints.
+The propagating number is defined as the number of bottom endpoints of the through strands, that is
+as the cardinality of {name}`TauCeti.BrauerDiagram.bottomThrough`, and
+{forward}`TauCeti.BrauerDiagram.propagatingNumber_eq_card_topThrough` proves it equal to the number
+of top endpoints.
 
-Stacking is left as `TauCeti.composeDiagram` rather than being packaged as a multiplication: the
-multiplication of the Brauer algebra weights the stacking by the number of loops closed up in the
-middle, which the bounds below do not need.
+Stacking is left as {name}`TauCeti.composeDiagram` rather than being packaged as a multiplication:
+the multiplication of the Brauer algebra weights the stacking by the number of loops closed up in
+the middle, which the bounds below do not need.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* T. Halverson and T. N. Jacobson, [*Set-partition tableaux and representations of diagram
-  algebras*][halverson-jacobson2020], Algebraic Combinatorics 3 (2020), 509-538, §2.4, for the
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* T. Halverson and T. N. Jacobson, [_Set-partition tableaux and representations of diagram
+  algebras_][halverson-jacobson2020], Algebraic Combinatorics 3 (2020), 509-538, §2.4, for the
   propagating number of a diagram and the two-sided ideals of a diagram algebra it filters by.
 
 [halverson-jacobson2020]: https://doi.org/10.5802/alco.102
@@ -82,7 +86,7 @@ namespace BrauerDiagram
 
 variable {k : ℕ}
 
-/-- **The propagating number of a Brauer diagram**: the number of its through strands, counted at
+/-- *The propagating number of a Brauer diagram*: the number of its through strands, counted at
 their bottom endpoints. -/
 def propagatingNumber (D : BrauerDiagram k) : ℕ := D.bottomThrough.card
 
@@ -96,18 +100,18 @@ an arc through matches the two sets of endpoints. -/
 theorem propagatingNumber_eq_card_topThrough : D.propagatingNumber = D.topThrough.card :=
   D.card_bottomThrough_eq_card_topThrough
 
-/-- **Every bottom point lies on a through strand or on a cap**, so the two counts add up to the
+/-- *Every bottom point lies on a through strand or on a cap*, so the two counts add up to the
 number of bottom points. -/
 theorem propagatingNumber_add_card_bottomCap :
     D.propagatingNumber + D.bottomCap.card = k := by
   rw [propagatingNumber_def, bottomCap_eq_compl, Finset.card_add_card_compl, Fintype.card_fin]
 
-/-- A diagram on `k` strands has at most `k` through strands. -/
+/-- A diagram on {lean}`k` strands has at most {lean}`k` through strands. -/
 theorem propagatingNumber_le : D.propagatingNumber ≤ k := by
   have := D.propagatingNumber_add_card_bottomCap
   omega
 
-/-- **The propagating number has the parity of `k`**: the bottom points off the through strands
+/-- *The propagating number has the parity of {lean}`k`*: the bottom points off the through strands
 are matched in pairs by the caps. -/
 theorem even_sub_propagatingNumber : Even (k - D.propagatingNumber) := by
   have hsum := D.propagatingNumber_add_card_bottomCap
@@ -121,33 +125,33 @@ theorem propagatingNumber_relabel (σ τ : Equiv.Perm (Fin k)) :
     (D.relabel σ τ).propagatingNumber = D.propagatingNumber := by
   rw [propagatingNumber_def, propagatingNumber_def, card_bottomThrough_relabel]
 
-/-- **A diagram has full propagating number exactly when all its arcs go through.** -/
+/-- *A diagram has full propagating number exactly when all its arcs go through.* -/
 theorem propagatingNumber_eq_iff_forall_isThrough :
     D.propagatingNumber = k ↔ ∀ x, D.IsThrough x := by
   rw [forall_isThrough_iff_bottomCap_eq_empty, ← Finset.card_eq_zero]
   have := D.propagatingNumber_add_card_bottomCap
   omega
 
-/-- **A diagram has full propagating number exactly when it is a permutation diagram.** -/
+/-- *A diagram has full propagating number exactly when it is a permutation diagram.* -/
 theorem propagatingNumber_eq_iff_exists_eq_permToBrauer :
     D.propagatingNumber = k ↔ ∃ σ : Equiv.Perm (Fin k), D = permToBrauer σ := by
   rw [propagatingNumber_eq_iff_forall_isThrough, forall_isThrough_iff_bottomCap_eq_empty,
     ← exists_eq_permToBrauer_iff_bottomCap_eq_empty]
 
-/-- A permutation diagram has `k` through strands. -/
+/-- A permutation diagram has {lean}`k` through strands. -/
 @[simp]
 theorem propagatingNumber_permToBrauer (σ : Equiv.Perm (Fin k)) :
     (permToBrauer σ).propagatingNumber = k :=
   (propagatingNumber_eq_iff_exists_eq_permToBrauer _).mpr ⟨σ, rfl⟩
 
-/-- **A single horizontal arc already lowers the propagating number.** -/
+/-- *A single horizontal arc already lowers the propagating number.* -/
 theorem propagatingNumber_lt_of_isCap {x : Fin k ⊕ Fin k} (h : D.IsCap x) :
     D.propagatingNumber < k :=
   lt_of_le_of_ne D.propagatingNumber_le fun hk =>
     D.not_isThrough_of_isCap x h ((D.propagatingNumber_eq_iff_forall_isThrough).mp hk x)
 
-/-- **A diagram that is not a permutation diagram loses at least two through strands**: by parity,
-a propagating number below `k` is at most `k - 2`. -/
+/-- *A diagram that is not a permutation diagram loses at least two through strands*: by parity,
+a propagating number below {lean}`k` is at most $`k - 2`. -/
 theorem propagatingNumber_add_two_le_iff :
     D.propagatingNumber + 2 ≤ k ↔ ∀ σ : Equiv.Perm (Fin k), D ≠ permToBrauer σ := by
   rw [← not_exists, ← propagatingNumber_eq_iff_exists_eq_permToBrauer]
@@ -155,7 +159,7 @@ theorem propagatingNumber_add_two_le_iff :
   obtain ⟨m, hm⟩ := D.even_sub_propagatingNumber
   omega
 
-/-- **A diagram propagates nothing exactly when none of its arcs goes through**, that is, when it
+/-- *A diagram propagates nothing exactly when none of its arcs goes through*, that is, when it
 is built out of caps and cups alone. -/
 theorem propagatingNumber_eq_zero_iff : D.propagatingNumber = 0 ↔ ∀ x, ¬D.IsThrough x := by
   constructor
@@ -171,28 +175,28 @@ theorem propagatingNumber_eq_zero_iff : D.propagatingNumber = 0 ↔ ∀ x, ¬D.I
     rw [propagatingNumber_def, Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
     exact fun i hi => h _ ((mem_bottomThrough _).mp hi)
 
-/-! ### Stacking cannot raise the propagating number -/
+/-! # Stacking cannot raise the propagating number -/
 
 variable (D₁ D₂ : BrauerDiagram k)
 
-/-- **A through strand of a composite comes from a through strand of the upper diagram**, so
+/-- *A through strand of a composite comes from a through strand of the upper diagram*, so
 stacking cannot raise the propagating number. -/
 theorem propagatingNumber_composeDiagram_le_left :
     (composeDiagram D₁ D₂).propagatingNumber ≤ D₁.propagatingNumber := by
   rw [propagatingNumber_eq_card_topThrough, propagatingNumber_eq_card_topThrough]
   exact Finset.card_le_card (topThrough_composeDiagram_subset D₁ D₂)
 
-/-- **A through strand of a composite comes from a through strand of the lower diagram**, so
+/-- *A through strand of a composite comes from a through strand of the lower diagram*, so
 stacking cannot raise the propagating number. -/
 theorem propagatingNumber_composeDiagram_le_right :
     (composeDiagram D₁ D₂).propagatingNumber ≤ D₂.propagatingNumber :=
   Finset.card_le_card (bottomThrough_composeDiagram_subset D₁ D₂)
 
-/-! ### The diagrams dividing a permutation diagram -/
+/-! # The diagrams dividing a permutation diagram -/
 
 variable {D D₁ D₂}
 
-/-- **A composite is a permutation diagram only if the upper factor already is.** -/
+/-- *A composite is a permutation diagram only if the upper factor already is.* -/
 theorem exists_eq_permToBrauer_left_of_composeDiagram_eq_permToBrauer {σ : Equiv.Perm (Fin k)}
     (h : composeDiagram D₁ D₂ = permToBrauer σ) :
     ∃ ρ : Equiv.Perm (Fin k), D₁ = permToBrauer ρ := by
@@ -202,7 +206,7 @@ theorem exists_eq_permToBrauer_left_of_composeDiagram_eq_permToBrauer {σ : Equi
         rw [h, propagatingNumber_permToBrauer]
     _ ≤ D₁.propagatingNumber := propagatingNumber_composeDiagram_le_left D₁ D₂
 
-/-- **A composite is a permutation diagram only if the lower factor already is.** -/
+/-- *A composite is a permutation diagram only if the lower factor already is.* -/
 theorem exists_eq_permToBrauer_right_of_composeDiagram_eq_permToBrauer {σ : Equiv.Perm (Fin k)}
     (h : composeDiagram D₁ D₂ = permToBrauer σ) :
     ∃ ρ : Equiv.Perm (Fin k), D₂ = permToBrauer ρ := by
@@ -212,7 +216,7 @@ theorem exists_eq_permToBrauer_right_of_composeDiagram_eq_permToBrauer {σ : Equ
         rw [h, propagatingNumber_permToBrauer]
     _ ≤ D₂.propagatingNumber := propagatingNumber_composeDiagram_le_right D₁ D₂
 
-/-- **Stacking yields a permutation diagram exactly when both factors are permutation diagrams**,
+/-- *Stacking yields a permutation diagram exactly when both factors are permutation diagrams*,
 and then the permutations multiply. -/
 theorem composeDiagram_eq_permToBrauer_iff {σ : Equiv.Perm (Fin k)} :
     composeDiagram D₁ D₂ = permToBrauer σ ↔
@@ -225,7 +229,7 @@ theorem composeDiagram_eq_permToBrauer_iff {σ : Equiv.Perm (Fin k)} :
   · rintro ⟨ρ, τ, rfl, rfl, rfl⟩
     exact composeDiagram_permToBrauer ρ τ
 
-/-- **The invertible Brauer diagrams are exactly the permutation diagrams**: a diagram admits a
+/-- *The invertible Brauer diagrams are exactly the permutation diagrams*: a diagram admits a
 right stacking factor giving the identity diagram exactly when it is a permutation diagram. -/
 theorem exists_composeDiagram_right_eq_permToBrauer_one_iff :
     (∃ E : BrauerDiagram k, composeDiagram D E = permToBrauer 1) ↔
@@ -234,7 +238,7 @@ theorem exists_composeDiagram_right_eq_permToBrauer_one_iff :
   rintro ⟨σ, rfl⟩
   exact ⟨permToBrauer σ⁻¹, by rw [composeDiagram_permToBrauer, mul_inv_cancel]⟩
 
-/-- **The invertible Brauer diagrams are exactly the permutation diagrams**, in the left-factor
+/-- *The invertible Brauer diagrams are exactly the permutation diagrams*, in the left-factor
 form. -/
 theorem exists_composeDiagram_left_eq_permToBrauer_one_iff :
     (∃ E : BrauerDiagram k, composeDiagram E D = permToBrauer 1) ↔
@@ -243,8 +247,8 @@ theorem exists_composeDiagram_left_eq_permToBrauer_one_iff :
   rintro ⟨σ, rfl⟩
   exact ⟨permToBrauer σ⁻¹, by rw [composeDiagram_permToBrauer, inv_mul_cancel]⟩
 
-/-- **A cap-cup diagram loses exactly the two strands it bends**, so its propagating number is
-`k - 2`. -/
+/-- *A cap-cup diagram loses exactly the two strands it bends*, so its propagating number is
+$`k - 2`. -/
 @[simp]
 theorem propagatingNumber_capCup {a b : Fin k} (hab : a ≠ b) :
     (capCup a b).propagatingNumber = k - 2 := by

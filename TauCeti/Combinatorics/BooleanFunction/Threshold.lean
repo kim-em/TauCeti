@@ -7,18 +7,24 @@ module
 
 public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
 public import TauCeti.Geometry.Neuromanifold.MLP.Neuron
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear threshold functions
 
-`IsLinearThreshold` uses the real 0/1 encoding `bit` from
-`TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic` and tests the scalar output of
-`MLPSpec.neuron` for strict positivity. The theorem `isLinearThreshold_iff_exists_weights`
+{forward (full := TauCeti.IsLinearThreshold)}`IsLinearThreshold` uses the real 0/1 encoding
+{forward_lean (ns := TauCeti)}`bit` from
+{module}`TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic` and tests the scalar output of
+{name (full := TauCeti.Neuromanifold.MLPSpec.neuron)}`MLPSpec.neuron` for strict positivity. The
+theorem
+{forward (full := TauCeti.isLinearThreshold_iff_exists_weights)}`isLinearThreshold_iff_exists_weights`
 expresses the test in terms of a weight vector and a bias.
 
 ## References
 
-* R. O’Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014, §5.1,
+* R. O’Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014, §5.1,
   equation (5.1), for the affine threshold formulation.
 -/
 
@@ -33,7 +39,7 @@ variable {n : ℕ}
 open Neuromanifold.MLPSpec
 
 /-- A Boolean function is linear threshold if a single neuron returns positive output exactly
-where the function is `true`; output zero is classified as `false`. -/
+where the function is {name}`true`; output zero is classified as {name}`false`. -/
 def IsLinearThreshold (f : (Fin n → Bool) → Bool) : Prop :=
   ∃ θ : (neuron n).Parameters, ∀ x, f x = decide (0 < neuronOutput θ (bit x))
 
@@ -43,7 +49,7 @@ theorem isLinearThreshold_iff_exists_neuron (f : (Fin n → Bool) → Bool) :
       ∃ θ : (neuron n).Parameters, ∀ x, f x = decide (0 < neuronOutput θ (bit x)) := (Iff.rfl)
 
 /-- A Boolean function is linear threshold exactly when it tests a weighted sum of its
-`bit` coordinates plus a bias for strict positivity. -/
+{name}`bit` coordinates plus a bias for strict positivity. -/
 theorem isLinearThreshold_iff_exists_weights (f : (Fin n → Bool) → Bool) :
     IsLinearThreshold f ↔ ∃ (w : Fin n → ℝ) (b : ℝ),
       ∀ x, f x = decide (0 < (∑ j, w j * bit x j) + b) := by

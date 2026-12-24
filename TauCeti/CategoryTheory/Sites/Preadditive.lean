@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Sites.Equivalence
 public import Mathlib.CategoryTheory.Sites.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive change of sheaf coefficients and sites
@@ -16,10 +19,11 @@ Postcomposition with an additive coefficient functor is additive on sheaf catego
 provided the functor preserves the sheaf condition. This allows additive constructions on
 sheaves to be compared under coefficient change without requiring a coefficient equivalence.
 
-Transport of sheaves along an equivalence of sites, Mathlib's `Equivalence.sheafCongr`, is
-likewise additive (`CategoryTheory.Equivalence.sheafCongr_additive`), since it adds morphisms
-sectionwise, and so is the functor of the inverse equivalence
-(`CategoryTheory.Equivalence.sheafCongr_symm_functor_additive`).
+Transport of sheaves along an equivalence of sites, Mathlib's
+{name (full := CategoryTheory.Equivalence.sheafCongr)}`Equivalence.sheafCongr`, is likewise additive
+({forward}`CategoryTheory.Equivalence.sheafCongr_additive`), since it adds morphisms sectionwise,
+and so is the functor of the inverse equivalence
+({forward}`CategoryTheory.Equivalence.sheafCongr_symm_functor_additive`).
 -/
 
 public section

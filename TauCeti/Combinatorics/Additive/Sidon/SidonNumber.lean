@@ -11,41 +11,52 @@ public import TauCeti.Combinatorics.Additive.Sidon.UpperBound
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.NumberTheory.LSeries.WeakPNT
 import TauCeti.Combinatorics.Additive.Sidon.Singer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The size of the largest Sidon set
 
-`TauCeti.sidonNumber N` is the largest number of elements of a Sidon subset of `{1, …, N}`.
-This file shows that it is asymptotic to `√N` (`TauCeti.sidonNumber_isEquivalent`), and that it
-is at least `√N / 2` for every `N` (`TauCeti.sqrt_div_two_le_sidonNumber`).
+{forward_lean}`TauCeti.sidonNumber N` is the largest number of elements of a Sidon subset of
+$`\{1, \ldots, N\}`. This file shows that it is asymptotic to $`\sqrt{N}`
+({forward}`TauCeti.sidonNumber_isEquivalent`), and that it is at least $`\sqrt{N} / 2` for every
+$`N` ({forward}`TauCeti.sqrt_div_two_le_sidonNumber`).
 
 The upper half is the Erdős–Turán–Lindström bound
-`Finset.IsSidon.card_lt_sqrt_add_rpow_add_one`. The lower half comes from Singer's perfect
-difference sets: for a finite field with `q` elements they are Sidon sets of `q + 1` residues
-modulo `q² + q + 1`, and a Sidon set of residues modulo `m`, read through its representatives in
-`[0, m)` shifted by one, is a Sidon set of integers in `{1, …, m}`
-(`Finset.IsSidon.exists_subset_Icc_card_eq`), because `a + b = c + d` in `ℕ` implies it modulo
-`m`. So `q² + q + 1 ≤ N` gives `q + 1 ≤ sidonNumber N` (`TauCeti.card_add_one_le_sidonNumber`).
+{name}`Finset.IsSidon.card_lt_sqrt_add_rpow_add_one`. The lower half comes from Singer's perfect
+difference sets: for a finite field with $`q` elements they are Sidon sets of $`q + 1` residues
+modulo $`q^2 + q + 1`, and a Sidon set of residues modulo $`m`, read through its representatives in
+$`[0, m)` shifted by one, is a Sidon set of integers in $`\{1, \ldots, m\}`
+({forward}`Finset.IsSidon.exists_subset_Icc_card_eq`), because $`a + b = c + d` in $`\mathbb{N}`
+implies it modulo $`m`. So $`q^2 + q + 1 \le N` gives
+{forward_lean (ns := TauCeti)}`q + 1 ≤ sidonNumber N`
+({forward}`TauCeti.card_add_one_le_sidonNumber`).
 
-* For the explicit bound, Bertrand's postulate gives, for `N ≥ 9` and `s = ⌊√N⌋`, a prime `q`
-  with `(s - 1) / 2 < q ≤ s - 1`, so that `q² + q + 1 ≤ N` and `2 (q + 1) > √N`.
-* For the asymptotic, the prime number theorem gives, for every `ε > 0` and all large `N`, a
-  prime `q` with `(1 - ε)(√N - 1) < q ≤ √N - 1`, so that `sidonNumber N > (1 - ε) √N`.
+* For the explicit bound, Bertrand's postulate gives, for $`N \ge 9` and
+  $`s = \lfloor\sqrt{N}\rfloor`, a prime $`q` with $`(s - 1) / 2 < q \le s - 1`, so that
+  $`q^2 + q + 1 \le N` and $`2 (q + 1) > \sqrt{N}`.
+* For the asymptotic, the prime number theorem gives, for every $`\varepsilon > 0` and all large
+  $`N`, a prime $`q` with $`(1 - \varepsilon)(\sqrt{N} - 1) < q \le \sqrt{N} - 1`, so that
+  $`\operatorname{sidonNumber}(N) > (1 - \varepsilon) \sqrt{N}`.
 
 ## Main definitions
 
-* `TauCeti.sidonNumber N`: the largest number of elements of a Sidon subset of `{1, …, N}`.
+* {forward_lean}`TauCeti.sidonNumber N`: the largest number of elements of a Sidon subset of
+  $`\{1, \ldots, N\}`.
 
 ## Main results
 
-* `TauCeti.exists_isSidon_sqrt_div_two_le`: `{1, …, N}` contains a Sidon set of at least
-  `√N / 2` elements.
-* `TauCeti.sidonNumber_lt_sqrt_add_rpow_add_one`: `sidonNumber N < √N + N^(1/4) + 1`.
-* `TauCeti.sidonNumber_isEquivalent`: `sidonNumber N` is asymptotic to `√N`.
+* {forward}`TauCeti.exists_isSidon_sqrt_div_two_le`: $`\{1, \ldots, N\}` contains a Sidon set of at
+  least $`\sqrt{N} / 2` elements.
+* {forward}`TauCeti.sidonNumber_lt_sqrt_add_rpow_add_one`:
+  {forward_lean (ns := TauCeti)}`sidonNumber N < √N + N^(1/4) + 1`.
+* {forward}`TauCeti.sidonNumber_isEquivalent`: {forward_lean (ns := TauCeti)}`sidonNumber N` is
+  asymptotic to $`\sqrt{N}`.
 
 ## References
 
-* K. O'Bryant, *A complete annotated bibliography of work related to Sidon sequences*, Electron.
+* K. O'Bryant, _A complete annotated bibliography of work related to Sidon sequences_, Electron.
   J. Combin., Dynamic Survey DS11 (2004), Theorem 5 and its proof, and the annotations of
   Chowla (1944) and Erdős (1944), who observed that Singer's sets and the upper bound give the
   asymptotic.
@@ -57,8 +68,8 @@ open Filter Asymptotics Real
 
 namespace Finset
 
-/-- A Sidon set of residues modulo `m` gives a Sidon set of the same size in `{1, …, m}`: its
-representatives in `[0, m)`, shifted by one. -/
+/-- A Sidon set of residues modulo {lean}`m` gives a Sidon set of the same size in
+$`\{1, \ldots, m\}`: its representatives in $`[0, m)`, shifted by one. -/
 theorem IsSidon.exists_subset_Icc_card_eq {m : ℕ} [NeZero m] {A : Finset (ZMod m)}
     (hA : A.IsSidon) : ∃ B ⊆ Icc 1 m, B.IsSidon ∧ #B = #A := by
   refine ⟨A.image fun x => x.val + 1, ?_, hA.image fun a _ b _ c _ d _ h => ?_,
@@ -75,16 +86,16 @@ namespace TauCeti
 
 open Finset
 
-/-- The largest number of elements of a Sidon subset of `{1, …, N}`. -/
+/-- The largest number of elements of a Sidon subset of $`\{1, \ldots, N\}`. -/
 def sidonNumber (N : ℕ) : ℕ :=
   ((Icc 1 N).powerset.filter (IsSidon : Finset ℕ → Prop)).sup card
 
-/-- A Sidon subset of `{1, …, N}` has at most `sidonNumber N` elements. -/
+/-- A Sidon subset of $`\{1, \ldots, N\}` has at most {lean}`sidonNumber N` elements. -/
 theorem _root_.Finset.IsSidon.card_le_sidonNumber {N : ℕ} {A : Finset ℕ} (hA : A.IsSidon)
     (hAN : A ⊆ Icc 1 N) : #A ≤ sidonNumber N :=
   le_sup (f := card) (mem_filter.2 ⟨mem_powerset.2 hAN, hA⟩)
 
-/-- Some Sidon subset of `{1, …, N}` has exactly `sidonNumber N` elements. -/
+/-- Some Sidon subset of $`\{1, \ldots, N\}` has exactly {lean}`sidonNumber N` elements. -/
 theorem exists_isSidon_card_eq_sidonNumber (N : ℕ) :
     ∃ A ⊆ Icc 1 N, A.IsSidon ∧ #A = sidonNumber N := by
   obtain ⟨A, hA, h⟩ := exists_mem_eq_sup ((Icc 1 N).powerset.filter IsSidon)
@@ -92,41 +103,42 @@ theorem exists_isSidon_card_eq_sidonNumber (N : ℕ) :
   obtain ⟨hAN, hA⟩ := mem_filter.1 hA
   exact ⟨A, mem_powerset.1 hAN, hA, h.symm⟩
 
-/-- `k ≤ sidonNumber N` exactly when `{1, …, N}` contains a Sidon set of at least `k`
-elements. -/
+/-- {lean}`k ≤ sidonNumber N` exactly when $`\{1, \ldots, N\}` contains a Sidon set of at least
+{lean}`k` elements. -/
 theorem le_sidonNumber_iff {k N : ℕ} :
     k ≤ sidonNumber N ↔ ∃ A ⊆ Icc 1 N, A.IsSidon ∧ k ≤ #A := by
   refine ⟨fun h => ?_, fun ⟨A, hAN, hA, hk⟩ => hk.trans (hA.card_le_sidonNumber hAN)⟩
   obtain ⟨A, hAN, hA, hcard⟩ := exists_isSidon_card_eq_sidonNumber N
   exact ⟨A, hAN, hA, hcard ▸ h⟩
 
-/-- `sidonNumber` is monotone. -/
+/-- {name}`sidonNumber` is monotone. -/
 theorem sidonNumber_mono : Monotone sidonNumber := fun _ _ hNM =>
   le_sidonNumber_iff.2 <| let ⟨A, hAN, hA, hcard⟩ := exists_isSidon_card_eq_sidonNumber _
     ⟨A, hAN.trans (Icc_subset_Icc_right hNM), hA, hcard.ge⟩
 
-/-- The Erdős–Turán–Lindström bound for `sidonNumber`: `sidonNumber N < √N + N^(1/4) + 1`. -/
+/-- The Erdős–Turán–Lindström bound for {name}`sidonNumber`:
+{lean}`sidonNumber N < √N + N^(1/4) + 1`. -/
 theorem sidonNumber_lt_sqrt_add_rpow_add_one (N : ℕ) :
     (sidonNumber N : ℝ) < √(N : ℝ) + (N : ℝ) ^ ((1 : ℝ) / 4) + 1 := by
   obtain ⟨A, hAN, hA, hcard⟩ := exists_isSidon_card_eq_sidonNumber N
   exact hcard ▸ hA.card_lt_sqrt_add_rpow_add_one hAN
 
-/-- For a finite field with `q` elements, `q² + q + 1 ≤ N` gives `q + 1 ≤ sidonNumber N`:
-Singer's perfect difference set, read in the integers, is a Sidon set of `q + 1` elements of
-`{1, …, q² + q + 1}`. -/
+/-- For a finite field with $`q` elements, $`q^2 + q + 1 \le N` gives
+{forward_lean}`q + 1 ≤ sidonNumber N`: Singer's perfect difference set, read in the integers, is a
+Sidon set of $`q + 1` elements of $`\{1, \ldots, q^2 + q + 1\}`. -/
 theorem card_add_one_le_sidonNumber (k : Type*) [Field k] [Finite k] {N : ℕ}
     (hN : Nat.card k ^ 2 + Nat.card k + 1 ≤ N) : Nat.card k + 1 ≤ sidonNumber N := by
   obtain ⟨A, hcard, hA, -⟩ := exists_perfect_difference_set k
   obtain ⟨B, hBm, hB, hBA⟩ := hA.exists_subset_Icc_card_eq
   exact le_sidonNumber_iff.2 ⟨B, hBm.trans (Icc_subset_Icc_right hN), hB, (hBA.trans hcard).ge⟩
 
-/-- For a prime `q`, `q² + q + 1 ≤ N` gives `q + 1 ≤ sidonNumber N`. -/
+/-- For a prime {lean}`q`, $`q^2 + q + 1 \le N` gives {lean}`q + 1 ≤ sidonNumber N`. -/
 private theorem add_one_le_sidonNumber_of_prime {q N : ℕ} (hq : q.Prime)
     (hN : q ^ 2 + q + 1 ≤ N) : q + 1 ≤ sidonNumber N := by
   have : Fact q.Prime := ⟨hq⟩
   simpa only [Nat.card_zmod] using card_add_one_le_sidonNumber (ZMod q) (by simpa using hN)
 
-/-- `N ≤ 4 sidonNumber N ²` for every `N`. -/
+/-- $`N \le 4 \operatorname{sidonNumber}(N)^2` for every {lean}`N`. -/
 private theorem le_four_mul_sidonNumber_sq (N : ℕ) : N ≤ 4 * sidonNumber N ^ 2 := by
   -- The sets `{1}` and `{1, 2}` cover `N ≤ 8`.
   by_cases hN : N ≤ 8
@@ -151,20 +163,21 @@ private theorem le_four_mul_sidonNumber_sq (N : ℕ) : N ≤ 4 * sidonNumber N ^
   have := add_one_le_sidonNumber_of_prime hq (by nlinarith)
   nlinarith
 
-/-- For every `N`, `sidonNumber N ≥ √N / 2`. -/
+/-- For every {lean}`N`, {lean}`sidonNumber N ≥ √N / 2`. -/
 theorem sqrt_div_two_le_sidonNumber (N : ℕ) : √(N : ℝ) / 2 ≤ sidonNumber N := by
   rw [div_le_iff₀ two_pos, sqrt_le_iff]
   refine ⟨by positivity, ?_⟩
   have : (N : ℝ) ≤ 4 * (sidonNumber N : ℝ) ^ 2 := by exact_mod_cast le_four_mul_sidonNumber_sq N
   linarith
 
-/-- For every `N`, `{1, …, N}` contains a Sidon set of at least `√N / 2` elements. -/
+/-- For every {lean}`N`, $`\{1, \ldots, N\}` contains a Sidon set of at least $`\sqrt{N} / 2`
+elements. -/
 theorem exists_isSidon_sqrt_div_two_le (N : ℕ) :
     ∃ A ⊆ Icc 1 N, A.IsSidon ∧ √(N : ℝ) / 2 ≤ #A := by
   obtain ⟨A, hAN, hA, hcard⟩ := exists_isSidon_card_eq_sidonNumber N
   exact ⟨A, hAN, hA, hcard ▸ sqrt_div_two_le_sidonNumber N⟩
 
-/-- For `c < 1`, eventually `c √N < sidonNumber N`. -/
+/-- For $`c < 1`, eventually $`c(\sqrt{N}) < \operatorname{sidonNumber}(N)`. -/
 private theorem eventually_mul_sqrt_lt_sidonNumber {c : ℝ} (hc : c < 1) :
     ∀ᶠ N : ℕ in atTop, c * √(N : ℝ) < sidonNumber N := by
   -- The prime number theorem gives a prime `q` with `c (√N - 1) < q ≤ √N - 1`, so
@@ -181,7 +194,7 @@ private theorem eventually_mul_sqrt_lt_sidonNumber {c : ℝ} (hc : c < 1) :
   push_cast at hq
   nlinarith [sqrt_nonneg (N : ℝ)]
 
-/-- For `c > 1`, eventually `sidonNumber N < c √N`. -/
+/-- For $`c > 1`, eventually $`\operatorname{sidonNumber}(N) < c \sqrt{N}`. -/
 private theorem eventually_sidonNumber_lt_mul_sqrt {c : ℝ} (hc : 1 < c) :
     ∀ᶠ N : ℕ in atTop, (sidonNumber N : ℝ) < c * √(N : ℝ) := by
   -- With `t = N^(1/4)`, so that `√N = t²`, the bound is `sidonNumber N < t² + t + 1`, and
@@ -199,8 +212,8 @@ private theorem eventually_sidonNumber_lt_mul_sqrt {c : ℝ} (hc : 1 < c) :
   rw [hst] at this ⊢
   nlinarith
 
-/-- **The size of the largest Sidon set.** The largest Sidon subset of `{1, …, N}` has
-asymptotically `√N` elements. -/
+/-- *The size of the largest Sidon set.* The largest Sidon subset of $`\{1, \ldots, N\}` has
+asymptotically $`\sqrt{N}` elements. -/
 theorem sidonNumber_isEquivalent :
     (fun N : ℕ => (sidonNumber N : ℝ)) ~[atTop] fun N : ℕ => √(N : ℝ) := by
   have hpos : ∀ᶠ N : ℕ in atTop, 0 < √(N : ℝ) := by

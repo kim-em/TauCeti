@@ -7,12 +7,15 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 public import Mathlib.CategoryTheory.Types.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of functors to types
 
 A natural transformation between functors to types is an isomorphism exactly when each of its
-components is bijective (`CategoryTheory.FunctorToTypes.isIso_iff_bijective`): a natural
+components is bijective ({forward}`CategoryTheory.FunctorToTypes.isIso_iff_bijective`): a natural
 transformation is an isomorphism when its components are, and a map of types is an isomorphism
 exactly when it is bijective.
 -/

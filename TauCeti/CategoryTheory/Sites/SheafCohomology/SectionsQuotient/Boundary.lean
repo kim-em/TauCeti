@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.SectionsQuotient.Basi
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Terminal
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.LongExactSequence
 
+set_option doc.verso true
+
 /-!
 # Mayer–Vietoris classes of local lifts
 
@@ -78,7 +80,7 @@ private def mayerVietorisLiftsHom (s : T.X₁.obj.obj (op S.X₁))
           (biprod.inr_desc_assoc _ _ _).symm)
 
 /-- The overlap section class from compatible local lifts is the composite of the degree-zero
-class of the section over `S.X₄` with the extension class. -/
+class of the section over {lean}`S.X₄` with the extension class. -/
 lemma mayerVietorisSectionClass_eq_comp_extClass
     (hT : T.ShortExact) (s : T.X₁.obj.obj (op S.X₁))
     (p : T.X₃.obj.obj (op S.X₄))

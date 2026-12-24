@@ -8,18 +8,21 @@ module
 public import Mathlib.CategoryTheory.Subfunctor.Image
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 import Mathlib.CategoryTheory.Limits.Types.Coproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subfunctors of coproducts
 
-A subfunctor `G` of a coproduct `F` of type-valued functors `Y j` is the coproduct of its
-preimages on the summands, with the induced maps `CategoryTheory.Subfunctor.fromPreimage` as
-coprojections (`CategoryTheory.Subfunctor.isColimitCofanOfPreimage`). More generally, any
-subfunctors of the `Y j` containing these preimages, with maps into `G` lifting the coprojections,
-exhibit `G` as their coproduct (`CategoryTheory.Subfunctor.isColimitCofanOfPreimageLE`); this
-applies to subfunctors described in another form, such as simplicial subcomplexes. For instance,
-a restricted term of an unordered Čech nerve is the coproduct of the restrictions of its tuple
-intersections.
+A subfunctor $`G` of a coproduct $`F` of type-valued functors $`Y(j)` is the coproduct of its
+preimages on the summands, with the induced maps {name}`CategoryTheory.Subfunctor.fromPreimage` as
+coprojections ({forward}`CategoryTheory.Subfunctor.isColimitCofanOfPreimage`). More generally, any
+subfunctors of the $`Y(j)` containing these preimages, with maps into $`G` lifting the
+coprojections, exhibit $`G` as their coproduct
+({forward}`CategoryTheory.Subfunctor.isColimitCofanOfPreimageLE`); this applies to subfunctors
+described in another form, such as simplicial subcomplexes. For instance, a restricted term of an
+unordered Čech nerve is the coproduct of the restrictions of its tuple intersections.
 -/
 
 public section
@@ -32,9 +35,10 @@ namespace CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F : C ⥤ Type w} {J : Type w} {Y : J → C ⥤ Type w}
 
-/-- Let `F` be the coproduct of the functors `Y j` along `f j`, and let `G` be a subfunctor of
-`F`. Subfunctors `P j` of the `Y j` containing the preimages of `G`, with maps `g j` into `G`
-lifting the `f j`, exhibit `G` as the coproduct of the `P j`. -/
+/-- Let {lean}`F` be the coproduct of the functors $`Y(j)` along $`f(j)`, and let {lean}`G` be a
+subfunctor of {lean}`F`. Subfunctors $`P(j)` of the $`Y(j)` containing the preimages of {lean}`G`,
+with maps $`g(j)` into {lean}`G` lifting the $`f(j)`, exhibit {lean}`G` as the coproduct of the
+$`P(j)`. -/
 noncomputable def isColimitCofanOfPreimageLE (G : Subfunctor F) (f : ∀ j, Y j ⟶ F)
     (h : IsColimit (Cofan.mk F f)) (P : ∀ j, Subfunctor (Y j))
     (hP : ∀ j, G.preimage (f j) ≤ P j) (g : ∀ j, (P j).toFunctor ⟶ G.toFunctor)

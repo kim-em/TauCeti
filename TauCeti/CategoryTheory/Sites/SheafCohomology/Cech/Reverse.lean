@@ -11,62 +11,76 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Ordered.Homotopy
 import TauCeti.Data.Fin.Rev
 import TauCeti.Data.Nat.Choose.Basic
 import Mathlib.SetTheory.Cardinal.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order-reversing operator on Čech cochains
 
-Let `C` be a category with finite products, `U : ι → C` a family of objects and `P : Cᵒᵖ ⥤ A` a
-presheaf with values in a preadditive category with products. The **order-reversing operator**
-`τ = cechReverse A U` acts on Mathlib's Čech complex `Č(U, P)` by reading each cochain backwards:
-for a cochain `c` of degree `n`,
+Let $`C` be a category with finite products, $`U : \iota \to C` a family of objects and
+$`P : C^{\mathrm{op}} \to A` a presheaf with values in a preadditive category with products. The
+*order-reversing operator* $`\tau = \operatorname{cechReverse}(A, U)` acts on Mathlib's Čech complex
+$`\check{C}(U, P)` by reading each cochain backwards: for a cochain $`c` of degree $`n`,
 
-`(τ c)(k 0, …, k n) = (-1) ^ (n (n + 1) / 2) c(k n, …, k 0)`,
+$`(\tau c)(k 0, \ldots, k n) = (-1)^{n (n + 1) / 2} c(k n, \ldots, k 0)`,
 
-restricted along the isomorphism `U (k 0) × ⋯ × U (k n) ⟶ U (k n) × ⋯ × U (k 0)`
-(`cechReverse_app_f_π`). The sign is that of the permutation reversing `n + 1` vertices, written
-`(-1) ^ (n + 1).choose 2`; with it `τ` commutes with the Čech differential, so it is a map of
-complexes, natural in the presheaf. It is an involution (`cechReverse_comp_cechReverse`) and
-commutes with the maps induced by morphisms of families, such as refinements of open covers
-(`cechComplexMap_comp_cechReverse_app`).
+restricted along the isomorphism
+$`U(k(0)) \times \cdots \times U(k(n)) \longrightarrow U(k(n)) \times \cdots \times U(k(0))`
+({forward (full := TauCeti.CategoryTheory.cechReverse_app_f_π)}`cechReverse_app_f_π`). The sign is
+that of the permutation reversing $`n + 1` vertices, written
+{forward_lean}`(-1) ^ (n + 1).choose 2`; with it $`\tau` commutes with the Čech differential, so it
+is a map of complexes, natural in the presheaf. It is an involution
+({forward (full := TauCeti.CategoryTheory.cechReverse_comp_cechReverse)}`cechReverse_comp_cechReverse`)
+and commutes with the maps induced by morphisms of families, such as refinements of open covers
+({forward (full := TauCeti.CategoryTheory.cechComplexMap_comp_cechReverse_app)}`cechComplexMap_comp_cechReverse_app`).
 
 For a family in a thin category, for instance a family of open subsets of a topological space,
-`τ` is homotopic to the identity (`cechReverseHomotopy`), so it induces the identity on Čech
-cohomology (`homologyMap_cechReverse_app`) and fixes the class of every cocycle of a presheaf of
-modules (`homologyπ_moduleCatCyclesMk_cechReverse`). The homotopy comes from the ordered Čech
-complex: after choosing a well-ordering of `ι`, every cochain is homotopic to its alternation
-(`strictMonoCechComplexHomotopyEquiv`), and alternating cochains are fixed by `τ`, because the
-inversion signs of a tuple and of its reversal differ by the sign of the reversal
-(`fromStrictMonoCechComplex_comp_cechReverse`).
+$`\tau` is homotopic to the identity
+({forward (full := TauCeti.CategoryTheory.cechReverseHomotopy)}`cechReverseHomotopy`), so it induces
+the identity on Čech cohomology
+({forward (full := TauCeti.CategoryTheory.homologyMap_cechReverse_app)}`homologyMap_cechReverse_app`)
+and fixes the class of every cocycle of a presheaf of modules
+({forward (full := TauCeti.CategoryTheory.homologyπ_moduleCatCyclesMk_cechReverse)}`homologyπ_moduleCatCyclesMk_cechReverse`).
+The homotopy comes from the ordered Čech complex: after choosing a well-ordering of $`\iota`, every
+cochain is homotopic to its alternation
+({name}`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`), and alternating cochains are
+fixed by $`\tau`, because the inversion signs of a tuple and of its reversal differ by the sign of
+the reversal
+({forward (full := TauCeti.CategoryTheory.fromStrictMonoCechComplex_comp_cechReverse)}`fromStrictMonoCechComplex_comp_cechReverse`).
 
 The operator is the tool by which the cup product of Čech cochains becomes graded commutative on
-cohomology. The cup product `cechCup` multiplies the front face of one cochain with the back face
-of the other, so it is not graded commutative on cochains, but reversing the vertices exchanges
-front and back faces: for a presheaf of commutative algebras,
-`τ (τ b ⌣ τ a) = (-1) ^ (p q) a ⌣ b` for cochains `a` of degree `p` and `b` of degree `q`
-(`cechReverse_cechCup_cechReverse`). For cocycles `a` and `b` in a thin category, this identity
-and the homotopy `τ ≃ 1` are the two ingredients showing that `b ⌣ a` and `(-1) ^ (p q) a ⌣ b`
-are cohomologous.
+cohomology. The cup product {name}`TauCeti.CategoryTheory.cechCup` multiplies the front face of one
+cochain with the back face of the other, so it is not graded commutative on cochains, but reversing
+the vertices exchanges front and back faces: for a presheaf of commutative algebras,
+$`\tau(\tau b \smile \tau a) = (-1)^{p q} a \smile b` for cochains $`a` of degree $`p` and $`b` of
+degree $`q`
+({forward (full := TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse)}`cechReverse_cechCup_cechReverse`).
+For cocycles $`a` and $`b` in a thin category, this identity and the homotopy $`\tau \simeq 1` are
+the two ingredients showing that $`b \smile a` and $`(-1)^{p q} a \smile b` are cohomologous.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.cechReverse A U`: the order-reversing operator, a natural endomorphism
-  of the Čech complex functor `cechComplexFunctor U`.
-* `TauCeti.CategoryTheory.cechReverseHomotopy U P`: for a family in a thin category, a homotopy
-  from the order-reversing operator to the identity.
+* {forward}`TauCeti.CategoryTheory.cechReverse` $`A` $`U`: the order-reversing operator, a natural
+  endomorphism of the Čech complex functor $`\operatorname{cechComplexFunctor}(U)`.
+* {forward}`TauCeti.CategoryTheory.cechReverseHomotopy` $`U` $`P`: for a family in a thin category,
+  a homotopy from the order-reversing operator to the identity.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.cechReverse_app_f_π`: the factors of `τ c`.
-* `TauCeti.CategoryTheory.cechReverse_comp_cechReverse`: `τ` is an involution.
-* `TauCeti.CategoryTheory.cechComplexMap_comp_cechReverse_app`: compatibility with refinements.
-* `TauCeti.CategoryTheory.homologyMap_cechReverse_app`: in a thin category, `τ` is the identity on
-  cohomology.
-* `TauCeti.CategoryTheory.homologyπ_moduleCatCyclesMk_cechReverse`: in a thin category, a cocycle
-  of a presheaf of modules and its reversal have the same class.
-* `TauCeti.CategoryTheory.cechComponent_cechReverse`, `TauCeti.CategoryTheory.cechFace_cechReverse`:
-  the factors and restrictions of `τ c` for a presheaf of algebras.
-* `TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse`: `τ (τ b ⌣ τ a) = (-1) ^ (p q) a ⌣ b`
-  for a presheaf of commutative algebras.
+* {forward}`TauCeti.CategoryTheory.cechReverse_app_f_π`: the factors of $`\tau c`.
+* {forward}`TauCeti.CategoryTheory.cechReverse_comp_cechReverse`: $`\tau` is an involution.
+* {forward}`TauCeti.CategoryTheory.cechComplexMap_comp_cechReverse_app`: compatibility with
+  refinements.
+* {forward}`TauCeti.CategoryTheory.homologyMap_cechReverse_app`: in a thin category, $`\tau` is the
+  identity on cohomology.
+* {forward}`TauCeti.CategoryTheory.homologyπ_moduleCatCyclesMk_cechReverse`: in a thin category, a
+  cocycle of a presheaf of modules and its reversal have the same class.
+* {forward}`TauCeti.CategoryTheory.cechComponent_cechReverse`,
+  {forward}`TauCeti.CategoryTheory.cechFace_cechReverse`: the factors and restrictions of $`\tau c`
+  for a presheaf of algebras.
+* {forward}`TauCeti.CategoryTheory.cechReverse_cechCup_cechReverse`:
+  $`\tau(\tau b \smile \tau a) = (-1)^{p q} a \smile b` for a presheaf of commutative algebras.
 
 ## References
 
@@ -94,7 +108,7 @@ section Reverse
 
 variable (P : Cᵒᵖ ⥤ A)
 
-/-- The projection of the Čech complex in degree `n` onto its factor indexed by `k`. -/
+/-- The projection of the Čech complex in degree {lean}`n` onto its factor indexed by {lean}`k`. -/
 private def factor {n : ℕ} (k : Fin (n + 1) → ι) :
     ((cechComplexFunctor U).obj P).X n ⟶ P.obj (op (∏ᶜ fun j ↦ U (k j))) :=
   Pi.π _ k
@@ -103,8 +117,10 @@ private lemma hom_ext {W : A} {n : ℕ} {f g : W ⟶ ((cechComplexFunctor U).obj
     (h : ∀ k, f ≫ factor U P k = g ≫ factor U P k) : f = g :=
   Pi.hom_ext _ _ h
 
-/-- The factor of a Čech `m`-cochain indexed by `k ∘ σ`, restricted along the projection
-`U (k 0) × ⋯ × U (k n) ⟶ U (k (σ 0)) × ⋯ × U (k (σ m))`. -/
+/-- The factor of a Čech {lean}`m`-cochain indexed by $`k \circ \sigma`, restricted along the
+projection
+$`U(k(0)) \times \cdots \times U(k(n)) \longrightarrow U(k(\sigma(0))) \times \cdots \times U(k(\sigma(m)))`.
+-/
 private def restrict {m n : ℕ} (k : Fin (n + 1) → ι) (σ : Fin (m + 1) → Fin (n + 1)) :
     ((cechComplexFunctor U).obj P).X m ⟶ P.obj (op (∏ᶜ fun j ↦ U (k j))) :=
   factor U P (k ∘ σ) ≫ P.map (Pi.lift fun x ↦ Pi.π (fun j ↦ U (k j)) (σ x)).op
@@ -130,7 +146,7 @@ private lemma d_comp_restrict {m n : ℕ} (k : Fin (n + 1) → ι) (σ : Fin (m 
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [Preadditive.zsmul_comp, restrict_comp_map]
 
-/-- The degree `n` component of the order-reversing operator. -/
+/-- The degree {lean}`n` component of the order-reversing operator. -/
 private def reverseX (n : ℕ) :
     ((cechComplexFunctor U).obj P).X n ⟶ ((cechComplexFunctor U).obj P).X n :=
   Pi.lift fun k ↦ (-1 : ℤ) ^ (n + 1).choose 2 • restrict U P k Fin.rev
@@ -203,16 +219,17 @@ private lemma cechComplexMap_f_comp_restrict {κ : Type w} {V : κ → C}
 end Reverse
 
 variable (A) in
-/-- The **order-reversing operator** `τ` on Čech cochains: its factor at a tuple
-`k = (k 0, …, k n)` of a cochain `c` of degree `n` is `(-1) ^ (n (n + 1) / 2)` times the factor of
-`c` at the reversed tuple `(k n, …, k 0)`, restricted along the isomorphism
-`U (k 0) × ⋯ × U (k n) ⟶ U (k n) × ⋯ × U (k 0)` (`cechReverse_app_f_π`). The sign
-`(-1) ^ (n (n + 1) / 2)` is written `(-1) ^ (n + 1).choose 2`; it is the sign of the reversal of
-`n + 1` vertices, and it makes `τ` commute with the Čech differential, so `τ` is a map of
-complexes, natural in the presheaf. It is an involution (`cechReverse_comp_cechReverse`) and
-commutes with the maps induced by morphisms of families (`cechComplexMap_comp_cechReverse_app`).
-For a family in a thin category, such as a family of open subsets of a topological space, it is
-homotopic to the identity (`cechReverseHomotopy`). -/
+/-- The *order-reversing operator* $`\tau` on Čech cochains: its factor at a tuple
+$`k = (k 0, \ldots, k n)` of a cochain $`c` of degree $`n` is $`(-1)^{n (n + 1) / 2}` times the
+factor of $`c` at the reversed tuple $`(k n, \ldots, k 0)`, restricted along the isomorphism
+$`U(k(0)) \times \cdots \times U(k(n)) \longrightarrow U(k(n)) \times \cdots \times U(k(0))`
+({forward}`cechReverse_app_f_π`). The sign $`(-1)^{n (n + 1) / 2}` is written
+{forward_lean}`(-1) ^ (n + 1).choose 2`; it is the sign of the reversal of $`n + 1` vertices, and it
+makes $`\tau` commute with the Čech differential, so $`\tau` is a map of complexes, natural in the
+presheaf. It is an involution ({forward}`cechReverse_comp_cechReverse`) and commutes with the maps
+induced by morphisms of families ({forward}`cechComplexMap_comp_cechReverse_app`). For a family in a
+thin category, such as a family of open subsets of a topological space, it is homotopic to the
+identity ({forward}`cechReverseHomotopy`). -/
 def cechReverse : cechComplexFunctor (A := A) U ⟶ cechComplexFunctor U where
   app P :=
     { f := reverseX U P
@@ -227,8 +244,10 @@ private lemma cechReverse_app_f (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     ((cechReverse A U).app P).f n = reverseX U P n :=
   rfl
 
-/-- The factor of `τ c` at `k = (k 0, …, k n)` is `(-1) ^ (n (n + 1) / 2)` times the factor of `c`
-at `(k n, …, k 0)`, restricted along `U (k 0) × ⋯ × U (k n) ⟶ U (k n) × ⋯ × U (k 0)`. -/
+/-- The factor of $`\tau c` at $`k = (k 0, \ldots, k n)` is $`(-1)^{n (n + 1) / 2}` times the factor
+of $`c` at $`(k n, \ldots, k 0)`, restricted along
+$`U(k(0)) \times \cdots \times U(k(n)) \longrightarrow U(k(n)) \times \cdots \times U(k(0))`.
+-/
 @[reassoc]
 theorem cechReverse_app_f_π (P : Cᵒᵖ ⥤ A) (n : ℕ) (k : Fin (n + 1) → ι) :
     ((cechReverse A U).app P).f n ≫ Pi.π _ k =
@@ -253,9 +272,9 @@ theorem cechReverse_app_comp_cechReverse_app (P : Cᵒᵖ ⥤ A) :
     (cechReverse A U).app P ≫ (cechReverse A U).app P = 𝟙 _ := by
   rw [← NatTrans.comp_app, cechReverse_comp_cechReverse, NatTrans.id_app]
 
-/-- **Compatibility with refinements.** The order-reversing operator commutes with the map of Čech
-complexes `Č(V, P) ⟶ Č(U, P)` induced by a morphism of families `φ : U ⟶ V`, such as a refinement
-of open covers. -/
+/-- *Compatibility with refinements.* The order-reversing operator commutes with the map of Čech
+complexes $`\check{C}(V, P) \longrightarrow \check{C}(U, P)` induced by a morphism of families
+$`\varphi : U \longrightarrow V`, such as a refinement of open covers. -/
 @[reassoc]
 theorem cechComplexMap_comp_cechReverse_app {κ : Type w} {V : κ → C}
     (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) (P : Cᵒᵖ ⥤ A) :
@@ -315,11 +334,11 @@ theorem fromStrictMonoCechComplex_comp_cechReverse :
 
 end LinearOrder
 
-/-- **The order-reversing operator is homotopic to the identity**, for a family in a thin
-category, such as a family of open subsets of a topological space. The homotopy is obtained by
-choosing a well-ordering of the index type: the alternating cochains for this order are fixed by
-the operator (`fromStrictMonoCechComplex_comp_cechReverse`), and every cochain is homotopic to its
-alternation (`strictMonoCechComplexHomotopyEquiv`). -/
+/-- *The order-reversing operator is homotopic to the identity*, for a family in a thin category,
+such as a family of open subsets of a topological space. The homotopy is obtained by choosing a
+well-ordering of the index type: the alternating cochains for this order are fixed by the operator
+({name}`fromStrictMonoCechComplex_comp_cechReverse`), and every cochain is homotopic to its
+alternation ({name}`strictMonoCechComplexHomotopyEquiv`). -/
 def cechReverseHomotopy (P : Cᵒᵖ ⥤ A) : Homotopy ((cechReverse A U).app P) (𝟙 _) :=
   letI : LinearOrder ι := IsWellOrder.linearOrder WellOrderingRel
   let e := strictMonoCechComplexHomotopyEquiv U P
@@ -337,8 +356,9 @@ theorem homologyMap_cechReverse_app [CategoryWithHomology A] (P : Cᵒᵖ ⥤ A)
     HomologicalComplex.homologyMap ((cechReverse A U).app P) n = 𝟙 _ := by
   rw [(cechReverseHomotopy U P).homologyMap_eq, HomologicalComplex.homologyMap_id]
 
-/-- **The order-reversing operator fixes classes.** For a family in a thin category and a presheaf
-of `R`-modules, the reversal `τ c` of a Čech cocycle `c` has the same class as `c`. -/
+/-- *The order-reversing operator fixes classes.* For a family in a thin category and a presheaf of
+{lean}`R`-modules, the reversal $`\tau c` of a Čech cocycle {lean}`c` has the same class as
+{lean}`c`. -/
 @[simp]
 theorem homologyπ_moduleCatCyclesMk_cechReverse {R : Type u''} [Ring R]
     {P : Cᵒᵖ ⥤ ModuleCat.{w} R} {p : ℕ} (c : ((cechComplexFunctor U).obj P).X p) (m : ℕ)
@@ -360,9 +380,9 @@ section Cup
 
 variable {R : Type u''} [CommRing R] {F : Cᵒᵖ ⥤ AlgCat.{w} R}
 
-/-- The factors of `τ c` for a cochain `c` of a presheaf of algebras: the factor at
-`k = (k 0, …, k n)` is `(-1) ^ (n (n + 1) / 2)` times the restriction of `c` along the reversal of
-the vertices. -/
+/-- The factors of $`\tau c` for a cochain {lean}`c` of a presheaf of algebras: the factor at
+$`k = (k 0, \ldots, k n)` is $`(-1)^{n (n + 1) / 2}` times the restriction of {lean}`c` along the
+reversal of the vertices. -/
 @[simp]
 theorem cechComponent_cechReverse {n : ℕ} (k : Fin (n + 1) → ι)
     (c : (cechAlgebraComplex U F).X n) :
@@ -373,8 +393,9 @@ theorem cechComponent_cechReverse {n : ℕ} (k : Fin (n + 1) → ι)
     (σ := fun _ ↦ Fin.rev) (by rw [Finset.sum_singleton]; exact cechReverse_app_f_π U _ n k),
     Finset.sum_singleton]
 
-/-- The restrictions of `τ c` along a map `σ` of vertices are the restrictions of `c` along
-`σ ∘ Fin.rev`, times the sign `(-1) ^ (m (m + 1) / 2)` of the reversal of `m + 1` vertices. -/
+/-- The restrictions of $`\tau c` along a map {lean}`σ` of vertices are the restrictions of
+{lean}`c` along {lean}`σ ∘ Fin.rev`, times the sign $`(-1)^{m (m + 1) / 2}` of the reversal of
+$`m + 1` vertices. -/
 @[simp]
 theorem cechFace_cechReverse {m n : ℕ} (k : Fin (n + 1) → ι) (σ : Fin (m + 1) → Fin (n + 1))
     (c : (cechAlgebraComplex U F).X m) :
@@ -383,11 +404,11 @@ theorem cechFace_cechReverse {m n : ℕ} (k : Fin (n + 1) → ι) (σ : Fin (m +
       (-1 : ℤ) ^ (m + 1).choose 2 • cechFace k (σ ∘ Fin.rev) c := by
   rw [cechFace_apply, cechComponent_cechReverse, map_zsmul, map_cechFace]
 
-/-- **The order-reversing operator reverses cup products.** For a presheaf of commutative
-algebras, `τ (τ b ⌣ τ a) = (-1) ^ (p q) a ⌣ b` for Čech cochains `a` of degree `p` and `b` of
-degree `q`. The cup product itself is not graded commutative on cochains; this identity, together
-with the homotopy `τ ≃ 1` of `cechReverseHomotopy` for a family in a thin category, is what makes
-it graded commutative on Čech cohomology. -/
+/-- *The order-reversing operator reverses cup products.* For a presheaf of commutative algebras,
+$`\tau(\tau b \smile \tau a) = (-1)^{p q} a \smile b` for Čech cochains {lean}`a` of degree
+{lean}`p` and {lean}`b` of degree {lean}`q`. The cup product itself is not graded commutative on
+cochains; this identity, together with the homotopy $`\tau \simeq 1` of {name}`cechReverseHomotopy`
+for a family in a thin category, is what makes it graded commutative on Čech cohomology. -/
 theorem cechReverse_cechCup_cechReverse (hF : ∀ X (x y : F.obj X), x * y = y * x) {p q n : ℕ}
     (h : p + q = n) (a : (cechAlgebraComplex U F).X p) (b : (cechAlgebraComplex U F).X q) :
     (((cechReverse (ModuleCat.{w} R) U).app

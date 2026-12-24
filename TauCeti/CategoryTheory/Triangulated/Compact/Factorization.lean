@@ -8,34 +8,39 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.FactorsThrough
 public import TauCeti.CategoryTheory.Triangulated.Compact.Basic
 public import TauCeti.CategoryTheory.Triangulated.LocalizingClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from compact objects into a localizing closure
 
-Let `Q` be a triangulated subcategory of a pretriangulated category `T` whose objects are all
-compact for coproducts. If `N` lies in the localizing closure of `Q` and `E` is
-compact, then every morphism `E ⟶ N` factors through an object of `Q`. Consequently a compact
-object of the localizing closure is a direct summand of an object of `Q`.
+Let $`Q` be a triangulated subcategory of a pretriangulated category $`T` whose objects are all
+compact for coproducts. If $`N` lies in the localizing closure of $`Q` and $`E` is compact, then
+every morphism $`E \longrightarrow N` factors through an object of $`Q`. Consequently a compact
+object of the localizing closure is a direct summand of an object of $`Q`.
 
-The proof first replaces `Q` by its isomorphism closure, which has the same localizing closure,
-and considers the objects `N` such that every morphism from a compact object to `N`
-factors through an object of `Q`. They contain `Q` and are closed under isomorphisms, shifts and
-coproducts indexed by `Type v`; the factorization of a morphism into a coproduct is a finite sum
-of factorizations, because the source is compact. The point is closure under extensions. For an
-`N` of this class, if `C` lies in `Q`, `E` is compact and `E ⟶ C ⟶ N` is zero, then `C ⟶ N`
-extends to the cone of `E ⟶ C`, which is compact, so it factors through some `C₁` in `Q` with
-`E ⟶ C ⟶ C₁` zero. Given a distinguished triangle `N' ⟶ N ⟶ N'' ⟶ N'⟦1⟧` with `N'` and `N''`
-in the class and `f : E ⟶ N`, factor `E ⟶ N''` through `C''` in `Q`, apply the remark to
-`C'' ⟶ N'⟦1⟧`, take the fibre `K` of `C'' ⟶ C₁`, which lies in `Q`, and map `K` to `N` by the
-axiom on morphisms of triangles; then `f` is the sum of a morphism through `K` and a morphism
-through `N'`. No homotopy colimit and no octahedral axiom is used.
+The proof first replaces $`Q` by its isomorphism closure, which has the same localizing closure, and
+considers the objects $`N` such that every morphism from a compact object to $`N` factors through an
+object of $`Q`. They contain $`Q` and are closed under isomorphisms, shifts and coproducts indexed
+by {forward_lean}`Type v`; the factorization of a morphism into a coproduct is a finite sum of
+factorizations, because the source is compact. The point is closure under extensions. For an $`N` of
+this class, if $`C` lies in $`Q`, $`E` is compact and $`E \longrightarrow C \longrightarrow N` is
+zero, then $`C \longrightarrow N` extends to the cone of $`E \longrightarrow C`, which is compact,
+so it factors through some $`C_1` in $`Q` with $`E \longrightarrow C \longrightarrow C_1` zero.
+Given a distinguished triangle $`N' \longrightarrow N \longrightarrow N'' \longrightarrow N'[1]`
+with $`N'` and $`N''` in the class and $`f : E \longrightarrow N`, factor $`E \longrightarrow N''`
+through $`C''` in $`Q`, apply the remark to $`C'' \longrightarrow N'[1]`, take the fibre $`K` of
+$`C'' \longrightarrow C_1`, which lies in $`Q`, and map $`K` to $`N` by the axiom on morphisms of
+triangles; then $`f` is the sum of a morphism through $`K` and a morphism through $`N'`. No homotopy
+colimit and no octahedral axiom is used.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.factorsThrough_of_prop_localizingClosure`: a morphism from a
-  compact object to an object of the localizing closure of `Q` factors through an object of `Q`.
-* `CategoryTheory.ObjectProperty.prop_retractClosure_of_prop_localizingClosure`: a compact object
-  of the localizing closure of `Q` is a direct summand of an object of `Q`.
+* {forward}`CategoryTheory.ObjectProperty.factorsThrough_of_prop_localizingClosure`: a morphism from
+  a compact object to an object of the localizing closure of $`Q` factors through an object of $`Q`.
+* {forward}`CategoryTheory.ObjectProperty.prop_retractClosure_of_prop_localizingClosure`: a compact
+  object of the localizing closure of $`Q` is a direct summand of an object of $`Q`.
 
 ## References
 
@@ -55,13 +60,13 @@ section Preadditive
 
 variable {T : Type u} [Category.{v} T] [Preadditive T] (Q : ObjectProperty T)
 
-/-- The objects `N` such that every morphism from a compact object to `N` factors through an
-object of `Q`. -/
+/-- The objects $`N` such that every morphism from a compact object to $`N` factors through an
+object of {lean}`Q`. -/
 private def compactFactorsThrough : ObjectProperty T := fun N ↦
   ∀ ⦃E : T⦄, IsCompactForCoproducts E → ∀ f : E ⟶ N, Q.FactorsThrough f
 
-/-- A morphism from a compact object into a coproduct factors through an object of `Q` as soon as
-every morphism into each summand does: it is a finite sum of such morphisms. -/
+/-- A morphism from a compact object into a coproduct factors through an object of {lean}`Q` as soon
+as every morphism into each summand does: it is a finite sum of such morphisms. -/
 private lemma factorsThrough_of_isCompactForCoproducts_sigma [HasBinaryBiproducts T]
     [Q.IsClosedUnderBinaryProducts] [Q.Nonempty] {E : T}
     (hE : IsCompactForCoproducts E) {J : Type v} (X : J → T) [HasCoproduct X]
@@ -77,7 +82,7 @@ namespace compactFactorsThrough
 
 variable {Q}
 
-/-- The class contains `Q`. -/
+/-- The class contains {lean}`Q`. -/
 private lemma of_prop {N : T} (hN : Q N) : compactFactorsThrough Q N := fun _ _ f ↦ by
   simpa using factorsThrough_comp Q hN f (𝟙 N)
 
@@ -111,8 +116,9 @@ include hQ
 namespace compactFactorsThrough
 
 omit [Q.IsTriangulated] [Q.IsClosedUnderIsomorphisms] in
-/-- If `C` lies in `Q`, `E` is compact and `E ⟶ C ⟶ N` is zero, then `C ⟶ N` factors through
-some `C₁` in `Q` by a morphism `C ⟶ C₁` killing `E ⟶ C`. -/
+/-- If {lean}`C` lies in {lean}`Q`, {lean}`E` is compact and
+$`E \longrightarrow C \longrightarrow N` is zero, then $`C \longrightarrow N` factors through some
+$`C_1` in {lean}`Q` by a morphism $`C \longrightarrow C_1` killing $`E \longrightarrow C`. -/
 private lemma exists_factorization_of_comp_eq_zero {N : T} (hN : compactFactorsThrough Q N)
     {E C : T} (hE : IsCompactForCoproducts E) (hC : Q C) (u : E ⟶ C) (g : C ⟶ N)
     (hug : u ≫ g = 0) :
@@ -151,7 +157,7 @@ private lemma of_distTriang₂ {t : Triangle T} (ht : t ∈ distTriang T)
 end compactFactorsThrough
 
 /-- The class of objects receiving only factorizable morphisms from compact objects is a
-triangulated subcategory closed under coproducts, and it contains `Q`. -/
+triangulated subcategory closed under coproducts, and it contains {lean}`Q`. -/
 private lemma localizingClosure_le_compactFactorsThrough :
     Q.localizingClosure ≤ compactFactorsThrough Q := by
   have : (compactFactorsThrough Q).IsClosedUnderIsomorphisms := ⟨fun e hN ↦ hN.of_iso e⟩
@@ -173,10 +179,10 @@ private lemma localizingClosure_le_compactFactorsThrough :
   exact localizingClosure_le fun _ hN ↦ .of_prop hN
 
 omit [Q.IsClosedUnderIsomorphisms] in
-/-- **Morphisms from a compact object into a localizing closure factor through the generating
-class.** Let `Q` be a triangulated subcategory whose objects are compact for coproducts. If `N`
-lies in the localizing closure of `Q` and `E` is compact, then every morphism `E ⟶ N` factors
-through an object of `Q`. -/
+/-- *Morphisms from a compact object into a localizing closure factor through the generating class.*
+Let {lean}`Q` be a triangulated subcategory whose objects are compact for coproducts. If {lean}`N`
+lies in the localizing closure of {lean}`Q` and {lean}`E` is compact, then every morphism
+$`E \longrightarrow N` factors through an object of {lean}`Q`. -/
 theorem factorsThrough_of_prop_localizingClosure {E N : T} (hE : IsCompactForCoproducts E)
     (hN : Q.localizingClosure N) (f : E ⟶ N) :
     Q.FactorsThrough f := by
@@ -190,8 +196,8 @@ theorem factorsThrough_of_prop_localizingClosure {E N : T} (hE : IsCompactForCop
   simpa using factorsThrough_comp Q hY (i ≫ e.hom) (e.inv ≫ p)
 
 omit [Q.IsClosedUnderIsomorphisms] in
-/-- A compact object of the localizing closure of `Q` is a direct summand of an object of `Q`,
-when the objects of `Q` are compact for coproducts. -/
+/-- A compact object of the localizing closure of {lean}`Q` is a direct summand of an object of
+{lean}`Q`, when the objects of {lean}`Q` are compact for coproducts. -/
 theorem prop_retractClosure_of_prop_localizingClosure {N : T} (hN : Q.localizingClosure N)
     (hN' : IsCompactForCoproducts N) : Q.retractClosure N := by
   obtain ⟨C, hC, i, r, h⟩ := (factorsThrough_iff Q (𝟙 N)).1

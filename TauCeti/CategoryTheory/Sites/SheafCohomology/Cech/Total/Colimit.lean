@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cover-colimit Čech hypercohomology
@@ -18,27 +21,30 @@ The total refinement prism makes the transition maps independent of these choice
 The colimit of this diagram is Čech hypercohomology for the system of families.
 
 The construction is functorial in presheaves of integer-graded complexes. It uses the native
-direct-sum total with differential `δ + (-1)^p d`. It does not require a lower bound;
+direct-sum total with differential $`\delta + (-1)^p d`. It does not require a lower bound;
 no convergence or derived comparison for unbounded complexes is asserted.
 
 The descent map and its uniqueness allow comparison maps to be constructed from compatible
 fixed-family cohomology maps. The augmentations from the sections over a terminal object, followed
 by the structure maps, agree for all families of a directed system
-(`homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_eq`), and the
-composite is an isomorphism as soon as the augmentations of all finer families are
+({forward (full := TauCeti.CategoryTheory.homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_eq)}`homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_eq`),
+and the composite is an isomorphism as soon as the augmentations of all finer families are
 quasi-isomorphisms in that degree
-(`isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app`), and likewise
-when this holds along a final subsystem
-(`isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_of_final`).
+({forward (full := TauCeti.CategoryTheory.isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app)}`isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app`),
+and likewise when this holds along a final subsystem
+({forward (full := TauCeti.CategoryTheory.isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_of_final)}`isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_of_final`).
 The specialization to small systems of open covers is in
-`TauCeti.Topology.Sheaves.Cech.Hypercohomology`.
+{module -checked}`TauCeti.Topology.Sheaves.Cech.Hypercohomology`.
 
 ## References
 
 * The formal construction follows the ordinary Čech colimit API in
-  `TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit`, especially
-  `TauCeti.CategoryTheory.cechCohomologyDiagram`, `TauCeti.CategoryTheory.cechCohomology`,
-  and `TauCeti.CategoryTheory.cechCohomologyDesc`, adapted here to total Čech cohomology.
+  {module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit`, especially
+  {name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit")}`TauCeti.CategoryTheory.cechCohomologyDiagram`,
+  {name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit")}`TauCeti.CategoryTheory.cechCohomology`,
+  and
+  {name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit")}`TauCeti.CategoryTheory.cechCohomologyDesc`,
+  adapted here to total Čech cohomology.
 * The Stacks Project, Cohomology of Sheaves, §20.25, especially equation (20.25.0.2),
   for refinement independence, and §20.15 for the cover-colimit construction.
 -/
@@ -59,7 +65,7 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C]
   {J : Type t} [Preorder J] (E : J → FormalCoproduct.{w} C)
   (hE : ∀ ⦃i j : J⦄, i ≤ j → Nonempty (E j ⟶ E i)) (n : ℤ)
 
-/-- Total Čech cohomology of the families in `E`, as a diagram of functors of the
+/-- Total Čech cohomology of the families in {lean}`E`, as a diagram of functors of the
 coefficient complex. Transition maps are induced by any raw refinement.
 The body is exposed and implicitly reducible so that its objects compute to fixed-family total
 cohomology functors, including when matching simplification lemmas. -/
@@ -260,7 +266,7 @@ lemma homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_of
     HomologicalComplex.homologyMap_comp, Category.assoc,
     homologyMap_cechTotalComplexMap_comp_cechHypercohomologyι_app E hE n h (hE h).some P]
 
-/-- **The augmentation into hypercohomology does not depend on the family.** In a directed system
+/-- *The augmentation into hypercohomology does not depend on the family.* In a directed system
 of families, the augmentations into the total Čech complexes of any two families, followed by
 the structure maps, agree in hypercohomology. -/
 lemma homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_eq
@@ -287,12 +293,13 @@ lemma homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_na
   rw [cechHypercohomologyι_naturality, ← HomologicalComplex.homologyMap_comp_assoc,
     cechTotalComplexAugmentation_naturality, HomologicalComplex.homologyMap_comp_assoc]
 
-/-- **Augmentations that are eventually isomorphisms along a final subsystem give an isomorphism
-onto hypercohomology.** Let `Φ : J' ⥤ J` be a final functor from a directed order, such as the
+/-- *Augmentations that are eventually isomorphisms along a final subsystem give an isomorphism onto
+hypercohomology.* Let {lean}`Φ : J' ⥤ J` be a final functor from a directed order, such as the
 inclusion of a cofinal subsystem of families. If the augmentations into the total Čech complexes of
-the families `E (Φ.obj k)` for all `k ≥ j` induce isomorphisms in degree `n`, then the augmentation
-through `Φ.obj j` followed by its structure map is an isomorphism onto hypercohomology, since the
-diagram restricted along `Φ` is constant from `j` on. -/
+the families {lean}`fun k => E (Φ.obj k)` evaluated at $`k` for all $`k \ge j` induce isomorphisms
+in degree {lean}`n`, then the augmentation through {lean}`Φ.obj j` followed by its structure map is
+an isomorphism onto hypercohomology, since the diagram restricted along {lean}`Φ` is constant from
+{lean}`j` on. -/
 lemma isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app_of_final
     {J' : Type*} [Preorder J'] [IsDirectedOrder J'] (Φ : J' ⥤ J) [Φ.Final] (j : J')
     (h : ∀ k, j ≤ k →
@@ -320,11 +327,11 @@ lemma isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_
     (heventual.isIso_ι_of_isColimit (colimit.isColimit (Φ ⋙ D)))
     (Functor.Final.colimit_pre_isIso Φ))
 
-/-- **Augmentations that are eventually isomorphisms give an isomorphism onto hypercohomology.**
-In a directed system of families, if the augmentations into the total Čech complexes of all
-families finer than `j` induce isomorphisms in degree `n`, then the augmentation through `j`
-followed by its structure map is an isomorphism onto hypercohomology, since the diagram is
-constant from `j` on. -/
+/-- *Augmentations that are eventually isomorphisms give an isomorphism onto hypercohomology.* In a
+directed system of families, if the augmentations into the total Čech complexes of all families
+finer than {lean}`j` induce isomorphisms in degree {lean}`n`, then the augmentation through
+{lean}`j` followed by its structure map is an isomorphism onto hypercohomology, since the diagram is
+constant from {lean}`j` on. -/
 lemma isIso_homologyMap_cechTotalComplexAugmentation_comp_cechHypercohomologyι_app
     [IsDirectedOrder J] (j : J)
     (h : ∀ k, j ≤ k →

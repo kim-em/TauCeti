@@ -8,14 +8,18 @@ module
 public import TauCeti.Algebra.Homology.ShortComplex.Injective
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.FiveTerm.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of the low-degree Leray map
 
 A morphism between two short exact sequences with injective middle terms commutes with
-`Sheaf.H.lerayFiveTermMap`, the map `H¹(D, F) ⟶ H⁰(C, R¹ f_* F)` constructed from an injective
-presentation `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` for the five-term sequence of the Leray spectral sequence. This
-gives naturality of `Sheaf.H.lerayFiveTermMap` in the coefficient sheaf and its independence of the
-injective presentation.
+{name (full := CategoryTheory.Sheaf.H.lerayFiveTermMap)}`Sheaf.H.lerayFiveTermMap`, the map
+$`H^1(D, F) \longrightarrow H^0(C, R^1 f_* F)` constructed from an injective presentation
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` for the five-term
+sequence of the Leray spectral sequence. This gives naturality of
+{name (full := CategoryTheory.Sheaf.H.lerayFiveTermMap)}`Sheaf.H.lerayFiveTermMap` in the
+coefficient sheaf and its independence of the injective presentation.
 -/
 
 public section

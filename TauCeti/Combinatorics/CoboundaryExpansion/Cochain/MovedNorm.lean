@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.CoboundaryExpansion.Cochain.Basic
 public import TauCeti.GroupTheory.Perm.MovedNorm
 
+set_option doc.verso true
+
 /-!
 # Moved-point counts on the complete complex
 

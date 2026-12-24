@@ -7,29 +7,52 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Monoidal
 public import TauCeti.CategoryTheory.Sites.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of tensor products of sheaves on germs
 
-Let `Φ` be a point of a site `(C, J)` and `A` a monoidal category in which the tensor product
-commutes with filtered colimits. Mathlib makes the fibre functor `Φ.sheafFiber` monoidal, so that
-the stalk of a tensor product of sheaves `F ⊗ G` is the tensor product of the stalks
-(`CategoryTheory.Functor.Monoidal.μIso Φ.sheafFiber F G`). This file describes this identification
-through the canonical map `Sheaf.toTensorObj F G : F.obj ⊗ G.obj ⟶ (F ⊗ G).obj`: its stalk is an
-isomorphism (as is the stalk of `Sheaf.toTensorUnit J A`), it intertwines the tensor comparisons
-of `Φ.presheafFiber` and `Φ.sheafFiber`, and on germs `OplaxMonoidal.δ Φ.sheafFiber F G` sends
-the germ of the image of a section of `F.obj ⊗ G.obj` to the tensor product of the germs.
+Let $`\Phi` be a point of a site $`(C, J)` and $`A` a monoidal category in which the tensor product
+commutes with filtered colimits. Mathlib makes the fibre functor
+{name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber` monoidal,
+so that the stalk of a tensor product of sheaves $`F \otimes G` is the tensor product of the
+stalks ({name}`CategoryTheory.Functor.Monoidal.μIso` of
+{name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber` at $`F`
+and $`G`). This file describes this identification through the canonical map
+{name (full := CategoryTheory.Sheaf.toTensorObj)}`Sheaf.toTensorObj` at $`F` and $`G`, from
+$`F.\mathrm{obj} \otimes G.\mathrm{obj}` to $`(F \otimes G).\mathrm{obj}`: its stalk is an
+isomorphism (as is the stalk of
+{name (full := CategoryTheory.Sheaf.toTensorUnit)}`Sheaf.toTensorUnit` for $`J` and $`A`), it
+intertwines the tensor comparisons of
+{name (full := CategoryTheory.GrothendieckTopology.Point.presheafFiber)}`Point.presheafFiber` and
+{name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber`, and on
+germs {name (full := CategoryTheory.Functor.OplaxMonoidal.δ)}`OplaxMonoidal.δ` of
+{name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber` at $`F`
+and $`G` sends the germ of the image of a section of $`F.\mathrm{obj} \otimes G.\mathrm{obj}` to
+the tensor product of the germs.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.Point.μ_comp_presheafFiber_map_toTensorObj`: the stalk of
-  `Sheaf.toTensorObj F G` turns the tensor comparison `LaxMonoidal.μ Φ.presheafFiber` into
-  `LaxMonoidal.μ Φ.sheafFiber`.
-* `CategoryTheory.GrothendieckTopology.Point.presheafFiber_map_toTensorObj_comp_δ`: the stalk of
-  `Sheaf.toTensorObj F G` followed by `OplaxMonoidal.δ Φ.sheafFiber F G` is
-  `OplaxMonoidal.δ Φ.presheafFiber F.obj G.obj`.
-* `CategoryTheory.GrothendieckTopology.Point.toTensorObj_app_comp_toPresheafFiber_comp_δ`: the
-  action of `OplaxMonoidal.δ Φ.sheafFiber F G` on germs.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.μ_comp_presheafFiber_map_toTensorObj`: the
+  stalk of {name (full := CategoryTheory.Sheaf.toTensorObj)}`Sheaf.toTensorObj` at $`F` and $`G`
+  turns the tensor comparison
+  {name (full := CategoryTheory.Functor.LaxMonoidal.μ)}`LaxMonoidal.μ` of
+  {name (full := CategoryTheory.GrothendieckTopology.Point.presheafFiber)}`Point.presheafFiber`
+  into {name (full := CategoryTheory.Functor.LaxMonoidal.μ)}`LaxMonoidal.μ` of
+  {name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber`.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.presheafFiber_map_toTensorObj_comp_δ`: the
+  stalk of {name (full := CategoryTheory.Sheaf.toTensorObj)}`Sheaf.toTensorObj` at $`F` and $`G`
+  followed by {name (full := CategoryTheory.Functor.OplaxMonoidal.δ)}`OplaxMonoidal.δ` of
+  {name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber` at $`F`
+  and $`G` is {name (full := CategoryTheory.Functor.OplaxMonoidal.δ)}`OplaxMonoidal.δ` of
+  {name (full := CategoryTheory.GrothendieckTopology.Point.presheafFiber)}`Point.presheafFiber`
+  at $`F.\mathrm{obj}` and $`G.\mathrm{obj}`.
+* {forward}`CategoryTheory.GrothendieckTopology.Point.toTensorObj_app_comp_toPresheafFiber_comp_δ`:
+  the action of {name (full := CategoryTheory.Functor.OplaxMonoidal.δ)}`OplaxMonoidal.δ` of
+  {name (full := CategoryTheory.GrothendieckTopology.Point.sheafFiber)}`Point.sheafFiber` at $`F`
+  and $`G` on germs.
 -/
 
 public section
@@ -48,14 +71,14 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C} (Φ : Point.{w} 
   {A : Type*} [Category* A] [MonoidalCategory A] [HasColimitsOfSize.{w, w} A]
   [HasProducts.{w} A] [(J.W (A := A)).IsMonoidal] [HasWeakSheafify J A]
 
-/-- On stalks, the comparison `Sheaf.toTensorObj F G` is an isomorphism: the unit of
+/-- On stalks, the comparison {lean}`Sheaf.toTensorObj F G` is an isomorphism: the unit of
 sheafification is inverted by the fibre functor of a point. -/
 instance isIso_presheafFiber_map_toTensorObj (F G : Sheaf J A) :
     IsIso (Φ.presheafFiber.map (Sheaf.toTensorObj F G)) := by
   rw [Sheaf.toTensorObj_def, Functor.map_comp]
   infer_instance
 
-/-- On stalks, the comparison `Sheaf.toTensorUnit J A` is an isomorphism: the unit of
+/-- On stalks, the comparison {lean}`Sheaf.toTensorUnit J A` is an isomorphism: the unit of
 sheafification is inverted by the fibre functor of a point. -/
 instance isIso_presheafFiber_map_toTensorUnit :
     IsIso (Φ.presheafFiber.map (Sheaf.toTensorUnit J A)) := by
@@ -70,8 +93,8 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C} (Φ : Point.{w} 
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)]
 
-/-- The stalk of `Sheaf.toTensorObj F G` intertwines the tensor comparisons of the fibre functors
-on presheaves and on sheaves. -/
+/-- The stalk of {lean}`Sheaf.toTensorObj F G` intertwines the tensor comparisons of the fibre
+functors on presheaves and on sheaves. -/
 @[reassoc]
 lemma μ_comp_presheafFiber_map_toTensorObj (F G : Sheaf J A) :
     μ Φ.presheafFiber F.obj G.obj ≫ Φ.presheafFiber.map (Sheaf.toTensorObj F G) =
@@ -86,8 +109,8 @@ lemma μ_comp_presheafFiber_map_toTensorObj (F G : Sheaf J A) :
   simp [presheafToSheafCompSheafFiberIso, Localization.Lifting.iso, Sheaf.toTensorObj_def,
     sheafFiber]
 
-/-- The stalk of `Sheaf.toTensorObj F G` followed by the tensor comparison of the fibre functor on
-sheaves is the tensor comparison of the fibre functor on presheaves. -/
+/-- The stalk of {lean}`Sheaf.toTensorObj F G` followed by the tensor comparison of the fibre
+functor on sheaves is the tensor comparison of the fibre functor on presheaves. -/
 lemma presheafFiber_map_toTensorObj_comp_δ (F G : Sheaf J A) :
     Φ.presheafFiber.map (Sheaf.toTensorObj F G) ≫ δ Φ.sheafFiber F G =
       δ Φ.presheafFiber F.obj G.obj :=
@@ -96,8 +119,8 @@ lemma presheafFiber_map_toTensorObj_comp_δ (F G : Sheaf J A) :
       ((Functor.Monoidal.μ_δ _ _ _).trans
         (Functor.Monoidal.μ_δ Φ.presheafFiber F.obj G.obj).symm)
 
-/-- On germs, `OplaxMonoidal.δ Φ.sheafFiber F G` sends the germ of the image of a section of the
-sectionwise tensor product to the tensor product of the germs. -/
+/-- On germs, {lean}`Functor.OplaxMonoidal.δ Φ.sheafFiber F G` sends the germ of the image of a
+section of the sectionwise tensor product to the tensor product of the germs. -/
 @[simp]
 lemma toTensorObj_app_comp_toPresheafFiber_comp_δ (F G : Sheaf J A) (X : C)
     (x : Φ.fiber.obj X) :

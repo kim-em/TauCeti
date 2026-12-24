@@ -8,12 +8,14 @@ module
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Basic
 public import TauCeti.Algebra.Homology.TotalComplex.UpInt
 
+set_option doc.verso true
+
 /-!
 # Augmentation of the total Čech complex
 
 Sections of an integer-graded presheaf of complexes map canonically to its total Čech complex.
 This construction needs neither boundedness nor a covering condition. Its component in degree
-`n` is the restriction to Čech degree zero followed by the native total inclusion at `(0,n)`.
+$`n` is the restriction to Čech degree zero followed by the native total inclusion at $`(0,n)`.
 
 ## References
 
@@ -53,7 +55,7 @@ lemma cechTotalComplexAugmentationColumn_def :
           (i := 0) rfl).inv := (rfl)
 
 omit [HasCoproducts.{0} A] in
-/-- In internal degree `q`, the zero-column map is the corresponding component of the
+/-- In internal degree {lean}`q`, the zero-column map is the corresponding component of the
 ordinary Čech augmentation, transported along zero extension. -/
 lemma cechTotalComplexAugmentationColumn_f (q : ℤ) :
     (cechTotalComplexAugmentationColumn U hT P).f q =
@@ -93,8 +95,8 @@ lemma cechTotalComplexAugmentation_def :
         (cechTotalComplexAugmentationColumn_comp_d U hT P) := by
   unfold cechTotalComplexAugmentation; rfl
 
-/-- In degree `n`, the augmentation restricts to Čech degree zero and includes bidegree `(0,n)`
-in the native direct-sum total. -/
+/-- In degree {lean}`n`, the augmentation restricts to Čech degree zero and includes bidegree
+$`(0,n)` in the native direct-sum total. -/
 @[simp]
 lemma cechTotalComplexAugmentation_f (n : ℤ) :
     (cechTotalComplexAugmentation U hT P).f n =

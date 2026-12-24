@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Yoneda sections on a presheaf diagonal
 

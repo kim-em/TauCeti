@@ -10,81 +10,87 @@ public import TauCeti.Combinatorics.NoncrossingPartition.Basic
 public import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 public import TauCeti.GroupTheory.Perm.SwapFactors
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary cycles of one-vertex chord diagrams
 
-A one-vertex chord diagram is a disc with `m` untwisted bands attached along its boundary. Its
-`n` attaching points are numbered `0, …, n - 1` counterclockwise around the boundary circle, so
-that turning to the next point is `finRotate n`, and the bands form a matching of these points,
-an involution `σ` of `Fin n` joining the two ends `a`, `σ a` of each band; fixed points of `σ`
-are unused marked points of the circle, which subdivide it without changing anything. The
-boundary of the resulting ribbon surface is traversed by `finRotate n * σ`: cross the band at the
-current point, then turn to the next point. Its cycles are the boundary cycles of the diagram.
+A one-vertex chord diagram is a disc with $`m` untwisted bands attached along its boundary. Its $`n`
+attaching points are numbered $`0, \ldots, n - 1` counterclockwise around the boundary circle, so
+that turning to the next point is {forward_lean}`finRotate n`, and the bands form a matching of
+these points, an involution $`\sigma` of {forward_lean}`Fin n` joining the two ends $`a`,
+$`\sigma a` of each band; fixed points of $`\sigma` are unused marked points of the circle, which
+subdivide it without changing anything. The boundary of the resulting ribbon surface is traversed by
+{forward_lean}`finRotate n * σ`: cross the band at the current point, then turn to the next point.
+Its cycles are the boundary cycles of the diagram.
 
 This file proves the boundary-count criterion for planarity of such a diagram. The diagram has
-`m = n - orbitCount σ` bands, and
+{forward_lean (ns := TauCeti.IsPerfectMatching)}`m = n - orbitCount σ` bands, and
 
-* it has at most `m + 1` boundary cycles: adding one band raises the count by at most one
-  (`Equiv.Perm.orbitCount_finRotate_mul_add_orbitCount_le`);
+* it has at most $`m + 1` boundary cycles: adding one band raises the count by at most one
+  ({forward}`Equiv.Perm.orbitCount_finRotate_mul_add_orbitCount_le`);
 * two interleaved bands have a single boundary cycle
-  (`TauCeti.orbitCount_finRotate_mul_swap_mul_swap`), so a diagram containing an interleaved
-  pair has at most `m - 1` boundary cycles
-  (`TauCeti.orbitCount_finRotate_mul_add_orbitCount_add_two_le`);
-* it has exactly `m + 1` boundary cycles if and only if no two bands interleave
-  (`Function.Involutive.orbitCount_finRotate_mul_add_orbitCount_eq_iff`). For the converse, a
-  noncrossing matching has an innermost band, whose two ends are joined by a boundary arc
-  containing no other band (`Equiv.Perm.IsNoncrossingMatching.exists_forall_apply_eq_self`);
-  deleting it removes exactly one boundary cycle, and the remaining bands are again noncrossing.
+  ({forward}`TauCeti.orbitCount_finRotate_mul_swap_mul_swap`), so a diagram containing an
+  interleaved pair has at most $`m - 1` boundary cycles
+  ({forward}`TauCeti.orbitCount_finRotate_mul_add_orbitCount_add_two_le`);
+* it has exactly $`m + 1` boundary cycles if and only if no two bands interleave
+  ({forward}`Function.Involutive.orbitCount_finRotate_mul_add_orbitCount_eq_iff`). For the converse,
+  a noncrossing matching has an innermost band, whose two ends are joined by a boundary arc
+  containing no other band
+  ({forward}`Equiv.Perm.IsNoncrossingMatching.exists_forall_apply_eq_self`); deleting it removes
+  exactly one boundary cycle, and the remaining bands are again noncrossing.
 
 Equivalently, the closed surface obtained by capping the boundary cycles has Euler characteristic
-`1 - m + #boundary cycles`, and the diagram is a sphere, that is, planar, exactly when its bands
-do not interleave. One-vertex ribbon graphs arise by contracting a spanning tree of a connected
-ribbon graph, such as the underlying graph of a link diagram, and this criterion is the
+$`1 - m + \#\{\text{boundary cycles}\}`, and the diagram is a sphere, that is, planar, exactly when
+its bands do not interleave. One-vertex ribbon graphs arise by contracting a spanning tree of a
+connected ribbon graph, such as the underlying graph of a link diagram, and this criterion is the
 noncrossing consequence of planarity in that one-vertex case. For perfect matchings of
-`Fin (2 * m)`, where every boundary point is the end of a band, the criterion reads
-`orbitCount (finRotate (2 * m) * σ) = m + 1`
-(`TauCeti.IsPerfectMatching.orbitCount_finRotate_mul_eq_iff`).
+{forward_lean}`Fin (2 * m)`, where every boundary point is the end of a band, the criterion reads
+{forward_lean (ns := TauCeti.IsPerfectMatching)}`orbitCount (finRotate (2 * m) * σ) = m + 1`
+({forward}`TauCeti.IsPerfectMatching.orbitCount_finRotate_mul_eq_iff`).
 
 ## Main definitions
 
-* `Equiv.Perm.IsNoncrossingMatching σ`: no two chords `{a, σ a}` and `{b, σ b}` of `σ`
-  interleave.
+* `Equiv.Perm.IsNoncrossingMatching σ`: no two chords $`\{a, \sigma(a)\}` and $`\{b, \sigma(b)\}` of
+  $`\sigma` interleave.
 
 ## Main results
 
-* `Function.Involutive.isNoncrossingMatching_iff`: an involution is a noncrossing matching
+* {forward}`Function.Involutive.isNoncrossingMatching_iff`: an involution is a noncrossing matching
   exactly when its orbit partition is a noncrossing partition.
-* `Equiv.Perm.IsNoncrossingMatching.apply_mem_Ioo`: the chords of a noncrossing involution are
-  nested.
-* `Equiv.Perm.IsNoncrossingMatching.apply_mem_uIoo_iff`,
-  `Equiv.Perm.isNoncrossingMatching_of_forall_apply_mem_uIoo`: an involution is a noncrossing
-  matching exactly when no chord separates a point from its partner.
-* `Equiv.Perm.IsNoncrossingMatching.of_semiconj`: restricting a noncrossing matching along an
-  order embedding gives a noncrossing matching.
-* `Equiv.Perm.IsNoncrossingMatching.card_filter_lt_apply_modEq`: for a noncrossing perfect
-  matching and a union `s` of its chords, the two ends of a chord outside `s` are preceded by the
-  same number of points of `s`, modulo `2`.
-* `Equiv.Perm.orbitCount_finRotate_mul_add_orbitCount_le`: the boundary-count bound.
-* `TauCeti.orbitCount_finRotate_mul_swap_mul_swap`: two interleaved bands have one boundary
+* {forward}`Equiv.Perm.IsNoncrossingMatching.apply_mem_Ioo`: the chords of a noncrossing involution
+  are nested.
+* {forward}`Equiv.Perm.IsNoncrossingMatching.apply_mem_uIoo_iff`,
+  {forward}`Equiv.Perm.isNoncrossingMatching_of_forall_apply_mem_uIoo`: an involution is a
+  noncrossing matching exactly when no chord separates a point from its partner.
+* {forward}`Equiv.Perm.IsNoncrossingMatching.of_semiconj`: restricting a noncrossing matching along
+  an order embedding gives a noncrossing matching.
+* {forward}`Equiv.Perm.IsNoncrossingMatching.card_filter_lt_apply_modEq`: for a noncrossing perfect
+  matching and a union $`s` of its chords, the two ends of a chord outside $`s` are preceded by the
+  same number of points of $`s`, modulo $`2`.
+* {forward}`Equiv.Perm.orbitCount_finRotate_mul_add_orbitCount_le`: the boundary-count bound.
+* {forward}`TauCeti.orbitCount_finRotate_mul_swap_mul_swap`: two interleaved bands have one boundary
   cycle.
-* `TauCeti.orbitCount_finRotate_mul_add_orbitCount_add_two_le`: an interleaved pair of bands
-  loses two boundary cycles from the bound.
-* `Equiv.Perm.IsNoncrossingMatching.orbitCount_finRotate_mul_add_orbitCount`,
-  `Function.Involutive.orbitCount_finRotate_mul_add_orbitCount_eq_iff`: the bound is attained
-  exactly by the noncrossing matchings.
-* `Function.Involutive.isNoncrossingMatching_permCongr_finRotate_iff`,
-  `Function.Involutive.isNoncrossingMatching_permCongr_revPerm_iff`: the noncrossing condition
-  is invariant under rotating and reflecting the boundary circle.
-* `TauCeti.IsPerfectMatching.orbitCount_finRotate_mul_le`,
-  `TauCeti.IsPerfectMatching.orbitCount_finRotate_mul_eq_iff`: the same for perfect matchings.
+* {forward}`TauCeti.orbitCount_finRotate_mul_add_orbitCount_add_two_le`: an interleaved pair of
+  bands loses two boundary cycles from the bound.
+* {forward}`Equiv.Perm.IsNoncrossingMatching.orbitCount_finRotate_mul_add_orbitCount`,
+  {forward}`Function.Involutive.orbitCount_finRotate_mul_add_orbitCount_eq_iff`: the bound is
+  attained exactly by the noncrossing matchings.
+* {forward}`Function.Involutive.isNoncrossingMatching_permCongr_finRotate_iff`,
+  {forward}`Function.Involutive.isNoncrossingMatching_permCongr_revPerm_iff`: the noncrossing
+  condition is invariant under rotating and reflecting the boundary circle.
+* {forward}`TauCeti.IsPerfectMatching.orbitCount_finRotate_mul_le`,
+  {forward}`TauCeti.IsPerfectMatching.orbitCount_finRotate_mul_eq_iff`: the same for perfect
+  matchings.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 (rotation systems and their faces) and §3.4
   (chord diagrams).
-* P. Biane, *Some properties of crossings and partitions*, Discrete Math. 175 (1997), 41–53
+* P. Biane, _Some properties of crossings and partitions_, Discrete Math. 175 (1997), 41–53
   (noncrossing permutations as geodesics to the full cycle).
 -/
 
@@ -98,18 +104,18 @@ section LinearOrder
 
 variable {α : Type*} [LinearOrder α] {σ τ : Perm α}
 
-/-- A permutation `σ` of a linearly ordered type, read as the matching joining each `a` to `σ a`,
-is a **noncrossing matching** when no two of its chords interleave: there are no
-`a < b < σ a < σ b`. For an involution the chords are the pairs `{a, σ a}` with `σ a ≠ a`, and
-the condition says that they are pairwise noninterleaving, so that they can be drawn disjointly
-inside a disc whose boundary meets them in the order of `α`. Equivalently, the partition of `α`
-into the orbits of the involution is noncrossing in the sense of `Finpartition.IsNoncrossing`
-(`Function.Involutive.isNoncrossingMatching_iff`); the condition is stated directly on the
-permutation, the form in which chord diagrams arise. -/
+/-- A permutation {lean}`σ` of a linearly ordered type, read as the matching joining each $`a` to
+$`\sigma a`, is a *noncrossing matching* when no two of its chords interleave: there are no
+$`a < b < \sigma a < \sigma b`. For an involution the chords are the pairs $`\{a, \sigma(a)\}` with
+$`\sigma a \ne a`, and the condition says that they are pairwise noninterleaving, so that they can
+be drawn disjointly inside a disc whose boundary meets them in the order of {lean}`α`. Equivalently,
+the partition of {lean}`α` into the orbits of the involution is noncrossing in the sense of
+{name}`Finpartition.IsNoncrossing` ({forward}`Function.Involutive.isNoncrossingMatching_iff`); the
+condition is stated directly on the permutation, the form in which chord diagrams arise. -/
 def IsNoncrossingMatching (σ : Perm α) : Prop :=
   ∀ ⦃a b : α⦄, a < b → b < σ a → ¬ σ a < σ b
 
-/-- The defining condition of `Equiv.Perm.IsNoncrossingMatching`. -/
+/-- The defining condition of {name}`Equiv.Perm.IsNoncrossingMatching`. -/
 theorem isNoncrossingMatching_iff :
     σ.IsNoncrossingMatching ↔ ∀ ⦃a b : α⦄, a < b → b < σ a → ¬ σ a < σ b :=
   Iff.rfl
@@ -127,8 +133,8 @@ theorem not_isNoncrossingMatching_iff :
 theorem isNoncrossingMatching_one : (1 : Perm α).IsNoncrossingMatching :=
   fun _ _ hab hba _ => lt_asymm hab (by simpa using hba)
 
-/-- A matching whose chords are chords of a noncrossing matching is noncrossing: if `τ` agrees
-with `σ` away from its fixed points, then `τ` is noncrossing when `σ` is. -/
+/-- A matching whose chords are chords of a noncrossing matching is noncrossing: if {lean}`τ` agrees
+with {lean}`σ` away from its fixed points, then {lean}`τ` is noncrossing when {lean}`σ` is. -/
 theorem IsNoncrossingMatching.of_forall_apply_eq_or (hσ : σ.IsNoncrossingMatching)
     (h : ∀ x, τ x = x ∨ τ x = σ x) : τ.IsNoncrossingMatching := by
   intro a b hab hba hlt
@@ -138,9 +144,9 @@ theorem IsNoncrossingMatching.of_forall_apply_eq_or (hσ : σ.IsNoncrossingMatch
   · exact lt_asymm hba (hb ▸ hlt)
   exact hσ hab (ha ▸ hba) (ha ▸ hb ▸ hlt)
 
-/-- **Chords are nested.** If the point `b` lies strictly inside the chord `{a, σ a}` of a
-noncrossing involution, with `a < σ a`, then so does its partner `σ b`: a chord starting inside
-another chord ends inside it. -/
+/-- *Chords are nested.* If the point {lean}`b` lies strictly inside the chord $`\{a, \sigma(a)\}`
+of a noncrossing involution, with {lean}`a < σ a`, then so does its partner {lean}`σ b`: a chord
+starting inside another chord ends inside it. -/
 theorem IsNoncrossingMatching.apply_mem_Ioo (hσ : σ.IsNoncrossingMatching)
     (hinv : Function.Involutive σ) {a b : α} (hab : a < b) (hb : b < σ a) :
     σ b ∈ Set.Ioo a (σ a) := by
@@ -151,8 +157,8 @@ theorem IsNoncrossingMatching.apply_mem_Ioo (hσ : σ.IsNoncrossingMatching)
     exact hσ h (by rwa [hinv]) (by rwa [hinv])
   · exact hb.ne (by rw [← h, hinv])
 
-/-- **A chord separates no chord.** For a noncrossing involution `σ`, a point lies strictly
-between the two ends of the chord `{a, σ a}` exactly when its partner does. -/
+/-- *A chord separates no chord.* For a noncrossing involution {lean}`σ`, a point lies strictly
+between the two ends of the chord $`\{a, \sigma(a)\}` exactly when its partner does. -/
 theorem IsNoncrossingMatching.apply_mem_uIoo_iff (hσ : σ.IsNoncrossingMatching)
     (hinv : Function.Involutive σ) (a b : α) :
     σ b ∈ Set.uIoo a (σ a) ↔ b ∈ Set.uIoo a (σ a) := by
@@ -170,7 +176,7 @@ theorem IsNoncrossingMatching.apply_mem_uIoo_iff (hσ : σ.IsNoncrossingMatching
     rwa [hinv] at h
 
 /-- A permutation is a noncrossing matching when the partner of every point strictly between the
-two ends of a chord `{a, σ a}` lies strictly between them too. -/
+two ends of a chord $`\{a, \sigma(a)\}` lies strictly between them too. -/
 theorem isNoncrossingMatching_of_forall_apply_mem_uIoo
     (h : ∀ a b, b ∈ Set.uIoo a (σ a) → σ b ∈ Set.uIoo a (σ a)) : σ.IsNoncrossingMatching := by
   intro a b hab hb hlt
@@ -178,19 +184,19 @@ theorem isNoncrossingMatching_of_forall_apply_mem_uIoo
   rw [Set.uIoo_of_lt (hab.trans hb)] at hmem
   exact lt_asymm hmem.2 hlt
 
-/-- **Restriction along an order embedding.** If a strictly monotone map `e` intertwines `τ` with
-a noncrossing matching `σ`, then `τ` is a noncrossing matching: its chords are chords of `σ`,
-relabelled in an order-preserving way. -/
+/-- *Restriction along an order embedding.* If a strictly monotone map {lean}`e` intertwines
+{lean}`τ` with a noncrossing matching {lean}`σ`, then {lean}`τ` is a noncrossing matching: its
+chords are chords of {lean}`σ`, relabelled in an order-preserving way. -/
 theorem IsNoncrossingMatching.of_semiconj {β : Type*} [LinearOrder β] {τ : Perm β} {e : β → α}
     (hσ : σ.IsNoncrossingMatching) (he : StrictMono e) (h : Function.Semiconj e τ σ) :
     τ.IsNoncrossingMatching := by
   intro a b hab hb hlt
   exact hσ (he hab) (h a ▸ he hb) (h a ▸ h b ▸ he hlt)
 
-/-- **Parity across a chord.** Let `σ` be a noncrossing perfect matching and `s` a finite set
-closed under `σ`, that is, a union of chords. A point `a` outside `s` and its partner `σ a` are
-preceded by the same number of points of `s`, modulo `2`: the points of `s` lying between them
-are matched among themselves. -/
+/-- *Parity across a chord.* Let {lean}`σ` be a noncrossing perfect matching and {lean}`s` a finite
+set closed under {lean}`σ`, that is, a union of chords. A point {lean}`a` outside {lean}`s` and its
+partner {lean}`σ a` are preceded by the same number of points of {lean}`s`, modulo $`2`: the points
+of {lean}`s` lying between them are matched among themselves. -/
 theorem IsNoncrossingMatching.card_filter_lt_apply_modEq (hσ : σ.IsNoncrossingMatching)
     (hm : IsPerfectMatching σ) {s : Finset α} (hs : ∀ x ∈ s, σ x ∈ s) {a : α} (ha : a ∉ s) :
     {x ∈ s | x < σ a}.card ≡ {x ∈ s | x < a}.card [MOD 2] := by
@@ -223,8 +229,9 @@ section Reverse
 
 variable {n : ℕ} {σ : Perm (Fin n)}
 
-/-- Reflecting a noncrossing involution of `Fin n` in the order reversal `Fin.rev`, so that the
-chord `{a, σ a}` becomes `{rev a, rev (σ a)}`, gives a noncrossing involution. -/
+/-- Reflecting a noncrossing involution of {lean}`Fin n` in the order reversal {name}`Fin.rev`, so
+that the chord $`\{a, \sigma(a)\}` becomes
+$`\{\operatorname{rev}(a), \operatorname{rev}(\sigma(a))\}`, gives a noncrossing involution. -/
 theorem IsNoncrossingMatching.permCongr_revPerm (hσ : σ.IsNoncrossingMatching)
     (hinv : Function.Involutive σ) : (Fin.revPerm.permCongr σ).IsNoncrossingMatching := by
   intro a b hab hb hlt
@@ -239,8 +246,8 @@ end Reverse
 
 end Equiv.Perm
 
-/-- **Noninterleaving is invariant under reflection.** An involution of `Fin n` is noncrossing
-exactly when its reflection in the order reversal `Fin.rev` is. -/
+/-- *Noninterleaving is invariant under reflection.* An involution of {lean}`Fin n` is noncrossing
+exactly when its reflection in the order reversal {name}`Fin.rev` is. -/
 theorem Function.Involutive.isNoncrossingMatching_permCongr_revPerm_iff {n : ℕ}
     {σ : Perm (Fin n)} (hinv : Function.Involutive σ) :
     (Fin.revPerm.permCongr σ).IsNoncrossingMatching ↔ σ.IsNoncrossingMatching := by
@@ -250,7 +257,7 @@ theorem Function.Involutive.isNoncrossingMatching_permCongr_revPerm_iff {n : ℕ
   exact hσ ▸ h.permCongr_revPerm hinv'
 
 /-- An involution of a finite linear order is a noncrossing matching exactly when the partition
-into its orbits, the pairs `{a, σ a}` and the fixed points, is a noncrossing partition. Any
+into its orbits, the pairs $`\{a, \sigma(a)\}` and the fixed points, is a noncrossing partition. Any
 decidability instance for the orbit relation may be used, for instance a classical one. -/
 theorem Function.Involutive.isNoncrossingMatching_iff {α : Type*} [Fintype α] [LinearOrder α]
     {σ : Perm α} [DecidableRel (Perm.SameCycle.setoid σ)] (hinv : Function.Involutive σ) :
@@ -277,8 +284,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- If the matching `σ` fixes `a` and every point strictly between `a` and `c`, then the boundary
-traversal `finRotate n * σ` runs along the boundary circle from `a` to `c`. -/
+/-- If the matching {lean}`σ` fixes {lean}`a` and every point strictly between {lean}`a` and
+{lean}`c`, then the boundary traversal {lean}`finRotate n * σ` runs along the boundary circle from
+{lean}`a` to {lean}`c`. -/
 theorem sameCycle_finRotate_mul_of_forall_apply_eq_self {σ : Perm (Fin n)} {a c : Fin n}
     (hac : a ≤ c) (h : ∀ x, a ≤ x → x < c → σ x = x) :
     (finRotate n * σ).SameCycle a c := by
@@ -298,8 +306,8 @@ theorem sameCycle_finRotate_mul_of_forall_apply_eq_self {σ : Perm (Fin n)} {a c
   rw [Fin.le_def] at hac
   omega
 
-/-- **Two interleaved bands have one boundary cycle.** For boundary points `a < b < c < d`, the
-chord diagram with the two bands `{a, c}` and `{b, d}` has a single boundary cycle. -/
+/-- *Two interleaved bands have one boundary cycle.* For boundary points $`a < b < c < d`, the
+chord diagram with the two bands $`\{a, c\}` and $`\{b, d\}` has a single boundary cycle. -/
 theorem orbitCount_finRotate_mul_swap_mul_swap {a b c d : Fin n} (hab : a < b) (hbc : b < c)
     (hcd : c < d) : orbitCount (finRotate n * swap a c * swap b d) = 1 := by
   rw [Fin.lt_def] at hab hbc hcd
@@ -340,10 +348,11 @@ theorem orbitCount_finRotate_mul_swap_mul_swap {a b c d : Fin n} (hab : a < b) (
   have := orbitCount_mul_swap_add_one_of_not_sameCycle hbd
   omega
 
-/-- **An interleaved pair of bands loses two boundary cycles.** If two chords of `σ` interleave,
-`a < b < σ a < σ b`, then the chord diagram of `σ`, with `m = n - orbitCount σ` bands, has at
-most `m - 1` boundary cycles: the two interleaved bands have one boundary cycle, and each of the
-other `m - 2` bands raises the count by at most one. -/
+/-- *An interleaved pair of bands loses two boundary cycles.* If two chords of {lean}`σ` interleave,
+$`a < b < \sigma a < \sigma b`, then the chord diagram of {lean}`σ`, with
+{forward_lean}`m = n - orbitCount σ` bands, has at most $`m - 1` boundary cycles: the two
+interleaved bands have one boundary cycle, and each of the other $`m - 2` bands raises the count by
+at most one. -/
 theorem orbitCount_finRotate_mul_add_orbitCount_add_two_le {σ : Perm (Fin n)} {a b : Fin n}
     (hab : a < b) (hb : b < σ a) (hσ : σ a < σ b) :
     orbitCount (finRotate n * σ) + orbitCount σ + 2 ≤ n + 1 := by
@@ -369,18 +378,18 @@ namespace Equiv.Perm
 
 variable {n : ℕ}
 
-/-- **The boundary-count bound.** A chord diagram on `n` boundary points with matching `σ` has
-`m = n - orbitCount σ` bands and at most `m + 1` boundary cycles: adding one band raises the
-number of boundary cycles by at most one. -/
+/-- *The boundary-count bound.* A chord diagram on {lean}`n` boundary points with matching {lean}`σ`
+has {forward_lean}`m = n - orbitCount σ` bands and at most $`m + 1` boundary cycles: adding one band
+raises the number of boundary cycles by at most one. -/
 theorem orbitCount_finRotate_mul_add_orbitCount_le (σ : Perm (Fin n)) :
     orbitCount (finRotate n * σ) + orbitCount σ ≤ n + 1 := by
   have := orbitCount_mul_add_orbitCount_le_orbitCount_add_card (finRotate n) σ
   rw [orbitCount_finRotate, Nat.card_eq_fintype_card, Fintype.card_fin] at this
   split_ifs at this <;> omega
 
-/-- A noncrossing involution other than the identity has an **innermost chord**: a chord
-`{a, σ a}` with `a < σ a` whose arc of the boundary circle from `a` to `σ a` contains no end of
-another chord. -/
+/-- A noncrossing involution other than the identity has an *innermost chord*: a chord
+$`\{a, \sigma(a)\}` with $`a < \sigma a` whose arc of the boundary circle from $`a` to $`\sigma a`
+contains no end of another chord. -/
 theorem IsNoncrossingMatching.exists_forall_apply_eq_self {σ : Perm (Fin n)}
     (hσ : σ.IsNoncrossingMatching) (hinv : Function.Involutive σ) (h1 : σ ≠ 1) :
     ∃ a, a < σ a ∧ ∀ x, a < x → x < σ a → σ x = x := by
@@ -412,8 +421,8 @@ theorem IsNoncrossingMatching.exists_forall_apply_eq_self {σ : Perm (Fin n)}
   · exact (ne_of_lt hax) (σ.injective heq').symm
   · exact hσ hax hxa hgt'
 
-/-- **A noncrossing matching attains the boundary-count bound.** A chord diagram whose `m` bands do
-not interleave has exactly `m + 1` boundary cycles. -/
+/-- *A noncrossing matching attains the boundary-count bound.* A chord diagram whose $`m` bands do
+not interleave has exactly $`m + 1` boundary cycles. -/
 theorem IsNoncrossingMatching.orbitCount_finRotate_mul_add_orbitCount [NeZero n]
     {σ : Perm (Fin n)} (hσ : σ.IsNoncrossingMatching) (hinv : Function.Involutive σ) :
     orbitCount (finRotate n * σ) + orbitCount σ = n + 1 := by
@@ -445,9 +454,9 @@ theorem IsNoncrossingMatching.orbitCount_finRotate_mul_add_orbitCount [NeZero n]
 
 end Equiv.Perm
 
-/-- **The boundary-count criterion for noninterleaving.** A chord diagram on a nonempty boundary
-circle, with matching an involution `σ` and `m = n - orbitCount σ` bands, has exactly `m + 1`
-boundary cycles if and only if no two of its bands interleave. -/
+/-- *The boundary-count criterion for noninterleaving.* A chord diagram on a nonempty boundary
+circle, with matching an involution {lean}`σ` and {forward_lean}`m = n - orbitCount σ` bands, has
+exactly $`m + 1` boundary cycles if and only if no two of its bands interleave. -/
 theorem Function.Involutive.orbitCount_finRotate_mul_add_orbitCount_eq_iff {n : ℕ} [NeZero n]
     {σ : Perm (Fin n)} (hinv : Function.Involutive σ) :
     orbitCount (finRotate n * σ) + orbitCount σ = n + 1 ↔ σ.IsNoncrossingMatching := by
@@ -457,10 +466,11 @@ theorem Function.Involutive.orbitCount_finRotate_mul_add_orbitCount_eq_iff {n : 
   have := orbitCount_finRotate_mul_add_orbitCount_add_two_le hab hb hlt
   omega
 
-/-- **Noninterleaving is a cyclic condition.** An involution of `Fin n` is noncrossing exactly
-when its rotation by one step around the boundary circle is, the chord `{a, σ a}` becoming
-`{finRotate n a, finRotate n (σ a)}`. So the noncrossing condition depends only on the cyclic order
-of the boundary points, not on where the circle is cut open. -/
+/-- *Noninterleaving is a cyclic condition.* An involution of {lean}`Fin n` is noncrossing exactly
+when its rotation by one step around the boundary circle is, the chord $`\{a, \sigma(a)\}` becoming
+$`\{\operatorname{finRotate}(n, a), \operatorname{finRotate}(n, \sigma(a))\}`. So the noncrossing
+condition depends only on the cyclic order of the boundary points, not on where the circle is cut
+open. -/
 theorem Function.Involutive.isNoncrossingMatching_permCongr_finRotate_iff {n : ℕ}
     {σ : Perm (Fin n)} (hinv : Function.Involutive σ) :
     ((finRotate n).permCongr σ).IsNoncrossingMatching ↔ σ.IsNoncrossingMatching := by
@@ -480,8 +490,8 @@ namespace TauCeti.IsPerfectMatching
 
 variable {m : ℕ} {σ : Perm (Fin (2 * m))}
 
-/-- A chord diagram whose `2 * m` boundary points are the ends of `m` bands has at most `m + 1`
-boundary cycles. -/
+/-- A chord diagram whose $`2 \cdot m` boundary points are the ends of {lean}`m` bands has at most
+$`m + 1` boundary cycles. -/
 theorem orbitCount_finRotate_mul_le (hσ : IsPerfectMatching σ) :
     orbitCount (finRotate (2 * m) * σ) ≤ m + 1 := by
   have := σ.orbitCount_finRotate_mul_add_orbitCount_le
@@ -489,8 +499,8 @@ theorem orbitCount_finRotate_mul_le (hσ : IsPerfectMatching σ) :
   rw [Nat.card_eq_fintype_card, Fintype.card_fin] at h
   omega
 
-/-- **The boundary-count criterion for a perfect matching.** A chord diagram whose `2 * m`
-boundary points are the ends of `m ≠ 0` bands has `m + 1` boundary cycles exactly when no two
+/-- *The boundary-count criterion for a perfect matching.* A chord diagram whose $`2 \cdot m`
+boundary points are the ends of $`m \ne 0` bands has $`m + 1` boundary cycles exactly when no two
 bands interleave. -/
 theorem orbitCount_finRotate_mul_eq_iff [NeZero m] (hσ : IsPerfectMatching σ) :
     orbitCount (finRotate (2 * m) * σ) = m + 1 ↔ σ.IsNoncrossingMatching := by

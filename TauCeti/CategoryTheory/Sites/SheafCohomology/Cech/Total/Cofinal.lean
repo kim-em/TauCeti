@@ -6,44 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech hypercohomology of families refined by a system, and cofinal systems
 
-Let `C` be a category with finite products and `E : J → FormalCoproduct C` a system of families
-indexed by a preorder `J`, such that `E j` admits a morphism of families to `E i` whenever
-`i ≤ j`. The Čech hypercohomology for the system,
-`TauCeti.CategoryTheory.cechHypercohomology A E hE n`, is the colimit over `J` of the degree `n`
-cohomologies of the total Čech complexes of the families `E j`.
+Let $`C` be a category with finite products and $`E : J \to \operatorname{FormalCoproduct}(C)` a
+system of families indexed by a preorder $`J`, such that $`E(j)` admits a morphism of families to
+$`E(i)` whenever $`i \le j`. The Čech hypercohomology for the system,
+{name}`TauCeti.CategoryTheory.cechHypercohomology` applied to $`A`, $`E`, $`hE` and $`n`, is the
+colimit over $`J` of the degree $`n` cohomologies of the total Čech complexes of the families
+$`E(j)`.
 
-A morphism of families `φ : U ⟶ V` induces a map on the cohomology of total Čech complexes,
-natural in the presheaf of complexes (`cechTotalComplexHomologyMap`), and any two morphisms of
-families induce the same map (`cechTotalComplexHomologyMap_eq`). Hence, when `J` is directed,
-every family `U` refined by some member of the system has a canonical map `toCechHypercohomology`
-from the cohomology of its total Čech complex to the Čech hypercohomology for the system, which
-depends neither on the refining member nor on the refinement (`toCechHypercohomology_eq`) and is
-natural in morphisms of families. If each of two directed systems refines the other, their Čech
-hypercohomologies are canonically isomorphic (`cechHypercohomologyIso`), compatibly with these
-maps. This is the hypercohomology form of `TauCeti.CategoryTheory.cechCohomologyIso`.
+A morphism of families $`\varphi : U \longrightarrow V` induces a map on the cohomology of total
+Čech complexes, natural in the presheaf of complexes
+({name (full := TauCeti.CategoryTheory.cechTotalComplexHomologyMap)}`cechTotalComplexHomologyMap`),
+and any two morphisms of families induce the same map
+({name (full := TauCeti.CategoryTheory.cechTotalComplexHomologyMap_eq)}`cechTotalComplexHomologyMap_eq`).
+Hence, when $`J` is directed, every family $`U` refined by some member of the system has a canonical
+map {forward (full := TauCeti.CategoryTheory.toCechHypercohomology)}`toCechHypercohomology` from the
+cohomology of its total Čech complex to the Čech hypercohomology for the system, which depends
+neither on the refining member nor on the refinement
+({forward (full := TauCeti.CategoryTheory.toCechHypercohomology_eq)}`toCechHypercohomology_eq`) and
+is natural in morphisms of families. If each of two directed systems refines the other, their Čech
+hypercohomologies are canonically isomorphic
+({forward (full := TauCeti.CategoryTheory.cechHypercohomologyIso)}`cechHypercohomologyIso`),
+compatibly with these maps. This is the hypercohomology form of
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cofinal")}`TauCeti.CategoryTheory.cechCohomologyIso`.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.toCechHypercohomology A E hE n U hU`: the map from the cohomology of the
-  total Čech complex of a family refined by the system to the Čech hypercohomology for the system.
-* `TauCeti.CategoryTheory.cechHypercohomologyComparison A E hE F hF n h`: the map between the Čech
-  hypercohomologies for two systems when every member of the first is refined by one of the
-  second.
-* `TauCeti.CategoryTheory.cechHypercohomologyIso A E hE F hF n h h'`: the isomorphism for two
-  mutually cofinal systems.
+* {forward}`TauCeti.CategoryTheory.toCechHypercohomology` applied to $`A`, $`E`, $`hE`, $`n`, $`U`
+  and $`hU`: the map from the cohomology of the total Čech complex of a family refined by the system
+  to the Čech hypercohomology for the system.
+* {forward}`TauCeti.CategoryTheory.cechHypercohomologyComparison` applied to $`A`, $`E`, $`hE`,
+  $`F`, $`hF`, $`n` and $`h`: the map between the Čech hypercohomologies for two systems when every
+  member of the first is refined by one of the second.
+* {forward}`TauCeti.CategoryTheory.cechHypercohomologyIso` applied to $`A`, $`E`, $`hE`, $`F`,
+  $`hF`, $`n`, $`h` and $`h'`: the isomorphism for two mutually cofinal systems.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.toCechHypercohomology_eq`: `toCechHypercohomology` may be computed
-  through any member of the system refining the family and any refinement.
-* `TauCeti.CategoryTheory.cechTotalComplexHomologyMap_comp_toCechHypercohomology`:
-  `toCechHypercohomology` is natural in morphisms of families.
-* `TauCeti.CategoryTheory.toCechHypercohomology_comp_cechHypercohomologyComparison`: the
-  comparison maps are compatible with `toCechHypercohomology`.
+* {forward}`TauCeti.CategoryTheory.toCechHypercohomology_eq`:
+  {forward (full := TauCeti.CategoryTheory.toCechHypercohomology)}`toCechHypercohomology` may be
+  computed through any member of the system refining the family and any refinement.
+* {forward}`TauCeti.CategoryTheory.cechTotalComplexHomologyMap_comp_toCechHypercohomology`:
+  {forward (full := TauCeti.CategoryTheory.toCechHypercohomology)}`toCechHypercohomology` is natural
+  in morphisms of families.
+* {forward}`TauCeti.CategoryTheory.toCechHypercohomology_comp_cechHypercohomologyComparison`: the
+  comparison maps are compatible with
+  {forward (full := TauCeti.CategoryTheory.toCechHypercohomology)}`toCechHypercohomology`.
 
 ## References
 
@@ -74,11 +88,11 @@ variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] (A : Type u') [Cate
 
 variable [HasColimitsOfShape J A]
 
-/-- For a family `U` refined by some member of the system `E`, the map from the degree `n`
-cohomology of the total Čech complex of `U` to the Čech hypercohomology for the system, natural in
-the presheaf of complexes: the map induced by a refinement of `U` by a member of the system,
-followed by the structure map of that member. For a directed system it depends on neither choice
-(`toCechHypercohomology_eq`). -/
+/-- For a family {lean}`U` refined by some member of the system {lean}`E`, the map from the degree
+{lean}`n` cohomology of the total Čech complex of {lean}`U` to the Čech hypercohomology for the
+system, natural in the presheaf of complexes: the map induced by a refinement of {lean}`U` by a
+member of the system, followed by the structure map of that member. For a directed system it depends
+on neither choice ({forward}`toCechHypercohomology_eq`). -/
 def toCechHypercohomology (U : FormalCoproduct.{w} C) (hU : ∃ j, Nonempty (E j ⟶ U)) :
     cechTotalComplexFunctor U.obj ⋙ HomologicalComplex.homologyFunctor A _ n ⟶
       cechHypercohomology A E hE n :=
@@ -86,8 +100,8 @@ def toCechHypercohomology (U : FormalCoproduct.{w} C) (hU : ∃ j, Nonempty (E j
 
 variable [IsDirectedOrder J]
 
-/-- `toCechHypercohomology` may be computed through any member of the system refining the family,
-and any refinement. -/
+/-- {name}`toCechHypercohomology` may be computed through any member of the system refining the
+family, and any refinement. -/
 theorem toCechHypercohomology_eq (U : FormalCoproduct.{w} C) (j : J) (φ : E j ⟶ U) :
     toCechHypercohomology A E hE n U ⟨j, ⟨φ⟩⟩ =
       cechTotalComplexHomologyMap A n φ ≫ cechHypercohomologyι E hE n j := by
@@ -105,14 +119,14 @@ theorem toCechHypercohomology_eq (U : FormalCoproduct.{w} C) (j : J) (φ : E j �
     ← cechTotalComplexHomologyMap_comp_cechHypercohomologyι E hE n hjk (hE hjk).some,
     reassoc_of% hk]
 
-/-- On a member of the system, `toCechHypercohomology` is the structure map. -/
+/-- On a member of the system, {name}`toCechHypercohomology` is the structure map. -/
 @[simp]
 theorem toCechHypercohomology_self (j : J) (hj : ∃ i, Nonempty (E i ⟶ E j)) :
     toCechHypercohomology A E hE n (E j) hj = cechHypercohomologyι E hE n j := by
   rw [toCechHypercohomology_eq A E hE n (E j) j (𝟙 _), cechTotalComplexHomologyMap_id]
   exact Category.id_comp _
 
-/-- `toCechHypercohomology` is natural in morphisms of families. -/
+/-- {name}`toCechHypercohomology` is natural in morphisms of families. -/
 @[reassoc (attr := simp)]
 theorem cechTotalComplexHomologyMap_comp_toCechHypercohomology {U V : FormalCoproduct.{w} C}
     (φ : V ⟶ U) (hV : ∃ j, Nonempty (E j ⟶ V)) :
@@ -123,10 +137,10 @@ theorem cechTotalComplexHomologyMap_comp_toCechHypercohomology {U V : FormalCopr
     cechTotalComplexHomologyMap_comp]
   exact (Category.assoc _ _ _).symm
 
-/-- The component at a presheaf of complexes `P` of
-`cechTotalComplexHomologyMap_comp_toCechHypercohomology`: the map on the cohomology of total Čech
-complexes of `P` induced by `φ`, followed by the structure map of `V`, is the structure map of
-`U`. -/
+/-- The component at a presheaf of complexes {lean}`P` of
+{name}`cechTotalComplexHomologyMap_comp_toCechHypercohomology`: the map on the cohomology of total
+Čech complexes of {lean}`P` induced by {lean}`φ`, followed by the structure map of {lean}`V`, is the
+structure map of {lean}`U`. -/
 @[reassoc]
 theorem homologyMap_cechTotalComplexMap_comp_toCechHypercohomology_app
     {U V : FormalCoproduct.{w} C} (φ : V ⟶ U) (hV : ∃ j, Nonempty (E j ⟶ V))
@@ -143,9 +157,10 @@ theorem homologyMap_cechTotalComplexMap_comp_toCechHypercohomology_app
 
 variable [IsDirectedOrder K] [HasColimitsOfShape K A]
 
-/-- If every member of the directed system `E` is refined by a member of the directed system `F`,
-the map from the Čech hypercohomology for `E` to the Čech hypercohomology for `F` whose composite
-with the structure map at `j` is `toCechHypercohomology` of the family `E j`. -/
+/-- If every member of the directed system {lean}`E` is refined by a member of the directed system
+{lean}`F`, the map from the Čech hypercohomology for {lean}`E` to the Čech hypercohomology for
+{lean}`F` whose composite with the structure map at $`j` is {name}`toCechHypercohomology` of the
+family $`E(j)`. -/
 def cechHypercohomologyComparison (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j)) :
     cechHypercohomology A E hE n ⟶ cechHypercohomology A F hF n :=
   (isColimitCechHypercohomologyCocone A E hE n).desc
@@ -161,8 +176,8 @@ def cechHypercohomologyComparison (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j)) :
                   (Category.comp_id _).symm } }
 
 omit [IsDirectedOrder J] in
-/-- The comparison map sends the structure map at `j` to `toCechHypercohomology` of the family
-`E j`. -/
+/-- The comparison map sends the structure map at {lean}`j` to {name}`toCechHypercohomology` of the
+family {lean}`E j`. -/
 @[reassoc (attr := simp)]
 theorem cechHypercohomologyι_comp_cechHypercohomologyComparison
     (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j)) (j : J) :
@@ -170,8 +185,8 @@ theorem cechHypercohomologyι_comp_cechHypercohomologyComparison
       toCechHypercohomology A F hF n (E j) (h j) :=
   (isColimitCechHypercohomologyCocone A E hE n).fac _ j
 
-/-- The comparison map is compatible with `toCechHypercohomology` for every family refined by the
-first system. -/
+/-- The comparison map is compatible with {name}`toCechHypercohomology` for every family refined by
+the first system. -/
 @[reassoc (attr := simp)]
 theorem toCechHypercohomology_comp_cechHypercohomologyComparison
     (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j)) (U : FormalCoproduct.{w} C)
@@ -184,10 +199,10 @@ theorem toCechHypercohomology_comp_cechHypercohomologyComparison
     cechHypercohomologyι_comp_cechHypercohomologyComparison,
     cechTotalComplexHomologyMap_comp_toCechHypercohomology]
 
-/-- **Mutually cofinal systems of families have canonically isomorphic Čech hypercohomology.** If
-every member of each of two directed systems of families is refined by a member of the other,
-their Čech hypercohomologies are isomorphic, naturally in the presheaf of complexes and compatibly
-with `toCechHypercohomology` (`toCechHypercohomology_comp_cechHypercohomologyComparison`). -/
+/-- *Mutually cofinal systems of families have canonically isomorphic Čech hypercohomology.* If
+every member of each of two directed systems of families is refined by a member of the other, their
+Čech hypercohomologies are isomorphic, naturally in the presheaf of complexes and compatibly with
+{name}`toCechHypercohomology` ({name}`toCechHypercohomology_comp_cechHypercohomologyComparison`). -/
 def cechHypercohomologyIso (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j))
     (h' : ∀ k, ∃ j, Nonempty (E j ⟶ F k)) :
     cechHypercohomology A E hE n ≅ cechHypercohomology A F hF n where
@@ -204,7 +219,7 @@ def cechHypercohomologyIso (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j))
         (h' k)).trans <|
         (toCechHypercohomology_self A F hF n k _).trans (Category.comp_id _).symm
 
-/-- The forward map of `cechHypercohomologyIso` is the comparison map. -/
+/-- The forward map of {name}`cechHypercohomologyIso` is the comparison map. -/
 @[simp]
 theorem cechHypercohomologyIso_hom (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j))
     (h' : ∀ k, ∃ j, Nonempty (E j ⟶ F k)) :
@@ -212,7 +227,8 @@ theorem cechHypercohomologyIso_hom (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j))
       cechHypercohomologyComparison A E hE F hF n h :=
   (rfl)
 
-/-- The backward map of `cechHypercohomologyIso` is the comparison map in the other direction. -/
+/-- The backward map of {name}`cechHypercohomologyIso` is the comparison map in the other direction.
+-/
 @[simp]
 theorem cechHypercohomologyIso_inv (h : ∀ j, ∃ k, Nonempty (F k ⟶ E j))
     (h' : ∀ k, ∃ j, Nonempty (E j ⟶ F k)) :

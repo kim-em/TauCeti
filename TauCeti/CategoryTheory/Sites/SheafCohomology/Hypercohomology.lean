@@ -10,15 +10,17 @@ public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Adjun
 public import TauCeti.CategoryTheory.Adjunction.Additive
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Terminal
 
+set_option doc.verso true
+
 /-!
 # Hypercohomology of complexes of abelian sheaves
 
-The degree-zero hypercohomology of an object `K` of the derived category of abelian sheaves is
-`Hom(ℤ[0], K)`, the morphisms from the constant integral sheaf placed in degree zero. Its shifts
-are the higher hypercohomology groups. On degree-zero objects they recover ordinary sheaf
-cohomology `Sheaf.functorH`. Along an exact left adjoint with a specified isomorphism between
-the constant integral sheaf and its image, they commute with the total right derived functor of
-the right adjoint.
+The degree-zero hypercohomology of an object $`K` of the derived category of abelian sheaves is
+$`\operatorname{Hom}(\mathbb{Z}[0], K)`, the morphisms from the constant integral sheaf placed in
+degree zero. Its shifts are the higher hypercohomology groups. On degree-zero objects they recover
+ordinary sheaf cohomology {name (full := CategoryTheory.Sheaf.functorH)}`Sheaf.functorH`. Along an
+exact left adjoint with a specified isomorphism between the constant integral sheaf and its image,
+they commute with the total right derived functor of the right adjoint.
 -/
 
 public section
@@ -32,8 +34,9 @@ namespace TauCeti.CategoryTheory
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{v}] [HasDerivedCategory.{w} (Sheaf J AddCommGrpCat.{v})]
 
-/-- Degree-zero hypercohomology, the functor `Hom(ℤ[0], -)` on the derived category of abelian
-sheaves. Its shifts `(hypercohomology (J := J)).shift n` are the higher hypercohomology groups. -/
+/-- Degree-zero hypercohomology, the functor $`\operatorname{Hom}(\mathbb{Z}[0], -)` on the derived
+category of abelian sheaves. Its shifts {forward_lean}`(hypercohomology (J := J)).shift n` are the
+higher hypercohomology groups. -/
 noncomputable abbrev hypercohomology :
     DerivedCategory (Sheaf J AddCommGrpCat.{v}) ⥤ AddCommGrpCat.{w} :=
   preadditiveCoyoneda.obj (Opposite.op ((singleFunctor _ 0).obj
@@ -41,15 +44,15 @@ noncomputable abbrev hypercohomology :
 
 variable [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
 
-/-- On degree-zero objects, degree-`p` hypercohomology is ordinary sheaf cohomology. -/
+/-- On degree-zero objects, degree-{lean}`p` hypercohomology is ordinary sheaf cohomology. -/
 noncomputable def singleFunctorCompHypercohomologyShiftIso (p : ℕ) :
     singleFunctor (Sheaf J AddCommGrpCat.{v}) 0 ⋙
         (hypercohomology (J := J)).shift (p : ℤ) ≅ Sheaf.functorH J p :=
   isoWhiskerLeft _ ((hypercohomology (J := J)).isoShift (p : ℤ)).symm ≪≫
     (Abelian.extFunctorObjIsoPreadditiveCoyoneda _ p).symm ≪≫ extFunctorObjIsoFunctorH p
 
-/-- The comparison with sheaf cohomology undoes the shift identification and takes the `Ext`
-class of the resulting shifted morphism. -/
+/-- The comparison with sheaf cohomology undoes the shift identification and takes the
+$`\operatorname{Ext}` class of the resulting shifted morphism. -/
 lemma singleFunctorCompHypercohomologyShiftIso_hom_app_apply (p : ℕ)
     (F : Sheaf J AddCommGrpCat.{v})
     (x : ((hypercohomology (J := J)).shift (p : ℤ)).obj ((singleFunctor _ 0).obj F)) :

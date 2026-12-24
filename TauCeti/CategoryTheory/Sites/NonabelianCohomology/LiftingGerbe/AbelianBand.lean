@@ -8,17 +8,22 @@ module
 public import TauCeti.CategoryTheory.Sites.AbelianSheafToGrpSheaf
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Band
 
+set_option doc.verso true
+
 /-!
 # The positive band of lifts through an abelian exact sequence
 
-For a monic exact sequence `0 → S.X₁ → S.X₂ → S.X₃` of abelian sheaves, the automorphism group of
-any lift to `S.X₂` of an `S.X₃`-torsor is the group of compatible global sections of `S.X₁`, acting
-by positive translation. This is the case of `Torsor.LiftingFiber.kernelTranslationEquiv` in which
-`ShortComplex.Exact.abelianSheafToGrpSheaf_range_eq_ker` supplies the kernel calculation.
+For a monic exact sequence $`0 \to S.X_1 \to S.X_2 \to S.X_3` of abelian sheaves, the automorphism
+group of any lift to $`S.X_2` of an $`S.X_3`-torsor is the group of compatible global sections of
+$`S.X_1`, acting by positive translation. This is the case of
+{name (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.kernelTranslationEquiv)}`Torsor.LiftingFiber.kernelTranslationEquiv`
+in which
+{name (full := CategoryTheory.ShortComplex.Exact.abelianSheafToGrpSheaf_range_eq_ker)}`ShortComplex.Exact.abelianSheafToGrpSheaf_range_eq_ker`
+supplies the kernel calculation.
 
 ## References
 
-J. S. Milne, *Étale Cohomology*, IV §2, p. 9, for the lifting gerbe with its kernel band.
+J. S. Milne, _Étale Cohomology_, IV §2, p. 9, for the lifting gerbe with its kernel band.
 -/
 
 public noncomputable section
@@ -50,7 +55,8 @@ lemma abelianBandEquiv_def :
       (injective_abelianSheafToGrpSheaf_map_hom_app S.f) hS.abelianSheafToGrpSheaf_range_eq_ker L :=
   (rfl)
 
-/-- The arrow underlying the automorphism attached to `a` is positive translation by `a`. -/
+/-- The arrow underlying the automorphism attached to {lean}`a` is positive translation by
+{lean}`a`. -/
 @[simp]
 lemma abelianBandEquiv_asIso_hom
     (a : (((abelianSheafToGrpSheaf J).obj S.X₁).obj ⋙ forget GrpCat).sections) :
@@ -58,7 +64,8 @@ lemma abelianBandEquiv_asIso_hom
       kernelTranslationHom (fun U ↦ (hS.abelianSheafToGrpSheaf_range_eq_ker U).le) L a := by
   rw [abelianBandEquiv_def, kernelTranslationEquiv_apply, kernelTranslation_asIso_hom]
 
-/-- The abelian band sends `a` to translation by its positive image under the kernel inclusion. -/
+/-- The abelian band sends {lean}`a` to translation by its positive image under the kernel
+inclusion. -/
 lemma abelianBandEquiv_hom_app
     (a : (((abelianSheafToGrpSheaf J).obj S.X₁).obj ⋙ forget GrpCat).sections)
     (U : Cᵒᵖ) (p : L.left.sheaf.obj.obj U) :

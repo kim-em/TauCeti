@@ -7,58 +7,67 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import TauCeti.Combinatorics.Brauer.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-symmetric arc products of Brauer diagrams
 
 When a Brauer diagram acts on the tensor power of a module carrying a symmetric bilinear form, an
-arc carries no sign: the matrix entry of a diagram `D` at a boundary labelling is `1` when the
-labelling is constant on the arcs of `D` and `0` otherwise
-(`TauCeti/Combinatorics/Brauer/Labelling.lean`). For an alternating form, exchanging the two
-endpoints of an arc negates its weight, and reordering two endpoints introduces a permutation sign;
-the two sign changes cancel, so a diagram still has a canonical signed product over its arcs. This
-file builds that signed product, the combinatorial counterpart of a Pfaffian term, for any
-skew-symmetric matrix `W` on the `2 * k` boundary points `Fin k ⊕ Fin k`.
+arc carries no sign: the matrix entry of a diagram $`D` at a boundary labelling is $`1` when the
+labelling is constant on the arcs of $`D` and $`0` otherwise
+({module -checked}`TauCeti.Combinatorics.Brauer.Labelling`). For an alternating form, exchanging the
+two endpoints of an arc negates its weight, and reordering two endpoints introduces a permutation
+sign; the two sign changes cancel, so a diagram still has a canonical signed product over its arcs.
+This file builds that signed product, the combinatorial counterpart of a Pfaffian term, for any
+skew-symmetric matrix $`W` on the $`2 \cdot k` boundary points {forward_lean}`Fin k ⊕ Fin k`.
 
 ## Arc framings
 
-Every Brauer diagram `D` on `k` strands is obtained from the identity diagram `permToBrauer 1` by
-some permutation `π` of the boundary points `Fin k ⊕ Fin k`: `π` sends the `r`-th identity strand
-`(Sum.inl r, Sum.inr r)` to an oriented arc `(π (Sum.inl r), π (Sum.inr r))` of `D`. Such a
-permutation is an **arc framing** of `D` (`TauCeti.BrauerDiagram.IsFraming`, defined together with
-the chosen framing `TauCeti.BrauerDiagram.framing` in `TauCeti/Combinatorics/Brauer/Congr.lean`).
-Two framings of the same diagram differ on the right by an element of the centralizer of
-`Sum.swap`, the hyperoctahedral group permuting the `k` pairs and reversing individual pairs:
+Every Brauer diagram $`D` on $`k` strands is obtained from the identity diagram
+{forward_lean (ns := TauCeti.BrauerDiagram)}`permToBrauer 1` by some permutation $`\pi` of the
+boundary points {forward_lean}`Fin k ⊕ Fin k`: $`\pi` sends the $`r`-th identity strand
+{forward_lean}`(Sum.inl r, Sum.inr r)` to an oriented arc
+$`(\pi(\operatorname{inl}(r)), \pi(\operatorname{inr}(r)))` of $`D`. Such a permutation is an *arc
+framing* of $`D` ({name}`TauCeti.BrauerDiagram.IsFraming`, defined together with the chosen framing
+{name}`TauCeti.BrauerDiagram.framing` in {module}`TauCeti.Combinatorics.Brauer.Congr`). Two framings
+of the same diagram differ on the right by an element of the centralizer of {name}`Sum.swap`, the
+hyperoctahedral group permuting the $`k` pairs and reversing individual pairs:
 
-* permuting the `k` pairs by `Equiv.Perm.sumCongr σ σ` has sign `(sign σ)² = 1` and reindexes the
-  product over the `k` arcs;
-* reversing one pair by `Equiv.swap (Sum.inl r) (Sum.inr r)` has sign `-1` and replaces
-  `W x y` by `W y x = -W x y`.
+* permuting the $`k` pairs by {forward_lean}`Equiv.Perm.sumCongr σ σ` has sign
+  $`\operatorname{sign}(\sigma)^2 = 1` and reindexes the product over the $`k` arcs;
+* reversing one pair by {forward_lean}`Equiv.swap (Sum.inl r : Fin k ⊕ Fin k) (Sum.inr r)` has sign
+  $`-1` and replaces $`W(x, y)` by $`W(y, x) = -W(x, y)`.
 
-Hence for any skew-symmetric matrix `W` (`∀ x y, W y x = -W x y`), the quantity
-`sign π * ∏ r, W (π (Sum.inl r)) (π (Sum.inr r))` depends only on `D`, not on the framing `π`
-(`TauCeti.BrauerDiagram.skewArcProd_eq_of_isFraming`).
+Hence for any skew-symmetric matrix $`W` ($`\forall x\, y,\ W(y, x) = -W(x, y)`), the quantity
+$`\operatorname{sign}(\pi) \cdot \prod_r W(\pi(\operatorname{inl}(r)), \pi(\operatorname{inr}(r)))`
+depends only on $`D`, not on the framing $`\pi`
+({forward}`TauCeti.BrauerDiagram.skewArcProd_eq_of_isFraming`).
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.skewArcProd`: the signed product of the entries of a skew-symmetric
-  boundary matrix `W` over the arcs of `D`.
+* {forward}`TauCeti.BrauerDiagram.skewArcProd`: the signed product of the entries of a
+  skew-symmetric boundary matrix $`W` over the arcs of $`D`.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.skewArcProd_eq_prod_isLowerEnd`: formula for `skewArcProd` indexed by
-  the lower ends of `D`.
-* `TauCeti.BrauerDiagram.skewArcProd_eq_of_isFraming`: **framing independence** of the signed arc
-  product for skew-symmetric `W`.
-* `TauCeti.BrauerDiagram.skewArcProd_permToBrauer`, `TauCeti.BrauerDiagram.skewArcProd_capCup`,
-  `TauCeti.BrauerDiagram.skewArcProd_congr` and `TauCeti.BrauerDiagram.skewArcProd_relabel`: values
-  of the signed arc product on permutation diagrams, cap-cup diagrams and transported diagrams.
+* {forward}`TauCeti.BrauerDiagram.skewArcProd_eq_prod_isLowerEnd`: formula for
+  {forward (full := TauCeti.BrauerDiagram.skewArcProd)}`skewArcProd` indexed by the lower ends of
+  $`D`.
+* {forward}`TauCeti.BrauerDiagram.skewArcProd_eq_of_isFraming`: *framing independence* of the signed
+  arc product for skew-symmetric $`W`.
+* {forward}`TauCeti.BrauerDiagram.skewArcProd_permToBrauer`,
+  {forward}`TauCeti.BrauerDiagram.skewArcProd_capCup`,
+  {forward}`TauCeti.BrauerDiagram.skewArcProd_congr` and
+  {forward}`TauCeti.BrauerDiagram.skewArcProd_relabel`: values of the signed arc product on
+  permutation diagrams, cap-cup diagrams and transported diagrams.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -76,21 +85,22 @@ section SkewArcProd
 
 variable {R : Type*} [CommRing R]
 
-/-- The raw signed product of `W` along a boundary permutation `π`. -/
+/-- The raw signed product of {lean}`W` along a boundary permutation {lean}`π`. -/
 private def rawArcProd (W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R)
     (π : Equiv.Perm (Fin k ⊕ Fin k)) : R :=
   ((Equiv.Perm.sign π : ℤ) : R) * ∏ r : Fin k, W (π (Sum.inl r)) (π (Sum.inr r))
 
-/-- Permuting the `k` arcs simultaneously on the right by `Equiv.Perm.sumCongr σ σ` preserves
-`rawArcProd`. -/
+/-- Permuting the {lean}`k` arcs simultaneously on the right by {lean}`Equiv.Perm.sumCongr σ σ`
+preserves {name}`rawArcProd`. -/
 private theorem rawArcProd_mul_sumCongr (W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R)
     (φ : Equiv.Perm (Fin k ⊕ Fin k)) (σ : Equiv.Perm (Fin k)) :
     rawArcProd W (φ * Equiv.Perm.sumCongr σ σ) = rawArcProd W φ := by
   rw [rawArcProd, rawArcProd, map_mul, Equiv.Perm.sign_sumCongr, Int.units_mul_self, mul_one]
   exact congrArg _ (Equiv.prod_comp σ fun r => W (φ (Sum.inl r)) (φ (Sum.inr r)))
 
-/-- Reversing a subset of arcs via `Equiv.prodCongrLeft τ` preserves `rawArcProd` when `W` is
-skew-symmetric: on each arc `r`, the sign of `τ r : Equiv.Perm Bool` cancels any endpoint swap. -/
+/-- Reversing a subset of arcs via {lean}`Equiv.prodCongrLeft τ` preserves {name}`rawArcProd` when
+{lean}`W` is skew-symmetric: on each arc $`r`, the sign of $`\tau(r)`, a permutation of
+{name}`Bool`, cancels any endpoint swap. -/
 private theorem rawArcProd_mul_prodCongrLeft {W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R}
     (hW : ∀ x y, W y x = -W x y) (φ : Equiv.Perm (Fin k ⊕ Fin k))
     (τ : Fin k → Equiv.Perm Bool) :
@@ -109,21 +119,23 @@ private theorem rawArcProd_mul_prodCongrLeft {W : Matrix (Fin k ⊕ Fin k) (Fin 
   · simp [Equiv.Perm.mul_apply, hτ, Equiv.boolProdEquivSum,
       Equiv.Perm.sign_swap (by decide : false ≠ true), hW (φ (Sum.inl r)) (φ (Sum.inr r))]
 
-/-- **The signed arc product of a Brauer diagram** for a boundary matrix `W`: the product of `W`
-over the oriented arcs of `D.framing`, multiplied by `sign D.framing`. When `W` is skew-symmetric,
-this is independent of the framing (`TauCeti.BrauerDiagram.skewArcProd_eq_of_isFraming`). -/
+/-- *The signed arc product of a Brauer diagram* for a boundary matrix {lean}`W`: the product of
+{lean}`W` over the oriented arcs of {lean}`D.framing`, multiplied by
+{lean}`Equiv.Perm.sign D.framing`. When {lean}`W` is skew-symmetric, this is independent of the
+framing ({forward}`TauCeti.BrauerDiagram.skewArcProd_eq_of_isFraming`). -/
 noncomputable def skewArcProd (D : BrauerDiagram k)
     (W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R) : R :=
   rawArcProd W D.framing
 
-/-- Defining formula of `TauCeti.BrauerDiagram.skewArcProd` in terms of `D.framing`. -/
+/-- Defining formula of {name}`TauCeti.BrauerDiagram.skewArcProd` in terms of {lean}`D.framing`. -/
 theorem skewArcProd_def (D : BrauerDiagram k)
     (W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R) :
     D.skewArcProd W = ((Equiv.Perm.sign D.framing : ℤ) : R) *
       ∏ r : Fin k, W (D.framing (Sum.inl r)) (D.framing (Sum.inr r)) := (rfl)
 
-/-- **Signed arc product indexed by the lower ends of `D`**: `D.skewArcProd W` equals
-`sign D.framing` times the product of `W x (D.val x)` over the lower ends `x` of `D`. -/
+/-- *Signed arc product indexed by the lower ends of {lean}`D`*: {lean}`D.skewArcProd W` equals
+{lean}`Equiv.Perm.sign D.framing` times the product of {lean}`fun x => W x (D.val x)` over the lower
+ends $`x` of {lean}`D`. -/
 theorem skewArcProd_eq_prod_isLowerEnd (D : BrauerDiagram k)
     (W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R) :
     D.skewArcProd W = ((Equiv.Perm.sign D.framing : ℤ) : R) *
@@ -136,15 +148,15 @@ theorem skewArcProd_eq_prod_isLowerEnd (D : BrauerDiagram k)
   refine congrArg _ (Eq.trans ?_ (Equiv.prod_comp e fun x : {x // D.IsLowerEnd x} => W x (D.val x)))
   exact Finset.prod_congr rfl fun r _ => by simp [e, D.isFraming_framing.val_inl r]
 
-/-- Applying a ring homomorphism commutes with `TauCeti.BrauerDiagram.skewArcProd`. -/
+/-- Applying a ring homomorphism commutes with {name}`TauCeti.BrauerDiagram.skewArcProd`. -/
 @[simp]
 theorem map_skewArcProd {S : Type*} [CommRing S] (f : R →+* S) (D : BrauerDiagram k)
     (W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R) :
     f (D.skewArcProd W) = D.skewArcProd (W.map f) := by
   simp [skewArcProd_def]
 
-/-- **Framing independence of the signed arc product**: for a skew-symmetric matrix `W`,
-`D.skewArcProd W` can be computed using *any* framing `π` of `D`. -/
+/-- *Framing independence of the signed arc product*: for a skew-symmetric matrix {lean}`W`,
+{lean}`D.skewArcProd W` can be computed using _any_ framing {lean}`π` of {lean}`D`. -/
 theorem skewArcProd_eq_of_isFraming (D : BrauerDiagram k)
     {W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R} (hW : ∀ x y, W y x = -W x y)
     {π : Equiv.Perm (Fin k ⊕ Fin k)} (hπ : D.IsFraming π) :
@@ -154,8 +166,8 @@ theorem skewArcProd_eq_of_isFraming (D : BrauerDiagram k)
   rw [skewArcProd, hdecomp, rawArcProd_mul_prodCongrLeft hW, rawArcProd_mul_sumCongr]
   rfl
 
-/-- **The signed arc product of a permutation diagram**: `sign σ` times the product of the through
-weights `W (Sum.inl r) (Sum.inr (σ r))`. -/
+/-- *The signed arc product of a permutation diagram*: $`\operatorname{sign}(\sigma)` times the
+product of the through weights {lean}`fun r => W (Sum.inl r) (Sum.inr (σ r))`. -/
 theorem skewArcProd_permToBrauer (σ : Equiv.Perm (Fin k))
     {W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R} (hW : ∀ x y, W y x = -W x y) :
     (permToBrauer σ).skewArcProd W =
@@ -164,9 +176,9 @@ theorem skewArcProd_permToBrauer (σ : Equiv.Perm (Fin k))
     map_one, one_mul]
   rfl
 
-/-- **The signed arc product of a cap-cup diagram** at `a ≠ b`: minus the cap weight
-`W (Sum.inl a) (Sum.inl b)` times the cup weight `W (Sum.inr a) (Sum.inr b)` times the through
-weights off `{a, b}`. -/
+/-- *The signed arc product of a cap-cup diagram* at $`a \ne b`: minus the cap weight
+{lean}`W (Sum.inl a) (Sum.inl b)` times the cup weight {lean}`W (Sum.inr a) (Sum.inr b)` times the
+through weights off {lean}`({a, b} : Finset (Fin k))`. -/
 theorem skewArcProd_capCup {a b : Fin k} (hab : a ≠ b)
     {W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R} (hW : ∀ x y, W y x = -W x y) :
     (capCup a b).skewArcProd W =
@@ -186,7 +198,8 @@ theorem skewArcProd_capCup {a b : Fin k} (hab : a ≠ b)
     have hra : r ≠ a := (Finset.mem_erase.mp (Finset.mem_of_mem_erase hr)).1
     simp [Equiv.swap_apply_of_ne_of_ne, Sum.inl_injective.ne hrb, Sum.inr_injective.ne hra]
 
-/-- **Transporting a diagram along `ρ`** pulls `W` back along `ρ` and multiplies by `sign ρ`. -/
+/-- *Transporting a diagram along {lean}`ρ`* pulls {lean}`W` back along {lean}`ρ` and multiplies by
+$`\operatorname{sign}(\rho)`. -/
 theorem skewArcProd_congr (D : BrauerDiagram k) (ρ : Equiv.Perm (Fin k ⊕ Fin k))
     {W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R} (hW : ∀ x y, W y x = -W x y) :
     skewArcProd (PerfectMatching.congr ρ D) W =
@@ -195,8 +208,8 @@ theorem skewArcProd_congr (D : BrauerDiagram k) (ρ : Equiv.Perm (Fin k ⊕ Fin 
   simp only [map_mul, Units.val_mul, Int.cast_mul, mul_assoc, Matrix.submatrix_apply,
     Equiv.Perm.mul_apply]
 
-/-- **Relabelling a diagram by `(σ, τ)`** pulls `W` back along `Sum.map σ τ` and multiplies by
-`sign σ * sign τ`. -/
+/-- *Relabelling a diagram by $`(\sigma, \tau)`* pulls {lean}`W` back along {lean}`Sum.map σ τ` and
+multiplies by $`\operatorname{sign}(\sigma) \cdot \operatorname{sign}(\tau)`. -/
 theorem skewArcProd_relabel (D : BrauerDiagram k) (σ τ : Equiv.Perm (Fin k))
     {W : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R} (hW : ∀ x y, W y x = -W x y) :
     (D.relabel σ τ).skewArcProd W =

@@ -9,35 +9,40 @@ public import TauCeti.Algebra.Homology.Linear
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit
 public import TauCeti.CategoryTheory.Linear.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearity of Čech cohomology in the coefficient presheaf
 
-Let `A` be an `R`-linear category. The Čech complex of a family is linear in the coefficient
-presheaf (`TauCeti.CategoryTheory.cechComplexFunctor_linear`) and so is homology in each degree
-(`HomologicalComplex.homologyFunctor`), so the Čech cohomology `P ↦ Hⁿ(Č(U, P))` of a fixed
-family is an `R`-linear functor of `P`. Since `colim` and the flip of an objectwise linear functor
-are linear (`CategoryTheory.Limits.colim_linear`, `CategoryTheory.Functor.flip_linear`), the same
+Let $`A` be an $`R`-linear category. The Čech complex of a family is linear in the coefficient
+presheaf ({name}`TauCeti.CategoryTheory.cechComplexFunctor_linear`) and so is homology in each
+degree ({name}`HomologicalComplex.homologyFunctor`), so the Čech cohomology
+$`P \mapsto H^n(\check{C}(U, P))` of a fixed family is an $`R`-linear functor of $`P`. Since
+{name}`CategoryTheory.Limits.colim` and the flip of an objectwise linear functor are linear
+({name}`CategoryTheory.Limits.colim_linear`, {name}`CategoryTheory.Functor.flip_linear`), the same
 holds for the Čech cohomology of a system of families, the colimit over refinements
-(`TauCeti.CategoryTheory.cechCohomology_linear`). In particular, for a sheaf of complex vector
-spaces on a topological space, the map induced on cover-colimit Čech cohomology by `c • φ` is
-`c` times the map induced by `φ`.
+({forward}`TauCeti.CategoryTheory.cechCohomology_linear`). In particular, for a sheaf of complex
+vector spaces on a topological space, the map induced on cover-colimit Čech cohomology by
+$`c \cdot \varphi` is $`c` times the map induced by $`\varphi`.
 
-This is the scalar counterpart of the additivity `TauCeti.CategoryTheory.cechCohomology_additive`.
-It is needed to compare the maps induced on `H¹` by sheaf morphisms that differ by a scalar
-multiple of another, as for the multiplication maps `𝒪_D → 𝒪_E` by `f` and by `f - λ` on a
-Riemann surface (Forster, proof of Theorem 17.3).
+This is the scalar counterpart of the additivity
+{name}`TauCeti.CategoryTheory.cechCohomology_additive`. It is needed to compare the maps induced on
+$`H^1` by sheaf morphisms that differ by a scalar multiple of another, as for the multiplication
+maps $`\mathcal{O}_D \to \mathcal{O}_E` by $`f` and by $`f - \lambda` on a Riemann surface (Forster,
+proof of Theorem 17.3).
 
 ## Main results
 
-* `TauCeti.CategoryTheory.cechCohomologyDiagram_obj_linear`: fixed-family Čech cohomology is
-  linear in the coefficient presheaf.
-* `TauCeti.CategoryTheory.cechCohomology_linear`: Čech cohomology for a system of families is
-  linear in the coefficient presheaf.
+* {forward}`TauCeti.CategoryTheory.cechCohomologyDiagram_obj_linear`: fixed-family Čech cohomology
+  is linear in the coefficient presheaf.
+* {forward}`TauCeti.CategoryTheory.cechCohomology_linear`: Čech cohomology for a system of families
+  is linear in the coefficient presheaf.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§12 and 17.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§12 and 17.
 -/
 
 public section
@@ -64,9 +69,9 @@ instance cechCohomologyDiagram_obj_linear (j : J) :
 
 variable [HasColimitsOfShape J A]
 
-/-- **Čech cohomology is linear in the coefficient presheaf.** For an `R`-linear category `A`, the
-Čech cohomology for a system of families, the colimit over the system of the fixed-family Čech
-cohomologies, is an `R`-linear functor of the coefficient presheaf. -/
+/-- *Čech cohomology is linear in the coefficient presheaf.* For an {lean}`R`-linear category
+{lean}`A`, the Čech cohomology for a system of families, the colimit over the system of the
+fixed-family Čech cohomologies, is an {lean}`R`-linear functor of the coefficient presheaf. -/
 instance cechCohomology_linear : (cechCohomology A E hE n).Linear R :=
   inferInstanceAs (Functor.Linear R ((cechCohomologyDiagram A E hE n).flip ⋙ colim))
 

@@ -19,46 +19,51 @@ public import TauCeti.CategoryTheory.Preadditive.FreeYoneda
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.DegreeZero
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech complexes of injective sheaves
 
-Let `C` be a category with finite products and let `U : ι → C` be a family of objects. For an
-injective presheaf of abelian groups `P` on `C`, and in particular for the underlying presheaf of
-an injective abelian sheaf on a site, the Čech complex `Č(U, P)` is exact in every positive degree
-(`TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_of_injective`). No hypothesis on `U` is
-needed: `U` need not cover anything. This is the input that replaces the flasqueness of injective
-sheaves on a topological space in Leray's acyclicity theorem for a site.
+Let $`C` be a category with finite products and let $`U : \iota \to C` be a family of objects. For
+an injective presheaf of abelian groups $`P` on $`C`, and in particular for the underlying presheaf
+of an injective abelian sheaf on a site, the Čech complex $`\check{C}(U, P)` is exact in every
+positive degree ({forward}`TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_of_injective`). No
+hypothesis on $`U` is needed: $`U` need not cover anything. This is the input that replaces the
+flasqueness of injective sheaves on a topological space in Leray's acyclicity theorem for a site.
 
-The proof is the classical one. Write `ℤ[X]` for the free abelian presheaf on the representable
-presheaf of `X`. Since `P(X) = Hom(ℤ[X], P)` naturally in `X`, the Čech complex of `P` is obtained
-by applying the exact functor `Hom(-, P)` to the complex of presheaves
-`⋯ ⟶ ⨁ ℤ[U (a 0) × U (a 1)] ⟶ ⨁ ℤ[U (a 0)]`, which is the Čech complex of the presheaf
-`X ↦ ℤ[X]` with values in the opposite category. This complex is exact in positive degrees,
-since it is so at every object `W`: there it is the Čech complex of the presheaf `S ↦ ℤ[S]` on
-types for the family of sets `Hom(W, U i)`, because `Hom(W, -)` preserves products
-(`CategoryTheory.Functor.exactAt_cechComplexFunctor_obj_comp_iff`). That complex is exact in
+The proof is the classical one. Write $`\mathbb{Z}[X]` for the free abelian presheaf on the
+representable presheaf of $`X`. Since $`P(X) = \operatorname{Hom}(\mathbb{Z}[X], P)` naturally in
+$`X`, the Čech complex of $`P` is obtained by applying the exact functor $`\operatorname{Hom}(-, P)`
+to the complex of presheaves
+$`\cdots \longrightarrow \bigoplus \mathbb{Z}[U (a 0) \times U (a 1)] \longrightarrow \bigoplus \mathbb{Z}[U (a 0)]`,
+which is the Čech complex of the presheaf $`X \mapsto \mathbb{Z}[X]` with values in the opposite
+category. This complex is exact in positive degrees, since it is so at every object $`W`: there it
+is the Čech complex of the presheaf $`S \mapsto \mathbb{Z}[S]` on types for the family of sets
+$`\operatorname{Hom}(W, U(i))`, because $`\operatorname{Hom}(W, -)` preserves products
+({name}`CategoryTheory.Functor.exactAt_cechComplexFunctor_obj_comp_iff`). That complex is exact in
 positive degrees, by the extra degeneracy of a family with a member receiving a map from the point
-when some `Hom(W, U i)` is nonempty, and because all its terms vanish otherwise.
+when some $`\operatorname{Hom}(W, U(i))` is nonempty, and because all its terms vanish otherwise.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_free_op`: the Čech complex of the free
-  abelian group functor, as a presheaf on types with values in the opposite category, is exact
+* {forward}`TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_free_op`: the Čech complex of the
+  free abelian group functor, as a presheaf on types with values in the opposite category, is exact
   in positive degrees for every family of types.
-* `TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_freeYoneda_op`: the Čech complex of the
-  free abelian presheaves on representables is exact in positive degrees.
-* `TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_of_injective`: the Čech complex of an
-  injective presheaf of abelian groups is exact in positive degrees.
-* `TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_obj_of_injective`: the same for an
+* {forward}`TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_freeYoneda_op`: the Čech complex
+  of the free abelian presheaves on representables is exact in positive degrees.
+* {forward}`TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_of_injective`: the Čech complex of
+  an injective presheaf of abelian groups is exact in positive degrees.
+* {forward}`TauCeti.CategoryTheory.exactAt_cechComplexFunctor_obj_obj_of_injective`: the same for an
   injective abelian sheaf on a site.
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_injective`: for a family covering the
-  terminal object, the augmented Čech complex of an injective abelian sheaf is exact.
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_injective`: for a family covering
+  the terminal object, the augmented Čech complex of an injective abelian sheaf is exact.
 
 ## References
 
-The formalization is adapted from split 5 of the
-[lookahead development](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/SchemeAndStackFoundations/leray-spectral-sequence).
+The formalization is adapted from split 5 of the [lookahead
+development](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/SchemeAndStackFoundations/leray-spectral-sequence).
 
 * [Stacks: Tag 03AU](https://stacks.math.columbia.edu/tag/03AU), proof of Lemma 21.9.6,
   for the free complex of a family and vanishing for injective presheaves.
@@ -80,10 +85,10 @@ section Types
 
 variable {ι : Type v} (S : ι → Type v)
 
-/-- For a family of types `S`, the Čech complex of the presheaf `X ↦ ℤ[X]` on types, with values
-in the opposite category of abelian groups, is exact in positive degrees. If some `S i` is
-nonempty, the point maps to it and the augmented Čech complex is exact; otherwise every product
-`S (a 0) × ⋯ × S (a n)` is empty and every term vanishes. -/
+/-- For a family of types {lean}`S`, the Čech complex of the presheaf $`X \mapsto \mathbb{Z}[X]` on
+types, with values in the opposite category of abelian groups, is exact in positive degrees. If some
+$`S(i)` is nonempty, the point maps to it and the augmented Čech complex is exact; otherwise every
+product $`S(a(0)) \times \cdots \times S(a(n))` is empty and every term vanishes. -/
 theorem exactAt_cechComplexFunctor_obj_free_op (n : ℕ) :
     ((cechComplexFunctor S).obj AddCommGrpCat.free.{v}.op).ExactAt (n + 1) := by
   by_cases h : ∃ i, Nonempty (S i)
@@ -109,10 +114,10 @@ section Presheaf
 
 variable {C : Type u} [Category.{v} C] [HasFiniteProducts C] {ι : Type v} (U : ι → C)
 
-/-- The Čech complex of the presheaf `X ↦ ℤ[X]` of free abelian presheaves on representables, with
-values in the opposite category of presheaves of abelian groups, is exact in positive degrees.
-Evaluated at an object `W`, it is the Čech complex of `S ↦ ℤ[S]` on types for the family of sets
-`Hom(W, U i)`. -/
+/-- The Čech complex of the presheaf $`X \mapsto \mathbb{Z}[X]` of free abelian presheaves on
+representables, with values in the opposite category of presheaves of abelian groups, is exact in
+positive degrees. Evaluated at an object $`W`, it is the Čech complex of $`S \mapsto \mathbb{Z}[S]`
+on types for the family of sets $`\operatorname{Hom}(W, U(i))`. -/
 theorem exactAt_cechComplexFunctor_obj_freeYoneda_op (n : ℕ) :
     ((cechComplexFunctor U).obj
       (yoneda ⋙ (Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free.{v}).op).ExactAt
@@ -139,9 +144,9 @@ theorem exactAt_cechComplexFunctor_obj_freeYoneda_op (n : ℕ) :
     (fun _ _ ↦ inferInstance)]
   exact exactAt_cechComplexFunctor_obj_free_op _ n
 
-/-- **The Čech complex of an injective presheaf is exact in positive degrees**, for every family
-`U`. It is obtained by applying the exact functor `Hom(-, P)` to the Čech complex of the free
-abelian presheaves on representables. -/
+/-- *The Čech complex of an injective presheaf is exact in positive degrees*, for every family
+{lean}`U`. It is obtained by applying the exact functor $`\operatorname{Hom}(-, P)` to the Čech
+complex of the free abelian presheaves on representables. -/
 theorem exactAt_cechComplexFunctor_obj_of_injective (P : Cᵒᵖ ⥤ AddCommGrpCat.{v}) [Injective P]
     (n : ℕ) : ((cechComplexFunctor U).obj P).ExactAt (n + 1) := by
   have := (Injective.injective_iff_preservesEpimorphisms_preadditiveYoneda_obj P).1 inferInstance
@@ -167,9 +172,9 @@ theorem exactAt_cechComplexFunctor_obj_obj_of_injective {J : GrothendieckTopolog
   have : Injective I.obj := (sheafificationAdjunction J _).map_injective I inferInstance
   exact exactAt_cechComplexFunctor_obj_of_injective U I.obj n
 
-/-- For a family covering a terminal object `T`, the augmented Čech complex
-`0 ⟶ I(T) ⟶ Č(U, I)` of an injective abelian sheaf `I` is exact: the sheaf condition gives
-exactness in degree `0`, and injectivity in positive degrees. -/
+/-- For a family covering a terminal object {lean}`T`, the augmented Čech complex
+$`0 \longrightarrow I(T) \longrightarrow \check{C}(U, I)` of an injective abelian sheaf {lean}`I` is
+exact: the sheaf condition gives exactness in degree $`0`, and injectivity in positive degrees. -/
 theorem quasiIso_cechAugmentation_of_injective {J : GrothendieckTopology C}
     [HasSheafify J AddCommGrpCat.{v}] {T : C} (hT : IsTerminal T) (hU : J.CoversTop U)
     (I : Sheaf J AddCommGrpCat.{v}) [Injective I] :

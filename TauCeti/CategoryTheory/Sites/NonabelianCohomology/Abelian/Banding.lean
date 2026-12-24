@@ -30,8 +30,9 @@ $`\operatorname{over}(G, U)` is an equivariant automorphism of every torsor unde
 ({name}`CategoryTheory.Sheaf.Torsor.translationEquiv`). A compatible family of sections of
 $`\operatorname{over}(G, U)` is a section of $`G` over $`U`, because
 {name}`CategoryTheory.Over.mk` of $`\mathrm{id}_U` is a terminal object of the slice
-({name}`CategoryTheory.Sheaf.overSectionsMulEquiv`). No local trivialization of the torsor is used. Pullback of torsors along $`V \longrightarrow U` and conjugation by isomorphisms
-of torsors commute with these translations, which are the two laws of a banding.
+({name}`CategoryTheory.Sheaf.overSectionsMulEquiv`). No local trivialization of the torsor is used.
+Pullback of torsors along $`V \longrightarrow U` and conjugation by isomorphisms of torsors
+commute with these translations, which are the two laws of a banding.
 
 ## Main declarations
 

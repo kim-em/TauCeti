@@ -8,14 +8,16 @@ module
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Ordered.HomotopyEquiv
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Changing the order in the ordered Čech complex
 
 For a family in a thin category with finite products, two linear orders on its index type give
-naturally isomorphic ordered Čech complexes. The comparison extends a cochain alternately to
-all tuples using `fromStrictMonoCechComplex` and then restricts using
-`toStrictMonoCechComplex` for the new order. On each coordinate it therefore carries the sign of
-the permutation sorting that tuple in the old order.
+naturally isomorphic ordered Čech complexes. The comparison extends a cochain alternately to all
+tuples using {name}`TauCeti.CategoryTheory.fromStrictMonoCechComplex` and then restricts using
+{name}`TauCeti.CategoryTheory.toStrictMonoCechComplex` for the new order. On each coordinate it
+therefore carries the sign of the permutation sorting that tuple in the old order.
 
 The comparisons satisfy identity and composition laws on complexes, not just on cohomology.
 They allow an ordered presentation to be used without making its chosen order part of the
@@ -91,7 +93,7 @@ private lemma changeOrder_absorption (o₁ o₂ : LinearOrder ι) :
     simp
 
 /-- The natural isomorphism between ordered Čech complexes for two linear orders on the same
-index type. It extends alternately using `o₁` and restricts using `o₂`. -/
+index type. It extends alternately using {lean}`o₁` and restricts using {lean}`o₂`. -/
 def strictMonoCechComplexChangeOrder (o₁ o₂ : LinearOrder ι) :
     (letI := o₁; strictMonoCechComplexFunctor (A := A) U) ≅
       (letI := o₂; strictMonoCechComplexFunctor U) where
@@ -149,8 +151,8 @@ theorem strictMonoCechComplexChangeOrder_trans (o₁ o₂ o₃ : LinearOrder ι)
     (changeOrder_absorption (A := A) U o₁ o₂)
   simpa only [Category.assoc] using h
 
-/-- The coordinate of the change-of-order map at an `o₂`-increasing tuple is the coordinate of
-its `o₁`-increasing rearrangement, with the inversion sign of that rearrangement. -/
+/-- The coordinate of the change-of-order map at an {lean}`o₂`-increasing tuple is the coordinate of
+its {lean}`o₁`-increasing rearrangement, with the inversion sign of that rearrangement. -/
 @[reassoc]
 theorem strictMonoCechComplexChangeOrder_hom_app_f_π (o₁ o₂ : LinearOrder ι)
     (P : Cᵒᵖ ⥤ A) (n : ℕ)

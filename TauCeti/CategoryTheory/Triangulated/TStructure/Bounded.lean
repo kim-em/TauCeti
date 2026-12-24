@@ -8,44 +8,54 @@ module
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Heart
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
 public import TauCeti.CategoryTheory.Triangulated.TStructure.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded t-structures are determined by their hearts
 
-A t-structure `t` on a pretriangulated category `C` is *bounded* when every object `X` lies in
-`t.le n ⊓ t.ge m` for some integers `n` and `m` (Mathlib's `t.bounded`). Such an object is an
-iterated extension of shifts of objects of the heart, through the truncation triangles of `t`.
-Consequently the coaisles `t.ge n` and the aisles `t.le n` are recovered from the heart, and
-a bounded t-structure is determined by its heart (Bridgeland, *Stability conditions on
-triangulated categories*, the paragraph before Lemma 3.2). This is what makes a bounded heart
-the same datum as a bounded t-structure, as in Bridgeland's Lemma 3.2 and Proposition 5.3.
+A t-structure $`t` on a pretriangulated category $`C` is _bounded_ when every object $`X` lies in
+$`\operatorname{le}_t(n) \sqcap \operatorname{ge}_t(m)` for some integers $`n` and $`m` (Mathlib's
+{name}`CategoryTheory.Triangulated.TStructure.bounded` of $`t`). Such an object is an iterated
+extension of shifts of objects of the heart, through the truncation triangles of $`t`. Consequently
+the coaisles $`\operatorname{ge}_t(n)` and the aisles $`\operatorname{le}_t(n)` are recovered from
+the heart, and a bounded t-structure is determined by its heart (Bridgeland, *Stability conditions
+on triangulated categories*, the paragraph before Lemma 3.2). This is what makes a bounded heart the
+same datum as a bounded t-structure, as in Bridgeland's Lemma 3.2 and Proposition 5.3.
 
-We prove the stronger statement in which only one of the two t-structures is assumed bounded
-and the hearts are only assumed to be contained in one another: if `t` is bounded and
-`t.heart ≤ t'.heart`, then `t = t'`. The two inclusions `t.ge n ≤ t'.ge n` and
-`t.le n ≤ t'.le n` each use only one half of boundedness, and the reverse inclusions follow
-by orthogonality (`CategoryTheory.Triangulated.TStructure.isLE_iff_orthogonal` and
-`CategoryTheory.Triangulated.TStructure.isGE_iff_orthogonal`). The octahedral axiom is not used.
+We prove the stronger statement in which only one of the two t-structures is assumed bounded and the
+hearts are only assumed to be contained in one another: if $`t` is bounded and
+$`\operatorname{heart}(t) \le \operatorname{heart}(t')`, then $`t = t'`. The two inclusions
+$`\operatorname{ge}_t(n) \le \operatorname{ge}_{t'}(n)` and
+$`\operatorname{le}_t(n) \le \operatorname{le}_{t'}(n)` each use only one half of boundedness, and
+the reverse inclusions follow by orthogonality
+({name}`CategoryTheory.Triangulated.TStructure.isLE_iff_orthogonal` and
+{name}`CategoryTheory.Triangulated.TStructure.isGE_iff_orthogonal`). The octahedral axiom is not
+used.
 
 ## Main results
 
-* `CategoryTheory.Triangulated.TStructure.ext`: t-structures with the same aisles and coaisles
-  are equal.
-* `CategoryTheory.Triangulated.TStructure.ge_le_ge_of_heart_le`: if every object is bounded
-  above for `t` and `t.heart ≤ t'.heart`, then `t.ge n ≤ t'.ge n`.
-* `CategoryTheory.Triangulated.TStructure.le_le_le_of_heart_le`: if every object is bounded
-  below for `t` and `t.heart ≤ t'.heart`, then `t.le n ≤ t'.le n`.
-* `CategoryTheory.Triangulated.TStructure.eq_of_heart_le`: a bounded t-structure whose heart is
-  contained in the heart of `t'` is equal to `t'`; in particular, two bounded t-structures with
-  the same heart are equal.
-* `CategoryTheory.Triangulated.TStructure.onBounded_bounded`: the t-structure `t.onBounded` induced
-  on the bounded objects of `t` is bounded.
+* {forward}`CategoryTheory.Triangulated.TStructure.ext`: t-structures with the same aisles and
+  coaisles are equal.
+* {forward}`CategoryTheory.Triangulated.TStructure.ge_le_ge_of_heart_le`: if every object is bounded
+  above for $`t` and $`\operatorname{heart}(t) \le \operatorname{heart}(t')`, then
+  $`\operatorname{ge}_t(n) \le \operatorname{ge}_{t'}(n)`.
+* {forward}`CategoryTheory.Triangulated.TStructure.le_le_le_of_heart_le`: if every object is bounded
+  below for $`t` and $`\operatorname{heart}(t) \le \operatorname{heart}(t')`, then
+  $`\operatorname{le}_t(n) \le \operatorname{le}_{t'}(n)`.
+* {forward}`CategoryTheory.Triangulated.TStructure.eq_of_heart_le`: a bounded t-structure whose
+  heart is contained in the heart of $`t'` is equal to $`t'`; in particular, two bounded
+  t-structures with the same heart are equal.
+* {forward}`CategoryTheory.Triangulated.TStructure.onBounded_bounded`: the t-structure
+  {name}`CategoryTheory.Triangulated.TStructure.onBounded` of $`t` induced on the bounded objects of
+  $`t` is bounded.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   the paragraph before Lemma 3.2.
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982], 1.3.
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_], 1.3.
 -/
 
 public section
@@ -57,7 +67,8 @@ open Limits Pretriangulated
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- Two t-structures with the same aisles `le n` and the same coaisles `ge n` are equal. -/
+/-- Two t-structures with the same aisles $`\operatorname{le}(n)` and the same coaisles
+$`\operatorname{ge}(n)` are equal. -/
 @[ext]
 lemma ext {t t' : TStructure C} (hle : t.le = t'.le) (hge : t.ge = t'.ge) : t = t' := by
   cases t
@@ -68,12 +79,14 @@ lemma ext {t t' : TStructure C} (hle : t.le = t'.le) (hge : t.ge = t'.ge) : t = 
 
 variable (t : TStructure C) {t' : TStructure C}
 
-/-- An object is bounded for `t` when it is `≥ m` and `≤ n` for some integers `m` and `n`. -/
+/-- An object is bounded for {lean}`t` when it is $`\ge m` and $`\le n` for some integers $`m` and
+$`n`. -/
 lemma mem_bounded_iff (X : C) : t.bounded X ↔ (∃ m : ℤ, t.IsGE X m) ∧ ∃ n : ℤ, t.IsLE X n :=
   Iff.rfl
 
-/-- If the heart of `t` is contained in that of `t'`, an object which is both `≤ m` and `≥ m`
-for `t` is both `≤ m` and `≥ m` for `t'`: its shift by `m` lies in the heart. -/
+/-- If the heart of {lean}`t` is contained in that of {lean}`t'`, an object which is both $`\le m`
+and $`\ge m` for {lean}`t` is both $`\le m` and $`\ge m` for {lean}`t'`: its shift by {lean}`m` lies
+in the heart. -/
 private lemma isLE_and_isGE_of_heart_le (h : t.heart ≤ t'.heart) (X : C) (m : ℤ)
     [t.IsLE X m] [t.IsGE X m] : t'.IsLE X m ∧ t'.IsGE X m := by
   have hX : t.heart (X⟦m⟧) := (t.mem_heart_iff _).2
@@ -82,8 +95,9 @@ private lemma isLE_and_isGE_of_heart_le (h : t.heart ≤ t'.heart) (X : C) (m : 
   exact ⟨(t'.isLE_shift_iff X m m 0 (add_zero m)).1 hle,
     (t'.isGE_shift_iff X m m 0 (add_zero m)).1 hge⟩
 
-/-- If every object is bounded above for `t` and the heart of `t` is contained in the heart of
-`t'`, then every object which is `≥ n` for `t` is `≥ n` for `t'`. -/
+/-- If every object is bounded above for {lean}`t` and the heart of {lean}`t` is contained in the
+heart of {lean}`t'`, then every object which is $`\ge n` for {lean}`t` is $`\ge n` for {lean}`t'`.
+-/
 lemma ge_le_ge_of_heart_le (ht : ∀ X, t.minus X) (h : t.heart ≤ t'.heart) (n : ℤ) :
     t.ge n ≤ t'.ge n := by
   -- Induction on an upper bound `n + k` of `X`: the truncation triangle `A ⟶ X ⟶ B ⟶ A⟦1⟧`
@@ -116,8 +130,9 @@ lemma ge_le_ge_of_heart_le (ht : ∀ X, t.minus X) (h : t.heart ≤ t'.heart) (n
     have hA' : t.IsGE A n := t.isGE₁ _ hT n hX (t.isGE_of_ge B (n - 1) (n + k + 1))
     exact t'.isGE₂ _ hT n (ih A hA' hA) hB'
 
-/-- If every object is bounded below for `t` and the heart of `t` is contained in the heart of
-`t'`, then every object which is `≤ n` for `t` is `≤ n` for `t'`. -/
+/-- If every object is bounded below for {lean}`t` and the heart of {lean}`t` is contained in the
+heart of {lean}`t'`, then every object which is $`\le n` for {lean}`t` is $`\le n` for {lean}`t'`.
+-/
 lemma le_le_le_of_heart_le (ht : ∀ X, t.plus X) (h : t.heart ≤ t'.heart) (n : ℤ) :
     t.le n ≤ t'.le n := by
   -- Induction on a lower bound `n - k` of `X`: the truncation triangle `A ⟶ X ⟶ B ⟶ A⟦1⟧`
@@ -150,9 +165,9 @@ lemma le_le_le_of_heart_le (ht : ∀ X, t.plus X) (h : t.heart ≤ t'.heart) (n 
     have : t.IsLE B n := t.isLE₂ _ (rot_of_distTriang _ hT) _ hX hA₁
     exact t'.isLE₂ _ hT n hA' (ih B this hB)
 
-/-- A bounded t-structure `t` whose heart is contained in the heart of a t-structure `t'` is
-equal to `t'`. In particular two bounded t-structures with the same heart are equal
-(Bridgeland, the paragraph before Lemma 3.2). -/
+/-- A bounded t-structure {lean}`t` whose heart is contained in the heart of a t-structure
+{lean}`t'` is equal to {lean}`t'`. In particular two bounded t-structures with the same heart are
+equal (Bridgeland, the paragraph before Lemma 3.2). -/
 theorem eq_of_heart_le (ht : ∀ X, t.bounded X) (h : t.heart ≤ t'.heart) : t = t' := by
   have hge := t.ge_le_ge_of_heart_le (fun X ↦ (ht X).2) h
   have hle := t.le_le_le_of_heart_le (fun X ↦ (ht X).1) h
@@ -169,8 +184,8 @@ theorem eq_of_heart_le (ht : ∀ X, t.bounded X) (h : t.heart ≤ t'.heart) : t 
     exact t'.zero_of_isLE_of_isGE f (n - 1) n (by omega)
       ⟨hle (n - 1) Y ((t.le_iff_isLE Y _).2 hY)⟩ ⟨hX⟩
 
-/-- The t-structure `t.onBounded` induced by `t` on its full subcategory of bounded objects is
-bounded: the t-bounds of an object for `t` are its t-bounds there. -/
+/-- The t-structure {lean}`t.onBounded` induced by {lean}`t` on its full subcategory of bounded
+objects is bounded: the t-bounds of an object for {lean}`t` are its t-bounds there. -/
 lemma onBounded_bounded [IsTriangulated C] (X : t.bounded.FullSubcategory) :
     t.onBounded.bounded X := by
   obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := X.property

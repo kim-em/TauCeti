@@ -8,34 +8,39 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Group.Action.Pointwise.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering a partition from a shifted partition
 
-Let `t` be an element of infinite additive order in an additive cancellative monoid (for instance
-`t = 1` in `ℤ`). If a finite set is split into two blocks `A ∪ B` in two ways, `A ∪ B = C ∪ D`,
-and translating the first block by `t` again gives the same set in both ways,
-`(t +ᵥ A) ∪ B = (t +ᵥ C) ∪ D`, with all unions disjoint, then the two splittings coincide:
-`A = C` and `B = D` (`Finset.eq_and_eq_of_union_eq_of_vadd_finset_union_eq`).
+Let $`t` be an element of infinite additive order in an additive cancellative monoid (for instance
+$`t = 1` in $`\mathbb{Z}`). If a finite set is split into two blocks $`A \cup B` in two ways,
+$`A \cup B = C \cup D`, and translating the first block by $`t` again gives the same set in both
+ways, $`(t +_{v} A) \cup B = (t +_{v} C) \cup D`, with all unions disjoint, then the two splittings
+coincide: $`A = C` and $`B = D` ({forward}`Finset.eq_and_eq_of_union_eq_of_vadd_finset_union_eq`).
 
 The proof compares multiplicities. Subtracting the two partitions shows that the difference of
-the multiplicity functions of `A` and `C` is invariant under translation by `t`; a finitely
+the multiplicity functions of $`A` and $`C` is invariant under translation by $`t`; a finitely
 supported function invariant under translation by an element of infinite order vanishes. In this
 form the statement holds for multisets, with sums in place of disjoint unions
-(`Multiset.eq_of_add_eq_of_map_add_add_eq`).
+({forward}`Multiset.eq_of_add_eq_of_map_add_add_eq`).
 
-For `t = 1` in `ℤ` this is the shifted-partition lemma used to identify Hodge–Tate weights from two
-character twists differing by one (Allen–Calegari–Caraiani–Gee–Helm–Le Hung–Newton–Scholze–Taylor–
-Thorne, *Potential automorphy over CM fields*, Lemma 4.5.2). That lemma also assumes that `A`, `B`,
-`C`, `D` have the same cardinality and that every element of `C` exceeds every element of `D`; the
-multiplicity argument uses neither, and of the four disjointness conditions only two are needed.
+For $`t = 1` in $`\mathbb{Z}` this is the shifted-partition lemma used to identify Hodge–Tate
+weights from two character twists differing by one (Allen–Calegari–Caraiani–Gee–Helm–Le
+Hung–Newton–Scholze–Taylor– Thorne, _Potential automorphy over CM fields_, Lemma 4.5.2). That lemma
+also assumes that $`A`, $`B`, $`C`, $`D` have the same cardinality and that every element of $`C`
+exceeds every element of $`D`; the multiplicity argument uses neither, and of the four disjointness
+conditions only two are needed.
 
 ## Main results
 
-* `Multiset.eq_of_add_eq_of_map_add_add_eq`: if `A + B = C + D` and
-  `A.map (t + ·) + B = C.map (t + ·) + D` with `t` of infinite order, then `A = C`.
-* `Finset.eq_and_eq_of_union_eq_of_vadd_finset_union_eq`: the finite-set version, concluding
-  `A = C` and `B = D`.
+* {forward}`Multiset.eq_of_add_eq_of_map_add_add_eq`: if $`A + B = C + D` and
+  {lean}`∀ {G : Type} [AddCancelMonoid G] (t : G) (A B C D : Multiset G), A.map (t + ·) + B = C.map (t + ·) + D`
+  with $`t` of infinite order, then $`A = C`.
+* {forward}`Finset.eq_and_eq_of_union_eq_of_vadd_finset_union_eq`: the finite-set version,
+  concluding $`A = C` and $`B = D`.
 -/
 
 public section
@@ -46,9 +51,9 @@ variable {G : Type*} [AddCancelMonoid G] {t : G}
 
 namespace Multiset
 
-/-- **Shifted partition recovery** for multisets. If `A + B = C + D` and translating the first
-summand by an element `t` of infinite order preserves the equality,
-`A.map (t + ·) + B = C.map (t + ·) + D`, then `A = C` (and hence `B = D`). -/
+/-- *Shifted partition recovery* for multisets. If $`A + B = C + D` and translating the first
+summand by an element {lean}`t` of infinite order preserves the equality,
+{lean}`A.map (t + ·) + B = C.map (t + ·) + D`, then $`A = C` (and hence $`B = D`). -/
 theorem eq_of_add_eq_of_map_add_add_eq (ht : ¬IsOfFinAddOrder t) {A B C D : Multiset G}
     (h : A + B = C + D) (h' : A.map (t + ·) + B = C.map (t + ·) + D) : A = C := by
   classical
@@ -84,10 +89,10 @@ namespace Finset
 
 variable [DecidableEq G]
 
-/-- **Shifted partition recovery**. Let `t` have infinite order. If `A ∪ B = C ∪ D` and
-`(t +ᵥ A) ∪ B = (t +ᵥ C) ∪ D`, where `C ∪ D` and `(t +ᵥ A) ∪ B` are disjoint unions, then
-`A = C` and `B = D`. The remaining unions `A ∪ B` and `(t +ᵥ C) ∪ D` are then disjoint as well,
-by counting. -/
+/-- *Shifted partition recovery*. Let {lean}`t` have infinite order. If $`A \cup B = C \cup D` and
+{lean}`(t +ᵥ A) ∪ B = (t +ᵥ C) ∪ D`, where $`C \cup D` and {lean}`(t +ᵥ A) ∪ B` are disjoint unions,
+then $`A = C` and $`B = D`. The remaining unions $`A \cup B` and {lean}`(t +ᵥ C) ∪ D` are then
+disjoint as well, by counting. -/
 theorem eq_and_eq_of_union_eq_of_vadd_finset_union_eq (ht : ¬IsOfFinAddOrder t)
     {A B C D : Finset G} (hCD : Disjoint C D) (hAB : Disjoint (t +ᵥ A) B) (h : A ∪ B = C ∪ D)
     (h' : (t +ᵥ A) ∪ B = (t +ᵥ C) ∪ D) : A = C ∧ B = D := by

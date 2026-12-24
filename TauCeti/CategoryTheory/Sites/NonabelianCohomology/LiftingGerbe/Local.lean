@@ -7,29 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local existence and local uniqueness of lifts of a torsor
 
-Let `φ : B ⟶ D` be a homomorphism of sheaves of groups and `P` a `D`-torsor. Lifts of `P` through
-`φ` exist locally, because `P` is locally trivial. If `φ` is locally surjective, two lifts of `P`
-are locally isomorphic: where both have sections, the sections can be chosen locally to have the
-same image in `P`. These are the two local conditions making the groupoids of lifts over the slice
-sites a gerbe. Neither uses commutativity of `B`.
+Let $`\varphi : B \longrightarrow D` be a homomorphism of sheaves of groups and $`P` a $`D`-torsor.
+Lifts of $`P` through $`\varphi` exist locally, because $`P` is locally trivial. If $`\varphi` is
+locally surjective, two lifts of $`P` are locally isomorphic: where both have sections, the sections
+can be chosen locally to have the same image in $`P`. These are the two local conditions making the
+groupoids of lifts over the slice sites a gerbe. Neither uses commutativity of $`B`.
 
 ## Main results
 
-* `Torsor.LiftingFiber.exists_mem_forall_exists_app_eq`: two lifts through a locally surjective
-  homomorphism have, on a covering sieve of every object, sections with the same image in `P`.
-* `Torsor.LiftingFiber.exists_mem_forall_nonempty`: a torsor on the slice site over `U` has lifts
-  over the arrows of a covering sieve of `U`.
-* `Torsor.LiftingFiber.exists_mem_forall_nonempty_iso`: two lifts on the slice site over `U` through
-  a locally surjective homomorphism have isomorphic restrictions along the arrows of a covering
-  sieve of `U`.
+* {forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.exists_mem_forall_exists_app_eq)}`Torsor.LiftingFiber.exists_mem_forall_exists_app_eq`:
+  two lifts through a locally surjective homomorphism have, on a covering sieve of every object,
+  sections with the same image in $`P`.
+* {forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.exists_mem_forall_nonempty)}`Torsor.LiftingFiber.exists_mem_forall_nonempty`:
+  a torsor on the slice site over $`U` has lifts over the arrows of a covering sieve of $`U`.
+* {forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.exists_mem_forall_nonempty_iso)}`Torsor.LiftingFiber.exists_mem_forall_nonempty_iso`:
+  two lifts on the slice site over $`U` through a locally surjective homomorphism have isomorphic
+  restrictions along the arrows of a covering sieve of $`U`.
 
 ## References
 
-J. S. Milne, *Étale Cohomology*, IV §2, p. 9, and J. Giraud, *Cohomologie non abélienne*,
+J. S. Milne, _Étale Cohomology_, IV §2, p. 9, and J. Giraud, _Cohomologie non abélienne_,
 Chapitre IV, for the gerbe of lifts.
 -/
 
@@ -48,8 +52,8 @@ section Site
 variable [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
   {B D : Sheaf J GrpCat.{w}} {φ : B ⟶ D} {P : Torsor D}
 
-/-- Two lifts of `P` through a locally surjective homomorphism have, on the arrows of a covering
-sieve of every object, sections with the same image in `P`. -/
+/-- Two lifts of {lean}`P` through a locally surjective homomorphism have, on the arrows of a
+covering sieve of every object, sections with the same image in {lean}`P`. -/
 theorem exists_mem_forall_exists_app_eq [Sheaf.IsLocallySurjective φ] (L M : LiftingFiber φ P)
     (X : C) : ∃ S ∈ J X, ∀ ⦃Y : C⦄ (f : Y ⟶ X), S f →
       ∃ (q : L.left.sheaf.obj.obj (op Y)) (r : M.left.sheaf.obj.obj (op Y)),
@@ -93,8 +97,8 @@ variable [∀ V, HasWeakSheafify (J.over V) (Type w)]
   [∀ V, (J.over V).WEqualsLocallyBijective (Type w)]
 
 variable (P) in
-/-- A torsor on the slice site over `U` has lifts over the arrows of a covering sieve of `U`, for
-every homomorphism `φ`. -/
+/-- A torsor on the slice site over {lean}`U` has lifts over the arrows of a covering sieve of
+{lean}`U`, for every homomorphism {lean}`φ`. -/
 theorem exists_mem_forall_nonempty : ∃ S ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), S f →
     Nonempty (LiftingFiber
       (((Over.map f).sheafPushforwardContinuous GrpCat.{w} (J.over V) (J.over U)).map φ)
@@ -106,8 +110,8 @@ theorem exists_mem_forall_nonempty : ∃ S ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U
     ⟨_, (Over.mapSection P.sheaf.obj (P.sheaf.obj.map e'.op p)).property⟩
 
 variable {φ} in
-/-- Two lifts of a torsor on the slice site over `U` through a locally surjective homomorphism have
-isomorphic restrictions along the arrows of a covering sieve of `U`. -/
+/-- Two lifts of a torsor on the slice site over {lean}`U` through a locally surjective homomorphism
+have isomorphic restrictions along the arrows of a covering sieve of {lean}`U`. -/
 theorem exists_mem_forall_nonempty_iso [Sheaf.IsLocallySurjective φ] (L M : LiftingFiber φ P) :
     ∃ S ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), S f →
       Nonempty ((restrict (J.over V) (Over.map f) φ P).obj L ≅

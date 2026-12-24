@@ -9,18 +9,20 @@ public import TauCeti.Combinatorics.ButcherTree.Basic
 public import Mathlib.Combinatorics.Enumerative.Bell
 public import Mathlib.Data.Nat.Choose.Multinomial
 
+set_option doc.verso true
+
 /-!
 # Monotone labelling coefficients of Butcher trees
 
 The coefficient of a tree in the Taylor derivative of the exact flow is
-`α(t) = |t|! / (σ(t) γ(t))`. We prove that this division is exact and give a recursion
-for the quotient. See J. C. Butcher, *Numerical Methods for Ordinary Differential
-Equations*, 3rd ed., Theorem 305A, p. 155, and Hairer, Lubich and Wanner, *Geometric
-Numerical Integration*, 2nd ed., (1.27), p. 58.
+$`\alpha(t) = \frac{|t|!}{\sigma(t) \gamma(t)}`. We prove that this division is exact and give a
+recursion for the quotient. See J. C. Butcher, *Numerical Methods for Ordinary Differential
+Equations*, 3rd ed., Theorem 305A, p. 155, and Hairer, Lubich and Wanner, *Geometric Numerical
+Integration*, 2nd ed., (1.27), p. 58.
 
 The root takes the smallest label. Group the remaining labels by the shape of the
-child subtree in which they occur (`Nat.multinomial`). For each shape, partition its
-labels into unordered blocks of equal size (`Nat.uniformBell`), then label each copy
+child subtree in which they occur ({name}`Nat.multinomial`). For each shape, partition its
+labels into unordered blocks of equal size ({name}`Nat.uniformBell`), then label each copy
 independently. Grouping by shape keeps distinct children of the same order separate.
 -/
 
@@ -28,7 +30,7 @@ public section
 
 namespace TauCeti.ButcherTree
 
-/-- The monotone labelling coefficient `α(t)` of a rooted tree. -/
+/-- The monotone labelling coefficient $`\alpha(t)` of a rooted tree. -/
 noncomputable def monotoneLabelingCoeff (t : ButcherTree) : ℕ :=
   t.order.factorial / (t.symmetry * t.density)
 

@@ -7,23 +7,32 @@ module
 
 public import TauCeti.CategoryTheory.Comma.Presheaf.OverYoneda
 public import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves over a representable sheaf
 
-Let `J` be a Grothendieck topology on `C` and `X` an object of `C` whose representable presheaf
-is a sheaf. A presheaf of types `F` on `C` lying over `yoneda.obj X` corresponds, under
-`TauCeti.overYonedaEquivPresheafOver X`, to a presheaf on `Over X`. The first is a sheaf for `J`
-exactly when the second is a sheaf for the induced topology `J.over X`. The proof identifies
-`F` with the presheaf `T ↦ Σ (h : T ⟶ X), F (T, h)` of `CategoryTheory.Over.sigmaPresheaf` and
-applies `CategoryTheory.Over.isSheaf_over_iff_isSheaf_sigmaPresheaf`.
+Let $`J` be a Grothendieck topology on $`C` and $`X` an object of $`C` whose representable presheaf
+is a sheaf. A presheaf of types $`F` on $`C` lying over $`\operatorname{yoneda}(X)` corresponds,
+under {name}`TauCeti.overYonedaEquivPresheafOver` applied to $`X`, to a presheaf on
+$`\operatorname{Over}(X)`. The first is a sheaf for $`J` exactly when the second is a sheaf for
+the induced topology
+{name}`CategoryTheory.GrothendieckTopology.over` of $`J` at $`X`. The proof identifies $`F` with the
+presheaf $`T \mapsto \Sigma (h : T \longrightarrow X), F (T, h)` of
+{name}`CategoryTheory.Over.sigmaPresheaf` and applies
+{name}`CategoryTheory.Over.isSheaf_over_iff_isSheaf_sigmaPresheaf`.
 
 ## Main declarations
 
-* `CategoryTheory.Over.sigmaPresheafOverYonedaEquivPresheafOverIso F`: the presheaf on `C`
-  assembled from the presheaf on `Over X` attached to `F` is isomorphic to `F.left`.
-* `CategoryTheory.GrothendieckTopology.isSheaf_overYonedaEquivPresheafOver_iff`: `F.left` is a
-  sheaf for `J` if and only if the attached presheaf on `Over X` is a sheaf for `J.over X`.
+* {name}`CategoryTheory.Over.sigmaPresheafOverYonedaEquivPresheafOverIso` applied to $`F`: the
+  presheaf on $`C` assembled from the presheaf on $`\operatorname{Over}(X)` attached to $`F` is
+  isomorphic to {name}`CategoryTheory.Comma.left` of $`F`.
+* {forward}`CategoryTheory.GrothendieckTopology.isSheaf_overYonedaEquivPresheafOver_iff`:
+  {name}`CategoryTheory.Comma.left` of $`F` is a sheaf for $`J` if and only if the attached presheaf
+  on $`\operatorname{Over}(X)` is a sheaf for {name}`CategoryTheory.GrothendieckTopology.over` of
+  $`J` at $`X`.
 -/
 
 public section
@@ -38,9 +47,10 @@ variable {C : Type u} [Category.{v} C] {X : C}
 
 namespace Over
 
-/-- The presheaf `T ↦ Σ (h : T ⟶ X), P (T, h)` on `C` built from the presheaf `P` on `Over X`
-attached to a presheaf `F` over `yoneda.obj X` is isomorphic to `F.left`: a section of `F.left`
-over `T` determines its image `h` in `yoneda.obj X`. -/
+/-- The presheaf $`T \mapsto \Sigma (h : T \longrightarrow X), P (T, h)` on {lean}`C` built from the
+presheaf $`P` on {lean}`Over X` attached to a presheaf {lean}`F` over {lean}`yoneda.obj X` is
+isomorphic to {lean}`F.left`: a section of {lean}`F.left` over $`T` determines its image $`h` in
+{lean}`yoneda.obj X`. -/
 noncomputable def sigmaPresheafOverYonedaEquivPresheafOverIso (F : Over (yoneda.obj X)) :
     Over.sigmaPresheaf ((overYonedaEquivPresheafOver X).functor.obj F) ≅ F.left :=
   NatIso.ofComponents (fun T ↦ Equiv.toIso
@@ -54,16 +64,16 @@ noncomputable def sigmaPresheafOverYonedaEquivPresheafOverIso (F : Over (yoneda.
     -- `F.left.map f u.val` by definition (`OverPresheafAux.OverArrows.map₂_val`).
     (fun _ ↦ rfl)
 
-/-- The isomorphism `sigmaPresheafOverYonedaEquivPresheafOverIso F` forgets the morphism to `X`
-of a pair. -/
+/-- The isomorphism {lean}`sigmaPresheafOverYonedaEquivPresheafOverIso F` forgets the morphism to
+{lean}`X` of a pair. -/
 @[simp]
 lemma sigmaPresheafOverYonedaEquivPresheafOverIso_hom_app_apply (F : Over (yoneda.obj X))
     (T : Cᵒᵖ) (x : (Over.sigmaPresheaf ((overYonedaEquivPresheafOver X).functor.obj F)).obj T) :
     (sigmaPresheafOverYonedaEquivPresheafOverIso F).hom.app T x = x.2.val :=
   (rfl)
 
-/-- The inverse of `sigmaPresheafOverYonedaEquivPresheafOverIso F` pairs a section `y` of `F.left`
-with its image in `yoneda.obj X`. -/
+/-- The inverse of {lean}`sigmaPresheafOverYonedaEquivPresheafOverIso F` pairs a section {lean}`y`
+of {lean}`F.left` with its image in {lean}`yoneda.obj X`. -/
 @[simp]
 lemma sigmaPresheafOverYonedaEquivPresheafOverIso_inv_app_apply_fst (F : Over (yoneda.obj X))
     (T : Cᵒᵖ) (y : F.left.obj T) :
@@ -72,8 +82,9 @@ lemma sigmaPresheafOverYonedaEquivPresheafOverIso_inv_app_apply_fst (F : Over (y
 
 end Over
 
-/-- If `yoneda.obj X` is a sheaf for `J`, then a presheaf `F` over `yoneda.obj X` is a sheaf for
-`J` exactly when the corresponding presheaf on `Over X` is a sheaf for `J.over X`. -/
+/-- If {lean}`yoneda.obj X` is a sheaf for {lean}`J`, then a presheaf {lean}`F` over
+{lean}`yoneda.obj X` is a sheaf for {lean}`J` exactly when the corresponding presheaf on
+{lean}`Over X` is a sheaf for {lean}`J.over X`. -/
 theorem GrothendieckTopology.isSheaf_overYonedaEquivPresheafOver_iff (J : GrothendieckTopology C)
     (hX : Presieve.IsSheaf J (CategoryTheory.yoneda.obj X))
     (F : Over (CategoryTheory.yoneda.obj X)) :

@@ -7,28 +7,38 @@ module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.LiftingGerbe.Band
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.RestrictionComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the groupoids of lifts of a torsor
 
-Let `u : E ⥤ C` be a continuous and cocontinuous functor between sites, such as `Over.map f` or
-`Over.forget U` for slice sites. For a homomorphism `φ : B ⟶ D` of sheaves of groups on `C` and a
-`D`-torsor `P`, `Torsor.LiftingFiber.restrict` sends a lift `(Q, α)` of `P` through `φ` to the
-restriction of `Q`, with the restriction of `α` composed with the comparison
-`Torsor.mapRestrictCanonicalIso`. These are the restriction functors between the fibres of the
-lifting gerbe of `P`.
+Let $`u : E \to C` be a continuous and cocontinuous functor between sites, such as
+{name (full := CategoryTheory.Over.map)}`Over.map` $`f` or
+{name (full := CategoryTheory.Over.forget)}`Over.forget` $`U` for slice sites. For a homomorphism
+$`\varphi : B \longrightarrow D` of sheaves of groups on $`C` and a $`D`-torsor $`P`,
+{forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.restrict)}`Torsor.LiftingFiber.restrict`
+sends a lift $`(Q, \alpha)` of $`P` through $`\varphi` to the restriction of $`Q`, with the
+restriction of $`\alpha` composed with the comparison
+{name (full := CategoryTheory.Sheaf.Torsor.mapRestrictCanonicalIso)}`Torsor.mapRestrictCanonicalIso`.
+These are the restriction functors between the fibres of the lifting gerbe of $`P`.
 
 ## Main results
 
-* `Torsor.LiftingFiber.restrict_mapAut_kernelTranslation` and
-  `Torsor.LiftingFiber.restrict_mapAut_kernelTranslationEquiv`: restriction commutes with the
-  positive band, for the restriction of compatible sections of the kernel.
-* `Torsor.LiftingFiber.restrictTrivialIso`: the restriction of the trivial lift is the trivial lift
-  of the restricted homomorphism, over the trivialization `Torsor.restrictTrivialIso`.
+* {forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.restrict_mapAut_kernelTranslation)}`Torsor.LiftingFiber.restrict_mapAut_kernelTranslation`
+  and
+  {forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.restrict_mapAut_kernelTranslationEquiv)}`Torsor.LiftingFiber.restrict_mapAut_kernelTranslationEquiv`:
+  restriction commutes with the positive band, for the restriction of compatible sections of the
+  kernel.
+* {forward (full := CategoryTheory.Sheaf.Torsor.LiftingFiber.restrictTrivialIso)}`Torsor.LiftingFiber.restrictTrivialIso`:
+  the restriction of the trivial lift is the trivial lift of the restricted homomorphism, over the
+  trivialization
+  {name (full := CategoryTheory.Sheaf.Torsor.restrictTrivialIso)}`Torsor.restrictTrivialIso`.
 
 ## References
 
-J. S. Milne, *Étale Cohomology*, IV §2, p. 9, for the lifting gerbe with its kernel band.
+J. S. Milne, _Étale Cohomology_, IV §2, p. 9, for the lifting gerbe with its kernel band.
 -/
 
 public noncomputable section
@@ -46,12 +56,13 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [HasWeakSheafify K (Type w)] [K.WEqualsLocallyBijective (Type w)]
   {A B D : Sheaf J GrpCat.{w}}
 
-/-- Restriction of lifts along a continuous and cocontinuous functor `u`: a lift `(Q, α)` of `P`
-through `φ` restricts to a lift of the restriction of `P` through the restriction of `φ`.
+/-- Restriction of lifts along a continuous and cocontinuous functor {lean}`u`: a lift
+$`(Q, \alpha)` of {lean}`P` through {lean}`φ` restricts to a lift of the restriction of {lean}`P`
+through the restriction of {lean}`φ`.
 
 The body is exposed because the torsor underlying the restricted lift is, by definition, the
-restriction of `Q`: the statements of `restrict_map_left` and `toMap_restrict_obj_hom` rely on it.
-Use these lemmas rather than unfolding it. -/
+restriction of $`Q`: the statements of {forward}`restrict_map_left` and
+{forward}`toMap_restrict_obj_hom` rely on it. Use these lemmas rather than unfolding it. -/
 @[expose] def restrict (φ : B ⟶ D) (P : Torsor D) :
     LiftingFiber φ P ⥤ LiftingFiber ((u.sheafPushforwardContinuous GrpCat.{w} K J).map φ)
       (P.restrict K u) where
@@ -97,8 +108,8 @@ lemma toMap_restrict_obj_hom (L : LiftingFiber φ P) :
   exact (L.left.toMap_mapRestrictCanonicalIso_hom_assoc u φ _).trans
     ((congrArg (_ ≫ ·) (restrictMap_hom K u L.hom)).trans (Functor.map_comp _ _ _).symm)
 
-/-- On sections, the structure isomorphism of a restricted lift sends the image of `q` to the value
-of the structure isomorphism of the lift at the image of `q`. -/
+/-- On sections, the structure isomorphism of a restricted lift sends the image of {lean}`q` to the
+value of the structure isomorphism of the lift at the image of {lean}`q`. -/
 lemma restrict_obj_hom_app_toMap (L : LiftingFiber φ P) (U : Eᵒᵖ)
     (q : L.left.sheaf.obj.obj (u.op.obj U)) :
     ((restrict K u φ P).obj L).hom.hom.hom.app U

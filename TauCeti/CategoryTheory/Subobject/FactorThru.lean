@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Subobject.FactorThru
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorizations through subobjects
@@ -18,14 +21,14 @@ unique because its representing arrow is a monomorphism.
 
 ## Main declarations
 
-* `CategoryTheory.Subobject.factors_comp_iff_of_isSplitEpi`: precomposition by a split
+* {forward}`CategoryTheory.Subobject.factors_comp_iff_of_isSplitEpi`: precomposition by a split
   epimorphism does not change whether a morphism factors through a subobject.
-* `CategoryTheory.Subobject.factors_comp_of_factors`: morphisms carrying `P` into `Q` and `Q`
-  into `R` compose to a morphism carrying `P` into `R`.
-* `CategoryTheory.Subobject.factors_mapIsoToOrderIso_iff`: factoring through a subobject
+* {forward}`CategoryTheory.Subobject.factors_comp_of_factors`: morphisms carrying $`P` into $`Q` and
+  $`Q` into $`R` compose to a morphism carrying $`P` into $`R`.
+* {forward}`CategoryTheory.Subobject.factors_mapIsoToOrderIso_iff`: factoring through a subobject
   transported along an isomorphism of ambient objects.
-* `CategoryTheory.Subobject.factors_iff_existsUnique`: factoring through a subobject is equivalent
-  to the existence of a unique lift.
+* {forward}`CategoryTheory.Subobject.factors_iff_existsUnique`: factoring through a subobject is
+  equivalent to the existence of a unique lift.
 -/
 
 public section
@@ -39,22 +42,22 @@ universe v u
 variable {C : Type u} [Category.{v} C] {X Y Z : C}
 
 /-- Factoring through a subobject is unchanged after precomposing with a split epimorphism, such
-as an isomorphism or the morphism `eqToHom h` induced by an equality of objects. -/
+as an isomorphism or the morphism $`\operatorname{eqToHom}(h)` induced by an equality of objects. -/
 @[simp]
 theorem factors_comp_iff_of_isSplitEpi (P : Subobject Z) (g : X ⟶ Y) [IsSplitEpi g]
     (f : Y ⟶ Z) : P.Factors (g ≫ f) ↔ P.Factors f :=
   ⟨fun h ↦ by simpa using factors_of_factors_right (section_ g) h, factors_of_factors_right g⟩
 
-/-- If `f` carries the subobject `P` into `Q` and `g` carries `Q` into `R`, then `f ≫ g` carries
-`P` into `R`. -/
+/-- If {lean}`f` carries the subobject {lean}`P` into {lean}`Q` and {lean}`g` carries {lean}`Q` into
+{lean}`R`, then $`f \gg g` carries {lean}`P` into {lean}`R`. -/
 theorem factors_comp_of_factors {P : Subobject X} {Q : Subobject Y} {R : Subobject Z}
     {f : X ⟶ Y} {g : Y ⟶ Z} (hf : Q.Factors (P.arrow ≫ f)) (hg : R.Factors (Q.arrow ≫ g)) :
     R.Factors (P.arrow ≫ f ≫ g) := by
   rw [← Category.assoc, ← factorThru_arrow _ _ hf, Category.assoc]
   exact factors_of_factors_right _ hg
 
-/-- A morphism factors through the image of a subobject under an isomorphism `e` of ambient
-objects exactly when its composite with `e.inv` factors through the original subobject. -/
+/-- A morphism factors through the image of a subobject under an isomorphism {lean}`e` of ambient
+objects exactly when its composite with {lean}`e.inv` factors through the original subobject. -/
 theorem factors_mapIsoToOrderIso_iff (e : Y ≅ Z)
     (P : Subobject Y) (f : X ⟶ Z) :
     (Subobject.mapIsoToOrderIso e P).Factors f ↔ P.Factors (f ≫ e.inv) := by

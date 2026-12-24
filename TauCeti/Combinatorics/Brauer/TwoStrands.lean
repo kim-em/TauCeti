@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Brauer.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer diagrams on at most two strands
 
 On few strands the Brauer diagrams can be listed. This file lists them, and reads off the
 multiplication table that the loop-weighted stacking of
-`TauCeti/Combinatorics/Brauer/Compose.lean` and `TauCeti/Combinatorics/Brauer/LoopCount.lean`
+{module}`TauCeti.Combinatorics.Brauer.Compose` and {module}`TauCeti.Combinatorics.Brauer.LoopCount`
 gives them.
 
-What decides the list is the count `TauCeti.card_brauerDiagram`: there are `(2 * k - 1)‼`
-Brauer diagrams on `k` strands. On `k ≤ 1` strands that count is `1`, so the identity diagram is
-the only diagram (`TauCeti.BrauerDiagram.eq_permToBrauer_one_of_le_one`). On two strands it is
-`3`, and the three diagrams
+What decides the list is the count {name}`TauCeti.card_brauerDiagram`: there are $`(2k - 1)!!`
+Brauer diagrams on $`k` strands. On $`k \le 1` strands that count is $`1`, so the identity diagram
+is the only diagram ({forward}`TauCeti.BrauerDiagram.eq_permToBrauer_one_of_le_one`). On two strands
+it is $`3`, and the three diagrams
 
-`1` (two through strands), `s` (the crossing), and `e` (the cap on the bottom together with the
+$`1` (two through strands), $`s` (the crossing), and $`e` (the cap on the bottom together with the
 cup on the top),
 
 are pairwise distinct, hence all of them
-(`TauCeti.BrauerDiagram.univ_two` and
-`TauCeti.BrauerDiagram.eq_permToBrauer_one_or_eq_permToBrauer_swap_or_eq_capCup`).
+({forward}`TauCeti.BrauerDiagram.univ_two` and
+{forward}`TauCeti.BrauerDiagram.eq_permToBrauer_one_or_eq_permToBrauer_swap_or_eq_capCup`).
 
-Their nine products are then Brauer's relations for `B₂(δ)`. On the diagram basis `1` is a
-two-sided identity, `s` composed with itself is `1`, and `e` absorbs every diagram from either
-side (`TauCeti.composeDiagram_capCup_left_two` and `TauCeti.composeDiagram_capCup_right_two`).
-The loop-weighted multiplication `D₁ * D₂ = δ ^ middleLoopCount D₁ D₂ • composeDiagram D₁ D₂` of
-`B₂(δ)` differs from that stacking for the product of `e` with itself alone, where exactly one
-loop closes up in the middle (`TauCeti.middleLoopCount_two`). So the relations of `B₂(δ)` read
-`s * s = 1`, `s * e = e = e * s` and `e * e = δ • e`.
+Their nine products are then Brauer's relations for $`B_2(\delta)`. On the diagram basis $`1` is a
+two-sided identity, $`s` composed with itself is $`1`, and $`e` absorbs every diagram from either
+side ({forward}`TauCeti.composeDiagram_capCup_left_two` and
+{forward}`TauCeti.composeDiagram_capCup_right_two`). The loop-weighted multiplication
+$`D_1 \cdot D_2 = \delta^{\operatorname{middleLoopCount}(D_1, D_2)} \cdot \operatorname{composeDiagram}(D_1, D_2)`
+of $`B_2(\delta)` differs from that stacking for the product of $`e` with itself alone, where
+exactly one loop closes up in the middle ({forward}`TauCeti.middleLoopCount_two`). So the relations
+of $`B_2(\delta)` read $`s \cdot s = 1`, $`s \cdot e = e = e \cdot s` and
+$`e \cdot e = \delta \cdot e`.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.eq_permToBrauer_one_of_le_one`: on at most one strand the identity
+* {forward}`TauCeti.BrauerDiagram.eq_permToBrauer_one_of_le_one`: on at most one strand the identity
   diagram is the only diagram.
-* `TauCeti.permToBrauer_one_ne_permToBrauer_swap`: the identity diagram and the crossing are
-  different, which together with `TauCeti.permToBrauer_ne_capCup` makes the three diagrams
+* {forward}`TauCeti.permToBrauer_one_ne_permToBrauer_swap`: the identity diagram and the crossing
+  are different, which together with {name}`TauCeti.permToBrauer_ne_capCup` makes the three diagrams
   pairwise distinct.
-* `TauCeti.BrauerDiagram.univ_two` and
-  `TauCeti.BrauerDiagram.eq_permToBrauer_one_or_eq_permToBrauer_swap_or_eq_capCup`: **the three
-  Brauer diagrams on two strands**, as an enumeration of the whole type and as a case
+* {forward}`TauCeti.BrauerDiagram.univ_two` and
+  {forward}`TauCeti.BrauerDiagram.eq_permToBrauer_one_or_eq_permToBrauer_swap_or_eq_capCup`: *the
+  three Brauer diagrams on two strands*, as an enumeration of the whole type and as a case
   distinction.
-* `TauCeti.composeDiagram_capCup_left_two` and `TauCeti.composeDiagram_capCup_right_two`: on two
-  strands the cap-cup diagram absorbs every diagram from either side.
-* `TauCeti.middleLoopCount_two`: on two strands a loop closes up in the middle only for the
+* {forward}`TauCeti.composeDiagram_capCup_left_two` and
+  {forward}`TauCeti.composeDiagram_capCup_right_two`: on two strands the cap-cup diagram absorbs
+  every diagram from either side.
+* {forward}`TauCeti.middleLoopCount_two`: on two strands a loop closes up in the middle only for the
   product of the cap-cup diagram with itself, where exactly one does.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 -/
 
 public section
@@ -67,7 +73,7 @@ namespace BrauerDiagram
 
 /-! ### At most one strand -/
 
-/-- **On at most one strand the identity diagram is the only Brauer diagram.** -/
+/-- *On at most one strand the identity diagram is the only Brauer diagram.* -/
 theorem eq_permToBrauer_one_of_le_one {k : ℕ} (D : BrauerDiagram k) (hk : k ≤ 1) :
     D = permToBrauer 1 := by
   have hcard : Fintype.card (BrauerDiagram k) ≤ 1 := by
@@ -90,8 +96,8 @@ theorem permToBrauer_one_ne_permToBrauer_swap :
 
 namespace BrauerDiagram
 
-/-- **The enumeration of the Brauer diagrams on two strands**: the identity diagram, the crossing
-and the cap-cup diagram, which are three in number as `TauCeti.card_brauerDiagram` asks. -/
+/-- *The enumeration of the Brauer diagrams on two strands*: the identity diagram, the crossing
+and the cap-cup diagram, which are three in number as {name}`TauCeti.card_brauerDiagram` asks. -/
 theorem univ_two : (Finset.univ : Finset (BrauerDiagram 2)) =
     {permToBrauer 1, permToBrauer (Equiv.swap 0 1), capCup 0 1} := by
   have hswap : permToBrauer (Equiv.swap (0 : Fin 2) 1) ≠ capCup 0 1 :=
@@ -106,7 +112,7 @@ theorem univ_two : (Finset.univ : Finset (BrauerDiagram 2)) =
     card_brauerDiagram]
   decide
 
-/-- **The three Brauer diagrams on two strands**: the identity diagram, the crossing, and the
+/-- *The three Brauer diagrams on two strands*: the identity diagram, the crossing, and the
 cap-cup diagram. -/
 theorem eq_permToBrauer_one_or_eq_permToBrauer_swap_or_eq_capCup (D : BrauerDiagram 2) :
     D = permToBrauer 1 ∨ D = permToBrauer (Equiv.swap 0 1) ∨ D = capCup 0 1 := by
@@ -125,8 +131,8 @@ end BrauerDiagram
 
 /-! ### The multiplication table on two strands -/
 
-/-- **The cap-cup diagram absorbs on the left**: on two strands, stacking any diagram underneath
-`e` gives `e` back. -/
+/-- *The cap-cup diagram absorbs on the left*: on two strands, stacking any diagram underneath
+$`e` gives $`e` back. -/
 @[simp]
 theorem composeDiagram_capCup_left_two (D : BrauerDiagram 2) :
     composeDiagram (capCup 0 1) D = capCup 0 1 := by
@@ -135,8 +141,8 @@ theorem composeDiagram_capCup_left_two (D : BrauerDiagram 2) :
   · exact composeDiagram_capCup_permToBrauer_swap 0 1
   · exact composeDiagram_capCup_capCup 0 1
 
-/-- **The cap-cup diagram absorbs on the right**: on two strands, stacking any diagram above `e`
-gives `e` back. -/
+/-- *The cap-cup diagram absorbs on the right*: on two strands, stacking any diagram above $`e`
+gives $`e` back. -/
 @[simp]
 theorem composeDiagram_capCup_right_two (D : BrauerDiagram 2) :
     composeDiagram D (capCup 0 1) = capCup 0 1 := by
@@ -145,10 +151,10 @@ theorem composeDiagram_capCup_right_two (D : BrauerDiagram 2) :
   · exact composeDiagram_permToBrauer_swap_capCup 0 1
   · exact composeDiagram_capCup_capCup 0 1
 
-/-- **The loop rule on two strands**: the only product of Brauer diagrams on two strands that
-closes a loop up in the middle is `e * e`, which closes exactly one. So the loop-weighted
-multiplication of `B₂(δ)` is the stacking of diagrams with the single correction
-`e * e = δ • e`. -/
+/-- *The loop rule on two strands*: the only product of Brauer diagrams on two strands that
+closes a loop up in the middle is $`e \cdot e`, which closes exactly one. So the loop-weighted
+multiplication of $`B_2(\delta)` is the stacking of diagrams with the single correction
+$`e \cdot e = \delta \cdot e`. -/
 @[simp]
 theorem middleLoopCount_two (D₁ D₂ : BrauerDiagram 2) :
     middleLoopCount D₁ D₂ = if D₁ = capCup 0 1 ∧ D₂ = capCup 0 1 then 1 else 0 := by
@@ -171,9 +177,9 @@ theorem middleLoopCount_two (D₁ D₂ : BrauerDiagram 2) :
     simp [h₁]
 
 /-! The four products of permutation diagrams complete the table. They are instances of
-`TauCeti.composeDiagram_permToBrauer`, so no name is claimed for them; what the `example`s record
-is that the general relations do assemble into the table of `B₂(δ)`, with `1` a two-sided identity
-and `s * s = 1`. -/
+{name}`TauCeti.composeDiagram_permToBrauer`, so no name is claimed for them; what the examples
+record is that the general relations do assemble into the table of $`B_2(\delta)`, with $`1` a
+two-sided identity and $`s \cdot s = 1`. -/
 
 -- `1 * 1 = 1`.
 example : composeDiagram (permToBrauer (1 : Equiv.Perm (Fin 2))) (permToBrauer 1) =

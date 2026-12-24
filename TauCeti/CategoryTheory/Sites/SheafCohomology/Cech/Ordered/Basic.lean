@@ -12,60 +12,77 @@ import Mathlib.Order.Hom.PowersetCard
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 import TauCeti.Data.Finset.Sort
 import TauCeti.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Čech complex
 
-Let `C` be a category with finite products, let `U : ι → C` be a family of objects indexed by a
-preordered type `ι`, and let `P : Cᵒᵖ ⥤ A` be a presheaf with values in a preadditive category
-with products. Mathlib's Čech complex `Č(U, P)` (`CategoryTheory.cechComplexFunctor`) has in
-degree `n` the product, over all tuples `a : Fin (n + 1) → ι`, of `P(U (a 0) × ⋯ × U (a n))`,
-including tuples with repeated indices. The *ordered* Čech complex `Čₒ(U, P)` keeps only the
-strictly increasing tuples `a 0 < ⋯ < a n`, with the same alternating differential: the factor
-indexed by `k` of the differential of a cochain `s` is
-`∑ m, (-1) ^ m • s (k ∘ m.succAbove)`, restricted from `∏ⱼ U (k (m.succAbove j))` to
-`∏ⱼ U (k j)`. Deleting an entry of a strictly increasing tuple leaves a strictly increasing tuple,
-so this differential only involves factors of `Čₒ(U, P)`.
+Let $`C` be a category with finite products, let $`U : \iota \to C` be a family of objects indexed
+by a preordered type $`\iota`, and let $`P : C^{\mathrm{op}} \to A` be a presheaf with values in a
+preadditive category with products. Mathlib's Čech complex $`\check{C}(U, P)`
+({name}`CategoryTheory.cechComplexFunctor`) has in degree $`n` the product, over all tuples
+$`a : \operatorname{Fin}(n + 1) \to \iota`, of $`P(U(a(0)) \times \cdots \times U(a(n)))`, including
+tuples with repeated indices. The _ordered_ Čech complex $`\check{C}_{o}(U, P)` keeps only the
+strictly increasing tuples $`a 0 < \cdots < a n`, with the same alternating differential: the factor
+indexed by $`k` of the differential of a cochain $`s` is
+$`\sum_m (-1)^m \cdot s(k \circ \operatorname{succAbove}(m))`, restricted from
+$`\prod_j U(k(\operatorname{succAbove}(m, j)))` to $`\prod_j U(k(j))`. Deleting an entry of a
+strictly increasing tuple leaves a strictly increasing tuple, so this differential only involves
+factors of $`\check{C}_{o}(U, P)`.
 
-For a linear order on `ι`, for instance a well-ordering of the index set of an open cover, this is
-the ordered Čech complex of the Stacks Project. It is much smaller than `Č(U, P)`: when `ι` has
-`N` elements its terms vanish in degrees `n ≥ N` (`isZero_strictMonoCechComplexFunctor_obj_X`), and
-for the empty family it is zero in every degree. For a cover by two opens indexed by `0 < 1` it is
-`P(U 0) × P(U 1) ⟶ P(U 0 × U 1)`, `(a, b) ↦ b - a` (suitably restricted), and nothing else.
+For a linear order on $`\iota`, for instance a well-ordering of the index set of an open cover, this
+is the ordered Čech complex of the Stacks Project. It is much smaller than $`\check{C}(U, P)`: when
+$`\iota` has $`N` elements its terms vanish in degrees $`n \ge N`
+({forward (full := TauCeti.CategoryTheory.isZero_strictMonoCechComplexFunctor_obj_X)}`isZero_strictMonoCechComplexFunctor_obj_X`),
+and for the empty family it is zero in every degree. For a cover by two opens indexed by $`0 < 1` it
+is $`P(U 0) \times P(U 1) \longrightarrow P(U 0 \times U 1)`, $`(a, b) \mapsto b - a` (suitably
+restricted), and nothing else.
 
-Strictly increasing tuples are then the same as finite sets of indices, and `Čₒ(U, P)` is
-isomorphic (`strictMonoCechComplexIso`) to the ordered Čech complex
-`CategoryTheory.Functor.orderedCechComplex` of the functor `s ↦ P(∏_{i ∈ s} U i)` on finite sets of
-indices (`presheafCechFunctor`), formed in `Aᵒᵖ` and brought back to `A`; the description of the
-two-index case above is `CategoryTheory.Functor.ι_orderedCechComplex_d_pair` on that side. The
-tuple indexing of `Čₒ(U, P)` is what makes it a quotient of `Č(U, P)` and lets it be defined for a
-preorder.
+Strictly increasing tuples are then the same as finite sets of indices, and $`\check{C}_{o}(U, P)`
+is isomorphic
+({forward (full := TauCeti.CategoryTheory.strictMonoCechComplexIso)}`strictMonoCechComplexIso`) to
+the ordered Čech complex {name}`CategoryTheory.Functor.orderedCechComplex` of the functor
+$`s \mapsto P(\prod_{i \in s} U i)` on finite sets of indices
+({forward (full := TauCeti.CategoryTheory.presheafCechFunctor)}`presheafCechFunctor`), formed in
+$`A^{\mathrm{op}}` and brought back to $`A`; the description of the two-index case above is
+{name}`CategoryTheory.Functor.ι_orderedCechComplex_d_pair` on that side. The tuple indexing of
+$`\check{C}_{o}(U, P)` is what makes it a quotient of $`\check{C}(U, P)` and lets it be defined for
+a preorder.
 
 Restricting a Čech cochain to the strictly increasing tuples is a map of complexes
-`Č(U, P) ⟶ Čₒ(U, P)`, natural in `P` (`toStrictMonoCechComplex`), which is split surjective in every
-degree. That the differential of `Čₒ(U, P)` squares to zero is deduced from this: precomposed with
-the surjection from `Č(U, P)`, it is the image of the square of the differential of `Č(U, P)`.
+$`\check{C}(U, P) \longrightarrow \check{C}_{o}(U, P)`, natural in $`P`
+({forward (full := TauCeti.CategoryTheory.toStrictMonoCechComplex)}`toStrictMonoCechComplex`), which
+is split surjective in every degree. That the differential of $`\check{C}_{o}(U, P)` squares to zero
+is deduced from this: precomposed with the surjection from $`\check{C}(U, P)`, it is the image of
+the square of the differential of $`\check{C}(U, P)`.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.strictMonoCechComplexFunctor U`: the ordered Čech complex functor
-  `(Cᵒᵖ ⥤ A) ⥤ CochainComplex A ℕ` of the family `U`.
-* `TauCeti.CategoryTheory.toStrictMonoCechComplex U`: the natural map `Č(U, P) ⟶ Čₒ(U, P)` which
-  restricts a cochain to the strictly increasing tuples.
-* `TauCeti.CategoryTheory.strictMonoCechComplexIso U P`: for a linear order on `ι`, the isomorphism
-  of `Čₒ(U, P)` with the ordered Čech complex of `presheafCechFunctor U P` indexed by finite sets.
+* {forward}`TauCeti.CategoryTheory.strictMonoCechComplexFunctor` applied to $`U`: the ordered Čech
+  complex functor $`(C^{\mathrm{op}} \to A) \to \operatorname{CochainComplex}(A, \mathbb{N})` of the
+  family $`U`.
+* {forward}`TauCeti.CategoryTheory.toStrictMonoCechComplex` applied to $`U`: the natural map
+  $`\check{C}(U, P) \longrightarrow \check{C}_{o}(U, P)` which restricts a cochain to the strictly
+  increasing tuples.
+* {forward}`TauCeti.CategoryTheory.strictMonoCechComplexIso` applied to $`U` and $`P`: for a linear
+  order on $`\iota`, the isomorphism of $`\check{C}_{o}(U, P)` with the ordered Čech complex of
+  {forward (full := TauCeti.CategoryTheory.presheafCechFunctor)}`presheafCechFunctor` applied to
+  $`U` and $`P` indexed by finite sets.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.isLimitStrictMonoCechComplexFan`: the degree `n` term of the ordered
-  Čech complex is the product of its factors, with projections `strictMonoCechComplexπ`.
-* `TauCeti.CategoryTheory.strictMonoCechComplexFunctor_obj_d_comp_π`: the differential of the
-  ordered Čech complex is the alternating sum of the restrictions along the coface maps.
-* `TauCeti.CategoryTheory.toStrictMonoCechComplex_app_f_π`: the factor of
-  `toStrictMonoCechComplex` indexed by a strictly increasing tuple is the projection onto that
-  factor of `Č(U, P)`.
-* `TauCeti.CategoryTheory.isZero_strictMonoCechComplexFunctor_obj_X`: for a family indexed by a
-  finite type with at most `n` elements, the ordered Čech complex vanishes in degree `n`.
+* {forward}`TauCeti.CategoryTheory.isLimitStrictMonoCechComplexFan`: the degree $`n` term of the
+  ordered Čech complex is the product of its factors, with projections
+  {forward (full := TauCeti.CategoryTheory.strictMonoCechComplexπ)}`strictMonoCechComplexπ`.
+* {forward}`TauCeti.CategoryTheory.strictMonoCechComplexFunctor_obj_d_comp_π`: the differential of
+  the ordered Čech complex is the alternating sum of the restrictions along the coface maps.
+* {forward}`TauCeti.CategoryTheory.toStrictMonoCechComplex_app_f_π`: the factor of
+  {forward (full := TauCeti.CategoryTheory.toStrictMonoCechComplex)}`toStrictMonoCechComplex`
+  indexed by a strictly increasing tuple is the projection onto that factor of $`\check{C}(U, P)`.
+* {forward}`TauCeti.CategoryTheory.isZero_strictMonoCechComplexFunctor_obj_X`: for a family indexed
+  by a finite type with at most $`n` elements, the ordered Čech complex vanishes in degree $`n`.
 
 ## References
 
@@ -92,15 +109,16 @@ variable [Preorder ι]
 
 /-! ### The terms and the differential -/
 
-/-- The restriction of a degree `n` cochain of the Čech complex to the strictly increasing tuples:
-the degree `n` component of `toStrictMonoCechComplex`. -/
+/-- The restriction of a degree {lean}`n` cochain of the Čech complex to the strictly increasing
+tuples: the degree {lean}`n` component of {forward}`toStrictMonoCechComplex`. -/
 private def toStrictMonoCechX (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     (∏ᶜ fun a : Fin (n + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) ⟶
       ∏ᶜ fun a : {a : Fin (n + 1) → ι // StrictMono a} ↦ P.obj (op (∏ᶜ fun j ↦ U (a.val j))) :=
   Pi.map' Subtype.val fun _ ↦ 𝟙 _
 
-/-- `toStrictMonoCechX` is split surjective, as the reindexing of a product along the injection
-`Subtype.val` (`isSplitEpi_piMap'`): a cochain on the strictly increasing tuples extends by zero. -/
+/-- {name}`toStrictMonoCechX` is split surjective, as the reindexing of a product along the
+injection {name}`Subtype.val` ({name}`isSplitEpi_piMap'`): a cochain on the strictly increasing
+tuples extends by zero. -/
 private lemma isSplitEpi_toStrictMonoCechX (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     IsSplitEpi (toStrictMonoCechX U P n) :=
   isSplitEpi_piMap' (fun a : Fin (n + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) Subtype.val
@@ -113,10 +131,12 @@ private abbrev cechD (P : Cᵒᵖ ⥤ A) (n : ℕ) :
       ∏ᶜ fun a : Fin (n + 2) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j))) :=
   ((cechComplexFunctor U).obj P).d n (n + 1)
 
-/-- The differential of the ordered Čech complex `Čₒ(U, P)` from degree `n` to degree `n + 1`.
-Its factor indexed by a strictly increasing tuple `k` is the alternating sum, over the entries `m`
-of `k`, of the factor indexed by `k ∘ m.succAbove`, restricted along the projection
-`U (k 0) × ⋯ × U (k (n + 1)) ⟶ ∏ⱼ U (k (m.succAbove j))` (`strictMonoCechComplexD_π`). -/
+/-- The differential of the ordered Čech complex $`\check{C}_{o}(U, P)` from degree {lean}`n` to
+degree $`n + 1`. Its factor indexed by a strictly increasing tuple $`k` is the alternating sum, over
+the entries $`m` of $`k`, of the factor indexed by $`k \circ \operatorname{succAbove}(m)`,
+restricted along the projection
+$`U(k(0)) \times \cdots \times U(k(n + 1)) \longrightarrow \prod_j U(k(\operatorname{succAbove}(m, j)))`
+({forward (full := TauCeti.CategoryTheory.strictMonoCechComplexD_π)}`strictMonoCechComplexD_π`). -/
 private def strictMonoCechComplexD (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     (∏ᶜ fun a : {a : Fin (n + 1) → ι // StrictMono a} ↦ P.obj (op (∏ᶜ fun j ↦ U (a.val j)))) ⟶
       ∏ᶜ fun a : {a : Fin (n + 2) → ι // StrictMono a} ↦ P.obj (op (∏ᶜ fun j ↦ U (a.val j))) :=
@@ -125,7 +145,7 @@ private def strictMonoCechComplexD (P : Cᵒᵖ ⥤ A) (n : ℕ) :
         {a : Fin (n + 1) → ι // StrictMono a}) ≫
       P.map (Pi.lift fun x ↦ Pi.π (fun j ↦ U (k.val j)) (m.succAbove x)).op)
 
-/-- The factor indexed by `k` of the differential of the ordered Čech complex. -/
+/-- The factor indexed by {lean}`k` of the differential of the ordered Čech complex. -/
 @[reassoc]
 private lemma strictMonoCechComplexD_π (P : Cᵒᵖ ⥤ A) (n : ℕ)
     (k : {a : Fin (n + 2) → ι // StrictMono a}) :
@@ -172,12 +192,13 @@ private lemma pi_map_comp_strictMonoCechComplexD {P Q : Cᵒᵖ ⥤ A} (α : P �
 
 /-! ### The ordered Čech complex functor -/
 
-/-- The ordered Čech complex functor of a family `U : ι → C` indexed by a preordered type. It sends
-a presheaf `P` to the cochain complex `Čₒ(U, P)` whose degree `n` term is the product, over the
-strictly increasing tuples `a : Fin (n + 1) → ι`, of `P(U (a 0) × ⋯ × U (a n))`
-(`isLimitStrictMonoCechComplexFan`, with projections `strictMonoCechComplexπ`), with the
-alternating differential (`strictMonoCechComplexFunctor_obj_d_comp_π`). A morphism of presheaves
-acts factorwise (`strictMonoCechComplexFunctor_map_f_π`). -/
+/-- The ordered Čech complex functor of a family $`U : \iota \to C` indexed by a preordered type. It
+sends a presheaf $`P` to the cochain complex $`\check{C}_{o}(U, P)` whose degree $`n` term is the
+product, over the strictly increasing tuples $`a : \operatorname{Fin}(n + 1) \to \iota`, of
+$`P(U(a(0)) \times \cdots \times U(a(n)))` ({forward}`isLimitStrictMonoCechComplexFan`, with
+projections {forward}`strictMonoCechComplexπ`), with the alternating differential
+({forward}`strictMonoCechComplexFunctor_obj_d_comp_π`). A morphism of presheaves acts factorwise
+({forward}`strictMonoCechComplexFunctor_map_f_π`). -/
 def strictMonoCechComplexFunctor : (Cᵒᵖ ⥤ A) ⥤ CochainComplex A ℕ where
   obj P := CochainComplex.of
     (fun n ↦ ∏ᶜ fun a : {a : Fin (n + 1) → ι // StrictMono a} ↦ P.obj (op (∏ᶜ fun j ↦ U (a.val j))))
@@ -195,21 +216,22 @@ def strictMonoCechComplexFunctor : (Cᵒᵖ ⥤ A) ⥤ CochainComplex A ℕ wher
     ext n : 2
     simp
 
-/-- The projection of the degree `n` term of the ordered Čech complex `Čₒ(U, P)` onto the factor
-`P(U (a 0) × ⋯ × U (a n))` of a strictly increasing tuple `a`. -/
+/-- The projection of the degree {lean}`n` term of the ordered Čech complex $`\check{C}_{o}(U, P)`
+onto the factor $`P(U(a(0)) \times \cdots \times U(a(n)))` of a strictly increasing tuple {lean}`a`.
+-/
 def strictMonoCechComplexπ (P : Cᵒᵖ ⥤ A) {n : ℕ} (a : {a : Fin (n + 1) → ι // StrictMono a}) :
     ((strictMonoCechComplexFunctor U).obj P).X n ⟶ P.obj (op (∏ᶜ fun j ↦ U (a.val j))) :=
   Pi.π _ a
 
-/-- The morphism into the degree `n` term of the ordered Čech complex `Čₒ(U, P)` with the given
-factors. -/
+/-- The morphism into the degree {lean}`n` term of the ordered Čech complex $`\check{C}_{o}(U, P)`
+with the given factors. -/
 def strictMonoCechComplexLift (P : Cᵒᵖ ⥤ A) {n : ℕ} {W : A}
     (f : ∀ a : {a : Fin (n + 1) → ι // StrictMono a}, W ⟶ P.obj (op (∏ᶜ fun j ↦ U (a.val j)))) :
     W ⟶ ((strictMonoCechComplexFunctor U).obj P).X n :=
   Pi.lift f
 
-/-- The morphism `strictMonoCechComplexLift U P f` has factor `f a` at the strictly increasing
-tuple `a`. -/
+/-- The morphism {lean}`strictMonoCechComplexLift U P f` has factor {lean}`f a` at the strictly
+increasing tuple {lean}`a`. -/
 @[reassoc (attr := simp)]
 theorem strictMonoCechComplexLift_π (P : Cᵒᵖ ⥤ A) {n : ℕ} {W : A}
     (f : ∀ a : {a : Fin (n + 1) → ι // StrictMono a}, W ⟶ P.obj (op (∏ᶜ fun j ↦ U (a.val j))))
@@ -217,8 +239,9 @@ theorem strictMonoCechComplexLift_π (P : Cᵒᵖ ⥤ A) {n : ℕ} {W : A}
     strictMonoCechComplexLift U P f ≫ strictMonoCechComplexπ U P a = f a :=
   Pi.lift_comp_π f a
 
-/-- The projections `strictMonoCechComplexπ` exhibit the degree `n` term of the ordered Čech complex
-as the product of the `P(U (a 0) × ⋯ × U (a n))` over the strictly increasing tuples `a`. -/
+/-- The projections {name}`strictMonoCechComplexπ` exhibit the degree {lean}`n` term of the ordered
+Čech complex as the product of the $`P(U(a(0)) \times \cdots \times U(a(n)))` over the strictly
+increasing tuples $`a`. -/
 def isLimitStrictMonoCechComplexFan (P : Cᵒᵖ ⥤ A) (n : ℕ) :
     IsLimit (Fan.mk (((strictMonoCechComplexFunctor U).obj P).X n)
       (strictMonoCechComplexπ U P (n := n))) :=
@@ -247,10 +270,11 @@ private lemma strictMonoCechComplexFunctor_obj_d (P : Cᵒᵖ ⥤ A) (n : ℕ) :
   exact CochainComplex.of_d _ _ n
 
 /-- The differential of the ordered Čech complex is the alternating sum of the restrictions along
-the coface maps: the factor of `((strictMonoCechComplexFunctor U).obj P).d n (n + 1)` indexed by a
-strictly increasing tuple `k` is the alternating sum over `m` of the factor indexed by
-`k ∘ m.succAbove`, restricted along the projection
-`U (k 0) × ⋯ × U (k (n + 1)) ⟶ ∏ⱼ U (k (m.succAbove j))`. -/
+the coface maps: the factor of {lean}`((strictMonoCechComplexFunctor U).obj P).d n (n + 1)` indexed
+by a strictly increasing tuple {lean}`k` is the alternating sum over $`m` of the factor indexed by
+$`k \circ \operatorname{succAbove}(m)`, restricted along the projection
+$`U(k(0)) \times \cdots \times U(k(n + 1)) \longrightarrow \prod_j U(k(\operatorname{succAbove}(m, j)))`.
+-/
 @[reassoc]
 theorem strictMonoCechComplexFunctor_obj_d_comp_π (P : Cᵒᵖ ⥤ A) (n : ℕ)
     (k : {a : Fin (n + 2) → ι // StrictMono a}) :
@@ -263,9 +287,9 @@ theorem strictMonoCechComplexFunctor_obj_d_comp_π (P : Cᵒᵖ ⥤ A) (n : ℕ)
   rw [strictMonoCechComplexFunctor_obj_d]
   exact strictMonoCechComplexD_π U P n k
 
-/-- A morphism of presheaves `α : P ⟶ Q` acts on the ordered Čech complexes factorwise: the factor
-of `((strictMonoCechComplexFunctor U).map α).f n` indexed by `a` is the component of `α` at
-`U (a 0) × ⋯ × U (a n)`. -/
+/-- A morphism of presheaves $`\alpha : P \longrightarrow Q` acts on the ordered Čech complexes
+factorwise: the factor of {lean}`((strictMonoCechComplexFunctor U).map α).f n` indexed by {lean}`a`
+is the component of {lean}`α` at $`U(a(0)) \times \cdots \times U(a(n))`. -/
 @[reassoc (attr := simp)]
 theorem strictMonoCechComplexFunctor_map_f_π {P Q : Cᵒᵖ ⥤ A} (α : P ⟶ Q) (n : ℕ)
     (a : {a : Fin (n + 1) → ι // StrictMono a}) :
@@ -274,9 +298,9 @@ theorem strictMonoCechComplexFunctor_map_f_π {P Q : Cᵒᵖ ⥤ A} (α : P ⟶ 
   dsimp only [strictMonoCechComplexFunctor, strictMonoCechComplexπ]
   exact Pi.map_π _ a
 
-/-- For a family indexed by a finite type with at most `n` elements, the ordered Čech complex
-vanishes in degree `n`: there is no strictly increasing tuple `Fin (n + 1) → ι`. In particular,
-for the empty family the ordered Čech complex is zero in every degree. -/
+/-- For a family indexed by a finite type with at most {lean}`n` elements, the ordered Čech complex
+vanishes in degree {lean}`n`: there is no strictly increasing tuple {lean}`Fin (n + 1) → ι`. In
+particular, for the empty family the ordered Čech complex is zero in every degree. -/
 theorem isZero_strictMonoCechComplexFunctor_obj_X [Finite ι] {n : ℕ} (hn : Nat.card ι ≤ n)
     (P : Cᵒᵖ ⥤ A) : IsZero (((strictMonoCechComplexFunctor U).obj P).X n) := by
   rw [IsZero.iff_id_eq_zero]
@@ -287,7 +311,7 @@ theorem isZero_strictMonoCechComplexFunctor_obj_X [Finite ι] {n : ℕ} (hn : Na
 
 /-! ### Restriction to the strictly increasing tuples -/
 
-/-- The component at `P` of `toStrictMonoCechComplex`. -/
+/-- The component at {lean}`P` of {forward}`toStrictMonoCechComplex`. -/
 private def toStrictMonoCechComplexApp (P : Cᵒᵖ ⥤ A) :
     (cechComplexFunctor U).obj P ⟶ (strictMonoCechComplexFunctor U).obj P :=
   CochainComplex.ofHom (toStrictMonoCechX U P) fun n ↦ by
@@ -302,10 +326,11 @@ private lemma toStrictMonoCechComplexApp_f_π (P : Cᵒᵖ ⥤ A) (n : ℕ)
   -- `toStrictMonoCechX U P n`, and `strictMonoCechComplexπ U P a` is `Pi.π _ a`
   (Pi.map'_comp_π _ _ a).trans (Category.comp_id _)
 
-/-- The map of complexes `Č(U, P) ⟶ Čₒ(U, P)` from the Čech complex to the ordered Čech complex,
-natural in the presheaf `P`. It restricts a cochain to the strictly increasing tuples: its factor
-indexed by such a tuple `a` is the projection of `Č(U, P)` onto the factor indexed by `a`
-(`toStrictMonoCechComplex_app_f_π`). It is split surjective in every degree. -/
+/-- The map of complexes $`\check{C}(U, P) \longrightarrow \check{C}_{o}(U, P)` from the Čech
+complex to the ordered Čech complex, natural in the presheaf $`P`. It restricts a cochain to the
+strictly increasing tuples: its factor indexed by such a tuple $`a` is the projection of
+$`\check{C}(U, P)` onto the factor indexed by $`a` ({forward}`toStrictMonoCechComplex_app_f_π`). It
+is split surjective in every degree. -/
 def toStrictMonoCechComplex : cechComplexFunctor U ⟶ strictMonoCechComplexFunctor (A := A) U where
   app := toStrictMonoCechComplexApp U
   naturality P Q α := by
@@ -315,8 +340,8 @@ def toStrictMonoCechComplex : cechComplexFunctor U ⟶ strictMonoCechComplexFunc
       strictMonoCechComplexFunctor_map_f_π, toStrictMonoCechComplexApp_f_π_assoc]
     exact cechComplexFunctor_map_f_π U P α n a.val
 
-/-- The factor of `toStrictMonoCechComplex` indexed by a strictly increasing tuple `a` is the
-projection of the Čech complex onto the factor indexed by `a`. -/
+/-- The factor of {name}`toStrictMonoCechComplex` indexed by a strictly increasing tuple {lean}`a`
+is the projection of the Čech complex onto the factor indexed by {lean}`a`. -/
 @[simp, reassoc]
 theorem toStrictMonoCechComplex_app_f_π (P : Cᵒᵖ ⥤ A) (n : ℕ)
     (a : {a : Fin (n + 1) → ι // StrictMono a}) :
@@ -332,11 +357,11 @@ end Preorder
 
 /-! ### Comparison with the ordered Čech complex of a functor on finite sets
 
-For a linear order on `ι`, strictly increasing tuples `Fin (n + 1) → ι` are the same as finite
-sets of `n + 1` indices, so `Čₒ(U, P)` is the ordered Čech complex
-`CategoryTheory.Functor.orderedCechComplex` of the functor `s ↦ P(∏_{i ∈ s} U i)` on finite sets of
-indices, taken in `Aᵒᵖ` and brought back to `A` by `HomologicalComplex.unop`
-(`strictMonoCechComplexIso`). -/
+For a linear order on $`\iota`, strictly increasing tuples {forward_lean}`Fin (n + 1) → ι` are the
+same as finite sets of $`n + 1` indices, so $`\check{C}_{o}(U, P)` is the ordered Čech complex
+{name}`CategoryTheory.Functor.orderedCechComplex` of the functor $`s \mapsto P(\prod_{i \in s} U i)`
+on finite sets of indices, taken in $`A^{\mathrm{op}}` and brought back to $`A` by
+{name}`HomologicalComplex.unop` ({forward}`strictMonoCechComplexIso`). -/
 
 section LinearOrder
 
@@ -344,11 +369,12 @@ open Finset
 
 variable [LinearOrder ι]
 
-/-- The functor on finite sets of indices, with values in `Aᵒᵖ`, whose ordered Čech complex is
-`Čₒ(U, P)`: a finite set `s` goes to `P(∏_{i ∈ s} U i)` and an inclusion `t ⊆ s` to the restriction
-along the projection `∏_{i ∈ s} U i ⟶ ∏_{i ∈ t} U i` (`presheafCechFunctor_obj`,
-`presheafCechFunctor_map`). It is reducible, so that its values are seen to be the objects
-`op (P.obj _)`. -/
+/-- The functor on finite sets of indices, with values in $`A^{\mathrm{op}}`, whose ordered Čech
+complex is $`\check{C}_{o}(U, P)`: a finite set $`s` goes to $`P(\prod_{i \in s} U i)` and an
+inclusion $`t \subseteq s` to the restriction along the projection
+$`\prod_{i \in s} U i \longrightarrow \prod_{i \in t} U i` ({forward}`presheafCechFunctor_obj`,
+{forward}`presheafCechFunctor_map`). It is reducible, so that its values are seen to be the objects
+{lean}`op (P.obj _)`. -/
 @[simps]
 abbrev presheafCechFunctor (P : Cᵒᵖ ⥤ A) : (Finset ι)ᵒᵖ ⥤ Aᵒᵖ where
   obj s := op (P.obj (op (∏ᶜ fun i : s.unop ↦ U i)))
@@ -363,11 +389,13 @@ abbrev presheafCechFunctor (P : Cᵒᵖ ⥤ A) : (Finset ι)ᵒᵖ ⥤ Aᵒᵖ w
 
 variable (P : Cᵒᵖ ⥤ A)
 
-/-- The degree `n` term of `Čₒ(U, P)` is the product of the `P(∏_{i ∈ s} U i)` over the sets `s`
-of `n + 1` indices, the factor of `s` being reached through its increasing enumeration. The sets of
-`n + 1` indices are matched with the strictly increasing tuples by
-`Set.powersetCard.ofFinEmbEquiv` and `OrderEmbedding.equivSubtypeStrictMono`, and
-`∏_{i ∈ s} U i` is reindexed along the increasing enumeration of `s` by `Pi.reindex`. -/
+/-- The degree {lean}`n` term of $`\check{C}_{o}(U, P)` is the product of the
+$`P(\prod_{i \in s} U i)` over the sets $`s` of $`n + 1` indices, the factor of $`s` being reached
+through its increasing enumeration. The sets of $`n + 1` indices are matched with the strictly
+increasing tuples by {name}`Set.powersetCard.ofFinEmbEquiv` and
+{name}`OrderEmbedding.equivSubtypeStrictMono`, and $`\prod_{i \in s} U i` is reindexed along the
+increasing enumeration of $`s` by {name}`Pi.reindex`.
+-/
 private def isLimitFan (n : ℕ) : IsLimit (Fan.mk
     (∏ᶜ fun a : {a : Fin (n + 1) → ι // StrictMono a} ↦ P.obj (op (∏ᶜ fun j ↦ U (a.val j))))
     fun s : {s : Finset ι // #s = n + 1} ↦
@@ -399,7 +427,7 @@ private def isLimitFan (n : ℕ) : IsLimit (Fan.mk
         -- which is `rfl`; it cannot be rewritten, as the type of the factor depends on it
         rfl
 
-/-- The degree `n` component of `strictMonoCechComplexIso`. -/
+/-- The degree {lean}`n` component of {forward}`strictMonoCechComplexIso`. -/
 private def strictMonoCechXIso (n : ℕ) :
     (∏ᶜ fun a : {a : Fin (n + 1) → ι // StrictMono a} ↦ P.obj (op (∏ᶜ fun j ↦ U (a.val j)))) ≅
       unop ((presheafCechFunctor U P).orderedCechComplex.X n) :=
@@ -419,8 +447,8 @@ private lemma orderedCechComplexι_strictMonoCechXIso_hom_op (n : ℕ)
     _ ⟨s⟩
 
 omit [Preadditive A] in
-/-- Restricting the factor of a strictly increasing tuple `b` along a map determined by its
-factors depends only on `b`. -/
+/-- Restricting the factor of a strictly increasing tuple {lean}`b` along a map determined by its
+factors depends only on {lean}`b`. -/
 private lemma pi_π_comp_map_congr (s : Finset ι) {k : ℕ} {b b' : {a : Fin k → ι // StrictMono a}}
     (h : b = b') (hb : ∀ j, b.val j ∈ s) (f : (∏ᶜ fun i : s ↦ U i) ⟶ ∏ᶜ fun j ↦ U (b.val j))
     (f' : (∏ᶜ fun i : s ↦ U i) ⟶ ∏ᶜ fun j ↦ U (b'.val j))
@@ -433,8 +461,8 @@ private lemma pi_π_comp_map_congr (s : Finset ι) {k : ℕ} {b b' : {a : Fin k 
   subst h
   rw [Pi.hom_ext f f' fun j ↦ (hf j).trans (hf' j).symm]
 
-/-- The components `strictMonoCechXIso` commute with the differentials: the ordered Čech
-differential deleting the `m`-th smallest index carries the sign `(-1) ^ m`. -/
+/-- The components {name}`strictMonoCechXIso` commute with the differentials: the ordered Čech
+differential deleting the $`m`-th smallest index carries the sign $`(-1)^m`. -/
 private lemma strictMonoCechXIso_hom_comp_d (n : ℕ) :
     (strictMonoCechXIso U P n).hom ≫
         ((presheafCechFunctor U P).orderedCechComplex.d (n + 1) n).unop =
@@ -464,11 +492,12 @@ private lemma strictMonoCechXIso_hom_comp_d (n : ℕ) :
       orderEmbOfFin_mem _ _ _) _ _ (fun x ↦ by simp) fun j ↦ by
     simp only [Category.assoc, Pi.lift_comp_π]
 
-/-- For a linearly ordered index type, the ordered Čech complex `Čₒ(U, P)`, indexed by strictly
-increasing tuples, is isomorphic to the ordered Čech complex
-`CategoryTheory.Functor.orderedCechComplex` of `presheafCechFunctor U P`, indexed by finite sets of
-indices, brought back from `Aᵒᵖ` to `A`. The factor of a set `s` is the factor of its increasing
-enumeration (`strictMonoCechComplexIso_hom_f_comp_unop_orderedCechComplexι`). -/
+/-- For a linearly ordered index type, the ordered Čech complex $`\check{C}_{o}(U, P)`, indexed by
+strictly increasing tuples, is isomorphic to the ordered Čech complex
+{name}`CategoryTheory.Functor.orderedCechComplex` of {lean}`presheafCechFunctor U P`, indexed by
+finite sets of indices, brought back from $`A^{\mathrm{op}}` to {lean}`A`. The factor of a set $`s`
+is the factor of its increasing enumeration
+({forward}`strictMonoCechComplexIso_hom_f_comp_unop_orderedCechComplexι`). -/
 def strictMonoCechComplexIso :
     (strictMonoCechComplexFunctor U).obj P ≅
       ((presheafCechFunctor U P).orderedCechComplex.unop : CochainComplex A ℕ) :=
@@ -477,9 +506,10 @@ def strictMonoCechComplexIso :
     rw [strictMonoCechComplexFunctor_obj_d]
     exact strictMonoCechXIso_hom_comp_d U P i
 
-/-- The factor indexed by a set `s = {i₀ < ⋯ < iₙ}` of `strictMonoCechComplexIso` is the projection
-onto the factor of the increasing enumeration `a` of `s`, followed by the restriction along the
-isomorphism `∏_{i ∈ s} U i ≅ U (a 0) × ⋯ × U (a n)`. -/
+/-- The factor indexed by a set $`s = \{i_0 < \cdots < i_n\}` of {name}`strictMonoCechComplexIso` is
+the projection onto the factor of the increasing enumeration $`a` of {lean}`s`, followed by the
+restriction along the isomorphism $`\prod_{i \in s} U i \cong U(a(0)) \times \cdots \times U(a(n))`.
+-/
 @[reassoc]
 theorem strictMonoCechComplexIso_hom_f_comp_unop_orderedCechComplexι (n : ℕ)
     (s : {s : Finset ι // #s = n + 1}) :

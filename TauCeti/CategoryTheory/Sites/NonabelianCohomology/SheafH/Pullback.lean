@@ -9,37 +9,45 @@ public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Pullback
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Pullback
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.SheafH.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsor classes, `H¹` and pullback along a morphism of sites
+# Torsor classes, $`H^1` and pullback along a morphism of sites
 
-Let `u : C ⥤ D` be a continuous and representably flat functor between sites `(C, J)` and
-`(D, K)` whose sheaf pullback `u^*` on abelian sheaves is exact. For an abelian sheaf `F` on `C`,
-pulling back `F`-torsors along the unit `F ⟶ u_* u^* F` gives a map from torsor classes of `F` to
-torsor classes of `u^* F` (`CategoryTheory.Sheaf.NonabelianH1.pullback`), and sheaf cohomology has
-the pullback `H¹(C, F) → H¹(D, u^* F)` (`CategoryTheory.Sheaf.H.pullback`). This file shows that
-the bijection `CategoryTheory.Sheaf.NonabelianH1.equivSheafH` between torsor classes and `H¹`
-intertwines the two.
+Let $`u : C \to D` be a continuous and representably flat functor between sites $`(C, J)` and
+$`(D, K)` whose sheaf pullback $`u^*` on abelian sheaves is exact. For an abelian sheaf $`F` on
+$`C`, pulling back $`F`-torsors along the unit $`F \to u_* u^* F` gives a map from torsor classes of
+$`F` to torsor classes of $`u^* F` ({name}`CategoryTheory.Sheaf.NonabelianH1.pullback`), and sheaf
+cohomology has the pullback $`H^1(C, F) \to H^1(D, u^* F)`
+({name}`CategoryTheory.Sheaf.H.pullback`). This file shows that the bijection
+{name}`CategoryTheory.Sheaf.NonabelianH1.equivSheafH` between torsor classes and $`H^1` intertwines
+the two.
 
-The proof writes a torsor class as the class of a torsor of lifts for an embedding of `F` into an
-injective sheaf, pulls back that short exact sequence along the exact functor `u^*`, and compares
-the connecting maps: on torsors by `NonabelianH1.pullback_connecting_of_comp_eq`, on cohomology by
-`Sheaf.H.pullback_δ`, and in degree zero by `Sheaf.H.zeroMulEquivSections_pullback`. The torsors
-are pulled back along `CategoryTheory.Functor.abelianSheafToGrpSheafUnit u J K`, the unit
-`F ⟶ u_* u^* F` on the underlying sheaves of groups.
+The proof writes a torsor class as the class of a torsor of lifts for an embedding of $`F` into an
+injective sheaf, pulls back that short exact sequence along the exact functor $`u^*`, and compares
+the connecting maps: on torsors by
+{name (full := CategoryTheory.Sheaf.NonabelianH1.pullback_connecting_of_comp_eq)}`NonabelianH1.pullback_connecting_of_comp_eq`,
+on cohomology by {name (full := CategoryTheory.Sheaf.H.pullback_δ)}`Sheaf.H.pullback_δ`, and in
+degree zero by
+{forward (full := CategoryTheory.Sheaf.H.zeroMulEquivSections_pullback)}`Sheaf.H.zeroMulEquivSections_pullback`.
+The torsors are pulled back along {name}`CategoryTheory.Functor.abelianSheafToGrpSheafUnit` applied
+to $`u`, $`J` and $`K`, the unit $`F \to u_* u^* F` on the underlying sheaves of groups.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.H.zeroMulEquivSections_pullback`: in degree zero, the pullback of
-  cohomology sends a global section `s` of `F` to the global section of `u^* F` whose value over
-  `u(U)` is the image of `s` over `U` under the unit.
-* `CategoryTheory.Sheaf.NonabelianH1.equivSheafH_pullback`, `equivSheafH_symm_pullback`:
-  `equivSheafH` commutes with pullback.
+* {forward}`CategoryTheory.Sheaf.H.zeroMulEquivSections_pullback`: in degree zero, the pullback of
+  cohomology sends a global section $`s` of $`F` to the global section of $`u^* F` whose value over
+  $`u(U)` is the image of $`s` over $`U` under the unit.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.equivSheafH_pullback`,
+  {forward (full := CategoryTheory.Sheaf.NonabelianH1.equivSheafH_symm_pullback)}`equivSheafH_symm_pullback`:
+  {name}`CategoryTheory.Sheaf.NonabelianH1.equivSheafH` commutes with pullback.
 
 ## References
 
 * [The Stacks project, Lemma 21.4.3 (03AJ)](https://stacks.math.columbia.edu/tag/03AJ), for the
-  bijection between torsor classes and `H¹`.
+  bijection between torsor classes and $`H^1`.
 -/
 
 public noncomputable section
@@ -63,10 +71,10 @@ variable [HasSheafify J AddCommGrpCat.{w}] [HasSheafify K AddCommGrpCat.{w}]
   [HasExt.{w₁} (Sheaf J AddCommGrpCat.{w})] [HasExt.{w₂} (Sheaf K AddCommGrpCat.{w})]
   [u.Final] [PreservesFiniteLimits (u.sheafPullback AddCommGrpCat.{w} J K)]
 
-/-- In degree zero, the pullback of cohomology along a morphism of sites, read on global
-sections, is the unit `F ⟶ u_* u^* F`: the global section of `u^* F` given by the pullback of a
-class `x` has value over `u(U)` the image under the unit of the value over `U` of the global
-section of `F` given by `x`. -/
+/-- In degree zero, the pullback of cohomology along a morphism of sites, read on global sections,
+is the unit $`F \to u_* u^* F`: the global section of $`u^* F` given by the pullback of a class
+{lean}`x` has value over $`u(U)` the image under the unit of the value over {lean}`U` of the global
+section of {lean}`F` given by {lean}`x`. -/
 lemma zeroMulEquivSections_pullback (F : Sheaf J AddCommGrpCat.{w}) (x : H F 0) (U : Cᵒᵖ) :
     (zeroMulEquivSections ((u.sheafPullback AddCommGrpCat.{w} J K).obj F)
       (.ofAdd (H.pullback (u.sheafPullback AddCommGrpCat.{w} J K)
@@ -99,9 +107,9 @@ variable [HasSheafify J AddCommGrpCat.{w}] [HasSheafify K AddCommGrpCat.{w}]
   [RepresentablyFlat u] [HasWeakSheafify K (Type w)] [K.WEqualsLocallyBijective (Type w)]
   [PreservesFiniteLimits (u.sheafPullback AddCommGrpCat.{w} J K)]
 
-/-- The bijection `equivSheafH` between torsor classes and `H¹` commutes with pullback along a
-morphism of sites: pulling back an `F`-torsor along the unit `F ⟶ u_* u^* F` corresponds to the
-pullback `H¹(C, F) → H¹(D, u^* F)` of sheaf cohomology. -/
+/-- The bijection {name}`equivSheafH` between torsor classes and $`H^1` commutes with pullback along
+a morphism of sites: pulling back an {lean}`F`-torsor along the unit $`F \to u_* u^* F` corresponds
+to the pullback $`H^1(C, F) \to H^1(D, u^* F)` of sheaf cohomology. -/
 theorem equivSheafH_pullback (F : Sheaf J AddCommGrpCat.{w})
     (x : NonabelianH1 ((abelianSheafToGrpSheaf J).obj F)) :
     equivSheafH ((u.sheafPullback AddCommGrpCat.{w} J K).obj F)
@@ -127,7 +135,7 @@ theorem equivSheafH_pullback (F : Sheaf J AddCommGrpCat.{w})
   · refine Eq.trans ?_ (H.zeroMulEquivSections_pullback u _ _ U).symm
     rw [ofAdd_toAdd, MulEquiv.apply_symm_apply]
 
-/-- The inverse of `equivSheafH` commutes with pullback along a morphism of sites. -/
+/-- The inverse of {name}`equivSheafH` commutes with pullback along a morphism of sites. -/
 theorem equivSheafH_symm_pullback (F : Sheaf J AddCommGrpCat.{w}) (z : H F 1) :
     (equivSheafH ((u.sheafPullback AddCommGrpCat.{w} J K).obj F)).symm
         (H.pullback (u.sheafPullback AddCommGrpCat.{w} J K)

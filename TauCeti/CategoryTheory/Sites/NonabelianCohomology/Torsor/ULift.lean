@@ -12,6 +12,8 @@ public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Contract
 public import TauCeti.CategoryTheory.Sites.ULift
 import TauCeti.CategoryTheory.Sites.CofinalSmallCovers
 
+set_option doc.verso true
+
 /-!
 # Universe lifting of torsors
 
@@ -77,7 +79,7 @@ lemma ulift_smul (P : Torsor G) {U : Cᵒᵖ}
       (no_index (inferInstanceAs (HSMul _ _ _))) g (P.uliftSectionsEquiv.{w'} U (ULift.up p)) =
       P.uliftSectionsEquiv.{w'} U (ULift.up (a • p)) := (rfl)
 
-/-- Morphisms of torsors lift by applying `ULift` to the map of sections. -/
+/-- Morphisms of torsors lift by applying {name}`ULift` to the map of sections. -/
 def uliftMap {P Q : Torsor G} (f : P ⟶ Q) : P.ulift.{w'} ⟶ Q.ulift.{w'} where
   hom := (sheafCompose J CategoryTheory.uliftFunctor.{w', w}).map f.hom
   map_smul U g p := ULift.ext (f.map_smul U g.down p.down)

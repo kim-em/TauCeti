@@ -17,9 +17,9 @@ set_option doc.verso true
 
 Let $`1 \to A \to B \to Q \to 1` be a short exact sequence of sheaves of groups on a site $`(C, J)`:
 $`A \to B` is injective on sections, its image is the kernel of $`B \to Q`, and $`B \to Q` is
-locally surjective. A global section $`q` of $`Q` has a sheaf of lifts `U ↦ {b ∈ B(U) | b ↦ q|_U}`,
-on which $`A` acts by left multiplication. It is an $`A`-torsor, and its class is the value of the
-connecting map $`Q(C) \to H^1(A)` at $`q`.
+locally surjective. A global section $`q` of $`Q` has a sheaf of lifts
+$`U \mapsto \{b \in B(U) \mid b \mapsto q|_U\}`, on which $`A` acts by left multiplication. It is an
+$`A`-torsor, and its class is the value of the connecting map $`Q(C) \to H^1(A)` at $`q`.
 
 This file constructs the connecting map and proves two statements about it:
 
@@ -28,12 +28,14 @@ This file constructs the connecting map and proves two statements about it:
 * its fibres are the orbits of the global sections of $`B`, acting on those of $`Q` by right
   multiplication through $`B \to Q`.
 
-Exactness at $`A(C)` and $`B(C)` is `GrpCat.existsUnique_sections_iff` in
+Exactness at $`A(C)` and $`B(C)` is
+{name (scope := "TauCeti.Algebra.Category.Grp.Limits")}`GrpCat.existsUnique_sections_iff` in
 {module -checked}`TauCeti.Algebra.Category.Grp.Limits`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.IsGroupExtension i π`: the sequence $`1 \to A \to B \to Q \to 1` given by
+* {forward_lean}`CategoryTheory.Sheaf.IsGroupExtension i π`: the sequence
+  $`1 \to A \to B \to Q \to 1` given by
   $`i : A \longrightarrow B` and $`\pi : B \longrightarrow Q` is exact.
 * {forward}`CategoryTheory.Sheaf.IsGroupExtension.lifts`: the $`A`-torsor of local lifts of a global
   section of $`Q`.
@@ -141,8 +143,8 @@ lemma isSheaf_liftsPresheaf (q : (Q.obj ⋙ forget GrpCat).sections) :
   exact (NatTrans.naturality_apply π.hom f.op b).symm.trans (hf.trans (q.property f.op).symm)
 
 /-- The {lean}`A`-torsor of lifts of a global section {lean}`q` of {lean}`Q`: the sheaf
-{lean}`liftsPresheaf π q`, on which a section $`a` of {lean}`A` acts by `b ↦ i a * b`. Use
-{forward}`liftsObjEquiv` to identify its sections with lifts of {lean}`q` to {lean}`B`. -/
+{lean}`liftsPresheaf π q`, on which a section $`a` of {lean}`A` acts by $`b \mapsto i(a) \cdot b`.
+Use {forward}`liftsObjEquiv` to identify its sections with lifts of {lean}`q` to {lean}`B`. -/
 def lifts (q : (Q.obj ⋙ forget GrpCat).sections) : Torsor A where
   sheaf := ⟨liftsPresheaf π q, isSheaf_liftsPresheaf π q⟩
   mulAction U :=

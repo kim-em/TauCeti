@@ -10,6 +10,9 @@ import Mathlib.Algebra.FiveLemma
 import TauCeti.CategoryTheory.Preadditive.Coproduct
 import TauCeti.Algebra.Exact.Pi
 import TauCeti.CategoryTheory.Triangulated.HomExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of distinguished triangles
@@ -18,37 +21,46 @@ A coproduct of distinguished triangles is distinguished. We derive existence of 
 of the third objects from the coproducts of the first and second objects. We do not assume that
 the shifted first objects have a coproduct.
 
-The construction dualizes Mathlib's `productTriangle`, `productTriangle.π`, `productTriangle.fan`,
-`productTriangle.lift` and `productTriangle.isLimitFan` in
-`Mathlib/CategoryTheory/Triangulated/Basic.lean`. The component formulas and the proof of the
+The construction dualizes Mathlib's
+{name (full := CategoryTheory.Pretriangulated.productTriangle)}`productTriangle`,
+{name (full := CategoryTheory.Pretriangulated.productTriangle.π)}`productTriangle.π`,
+{name (full := CategoryTheory.Pretriangulated.productTriangle.fan)}`productTriangle.fan`,
+{name (full := CategoryTheory.Pretriangulated.productTriangle.lift)}`productTriangle.lift` and
+{name (full := CategoryTheory.Pretriangulated.productTriangle.isLimitFan)}`productTriangle.isLimitFan`
+in {module}`Mathlib.CategoryTheory.Triangulated.Basic`. The component formulas and the proof of the
 universal property follow those declarations.
 
-As a result, a class of objects `P` that is closed under coproducts gives a class of morphisms
-`P.trW` that is closed under all coproducts that exist. Here `P.trW` is the class of the morphisms
-with a cone in `P`. This is necessary for localizing subcategories: a coproduct of localization
-morphisms is again a localization morphism.
+As a result, a class of objects $`P` that is closed under coproducts gives a class of morphisms
+{name}`CategoryTheory.ObjectProperty.trW` of $`P` that is closed under all coproducts that exist.
+Here {name}`CategoryTheory.ObjectProperty.trW` of $`P` is the class of the morphisms with a cone in
+$`P`. This is necessary for localizing subcategories: a coproduct of localization morphisms is again
+a localization morphism.
 
 ## Main definitions
 
-* `CategoryTheory.Pretriangulated.coproductTriangle`: the coproduct of a family of triangles.
-* `CategoryTheory.Pretriangulated.coproductTriangle.ι`: the inclusion of a member of the family.
-* `CategoryTheory.Pretriangulated.coproductTriangle.desc`: the morphism from the coproduct that a
-  family of morphisms gives.
-* `CategoryTheory.Pretriangulated.coproductTriangle.isColimitCofan`: the universal property.
+* {forward}`CategoryTheory.Pretriangulated.coproductTriangle`: the coproduct of a family of
+  triangles.
+* {forward}`CategoryTheory.Pretriangulated.coproductTriangle.ι`: the inclusion of a member of the
+  family.
+* {forward}`CategoryTheory.Pretriangulated.coproductTriangle.desc`: the morphism from the coproduct
+  that a family of morphisms gives.
+* {forward}`CategoryTheory.Pretriangulated.coproductTriangle.isColimitCofan`: the universal
+  property.
 
 ## Main results
 
-* `CategoryTheory.Pretriangulated.exists_distinguished_isColimit_obj₃`: for a family of
+* {forward}`CategoryTheory.Pretriangulated.exists_distinguished_isColimit_obj₃`: for a family of
   distinguished triangles, the coproduct of the first morphisms has a cone that is a coproduct of
   the third objects.
-* `CategoryTheory.Pretriangulated.coproductTriangle_distinguished`: a coproduct of distinguished
-  triangles is distinguished.
-* `CategoryTheory.ObjectProperty.trW_isStableUnderCoproductsOfShape`: if `P` is closed under the
-  coproducts with index type `J`, the morphisms with a cone in `P` are closed under them.
+* {forward}`CategoryTheory.Pretriangulated.coproductTriangle_distinguished`: a coproduct of
+  distinguished triangles is distinguished.
+* {forward}`CategoryTheory.ObjectProperty.trW_isStableUnderCoproductsOfShape`: if $`P` is closed
+  under the coproducts with index type $`J`, the morphisms with a cone in $`P` are closed under
+  them.
 
 ## References
 
-* A. Neeman, *Triangulated categories*, Proposition 1.2.1
+* A. Neeman, _Triangulated categories_, Proposition 1.2.1
 -/
 
 public section
@@ -94,12 +106,13 @@ theorem ι_hom₂ (j : J) : (ι T j).hom₂ = Sigma.ι (fun j ↦ (T j).obj₂) 
 theorem ι_hom₃ (j : J) : (ι T j).hom₃ = Sigma.ι (fun j ↦ (T j).obj₃) j :=
   (rfl)
 
-/-- The cofan given by the inclusions into `coproductTriangle T`. -/
+/-- The cofan given by the inclusions into {lean}`coproductTriangle T`. -/
 noncomputable abbrev cofan : Cofan T := Cofan.mk (coproductTriangle T) (ι T)
 
 variable {T}
 
-/-- A family of morphisms `T j ⟶ T'` gives a morphism `coproductTriangle T ⟶ T'`. -/
+/-- A family of morphisms $`T j \longrightarrow T'` gives a morphism
+{lean}`coproductTriangle T ⟶ T'`. -/
 noncomputable def desc {T' : Triangle C} (φ : ∀ j, T j ⟶ T') : coproductTriangle T ⟶ T' where
   hom₁ := Sigma.desc fun j ↦ (φ j).hom₁
   hom₂ := Sigma.desc fun j ↦ (φ j).hom₂
@@ -123,16 +136,17 @@ theorem desc_hom₃ {T' : Triangle C} (φ : ∀ j, T j ⟶ T') :
     (desc φ).hom₃ = Sigma.desc fun j ↦ (φ j).hom₃ :=
   (rfl)
 
-/-- The morphism `desc φ` restricts to `φ j` on the triangle with index `j`. This is not a simp
-lemma, because `simp` rewrites the composition of morphisms of triangles to their components. -/
+/-- The morphism {lean}`desc φ` restricts to {lean}`φ j` on the triangle with index {lean}`j`. This
+is not a simp lemma, because {tactic}`simp` rewrites the composition of morphisms of triangles to
+their components. -/
 @[reassoc]
 theorem ι_desc {T' : Triangle C} (φ : ∀ j, T j ⟶ T') (j : J) : ι T j ≫ desc φ = φ j := by
   ext <;> simp
 
 variable (T)
 
-/-- The triangle `coproductTriangle T` satisfies the universal property of the coproduct of the
-triangles `T j`. -/
+/-- The triangle {lean}`coproductTriangle T` satisfies the universal property of the coproduct of
+the triangles $`T(j)`. -/
 noncomputable def isColimitCofan : IsColimit (cofan T) :=
   Cofan.IsColimit.mk _ (fun s ↦ desc s.inj) (fun s j ↦ ι_desc s.inj j) fun s m hm ↦ by
     ext1
@@ -145,9 +159,10 @@ end Definition
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] {J : Type*}
 
-/-- Let `Z` be a cone of the coproduct of the first morphisms, and let the morphisms `c j` complete
-the inclusions to morphisms of triangles. Then `Z` is the coproduct of the third objects. The proof
-applies the five lemma to the long exact sequences of the morphisms to an object `A`. -/
+/-- Let {lean}`Z` be a cone of the coproduct of the first morphisms, and let the morphisms $`c(j)`
+complete the inclusions to morphisms of triangles. Then {lean}`Z` is the coproduct of the third
+objects. The proof applies the five lemma to the long exact sequences of the morphisms to an object
+$`A`. -/
 private theorem nonempty_isColimit_cofan_obj₃ {T : J → Triangle C} (hT : ∀ j, T j ∈ distTriang C)
     [HasCoproduct fun j ↦ (T j).obj₁] [HasCoproduct fun j ↦ (T j).obj₂] {Z : C}
     {f₂ : (∐ fun j ↦ (T j).obj₂) ⟶ Z} {f₃ : Z ⟶ (∐ fun j ↦ (T j).obj₁)⟦(1 : ℤ)⟧}
@@ -202,7 +217,7 @@ private theorem nonempty_isColimit_cofan_obj₃ {T : J → Triangle C} (hT : ∀
     fun s m hm ↦ (hc s.pt).injective
       ((funext hm).trans ((hc s.pt).surjective s.inj).choose_spec.symm)⟩
 
-/-- **The third objects have a coproduct.** For a family of distinguished triangles such that the
+/-- *The third objects have a coproduct.* For a family of distinguished triangles such that the
 first objects and the second objects have a coproduct, the coproduct of the first morphisms has a
 cone that is a coproduct of the third objects. -/
 theorem exists_distinguished_isColimit_obj₃ {T : J → Triangle C} (hT : ∀ j, T j ∈ distTriang C)
@@ -229,7 +244,7 @@ theorem hasCoproduct_obj₃ {T : J → Triangle C} (hT : ∀ j, T j ∈ distTria
   obtain ⟨Z, _, _, c, -, -, -, ⟨hc⟩⟩ := exists_distinguished_isColimit_obj₃ hT
   exact ⟨⟨⟨Cofan.mk Z c, hc⟩⟩⟩
 
-/-- **A coproduct of distinguished triangles is distinguished.** -/
+/-- *A coproduct of distinguished triangles is distinguished.* -/
 theorem coproductTriangle_distinguished {T : J → Triangle C} (hT : ∀ j, T j ∈ distTriang C)
     [HasCoproduct fun j ↦ (T j).obj₁] [HasCoproduct fun j ↦ (T j).obj₂]
     [HasCoproduct fun j ↦ (T j).obj₃] :
@@ -251,8 +266,9 @@ namespace ObjectProperty
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- If `P` is closed under the coproducts with index type `J`, then the morphisms with a cone in `P`
-are closed under these coproducts. The category need not have all coproducts with index type `J`. -/
+/-- If {lean}`P` is closed under the coproducts with index type {lean}`J`, then the morphisms with a
+cone in {lean}`P` are closed under these coproducts. The category need not have all coproducts with
+index type {lean}`J`. -/
 instance trW_isStableUnderCoproductsOfShape (P : ObjectProperty C) (J : Type*)
     [P.IsClosedUnderColimitsOfShape (Discrete J)] :
     P.trW.IsStableUnderCoproductsOfShape J := by

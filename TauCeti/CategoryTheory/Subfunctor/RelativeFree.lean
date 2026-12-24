@@ -15,37 +15,54 @@ import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Subfunctor.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative free abelian functors
 
-For a functor `V : C ⥤ Type w` and a subfunctor `U : Subfunctor V`, the relative free abelian
-functor `ℤ[V] / ℤ[U]` is `cokernel (Functor.whiskerRight U.ι AddCommGrpCat.free)`. A morphism
-`u : V' ⟶ V` carrying `U' : Subfunctor V'` into `U` induces a morphism
-`U'.relativeFreeMap U u h : ℤ[V'] / ℤ[U'] ⟶ ℤ[V] / ℤ[U]`, functorially in maps of pairs.
+For a functor $`V : C \to \operatorname{Type} w` and a subfunctor
+$`U : \operatorname{Subfunctor}(V)`, the relative free abelian functor
+$`\mathbb{Z}[V] / \mathbb{Z}[U]` is the {name}`CategoryTheory.Limits.cokernel` of
+{name}`CategoryTheory.Functor.whiskerRight` applied to {name}`CategoryTheory.Subfunctor.ι` of $`U`
+and {name}`AddCommGrpCat.free`. A morphism $`u : V' \longrightarrow V` carrying
+$`U' : \operatorname{Subfunctor}(V')` into $`U` induces a morphism
+$`\operatorname{relativeFreeMap}(U', U, u, h) : \mathbb{Z}[V'] / \mathbb{Z}[U'] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[U]`,
+functorially in maps of pairs.
 
-For instance, for nested subfunctors `W ≤ U ≤ V`, the maps of pairs `(U, W) ⟶ (V, W) ⟶ (V, U)`
-induce the two arrows `ℤ[U] / ℤ[W] ⟶ ℤ[V] / ℤ[W] ⟶ ℤ[V] / ℤ[U]` of the exact sequence of the
-triple `(V, U, W)`: the case `u = U.ι` of `CategoryTheory.Subfunctor.shortExact_relativeFreeMap`.
+For instance, for nested subfunctors $`W \le U \le V`, the maps of pairs
+$`(U, W) \longrightarrow (V, W) \longrightarrow (V, U)` induce the two arrows
+$`\mathbb{Z}[U] / \mathbb{Z}[W] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[W] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[U]`
+of the exact sequence of the triple $`(V, U, W)`: the case $`u = \iota_U` of
+{forward}`CategoryTheory.Subfunctor.shortExact_relativeFreeMap`.
 
 ## Main results
 
-* `CategoryTheory.Subfunctor.relativeFreeMap`, `CategoryTheory.Subfunctor.π_comp_relativeFreeMap`:
-  the induced morphism, characterized on the cokernel projection.
-* `CategoryTheory.Subfunctor.relativeFreeMap_id`, `CategoryTheory.Subfunctor.relativeFreeMap_comp`:
-  functoriality for maps of pairs `(V', U') ⟶ (V, U)`.
-* `CategoryTheory.Subfunctor.shortExact_relativeFreeMap`: for `u : V' ⟶ V` injective off `u⁻¹ U`
-  (e.g. a monomorphism), the sequence
-  `0 ⟶ ℤ[V'] / ℤ[u⁻¹ U] ⟶ ℤ[V] / ℤ[U] ⟶ ℤ[V] / ℤ[range u ⊔ U] ⟶ 0` is short exact.
-* `CategoryTheory.Subfunctor.isColimitCokernelCoforkHomOfLe`: for `U' ≤ A` with the same preimage
-  in `A` as `U`, `ℤ[A] / ℤ[U ∩ A]` is the cokernel of `ℤ[U'] ⟶ ℤ[A]`.
+* {forward}`CategoryTheory.Subfunctor.relativeFreeMap`,
+  {forward}`CategoryTheory.Subfunctor.π_comp_relativeFreeMap`: the induced morphism, characterized
+  on the cokernel projection.
+* {forward}`CategoryTheory.Subfunctor.relativeFreeMap_id`,
+  {forward}`CategoryTheory.Subfunctor.relativeFreeMap_comp`: functoriality for maps of pairs
+  $`(V', U') \longrightarrow (V, U)`.
+* {forward}`CategoryTheory.Subfunctor.shortExact_relativeFreeMap`: for $`u : V' \longrightarrow V`
+  injective off $`u^{-1} U` (e.g. a monomorphism), the sequence
+  $`0 \longrightarrow \mathbb{Z}[V'] / \mathbb{Z}[u^{-1} U] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[U] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[\operatorname{range}(u) \sqcup U] \longrightarrow 0`
+  is short exact.
+* {forward}`CategoryTheory.Subfunctor.isColimitCokernelCoforkHomOfLe`: for $`U' \le A` with the same
+  preimage in $`A` as $`U`, $`\mathbb{Z}[A] / \mathbb{Z}[U \cap A]` is the cokernel of
+  $`\mathbb{Z}[U'] \longrightarrow \mathbb{Z}[A]`.
 
 ## References
 
-The construction follows `New.Variety.relFreeAb.map`, and the short exact sequence
-`New.Variety.relFreeAb.shortExact_triple`, in `grh-lean` (https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), and a first Tau Ceti formalization by
-weiwensangsang (https://github.com/TauCetiProject/TauCeti/pull/53079), whose proof of short exactness through a pushout square is followed here.
+The construction follows the source's relative free abelian map, and the short exact sequence
+[`New.Variety.relFreeAb.shortExact_triple`][grh-lean-299], in the grh-lean repository
+(https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC), and a first Tau Ceti formalization by weiwensangsang
+(https://github.com/TauCetiProject/TauCeti/pull/53079), whose proof of short exactness through a
+pushout square is followed here.
+
+[grh-lean-299]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/RelativeChains.lean#L299
 -/
 
 public section
@@ -60,8 +77,10 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Subfunctor
 
-/-- For a morphism `u : V' ⟶ V` carrying `U' : Subfunctor V'` into `U : Subfunctor V`, the
-induced morphism `ℤ[V'] / ℤ[U'] ⟶ ℤ[V] / ℤ[U]` on relative free abelian functors. -/
+/-- For a morphism $`u : V' \longrightarrow V` carrying {lean}`U' : Subfunctor V'` into
+{lean}`U : Subfunctor V`, the induced morphism
+$`\mathbb{Z}[V'] / \mathbb{Z}[U'] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[U]` on relative free
+abelian functors. -/
 noncomputable def relativeFreeMap {V' V : C ⥤ Type w} (U' : Subfunctor V') (U : Subfunctor V)
     (u : V' ⟶ V) (h : U' ≤ U.preimage u) :
     cokernel (Functor.whiskerRight U'.ι AddCommGrpCat.free) ⟶
@@ -72,7 +91,8 @@ noncomputable def relativeFreeMap {V' V : C ⥤ Type w} (U' : Subfunctor V') (U 
       simpa only [Functor.whiskerRight_comp] using
         congrArg (Functor.whiskerRight · AddCommGrpCat.free) hsq
 
-/-- `U'.relativeFreeMap U u h` is induced by `ℤ[u] : ℤ[V'] ⟶ ℤ[V]` on cokernels. -/
+/-- {lean}`U'.relativeFreeMap U u h` is induced by
+$`\mathbb{Z}[u] : \mathbb{Z}[V'] \longrightarrow \mathbb{Z}[V]` on cokernels. -/
 @[reassoc (attr := simp)]
 lemma π_comp_relativeFreeMap {V' V : C ⥤ Type w} (U' : Subfunctor V') (U : Subfunctor V)
     (u : V' ⟶ V) (h : U' ≤ U.preimage u) :
@@ -81,14 +101,14 @@ lemma π_comp_relativeFreeMap {V' V : C ⥤ Type w} (U' : Subfunctor V') (U : Su
         cokernel.π (Functor.whiskerRight U.ι AddCommGrpCat.free) :=
   cokernel.π_desc _ _ _
 
-/-- The identity of `V` induces the identity of `ℤ[V] / ℤ[U]`. -/
+/-- The identity of {lean}`V` induces the identity of $`\mathbb{Z}[V] / \mathbb{Z}[U]`. -/
 @[simp]
 lemma relativeFreeMap_id {V : C ⥤ Type w} (U : Subfunctor V) :
     U.relativeFreeMap U (𝟙 V) U.preimage_id.ge = 𝟙 _ := by
   simp only [relativeFreeMap, Functor.whiskerRight_id']
   exact cokernel.map_id _ _ _
 
-/-- `Subfunctor.relativeFreeMap` is compatible with composition of maps of pairs. -/
+/-- {name}`Subfunctor.relativeFreeMap` is compatible with composition of maps of pairs. -/
 @[reassoc (attr := simp)]
 lemma relativeFreeMap_comp {V'' V' V : C ⥤ Type w} (U'' : Subfunctor V'') (U' : Subfunctor V')
     (U : Subfunctor V) (v : V'' ⟶ V') (u : V' ⟶ V) (h₁ : U'' ≤ U'.preimage v)
@@ -98,7 +118,9 @@ lemma relativeFreeMap_comp {V'' V' V : C ⥤ Type w} (U'' : Subfunctor V'') (U' 
         (by simpa only [preimage_comp] using h₁.trans (U'.preimage_mono h₂ v)) :=
   (cancel_epi (cokernel.π _)).1 (by simp [Functor.whiskerRight_comp])
 
-/-- The composite `ℤ[V'] / ℤ[u⁻¹ U] ⟶ ℤ[V] / ℤ[U] ⟶ ℤ[V] / ℤ[range u ⊔ U]` vanishes. -/
+/-- The composite
+$`\mathbb{Z}[V'] / \mathbb{Z}[u^{-1} U] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[U] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[\operatorname{range}(u) \sqcup U]`
+vanishes. -/
 @[reassoc (attr := simp high)]
 lemma relativeFreeMap_comp_relativeFreeMap_range_sup_eq_zero {V' V : C ⥤ Type w}
     (U : Subfunctor V) (u : V' ⟶ V) :
@@ -110,8 +132,10 @@ lemma relativeFreeMap_comp_relativeFreeMap_range_sup_eq_zero {V' V : C ⥤ Type 
     (lift_ι u (le_sup_left : range u ≤ range u ⊔ U))
   rw [← hu, Functor.whiskerRight_comp, Category.assoc, cokernel.condition, comp_zero]
 
-/-- For `U : Subfunctor V` and `u : V' ⟶ V` injective off `u⁻¹ U` (e.g. a monomorphism), the
-sequence `0 ⟶ ℤ[V'] / ℤ[u⁻¹ U] ⟶ ℤ[V] / ℤ[U] ⟶ ℤ[V] / ℤ[range u ⊔ U] ⟶ 0` is short exact. -/
+/-- For {lean}`U : Subfunctor V` and $`u : V' \longrightarrow V` injective off $`u^{-1} U` (e.g. a
+monomorphism), the sequence
+$`0 \longrightarrow \mathbb{Z}[V'] / \mathbb{Z}[u^{-1} U] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[U] \longrightarrow \mathbb{Z}[V] / \mathbb{Z}[\operatorname{range}(u) \sqcup U] \longrightarrow 0`
+is short exact. -/
 theorem shortExact_relativeFreeMap {V' V : C ⥤ Type w} (U : Subfunctor V) (u : V' ⟶ V)
     (hu : ∀ c, Set.InjOn (u.app c) ((U.preimage u).obj c)ᶜ) :
     (ShortComplex.mk ((U.preimage u).relativeFreeMap U u le_rfl)
@@ -132,8 +156,8 @@ theorem shortExact_relativeFreeMap {V' V : C ⥤ Type w} (U : Subfunctor V) (u :
   · exact coequalizer.hom_ext (by simp [a, b, ← Functor.whiskerRight_comp_assoc])
   · exact coequalizer.hom_ext (by simp [b])
 
-/-- If `U' ≤ A` has the same preimage in `A` as `U`, the map `ℤ[U'] ⟶ ℤ[A]` dies in
-`ℤ[A] / ℤ[U ∩ A]`. -/
+/-- If $`U' \le A` has the same preimage in {lean}`A` as {lean}`U`, the map
+$`\mathbb{Z}[U'] \longrightarrow \mathbb{Z}[A]` dies in $`\mathbb{Z}[A] / \mathbb{Z}[U \cap A]`. -/
 @[reassoc]
 lemma whiskerRight_homOfLe_comp_cokernel_π_eq_zero {V : C ⥤ Type w} {U A U' : Subfunctor V}
     (h : U' ≤ A) (hU : U'.preimage A.ι = U.preimage A.ι) :
@@ -142,8 +166,9 @@ lemma whiskerRight_homOfLe_comp_cokernel_π_eq_zero {V : C ⥤ Type w} {U A U' :
   rw [← lift_ι (homOfLe h) ((range_homOfLe h).trans hU).le, Functor.whiskerRight_comp,
     Category.assoc, cokernel.condition, comp_zero]
 
-/-- If `U' ≤ A` has the same preimage in `A` as `U`, then `ℤ[A] / ℤ[U ∩ A]` is a cokernel of
-`ℤ[U'] ⟶ ℤ[A]`. -/
+/-- If $`U' \le A` has the same preimage in {lean}`A` as {lean}`U`, then
+$`\mathbb{Z}[A] / \mathbb{Z}[U \cap A]` is a cokernel of
+$`\mathbb{Z}[U'] \longrightarrow \mathbb{Z}[A]`. -/
 noncomputable def isColimitCokernelCoforkHomOfLe {V : C ⥤ Type w} {U A U' : Subfunctor V}
     (h : U' ≤ A) (hU : U'.preimage A.ι = U.preimage A.ι) :
     IsColimit (CokernelCofork.ofπ _ (whiskerRight_homOfLe_comp_cokernel_π_eq_zero h hU)) :=

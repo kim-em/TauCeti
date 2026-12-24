@@ -7,20 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Edge.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Hypercohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray edge map through the derived comparison
 
-Under the identifications of the abutment, the edge map `Sheaf.H.lerayEdge`, defined as pullback
-to `Hⁿ(D, f⁻¹ f_* F)` followed by the counit `f⁻¹ f_* F ⟶ F`, is the map induced on
-hypercohomology by the comparison `f_* F[0] ⟶ Rf_* F[0]` of the sheaf `f_* F` with the total
-derived direct image (`CategoryTheory.Sheaf.H.lerayEdge_eq_unit_comp`), which is how Stacks,
-Lemma 21.14.5 (0732), describes the edge map of the Leray spectral sequence. Applied to `f⁻¹ G`
-after the unit `G ⟶ f_* f⁻¹ G`, it describes the pullback of cohomology `Sheaf.H.pullback` as the
-composite `Hⁿ(C, G) ⟶ Hⁿ(C, f_* f⁻¹ G) ⟶ Hⁿ(C, Rf_* f⁻¹ G) = Hⁿ(D, f⁻¹ G)`
-(`CategoryTheory.Sheaf.H.pullback_eq_unit_comp`, Stacks, Remark 21.14.4 (08J6)). The edge map
-is identified with the edge morphism of the Leray spectral sequence in
-`TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Edge.SpectralSequence`.
+Under the identifications of the abutment, the edge map
+{name (full := CategoryTheory.Sheaf.H.lerayEdge)}`Sheaf.H.lerayEdge`, defined as pullback to
+$`H^n(D, f^{-1} f_* F)` followed by the counit $`f^{-1} f_* F \longrightarrow F`, is the map induced
+on hypercohomology by the comparison $`f_* F[0] \longrightarrow Rf_* F[0]` of the sheaf $`f_* F`
+with the total derived direct image ({forward}`CategoryTheory.Sheaf.H.lerayEdge_eq_unit_comp`),
+which is how Stacks, Lemma 21.14.5 (0732), describes the edge map of the Leray spectral sequence.
+Applied to $`f^{-1} G` after the unit $`G \longrightarrow f_* f^{-1} G`, it describes the pullback
+of cohomology {name (full := CategoryTheory.Sheaf.H.pullback)}`Sheaf.H.pullback` as the composite
+$`H^n(C, G) \longrightarrow H^n(C, f_* f^{-1} G) \longrightarrow H^n(C, Rf_* f^{-1} G) = H^n(D, f^{-1} G)`
+({forward}`CategoryTheory.Sheaf.H.pullback_eq_unit_comp`, Stacks, Remark 21.14.4 (08J6)). The edge
+map is identified with the edge morphism of the Leray spectral sequence in
+{module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.Edge.SpectralSequence`.
 
 ## References
 
@@ -51,10 +56,10 @@ variable {C D : Type*} [Category* C] [Category* D]
   (c : (constantSheaf K AddCommGrpCat.{v}).obj (AddCommGrpCat.of (ULift ℤ)) ≅
     pb.obj ((constantSheaf J AddCommGrpCat.{v}).obj (AddCommGrpCat.of (ULift ℤ))))
 
-/-- The edge map `Hⁿ(C, f_* F) ⟶ Hⁿ(D, F)` of the Leray spectral sequence is the map induced on
-hypercohomology by the comparison `f_* F[0] ⟶ Rf_* F[0]`, followed by the identification
-`Hⁿ(C, Rf_* F[0]) ≅ Hⁿ(D, F)` of the abutment, which transposes along the derived adjunction
-`f⁻¹ ⊣ Rf_*`. -/
+/-- The edge map $`H^n(C, f_* F) \longrightarrow H^n(D, F)` of the Leray spectral sequence is the
+map induced on hypercohomology by the comparison $`f_* F[0] \longrightarrow Rf_* F[0]`, followed by
+the identification $`H^n(C, Rf_* F[0]) \cong H^n(D, F)` of the abutment, which transposes along the
+derived adjunction $`f^{-1} \dashv Rf_*`. -/
 theorem lerayEdge_eq_unit_comp (F : Sheaf K AddCommGrpCat.{v}) (n : ℕ) (x : H (pf.obj F) n) :
     lerayEdge adj c.hom F n x =
       (singleFunctorCompHypercohomologyShiftIso (J := K) n).hom.app F
@@ -103,9 +108,10 @@ theorem lerayEdge_eq_unit_comp (F : Sheaf K AddCommGrpCat.{v}) (n : ℕ) (x : H 
   rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, hε, reassoc_of% hu,
     ← (shiftFunctor _ (n : ℤ)).map_comp (pb.mapDerivedCategory.map _), hc, Functor.map_comp]
 
-/-- The pullback `Hⁿ(C, G) ⟶ Hⁿ(D, f⁻¹ G)` of cohomology is the map induced by the unit
-`G ⟶ f_* f⁻¹ G`, followed by the map induced on hypercohomology by the comparison
-`f_* f⁻¹ G[0] ⟶ Rf_* f⁻¹ G[0]` and the identification `Hⁿ(C, Rf_* f⁻¹ G[0]) ≅ Hⁿ(D, f⁻¹ G)`. -/
+/-- The pullback $`H^n(C, G) \longrightarrow H^n(D, f^{-1} G)` of cohomology is the map induced by
+the unit $`G \longrightarrow f_* f^{-1} G`, followed by the map induced on hypercohomology by the
+comparison $`f_* f^{-1} G[0] \longrightarrow Rf_* f^{-1} G[0]` and the identification
+$`H^n(C, Rf_* f^{-1} G[0]) \cong H^n(D, f^{-1} G)`. -/
 theorem pullback_eq_unit_comp (G : Sheaf J AddCommGrpCat.{v}) (n : ℕ) (x : H G n) :
     pullback pb c.hom G n x =
       (singleFunctorCompHypercohomologyShiftIso (J := K) n).hom.app (pb.obj G)

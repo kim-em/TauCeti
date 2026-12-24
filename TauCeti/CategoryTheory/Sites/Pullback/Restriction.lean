@@ -6,33 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaf pullback commutes with restriction to subsites
 
-Let `ι : C₀ ⥤ C` and `ι' : D₀ ⥤ D` be continuous functors such that sheaf restriction along `ι`
-is a fully faithful right adjoint and sheaf restriction along `ι'` is an equivalence, as for dense
-subsites (`Functor.IsDenseSubsite.sheafEquiv`), and let `F₀ : C₀ ⥤ D₀` and `F : C ⥤ D` be
-continuous functors with `e : F₀ ⋙ ι' ≅ ι ⋙ F`. The square `e` identifies inverse image along
-`F₀` followed by inverse image along `ι'` with inverse image along `ι` followed by inverse image
-along `F` (`Functor.sheafPullbackComp'` and `Functor.sheafPullbackComp`). The mate (`mateEquiv`)
-of this square with respect to `ι.sheafAdjunctionContinuous` and `ι'.sheafAdjunctionContinuous`
-is invertible, because the counit of the first and the unit of the second are, so it identifies
-the two ways of restricting and pulling back sheaves.
+Let $`\iota \colon C_0 \to C` and $`\iota' \colon D_0 \to D` be continuous functors such that sheaf
+restriction along $`\iota` is a fully faithful right adjoint and sheaf restriction along $`\iota'`
+is an equivalence, as for dense subsites
+({name (full := CategoryTheory.Functor.IsDenseSubsite.sheafEquiv)}`Functor.IsDenseSubsite.sheafEquiv`),
+and let $`F_0 \colon C_0 \to D_0` and $`F \colon C \to D` be continuous functors with
+$`e \colon F_0 \ggg \iota' \cong \iota \ggg F`. The square $`e` identifies inverse image along
+$`F_0` followed by inverse image along $`\iota'` with inverse image along $`\iota` followed by
+inverse image along $`F`
+({name (full := CategoryTheory.Functor.sheafPullbackComp')}`Functor.sheafPullbackComp'` and
+{name (full := CategoryTheory.Functor.sheafPullbackComp)}`Functor.sheafPullbackComp`). The mate
+({name (full := CategoryTheory.mateEquiv)}`mateEquiv`) of this square with respect to the
+adjunctions
+{name (full := CategoryTheory.Functor.sheafAdjunctionContinuous)}`Functor.sheafAdjunctionContinuous`
+for $`\iota` and for $`\iota'` is invertible, because the counit of the first and the unit of the
+second are, so it identifies the two ways of restricting and pulling back sheaves.
 
 ## Main definitions
 
-* `Iso.restrictPullbackIso`: restriction to `C₀` followed by inverse image along `F₀` agrees with
-  inverse image along `F` followed by restriction to `D₀`; it is the mate of the square of
-  inverse images.
+* {forward (full := CategoryTheory.Iso.restrictPullbackIso)}`Iso.restrictPullbackIso`: restriction
+  to $`C_0` followed by inverse image along $`F_0` agrees with inverse image along $`F` followed by
+  restriction to $`D_0`; it is the mate of the square of inverse images.
 
 ## Main results
 
-* `Iso.isRightAdjoint_sheafPushforwardContinuous`: direct image along `F₀` has a left adjoint
-  whenever direct image along `F` does.
-* `Iso.restrictPullbackIso_hom_app` and `Iso.restrictPullbackIso_inv_app` compute the comparison
-  through `Functor.sheafPullbackComp'`, `Functor.sheafPullbackComp`, the unit of
-  `ι'.sheafAdjunctionContinuous` and the counit of `ι.sheafAdjunctionContinuous`.
+* {forward (full := CategoryTheory.Iso.isRightAdjoint_sheafPushforwardContinuous)}`Iso.isRightAdjoint_sheafPushforwardContinuous`:
+  direct image along $`F_0` has a left adjoint whenever direct image along $`F` does.
+* {forward (full := CategoryTheory.Iso.restrictPullbackIso_hom_app)}`Iso.restrictPullbackIso_hom_app`
+  and
+  {forward (full := CategoryTheory.Iso.restrictPullbackIso_inv_app)}`Iso.restrictPullbackIso_inv_app`
+  compute the comparison through
+  {name (full := CategoryTheory.Functor.sheafPullbackComp')}`Functor.sheafPullbackComp'`,
+  {name (full := CategoryTheory.Functor.sheafPullbackComp)}`Functor.sheafPullbackComp`, the unit of
+  {name (full := CategoryTheory.Functor.sheafAdjunctionContinuous)}`Functor.sheafAdjunctionContinuous`
+  for $`\iota'` and its counit for $`\iota`.
 -/
 
 public section
@@ -52,8 +66,9 @@ variable {C₀ C D₀ D : Type*} [Category* C₀] [Category* C] [Category* D₀]
   [(F.sheafPushforwardContinuous A J K).IsRightAdjoint]
 
 include e J K in
-/-- Direct image along `F₀` has a left adjoint whenever direct image along `F` does, provided
-restriction along `ι` is a right adjoint and restriction along `ι'` is an equivalence. -/
+/-- Direct image along {lean}`F₀` has a left adjoint whenever direct image along {lean}`F` does,
+provided restriction along {lean}`ι` is a right adjoint and restriction along {lean}`ι'` is an
+equivalence. -/
 theorem isRightAdjoint_sheafPushforwardContinuous :
     (F₀.sheafPushforwardContinuous A J₀ K₀).IsRightAdjoint := by
   let := Functor.isContinuous_comp ι F J₀ J K
@@ -64,12 +79,13 @@ theorem isRightAdjoint_sheafPushforwardContinuous :
 variable [(ι.sheafPushforwardContinuous A J₀ J).Full]
   [(ι.sheafPushforwardContinuous A J₀ J).Faithful]
 
-/-- Restriction to `C₀` followed by inverse image along `F₀` agrees with inverse image along `F`
-followed by restriction to `D₀`. It is the mate (`mateEquiv`), with respect to
-`ι.sheafAdjunctionContinuous` and `ι'.sheafAdjunctionContinuous`, of `Functor.sheafPullbackComp' e`
-followed by the inverse of `Functor.sheafPullbackComp ι F`. The mate is invertible because the
-counit of `ι.sheafAdjunctionContinuous` is (restriction along `ι` is fully faithful) and the unit of
-`ι'.sheafAdjunctionContinuous` is (restriction along `ι'` is an equivalence). -/
+/-- Restriction to {lean}`C₀` followed by inverse image along {lean}`F₀` agrees with inverse image
+along {lean}`F` followed by restriction to {lean}`D₀`. It is the mate ({name}`mateEquiv`), with
+respect to {lean}`ι.sheafAdjunctionContinuous` and {lean}`ι'.sheafAdjunctionContinuous`, of
+{lean}`Functor.sheafPullbackComp' e` followed by the inverse of
+{lean}`Functor.sheafPullbackComp ι F`. The mate is invertible because the counit of
+{lean}`ι.sheafAdjunctionContinuous` is (restriction along {lean}`ι` is fully faithful) and the unit
+of {lean}`ι'.sheafAdjunctionContinuous` is (restriction along {lean}`ι'` is an equivalence). -/
 noncomputable def restrictPullbackIso :
     haveI := isRightAdjoint_sheafPushforwardContinuous e A J₀ J K₀ K
     ι.sheafPushforwardContinuous A J₀ J ⋙ F₀.sheafPullback A J₀ K₀ ≅
@@ -91,10 +107,10 @@ noncomputable def restrictPullbackIso :
   asIso (mateEquiv (ι.sheafAdjunctionContinuous A J₀ J) (ι'.sheafAdjunctionContinuous A K₀ K)
     (Functor.sheafPullbackComp' e A J₀ K₀ K ≪≫ (Functor.sheafPullbackComp ι F A J₀ J K).symm).hom)
 
-/-- On a sheaf `P` on `C`, `restrictPullbackIso` is the unit of `ι'.sheafAdjunctionContinuous`,
-followed by restriction to `D₀` of `Functor.sheafPullbackComp' e`, of the inverse of
-`Functor.sheafPullbackComp ι F` and of inverse image along `F` of the counit of
-`ι.sheafAdjunctionContinuous`. -/
+/-- On a sheaf {lean}`P` on {lean}`C`, {name}`restrictPullbackIso` is the unit of
+{lean}`ι'.sheafAdjunctionContinuous`, followed by restriction to {lean}`D₀` of
+{lean}`Functor.sheafPullbackComp' e`, of the inverse of {lean}`Functor.sheafPullbackComp ι F` and of
+inverse image along {lean}`F` of the counit of {lean}`ι.sheafAdjunctionContinuous`. -/
 @[simp]
 theorem restrictPullbackIso_hom_app (P : Sheaf J A) :
     haveI := isRightAdjoint_sheafPushforwardContinuous e A J₀ J K₀ K
@@ -111,10 +127,11 @@ theorem restrictPullbackIso_hom_app (P : Sheaf J A) :
             (F.sheafPullback A J K).map ((ι.sheafAdjunctionContinuous A J₀ J).counit.app P)) := by
   simp [restrictPullbackIso]
 
-/-- On a sheaf `P` on `C`, the inverse of `restrictPullbackIso` is restriction to `D₀` of inverse
-image along `F` of the inverse of the counit of `ι.sheafAdjunctionContinuous`, of
-`Functor.sheafPullbackComp ι F` and of the inverse of `Functor.sheafPullbackComp' e`, followed by
-the inverse of the unit of `ι'.sheafAdjunctionContinuous`. -/
+/-- On a sheaf {lean}`P` on {lean}`C`, the inverse of {name}`restrictPullbackIso` is restriction to
+{lean}`D₀` of inverse image along {lean}`F` of the inverse of the counit of
+{lean}`ι.sheafAdjunctionContinuous`, of {lean}`Functor.sheafPullbackComp ι F` and of the inverse of
+{lean}`Functor.sheafPullbackComp' e`, followed by the inverse of the unit of
+{lean}`ι'.sheafAdjunctionContinuous`. -/
 @[simp]
 theorem restrictPullbackIso_inv_app (P : Sheaf J A) :
     haveI := isRightAdjoint_sheafPushforwardContinuous e A J₀ J K₀ K

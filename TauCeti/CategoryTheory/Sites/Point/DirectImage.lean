@@ -7,34 +7,43 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import TauCeti.CategoryTheory.Sites.Point.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of direct images at points of a site
 
-Let `F : (C, J) ⥤ (D, K)` be a functor, `Φ` a point of `(D, K)` and `Ψ` a point of `(C, J)`.
-A natural map of fibres `η : Ψ.fiber ⟶ F ⋙ Φ.fiber` chooses, for each point of `Ψ` over `U`, a
-lift over `F.obj U`, naturally in `U`. It induces a natural map from the `Ψ`-stalk of the
-restriction `F.op ⋙ P` of a presheaf `P` on `D` to the `Φ`-stalk of `P`
-(`Point.presheafPushforwardCompPresheafFiber`), and, for continuous `F`, from the `Ψ`-stalk of
-the direct image `F_* S` of a sheaf `S` to the `Φ`-stalk of `S`
-(`Point.sheafPushforwardCompSheafFiber`). Both take the germ of a section over `U` to its germ
-over `F.obj U` at the chosen lift.
+Let $`F \colon (C, J) \to (D, K)` be a functor, $`\Phi` a point of $`(D, K)` and $`\Psi` a point of
+$`(C, J)`. A natural map of fibres
+$`\eta \colon \operatorname{fiber}_\Psi \to \operatorname{fiber}_\Phi \circ F` chooses, for each
+point of $`\Psi` over $`U`, a lift over $`F(U)`, naturally in $`U`. It induces a natural map from
+the $`\Psi`-stalk of the restriction $`P \circ F^{\mathrm{op}}` of a presheaf $`P` on $`D` to the
+$`\Phi`-stalk of $`P`
+({forward (full := CategoryTheory.GrothendieckTopology.Point.presheafPushforwardCompPresheafFiber)}`Point.presheafPushforwardCompPresheafFiber`),
+and, for continuous $`F`, from the $`\Psi`-stalk of the direct image $`F_* S` of a sheaf $`S` to the
+$`\Phi`-stalk of $`S`
+({forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber)}`Point.sheafPushforwardCompSheafFiber`).
+Both take the germ of a section over $`U` to its germ over $`F(U)` at the chosen lift.
 
 ## Main declarations
 
-* `Point.presheafPushforwardCompPresheafFiber`, `Point.sheafPushforwardCompSheafFiber`: the stalk
-  maps.
-* `Point.toPresheafFiber_presheafPushforwardCompPresheafFiber_app`,
-  `Point.toSheafFiber_sheafPushforwardCompSheafFiber_app`: their germ rules.
-* `Point.sheafPushforwardCompSheafFiber_comp_app`,
-  `Point.sheafPushforwardCompSheafFiber_precompose_app`,
-  `Point.sheafPushforwardCompSheafFiber_id_app`: compatibility with composition of site functors,
-  natural transformations of site functors and the identity site functor, where the map becomes
-  Mathlib's `Point.Hom.sheafFiber`.
+* {forward (full := CategoryTheory.GrothendieckTopology.Point.presheafPushforwardCompPresheafFiber)}`Point.presheafPushforwardCompPresheafFiber`,
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber)}`Point.sheafPushforwardCompSheafFiber`:
+  the stalk maps.
+* {forward (full := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafPushforwardCompPresheafFiber_app)}`Point.toPresheafFiber_presheafPushforwardCompPresheafFiber_app`,
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafPushforwardCompSheafFiber_app)}`Point.toSheafFiber_sheafPushforwardCompSheafFiber_app`:
+  their germ rules.
+* {forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber_comp_app)}`Point.sheafPushforwardCompSheafFiber_comp_app`,
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber_precompose_app)}`Point.sheafPushforwardCompSheafFiber_precompose_app`,
+  {forward (full := CategoryTheory.GrothendieckTopology.Point.sheafPushforwardCompSheafFiber_id_app)}`Point.sheafPushforwardCompSheafFiber_id_app`:
+  compatibility with composition of site functors, natural transformations of site functors and the
+  identity site functor, where the map becomes Mathlib's
+  {name (full := CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber)}`Point.Hom.sheafFiber`.
 
 ## References
 
-* A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IV, §6.2.
+* A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IV, §6.2.
 * [Stacks Project, Lemma 59.55.3](https://stacks.math.columbia.edu/tag/0959).
 -/
 
@@ -50,8 +59,9 @@ variable {C D : Type*} [Category* C] [Category* D] {J : GrothendieckTopology C}
   {K : GrothendieckTopology D} (Φ : Point.{w} K) (F : C ⥤ D) {Ψ : Point.{w} J}
   (η : Ψ.fiber ⟶ F ⋙ Φ.fiber) (A : Type*) [Category* A] [HasColimitsOfSize.{w, w} A]
 
-/-- A map from the fibre of `Ψ` to the fibre of `Φ` after `F` induces a natural map from the
-`Ψ`-stalk of the restriction of a presheaf along `F` to the `Φ`-stalk of the presheaf. -/
+/-- A map from the fibre of {lean}`Ψ` to the fibre of {lean}`Φ` after {lean}`F` induces a natural
+map from the {lean}`Ψ`-stalk of the restriction of a presheaf along {lean}`F` to the {lean}`Φ`-stalk
+of the presheaf. -/
 noncomputable def presheafPushforwardCompPresheafFiber :
     (Functor.whiskeringLeft _ _ A).obj F.op ⋙ Ψ.presheafFiber ⟶ Φ.presheafFiber where
   app P := Ψ.presheafFiberDesc (fun U y ↦ Φ.toPresheafFiber (F.obj U) (η.app U y) P) <| by
@@ -62,8 +72,8 @@ noncomputable def presheafPushforwardCompPresheafFiber :
     exact (ConcreteCategory.congr_hom (η.naturality a) x).symm
   naturality P Q g := Ψ.presheafFiber_hom_ext fun U y ↦ by simp
 
-/-- On germs, the presheaf stalk map takes the section over `U` to its germ over `F.obj U` at the
-image of the chosen fibre element. -/
+/-- On germs, the presheaf stalk map takes the section over {lean}`U` to its germ over
+{lean}`F.obj U` at the image of the chosen fibre element. -/
 @[reassoc (attr := simp)]
 theorem toPresheafFiber_presheafPushforwardCompPresheafFiber_app
     (P : Dᵒᵖ ⥤ A) (U : C) (y : Ψ.fiber.obj U) :
@@ -74,13 +84,13 @@ theorem toPresheafFiber_presheafPushforwardCompPresheafFiber_app
 
 variable [F.IsContinuous J K]
 
-/-- A map from the fibre of `Ψ` to the fibre of `Φ` after `F` induces a natural map from the
-`Ψ`-stalk of a direct image to the `Φ`-stalk of the original sheaf. -/
+/-- A map from the fibre of {lean}`Ψ` to the fibre of {lean}`Φ` after {lean}`F` induces a natural
+map from the {lean}`Ψ`-stalk of a direct image to the {lean}`Φ`-stalk of the original sheaf. -/
 noncomputable def sheafPushforwardCompSheafFiber :
     F.sheafPushforwardContinuous A J K ⋙ Ψ.sheafFiber ⟶ Φ.sheafFiber :=
   Functor.whiskerLeft (sheafToPresheaf K A) (presheafPushforwardCompPresheafFiber Φ F η A)
 
-/-- On germs, the stalk map takes the section over `U` to its germ over `F.obj U` at the
+/-- On germs, the stalk map takes the section over {lean}`U` to its germ over {lean}`F.obj U` at the
 image of the chosen fibre element. -/
 @[simp]
 theorem toSheafFiber_sheafPushforwardCompSheafFiber_app
@@ -93,8 +103,8 @@ theorem toSheafFiber_sheafPushforwardCompSheafFiber_app
 
 -- Explicit: `@[reassoc]` would give the right side the source of the left side, the sections of
 -- the direct image over `U`, so later rewrites on the right side would not match.
-/-- The germ rule `Point.toSheafFiber_sheafPushforwardCompSheafFiber_app` for the stalk map
-followed by a further map `h` out of the `Φ`-stalk. -/
+/-- The germ rule {name}`Point.toSheafFiber_sheafPushforwardCompSheafFiber_app` for the stalk map
+followed by a further map {lean}`h` out of the {lean}`Φ`-stalk. -/
 @[simp]
 theorem toSheafFiber_sheafPushforwardCompSheafFiber_app_assoc
     (S : Sheaf K A) (U : C) (y : Ψ.fiber.obj U) {Z : A} (h : Φ.sheafFiber.obj S ⟶ Z) :
@@ -143,8 +153,9 @@ theorem sheafPushforwardCompSheafFiber_precompose_app
   -- Restriction along `α.app U` starts in the sections of the direct image along `F'` over `U`.
   exact Φ.toSheafFiber_w (α.app U) (η.app U y) S
 
-/-- Along the identity site functor, the stalk map for a morphism of points `f` is the stalk map
-`Point.Hom.sheafFiber f`, once the direct image is identified with the sheaf itself. -/
+/-- Along the identity site functor, the stalk map for a morphism of points {lean}`f` is the stalk
+map {name (full := CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber)}`Point.Hom.sheafFiber`
+of {lean}`f`, once the direct image is identified with the sheaf itself. -/
 theorem sheafPushforwardCompSheafFiber_id_app {Φ₁ Φ₂ : Point.{w} J} (f : Φ₁ ⟶ Φ₂)
     (S : Sheaf J A) :
     (Φ₁.sheafPushforwardCompSheafFiber (𝟭 C) (f.hom ≫ (Functor.leftUnitor Φ₁.fiber).inv) A).app S =

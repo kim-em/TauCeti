@@ -11,27 +11,33 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.MayerVietoris
 
 import TauCeti.Algebra.Category.Grp.EpiMono
 import TauCeti.Algebra.Category.Grp.IsSheafFor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech complexes of two-member covers for presheaves of abelian groups
 
-Let `X` be a meet-semilattice with a greatest element `⊤`, for instance the opens of a topological
-space contained in a fixed open, and let `P` be a presheaf of abelian groups on `X`. For two
-elements `U 0` and `U 1`, `quasiIso_cechAugmentation_fin_two_iff` says that the augmented Čech
-complex `0 ⟶ P(⊤) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is exact exactly when the Mayer-Vietoris sequence
-`0 ⟶ P(⊤) ⟶ P(U 0) ⊞ P(U 1) ⟶ P(U 0 ⨯ U 1) ⟶ 0` is short exact. This file restates that criterion
-elementwise, in the form in which it is checked in practice: the underlying presheaf of sets
-satisfies the sheaf condition for the family `U i ≤ ⊤`, and every element of `P(U 0 ⊓ U 1)` is a
-difference of restrictions of elements of `P(U 0)` and `P(U 1)`. The categorical product
-`U 0 ⨯ U 1` is the meet `U 0 ⊓ U 1` (`CategoryTheory.Limits.CompleteLattice.prod_eq_inf`).
+Let $`X` be a meet-semilattice with a greatest element $`\top`, for instance the opens of a
+topological space contained in a fixed open, and let $`P` be a presheaf of abelian groups on $`X`.
+For two elements $`U 0` and $`U 1`,
+{name (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff)}`quasiIso_cechAugmentation_fin_two_iff`
+says that the augmented Čech complex
+$`0 \to P(\top) \to \check{C}^0(U, P) \to \check{C}^1(U, P) \to \cdots` is exact exactly when the
+Mayer-Vietoris sequence $`0 \to P(\top) \to P(U 0) \boxplus P(U 1) \to P(U 0 \times U 1) \to 0` is
+short exact. This file restates that criterion elementwise, in the form in which it is checked in
+practice: the underlying presheaf of sets satisfies the sheaf condition for the family
+$`U i \le \top`, and every element of $`P(U 0 \sqcap U 1)` is a difference of restrictions of
+elements of $`P(U 0)` and $`P(U 1)`. The categorical product $`U 0 \times U 1` is the meet
+$`U 0 \sqcap U 1` ({name}`CategoryTheory.Limits.CompleteLattice.prod_eq_inf`).
 
 ## Main results
 
-* `TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective`: the
-  augmented Čech complex of a presheaf of abelian groups on a meet-semilattice with top, for a
+* {forward}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective`:
+  the augmented Čech complex of a presheaf of abelian groups on a meet-semilattice with top, for a
   two-member family, is exact if and only if the underlying presheaf of sets satisfies the sheaf
-  condition for the family and the difference of restrictions `P(U 0) × P(U 1) → P(U 0 ⊓ U 1)` is
-  surjective.
+  condition for the family and the difference of restrictions
+  $`P(U 0) \times P(U 1) \to P(U 0 \sqcap U 1)` is surjective.
 -/
 
 public section
@@ -45,12 +51,13 @@ namespace TauCeti.CategoryTheory
 variable {X : Type u} [SemilatticeInf X] [OrderTop X] (P : Xᵒᵖ ⥤ AddCommGrpCat.{w})
   (U : Fin 2 → X)
 
-/-- **The Čech complex of a two-member cover, elementwise.** Let `P` be a presheaf of abelian groups
-on a meet-semilattice `X` with a greatest element `⊤`, and let `U 0`, `U 1` be two elements of
-`X`. The augmented Čech complex `0 ⟶ P(⊤) ⟶ Č⁰(U, P) ⟶ Č¹(U, P) ⟶ ⋯` is exact if and only if the
-underlying presheaf of sets of `P` satisfies the sheaf condition for the family `U i ≤ ⊤`, and
-every element of `P(U 0 ⊓ U 1)` is the difference of the restrictions of an element of `P(U 0)`
-and an element of `P(U 1)`. -/
+/-- *The Čech complex of a two-member cover, elementwise.* Let {lean}`P` be a presheaf of abelian
+groups on a meet-semilattice {lean}`X` with a greatest element $`\top`, and let {lean}`U 0`,
+{lean}`U 1` be two elements of {lean}`X`. The augmented Čech complex
+$`0 \to P(\top) \to \check{C}^0(U, P) \to \check{C}^1(U, P) \to \cdots` is exact if and only if the
+underlying presheaf of sets of {lean}`P` satisfies the sheaf condition for the family
+$`U i \le \top`, and every element of $`P(U 0 \sqcap U 1)` is the difference of the restrictions of
+an element of $`P(U 0)` and an element of $`P(U 1)`. -/
 theorem quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective :
     QuasiIso (cechAugmentation U isTerminalTop P) ↔
       (Presieve.ofArrows U fun _ ↦ homOfLE le_top).IsSheafFor (P ⋙ forget AddCommGrpCat) ∧
